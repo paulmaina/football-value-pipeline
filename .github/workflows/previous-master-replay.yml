@@ -1,0 +1,73 @@
+name: Previous master replay proof
+
+# Replay proof for live "previous" (Paul, 28 Nov 2026), on Linux like the forecast runs (a Windows replay differs in
+# floating-point noise from the runs it checks). Two passes over every stored run since the strong release:
+#   head: this checkout's code and data;
+#   own commit: each run's own forecast commit (its code and data), with this branch's master files laid over it.
+# Each writes replay_check.json (scripts/previous_master_replay.py), uploaded as an artifact.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/previous-master-only]
+    paths:
+      - 'master_shortlist.py'
+      - 'master_shortlist_config.json'
+      - 'scripts/previous_master_replay.py'
+      - '.github/workflows/previous-master-replay.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: football_value_requirements.txt
+      - run: python -m pip install -r football_value_requirements.txt
+      - name: Replay at this checkout
+        run: python scripts/previous_master_replay.py --output proof/head || true
+      - name: Replay each run on its own forecast commit
+        run: |
+          set -u
+          head="$PWD"
+          for dir in football_output_v2/performance/snapshots/*/; do
+            name=$(basename "$dir")
+            generated=$(python -c "import json,sys;print(json.load(open(sys.argv[1]+'/selection_summary.json')).get('generated_at_utc',''))" "$dir" 2>/dev/null || true)
+            [[ "$generated" < "2026-11-23" ]] && continue
+            [ -f "$dir/master_shortlist_new.csv" ] || continue
+            sha=$(python -c "import json,sys;print(json.load(open(sys.argv[1]+'/metadata.json'))['git_commit_sha'])" "$dir")
+            git cat-file -e "$sha^{commit}" 2>/dev/null || sha=$(awk -v s="$sha" '$1==s{print $2}' docs/history-rewrite-2026-11-25-commit-map.txt)
+            echo "== $name $generated $sha"
+            rm -rf "/tmp/run-$name" && git worktree add -q --detach "/tmp/run-$name" "$sha"
+            cp master_shortlist.py master_shortlist_config.json "/tmp/run-$name/"
+            cp scripts/previous_master_replay.py "/tmp/run-$name/scripts/"
+            (cd "/tmp/run-$name" && python scripts/previous_master_replay.py --snapshots "$head/football_output_v2/performance/snapshots" \
+               --only "$name" --output "$head/proof/own-commit/$name") || true
+            git worktree remove --force "/tmp/run-$name"
+          done
+      - name: Summary
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for path in sorted(pathlib.Path('proof').rglob('replay_check.json')):
+              r = json.loads(path.read_text())
+              for e in r['runs']:
+                  print(path.parent.name, e['generated_at_utc'][:16], e['snapshot'], e['status'], e.get('picks'),
+                        e.get('same_decisions'), [d for d in e.get('differences', []) if isinstance(d, str)])
+              print(path, r['totals'])
+          PY
+      - uses: actions/upload-artifact@v7
+        with:
+          name: previous-master-replay
+          path: proof/
