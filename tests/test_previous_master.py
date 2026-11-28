@@ -1,0 +1,204 @@
+"""Live "previous" (Paul, 28 Nov 2026): the previous master (master-new-fill-rule-v4) is the only master list, written
+as master_shortlist.csv with no shadow list, and nothing is compared with it."""
+from __future__ import annotations
+
+import contextlib
+import json
+import tempfile
+import unittest
+import warnings
+from pathlib import Path
+from unittest import mock
+
+import pandas as pd
+
+import master_reconciliation as mr
+import master_shortlist
+import master_strong
+from master_switch import switched
+
+SHADOWS = (master_shortlist.OLD_FILE, master_shortlist.OLD_AUDIT_FILE, 'master_shortlist_audit.csv',
+           'master_shortlist_new.csv', 'master_shortlist_new_summary.json', 'master_shortlist_strong.csv',
+           'master_shortlist_strong_summary.json')
+
+
+def refresh(out, *failing):
+    from test_master_reconciliation import production_run
+    predictions, decisions, summary = production_run()
+    run = dict(summary)
+    for name in SHADOWS:  # copies seeded from an earlier run must go
+        (Path(out) / name).write_text('seeded', encoding='utf-8')
+    with contextlib.ExitStack() as stack, warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        for target, name in failing:
+            stack.enter_context(mock.patch.object(target, name, side_effect=RuntimeError('boom')))
+        master_shortlist.refresh(decisions, out, run, predictions)
+    return run, predictions, decisions
+
+
+class CommittedSwitchTest(unittest.TestCase):
+    def test_the_committed_switch_is_previous_with_its_decision_recorded(self):
+        self.assertEqual(master_shortlist.configured_live(), master_shortlist.LIVE_PREVIOUS)
+        config = master_shortlist.load_config()
+        self.assertIn('Paul, 28 Nov 2026: previous master back live as the only master list',
+                      config['previous_release']['decided'])
+        self.assertIn('no shadow lists', config['previous_release']['decided'])
+
+    def test_the_rule_and_its_settings_are_unchanged(self):
+        self.assertEqual(mr.VERSION, 'master-new-fill-rule-v4')
+        config = mr.load_config()
+        self.assertEqual(config['execution']['min_odds_exclusive'], 1.15)
+        self.assertEqual(config['execution']['max_odds_inclusive'], 2.0)
+        self.assertEqual(config['target_fixtures'], 15)
+        self.assertEqual(config['fill']['step_2_min_no_loss'], 0.5)
+
+
+class PreviousReleaseTest(unittest.TestCase):
+    def setUp(self):
+        context = switched('previous')
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+
+    def test_only_the_live_file_and_its_summary_are_written(self):
+        with tempfile.TemporaryDirectory() as out:
+            run, predictions, decisions = refresh(out)
+            files = sorted(p.name for p in Path(out).iterdir())
+            live = pd.read_csv(Path(out) / master_shortlist.FILE)
+            summary = json.loads((Path(out) / master_shortlist.SUMMARY_FILE).read_text(encoding='utf-8'))
+        self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE]))
+        self.assertEqual(list(live.columns), master_shortlist.live_columns())
+        self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_PREVIOUS_LIVE).all())
+        info = run['master_shortlist']
+        self.assertEqual(info, summary)
+        self.assertEqual((info['version'], info['rule']), (master_shortlist.VERSION_PREVIOUS_LIVE, mr.VERSION))
+        self.assertNotIn('overlap_with_old_master', info)
+        self.assertNotIn(master_shortlist.OLD_SUMMARY_KEY, run)
+        self.assertNotIn(master_shortlist.RELEASE_STATUS_KEY, run)
+        self.assertFalse(live.in_old_master.any())
+
+    def test_the_list_is_the_previous_masters_exactly(self):
+        """Every row and column the shadow writer gives on the same decisions (master_shortlist_new.csv before)."""
+        with tempfile.TemporaryDirectory() as out:
+            run, predictions, decisions = refresh(out)
+            live = pd.read_csv(Path(out) / master_shortlist.FILE)
+            shadow = Path(out) / 'shadow'
+            shadow.mkdir()
+            mr.write_shadow(decisions, shadow, None, run['generated_at_utc'], predictions)
+            baseline = pd.read_csv(shadow / mr.load_config()['file'])
+        named = live.rename(columns={v: k for k, v in master_shortlist.LIVE_RENAMES.items()})
+        columns = [c for c in baseline.columns if c != 'new_master_version']
+        key = lambda f: f[columns].astype(str).sort_values(columns).reset_index(drop=True)
+        pd.testing.assert_frame_equal(key(named), key(baseline))
+        self.assertTrue(baseline.new_master_version.eq(mr.VERSION).all())
+
+    def test_a_failure_fails_the_run_with_nothing_else_published(self):
+        with tempfile.TemporaryDirectory() as out:
+            with self.assertRaises(RuntimeError):
+                refresh(out, (master_shortlist, 'previous_live'))
+            self.assertFalse((Path(out) / master_shortlist.FILE).exists())
+            self.assertFalse(any((Path(out) / name).exists() for name in SHADOWS))
+
+    def test_the_strong_and_new_switches_still_roll_back(self):
+        for live in ('strong', 'new'):
+            with tempfile.TemporaryDirectory() as out, switched(live):
+                run, _, _ = refresh(out)
+                files = {p.name for p in Path(out).iterdir()}
+            self.assertIn(mr.load_config()['file'] if live == 'strong' else master_shortlist.OLD_FILE, files)
+
+
+class RawCheckTest(unittest.TestCase):
+    """workflow_checks raw check: the live previous master is bound to the replay; any shadow file is refused."""
+
+    def setUp(self):
+        context = switched('previous')
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+
+    def test_raw_check_replays_the_master_and_refuses_shadows(self):
+        from test_master_strong import StrongRawCheckTest
+        helper = StrongRawCheckTest('test_raw_check_replays_the_strong_master_and_its_baseline')
+        with tempfile.TemporaryDirectory() as tmp:
+            raw, summary, check = helper.pipeline_run(tmp)
+            self.addCleanup(helper.doCleanups)
+            self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_PREVIOUS_LIVE)
+            check()
+            live = (raw / master_shortlist.FILE).read_bytes()
+            frame = pd.read_csv(raw / master_shortlist.FILE)
+            frame.assign(new_master_tier='tampered').to_csv(raw / master_shortlist.FILE, index=False)
+            with self.assertRaisesRegex(Exception, 'Current master shortlist differs from deterministic replay'):
+                check()
+            (raw / master_shortlist.FILE).write_bytes(live)
+            for name in (mr.load_config()['file'], master_strong.load_config()['file'], master_shortlist.OLD_FILE):
+                (raw / name).write_text('x', encoding='utf-8')
+                with self.assertRaisesRegex(Exception, 'Unexpected shadow master files'):
+                    check()
+                (raw / name).unlink()
+            check()
+
+
+class TrackingTest(unittest.TestCase):
+    def test_its_rows_count_with_the_rules_graded_history(self):
+        import price_edge_tracking as tracking
+        self.assertEqual(tracking.new_master_versions(),
+                         (mr.VERSION, master_shortlist.VERSION_NEW_LIVE, master_shortlist.VERSION_PREVIOUS_LIVE))
+
+    def test_the_weekly_report_shows_the_master_alone(self):
+        import price_edge_tracking as tracking
+        stat = {'n': 3, 'mean': 0.02, 'standard_error': 0.01}
+        summary = {'live_master_list': 'previous', 'new_master_picks': 3,
+                   'new_master': {'clv': stat, 'profit': stat, 'by_tier': {'safe': {'clv': stat, 'profit': stat}},
+                                  'by_labels': {}}}
+        lines = tracking.previous_master_report(summary)
+        self.assertTrue(lines[0].startswith('## Master shortlist: the previous master (the only master list'))
+        self.assertIn('| safe |', '\n'.join(lines))
+        self.assertEqual(tracking.new_master_report(summary), [])
+        self.assertEqual(tracking.strong_master_report(summary), [])
+        self.assertEqual(tracking.previous_master_report({**summary, 'live_master_list': 'strong'}), [])
+
+    def test_review_grades_only_the_live_master_and_keeps_the_shadow_files(self):
+        import price_edge_tracking as tracking
+        with tempfile.TemporaryDirectory() as tmp, switched('previous'):
+            root = Path(tmp)
+            dest = root / tracking.OUTPUT_DIR
+            dest.mkdir(parents=True)
+            for name in (tracking.GRADED_FILES['old'], tracking.STRONG_GRADED_FILE):
+                (dest / name).write_text('kept as last written\n', encoding='utf-8')
+            with mock.patch.object(tracking, 'frozen_old_master_picks', side_effect=AssertionError('graded')), \
+                    mock.patch.object(tracking, 'frozen_strong_master_picks', side_effect=AssertionError('graded')):
+                summary = tracking.review(root, [], [], pd.Timestamp('2026-11-29T12:00:00Z'))
+            for name in (tracking.GRADED_FILES['old'], tracking.STRONG_GRADED_FILE):
+                self.assertEqual((dest / name).read_text(encoding='utf-8'), 'kept as last written\n')
+            report = (dest / 'report.md').read_text(encoding='utf-8')
+        for key in ('master_comparison', 'master_rollback', 'master_release_incidents', 'strong_master',
+                    'master_picks', 'master'):
+            self.assertNotIn(key, summary)
+        self.assertEqual(list(summary['headline'])[-1], 'master (live)')
+        self.assertEqual(len(summary['headline']), 3)
+        self.assertIn('## Master shortlist: the previous master', report)
+        for gone in ('Old master (shadow', 'Strong-team master', 'ROLLBACK', 'beside the old master'):
+            self.assertNotIn(gone, report)
+
+
+class PerformanceWorkbookTest(unittest.TestCase):
+    def test_one_list_under_previous(self):
+        import performance_report_layout as layout
+        with tempfile.TemporaryDirectory() as tmp, switched('previous'):
+            self.assertEqual(layout.lists(Path(tmp)), ('new',))
+            self.assertEqual(layout.list_names(Path(tmp)), {'new': 'Master (live)'})
+            self.assertTrue(layout.release_status(Path(tmp), 'master').startswith(
+                'Live (previous master, the only master list; no shadow)'))
+        with tempfile.TemporaryDirectory() as tmp, switched('strong'):
+            self.assertEqual(layout.lists(Path(tmp)), ('new', 'old'))
+
+
+class ActivityLogTest(unittest.TestCase):
+    def test_the_release_line_names_the_previous_master(self):
+        import model_activity as ma
+        line = ma.master_release_event([], {'master_live': 'previous'}, '2026-11-28T20:00:00Z', ma.SOURCE_RELEASE)
+        self.assertEqual(line['model'], 'master shortlist (previous master, the only master list)')
+        self.assertEqual(line['data']['versions'], {'before': 'master-strong-team-v7-live-v17',
+                                                    'after': master_shortlist.VERSION_PREVIOUS_LIVE})
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -390,6 +390,85 @@ class StrongMasterRunTests(OfflineQuotePolicyTestCase):
 
 
 @unittest.skipIf(openpyxl is None, "openpyxl is not installed")
+class PreviousMasterRunTests(OfflineQuotePolicyTestCase):
+    """Live "previous" (Paul, 28 Nov 2026): one master list, no shadow tab; the master tab and the readable master use
+    master_readable.COLUMNS (times in UTC), and the research disagreement is one line for flagged picks only."""
+
+    def setUp(self):
+        import master_shortlist as ms
+        from master_switch import switched
+        self.ms = ms
+        context = switched('previous')
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        root = Path(self.tmp.name)
+        self.raw, self.readable = root / 'raw', root / 'readable'
+        self.raw.mkdir()
+        self.readable.mkdir()
+        pd.DataFrame(league_rows('Premier League', 2)).to_csv(self.raw / 'EPL_predictions.csv', index=False)
+        master_files(self.raw)
+        frame = pd.read_csv(self.raw / ms.FILE)
+        frame['new_master_version'] = ms.VERSION_PREVIOUS_LIVE
+        frame.loc[frame.home_team.eq('Arsenal'), 'inspection_driver'] = (
+            'Arsenal (home): expected goals 1.10 research vs 1.80 market (-0.70); last 10 W2-D5-L3')
+        frame.to_csv(self.raw / ms.FILE, index=False)
+        (self.raw / ms.OLD_FILE).unlink()  # live "previous" never writes it
+        (self.raw / 'conservative_bet_summary.json').write_text(json.dumps({
+            'generated_at_utc': '2026-11-16T09:00:00+00:00',
+            'master_shortlist': {'version': ms.VERSION_PREVIOUS_LIVE, 'rule': 'master-new-fill-rule-v4',
+                                 'target_fixtures': 15, 'ranked_fixtures': 2,
+                                 'picks_by_tier': {'safe': 1, 'fill': 1, 'risky fill': 0},
+                                 'for_inspection': {'rule': 'research strongly disagrees: g <= -8.0', 'picks': []}}}))
+        self.root = root
+
+    def test_tabs_master_value_cagey_then_leagues_without_a_shadow_tab(self):
+        book = xb.read_workbook(write_predictions_workbook(
+            [('EPL', pd.DataFrame({'League': ['Premier League'], 'Home team': ['A'], 'Away team': ['B']}))],
+            self.root / 'book.xlsx', None, self.raw))
+        self.assertEqual(book['sheets'], ['Master shortlist', 'Value shortlist', 'Cagey tier', 'EPL'])
+
+    def test_master_tab_has_exactly_the_readable_columns_in_utc(self):
+        import master_readable
+        book = xb.read_workbook(write_predictions_workbook([], self.root / 'book.xlsx', None, self.raw))
+        headers, rows = table(book, 'Master shortlist')
+        self.assertEqual(headers, master_readable.COLUMNS)
+        self.assertEqual([r['Rank'] for r in rows], [1, 2])
+        first, second = rows
+        self.assertEqual(first['Tier (safe / fill / risky fill)'], 'safe')
+        self.assertAlmostEqual(first['Kickoff (UTC)'], pw._utc_time(KICKOFF))  # 19:00 UTC, not 22:00 EAT
+        self.assertTrue(first['Research disagreement'].startswith('research 72% vs cagey 84% no-loss (-12.0 points); '
+                                                                  'Arsenal (home): expected goals 1.10'))
+        self.assertEqual(second['Research disagreement'], '')  # blank: not flagged
+        self.assertEqual(second['Research no-loss'], 'no research forecast')
+        self.assertEqual(second['Cagey no-loss'], 'no cagey score')
+
+    def test_readable_csv_and_report_use_the_same_columns(self):
+        import master_readable
+        summary = json.loads((self.raw / 'conservative_bet_summary.json').read_text())
+        lines = formatter._master_section(summary, self.raw, self.readable)
+        readable = pd.read_csv(self.readable / 'master_shortlist_readable.csv', dtype=str, keep_default_na=False,
+                               encoding='utf-8-sig')
+        self.assertEqual(list(readable.columns), master_readable.COLUMNS)
+        self.assertEqual(readable['Market to bet'].tolist(), ['Asian Handicap Home +0.00', 'Double Chance X2'])
+        self.assertEqual(readable['Chance of profit'].tolist(), ['62.0%', '66.0%'])
+        self.assertEqual(readable['Pinnacle no-loss'].tolist(), ['79.0%', '79.0%'])
+        self.assertEqual(readable['Research disagreement'].tolist()[1], '')
+        for gone in ('Bookmaker', 'Probability source', 'Ranking no-loss probability', 'Research expected return',
+                     'In old master (shadow)'):
+            self.assertNotIn(gone, readable.columns)
+        report = chr(10).join(lines)
+        self.assertIn('Master shortlist (previous master, the only master list since 28 Nov 2026', report)
+        self.assertIn('| ' + ' | '.join(master_readable.COLUMNS) + ' |', report)
+        self.assertIn('### For inspection (research strongly disagrees)', report)
+        self.assertNotIn('shadow)', report.split('## Master shortlist')[1].split('### For inspection')[0])
+        self.assertEqual(main(['--root-dir', str(self.root)]), 0)
+        book = xb.read_workbook(self.readable / WORKBOOK_NAME)
+        self.assertNotIn('Old master (shadow)', book['sheets'])
+        self.assertNotIn('Previous master (shadow)', book['sheets'])
+
+
 class OpenpyxlTests(WorkbookCase):
     def test_reloads_cleanly_with_formats_tables_and_frozen_panes(self):
         with warnings.catch_warnings(record=True) as caught:
@@ -407,6 +486,18 @@ class OpenpyxlTests(WorkbookCase):
         epl = book['EPL']
         self.assertEqual(epl.freeze_panes, 'C5')
         self.assertEqual(epl['D5'].number_format, '0.0%')  # research lean chance
+
+
+def setUpModule():
+    # These tests model the runs before live "previous" (28 Nov 2026), whose summaries record no master section:
+    # they run under live "new". PreviousMasterRunTests switches to "previous".
+    from master_switch import pin_module
+    pin_module('new')
+
+
+def tearDownModule():
+    from master_switch import unpin_module
+    unpin_module()
 
 
 if __name__ == "__main__":

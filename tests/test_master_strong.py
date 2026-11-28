@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 import master_strong as ms
-from master_switch import NewMasterLive, switched
+from master_switch import NewMasterLive, StrongMasterLive, switched
 
 RUN = {'E': .60, 'G': .50, 'R1': True, 'R2': True, 'R3': True, 'R4': True}
 
@@ -203,7 +203,7 @@ class RefreshIntegrationTest(NewMasterLive, unittest.TestCase):
         self.assertGreater(len(frame), 0)
 
 
-class StrongLiveTest(unittest.TestCase):
+class StrongLiveTest(StrongMasterLive, unittest.TestCase):
     """The strong release (Paul, 23 Nov 2026): live "strong" writes the strong master as master_shortlist.csv and
     today's master (master-new-fill-rule-v4) in shadow as master_shortlist_new.csv; "new" rolls back."""
 
@@ -221,8 +221,8 @@ class StrongLiveTest(unittest.TestCase):
             master_shortlist.refresh(decisions, out, run, predictions)
         return run, predictions, decisions
 
-    def test_the_committed_switch_is_strong(self):
-        import master_shortlist
+    def test_strong_stays_a_valid_rollback_switch(self):
+        import master_shortlist  # committed: live "previous" since 28 Nov 2026 (test_previous_master.py)
         self.assertEqual(master_shortlist.configured_live(), master_shortlist.LIVE_STRONG)
 
     def test_strong_is_the_live_file_and_todays_master_its_baseline(self):
@@ -301,7 +301,7 @@ class StrongLiveTest(unittest.TestCase):
         self.assertTrue(any('strong-team master, live since 23 Nov 2026' in line for line in lines))
 
 
-class StrongRawCheckTest(unittest.TestCase):
+class StrongRawCheckTest(StrongMasterLive, unittest.TestCase):
     """workflow_checks raw check under live "strong": the live strong master and today's master (shadow) are bound
     to the deterministic replay; a strong failure is accepted only when it replays."""
 
@@ -370,7 +370,7 @@ class StrongRawCheckTest(unittest.TestCase):
                 check()
 
 
-class StrongRollbackTest(unittest.TestCase):
+class StrongRollbackTest(StrongMasterLive, unittest.TestCase):
     def test_rollback_triggers_only_when_live_and_entirely_below_zero(self):
         import price_edge_tracking as tracking
         compared = {'status': 'COMPARED', 'difference': -.05, 'interval_95': [-.09, -.01]}

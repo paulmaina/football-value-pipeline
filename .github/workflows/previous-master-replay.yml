@@ -36,7 +36,9 @@ jobs:
           cache-dependency-path: football_value_requirements.txt
       - run: python -m pip install -r football_value_requirements.txt
       - name: Replay at this checkout
-        run: python scripts/previous_master_replay.py --output proof/head || true
+        run: |
+          python scripts/previous_master_replay.py --decisions recorded --output proof/recorded || true
+          python scripts/previous_master_replay.py --decisions rebuild --output proof/head || true
       - name: Replay each run on its own forecast commit
         run: |
           set -u

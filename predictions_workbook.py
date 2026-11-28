@@ -417,11 +417,11 @@ def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
             f'Run {run}. Master rule master-new-fill-rule-v4: safe (market no-loss ≥75%), fill, then risky fill; '
             'Pinnacle prices only; the research view only labels and flags. The only master list since 28 Nov 2026 '
             '(no shadow list). Times in UTC. Re-check every price at Pinnacle before betting. Full columns: '
-            'raw/master_shortlist.csv; the disputed picks' full detail: the report's "For inspection" section.',
+            'raw/master_shortlist.csv; full detail of the disputed picks: the report\'s "For inspection" section.',
             span=12)
     empty = ('Run bundle not available to the workbook.' if not files.available else
              'No master file in this run.' if files.new_all is None else
-             'No nominated offer passed the master's execution and timing checks.')
+             'No nominated offer passed the master\'s execution and timing checks.')
     start = 4
     if getattr(files, 'stale_warning', None):  # a stale research fit: one red line above the list
         s.note(4, f'⚠️ {files.stale_warning}', 12, style='bad')

@@ -86,7 +86,25 @@ def runs(start: str, snapshots: Path = SNAPSHOTS, only=None):
     return sorted(out, key=lambda item: item[0])
 
 
-def replay_run(directory: Path, summary: dict) -> dict:
+HISTORY = ROOT / 'football_output_v2' / 'raw' / 'shortlist_history'
+
+
+def recorded_decisions(summary: dict, history: Path = HISTORY):
+    """The run's own decision rows, as the pipeline wrote them right after its lists and master
+    (raw/shortlist_history/conservative_decisions_<stamp>.csv: the first file stamped after the run's generation clock
+    and within 30 minutes of it), or None."""
+    from performance_tracking import utc
+    generated = utc(summary.get('generated_at_utc'))
+    best = None
+    for path in sorted(Path(history).glob('conservative_decisions_*.csv')):
+        stamp = pd.to_datetime(path.stem.split('_')[-1], format='%Y%m%dT%H%M%S%fZ', utc=True)
+        if generated <= stamp <= generated + pd.Timedelta(minutes=30):
+            best = path
+            break
+    return best
+
+
+def replay_run(directory: Path, summary: dict, mode: str = 'rebuild') -> dict:
     import master_shortlist
     import narrow_margin
     import price_edge_cagey_shortlist as v28
@@ -101,9 +119,17 @@ def replay_run(directory: Path, summary: dict) -> dict:
         entry.update(status='skipped: run needs reliability evidence not kept in its snapshot')
         return entry
     predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
+    if mode == 'recorded':
+        # The run's own decision rows: nothing upstream of the master is recomputed.
+        path = recorded_decisions(summary)
+        if path is None:
+            entry.update(status='failed', error='no recorded decision rows for this run')
+            return entry
+        entry['decisions_file'] = path.name
+        recorded = pd.read_csv(path, low_memory=False)
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
-        value_list, decisions, _ = v28.build_shortlist(
+        value_list, decisions, _ = (None, recorded, None) if mode == 'recorded' else v28.build_shortlist(
             predictions, utc(summary['generated_at_utc']), None, summary.get('quote_execution_policy'),
             settings={**{k: summary.get(k) for k in v28.REPLAY_SETTINGS},
                       'price_edge_execution_version': summary.get('price_edge_execution_version', 1),
@@ -114,7 +140,8 @@ def replay_run(directory: Path, summary: dict) -> dict:
         # Upstream of the master: do the replayed value shortlist and cagey tier (its only nominations) equal the
         # lists this run stored? Where they do not, the run's decision rows did not replay, whatever the master does.
         tier = v28.cagey_tier_list(decisions, summary.get('cagey_tier_labels_version'))
-        entry['upstream'] = {'value_shortlist_matches': _same_list(value_list, directory / 'shortlist.csv'),
+        entry['upstream'] = {'value_shortlist_matches': None if value_list is None else
+                             _same_list(value_list, directory / 'shortlist.csv'),
                              'cagey_tier_matches': _same_list(tier, directory / 'cagey_tier_shortlist.csv')}
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
@@ -172,11 +199,14 @@ def main(argv=None) -> int:
                         help='snapshot folder (default: this checkout); lets a checkout of a run forecast commit, '
                              'with this branch master files laid over it, replay on that run data')
     parser.add_argument('--only', nargs='*', help='snapshot names to replay (default: all from --start)')
+    parser.add_argument('--decisions', choices=('recorded', 'rebuild'), default='recorded',
+                        help="recorded (default): each run's own decision rows (raw/shortlist_history), so nothing "
+                             'upstream of the master is recomputed; rebuild: rebuild them from the frozen forecasts')
     args = parser.parse_args(argv)
-    report = {'start': args.start, 'code_root': str(ROOT), 'runs': []}
+    report = {'start': args.start, 'code_root': str(ROOT), 'decisions': args.decisions, 'runs': []}
     for _, directory, summary in runs(args.start, args.snapshots, args.only):
         try:
-            entry = replay_run(directory, summary)
+            entry = replay_run(directory, summary, args.decisions)
         except Exception as exc:  # recorded, the replay continues
             entry = {'snapshot': directory.name, 'generated_at_utc': summary.get('generated_at_utc'),
                      'status': 'failed', 'error': f'{type(exc).__name__}: {exc}', 'traceback': traceback.format_exc(limit=4)}
