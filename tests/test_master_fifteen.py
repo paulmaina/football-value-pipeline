@@ -156,7 +156,9 @@ class FifteenMasterTests(OfflineQuotePolicyTestCase):
             # The workbook shows this (pre-release, old-schema) master on its Old master tab with the columns used
             # to choose a bet; the context columns stay in the readable CSV (checked above).
             path=root/'league_predictions.xlsx'
-            write_predictions_workbook([],path,None,root)
+            from master_switch import switched
+            with switched('new'):  # a pre-release run: its workbook keeps the old master tab
+                write_predictions_workbook([],path,None,root)
             with ZipFile(path) as archive:
                 xml=archive.read('xl/worksheets/sheet2.xml').decode()
             for home in readable['Home']:
