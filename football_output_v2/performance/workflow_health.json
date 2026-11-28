@@ -8,32 +8,32 @@
           "covered_selections": 37,
           "mean_fair_close_ev": -0.019197941154740654,
           "mean_same_book_offered_price_clv": 0.019371207678824987,
-          "missing_selections": 541,
-          "pending_selections": 56,
+          "missing_selections": 553,
+          "pending_selections": 44,
           "positive_fair_close_ev": 11
         },
         "bet365": {
           "covered_selections": 0,
           "mean_fair_close_ev": null,
           "mean_same_book_offered_price_clv": null,
-          "missing_selections": 578,
-          "pending_selections": 56,
+          "missing_selections": 590,
+          "pending_selections": 44,
           "positive_fair_close_ev": 0
         },
         "pinnacle": {
-          "covered_selections": 216,
-          "mean_fair_close_ev": -0.02111801307972135,
-          "mean_same_book_offered_price_clv": -0.0013316392650188692,
+          "covered_selections": 228,
+          "mean_fair_close_ev": -0.020887879733590676,
+          "mean_same_book_offered_price_clv": -0.0012658839062199068,
           "missing_selections": 362,
-          "pending_selections": 56,
-          "positive_fair_close_ev": 33
+          "pending_selections": 44,
+          "positive_fair_close_ev": 34
         }
       },
       "frozen_selections": 634,
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
-      "observations": 569,
+      "observations": 577,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-11-28T14:34:39.876480+00:00",
+      "reviewed_at_utc": "2026-11-28T16:20:30.788559+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -50,9 +50,9 @@
     },
     "evidence": {
       "assessment": "Forward evidence collection; improvements are not assumed from software or data changes.",
-      "graded_selections": 559,
+      "graded_selections": 563,
       "model_improvement_established": false,
-      "prediction_fixtures_graded": 486
+      "prediction_fixtures_graded": 488
     },
     "execution_policy": {
       "account_availability": "USER_ALLOWLIST",
@@ -67,10 +67,10 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 0.03794647833333334,
+      "age_hours": 1.8020887225,
       "generated_at_utc": "2026-11-28T14:32:23.269158+00:00",
       "status": "WITHIN_24_HOURS",
-      "upcoming_fixture_count": 58
+      "upcoming_fixture_count": 50
     },
     "quote_audit": {
       "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS",
@@ -80,29 +80,29 @@
       "costs_recorded": 56,
       "exchange_quotes": 0,
       "missing_quote_age": 56,
-      "past_kickoff_count": 0,
+      "past_kickoff_count": 12,
       "quote_age_over_24h": 0,
       "selected_quotes": 56,
       "unknown_kickoff_count": 0,
-      "upcoming_kickoff_count": 56
+      "upcoming_kickoff_count": 44
     },
-    "reviewed_at_utc": "2026-11-28T14:34:39.876480+00:00",
+    "reviewed_at_utc": "2026-11-28T16:20:30.788559+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
-        "brier": 0.207198,
-        "flat_stake_roi": 0.013718,
-        "graded": 476,
+        "brier": 0.208152,
+        "flat_stake_roi": 0.011752,
+        "graded": 480,
         "half_losses": 1,
         "half_wins": 24,
-        "losses": 143,
-        "no_loss_rate": 0.69958,
-        "pending": 75,
-        "profit_per_unit_staked": 6.5299,
+        "losses": 145,
+        "no_loss_rate": 0.697917,
+        "pending": 71,
+        "profit_per_unit_staked": 5.641,
         "refunds": 2,
-        "settled_with_odds": 476,
+        "settled_with_odds": 480,
         "total": 551,
-        "win_rate": 0.695378,
-        "wins": 331
+        "win_rate": 0.69375,
+        "wins": 333
       },
       "48h-top-ten-probability-ev-no-under35-v14": {
         "brier": 0.164736,
@@ -64147,7 +64147,7 @@
           "completed_matches": 90,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 0.05440351444444445,
+          "download_age_hours": 1.8185457586111111,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-11-25",
           "latest_completed_utc": "2026-11-25T20:00:00+00:00",
@@ -64205,7 +64205,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-11-28T14:34:39.876480+00:00"
+          "verified_at_utc": "2026-11-28T16:20:30.788559+00:00"
         },
         "days_since_latest_result": 2,
         "diagnostics_sha256": "e64f82f85a0df5d0d18b8afed07ee11f133cd7d72744da88ad85e5d571577da3",
@@ -64319,57 +64319,57 @@
         "wins": 67
       },
       "2026-W48": {
-        "brier": 0.198306,
-        "flat_stake_roi": -0.096073,
-        "graded": 56,
+        "brier": 0.206533,
+        "flat_stake_roi": -0.104483,
+        "graded": 60,
         "half_losses": 0,
         "half_wins": 10,
-        "losses": 19,
-        "no_loss_rate": 0.660714,
-        "pending": 71,
-        "profit_per_unit_staked": -5.3801,
+        "losses": 21,
+        "no_loss_rate": 0.65,
+        "pending": 67,
+        "profit_per_unit_staked": -6.269,
         "refunds": 0,
-        "settled_with_odds": 56,
+        "settled_with_odds": 60,
         "total": 127,
-        "win_rate": 0.660714,
-        "wins": 37
+        "win_rate": 0.65,
+        "wins": 39
       }
     }
   },
-  "reviewed_at_utc": "2026-11-28T14:34:39Z",
+  "reviewed_at_utc": "2026-11-28T16:20:30Z",
   "snapshots": 113,
   "shortlist": {
-    "brier": 0.198804,
-    "flat_stake_roi": 0.016538,
-    "graded": 559,
+    "brier": 0.199678,
+    "flat_stake_roi": 0.014842,
+    "graded": 563,
     "half_losses": 1,
     "half_wins": 26,
-    "losses": 162,
-    "no_loss_rate": 0.710197,
-    "pending": 75,
-    "profit_per_unit_staked": 9.2449,
+    "losses": 164,
+    "no_loss_rate": 0.708703,
+    "pending": 71,
+    "profit_per_unit_staked": 8.356,
     "refunds": 5,
-    "settled_with_odds": 559,
+    "settled_with_odds": 563,
     "total": 634,
-    "win_rate": 0.701252,
-    "wins": 392
+    "win_rate": 0.699822,
+    "wins": 394
   },
   "policy_groups": {
     "48h-ah-price-edge-cagey-v28": {
-      "brier": 0.207198,
-      "flat_stake_roi": 0.013718,
-      "graded": 476,
+      "brier": 0.208152,
+      "flat_stake_roi": 0.011752,
+      "graded": 480,
       "half_losses": 1,
       "half_wins": 24,
-      "losses": 143,
-      "no_loss_rate": 0.69958,
-      "pending": 75,
-      "profit_per_unit_staked": 6.5299,
+      "losses": 145,
+      "no_loss_rate": 0.697917,
+      "pending": 71,
+      "profit_per_unit_staked": 5.641,
       "refunds": 2,
-      "settled_with_odds": 476,
+      "settled_with_odds": 480,
       "total": 551,
-      "win_rate": 0.695378,
-      "wins": 331
+      "win_rate": 0.69375,
+      "wins": 333
     },
     "48h-top-ten-probability-ev-no-under35-v14": {
       "brier": 0.164736,
@@ -64566,10 +64566,10 @@
     "min_graded_matches": 150,
     "min_weeks": 3,
     "new_master": {
-      "average_price": 1.4148404494382023,
-      "flat_stake_return_per_bet": -0.03990786516853932,
-      "graded_matches": 89,
-      "hit_rate": 0.6292134831460674,
+      "average_price": 1.4130733333333332,
+      "flat_stake_return_per_bet": -0.050575555555555554,
+      "graded_matches": 90,
+      "hit_rate": 0.6222222222222222,
       "weeks": 2
     },
     "old_master": {
