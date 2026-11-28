@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "RC Lens",
+    "home_team": "Angers",
+    "kickoff_utc": "2026-11-28T16:15:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1640267636"
+  },
+  "observed_at_utc": "2026-11-28T16:09:11.254306+00:00",
+  "payload": {
+    "away_team": "RC Lens",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-28T16:09:11Z",
+            "outcomes": [
+              {
+                "name": "Angers",
+                "price": 4.98
+              },
+              {
+                "name": "RC Lens",
+                "price": 1.7092
+              },
+              {
+                "name": "Draw",
+                "price": 4.08
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-28T16:09:11Z",
+            "outcomes": [
+              {
+                "name": "Angers",
+                "point": 0.75,
+                "price": 2.01
+              },
+              {
+                "name": "RC Lens",
+                "point": -0.75,
+                "price": 1.9174
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-28T16:09:11Z",
+            "outcomes": [
+              {
+                "name": "Angers",
+                "point": -0.25,
+                "price": 4.36
+              },
+              {
+                "name": "Angers",
+                "point": 0.0,
+                "price": 3.8
+              },
+              {
+                "name": "Angers",
+                "point": 0.25,
+                "price": 2.75
+              },
+              {
+                "name": "Angers",
+                "point": 0.5,
+                "price": 2.27
+              },
+              {
+                "name": "Angers",
+                "point": 1.0,
+                "price": 1.7246
+              },
+              {
+                "name": "Angers",
+                "point": 1.25,
+                "price": 1.5618
+              },
+              {
+                "name": "Angers",
+                "point": 1.5,
+                "price": 1.4525
+              },
+              {
+                "name": "Angers",
+                "point": 1.75,
+                "price": 1.3279
+              },
+              {
+                "name": "RC Lens",
+                "point": 0.25,
+                "price": 1.2488
+              },
+              {
+                "name": "RC Lens",
+                "point": 0.0,
+                "price": 1.304
+              },
+              {
+                "name": "RC Lens",
+                "point": -0.25,
+                "price": 1.5076
+              },
+              {
+                "name": "RC Lens",
+                "point": -0.5,
+                "price": 1.7092
+              },
+              {
+                "name": "RC Lens",
+                "point": -1.0,
+                "price": 2.24
+              },
+              {
+                "name": "RC Lens",
+                "point": -1.25,
+                "price": 2.58
+              },
+              {
+                "name": "RC Lens",
+                "point": -1.5,
+                "price": 2.91
+              },
+              {
+                "name": "RC Lens",
+                "point": -1.75,
+                "price": 3.59
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-28T16:09:11Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.9615
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.9434
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-28T16:15:00Z",
+    "home_team": "Angers",
+    "id": "1640267636",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.98,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.19068898973922685,
+      "selection": "home",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.08,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.23425108534951342,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7092,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5750599249112598,
+      "selection": "away",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9174,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.59,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.91,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.24,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7092,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5076,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.304,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2488,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.36,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.75,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7246,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5618,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4525,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3279,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-11-28T16:09:11+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
