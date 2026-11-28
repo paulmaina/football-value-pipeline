@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "75b7d10193ec12c18505ed29b6259f0749ea238ce7332659610fe1d3344f0104",
-  "training_as_of_utc": "2026-11-28T11:21:12.477862+00:00",
+  "training_as_of_utc": "2026-11-28T14:31:16.545602+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 100,
     "bbs_added_results": 1,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8553413992218521,
-    "audit_candidate_poisson_score": 0.8499037220381555,
-    "audit_gain": 0.005437677183696699,
-    "audit_gain_lower95": -0.001545354794655366,
+    "audit_baseline_poisson_score": 0.855340904815676,
+    "audit_candidate_poisson_score": 0.849903436094504,
+    "audit_gain": 0.005437468721172012,
+    "audit_gain_lower95": -0.0015455665323726175,
     "audit_baseline_briers": [
-      0.5856351631119571,
-      0.16298267885394827,
-      0.2276242500926565,
-      0.24199629281335888
+      0.5856344518450756,
+      0.16298271232516923,
+      0.22762412157338904,
+      0.24199613224744354
     ],
     "audit_candidate_briers": [
-      0.584121859534321,
-      0.16228945306962417,
-      0.22382835555842098,
-      0.24055050777967207
+      0.5841213311918717,
+      0.16228948217040765,
+      0.22382827419504758,
+      0.2405503919247623
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-11-27",
   "fit_success": true,
-  "objective": 1596.3753324429917,
-  "base": 0.2008921595119268,
-  "home_adv": 0.1972603759819054,
-  "rho": -0.042837640145439525,
+  "objective": 1596.07113502264,
+  "base": 0.2008965967096856,
+  "home_adv": 0.19726195617394157,
+  "rho": -0.042836301281888096,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -127,7 +127,7 @@
   "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 15,
+  "additional_event_odds_calls_used_before_this_league": 18,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 1,
@@ -234,10 +234,16 @@
       "home_team": "Auxerre",
       "away_team": "Marseille",
       "kickoff_utc": "2026-11-29T14:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -268,14 +274,14 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 5,
+  "additional_odds_in_window_linked_fixtures": 6,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 5,
+  "additional_event_odds_calls_this_league": 6,
   "totals_anchor_fixtures": {
     "ANCHORED_ALTERNATE": 5,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2,
-    "ANCHORED_MAIN": 1
+    "ANCHORED_MAIN": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

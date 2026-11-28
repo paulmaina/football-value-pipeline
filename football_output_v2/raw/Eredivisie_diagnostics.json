@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "6a6942c4484010b7ee31ba0d63440397e3d2574de9f7102f07acd6e30191f1e0",
-  "training_as_of_utc": "2026-11-28T11:21:22.719434+00:00",
+  "training_as_of_utc": "2026-11-28T14:31:29.744209+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.6299552325288893,
-    "audit_candidate_poisson_score": 0.6217954080785197,
-    "audit_gain": 0.008159824450369557,
-    "audit_gain_lower95": -0.004949025264524944,
+    "audit_baseline_poisson_score": 0.6299627941596754,
+    "audit_candidate_poisson_score": 0.6217983547032999,
+    "audit_gain": 0.00816443945637546,
+    "audit_gain_lower95": -0.004945510738832545,
     "audit_baseline_briers": [
-      0.6270125579752631,
-      0.10562103310227236,
-      0.29191336205189095,
-      0.22502052890509913
+      0.6270185094995728,
+      0.10561916058504908,
+      0.2919124783365017,
+      0.22501427247892955
     ],
     "audit_candidate_briers": [
-      0.6232563979965874,
-      0.10503893239957653,
-      0.2893380200401538,
-      0.2188416625206137
+      0.6232599481762847,
+      0.10503753798733272,
+      0.28933722473405793,
+      0.21883724441215377
     ],
     "audit_brier_order": [
       "1x2",
@@ -82,10 +82,10 @@
   },
   "training_end": "2026-11-22",
   "fit_success": true,
-  "objective": 1644.713763787671,
-  "base": 0.3097160480207355,
-  "home_adv": 0.16447877308049916,
-  "rho": -0.06773094107846085,
+  "objective": 1644.4002714161,
+  "base": 0.30971251228303637,
+  "home_adv": 0.1645115169275697,
+  "rho": -0.06771429788201376,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -116,10 +116,10 @@
   "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 20,
+  "additional_event_odds_calls_used_before_this_league": 24,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 3,
+  "over_1_5_in_window_quote_fixtures": 5,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
@@ -204,12 +204,18 @@
       "home_team": "Feyenoord",
       "away_team": "Ajax",
       "kickoff_utc": "2026-11-29T13:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1640270695",
@@ -217,12 +223,18 @@
       "home_team": "Fortuna Sittard",
       "away_team": "Heerenveen",
       "kickoff_utc": "2026-11-29T13:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1640270694",
@@ -251,13 +263,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 4,
+  "additional_odds_in_window_linked_fixtures": 6,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 4,
+  "additional_event_odds_calls_this_league": 6,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4
+    "ANCHORED_ALTERNATE": 6,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
