@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Lorient",
+    "home_team": "Paris Saint-Germain",
+    "kickoff_utc": "2026-11-28T19:45:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1640267634"
+  },
+  "observed_at_utc": "2026-11-28T19:39:24.544083+00:00",
+  "payload": {
+    "away_team": "Lorient",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Paris Saint-Germain",
+                "price": 1.2174
+              },
+              {
+                "name": "Lorient",
+                "price": 13.0
+              },
+              {
+                "name": "Draw",
+                "price": 7.35
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Paris Saint-Germain",
+                "point": -1.75,
+                "price": 1.9009
+              },
+              {
+                "name": "Lorient",
+                "point": 1.75,
+                "price": 2.01
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Paris Saint-Germain",
+                "point": -2.75,
+                "price": 3.4
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -2.5,
+                "price": 2.8
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -2.25,
+                "price": 2.49
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -2.0,
+                "price": 2.19
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -1.5,
+                "price": 1.6993
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -1.25,
+                "price": 1.4975
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -1.0,
+                "price": 1.3115
+              },
+              {
+                "name": "Paris Saint-Germain",
+                "point": -0.75,
+                "price": 1.2564
+              },
+              {
+                "name": "Lorient",
+                "point": 2.75,
+                "price": 1.3356
+              },
+              {
+                "name": "Lorient",
+                "point": 2.5,
+                "price": 1.4566
+              },
+              {
+                "name": "Lorient",
+                "point": 2.25,
+                "price": 1.5587
+              },
+              {
+                "name": "Lorient",
+                "point": 2.0,
+                "price": 1.7299
+              },
+              {
+                "name": "Lorient",
+                "point": 1.5,
+                "price": 2.24
+              },
+              {
+                "name": "Lorient",
+                "point": 1.25,
+                "price": 2.66
+              },
+              {
+                "name": "Lorient",
+                "point": 1.0,
+                "price": 3.57
+              },
+              {
+                "name": "Lorient",
+                "point": 0.75,
+                "price": 4.06
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8264
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 2.04
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-28T19:45:00Z",
+    "home_team": "Paris Saint-Germain",
+    "id": "1640267634",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2174,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.8122200241784131,
+      "selection": "home",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 7.35,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.12136623974140069,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 13.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.06641373608018618,
+      "selection": "away",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9009,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.66,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.24,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7299,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5587,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4566,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3356,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.4,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.49,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6993,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4975,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3115,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2564,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Troyes",
+    "home_team": "Nice",
+    "kickoff_utc": "2026-11-28T19:45:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1640267729"
+  },
+  "observed_at_utc": "2026-11-28T19:39:24.505886+00:00",
+  "payload": {
+    "away_team": "Troyes",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Nice",
+                "price": 1.7407
+              },
+              {
+                "name": "Troyes",
+                "price": 4.82
+              },
+              {
+                "name": "Draw",
+                "price": 4.01
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Nice",
+                "point": -0.75,
+                "price": 1.9615
+              },
+              {
+                "name": "Troyes",
+                "point": 0.75,
+                "price": 1.9615
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Nice",
+                "point": -1.75,
+                "price": 3.76
+              },
+              {
+                "name": "Nice",
+                "point": -1.5,
+                "price": 3.02
+              },
+              {
+                "name": "Nice",
+                "point": -1.25,
+                "price": 2.68
+              },
+              {
+                "name": "Nice",
+                "point": -1.0,
+                "price": 2.32
+              },
+              {
+                "name": "Nice",
+                "point": -0.5,
+                "price": 1.7407
+              },
+              {
+                "name": "Nice",
+                "point": -0.25,
+                "price": 1.5319
+              },
+              {
+                "name": "Nice",
+                "point": 0.0,
+                "price": 1.3195
+              },
+              {
+                "name": "Nice",
+                "point": 0.25,
+                "price": 1.2604
+              },
+              {
+                "name": "Troyes",
+                "point": 1.75,
+                "price": 1.3077
+              },
+              {
+                "name": "Troyes",
+                "point": 1.5,
+                "price": 1.4274
+              },
+              {
+                "name": "Troyes",
+                "point": 1.25,
+                "price": 1.5291
+              },
+              {
+                "name": "Troyes",
+                "point": 1.0,
+                "price": 1.6803
+              },
+              {
+                "name": "Troyes",
+                "point": 0.5,
+                "price": 2.21
+              },
+              {
+                "name": "Troyes",
+                "point": 0.25,
+                "price": 2.67
+              },
+              {
+                "name": "Troyes",
+                "point": 0.0,
+                "price": 3.65
+              },
+              {
+                "name": "Troyes",
+                "point": -0.25,
+                "price": 4.21
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.9615
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.9434
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-28T19:45:00Z",
+    "home_team": "Nice",
+    "id": "1640267729",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7407,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5643148381487723,
+      "selection": "home",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.01,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2384658174222646,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.82,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.19721934442896322,
+      "selection": "away",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.65,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.67,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6803,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5291,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4274,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3077,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.76,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.68,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7407,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5319,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3195,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2604,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

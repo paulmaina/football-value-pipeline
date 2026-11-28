@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Strasbourg",
+    "home_team": "Le Havre",
+    "kickoff_utc": "2026-11-28T19:45:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1640267637"
+  },
+  "observed_at_utc": "2026-11-28T19:39:24.429317+00:00",
+  "payload": {
+    "away_team": "Strasbourg",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Le Havre",
+                "price": 3.61
+              },
+              {
+                "name": "Strasbourg",
+                "price": 2.1
+              },
+              {
+                "name": "Draw",
+                "price": 3.66
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Le Havre",
+                "point": 0.5,
+                "price": 1.8264
+              },
+              {
+                "name": "Strasbourg",
+                "point": -0.5,
+                "price": 2.1
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Le Havre",
+                "point": -0.75,
+                "price": 4.59
+              },
+              {
+                "name": "Le Havre",
+                "point": -0.5,
+                "price": 3.57
+              },
+              {
+                "name": "Le Havre",
+                "point": -0.25,
+                "price": 3.12
+              },
+              {
+                "name": "Le Havre",
+                "point": 0.0,
+                "price": 2.66
+              },
+              {
+                "name": "Le Havre",
+                "point": 0.25,
+                "price": 2.11
+              },
+              {
+                "name": "Le Havre",
+                "point": 0.75,
+                "price": 1.6211
+              },
+              {
+                "name": "Le Havre",
+                "point": 1.0,
+                "price": 1.4184
+              },
+              {
+                "name": "Le Havre",
+                "point": 1.25,
+                "price": 1.3448
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.75,
+                "price": 1.2304
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.5,
+                "price": 1.3322
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.25,
+                "price": 1.4149
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.0,
+                "price": 1.5435
+              },
+              {
+                "name": "Strasbourg",
+                "point": -0.25,
+                "price": 1.8264
+              },
+              {
+                "name": "Strasbourg",
+                "point": -0.75,
+                "price": 2.44
+              },
+              {
+                "name": "Strasbourg",
+                "point": -1.0,
+                "price": 3.06
+              },
+              {
+                "name": "Strasbourg",
+                "point": -1.25,
+                "price": 3.48
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-28T19:39:24Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.9174
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.9901
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-28T19:45:00Z",
+    "home_team": "Le Havre",
+    "id": "1640267637",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.61,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.26819205889837394,
+      "selection": "home",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.66,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2644365689756342,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.46737137212599167,
+      "selection": "away",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8264,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.48,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8264,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4149,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3322,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2304,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.59,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.12,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.66,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6211,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4184,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3448,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-11-28T19:39:24+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
