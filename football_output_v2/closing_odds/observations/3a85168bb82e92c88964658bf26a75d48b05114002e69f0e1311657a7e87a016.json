@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Santa Clara",
+    "home_team": "Moreirense",
+    "kickoff_utc": "2026-11-28T15:30:00+00:00",
+    "league": "Primeira Liga",
+    "odds_event_id": "1640278093"
+  },
+  "observed_at_utc": "2026-11-28T15:24:34.451253+00:00",
+  "payload": {
+    "away_team": "Santa Clara",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-28T15:24:34Z",
+            "outcomes": [
+              {
+                "name": "Moreirense",
+                "price": 2.83
+              },
+              {
+                "name": "Santa Clara",
+                "price": 2.82
+              },
+              {
+                "name": "Draw",
+                "price": 3.1
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-28T15:24:34Z",
+            "outcomes": [
+              {
+                "name": "Moreirense",
+                "point": 0.0,
+                "price": 1.9524
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.0,
+                "price": 1.9524
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-28T15:24:34Z",
+            "outcomes": [
+              {
+                "name": "Moreirense",
+                "point": -1.0,
+                "price": 5.39
+              },
+              {
+                "name": "Moreirense",
+                "point": -0.75,
+                "price": 3.56
+              },
+              {
+                "name": "Moreirense",
+                "point": -0.5,
+                "price": 2.82
+              },
+              {
+                "name": "Moreirense",
+                "point": -0.25,
+                "price": 2.39
+              },
+              {
+                "name": "Moreirense",
+                "point": 0.25,
+                "price": 1.641
+              },
+              {
+                "name": "Moreirense",
+                "point": 0.5,
+                "price": 1.4808
+              },
+              {
+                "name": "Moreirense",
+                "point": 0.75,
+                "price": 1.3322
+              },
+              {
+                "name": "Moreirense",
+                "point": 1.0,
+                "price": 1.1927
+              },
+              {
+                "name": "Santa Clara",
+                "point": 1.0,
+                "price": 1.1795
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.75,
+                "price": 1.3236
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.5,
+                "price": 1.4785
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.25,
+                "price": 1.6369
+              },
+              {
+                "name": "Santa Clara",
+                "point": -0.25,
+                "price": 2.38
+              },
+              {
+                "name": "Santa Clara",
+                "point": -0.5,
+                "price": 2.81
+              },
+              {
+                "name": "Santa Clara",
+                "point": -0.75,
+                "price": 3.5
+              },
+              {
+                "name": "Santa Clara",
+                "point": -1.0,
+                "price": 5.12
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-28T15:24:34Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 2.03
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 1.8696
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-28T15:30:00Z",
+    "home_team": "Moreirense",
+    "id": "1640278093",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_portugal_primeira_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.83,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3431464398978883,
+      "selection": "home",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.1,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3124559287558815,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.82,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.34439763134623025,
+      "selection": "away",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.12,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.81,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6369,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4785,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3236,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.1795,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.39,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.56,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.39,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.641,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4808,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3322,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.1927,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-28T15:24:34+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
