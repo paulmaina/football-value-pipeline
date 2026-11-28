@@ -1,9 +1,10 @@
 """Replay proof for live "previous" (Paul, 28 Nov 2026): the previous master back live as the only master list.
 
 For every archived run generated from --start (default 2026-11-23, the strong release) whose snapshot holds today's
-master in shadow (master_shortlist_new.csv), rebuild the run's decision rows from its frozen predictions with the
-switches, model and quote policy the run recorded (as workflow_checks.py replays a run), call
-master_shortlist.refresh under the current config (live "previous") into a scratch folder, and compare:
+master in shadow (master_shortlist_new.csv), take the run's decision rows (--decisions recorded, the default: the rows
+the pipeline wrote right after its lists and master, raw/shortlist_history; --decisions rebuild: rebuilt from its
+frozen predictions with the switches, model and quote policy the run recorded, as workflow_checks.py replays a run),
+call master_shortlist.refresh under the current config (live "previous") into a scratch folder, and compare:
 
 - the written master_shortlist.csv with the stored master_shortlist_new.csv, pick by pick (SHORTLISTED rows): fixture,
   kickoff, market, side, line, price, rank, tier, labels and every label flag, plus the full nominated-offer set
@@ -13,7 +14,7 @@ master_shortlist.refresh under the current config (live "previous") into a scrat
 
 Integration check, not evidence: no result is read.
 
-    python scripts/previous_master_replay.py --output evaluation/previous_master_release
+    python scripts/previous_master_replay.py --output evaluation/previous_master_release   (Linux, as the runs)
 """
 from __future__ import annotations
 
