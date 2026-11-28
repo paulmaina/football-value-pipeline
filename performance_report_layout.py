@@ -21,6 +21,11 @@ Release status. Each monitored release's status starts from its live switch, rea
 section can show an outdated release status:
 
   master_shortlist_config.json  live           "new": Live (new master)    "old": Rolled back to the old master
+                                               "previous": Live (previous master, the only master list)
+
+Since 28 Nov 2026 (live "previous", Paul): the previous master is the only master list and nothing is compared with
+it, so every sheet shows that one list (its graded picks since the tracking start, master_shortlist_picks.csv); the
+old master's graded file stays in the repo, unread here. Earlier switches keep both lists.
   research_config.json          live.domestic  "v5":  Live (research v5)   "v4":  Rolled back to research v4
   research_config.json          live.european  "v6":  Live (research v6)   "v4":  Rolled back to CE (research v4)
 
@@ -103,11 +108,18 @@ def live_list(root: Path) -> str:
     if value is not None:
         return value
     recorded = load(root, TRACKING / 'summary.json').get('live_master_list')
-    return recorded if recorded in ('new', 'old', 'strong') else 'new'
+    return recorded if recorded in ('new', 'old', 'strong', 'previous') else 'new'
+
+
+def lists(root: Path) -> Tuple[str, ...]:
+    """The lists the workbook shows: the live master alone under live "previous", else the new and old masters."""
+    return ('new',) if live_list(root) == 'previous' else ('new', 'old')
 
 
 def list_names(root: Path) -> Dict[str, str]:
     live = live_list(root)
+    if live == 'previous':
+        return {'new': 'Master (live)'}
     return {**({'strong': 'Strong master (live)'} if live == 'strong' else {}),
             'new': 'New master (live)' if live == 'new' else 'New master (shadow)',
             'old': 'Old master (live)' if live == 'old' else 'Old master (shadow)'}
@@ -139,17 +151,18 @@ def week_of(kickoff: Optional[datetime]) -> str:
     return f'{iso.year}-W{iso.week:02d}'
 
 
-def picks(root: Path, start: Optional[datetime]) -> List[dict]:
-    """Both lists' graded picks from the tracking start on, one display record per pick."""
+def picks(root: Path, start: Optional[datetime], shown: Sequence[str] = tuple(GRADED)) -> List[dict]:
+    """The shown lists' graded picks from the tracking start on, one display record per pick."""
     if start is None:
         return []
     out = []
     raw = {which: [r for r in read_rows(Path(root) / 'performance' / GRADED[which])
                    if (xb.parse_utc(r.get('snapshot_generated_utc')) or datetime.min.replace(tzinfo=start.tzinfo))
-                   >= start] for which in GRADED}
+                   >= start] for which in shown}
     keys = {which: {fixture_identity(r) for r in rows} for which, rows in raw.items()}
     for which, rows in raw.items():
         other = 'old' if which == 'new' else 'new'
+        keys.setdefault(other, set())
         for r in rows:
             kickoff = xb.parse_utc(r.get('kickoff_utc'))
             status = str(r.get('result_status') or '')
@@ -208,7 +221,9 @@ RELEASES = {
     'master': {'config': 'MASTER_CONFIG', 'path': ('live',), 'released': 'new', 'rolled': 'old',
                'live': 'Live (new master)', 'back': 'Rolled back to the old master',
                # Since 23 Nov 2026: the strong-team master live, today's master its shadow baseline.
-               'strong': 'strong', 'strong_live': "Live (strong-team master; today's master in shadow)"},
+               'strong': 'strong', 'strong_live': "Live (strong-team master; today's master in shadow)",
+               # Since 28 Nov 2026: the previous master live alone, no shadow and no comparison.
+               'previous': 'previous', 'previous_live': 'Live (previous master, the only master list; no shadow)'},
     'v5': {'config': 'RESEARCH_CONFIG', 'path': ('live', 'domestic'), 'released': 'v5', 'rolled': 'v4',
            'live': 'Live (research v5)', 'back': 'Rolled back to research v4', 'european': False,
            'figures': 'rollback', 'matches': 'domestic', 'minimum': ('MIN_MATCHES', 'MIN_WEEKS')},
@@ -241,7 +256,7 @@ def switch(key: str) -> Tuple[Optional[str], str]:
             value = value[part]
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return None, f'{where} could not be read ({type(exc).__name__})'
-    if value not in (spec['released'], spec['rolled'], spec.get('strong')):
+    if value not in (spec['released'], spec['rolled'], spec.get('strong'), spec.get('previous')):
         return None, f'{where} is {value!r}, expected "{spec["released"]}" or "{spec["rolled"]}"'
     return value, ''
 
@@ -329,6 +344,9 @@ def release_status(root: Path, key: str, state: Optional[str] = None, missing: s
         date = rollback_date(root, key)
         return spec['back'] + (f' on {xb.eat_text(date)} (first forecast run after the switch)' if date else
                                ' (date not known: no archived forecast run since the switch)')
+    if key == 'master' and value == spec.get('previous'):
+        return (f"{spec['previous_live']} - no comparison or rollback check runs (Paul, 28 Nov 2026); its own grading "
+                f"and closing-line value are below")
     if key == 'master' and value == spec.get('strong'):
         return (f"{spec['strong_live']} - its rollback check (strong vs today's master) is in the weekly report "
                 f"(performance/price_edge_v27/report.md)")
@@ -448,8 +466,10 @@ class Context:
         self.health = health_data(self.root, health) or {}
         self.start = tracking_start(self.root)
         self.names = list_names(self.root)
-        self.picks = picks(self.root, self.start)
-        self.by_list = {w: [p for p in self.picks if p['list'] == w] for w in ('new', 'old')}
+        self.lists = lists(self.root)
+        self.single = len(self.lists) == 1  # live "previous": one master list, nothing compared
+        self.picks = picks(self.root, self.start, self.lists)
+        self.by_list = {w: [p for p in self.picks if p['list'] == w] for w in self.lists}
         self.tracking = load(self.root, TRACKING / 'summary.json')
         self.research = load(self.root, 'research_v5_monitoring.json')
         self.activity = activity_log(self.root)
@@ -476,15 +496,20 @@ class Context:
             return f'No {what} yet: master tracking has not started (first forecast run after the {RELEASED} release).'
         return f'No {what} since the start ({self.start_text}).'
 
-    def subtitle(self, what: str, csv: str = PICKS_CSV) -> str:
-        return f'{what} Run {self.run}. {self.tracking_phrase}. Full columns: {csv}.'
+    @property
+    def picks_csv(self) -> str:
+        return 'performance/price_edge_v27/master_shortlist_picks.csv' if self.single else PICKS_CSV
+
+    def subtitle(self, what: str, csv: Optional[str] = None) -> str:
+        return f'{what} Run {self.run}. {self.tracking_phrase}. Full columns: {csv or self.picks_csv}.'
 
 
 def dashboard(book: xb.Book, ctx: Context) -> None:
     s = book.sheet('Dashboard', xb.NAVY)
-    s.title('Performance dashboard: live master vs old master (shadow)',
+    s.title('Performance dashboard: the live master' if ctx.single else
+            'Performance dashboard: live master vs old master (shadow)',
             ctx.subtitle('Headline results at Pinnacle prices, rollback checks and data health.'), span=6)
-    new, old = (stats(ctx.by_list[w]) for w in ('new', 'old'))
+    figures = {w: stats(ctx.by_list[w]) for w in ctx.lists}
     style = 'info' if ctx.start is not None else 'warn'
     s.note(4, (f'Master tracking started afresh on {ctx.start_text}, the first forecast run after the new master went '
                f'live ({RELEASED}).' if ctx.start is not None else ctx.tracking_phrase + '.')
@@ -499,15 +524,16 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
                              ('Return (units)', 'return', 'units'), ('Return per bet', 'per_bet', 'signed_pct'),
                              ('Average odds (graded picks)', 'odds', 'odds'),
                              ('Mean CLV (picks with a near-kickoff quote)', 'clv', 'signed_pct')):
-        rows.append([label, value_or(new[key], NO_GRADED if key not in ('picks', 'pending') else 0, kind),
-                     value_or(old[key], NO_GRADED if key not in ('picks', 'pending') else 0, kind)])
-    table = s.table(row + 1, ['Measure', ctx.names['new'], ctx.names['old']], rows, ['text', 'int', 'int'],
-                    widths={'Measure': 40, ctx.names['new']: 22, ctx.names['old']: 22}, bold_first=True)
+        rows.append([label, *(value_or(figures[w][key], NO_GRADED if key not in ('picks', 'pending') else 0, kind)
+                              for w in ctx.lists)])
+    names = [ctx.names[w] for w in ctx.lists]
+    table = s.table(row + 1, ['Measure', *names], rows, ['text'] + ['int'] * len(names),
+                    widths={'Measure': 40, **{n: 22 for n in names}}, bold_first=True)
     # Named cells: workflow_checks.py reads the headline figures by name, not by address.
-    for which, col in (('new', table.left + 1), ('old', table.left + 2)):
+    for offset_col, which in enumerate(ctx.lists, start=1):
         for name, offset in (('picks', 1), ('graded', 2), ('return', 7)):
-            book.define(f'{which}_master_{name}', s, table.top + offset, col)
-    for col in (table.left + 1, table.left + 2):  # return and return per bet: green above zero, red below
+            book.define(f'{which}_master_{name}', s, table.top + offset, table.left + offset_col)
+    for col in range(table.left + 1, table.left + 1 + len(names)):  # return and return per bet: green / red
         ref = f'{xb.address(table.top + 7, col)}:{xb.address(table.top + 8, col)}'
         s.highlight(ref, 'good_font', 'positive')
         s.highlight(ref, 'bad_font', 'negative')
@@ -516,7 +542,7 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
 
     s.section(row, 'Return by tier', 6)
     tier_rows = []
-    for which in ('new', 'old'):
+    for which in ctx.lists:
         groups = ([(t, [p for p in ctx.by_list[which] if p['tier'] == t]) for t in TIERS] if which == 'new'
                   else [('all picks (old rule has no tiers)', ctx.by_list[which])])
         for tier, part in groups:
@@ -624,13 +650,17 @@ def monitoring_checks(ctx: Context) -> List[List[str]]:
     ce3n, why_ce3n = research_figures(ctx.root, 'v6')
     failed = (incidents.get('new_master_failed') or {}).get('runs', 0)
     missing = (incidents.get('baseline_missing') or {}).get('runs', 0)
-    return [
+    master_rows = ([['Master shortlist', release_status(ctx.root, 'master'),
+                     'The previous master is the only master list since 28 Nov 2026 (Paul); the live comparisons and '
+                     'their rollback rules are retired.']] if ctx.single else [
         ['New master vs old master (flat return per bet)', master_status(ctx.root, rollback),
          rollback.get('message') or 'The review has not recorded the rollback check yet.'],
         ['Release incidents', 'none' if not (failed or missing) else
          f'NEW MASTER FAILED in {failed} runs; BASELINE MISSING in {missing} runs',
          '; '.join(incidents.get('messages') or []) or 'No run published the old master in place of the new one, '
-                                                       'and every run kept its old-master shadow.'],
+                                                       'and every run kept its old-master shadow.']])
+    return [
+        *master_rows,
         ['Research v5 vs v4 (AH log loss, domestic)', release_status(ctx.root, 'v5'),
          log_figures(v5, 'v5_minus_v4_log_loss', 'v5 − v4') if v5 else why_v5],
         ['Home favourites (Eredivisie, Primeira Liga, Süper Lig)',
@@ -679,13 +709,16 @@ def data_health(ctx: Context) -> Tuple[List[List[Any]], List[List[str]]]:
     rows.append(['Result provider', 'errors recorded' if errors else 'no errors',
                  '; '.join(f'{k}: {v}' for k, v in sorted(errors.items())) or 'football-data.org results verified'])
     warnings = [['Last report validation', str(w)] for w in workflow.get('warnings') or []]
-    warnings += [['Master release', str(m)] for m in (ctx.tracking.get('master_release_incidents') or {}).get('messages') or []]
+    if not ctx.single:
+        warnings += [['Master release', str(m)]
+                     for m in (ctx.tracking.get('master_release_incidents') or {}).get('messages') or []]
     return rows, warnings
 
 
 def picks_sheet(book: xb.Book, ctx: Context) -> None:
     s = book.sheet('Picks & Results', xb.NAVY)
-    s.title('Every pick on both master lists since the start, with its result',
+    s.title('Every master pick since the start, with its result' if ctx.single else
+            'Every pick on both master lists since the start, with its result',
             ctx.subtitle('Returns are for a 1-unit stake at the Pinnacle price; refunds and half results settle as '
                          'graded.'), span=10)
     rows = []
@@ -695,12 +728,15 @@ def picks_sheet(book: xb.Book, ctx: Context) -> None:
                      value_or(p['p_no_loss'], 'not recorded'), value_or(p['p_profit'], 'not recorded'),
                      '; '.join(p['labels'] + p['flags']) or 'none',
                      p['score'] or 'not graded yet', outcome(p), value_or(p['profit'], 'not graded yet'),
-                     value_or(p['clv'], 'no near-kickoff quote'), 'yes' if p['in_other'] else 'no'])
+                     value_or(p['clv'], 'no near-kickoff quote'), 'yes' if p['in_other'] else 'no'][
+                    :-1 if ctx.single else None])
     headers = ['Kickoff (EAT)', 'Match', 'List', 'League', 'Bet', 'Price', 'Tier', 'Predicted no-loss',
                'Chance of profit', 'Labels and flags', 'Score', 'Result', 'Return (units)', 'CLV',
                'Also on the other list']
     kinds = ['datetime', 'text', 'text', 'text', 'text', 'odds', 'text', 'pct', 'pct', 'wrap', 'text', 'text', 'units',
              'signed_pct', 'text']
+    if ctx.single:  # one list: nothing to be "also on"
+        headers, kinds = headers[:-1], kinds[:-1]
     table = s.table(4, headers, rows, kinds, freeze_columns=2,
                     empty=ctx.empty('picks'),
                     widths={'Labels and flags': 34, 'Match': 32})
@@ -715,28 +751,28 @@ def weekly(book: xb.Book, ctx: Context) -> None:
     s.title('Weekly results by kickoff week (ISO week, UTC kickoff as the rollback check counts it)',
             ctx.subtitle('Graded picks and returns per week, and cumulative return since the start.'), span=10)
     weeks = sorted({p['week'] for p in ctx.picks if p['profit'] is not None})
-    rows, running = [], {'new': 0.0, 'old': 0.0}
+    rows, running = [], {w: 0.0 for w in ctx.lists}
     for week in weeks:
         line = [week]
-        for which in ('new', 'old'):
+        for which in ctx.lists:
             st = stats([p for p in ctx.by_list[which] if p['week'] == week])
             running[which] += st['return'] or 0.0
             line += [st['graded'], value_or(st['return'], 0.0) if st['graded'] else 0.0, running[which],
                      value_or(st['no_loss_rate'], NO_GRADED)]
         rows.append(line)
-    n, o = ctx.names['new'], ctx.names['old']
-    headers = ['Week', f'{n}: graded', f'{n}: return (units)', f'{n}: cumulative (units)', f'{n}: no-loss rate',
-               f'{o}: graded', f'{o}: return (units)', f'{o}: cumulative (units)', f'{o}: no-loss rate']
-    table = s.table(4, headers, rows, ['text', 'int', 'units', 'units', 'pct', 'int', 'units', 'units', 'pct'],
+    names = [ctx.names[w] for w in ctx.lists]
+    headers = ['Week'] + [f'{n}: {part}' for n in names
+                          for part in ('graded', 'return (units)', 'cumulative (units)', 'no-loss rate')]
+    table = s.table(4, headers, rows, ['text'] + ['int', 'units', 'units', 'pct'] * len(names),
                     freeze_columns=1, empty=ctx.empty('graded weeks'))
     money_rules(s, table, [h for h in headers if 'units' in h])
     first, last = table.top + 1, table.bottom
     anchor_row = table.bottom + 2
     s.chart(xb.Chart('line', 'Cumulative return (units, 1-unit stakes)', (1, first, last),
-                     [(n, table.columns[headers[3]]), (o, table.columns[headers[7]])],
+                     [(n, table.columns[f'{n}: cumulative (units)']) for n in names],
                      (0, anchor_row, 6, anchor_row + 18), '0.00'))
     s.chart(xb.Chart('bar', 'Graded picks per week', (1, first, last),
-                     [(n, table.columns[headers[1]]), (o, table.columns[headers[5]])],
+                     [(n, table.columns[f'{n}: graded']) for n in names],
                      (6, anchor_row, 12, anchor_row + 18), '0'))
     nav(s, anchor_row + 20)
 
@@ -749,9 +785,10 @@ def breakdowns(book: xb.Book, ctx: Context) -> None:
     dims = (('League', lambda p: [p['league']]), ('Market', lambda p: [p['market']]),
             ('Tier', lambda p: [p['tier']]), ('Labels and flags',
                                               lambda p: p['labels'] + p['flags'] + (['also on the other list']
-                                                                                     if p['in_other'] else []) or ['none']))
+                                                                                     if p['in_other'] and not ctx.single
+                                                                                     else []) or ['none']))
     for dim, groups_of in dims:
-        for which in ('new', 'old'):
+        for which in ctx.lists:
             groups: Dict[str, List[dict]] = {}
             for p in ctx.by_list[which]:
                 for g in groups_of(p):
@@ -775,10 +812,12 @@ def breakdowns(book: xb.Book, ctx: Context) -> None:
 def calibration(book: xb.Book, ctx: Context) -> None:
     s = book.sheet('Calibration', xb.NAVY)
     s.title('Predicted vs actual no-loss rate, by predicted band',
-            ctx.subtitle('Predicted no-loss: the new master\'s ranking (market) no-loss chance and the old master\'s '
+            ctx.subtitle('Predicted no-loss: the master\'s ranking (market) no-loss chance, frozen before kickoff. '
+                         'Actual: win, half win or refund.' if ctx.single else
+                         'Predicted no-loss: the new master\'s ranking (market) no-loss chance and the old master\'s '
                          'no-loss probability, both frozen before kickoff. Actual: win, half win or refund.'), span=8)
     rows = []
-    for which in ('new', 'old'):
+    for which in ctx.lists:
         for lo, hi in BANDS:
             part = [p for p in ctx.by_list[which] if p['profit'] is not None and p['p_no_loss'] is not None
                     and lo <= p['p_no_loss'] < hi]
@@ -816,11 +855,11 @@ def clv_sheet(book: xb.Book, ctx: Context) -> None:
     s.title('Closing-line value: entry price vs Pinnacle\'s near-kickoff fair price',
             ctx.subtitle('CLV = entry odds × Pinnacle near-kickoff fair probability − 1. Near-kickoff feed quotes are '
                          'not guaranteed official closes; descriptive, not proof of an edge.',
-                         PICKS_CSV + '; candidate CLV: performance/clv_report/*.csv'), span=10)
+                         ctx.picks_csv + '; candidate CLV: performance/clv_report/*.csv'), span=10)
     row = 4
     s.section(row, 'Master picks since the start', 10)
     rows = []
-    for which in ('new', 'old'):
+    for which in ctx.lists:
         tiers = (('all tiers', ctx.by_list[which]),) + tuple(
             (t, [p for p in ctx.by_list[which] if p['tier'] == t]) for t in (TIERS if which == 'new' else ()))
         for tier, part in tiers:
@@ -923,13 +962,29 @@ def ucl_check_text(check: Optional[dict]) -> str:
 
 def monitoring(book: xb.Book, ctx: Context) -> None:
     s = book.sheet('Model Monitoring', xb.NAVY)
-    s.title('Model monitoring: the new master\'s rollback rule, research v5 vs v4, CE3n vs CE, home favourites',
+    s.title('Model monitoring: research v5 vs v4, CE3n vs CE, home favourites' if ctx.single else
+            'Model monitoring: the new master\'s rollback rule, research v5 vs v4, CE3n vs CE, home favourites',
             f'Run {ctx.run}. From performance/price_edge_v27/summary.json and performance/research_v5_monitoring.json '
             '(written by price_edge_tracking.py and research_monitoring.py); the weekly report shows the same checks. '
             'Nothing here switches anything automatically: Paul decides.', span=4)
     row = 4
     rollback = ctx.tracking.get('master_rollback') or {}
     checks = monitoring_checks(ctx)
+    if ctx.single:  # live "previous": one master list, no comparison or rollback rule
+        s.section(row, 'Master shortlist', 4)
+        table = s.table(row + 1, ['Item', 'Value'], [
+            ['Status', checks[0][1]], ['Release switch', switch_text('master')],
+            ['Live list', 'The previous master (master-new-fill-rule-v4), the only master list since 28 Nov 2026'],
+            ['Comparisons', 'Retired (Paul, 28 Nov 2026): no shadow list runs, so no rollback rule is evaluated; the '
+                            'master\'s own grading and closing-line value are on the other sheets.']],
+            ['text', 'wrap'], widths={'Item': 38, 'Value': 100}, bold_first=True)
+        row = table.bottom + 2
+    else:
+        row = _master_rollback_section(s, ctx, rollback, checks, row)
+    _research_sections(book, s, ctx, row)
+
+
+def _master_rollback_section(s, ctx: Context, rollback: dict, checks: List[List[str]], row: int) -> int:
     s.section(row, 'New master vs old master: rollback rule', 4)
     nm, om = rollback.get('new_master') or {}, rollback.get('old_master') or {}
     live, recorded = live_list(ctx.root), rollback.get('live_master_list') or ctx.tracking.get('live_master_list')
@@ -952,11 +1007,14 @@ def monitoring(book: xb.Book, ctx: Context) -> None:
     status_rules(s, f'{xb.address(table.top + 1, table.left + 1)}:{xb.address(table.top + 1, table.left + 1)}')
     s.note(table.bottom + 1, 'The graded counts here are the rollback rule\'s own (every graded pick under the '
                              'released rule); the other sheets start at the first run after the release.', 4)
-    row = table.bottom + 3
+    return table.bottom + 3
 
+
+def _research_sections(book: xb.Book, s, ctx: Context, row: int) -> None:
+    status_of = {c[0]: c[1] for c in monitoring_checks(ctx)}
     s.section(row, 'Research v5 (C6) vs v4: rollback trigger (domestic leagues)', 4)
     research, why = research_figures(ctx.root, 'v5')
-    rows = [['Status', checks[2][1]], ['Release switch', switch_text('v5')]]
+    rows = [['Status', status_of['Research v5 vs v4 (AH log loss, domestic)']], ['Release switch', switch_text('v5')]]
     if research is None:
         rows.append(['Why no figures', why])
     else:
@@ -975,7 +1033,7 @@ def monitoring(book: xb.Book, ctx: Context) -> None:
 
     s.section(row, 'CE3n vs CE (research v6, UCL/UEL): rollback trigger', 4)
     ce3n, why = research_figures(ctx.root, 'v6')
-    rows = [['Status', checks[4][1]], ['Release switch', switch_text('v6')]]
+    rows = [['Status', status_of['CE3n vs CE (research v6, UCL/UEL)']], ['Release switch', switch_text('v6')]]
     if ce3n is None:
         rows.append(['Why no figures', why])
     else:
@@ -1258,9 +1316,13 @@ def activity_summary(ctx: Context) -> List[List[str]]:
                      'The refit workflow logs fit days only (published, skipped or failed); none is logged yet.'])
     rows.append(['Stale-fit warning', *stale_summary(ctx)])
     checks = monitoring_checks(ctx)
-    for label, key, status in (('New master rollback status', 'rollback:master', checks[0][1]),
-                               ('Research v5 rollback status', 'rollback:v5', checks[2][1]),
-                               ('Research v6 (CE3n) rollback status', 'rollback:v6', checks[4][1])):
+    status_of = {c[0]: c[1] for c in checks}
+    master = [] if ctx.single else [('New master rollback status', 'rollback:master', checks[0][1])]
+    for label, key, status in (*master,
+                               ('Research v5 rollback status', 'rollback:v5',
+                                status_of['Research v5 vs v4 (AH log loss, domestic)']),
+                               ('Research v6 (CE3n) rollback status', 'rollback:v6',
+                                status_of['CE3n vs CE (research v6, UCL/UEL)'])):
         item = latest_activity(events, key)
         rows.append([label, assessed_status(status),
                      f"Last rollback check logged {xb.eat_text(item.get('recorded_at_utc'))}: {item.get('outcome')}."
@@ -1288,6 +1350,8 @@ def guide(book: xb.Book, ctx: Context) -> None:
             span=3)
     rows = [
         ['Master tracking start', 'The first forecast run after the new master went live; earlier picks are not shown.'],
+        ['Master (live)', 'The previous master (rule master-new-fill-rule-v4), the only master list since 28 Nov 2026; no shadow list.']
+        if ctx.single else
         ['New master / old master', 'The live list (new rule since 14 Nov 2026) and the old rule kept in shadow for comparison.'],
         ['Tier', 'New master step: safe (no-loss ≥75%), fill (≥50%, ranked by chance of profit), risky fill (labelled).'],
         ['Graded', 'Picks whose match finished and whose result was verified; the rest are "not graded yet".'],
@@ -1301,6 +1365,8 @@ def guide(book: xb.Book, ctx: Context) -> None:
         ['Labels and flags', 'Research view labels (e.g. research strongly disagrees, unvalidated view) and list overlap; they never reorder bets.'],
         ['CLV', 'Entry odds × Pinnacle near-kickoff fair probability − 1; positive means the price was better than near-kickoff.'],
         ['Calibration gap', 'Actual no-loss rate minus mean predicted no-loss, in percentage points.'],
+        ['Master comparisons', 'Retired on 28 Nov 2026 (Paul): the previous master is the only master list, so no rollback rule compares it with another list.']
+        if ctx.single else
         ['Rollback rule', 'After 150 graded matches over 3 weeks on each list, new − old return per bet; triggered if the 95% interval is below zero.'],
         ['Research v5 rollback', 'Triggered if v5 − v4 research log loss on AH lines has a 95% interval above zero after 150 matches and 3 weeks.'],
         ['Release status', 'Read from each release\'s live switch when the workbook is built (master_shortlist_config.json live; research_config.json live.domestic and live.european): Live, or Rolled back with the date of the first run after the switch.'],

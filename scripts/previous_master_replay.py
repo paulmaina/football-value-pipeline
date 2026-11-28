@@ -62,6 +62,15 @@ def _rows(frame: pd.DataFrame, fields, picks_only: bool):
     return [tuple(_norm(v) for v in r) for r in frame.itertuples(index=False)]
 
 
+def _same_list(frame: pd.DataFrame, path: Path) -> bool:
+    fields = ('home_team', 'away_team', 'market', 'offered_decimal_odds')
+    try:
+        stored = pd.read_csv(path, low_memory=False)
+    except (OSError, pd.errors.EmptyDataError):
+        stored = pd.DataFrame(columns=list(fields))
+    return sorted(_rows(frame, fields, False), key=str) == sorted(_rows(stored, fields, False), key=str)
+
+
 def runs(start: str, snapshots: Path = SNAPSHOTS, only=None):
     out = []
     for directory in sorted(Path(snapshots).iterdir()):
@@ -94,7 +103,7 @@ def replay_run(directory: Path, summary: dict) -> dict:
     predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
-        _, decisions, _ = v28.build_shortlist(
+        value_list, decisions, _ = v28.build_shortlist(
             predictions, utc(summary['generated_at_utc']), None, summary.get('quote_execution_policy'),
             settings={**{k: summary.get(k) for k in v28.REPLAY_SETTINGS},
                       'price_edge_execution_version': summary.get('price_edge_execution_version', 1),
@@ -102,6 +111,11 @@ def replay_run(directory: Path, summary: dict) -> dict:
             model=narrow_margin.load(summary['cagey_model_version']) if summary.get('cagey_model_version') else None,
             monitor=[])
         run_summary = json.loads(json.dumps(summary))
+        # Upstream of the master: do the replayed value shortlist and cagey tier (its only nominations) equal the
+        # lists this run stored? Where they do not, the run's decision rows did not replay, whatever the master does.
+        tier = v28.cagey_tier_list(decisions, summary.get('cagey_tier_labels_version'))
+        entry['upstream'] = {'value_shortlist_matches': _same_list(value_list, directory / 'shortlist.csv'),
+                             'cagey_tier_matches': _same_list(tier, directory / 'cagey_tier_shortlist.csv')}
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp)
             for name in SHADOW_FILES:  # seeded leftovers must be removed by the refresh
@@ -168,7 +182,7 @@ def main(argv=None) -> int:
                      'status': 'failed', 'error': f'{type(exc).__name__}: {exc}', 'traceback': traceback.format_exc(limit=4)}
         report['runs'].append(entry)
         print(entry['generated_at_utc'], entry['snapshot'], entry.get('recorded_master_version'), entry['status'],
-              entry.get('picks', ''), entry.get('same_decisions'), flush=True)
+              entry.get('picks', ''), entry.get('same_decisions'), entry.get('upstream'), flush=True)
     checked = [r for r in report['runs'] if r['status'] in ('ok', 'DIFFERENT', 'failed')]
     report['totals'] = {'runs_checked': len(checked), 'identical': sum(r['status'] == 'ok' for r in checked),
                         'different': sum(r['status'] == 'DIFFERENT' for r in checked),

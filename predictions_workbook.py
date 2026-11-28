@@ -1,6 +1,9 @@
 """league_predictions.xlsx: the run's lists and league views in one workbook (display only; standard library).
 
-Tabs, in order: Master shortlist, the shadow master with the same columns, Value shortlist, Cagey tier, then one
+Since 28 Nov 2026 (live "previous": the previous master is the only master list, no shadow): tabs, in order, Master
+shortlist (the readable master's columns, master_readable.COLUMNS, times in UTC), Value shortlist, Cagey tier, then
+one tab per league with fixtures. Runs before that keep their layout: Master shortlist, the shadow master with the
+same columns, Value shortlist, Cagey tier, then one
 tab per league with fixtures. Only the columns used to choose or review a bet are shown; every tab's title line
 names the CSV that keeps the full columns. Kickoff and quote times are in Nairobi time (EAT, UTC+3). Blank inputs
 are shown with a short reason, never as a silent blank.
@@ -146,6 +149,10 @@ class MasterFiles:
         self.strong_failed = (summary.get(ms.RELEASE_STATUS_KEY) or {}).get('status') == ms.STRONG_FAILED
         self.strong_era = (ms.strong_rule((summary.get('master_shortlist') or {}).get('version')) is not None
                            or self.strong_failed)
+        # Live "previous" (28 Nov 2026): one master list, no shadow tab. A run without a recorded master section
+        # follows the current switch.
+        info = summary.get('master_shortlist')
+        self.previous_era = ms.is_previous_live(info) or (not info and ms.configured_live() == ms.LIVE_PREVIOUS)
         self.new_all = live if new_schema else _csv(base / PREVIOUS_FILE) if base else None
         if self.strong_era:
             # The old master (v9) is no longer written; a leftover master_shortlist_old.csv is never read.
@@ -365,7 +372,81 @@ def previous_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     master_rules(s, table, IN_STRONG)
 
 
+def _utc_time(value: Any) -> Optional[float]:
+    """Excel serial number of the UTC wall-clock time (the master tab shows UTC, as the readable master)."""
+    from datetime import datetime
+    stamp = xb.parse_utc(value)
+    if stamp is None:
+        return None
+    return round((stamp.replace(tzinfo=None) - datetime(1899, 12, 30)).total_seconds() / 86400, 10)
+
+
+PREVIOUS_KINDS = {'int': 'int', 'text': 'text', 'time': 'datetime', 'odds': 'odds', 'pct': 'pct',
+                  'points': 'points', 'yes': 'text'}
+
+
+def readable_master_rows(files: MasterFiles) -> List[List[Any]]:
+    """The live master's ranked picks in master_readable.COLUMNS, typed for Excel; a blank number says why."""
+    import master_readable as mrd
+    missing_research = lambda r: str(r.get('missing_evidence_reason') or '').strip() or 'no research view'
+    reasons = {'Cagey no-loss': lambda r: 'no cagey score', 'Research no-loss': missing_research,
+               'Research gap (points)': missing_research}
+    rows = []
+    for r in mrd.ranked(files.new_all).to_dict('records'):
+        row = []
+        for (name, column, kind) in mrd.FIELDS:
+            value = mrd.research_disagreement(r) if column is None else r.get(column)
+            if kind == 'time':
+                row.append(_utc_time(value) or 'not recorded')
+            elif kind in ('int', 'odds', 'pct', 'points'):
+                row.append(_number_or(value, reasons.get(name, lambda _: 'not recorded')(r)))
+            elif kind == 'yes':
+                row.append('yes' if _yes(value) else 'no')
+            else:
+                row.append(str(value).strip() if xb.present(value) else ('' if column is None else 'none'
+                                                                          if name == 'Labels' else 'not recorded'))
+        rows.append(row)
+    return rows
+
+
+def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
+    """Live "previous" (since 28 Nov 2026): the only master list, with the readable master's columns."""
+    import master_readable as mrd
+    s = book.sheet(MASTER_TAB, xb.NAVY)
+    s.title('Master shortlist: the live list (previous master), best first',
+            f'Run {run}. Master rule master-new-fill-rule-v4: safe (market no-loss ≥75%), fill, then risky fill; '
+            'Pinnacle prices only; the research view only labels and flags. The only master list since 28 Nov 2026 '
+            '(no shadow list). Times in UTC. Re-check every price at Pinnacle before betting. Full columns: '
+            'raw/master_shortlist.csv; the disputed picks' full detail: the report's "For inspection" section.',
+            span=12)
+    empty = ('Run bundle not available to the workbook.' if not files.available else
+             'No master file in this run.' if files.new_all is None else
+             'No nominated offer passed the master's execution and timing checks.')
+    start = 4
+    if getattr(files, 'stale_warning', None):  # a stale research fit: one red line above the list
+        s.note(4, f'⚠️ {files.stale_warning}', 12, style='bad')
+        start = 6
+    kinds = [PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]
+    kinds[mrd.COLUMNS.index('Labels')] = kinds[-1] = 'wrap'
+    table = s.table(start, mrd.COLUMNS, readable_master_rows(files), kinds, freeze_columns=6, empty=empty,
+                    widths={'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
+                            'Tier (safe / fill / risky fill)': 14})
+    tier = table.column_range('Tier (safe / fill / risky fill)')
+    s.highlight(tier, 'good', 'equals', 'safe')
+    s.highlight(tier, 'info', 'equals', 'fill')
+    s.highlight(tier, 'warn', 'equals', 'risky fill')
+    labels = table.column_range('Labels')
+    s.highlight(labels, 'bad', 'contains', 'research strongly disagrees')
+    s.highlight(labels, 'warn', 'contains', 'unvalidated view')
+    s.highlight(labels, 'warn', 'contains', 'risky fill')
+    s.highlight(table.column_range('Research disagreement'), 'bad', 'begins', 'research')
+    s.highlight(table.column_range('Research gap (points)'), 'bad', 'below', -4)
+    s.highlight(table.column_range('Research gap (points)'), 'good', 'above', 4)
+
+
 def master_tab(book: xb.Book, files: MasterFiles, run: str, which: str) -> None:
+    if getattr(files, 'previous_era', False):  # one master list, no shadow tab
+        return readable_master_tab(book, files, run) if which == 'new' else None
     if which == 'old' and getattr(files, 'strong_era', False):
         return previous_tab(book, files, run)
     new = which == 'new'

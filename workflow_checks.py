@@ -320,7 +320,32 @@ def raw_check(root, *, raw_dir=None):
                     master_shortlist.cagey_settings(summary), rule=rule)
 
             strong_rule = master_shortlist.strong_rule((live_info or {}).get('version'))
-            if strong_rule is not None:
+            if master_shortlist.is_previous_live(live_info):
+                # Live "previous" (28 Nov 2026): the previous master is the only master list; no shadow of any kind.
+                import master_reconciliation as mr
+                import master_strong
+                require(release is None, 'Unexpected release incident beside the previous master (no shadow runs)')
+                require(master_path.exists(), 'Missing current master shortlist')
+                require(master_shortlist.OLD_SUMMARY_KEY not in summary, 'Unexpected old master shadow summary')
+                shadows = [name for name in (master_shortlist.OLD_FILE, master_shortlist.OLD_AUDIT_FILE,
+                                             mr.load_config()['file'], mr.load_config()['summary_file'],
+                                             master_strong.load_config()['file'],
+                                             master_strong.load_config()['summary_file']) if (raw/name).exists()]
+                require(not shadows, f'Unexpected shadow master files beside the previous master: {shadows}')
+                require(live_info.get('rule') == mr.VERSION, 'Previous master live version and rule disagree')
+                previous_expected, previous_summary_expected = master_shortlist.previous_live(
+                    decisions, summary.get('generated_at_utc'),
+                    pd.read_csv(raw/'all_leagues_predictions.csv', low_memory=False),
+                    summary.get('cagey_model_version'), master_shortlist.cagey_settings(summary))
+                try:
+                    previous_actual = pd.read_csv(master_path, low_memory=False)
+                except pd.errors.EmptyDataError:
+                    previous_actual = pd.DataFrame(columns=list(previous_expected.columns))
+                require(master_shortlist.matches_new(previous_actual, previous_expected),
+                        'Current master shortlist differs from deterministic replay')
+                require(equivalent(live_info, previous_summary_expected),
+                        'Current master shortlist summary differs from replay')
+            elif strong_rule is not None:
                 # Live "strong" (23 Nov 2026): the strong-team master is master_shortlist.csv and today's master its
                 # shadow baseline (master_shortlist_new.csv); no old master shadow.
                 import master_reconciliation as mr
@@ -570,7 +595,13 @@ def report_workbook_check(root, workbook):
     shown = str(named_value(book, 'master_tracking_start') or '')
     require(('not started' in shown) if start is None else ('started afresh' in shown), 'Workbook tracking start differs')
     settled = ('WON', 'HALF_WON', 'REFUNDED', 'HALF_LOST', 'LOST')
+    from performance_report_layout import lists
+    shown = lists(root)  # live "previous" (28 Nov 2026): the live master alone
     for which, name in GRADED_MASTER_FILES:
+        if which not in shown:
+            require(f'{which}_master_picks' not in book['names'],
+                    f'Workbook shows the {which} master, which is no longer compared')
+            continue
         path = root/'performance'/'price_edge_v27'/name
         rows = read_csv(path) if path.exists() and path.stat().st_size else []
         rows = [r for r in rows if start is not None and parse_utc(r.get('snapshot_generated_utc')) is not None
