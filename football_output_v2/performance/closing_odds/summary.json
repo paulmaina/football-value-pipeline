@@ -5,32 +5,32 @@
       "covered_selections": 37,
       "mean_fair_close_ev": -0.019197941154740654,
       "mean_same_book_offered_price_clv": 0.019371207678824987,
-      "missing_selections": 554,
-      "pending_selections": 43,
+      "missing_selections": 559,
+      "pending_selections": 38,
       "positive_fair_close_ev": 11
     },
     "bet365": {
       "covered_selections": 0,
       "mean_fair_close_ev": null,
       "mean_same_book_offered_price_clv": null,
-      "missing_selections": 591,
-      "pending_selections": 43,
+      "missing_selections": 596,
+      "pending_selections": 38,
       "positive_fair_close_ev": 0
     },
     "pinnacle": {
-      "covered_selections": 229,
-      "mean_fair_close_ev": -0.020887879733590676,
-      "mean_same_book_offered_price_clv": -0.0016147644028460509,
-      "missing_selections": 362,
-      "pending_selections": 43,
-      "positive_fair_close_ev": 34
+      "covered_selections": 233,
+      "mean_fair_close_ev": -0.020527998876480786,
+      "mean_same_book_offered_price_clv": -0.001711270326639252,
+      "missing_selections": 363,
+      "pending_selections": 38,
+      "positive_fair_close_ev": 35
     }
   },
   "frozen_selections": 634,
   "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
-  "observations": 582,
+  "observations": 584,
   "rejected_files": [],
-  "reviewed_at_utc": "2026-11-28T17:25:34.505564+00:00",
+  "reviewed_at_utc": "2026-11-28T17:40:35.265051+00:00",
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "version": "local-closing-quotes-v4"
 }
