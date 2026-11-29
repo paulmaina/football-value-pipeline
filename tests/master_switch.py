@@ -47,6 +47,17 @@ class NewMasterLive:
         self.addCleanup(self._master_switch.__exit__, None, None, None)
 
 
+class StrongMasterLive:
+    """Mixin for TestCase classes about the strong-team release (23 Nov 2026: the strong master live, today's master in
+    shadow): every test runs under live "strong", the state before live "previous" (28 Nov 2026) and a rollback state."""
+
+    def setUp(self):
+        super().setUp()
+        self._master_switch = switched('strong')
+        self._master_switch.__enter__()
+        self.addCleanup(self._master_switch.__exit__, None, None, None)
+
+
 _MODULE_SWITCHES = []
 
 

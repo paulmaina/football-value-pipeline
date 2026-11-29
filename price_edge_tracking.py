@@ -194,11 +194,12 @@ def latest_per_fixture(rows: List[dict]) -> List[dict]:
 
 
 def new_master_versions() -> tuple:
-    """Versions that count as the new master rule: the rule in shadow (master_shortlist_new.csv) and the same rule
-    released as the live master (master_shortlist.csv since 14 Nov 2026). A rule change restarts the comparison."""
+    """Versions that count as the new master rule: the rule in shadow (master_shortlist_new.csv), the same rule
+    released as the live master (master_shortlist.csv since 14 Nov 2026) and, since 28 Nov 2026, the same rule live
+    alone (live "previous"), so its graded history continues. A rule change restarts the comparison."""
     import master_reconciliation as mr
-    from master_shortlist import VERSION_NEW_LIVE
-    return (mr.VERSION, VERSION_NEW_LIVE)
+    from master_shortlist import VERSION_NEW_LIVE, VERSION_PREVIOUS_LIVE
+    return (mr.VERSION, VERSION_NEW_LIVE, VERSION_PREVIOUS_LIVE)
 
 
 def _new_master_rows(root: Path, archive) -> List[dict]:
@@ -1111,11 +1112,16 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     graded = grade(bind_event_ids(picks, archive), observations, records, clock)
     tagged = grade(bind_event_ids(frozen_candidates(root, archive), archive), observations, records, clock)
     tier = grade(bind_event_ids(frozen_tier_picks(root, archive), archive), observations, records, clock)
-    master = grade(bind_event_ids(frozen_old_master_picks(root, archive), archive), observations, records, clock)
     new_master = grade(bind_event_ids(frozen_new_master_picks(root, archive), archive), observations, records, clock)
-    strong = grade(bind_event_ids(frozen_strong_master_picks(root, archive), archive), observations, records, clock)
-    gate_left_out = grade(bind_event_ids(frozen_strong_gate_left_out(root, archive), archive), observations, records,
-                          clock)
+    # Live "previous" (Paul, 28 Nov 2026): the previous master is the only master list. The old and strong masters
+    # are no longer graded or compared; their graded files stay as last written.
+    alone = _live_list() == 'previous'
+    if not alone:
+        master = grade(bind_event_ids(frozen_old_master_picks(root, archive), archive), observations, records, clock)
+        strong = grade(bind_event_ids(frozen_strong_master_picks(root, archive), archive), observations, records,
+                       clock)
+        gate_left_out = grade(bind_event_ids(frozen_strong_gate_left_out(root, archive), archive), observations,
+                              records, clock)
     from recommendation_history import rows as history_rows, summarize as history_summary
     history = grade(bind_event_ids(history_rows(root,archive),archive),observations,records,clock)
     from bet_ledger import review_private
@@ -1132,7 +1138,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'frozen_picks': int(len(graded)), 'clv': overall,
         'headline': list_headlines(root, clock, {
             'value shortlist': graded, 'cagey tier': tier,
-            **({'strong master (live)': strong, "today's master (shadow)": new_master} if _live_list() == 'strong'
+            **({'master (live)': new_master} if alone else
+               {'strong master (live)': strong, "today's master (shadow)": new_master} if _live_list() == 'strong'
                else {'new master (live)' if _live_list() == 'new' else 'new master (shadow)': new_master,
                      'old master (shadow)' if _live_list() == 'new' else 'old master (live)': master})}),
         'profit': summarize(graded['unit_profit'] if len(graded) else []),
@@ -1142,12 +1149,6 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # Since the release (14 Nov 2026) the new master is live and the old master runs in shadow; both are graded
         # the same way. 'master' is the old master logic (the live master before the release).
         'live_master_list': _live_list(),
-        'master_picks': int(len(master)),
-        'master': {'clv': summarize(master['clv'] if len(master) else []),
-                   'profit': summarize(master['unit_profit'] if len(master) else []),
-                   'by_price_flag': {flag: {'clv': summarize(g['clv']), 'profit': summarize(g['unit_profit'])}
-                                     for flag, g in (master.groupby(master['master_price_flag'].fillna('n/a'))
-                                                     if len(master) and 'master_price_flag' in master else [])}},
         'new_master_picks': int(len(new_master)),
         'new_master': {'clv': summarize(new_master['clv'] if len(new_master) else []),
                        'profit': summarize(new_master['unit_profit'] if len(new_master) else []),
@@ -1160,11 +1161,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                        'by_tier': {tier: {'clv': summarize(g['clv']), 'profit': summarize(g['unit_profit'])}
                                    for tier, g in (new_master.groupby(new_master['new_master_tier'].fillna('n/a'))
                                                    if len(new_master) and 'new_master_tier' in new_master else [])}},
-        'master_comparison': _master_comparison(root, archive, new_master, master),
-        'master_release_incidents': (incidents := master_release_incidents(root, archive)),
-        'master_rollback': master_rollback(new_master, master,
-                                           baseline_missing_runs=incidents['baseline_missing']['runs']),
-        'strong_master': strong_master_summary(strong, new_master, gate_left_out),
+        **({} if alone else comparison_summary(root, archive, new_master, master, strong, gate_left_out)),
         'cagey_tier_picks': int(len(tier)),
         'cagey_tier': {'clv': summarize(tier['clv'] if len(tier) else []),
                        'profit': summarize(tier['unit_profit'] if len(tier) else [])},
@@ -1197,12 +1194,32 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     # Since the release the live list's graded picks are master_shortlist_picks.csv (the new master, both eras) and
     # the old master logic's are master_shortlist_old_picks.csv (both eras); the shadow-period name is removed.
     new_master.to_csv(dest / GRADED_FILES['new'], index=False)
-    master.to_csv(dest / GRADED_FILES['old'], index=False)
-    strong.to_csv(dest / STRONG_GRADED_FILE, index=False)
+    if not alone:  # live "previous": the old and strong masters' graded files stay as last written
+        master.to_csv(dest / GRADED_FILES['old'], index=False)
+        strong.to_csv(dest / STRONG_GRADED_FILE, index=False)
     (dest / LEGACY_GRADED_NEW_FILE).unlink(missing_ok=True)
     monitoring.to_csv(dest / 'correction_monitoring.csv', index=False)
     (dest / 'report.md').write_text(report(summary), encoding='utf-8')
     return summary
+
+
+def comparison_summary(root: Path, archive, new_master: pd.DataFrame, master: pd.DataFrame, strong: pd.DataFrame,
+                       gate_left_out: pd.DataFrame) -> dict:
+    """The live master-vs-shadow sections of the review (every switch but "previous"): the old master's own figures,
+    the new-vs-old comparison, release incidents and rollback rule, and the strong master beside today's master."""
+    incidents = master_release_incidents(root, archive)
+    return {
+        'master_picks': int(len(master)),
+        'master': {'clv': summarize(master['clv'] if len(master) else []),
+                   'profit': summarize(master['unit_profit'] if len(master) else []),
+                   'by_price_flag': {flag: {'clv': summarize(g['clv']), 'profit': summarize(g['unit_profit'])}
+                                     for flag, g in (master.groupby(master['master_price_flag'].fillna('n/a'))
+                                                     if len(master) and 'master_price_flag' in master else [])}},
+        'master_comparison': _master_comparison(root, archive, new_master, master),
+        'master_release_incidents': incidents,
+        'master_rollback': master_rollback(new_master, master,
+                                           baseline_missing_runs=incidents['baseline_missing']['runs']),
+        'strong_master': strong_master_summary(strong, new_master, gate_left_out)}
 
 
 def _master_comparison(root: Path, archive, new_master: pd.DataFrame, master: pd.DataFrame) -> dict:
@@ -1362,6 +1379,24 @@ def new_master_report(summary: dict) -> List[str]:
     return lines
 
 
+def previous_master_report(summary: dict) -> List[str]:
+    """Live "previous" (since 28 Nov 2026): the master's own grading and closing-line value, nothing compared."""
+    if summary.get('live_master_list') != 'previous':
+        return []
+    m = summary.get('new_master') or {}
+    lines = ['## Master shortlist: the previous master (the only master list since 28 Nov 2026)', '',
+             f"Frozen picks: {summary.get('new_master_picks', 0)}; CLV {_fmt(m.get('clv') or {})}; realised profit per "
+             f"bet {_fmt(m.get('profit') or {})}. Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, "
+             'then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list '
+             'runs, so nothing is compared with it (Paul, 28 Nov 2026).', '']
+    for title, key in (('By tier', 'by_tier'), ('By labels', 'by_labels')):
+        if m.get(key):
+            lines += [f'{title}:', '', '| group | mean CLV (n) | realised profit per bet (n) |', '|---|---|---|']
+            lines += [f"| {g} | {_fmt(v['clv'])} | {_fmt(v['profit'])} |" for g, v in m[key].items()]
+            lines.append('')
+    return lines
+
+
 def research_gate_lines(review: Optional[dict]) -> List[str]:
     """The research gate's review table, once enough picks are graded."""
     if not review or review['status'] != 'READY FOR REVIEW':
@@ -1473,6 +1508,7 @@ def report(summary: dict) -> str:
         lines += [f'## CLV by {column}', '', '| group | mean CLV (n) |', '|---|---|']
         lines += [f'| {k} | {_fmt(v)} |' for k, v in groups.items()] or ['| none | n/a |']
         lines.append('')
+    lines += previous_master_report(summary)
     released = summary.get('live_master_list', 'old') == 'new'
     if released:  # the live (new) master first, then the old master in shadow
         lines += new_master_report(summary)

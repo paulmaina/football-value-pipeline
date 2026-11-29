@@ -157,7 +157,23 @@ New value, cagey-tier and master shortlists use kickoffs from 20 minutes to
 See the [value rule](docs/team_research_profit.md), [cagey-tier rule](docs/cagey-market-basis-v5.md)
 and [master rule](docs/master-market-selection.md).
 
-**Strong-team master release (23 Nov 2026).** The live `master_shortlist.csv` is
+**Previous master back live alone (28 Nov 2026).** Paul's decision: the previous
+master (`master_reconciliation.py`, rule `master-new-fill-rule-v4`, unchanged) is the
+only master list. `master_shortlist_config.json` `"live": "previous"` writes it as
+`master_shortlist.csv` (rows carry `new_master_version` =
+`master-new-fill-rule-v4-live-v18`; the summary's `rule` is the rule) and nothing
+else: no `master_shortlist_new.csv`, no `master_shortlist_strong.csv`, no
+`master_shortlist_old.csv`. Its graded picks continue in
+`performance/price_edge_v27/master_shortlist_picks.csv` with its earlier live and
+shadow picks; the weekly report and the performance workbook show its own grading
+and closing-line value, with no comparison or rollback rule. The strong and old
+masters' code, configs and graded files stay, dormant: rolling back is `"live":
+"strong"` (the 23 Nov state below) or `"new"` (the 14 Nov state). The readable master
+(`readable/master_shortlist_readable.csv`), the report's master table and the
+workbook's "Master shortlist" tab share one column set (`master_readable.py`); the
+workbook has no shadow tab.
+
+**Strong-team master release (23 Nov 2026), superseded on 28 Nov 2026.** Under `"live": "strong"`, the live `master_shortlist.csv` is
 the strong-team master (`master_strong.py`, rule `master-strong-team-v1`; rows
 carry `new_master_version` = `master-strong-team-v1-live-v11`): at most 6 picks
 each in match result, double chance and Asian handicap, 15 matches, one pick per

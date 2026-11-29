@@ -1,6 +1,6 @@
 {
   "version": "master-profit-15-pinnacle-markets-v9",
-  "live": "strong",
+  "live": "previous",
   "release": {
     "decided": "Paul, 14 Nov 2026: a deliberate exception to the release gate, released without waiting for the live shadow comparison verdict (docs/plan.md, Decisions: Master shortlist release).",
     "switch": "live: \"new\" = the new master rule (master_reconciliation, master-new-fill-rule-v4 with the fill and quote timing checks) writes master_shortlist.csv (version master-new-fill-rule-v4-live-v10) and the old master (version above) runs in shadow as master_shortlist_old.csv; \"old\" = the pre-release output byte for byte (old master in master_shortlist.csv, new master in shadow as master_shortlist_new.csv).",
@@ -20,5 +20,10 @@
       "min_weeks": 3,
       "interval": "the strong master comparison's interval (master_strong_config.json live_comparison: whole kickoff weeks resampled, its bootstrap samples and seed)"
     }
+  },
+  "previous_release": {
+    "decided": "Paul, 28 Nov 2026: previous master back live as the only master list; the backtest and the 25–26 Nov live picks both leaned against the strong master; no shadow lists.",
+    "switch": "live: \"previous\" = the previous master (master_reconciliation, rule master-new-fill-rule-v4, unchanged: selection, settings, odds window, ranking, tiers, labels and fill) writes master_shortlist.csv (version master-new-fill-rule-v4-live-v18) and no shadow list runs: no master_shortlist_strong.csv, no master_shortlist_new.csv, no master_shortlist_old.csv. Its graded picks continue in master_shortlist_picks.csv. \"strong\" = the 23 Nov state (strong master live, previous master in shadow); \"new\" = the 14 Nov state (previous master live, old master and strong master in shadow).",
+    "comparisons": "Retired with this decision: the strong-vs-previous rollback rule (strong_release.rollback) and the new-vs-old rollback rule (release.rollback) are no longer evaluated or reported while live is \"previous\". The strong and old masters' graded files (master_shortlist_strong_picks.csv, master_shortlist_old_picks.csv) stay as last written; their code and configs stay, dormant, so a rollback stays possible."
   }
 }

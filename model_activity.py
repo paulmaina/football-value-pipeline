@@ -392,6 +392,19 @@ MASTER_RELEASES = {
                "difference from today's master. Rollback rule: after 150 graded matches over 3 weeks on each list, "
                "strong − today's master return per bet with a 95% interval entirely below zero; rolling back is "
                'master_shortlist_config.json live "new". Takes effect with the merge of its PR.'),
+    'previous': ("The previous master (master-new-fill-rule-v4, unchanged) is back live as the only master list "
+                 "(master_shortlist.csv, version master-new-fill-rule-v4-live-v18), with no shadow list: the "
+                 "strong-team master and the old master (v9) are no longer written, and the live master-vs-shadow "
+                 "comparisons and their rollback rules are retired. Paul, 28 Nov 2026: the backtest and the 25-26 Nov "
+                 "live picks both leaned against the strong master. Rolling back is master_shortlist_config.json live "
+                 '"strong" (or "new"). Takes effect with the merge of its PR.'),
+}
+# Each master release's log line: (model, decided, before, after).
+MASTER_RELEASE_LINES = {
+    'strong': ('master shortlist (strong-team master)', '2026-11-23', 'master-new-fill-rule-v4-live-v10',
+               'master-strong-team-v1-live-v11'),
+    'previous': ('master shortlist (previous master, the only master list)', '2026-11-28',
+                 'master-strong-team-v7-live-v17', 'master-new-fill-rule-v4-live-v18'),
 }
 
 
@@ -475,11 +488,10 @@ def master_release_event(log: Sequence[Mapping], state: Mapping, when: Any = Non
     name = state.get('master_live')
     if name not in MASTER_RELEASES or last(log, f'release:master {name}') is not None:
         return None
-    return event(RELEASE, 'master shortlist (strong-team master)', f'RELEASED ({EXCEPTION})', MASTER_RELEASES[name],
+    model, decided, before, after = MASTER_RELEASE_LINES[name]
+    return event(RELEASE, model, f'RELEASED ({EXCEPTION})', MASTER_RELEASES[name],
                  key=f'release:master {name}', source=source, when=when,
-                 data={'decided': '2026-11-23', 'decision': EXCEPTION,
-                       'versions': {'before': 'master-new-fill-rule-v4-live-v10',
-                                    'after': 'master-strong-team-v1-live-v11'}})
+                 data={'decided': decided, 'decision': EXCEPTION, 'versions': {'before': before, 'after': after}})
 
 
 def switch_settings_text(state: Mapping) -> str:

@@ -1270,14 +1270,19 @@ a headline.
   compared with Pinnacle's no-vig share at the same line.
 - `*_scorelines_readable.csv` — ranked scorelines per match with a **Model** column:
   Research and Cagey (every score at 0.01% or more), then the benchmark's scorelines.
-- `league_predictions.xlsx` — tabs: Master shortlist, the shadow master with the same
-  columns (Previous master (shadow), the rollback baseline, while the strong-team master
-  is live; Old master (shadow) in runs before 23 Nov 2026), Value shortlist, Cagey tier,
-  then one tab per league with fixtures in
+- `master_shortlist_readable.csv` — the master's picks (since 28 Nov 2026 the previous
+  master, the only master list): Rank, Tier, Kickoff (UTC), League, Home, Away, Market to
+  bet, Price, Chance of profit, Cagey, Pinnacle and Research no-loss, Research gap, Market
+  price, Labels, On value shortlist, On cagey tier, Offered quote (UTC) and Research
+  disagreement (one line, only for picks the research view strongly disputes; the full
+  detail is in the report's "For inspection" section).
+- `league_predictions.xlsx` — tabs: Master shortlist (the readable master's columns),
+  Value shortlist, Cagey tier, then one tab per league with fixtures in
   the latest run. League tabs show both views, the lists, the best offer's verdict, the
   safest AH line and the benchmark's 1X2 last. Only the columns used to choose a bet are
-  shown; each tab's title line names the CSV with the full columns. Kickoff and quote
-  times are in Nairobi time (EAT, UTC+3); blanks carry a short reason. Refreshes and price
+  shown; each tab's title line names the CSV with the full columns. The master tab's
+  times are in UTC, as in the readable master; the other tabs' kickoff and quote times are
+  in Nairobi time (EAT, UTC+3); blanks carry a short reason. Refreshes and price
   checks rewrite the list tabs and keep the league tabs. Display only.
 - `*_backtest_bets_readable.csv` — historical selected bets, when backtest files exist.
 - `conservative_bet_shortlist_readable.csv` — shortlisted matches with
@@ -1835,6 +1840,8 @@ def _master_section(summary: dict, input_dir: Optional[Path], output_dir: Path) 
     path = Path(input_dir) / master_shortlist.FILE if input_dir is not None else None
     if info is None or path is None or not path.exists():
         return []
+    if master_shortlist.is_previous_live(info):
+        return previous_master_section(info, path, output_dir)
     if master_shortlist.strong_rule(info.get('version')) is not None:
         return strong_master_section(info, path, summary, output_dir)
     if info.get('version') == master_shortlist.VERSION_NEW_LIVE:
@@ -1933,6 +1940,41 @@ def _master_section(summary: dict, input_dir: Optional[Path], output_dir: Path) 
             f"{info.get('below_threshold_bets')} below value threshold. Information for your own decision, not a recommendation to bet.",
             "", markdown_table(list(readable.columns), readable.astype(str).values.tolist())
             if not readable.empty else "No bet passed the data checks this run."]
+
+
+def previous_master_section(info: dict, path: Path, output_dir: Path) -> list:
+    """The live master since 28 Nov 2026 (live "previous": rule master-new-fill-rule-v4, the only master list, no
+    shadow): its ranked picks in master_readable.COLUMNS (the readable CSV and the workbook's master tab use the same
+    columns), then the "For inspection" section with the full detail of each disputed pick."""
+    import master_readable
+    import master_reconciliation as mr
+    try:
+        raw = pd.read_csv(path, low_memory=False)
+    except pd.errors.EmptyDataError:
+        raw = pd.DataFrame(columns=mr.COLUMNS)
+    picks = master_readable.ranked(raw)
+    readable = master_readable.frame(raw)
+    readable.to_csv(output_dir / MASTER_READABLE, index=False, encoding="utf-8-sig")
+    tiers = info.get('picks_by_tier') or {}
+    target = info.get('target_fixtures', 15)
+    execution = mr.load_config()['execution']
+    short = f" Short of the {target}-match target: {info['short_reason']}." if info.get('short_reason') else ''
+    return ["", f"## Master shortlist (previous master, the only master list since 28 Nov 2026; target {target} "
+                "matches)", "",
+            "One bet per match, only from the value shortlist's and the cagey tier's nominations, Pinnacle prices only "
+            f"(odds above {execution['min_odds_exclusive']:.2f} up to {execution['max_odds_inclusive']:.2f}; native "
+            "AH, home or away win, double chance 1X or X2), quotes at most 15 minutes old. Step 1 (safe): market "
+            "no-loss chance at least 75% (cagey tier, or Pinnacle's margin-free chance where the cagey score is "
+            "missing), ranked by that chance. Step 2 (fill): if fewer than 15 matches are safe, each remaining match's "
+            "best offer with no-loss chance at least 50%, ranked by chance of profit. Step 3 (risky fill, labelled): "
+            "only if still short. The research view only labels and flags; it never removes or reorders a bet. Back "
+            "live by Paul's decision of 28 Nov 2026 as the only master list; no shadow list runs. Information for "
+            "your own decision, not a recommendation to bet. "
+            f"This run: {info.get('ranked_fixtures', len(readable))} matches (safe {tiers.get('safe', 0)}, fill "
+            f"{tiers.get('fill', 0)}, risky fill {tiers.get('risky fill', 0)}).{short}", "",
+            markdown_table(list(readable.columns), readable.astype(str).values.tolist())
+            if not readable.empty else "No nominated offer passed the master's execution and timing checks this run.",
+            *inspection_lines(picks, info)]
 
 
 def new_master_section(info: dict, path: Path, summary: dict, output_dir: Path) -> list:
@@ -2503,8 +2545,8 @@ def write_predictions_workbook(
     shortlists: Optional[Sequence[Tuple[str, Optional[pd.DataFrame], str]]] = None,
     input_dir: Optional[Path] = None,
 ) -> Path:
-    """Display-only workbook, published atomically: master shortlist, the shadow master, value shortlist and
-    cagey tier, then one tab per league with fixtures (predictions_workbook.py). `input_dir` is the run bundle
+    """Display-only workbook, published atomically: master shortlist (and, in runs before 28 Nov 2026, the shadow
+    master), value shortlist and cagey tier, then one tab per league with fixtures (predictions_workbook.py). `input_dir` is the run bundle
     whose raw master files and forecasts the workbook reads."""
     import predictions_workbook
     return predictions_workbook.write(frames, Path(destination), shortlists, input_dir)

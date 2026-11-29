@@ -83,26 +83,24 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                     self.assertNotIn(excluded,summary['eligible_markets'])
                 self.assertEqual(summary.get('value_rule'), 'local-research-profit-120-200-dc12-v3')  # floor 1.20, 24 Nov 2026
                 # The pipeline writes the master shortlist beside the other lists and records it in the summary.
-                # Since the strong release (23 Nov 2026) the live master_shortlist.csv is the strong-team master (every
-                # nominated offer; its picks are SHORTLISTED, one per match, at most 6 per market group) and today's
-                # master (master-new-fill-rule-v4) runs in shadow as master_shortlist_new.csv; no old master is written.
+                # Since 28 Nov 2026 (live "previous") the live master_shortlist.csv is the previous master (rule
+                # master-new-fill-rule-v4; every nominated offer, its picks SHORTLISTED, one per match, at most 15),
+                # the only master list: no shadow file of any kind.
                 live = pd.read_csv(raw/'master_shortlist.csv')
-                import master_shortlist  # the live strong-master version (each rule change of 24 Nov 2026 bumps it)
-                self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_STRONG_LIVE)
-                self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_STRONG_LIVE).all())
+                import master_shortlist
+                self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_PREVIOUS_LIVE)
+                self.assertEqual(summary['master_shortlist']['rule'], 'master-new-fill-rule-v4')
+                self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_PREVIOUS_LIVE).all())
                 picks_live = live.loc[live.new_master_decision.eq('SHORTLISTED')]
                 self.assertEqual(len(picks_live), summary['master_shortlist']['ranked_fixtures'])
-                self.assertLessEqual(len(picks_live), 15)
-                self.assertTrue(picks_live.groupby('strong_market_group').size().le(6).all())
                 self.assertEqual(len(picks_live[['league','home_team','away_team','kickoff_utc']].drop_duplicates()),
                                  len(picks_live))
                 self.assertEqual(json.loads((raw/'master_shortlist_summary.json').read_text()),
                                  summary['master_shortlist'])
-                baseline = pd.read_csv(raw/'master_shortlist_new.csv')
-                self.assertTrue(baseline.new_master_version.eq('master-new-fill-rule-v4').all())
-                picks_baseline = baseline.loc[baseline.new_master_decision.eq('SHORTLISTED')]
                 # A negative edge and missing optional research do not block nominations.
-                self.assertEqual(len(picks_baseline), min(15, len(keys)))
+                self.assertEqual(len(picks_live), min(15, len(keys)))
+                for shadow in ('master_shortlist_new.csv', 'master_shortlist_strong.csv'):
+                    self.assertFalse((raw/shadow).exists())
                 self.assertFalse((raw/'master_shortlist_old.csv').exists())
                 self.assertNotIn('master_shortlist_old', summary)
                 self.assertNotIn('Over 1.5', summary['eligible_markets'])
