@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "AZ Alkmaar",
+    "home_team": "FC Zwolle",
+    "kickoff_utc": "2026-11-29T15:45:00+00:00",
+    "league": "Eredivisie",
+    "odds_event_id": "1640270694"
+  },
+  "observed_at_utc": "2026-11-29T15:39:51.059435+00:00",
+  "payload": {
+    "away_team": "AZ Alkmaar",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-29T15:39:51Z",
+            "outcomes": [
+              {
+                "name": "FC Zwolle",
+                "price": 5.49
+              },
+              {
+                "name": "AZ Alkmaar",
+                "price": 1.5714
+              },
+              {
+                "name": "Draw",
+                "price": 4.63
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-29T15:39:51Z",
+            "outcomes": [
+              {
+                "name": "FC Zwolle",
+                "point": 1.0,
+                "price": 1.9901
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -1.0,
+                "price": 1.9091
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-29T15:39:51Z",
+            "outcomes": [
+              {
+                "name": "FC Zwolle",
+                "point": 0.0,
+                "price": 4.33
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.25,
+                "price": 3.11
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.5,
+                "price": 2.55
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.75,
+                "price": 2.27
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 1.25,
+                "price": 1.7519
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 1.5,
+                "price": 1.6061
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 1.75,
+                "price": 1.4545
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 2.0,
+                "price": 1.3115
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": 0.0,
+                "price": 1.2433
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -0.25,
+                "price": 1.4
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -0.5,
+                "price": 1.565
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -0.75,
+                "price": 1.6993
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -1.25,
+                "price": 2.18
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -1.5,
+                "price": 2.44
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -1.75,
+                "price": 2.87
+              },
+              {
+                "name": "AZ Alkmaar",
+                "point": -2.0,
+                "price": 3.66
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-29T15:39:51Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.25,
+                "price": 1.9524
+              },
+              {
+                "name": "Under",
+                "point": 3.25,
+                "price": 1.9346
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-29T15:45:00Z",
+    "home_team": "FC Zwolle",
+    "id": "1640270694",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_netherlands_eredivisie"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.49,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.17072298082720624,
+      "selection": "home",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.63,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.20375027492954742,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5714,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.6255267442432463,
+      "selection": "away",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9901,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.66,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.00",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.87,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.18,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6993,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.565,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2433,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.55,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7519,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6061,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4545,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3115,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.00",
+      "updated_at_utc": "2026-11-29T15:39:51+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
