@@ -22,6 +22,27 @@ CFG = json.loads((REPO / 'evaluation_harness_config.json').read_text(encoding='u
 END = CFG['european']['end_exclusive']
 
 
+def locked_uel_payload(payload):
+    """The cached Europa snapshot cut to the locked window (dated before END): the overnight refreshes keep
+    adding later UEL results, which the locked backtest never reads."""
+    return {**payload, 'matches': [r for r in payload['matches'] if r['date'] < pd.Timestamp(END).date().isoformat()]}
+
+
+def locked_uel_cache(tmp):
+    """A copy of the cached UEL inputs (snapshot and Cornerflick) holding only what was known before END."""
+    target = Path(tmp) / 'europa'
+    shutil.copytree(CACHE / 'europa', target)
+    snapshot = target / 'training.json'
+    snapshot.write_text(json.dumps(locked_uel_payload(json.loads(snapshot.read_text(encoding='utf-8')))), encoding='utf-8')
+    cornerflick = target / 'sources' / 'cornerflick.json'
+    payload = json.loads(cornerflick.read_text(encoding='utf-8'))
+    payload['matches'] = [x for x in payload['matches']
+                          if not x.get('kickoff_at') or pd.Timestamp(x['kickoff_at']) < pd.Timestamp(END, tz='UTC')]
+    payload['meta'] = {**payload['meta'], 'match_count': len(payload['matches'])}
+    cornerflick.write_text(json.dumps(payload), encoding='utf-8')
+    return Path(tmp)
+
+
 def window(**european):
     return {**CFG, 'european': {**CFG['european'], **european}}
 
@@ -49,8 +70,8 @@ class InventoryTest(unittest.TestCase):
 
     def test_each_competition_loads_what_live_trains_on(self):
         import europa_training
-        live = europa_training.frame(json.loads(er.europa_snapshot(CACHE).read_text(encoding='utf-8')),
-                                     pd.Timestamp(END, tz='UTC').to_pydatetime())
+        snapshot = json.loads(er.europa_snapshot(CACHE).read_text(encoding='utf-8'))
+        live = europa_training.frame(locked_uel_payload(snapshot), pd.Timestamp(END, tz='UTC').to_pydatetime())
         cols = ['Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG']
         pd.testing.assert_frame_equal(self.uel[cols].reset_index(drop=True),
                                       live[cols].sort_values(['Date', 'HomeTeam', 'AwayTeam'], kind='stable').reset_index(drop=True))
@@ -68,7 +89,8 @@ class InventoryTest(unittest.TestCase):
         self.assertEqual(self.uel.groupby('Season').stage_group.apply(lambda s: (s == 'knockout').sum()).loc['2024'], 45)
 
     def test_snapshot_rebuilds_from_the_cached_sources_and_nothing_is_topped_up(self):
-        inventory = er.uel_inventory(CACHE, END)
+        with tempfile.TemporaryDirectory() as tmp:
+            inventory = er.uel_inventory(locked_uel_cache(tmp), END)
         self.assertEqual(inventory['snapshot_vs_rebuilt_from_sources']['differences'], [])
         self.assertEqual(inventory['top_up']['added'], 0)
         self.assertEqual(inventory['regulation_corrections'], 12)
