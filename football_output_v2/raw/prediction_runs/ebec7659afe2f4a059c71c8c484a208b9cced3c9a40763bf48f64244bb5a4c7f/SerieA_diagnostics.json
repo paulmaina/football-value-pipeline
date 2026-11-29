@@ -1,0 +1,219 @@
+{
+  "league": "Serie A",
+  "training_matches": 2024,
+  "training_seasons_requested": 6,
+  "training_seasons_loaded": [
+    "2122",
+    "2223",
+    "2324",
+    "2425",
+    "2526",
+    "2627"
+  ],
+  "training_sha256": "02e596a13759eb0736fd7b6b69420fe6e5b7370df96cde4cc515c7e9df98083e",
+  "training_as_of_utc": "2026-11-29T14:33:05.424030+00:00",
+  "training_data_provenance": {
+    "bbs_confirmed_rows": 124,
+    "bbs_added_results": 4,
+    "bbs_result_conflicts": 0,
+    "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
+    "api_football": {
+      "status": "AVAILABLE",
+      "matched_results": 918,
+      "added_results": 0,
+      "conflicts": 0,
+      "unmapped": 223,
+      "ambiguous": 0,
+      "excluded_phase": 0,
+      "source": "api-football",
+      "usage": "supplementary_cached_observations"
+    }
+  },
+  "model_version": "dc-blend70-hl480-pinnacle-ou25-anchor-gated-shots-production-v2",
+  "totals_anchor_enabled": true,
+  "shot_features_model": {
+    "version": "football-data-lagged-shot-strength-v1",
+    "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
+    "cutoff_date": "2026-11-29",
+    "selected_weight": 0.0,
+    "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
+    "lag_rule": "matches dated strictly before the origin date",
+    "gates": {
+      "min_form": 3,
+      "min_train": 60,
+      "min_tune": 20,
+      "min_audit": 40,
+      "min_audit_matchdays": 8,
+      "min_audit_gain": 0.01,
+      "bootstrap_lower95": ">0",
+      "market_brier_safety": [
+        "1x2",
+        "over_1_5",
+        "under_3_5",
+        "btts_yes"
+      ],
+      "max_goal_rate_ratio": 1.25
+    },
+    "shot_matches": 2019,
+    "tune_start_date": "2025-11-30",
+    "audit_start_date": "2026-05-31",
+    "training_shot_matches": 1645,
+    "tuning_matches": 255,
+    "audit_matches": 119,
+    "audit_matchdays": 40,
+    "selected_shrinkage": 5.0,
+    "selected_component": "shots_on_target_and_total_shots",
+    "proposed_weight": 0.3,
+    "audit_baseline_poisson_score": 0.7878216541871385,
+    "audit_candidate_poisson_score": 0.7905358941430288,
+    "audit_gain": -0.002714239955890374,
+    "audit_gain_lower95": -0.008584904635436484,
+    "audit_baseline_briers": [
+      0.5230389346790324,
+      0.14286248678773972,
+      0.21037235303136884,
+      0.24200891460764024
+    ],
+    "audit_candidate_briers": [
+      0.5307156319865282,
+      0.14055846409233289,
+      0.2108170293870263,
+      0.2429133605963078
+    ],
+    "audit_brier_order": [
+      "1x2",
+      "over_1_5",
+      "under_3_5",
+      "btts_yes"
+    ],
+    "failed_gates": [
+      "audit_gain_below_minimum",
+      "bootstrap_lower95_not_positive",
+      "market_brier_worse"
+    ]
+  },
+  "training_end": "2026-11-28",
+  "fit_success": true,
+  "objective": 1830.8871762294323,
+  "base": 0.14260882794317506,
+  "home_adv": 0.12387824108440543,
+  "rho": -0.02263382659535717,
+  "half_life_days": 480.0,
+  "xi_per_day": 0.0014440566261665526,
+  "max_goals": 10,
+  "devig_method": "power",
+  "market_weight": 0.7,
+  "elo_ratings": {
+    "version": "venue-elo-v1",
+    "teams": 27,
+    "matches": 2024,
+    "k_factor": 20.0,
+    "home_advantage": 60.0,
+    "venue_weight": 0.5,
+    "season_regression": 0.2,
+    "last_match_date": "2026-11-28"
+  },
+  "training_data_health": {
+    "training_end": "2026-11-28",
+    "days_since_latest_result": 1,
+    "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
+  },
+  "training_source": "Football-Data.co.uk",
+  "fixture_provider_mode": "auto",
+  "fixture_sources": [
+    "The Odds API"
+  ],
+  "the_odds_api_enabled": true,
+  "odds_regions": "eu",
+  "live_odds_matched": 4,
+  "excluded_started_fixtures": [],
+  "excluded_unresolved_team_fixtures": [],
+  "additional_event_odds_calls_used_before_this_league": 6,
+  "additional_event_odds_calls_budget": null,
+  "additional_event_odds_league_quota": null,
+  "over_1_5_in_window_quote_fixtures": 1,
+  "additional_odds_coverage_mode": "all",
+  "additional_odds_coverage": [
+    {
+      "fixture_id": "1640264913",
+      "event_id": "1640264913",
+      "home_team": "AS Roma",
+      "away_team": "Monza",
+      "kickoff_utc": "2026-11-29T17:00:00+00:00",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640262089",
+      "event_id": "1640262089",
+      "home_team": "Como",
+      "away_team": "Juventus",
+      "kickoff_utc": "2026-11-29T19:45:00+00:00",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
+    },
+    {
+      "fixture_id": "1640264912",
+      "event_id": "1640264912",
+      "home_team": "Lecce",
+      "away_team": "Atalanta BC",
+      "kickoff_utc": "2026-11-30T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640265094",
+      "event_id": "1640265094",
+      "home_team": "Cagliari",
+      "away_team": "AC Milan",
+      "kickoff_utc": "2026-11-30T19:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    }
+  ],
+  "additional_odds_in_window_linked_fixtures": 2,
+  "additional_odds_unrequested_linked_fixtures": 0,
+  "additional_event_odds_hard_cap_applies": false,
+  "additional_event_odds_calls_this_league": 2,
+  "totals_anchor_fixtures": {
+    "ANCHORED_ALTERNATE": 1,
+    "ANCHORED_MAIN": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+  },
+  "shot_features_applied_fixtures": 0,
+  "goal_rate_features_used": {
+    "none": 4
+  },
+  "legacy_comparison_status": {
+    "None": 4
+  },
+  "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
+}

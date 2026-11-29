@@ -1,6 +1,6 @@
 {
   "league": "Ligue 1",
-  "training_matches": 1780,
+  "training_matches": 1785,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "75b7d10193ec12c18505ed29b6259f0749ea238ce7332659610fe1d3344f0104",
-  "training_as_of_utc": "2026-11-28T14:31:16.545602+00:00",
+  "training_sha256": "632a067cb492673f6e22b77ebc63e2f1460a26e4ac2e42d1e3fb0b717c2ed73b",
+  "training_as_of_utc": "2026-11-29T14:33:08.430832+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 100,
-    "bbs_added_results": 1,
+    "bbs_confirmed_rows": 105,
+    "bbs_added_results": 6,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-11-28",
+    "cutoff_date": "2026-11-29",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1777,
-    "tune_start_date": "2025-11-29",
-    "audit_start_date": "2026-05-30",
-    "training_shot_matches": 1490,
-    "tuning_matches": 188,
-    "audit_matches": 95,
+    "tune_start_date": "2025-11-30",
+    "audit_start_date": "2026-05-31",
+    "training_shot_matches": 1493,
+    "tuning_matches": 185,
+    "audit_matches": 94,
     "audit_matchdays": 36,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.855340904815676,
-    "audit_candidate_poisson_score": 0.849903436094504,
-    "audit_gain": 0.005437468721172012,
-    "audit_gain_lower95": -0.0015455665323726175,
+    "audit_baseline_poisson_score": 0.857630473079518,
+    "audit_candidate_poisson_score": 0.8519123760186372,
+    "audit_gain": 0.005718097060880778,
+    "audit_gain_lower95": -0.0009645962415766402,
     "audit_baseline_briers": [
-      0.5856344518450756,
-      0.16298271232516923,
-      0.22762412157338904,
-      0.24199613224744354
+      0.5899255415058208,
+      0.1659850943673733,
+      0.2266022116139624,
+      0.2425935009525066
     ],
     "audit_candidate_briers": [
-      0.5841213311918717,
-      0.16228948217040765,
-      0.22382827419504758,
-      0.2405503919247623
+      0.5874550278817378,
+      0.16486463993361156,
+      0.22348127910435,
+      0.24130072203810493
     ],
     "audit_brier_order": [
       "1x2",
@@ -91,12 +91,12 @@
       "bootstrap_lower95_not_positive"
     ]
   },
-  "training_end": "2026-11-27",
+  "training_end": "2026-11-28",
   "fit_success": true,
-  "objective": 1596.07113502264,
-  "base": 0.2008965967096856,
-  "home_adv": 0.19726195617394157,
-  "rho": -0.042836301281888096,
+  "objective": 1610.6531340538702,
+  "base": 0.20546168283015648,
+  "home_adv": 0.19696719042122063,
+  "rho": -0.04262459604248991,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -105,15 +105,15 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 26,
-    "matches": 1780,
+    "matches": 1785,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-11-27"
+    "last_match_date": "2026-11-28"
   },
   "training_data_health": {
-    "training_end": "2026-11-27",
+    "training_end": "2026-11-28",
     "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
@@ -124,139 +124,31 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 8,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 18,
+  "additional_event_odds_calls_used_before_this_league": 8,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
+  "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640267636",
-      "event_id": "1640267636",
-      "home_team": "Angers",
-      "away_team": "RC Lens",
-      "kickoff_utc": "2026-11-28T16:15:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1640267637",
-      "event_id": "1640267637",
-      "home_team": "Le Havre",
-      "away_team": "Strasbourg",
-      "kickoff_utc": "2026-11-28T19:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1640265629",
-      "event_id": "1640265629",
-      "home_team": "Le Mans",
-      "away_team": "Lille",
-      "kickoff_utc": "2026-11-28T19:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1640267729",
-      "event_id": "1640267729",
-      "home_team": "Nice",
-      "away_team": "Troyes",
-      "kickoff_utc": "2026-11-28T19:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1640267634",
-      "event_id": "1640267634",
-      "home_team": "Paris Saint-Germain",
-      "away_team": "Lorient",
-      "kickoff_utc": "2026-11-28T19:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1640267730",
-      "event_id": "1640267730",
-      "home_team": "Auxerre",
-      "away_team": "Marseille",
-      "kickoff_utc": "2026-11-29T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640267635",
       "event_id": "1640267635",
       "home_team": "Toulouse",
       "away_team": "Rennes",
       "kickoff_utc": "2026-11-29T16:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -266,29 +158,33 @@
       "home_team": "Lyon",
       "away_team": "AS Monaco",
       "kickoff_utc": "2026-11-29T19:45:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 6,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 6,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 5,
-    "ANCHORED_MAIN": 2,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "ANCHORED_ALTERNATE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 8
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 8
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
