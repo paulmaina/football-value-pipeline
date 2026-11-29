@@ -1,11 +1,11 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 51,
+      "matches_scored": 61,
       "not_replayed:no corrected D distribution": 51,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0016312478069519683,
+    "d_pow2_minus_d_log_loss": 0.002296941874888106,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 146,
@@ -16,14 +16,14 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      0.0002011474066607277,
+      0.0013217258178243358,
       0.006279074107898501
     ],
     "log_loss": {
-      "D": 0.9201932376681276,
-      "D_pow2": 0.9218244854750796
+      "D": 0.918073772623864,
+      "D_pow2": 0.9203707144987522
     },
-    "matches": 51,
+    "matches": 61,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 2
@@ -435,22 +435,22 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 102,
+      "matches_scored": 112,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
     },
     "eligible": false,
     "interval_95": [
-      0.003489207312528783,
+      0.0025349231091364465,
       0.004118334232158044
     ],
     "log_loss": {
-      "v4": 0.9655270360566967,
-      "v5": 0.9693986538497844
+      "v4": 0.9604588526116075,
+      "v5": 0.9638703068781309
     },
-    "matches": 102,
+    "matches": 112,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.0038716177930877456,
+    "v5_minus_v4_log_loss": 0.0034114542665234023,
     "weeks": 2
   },
   "ucl_live_check": {
