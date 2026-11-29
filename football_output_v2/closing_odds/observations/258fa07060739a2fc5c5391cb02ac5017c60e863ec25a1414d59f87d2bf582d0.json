@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Barcelona",
+    "home_team": "Deportivo La Coruna",
+    "kickoff_utc": "2026-11-29T15:15:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1640273567"
+  },
+  "observed_at_utc": "2026-11-29T15:09:14.650182+00:00",
+  "payload": {
+    "away_team": "Barcelona",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-29T15:09:14Z",
+            "outcomes": [
+              {
+                "name": "Deportivo La Coruna",
+                "price": 11.25
+              },
+              {
+                "name": "Barcelona",
+                "price": 1.2433
+              },
+              {
+                "name": "Draw",
+                "price": 7.25
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-29T15:09:14Z",
+            "outcomes": [
+              {
+                "name": "Deportivo La Coruna",
+                "point": 2.0,
+                "price": 1.8696
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.0,
+                "price": 2.04
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-29T15:09:14Z",
+            "outcomes": [
+              {
+                "name": "Deportivo La Coruna",
+                "point": 1.0,
+                "price": 3.58
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 1.25,
+                "price": 2.76
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 1.5,
+                "price": 2.33
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 1.75,
+                "price": 2.1
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 2.25,
+                "price": 1.6711
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 2.5,
+                "price": 1.5376
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 2.75,
+                "price": 1.4098
+              },
+              {
+                "name": "Deportivo La Coruna",
+                "point": 3.0,
+                "price": 1.2825
+              },
+              {
+                "name": "Barcelona",
+                "point": -1.0,
+                "price": 1.3096
+              },
+              {
+                "name": "Barcelona",
+                "point": -1.25,
+                "price": 1.4673
+              },
+              {
+                "name": "Barcelona",
+                "point": -1.5,
+                "price": 1.6289
+              },
+              {
+                "name": "Barcelona",
+                "point": -1.75,
+                "price": 1.7874
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.25,
+                "price": 2.3
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.5,
+                "price": 2.54
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.75,
+                "price": 2.99
+              },
+              {
+                "name": "Barcelona",
+                "point": -3.0,
+                "price": 3.8
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-29T15:09:14Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.75,
+                "price": 1.9091
+              },
+              {
+                "name": "Under",
+                "point": 3.75,
+                "price": 1.9709
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-29T15:15:00Z",
+    "home_team": "Deportivo La Coruna",
+    "id": "1640273567",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 11.25,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.07898116489408523,
+      "selection": "home",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 7.25,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.1252145587426848,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2433,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.7958042763632299,
+      "selection": "away",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.04,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.00",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.00",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -3.00",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.99,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.75",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.54,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.50",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.25",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7874,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4673,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3096,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.76,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6711,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.25",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5376,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.50",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4098,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.75",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2825,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +3.00",
+      "updated_at_utc": "2026-11-29T15:09:14+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
