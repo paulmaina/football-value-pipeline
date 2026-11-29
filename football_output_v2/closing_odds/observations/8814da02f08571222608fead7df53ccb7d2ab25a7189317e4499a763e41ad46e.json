@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Villarreal",
+    "home_team": "Celta Vigo",
+    "kickoff_utc": "2026-11-29T17:30:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1640273566"
+  },
+  "observed_at_utc": "2026-11-29T17:24:09.882663+00:00",
+  "payload": {
+    "away_team": "Villarreal",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-29T17:24:09Z",
+            "outcomes": [
+              {
+                "name": "Celta Vigo",
+                "price": 2.54
+              },
+              {
+                "name": "Villarreal",
+                "price": 2.92
+              },
+              {
+                "name": "Draw",
+                "price": 3.47
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-29T17:24:09Z",
+            "outcomes": [
+              {
+                "name": "Celta Vigo",
+                "point": 0.0,
+                "price": 1.8333
+              },
+              {
+                "name": "Villarreal",
+                "point": 0.0,
+                "price": 2.11
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-29T17:24:09Z",
+            "outcomes": [
+              {
+                "name": "Celta Vigo",
+                "point": -1.0,
+                "price": 4.11
+              },
+              {
+                "name": "Celta Vigo",
+                "point": -0.75,
+                "price": 3.04
+              },
+              {
+                "name": "Celta Vigo",
+                "point": -0.5,
+                "price": 2.53
+              },
+              {
+                "name": "Celta Vigo",
+                "point": -0.25,
+                "price": 2.18
+              },
+              {
+                "name": "Celta Vigo",
+                "point": 0.25,
+                "price": 1.5988
+              },
+              {
+                "name": "Celta Vigo",
+                "point": 0.5,
+                "price": 1.4651
+              },
+              {
+                "name": "Celta Vigo",
+                "point": 0.75,
+                "price": 1.3289
+              },
+              {
+                "name": "Celta Vigo",
+                "point": 1.0,
+                "price": 1.2004
+              },
+              {
+                "name": "Villarreal",
+                "point": 1.0,
+                "price": 1.2695
+              },
+              {
+                "name": "Villarreal",
+                "point": 0.75,
+                "price": 1.4219
+              },
+              {
+                "name": "Villarreal",
+                "point": 0.5,
+                "price": 1.5848
+              },
+              {
+                "name": "Villarreal",
+                "point": 0.25,
+                "price": 1.7692
+              },
+              {
+                "name": "Villarreal",
+                "point": -0.25,
+                "price": 2.51
+              },
+              {
+                "name": "Villarreal",
+                "point": -0.5,
+                "price": 2.9
+              },
+              {
+                "name": "Villarreal",
+                "point": -0.75,
+                "price": 3.59
+              },
+              {
+                "name": "Villarreal",
+                "point": -1.0,
+                "price": 5.09
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-29T17:24:09Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 2.02
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.8696
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-29T17:30:00Z",
+    "home_team": "Celta Vigo",
+    "id": "1640273566",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.54,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.38550721646417774,
+      "selection": "home",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.47,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.28020748226468073,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.33428530127114164,
+      "selection": "away",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8333,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.09,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.59,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.9,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.51,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7692,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5848,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4219,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2695,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.04,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.53,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.18,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5988,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4651,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2004,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-29T17:24:09+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
