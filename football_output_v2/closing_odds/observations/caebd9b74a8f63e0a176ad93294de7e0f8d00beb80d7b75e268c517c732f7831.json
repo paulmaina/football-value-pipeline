@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Erzurum BB",
+    "home_team": "Fenerbahce",
+    "kickoff_utc": "2026-11-29T16:00:00+00:00",
+    "league": "Super Lig",
+    "odds_event_id": "1640923596"
+  },
+  "observed_at_utc": "2026-11-29T15:54:27.873431+00:00",
+  "payload": {
+    "away_team": "Erzurum BB",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-29T15:54:27Z",
+            "outcomes": [
+              {
+                "name": "Fenerbahce",
+                "price": 1.2227
+              },
+              {
+                "name": "Erzurum BB",
+                "price": 12.87
+              },
+              {
+                "name": "Draw",
+                "price": 6.93
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-29T15:54:27Z",
+            "outcomes": [
+              {
+                "name": "Fenerbahce",
+                "point": -1.75,
+                "price": 1.9346
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.75,
+                "price": 1.9524
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-29T15:54:27Z",
+            "outcomes": [
+              {
+                "name": "Fenerbahce",
+                "point": -2.75,
+                "price": 3.52
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -2.5,
+                "price": 2.89
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -2.25,
+                "price": 2.58
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -2.0,
+                "price": 2.25
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -1.5,
+                "price": 1.7194
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -1.25,
+                "price": 1.5155
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -1.0,
+                "price": 1.3106
+              },
+              {
+                "name": "Fenerbahce",
+                "point": -0.75,
+                "price": 1.2525
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 2.75,
+                "price": 1.3175
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 2.5,
+                "price": 1.4348
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 2.25,
+                "price": 1.5376
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 2.0,
+                "price": 1.6849
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.5,
+                "price": 2.19
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.25,
+                "price": 2.64
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.0,
+                "price": 3.57
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 0.75,
+                "price": 4.1
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-29T15:54:27Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8403
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 2.04
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-29T16:00:00Z",
+    "home_team": "Fenerbahce",
+    "id": "1640923596",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_turkey_super_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2227,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.8071606042480806,
+      "selection": "home",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 6.93,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.1271136596739776,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 12.87,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.06572573607794169,
+      "selection": "away",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9346,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.64,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5376,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4348,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.50",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3175,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.75",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.52,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.75",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.89,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.50",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7194,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5155,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3106,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2525,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-11-29T15:54:27+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
