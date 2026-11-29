@@ -50,14 +50,19 @@ a headline.
   compared with Pinnacle's no-vig share at the same line.
 - `*_scorelines_readable.csv` — ranked scorelines per match with a **Model** column:
   Research and Cagey (every score at 0.01% or more), then the benchmark's scorelines.
-- `league_predictions.xlsx` — tabs: Master shortlist, the shadow master with the same
-  columns (Previous master (shadow), the rollback baseline, while the strong-team master
-  is live; Old master (shadow) in runs before 23 Nov 2026), Value shortlist, Cagey tier,
-  then one tab per league with fixtures in
+- `master_shortlist_readable.csv` — the master's picks (since 28 Nov 2026 the previous
+  master, the only master list): Rank, Tier, Kickoff (UTC), League, Home, Away, Market to
+  bet, Price, Chance of profit, Cagey, Pinnacle and Research no-loss, Research gap, Market
+  price, Labels, On value shortlist, On cagey tier, Offered quote (UTC) and Research
+  disagreement (one line, only for picks the research view strongly disputes; the full
+  detail is in the report's "For inspection" section).
+- `league_predictions.xlsx` — tabs: Master shortlist (the readable master's columns),
+  Value shortlist, Cagey tier, then one tab per league with fixtures in
   the latest run. League tabs show both views, the lists, the best offer's verdict, the
   safest AH line and the benchmark's 1X2 last. Only the columns used to choose a bet are
-  shown; each tab's title line names the CSV with the full columns. Kickoff and quote
-  times are in Nairobi time (EAT, UTC+3); blanks carry a short reason. Refreshes and price
+  shown; each tab's title line names the CSV with the full columns. The master tab's
+  times are in UTC, as in the readable master; the other tabs' kickoff and quote times are
+  in Nairobi time (EAT, UTC+3); blanks carry a short reason. Refreshes and price
   checks rewrite the list tabs and keep the league tabs. Display only.
 - `*_backtest_bets_readable.csv` — historical selected bets, when backtest files exist.
 - `conservative_bet_shortlist_readable.csv` — shortlisted matches with

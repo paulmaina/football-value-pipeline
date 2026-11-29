@@ -5,7 +5,7 @@
       "covered_selections": 37,
       "mean_fair_close_ev": -0.019197941154740654,
       "mean_same_book_offered_price_clv": 0.019371207678824987,
-      "missing_selections": 575,
+      "missing_selections": 597,
       "pending_selections": 22,
       "positive_fair_close_ev": 11
     },
@@ -13,7 +13,7 @@
       "covered_selections": 0,
       "mean_fair_close_ev": null,
       "mean_same_book_offered_price_clv": null,
-      "missing_selections": 612,
+      "missing_selections": 634,
       "pending_selections": 22,
       "positive_fair_close_ev": 0
     },
@@ -21,16 +21,16 @@
       "covered_selections": 249,
       "mean_fair_close_ev": -0.02042073638149042,
       "mean_same_book_offered_price_clv": -0.0030208830937976682,
-      "missing_selections": 363,
+      "missing_selections": 385,
       "pending_selections": 22,
       "positive_fair_close_ev": 38
     }
   },
-  "frozen_selections": 634,
+  "frozen_selections": 656,
   "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
   "observations": 594,
   "rejected_files": [],
-  "reviewed_at_utc": "2026-11-29T08:36:56.008012+00:00",
+  "reviewed_at_utc": "2026-11-29T14:34:46.949936+00:00",
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "version": "local-closing-quotes-v4"
 }
