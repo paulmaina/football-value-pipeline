@@ -17,8 +17,8 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 270 | -2.1% | -2.6% to -1.5% | 27% | 652 | +0.9% | -4.3% to +6.1% |
-| per fixture (a match's picks averaged) | 171 | -2.1% | -2.8% to -1.3% | 23% | 336 | +1.5% | -4.3% to +7.3% |
+| per pick | 272 | -2.0% | -2.6% to -1.5% | 28% | 652 | +0.9% | -4.3% to +6.1% |
+| per fixture (a match's picks averaged) | 172 | -2.0% | -2.8% to -1.3% | 24% | 336 | +1.5% | -4.3% to +7.3% |
 
 665 picks on 344 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
@@ -308,8 +308,8 @@ Whole-fixture 1X2 multiclass Brier (n=546): 0.5569
 | 2026-W47 | per fixture (a match's picks averaged) | 34 | -2.6% | -4.1% to -1.1% | 21% | 62 | +5.7% | -10.4% to +21.7% |
 | 2026-W48 | per pick | 98 | -2.2% | -3.0% to -1.5% | 26% | 149 | -6.0% | -16.4% to +4.4% |
 | 2026-W48 | per fixture (a match's picks averaged) | 62 | -2.3% | -3.1% to -1.6% | 15% | 95 | -4.1% | -14.8% to +6.6% |
-| 2026-W49 | per pick | 0 | — | — | — | 0 | — | — |
-| 2026-W49 | per fixture (a match's picks averaged) | 0 | — | — | — | 0 | — | — |
+| 2026-W49 | per pick | 2 | +1.5% | — | 100% | 0 | — | — |
+| 2026-W49 | per fixture (a match's picks averaged) | 1 | +1.5% | — | 100% | 0 | — | — |
 
 ## Confidence calibration of shortlisted markets
 
@@ -327,9 +327,7 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-- PrimeiraLiga: football-data.org rate limited results requests (HTTP 429)
-- SerieA: football-data.org rate limited results requests (HTTP 429)
-- UCL: football-data.org rate limited results requests (HTTP 429)
+No provider errors detected.
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded

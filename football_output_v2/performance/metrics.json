@@ -2751,11 +2751,11 @@
         "fixtures_with_picks": 6,
         "per_fixture": {
           "clv": {
-            "independent_fixtures": 0,
-            "mean": null,
-            "median": null,
-            "n": 0,
-            "positive_share": null,
+            "independent_fixtures": 1,
+            "mean": 0.015202188823308815,
+            "median": 0.015202188823308815,
+            "n": 1,
+            "positive_share": 1.0,
             "standard_error": null,
             "t_stat": null
           },
@@ -2771,11 +2771,11 @@
         },
         "per_pick": {
           "clv": {
-            "independent_fixtures": 0,
-            "mean": null,
-            "median": null,
-            "n": 0,
-            "positive_share": null,
+            "independent_fixtures": 1,
+            "mean": 0.015202188823308815,
+            "median": 0.015202188823308815,
+            "n": 2,
+            "positive_share": 1.0,
             "standard_error": null,
             "t_stat": null
           },
@@ -2797,13 +2797,13 @@
     "fixtures_with_picks": 344,
     "per_fixture": {
       "clv": {
-        "independent_fixtures": 171,
-        "mean": -0.020668761496562937,
-        "median": -0.021013393103015643,
-        "n": 171,
-        "positive_share": 0.23391812865497075,
-        "standard_error": 0.003684377878441379,
-        "t_stat": -5.609837584115163
+        "independent_fixtures": 172,
+        "mean": -0.0204602094598195,
+        "median": -0.020820072041157572,
+        "n": 172,
+        "positive_share": 0.23837209302325582,
+        "standard_error": 0.0036688267399718026,
+        "t_stat": -5.576771788350177
       },
       "return": {
         "independent_fixtures": 336,
@@ -2817,13 +2817,13 @@
     },
     "per_pick": {
       "clv": {
-        "independent_fixtures": 171,
-        "mean": -0.020737936582772325,
-        "median": -0.019972559471700735,
-        "n": 270,
-        "positive_share": 0.2740740740740741,
-        "standard_error": 0.0028357018287130265,
-        "t_stat": -7.313158376804435
+        "independent_fixtures": 172,
+        "mean": -0.02047367095478644,
+        "median": -0.01945206396428595,
+        "n": 272,
+        "positive_share": 0.27941176470588236,
+        "standard_error": 0.00282765102454403,
+        "t_stat": -7.2405225316260164
       },
       "return": {
         "independent_fixtures": 336,
@@ -2843,12 +2843,8 @@
   },
   "prediction_1x2_multiclass_brier": 0.556861,
   "prediction_fixtures_graded": 546,
-  "provider_errors": {
-    "PrimeiraLiga": "football-data.org rate limited results requests (HTTP 429)",
-    "SerieA": "football-data.org rate limited results requests (HTTP 429)",
-    "UCL": "football-data.org rate limited results requests (HTTP 429)"
-  },
-  "reviewed_at_utc": "2026-11-30T17:27:07Z",
+  "provider_errors": {},
+  "reviewed_at_utc": "2026-11-30T17:38:45Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
