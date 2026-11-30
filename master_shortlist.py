@@ -150,13 +150,16 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
                    'live_only': 'old_only', **LIVE_RENAMES}
 
 
-def live_columns(fit: bool = False) -> List[str]:
+def live_columns(fit: bool = False, heads_up: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
-    decision rows carry fit_totals_line (master_reconciliation.columns_for)."""
+    decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
+    inputs (master_heads_up.SUMMARY_KEY, since 30 Nov 2026): its columns last, filled on ranked picks only."""
     import master_reconciliation as mr
     import master_inspection
-    return [LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit)] + list(master_inspection.COLUMNS)
+    import master_heads_up
+    return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit)] + list(master_inspection.COLUMNS)
+            + (list(master_heads_up.COLUMNS) if heads_up else []))
 
 
 def _renamed(value):
@@ -540,7 +543,9 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
     """The written live new-master file carries exactly the replayed one (every nominated offer, every column of
     live_columns()), with the same tolerances as matches()."""
     import master_reconciliation as mr
-    wanted = live_columns(all(c in expected.columns for c in mr.FIT_COLUMNS))
+    import master_heads_up
+    wanted = live_columns(all(c in expected.columns for c in mr.FIT_COLUMNS),
+                          all(c in expected.columns for c in master_heads_up.COLUMNS))
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -634,11 +639,17 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
 
 
 def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: Optional[pd.DataFrame] = None,
-                  cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None):
+                  cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None,
+                  heads_up: Optional[Mapping] = None):
     """The live master under live "previous": (frame, summary). Exactly new_live with no old master (the rule's
     reconcile, ranks, tiers, labels and inspection details on the same inputs), recorded as VERSION_PREVIOUS_LIVE with
-    the rule in 'rule'. The summary carries no overlap section: no other list runs."""
+    the rule in 'rule'. The summary carries no overlap section: no other list runs.
+
+    `heads_up`: the run's frozen heads-up inputs (master_heads_up.recorded(run summary); None for runs before 30 Nov
+    2026). With them, master_heads_up.COLUMNS are appended (filled on the ranked picks) and the summary gets their
+    counts; every other column, row and decision is the same either way (display and reporting only)."""
     import master_reconciliation as mr
+    import master_heads_up
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
                            version=VERSION_PREVIOUS_LIVE, status=PREVIOUS_LIVE_STATUS, note=PREVIOUS_LIVE_NOTE)
     info.pop(SUMMARY_RENAMES['overlap_with_live_master'], None)
@@ -646,6 +657,9 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
         pick.pop('in_old_master', None)
         pick.pop('old_master_same_offer', None)
     info['rule'] = mr.VERSION
+    if heads_up is not None:
+        frame = master_heads_up.annotate(frame, heads_up)
+        info['heads_up'] = json.loads(json.dumps(master_heads_up.summary(frame), default=str))
     return frame, info
 
 
@@ -664,8 +678,10 @@ def previous_release(decisions: pd.DataFrame, out_dir, run_summary: Mapping,
     master_strong.remove_shadow(out)
     run_summary.pop(RELEASE_STATUS_KEY, None)
     run_summary.pop(OLD_SUMMARY_KEY, None)
+    import master_heads_up
     frame, info = previous_live(decisions, run_summary.get('generated_at_utc'), predictions,
-                                run_summary.get('cagey_model_version'), cagey_settings(run_summary))
+                                run_summary.get('cagey_model_version'), cagey_settings(run_summary),
+                                master_heads_up.recorded(run_summary))
     frame.to_csv(out / FILE, index=False)
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2, default=str) + '\n', encoding='utf-8')
     run_summary['master_shortlist'] = info

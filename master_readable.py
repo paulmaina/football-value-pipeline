@@ -6,6 +6,10 @@ or recomputes anything. Grading, tracking and closing-line value read the raw fi
 
 "Research disagreement" folds the eight inspection columns into one short line, filled only for picks the research
 view strongly disputes (the `inspection_flag` label); the full detail stays in the report's "For inspection" section.
+
+"Heads-up" (since 30 Nov 2026; master_heads_up.py) is the raw `heads_up` cell: the verdict (RED FLAG, GREEN, MIXED or
+No flags), each pre-kickoff fact for (+) or against (-) the pick, then neutral context. Blank for runs recorded before
+it; its detailed fact columns stay in the raw file and the graded picks only.
 """
 from __future__ import annotations
 
@@ -14,7 +18,7 @@ from typing import Any, Callable, List, Mapping, Optional
 import pandas as pd
 
 COLUMNS = ['Rank', 'Tier (safe / fill / risky fill)', 'Kickoff (UTC)', 'League', 'Home', 'Away', 'Market to bet',
-           'Price', 'Chance of profit', 'Cagey no-loss', 'Pinnacle no-loss', 'Research no-loss',
+           'Price', 'Chance of profit', 'Cagey no-loss', 'Pinnacle no-loss', 'Research no-loss', 'Heads-up',
            'Research gap (points)', 'Market price (fair / below fair)', 'Labels', 'On value shortlist',
            'On cagey tier', 'Offered quote (UTC)', 'Research disagreement']
 # (readable column, raw column, kind): kinds are 'int', 'text', 'time', 'odds', 'pct', 'points', 'yes'; the last
@@ -26,6 +30,7 @@ FIELDS = [('Rank', 'new_master_rank', 'int'), ('Tier (safe / fill / risky fill)'
           ('Cagey no-loss', 'cagey_no_loss_probability', 'pct'),
           ('Pinnacle no-loss', 'pinnacle_no_loss_probability', 'pct'),
           ('Research no-loss', 'research_no_loss_probability', 'pct'),
+          ('Heads-up', 'heads_up', 'text'),
           ('Research gap (points)', 'gap_points', 'points'),
           ('Market price (fair / below fair)', 'market_price', 'text'), ('Labels', 'new_master_labels', 'text'),
           ('On value shortlist', 'in_value_shortlist', 'yes'), ('On cagey tier', 'in_cagey_tier', 'yes'),

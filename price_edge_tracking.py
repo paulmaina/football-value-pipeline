@@ -1243,6 +1243,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     tagged = grade(bind_event_ids(frozen_candidates(root, archive), archive), observations, records, clock)
     tier = grade(bind_event_ids(frozen_tier_picks(root, archive), archive), observations, records, clock)
     new_master = grade(bind_event_ids(frozen_new_master_picks(root, archive), archive), observations, records, clock)
+    import master_heads_up
+    if 'heads_up_price_selection_fair' in new_master:  # picks with a heads-up: selection-to-close move (grading only)
+        new_master['heads_up_close_move_points'] = master_heads_up.close_movement(new_master)
     # Live "previous" (Paul, 28 Nov 2026): the previous master is the only master list. The old and strong masters
     # are no longer graded or compared; their graded files stay as last written.
     alone = _live_list() == 'previous'
@@ -1309,6 +1312,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                        for t in TAGS}},
         'correction_monitoring': monitoring_summary(monitoring),
         'totals_line_fallback_review': totals_line_review({'cagey tier': tier, 'master': new_master}),
+        # Heads-up vs losses (since 30 Nov 2026; reporting only): each fact against the cagey prediction.
+        'master_heads_up_review': master_heads_up.review(new_master),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1643,6 +1648,8 @@ def report(summary: dict) -> str:
         lines += [f'| {k} | {_fmt(v)} |' for k, v in groups.items()] or ['| none | n/a |']
         lines.append('')
     lines += previous_master_report(summary)
+    import master_heads_up
+    lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))
     released = summary.get('live_master_list', 'old') == 'new'
     if released:  # the live (new) master first, then the old master in shadow
         lines += new_master_report(summary)

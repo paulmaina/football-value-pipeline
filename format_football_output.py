@@ -1272,10 +1272,12 @@ a headline.
   Research and Cagey (every score at 0.01% or more), then the benchmark's scorelines.
 - `master_shortlist_readable.csv` — the master's picks (since 28 Nov 2026 the previous
   master, the only master list): Rank, Tier, Kickoff (UTC), League, Home, Away, Market to
-  bet, Price, Chance of profit, Cagey, Pinnacle and Research no-loss, Research gap, Market
-  price, Labels, On value shortlist, On cagey tier, Offered quote (UTC) and Research
-  disagreement (one line, only for picks the research view strongly disputes; the full
-  detail is in the report's "For inspection" section).
+  bet, Price, Chance of profit, Cagey, Pinnacle and Research no-loss, Heads-up, Research
+  gap, Market price, Labels, On value shortlist, On cagey tier, Offered quote (UTC) and
+  Research disagreement (one line, only for picks the research view strongly disputes; the
+  full detail is in the report's "For inspection" section). Heads-up (since 30 Nov 2026):
+  RED FLAG, GREEN, MIXED or No flags, then each pre-kickoff fact for (+) or against (−)
+  the pick and neutral context; an alert to check a pick, not a verdict.
 - `league_predictions.xlsx` — tabs: Master shortlist (the readable master's columns),
   Value shortlist, Cagey tier, then one tab per league with fixtures in
   the latest run. League tabs show both views, the lists, the best offer's verdict, the

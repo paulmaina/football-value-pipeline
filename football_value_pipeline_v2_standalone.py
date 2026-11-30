@@ -3401,6 +3401,9 @@ class FootballValuePipelineV2(FootballValuePipeline):
             league,
             now=now,
         )
+        # The master heads-up's league table (display only) reads this same training history.
+        if league.key not in ('UCL', 'UEL'):
+            self._heads_up_histories = {**getattr(self, '_heads_up_histories', {}), league.name: history}
 
         # Bind validation to the same immutable input frame used for this fit.
         self._validation_history = history.copy(deep=True)
@@ -4625,6 +4628,18 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
     # Master shortlist: the run's 10 best bets, one per match (v28 only; information for a manual decision).
     # Other policies: no master list, and any copy seeded from an earlier run is removed.
     from master_shortlist import refresh as refresh_master
+    from price_edge_cagey_shortlist import POLICY as MASTER_POLICY
+    if selection_summary.get('selection_policy_version') == MASTER_POLICY:
+        # Heads-up (display and reporting only): freeze its pre-kickoff inputs in the run summary for the master and
+        # every replay of it. A failure leaves this run without a heads-up, never without a master.
+        try:
+            from master_heads_up import record as record_heads_up
+            record_heads_up(decisions, all_predictions, selection_summary, getattr(pipe, '_heads_up_histories', {}),
+                            args.cache_dir, online=getattr(args, 'research_free_sources', False))
+        except Exception as exc:
+            warnings.warn(f'Master heads-up unavailable ({type(exc).__name__}: {exc}); master unchanged')
+            selection_summary.pop('master_heads_up', None)
+            selection_summary['master_heads_up_error'] = f'{type(exc).__name__}: {exc}'
     refresh_master(decisions, out_dir, selection_summary, all_predictions)
     # Research v6 (CE3n) post-release check on runs with UCL fixtures (research_live_check): reporting only.
     try:

@@ -340,10 +340,12 @@ def _raw_check(raw):
                                              master_strong.load_config()['summary_file']) if (raw/name).exists()]
                 require(not shadows, f'Unexpected shadow master files beside the previous master: {shadows}')
                 require(live_info.get('rule') == mr.VERSION, 'Previous master live version and rule disagree')
+                import master_heads_up
                 previous_expected, previous_summary_expected = master_shortlist.previous_live(
                     decisions, summary.get('generated_at_utc'),
                     pd.read_csv(raw/'all_leagues_predictions.csv', low_memory=False),
-                    summary.get('cagey_model_version'), master_shortlist.cagey_settings(summary))
+                    summary.get('cagey_model_version'), master_shortlist.cagey_settings(summary),
+                    master_heads_up.recorded(summary))  # the run's frozen heads-up inputs (display only)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:

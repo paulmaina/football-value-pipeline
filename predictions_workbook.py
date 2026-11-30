@@ -381,6 +381,8 @@ def _utc_time(value: Any) -> Optional[float]:
     return round((stamp.replace(tzinfo=None) - datetime(1899, 12, 30)).total_seconds() / 86400, 10)
 
 
+# The Heads-up cell's fill by verdict (master_heads_up.VERDICTS): red, green, amber; "No flags" has none.
+HEADS_UP_FILLS = (('bad', 'RED FLAG'), ('good', 'GREEN'), ('warn', 'MIXED'))
 PREVIOUS_KINDS = {'int': 'int', 'text': 'text', 'time': 'datetime', 'odds': 'odds', 'pct': 'pct',
                   'points': 'points', 'yes': 'text'}
 
@@ -402,9 +404,10 @@ def readable_master_rows(files: MasterFiles) -> List[List[Any]]:
                 row.append(_number_or(value, reasons.get(name, lambda _: 'not recorded')(r)))
             elif kind == 'yes':
                 row.append('yes' if _yes(value) else 'no')
-            else:
-                row.append(str(value).strip() if xb.present(value) else ('' if column is None else 'none'
-                                                                          if name == 'Labels' else 'not recorded'))
+            else:  # Heads-up: blank for runs recorded before it (30 Nov 2026)
+                row.append(str(value).strip() if xb.present(value) else ('' if column is None or name == 'Heads-up'
+                                                                          else 'none' if name == 'Labels'
+                                                                          else 'not recorded'))
         rows.append(row)
     return rows
 
@@ -427,10 +430,10 @@ def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
         s.note(4, f'⚠️ {files.stale_warning}', 12, style='bad')
         start = 6
     kinds = [PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]
-    kinds[mrd.COLUMNS.index('Labels')] = kinds[-1] = 'wrap'
+    kinds[mrd.COLUMNS.index('Labels')] = kinds[mrd.COLUMNS.index('Heads-up')] = kinds[-1] = 'wrap'
     table = s.table(start, mrd.COLUMNS, readable_master_rows(files), kinds, freeze_columns=6, empty=empty,
                     widths={'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
-                            'Tier (safe / fill / risky fill)': 14})
+                            'Tier (safe / fill / risky fill)': 14, 'Heads-up': 60})
     tier = table.column_range('Tier (safe / fill / risky fill)')
     s.highlight(tier, 'good', 'equals', 'safe')
     s.highlight(tier, 'info', 'equals', 'fill')
@@ -442,6 +445,10 @@ def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     s.highlight(table.column_range('Research disagreement'), 'bad', 'begins', 'research')
     s.highlight(table.column_range('Research gap (points)'), 'bad', 'below', -4)
     s.highlight(table.column_range('Research gap (points)'), 'good', 'above', 4)
+    # Heads-up: the cell alone (never the row) by its verdict; "No flags" and blank cells stay unfilled.
+    heads_up = table.column_range('Heads-up')
+    for look, word in HEADS_UP_FILLS:
+        s.highlight(heads_up, look, 'begins', word)
 
 
 def master_tab(book: xb.Book, files: MasterFiles, run: str, which: str) -> None:
