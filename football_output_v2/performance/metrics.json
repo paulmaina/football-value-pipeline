@@ -2259,11 +2259,27 @@
         "half_wins": 0,
         "losses": 0,
         "no_loss_rate": null,
-        "pending": 7,
+        "pending": 1,
         "profit_per_unit_staked": null,
         "refunds": 0,
         "settled_with_odds": 0,
-        "total": 7,
+        "total": 1,
+        "win_rate": null,
+        "wins": 0
+      },
+      "2026-11-30T18:49:48.076617+00:00": {
+        "brier": null,
+        "flat_stake_roi": null,
+        "graded": 0,
+        "half_losses": 0,
+        "half_wins": 0,
+        "losses": 0,
+        "no_loss_rate": null,
+        "pending": 6,
+        "profit_per_unit_staked": null,
+        "refunds": 0,
+        "settled_with_odds": 0,
+        "total": 6,
         "win_rate": null,
         "wins": 0
       }
@@ -2614,12 +2630,12 @@
         "per_fixture": {
           "clv": {
             "independent_fixtures": 19,
-            "mean": -0.002345449709126478,
+            "mean": -0.002345449709126475,
             "median": -0.00706421580953102,
             "n": 19,
             "positive_share": 0.3684210526315789,
-            "standard_error": 0.010017396336900323,
-            "t_stat": -0.2341376571561537
+            "standard_error": 0.010017396336900321,
+            "t_stat": -0.23413765715615345
           },
           "return": {
             "independent_fixtures": 96,
@@ -2634,11 +2650,11 @@
         "per_pick": {
           "clv": {
             "independent_fixtures": 19,
-            "mean": -0.016160880624771442,
+            "mean": -0.01616088062477144,
             "median": -0.019746453302053157,
             "n": 49,
             "positive_share": 0.2653061224489796,
-            "standard_error": 0.006626657062396354,
+            "standard_error": 0.006626657062396353,
             "t_stat": -2.4387682164025084
           },
           "return": {
@@ -2706,12 +2722,12 @@
         "per_fixture": {
           "clv": {
             "independent_fixtures": 62,
-            "mean": -0.023422785418113528,
+            "mean": -0.023422785418113518,
             "median": -0.022052561207275778,
             "n": 62,
             "positive_share": 0.14516129032258066,
             "standard_error": 0.004028272823567331,
-            "t_stat": -5.814597581643175
+            "t_stat": -5.814597581643173
           },
           "return": {
             "independent_fixtures": 95,
@@ -2751,13 +2767,13 @@
         "fixtures_with_picks": 6,
         "per_fixture": {
           "clv": {
-            "independent_fixtures": 1,
-            "mean": 0.015202188823308815,
-            "median": 0.015202188823308815,
-            "n": 1,
-            "positive_share": 1.0,
-            "standard_error": null,
-            "t_stat": null
+            "independent_fixtures": 2,
+            "mean": -0.012240950471426926,
+            "median": -0.012240950471426926,
+            "n": 2,
+            "positive_share": 0.5,
+            "standard_error": 0.02744313929473574,
+            "t_stat": -0.44604774767058214
           },
           "return": {
             "independent_fixtures": 0,
@@ -2771,13 +2787,13 @@
         },
         "per_pick": {
           "clv": {
-            "independent_fixtures": 1,
-            "mean": 0.015202188823308815,
-            "median": 0.015202188823308815,
-            "n": 2,
-            "positive_share": 1.0,
-            "standard_error": null,
-            "t_stat": null
+            "independent_fixtures": 2,
+            "mean": -0.0030932373731816787,
+            "median": 0.0033747258695413507,
+            "n": 3,
+            "positive_share": 0.6666666666666666,
+            "standard_error": 0.02439390159532066,
+            "t_stat": -0.12680371612940491
           },
           "return": {
             "independent_fixtures": 0,
@@ -2797,13 +2813,13 @@
     "fixtures_with_picks": 344,
     "per_fixture": {
       "clv": {
-        "independent_fixtures": 172,
-        "mean": -0.0204602094598195,
-        "median": -0.020820072041157572,
-        "n": 172,
-        "positive_share": 0.23837209302325582,
-        "standard_error": 0.0036688267399718026,
-        "t_stat": -5.576771788350177
+        "independent_fixtures": 173,
+        "mean": -0.02057133015523188,
+        "median": -0.021013393103015643,
+        "n": 173,
+        "positive_share": 0.23699421965317918,
+        "standard_error": 0.003649250220515697,
+        "t_stat": -5.637138840077902
       },
       "return": {
         "independent_fixtures": 336,
@@ -2817,13 +2833,13 @@
     },
     "per_pick": {
       "clv": {
-        "independent_fixtures": 172,
-        "mean": -0.02047367095478644,
-        "median": -0.01945206396428595,
-        "n": 272,
-        "positive_share": 0.27941176470588236,
-        "standard_error": 0.00282765102454403,
-        "t_stat": -7.2405225316260164
+        "independent_fixtures": 173,
+        "mean": -0.02054403878926034,
+        "median": -0.019746453302053157,
+        "n": 273,
+        "positive_share": 0.2783882783882784,
+        "standard_error": 0.0028180003919527365,
+        "t_stat": -7.290289542871329
       },
       "return": {
         "independent_fixtures": 336,
@@ -2844,7 +2860,7 @@
   "prediction_1x2_multiclass_brier": 0.556861,
   "prediction_fixtures_graded": 546,
   "provider_errors": {},
-  "reviewed_at_utc": "2026-11-30T17:38:45Z",
+  "reviewed_at_utc": "2026-11-30T18:50:21Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
@@ -4265,6 +4281,22 @@
       "total": 7,
       "win_rate": null,
       "wins": 0
+    },
+    "2026-11-30T18:49:48.076617+00:00": {
+      "brier": null,
+      "flat_stake_roi": null,
+      "graded": 0,
+      "half_losses": 0,
+      "half_wins": 0,
+      "losses": 0,
+      "no_loss_rate": null,
+      "pending": 6,
+      "profit_per_unit_staked": null,
+      "refunds": 0,
+      "settled_with_odds": 0,
+      "total": 6,
+      "win_rate": null,
+      "wins": 0
     }
   },
   "run_provenance": {
@@ -4659,6 +4691,10 @@
     "2026-11-30T17:26:50.328001+00:00": {
       "first_snapshot_commit": "1c00cd55d67576b674f8e1272758bcf6545f3fd3",
       "generated_at_utc": "2026-11-30T17:26:50.328001+00:00"
+    },
+    "2026-11-30T18:49:48.076617+00:00": {
+      "first_snapshot_commit": "c33267781bdf162b6dd98dd20bc82e48e903f18d",
+      "generated_at_utc": "2026-11-30T18:49:48.076617+00:00"
     }
   },
   "shortlist": {
@@ -4685,17 +4721,17 @@
     "half_wins": 135,
     "losses": 620,
     "no_loss_rate": 0.720469,
-    "pending": 43,
+    "pending": 49,
     "profit_per_unit_staked": 55.80765,
     "refunds": 16,
     "settled_with_odds": 2218,
-    "total": 2261,
+    "total": 2267,
     "win_rate": 0.713255,
     "wins": 1582
   },
   "source": "football-data.org v4 FINISHED regulation-time scorelines; Europa: corroborated Cornerflick / Fixture Download league-phase scores",
   "status": "PARTIALLY_GRADED",
-  "tracked_prediction_runs": 98,
+  "tracked_prediction_runs": 99,
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "unique_shortlisted_fixtures": 344
 }
