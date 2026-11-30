@@ -1,0 +1,361 @@
+"""Command-line interface for the standalone football research collector."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from typing import Sequence
+
+from .collector import ResearchCollector
+from .config import CollectorConfig
+from .http_client import AccessBlockedError
+from .logging_utils import configure_logging
+from .providers import DiscoveryUnavailableError
+
+
+def _add_common_flags(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument(
+        "--provider",
+        default="fotmob",
+        help="Data provider name (default: fotmob).",
+    )
+    parser.add_argument(
+        "--data-dir",
+        default="data",
+        help="Root directory for raw, normalized, checkpoint, and report files (default: data).",
+    )
+    parser.add_argument(
+        "--delay",
+        type=float,
+        default=2.0,
+        help="Minimum delay in seconds between outbound HTTP requests (default: 2.0).",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=20.0,
+        help="HTTP request timeout in seconds (default: 20.0).",
+    )
+    parser.add_argument(
+        "--stale-hours",
+        type=float,
+        default=12.0,
+        help="Hours before a collected fixture is considered stale (default: 12.0).",
+    )
+    parser.add_argument(
+        "--log-level",
+        default="INFO",
+        choices=["DEBUG", "INFO", "WARNING", "ERROR"],
+        help="Logging verbosity (default: INFO).",
+    )
+    parser.add_argument(
+        "--log-json",
+        action="store_true",
+        help="Emit structured single-line JSON logs.",
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="fotmob_research",
+        description="Standalone football research data collector and feasibility toolkit.",
+    )
+    subparsers = parser.add_subparsers(dest="command")
+
+    # 1. collect-date
+    p_date = subparsers.add_parser(
+        "collect-date",
+        help="Collect research data for fixtures on a specified date (YYYYMMDD).",
+    )
+    _add_common_flags(p_date)
+    p_date.add_argument("--date", required=True, help="Date in YYYYMMDD format.")
+    p_date.add_argument("--max-matches", type=int, default=10, help="Max fixtures to collect.")
+    p_date.add_argument(
+        "--listing-file",
+        type=Path,
+        default=None,
+        help="Optional local match listing JSON file to use instead of remote listing.",
+    )
+    p_date.add_argument("--force", action="store_true", help="Ignore fresh cache and re-fetch.")
+
+    # 2. collect-fixture
+    p_fix = subparsers.add_parser(
+        "collect-fixture",
+        help="Collect research data for one or more fixture IDs or FotMob match URLs.",
+    )
+    _add_common_flags(p_fix)
+    p_fix.add_argument(
+        "--fixture",
+        dest="fixtures",
+        nargs="+",
+        required=True,
+        help="One or more FotMob match IDs, /matches/<slug>/<id> paths, or full URLs.",
+    )
+    p_fix.add_argument("--force", action="store_true", help="Ignore fresh cache and re-fetch.")
+
+    # 3. collect-league
+    p_league = subparsers.add_parser(
+        "collect-league",
+        help="Collect research data for a specified league and date (YYYYMMDD).",
+    )
+    _add_common_flags(p_league)
+    p_league.add_argument("--league", required=True, help="League ID or substring of league name.")
+    p_league.add_argument("--date", required=True, help="Date in YYYYMMDD format.")
+    p_league.add_argument("--max-matches", type=int, default=10, help="Max fixtures to collect.")
+    p_league.add_argument(
+        "--listing-file",
+        type=Path,
+        default=None,
+        help="Optional local match listing JSON file.",
+    )
+    p_league.add_argument("--force", action="store_true", help="Ignore fresh cache and re-fetch.")
+
+    # 4. collect-sitemap
+    p_site = subparsers.add_parser(
+        "collect-sitemap",
+        help="Discover public match URLs via FotMob's XML sitemap (Allow: /) and collect.",
+    )
+    _add_common_flags(p_site)
+    p_site.add_argument("--limit", type=int, default=5, help="Max fixtures from sitemap.")
+    p_site.add_argument("--sitemap-index", type=int, default=1, help="Sub-sitemap number (1-based).")
+    p_site.add_argument("--force", action="store_true", help="Ignore fresh cache and re-fetch.")
+
+    # 5. ingest-raw
+    p_raw = subparsers.add_parser(
+        "ingest-raw",
+        help="Normalize and store a locally saved raw match JSON file.",
+    )
+    _add_common_flags(p_raw)
+    p_raw.add_argument("--file", type=Path, required=True, help="Path to raw JSON file.")
+    p_raw.add_argument("--fixture-id", default=None, help="Optional explicit fixture ID.")
+
+    # 6. update-fixtures
+    p_upd = subparsers.add_parser(
+        "update-fixtures",
+        help="Update previously collected fixtures.",
+    )
+    _add_common_flags(p_upd)
+    p_upd.add_argument(
+        "--all",
+        dest="all_fixtures",
+        action="store_true",
+        help="Re-fetch all stored fixtures instead of only stale/failed ones.",
+    )
+    p_upd.add_argument("--max-fixtures", type=int, default=None, help="Limit number updated.")
+
+    # 7. report
+    p_rep = subparsers.add_parser(
+        "report",
+        help="Generate a readable JSON and Markdown data coverage report.",
+    )
+    _add_common_flags(p_rep)
+    p_rep.add_argument("--stem", default="coverage_report", help="Output report filename stem.")
+
+    # 8. inspect-fields
+    p_insp = subparsers.add_parser(
+        "inspect-fields",
+        help="Inspect documented provider fields or keys observed in stored fixtures.",
+    )
+    _add_common_flags(p_insp)
+    p_insp.add_argument(
+        "--fixture-id",
+        default=None,
+        help="Optional stored fixture ID to inspect normalized/raw fields from.",
+    )
+
+    # 9. export
+    p_exp = subparsers.add_parser(
+        "export",
+        help="Export collected normalized fixture records to JSON, JSONL, or CSV.",
+    )
+    _add_common_flags(p_exp)
+    p_exp.add_argument(
+        "--format",
+        dest="fmt",
+        default="json",
+        choices=["json", "jsonl", "csv"],
+        help="Export format (default: json).",
+    )
+    p_exp.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Output file path (default: <data-dir>/exports/fixtures.<format>).",
+    )
+
+    # 10. capabilities
+    p_cap = subparsers.add_parser(
+        "capabilities",
+        help="Print provider capabilities, auth support, and access constraints.",
+    )
+    _add_common_flags(p_cap)
+
+    return parser
+
+
+def _build_collector(args: argparse.Namespace) -> ResearchCollector:
+    cfg = CollectorConfig.from_env(data_dir=args.data_dir)
+    cfg.provider = args.provider
+    cfg.min_request_interval_seconds = args.delay
+    cfg.timeout_seconds = args.timeout
+    cfg.stale_after_hours = args.stale_hours
+    cfg.log_level = args.log_level
+    cfg.log_json = args.log_json
+    configure_logging(level=cfg.log_level, json_logs=cfg.log_json)
+    return ResearchCollector(config=cfg)
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    collector_override: ResearchCollector | None = None,
+) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    if not args.command:
+        parser.print_help()
+        return 0
+
+    collector = collector_override or _build_collector(args)
+
+    try:
+        if args.command == "capabilities":
+            payload = {
+                "capabilities": collector.provider.capabilities(),
+                "auth_support": collector.provider.auth_provider.describe_auth_support(),
+            }
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+            return 0
+
+        if args.command == "collect-date":
+            result = collector.collect_by_date(
+                date_str=args.date,
+                max_matches=args.max_matches,
+                listing_file=args.listing_file,
+                force_refresh=args.force,
+            )
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "collect-league":
+            result = collector.collect_by_league_date(
+                league=args.league,
+                date_str=args.date,
+                max_matches=args.max_matches,
+                listing_file=args.listing_file,
+                force_refresh=args.force,
+            )
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "collect-fixture":
+            result = collector.collect_fixtures(
+                fixture_refs=args.fixtures,
+                force_refresh=args.force,
+            )
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "collect-sitemap":
+            result = collector.collect_from_sitemap(
+                limit=args.limit,
+                sitemap_index=args.sitemap_index,
+                force_refresh=args.force,
+            )
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "ingest-raw":
+            rec = collector.ingest_raw_file(
+                raw_file=args.file,
+                fixture_id=args.fixture_id,
+            )
+            print(
+                json.dumps(
+                    {
+                        "fixture_id": rec.fixture_id,
+                        "collection_status": rec.collection_status,
+                        "missing_fields_count": len(rec.missing_fields),
+                    },
+                    indent=2,
+                )
+            )
+            return 0
+
+        if args.command == "update-fixtures":
+            result = collector.update_collected_fixtures(
+                stale_only=not args.all_fixtures,
+                max_fixtures=args.max_fixtures,
+            )
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "report":
+            report, json_path, md_path = collector.generate_coverage_report(stem=args.stem)
+            print(
+                json.dumps(
+                    {
+                        "summary": report["summary"],
+                        "key_availability": report["key_availability"],
+                        "json_report": str(json_path),
+                        "markdown_report": str(md_path),
+                    },
+                    indent=2,
+                )
+            )
+            return 0
+
+        if args.command == "inspect-fields":
+            if args.fixture_id:
+                norm_path = collector.storage.normalized_path(
+                    collector.provider.provider_name, args.fixture_id
+                )
+                if not norm_path.exists():
+                    print(f"No stored normalized record found for fixture {args.fixture_id!r}.", file=sys.stderr)
+                    return 1
+                rec = json.loads(norm_path.read_text(encoding="utf-8"))
+                out = {
+                    "fixture_id": rec["fixture_id"],
+                    "collection_status": rec["collection_status"],
+                    "present_sections": [
+                        k for k, v in rec.items() if k not in ("missing_fields", "errors") and v
+                    ],
+                    "missing_fields": rec.get("missing_fields", []),
+                    "field_provenance": rec.get("field_provenance", {}),
+                }
+                print(json.dumps(out, indent=2, ensure_ascii=False))
+            else:
+                catalog = collector.provider.known_fields_catalog()
+                print(json.dumps(catalog, indent=2, ensure_ascii=False))
+            return 0
+
+        if args.command == "export":
+            records = collector.storage.load_all_normalized(
+                provider=collector.provider.provider_name
+            )
+            out_path = args.output or (
+                collector.config.exports_dir / f"fixtures.{args.fmt}"
+            )
+            saved = collector.storage.export_records(records, out_path, fmt=args.fmt)
+            print(
+                json.dumps(
+                    {
+                        "exported_records": len(records),
+                        "format": args.fmt,
+                        "output_path": str(saved),
+                    },
+                    indent=2,
+                )
+            )
+            return 0
+
+    except (DiscoveryUnavailableError, AccessBlockedError, ValueError, FileNotFoundError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
