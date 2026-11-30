@@ -1,0 +1,48 @@
+{
+  "version": "master-cagey-first-v1",
+  "status": "offline candidate only (docs/plan.md, Phase 4e): nothing live reads this file. master_shortlist.csv, both shortlists, every probability, pick and stake are unchanged. Release is Paul's decision after the replay against today's master (evaluation/master_cagey_first/), through a reviewed PR.",
+  "decided": "Paul, 30 Nov 2026: fill the master from the cagey tier as far as possible, ranked by the best chance of winning the bet; research is a last resort only; edge is shown but never required (docs/plan.md, Phase 4e).",
+  "target_fixtures": 15,
+  "execution": {
+    "bookmaker": "Pinnacle",
+    "min_odds_exclusive": 1.2,
+    "max_odds_inclusive": 2.0,
+    "markets": "Asian Handicap from spreads/alternate_spreads, Home win, Away win, Double Chance 1X and X2 (master_selection_pinnacle_markets.allowed), Pinnacle prices only; today's timing and freshness checks (master_reconciliation.timing)."
+  },
+  "pool": "Every executable Pinnacle offer the cagey tier can score in the run, nominated by a list or not. No value-shortlist nomination route. Screens are tags only, never filters.",
+  "best_line": "Per match, the executable offer with the highest cagey no-loss chance (win + half win + push); ties: higher cagey profit chance (win + half win), then higher price, then kickoff, league, teams, market, side, line.",
+  "ranking": "Matches by their best line's cagey no-loss chance, then cagey profit chance, then price. One pick per match, at most target_fixtures. No edge gate and no below-fair exclusion: cagey expected return and the fair / below-fair label are shown only.",
+  "tiers": {
+    "safe_min_cagey_no_loss": 0.75,
+    "safe": "cagey no-loss >= 0.75",
+    "fill": "cagey no-loss below 0.75; filling continues down the cagey ranking until the target or until every match with a cagey view is used"
+  },
+  "research_fill": {
+    "label": "research fill – no cagey view",
+    "min_research_no_loss": 0.7,
+    "rule": "Last resort, only after every cagey-scored match is placed, and only for matches where the cagey tier has no view on any offer (fit failed or input missing). Executable offers with research no-loss >= 0.70 on the exact bet; per match the highest research no-loss, then research profit chance, then price; ranked below every cagey pick. Never replaces or outranks a cagey pick. No Pinnacle stand-in picks."
+  },
+  "research_labels": {
+    "rule": "On cagey picks research is a label only: it never adds, removes or reorders a pick. gap g = 100 x (research no-loss - cagey no-loss) on the exact bet.",
+    "agrees_max_abs_gap_points": 4.0,
+    "warning_max_gap_points": -8.0,
+    "warning": "research 8+ points below the cagey no-loss chance (flag only)"
+  },
+  "price_label": {
+    "rule": "'fair' when offered odds x (1 + Pinnacle's average margin) >= cagey fair odds (cagey fair odds = 1 + P(loss) / P(win), half results counted half), else 'below fair'. A label only.",
+    "pinnacle_average_margin": 0.026955172735899154
+  },
+  "screens": {
+    "rule": "Tags on offers (market_screens.screen_tags), from the fixture's Pinnacle prices; never filters, never an input to any probability.",
+    "ah_1_5": {"lines": [-1.5, 1.5], "rule": "the offer is an Asian Handicap +/-1.5 line"},
+    "balanced": {"min_odds": 2.0, "max_odds": 3.5, "rule": "both the home and away win odds in [2.00, 3.50] (price_edge_shortlist.tag_flags 'balanced')"},
+    "home_mid_favourite": {"min_home_odds": 1.8, "max_home_odds": 2.5, "min_line": 0.5, "rule": "home win odds in [1.80, 2.50]; tags home bets at line +0.5 and above (1X, home +0.75, +1, ...)"},
+    "away_favourite": {"min_away_odds": 1.5, "max_away_odds": 2.0, "min_line": 0.5, "rule": "away win odds in [1.50, 2.00]; tags away bets at line +0.5 and above (X2, away +0.75, +1, ...)"},
+    "home_strong_favourite": {"min_home_odds": 1.3, "max_home_odds": 1.5, "rule": "home win odds in [1.30, 1.50]; tags the Home win bet"},
+    "home_or_draw_short": {"min_odds": 1.2, "max_odds": 1.3, "rule": "Double Chance 1X odds in [1.20, 1.30]; tags the 1X bet (and its AH home +0.5 equivalent)"}
+  },
+  "review": {
+    "provisional": ["safe_min_cagey_no_loss", "research_fill.min_research_no_loss", "research_labels.warning_max_gap_points"],
+    "rule": "Thresholds are provisional. After 150 graded picks: hit rate (no-loss and full win), flat-stake ROI and CLV with 95% intervals (whole weeks resampled), separately for safe, fill and research fill."
+  }
+}
