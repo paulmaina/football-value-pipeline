@@ -123,8 +123,8 @@ class SwitchTests(OfflineQuotePolicyTestCase):
                                     'cagey_corrections': {
                                         'D': {'model_version': nm.PRODUCTION_VERSION, 'devig_method': 'proportional'},
                                         'D_pow2': {'model_version': nm.ONE_X_TWO_VERSION, 'devig_method': 'power'}},
-                                    # Totals-line fallback (plan Phase 3c): built behind a switch, off until Paul decides.
-                                    'totals_line_fallback': False})
+                                    # Totals-line fallback (plan Phase 3c): on since 30 Nov 2026 (Paul).
+                                    'totals_line_fallback': True})
         self.assertEqual(PRODUCTION_POLICY, v28.POLICY)
         self.assertIn(v27.POLICY, POLICIES)
 

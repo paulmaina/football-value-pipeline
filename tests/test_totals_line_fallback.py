@@ -189,13 +189,15 @@ class CaptureTests(OfflineQuotePolicyTestCase):
 
 
 class SelectionTests(OfflineQuotePolicyTestCase):
-    def test_off_by_default_the_fit_needs_the_2_5_pair(self):
+    def test_outside_a_run_scope_the_fit_needs_the_2_5_pair(self):
+        # The scope defaults to off: a caller that sets no switch (offline tools, runs recorded before it) never
+        # falls back. The live config switches it on for live runs (Paul, 30 Nov 2026).
         self.assertFalse(v27.totals_fallback_enabled())
         fit, info = v27.market_fit(v27.pinnacle_quotes(fixture()), NOW)
         self.assertFalse(fit.usable)
         self.assertEqual(fit.reasons, ['missing input: over_2_5'])
         self.assertIsNone(info['totals_line'])
-        self.assertFalse(v28.load_settings()[v27.TOTALS_FALLBACK_SETTING])
+        self.assertTrue(v28.load_settings()[v27.TOTALS_FALLBACK_SETTING])
 
     def test_switched_on_the_main_line_fits_whole_quarter_and_half_lines(self):
         for line in LINES:
@@ -384,6 +386,129 @@ class ArchivedRunTests(OfflineQuotePolicyTestCase):
         in_window = ~decisions.rejection_reasons.fillna('').str.contains('kickoff outside')
         missing = decisions.loc[in_window & decisions.fit_reasons.fillna('').str.contains('missing input: over_2_5')]
         self.assertEqual(sorted(missing.home_team.unique()), ['Deportivo La Coruna', 'TSG Hoffenheim'])
+
+
+def impossible_main_line(home='Impossible FC'):
+    """A fixture whose main totals line no Dixon-Coles grid can match beside its 1X2: 4.5 goals priced as near
+    certain in a match whose 1X2 says it is very likely to be level."""
+    data = fixture(home=home, main_line=4.5)
+    quotes = json.loads(data['price_edge_quotes'])
+    for q in quotes:
+        if q['market'] == 'h2h':
+            q['prices'] = {'home': 3.6, 'draw': 2.35, 'away': 3.6}
+        elif q['market_key'] == 'totals':
+            q['prices'] = {'over': 1.06, 'under': 9.5}
+    data['price_edge_quotes'] = json.dumps(quotes)
+    data['asian_handicap_offers'] = json.dumps(ah_pair(0.0, 1.95, 1.95, key='spreads'))
+    return data
+
+
+class ResidualFailureTests(OfflineQuotePolicyTestCase):
+    """A fallback fit that hits the 3pp residual limit fails closed and gets a line in the run summary."""
+
+    def test_the_summary_names_the_fixture_and_the_main_line_it_tried(self):
+        _, decisions, summary = build([*RunTests.ROWS(), impossible_main_line()], True)
+        rows = by_fixture(decisions)['Impossible FC']
+        self.assertFalse(rows.fit_usable.astype(bool).any())
+        self.assertTrue(rows.fit_totals_line.eq(4.5).all())
+        failures = summary[v28.TOTALS_FALLBACK_FAILURES]
+        self.assertEqual([(f['home_team'], f['main_line']) for f in failures], [('Impossible FC', 4.5)])
+        self.assertGreater(failures[0]['max_residual'], mi.MAX_RESIDUAL)
+        self.assertIn('main totals line 4.5', failures[0]['message'])
+        self.assertIn('failed closed', failures[0]['message'])
+        # No failure, no key.
+        _, _, clean = build(RunTests.ROWS(), True)
+        self.assertNotIn(v28.TOTALS_FALLBACK_FAILURES, clean)
+
+    def test_the_run_outcome_carries_one_note_per_failure(self):
+        import tempfile
+        from football_value_pipeline_v2_standalone import run_outcome
+        _, _, summary = build([impossible_main_line()], True)
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, 'conservative_bet_summary.json').write_text(json.dumps(summary, default=str), encoding='utf-8')
+            outcome = run_outcome(Path(tmp), 2)
+        self.assertEqual(outcome['notes'], [summary[v28.TOTALS_FALLBACK_FAILURES][0]['message']])
+
+
+def graded(n, line, hit_share, predicted, weeks=4, start='2026-12-07T15:00:00Z', profit=0.1, clv=0.01):
+    """`n` graded picks fitted on `line`, no-loss on the first hit_share of them, over `weeks` kickoff weeks."""
+    hits = round(n * hit_share)
+    kickoff = pd.Timestamp(start)
+    return pd.DataFrame({
+        'league': 'Bundesliga', 'home_team': [f'Home {line} {i}' for i in range(n)], 'away_team': 'Away',
+        'kickoff_utc': [(kickoff + pd.Timedelta(weeks=i % weeks)).isoformat() for i in range(n)],
+        'market_to_bet': 'Asian Handicap Away +1.5', 'bookmaker': 'Pinnacle', 'fit_totals_line': line,
+        'result_status': ['WON'] * hits + ['LOST'] * (n - hits), 'cagey_no_loss_probability': predicted,
+        'unit_profit': [profit] * hits + [-1.0] * (n - hits), 'clv': clv})
+
+
+class WeeklyReviewTests(unittest.TestCase):
+    def review(self, tier, master=None):
+        import price_edge_tracking as pet
+        return pet.totals_line_review({'cagey tier': tier, 'master': master if master is not None else pd.DataFrame()})
+
+    def test_fallback_picks_are_reported_apart_from_the_rest(self):
+        import price_edge_tracking as pet
+        tier = pd.concat([graded(12, 3.75, 0.75, 0.80, weeks=2), graded(30, 2.5, 0.8, 0.8),
+                          graded(5, None, 0.6, 0.7).assign(fit_totals_line=None)], ignore_index=True)
+        review = self.review(tier)
+        main, rest = review['pooled']['main line'], review['pooled']['rest']
+        self.assertEqual((main['n'], rest['n']), (12, 35))
+        self.assertAlmostEqual(main['no_loss_hit_rate'], 9 / 12)
+        self.assertAlmostEqual(main['cagey_no_loss_predicted'], 0.80)
+        self.assertEqual(review['status'], 'WAITING')
+        # Too few picks and weeks for intervals: point estimates only.
+        self.assertFalse(main['intervals'])
+        self.assertIsNone(main['roi']['low95'])
+        self.assertTrue(rest['intervals'])
+        self.assertIsNotNone(rest['clv']['low95'])
+        text = '\n'.join(pet.totals_line_lines(review))
+        self.assertIn('Totals-line fallback', text)
+        self.assertIn('pooled: main line (fallback) | 12 |', text)
+        self.assertIn('cagey tier: rest | 35 |', text)
+
+    def test_the_master_and_the_cagey_tier_are_pooled_without_counting_a_pick_twice(self):
+        picks = graded(30, 3.25, 0.8, 0.8)
+        review = self.review(picks, pd.concat([picks.iloc[:10], graded(25, 3.0, 0.8, 0.8)], ignore_index=True))
+        self.assertEqual(review['pooled']['main line']['n'], 55)
+        self.assertEqual(review['by_list']['master']['main line']['n'], 35)
+        self.assertEqual(review['status'], 'REVIEWED: KEEP')
+        self.assertFalse(review['switch_off'])
+
+    def test_a_hit_rate_clearly_below_the_prediction_recommends_switching_it_off(self):
+        import model_activity as ma
+        review = self.review(graded(60, 3.75, 0.5, 0.85, weeks=6))
+        self.assertEqual(review['status'], 'SWITCH OFF RECOMMENDED')
+        self.assertTrue(review['switch_off'])
+        self.assertLess(review['pooled']['main line']['hit_minus_predicted']['high95'], 0)
+        self.assertIn('totals_line_fallback to false', review['message'])
+        # Below the review size it only waits, however poor the hit rate.
+        self.assertEqual(self.review(graded(40, 3.75, 0.5, 0.85, weeks=6))['status'], 'WAITING')
+        summary = {'totals_line_fallback_review': review}
+        check = ma.totals_fallback_check(summary)
+        self.assertEqual((check['status'], check['data']['switch_off']), ('SWITCH OFF RECOMMENDED', True))
+        events = ma.review_events([], None, summary, when='2027-01-11T08:00:00Z')
+        self.assertEqual([e['key'] for e in events], ['review:totals_line_fallback'])
+
+    def test_the_activity_line_waits_until_there_are_fallback_picks(self):
+        import model_activity as ma
+        check = ma.totals_fallback_check({'totals_line_fallback_review': self.review(graded(3, 3.75, 1.0, 0.8))})
+        self.assertEqual(check['status'], 'waiting (3 of 50 graded fallback picks)')
+        self.assertIsNone(ma.totals_fallback_check({}))
+
+
+class SwitchStateTests(unittest.TestCase):
+    def test_the_live_switch_is_on_and_in_the_activity_switch_state(self):
+        import model_activity as ma
+        root = Path(__file__).resolve().parents[1]
+        state = ma.switch_state(root / 'master_shortlist_config.json', root / 'research_config.json',
+                                root / 'cagey_correction_config.json')
+        self.assertIs(state['cagey_totals_line_fallback'], True)
+        self.assertTrue(ma.switch_settings_text(state).endswith('totals-line fallback on'))
+        # The release PR logged the switch, so a forecast run finds nothing changed.
+        log = ma.read(root / ma.LOG)
+        self.assertIsNone(ma.switch_event(ma.last(log, 'switches')['data']['state_after'], state))
+        self.assertIsNotNone(ma.last(log, 'release:cagey totals-line fallback'))
 
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 211 graded picks with mean CLV -2.19% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-11-30T11:55:13.213430+00:00. Frozen v27 picks: 573.
+Reviewed 2026-11-30T13:28:26.870392+00:00. Frozen v27 picks: 573.
 
 **Mean CLV vs Pinnacle close:** -2.19% ± 0.56% (n=211). **Flat-stake profit per bet:** +0.51% ± 5.81% (n=569).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -247,6 +247,19 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 | below fair | -2.43% ± 0.63% (n=168) | -0.25% ± 6.23% (n=380) |
 | n/a | -2.19% ± 0.56% (n=211) | +0.51% ± 5.81% (n=569) |
 | value | +1.97% ± 2.79% (n=8) | +21.67% ± 25.55% (n=17) |
+
+## Totals-line fallback (on since 30 Nov 2026)
+
+Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the rest. Status: **WAITING** (0 of 50 fallback picks graded). Rule: graded picks whose fit used the main totals line, pooled over the cagey tier and the master; reviewed at 50: switch off recommended when the no-loss hit rate minus the cagey no-loss prediction has a week-resampled 95% interval entirely below zero. Intervals (95%, whole kickoff weeks resampled) once 20 picks over 3 weeks are graded.
+
+| picks | graded | weeks | no-loss hit rate | cagey no-loss predicted | hit minus predicted | flat-stake ROI | mean CLV |
+|---|---|---|---|---|---|---|---|
+| pooled: main line (fallback) | 0 | 0 | n/a | n/a | n/a | n/a | n/a |
+| pooled: rest | 441 | 3 | 74.4% | 73.1% | +1.5 pts (-4.6 to +6.3) | +0.3% (-4.4 to +5.6) | -2.2% (-2.7 to -0.6) |
+| cagey tier: main line (fallback) | 0 | 0 | n/a | n/a | n/a | n/a | n/a |
+| cagey tier: rest | 397 | 3 | 75.1% | 73.0% | +2.0 pts (-2.6 to +6.3) | +0.7% (-5.2 to +5.6) | -2.2% (-2.9 to -0.6) |
+| master: main line (fallback) | 0 | 0 | n/a | n/a | n/a | n/a | n/a |
+| master: rest | 132 | 2 | 74.2% | 77.3% | -2.3 pts | -2.4% | -2.4% |
 
 ## Tagged candidates (narrow-margin hypothesis)
 
