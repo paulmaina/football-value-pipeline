@@ -647,6 +647,7 @@ def report(summary) -> str:
         ['Verdict', *[rules[v]['verdict'] for v in SHARPENED]]])
     L += ['', 'S2 and REF are scored by the same rule for comparison; only S1 could pass. Holdout not scored: that, and '
           'any release, are Paul\'s decisions.', '']
+    L += reading_lines(summary)
     L += step0_lines()
     L += ['## Step 1: the transform', '',
           '`cagey_margin_sharpen.py` works on the final corrected cagey margin distribution (D_pow2 after its correction '
@@ -704,6 +705,49 @@ def verdict_sentence(summary) -> str:
     text += 'Every condition of the declared rule holds.' if not failed else \
         'Conditions not met: ' + ', '.join(failed) + '.'
     return text
+
+
+def reading_lines(summary) -> list:
+    """The plain-language reading of the figures (no new numbers: everything comes from the summary)."""
+    d, acc = summary['fit_drift'], summary['accuracy']
+    g = {b: acc[b]['gain_vs_today'] for b in ('validation', 'pinnacle', 'bet365')}
+    m = summary['master']['validation']
+    c, cal = m['vs_today']['S1'], m['calibration']
+    stats = m['stats']['TODAY']
+    bands = len(cal['TODAY']['no_loss']['bands'])
+    pin_slope = summary['master']['pinnacle']['calibration']['TODAY']['no_loss']['slope']
+    b365_slope = summary['master']['bet365']['calibration']['TODAY']['no_loss']['slope']
+    return ['### Plain-language reading', '',
+            f"- **S1 barely moves the cagey tier.** The goal-margin likelihood asks for almost no shift of the mean "
+            f"margin: s is {d['S1']['min']:.3f}-{d['S1']['max']:.3f} across months ({d['S1']['validation_min']:.3f}-"
+            f"{d['S1']['validation_max']:.3f} in the validation months). Its AH all-lines gain x1000 is "
+            f"{_ci(g['validation']['S1'][PRIMARY])} on all validation, {_ci(g['pinnacle']['S1'][PRIMARY])} "
+            f"Pinnacle-priced and {_ci(g['bet365']['S1'][PRIMARY])} Bet365-priced: about the same as today.",
+            f"- **Master:** S1 changes {c['changes']['picks_changed']} of {c['changes']['picks_candidate']} picks "
+            f"({c['changes']['picks_changed_share'] * 100:.1f}%): on the same match mostly a neighbouring line (e.g. "
+            f"away +1.00 -> +1.25) or the other side (e.g. home +2.00 -> away 0.00), the rest a different match; with {c['changes']['safe_to_fill']} safe -> fill and {c['changes']['fill_to_safe']} "
+            f"fill -> safe moves. No-loss rate {_diff(c['no_loss_difference'])}, full-win rate "
+            f"{_diff(c['full_win_difference'])}, return {_diff(c['return_difference'])}, CLV "
+            f"{_diff(c['clv_difference'], digits=2)}.",
+            f"- **Why (b) fails:** S1's slopes on its own picks are no-loss {cal['S1']['no_loss']['slope']:.3f} (today "
+            f"{cal['TODAY']['no_loss']['slope']:.3f}) and profit {cal['S1']['profit']['slope']:.3f} (today "
+            f"{cal['TODAY']['profit']['slope']:.3f}); both must be closer to 1. These slopes are unstable: the "
+            f"master's picks are safe plus lines at about {stats['mean_price']:.2f} whose no-loss chances sit in "
+            f"{bands} probability band, so a slope fitted across them swings widely (today's no-loss slope is "
+            f"{pin_slope:.2f} on the Pinnacle part and {b365_slope:.2f} on the Bet365 part). The levels are right: "
+            'forecast and observed no-loss agree within about a point for every view.',
+            f"- **Spread, not location.** S2 and REF (a {d['S2']['validation_min']:.3f}-{d['S2']['validation_max']:.3f} "
+            f"and {d['REF']['validation_min']:.3f}-{d['REF']['validation_max']:.3f} in the validation months) sharpen "
+            f"the spread of the distribution rather than shift its mean. They gain on the goal margin (S2 "
+            f"{_ci(g['validation']['S2']['margin_log_loss'])}, REF {_ci(g['validation']['REF']['margin_log_loss'])}), "
+            f"less clearly on AH all lines (S2 {_ci(g['validation']['S2'][PRIMARY])}, REF "
+            f"{_ci(g['validation']['REF'][PRIMARY])}), and they also fail (b). That points the slight flatness PR #248 "
+            'and #250 saw at the spread of the margins rather than at how far favourites sit from the draw; it is a '
+            'reading, not a tested claim.',
+            f"- **Master picks are all off the main line** (main-line share {stats['main_line_share'] * 100:.0f}%): "
+            'safe picks need no-loss of at least 0.75, which the main line rarely gives. Their prices are therefore '
+            "estimated (M's fair odds plus Pinnacle's AH margin), and their CLV (about -2.5% for every view) is mostly "
+            'that built-in margin; the differences between views are what matter, and they are near zero.', '']
 
 
 def step0_lines() -> list:
@@ -901,7 +945,14 @@ def main(argv=None) -> int:
     parser.add_argument('--output', default=str(ROOT / 'evaluation' / 'cagey_margin_sharpen'))
     parser.add_argument('--fits', default=str(cms.FITS))
     parser.add_argument('--workers', type=int, default=8)
+    parser.add_argument('--report-only', action='store_true',
+                        help='rewrite report.md from the saved summary.json; computes nothing')
     args = parser.parse_args(argv)
+    if args.report_only:
+        out = Path(args.output)
+        summary = json.loads((out / 'summary.json').read_text(encoding='utf-8'))
+        (out / 'report.md').write_text(report(summary), encoding='utf-8')
+        return 0
     declaration = declaration_record()
     cfg = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
     rcfg = mr.load_config()
@@ -972,7 +1023,9 @@ def main(argv=None) -> int:
     (out / 'summary.json').write_text(json.dumps(summary, indent=1, default=_json) + '\n', encoding='utf-8')
     (out / 'report.md').write_text(report(summary), encoding='utf-8')
     for v in SHARPENED:
-        print(f"{v}: {rules[v]['verdict']} ({', '.join(k for k, x in rules[v].items() if x is False)})")
+        failed = [k for k in ('a_accuracy', 'b_master_calibration', 'c_draw', 'd_master_clv',
+                              'pinnacle_not_clearly_worse') if not rules[v][k]]
+        print(f"{v}: {rules[v]['verdict']} (not met: {', '.join(failed) or 'none'})")
     return 0
 
 

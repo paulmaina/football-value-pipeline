@@ -199,6 +199,7 @@ class OfflineOnlyTest(unittest.TestCase):
         self.assertEqual(models['S1'][0], models['D_pow2'][0])
         self.assertEqual(models['S1'][1], models['D_pow2'][1])
         self.assertIn('cagey_margin_sharpen.py', eh.SETUP_FILES)
+        self.assertIn('cagey_margin_sharpen_fits.json', eh.SETUP_FILES)
 
     def test_harness_s1_grid_is_d_pow2_tilted_by_the_months_fit(self):
         grid = np.outer([.25, .4, .2, .1, .05], [.45, .3, .15, .1])
@@ -206,6 +207,18 @@ class OfflineOnlyTest(unittest.TestCase):
         np.testing.assert_array_equal(tilted, cms.tilt_grid(grid, 1.18))
         with self.assertRaises(ValueError):
             eh.margin_sharpened_grid('S1', grid, '2025-09-14', lambda name, date: None)
+
+    def test_committed_fits_use_only_earlier_matches(self):
+        fits = json.loads(cms.FITS.read_text(encoding='utf-8'))
+        self.assertEqual(fits['bounds'], list(cms.BOUNDS))
+        self.assertEqual(set(fits['fits']), set(cms.TRANSFORMS))
+        for name, months in fits['fits'].items():
+            self.assertTrue(months, name)
+            for month, entry in months.items():
+                self.assertLess(entry['training_last_date'], month, (name, month))
+                self.assertTrue(cms.BOUNDS[0] <= entry['parameter'] <= cms.BOUNDS[1])
+        self.assertEqual(cms.parameter_for('S1', '2025-09-14'), fits['fits']['S1']['2025-09-01']['parameter'])
+        self.assertIsNone(cms.parameter_for('S1', '2021-09-14'))
 
     def test_the_validation_declaration_is_not_a_holdout_declaration(self):
         path = REPO / 'evaluation' / 'declarations' / 'cagey_margin_sharpen_s1_validation.json'

@@ -219,7 +219,7 @@ SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benc
                'research_low_score.py', 'understat_history.py', 'understat_team_aliases.json',
                'research_sharpen.py', 'research_low_score_sharpen.py', 'research_rate_calibration.py',
                'elo_ratings.py', 'narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json',
-               'cagey_margin_sharpen.py')
+               'cagey_margin_sharpen.py', 'cagey_margin_sharpen_fits.json')
 CALIBRATION_MIN_BIN = 30  # diagnostics' smallest reported band; the release rule's own minimum is in the config
 CAGEY_EVENT_CANDIDATES = ('D', 'M')  # calib rows carry their margin distribution for rule cagey-events-v1
 # What decides a declared verdict; a declaration without one is log-loss superiority.
