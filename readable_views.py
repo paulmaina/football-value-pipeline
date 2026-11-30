@@ -142,6 +142,8 @@ class CageySettings:
             self.corrections = pecs.correction_models(self.settings, self.model)
             self.strict = pecs.timing_rule(self.settings) == pecs.TIMING_RULE_CUTOFF
             self.method = pecs.devig_method(self.settings)
+            import price_edge_shortlist as v27
+            self.totals_fallback = v27.recorded_totals_fallback(self.settings)
         except (OSError, ValueError, KeyError, TypeError) as exc:
             self.error = f'cagey settings unavailable ({type(exc).__name__}: {exc})'
 
@@ -158,13 +160,16 @@ def cagey_view(row: Mapping, clock, cagey: Optional[CageySettings]) -> Dict[str,
     from cagey_market_basis import over_probability
     from cagey_tier_v3 import corrected_grid
     pin = v27.pinnacle_quotes(row)
-    missing = [name for name, key in (('1X2', 'h2h'), ('O/U 2.5', 'ou25')) if pin.get(key) is None]
-    if missing:
-        return {'reason': f"no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle {' or '.join(missing)} quote)"}
-    fit, fit_info = v27.market_fit(pin, clock, cagey.strict)
-    name = None if cagey.live is None else cagey.live[pecs.correction_scope(row.get('league'))]
-    name, model, method, cagey_fit, cagey_info, fallback = pecs.cagey_basis(
-        name, cagey.corrections, pin, fit, fit_info, clock, cagey.strict, cagey.method)
+    with v27.totals_fallback_scope(cagey.totals_fallback):  # the run's switch, as its cagey tier ran
+        main_line = v27.fallback_totals(pin, clock, cagey.strict) is not None
+        missing = [name for name, key in (('1X2', 'h2h'), ('O/U 2.5', 'ou25'))
+                   if pin.get(key) is None and not (key == 'ou25' and main_line)]
+        if missing:
+            return {'reason': f"no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle {' or '.join(missing)} quote)"}
+        fit, fit_info = v27.market_fit(pin, clock, cagey.strict)
+        name = None if cagey.live is None else cagey.live[pecs.correction_scope(row.get('league'))]
+        name, model, method, cagey_fit, cagey_info, fallback = pecs.cagey_basis(
+            name, cagey.corrections, pin, fit, fit_info, clock, cagey.strict, cagey.method)
     context = pecs.corrected_context(pin, cagey_fit, cagey_info, model, method) if model is not None else None
     if context is None:
         reasons = '; '.join(dict.fromkeys([*fit.reasons, *fit_info['fit_a'].reasons])) or 'no usable fit'

@@ -66,7 +66,8 @@ class PreviousReleaseTest(unittest.TestCase):
             live = pd.read_csv(Path(out) / master_shortlist.FILE)
             summary = json.loads((Path(out) / master_shortlist.SUMMARY_FILE).read_text(encoding='utf-8'))
         self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE]))
-        self.assertEqual(list(live.columns), master_shortlist.live_columns())
+        # fit_totals_line follows the run's decision rows (runs that record the totals-line fallback switch).
+        self.assertEqual(list(live.columns), master_shortlist.live_columns(mr.has_fit_columns(decisions)))
         self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_PREVIOUS_LIVE).all())
         info = run['master_shortlist']
         self.assertEqual(info, summary)

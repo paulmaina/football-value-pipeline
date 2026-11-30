@@ -123,10 +123,13 @@ CONFIG = Path(__file__).with_name('cagey_correction_config.json')
 SWITCHES = ('cagey_correction_enabled', 'cagey_tier_enabled')
 # Everything a replay needs from a run's summary to reproduce its selection.
 REPLAY_SETTINGS = (*SWITCHES, 'cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets',
-                   'cagey_correction_live', 'cagey_corrections')
+                   'cagey_correction_live', 'cagey_corrections', v27.TOTALS_FALLBACK_SETTING)
 # Rules the live config must state (load_settings). Each has a default for replaying old run summaries, which in
 # the live config would silently bring back an older rule (cagey_correction_live: D everywhere, undoing D_pow2).
-LIVE_REQUIRED = ('cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets', 'cagey_correction_live')
+LIVE_REQUIRED = ('cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets', 'cagey_correction_live',
+                 v27.TOTALS_FALLBACK_SETTING)
+# Summary key counting the fixtures by the totals line that fed their fit (runs that record the switch only).
+TOTALS_FALLBACK_COUNTS = 'totals_line_fallback_fixtures'
 # The cagey correction live per scope (module docstring, WHICH CORRECTION). A run that records no
 # cagey_correction_live used D, the proportional grid with the run's model, everywhere.
 CORRECTION_D = 'D'
@@ -343,6 +346,8 @@ def load_settings(path: Optional[Path] = None) -> Dict[str, object]:
                 'excluded_markets': excluded_markets(data)}
     settings.update(cagey_correction_live=data['cagey_correction_live'],
                     cagey_corrections=data.get('cagey_corrections'))
+    # The totals-line fallback switch (price_edge_shortlist.fallback_totals); off unless Paul switches it on.
+    settings[v27.TOTALS_FALLBACK_SETTING] = v27.recorded_totals_fallback(data)
     # Refuse a bad switch or pairing when the config is read, not halfway through a run.
     correction_models(settings, nm.load(data['model_version']))
     return settings
@@ -406,12 +411,17 @@ def corrected_context(pin: Mapping, fit: mi.Fit, fit_info: Mapping, model: Mappi
     fitted on that method's grid (narrow_margin.require_method)."""
     nm.require_method(model, method)
     source = fit if fit.usable else fit_info['fit_a'] if fit_info['fit_a'].usable else None
-    if source is None or pin['h2h'] is None or pin['ou25'] is None:
+    fallback = fit_info.get('totals_line') not in (None, 2.5)
+    if source is None or pin['h2h'] is None or (pin['ou25'] is None and not fallback):
         return None
     margins, probs = mi.margin_distribution(source.matrix)
     p_home, p_draw, p_away = mi.devig_three_way(*pin['h2h'][:3], method=method)
-    inputs = {'p_over_2_5': mi.devig_two_way(*pin['ou25'][:2], method=method)[0], 'p_home': p_home, 'p_away': p_away,
-              'p_draw': p_draw}
+    if fit_info.get('totals_line') in (None, 2.5):
+        p_over = mi.devig_two_way(*pin['ou25'][:2], method=method)[0]
+    else:
+        # Totals-line fallback: no usable 2.5 pair, so the correction reads the fitted grid's P(over 2.5).
+        p_over = mi.model_inputs(source.matrix, None)['over_2_5']
+    inputs = {'p_over_2_5': p_over, 'p_home': p_home, 'p_away': p_away, 'p_draw': p_draw}
     p2, p3 = nm.corrected_tails(model, nm.margin_tail(margins, probs, 2), nm.margin_tail(margins, probs, 3), inputs)
     corrected = nm.correct_distribution(margins, probs, p2, p3)
     spec = nm.one_x_two(model)
@@ -1062,8 +1072,21 @@ def build_shortlist(predictions: pd.DataFrame, as_of, market_reliability=None, e
     """
     lookahead = (shortlist_window.DEFAULT_HOURS if settings is None
                  else settings.get('shortlist_lookahead_hours', shortlist_window.LEGACY_HOURS))
-    with shortlist_window.scope(lookahead):
+    settings = settings if settings is not None else load_settings()
+    with shortlist_window.scope(lookahead), v27.totals_fallback_scope(v27.recorded_totals_fallback(settings)):
         return _build_shortlist(predictions, as_of, market_reliability, execution_policy, settings, model, monitor)
+
+
+def totals_line_counts(decisions: pd.DataFrame) -> Dict[str, int]:
+    """Fixtures by the totals line that fed their fit: 2.5, another line (the fallback) or none."""
+    from performance_tracking import fixture_key
+    if not len(decisions):
+        return {'fitted_on_2_5': 0, 'fitted_on_main_line': 0, 'no_totals_line': 0}
+    lines = decisions.assign(_fixture=decisions.apply(fixture_key, axis=1)).groupby('_fixture', sort=True)[
+        v27.TOTALS_LINE_COLUMN].first()
+    lines = pd.to_numeric(lines, errors='coerce')
+    return {'fitted_on_2_5': int(lines.eq(2.5).sum()), 'fitted_on_main_line': int((lines.notna() & lines.ne(2.5)).sum()),
+            'no_totals_line': int(lines.isna().sum())}
 
 
 def _build_shortlist(predictions, as_of, market_reliability, execution_policy, settings, model, monitor):
@@ -1077,6 +1100,9 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
     policy = load_policy() if execution_policy is None else validate_policy(dict(execution_policy))
     cost = policy['per_stake_cost_bps'] / 10000 if execution_version == EXECUTION_VERSION else 0.0
     switched_on = settings['cagey_correction_enabled'] or settings['cagey_tier_enabled']
+    # Runs that record the totals-line fallback switch (on or off) carry the fit_totals_line column; older runs don't.
+    totals_recorded = settings.get(v27.TOTALS_FALLBACK_SETTING) is not None
+    fit_columns = [v27.TOTALS_LINE_COLUMN] if totals_recorded else []
     per_market = value_rule(settings) in (VALUE_RULE_PER_MARKET, *PROFIT_RULES)
     group = dict(group_column='value_market_group') if per_market else {}
     groups = VALUE_GROUP_COLUMNS if per_market else []
@@ -1086,8 +1112,8 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
             predictions, as_of, market_reliability, policy,
             transform=make_transform(None, settings, cost=cost, policy=policy) if uses_transform else None,
             extra_columns=[*VALUE_COLUMNS, *TIER_COLUMNS, *groups,
-                           *(EXECUTION_COLUMNS if execution_version == EXECUTION_VERSION else [])]
-            if uses_transform else (), cutoff=timing_rule(settings) == TIMING_RULE_CUTOFF, **group)
+                           *(EXECUTION_COLUMNS if execution_version == EXECUTION_VERSION else []), *fit_columns]
+            if uses_transform else fit_columns, cutoff=timing_rule(settings) == TIMING_RULE_CUTOFF, **group)
     else:
         model = model or (nm.load(settings['model_version']) if settings.get('model_version') else nm.production_model())
         live = correction_live(settings)
@@ -1096,7 +1122,7 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
             transform=make_transform(model, settings, monitor, cost, policy=policy),
             extra_columns=[*VALUE_COLUMNS, *tier_columns(tier_rule(settings)), *groups,
                            *(EXECUTION_COLUMNS if execution_version == EXECUTION_VERSION else []),
-                           *(SHADOW_COLUMNS if live is not None else [])],
+                           *(SHADOW_COLUMNS if live is not None else []), *fit_columns],
             cutoff=timing_rule(settings) == TIMING_RULE_CUTOFF, **group)
         if live is not None:
             # Recorded so replays reproduce it; runs before 17 Nov 2026 record nothing and used D everywhere.
@@ -1152,6 +1178,10 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
                                    'are never corrected.')
     # Reporting only: how cagey_tier_list labels the shared probability columns, so replays reproduce the file.
     summary['cagey_tier_labels_version'] = TIER_LABELS_VERSION
+    if totals_recorded:
+        # Recorded so replays reproduce it; runs before the switch existed record nothing and ran with it off.
+        summary[v27.TOTALS_FALLBACK_SETTING] = v27.recorded_totals_fallback(settings)
+        summary[TOTALS_FALLBACK_COUNTS] = totals_line_counts(decisions)
     if execution_version == EXECUTION_VERSION:
         summary['price_edge_execution_version'] = EXECUTION_VERSION
     if timing_rule(settings) != TIMING_RULE_SKEW:

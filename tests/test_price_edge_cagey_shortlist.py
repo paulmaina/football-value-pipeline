@@ -122,7 +122,9 @@ class SwitchTests(OfflineQuotePolicyTestCase):
                                     'cagey_correction_live': {'domestic': 'D_pow2', 'european': 'D'},
                                     'cagey_corrections': {
                                         'D': {'model_version': nm.PRODUCTION_VERSION, 'devig_method': 'proportional'},
-                                        'D_pow2': {'model_version': nm.ONE_X_TWO_VERSION, 'devig_method': 'power'}}})
+                                        'D_pow2': {'model_version': nm.ONE_X_TWO_VERSION, 'devig_method': 'power'}},
+                                    # Totals-line fallback (plan Phase 3c): built behind a switch, off until Paul decides.
+                                    'totals_line_fallback': False})
         self.assertEqual(PRODUCTION_POLICY, v28.POLICY)
         self.assertIn(v27.POLICY, POLICIES)
 
@@ -395,7 +397,8 @@ class CageyTierTests(OfflineQuotePolicyTestCase):
         self.assertGreater(pick.uncorrected_matrix_fair_odds, pick.corrected_fair_odds)
         # The tier never changes the value tier.
         value_only, _, _ = run(data, settings={**VALUE_ONLY, 'value_rule': v28.load_settings()['value_rule']})
-        tier_only = v28.tier_columns(v28.TIER_RULE_NARROW)
+        # fit_totals_line: written where the settings record the totals-line fallback switch (the live config does).
+        tier_only = [*v28.tier_columns(v28.TIER_RULE_NARROW), v27.TOTALS_LINE_COLUMN]
         self.assertTrue(selected.drop(columns=tier_only, errors='ignore')
                         .equals(value_only.drop(columns=tier_only, errors='ignore')))
         self.assertEqual(bool(tier.iloc[0].in_value_tier), len(selected) > 0)

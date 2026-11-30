@@ -1,0 +1,235 @@
+{
+  "generated_by": "scripts/totals_line_fallback_check.py",
+  "last_kickoff": "2026-11-23T23:59:59+00:00",
+  "odds_window": [
+    1.2,
+    2.0
+  ],
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 20261130
+  },
+  "closing_inventory": {
+    "observations": 609,
+    "pinnacle": 609,
+    "main_not_2_5": 494,
+    "with_2_5_pair": 116,
+    "with_main_ah": 58,
+    "matches": 10
+  },
+  "snapshot_matches_with_2_5_and_1_5": 65,
+  "snapshot_matches_with_2_5_and_other_main_line": 0,
+  "exact": {
+    "label": "Exact: the 2.5 pair against Pinnacle's main totals line (closing observations)",
+    "matches": 10,
+    "bets": 93,
+    "weeks": [
+      "2026-W45"
+    ],
+    "skipped": {
+      "no_result": 0,
+      "fit_2_5_unusable": 0,
+      "fit_other_unusable": 0,
+      "no_bets": 0
+    },
+    "leagues": {
+      "Premier League": 3,
+      "La Liga": 2,
+      "Super Lig": 2,
+      "Ligue 1": 1,
+      "Eredivisie": 1,
+      "Bundesliga": 1
+    },
+    "other_lines": {
+      "2.75": 7,
+      "2.25": 1,
+      "3.25": 1,
+      "3.0": 1
+    },
+    "no_loss": {
+      "log_loss_2_5": 0.6423072424625342,
+      "log_loss_other": 0.6424407827321839,
+      "difference_by_week": {
+        "mean": 0.0001335402696496041,
+        "low": null,
+        "high": null,
+        "units": 1,
+        "unit": "week"
+      },
+      "difference_by_match": {
+        "mean": 0.0001335402696496041,
+        "low": -0.00015482445922440811,
+        "high": 0.0004123252754699219,
+        "units": 10,
+        "unit": "match"
+      },
+      "calibration_2_5": {
+        "mean_forecast": 0.6641191486350035,
+        "observed": 0.6344086021505376,
+        "slope": 0.8148897639063418,
+        "intercept": -0.014005590850548325
+      },
+      "calibration_other": {
+        "mean_forecast": 0.6642137905464788,
+        "observed": 0.6344086021505376,
+        "slope": 0.8122444656398696,
+        "intercept": -0.012597172637418007
+      },
+      "abs_probability_difference": {
+        "mean": 0.00012895903904191743,
+        "median": 2.220446049250313e-16,
+        "p95": 0.0008240913864379085,
+        "max": 0.0008612114943357119
+      },
+      "mean_signed_difference": 9.464191147527921e-05
+    },
+    "profit": {
+      "log_loss_2_5": 0.6521969336392657,
+      "log_loss_other": 0.6523086635832275,
+      "difference_by_week": {
+        "mean": 0.00011172994396171741,
+        "low": null,
+        "high": null,
+        "units": 1,
+        "unit": "week"
+      },
+      "difference_by_match": {
+        "mean": 0.00011172994396171741,
+        "low": -6.206893381688444e-05,
+        "high": 0.00028730728825992216,
+        "units": 10,
+        "unit": "match"
+      },
+      "calibration_2_5": {
+        "mean_forecast": 0.610323361635177,
+        "observed": 0.6021505376344086,
+        "slope": 0.8615340578634743,
+        "intercept": 0.023030672206595625
+      },
+      "calibration_other": {
+        "mean_forecast": 0.6103843025477357,
+        "observed": 0.6021505376344086,
+        "slope": 0.8591184473617646,
+        "intercept": 0.023836572817748536
+      },
+      "abs_probability_difference": {
+        "mean": 7.868623076407019e-05,
+        "median": 1.1102230246251565e-16,
+        "p95": 0.0007191651400883842,
+        "max": 0.0008612114943357119
+      },
+      "mean_signed_difference": 6.094091255872071e-05
+    },
+    "cagey_score_abs_difference": {
+      "mean": 0.0007258556795997406,
+      "max": 0.001378182077390988
+    }
+  },
+  "proxy": {
+    "label": "Proxy: the 2.5 pair against the 1.5 pair from the same capture (run snapshots)",
+    "matches": 63,
+    "bets": 581,
+    "weeks": [
+      "2026-W45",
+      "2026-W47",
+      "2026-W48"
+    ],
+    "skipped": {
+      "no_result": 2,
+      "fit_2_5_unusable": 0,
+      "fit_other_unusable": 0,
+      "no_bets": 0
+    },
+    "leagues": {
+      "UEFA Europa League": 16,
+      "Super Lig": 12,
+      "Eredivisie": 8,
+      "Primeira Liga": 8,
+      "La Liga": 7,
+      "Premier League": 4,
+      "Serie A": 4,
+      "Ligue 1": 4
+    },
+    "other_lines": {
+      "1.5": 63
+    },
+    "no_loss": {
+      "log_loss_2_5": 0.6193729028294328,
+      "log_loss_other": 0.6187542414865206,
+      "difference_by_week": {
+        "mean": -0.0006186613429121292,
+        "low": -0.0007343994519352834,
+        "high": 0.00020768019083276083,
+        "units": 3,
+        "unit": "week"
+      },
+      "difference_by_match": {
+        "mean": -0.0006186613429121292,
+        "low": -0.0017136462935149284,
+        "high": 0.0004251767378252403,
+        "units": 63,
+        "unit": "match"
+      },
+      "calibration_2_5": {
+        "mean_forecast": 0.6618688768833053,
+        "observed": 0.6471600688468159,
+        "slope": 1.1452925010071175,
+        "intercept": -0.16133619479717265
+      },
+      "calibration_other": {
+        "mean_forecast": 0.6625760795600261,
+        "observed": 0.6471600688468159,
+        "slope": 1.1563214285669339,
+        "intercept": -0.17222061534524644
+      },
+      "abs_probability_difference": {
+        "mean": 0.0014125111529332559,
+        "median": 2.88782437389834e-05,
+        "p95": 0.00861146751048758,
+        "max": 0.016348673590140583
+      },
+      "mean_signed_difference": 0.0007072026767207656
+    },
+    "profit": {
+      "log_loss_2_5": 0.652240674122819,
+      "log_loss_other": 0.6515904208737723,
+      "difference_by_week": {
+        "mean": -0.0006502532490468038,
+        "low": -0.0007699175559593258,
+        "high": 0.00018523577219537428,
+        "units": 3,
+        "unit": "week"
+      },
+      "difference_by_match": {
+        "mean": -0.0006502532490468038,
+        "low": -0.0018224382050307803,
+        "high": 0.00048130603564759715,
+        "units": 63,
+        "unit": "match"
+      },
+      "calibration_2_5": {
+        "mean_forecast": 0.6067738531401504,
+        "observed": 0.5903614457831325,
+        "slope": 0.9700072171344989,
+        "intercept": -0.05950981724058183
+      },
+      "calibration_other": {
+        "mean_forecast": 0.607272470671185,
+        "observed": 0.5903614457831325,
+        "slope": 0.9794229162034533,
+        "intercept": -0.0656392281837085
+      },
+      "abs_probability_difference": {
+        "mean": 0.0012852543827877962,
+        "median": 3.3306690738754696e-16,
+        "p95": 0.008462344488850304,
+        "max": 0.016348673590140583
+      },
+      "mean_signed_difference": 0.0004986175310344778
+    },
+    "cagey_score_abs_difference": {
+      "mean": 0.004225903546855919,
+      "max": 0.015293021361435788
+    }
+  }
+}

@@ -27,6 +27,8 @@ from __future__ import annotations
 
 import json
 import math
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Dict, List, Mapping, Optional, Tuple
 
 import numpy as np
@@ -61,7 +63,43 @@ REFERENCES = {'a': 'Pinnacle same AH line', 'b': 'Pinnacle equivalent market', '
 NO_REFERENCE = 'no Pinnacle reference'
 NO_OFFER = 'no offered quote at an allowed bookmaker'
 # Totals lines kept from the captured responses: 2.5 feeds the fit; 1.5 is priced by v28's per-market rule.
+# Pinnacle's main totals line (the `totals` market) is also kept whatever its point, under the same freshness rule:
+# it feeds the fit only through the totals-line fallback below, and only when the switch is on.
 CAPTURED_TOTAL_POINTS = (2.5, 1.5)
+# Totals-line fallback (cagey_correction_config.json `totals_line_fallback`; default off). On: a fixture whose
+# Pinnacle O/U 2.5 pair is missing, stale or stamped after the clock is fitted on Pinnacle's fresh main totals line
+# instead (market_implied: P(over L) settled on the total-goals distribution). The 2.5 pair always wins when it is
+# usable, so every fixture that fits without the fallback keeps exactly the same fit. A run records the switch in its
+# summary (price_edge_cagey_shortlist); a run that records none ran with it off, and replays the same way.
+TOTALS_FALLBACK_SETTING = 'totals_line_fallback'
+TOTALS_LINE_COLUMN = 'fit_totals_line'
+_TOTALS_FALLBACK: ContextVar = ContextVar('totals_line_fallback', default=False)
+
+
+def totals_fallback_enabled() -> bool:
+    return _TOTALS_FALLBACK.get()
+
+
+@contextmanager
+def totals_fallback_scope(enabled: bool):
+    """market_fit uses the totals-line fallback inside this scope only when `enabled` is True."""
+    if not isinstance(enabled, bool):
+        raise ValueError('totals_line_fallback must be true or false')
+    token = _TOTALS_FALLBACK.set(enabled)
+    try:
+        yield
+    finally:
+        _TOTALS_FALLBACK.reset(token)
+
+
+def recorded_totals_fallback(record: Optional[Mapping]) -> bool:
+    """The totals-line fallback switch a run summary (or settings mapping) records; none recorded means off."""
+    value = (record or {}).get(TOTALS_FALLBACK_SETTING)
+    if value is None:
+        return False
+    if not isinstance(value, bool):
+        raise ValueError('totals_line_fallback must be true or false')
+    return value
 OUTPUT_COLUMNS = [
     'kickoff_utc', 'league', 'home_team', 'away_team', 'balanced', 'low_total', 'high_draw', 'even_odds',
     'pinnacle_draw_probability', 'pinnacle_over_2_5_probability', 'handicap_line', 'handicap_side', 'side_role',
@@ -135,11 +173,24 @@ def capture_quotes(payload: Mapping, clock, market_keys) -> List[Dict[str, objec
             if clock is not None and not quote_is_fresh(stamp, clock):
                 continue
             points = CAPTURED_TOTAL_POINTS if 'totals' in key else (None,)
+            if key == 'totals' and name == 'Pinnacle':
+                points = (*points, *_other_points(market))
             for point in points:
                 quote = _capture_one(market, key, point, names, wanted, name, stamp)
                 if quote is not None:
                     out.append(quote)
     return out
+
+
+def _other_points(market: Mapping) -> Tuple[float, ...]:
+    """The points of a totals market other than CAPTURED_TOTAL_POINTS, ascending (Pinnacle's main line)."""
+    found = set()
+    for outcome in market.get('outcomes') or []:
+        point = outcome.get('point') if isinstance(outcome, dict) else None
+        if isinstance(point, (int, float)) and not isinstance(point, bool) and math.isfinite(point) \
+                and point not in CAPTURED_TOTAL_POINTS:
+            found.add(point)
+    return tuple(sorted(found))
 
 
 def _capture_one(market, key, point, names, wanted, name, stamp) -> Optional[Dict[str, object]]:
@@ -186,12 +237,22 @@ def pinnacle_quotes(row: Mapping) -> Dict[str, object]:
 
     Prefers the per-book `price_edge_quotes` capture; runs captured before it
     existed fall back to fields that are Pinnacle by construction.
+
+    `totals_main` is Pinnacle's main totals line (point, over, under, stamp) from the `totals` market, whatever its
+    point (the newest, then the most balanced, if a run merged two); only the totals-line fallback reads it.
     """
-    out: Dict[str, object] = {'h2h': None, 'ou25': None, 'ou15': None, 'ah': {}, 'dnb': None, 'main_line': None}
+    out: Dict[str, object] = {'h2h': None, 'ou25': None, 'ou15': None, 'ah': {}, 'dnb': None, 'main_line': None,
+                              'totals_main': None}
+    mains = []
     for quote in _json_list(row.get('price_edge_quotes')):
         if not isinstance(quote, dict) or quote.get('bookmaker') != 'Pinnacle':
             continue
         prices, stamp = quote.get('prices') or {}, quote.get('last_update_utc')
+        if quote.get('market') == 'totals' and quote.get('market_key') == 'totals':
+            pair, point = (_price(prices.get('over')), _price(prices.get('under'))), quote.get('point')
+            if all(pair) and isinstance(point, (int, float)) and not isinstance(point, bool) and math.isfinite(point):
+                when = quote_utc(stamp) or pd.Timestamp.min.tz_localize('UTC')
+                mains.append(((when, -abs(1 / pair[0] - 1 / pair[1]), -float(point)), (float(point), *pair, stamp)))
         if quote.get('market') == 'h2h':
             triple = tuple(_price(prices.get(k)) for k in ('home', 'draw', 'away'))
             if all(triple):
@@ -233,6 +294,8 @@ def pinnacle_quotes(row: Mapping) -> Dict[str, object]:
         # The quoted main line; when deduplication kept only the alternate
         # copy of it, the most balanced Pinnacle pair (which is the main line).
         out['main_line'] = min(main)[2]
+    if mains:
+        out['totals_main'] = max(mains, key=lambda m: m[0])[1]
     return out
 
 
@@ -320,6 +383,28 @@ def _overround(*prices) -> float:
 FUTURE_INPUT_REASON = 'input timestamped after evaluation'
 
 
+def _observable(stamp, now: pd.Timestamp, cutoff: bool) -> bool:
+    """Fresh at `now` and, under the cutoff rule, not stamped after it."""
+    when = quote_utc(stamp)
+    return quote_is_fresh(stamp, now) and not (cutoff and when is not None and when > now)
+
+
+def fallback_totals(pin: Mapping, now: pd.Timestamp, cutoff: bool = False) -> Optional[tuple]:
+    """Pinnacle's main totals line (point, over, under, stamp) when the totals-line fallback applies, else None.
+
+    It applies only with the switch on (totals_fallback_scope), when the O/U 2.5 pair is missing, stale or (cutoff)
+    stamped after `now`, and the main line is another point and itself fresh and observable at `now`. A usable 2.5
+    pair always wins, so a fixture that fits on 2.5 keeps exactly that fit."""
+    if not totals_fallback_enabled():
+        return None
+    ou, main = pin.get('ou25'), pin.get('totals_main')
+    if ou is not None and _observable(ou[2], now, cutoff):
+        return None
+    if main is None or main[0] == 2.5 or not _observable(main[3], now, cutoff):
+        return None
+    return main
+
+
 def market_fit(pin: Mapping, now: pd.Timestamp, cutoff: bool = False,
                method: str = mi.DEVIG_PROPORTIONAL) -> Tuple[mi.Fit, Dict[str, object]]:
     """Fit B on Pinnacle's current 1X2, O/U 2.5 and main AH line.
@@ -328,13 +413,24 @@ def market_fit(pin: Mapping, now: pd.Timestamp, cutoff: bool = False,
     ranking, settlement, staking, correction or monitoring figure can depend on a future quote.
     `method`: how the margin is removed from the three markets (market_implied.DEVIG_METHODS). Live is
     proportional; the others are offline candidates only.
+    With the totals-line fallback on, Pinnacle's main totals line replaces an unusable O/U 2.5 pair
+    (fallback_totals; its input is named 'totals'). fit_info['totals_line'] is the line that fed the fit:
+    2.5, the fallback line, or None when there was none.
     """
     h2h, ou, line = pin['h2h'], pin['ou25'], pin['main_line']
     ah = (line, *pin['ah'][line][:2]) if line is not None else None
-    targets = mi.targets_from_prices(h2h[:3] if h2h else None, ou[:2] if ou else None, ah, method=method)
-    stamps = {'h2h': h2h[3] if h2h else None, 'ou25': ou[2] if ou else None,
+    fallback = fallback_totals(pin, now, cutoff)
+    if fallback is None:
+        targets = mi.targets_from_prices(h2h[:3] if h2h else None, ou[:2] if ou else None, ah, method=method)
+        totals_key, totals_prices, totals_stamp = 'ou25', (ou[:2] if ou else None), (ou[2] if ou else None)
+        totals_line = 2.5 if ou else None
+    else:
+        targets = mi.targets_from_prices(h2h[:3] if h2h else None, None, ah, method=method, totals=fallback[:3])
+        totals_key, totals_prices, totals_stamp = 'totals', fallback[1:3], fallback[3]
+        totals_line = fallback[0]
+    stamps = {'h2h': h2h[3] if h2h else None, totals_key: totals_stamp,
               'ah_main': pin['ah'][line][2] if line is not None else None}
-    groups = {'h2h': h2h[:3] if h2h else None, 'ou25': ou[:2] if ou else None,
+    groups = {'h2h': h2h[:3] if h2h else None, totals_key: totals_prices,
               'ah_main': pin['ah'][line][:2] if line is not None else None}
     stale = [k for k, v in stamps.items() if groups[k] is not None and not quote_is_fresh(v, now)]
     low, high = PINNACLE_OVERROUND
@@ -356,7 +452,7 @@ def market_fit(pin: Mapping, now: pd.Timestamp, cutoff: bool = False,
         fit_a.usable = False
         fit_a.reasons.append(FUTURE_INPUT_REASON + ': ' + ', '.join(k for k in future if k != 'ah_main'))
     return result, {'stamps': [s for s in stamps.values() if s], 'input_stamps': stamps, 'fit_a': fit_a,
-                    'overrounds': {k: _overround(*g) for k, g in groups.items() if g}}
+                    'overrounds': {k: _overround(*g) for k, g in groups.items() if g}, 'totals_line': totals_line}
 
 
 def reference(side: str, line: float, pin: Mapping, fit: mi.Fit, fit_info: Mapping) -> Optional[Dict[str, object]]:
@@ -510,6 +606,8 @@ def fixture_base(row: Mapping, pin: Mapping, fit: mi.Fit, fit_info: Mapping, now
     base.update(evaluated_at_utc=now.isoformat(), selection_policy_version=POLICY, per_stake_cost=0.0,
                 fit_usable=fit.usable, fit_reasons='; '.join(fit.reasons), fit_max_residual=fit.max_residual,
                 **tags(pin['h2h'], pin['ou25']))
+    # Which totals line fed the fit (2.5, the fallback line or None); written only where a run lists the column.
+    base[TOTALS_LINE_COLUMN] = fit_info.get('totals_line')
     # Tracking only: never read by any decision.
     base['cagey_score'], base['cagey_fit'] = mi.cagey_score(fit, fit_info['fit_a'])
     return base

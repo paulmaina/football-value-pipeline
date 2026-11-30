@@ -67,9 +67,16 @@ def close(actual, expected, label):
 
 
 def raw_check(root, *, raw_dir=None):
-    from performance_tracking import read_csv, utc, fixture_key, SUPPORTED_MARKETS, number, pick_key
+    """Every replay below runs under the run's recorded totals-line fallback switch (none recorded: off)."""
     from prediction_runs import resolve_raw
+    from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
     raw=Path(raw_dir) if raw_dir is not None else resolve_raw(root/'raw')
+    with totals_fallback_scope(recorded_totals_fallback(read_json(raw/'conservative_bet_summary.json'))):
+        return _raw_check(raw)
+
+
+def _raw_check(raw):
+    from performance_tracking import read_csv, utc, fixture_key, SUPPORTED_MARKETS, number, pick_key
     summary=read_json(raw/'conservative_bet_summary.json')
     require(utc(summary.get('generated_at_utc')) is not None, 'Invalid forecast generation timestamp')
     predictions=read_csv(raw/'all_leagues_predictions.csv')
@@ -366,9 +373,10 @@ def raw_check(root, *, raw_dir=None):
                     try:
                         baseline_actual = pd.read_csv(baseline_path, low_memory=False)
                     except pd.errors.EmptyDataError:
-                        baseline_actual = pd.DataFrame(columns=list(mr.COLUMNS))
+                        baseline_actual = pd.DataFrame(columns=list(baseline_expected.columns))
+                    # mr.COLUMNS, plus fit_totals_line where the run's decision rows carry it (mr.columns_for).
                     require(len(baseline_actual) == len(baseline_expected) and list(baseline_actual.columns)
-                            == list(mr.COLUMNS) and all(
+                            == list(baseline_expected.columns) and all(
                                 master_shortlist._same(got, want)
                                 for column in ('new_master_rank', 'new_master_decision', 'market', 'offered_decimal_odds')
                                 for got, want in zip(master_shortlist._as_csv(baseline_actual)[column].astype(object),

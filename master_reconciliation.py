@@ -90,6 +90,23 @@ COLUMNS = ['new_master_rank', 'new_master_tier', 'new_master_step', 'new_master_
            'new_master_reason', 'timing_check', *IDENTITY_COLUMNS,
            *[c for c in CLASSIFICATION_COLUMNS if c != 'new_master_group'],
            'in_live_master', 'live_master_rank', 'live_master_same_offer', 'new_master_version']
+# Reporting only: the totals line that fed the fixture's Pinnacle fit (price_edge_shortlist.TOTALS_LINE_COLUMN; 2.5,
+# the main line under the totals-line fallback, or blank), copied from the decision row; nothing reads it to decide.
+# Written after the identity columns only where the run's decision rows carry it (runs that record the totals-line
+# fallback switch), so every earlier run, and the pre-release output live "old" restores, keeps COLUMNS exactly.
+FIT_COLUMNS = ['fit_totals_line']
+
+
+def columns_for(fit: bool) -> List[str]:
+    """COLUMNS, with FIT_COLUMNS after the identity columns when `fit` (the decision rows carry them)."""
+    if not fit:
+        return list(COLUMNS)
+    at = COLUMNS.index(IDENTITY_COLUMNS[-1]) + 1
+    return [*COLUMNS[:at], *FIT_COLUMNS, *COLUMNS[at:]]
+
+
+def has_fit_columns(decisions: pd.DataFrame) -> bool:
+    return all(c in decisions.columns for c in FIT_COLUMNS)
 
 
 def load_config(path: Optional[Path] = None) -> Dict[str, object]:
@@ -498,7 +515,7 @@ def offer_row(record: Mapping, config: Mapping, clock, by_fixture: Mapping, fits
         research = cagey = None
         research_reason = cagey_reason = 'no valid offered price'
     kind = offer_line_type(record.get('market'), record.get('handicap_line'))
-    row = {k: record.get(k) for k in IDENTITY_COLUMNS}
+    row = {k: record.get(k) for k in [*IDENTITY_COLUMNS, *FIT_COLUMNS]}
     row.update(in_value_shortlist=record.get('decision') == 'SHORTLISTED',
                in_cagey_tier=record.get('cagey_tier_decision') == 'SHORTLISTED')
     row.update(classify(research, cagey, price or 0., cost, *pinnacle_reference(record),
@@ -534,7 +551,8 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     by_fixture, fits = forecasts(predictions), {}
     rows = [offer_row(record, config, clock, by_fixture, fits) for record in records]
     select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
-    frame = pd.DataFrame(rows, columns=[*COLUMNS, '_match'])
+    wanted = columns_for(has_fit_columns(decisions))
+    frame = pd.DataFrame(rows, columns=[*wanted, '_match'])
     frame['new_master_version'] = version or config['version']
     frame = overlap(frame, live_master)
     order = frame.assign(_rank=pd.to_numeric(frame.new_master_rank, errors='coerce'),
@@ -543,7 +561,7 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
                          _nl=-pd.to_numeric(frame.ranking_no_loss_probability, errors='coerce'))
     order = order.sort_values(['_rank', '_dec', '_grp', '_nl', 'kickoff_utc', 'league', 'home_team', 'away_team',
                                'market'], na_position='last', kind='stable')
-    return order.reindex(columns=COLUMNS).reset_index(drop=True)
+    return order.reindex(columns=wanted).reset_index(drop=True)
 
 
 def stable_order(frame: pd.DataFrame) -> pd.DataFrame:
