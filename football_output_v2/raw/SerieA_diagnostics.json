@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4954299da70061ddcc24663f2c3b7ac6256d92c4927f4ae0c6c6995863aeba2e",
-  "training_as_of_utc": "2026-11-30T17:26:18.626182+00:00",
+  "training_as_of_utc": "2026-11-30T18:49:16.231932+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 128,
     "bbs_added_results": 8,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7883120836103279,
-    "audit_candidate_poisson_score": 0.7893251518422167,
-    "audit_gain": -0.0010130682318888473,
-    "audit_gain_lower95": -0.004970408311466087,
+    "audit_baseline_poisson_score": 0.7883120450877751,
+    "audit_candidate_poisson_score": 0.7893251196091986,
+    "audit_gain": -0.0010130745214235182,
+    "audit_gain_lower95": -0.004970425401321761,
     "audit_baseline_briers": [
-      0.5217893281817039,
-      0.1432378132181495,
-      0.20985127545495003,
-      0.24171692055971483
+      0.521789294957142,
+      0.1432378037701018,
+      0.2098512701437957,
+      0.24171691973410467
     ],
     "audit_candidate_briers": [
-      0.5268186973881143,
-      0.14158602499142234,
-      0.21007320261830792,
-      0.2423161799216155
+      0.5268186713841067,
+      0.1415860160025323,
+      0.21007319783253361,
+      0.24231617817583687
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-11-29",
   "fit_success": true,
-  "objective": 1839.3534990889855,
-  "base": 0.1370134428575599,
-  "home_adv": 0.13216153275727416,
-  "rho": -0.02391295920352327,
+  "objective": 1839.2005087359462,
+  "base": 0.13701381027487977,
+  "home_adv": 0.13216038029655688,
+  "rho": -0.023916863834708185,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,7 +125,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 2,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 1,
@@ -134,19 +134,6 @@
   "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640264912",
-      "event_id": "1640264912",
-      "home_team": "Lecce",
-      "away_team": "Atalanta BC",
-      "kickoff_utc": "2026-11-30T17:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640265094",
       "event_id": "1640265094",
@@ -172,15 +159,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 2
+    "none": 1
   },
   "legacy_comparison_status": {
-    "None": 2
+    "None": 1
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
