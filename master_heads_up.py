@@ -218,6 +218,67 @@ def schedule_facts(kickoff, past: Iterable[Mapping], upcoming: Iterable[Mapping]
             'last_match_utc': _iso(last['kickoff_utc']) if last else None, 'nearby': nearby}
 
 
+FETCHED, FAILED, NOT_FETCHED, SKIPPED = 'available', 'failed', 'not fetched', 'skipped'
+
+
+class FixtureFetcher:
+    """ESPN's upcoming fixture list per team, failing soft: one request (no retries), a short timeout, and after
+    stop_after_consecutive_failures failures in a row the remaining teams are skipped, so a slow or broken source
+    never delays the run by more than a few timeouts. Every outcome is a dict; nothing raises."""
+
+    def __init__(self, config: Mapping, *, online: bool = True, session=None, clock=None):
+        rule = config['congestion']['fetch']
+        self.timeout = float(rule['timeout_seconds'])
+        self.stop_after = int(rule['stop_after_consecutive_failures'])
+        self.online = online
+        self.session = session
+        self._clock = clock or (lambda: pd.Timestamp.now(tz='UTC'))
+        self.consecutive = 0
+
+    def clock(self):
+        return self._clock()
+
+    def get(self, url: str) -> dict:
+        now = _utc(self.clock())
+        out = {'url': url, 'observed_at_utc': now.isoformat() if now is not None else None}
+        if not self.online:
+            return {**out, 'status': NOT_FETCHED, 'reason': 'online research off'}
+        if self.consecutive >= self.stop_after:
+            return {**out, 'status': SKIPPED, 'reason': f'skipped after {self.stop_after} failed requests in a row'}
+        try:
+            if self.session is None:
+                import requests
+                self.session = requests.Session()
+            response = self.session.get(url, timeout=(self.timeout, self.timeout),
+                                        headers={'User-Agent': 'football-value-pipeline/1.0'})
+            response.raise_for_status()
+            data = response.json()
+            if not isinstance(data, dict):
+                raise ValueError('answer is not an object')
+        except Exception as exc:  # noqa: BLE001 - timeout, connection, HTTP or parse error: fail soft
+            self.consecutive += 1
+            return {**out, 'status': FAILED, 'reason': type(exc).__name__}
+        self.consecutive = 0
+        return {**out, 'status': FETCHED, 'data': data}
+
+
+def fetch_upcoming(client, url: str) -> Tuple[List[dict], dict]:
+    """(upcoming matches, source record); never raises. A failed, skipped or empty answer is a failure ("fixtures:
+    fetch failed" in the cell) and the affected facts stay blank."""
+    try:
+        got = client.get(url) or {}
+    except Exception as exc:  # noqa: BLE001 - a client that raises is a failed fetch, never a failed run
+        got = {'url': url, 'status': FAILED, 'reason': type(exc).__name__}
+    source = {k: got.get(k) for k in ('url', 'observed_at_utc', 'status', 'reason') if got.get(k)}
+    if got.get('status') != FETCHED:
+        source['status'] = got.get('status') if got.get('status') in (NOT_FETCHED, SKIPPED) else FAILED
+        return [], source
+    from team_research import events
+    if not events(got.get('data')):
+        return [], {**source, 'status': FAILED, 'reason': 'empty answer'}
+    return upcoming_matches(got.get('data')), source
+
+
 # ---------------------------------------------------------------------------
 # (c) Table and stakes
 # ---------------------------------------------------------------------------
@@ -285,6 +346,9 @@ def table_facts(table: pd.DataFrame, team: str, places: Mapping, stakes: Mapping
     me = pts[i]
     remaining = [max(0, 2 * (n - 1) - p) for p in played]
     within = float(stakes['fighting_within_points'])
+    # "Fighting" only once the round being played is past the configured share of the season (0.5: the second half,
+    # round > half the season's 2(n-1) rounds): early on nearly every team is within 3 points of something.
+    fighting_applies = played[i] + 1 > float(stakes.get('fighting_after_season_fraction', 0)) * 2 * (n - 1)
     zone = n - relegation + 1  # first relegation place
     at = lambda position: pts[position - 1]
     from_title = at(1) - me
@@ -300,6 +364,8 @@ def table_facts(table: pd.DataFrame, team: str, places: Mapping, stakes: Mapping
     drop_gap = (at(zone - 1) - me) if pos >= zone else (me - at(zone))
     if drop_gap <= within + TOLERANCE:
         fighting.append('relegation')
+    if not fighting_applies:
+        fighting = []
     best = me + 3 * remaining[i]
     # Ties count as still possible (league tie-breaks are not modelled), so a decided target is a certain one.
     certain_above = sum(1 for j in range(i) if pts[j] > best)
@@ -312,7 +378,7 @@ def table_facts(table: pd.DataFrame, team: str, places: Mapping, stakes: Mapping
     return {'position': pos, 'points': me, 'played': played[i], 'teams': n, 'remaining': remaining[i],
             'points_from_title': from_title, 'points_from_europe': from_europe, 'points_above_drop': above_drop,
             'lead': me - at(2) if pos == 1 else None, 'in_europe': pos <= europe, 'in_drop_zone': pos >= zone,
-            'fighting': fighting, 'nothing_to_play_for': nothing}, None
+            'fighting': fighting, 'fighting_applies': bool(fighting_applies), 'nothing_to_play_for': nothing}, None
 
 
 def table_text(facts: Mapping) -> str:
@@ -370,7 +436,7 @@ def _config_digest(config: Mapping) -> str:
 
 
 def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_summary: dict,
-           histories: Optional[Mapping[str, pd.DataFrame]] = None, cache_dir=None, *, online: bool = False,
+           histories: Optional[Mapping[str, pd.DataFrame]] = None, *, online: bool = False,
            client=None, snapshots: Optional[Path] = None, config: Optional[Mapping] = None) -> dict:
     """Freeze this run's heads-up inputs in run_summary[SUMMARY_KEY] (and return them). Only the live forecast run
     calls this; replays read what it froze. `histories` maps league name to the run's training history."""
@@ -384,9 +450,12 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
         raise ValueError('heads-up: the run has no generation clock')
     pool = mr.pool(decisions)
     by_fixture = mr.forecasts(predictions)
-    if client is None and cache_dir is not None:
-        from team_research import FreeSources
-        client = FreeSources(cache_dir, online=online)
+    if client is None:
+        client = FixtureFetcher(config, online=online)
+    # Fixture-list requests this run (failures counted; the run never waits on retries).
+    fetch = {'requests': 0, 'fetched': 0, 'failed': 0, 'skipped': 0, 'not_fetched': 0,
+             'timeout_seconds': config['congestion']['fetch']['timeout_seconds'],
+             'retries': config['congestion']['fetch']['retries']}
     stakes = config['stakes']
     tables = {league: league_table(frame, clock, int(stakes['season_start_month']))
               for league, frame in (histories or {}).items() if league in stakes['leagues']}
@@ -406,19 +475,15 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
             team = str(row.get(f'{side}_team') or '')
             past = past_matches(evidence, side)
             ident = team_id(evidence, side)
-            upcoming, source = [], {'status': 'unavailable'}
+            upcoming, source = [], {'status': NOT_FETCHED}
             if ident is None:
                 source['reason'] = 'ESPN team not identified in the research evidence'
-            elif client is None:
-                source['reason'] = 'no fixture-list client'
             elif kickoff is None or _utc(client.clock()) >= kickoff:
                 source['reason'] = 'kickoff passed'
             else:
-                url = config['congestion']['upcoming_source'].format(team_id=ident)
-                got = client.get(url)
-                source = {k: got.get(k) for k in ('url', 'observed_at_utc', 'status', 'reason') if got.get(k)}
-                if got.get('status') == 'available':
-                    upcoming = upcoming_matches(got.get('data'))
+                upcoming, source = fetch_upcoming(client, config['congestion']['upcoming_source'].format(team_id=ident))
+                fetch['requests'] += int(source['status'] in (FETCHED, FAILED))
+            fetch[{FETCHED: 'fetched', FAILED: 'failed', SKIPPED: 'skipped'}.get(source['status'], 'not_fetched')] += 1
             facts = schedule_facts(kickoff, past, upcoming, config)
             facts['rest_reason'] = None if facts['rest_days'] is not None else (
                 'no research schedule evidence' if not evidence else 'no earlier competitive match found')
@@ -458,7 +523,7 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
                   'table': 'the run\'s training history (combined_training_history, BBS fresh results included)',
                   'price_movement': 'archived forecast snapshots generated and captured before the run (Pinnacle)',
                   'absences': config['absences']['reason']},
-              'fixtures': fixtures, 'offers': offers}
+              'fixture_fetch': fetch, 'fixtures': fixtures, 'offers': offers}
     run_summary[SUMMARY_KEY] = json.loads(json.dumps(inputs, default=_json_default, allow_nan=False))
     return run_summary[SUMMARY_KEY]
 
@@ -520,18 +585,27 @@ def assess(row: Mapping, inputs: Mapping) -> Dict[str, object]:
         if fact not in fired[direction]:
             fired[direction].append(fact)
 
-    # Congestion: a European or cup match within the window.
+    # Congestion and rest need both teams' fixture lists: with either missing (fetch failed, skipped, not fetched)
+    # both facts and their fields stay blank, and the cell says why instead of showing a half-known comparison.
+    fetched = {s: (facts[s].get('upcoming_source') or {}).get('status') == FETCHED for s in SIDES}
+    schedules = bool(fixture) and all(fetched.values())
+    if not schedules:
+        facts = {s: {k: v for k, v in facts[s].items() if k not in ('nearby', 'rest_days', 'last_match_utc')}
+                 for s in SIDES}
     near = {s: facts[s].get('nearby') or [] for s in SIDES}
     if backed:
         if near[backed] and not near[other]:
             add('congestion', 'against', _match_text(team[backed], _nearest(near[backed])))
         elif near[other] and not near[backed]:
             add('congestion', 'for', _match_text(team[other], _nearest(near[other])))
-    missing_upcoming = [team[s] for s in SIDES if (facts[s].get('upcoming_source') or {}).get('status') != 'available']
-    if fixture and missing_upcoming:
-        unavailable.append('upcoming fixtures: ' + ', '.join(
-            f"{team[s]} ({(facts[s].get('upcoming_source') or {}).get('reason') or 'unavailable'})"
-            for s in SIDES if team[s] in missing_upcoming))
+    statuses = [(facts[s].get('upcoming_source') or {}).get('status') for s in SIDES]
+    if fixture and not schedules:
+        if FAILED in statuses or SKIPPED in statuses:
+            unavailable.append('fixtures: fetch failed')
+        else:
+            unavailable.append('fixtures: not fetched (' + ', '.join(
+                f"{team[s]}: {(facts[s].get('upcoming_source') or {}).get('reason') or 'unknown'}"
+                for s in SIDES if not fetched[s]) + ')')
     # Rest.
     rest = {s: facts[s].get('rest_days') for s in SIDES}
     rule = config['rest']
@@ -543,7 +617,7 @@ def assess(row: Mapping, inputs: Mapping) -> Dict[str, object]:
             add('rest', 'for', f"{team[other]} short rest ({rest[other]}d vs {rest[backed]}d)")
     if rest[first] is not None and rest[second] is not None:
         context.append(f"rest {rest[first]}d vs {rest[second]}d")
-    elif fixture:
+    elif schedules:
         unavailable.append('rest: ' + ', '.join(f"{team[s]} ({facts[s].get('rest_reason') or 'unknown'})"
                                                 for s in SIDES if rest[s] is None))
     # Price movement before selection.
@@ -608,7 +682,8 @@ def assess(row: Mapping, inputs: Mapping) -> Dict[str, object]:
                     f'heads_up_{s}_points_from_europe': t.get('points_from_europe'),
                     f'heads_up_{s}_points_above_drop': t.get('points_above_drop'),
                     f'heads_up_{s}_nothing_to_play_for': (None if not t else 'yes' if ntp[s] else 'no'),
-                    f'heads_up_{s}_fighting': (None if not t else ', '.join(fight[s]) or 'no')})
+                    f'heads_up_{s}_fighting': (None if not t else ', '.join(fight[s]) or
+                                               ('no' if t.get('fighting_applies', True) else 'first half'))})
     return out
 
 

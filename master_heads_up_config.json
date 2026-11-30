@@ -16,7 +16,12 @@
       "por.liga_cup": "Taça da Liga", "tur.cup": "Turkish Cup", "tur.super_cup": "Turkish Super Cup"
     },
     "same_match_hours": 6,
-    "upcoming_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{team_id}/schedule?fixture=true"
+    "upcoming_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{team_id}/schedule?fixture=true",
+    "fetch": {
+      "timeout_seconds": 4,
+      "retries": 0,
+      "stop_after_consecutive_failures": 3
+    }
   },
   "rest": {
     "short_rest_max_days": 3,
@@ -29,6 +34,7 @@
   "stakes": {
     "last_rounds": 6,
     "fighting_within_points": 3,
+    "fighting_after_season_fraction": 0.5,
     "season_start_month": 7,
     "leagues": {
       "Premier League": {"european_places": 6, "relegation_places": 3},

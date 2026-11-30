@@ -4635,7 +4635,7 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
         try:
             from master_heads_up import record as record_heads_up
             record_heads_up(decisions, all_predictions, selection_summary, getattr(pipe, '_heads_up_histories', {}),
-                            args.cache_dir, online=getattr(args, 'research_free_sources', False))
+                            online=getattr(args, 'research_free_sources', False))
         except Exception as exc:
             warnings.warn(f'Master heads-up unavailable ({type(exc).__name__}: {exc}); master unchanged')
             selection_summary.pop('master_heads_up', None)

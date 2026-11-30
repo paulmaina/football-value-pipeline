@@ -151,6 +151,19 @@ class TableTest(unittest.TestCase):
         self.assertEqual(facts('G'), ['relegation'])  # in the zone, 1 from safety
         self.assertEqual(facts('A'), [])  # 5 clear
 
+    def test_fighting_only_in_the_second_half_of_the_season(self):
+        points = [('A', 30), ('B', 25), ('C', 22), ('D', 18), ('E', 10), ('F', 9), ('G', 8), ('H', 7)]
+        half = {**STAKES, 'fighting_after_season_fraction': 0.5}  # 8 teams: 14 rounds, fighting from round 8
+        first, _ = hu.table_facts(table_of(points, played=6), 'C', PLACES, half)  # round 7 of 14: first half
+        self.assertEqual(first['fighting'], [])
+        self.assertFalse(first['fighting_applies'])
+        second, _ = hu.table_facts(table_of(points, played=7), 'C', PLACES, half)  # round 8 of 14
+        self.assertEqual(second['fighting'], ['Europe'])
+        self.assertEqual(CONFIG['stakes']['fighting_after_season_fraction'], 0.5)
+        out = hu.assess(pick(), inputs(team(table=standing(9)), team(table={**standing(17), 'fighting_applies': False})))
+        self.assertEqual(out['heads_up_away_fighting'], 'first half')
+        self.assertEqual(out['heads_up_direction'], 'none')
+
     def test_nothing_to_play_for_only_in_the_last_rounds_with_ties_still_possible(self):
         decided = [('A', 30), ('B', 28), ('C', 20), ('D', 15), ('E', 14), ('F', 10), ('G', 2), ('H', 1)]
         facts, _ = hu.table_facts(table_of(decided), 'D', PLACES, STAKES)  # 4 left: best 27 < 28; 2 can pass, safe
@@ -283,11 +296,13 @@ class VerdictAndTextTest(unittest.TestCase):
         self.assertEqual(motivated['heads_up_away_nothing_to_play_for'], 'yes')
 
     def test_unavailable_fields_say_why(self):
-        out = hu.assess(pick(gap_points=None), inputs(team(status='unavailable'), team()))
-        for text in ('upcoming fixtures: Arsenal (offline)', 'rest: Arsenal (x), Brentford (x)',
+        out = hu.assess(pick(gap_points=None), inputs(team(status=hu.NOT_FETCHED), team()))
+        for text in ('fixtures: not fetched (Arsenal: offline)',
                      'table: Arsenal (no results this season), Brentford (no results this season)',
                      'research gap: one view missing', 'absences: no source'):
             self.assertIn(text, out['heads_up'])
+        both = hu.assess(pick(), inputs(team(), team()))
+        self.assertIn('rest: Arsenal (x), Brentford (x)', both['heads_up'])
         european = hu.assess(pick(league='Champions League'), inputs(league='Champions League'))
         self.assertNotIn('table', european['heads_up'])  # domestic leagues only
 
@@ -421,6 +436,101 @@ class RecordTest(unittest.TestCase):
         self.assertIsNone(hu.recorded({}))
         self.assertIsNone(hu.recorded(None))
         self.assertIsNone(hu.recorded({hu.SUMMARY_KEY: {'version': 'other'}}))
+
+
+class FailingSession:
+    def __init__(self, error=None, payload=None):
+        self.error, self.payload, self.calls = error, payload, []
+
+    def get(self, url, timeout=None, headers=None):
+        self.calls.append((url, timeout))
+        if self.error is not None:
+            raise self.error
+        payload = self.payload
+
+        class Response:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return payload
+        return Response()
+
+
+class FailSoftFetchTest(unittest.TestCase):
+    """The ESPN fixture list fails soft: short timeout, no retries, skip after repeated failures, never raises."""
+
+    def test_timeout_and_errors_fail_soft_without_retries(self):
+        import requests
+        session = FailingSession(requests.Timeout('slow'))
+        fetcher = hu.FixtureFetcher(CONFIG, session=session)
+        outcomes = [fetcher.get(f'https://x/{i}')['status'] for i in range(5)]
+        self.assertEqual(outcomes, [hu.FAILED] * 3 + [hu.SKIPPED] * 2)  # stops after 3 failures in a row
+        self.assertEqual(len(session.calls), 3)  # one request per team, no retry
+        timeout = CONFIG['congestion']['fetch']['timeout_seconds']
+        self.assertEqual(session.calls[0][1], (timeout, timeout))
+        self.assertLessEqual(timeout, 5)
+        self.assertEqual(CONFIG['congestion']['fetch']['retries'], 0)
+        self.assertEqual(hu.FixtureFetcher(CONFIG, online=False).get('https://x')['status'], hu.NOT_FETCHED)
+
+    def test_a_success_resets_the_failure_count(self):
+        fetcher = hu.FixtureFetcher(CONFIG, session=FailingSession(payload={'events': []}))
+        fetcher.consecutive = 2
+        self.assertEqual(fetcher.get('https://x')['status'], hu.FETCHED)
+        self.assertEqual(fetcher.consecutive, 0)
+
+    def test_empty_answer_and_raising_client_are_failures(self):
+        empty = hu.FixtureFetcher(CONFIG, session=FailingSession(payload={'events': []}))
+        self.assertEqual(hu.fetch_upcoming(empty, 'https://x'), ([], {'url': 'https://x', 'observed_at_utc': mock.ANY,
+                                                                      'status': hu.FAILED, 'reason': 'empty answer'}))
+        broken = mock.Mock()
+        broken.get.side_effect = RuntimeError('boom')
+        matches, source = hu.fetch_upcoming(broken, 'https://x')
+        self.assertEqual((matches, source['status'], source['reason']), ([], hu.FAILED, 'RuntimeError'))
+        bad_json = hu.FixtureFetcher(CONFIG, session=FailingSession(payload=['not', 'an', 'object']))
+        self.assertEqual(hu.fetch_upcoming(bad_json, 'https://x')[1]['status'], hu.FAILED)
+
+    def test_failed_fetch_blanks_the_affected_facts(self):
+        failed = team(rest=2, nearby=[near('UCL', 2, 'before')], status=hu.FAILED)
+        out = hu.assess(pick(), inputs(failed, team(rest=6)))
+        self.assertIn('fixtures: fetch failed', out['heads_up'])
+        self.assertNotIn('UCL', out['heads_up'])
+        self.assertNotIn('rest', out['heads_up'].replace('fixtures', ''))
+        for side in hu.SIDES:
+            for field in ('rest_days', 'last_match_utc', 'nearby'):
+                self.assertIsNone(out[f'heads_up_{side}_{field}'])
+        self.assertIsNone(out['heads_up_against'])
+        skipped = hu.assess(pick(), inputs(team(), team(status=hu.SKIPPED)))
+        self.assertIn('fixtures: fetch failed', skipped['heads_up'])
+
+    def test_failing_fetch_keeps_the_picks_and_counts_failures(self):
+        import requests
+        import master_shortlist as ms
+        from master_switch import switched
+        from test_master_reconciliation import production_run
+        predictions, decisions, summary = production_run()
+        session = FailingSession(requests.ConnectionError('down'))
+        fetcher = hu.FixtureFetcher(CONFIG, session=session, clock=lambda: pd.Timestamp('2026-11-01T00:00:00Z'))
+        with switched('previous'), tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as empty, \
+                mock.patch.object(hu, 'team_id', return_value='359'), warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            plain, failing = Path(tmp) / 'plain', Path(tmp) / 'failing'
+            plain.mkdir()
+            failing.mkdir()
+            ms.refresh(decisions, plain, dict(summary), predictions)
+            recorded = dict(summary)
+            hu.record(decisions, predictions, recorded, {}, client=fetcher, snapshots=Path(empty))
+            ms.refresh(decisions, failing, recorded, predictions)  # the run completes
+            counts = recorded[hu.SUMMARY_KEY]['fixture_fetch']
+            self.assertGreaterEqual(counts['failed'], 1)
+            self.assertEqual(counts['fetched'], 0)
+            self.assertEqual(counts['requests'], len(session.calls))
+            self.assertLessEqual(len(session.calls), CONFIG['congestion']['fetch']['stop_after_consecutive_failures'])
+            before, after = pd.read_csv(plain / ms.FILE), pd.read_csv(failing / ms.FILE)
+            self.assertEqual(after[before.columns].to_csv(index=False), before.to_csv(index=False))  # byte for byte
+            picks = after.new_master_decision.eq('SHORTLISTED')
+            self.assertTrue(picks.any())
+            self.assertTrue(after.loc[picks, 'heads_up'].str.contains('fixtures: fetch failed', regex=False).all())
 
 
 class ByteIdenticalPicksTest(unittest.TestCase):
