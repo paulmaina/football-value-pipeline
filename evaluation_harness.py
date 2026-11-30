@@ -50,6 +50,11 @@ candidate is scored on the same matches:
      the correction's own training rows, nothing later). Computed only when asked (--cagey-candidates) or
      declared, so a plain run fits and scores exactly what it did before. Declared against D only, under
      rule cagey-events-v1 on the rule's own events (side chosen by D, prices from M, judged against M)
+  S1 cagey candidate (docs/plan.md, Phase 3e; CAGEY_CANDIDATES): D_pow2's grid with its goal-margin
+     distribution tilted, draw kept, the non-zero mean margin times s (cagey_margin_sharpen.tilt_grid); s is
+     the month's walk-forward fit in cagey_margin_sharpen_fits.json (fitted on matches before the month,
+     both holdouts excluded). Computed only when asked; offline only, judged on validation by
+     scripts/cagey_margin_sharpen_study.py; no holdout declaration exists
   A  published-grid production proxy (benchmark only; mixes model and market)
 
 Diagnostic references (15 Nov 2026; reporting only, never live; scored wherever C is, locked runs only):
@@ -175,7 +180,13 @@ CAGEY_CANDIDATES = {
               "line) corrected toward narrow margins by the correction refitted on that grid, then the 1X2 set "
               'separately from the power quote with the fitted draw uplift (narrow_margin_models/candidates/'
               'cagey-correction-through-2425-power-1x2-v1; rule power-quote-draw-uplift-v1; offline until declared)',
+    'S1': 'cagey candidate: D_pow2 with its goal-margin distribution tilted, the draw kept and the non-zero mean '
+          "margin times s, s the month's walk-forward fit (cagey_margin_sharpen.tilt_grid, "
+          'cagey_margin_sharpen_fits.json; docs/plan.md, Phase 3e; offline only)',
 }
+# Cagey candidates that are D_pow2's grid with its margins sharpened (cagey_margin_sharpen): same correction model
+# and method as D_pow2, then the month's walk-forward parameter applied (margin_sharpened_grid).
+MARGIN_SHARPENED = ('S1',)
 RATE_CALIBRATION_CANDIDATES = {'C7': False, 'C8': True}  # candidate: whether its calibration has the Elo term
 # C8 variants (docs/plan.md, Phase 2g, "Penalty and season carry-over"): C8's calibration and (rho, delta)
 # refitted walk-forward on goal rates from a fold Dixon-Coles fit with these settings changed. The penalty
@@ -207,7 +218,8 @@ SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benc
                'evaluation_harness_config.json', 'narrow_margin_models/cagey-correction-through-2425-v1.json',
                'research_low_score.py', 'understat_history.py', 'understat_team_aliases.json',
                'research_sharpen.py', 'research_low_score_sharpen.py', 'research_rate_calibration.py',
-               'elo_ratings.py', 'narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json')
+               'elo_ratings.py', 'narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json',
+               'cagey_margin_sharpen.py', 'cagey_margin_sharpen_fits.json')
 CALIBRATION_MIN_BIN = 30  # diagnostics' smallest reported band; the release rule's own minimum is in the config
 CAGEY_EVENT_CANDIDATES = ('D', 'M')  # calib rows carry their margin distribution for rule cagey-events-v1
 # What decides a declared verdict; a declaration without one is log-loss superiority.
@@ -310,7 +322,7 @@ def cagey_candidate_models(names) -> dict:
     import narrow_margin as nm
     out = {}
     for name in names:
-        if name != 'D_pow2':
+        if name not in ('D_pow2', *MARGIN_SHARPENED):
             raise ValueError(f'{name!r} is not a registered cagey candidate')
         model = nm.load(nm.ONE_X_TWO_VERSION, nm.CANDIDATE_DIR)
         nm.require_method(model, mi.DEVIG_POWER)
@@ -318,6 +330,19 @@ def cagey_candidate_models(names) -> dict:
             raise ValueError('D_pow2 needs the correction model that carries the 1X2 rule')
         out[name] = (model, mi.DEVIG_POWER)
     return out
+
+
+def margin_sharpened_grid(name, grid, date, lookup=None):
+    """S1: D_pow2's grid with its margin distribution tilted by the walk-forward parameter of `date`'s month
+    (cagey_margin_sharpen.parameter_for, fitted on matches before that month). No fit for the month: ValueError,
+    so the candidate is left out for that match (a gap), never scored at s = 1."""
+    import cagey_margin_sharpen as cms
+    if name not in MARGIN_SHARPENED:
+        raise ValueError(f'{name!r} is not a margin-sharpened cagey candidate')
+    parameter = (lookup or cms.parameter_for)(name, date)
+    if parameter is None:
+        raise ValueError(f'no {name} fit for {cms.month_key(date)}')
+    return cms.tilt_grid(grid, parameter)
 
 
 def overround(prices) -> float:
@@ -492,6 +517,8 @@ def candidates(row, train, origin, model, cfg, cagey_model, xg_train=None, elo=N
         for name, (candidate_model, method) in (cagey_candidates or {}).items():
             try:
                 matrices[name] = cagey_matrix(market_matrix(prices, method), prices, candidate_model, method)
+                if name in MARGIN_SHARPENED:
+                    matrices[name] = margin_sharpened_grid(name, matrices[name], row.Date)
             except (ValueError, TypeError, KeyError) as exc:
                 gaps[name] = str(exc)
         try:

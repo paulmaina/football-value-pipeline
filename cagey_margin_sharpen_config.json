@@ -1,0 +1,16 @@
+{
+  "version": "cagey-margin-sharpen-v1",
+  "enabled": false,
+  "status": "Offline candidate only (docs/plan.md, Phase 3e). Off: no live module imports cagey_margin_sharpen.py, and the cagey tier, its correction switch (cagey_correction_config.json), the master and every shortlist are unchanged. Switching it on would need a holdout scoring and a release, both Paul's decisions; there is no live wiring to switch.",
+  "candidate": "S1",
+  "applies_to": "the final corrected cagey margin distribution (domestic D_pow2, after the cagey correction and its 1X2/draw step), as the last step before pricing",
+  "transforms": {
+    "S1": "draw-preserving mean-margin tilt: P(margin = 0) kept; non-zero margins q(m) ~ p(m) exp(theta m), renormalised to their mass, theta such that their mean margin is s times today's; s = 1 is today",
+    "S2": "draw-preserving tempering: q(m) ~ p(m)^a on the non-zero margins, draw kept (secondary, reported only)",
+    "REF": "PR #248's p^a on the whole margin distribution (reference only, never a candidate)"
+  },
+  "bounds": [0.8, 1.5],
+  "fitting": "Maximum likelihood of the observed goal margins on every admissible training match before the first day of the month (expanding window, refitted monthly), never on picked bets. Training rows: the closing prices of PR #250's cagey refit study (Pinnacle; Bet365 with the margin removed from 16 Jan 2026), both holdouts excluded before anything is built.",
+  "fits_file": "cagey_margin_sharpen_fits.json",
+  "declaration": "evaluation/declarations/cagey_margin_sharpen_s1_validation.json"
+}
