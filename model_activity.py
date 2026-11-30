@@ -36,8 +36,9 @@ Writers (each wrapped so that it can never break, delay or alter a forecast, a r
                      run with the switch off); this run's from its summary, earlier forecast runs' and the closing
                      collector's from the committed usage log (source "closing odds").
   weekly report      performance_tracking.review: one rollback-check line per release (new master, research v5,
-                     research v6) and per competition (UCL, UEL) for each report week (Monday to Sunday, EAT), and a
-                     further line within the week whenever a check's status changes.
+                     research v6) and per competition (UCL, UEL), and the totals-line fallback's review
+                     (review:totals_line_fallback, since 30 Nov 2026), for each report week (Monday to Sunday, EAT),
+                     and a further line within the week whenever a check's status changes.
   backfill           python model_activity.py backfill: the releases, switch changes and live fits already made
                      (from git history; the refit workflow had not run yet), marked backfilled; idempotent.
 
@@ -353,10 +354,13 @@ def switch_state(master_config: Path | str, research_config: Path | str,
              'research_european': live.get('european'), 'master_config_version': master.get('version'),
              'research_config_version': research.get('version')}
     if cagey_config is not None and Path(cagey_config).exists():
-        cagey = load(cagey_config).get('cagey_correction_live')
+        data = load(cagey_config)
+        cagey = data.get('cagey_correction_live')
         cagey = cagey if isinstance(cagey, dict) else {}
         # A config without the switch (before 17 Nov 2026) used D everywhere.
         state.update(cagey_domestic=cagey.get('domestic', 'D'), cagey_european=cagey.get('european', 'D'))
+        if 'totals_line_fallback' in data:  # since 30 Nov 2026 (docs/plan.md Phase 3c)
+            state['cagey_totals_line_fallback'] = data['totals_line_fallback']
     return state
 
 
@@ -368,6 +372,8 @@ SWITCH_NAMES = {
     'research_config_version': 'research_config.json version',
     'cagey_domestic': 'cagey_correction_config.json cagey_correction_live.domestic (domestic cagey correction)',
     'cagey_european': 'cagey_correction_config.json cagey_correction_live.european (UCL/UEL cagey correction)',
+    'cagey_totals_line_fallback': 'cagey_correction_config.json totals_line_fallback (cagey fit on the main totals '
+                                  'line when no usable O/U 2.5 pair)',
 }
 # The first forecast run that finds a correction live logs its release once (the moment it took effect).
 CAGEY_RELEASES = {
@@ -500,6 +506,8 @@ def switch_settings_text(state: Mapping) -> str:
     if 'cagey_domestic' in state:
         text += (f', cagey correction domestic "{state.get("cagey_domestic")}", '
                  f'cagey correction UCL/UEL "{state.get("cagey_european")}"')
+    if 'cagey_totals_line_fallback' in state:
+        text += f', totals-line fallback {"on" if state["cagey_totals_line_fallback"] else "off"}'
     return text
 
 
@@ -928,6 +936,31 @@ def rollback_checks(research: Optional[Mapping], price_edge: Optional[Mapping]) 
     return out
 
 
+def totals_fallback_check(price_edge: Optional[Mapping]) -> Optional[dict]:
+    """The totals-line fallback's review line (price_edge_tracking.totals_line_review), once the review exists."""
+    review = (price_edge or {}).get('totals_line_fallback_review') or {}
+    if not review:
+        return None
+    main = (review.get('pooled') or {}).get('main line') or {}
+    gap = main.get('hit_minus_predicted') or {}
+    need = review.get('review_after_graded_picks')
+    status = str(review.get('status') or 'not recorded')
+    shown = ('SWITCH OFF RECOMMENDED' if review.get('switch_off') else
+             f'waiting ({main.get("n", 0)} of {need} graded fallback picks)' if status == 'WAITING' else status)
+    hit, predicted = main.get('no_loss_hit_rate'), main.get('cagey_no_loss_predicted')
+    interval = [gap.get('low95'), gap.get('high95')]
+    return {'key': 'review:totals_line_fallback', 'model': 'cagey fit: totals-line fallback', 'status': shown,
+            'state': status,
+            'details': (f'{main.get("n", 0)} graded picks fitted on the main totals line over {main.get("weeks", 0)} '
+                        f'weeks: no-loss hit rate {"n/a" if hit is None else f"{hit:.1%}"} against the cagey '
+                        f'prediction {"n/a" if predicted is None else f"{predicted:.1%}"}, 95% interval of hit minus '
+                        f'predicted {_interval(interval, pct=True)}. Reviewed at {need} graded fallback picks; '
+                        'switch off recommended when that interval is entirely below zero (Paul decides).'),
+            'data': {'graded_fallback_picks': main.get('n'), 'weeks': main.get('weeks'), 'no_loss_hit_rate': hit,
+                     'cagey_no_loss_predicted': predicted, 'hit_minus_predicted': gap.get('mean'),
+                     'interval_95': interval, 'switch_off': bool(review.get('switch_off'))}}
+
+
 def _slopes(slopes: Mapping) -> str:
     parts = []
     for name in ('CE3n', 'CE'):
@@ -943,7 +976,9 @@ def review_events(log: Sequence[Mapping], research: Optional[Mapping], price_edg
     when = utc_time(when)
     week = report_week(when)
     out = []
-    for check in rollback_checks(research, price_edge):
+    checks = rollback_checks(research, price_edge)
+    fallback = totals_fallback_check(price_edge)
+    for check in checks + ([fallback] if fallback else []):
         previous = last(log, check['key'])
         same_week = previous is not None and report_week(previous['recorded_at_utc']) == week
         if same_week and previous.get('data', {}).get('state') == check['state']:
