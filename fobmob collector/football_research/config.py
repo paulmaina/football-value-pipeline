@@ -1,0 +1,109 @@
+"""Configuration management for the football research collector."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+DEFAULT_ALLOWED_LEAGUES: tuple[str, ...] = (
+    "Bundesliga",
+    "Eredivisie",
+    "La Liga",
+    "Ligue 1",
+    "Premier League",
+    "Primeira Liga",
+    "Serie A",
+    "Super Lig",
+    "UEFA Champions League",
+    "UEFA Europa League",
+)
+
+
+@dataclass
+class CollectorConfig:
+    """Runtime configuration for authorized, rate-limited data collection."""
+
+    provider: str = "fotmob"
+    data_dir: Path = Path("data")
+    timeout_seconds: float = 20.0
+    min_request_interval_seconds: float = 2.0
+    request_jitter_seconds: float = 0.25
+    max_retries: int = 2
+    retry_backoff_seconds: float = 1.5
+    respect_robots_txt: bool = True
+    allow_unofficial_api_endpoints: bool = False
+    user_agent: str = (
+        "PersonalFootballResearchCollector/0.2 (+feasibility-research; respects-robots-txt)"
+    )
+    stale_after_hours: float = 12.0
+    log_level: str = "INFO"
+    log_json: bool = False
+    # Restrict collection to the requested competitions by default.
+    allowed_leagues: tuple[str, ...] = DEFAULT_ALLOWED_LEAGUES
+    # Optional authorized credentials/session settings read from env or file.
+    auth_token_env: str = "FOTMOB_AUTH_TOKEN"
+    cookie_header_env: str = "FOTMOB_COOKIE_HEADER"
+    session_file: Path | None = None
+    extra_headers: dict[str, str] = field(default_factory=dict)
+
+    def is_allowed_league(self, league_name: str | None) -> bool:
+        """Return whether a league name is in the configured collection allowlist."""
+        if not league_name:
+            return False
+        normalized = " ".join(league_name.split()).casefold()
+        return any(
+            normalized == " ".join(allowed.split()).casefold()
+            for allowed in self.allowed_leagues
+        )
+
+    @property
+    def raw_dir(self) -> Path:
+        return self.data_dir / "raw"
+
+    @property
+    def normalized_dir(self) -> Path:
+        return self.data_dir / "normalized"
+
+    @property
+    def reports_dir(self) -> Path:
+        return self.data_dir / "reports"
+
+    @property
+    def checkpoints_dir(self) -> Path:
+        return self.data_dir / "checkpoints"
+
+    @property
+    def exports_dir(self) -> Path:
+        return self.data_dir / "exports"
+
+    @property
+    def index_path(self) -> Path:
+        return self.data_dir / "index.json"
+
+    @classmethod
+    def from_env(cls, data_dir: str | Path | None = None) -> "CollectorConfig":
+        """Build configuration from environment variables without exposing secrets."""
+        resolved_dir = Path(data_dir or os.environ.get("RESEARCH_DATA_DIR", "data"))
+        session_file_env = os.environ.get("FOTMOB_SESSION_FILE")
+        return cls(
+            provider=os.environ.get("RESEARCH_PROVIDER", "fotmob"),
+            data_dir=resolved_dir,
+            timeout_seconds=float(os.environ.get("RESEARCH_TIMEOUT_SECONDS", "20.0")),
+            min_request_interval_seconds=float(
+                os.environ.get("RESEARCH_MIN_DELAY_SECONDS", "2.0")
+            ),
+            request_jitter_seconds=float(
+                os.environ.get("RESEARCH_REQUEST_JITTER_SECONDS", "0.25")
+            ),
+            max_retries=int(os.environ.get("RESEARCH_MAX_RETRIES", "2")),
+            respect_robots_txt=os.environ.get("RESEARCH_RESPECT_ROBOTS", "1") != "0",
+            allow_unofficial_api_endpoints=(
+                os.environ.get("RESEARCH_ALLOW_UNOFFICIAL_API", "0") == "1"
+            ),
+            stale_after_hours=float(os.environ.get("RESEARCH_STALE_HOURS", "12.0")),
+            log_level=os.environ.get("RESEARCH_LOG_LEVEL", "INFO"),
+            log_json=os.environ.get("RESEARCH_LOG_JSON", "0") == "1",
+            session_file=Path(session_file_env) if session_file_env else None,
+        )
