@@ -130,6 +130,9 @@ LIVE_REQUIRED = ('cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded
                  v27.TOTALS_FALLBACK_SETTING)
 # Summary key counting the fixtures by the totals line that fed their fit (runs that record the switch only).
 TOTALS_FALLBACK_COUNTS = 'totals_line_fallback_fixtures'
+# Summary key listing fixtures whose fallback fit (fit B on the main totals line) hit the residual limit and failed
+# closed, with the main line it tried; written only when there is one.
+TOTALS_FALLBACK_FAILURES = 'totals_line_fallback_residual_failures'
 # The cagey correction live per scope (module docstring, WHICH CORRECTION). A run that records no
 # cagey_correction_live used D, the proportional grid with the run's model, everywhere.
 CORRECTION_D = 'D'
@@ -1089,6 +1092,30 @@ def totals_line_counts(decisions: pd.DataFrame) -> Dict[str, int]:
             'no_totals_line': int(lines.isna().sum())}
 
 
+def totals_line_failures(decisions: pd.DataFrame) -> List[Dict[str, object]]:
+    """Fixtures whose fallback fit B (on the main totals line) hit the residual limit and failed closed: one entry each,
+    with the main line it tried and a one-line message for the run summary."""
+    from performance_tracking import fixture_key
+    if not len(decisions) or v27.TOTALS_LINE_COLUMN not in decisions:
+        return []
+    line = pd.to_numeric(decisions[v27.TOTALS_LINE_COLUMN], errors='coerce')
+    reasons = decisions['fit_reasons'].fillna('').astype(str)
+    failed = decisions.loc[line.notna() & line.ne(2.5) & reasons.str.contains(f'above {mi.MAX_RESIDUAL:.2f}')
+                           & ~decisions['fit_usable'].fillna(False).astype(bool)]
+    out = []
+    for _, row in failed.assign(_fixture=failed.apply(fixture_key, axis=1) if len(failed) else None)             .drop_duplicates('_fixture').iterrows():
+        main = float(row[v27.TOTALS_LINE_COLUMN])
+        residual = pd.to_numeric(row.get('fit_max_residual'), errors='coerce')
+        out.append({'league': row.get('league'), 'home_team': row.get('home_team'), 'away_team': row.get('away_team'),
+                    'kickoff_utc': row.get('kickoff_utc'), 'main_line': main,
+                    'max_residual': None if pd.isna(residual) else float(residual), 'fit_reasons': row.get('fit_reasons'),
+                    'message': f"Totals-line fallback fit failed closed: {row.get('home_team')} v {row.get('away_team')} "
+                               f"({row.get('league')}, {row.get('kickoff_utc')}) on Pinnacle's main totals line "
+                               f"{main:g}, max residual {residual:.4f} above {mi.MAX_RESIDUAL:.2f}; no market fit for "
+                               'this fixture.'})
+    return out
+
+
 def _build_shortlist(predictions, as_of, market_reliability, execution_policy, settings, model, monitor):
     settings = {**DEFAULT_SETTINGS, 'price_edge_execution_version': EXECUTION_VERSION,
                 **(settings if settings is not None else load_settings())}
@@ -1182,6 +1209,9 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
         # Recorded so replays reproduce it; runs before the switch existed record nothing and ran with it off.
         summary[v27.TOTALS_FALLBACK_SETTING] = v27.recorded_totals_fallback(settings)
         summary[TOTALS_FALLBACK_COUNTS] = totals_line_counts(decisions)
+        failures = totals_line_failures(decisions)
+        if failures:
+            summary[TOTALS_FALLBACK_FAILURES] = failures
     if execution_version == EXECUTION_VERSION:
         summary['price_edge_execution_version'] = EXECUTION_VERSION
     if timing_rule(settings) != TIMING_RULE_SKEW:

@@ -50,6 +50,14 @@ from price_edge_cagey_shortlist import (TIER_FILE, TIER_RULE_VALUE, TIER_RULE_NA
                                         PRICE_BELOW_FAIR, OVER_1_5)
 CAGEY_REVIEW_MIN_PICKS = 50
 CAGEY_TIER_REVIEW_MIN_PICKS = 50
+# Totals-line fallback (switched on by Paul, 30 Nov 2026; docs/plan.md Phase 3c): graded picks whose market fit used
+# Pinnacle's main totals line (fit_totals_line other than 2.5) are reported apart from the rest. Intervals (whole
+# kickoff weeks resampled) once FALLBACK_INTERVAL_MIN_PICKS picks over FALLBACK_INTERVAL_MIN_WEEKS weeks are graded;
+# reviewed at FALLBACK_REVIEW_MIN_PICKS. Reporting only: switching it off is Paul's decision.
+FALLBACK_REVIEW_MIN_PICKS = 50
+FALLBACK_INTERVAL_MIN_PICKS = 20
+FALLBACK_INTERVAL_MIN_WEEKS = 3
+TOTALS_FALLBACK_REVIEW = 'TOTALS FALLBACK REVIEW'
 
 VERSION = 'price-edge-v27-tracking-v1'
 FILE = 'price_edge_tagged_candidates.csv'
@@ -323,6 +331,128 @@ def weak_link_review(strong: pd.DataFrame, config: Mapping) -> Optional[dict]:
             'flagged': group(flagged), 'unflagged': group(graded.loc[flags.eq('no')] if len(graded) else graded),
             'by_reason': {letter: group(graded.loc[reasons.map(lambda r, x=letter: x in r)] if len(graded) else graded)
                           for letter in weak_links.REASONS}}
+
+
+def _kickoff_week(value) -> str:
+    when = pd.to_datetime(value, utc=True, errors='coerce')
+    if pd.isna(when):
+        return 'unknown'
+    iso = when.isocalendar()
+    return f'{iso.year}-W{iso.week:02d}'
+
+
+def fallback_groups(frame: pd.DataFrame) -> Dict[str, pd.DataFrame]:
+    """Graded picks split by the totals line that fed their market fit: 'main line' (fit_totals_line other than 2.5,
+    the fallback) and 'rest' (2.5, no fit, or picks frozen before the column existed)."""
+    if not len(frame) or 'result_status' not in frame:
+        return {'main line': pd.DataFrame(), 'rest': pd.DataFrame()}
+    graded = frame.loc[frame.result_status.notna()]
+    line = pd.to_numeric(graded.get('fit_totals_line', pd.Series(index=graded.index, dtype=float)), errors='coerce')
+    fallback = line.notna() & line.ne(2.5)
+    return {'main line': graded.loc[fallback], 'rest': graded.loc[~fallback]}
+
+
+def fallback_figures(frame: pd.DataFrame) -> Dict[str, object]:
+    """Count, no-loss hit rate against the cagey no-loss prediction, flat-stake ROI and CLV of graded picks; 95%
+    intervals (whole kickoff weeks resampled) once there are FALLBACK_INTERVAL_MIN_PICKS picks over
+    FALLBACK_INTERVAL_MIN_WEEKS weeks."""
+    n = int(len(frame))
+    out = {'n': n, 'weeks': 0, 'intervals': False, 'no_loss_hit_rate': None, 'cagey_no_loss_predicted': None,
+           'hit_minus_predicted': None, 'roi': None, 'clv': None}
+    if not n:
+        return out
+    weeks = frame['kickoff_utc'].map(_kickoff_week) if 'kickoff_utc' in frame else pd.Series('unknown', index=frame.index)
+    out['weeks'] = int(weeks.nunique())
+    hit = frame.result_status.isin(NO_LOSS_STATUSES).astype(float)
+    predicted = pd.to_numeric(frame.get('cagey_no_loss_probability', pd.Series(index=frame.index, dtype=float)),
+                              errors='coerce')
+    if 'corrected_no_loss_probability' in frame:  # cagey picks frozen before cagey_no_loss_probability existed
+        predicted = predicted.fillna(pd.to_numeric(frame['corrected_no_loss_probability'], errors='coerce'))
+    known = predicted.notna()
+    out['no_loss_hit_rate'] = float(hit.mean())
+    out['cagey_no_loss_predicted'] = float(predicted[known].mean()) if known.any() else None
+    enough = n >= FALLBACK_INTERVAL_MIN_PICKS and out['weeks'] >= FALLBACK_INTERVAL_MIN_WEEKS
+    out['intervals'] = bool(enough)
+
+    def block(values, mask=None):
+        values = pd.to_numeric(pd.Series(values, index=frame.index), errors='coerce')
+        if mask is not None:
+            values = values.where(mask)
+        if enough:
+            return _interval(values, weeks)
+        kept = values.dropna()
+        return {'n': int(len(kept)), 'mean': float(kept.mean()) if len(kept) else None, 'low95': None, 'high95': None}
+    out['hit_minus_predicted'] = block(hit - predicted, known)
+    out['roi'] = block(frame.get('unit_profit', pd.Series(index=frame.index, dtype=float)))
+    out['clv'] = block(frame.get('clv', pd.Series(index=frame.index, dtype=float)))
+    return out
+
+
+def totals_line_review(lists: Dict[str, pd.DataFrame]) -> Dict[str, object]:
+    """The totals-line fallback's review: per list (cagey tier, master) and pooled over the distinct picks of both,
+    the fallback picks against the rest. At FALLBACK_REVIEW_MIN_PICKS pooled fallback picks it is due for review;
+    SWITCH OFF RECOMMENDED when their no-loss hit rate is clearly below the cagey prediction (the week-resampled 95%
+    interval of hit minus predicted entirely below zero). Reporting only: nothing switches automatically."""
+    from performance_tracking import fixture_key
+    by_list = {name: {group: fallback_figures(part) for group, part in fallback_groups(frame).items()}
+               for name, frame in lists.items()}
+    parts = [f for f in lists.values() if len(f)]
+    pooled_frame = pd.concat(parts, ignore_index=True, sort=False) if parts else pd.DataFrame()
+    if len(pooled_frame):
+        keys = pooled_frame.apply(fixture_key, axis=1) + '|' + pooled_frame.get(
+            'market_to_bet', pd.Series('', index=pooled_frame.index)).astype(str) + '|' + pooled_frame.get(
+            'bookmaker', pd.Series('', index=pooled_frame.index)).astype(str)
+        pooled_frame = pooled_frame.loc[~keys.duplicated()]
+    pooled = {group: fallback_figures(part) for group, part in fallback_groups(pooled_frame).items()}
+    main = pooled['main line']
+    gap = main['hit_minus_predicted'] or {}
+    due = main['n'] >= FALLBACK_REVIEW_MIN_PICKS
+    below = due and main['intervals'] and gap.get('high95') is not None and gap['high95'] < 0
+    status = ('SWITCH OFF RECOMMENDED' if below else 'REVIEWED: KEEP' if due else 'WAITING')
+    message = None
+    if below:
+        message = (f"{main['n']} graded fallback picks avoided defeat {main['no_loss_hit_rate']:.1%} of the time against "
+                   f"a cagey prediction of {main['cagey_no_loss_predicted']:.1%} (hit minus predicted "
+                   f"{100 * gap['mean']:+.1f} points, 95% interval {100 * gap['low95']:+.1f} to "
+                   f"{100 * gap['high95']:+.1f}). Recommendation: set cagey_correction_config.json "
+                   'totals_line_fallback to false (this report does not change it).')
+    return {'review_after_graded_picks': FALLBACK_REVIEW_MIN_PICKS, 'status': status, 'switch_off': bool(below),
+            'message': message, 'pooled': pooled, 'by_list': by_list,
+            'rule': (f'graded picks whose fit used the main totals line, pooled over the cagey tier and the master; '
+                     f'reviewed at {FALLBACK_REVIEW_MIN_PICKS}: switch off recommended when the no-loss hit rate minus '
+                     'the cagey no-loss prediction has a week-resampled 95% interval entirely below zero')}
+
+
+def totals_line_lines(review: Optional[dict]) -> List[str]:
+    """The weekly report's totals-line fallback section."""
+    if not review:
+        return []
+    pct = lambda v: 'n/a' if v is None else f'{v:.1%}'
+
+    def shown(block, points=False):
+        if not block or block.get('mean') is None:
+            return 'n/a'
+        scale, unit = (100, ' pts') if points else (100, '%')
+        text = f"{scale * block['mean']:+.1f}{unit}"
+        if block.get('low95') is not None:
+            text += f" ({scale * block['low95']:+.1f} to {scale * block['high95']:+.1f})"
+        return text
+
+    row = lambda name, x: (f"| {name} | {x['n']} | {x['weeks']} | {pct(x['no_loss_hit_rate'])} | "
+                           f"{pct(x['cagey_no_loss_predicted'])} | {shown(x['hit_minus_predicted'], True)} | "
+                           f"{shown(x['roi'])} | {shown(x['clv'])} |")
+    main = review['pooled']['main line']
+    lines = ['## Totals-line fallback (on since 30 Nov 2026)', '',
+             f"Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the "
+             f"rest. Status: **{review['status']}** ({main['n']} of {review['review_after_graded_picks']} fallback picks "
+             f"graded). Rule: {review['rule']}. Intervals (95%, whole kickoff weeks resampled) once "
+             f'{FALLBACK_INTERVAL_MIN_PICKS} picks over {FALLBACK_INTERVAL_MIN_WEEKS} weeks are graded.', '',
+             '| picks | graded | weeks | no-loss hit rate | cagey no-loss predicted | hit minus predicted | '
+             'flat-stake ROI | mean CLV |', '|---|---|---|---|---|---|---|---|',
+             row('pooled: main line (fallback)', main), row('pooled: rest', review['pooled']['rest'])]
+    for name, groups in review['by_list'].items():
+        lines += [row(f'{name}: main line (fallback)', groups['main line']), row(f'{name}: rest', groups['rest'])]
+    return lines + ['']
 
 
 def weak_link_lines(review: Optional[dict]) -> List[str]:
@@ -1178,6 +1308,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
             'by_tag': {t: summarize(tagged.loc[tagged[t].eq('yes'), 'return_at_capture_fair'] if len(tagged) else [])
                        for t in TAGS}},
         'correction_monitoring': monitoring_summary(monitoring),
+        'totals_line_fallback_review': totals_line_review({'cagey tier': tier, 'master': new_master}),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1471,6 +1602,9 @@ def report(summary: dict) -> str:
     strong_back = (summary.get('strong_master') or {}).get('rollback') or {}
     if strong_back.get('triggered'):  # the strong release's rollback rule, likewise
         lines += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
+    fallback = summary.get('totals_line_fallback_review') or {}
+    if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
+        lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
     for message in (summary.get('master_release_incidents') or {}).get('messages', []):  # release incidents next
         head, _, rest = message.partition(' in ')
         lines += [f"> **{head}** (master shortlist) in {rest}", '']
@@ -1542,6 +1676,7 @@ def report(summary: dict) -> str:
             lines += [f'### By {column}', '', '| group | mean CLV (n) | realised profit per bet (n) |', '|---|---|---|']
             lines += [f'| {k} | {_fmt(v)} | {_fmt(profit.get(k, {}))} |' for k, v in groups.items()] or ['| none | n/a | n/a |']
             lines.append('')
+    lines += totals_line_lines(summary.get('totals_line_fallback_review'))
     t = summary['tagged_candidates']
     lines += ['## Tagged candidates (narrow-margin hypothesis)', '',
               f"Frozen tagged candidates: {t['frozen']} ({t['with_offered_price']} with an offered price).",

@@ -564,7 +564,7 @@ class ActivityTabTests(WorkbookCase):
         self.assertEqual(self.named('stale_fit_warning'), 'ACTIVE: CE3n')
         self.assertEqual(self.named('switch_settings'),
                          'master live "new", research domestic "v5", research UCL/UEL "v6", '
-                         'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D"')
+                         'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D", totals-line fallback on')
         self.assertEqual(self.named('last_switch_change'), 'Sun 15 Nov 2026 14:44 EAT')
         dash = json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False)
         for text in ('Research v6 (CE3n) rollback status', 'Live (research v6) - not yet eligible',
@@ -602,7 +602,7 @@ class IncompleteActivityTests(WorkbookCase):
         self.assertTrue(self.named('last_switch_change').startswith('not assessed yet'))
         self.assertEqual(self.named('switch_settings'),
                          'master live "new", research domestic "v5", research UCL/UEL "v6", '
-                         'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D"')
+                         'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D", totals-line fallback on')
         self.assertIn('No rollback check logged yet.', json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False))
 
 
