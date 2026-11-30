@@ -18,13 +18,13 @@ Closing-line value (CLV) leads because it is the less noisy measure: it compares
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 1969 captured recommendations; 1951 graded; 255 distinct fixtures.
-cagey: 1373 captured recommendations; 1356 graded; 205 distinct fixtures.
+value: 1978 captured recommendations; 1951 graded; 261 distinct fixtures.
+cagey: 1382 captured recommendations; 1356 graded; 211 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 211 graded picks with mean CLV -2.19% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-11-30T13:28:26.870392+00:00. Frozen v27 picks: 573.
+Reviewed 2026-11-30T15:42:37.033804+00:00. Frozen v27 picks: 582.
 
 **Mean CLV vs Pinnacle close:** -2.19% ± 0.56% (n=211). **Flat-stake profit per bet:** +0.51% ± 5.81% (n=569).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -102,10 +102,10 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 
 | group | mean CLV (n) |
 |---|---|
-| Q1 cagiest | -3.19% ± 1.32% (n=33) |
-| Q2 | -2.13% ± 1.15% (n=26) |
-| Q3 | -2.33% ± 0.98% (n=33) |
-| Q4 | -1.41% ± 1.61% (n=31) |
+| Q1 cagiest | -3.25% ± 1.28% (n=34) |
+| Q2 | -2.10% ± 1.13% (n=26) |
+| Q3 | -2.17% ± 0.98% (n=33) |
+| Q4 | -1.48% ± 1.66% (n=30) |
 | Q5 most open | -2.16% ± 1.98% (n=26) |
 | n/a | -2.03% ± 1.13% (n=62) |
 
@@ -121,7 +121,7 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 
 ## Master shortlist: the previous master (the only master list since 28 Nov 2026)
 
-Frozen picks: 132; CLV -2.44% ± 0.76% (n=92); realised profit per bet -2.44% ± 10.30% (n=132). Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list runs, so nothing is compared with it (Paul, 28 Nov 2026).
+Frozen picks: 138; CLV -2.44% ± 0.76% (n=92); realised profit per bet -2.44% ± 10.30% (n=132). Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list runs, so nothing is compared with it (Paul, 28 Nov 2026).
 
 By tier:
 
@@ -144,7 +144,7 @@ By labels:
 
 ## Both tiers (value and cagey)
 
-Cagey-tier picks frozen: 400; CLV -2.23% ± 0.63% (n=176); realised profit per bet +0.69% ± 6.07% (n=397). Correction-only value picks: CLV n/a (0).
+Cagey-tier picks frozen: 409; CLV -2.23% ± 0.63% (n=176); realised profit per bet +0.69% ± 6.07% (n=397). Correction-only value picks: CLV n/a (0).
 Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends cagey_correction_enabled = false; >= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false.
 
 ### Cagey-tier realised profit per bet by rule
@@ -190,11 +190,11 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| Q1 cagiest | -2.89% ± 0.96% (n=58) | +0.65% ± 11.20% (n=162) |
-| Q2 | -2.09% ± 0.73% (n=65) | -1.64% ± 10.18% (n=168) |
-| Q3 | -2.25% ± 0.67% (n=68) | +9.70% ± 9.75% (n=168) |
-| Q4 | -1.00% ± 1.02% (n=66) | -3.77% ± 9.80% (n=168) |
-| Q5 most open | -3.05% ± 1.36% (n=68) | -0.43% ± 8.89% (n=168) |
+| Q1 cagiest | -3.01% ± 0.97% (n=59) | +1.45% ± 11.24% (n=163) |
+| Q2 | -2.04% ± 0.70% (n=63) | -2.45% ± 10.18% (n=166) |
+| Q3 | -2.18% ± 0.67% (n=69) | +10.25% ± 9.72% (n=167) |
+| Q4 | -1.07% ± 1.02% (n=65) | -4.75% ± 9.83% (n=168) |
+| Q5 most open | -2.95% ± 1.36% (n=69) | +0.06% ± 8.81% (n=170) |
 | n/a | -2.03% ± 1.13% (n=62) | -1.43% ± 12.89% (n=132) |
 
 ### By balanced
@@ -263,7 +263,7 @@ Graded picks whose market fit used Pinnacle's main totals line instead of the O/
 
 ## Tagged candidates (narrow-margin hypothesis)
 
-Frozen tagged candidates: 3925 (3925 with an offered price).
+Frozen tagged candidates: 3984 (3984 with an offered price).
 1xBet edge vs fair at capture: -3.80% ± 0.21% (n=529).
 Return at the capture fair price, all tagged lines: +1.47% ± 3.04% (n=3343); plus lines only: +1.00% ± 2.35% (n=1984).
 
@@ -276,11 +276,11 @@ Return at the capture fair price, all tagged lines: +1.47% ± 3.04% (n=3343); pl
 
 Forward monitoring of cagey-correction-monitoring-v1 started 2026-11-03T13:58:25Z (first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first pre-kickoff capture at least 20 minutes before kickoff. Quintiles use the fixed training-period boundaries stored with the model.
 
-Fixtures: eligible 235, pending 4, graded 231, excluded 86.
+Fixtures: eligible 250, pending 19, graded 231, excluded 81.
 
 | excluded because | fixtures |
 |---|---:|
-| no usable market-implied fit (missing input: over_2_5) | 54 |
+| no usable market-implied fit (missing input: over_2_5) | 49 |
 | no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line) | 32 |
 
 | quintile | n | 2+ actual | 2+ corrected | 2+ uncorrected | 3+ actual | 3+ corrected | 3+ uncorrected |
