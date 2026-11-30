@@ -42,7 +42,7 @@ RESULTS = ('FTHG', 'FTAG', 'FTR', 'HTHG', 'HTAG', 'HTR', 'HS', 'AS', 'HST', 'AST
 
 class RegistrationTest(unittest.TestCase):
     def test_d_pow2_is_registered_apart_from_the_standing_candidates(self):
-        self.assertEqual(list(eh.CAGEY_CANDIDATES), ['D_pow2'])
+        self.assertEqual(list(eh.CAGEY_CANDIDATES), ['D_pow2', 'S1'])  # S1: plan Phase 3e, offline only
         self.assertNotIn('D_pow2', eh.CANDIDATES)
         self.assertIn('narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json', eh.SETUP_FILES)
         self.assertIn('narrow_margin_models/cagey-correction-through-2425-v1.json', eh.SETUP_FILES)
