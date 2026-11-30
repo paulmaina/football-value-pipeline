@@ -535,11 +535,12 @@ def cagey_contexts(row, summary):
     clock = pd.Timestamp(summary['generated_at_utc'])
     strict = v28.timing_rule(summary) == v28.TIMING_RULE_CUTOFF
     corrections = v28.correction_models(summary, nm.load(summary['cagey_model_version']))
-    fit, info = v27.market_fit(pin, clock, strict)
+    with v27.totals_fallback_scope(v27.recorded_totals_fallback(summary)):  # the run's switch, for every fit
+        fit, info = v27.market_fit(pin, clock, strict)
+        bases = {name: v28.cagey_basis(name, corrections, pin, fit, info, clock, strict)
+                 for name in (v28.CORRECTION_D_POW2, v28.CORRECTION_D)}
     out = {}
-    for name in (v28.CORRECTION_D_POW2, v28.CORRECTION_D):
-        used, model, method, grid_fit, grid_info, fallback = v28.cagey_basis(name, corrections, pin, fit, info,
-                                                                             clock, strict)
+    for name, (used, model, method, grid_fit, grid_info, fallback) in bases.items():
         context = v28.corrected_context(pin, grid_fit, grid_info, model, method)
         if context is None:
             raise ValueError(f'no corrected {used} distribution')

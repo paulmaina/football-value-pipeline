@@ -150,12 +150,13 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
                    'live_only': 'old_only', **LIVE_RENAMES}
 
 
-def live_columns() -> List[str]:
+def live_columns(fit: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
-    inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row)."""
+    inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
+    decision rows carry fit_totals_line (master_reconciliation.columns_for)."""
     import master_reconciliation as mr
     import master_inspection
-    return [LIVE_RENAMES.get(c, c) for c in mr.COLUMNS] + list(master_inspection.COLUMNS)
+    return [LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit)] + list(master_inspection.COLUMNS)
 
 
 def _renamed(value):
@@ -538,7 +539,8 @@ def _old_master(decisions: pd.DataFrame, run_summary: Mapping, predictions: Opti
 def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
     """The written live new-master file carries exactly the replayed one (every nominated offer, every column of
     live_columns()), with the same tolerances as matches()."""
-    wanted = live_columns()
+    import master_reconciliation as mr
+    wanted = live_columns(all(c in expected.columns for c in mr.FIT_COLUMNS))
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -725,6 +727,12 @@ def refresh(decisions: pd.DataFrame, out_dir, run_summary: Mapping, predictions:
     stored-forecast refresh so neither can publish a master list that is missing or belongs to a previous run.
     """
     from price_edge_cagey_shortlist import POLICY
+    from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
+    with totals_fallback_scope(recorded_totals_fallback(run_summary)):  # the run's switch, for every fit rebuilt here
+        return _refresh(decisions, out_dir, run_summary, predictions, POLICY)
+
+
+def _refresh(decisions, out_dir, run_summary, predictions, POLICY):
     if run_summary.get('selection_policy_version') == POLICY:
         if configured_live() == LIVE_PREVIOUS:
             return previous_release(decisions, out_dir, run_summary, predictions)
