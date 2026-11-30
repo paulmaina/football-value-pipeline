@@ -1,0 +1,67 @@
+{
+  "version": "master-heads-up-v1",
+  "status": "display and reporting only (Paul, 30 Nov 2026; docs/plan.md Phase 4e): an alert to check a pick, never a verdict; no pick, rank, tier, label or grade depends on it",
+  "congestion": {
+    "window_days": 3,
+    "european_prefix": "uefa.",
+    "league_pattern": "^[a-z]{3}\\.[0-9]$",
+    "names": {
+      "uefa.champions": "UCL", "uefa.champions_qual": "UCL qualifier", "uefa.europa": "UEL",
+      "uefa.europa_qual": "UEL qualifier", "uefa.europa.conf": "UECL", "uefa.europa.conf_qual": "UECL qualifier",
+      "uefa.super_cup": "UEFA Super Cup", "eng.fa": "FA Cup", "eng.league_cup": "League Cup",
+      "eng.charity": "Community Shield", "esp.copa_del_rey": "Copa del Rey", "esp.super_cup": "Supercopa",
+      "ger.dfb_pokal": "DFB-Pokal", "ger.super_cup": "German Super Cup", "ita.coppa_italia": "Coppa Italia",
+      "ita.super_cup": "Supercoppa", "fra.coupe_de_france": "Coupe de France", "fra.super_cup": "French Super Cup",
+      "ned.cup": "KNVB Cup", "ned.supercup": "Dutch Super Cup", "por.taca.portugal": "Taça de Portugal",
+      "por.liga_cup": "Taça da Liga", "tur.cup": "Turkish Cup", "tur.super_cup": "Turkish Super Cup"
+    },
+    "same_match_hours": 6,
+    "upcoming_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{team_id}/schedule?fixture=true",
+    "fetch": {
+      "timeout_seconds": 4,
+      "retries": 0,
+      "stop_after_consecutive_failures": 3
+    }
+  },
+  "rest": {
+    "short_rest_max_days": 3,
+    "advantage_min_days": 2
+  },
+  "price_movement": {
+    "min_points": 2.0,
+    "lookback_days": 30
+  },
+  "stakes": {
+    "last_rounds": 6,
+    "fighting_within_points": 3,
+    "fighting_after_season_fraction": 0.5,
+    "season_start_month": 7,
+    "leagues": {
+      "Premier League": {"european_places": 6, "relegation_places": 3},
+      "La Liga": {"european_places": 6, "relegation_places": 3},
+      "Bundesliga": {"european_places": 6, "relegation_places": 3},
+      "Serie A": {"european_places": 6, "relegation_places": 3},
+      "Ligue 1": {"european_places": 6, "relegation_places": 3},
+      "Eredivisie": {"european_places": 4, "relegation_places": 3},
+      "Primeira Liga": {"european_places": 5, "relegation_places": 3},
+      "Super Lig": {"european_places": 4, "relegation_places": 3}
+    }
+  },
+  "research_gap": {
+    "min_points": 8.0
+  },
+  "absences": {
+    "source": null,
+    "reason": "no source"
+  },
+  "close_movement": {
+    "min_points": 2.0
+  },
+  "report": {
+    "min_graded_picks": 300,
+    "min_flagged_picks": 40,
+    "draws": 2000,
+    "seed": 4251,
+    "declared": "30 Nov 2026, before any heads-up pick was graded"
+  }
+}

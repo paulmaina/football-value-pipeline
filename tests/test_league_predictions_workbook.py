@@ -444,6 +444,37 @@ class PreviousMasterRunTests(OfflineQuotePolicyTestCase):
         self.assertEqual(second['Research no-loss'], 'no research forecast')
         self.assertEqual(second['Cagey no-loss'], 'no cagey score')
 
+    def test_heads_up_cell_filled_by_verdict_with_wrapped_text(self):
+        """Heads-up (30 Nov 2026): one column before the research gap; red, green or amber fill on that cell only
+        (RED FLAG, GREEN, MIXED; none for No flags), wrapped; blank for runs recorded before it."""
+        import master_readable
+        frame = pd.read_csv(self.raw / self.ms.FILE)
+        red = 'RED FLAG · − Arsenal UCL Wed (2 days before) · rest 3d vs 6d · absences: no source'
+        frame['heads_up'] = None
+        frame.loc[frame.home_team.eq('Arsenal'), 'heads_up'] = red
+        frame.to_csv(self.raw / self.ms.FILE, index=False)
+        path = write_predictions_workbook([], self.root / 'book.xlsx', None, self.raw)
+        headers, rows = table(xb.read_workbook(path), 'Master shortlist')
+        self.assertEqual(headers.index('Heads-up') + 1, headers.index('Research gap (points)'))
+        self.assertEqual([r['Heads-up'] for r in rows], [red, ''])  # blank, not 'not recorded', for no heads-up
+        if openpyxl is None:
+            return
+        sheet = openpyxl.load_workbook(path)['Master shortlist']
+        column = openpyxl.utils.get_column_letter(master_readable.COLUMNS.index('Heads-up') + 1)
+        self.assertTrue(sheet[f'{column}5'].alignment.wrap_text)
+        fills = {}
+        for ranges, rules in sheet.conditional_formatting._cf_rules.items():
+            for rule in rules:
+                for formula in rule.formula or []:
+                    for word in ('RED FLAG', 'GREEN', 'MIXED', 'No flags'):
+                        if f'"{word}"' in formula:
+                            fills[word] = (str(ranges.sqref), rule.dxf.fill.fgColor.rgb if rule.dxf and rule.dxf.fill
+                                           else None)
+        self.assertEqual(set(fills), {'RED FLAG', 'GREEN', 'MIXED'})  # No flags: no fill
+        for word, (sqref, _) in fills.items():
+            self.assertTrue(sqref.startswith(f'{column}5:{column}'), (word, sqref))  # the cell, never the row
+        self.assertEqual(len({colour for _, colour in fills.values()}), 3)
+
     def test_readable_csv_and_report_use_the_same_columns(self):
         import master_readable
         summary = json.loads((self.raw / 'conservative_bet_summary.json').read_text())
