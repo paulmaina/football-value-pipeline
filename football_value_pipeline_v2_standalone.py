@@ -4743,6 +4743,14 @@ def run_outcome(staging: Path, lookahead_days: int, client=None) -> Dict[str, ob
         step = None
     if isinstance(step, dict):
         outcome['european_alternates_48h'] = step
+    try:  # totals-line fallback fits that hit the residual limit and failed closed: one note each (GitHub summary)
+        recorded = json.loads((Path(staging) / 'conservative_bet_summary.json').read_text(encoding='utf-8'))
+        failures = recorded.get('totals_line_fallback_residual_failures') if isinstance(recorded, dict) else None
+    except (OSError, ValueError):
+        failures = None
+    for item in failures if isinstance(failures, list) else []:
+        if isinstance(item, dict) and item.get('message'):
+            notes.append(str(item['message']))
     from model_activity import stale_warning
     stale = stale_warning(rows)
     if stale:  # opens the GitHub run summary (publish_scheduled_forecasts.report)
