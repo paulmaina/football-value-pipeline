@@ -3035,6 +3035,11 @@ def master_inputs(identity, matrices, prices, row) -> dict:
            'over15': {cand: _over_1_5(matrices[cand]) for cand in MASTER_CANDIDATES}}
     for cand in MASTER_CANDIDATES:
         out[cand] = _margins(matrices[cand])
+    # A cagey candidate goes in only when evaluate_league computed it (cagey=...; the AH blend study,
+    # scripts/ah_blend_report.py). The master backtest never asks for one, so its rows are unchanged.
+    for cand in CAGEY_CANDIDATES:
+        if cand in matrices:
+            out[cand] = _margins(matrices[cand])
     return out
 
 
