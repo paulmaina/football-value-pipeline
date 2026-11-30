@@ -1,0 +1,122 @@
+name: Collect FotMob research data (manual)
+
+# Manual only, by design (Paul, 30 Nov 2026): no schedule and no push trigger, so the FotMob collector
+# never runs on its own. It is independent of "Scheduled forecast collection", which stays daily.
+# Inputs reach the collector through environment variables and are validated by fotmob_run_args.py.
+on:
+  workflow_dispatch:
+    inputs:
+      command:
+        description: Collector command
+        type: choice
+        options: [collect-fixture, collect-sitemap, update-fixtures, report]
+        default: collect-fixture
+      fixtures:
+        description: 'collect-fixture: FotMob match IDs or match URLs, space- or comma-separated (max 50)'
+        type: string
+        default: ''
+      limit:
+        description: 'collect-sitemap / update-fixtures: number of fixtures (1-50)'
+        type: string
+        default: '5'
+      sitemap_index:
+        description: 'collect-sitemap: sub-sitemap number (1-based)'
+        type: string
+        default: '1'
+      force:
+        description: Re-fetch fixtures even if the stored copy is fresh
+        type: boolean
+        default: false
+      commit_raw:
+        description: Also commit raw page payloads (they are always uploaded as a run artifact)
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fotmob-collection
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FOTMOB_COMMAND: ${{ inputs.command }}
+      FOTMOB_FIXTURES: ${{ inputs.fixtures }}
+      FOTMOB_LIMIT: ${{ inputs.limit }}
+      FOTMOB_SITEMAP_INDEX: ${{ inputs.sitemap_index }}
+      FOTMOB_FORCE: ${{ inputs.force }}
+      # The collector's safeguards stay on: robots.txt is checked before every request, the disallowed
+      # /api/* endpoints are never probed, and it stops on 401/403/429 or any anti-bot challenge.
+      RESEARCH_RESPECT_ROBOTS: '1'
+      RESEARCH_ALLOW_UNOFFICIAL_API: '0'
+      RESEARCH_MIN_DELAY_SECONDS: '2.0'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Validate inputs
+        id: args
+        run: |
+          python fotmob_run_args.py > fotmob_args.json
+          echo "Collector arguments: $(cat fotmob_args.json)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Run the FotMob collector
+        id: collect
+        working-directory: fobmob collector
+        run: |
+          set +e
+          python - <<'PY'
+          import json, subprocess, sys
+          argv = json.load(open('../fotmob_args.json'))
+          sys.exit(subprocess.run([sys.executable, '-m', 'football_research.fotmob_research', *argv]).returncode)
+          PY
+          code=$?
+          set -e
+          echo "result=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -eq 2 ]; then
+            echo 'Collector stopped early (access restriction, robots.txt or a failed fixture): publishing what it collected.' >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$code" -ne 0 ]; then
+            exit "$code"
+          fi
+      - name: Refresh the coverage report
+        if: steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2'
+        working-directory: fobmob collector
+        run: python -m football_research.fotmob_research report --data-dir data
+      - name: Upload raw payloads as an artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: fotmob-raw-${{ github.run_id }}
+          path: fobmob collector/data/raw/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Publish collected data to main
+        if: steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2'
+        env:
+          COMMIT_RAW: ${{ inputs.commit_raw }}
+        run: |
+          if [ "$COMMIT_RAW" = 'true' ]; then
+            python publish_fotmob_data.py --include-raw
+          else
+            python publish_fotmob_data.py
+          fi
+      - name: Summarize coverage
+        if: steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2'
+        run: |
+          {
+            echo '### FotMob coverage'
+            sed -n '1,40p' 'fobmob collector/data/reports/coverage_report.md'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail the run if the collector stopped early
+        if: steps.collect.outputs.result == '2'
+        run: |
+          echo 'The collector stopped early; see its log above. Data collected before it stopped was published.'
+          exit 1

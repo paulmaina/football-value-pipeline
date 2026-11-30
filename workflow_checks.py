@@ -29,13 +29,13 @@ FORECAST_PATHS = (
 RETIRED_SIDECARS = ('goal_blend_experiment.json', 'market_led_experiment.json', 'filter_sensitivity_experiment.json', 'benchmark_forward_experiment.json', 'totals_anchor_experiment.json', 'model_reliability_experiment.json', 'shortlist_policy_experiment.json', 'shortlist_weight_experiment.json')
 SIDECARS = (*RETIRED_SIDECARS, 'price_edge_tagged_candidates.csv', 'cagey_tier_shortlist.csv', 'cagey_correction_monitoring.csv', 'corners_shadow.csv', 'master_shortlist.csv', 'master_shortlist_audit.csv', 'master_shortlist_new.csv', 'master_shortlist_old.csv', 'master_shortlist_strong.csv')
 CLI_FILES = ('football_value_pipeline_v2_standalone.py', 'format_football_output.py',
-             'collect_api_football_data.py', 'publish_api_football_data.py',
+             'collect_api_football_data.py', 'publish_api_football_data.py', 'publish_fotmob_data.py', 'fotmob_run_args.py',
              'performance_tracking.py', 'performance_excel.py', 'publish_performance.py',
              'collect_bbs_data.py', 'publish_bbs_data.py', 'refresh_training_data.py', 'refresh_ucl_training.py', 'league_registry.py', 'historical_benchmark.py', 'publish_scheduled_forecasts.py', 'closing_odds.py', 'github_closing_odds.py', 'workflow_checks.py', 'clv_report.py', 'market_implied_calibration.py', 'narrow_margin.py', 'cagey_correction_report.py', 'model_activity.py')
 COVERAGE_FLOORS = {'asian_handicap.py':85, 'api_football_data.py':85, 'api_football_integration.py':85,
     'win_first_shortlist.py':85, 'per_market_shortlist.py':85, 'corners_cards_shortlist.py':85, 'count_markets.py':85,
     'no_loss_corners_shortlist.py':85,
-    'collect_api_football_data.py':75, 'publish_api_football_data.py':75,
+    'collect_api_football_data.py':75, 'publish_api_football_data.py':75, 'publish_fotmob_data.py':75, 'fotmob_run_args.py':90,
     'prediction_runs.py':85, 'github_closing_odds.py':80, 'bbs_data.py':85, 'bbs_integration.py':85, 'collect_bbs_data.py':75,
     'publish_bbs_data.py':75, 'forecast_integrity.py':100, 'api_key_config.py':90, 'conservative_bet_filter.py':90,
     'quote_freshness.py':95, 'score_probability.py':95,
