@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Atalanta BC",
+    "home_team": "Lecce",
+    "kickoff_utc": "2026-11-30T17:30:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1640264912"
+  },
+  "observed_at_utc": "2026-11-30T17:29:42.636782+00:00",
+  "payload": {
+    "away_team": "Atalanta BC",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-11-30T17:29:42Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "price": 4.56
+              },
+              {
+                "name": "Atalanta BC",
+                "price": 1.7576
+              },
+              {
+                "name": "Draw",
+                "price": 4.19
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-11-30T17:29:42Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "point": 0.75,
+                "price": 1.9709
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -0.75,
+                "price": 1.9524
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-11-30T17:29:42Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "point": -0.25,
+                "price": 3.99
+              },
+              {
+                "name": "Lecce",
+                "point": 0.0,
+                "price": 3.49
+              },
+              {
+                "name": "Lecce",
+                "point": 0.25,
+                "price": 2.63
+              },
+              {
+                "name": "Lecce",
+                "point": 0.5,
+                "price": 2.2
+              },
+              {
+                "name": "Lecce",
+                "point": 1.0,
+                "price": 1.7143
+              },
+              {
+                "name": "Lecce",
+                "point": 1.25,
+                "price": 1.5682
+              },
+              {
+                "name": "Lecce",
+                "point": 1.5,
+                "price": 1.463
+              },
+              {
+                "name": "Lecce",
+                "point": 1.75,
+                "price": 1.3425
+              },
+              {
+                "name": "Atalanta BC",
+                "point": 0.25,
+                "price": 1.2817
+              },
+              {
+                "name": "Atalanta BC",
+                "point": 0.0,
+                "price": 1.3425
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -0.25,
+                "price": 1.5464
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -0.5,
+                "price": 1.7463
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.0,
+                "price": 2.26
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.25,
+                "price": 2.57
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.5,
+                "price": 2.87
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.75,
+                "price": 3.49
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-11-30T17:29:42Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.25,
+                "price": 1.9434
+              },
+              {
+                "name": "Under",
+                "point": 3.25,
+                "price": 1.9615
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-11-30T17:30:00Z",
+    "home_team": "Lecce",
+    "id": "1640264912",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.56,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.21034224724549816,
+      "selection": "home",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.19,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.22944957527286963,
+      "selection": "draw",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7576,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5602081774816322,
+      "selection": "away",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9709,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.49,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.87,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.26,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7463,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5464,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3425,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2817,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.99,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.49,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.63,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.2,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7143,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5682,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.463,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3425,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-11-30T17:29:42+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
