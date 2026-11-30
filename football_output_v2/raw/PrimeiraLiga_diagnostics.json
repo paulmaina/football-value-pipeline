@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "7c73b44b6e1c6ee16fc6ee45d20634ecf277c8dff8e4ce224e38cad97bc36515",
-  "training_as_of_utc": "2026-11-29T14:33:18.010681+00:00",
+  "training_as_of_utc": "2026-11-30T15:41:52.883220+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-11-29",
+    "cutoff_date": "2026-11-30",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,30 +44,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1628,
-    "tune_start_date": "2025-11-30",
-    "audit_start_date": "2026-05-31",
-    "training_shot_matches": 1328,
-    "tuning_matches": 202,
+    "tune_start_date": "2025-12-01",
+    "audit_start_date": "2026-06-01",
+    "training_shot_matches": 1331,
+    "tuning_matches": 199,
     "audit_matches": 95,
     "audit_matchdays": 42,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.871317033456002,
-    "audit_candidate_poisson_score": 0.8663936424317246,
-    "audit_gain": 0.004923391024277413,
-    "audit_gain_lower95": -0.003932401657015028,
+    "audit_baseline_poisson_score": 0.8705132625698628,
+    "audit_candidate_poisson_score": 0.8652343711873703,
+    "audit_gain": 0.00527889138249249,
+    "audit_gain_lower95": -0.003489599613960968,
     "audit_baseline_briers": [
-      0.5231648287998041,
-      0.2014807992123995,
-      0.21748848343929253,
-      0.2536789739498228
+      0.5211050314950397,
+      0.20133808246427845,
+      0.21842650008834924,
+      0.2537937284066675
     ],
     "audit_candidate_briers": [
-      0.5276207753765069,
-      0.20110679873430687,
-      0.21433346675924192,
-      0.2527909180122204
+      0.5256324277634639,
+      0.20103660913554272,
+      0.21496060573895168,
+      0.2528925281869728
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-11-08",
   "fit_success": true,
-  "objective": 1438.5080093336312,
-  "base": 0.08331323664429441,
-  "home_adv": 0.17448913305511518,
+  "objective": 1436.3339304692292,
+  "base": 0.08326382535003575,
+  "home_adv": 0.17450060593910682,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -104,7 +104,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-08",
-    "days_since_latest_result": 21,
+    "days_since_latest_result": 22,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -114,32 +114,21 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
-  "excluded_unresolved_team_fixtures": [
-    {
-      "home_team": "Porto",
-      "away_team": "Sporting CP",
-      "kickoff_utc": "2026-11-29T20:30:00+00:00",
-      "unresolved": [
-        "away"
-      ],
-      "home_best_score": 100.0,
-      "away_best_score": 72.0
-    }
-  ],
-  "additional_event_odds_calls_used_before_this_league": 12,
+  "excluded_unresolved_team_fixtures": [],
+  "additional_event_odds_calls_used_before_this_league": 3,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
+  "over_1_5_in_window_quote_fixtures": 2,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "1640273427",
-      "event_id": "1640273427",
-      "home_team": "Gil Vicente",
-      "away_team": "Estoril",
-      "kickoff_utc": "2026-11-29T18:00:00+00:00",
+      "fixture_id": "1640284065",
+      "event_id": "1640284065",
+      "home_team": "Benfica",
+      "away_team": "Famalicao",
+      "kickoff_utc": "2026-11-30T20:15:00+00:00",
       "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -154,46 +143,39 @@
       "over_1_5_bookmakers": 1
     },
     {
-      "fixture_id": "1640284065",
-      "event_id": "1640284065",
-      "home_team": "Benfica",
-      "away_team": "Famalicao",
-      "kickoff_utc": "2026-11-30T20:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
       "fixture_id": "1640284066",
       "event_id": "1640284066",
       "home_team": "Casa Pia",
       "away_team": "Braga",
       "kickoff_utc": "2026-11-30T20:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 2,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "ANCHORED_ALTERNATE": 1,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

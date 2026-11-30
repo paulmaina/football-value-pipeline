@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2f01bb1cc9ab665e9a28461a7fbf40ec350ce82e73e9bace8aa1175d298cc576",
-  "training_as_of_utc": "2026-11-29T14:33:19.705064+00:00",
+  "training_as_of_utc": "2026-11-30T15:41:54.784096+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-11-29",
+    "cutoff_date": "2026-11-30",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,30 +44,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1827,
-    "tune_start_date": "2025-11-30",
-    "audit_start_date": "2026-05-31",
-    "training_shot_matches": 1535,
-    "tuning_matches": 184,
-    "audit_matches": 93,
+    "tune_start_date": "2025-12-01",
+    "audit_start_date": "2026-06-01",
+    "training_shot_matches": 1537,
+    "tuning_matches": 182,
+    "audit_matches": 91,
     "audit_matchdays": 39,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8213809340973436,
-    "audit_candidate_poisson_score": 0.8152399218483806,
-    "audit_gain": 0.006141012248963018,
-    "audit_gain_lower95": -0.005594530928308832,
+    "audit_baseline_poisson_score": 0.8205431624195995,
+    "audit_candidate_poisson_score": 0.8146240042613969,
+    "audit_gain": 0.005919158158202542,
+    "audit_gain_lower95": -0.006444436242696607,
     "audit_baseline_briers": [
-      0.5673044147170657,
-      0.17660477410000744,
-      0.21299569723117784,
-      0.2507518710013449
+      0.5601678294668256,
+      0.17679017858069584,
+      0.214918109608942,
+      0.25509787025058367
     ],
     "audit_candidate_briers": [
-      0.5673299100762337,
-      0.1749726697121243,
-      0.20964806359183846,
-      0.25127837155504873
+      0.5609480811077837,
+      0.1746589407776579,
+      0.21061900988644244,
+      0.25504308601048625
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-11-23",
   "fit_success": true,
-  "objective": 1667.4651718647629,
-  "base": 0.14452869305912405,
-  "home_adv": 0.23113551341373068,
-  "rho": -0.08374930733037868,
+  "objective": 1664.9450065290318,
+  "base": 0.1445480006445331,
+  "home_adv": 0.2311114107211466,
+  "rho": -0.08372192105116984,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -104,7 +104,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-23",
-    "days_since_latest_result": 6,
+    "days_since_latest_result": 7,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -114,34 +114,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 13,
+  "additional_event_odds_calls_used_before_this_league": 5,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640923596",
-      "event_id": "1640923596",
-      "home_team": "Fenerbahce",
-      "away_team": "Erzurum BB",
-      "kickoff_utc": "2026-11-29T16:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1640973590",
       "event_id": "1640973590",
@@ -161,12 +142,18 @@
       "home_team": "Besiktas",
       "away_team": "Galatasaray",
       "kickoff_utc": "2026-11-30T18:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     }
   ],
   "additional_odds_in_window_linked_fixtures": 1,
@@ -174,15 +161,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1,
+    "ANCHORED_ALTERNATE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
