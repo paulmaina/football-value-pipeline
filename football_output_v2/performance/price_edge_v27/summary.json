@@ -66,16 +66,16 @@
         "standard_error": 0.004960727415773801
       },
       "Q2": {
-        "mean": -0.020357499961849188,
-        "n": 63,
-        "positive_share": 0.2222222222222222,
-        "standard_error": 0.0035624966286703606
+        "mean": -0.0196934299912681,
+        "n": 64,
+        "positive_share": 0.234375,
+        "standard_error": 0.003568720423408088
       },
       "Q3": {
-        "mean": -0.021823294133706282,
-        "n": 69,
-        "positive_share": 0.18840579710144928,
-        "standard_error": 0.0034268589400355464
+        "mean": -0.02246985696148638,
+        "n": 68,
+        "positive_share": 0.17647058823529413,
+        "standard_error": 0.0034151702621828786
       },
       "Q4": {
         "mean": -0.010740682178190472,
@@ -278,16 +278,16 @@
         "standard_error": 0.05732940564275336
       },
       "Q2": {
-        "mean": -0.024526506024096378,
-        "n": 166,
-        "positive_share": 0.6746987951807228,
-        "standard_error": 0.051962888088821074
+        "mean": -0.022746428571428563,
+        "n": 168,
+        "positive_share": 0.6726190476190477,
+        "standard_error": 0.05136860740158192
       },
       "Q3": {
-        "mean": 0.10247425149700598,
-        "n": 167,
-        "positive_share": 0.7305389221556886,
-        "standard_error": 0.049599161221296824
+        "mean": 0.10220121212121214,
+        "n": 165,
+        "positive_share": 0.7333333333333333,
+        "standard_error": 0.05019031472830339
       },
       "Q4": {
         "mean": -0.047485416666666655,
@@ -1221,7 +1221,7 @@
       "graded": 1356,
       "no_loss_share": 0.7802359882005899,
       "positive_return_share": 0.6880530973451328,
-      "recommendations": 1382,
+      "recommendations": 1391,
       "simulated_mean_unit_return": 0.03980604719764012
     },
     "note": "Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.",
@@ -1230,12 +1230,12 @@
       "graded": 1951,
       "no_loss_share": 0.7068170169144029,
       "positive_return_share": 0.7016914402870323,
-      "recommendations": 1978,
+      "recommendations": 1987,
       "simulated_mean_unit_return": 0.016923449513070225
     }
   },
   "rejected_observation_files": [],
-  "reviewed_at_utc": "2026-11-30T15:42:37.033804+00:00",
+  "reviewed_at_utc": "2026-11-30T15:56:45.246562+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {

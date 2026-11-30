@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 33 | 1261 | 0 | 156 | 0 | 0 |
+| 34 | 1279 | 0 | 156 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -155,7 +155,7 @@ Whole-fixture 1X2 multiclass Brier (n=546): 0.5569
 | 2026-11-28T11:22:15.171041+00:00 | 12 | 7-5 | 58.3% | -10.0% |
 | 2026-11-28T14:32:23.269158+00:00 | 56 | 39-17 | 69.6% | -3.2% |
 | 2026-11-29T14:34:24.062750+00:00 | 22 | 15-7 | 68.2% | -3.6% |
-| 2026-11-30T15:42:15.378766+00:00 | 0 | 0-0 | — | — |
+| 2026-11-30T15:56:26.988665+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -326,7 +326,9 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-No provider errors detected.
+- PrimeiraLiga: football-data.org rate limited results requests (HTTP 429)
+- SerieA: football-data.org rate limited results requests (HTTP 429)
+- UCL: football-data.org rate limited results requests (HTTP 429)
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded

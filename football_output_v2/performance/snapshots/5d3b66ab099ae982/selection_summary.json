@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T15:42:15.378766+00:00",
+  "generated_at_utc": "2026-11-30T15:56:26.988665+00:00",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28",
   "selection_objective": "TEAM_RESEARCH_PROFIT_PROBABILITY",
   "status": "QUALIFIED",
@@ -14,8 +14,8 @@
   "usable_distinct_fixtures": 18,
   "shortlist_lookahead_hours": 24,
   "selected_matches_within_48_hours": false,
-  "shortlist_window_start_utc": "2026-11-30T15:42:15.378766+00:00",
-  "shortlist_window_end_utc": "2026-12-01T15:42:15.378766+00:00",
+  "shortlist_window_start_utc": "2026-11-30T15:56:26.988665+00:00",
+  "shortlist_window_end_utc": "2026-12-01T15:56:26.988665+00:00",
   "eligible_markets": [
     "Home win",
     "Away win",
@@ -119,8 +119,8 @@
     "offered odds above 2.00": 83,
     "no offered quote at an allowed bookmaker": 58,
     "offered quote stale or unavailable": 58,
-    "market excluded by shortlist configuration": 5,
-    "offered odds must be greater than 1.20": 4
+    "offered odds must be greater than 1.20": 5,
+    "market excluded by shortlist configuration": 5
   },
   "reference_type_counts": {
     "a": 9
@@ -215,7 +215,7 @@
   "master_shortlist": {
     "version": "master-new-fill-rule-v4-live-v18",
     "status": "live master: the previous master (master-new-fill-rule-v4), back live as the only master list by Paul's decision of 28 Nov 2026; no shadow list",
-    "generated_at_utc": "2026-11-30T15:42:15.378766+00:00",
+    "generated_at_utc": "2026-11-30T15:56:26.988665+00:00",
     "config_sha256": "2bb4675405bdc2164b2f37894463dacc32643c7fc0f85c51f5fb319912ee4162",
     "target_fixtures": 15,
     "ranked_fixtures": 6,
@@ -312,14 +312,14 @@
         "home_team": "Benfica",
         "away_team": "Famalicao",
         "market_to_bet": "Asian Handicap Home -1.00",
-        "offered_decimal_odds": 1.2257,
-        "cagey_no_loss_probability": 0.8416468664655983,
-        "ranking_no_loss_probability": 0.8416468664655983,
-        "ranking_profit_probability": 0.6224361302794301,
+        "offered_decimal_odds": 1.2227,
+        "cagey_no_loss_probability": 0.8438886736611929,
+        "ranking_no_loss_probability": 0.8438886736611929,
+        "ranking_profit_probability": 0.6251231473418595,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.6729109470824368,
-        "gap_points": -16.873591938316146,
-        "research_expected_return": -0.23156515217320212,
+        "research_no_loss_probability": 0.6728963459377706,
+        "gap_points": -17.099232772342233,
+        "research_expected_return": -0.23285272851065933,
         "market_price": "fair",
         "new_master_labels": null
       },
@@ -331,14 +331,14 @@
         "home_team": "Casa Pia",
         "away_team": "Braga",
         "market_to_bet": "Asian Handicap Home +2.00",
-        "offered_decimal_odds": 1.2457,
-        "cagey_no_loss_probability": 0.8347276613219095,
-        "ranking_no_loss_probability": 0.8347276613219095,
-        "ranking_profit_probability": 0.6442198756094154,
+        "offered_decimal_odds": 1.2433,
+        "cagey_no_loss_probability": 0.8365023956781054,
+        "ranking_no_loss_probability": 0.8365023956781054,
+        "ranking_profit_probability": 0.6465136550346844,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8491884223383972,
-        "gap_points": 1.4460761016487744,
-        "research_expected_return": 0.0108288937366873,
+        "research_no_loss_probability": 0.8491861437948666,
+        "gap_points": 1.2683748116761207,
+        "research_expected_return": 0.009247012209955274,
         "market_price": "fair",
         "new_master_labels": "both agree"
       },
@@ -350,14 +350,14 @@
         "home_team": "Cagliari",
         "away_team": "AC Milan",
         "market_to_bet": "Asian Handicap Away +0.00",
-        "offered_decimal_odds": 1.33,
-        "cagey_no_loss_probability": 0.8010728951464059,
-        "ranking_no_loss_probability": 0.8010728951464059,
-        "ranking_profit_probability": 0.5507645405773209,
+        "offered_decimal_odds": 1.3356,
+        "cagey_no_loss_probability": 0.8033325128996558,
+        "ranking_no_loss_probability": 0.8033325128996558,
+        "ranking_profit_probability": 0.5349475543433628,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8193420176707706,
-        "gap_points": 1.8269122524364745,
-        "research_expected_return": 0.006292807011525708,
+        "research_no_loss_probability": 0.8193419677739723,
+        "gap_points": 1.6009454874316487,
+        "research_expected_return": 0.009465238637116319,
         "market_price": "fair",
         "new_master_labels": "both agree"
       },
@@ -374,9 +374,9 @@
         "ranking_no_loss_probability": 0.7946523652956219,
         "ranking_profit_probability": 0.7946523652956219,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8208373739518939,
-        "gap_points": 2.6185008656272046,
-        "research_expected_return": 0.032418602665571394,
+        "research_no_loss_probability": 0.8208247694300981,
+        "gap_points": 2.617240413447619,
+        "research_expected_return": 0.03240019323524329,
         "market_price": "fair",
         "new_master_labels": "both agree"
       },
@@ -388,14 +388,14 @@
         "home_team": "Lecce",
         "away_team": "Atalanta BC",
         "market_to_bet": "Asian Handicap Away +0.00",
-        "offered_decimal_odds": 1.3876,
-        "cagey_no_loss_probability": 0.7788619822841768,
-        "ranking_no_loss_probability": 0.7788619822841768,
-        "ranking_profit_probability": 0.5310762843246128,
+        "offered_decimal_odds": 1.3846,
+        "cagey_no_loss_probability": 0.7802421328643138,
+        "ranking_no_loss_probability": 0.7802421328643138,
+        "ranking_profit_probability": 0.5328354425828697,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8130188762991735,
-        "gap_points": 3.4156894014996664,
-        "research_expected_return": 0.03014329688398487,
+        "research_no_loss_probability": 0.8130188326223495,
+        "gap_points": 3.2776699758035766,
+        "research_expected_return": 0.02846268126783505,
         "market_price": "fair",
         "new_master_labels": "both agree"
       },
@@ -407,14 +407,14 @@
         "home_team": "Besiktas",
         "away_team": "Galatasaray",
         "market_to_bet": "Asian Handicap Away +1.00",
-        "offered_decimal_odds": 1.3623,
-        "cagey_no_loss_probability": 0.7755055510121723,
-        "ranking_no_loss_probability": 0.7755055510121723,
-        "ranking_profit_probability": 0.5715901296072239,
+        "offered_decimal_odds": 1.3584,
+        "cagey_no_loss_probability": 0.775734957789436,
+        "ranking_no_loss_probability": 0.775734957789436,
+        "ranking_profit_probability": 0.5755770103394974,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8685679550279977,
-        "gap_points": 9.306240401582533,
-        "research_expected_return": 0.12421184196216073,
+        "research_no_loss_probability": 0.8685673439748467,
+        "gap_points": 9.283238618541068,
+        "research_expected_return": 0.12145847420470543,
         "market_price": "fair",
         "new_master_labels": "research too optimistic"
       }
@@ -478,7 +478,7 @@
           "empty": 5
         },
         "daily_allowance": 100,
-        "requests_today": 1,
+        "requests_today": 2,
         "blocked_until_utc": null
       },
       "pinnodds": {
@@ -491,7 +491,7 @@
           "empty": 5
         },
         "daily_allowance": 100,
-        "requests_today": 1,
+        "requests_today": 2,
         "blocked_until_utc": null
       },
       "the-odds-api": {
@@ -507,7 +507,7 @@
     },
     "switches": [
       {
-        "at_utc": "2026-11-30T15:41:41Z",
+        "at_utc": "2026-11-30T15:55:59Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -518,7 +518,7 @@
         "league": "Bundesliga"
       },
       {
-        "at_utc": "2026-11-30T15:41:45Z",
+        "at_utc": "2026-11-30T15:56:03Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -526,7 +526,7 @@
         "league": "SerieA"
       },
       {
-        "at_utc": "2026-11-30T15:41:48Z",
+        "at_utc": "2026-11-30T15:56:06Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -537,7 +537,7 @@
         "league": "Ligue1"
       },
       {
-        "at_utc": "2026-11-30T15:41:54Z",
+        "at_utc": "2026-11-30T15:56:10Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -546,7 +546,7 @@
       }
     ],
     "first_served": {
-      "at_utc": "2026-11-30T15:41:32Z",
+      "at_utc": "2026-11-30T15:55:52Z",
       "provider": "pinnapi",
       "reasons": {},
       "request": "events",

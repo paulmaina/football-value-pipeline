@@ -18,13 +18,13 @@ Closing-line value (CLV) leads because it is the less noisy measure: it compares
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 1978 captured recommendations; 1951 graded; 261 distinct fixtures.
-cagey: 1382 captured recommendations; 1356 graded; 211 distinct fixtures.
+value: 1987 captured recommendations; 1951 graded; 261 distinct fixtures.
+cagey: 1391 captured recommendations; 1356 graded; 211 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 211 graded picks with mean CLV -2.19% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-11-30T15:42:37.033804+00:00. Frozen v27 picks: 582.
+Reviewed 2026-11-30T15:56:45.246562+00:00. Frozen v27 picks: 582.
 
 **Mean CLV vs Pinnacle close:** -2.19% ± 0.56% (n=211). **Flat-stake profit per bet:** +0.51% ± 5.81% (n=569).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -191,8 +191,8 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | Q1 cagiest | -3.01% ± 0.97% (n=59) | +1.45% ± 11.24% (n=163) |
-| Q2 | -2.04% ± 0.70% (n=63) | -2.45% ± 10.18% (n=166) |
-| Q3 | -2.18% ± 0.67% (n=69) | +10.25% ± 9.72% (n=167) |
+| Q2 | -1.97% ± 0.70% (n=64) | -2.27% ± 10.07% (n=168) |
+| Q3 | -2.25% ± 0.67% (n=68) | +10.22% ± 9.84% (n=165) |
 | Q4 | -1.07% ± 1.02% (n=65) | -4.75% ± 9.83% (n=168) |
 | Q5 most open | -2.95% ± 1.36% (n=69) | +0.06% ± 8.81% (n=170) |
 | n/a | -2.03% ± 1.13% (n=62) | -1.43% ± 12.89% (n=132) |
