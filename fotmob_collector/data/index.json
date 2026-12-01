@@ -1,5 +1,86 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-01T06:51:22Z",
-  "fixtures": {}
+  "updated_at_utc": "2026-12-01T10:31:55Z",
+  "fixtures": {
+    "fotmob:5781773": {
+      "provider": "fotmob",
+      "fixture_id": "5781773",
+      "match_name": "FC Twente-vs-FC Utrecht_Sun, Oct 18, 2026, 18:00 UTC",
+      "league_id": "937276",
+      "league_name": "Eredivisie",
+      "kickoff_utc": "2026-10-18T18:00:00.000Z",
+      "source_url": "https://www.fotmob.com/matches/fc-twente-vs-fc-utrecht/2u3r1k#4508834",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-01T10:31:43Z",
+      "updated_at_utc": "2026-12-01T10:31:46Z",
+      "raw_path": "data/raw/fotmob/5781773.json",
+      "raw_sha256": "db4010dd7f38a18cb183326c0599223bfa407de461df1b9429a9a730bc031f0b",
+      "normalized_path": "data/normalized/fotmob/5781773.json",
+      "missing_count": 0
+    },
+    "fotmob:5781759": {
+      "provider": "fotmob",
+      "fixture_id": "5781759",
+      "match_name": "Feyenoord-vs-AZ Alkmaar_Sat, Oct 10, 2026, 16:45 UTC",
+      "league_id": "937276",
+      "league_name": "Eredivisie",
+      "kickoff_utc": "2026-10-10T16:45:00.000Z",
+      "source_url": "https://www.fotmob.com/matches/az-alkmaar-vs-feyenoord/3gocc3#4508041",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-01T10:31:46Z",
+      "updated_at_utc": "2026-12-01T10:31:49Z",
+      "raw_path": "data/raw/fotmob/5781759.json",
+      "raw_sha256": "238c2871b637c1e4b035b96a8cfbaabdadc6017f1196b06c395ee4ffa1e7dd44",
+      "normalized_path": "data/normalized/fotmob/5781759.json",
+      "missing_count": 0
+    },
+    "fotmob:4508636": {
+      "provider": "fotmob",
+      "fixture_id": "4508636",
+      "match_name": "Ajax-vs-RKC Waalwijk_Sat, Jan 11, 2025, 17:45 UTC",
+      "league_id": "892939",
+      "league_name": "Eredivisie",
+      "kickoff_utc": "2025-01-11T17:45:00.000Z",
+      "source_url": "https://www.fotmob.com/matches/ajax-vs-rkc-waalwijk/2xcy1j#4508636",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-01T10:31:49Z",
+      "updated_at_utc": "2026-12-01T10:31:51Z",
+      "raw_path": "data/raw/fotmob/4508636.json",
+      "raw_sha256": "084b7b15fa7749682b903ff001152e615ebdc70fd5c880458771b023a8585b4e",
+      "normalized_path": "data/normalized/fotmob/4508636.json",
+      "missing_count": 0
+    },
+    "fotmob:4815494": {
+      "provider": "fotmob",
+      "fixture_id": "4815494",
+      "match_name": "NAC Breda-vs-Sparta Rotterdam_Sun, Apr 5, 2026, 14:45 UTC",
+      "league_id": "900368",
+      "league_name": "Eredivisie",
+      "kickoff_utc": "2026-04-05T14:45:00.000Z",
+      "source_url": "https://www.fotmob.com/matches/sparta-rotterdam-vs-nac-breda/2sit7h#4508933",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-01T10:31:51Z",
+      "updated_at_utc": "2026-12-01T10:31:53Z",
+      "raw_path": "data/raw/fotmob/4815494.json",
+      "raw_sha256": "a1423d402af053ddf0d038a628873fc549a6fd1fef6adb690dd82ede68e42c75",
+      "normalized_path": "data/normalized/fotmob/4815494.json",
+      "missing_count": 0
+    },
+    "fotmob:5781838": {
+      "provider": "fotmob",
+      "fixture_id": "5781838",
+      "match_name": "FC Twente-vs-Sparta Rotterdam_Sat, Dec 12, 2026, 19:00 UTC",
+      "league_id": "937276",
+      "league_name": "Eredivisie",
+      "kickoff_utc": "2026-12-12T19:00:00.000Z",
+      "source_url": "https://www.fotmob.com/matches/fc-twente-vs-sparta-rotterdam/2gc14j#4508990",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-01T10:31:53Z",
+      "updated_at_utc": "2026-12-01T10:31:55Z",
+      "raw_path": "data/raw/fotmob/5781838.json",
+      "raw_sha256": "cd567b6fbbfdef9ae93b4d9f0c6caca40423c029112448c6f779d7876ddd0d65",
+      "normalized_path": "data/normalized/fotmob/5781838.json",
+      "missing_count": 5
+    }
+  }
 }

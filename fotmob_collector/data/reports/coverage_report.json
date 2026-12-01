@@ -1,305 +1,297 @@
 {
-  "generated_at_utc": "2026-12-01T07:57:56Z",
+  "generated_at_utc": "2026-12-01T10:31:56Z",
   "summary": {
-    "fixtures_attempted": 0,
-    "fixtures_stored": 0,
-    "fixtures_successfully_collected": 0,
+    "fixtures_attempted": 5,
+    "fixtures_stored": 5,
+    "fixtures_successfully_collected": 5,
     "fixtures_partially_collected": 0,
     "collection_failures": 0
   },
   "requirements": {
+    "profile": "backfill",
     "minimum_coverage_percent": 100.0,
-    "verdict": "NO FIXTURES STORED",
-    "met": null,
+    "verdict": "MET",
+    "met": true,
     "unmet_fields": [],
     "fixtures_missing_required_fields": [],
     "records_by_phase": {
-      "pre_match": 0,
-      "post_match": 0
+      "pre_match": 1,
+      "post_match": 4
     }
   },
-  "lookahead": null,
+  "lookahead": {
+    "hours": 24.0,
+    "fixtures": 1,
+    "ready": 0,
+    "missing_fields": 0,
+    "not_collected": 1,
+    "rows": [
+      {
+        "league": "Premier League",
+        "kickoff_utc": "2026-12-01T20:00:00Z",
+        "home_team": "Coventry City",
+        "away_team": "Ipswich Town",
+        "fotmob_fixture_id": null,
+        "state": "not collected",
+        "missing_required_fields": []
+      }
+    ]
+  },
   "key_availability": {
     "xg_availability": {
       "label": "xG availability",
       "field": "xg_match",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 4,
+      "applicable": 4,
+      "percent": 100.0,
+      "status": "met"
     },
     "injury_availability": {
       "label": "Injury availability",
       "field": "injuries_availability",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 5,
+      "applicable": 5,
+      "percent": 100.0,
+      "status": "reported"
     },
     "suspension_availability": {
       "label": "Suspension availability",
       "field": "suspensions",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 5,
+      "applicable": 5,
+      "percent": 100.0,
+      "status": "reported"
     },
     "team_news_availability": {
       "label": "Team news availability",
       "field": "team_news",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 5,
+      "applicable": 5,
+      "percent": 100.0,
+      "status": "reported"
     },
     "form_availability": {
       "label": "Form availability",
       "field": "team_form",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 5,
+      "applicable": 5,
+      "percent": 100.0,
+      "status": "reported"
     },
     "statistics_availability": {
       "label": "Team statistics availability",
       "field": "team_statistics",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 4,
+      "applicable": 4,
+      "percent": 100.0,
+      "status": "met"
     },
     "player_statistics_availability": {
       "label": "Player statistics availability",
       "field": "player_statistics",
-      "count": 0,
-      "applicable": 0,
-      "percent": 0.0,
-      "status": "n/a"
+      "count": 4,
+      "applicable": 4,
+      "percent": 100.0,
+      "status": "reported"
     }
   },
   "field_coverage": {
     "match_id": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "league_name": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "season": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "kickoff_utc": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "home_team": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "away_team": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "match_status": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "team_form": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "recent_results": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "goals_scored_conceded": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "coverage_percent": 100.0,
       "required_in": [
-        "pre_match",
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "xg_match": {
-      "present_count": 0,
-      "total_records": 0,
-      "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "present_count": 4,
+      "total_records": 4,
+      "not_applicable_records": 1,
+      "coverage_percent": 100.0,
       "required_in": [
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "xga_match": {
-      "present_count": 0,
-      "total_records": 0,
-      "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "present_count": 4,
+      "total_records": 4,
+      "not_applicable_records": 1,
+      "coverage_percent": 100.0,
       "required_in": [
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "team_statistics": {
-      "present_count": 0,
-      "total_records": 0,
-      "not_applicable_records": 0,
-      "coverage_percent": 0.0,
+      "present_count": 4,
+      "total_records": 4,
+      "not_applicable_records": 1,
+      "coverage_percent": 100.0,
       "required_in": [
         "post_match"
       ],
-      "status": "n/a"
+      "status": "met"
     },
     "injuries_availability": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "suspensions": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "team_news": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "lineups_formations": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 4,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 80.0,
+      "required_in": [],
+      "status": "reported"
     },
     "player_statistics": {
-      "present_count": 0,
-      "total_records": 0,
-      "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "post_match"
-      ],
-      "status": "n/a"
+      "present_count": 4,
+      "total_records": 4,
+      "not_applicable_records": 1,
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "head_to_head": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     },
     "weather_or_venue": {
-      "present_count": 0,
-      "total_records": 0,
+      "present_count": 5,
+      "total_records": 5,
       "not_applicable_records": 0,
-      "coverage_percent": 0.0,
-      "required_in": [
-        "pre_match",
-        "post_match"
-      ],
-      "status": "n/a"
+      "coverage_percent": 100.0,
+      "required_in": [],
+      "status": "reported"
     }
   },
   "data_freshness": {
     "stale_after_hours": 12.0,
-    "fresh_records": 0,
+    "fresh_records": 5,
     "stale_records": 0,
-    "oldest_fetched_at_utc": null,
-    "newest_fetched_at_utc": null
+    "oldest_fetched_at_utc": "2026-12-01T10:31:43Z",
+    "newest_fetched_at_utc": "2026-12-01T10:31:53Z"
   },
   "collection_limitations": [
     "Provider: fotmob | Official API: False | Official Auth: False",
@@ -308,5 +300,101 @@
     "Date-based SSR homepage (/?date=YYYYMMDD) only contains appFallback without fixture listings."
   ],
   "failures": [],
-  "fixtures": []
+  "fixtures": [
+    {
+      "provider": "fotmob",
+      "fixture_id": "4508636",
+      "match_name": "Ajax-vs-RKC Waalwijk_Sat, Jan 11, 2025, 17:45 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2025-01-11T17:45:00.000Z",
+      "home_team": "Ajax",
+      "away_team": "RKC Waalwijk",
+      "missing_required_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "4815494",
+      "match_name": "NAC Breda-vs-Sparta Rotterdam_Sun, Apr 5, 2026, 14:45 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2026-04-05T14:45:00.000Z",
+      "home_team": "NAC Breda",
+      "away_team": "Sparta Rotterdam",
+      "missing_required_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781759",
+      "match_name": "Feyenoord-vs-AZ Alkmaar_Sat, Oct 10, 2026, 16:45 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2026-10-10T16:45:00.000Z",
+      "home_team": "Feyenoord",
+      "away_team": "AZ Alkmaar",
+      "missing_required_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781773",
+      "match_name": "FC Twente-vs-FC Utrecht_Sun, Oct 18, 2026, 18:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2026-10-18T18:00:00.000Z",
+      "home_team": "FC Twente",
+      "away_team": "FC Utrecht",
+      "missing_required_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781838",
+      "match_name": "FC Twente-vs-Sparta Rotterdam_Sat, Dec 12, 2026, 19:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "kickoff_utc": "2026-12-12T19:00:00.000Z",
+      "home_team": "FC Twente",
+      "away_team": "Sparta Rotterdam",
+      "missing_required_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 5,
+      "is_stale": false
+    }
+  ]
 }

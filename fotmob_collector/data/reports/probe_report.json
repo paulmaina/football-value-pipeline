@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-12-01T10:31:55Z",
+  "description": "FotMob probe: for each league and season, how many of the sampled finished matches carry each field. Merged across runs; each run replaces only the league-seasons it probed.",
+  "fields": [
+    {
+      "key": "xg",
+      "label": "xG"
+    },
+    {
+      "key": "xgot",
+      "label": "xGOT"
+    },
+    {
+      "key": "shots",
+      "label": "Shots"
+    },
+    {
+      "key": "shots_on_target",
+      "label": "Shots on target"
+    },
+    {
+      "key": "big_chances",
+      "label": "Big chances"
+    },
+    {
+      "key": "possession",
+      "label": "Possession"
+    },
+    {
+      "key": "team_statistics",
+      "label": "Team statistics"
+    },
+    {
+      "key": "lineups",
+      "label": "Lineups"
+    },
+    {
+      "key": "unavailable_players",
+      "label": "Unavailable players"
+    },
+    {
+      "key": "player_statistics",
+      "label": "Player statistics"
+    }
+  ],
+  "entries": {
+    "Eredivisie 2024/2025": {
+      "league_key": "Eredivisie",
+      "fotmob_league_id": 57,
+      "season": "2024/2025",
+      "probed_at_utc": "2026-12-01T10:31:42Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 309,
+      "sample_ids": [
+        "4508834",
+        "4508041",
+        "4508636",
+        "4508933",
+        "4508990"
+      ],
+      "sampled": 1,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 1,
+        "xgot": 1,
+        "shots": 1,
+        "shots_on_target": 1,
+        "big_chances": 1,
+        "possession": 1,
+        "team_statistics": 1,
+        "lineups": 1,
+        "unavailable_players": 1,
+        "player_statistics": 1
+      }
+    }
+  }
+}
