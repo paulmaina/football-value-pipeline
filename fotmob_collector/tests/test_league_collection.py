@@ -20,7 +20,7 @@ from football_research.normalization import TRACKED_RESEARCH_FIELDS
 from football_research.probe import probe_fields
 from football_research.providers.fotmob import FotMobProvider
 from football_research.reporting import load_requirements, profile_names
-from tests.fixtures import build_rich_next_data_payload, wrap_next_data_html
+from tests.fixtures import REPORT_NOW, build_rich_next_data_payload, with_kickoff, wrap_next_data_html
 
 PAYLOADS = Path(__file__).with_name("payloads")
 ROBOTS = "User-agent: *\nAllow: /\nDisallow: /api/*\nDisallow: /auth/*\n"
@@ -272,31 +272,41 @@ class CoverageProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown coverage profile"):
             load_requirements(profile="lenient")
 
-    def _ingest(self, data: Path, match_id: str, **kwargs) -> None:
+    def _ingest(self, data: Path, match_id: str, kickoff=None, **kwargs) -> None:
+        payload = build_rich_next_data_payload(match_id=match_id, **kwargs)
+        if kickoff is not None:
+            with_kickoff(payload, kickoff)
         raw = data.parent / f"{match_id}.json"
-        raw.write_text(json.dumps(build_rich_next_data_payload(match_id=match_id, **kwargs)), encoding="utf-8")
+        raw.write_text(json.dumps(payload), encoding="utf-8")
         with redirect_stdout(io.StringIO()):
             self.assertEqual(cli_main(["ingest-raw", "--file", str(raw), "--data-dir", str(data)]), 0)
 
     def _check(self, data: Path, *profile: str) -> tuple[int, dict]:
         out = io.StringIO()
-        with redirect_stdout(out), redirect_stderr(io.StringIO()):
+        with redirect_stdout(out), redirect_stderr(io.StringIO()), patch.object(
+            ResearchCollector, "_now", lambda self: REPORT_NOW
+        ):
             code = cli_main(["report", "--data-dir", str(data), "--check", *profile])
         return code, json.loads(out.getvalue())
 
     def test_report_check_by_profile(self) -> None:
+        """History (kickoff in 2025) is judged by backfill; --profile picks the verdict that fails the run."""
+        old = REPORT_NOW.replace(year=2025)
         with tempfile.TemporaryDirectory() as tmp:
             data = Path(tmp) / "data"
-            self._ingest(data, "7001", include_news=False)  # finished, no team news: current fails, backfill meets
-            code, printed = self._check(data)
-            self.assertEqual((code, printed["requirements_profile"], printed["requirements_verdict"]), (3, "current", "NOT MET"))
+            self._ingest(data, "7001", kickoff=old, include_news=False)  # history, no team news: backfill meets
             code, printed = self._check(data, "--profile", "backfill")
             self.assertEqual((code, printed["requirements_profile"], printed["requirements_verdict"]), (0, "backfill", "MET"))
             markdown = (data / "reports" / "coverage_report.md").read_text(encoding="utf-8")
             self.assertIn("- Coverage profile: `backfill`", markdown)
-            self._ingest(data, "7002", include_stats_xg=False, include_shotmap=False)  # no xG: backfill fails too
+            code, printed = self._check(data)  # current: no match in its scope, nothing to check
+            self.assertEqual((code, printed["requirements_profile"], printed["requirements_verdict"]),
+                             (0, "current", "NO MATCHES"))
+            self._ingest(data, "7002", kickoff=old, include_stats_xg=False, include_shotmap=False)  # no xG
             code, printed = self._check(data, "--profile", "backfill")
             self.assertEqual(code, 3)
+            code, printed = self._check(data)  # history missing xG never fails a current run
+            self.assertEqual(code, 0)
             out = io.StringIO()
             with redirect_stdout(io.StringIO()), redirect_stderr(out):
                 self.assertEqual(cli_main(["report", "--data-dir", str(data), "--profile", "lenient"]), 2)

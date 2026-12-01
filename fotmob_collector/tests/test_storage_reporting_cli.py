@@ -16,7 +16,7 @@ from football_research.config import CollectorConfig
 from football_research.http_client import HttpResponse, PoliteHttpClient
 from football_research.providers.fotmob import FotMobProvider
 from football_research.fotmob_research import main as legacy_entry_main
-from tests.fixtures import build_rich_next_data_payload, wrap_next_data_html
+from tests.fixtures import REPORT_NOW, build_rich_next_data_payload, wrap_next_data_html
 
 
 class StorageCollectorCliTests(unittest.TestCase):
@@ -115,6 +115,7 @@ class StorageCollectorCliTests(unittest.TestCase):
                 ]
             )
 
+            collector._now = lambda: REPORT_NOW  # type: ignore[method-assign]  # keeps 30 Nov 2026 "recent"
             report, json_path, md_path = collector.generate_coverage_report()
             self.assertTrue(json_path.exists())
             self.assertTrue(md_path.exists())
