@@ -72,6 +72,28 @@
     "end": "The day after the last match of the eight leagues in the cached football-data.co.uk files when the run starts (evaluation_harness.forward_end: dates only), so nothing is chosen at scoring time.",
     "rule": "Every match of the eight domestic leagues played from 11 Oct 2026 (after the 16 Jan - 10 Oct holdout) with valid Bet365 pre-match prices in the football-data.co.uk files (book_prices), the margin removed as on the holdout (M). An unpriced match is not scored but feeds later walk-forward fits like any earlier match. Scored only by a declaration naming this period (holdout_period), once per candidate, recorded in its own ledger; evaluation/holdout_ledger.json never records it. Training and the walk-forward fits use every result before each fold origin, the spent holdout included; a declared candidate's own restrictions (C9's slope: development only) still apply. A plain run labels these matches retrospective, as before. Sample minimum: benchmark_promotion_rules.json promotion_review_gates (300 fixtures, 6 weeks)."
   },
+  "forward_holdout_2": {
+    "name": "eight-leagues-from-2026-12-02-v1",
+    "decided": "2026-12-01",
+    "decided_by": "Paul, 1 Dec 2026 (docs/plan.md, Decisions); registered before any match of the period was played. Research candidates stay paused until Paul reopens them.",
+    "start": "2026-12-02",
+    "start_utc": "2026-12-02T00:00:00Z",
+    "leagues": [
+      "EPL",
+      "LaLiga",
+      "Bundesliga",
+      "SerieA",
+      "Ligue1",
+      "Eredivisie",
+      "PrimeiraLiga",
+      "SuperLig"
+    ],
+    "book": "bet365",
+    "ledger": "evaluation/forward_holdout_2_ledger.json",
+    "locked_in_plain_runs": true,
+    "end": "The day after the last match of the eight leagues in the cached football-data.co.uk files when the run starts (evaluation_harness.forward_end: dates only), so nothing is chosen at scoring time.",
+    "rule": "Every match of the eight domestic leagues kicking off from 2 Dec 2026 00:00 UTC (football-data.co.uk match dates, read as whole days from 2026-12-02; GMT is UTC in December) with valid Bet365 pre-match prices in the football-data.co.uk files (book_prices), the margin removed as on the holdout (M). Locked like the 16 Jan - 10 Oct holdout: a plain run labels these matches holdout, so no locked run (development, validation, diagnostics, offline studies) trains on, forecasts or scores them. Scored only by a declaration naming this period (holdout_period), once per candidate, recorded in its own ledger; evaluation/holdout_ledger.json and evaluation/forward_holdout_ledger.json never record it. A run on the first forward holdout ends at this period's start (evaluation_harness.forward_end), so it never reads these matches. In a run on this period, training and the walk-forward fits use every result before each fold origin (both earlier holdouts included); an unpriced match is not scored but feeds later walk-forward fits; a declared candidate's own restrictions still apply. Sample minimum: benchmark_promotion_rules.json promotion_review_gates (300 fixtures, 6 weeks)."
+  },
   "release_rule": "A candidate is scored on the holdout once, against a written declaration. It must beat its baseline with the 95% week-resampled interval clear of zero, and must beat the market reference by more than the measured Bet365-Pinnacle gap to count as beating the market. Before release it must pass a parity test (harness and live pipeline give identical probabilities) and a replay over the saved live forecasts. There is no forward waiting for backtestable changes. Changes reach production only through a reviewed PR, with monitoring and a rollback trigger afterwards.",
   "calibration_tolerance": {
     "name": "slopes-0.90-1.10-bands-30-5pp-bonferroni-v2",
