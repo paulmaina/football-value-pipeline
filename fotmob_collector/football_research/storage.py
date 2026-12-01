@@ -101,6 +101,15 @@ def write_json_gz(path: Path, payload: Any) -> bool:
     return True
 
 
+def write_text_atomic(path: Path, text: str) -> None:
+    """Write UTF-8 text through a temporary file and ``os.replace``: a reader never sees a half-written file."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_bytes(text.encode("utf-8"))
+    os.replace(temporary, path)
+
+
 def content_signature(record: dict[str, Any]) -> bytes:
     """The record without the parts that change on every fetch (``VOLATILE_PATHS``), as canonical bytes."""
     trimmed = copy.deepcopy(record)
@@ -118,6 +127,7 @@ class ResearchStorage:
 
     def __init__(self, config: CollectorConfig) -> None:
         self.config = config
+        self._index_cache: tuple[tuple[int, int], dict[str, Any]] | None = None
         self.ensure_directories()
 
     def ensure_directories(self) -> None:
@@ -135,8 +145,23 @@ class ResearchStorage:
     def record_key(provider: str, fixture_id: str) -> str:
         return f"{provider.lower()}:{fixture_id}"
 
-    def raw_path(self, provider: str, fixture_id: str) -> Path:
-        return self.config.raw_dir / safe_filename(provider) / f"{safe_filename(fixture_id)}.json"
+    def raw_path(self, provider: str, fixture_id: str, mode: str | None = None) -> Path:
+        """Where a raw page is written: ``raw/<provider>/<id>.json``, or ``.json.gz`` under raw mode "gz"."""
+        suffix = GZ_SUFFIX if (mode or self.config.raw_mode) == "gz" else ".json"
+        return self.config.raw_dir / safe_filename(provider) / f"{safe_filename(fixture_id)}{suffix}"
+
+    def find_raw_path(self, provider: str, fixture_id: str) -> Path | None:
+        """The stored raw page of one fixture, plain or gzip-compressed (the plain one wins when both exist)."""
+        for mode in ("json", "gz"):
+            path = self.raw_path(provider, fixture_id, mode=mode)
+            if path.is_file():
+                return path
+        return None
+
+    def raw_disk_usage(self) -> dict[str, int]:
+        """Files and bytes under ``raw/`` (git-ignored; never published)."""
+        files = [p for p in self.config.raw_dir.rglob("*") if p.is_file()] if self.config.raw_dir.exists() else []
+        return {"files": len(files), "bytes": sum(p.stat().st_size for p in files)}
 
     def normalized_target(self, provider: str, record: dict[str, Any]) -> Path:
         """Where a record is stored: ``normalized/<provider>/<league_key>/<season>/<match_id>.json.gz``.
@@ -185,23 +210,39 @@ class ResearchStorage:
             return None
         return data if isinstance(data, dict) else None
 
+    def _index_stamp(self) -> tuple[int, int] | None:
+        try:
+            stat = self.config.index_path.stat()
+        except OSError:
+            return None
+        return stat.st_mtime_ns, stat.st_size
+
     def load_index(self) -> dict[str, Any]:
-        if not self.config.index_path.exists():
-            return {"schema_version": "1.0.0", "updated_at_utc": None, "fixtures": {}}
+        """The index, parsed once and reused while the file is unchanged (a backfill's index holds every match).
+
+        The parsed copy is handed out, so a caller that changes it must save it (as ``save_normalized`` does).
+        """
+        stamp = self._index_stamp()
+        cached = self._index_cache
+        if stamp is not None and cached is not None and cached[0] == stamp:
+            return cached[1]
+        empty = {"schema_version": "1.0.0", "updated_at_utc": None, "fixtures": {}}
+        if stamp is None:
+            return empty
         try:
             data = json.loads(self.config.index_path.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("fixtures"), dict):
-                return data
         except Exception:
-            pass
-        return {"schema_version": "1.0.0", "updated_at_utc": None, "fixtures": {}}
+            return empty
+        if not (isinstance(data, dict) and isinstance(data.get("fixtures"), dict)):
+            return empty
+        self._index_cache = (stamp, data)
+        return data
 
     def save_index(self, index_data: dict[str, Any]) -> None:
         index_data["updated_at_utc"] = utc_now_iso()
-        self.config.index_path.write_text(
-            json.dumps(index_data, indent=2, ensure_ascii=False),
-            encoding="utf-8",
-        )
+        write_text_atomic(self.config.index_path, json.dumps(index_data, indent=2, ensure_ascii=False))
+        stamp = self._index_stamp()
+        self._index_cache = (stamp, index_data) if stamp is not None else None
 
     def get_index_entry(self, provider: str, fixture_id: str) -> dict[str, Any] | None:
         index = self.load_index()
@@ -244,14 +285,23 @@ class ResearchStorage:
 
         Returns `(path, sha256, changed)` and avoids unnecessary disk writes when
         the raw payload SHA-256 is unchanged.
+
+        Raw mode (``config.raw_mode``): "json" writes ``<id>.json``; "gz" writes ``<id>.json.gz`` (compact,
+        deterministically gzipped; a plain copy of the same match is removed); "none" keeps nothing and returns
+        ``(None, sha, False)``.
         """
+        sha = compute_raw_sha256(raw_payload)
+        mode = self.config.raw_mode
+        if mode == "none":
+            return None, sha, False
+        if mode not in ("json", "gz"):
+            raise ValueError(f"Unknown raw mode {mode!r}; use json, gz or none")
         path = self.raw_path(provider, fixture_id)
         path.parent.mkdir(parents=True, exist_ok=True)
-        sha = compute_raw_sha256(raw_payload)
 
         if path.exists():
             try:
-                existing = json.loads(path.read_text(encoding="utf-8"))
+                existing = read_json_file(path)
                 if existing.get("raw_sha256") == sha:
                     return path, sha, False
             except Exception:
@@ -265,7 +315,13 @@ class ResearchStorage:
             "raw_sha256": sha,
             "payload": raw_payload,
         }
-        path.write_text(json.dumps(envelope, indent=2, ensure_ascii=False), encoding="utf-8")
+        if mode == "gz":
+            write_json_gz(path, envelope)
+            plain = self.raw_path(provider, fixture_id, mode="json")
+            if plain.is_file():
+                plain.unlink()
+        else:
+            path.write_text(json.dumps(envelope, indent=2, ensure_ascii=False), encoding="utf-8")
         return path, sha, True
 
     def save_normalized(self, record: NormalizedFixtureRecord | dict[str, Any]) -> Path:
@@ -374,10 +430,10 @@ class ResearchStorage:
         return records
 
     def load_raw_envelope(self, provider: str, fixture_id: str) -> dict[str, Any] | None:
-        path = self.raw_path(provider, fixture_id)
-        if not path.exists():
+        path = self.find_raw_path(provider, fixture_id)
+        if path is None:
             return None
-        return json.loads(path.read_text(encoding="utf-8"))
+        return read_json_file(path)
 
     # --- Checkpoints ---
 
@@ -398,10 +454,10 @@ class ResearchStorage:
         }
 
     def save_checkpoint(self, checkpoint: dict[str, Any]) -> Path:
+        """Write a checkpoint through a temporary file, so a stopped run (Ctrl+C) never leaves half a checkpoint."""
         checkpoint["updated_at_utc"] = utc_now_iso()
         path = self.checkpoint_path(checkpoint["run_id"])
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(checkpoint, indent=2, ensure_ascii=False), encoding="utf-8")
+        write_text_atomic(path, json.dumps(checkpoint, indent=2, ensure_ascii=False))
         return path
 
     # --- Exports ---

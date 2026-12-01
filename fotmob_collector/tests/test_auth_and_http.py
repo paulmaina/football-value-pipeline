@@ -30,7 +30,7 @@ class AuthAndHttpTests(unittest.TestCase):
                     url=url,
                     status=200,
                     headers={"Content-Type": "text/plain"},
-                    text="User-agent: *\nAllow: /\nDisallow: /api/*\nDisallow: /auth/*\n",
+                    text="User-agent: *\nAllow: /\nDisallow: /api/*\nDisallow: /auth/*\nDisallow: /private/*\n",
                 )
             return HttpResponse(url=url, status=200, headers={}, text="{}")
 
@@ -38,9 +38,53 @@ class AuthAndHttpTests(unittest.TestCase):
         client = PoliteHttpClient(cfg, transport=transport)
 
         with self.assertRaises(AccessBlockedError):
-            client.get("https://www.fotmob.com/api/matches?date=20261130")
+            client.get("https://www.fotmob.com/private/matches?date=20261130")
 
         self.assertEqual(called_urls, ["https://www.fotmob.com/robots.txt"])
+
+    def test_api_and_auth_paths_are_refused_before_any_request_even_without_robots(self) -> None:
+        """FotMob step 5: /api/* and /auth/* are never requested, whatever robots.txt or the settings say."""
+        called_urls: list[str] = []
+
+        def transport(url: str, headers: dict[str, str], timeout: float) -> HttpResponse:
+            called_urls.append(url)
+            return HttpResponse(url=url, status=200, headers={}, text="{}")
+
+        for robots in (True, False):
+            cfg = CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=robots,
+                                  allow_unofficial_api_endpoints=True, unlimited_requests=True)
+            client = PoliteHttpClient(cfg, transport=transport)
+            for url in ("https://www.fotmob.com/api/matches?date=20261130", "https://www.fotmob.com/api",
+                        "https://fotmob.com/auth/login", "https://www.fotmob.com/auth/"):
+                with self.subTest(url=url, robots=robots), self.assertRaisesRegex(AccessBlockedError, "never requested"):
+                    client.get(url)
+        self.assertEqual(called_urls, [])
+
+    def test_every_command_but_the_backfill_has_a_request_budget(self) -> None:
+        """FotMob step 5: a budget of 0 (or less) never means "no limit"; only unlimited_requests (the backfill) does."""
+        calls: list[str] = []
+
+        def transport(url: str, headers: dict[str, str], timeout: float) -> HttpResponse:
+            calls.append(url)
+            return HttpResponse(url=url, status=200, headers={}, text="ok")
+
+        for budget in (0, -1):
+            client = PoliteHttpClient(CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=False,
+                                                      max_requests_per_run=budget), transport=transport)
+            with self.subTest(budget=budget), self.assertRaisesRegex(AccessBlockedError, "No valid request budget"):
+                client.get("https://www.fotmob.com/match/4506398")
+        self.assertEqual(calls, [])
+        client = PoliteHttpClient(CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=False,
+                                                  max_requests_per_run=1), transport=transport)
+        client.get("https://www.fotmob.com/match/4506398")
+        with self.assertRaisesRegex(AccessBlockedError, "budget of 1"):
+            client.get("https://www.fotmob.com/match/4506399")
+        unlimited = PoliteHttpClient(CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=False,
+                                                     max_requests_per_run=1, unlimited_requests=True),
+                                     transport=transport)
+        for n in range(5):
+            unlimited.get(f"https://www.fotmob.com/match/450640{n}")
+        self.assertEqual(unlimited.requests_made, 5)  # still counted
 
     def test_access_blocked_403_and_captcha_never_retry(self) -> None:
         for status, body in (
@@ -103,7 +147,7 @@ class AuthAndHttpTests(unittest.TestCase):
         cfg = CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=False)
         client = PoliteHttpClient(cfg, transport=transport)
         with self.assertRaises(EndpointNotAvailableError):
-            client.get("https://www.fotmob.com/api/matches")
+            client.get("https://www.fotmob.com/match/1234567")
 
     def test_session_expiration_and_authorized_refresh(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

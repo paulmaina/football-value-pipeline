@@ -49,6 +49,9 @@ class CollectorConfig:
     slow_response_seconds: float = 3.0  # a slower answer doubles the gap for the rest of the run
     max_interval_seconds: float = 8.0  # ceiling for that doubled gap
     max_requests_per_run: int = 150  # hard budget of HTTP requests a run (robots.txt included)
+    # Only the local backfill (FotMob step 5, Paul's decision 3 of 1 Dec 2026) sets this: no request budget, every
+    # other politeness rule unchanged. No other command, environment variable or the workflow can set it.
+    unlimited_requests: bool = False
     max_consecutive_failures: int = 3  # stop the run after this many failed fixtures in a row
     respect_robots_txt: bool = True
     allow_unofficial_api_endpoints: bool = False
@@ -69,6 +72,9 @@ class CollectorConfig:
     # Where pre-kickoff captures are appended (<features_dir>/prematch/<yyyy-mm>.jsonl). None: not written (the CLI
     # sets DEFAULT_FEATURES_DIR unless --features-dir says otherwise).
     features_dir: Path | None = None
+    # How raw pages are kept under raw_dir: "json" (every command but the backfill), "gz" (gzip-compressed, the
+    # backfill's default, so renormalize can rebuild records without refetching) or "none" (not kept).
+    raw_mode: str = "json"
 
     def is_allowed_league(self, league_name: str | None, *league_ids: object) -> bool:
         """Return whether a league (by name, or by any of its FotMob league IDs) is in the collection allowlist."""

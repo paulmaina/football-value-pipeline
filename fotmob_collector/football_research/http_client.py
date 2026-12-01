@@ -119,6 +119,21 @@ def detect_anti_bot_challenge(body: str, status: int) -> str | None:
     return None
 
 
+# Never requested, whatever robots.txt says on the day (FotMob disallows both for every user agent).
+PRIVATE_PATH_PREFIXES: tuple[str, ...] = ("/api/", "/auth/")
+
+
+def refuse_private_paths(url: str) -> None:
+    """Raise AccessBlockedError for a FotMob ``/api/*`` or ``/auth/*`` URL before any request is made."""
+    parsed = urllib.parse.urlparse(url)
+    host = (parsed.hostname or "").lower()
+    path = parsed.path or "/"
+    if (host == "fotmob.com" or host.endswith(".fotmob.com")) and (
+        path.rstrip("/") in ("/api", "/auth") or path.startswith(PRIVATE_PATH_PREFIXES)
+    ):
+        raise AccessBlockedError(f"Refusing {parsed.path}: FotMob's /api/* and /auth/* are never requested.")
+
+
 class PoliteHttpClient:
     """HTTP client enforcing timeouts, rate limiting, robots.txt, and safe retries."""
 
@@ -140,12 +155,21 @@ class PoliteHttpClient:
         self.requests_made = 0
 
     def _count_request(self, url: str) -> None:
-        """Enforce the per-run request budget before any outbound request."""
-        budget = self.config.max_requests_per_run
-        if budget and budget > 0 and self.requests_made >= budget:
-            raise RequestBudgetExceeded(
-                f"Request budget of {budget} for this run reached before {url}; stopping."
-            )
+        """Enforce the per-run request budget before any outbound request.
+
+        Every command has a budget of at least one request; only the local backfill (FotMob step 5, Paul's
+        decision 3) runs without one (``config.unlimited_requests``), and its requests are still counted.
+        """
+        if not self.config.unlimited_requests:
+            budget = self.config.max_requests_per_run
+            if not isinstance(budget, int) or budget < 1:
+                raise RequestBudgetExceeded(
+                    f"No valid request budget ({budget!r}) before {url}; only the local backfill runs without one."
+                )
+            if self.requests_made >= budget:
+                raise RequestBudgetExceeded(
+                    f"Request budget of {budget} for this run reached before {url}; stopping."
+                )
         self.requests_made += 1
 
     def _backoff_seconds(self, attempt: int) -> float:
@@ -237,6 +261,7 @@ class PoliteHttpClient:
             sep = "&" if "?" in url else "?"
             full_url = f"{url}{sep}{query}"
 
+        refuse_private_paths(full_url)
         if not skip_robots:
             self.check_robots(full_url)
 

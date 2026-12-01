@@ -13,20 +13,24 @@ name: Collect FotMob research data (manual)
 # After collecting, and before publishing, the team aliases are seeded (exact matches only; the rest listed in
 # fotmob_collector/data/reports/unresolved_teams.md) and the compact per-match export is rewritten from the
 # normalised store into .football_cache/fotmob/<league>/<season>.jsonl; neither makes a request. FotMob step 4.
+# collect-upcoming reads each competition's fixtures page (one request each) and fetches every match kicking off
+# within the next 1-48 hours (the limit input), writing absences and lineups to the prematch captures. While a local
+# backfill holds fotmob_collector/data/backfill.lock on main, input validation refuses every command and says why;
+# the backfill itself runs only on Paul's machine, never here. FotMob step 5 (Paul, 1 Dec 2026).
 on:
   workflow_dispatch:
     inputs:
       command:
         description: Collector command
         type: choice
-        options: [collect-fixture, collect-sitemap, update-fixtures, collect-league, probe, report]
+        options: [collect-fixture, collect-sitemap, update-fixtures, collect-league, probe, collect-upcoming, report]
         default: collect-fixture
       fixtures:
         description: 'collect-fixture: FotMob match IDs or match URLs, space- or comma-separated (max 100; fixtures in the 24-hour look-ahead go first)'
         type: string
         default: ''
       limit:
-        description: 'collect-sitemap / update-fixtures: fixtures (1-50); collect-league: matches this run (1-140); probe: finished matches per season (1-5)'
+        description: 'collect-sitemap / update-fixtures: fixtures (1-50); collect-league: matches this run (1-140); probe: finished matches per season (1-5); collect-upcoming: hours ahead (1-48)'
         type: string
         default: '5'
       leagues:

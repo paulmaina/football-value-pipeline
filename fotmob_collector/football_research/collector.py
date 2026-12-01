@@ -131,8 +131,14 @@ class ResearchCollector:
         run_id: str | None = None,
         force_refresh: bool = False,
         save_failed_records: bool = True,
+        initial_failures: int = 0,
     ) -> dict[str, Any]:
-        """Collect, normalize, and store a list of FixtureCandidates with checkpoints."""
+        """Collect, normalize, and store a list of FixtureCandidates with checkpoints.
+
+        ``initial_failures`` carries failed fixtures in a row over from an earlier batch (the backfill runs one
+        league-season after another), so "3 failed in a row" counts across batches; the result's
+        ``consecutive_failures`` is the count at the end of this batch.
+        """
         effective_run_id = run_id or (
             f"run_{utc_now_iso().replace(':', '').replace('-', '')}_{uuid.uuid4().hex[:8]}"
         )
@@ -146,7 +152,7 @@ class ResearchCollector:
         seen_ids: set[str] = set()
         attempted = 0
         aborted_reason: str | None = None
-        consecutive_failures = 0
+        consecutive_failures = max(0, int(initial_failures or 0))
         failure_limit = max(0, int(self.config.max_consecutive_failures or 0))
         retry_candidates: list[FixtureCandidate] = []
 
@@ -246,6 +252,7 @@ class ResearchCollector:
             "errors": errors,
             "served_other_match": served_other,
             "aborted_reason": aborted_reason,
+            "consecutive_failures": consecutive_failures,
             "records": [r.to_dict() for r in processed_records],
             "_retry_candidates": retry_candidates,
         }
@@ -283,7 +290,7 @@ class ResearchCollector:
         existing_entry = self.storage.get_index_entry(extracted.provider, extracted.fixture_id)
         record = self.normalizer.normalize(
             extracted=extracted,
-            raw_path=str(raw_path),
+            raw_path=raw_path.as_posix() if raw_path is not None else None,
             existing_collected_at_utc=existing_entry.get("collected_at_utc") if existing_entry else None,
         )
         self.storage.save_normalized(record)
@@ -425,12 +432,15 @@ class ResearchCollector:
         finished_only: bool = False,
         profile: str = "backfill",
         force_refresh: bool = False,
+        initial_failures: int = 0,
+        save_failed_records: bool = True,
     ) -> dict[str, Any]:
         """Collect one league's matches in one season from its public fixtures page, oldest first.
 
         The fixture list is stored in the league-season checkpoint, so a later run resumes where this one stopped:
         matches the checkpoint completed, or stored finished matches that already meet ``profile``, are skipped
-        (unless ``force_refresh``). ``limit`` caps the matches fetched in this run.
+        (unless ``force_refresh``). ``limit`` caps the matches fetched in this run. Without ``save_failed_records``
+        (the backfill) a failed fetch is left in the checkpoint's ``failed_ids`` only, never stored as a record.
         """
         league = lg.get_league(league_key)
         lg.parse_season(season)
@@ -450,7 +460,8 @@ class ResearchCollector:
         batch = pending[:limit] if limit is not None else pending
         candidates = [self._league_candidate(league, season, e, checkpoint.get("list_source_url")) for e in batch]
         run_id = self.league_checkpoint_id(league.key, season)
-        result = self.collect_candidates(candidates, run_id=run_id, force_refresh=force_refresh)
+        result = self.collect_candidates(candidates, run_id=run_id, force_refresh=force_refresh,
+                                         initial_failures=initial_failures, save_failed_records=save_failed_records)
         result.pop("_retry_candidates", None)
         gaps = {
             r["fixture_id"]: missing
@@ -573,6 +584,91 @@ class ResearchCollector:
             "json_report": str(json_path),
             "markdown_report": str(md_path),
         }
+
+    # ----- upcoming matches (collect-upcoming, FotMob step 5) ---------------------------------------------
+
+    UPCOMING_RUN_ID = "upcoming"
+    # Requests kept back from the budget for retries once the league pages are read.
+    UPCOMING_RESERVE = 5
+
+    def collect_upcoming(self, hours: float, league_keys: list[str] | None = None) -> dict[str, Any]:
+        """Fetch every match of our competitions that kicks off within the next ``hours`` (pre-kickoff captures).
+
+        Reads each competition's public fixtures page for its current season (one request each, no ``?season=``),
+        keeps matches not yet started, finished, postponed or cancelled whose kickoff is within the window, and
+        fetches them from ``/match/<id>``, soonest first. Each page captured before kickoff appends its absences
+        and lineup lists to the prematch captures (``timing.append_prematch``, step 4's timing rules); xG and
+        statistics do not exist yet. Matches the request budget cannot reach are listed as ``deferred``.
+        """
+        if not 0 < hours <= 48:
+            raise ValueError("--hours must be more than 0 and at most 48")
+        if not hasattr(self.provider, "fetch_league_current"):
+            raise DiscoveryUnavailableError("Provider does not support current-season fixture lists.")
+        all_leagues = lg.load_leagues()
+        keys = league_keys or list(all_leagues)
+        unknown = [key for key in keys if key not in all_leagues]
+        if unknown:
+            raise lg.LeagueSeasonError(f"Unknown league(s) {', '.join(unknown)}; choose from {', '.join(all_leagues)}")
+        now = self._now()
+        end = now + timedelta(hours=hours)
+        pages: dict[str, dict[str, Any]] = {}
+        upcoming: list[tuple[str, lg.FotMobLeague, str, dict[str, Any], str | None]] = []
+        aborted: str | None = None
+        for key in keys:
+            league = all_leagues[key]
+            try:
+                fetched = self.provider.fetch_league_current(league)
+            except AccessBlockedError as exc:
+                aborted = str(exc)
+                pages[key] = {"error": aborted}
+                break
+            except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
+                pages[key] = {"error": str(exc)}
+                continue
+            season = fetched["season"]
+            in_window = []
+            for entry in fetched["matches"]:
+                kickoff = la.parse_utc(entry.get("kickoff_utc"))
+                settled = entry.get("finished") or entry.get("cancelled") or entry.get("postponed")
+                if kickoff is not None and not settled and now < kickoff <= end:
+                    in_window.append(entry)
+            pages[key] = {"season": season, "listed": len(fetched["matches"]), "in_window": len(in_window)}
+            upcoming.extend((e["kickoff_utc"], league, season, e, fetched.get("source_url")) for e in in_window)
+        upcoming.sort(key=lambda item: (item[0], str(item[3]["fixture_id"])))
+        candidates = [self._league_candidate(league, season, e, src) for _, league, season, e, src in upcoming]
+        deferred: list[str] = []
+        budget = self.config.max_requests_per_run
+        if not self.config.unlimited_requests and self.http_client is not None:
+            room = max(0, budget - self.http_client.requests_made - self.UPCOMING_RESERVE)
+            deferred = [c.fixture_id for c in candidates[room:]]
+            candidates = candidates[:room]
+        # A capture is always a new snapshot: start the run's checkpoint afresh and fetch even a fresh record.
+        self.storage.save_checkpoint({"run_id": self.UPCOMING_RUN_ID, "completed_ids": [], "failed_ids": [],
+                                      "skipped_ids": [], "created_at_utc": utc_now_iso()})
+        if aborted is None and candidates:
+            # A failed capture is reported, never stored as a record (it has no competition or season to file under).
+            result = self.collect_candidates(candidates, run_id=self.UPCOMING_RUN_ID, force_refresh=True,
+                                             save_failed_records=False)
+            result.pop("_retry_candidates", None)
+        else:
+            result = {"run_id": self.UPCOMING_RUN_ID, "attempted": 0, "processed_count": 0, "skipped": [],
+                      "errors": [], "served_other_match": [], "aborted_reason": aborted, "consecutive_failures": 0,
+                      "records": []}
+        prematch = [
+            r["fixture_id"] for r in result["records"]
+            if (r.get("field_timing") or {}).get("captured_before_kickoff")
+        ]
+        result["upcoming"] = {
+            "hours": hours,
+            "window_start_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "window_end_utc": end.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "leagues": pages,
+            "in_window": [c.fixture_id for c in candidates] + deferred,
+            "fetched": [c.fixture_id for c in candidates] if aborted is None else [],
+            "deferred_for_budget": deferred,
+            "prematch_captures": prematch,
+        }
+        return result
 
     def collect_fixtures(
         self, fixture_refs: list[str], force_refresh: bool = False
@@ -784,9 +880,10 @@ class ResearchCollector:
                 access_method="stored_raw_payload",
                 fetched_at_utc=envelope.get("fetched_at_utc"),
             )
+            raw_file = self.storage.find_raw_path(self.provider.provider_name, fid)
             record = self.normalizer.normalize(
                 extracted=extracted,
-                raw_path=str(self.storage.raw_path(self.provider.provider_name, fid).as_posix()),
+                raw_path=raw_file.as_posix() if raw_file is not None else None,
                 existing_collected_at_utc=entry.get("collected_at_utc"),
             )
             self.storage.save_normalized(record)

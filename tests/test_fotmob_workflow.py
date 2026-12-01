@@ -15,7 +15,8 @@ import yaml
 import fotmob_run_args
 import league_registry
 from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, coverage, main as args_main
-from publish_fotmob_data import DATA, publish, git
+import publish_fotmob_data
+from publish_fotmob_data import DATA, LOCK, check_backfill_start, publish, git
 
 REPO = Path(__file__).resolve().parents[1]
 SAFE = ['--data-dir', 'data', '--delay', '1.0', '--jitter', '1.0', '--max-requests', '150',
@@ -23,8 +24,8 @@ SAFE = ['--data-dir', 'data', '--delay', '1.0', '--jitter', '1.0', '--max-reques
 NO_INDEX = REPO/'tests'/'no-such-fotmob-index.json'
 
 
-def build(env, index=NO_INDEX, now=None):
-    return _build(env, index=index, now=now)
+def build(env, index=NO_INDEX, now=None, lock=None):
+    return _build(env, index=index, now=now, lock=lock)
 
 
 class RunArgsTests(unittest.TestCase):
@@ -123,7 +124,8 @@ class RunArgsTests(unittest.TestCase):
     def test_coverage_profile_defaults_by_command_and_probe_never_fails_on_coverage(self):
         expected = {'collect-fixture': ('current', True), 'collect-sitemap': ('current', True),
                     'update-fixtures': ('current', True), 'report': ('current', True),
-                    'collect-league': ('backfill', True), 'probe': ('backfill', False)}
+                    'collect-league': ('backfill', True), 'probe': ('backfill', False),
+                    'collect-upcoming': ('current', True)}
         self.assertEqual(set(expected), set(fotmob_run_args.COMMANDS))
         for command, (profile, check) in expected.items():
             for chosen in ('', 'auto'):
@@ -157,6 +159,52 @@ class RunArgsTests(unittest.TestCase):
             cool_down(index, now + timedelta(minutes=6))
             index.write_text('not json')
             cool_down(index, now)
+
+    def test_collect_upcoming_takes_1_to_48_hours_within_the_normal_budget(self):
+        self.assertEqual(build({'FOTMOB_COMMAND': 'collect-upcoming', 'FOTMOB_LIMIT': '24'}),
+                         ['collect-upcoming', '--hours', '24', *SAFE])
+        self.assertEqual(build({'FOTMOB_COMMAND': 'collect-upcoming', 'FOTMOB_LIMIT': '48', 'FOTMOB_FORCE': 'true'}),
+                         ['collect-upcoming', '--hours', '48', *SAFE])
+        for bad, message in (('0', 'between 1 and 48'), ('49', 'between 1 and 48'), ('12.5', 'whole number'),
+                             ('24; id', 'whole number')):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, message):
+                build({'FOTMOB_COMMAND': 'collect-upcoming', 'FOTMOB_LIMIT': bad})
+
+    def test_the_backfill_is_never_a_workflow_command(self):
+        self.assertNotIn('backfill', fotmob_run_args.COMMANDS)
+        with self.assertRaisesRegex(ValueError, 'Unknown command'):
+            build({'FOTMOB_COMMAND': 'backfill', 'FOTMOB_SEASONS': '2024/2025'})
+
+    def test_every_command_is_refused_while_a_local_backfill_holds_the_lock(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lock = Path(tmp)/'backfill.lock'
+            lock.write_text(json.dumps({'lock_id': 'abc', 'started_at_utc': '2026-12-02T08:00:00Z',
+                                        'seasons': ['2023/2024', '2024/2025']}))
+            envs = {'collect-fixture': {'FOTMOB_FIXTURES': '4506398'}, 'collect-sitemap': {'FOTMOB_LIMIT': '5',
+                    'FOTMOB_SITEMAP_INDEX': '1'}, 'update-fixtures': {'FOTMOB_LIMIT': '5'},
+                    'collect-league': {'FOTMOB_LEAGUES': 'EPL', 'FOTMOB_SEASONS': '2024/2025', 'FOTMOB_LIMIT': '5'},
+                    'probe': {'FOTMOB_LEAGUES': 'EPL', 'FOTMOB_SEASONS': '2024/2025', 'FOTMOB_LIMIT': '1'},
+                    'collect-upcoming': {'FOTMOB_LIMIT': '24'}, 'report': {}}
+            self.assertEqual(set(envs), set(fotmob_run_args.COMMANDS))
+            for command, env in envs.items():
+                with self.subTest(command=command):
+                    with self.assertRaisesRegex(fotmob_run_args.BackfillLocked,
+                                                r'local FotMob backfill holds .*started 2026-12-02T08:00:00Z.*'
+                                                r'--release-lock'):
+                        build({'FOTMOB_COMMAND': command, **env}, lock=lock)
+                    lock_free = Path(tmp)/'none.lock'
+                    self.assertEqual(build({'FOTMOB_COMMAND': command, **env}, lock=lock_free)[0], command)
+            # The lock sits beside the index the workflow checks out.
+            self.assertEqual(fotmob_run_args.LOCK, REPO/LOCK)
+            index = Path(tmp)/'index.json'
+            with self.assertRaises(fotmob_run_args.BackfillLocked):
+                _build({'FOTMOB_COMMAND': 'report'}, index=index)
+        with patch.object(fotmob_run_args, 'backfill_lock',
+                          side_effect=fotmob_run_args.BackfillLocked('a local FotMob backfill holds it')), \
+                patch('sys.stderr') as stderr:
+            self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'report'}), 2)
+        written = ''.join(call.args[0] for call in stderr.write.call_args_list)
+        self.assertIn('FotMob workflow refused: a local FotMob backfill holds it', written)
 
     def test_main_prints_json_or_fails_with_code_2(self):
         with patch('builtins.print') as printed:
@@ -220,6 +268,16 @@ class PublishTests(unittest.TestCase):
         publish(self.repo, include_raw=True)
         self.assertTrue(self.pulled('raw/fotmob/6580843.json').exists())
 
+    def test_gzip_raw_pages_and_half_written_files_are_git_ignored_in_the_repository(self):
+        for path in ('fotmob_collector/data/raw/fotmob/4506398.json.gz', 'fotmob_collector/data/raw/fotmob/1.json',
+                     'fotmob_collector/data/index.json.tmp', 'fotmob_collector/data/checkpoints/x.json.tmp'):
+            result = subprocess.run(['git', '-C', str(REPO), 'check-ignore', '-q', '--no-index', path],
+                                    capture_output=True, stdin=subprocess.DEVNULL)
+            self.assertEqual(result.returncode, 0, path)
+        result = subprocess.run(['git', '-C', str(REPO), 'check-ignore', '-q', '--no-index',
+                                 'fotmob_collector/data/backfill.lock'], capture_output=True, stdin=subprocess.DEVNULL)
+        self.assertEqual(result.returncode, 1)  # the lock is published on purpose
+
     def test_raw_payloads_are_git_ignored_unless_include_raw_is_given(self):
         ignore = (REPO/DATA.parent/'.gitignore').read_text(encoding='utf-8')
         self.assertIn('data/raw/', ignore.splitlines())
@@ -257,6 +315,102 @@ class PublishTests(unittest.TestCase):
         git(self.peer, 'add', '.'); git(self.peer, 'commit', '-m', 'another FotMob run'); git(self.peer, 'push', 'origin', 'main')
         with self.assertRaisesRegex(RuntimeError, 'Another FotMob run'):
             publish(self.repo)
+
+    def take_lock(self, lock_id='backfill-1'):
+        """The backfill's first publication: the lock file goes to main with the data."""
+        (self.data).mkdir(parents=True, exist_ok=True)
+        (self.repo/LOCK).write_text(json.dumps({'lock_id': lock_id, 'started_at_utc': '2026-12-02T08:00:00Z'}))
+        self.assertTrue(publish(self.repo, lock_id=lock_id))
+        self.assertTrue(self.pulled('backfill.lock').exists())
+
+    def test_the_backfill_lock_goes_to_main_with_the_first_publication_and_leaves_with_the_last(self):
+        self.collect()
+        self.take_lock()
+        # Later publications by the holder: main's index is the backfill's own, not this checkout's HEAD.
+        self.collect('6580850')
+        self.assertTrue(publish(self.repo, lock_id='backfill-1'))
+        self.assertTrue(self.pulled('normalized/fotmob/6580850.json').exists())
+        self.assertTrue((self.peer/DATA/'backfill.lock').exists())
+        # The last publication runs once the backfill removed its lock file: main loses it too.
+        (self.repo/LOCK).unlink()
+        self.collect('6580851')
+        self.assertTrue(publish(self.repo, lock_id='backfill-1'))
+        self.assertFalse(self.pulled('backfill.lock').exists())
+        self.assertTrue((self.peer/DATA/'normalized/fotmob/6580851.json').exists())
+
+    def test_while_main_holds_a_lock_only_its_holder_publishes(self):
+        self.collect()
+        self.take_lock()
+        for kwargs in ({}, {'lock_id': 'someone-else'}, {'include_raw': True}):
+            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(RuntimeError, 'A local FotMob backfill holds'):
+                publish(self.repo, **kwargs)
+        # The command line says so and exits 2 (the workflow's publish step then fails).
+        with patch('sys.stderr'):
+            self.assertEqual(publish_fotmob_data.main(['--repo', str(self.repo)]), 2)
+
+    def test_releasing_the_lock_removes_it_from_main(self):
+        self.collect()
+        self.take_lock()
+        (self.repo/LOCK).unlink()
+        self.assertTrue(publish(self.repo, release_lock=True))
+        self.assertFalse(self.pulled('backfill.lock').exists())
+        self.collect('6580860')  # the workflow can publish again (its checkout now has main's index)
+        git(self.repo, 'fetch', 'origin', 'main'); git(self.repo, 'stash', '-u'); git(self.repo, 'reset', '--hard', 'FETCH_HEAD')
+        self.collect('6580861')
+        self.assertTrue(publish(self.repo))
+
+    def test_half_written_files_are_never_published(self):
+        self.collect()
+        (self.data/'checkpoints').mkdir(parents=True, exist_ok=True)
+        (self.data/'checkpoints/league_EPL_2024-2025.json').write_text('{}')
+        (self.data/'checkpoints/league_EPL_2024-2025.json.tmp').write_text('{"half')
+        self.assertTrue(publish(self.repo))
+        self.assertTrue(self.pulled('checkpoints/league_EPL_2024-2025.json').exists())
+        self.assertFalse((self.peer/DATA/'checkpoints/league_EPL_2024-2025.json.tmp').exists())
+
+    def test_backfill_start_check(self):
+        now = datetime.now(timezone.utc)
+        # Nothing published yet: the backfill may start.
+        self.assertEqual(check_backfill_start(self.repo, 'b1', now=now), 'Start check passed.')
+        # A FotMob run published 3 minutes ago (the peer stands in for the workflow).
+        (self.peer/DATA).mkdir(parents=True)
+        (self.peer/DATA/'index.json').write_text(json.dumps({'updated_at_utc': now.isoformat()}))
+        git(self.peer, 'add', '.'); git(self.peer, 'commit', '-m', 'workflow run'); git(self.peer, 'push', 'origin', 'main')
+        with self.assertRaisesRegex(RuntimeError, 'pull main first'):
+            check_backfill_start(self.repo, 'b1', now=now)
+        git(self.repo, 'pull', '--ff-only', 'origin', 'main')
+        with self.assertRaisesRegex(RuntimeError, r'published to main under 10 minutes ago.*try again in \d+ minute'):
+            check_backfill_start(self.repo, 'b1', now=now + timedelta(minutes=3))
+        self.assertEqual(check_backfill_start(self.repo, 'b1', now=now + timedelta(minutes=11)), 'Start check passed.')
+        # Another backfill's lock refuses; this backfill's own lock means it is resuming (its own recent publication).
+        (self.repo/LOCK).write_text(json.dumps({'lock_id': 'b1', 'started_at_utc': 'x'}))
+        self.assertTrue(publish(self.repo, lock_id='b1'))
+        self.assertIn('Resuming', check_backfill_start(self.repo, 'b1', now=now))
+        with self.assertRaisesRegex(RuntimeError, 'A local FotMob backfill holds'):
+            check_backfill_start(self.repo, 'b2', now=now + timedelta(hours=1))
+        with self.assertRaisesRegex(RuntimeError, 'A local FotMob backfill holds'):
+            check_backfill_start(self.repo, None, now=now + timedelta(hours=1))
+        with patch('sys.stderr'):
+            self.assertEqual(publish_fotmob_data.main(['--repo', str(self.repo), '--check-backfill-start',
+                                                       '--backfill-lock-id', 'b2']), 2)
+
+    def test_the_backfill_drives_the_real_command_line(self):
+        """The collector's GitPublisher runs this script: start check, publications under the lock, release."""
+        sys.path.insert(0, str(REPO/'fotmob_collector'))
+        from football_research import backfill
+        publisher = backfill.GitPublisher(repo=self.repo, script=REPO/'publish_fotmob_data.py')
+        publisher.check_start('cli-1')
+        self.collect()
+        (self.repo/LOCK).write_text(json.dumps({'lock_id': 'cli-1', 'started_at_utc': 'x'}))
+        self.assertIn('Published FotMob data', publisher.publish('cli-1'))
+        self.assertTrue(self.pulled('backfill.lock').exists())
+        with self.assertRaisesRegex(backfill.BackfillRefused, 'A local FotMob backfill holds'):
+            publisher.check_start('cli-2')
+        with self.assertRaisesRegex(backfill.PublishFailed, 'A local FotMob backfill holds'):
+            publisher.publish('cli-2')
+        (self.repo/LOCK).unlink()
+        publisher.release()
+        self.assertFalse(self.pulled('backfill.lock').exists())
 
     def test_needs_an_index(self):
         with self.assertRaisesRegex(RuntimeError, 'No collector index'):
@@ -318,7 +472,10 @@ class WorkflowTests(unittest.TestCase):
         inputs = self.flow['on']['workflow_dispatch']['inputs']
         self.assertLessEqual(len(inputs), 10)  # workflow_dispatch's input limit
         self.assertEqual(inputs['command']['options'],
-                         ['collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe', 'report'])
+                         ['collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe',
+                          'collect-upcoming', 'report'])
+        self.assertEqual(inputs['command']['options'], list(fotmob_run_args.COMMANDS))
+        self.assertIn('collect-upcoming: hours ahead (1-48)', inputs['limit']['description'])
         self.assertEqual(inputs['coverage_profile']['options'], ['auto', 'current', 'backfill'])
         self.assertEqual(inputs['seasons']['default'], '2023/2024,2024/2025,2025/2026,2026/2027')
         env = self.flow['jobs']['collect']['env']
@@ -411,7 +568,8 @@ class CommittedStoreTests(unittest.TestCase):
         committed = REPO/'.football_cache/fotmob'
         with tempfile.TemporaryDirectory() as tmp:
             summary = self.features.export_features(records, Path(tmp), self.aliases.load_aliases())
-            self.assertEqual(summary['lines'], len(records))
+            # Every finished match in our competitions has a line (collect-upcoming also stores unplayed matches).
+            self.assertEqual(summary['lines'], sum(1 for r in records if self.features.skip_reason(r) is None))
             names = sorted(p.relative_to(tmp).as_posix() for p in Path(tmp).rglob('*.jsonl'))
             self.assertEqual(names, sorted(p.relative_to(committed).as_posix() for p in committed.glob('*/*.jsonl')
                                            if p.parent.name != 'prematch'))
