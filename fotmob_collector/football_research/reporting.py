@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +35,14 @@ KEY_FEATURES: dict[str, tuple[str, str]] = {
 
 
 DEFAULT_PROFILE = "current"
+# Coverage scopes (Paul, 1 Dec 2026): upcoming and recent matches are judged by "current", every other stored match
+# (history) by "backfill". The scope names are the profile names that judge them.
+CURRENT_SCOPE = "current"
+HISTORY_SCOPE = "backfill"
+SCOPES = (CURRENT_SCOPE, HISTORY_SCOPE)
+SCOPE_LABELS = {CURRENT_SCOPE: "current (upcoming and recent)", HISTORY_SCOPE: "backfill (history)"}
+NO_MATCHES = "NO MATCHES"
+INFORMATION_LISTED = 25  # history matches missing a current-only field listed in the report (all are counted)
 
 
 def profile_names(path: str | Path | None = None) -> list[str]:
@@ -65,12 +73,72 @@ def load_requirements(path: str | Path | None = None, profile: str | None = None
     }
 
 
-class CoverageReporter:
-    """Builds JSON and Markdown data coverage & quality reports from stored records."""
+def load_scope(path: str | Path | None = None) -> dict[str, float]:
+    """The "current" window from ``coverage_requirements.json``: ``{"upcoming_hours", "recent_days"}``."""
+    data = json.loads(Path(path or REQUIREMENTS_PATH).read_text(encoding="utf-8"))
+    scope = data.get("scope") or {}
+    window = {
+        "upcoming_hours": float(scope.get("current_upcoming_hours", 48)),
+        "recent_days": float(scope.get("current_recent_days", 7)),
+    }
+    if any(value <= 0 for value in window.values()):
+        raise ValueError(f"The coverage scope's window must be positive; got {window}")
+    return window
 
-    def __init__(self, stale_after_hours: float = 12.0, requirements: dict[str, Any] | None = None) -> None:
+
+def coverage_scope(record: dict[str, Any], now: datetime, window: dict[str, float]) -> str:
+    """CURRENT_SCOPE for a match kicking off within the next ``upcoming_hours`` or kicked off within the last
+    ``recent_days`` (both edges inside), else HISTORY_SCOPE.
+
+    FotMob's page carries no full-time timestamp, so a finished match's kickoff stands in for when it finished. A
+    record without a kickoff (a failed fetch, say) is placed by when it was fetched; with neither it stays current,
+    since nothing shows it is history.
+    """
+    recent = timedelta(days=window["recent_days"])
+    kickoff = la.parse_utc((record.get("kickoff_and_status") or {}).get("kickoff_utc"))
+    if kickoff is None:
+        fetched = la.parse_utc(
+            (record.get("freshness") or {}).get("fetched_at_utc")
+            or record.get("updated_at_utc")
+            or record.get("collected_at_utc")
+        )
+        return CURRENT_SCOPE if fetched is None or fetched >= now - recent else HISTORY_SCOPE
+    upcoming = timedelta(hours=window["upcoming_hours"])
+    return CURRENT_SCOPE if now - recent <= kickoff <= now + upcoming else HISTORY_SCOPE
+
+
+def _match_name(rec: dict[str, Any]) -> str:
+    teams = rec.get("teams") or {}
+    return (rec.get("match_identity") or {}).get("match_name") or (
+        f"{(teams.get('home') or {}).get('name') or 'Home'} vs {(teams.get('away') or {}).get('name') or 'Away'}"
+    )
+
+
+class CoverageReporter:
+    """Builds JSON and Markdown data coverage & quality reports from stored records.
+
+    Each stored match is judged by the profile of its scope (``coverage_scope``): "current" for upcoming and recent
+    matches, "backfill" for history. ``profile`` (or ``requirements["profile"]``) names the scope whose verdict is the
+    report's own, the one ``report --check`` fails on.
+    """
+
+    def __init__(
+        self,
+        stale_after_hours: float = 12.0,
+        requirements: dict[str, Any] | None = None,
+        profile: str | None = None,
+        requirements_path: str | Path | None = None,
+    ) -> None:
         self.stale_after_hours = stale_after_hours
-        self.requirements = requirements or load_requirements()
+        self.requirements = requirements or load_requirements(requirements_path, profile=profile)
+        self.profile = self.requirements.get("profile") or DEFAULT_PROFILE
+        if self.profile not in SCOPES:
+            raise ValueError(f"Coverage profile {self.profile!r} judges no scope; choose from {', '.join(SCOPES)}")
+        self.scope_requirements = {
+            name: self.requirements if name == self.profile else load_requirements(requirements_path, profile=name)
+            for name in SCOPES
+        }
+        self.window = load_scope(requirements_path)
 
     def build_report(
         self,
@@ -101,12 +169,16 @@ class CoverageReporter:
 
         field_counts: dict[str, int] = {f: 0 for f in TRACKED_RESEARCH_FIELDS}
         applicable_counts: dict[str, int] = {f: 0 for f in TRACKED_RESEARCH_FIELDS}
-        # Per phase: records in the phase, and how many have each field.
+        # Per scope and phase: records in it, and how many have each field.
         phase_records: dict[str, int] = {phase: 0 for phase in PHASES}
-        phase_present: dict[str, dict[str, int]] = {
-            phase: {f: 0 for f in TRACKED_RESEARCH_FIELDS} for phase in PHASES
+        scope_records: dict[str, dict[str, int]] = {s: {phase: 0 for phase in PHASES} for s in SCOPES}
+        scope_present: dict[str, dict[str, dict[str, int]]] = {
+            s: {phase: {f: 0 for f in TRACKED_RESEARCH_FIELDS} for phase in PHASES} for s in SCOPES
         }
-        fixtures_missing: list[dict[str, Any]] = []
+        scope_missing: dict[str, list[dict[str, Any]]] = {s: [] for s in SCOPES}
+        information: list[dict[str, Any]] = []
+        information_by_field: dict[str, int] = {}
+        current_requirements = self.scope_requirements[CURRENT_SCOPE]
         fresh_count = 0
         stale_count = 0
         timestamps: list[str] = []
@@ -116,9 +188,12 @@ class CoverageReporter:
         for rec in records:
             presence = evaluate_field_presence(rec)
             phase = record_phase(rec)
+            scope = coverage_scope(rec, now, self.window)
+            scope_reqs = self.scope_requirements[scope]
             failed = rec.get("collection_status") == "failed"
             phase_records[phase] += 1
-            applicable = set(applicable_fields(rec, requirements))
+            scope_records[scope][phase] += 1
+            applicable = set(applicable_fields(rec, scope_reqs))
             for fname in TRACKED_RESEARCH_FIELDS:
                 has = presence.get(fname, False) and not failed
                 if fname in applicable:
@@ -126,21 +201,37 @@ class CoverageReporter:
                     if has:
                         field_counts[fname] += 1
                 if has:
-                    phase_present[phase][fname] += 1
-            missing_required = unmet_requirements(rec, requirements)
+                    scope_present[scope][phase][fname] += 1
+            kickoff_utc = (rec.get("kickoff_and_status") or {}).get("kickoff_utc")
+            missing_required = unmet_requirements(rec, scope_reqs)
             if missing_required:
-                teams_ = rec.get("teams") or {}
-                fixtures_missing.append(
+                scope_missing[scope].append(
                     {
                         "fixture_id": rec.get("fixture_id"),
-                        "match_name": (rec.get("match_identity") or {}).get("match_name")
-                        or f"{(teams_.get('home') or {}).get('name') or 'Home'} vs "
-                        f"{(teams_.get('away') or {}).get('name') or 'Away'}",
+                        "match_name": _match_name(rec),
                         "phase": phase,
-                        "kickoff_utc": (rec.get("kickoff_and_status") or {}).get("kickoff_utc"),
+                        "kickoff_utc": kickoff_utc,
                         "missing_required_fields": missing_required,
                     }
                 )
+            # History judged by "backfill": what "current" alone would ask for is information, never a failure.
+            current_only: list[str] = []
+            if scope == HISTORY_SCOPE:
+                current_only = [
+                    f for f in unmet_requirements(rec, current_requirements) if f not in missing_required
+                ]
+                if current_only:
+                    for fname in current_only:
+                        information_by_field[fname] = information_by_field.get(fname, 0) + 1
+                    information.append(
+                        {
+                            "fixture_id": rec.get("fixture_id"),
+                            "match_name": _match_name(rec),
+                            "phase": phase,
+                            "kickoff_utc": kickoff_utc,
+                            "missing_current_only_fields": current_only,
+                        }
+                    )
 
             fetched_at = (rec.get("freshness") or {}).get("fetched_at_utc") or rec.get(
                 "updated_at_utc"
@@ -168,14 +259,15 @@ class CoverageReporter:
                 {
                     "provider": rec.get("provider"),
                     "fixture_id": rec.get("fixture_id"),
-                    "match_name": (rec.get("match_identity") or {}).get("match_name")
-                    or f"{home_name or 'Home'} vs {away_name or 'Away'}",
+                    "match_name": _match_name(rec),
                     "status": rec.get("collection_status"),
                     "phase": phase,
-                    "kickoff_utc": (rec.get("kickoff_and_status") or {}).get("kickoff_utc"),
+                    "coverage_scope": scope,
+                    "kickoff_utc": kickoff_utc,
                     "home_team": home_name,
                     "away_team": away_name,
                     "missing_required_fields": missing_required,
+                    "missing_current_only_fields": current_only,
                     "xg_available": presence.get("xg_match", False),
                     "injuries_available": presence.get("injuries_availability", False),
                     "suspensions_available": presence.get("suspensions", False),
@@ -190,33 +282,36 @@ class CoverageReporter:
         def pct(count: int, denom: int) -> float:
             return round((count / denom) * 100.0, 2) if denom > 0 else 0.0
 
-        # Requirement check, phase by phase: each required field must reach the minimum share of that phase's records.
-        unmet_fields: list[dict[str, Any]] = []
-        required_by_field: dict[str, list[str]] = {f: [] for f in TRACKED_RESEARCH_FIELDS}
-        for phase in PHASES:
-            phase_cfg = (requirements.get("phases") or {}).get(phase) or {}
-            for fname in phase_cfg.get("required", []):
-                if fname not in TRACKED_RESEARCH_FIELDS:
-                    continue
-                required_by_field[fname].append(phase)
-                total = phase_records[phase]
-                if total and pct(phase_present[phase][fname], total) < minimum:
-                    unmet_fields.append(
-                        {
-                            "field": fname,
-                            "phase": phase,
-                            "present_count": phase_present[phase][fname],
-                            "total_records": total,
-                            "coverage_percent": pct(phase_present[phase][fname], total),
-                        }
-                    )
-        unmet_keys = {(item["field"], item["phase"]) for item in unmet_fields}
+        # Requirement check, scope by scope and phase by phase: each field its profile requires must reach the
+        # minimum share of the scope's records in that phase.
+        scope_unmet: dict[str, list[dict[str, Any]]] = {s: [] for s in SCOPES}
+        required_in: dict[str, list[tuple[str, str]]] = {f: [] for f in TRACKED_RESEARCH_FIELDS}
+        for scope in SCOPES:
+            for phase in PHASES:
+                phase_cfg = (self.scope_requirements[scope].get("phases") or {}).get(phase) or {}
+                for fname in phase_cfg.get("required", []):
+                    if fname not in TRACKED_RESEARCH_FIELDS:
+                        continue
+                    required_in[fname].append((scope, phase))
+                    total = scope_records[scope][phase]
+                    present = scope_present[scope][phase][fname]
+                    if total and pct(present, total) < minimum:
+                        scope_unmet[scope].append(
+                            {
+                                "field": fname,
+                                "phase": phase,
+                                "present_count": present,
+                                "total_records": total,
+                                "coverage_percent": pct(present, total),
+                            }
+                        )
+        unmet_keys = {(s, item["field"], item["phase"]) for s in SCOPES for item in scope_unmet[s]}
 
         def status(fname: str) -> str:
-            phases = [p for p in required_by_field[fname] if phase_records[p]]
-            if not phases:
+            judged = [(s, p) for s, p in required_in[fname] if scope_records[s][p]]
+            if not judged:
                 return "n/a" if not applicable_counts[fname] else "reported"
-            return "NOT MET" if any((fname, p) in unmet_keys for p in phases) else "met"
+            return "NOT MET" if any((s, fname, p) in unmet_keys for s, p in judged) else "met"
 
         field_coverage = {
             fname: {
@@ -224,7 +319,7 @@ class CoverageReporter:
                 "total_records": applicable_counts[fname],
                 "not_applicable_records": len(records) - applicable_counts[fname],
                 "coverage_percent": pct(field_counts[fname], applicable_counts[fname]),
-                "required_in": required_by_field[fname],
+                "required_in": sorted({p for _, p in required_in[fname]}, key=PHASES.index),
                 "status": status(fname),
             }
             for fname in TRACKED_RESEARCH_FIELDS
@@ -242,18 +337,50 @@ class CoverageReporter:
             for key, (label, fname) in KEY_FEATURES.items()
         }
 
-        lookahead_section = self._lookahead_readiness(records, lookahead, lookahead_hours, requirements)
+        lookahead_section = self._lookahead_readiness(records, lookahead, lookahead_hours, current_requirements)
+
+        def scope_verdict(scope: str) -> dict[str, Any]:
+            matches = sum(scope_records[scope].values())
+            met = None if not matches else (not scope_unmet[scope] and not scope_missing[scope])
+            return {
+                "label": SCOPE_LABELS[scope],
+                "profile": scope,
+                "matches": matches,
+                "verdict": NO_MATCHES if met is None else ("MET" if met else "NOT MET"),
+                "met": met,
+                "unmet_fields": scope_unmet[scope],
+                "fixtures_missing_required_fields": scope_missing[scope],
+                "records_by_phase": scope_records[scope],
+            }
+
+        scopes = {scope: scope_verdict(scope) for scope in SCOPES}
+        own = scopes[self.profile]
         # An empty store has nothing to check: its verdict is "no fixtures stored" and `met` is None, neither a
-        # pass nor a failure, so `report --check` neither fails nor claims the requirements were met.
+        # pass nor a failure, so `report --check` neither fails nor claims the requirements were met. A store with no
+        # match in the profile's own scope is "no matches" there, likewise neither.
         empty = not records
+        information.sort(key=lambda row: str(row.get("kickoff_utc") or ""), reverse=True)
         requirement_verdict = {
-            "profile": requirements.get("profile") or DEFAULT_PROFILE,
+            "profile": self.profile,
             "minimum_coverage_percent": minimum,
-            "verdict": NO_FIXTURES if empty else ("MET" if not unmet_fields and not fixtures_missing else "NOT MET"),
-            "met": None if empty else (not unmet_fields and not fixtures_missing),
-            "unmet_fields": unmet_fields,
-            "fixtures_missing_required_fields": fixtures_missing,
+            "verdict": NO_FIXTURES if empty else own["verdict"],
+            "met": None if empty else own["met"],
+            "window": {
+                "current_upcoming_hours": self.window["upcoming_hours"],
+                "current_recent_days": self.window["recent_days"],
+            },
+            "scopes": scopes,
+            "unmet_fields": own["unmet_fields"],
+            "fixtures_missing_required_fields": own["fixtures_missing_required_fields"],
             "records_by_phase": phase_records,
+            "information": {
+                "description": "History matches (judged by backfill) missing a field only the current profile "
+                "requires; listed for information, never a failure.",
+                "matches": len(information),
+                "by_field": dict(sorted(information_by_field.items())),
+                "listed": min(len(information), INFORMATION_LISTED),
+                "fixtures": information[:INFORMATION_LISTED],
+            },
         }
 
         default_limitations = limitations or [
@@ -379,42 +506,7 @@ class CoverageReporter:
         ]
         req = report.get("requirements") or {}
         if req:
-            verdict = req.get("verdict") or ("MET" if req.get("met") else "NOT MET")
-            phases = req.get("records_by_phase") or {}
-            rule = (
-                "the store holds no fixtures, so there is nothing to check"
-                if verdict == NO_FIXTURES
-                else f"every required field at {req.get('minimum_coverage_percent')}% of the fixtures in its phase"
-            )
-            lines.extend(
-                [
-                    "## Coverage Requirements",
-                    "",
-                    f"- Verdict: **{verdict}** ({rule})",
-                    f"- Coverage profile: `{req.get('profile') or DEFAULT_PROFILE}`",
-                    f"- Fixtures by phase: pre-match `{phases.get('pre_match', 0)}`, "
-                    f"post-match `{phases.get('post_match', 0)}`",
-                    "- Before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, "
-                    "not required, until the match is played."
-                    if (req.get("profile") or DEFAULT_PROFILE) == DEFAULT_PROFILE
-                    else "- Finished matches need identity, status, goals, xG, xGA and team statistics; everything "
-                    "else is reported, not required. A match not yet played needs only identity and status.",
-                    "",
-                ]
-            )
-            if req.get("fixtures_missing_required_fields"):
-                lines.extend(
-                    [
-                        "| Fixture ID | Match | Phase | Kickoff (UTC) | Missing required fields |",
-                        "|---|---|---|---|---|",
-                    ]
-                )
-                for fx in req["fixtures_missing_required_fields"]:
-                    lines.append(
-                        f"| `{fx['fixture_id']}` | {fx['match_name']} | {fx['phase']} | {fx.get('kickoff_utc') or ''} | "
-                        f"{', '.join(fx['missing_required_fields'])} |"
-                    )
-                lines.append("")
+            lines.extend(self._render_requirements(req))
 
         comps = report.get("competitions")
         if comps is not None:
@@ -558,6 +650,93 @@ class CoverageReporter:
 
         lines.append("")
         return "\n".join(lines)
+
+    @staticmethod
+    def scope_lines(req: dict[str, Any]) -> list[str]:
+        """One line per scope: "current (upcoming and recent): MET, 3 matches"."""
+        lines = []
+        for name in SCOPES:
+            scope = (req.get("scopes") or {}).get(name)
+            if scope:
+                n = scope["matches"]
+                lines.append(f"{scope['label']}: {scope['verdict']}, {n} match{'' if n == 1 else 'es'}")
+        return lines
+
+    def _render_requirements(self, req: dict[str, Any]) -> list[str]:
+        profile = req.get("profile") or DEFAULT_PROFILE
+        verdict = req.get("verdict") or ("MET" if req.get("met") else "NOT MET")
+        phases = req.get("records_by_phase") or {}
+        window = req.get("window") or {}
+        scopes = req.get("scopes") or {}
+        rule = (
+            "the store holds no fixtures, so there is nothing to check"
+            if verdict == NO_FIXTURES
+            else f"the `{profile}` profile's scope decides this run; every required field at "
+            f"{req.get('minimum_coverage_percent')}% of the fixtures in its phase"
+        )
+        lines = [
+            "## Coverage Requirements",
+            "",
+            f"- Verdict: **{verdict}** ({rule})",
+            f"- Coverage profile: `{profile}`",
+        ]
+        lines.extend(f"- {line}" for line in self.scope_lines(req))
+        lines.extend(
+            [
+                f"- Upcoming and recent: kickoff within the next {window.get('current_upcoming_hours', 48):g} hours "
+                f"or within the last {window.get('current_recent_days', 7):g} days (both edges inside), judged by "
+                "`current`: before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, "
+                "not required, until the match is played.",
+                "- History: every other stored match, judged by `backfill`: finished matches need identity, status, "
+                "goals, xG, xGA and team statistics; everything else is reported, not required. A match not yet "
+                "played needs only identity and status.",
+                f"- Fixtures by phase: pre-match `{phases.get('pre_match', 0)}`, "
+                f"post-match `{phases.get('post_match', 0)}`",
+                "",
+            ]
+        )
+        for name in SCOPES:
+            scope = scopes.get(name) or {}
+            missing = scope.get("fixtures_missing_required_fields") or []
+            if not missing:
+                continue
+            fails = "fails this run" if name == profile else "does not fail this run"
+            lines.extend(
+                [
+                    f"### {scope['label']}: fixtures missing required fields ({len(missing)}; {fails})",
+                    "",
+                    "| Fixture ID | Match | Phase | Kickoff (UTC) | Missing required fields |",
+                    "|---|---|---|---|---|",
+                ]
+            )
+            for fx in missing:
+                lines.append(
+                    f"| `{fx['fixture_id']}` | {fx['match_name']} | {fx['phase']} | {fx.get('kickoff_utc') or ''} | "
+                    f"{', '.join(fx['missing_required_fields'])} |"
+                )
+            lines.append("")
+        info = req.get("information") or {}
+        if info.get("matches"):
+            counts = ", ".join(f"`{field}` {n}" for field, n in info["by_field"].items())
+            lines.extend(
+                [
+                    f"### Information: history missing current-only fields ({info['matches']} "
+                    f"match{'' if info['matches'] == 1 else 'es'}; never a failure)",
+                    "",
+                    f"- By field: {counts}",
+                    f"- Most recent {info['listed']} listed:",
+                    "",
+                    "| Fixture ID | Match | Phase | Kickoff (UTC) | Missing current-only fields |",
+                    "|---|---|---|---|---|",
+                ]
+            )
+            for fx in info["fixtures"]:
+                lines.append(
+                    f"| `{fx['fixture_id']}` | {fx['match_name']} | {fx['phase']} | {fx.get('kickoff_utc') or ''} | "
+                    f"{', '.join(fx['missing_current_only_fields'])} |"
+                )
+            lines.append("")
+        return lines
 
     def write_report(
         self, report: dict[str, Any], output_dir: Path, stem: str = "coverage_report"
