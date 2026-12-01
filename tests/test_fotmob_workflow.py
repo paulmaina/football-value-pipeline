@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,7 +65,7 @@ class RunArgsTests(unittest.TestCase):
         self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', *SAFE])
 
     def test_the_look_ahead_file_is_the_forecasts_all_league_predictions(self):
-        path = (REPO/'fobmob collector'/fotmob_run_args.LOOKAHEAD_FILE).resolve()
+        path = (REPO/'fotmob_collector'/fotmob_run_args.LOOKAHEAD_FILE).resolve()
         self.assertEqual(path, REPO/'football_output_v2'/'raw'/'all_leagues_predictions.csv')
         header = path.read_text(encoding='utf-8').splitlines()[0].split(',')
         self.assertTrue({'kickoff_utc', 'home_team', 'away_team'} <= set(header))
@@ -145,6 +146,22 @@ class PublishTests(unittest.TestCase):
         publish(self.repo, include_raw=True)
         self.assertTrue(self.pulled('raw/fotmob/6580843.json').exists())
 
+    def test_raw_payloads_are_git_ignored_unless_include_raw_is_given(self):
+        ignore = (REPO/DATA.parent/'.gitignore').read_text(encoding='utf-8')
+        self.assertIn('data/raw/', ignore.splitlines())
+        (self.repo/DATA.parent).mkdir(parents=True)
+        (self.repo/DATA.parent/'.gitignore').write_text(ignore)
+        git(self.repo, 'add', '.'); git(self.repo, 'commit', '-m', 'collector gitignore'); git(self.repo, 'push', 'origin', 'main')
+        self.collect()
+        self.assertTrue(publish(self.repo))
+        self.assertTrue(self.pulled('normalized/fotmob/6580843.json').exists())
+        self.assertFalse((self.peer/DATA/'raw').exists())
+        shutil.rmtree(self.data)  # the next run starts from a fresh checkout of the latest main
+        git(self.repo, 'pull', '--ff-only', 'origin', 'main')
+        self.collect('6580850')
+        self.assertTrue(publish(self.repo, include_raw=True))
+        self.assertTrue(self.pulled('raw/fotmob/6580850.json').exists())
+
     def test_retries_an_unrelated_push_race_and_keeps_the_other_commit(self):
         self.collect(); raced = []
         def racing(where, *args, **kwargs):
@@ -207,10 +224,25 @@ class WorkflowTests(unittest.TestCase):
         self.assertLess(names.index('Publish collected data to main'), names.index(failing['name']))
 
 
+class RenameTests(unittest.TestCase):
+    def test_no_file_refers_to_the_old_collector_folder(self):
+        """The collector folder was renamed to fotmob_collector on 1 Dec 2026 (the old name had a space and a typo)."""
+        old = 'fobmob' + ' collector'
+        self.assertEqual(DATA, Path('fotmob_collector/data'))
+        self.assertEqual(fotmob_run_args.INDEX, REPO/'fotmob_collector'/'data'/'index.json')
+        self.assertFalse((REPO/old).exists())
+        found = subprocess.run(['git', '-C', str(REPO), 'grep', '-l', '-I', '-i', '--fixed-strings', old],
+                               capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        self.assertEqual(found.returncode, 1, f'still refer to {old!r}: {found.stdout}{found.stderr}')
+        tracked = subprocess.run(['git', '-C', str(REPO), 'ls-files', '--', old], capture_output=True, text=True,
+                                 stdin=subprocess.DEVNULL, check=True).stdout
+        self.assertEqual(tracked, '')
+
+
 class CollectorSuiteTests(unittest.TestCase):
     def test_the_collectors_own_tests_pass(self):
-        """Runs `fobmob collector/tests` (its own `tests` package) in a child process so CI covers it."""
-        collector = REPO/'fobmob collector'
+        """Runs `fotmob_collector/tests` (its own `tests` package) in a child process so CI covers it."""
+        collector = REPO/'fotmob_collector'
         env = {k: v for k, v in os.environ.items() if not k.startswith('RESEARCH_') and not k.startswith('FOTMOB_')}
         result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'],
                                 cwd=collector, env=env, capture_output=True, text=True, timeout=300)

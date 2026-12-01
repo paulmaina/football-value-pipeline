@@ -1,8 +1,9 @@
 """Publish the FotMob collector's data from a manual workflow run onto main.
 
-Copies what the collector wrote under ``fobmob collector/data`` into a fresh worktree of the remote branch and
+Copies what the collector wrote under ``fotmob_collector/data`` into a fresh worktree of the remote branch and
 pushes it, retrying when main moved on meanwhile (other workflows commit often). Raw page payloads are left
-out unless ``--include-raw`` is given; the workflow uploads them as a run artifact instead. If another FotMob
+out unless ``--include-raw`` is given; the workflow uploads them as a run artifact instead. ``data/raw/`` is
+git-ignored (fotmob_collector/.gitignore), so ``--include-raw`` adds it with ``git add --force``. If another FotMob
 run published since this run's checkout (the index on main changed), it stops rather than overwrite it.
 """
 import argparse
@@ -12,7 +13,7 @@ import tempfile
 
 from publish_performance import git
 
-DATA = Path('fobmob collector/data')
+DATA = Path('fotmob_collector/data')
 INDEX = DATA/'index.json'
 # Sub-folders the collector writes besides raw/ (normalised records, reports, checkpoints, exports).
 FOLDERS = ('normalized', 'reports', 'checkpoints', 'exports')
@@ -58,6 +59,8 @@ def publish(repo, remote='origin', branch='main', include_raw=False, attempts=3)
                 target.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source/'index.json', target/'index.json')
                 git(work, 'add', '--', str(DATA))
+                if include_raw and (target/'raw').exists():
+                    git(work, 'add', '--force', '--', str(DATA/'raw'))
                 if git(work, 'diff', '--cached', '--quiet', check=False).returncode == 0:
                     return False
                 git(work, '-c', 'user.name=github-actions[bot]', '-c',

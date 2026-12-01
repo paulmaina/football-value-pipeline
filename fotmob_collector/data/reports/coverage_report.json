@@ -1,0 +1,312 @@
+{
+  "generated_at_utc": "2026-12-01T07:57:56Z",
+  "summary": {
+    "fixtures_attempted": 0,
+    "fixtures_stored": 0,
+    "fixtures_successfully_collected": 0,
+    "fixtures_partially_collected": 0,
+    "collection_failures": 0
+  },
+  "requirements": {
+    "minimum_coverage_percent": 100.0,
+    "verdict": "NO FIXTURES STORED",
+    "met": null,
+    "unmet_fields": [],
+    "fixtures_missing_required_fields": [],
+    "records_by_phase": {
+      "pre_match": 0,
+      "post_match": 0
+    }
+  },
+  "lookahead": null,
+  "key_availability": {
+    "xg_availability": {
+      "label": "xG availability",
+      "field": "xg_match",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    },
+    "injury_availability": {
+      "label": "Injury availability",
+      "field": "injuries_availability",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    },
+    "suspension_availability": {
+      "label": "Suspension availability",
+      "field": "suspensions",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    },
+    "team_news_availability": {
+      "label": "Team news availability",
+      "field": "team_news",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    },
+    "form_availability": {
+      "label": "Form availability",
+      "field": "team_form",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    },
+    "statistics_availability": {
+      "label": "Team statistics availability",
+      "field": "team_statistics",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    },
+    "player_statistics_availability": {
+      "label": "Player statistics availability",
+      "field": "player_statistics",
+      "count": 0,
+      "applicable": 0,
+      "percent": 0.0,
+      "status": "n/a"
+    }
+  },
+  "field_coverage": {
+    "match_id": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "league_name": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "season": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "kickoff_utc": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "home_team": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "away_team": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "match_status": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "team_form": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "recent_results": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "goals_scored_conceded": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "xg_match": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "xga_match": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "team_statistics": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "injuries_availability": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "suspensions": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "team_news": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "lineups_formations": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "player_statistics": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "head_to_head": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    },
+    "weather_or_venue": {
+      "present_count": 0,
+      "total_records": 0,
+      "not_applicable_records": 0,
+      "coverage_percent": 0.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "n/a"
+    }
+  },
+  "data_freshness": {
+    "stale_after_hours": 12.0,
+    "fresh_records": 0,
+    "stale_records": 0,
+    "oldest_fetched_at_utc": null,
+    "newest_fetched_at_utc": null
+  },
+  "collection_limitations": [
+    "Provider: fotmob | Official API: False | Official Auth: False",
+    "FotMob Terms of Use state: 'The use of automatic services (robots, crawler, indexing etc.) as well as other methods for systematic or regular use is not permitted.'",
+    "robots.txt disallows /api/* and /auth/* for User-agent: *; legacy /api/matches, /api/match, /api/matchDetails returned HTTP 404.",
+    "Date-based SSR homepage (/?date=YYYYMMDD) only contains appFallback without fixture listings."
+  ],
+  "failures": [],
+  "fixtures": []
+}

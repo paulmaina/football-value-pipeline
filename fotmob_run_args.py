@@ -25,7 +25,7 @@ MAX_REQUESTS = str(MAX_FIXTURES + 50)
 LOOKAHEAD_FILE = '../football_output_v2/raw/all_leagues_predictions.csv'
 LOOKAHEAD_HOURS = '24'
 COOL_DOWN_MINUTES = 10
-INDEX = Path(__file__).resolve().parent/'fobmob collector'/'data'/'index.json'
+INDEX = Path(__file__).resolve().parent/'fotmob_collector'/'data'/'index.json'
 _ID = re.compile(r'^\d{4,12}$')
 _URL = re.compile(r'^https://www\.fotmob\.com/(?:[a-z]{2}(?:-[A-Za-z]{2})?/)?matches/[A-Za-z0-9-]+/[A-Za-z0-9#-]+$')
 

@@ -21,6 +21,7 @@ from .normalization import (
 
 REQUIREMENTS_PATH = Path(__file__).with_name("coverage_requirements.json")
 PHASES = ("pre_match", "post_match")
+NO_FIXTURES = "NO FIXTURES STORED"
 # Key Feature Availability rows: report key -> (label, tracked field).
 KEY_FEATURES: dict[str, tuple[str, str]] = {
     "xg_availability": ("xG availability", "xg_match"),
@@ -212,9 +213,13 @@ class CoverageReporter:
         }
 
         lookahead_section = self._lookahead_readiness(records, lookahead, lookahead_hours, requirements)
+        # An empty store has nothing to check: its verdict is "no fixtures stored" and `met` is None, neither a
+        # pass nor a failure, so `report --check` neither fails nor claims the requirements were met.
+        empty = not records
         requirement_verdict = {
             "minimum_coverage_percent": minimum,
-            "met": not unmet_fields and not fixtures_missing,
+            "verdict": NO_FIXTURES if empty else ("MET" if not unmet_fields and not fixtures_missing else "NOT MET"),
+            "met": None if empty else (not unmet_fields and not fixtures_missing),
             "unmet_fields": unmet_fields,
             "fixtures_missing_required_fields": fixtures_missing,
             "records_by_phase": phase_records,
@@ -316,14 +321,18 @@ class CoverageReporter:
         ]
         req = report.get("requirements") or {}
         if req:
-            verdict = "MET" if req.get("met") else "NOT MET"
+            verdict = req.get("verdict") or ("MET" if req.get("met") else "NOT MET")
             phases = req.get("records_by_phase") or {}
+            rule = (
+                "the store holds no fixtures, so there is nothing to check"
+                if verdict == NO_FIXTURES
+                else f"every required field at {req.get('minimum_coverage_percent')}% of the fixtures in its phase"
+            )
             lines.extend(
                 [
                     "## Coverage Requirements",
                     "",
-                    f"- Verdict: **{verdict}** (every required field at {req.get('minimum_coverage_percent')}% "
-                    "of the fixtures in its phase)",
+                    f"- Verdict: **{verdict}** ({rule})",
                     f"- Fixtures by phase: pre-match `{phases.get('pre_match', 0)}`, "
                     f"post-match `{phases.get('post_match', 0)}`",
                     "- Before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, "

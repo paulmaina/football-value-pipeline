@@ -375,6 +375,39 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(cli_main(["renormalize", "--data-dir", str(data)]), 0)
             self.assertEqual(json.loads(out.getvalue())["renormalized"], ["7001"])
 
+    def test_report_check_on_an_empty_store_says_no_fixtures_stored_and_does_not_fail(self) -> None:
+        """No store at all, then an index with no fixtures (the committed store after the 1 Dec 2026 clean-up)."""
+        with tempfile.TemporaryDirectory() as tmp:
+            data = Path(tmp) / "data"
+            fixtures = Path(tmp) / "lookahead.csv"
+            kickoff = iso(datetime.now(timezone.utc) + timedelta(hours=3))
+            fixtures.write_text(f"league,kickoff_utc,home_team,away_team\nE0,{kickoff},Arsenal,Chelsea\n",
+                                encoding="utf-8")
+            for setup in ("no data folder", "empty index"):
+                if setup == "empty index":
+                    data.mkdir(parents=True, exist_ok=True)
+                    (data / "index.json").write_text(
+                        json.dumps({"schema_version": "1.0.0", "updated_at_utc": None, "fixtures": {}}),
+                        encoding="utf-8")
+                with self.subTest(setup=setup):
+                    out, err = io.StringIO(), io.StringIO()
+                    with redirect_stdout(out), redirect_stderr(err):
+                        code = cli_main(["report", "--data-dir", str(data), "--check",
+                                         "--lookahead-file", str(fixtures), "--lookahead-hours", "24"])
+                    self.assertEqual(code, 0)
+                    printed = json.loads(out.getvalue())
+                    self.assertIsNone(printed["requirements_met"])
+                    self.assertEqual(printed["requirements_verdict"], "NO FIXTURES STORED")
+                    self.assertEqual(printed["summary"]["fixtures_stored"], 0)
+                    self.assertIn("No fixtures stored; nothing to check.", err.getvalue())
+                    report = json.loads((data / "reports" / "coverage_report.json").read_text(encoding="utf-8"))
+                    self.assertEqual(report["lookahead"]["not_collected"], 1)
+                    markdown = (data / "reports" / "coverage_report.md").read_text(encoding="utf-8")
+                    self.assertIn("- Verdict: **NO FIXTURES STORED** (the store holds no fixtures", markdown)
+                    self.assertNotIn("**MET**", markdown)
+                    # The workflow's summary step quotes this section; it must still be there.
+                    self.assertIn("## Data Freshness", markdown)
+
 
 if __name__ == "__main__":
     unittest.main()

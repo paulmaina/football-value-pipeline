@@ -348,6 +348,7 @@ def main(
                     {
                         "summary": report["summary"],
                         "requirements_met": report["requirements"]["met"],
+                        "requirements_verdict": report["requirements"]["verdict"],
                         "key_availability": report["key_availability"],
                         "json_report": str(json_path),
                         "markdown_report": str(md_path),
@@ -355,7 +356,9 @@ def main(
                     indent=2,
                 )
             )
-            if args.check and not report["requirements"]["met"]:
+            if args.check and report["requirements"]["met"] is None:
+                print("No fixtures stored; nothing to check.", file=sys.stderr)
+            if args.check and report["requirements"]["met"] is False:
                 print("Coverage requirements not met; see the report.", file=sys.stderr)
                 return 3
             return 0

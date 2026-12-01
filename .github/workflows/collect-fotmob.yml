@@ -4,7 +4,7 @@ name: Collect FotMob research data (manual)
 # never runs on its own. It is independent of "Scheduled forecast collection", which stays daily.
 # Inputs reach the collector through environment variables and are validated by fotmob_run_args.py.
 # Fixtures kicking off within the forecast's 24-hour look-ahead (football_output_v2/raw/all_leagues_predictions.csv on
-# main) are fetched first, and the coverage report's requirements (fobmob collector/football_research/
+# main) are fetched first, and the coverage report's requirements (fotmob_collector/football_research/
 # coverage_requirements.json) must be met or the run fails after publishing what it collected (Paul, 1 Dec 2026).
 on:
   workflow_dispatch:
@@ -78,7 +78,7 @@ jobs:
           echo "Collector arguments: $(cat fotmob_args.json)" >> "$GITHUB_STEP_SUMMARY"
       - name: Run the FotMob collector
         id: collect
-        working-directory: fobmob collector
+        working-directory: fotmob_collector
         run: |
           set +e
           python - <<'PY'
@@ -97,7 +97,7 @@ jobs:
       - name: Refresh the coverage report and check its requirements
         id: coverage
         if: steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2'
-        working-directory: fobmob collector
+        working-directory: fotmob_collector
         run: |
           set +e
           python -m football_research.fotmob_research report --data-dir data --check \
@@ -113,7 +113,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: fotmob-raw-${{ github.run_id }}
-          path: fobmob collector/data/raw/
+          path: fotmob_collector/data/raw/
           if-no-files-found: ignore
           retention-days: 14
       - name: Publish collected data to main
@@ -131,7 +131,7 @@ jobs:
         run: |
           {
             echo '### FotMob coverage'
-            sed -n '/^## Coverage Requirements/,/^## Data Freshness/p' 'fobmob collector/data/reports/coverage_report.md'
+            sed -n '/^## Coverage Requirements/,/^## Data Freshness/p' 'fotmob_collector/data/reports/coverage_report.md'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail the run if the collector stopped early
         if: steps.collect.outputs.result == '2'
