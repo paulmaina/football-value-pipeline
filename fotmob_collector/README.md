@@ -115,11 +115,24 @@ python -m football_research.fotmob_research collect-sitemap --limit 10 --sitemap
 python -m football_research.fotmob_research collect-date --date 20261130 --listing-file matches_20261130.json
 ```
 
-### Collect by League and Date
+### Collect a League Season
 
 ```bash
-python -m football_research.fotmob_research collect-league --league "Premier League" --date 20261130 --listing-file matches_20261130.json
+# One league (a key from league_registry.py: EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL, Eredivisie,
+# PrimeiraLiga, SuperLig) and one season, oldest match first; at most 20 matches this run, finished ones only
+python -m football_research.fotmob_research collect-league --league EPL --season 2024/2025 --limit 20 --finished-only
 ```
+
+The league's identity (`fotmob_id`, `fotmob_slug`, `fotmob_name`, season format) comes from `league_registry.py` at the repository root, confirmed on 1 Dec 2026 from each league's public FotMob page. The command reads the public fixtures page `/leagues/<id>/fixtures/<slug>?season=2024-2025` (then `?season=2024/2025` if FotMob serves another season; the page's own season label is always checked), lists every match with its kickoff and status (UEFA knockout matches come from the page's bracket), and keeps only matches of that league and season. The list is stored in `data/checkpoints/league_<key>_<season>.json`, so the next run resumes where this one stopped: matches the checkpoint completed, and stored finished matches that already meet the coverage profile (`--profile`, default `backfill`), are skipped unless `--force`. A stored list is reused while every match on it is settled (finished, postponed or cancelled) or it is younger than `--stale-hours`. Matches are fetched through the usual collector (deduplication, freshness, request budget, politeness rules).
+
+### Probe Field Coverage by League and Season
+
+```bash
+# For each league and season: up to 5 finished matches spread across the season
+python -m football_research.fotmob_research probe --leagues EPL,LaLiga --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --per-season 5
+```
+
+Writes `data/reports/probe_report.json` and `probe_report.md`: for each league and season, how many of the sampled matches carry xG, xGOT, shots, shots on target, big chances, possession, team statistics, lineups, unavailable players and player statistics. Results merge across runs (a run replaces only the league-seasons it probed), so the probe can be split by league to stay within the 150-request budget: a league-season costs at most two page requests plus its sampled matches. Matches already stored are not fetched again, and the league-season fixture list is shared with `collect-league`. `--leagues all` probes every registry league; a run that reaches the request budget still writes what it probed and exits 2.
 
 ### Ingest a Previously Saved Raw JSON File
 
@@ -142,14 +155,24 @@ python -m football_research.fotmob_research update-fixtures --all
 ```bash
 python -m football_research.fotmob_research report
 # Output: data/reports/coverage_report.json and coverage_report.md
+
+# Judge the stored fixtures by the backfill profile instead of current; exit 3 if it is not met
+python -m football_research.fotmob_research report --check --profile backfill
 ```
 
 ### Coverage Requirements
 
-`football_research/coverage_requirements.json` lists the fields every stored fixture must have, by phase:
+`football_research/coverage_requirements.json` lists the fields every stored fixture must have, by phase, as named profiles. `report --profile <name>` picks one (default `current`); the manual workflow uses `backfill` for collect-league and probe runs and `current` for every other command, unless its coverage-profile input says otherwise.
+
+**current** (today's rule, for upcoming and recent fixtures):
 
 - **Pre-match** (not finished): identity, league, season, kickoff, teams, status, form, recent results, goals, injuries, suspensions, team news, head-to-head and venue. xG, team and player statistics do not exist before a match is played, so they are *n/a* and leave the coverage denominators; lineups are reported but not required (they appear about an hour before kickoff).
 - **Post-match** (finished): all 20 tracked fields.
+
+**backfill** (past seasons: only what the model can use from a finished match):
+
+- **Post-match**: match ID, league, season, kickoff, home and away team, status, goals, xG, xGA and team statistics. Everything else is reported, not required.
+- **Pre-match**: identity and status only.
 
 The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives the verdict and lists every fixture that misses a required field. `report --check` exits with code 3 when the verdict is NOT MET (the manual workflow then fails after publishing). With no fixtures stored the verdict is **NO FIXTURES STORED**: nothing to check, so `report --check` exits 0 and says so. A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
 
@@ -285,6 +308,8 @@ football_research/
 ├── extraction.py               # Match research extraction orchestrator
 ├── normalization.py            # Data normalization, validation, field tracking
 ├── storage.py                  # JSON storage, indexing, deduplication, exports
+├── leagues.py                  # League identities (from league_registry.py) and league-season fixture lists
+├── probe.py                    # Probe report: fields per league and season, merged across runs
 ├── reporting.py                # Coverage and quality reporting
 ├── collector.py                # High-level collection pipeline
 ├── cli.py                      # Configurable CLI with all subcommands
@@ -297,6 +322,8 @@ tests/
 ├── test_parsing_and_normalization.py
 ├── test_auth_and_http.py
 ├── test_protection_lookahead_requirements.py
+├── test_league_collection.py   # collect-league, coverage profiles, probe
+├── payloads/                   # hand-made, trimmed league pages (normal, postponed, malformed)
 └── test_storage_reporting_cli.py
 ```
 

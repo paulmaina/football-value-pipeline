@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from dataclasses import dataclass
 import json
+import re
 from typing import Dict, Optional, Tuple
 
 FOOTBALL_DATA_UK = 'football-data.co.uk'
@@ -50,6 +51,13 @@ class League:
     bbs_slug: Optional[str] = None
     bbs_display_names: Tuple[str, ...] = ()
     api_football_id: Optional[int] = None
+    # FotMob's public league page /leagues/<fotmob_id>/<tab>/<fotmob_slug> (the research collector in
+    # fotmob_collector/ reads it; nothing in forecasts, research or shortlists does). fotmob_name is the page's
+    # details.name, fotmob_season_format how its seasons are labelled (FOTMOB_SPLIT_YEAR: "2025/2026").
+    fotmob_id: Optional[int] = None
+    fotmob_slug: Optional[str] = None
+    fotmob_name: Optional[str] = None
+    fotmob_season_format: Optional[str] = None
 
     @property
     def domestic(self) -> bool:
@@ -64,31 +72,45 @@ class League:
         return ('europa/training.json', 'europa/sources/*')
 
 
+FOTMOB_SPLIT_YEAR = 'YYYY/YYYY'  # FotMob season labels for July-June leagues and the UEFA competitions
+FOTMOB_SEASON_FORMATS = (FOTMOB_SPLIT_YEAR,)
+
+
+def _fotmob(fotmob_id: int, slug: str, name: str) -> dict:
+    return {'fotmob_id': fotmob_id, 'fotmob_slug': slug, 'fotmob_name': name, 'fotmob_season_format': FOTMOB_SPLIT_YEAR}
+
+
+# FotMob keys confirmed on 1 Dec 2026 from each league's public fixtures page through the FotMob collector, one
+# polite request per league: the page's details.id, details.name and details.seopath, and its seasons
+# (allAvailableSeasons 2015/2016 to 2026/2027, all "YYYY/YYYY"). Recorded in docs/plan.md, Decisions.
 REGISTRY: Tuple[League, ...] = (
     League('EPL', 'Premier League', 'England', 'E0', 'soccer_epl', 'PL', 6, FOOTBALL_DATA_UK, PER_MARKET_APPROVAL,
-           'epl', ('epl', 'premier league', 'english premier league'), 39),
+           'epl', ('epl', 'premier league', 'english premier league'), 39,
+           **_fotmob(47, 'premier-league', 'Premier League')),
     League('LaLiga', 'La Liga', 'Spain', 'SP1', 'soccer_spain_la_liga', 'PD', 6, FOOTBALL_DATA_UK, PER_MARKET_APPROVAL,
-           'laliga', ('laliga', 'la liga'), 140),
+           'laliga', ('laliga', 'la liga'), 140, **_fotmob(87, 'laliga', 'LaLiga')),
     League('Bundesliga', 'Bundesliga', 'Germany', 'D1', 'soccer_germany_bundesliga', 'BL1', 6, FOOTBALL_DATA_UK, PER_MARKET_APPROVAL,
-           'bundesliga', ('bundesliga',), 78),
+           'bundesliga', ('bundesliga',), 78, **_fotmob(54, 'bundesliga', 'Bundesliga')),
     League('SerieA', 'Serie A', 'Italy', 'I1', 'soccer_italy_serie_a', 'SA', 6, FOOTBALL_DATA_UK, PER_MARKET_APPROVAL,
-           'serie_a', ('serie_a', 'serie-a', 'seriea', 'serie a'), 135),
+           'serie_a', ('serie_a', 'serie-a', 'seriea', 'serie a'), 135, **_fotmob(55, 'serie', 'Serie A')),
     League('Ligue1', 'Ligue 1', 'France', 'F1', 'soccer_france_ligue_one', 'FL1', 6, FOOTBALL_DATA_UK, PER_MARKET_APPROVAL,
-           'ligue1', ('ligue-1', 'ligue1', 'ligue 1'), 61),
+           'ligue1', ('ligue-1', 'ligue1', 'ligue 1'), 61, **_fotmob(53, 'ligue-1', 'Ligue 1')),
     League('UCL', 'UEFA Champions League', 'Europe', '', 'soccer_uefa_champs_league', 'CL', 4, FOOTBALL_DATA_ORG, PER_MARKET_APPROVAL,
-           'cl', ('cl', 'ucl', 'uefa champions league', 'champions league'), 2),
-    League('UEL', 'UEFA Europa League', 'Europe', '', 'soccer_uefa_europa_league', 'EL', 5, EUROPA_RECONCILED, PER_MARKET_APPROVAL),
+           'cl', ('cl', 'ucl', 'uefa champions league', 'champions league'), 2,
+           **_fotmob(42, 'champions-league', 'Champions League')),
+    League('UEL', 'UEFA Europa League', 'Europe', '', 'soccer_uefa_europa_league', 'EL', 5, EUROPA_RECONCILED, PER_MARKET_APPROVAL,
+           **_fotmob(73, 'europa-league', 'Europa League')),
     # Sport keys verified against The Odds API GET /v4/sports on 2026-10-24
     # (docs/audits/2026-10-24-eredivisie-primeira-validation.md).
     League('Eredivisie', 'Eredivisie', 'Netherlands', 'N1', 'soccer_netherlands_eredivisie', 'DED', 6,
-           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL),
+           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL, **_fotmob(57, 'eredivisie', 'Eredivisie')),
     League('PrimeiraLiga', 'Primeira Liga', 'Portugal', 'P1', 'soccer_portugal_primeira_liga', 'PPL', 6,
-           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL),
+           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL, **_fotmob(61, 'liga-portugal', 'Liga Portugal')),
     # Sport key verified against The Odds API GET /v4/sports on 2026-10-26
     # (docs/audits/2026-10-26-super-lig-validation.md). football-data.org and BBS
     # do not offer this league, so it has no competition code or BBS slug.
     League('SuperLig', 'Super Lig', 'Turkey', 'T1', 'soccer_turkey_super_league', '', 6,
-           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL),
+           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL, **_fotmob(71, 'super-lig', 'S\u00fcper Lig')),
 )
 
 LEAGUES: Dict[str, League] = {league.key: league for league in REGISTRY}
@@ -134,13 +156,18 @@ def api_football_ids() -> Dict[str, int]:
     return {l.key: l.api_football_id for l in REGISTRY if l.api_football_id is not None}
 
 
+def fotmob_leagues() -> Dict[str, League]:
+    """League key -> entry for the leagues with a confirmed FotMob league page, in registry order."""
+    return {l.key: l for l in REGISTRY if l.fotmob_id is not None}
+
+
 def history_seasons(refresh_method: str) -> int:
     """Longest configured history for one refresh method."""
     return max(l.history_seasons for l in REGISTRY if l.refresh_method == refresh_method)
 
 
 def validate() -> None:
-    names, sport_keys, divisions_seen = set(), set(), set()
+    names, sport_keys, divisions_seen, fotmob_ids = set(), set(), set(), set()
     for l in REGISTRY:
         if l.shortlist_approval != PER_MARKET_APPROVAL:
             raise ValueError(f'{l.key}: shortlist approval must be {PER_MARKET_APPROVAL!r}, not {l.shortlist_approval!r}')
@@ -154,8 +181,19 @@ def validate() -> None:
             raise ValueError(f'{l.key}: football-data.org refresh needs a competition code')
         if not l.odds_api_sport_key.startswith('soccer_'):
             raise ValueError(f'{l.key}: invalid Odds API sport key')
+        fotmob = (l.fotmob_id, l.fotmob_slug, l.fotmob_name, l.fotmob_season_format)
+        if any(v is not None for v in fotmob) and not all(v is not None for v in fotmob):
+            raise ValueError(f'{l.key}: FotMob id, slug, name and season format go together')
+        if l.fotmob_id is not None:
+            if not (isinstance(l.fotmob_id, int) and l.fotmob_id > 0):
+                raise ValueError(f'{l.key}: FotMob id must be a positive integer')
+            if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*', l.fotmob_slug):
+                raise ValueError(f'{l.key}: invalid FotMob slug {l.fotmob_slug!r}')
+            if l.fotmob_season_format not in FOTMOB_SEASON_FORMATS:
+                raise ValueError(f'{l.key}: unknown FotMob season format {l.fotmob_season_format!r}')
         for value, seen, label in ((l.name, names, 'name'), (l.odds_api_sport_key, sport_keys, 'sport key'),
-                                   (l.football_data_div, divisions_seen, 'division')):
+                                   (l.football_data_div, divisions_seen, 'division'),
+                                   (l.fotmob_id, fotmob_ids, 'FotMob id')):
             if value and value in seen:
                 raise ValueError(f'{l.key}: duplicate {label} {value!r}')
             seen.add(value)

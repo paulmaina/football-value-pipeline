@@ -1,0 +1,60 @@
+{
+  "_comment": "Hand-made, trimmed FotMob league fixtures page (__NEXT_DATA__) for Premier League 2024/2025, shaped like the real page read on 1 Dec 2026: details, allAvailableSeasons, fixtures.allMatches. Six league matches; two stray entries that must be left out (another competition, another season) and one entry without an ID.",
+  "props": {
+    "pageProps": {
+      "details": {"id": 47, "type": "league", "name": "Premier League", "selectedSeason": "2024/2025",
+                  "latestSeason": "2026/2027", "country": "ENG", "seopath": "premier-league"},
+      "allAvailableSeasons": ["2026/2027", "2025/2026", "2024/2025", "2023/2024"],
+      "fixtures": {
+        "allMatches": [
+          {"round": "1", "roundName": 1, "pageUrl": "/matches/arsenal-vs-wolves/aaa111#4506001", "id": "4506001",
+           "home": {"name": "Arsenal", "id": "9825"}, "away": {"name": "Wolves", "id": "8602"},
+           "status": {"utcTime": "2024-08-17T14:00:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "2 - 0",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "1", "roundName": 1, "pageUrl": "/matches/everton-vs-brighton/aaa222#4506002", "id": "4506002",
+           "home": {"name": "Everton", "id": "8668"}, "away": {"name": "Brighton", "id": "10204"},
+           "status": {"utcTime": "2024-08-17T14:00:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "0 - 3",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "12", "roundName": 12, "pageUrl": "/matches/chelsea-vs-arsenal/aaa333#4506003", "id": "4506003",
+           "home": {"name": "Chelsea", "id": "8455"}, "away": {"name": "Arsenal", "id": "9825"},
+           "status": {"utcTime": "2024-11-10T16:30:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "1 - 1",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "20", "roundName": 20, "pageUrl": "/matches/liverpool-vs-man-utd/aaa444#4506004", "id": "4506004",
+           "home": {"name": "Liverpool", "id": "8650"}, "away": {"name": "Manchester United", "id": "10260"},
+           "status": {"utcTime": "2025-01-05T16:30:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "2 - 2",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "30", "roundName": 30, "pageUrl": "/matches/man-city-vs-leicester/aaa555#4506005", "id": "4506005",
+           "home": {"name": "Manchester City", "id": "8456"}, "away": {"name": "Leicester City", "id": "8197"},
+           "status": {"utcTime": "2025-04-02T18:45:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "2 - 0",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "38", "roundName": 38, "pageUrl": "/matches/southampton-vs-arsenal/aaa666#4506006", "id": "4506006",
+           "home": {"name": "Southampton", "id": "8466"}, "away": {"name": "Arsenal", "id": "9825"},
+           "status": {"utcTime": "2025-05-25T15:00:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "1 - 2",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "1", "roundName": 1, "pageUrl": "/matches/arsenal-vs-psv/bbb111#4599001", "id": "4599001",
+           "leagueId": 42, "home": {"name": "Arsenal", "id": "9825"}, "away": {"name": "PSV", "id": "8640"},
+           "status": {"utcTime": "2024-10-22T19:00:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "1 - 0",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "33", "roundName": 33, "pageUrl": "/matches/arsenal-vs-brentford/ccc111#4300001", "id": "4300001",
+           "home": {"name": "Arsenal", "id": "9825"}, "away": {"name": "Brentford", "id": "9937"},
+           "status": {"utcTime": "2023-04-15T14:00:00Z", "finished": true, "started": true, "cancelled": false,
+                      "awarded": false, "scoreStr": "3 - 1",
+                      "reason": {"short": "FT", "shortKey": "fulltime_short", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "2", "roundName": 2, "pageUrl": "/matches/unknown", "id": null,
+           "home": {"name": "Fulham"}, "away": {"name": "Leicester City"},
+           "status": {"utcTime": "2024-08-24T14:00:00Z", "finished": true, "started": true, "cancelled": false}}
+        ]
+      },
+      "playoff": null
+    }
+  },
+  "page": "/leagues/[id]/[tab]/[[...slug]]",
+  "query": {"id": "47", "tab": "fixtures", "slug": ["premier-league"], "season": "2024-2025"}
+}

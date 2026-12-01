@@ -13,7 +13,8 @@ from unittest.mock import patch
 import yaml
 
 import fotmob_run_args
-from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, main as args_main
+import league_registry
+from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, coverage, main as args_main
 from publish_fotmob_data import DATA, publish, git
 
 REPO = Path(__file__).resolve().parents[1]
@@ -62,7 +63,75 @@ class RunArgsTests(unittest.TestCase):
                          ['collect-sitemap', '--limit', '5', '--sitemap-index', '2', *SAFE])
         self.assertEqual(build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '10', 'FOTMOB_FORCE': 'true'}),
                          ['update-fixtures', '--max-fixtures', '10', *SAFE])
-        self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', *SAFE])
+        self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', '--profile', 'current', *SAFE])
+        self.assertEqual(build({'FOTMOB_COMMAND': 'report', 'FOTMOB_PROFILE': 'backfill'}),
+                         ['report', '--profile', 'backfill', *SAFE])
+
+    def test_collect_league_takes_one_registry_league_and_one_season(self):
+        env = {'FOTMOB_COMMAND': 'collect-league', 'FOTMOB_LEAGUES': ' EPL ', 'FOTMOB_SEASONS': '2024/2025',
+               'FOTMOB_LIMIT': '140', 'FOTMOB_FINISHED_ONLY': 'true', 'FOTMOB_FORCE': 'false'}
+        self.assertEqual(build(env), ['collect-league', '--league', 'EPL', '--season', '2024/2025', '--limit', '140',
+                                      '--profile', 'backfill', '--finished-only', *SAFE])
+        self.assertEqual(build({**env, 'FOTMOB_FINISHED_ONLY': 'false', 'FOTMOB_FORCE': 'true',
+                                'FOTMOB_PROFILE': 'current', 'FOTMOB_LIMIT': '1'}),
+                         ['collect-league', '--league', 'EPL', '--season', '2024/2025', '--limit', '1',
+                          '--profile', 'current', '--force', *SAFE])
+        self.assertEqual(fotmob_run_args.MAX_LEAGUE_LIMIT, 140)
+        for change, message in ((dict(FOTMOB_LEAGUES='MLS'), 'League must be one of'),
+                                (dict(FOTMOB_LEAGUES='all'), 'League must be one of'),
+                                (dict(FOTMOB_LEAGUES='EPL,UCL'), 'exactly one league'),
+                                (dict(FOTMOB_LEAGUES=''), 'League must be one of'),
+                                (dict(FOTMOB_SEASONS='2024/2025,2025/2026'), 'exactly one league and one season'),
+                                (dict(FOTMOB_SEASONS='2024-2025'), 'Season must look like'),
+                                (dict(FOTMOB_SEASONS='2024/2026'), 'Season must look like'),
+                                (dict(FOTMOB_SEASONS='2014/2015'), 'Season must look like'),
+                                (dict(FOTMOB_SEASONS='2099/2100'), 'Season must look like'),
+                                (dict(FOTMOB_SEASONS='$(id)'), 'Season must look like'),
+                                (dict(FOTMOB_LIMIT='141'), 'between 1 and 140'),
+                                (dict(FOTMOB_PROFILE='lenient'), 'Coverage profile')):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
+                build({**env, **change})
+
+    def test_probe_leagues_seasons_per_season_and_budget(self):
+        env = {'FOTMOB_COMMAND': 'probe', 'FOTMOB_LEAGUES': 'EPL, LaLiga,EPL', 'FOTMOB_LIMIT': '5',
+               'FOTMOB_SEASONS': '2023/2024,2024/2025,2025/2026,2026/2027', 'FOTMOB_FORCE': 'true',
+               'FOTMOB_FINISHED_ONLY': 'true'}
+        self.assertEqual(build(env), ['probe', '--leagues', 'EPL,LaLiga', '--seasons',
+                                      '2023/2024,2024/2025,2025/2026,2026/2027', '--per-season', '5', *SAFE])
+        self.assertEqual(fotmob_run_args.probe_requests(2, 4, 5), 57)
+        # Every league at once is over the 150-request budget, so the probe is split by league.
+        with self.assertRaisesRegex(ValueError, 'split it by league'):
+            build({**env, 'FOTMOB_LEAGUES': 'all'})
+        argv = build({**env, 'FOTMOB_LEAGUES': 'all', 'FOTMOB_SEASONS': '2024/2025', 'FOTMOB_LIMIT': '5'})
+        self.assertEqual(argv[2], ','.join(league_registry.fotmob_leagues()))
+        for change, message in ((dict(FOTMOB_LIMIT='6'), 'between 1 and 5'), (dict(FOTMOB_LIMIT='0'), 'between 1 and 5'),
+                                (dict(FOTMOB_LEAGUES='EPL;rm'), 'League must be one of'),
+                                (dict(FOTMOB_SEASONS='2016/2017 2017/2018 2018/2019 2019/2020 2020/2021 2021/2022 '
+                                                    '2022/2023'), 'at most 6')):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
+                build({**env, **change})
+
+    def test_league_keys_are_the_registry_leagues_with_a_fotmob_page(self):
+        self.assertEqual(fotmob_run_args.league_keys('all', allow_all=True), list(league_registry.fotmob_leagues()))
+        self.assertEqual(len(league_registry.fotmob_leagues()), 10)
+
+    def test_coverage_profile_defaults_by_command_and_probe_never_fails_on_coverage(self):
+        expected = {'collect-fixture': ('current', True), 'collect-sitemap': ('current', True),
+                    'update-fixtures': ('current', True), 'report': ('current', True),
+                    'collect-league': ('backfill', True), 'probe': ('backfill', False)}
+        self.assertEqual(set(expected), set(fotmob_run_args.COMMANDS))
+        for command, (profile, check) in expected.items():
+            for chosen in ('', 'auto'):
+                with self.subTest(command=command, chosen=chosen):
+                    self.assertEqual(coverage({'FOTMOB_COMMAND': command, 'FOTMOB_PROFILE': chosen}),
+                                     {'profile': profile, 'check': check})
+        self.assertEqual(coverage({'FOTMOB_COMMAND': 'collect-league', 'FOTMOB_PROFILE': 'current'})['profile'], 'current')
+        self.assertEqual(fotmob_run_args.profiles(), ['current', 'backfill'])
+        with self.assertRaisesRegex(ValueError, 'Coverage profile'):
+            coverage({'FOTMOB_COMMAND': 'report', 'FOTMOB_PROFILE': 'backfill; id'})
+        with patch('builtins.print') as printed:
+            self.assertEqual(args_main(['--coverage'], env={'FOTMOB_COMMAND': 'probe'}), 0)
+        self.assertEqual(json.loads(printed.call_args.args[0]), {'profile': 'backfill', 'check': False})
 
     def test_the_look_ahead_file_is_the_forecasts_all_league_predictions(self):
         path = (REPO/'fotmob_collector'/fotmob_run_args.LOOKAHEAD_FILE).resolve()
@@ -211,6 +280,27 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(job['if'], "github.ref == 'refs/heads/main'")
         self.assertEqual(self.flow['concurrency']['cancel-in-progress'], 'false')
         self.assertEqual(self.flow['permissions']['contents'], 'write')
+
+    def test_league_and_probe_inputs_reach_the_validator_and_the_coverage_profile_reaches_the_report(self):
+        inputs = self.flow['on']['workflow_dispatch']['inputs']
+        self.assertLessEqual(len(inputs), 10)  # workflow_dispatch's input limit
+        self.assertEqual(inputs['command']['options'],
+                         ['collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe', 'report'])
+        self.assertEqual(inputs['coverage_profile']['options'], ['auto', 'current', 'backfill'])
+        self.assertEqual(inputs['seasons']['default'], '2023/2024,2024/2025,2025/2026,2026/2027')
+        env = self.flow['jobs']['collect']['env']
+        for name, source in (('FOTMOB_LEAGUES', 'leagues'), ('FOTMOB_SEASONS', 'seasons'),
+                             ('FOTMOB_FINISHED_ONLY', 'finished_only'), ('FOTMOB_PROFILE', 'coverage_profile')):
+            self.assertEqual(env[name], '${{ inputs.%s }}' % source)
+        steps = {step.get('name'): step for step in self.flow['jobs']['collect']['steps']}
+        self.assertIn('--coverage', steps['Validate inputs']['run'])
+        report = steps['Refresh the coverage report and check its requirements']
+        self.assertEqual(report['env'], {'COVERAGE_PROFILE': '${{ steps.args.outputs.profile }}',
+                                         'COVERAGE_CHECK': '${{ steps.args.outputs.check }}'})
+        self.assertIn('--profile "$COVERAGE_PROFILE"', report['run'])
+        probe = steps['Summarize the probe']
+        self.assertIn('probe_report.md', probe['run'])
+        self.assertIn("env.FOTMOB_COMMAND == 'probe'", probe['if'])
 
 
     def test_unmet_coverage_requirements_fail_the_run_after_publishing(self):

@@ -3,7 +3,7 @@
 
 Supports all structured subcommands in `football_research.cli` (e.g.
 `collect-fixture`, `collect-date`, `collect-league`, `update-fixtures`,
-`report`, `inspect-fields`, `export`, `capabilities`), while preserving
+`probe`, `report`, `inspect-fields`, `export`, `capabilities`), while preserving
 compatibility with the original probe flags (`--date`, `--match-ids`).
 """
 
@@ -18,6 +18,7 @@ _SUBCOMMANDS = {
     "collect-fixture",
     "collect-league",
     "collect-sitemap",
+    "probe",
     "ingest-raw",
     "update-fixtures",
     "report",

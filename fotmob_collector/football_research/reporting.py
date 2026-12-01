@@ -34,9 +34,35 @@ KEY_FEATURES: dict[str, tuple[str, str]] = {
 }
 
 
-def load_requirements(path: str | Path | None = None) -> dict[str, Any]:
-    """The coverage requirements (``coverage_requirements.json`` beside this module by default)."""
-    return json.loads(Path(path or REQUIREMENTS_PATH).read_text(encoding="utf-8"))
+DEFAULT_PROFILE = "current"
+
+
+def profile_names(path: str | Path | None = None) -> list[str]:
+    """The named coverage profiles in ``coverage_requirements.json``."""
+    data = json.loads(Path(path or REQUIREMENTS_PATH).read_text(encoding="utf-8"))
+    return list((data.get("profiles") or {DEFAULT_PROFILE: data}).keys())
+
+
+def load_requirements(path: str | Path | None = None, profile: str | None = None) -> dict[str, Any]:
+    """One coverage profile (``current`` unless named) from ``coverage_requirements.json`` beside this module.
+
+    Returns ``{"profile", "description", "minimum_coverage_percent", "phases"}``; a file without profiles is a single
+    ``current`` profile. An unknown profile raises ``ValueError``.
+    """
+    data = json.loads(Path(path or REQUIREMENTS_PATH).read_text(encoding="utf-8"))
+    profiles = data.get("profiles") or {DEFAULT_PROFILE: data}
+    name = profile or data.get("default_profile") or DEFAULT_PROFILE
+    if name not in profiles:
+        raise ValueError(f"Unknown coverage profile {name!r}; choose from {', '.join(profiles)}")
+    chosen = profiles[name]
+    return {
+        "profile": name,
+        "description": chosen.get("description") or data.get("description"),
+        "minimum_coverage_percent": float(
+            chosen.get("minimum_coverage_percent", data.get("minimum_coverage_percent", 100.0))
+        ),
+        "phases": chosen.get("phases") or {},
+    }
 
 
 class CoverageReporter:
@@ -217,6 +243,7 @@ class CoverageReporter:
         # pass nor a failure, so `report --check` neither fails nor claims the requirements were met.
         empty = not records
         requirement_verdict = {
+            "profile": requirements.get("profile") or DEFAULT_PROFILE,
             "minimum_coverage_percent": minimum,
             "verdict": NO_FIXTURES if empty else ("MET" if not unmet_fields and not fixtures_missing else "NOT MET"),
             "met": None if empty else (not unmet_fields and not fixtures_missing),
@@ -333,10 +360,14 @@ class CoverageReporter:
                     "## Coverage Requirements",
                     "",
                     f"- Verdict: **{verdict}** ({rule})",
+                    f"- Coverage profile: `{req.get('profile') or DEFAULT_PROFILE}`",
                     f"- Fixtures by phase: pre-match `{phases.get('pre_match', 0)}`, "
                     f"post-match `{phases.get('post_match', 0)}`",
                     "- Before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, "
-                    "not required, until the match is played.",
+                    "not required, until the match is played."
+                    if (req.get("profile") or DEFAULT_PROFILE) == DEFAULT_PROFILE
+                    else "- Finished matches need identity, status, goals, xG, xGA and team statistics; everything "
+                    "else is reported, not required. A match not yet played needs only identity and status.",
                     "",
                 ]
             )
