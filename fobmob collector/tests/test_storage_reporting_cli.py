@@ -123,12 +123,21 @@ class StorageCollectorCliTests(unittest.TestCase):
             self.assertEqual(report["summary"]["fixtures_partially_collected"], 1)
             self.assertEqual(report["summary"]["collection_failures"], 1)
             self.assertEqual(report["key_availability"]["xg_availability"]["count"], 1)
-            self.assertAlmostEqual(report["key_availability"]["xg_availability"]["percent"], 33.33)
+            # The failed fixture has no finished flag, so xG does not apply to it: one of two applicable records.
+            self.assertEqual(report["key_availability"]["xg_availability"]["applicable"], 2)
+            self.assertAlmostEqual(report["key_availability"]["xg_availability"]["percent"], 50.0)
+            self.assertFalse(report["requirements"]["met"])
+            missing = {f["fixture_id"]: f["missing_required_fields"]
+                       for f in report["requirements"]["fixtures_missing_required_fields"]}
+            self.assertEqual(missing["9999"], ["collection_failed"])
+            self.assertIn("xg_match", missing["2002"])
+            self.assertNotIn("2001", missing)
 
             md_text = md_path.read_text(encoding="utf-8")
             self.assertIn("Football Research Data Coverage Report", md_text)
             self.assertIn("xG availability", md_text)
             self.assertIn("Collection Limitations", md_text)
+            self.assertIn("Verdict: **NOT MET**", md_text)
 
             # Test exports (JSON, JSONL, CSV)
             records = collector.storage.load_all_normalized()

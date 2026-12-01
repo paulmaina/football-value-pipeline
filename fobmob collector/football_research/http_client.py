@@ -49,23 +49,65 @@ class HttpResponse:
     text: str
 
 
-class RateLimiter:
-    """Enforces a minimum interval between outbound HTTP requests."""
+class RequestBudgetExceeded(AccessBlockedError):
+    """Raised when a run reaches its HTTP request budget; the run stops like a block (no more requests)."""
 
-    def __init__(self, min_interval_seconds: float, jitter_seconds: float = 0.0) -> None:
+
+class RateLimiter:
+    """Keeps an idle gap of min_interval plus uniform jitter between one response and the next request.
+
+    The gap starts when a response finishes (``mark_done``), so a slow answer never shortens the pause before
+    the next request. ``slow_down`` doubles the base gap (up to ``max_interval``) for the rest of the run.
+    """
+
+    def __init__(
+        self,
+        min_interval_seconds: float,
+        jitter_seconds: float = 0.0,
+        max_interval_seconds: float | None = None,
+    ) -> None:
         self.min_interval_seconds = max(0.0, min_interval_seconds)
         self.jitter_seconds = max(0.0, jitter_seconds)
+        self.max_interval_seconds = max(
+            self.min_interval_seconds,
+            max_interval_seconds if max_interval_seconds is not None else self.min_interval_seconds,
+        )
         self._last_request_monotonic: float | None = None
+
+    def next_gap(self) -> float:
+        return self.min_interval_seconds + random.uniform(0.0, self.jitter_seconds)
 
     def wait_if_needed(self) -> None:
         if self.min_interval_seconds <= 0 or self._last_request_monotonic is None:
             self._last_request_monotonic = time.monotonic()
             return
         elapsed = time.monotonic() - self._last_request_monotonic
-        remaining = self.min_interval_seconds + random.uniform(0.0, self.jitter_seconds) - elapsed
+        remaining = self.next_gap() - elapsed
         if remaining > 0:
             time.sleep(remaining)
         self._last_request_monotonic = time.monotonic()
+
+    def mark_done(self) -> None:
+        """Start the idle gap from the end of the response just received."""
+        self._last_request_monotonic = time.monotonic()
+
+    def respect_at_least(self, seconds: float | None) -> None:
+        """Raise the base gap to a robots.txt Crawl-delay when that is longer."""
+        if seconds and seconds > self.min_interval_seconds:
+            self.min_interval_seconds = float(seconds)
+            self.max_interval_seconds = max(self.max_interval_seconds, self.min_interval_seconds)
+
+    def slow_down(self) -> None:
+        if self.min_interval_seconds <= 0:
+            return
+        self.min_interval_seconds = min(self.max_interval_seconds, self.min_interval_seconds * 2)
+
+
+def _header(headers: dict[str, str], name: str) -> str | None:
+    for key, value in (headers or {}).items():
+        if key.lower() == name.lower():
+            return value
+    return None
 
 
 def detect_anti_bot_challenge(body: str, status: int) -> str | None:
@@ -90,9 +132,26 @@ class PoliteHttpClient:
         self.session_manager = session_manager
         self._transport = transport  # Optional callable for unit testing
         self._rate_limiter = RateLimiter(
-            config.min_request_interval_seconds, config.request_jitter_seconds
+            config.min_request_interval_seconds,
+            config.request_jitter_seconds,
+            max_interval_seconds=max(config.max_interval_seconds, config.min_request_interval_seconds),
         )
         self._robots_cache: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+        self.requests_made = 0
+
+    def _count_request(self, url: str) -> None:
+        """Enforce the per-run request budget before any outbound request."""
+        budget = self.config.max_requests_per_run
+        if budget and budget > 0 and self.requests_made >= budget:
+            raise RequestBudgetExceeded(
+                f"Request budget of {budget} for this run reached before {url}; stopping."
+            )
+        self.requests_made += 1
+
+    def _backoff_seconds(self, attempt: int) -> float:
+        """Exponential backoff with full jitter for transient errors."""
+        ceiling = self.config.retry_backoff_seconds * (2 ** (attempt - 1))
+        return random.uniform(ceiling / 2, ceiling) if ceiling > 0 else 0.0
 
     def _get_robots_parser(self, base_url: str) -> urllib.robotparser.RobotFileParser | None:
         if base_url in self._robots_cache:
@@ -105,6 +164,10 @@ class PoliteHttpClient:
             if resp.status == 200:
                 parser.parse(resp.text.splitlines())
                 self._robots_cache[base_url] = parser
+                try:
+                    self._rate_limiter.respect_at_least(parser.crawl_delay(self.config.user_agent))
+                except Exception:  # pragma: no cover - malformed Crawl-delay is ignored
+                    pass
                 return parser
             raise AccessBlockedError(
                 f"Could not verify robots.txt policy for {base_url} (HTTP {resp.status}); "
@@ -136,6 +199,7 @@ class PoliteHttpClient:
             )
 
     def _raw_request(self, url: str, headers: dict[str, str]) -> HttpResponse:
+        self._count_request(url)
         if self._transport is not None:
             return self._transport(url, headers, self.config.timeout_seconds)
 
@@ -190,11 +254,14 @@ class PoliteHttpClient:
                 headers.update(self.session_manager.get_headers())
 
             self._rate_limiter.wait_if_needed()
+            started = time.monotonic()
             try:
                 resp = self._raw_request(full_url, headers=headers)
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                self._rate_limiter.mark_done()
+                self._rate_limiter.slow_down()
                 if attempt < attempts:
-                    sleep_s = self.config.retry_backoff_seconds * attempt
+                    sleep_s = self._backoff_seconds(attempt)
                     logger.warning(
                         "Transient transport error for %s (%s); retrying in %.1fs (%d/%d)",
                         full_url,
@@ -208,6 +275,11 @@ class PoliteHttpClient:
                 raise TransientRequestError(
                     f"Request failed after {attempts} attempt(s) for {full_url}: {exc}"
                 ) from exc
+
+            self._rate_limiter.mark_done()
+            if time.monotonic() - started > self.config.slow_response_seconds:
+                logger.warning("Slow response for %s; widening the gap between requests", full_url)
+                self._rate_limiter.slow_down()
 
             anti_bot_msg = detect_anti_bot_challenge(resp.text, resp.status)
             if anti_bot_msg:
@@ -230,9 +302,11 @@ class PoliteHttpClient:
                 )
 
             if resp.status in (403, 429):
+                retry_after = _header(resp.headers, "Retry-After")
+                hint = f" Retry-After: {retry_after}." if retry_after else ""
                 raise AccessBlockedError(
                     f"Access blocked or rate-limited (HTTP {resp.status}) for {full_url}; "
-                    "stopping without retry/evasion."
+                    f"stopping without retry/evasion.{hint}"
                 )
 
             if resp.status in (404, 410):
@@ -241,8 +315,12 @@ class PoliteHttpClient:
                 )
 
             if resp.status in (500, 502, 503, 504):
+                self._rate_limiter.slow_down()
                 if attempt < attempts:
-                    sleep_s = self.config.retry_backoff_seconds * attempt
+                    sleep_s = self._backoff_seconds(attempt)
+                    retry_after = _header(resp.headers, "Retry-After")
+                    if retry_after and retry_after.strip().isdigit():
+                        sleep_s = max(sleep_s, min(float(retry_after), 60.0))
                     logger.warning(
                         "Server error HTTP %d for %s; retrying in %.1fs (%d/%d)",
                         resp.status,

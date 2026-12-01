@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-30T16:22:45Z",
+  "generated_at_utc": "2026-12-01T06:51:23Z",
   "summary": {
     "fixtures_attempted": 3,
     "fixtures_stored": 3,
@@ -7,142 +7,296 @@
     "fixtures_partially_collected": 0,
     "collection_failures": 0
   },
+  "requirements": {
+    "minimum_coverage_percent": 100.0,
+    "met": true,
+    "unmet_fields": [],
+    "fixtures_missing_required_fields": [],
+    "records_by_phase": {
+      "pre_match": 0,
+      "post_match": 3
+    }
+  },
+  "lookahead": null,
   "key_availability": {
     "xg_availability": {
+      "label": "xG availability",
+      "field": "xg_match",
       "count": 3,
-      "percent": 100.0
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     },
     "injury_availability": {
+      "label": "Injury availability",
+      "field": "injuries_availability",
       "count": 3,
-      "percent": 100.0
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     },
     "suspension_availability": {
-      "count": 0,
-      "percent": 0.0
+      "label": "Suspension availability",
+      "field": "suspensions",
+      "count": 3,
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     },
     "team_news_availability": {
+      "label": "Team news availability",
+      "field": "team_news",
       "count": 3,
-      "percent": 100.0
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     },
     "form_availability": {
+      "label": "Form availability",
+      "field": "team_form",
       "count": 3,
-      "percent": 100.0
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     },
     "statistics_availability": {
+      "label": "Team statistics availability",
+      "field": "team_statistics",
       "count": 3,
-      "percent": 100.0
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     },
     "player_statistics_availability": {
+      "label": "Player statistics availability",
+      "field": "player_statistics",
       "count": 3,
-      "percent": 100.0
+      "applicable": 3,
+      "percent": 100.0,
+      "status": "met"
     }
   },
   "field_coverage": {
     "match_id": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "league_name": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "season": {
-      "present_count": 0,
+      "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 0.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "kickoff_utc": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "home_team": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "away_team": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "match_status": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "team_form": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "recent_results": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "goals_scored_conceded": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "xg_match": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "met"
     },
     "xga_match": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "met"
     },
     "team_statistics": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "met"
     },
     "injuries_availability": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "suspensions": {
-      "present_count": 0,
+      "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 0.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "team_news": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "lineups_formations": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "met"
     },
     "player_statistics": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "post_match"
+      ],
+      "status": "met"
     },
     "head_to_head": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     },
     "weather_or_venue": {
       "present_count": 3,
       "total_records": 3,
-      "coverage_percent": 100.0
+      "not_applicable_records": 0,
+      "coverage_percent": 100.0,
+      "required_in": [
+        "pre_match",
+        "post_match"
+      ],
+      "status": "met"
     }
   },
   "data_freshness": {
     "stale_after_hours": 12.0,
-    "fresh_records": 3,
-    "stale_records": 0,
+    "fresh_records": 0,
+    "stale_records": 3,
     "oldest_fetched_at_utc": "2026-11-30T16:22:27Z",
     "newest_fetched_at_utc": "2026-11-30T16:22:30Z"
   },
@@ -159,42 +313,57 @@
       "fixture_id": "6580843",
       "match_name": "Houston Dynamo FC-vs-San Jose Earthquakes_Sat, Nov 28, 2026, 19:30 UTC",
       "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2026-11-28T19:30:00.000Z",
+      "home_team": "Houston Dynamo FC",
+      "away_team": "San Jose Earthquakes",
+      "missing_required_fields": [],
       "xg_available": true,
       "injuries_available": true,
-      "suspensions_available": false,
+      "suspensions_available": true,
       "team_news_available": true,
       "form_available": true,
       "stats_available": true,
-      "missing_fields_count": 2,
-      "is_stale": false
+      "missing_fields_count": 0,
+      "is_stale": true
     },
     {
       "provider": "fotmob",
       "fixture_id": "6580844",
       "match_name": "Los Angeles FC-vs-St. Louis City_Sun, Nov 29, 2026, 01:30 UTC",
       "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2026-11-29T01:30:00.000Z",
+      "home_team": "Los Angeles FC",
+      "away_team": "St. Louis City",
+      "missing_required_fields": [],
       "xg_available": true,
       "injuries_available": true,
-      "suspensions_available": false,
+      "suspensions_available": true,
       "team_news_available": true,
       "form_available": true,
       "stats_available": true,
-      "missing_fields_count": 2,
-      "is_stale": false
+      "missing_fields_count": 0,
+      "is_stale": true
     },
     {
       "provider": "fotmob",
       "fixture_id": "6580845",
       "match_name": "Philadelphia Union-vs-New England Revolution_Sat, Nov 28, 2026, 21:30 UTC",
       "status": "complete",
+      "phase": "post_match",
+      "kickoff_utc": "2026-11-28T21:30:00.000Z",
+      "home_team": "Philadelphia Union",
+      "away_team": "New England Revolution",
+      "missing_required_fields": [],
       "xg_available": true,
       "injuries_available": true,
-      "suspensions_available": false,
+      "suspensions_available": true,
       "team_news_available": true,
       "form_available": true,
       "stats_available": true,
-      "missing_fields_count": 2,
-      "is_stale": false
+      "missing_fields_count": 0,
+      "is_stale": true
     }
   ]
 }

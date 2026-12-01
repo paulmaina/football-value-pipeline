@@ -28,10 +28,17 @@ class CollectorConfig:
     provider: str = "fotmob"
     data_dir: Path = Path("data")
     timeout_seconds: float = 20.0
-    min_request_interval_seconds: float = 2.0
-    request_jitter_seconds: float = 0.25
+    # Idle gap between requests: min_request_interval_seconds plus a uniform random jitter, measured from the
+    # end of one response to the start of the next request (default 1 to 2 seconds).
+    min_request_interval_seconds: float = 1.0
+    request_jitter_seconds: float = 1.0
     max_retries: int = 2
     retry_backoff_seconds: float = 1.5
+    # Protection: back off (never evade) when the site looks strained or a run gets large.
+    slow_response_seconds: float = 3.0  # a slower answer doubles the gap for the rest of the run
+    max_interval_seconds: float = 8.0  # ceiling for that doubled gap
+    max_requests_per_run: int = 150  # hard budget of HTTP requests a run (robots.txt included)
+    max_consecutive_failures: int = 3  # stop the run after this many failed fixtures in a row
     respect_robots_txt: bool = True
     allow_unofficial_api_endpoints: bool = False
     user_agent: str = (
@@ -92,11 +99,12 @@ class CollectorConfig:
             data_dir=resolved_dir,
             timeout_seconds=float(os.environ.get("RESEARCH_TIMEOUT_SECONDS", "20.0")),
             min_request_interval_seconds=float(
-                os.environ.get("RESEARCH_MIN_DELAY_SECONDS", "2.0")
+                os.environ.get("RESEARCH_MIN_DELAY_SECONDS", "1.0")
             ),
             request_jitter_seconds=float(
-                os.environ.get("RESEARCH_REQUEST_JITTER_SECONDS", "0.25")
+                os.environ.get("RESEARCH_REQUEST_JITTER_SECONDS", "1.0")
             ),
+            max_requests_per_run=int(os.environ.get("RESEARCH_MAX_REQUESTS", "150")),
             max_retries=int(os.environ.get("RESEARCH_MAX_RETRIES", "2")),
             respect_robots_txt=os.environ.get("RESEARCH_RESPECT_ROBOTS", "1") != "0",
             allow_unofficial_api_endpoints=(

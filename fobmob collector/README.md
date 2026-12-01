@@ -43,7 +43,10 @@ Data is extracted from the `__NEXT_DATA__` JSON embedded in FotMob's public serv
 1. Does **not** use any `/api/*` endpoints (disallowed by robots.txt and returning 404)
 2. Does **not** bypass any authentication, CAPTCHA, or anti-bot mechanisms
 3. Does **not** spoof browser fingerprints or user-agent strings
-4. Respects rate limiting (configurable minimum 2-second delay plus small random jitter between requests)
+4. Respects rate limiting: an idle gap of 1 to 2 seconds between one response and the next request (1 s plus up to 1 s of uniform random jitter); a robots.txt `Crawl-delay`, if longer, wins
+   - Backs off when the site looks strained: a response slower than 3 s, a 5xx or a network error doubles the gap for the rest of the run (up to 8 s); retries use exponential backoff with jitter and honour `Retry-After`
+   - Stops early instead of pressing on: after 3 failed fixtures in a row, or at the run's request budget (150 by default, robots.txt included)
+   - Never rotates user agents, uses proxies or otherwise disguises itself; the manual workflow also refuses a new collection within 10 minutes of the last one published
 5. Respects robots.txt programmatically before each request
 6. Fails closed if robots.txt cannot be verified
 7. Stops immediately on HTTP 401, 403, 429, or any CAPTCHA/anti-bot challenge
@@ -138,6 +141,17 @@ python fotmob_research.py report
 # Output: data/reports/coverage_report.json and coverage_report.md
 ```
 
+### Coverage Requirements
+
+`football_research/coverage_requirements.json` lists the fields every stored fixture must have, by phase:
+
+- **Pre-match** (not finished): identity, league, season, kickoff, teams, status, form, recent results, goals, injuries, suspensions, team news, head-to-head and venue. xG, team and player statistics do not exist before a match is played, so they are *n/a* and leave the coverage denominators; lineups are reported but not required (they appear about an hour before kickoff).
+- **Post-match** (finished): all 20 tracked fields.
+
+The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives the verdict and lists every fixture that misses a required field. `report --check` exits with code 3 when the verdict is NOT MET (the manual workflow then fails after publishing). A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
+
+`update-fixtures` refreshes fixtures in the look-ahead first, then records that miss a required field (for example a match stored before kickoff that has finished since), then stale or failed ones. `renormalize` re-extracts every stored raw payload with the current rules without any request.
+
 ### Inspect Available Fields
 
 ```powershell
@@ -172,7 +186,11 @@ python fotmob_research.py capabilities
 | Flag | Default | Description |
 |---|---|---|
 | `--data-dir` | `data` | Root directory for all stored data |
-| `--delay` | `2.0` | Minimum seconds between HTTP requests |
+| `--delay` | `1.0` | Minimum idle seconds between one response and the next request |
+| `--jitter` | `1.0` | Extra random gap, uniform 0 to this many seconds, added to `--delay` |
+| `--max-requests` | `150` | Stop the run after this many HTTP requests (robots.txt included) |
+| `--lookahead-file` | none | CSV of upcoming fixtures (`kickoff_utc`, `home_team`, `away_team`); fixtures in its look-ahead are fetched first and the report shows their readiness |
+| `--lookahead-hours` | `24` | Look-ahead window for `--lookahead-file` |
 | `--timeout` | `20.0` | HTTP request timeout in seconds |
 | `--stale-hours` | `12.0` | Hours before a record is considered stale |
 | `--log-level` | `INFO` | Logging verbosity (DEBUG, INFO, WARNING, ERROR) |
@@ -296,6 +314,7 @@ The architecture is provider-independent. To add another football data provider 
 | `RESEARCH_DATA_DIR` | Override default data directory |
 | `RESEARCH_MIN_DELAY_SECONDS` | Override minimum request delay |
 | `RESEARCH_REQUEST_JITTER_SECONDS` | Override random delay added between requests |
+| `RESEARCH_MAX_REQUESTS` | Override the per-run request budget |
 | `RESEARCH_TIMEOUT_SECONDS` | Override HTTP timeout |
 | `RESEARCH_MAX_RETRIES` | Override max retries for transient errors |
 | `RESEARCH_STALE_HOURS` | Override stale threshold |

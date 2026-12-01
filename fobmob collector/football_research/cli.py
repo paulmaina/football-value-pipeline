@@ -29,8 +29,34 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
     parser.add_argument(
         "--delay",
         type=float,
-        default=2.0,
-        help="Minimum delay in seconds between outbound HTTP requests (default: 2.0).",
+        default=1.0,
+        help="Minimum idle gap in seconds between one response and the next request (default: 1.0).",
+    )
+    parser.add_argument(
+        "--jitter",
+        type=float,
+        default=None,
+        help="Extra random gap, uniform between 0 and this many seconds, added to --delay "
+        "(default: RESEARCH_REQUEST_JITTER_SECONDS or 1.0).",
+    )
+    parser.add_argument(
+        "--max-requests",
+        type=int,
+        default=None,
+        help="Stop the run after this many HTTP requests, robots.txt included "
+        "(default: RESEARCH_MAX_REQUESTS or 150).",
+    )
+    parser.add_argument(
+        "--lookahead-file",
+        type=Path,
+        default=None,
+        help="CSV of upcoming fixtures (kickoff_utc, home_team, away_team); fixtures in its look-ahead go first.",
+    )
+    parser.add_argument(
+        "--lookahead-hours",
+        type=float,
+        default=24.0,
+        help="Look-ahead window in hours for --lookahead-file (default: 24).",
     )
     parser.add_argument(
         "--timeout",
@@ -152,6 +178,18 @@ def build_parser() -> argparse.ArgumentParser:
     )
     _add_common_flags(p_rep)
     p_rep.add_argument("--stem", default="coverage_report", help="Output report filename stem.")
+    p_rep.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit with code 3 when the coverage requirements are not met.",
+    )
+
+    # 7b. renormalize
+    p_ren = subparsers.add_parser(
+        "renormalize",
+        help="Re-extract every stored raw payload with the current rules (no network request).",
+    )
+    _add_common_flags(p_ren)
 
     # 8. inspect-fields
     p_insp = subparsers.add_parser(
@@ -199,12 +237,23 @@ def _build_collector(args: argparse.Namespace) -> ResearchCollector:
     cfg = CollectorConfig.from_env(data_dir=args.data_dir)
     cfg.provider = args.provider
     cfg.min_request_interval_seconds = args.delay
+    if args.jitter is not None:
+        cfg.request_jitter_seconds = args.jitter
+    if args.max_requests is not None:
+        cfg.max_requests_per_run = args.max_requests
     cfg.timeout_seconds = args.timeout
     cfg.stale_after_hours = args.stale_hours
     cfg.log_level = args.log_level
     cfg.log_json = args.log_json
     configure_logging(level=cfg.log_level, json_logs=cfg.log_json)
     return ResearchCollector(config=cfg)
+
+
+def _apply_lookahead(collector: ResearchCollector, args: argparse.Namespace) -> None:
+    if getattr(args, "lookahead_file", None) is not None:
+        collector.lookahead_file = args.lookahead_file
+    if getattr(args, "lookahead_hours", None) is not None:
+        collector.lookahead_hours = args.lookahead_hours
 
 
 def main(
@@ -218,6 +267,7 @@ def main(
         return 0
 
     collector = collector_override or _build_collector(args)
+    _apply_lookahead(collector, args)
 
     try:
         if args.command == "capabilities":
@@ -297,6 +347,7 @@ def main(
                 json.dumps(
                     {
                         "summary": report["summary"],
+                        "requirements_met": report["requirements"]["met"],
                         "key_availability": report["key_availability"],
                         "json_report": str(json_path),
                         "markdown_report": str(md_path),
@@ -304,6 +355,13 @@ def main(
                     indent=2,
                 )
             )
+            if args.check and not report["requirements"]["met"]:
+                print("Coverage requirements not met; see the report.", file=sys.stderr)
+                return 3
+            return 0
+
+        if args.command == "renormalize":
+            print(json.dumps(collector.renormalize_stored(), indent=2))
             return 0
 
         if args.command == "inspect-fields":

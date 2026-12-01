@@ -1,0 +1,221 @@
+"""The manual FotMob workflow: input validation, publishing, and the workflow's own guarantees."""
+from datetime import datetime, timedelta, timezone
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import yaml
+
+import fotmob_run_args
+from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, main as args_main
+from publish_fotmob_data import DATA, publish, git
+
+REPO = Path(__file__).resolve().parents[1]
+SAFE = ['--data-dir', 'data', '--delay', '1.0', '--jitter', '1.0', '--max-requests', '150',
+        '--lookahead-file', '../football_output_v2/raw/all_leagues_predictions.csv', '--lookahead-hours', '24']
+NO_INDEX = REPO/'tests'/'no-such-fotmob-index.json'
+
+
+def build(env, index=NO_INDEX, now=None):
+    return _build(env, index=index, now=now)
+
+
+class RunArgsTests(unittest.TestCase):
+    def test_collect_fixture_accepts_ids_and_urls_dedupes_and_adds_safe_defaults(self):
+        argv = build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FORCE': 'true',
+                      'FOTMOB_FIXTURES': '4506398, https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e#4506398 4506398'})
+        self.assertEqual(argv, ['collect-fixture', '--fixture', '4506398',
+                                'https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e#4506398',
+                                '--force', *SAFE])
+
+    def test_rejects_anything_that_is_not_a_fotmob_match(self):
+        for bad in ('4506398; rm -rf /', 'https://www.fotmob.com/api/matchDetails?matchId=1',
+                    'https://example.com/matches/a/1', '$(whoami)', '12'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'Not a FotMob match'):
+                build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': bad})
+
+    def test_caps_fixtures_and_numbers(self):
+        self.assertEqual((MAX_FIXTURES, MAX_LIMIT), (100, 50))
+        hundred = ' '.join(str(1000000 + i) for i in range(MAX_FIXTURES))
+        self.assertEqual(len(build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': hundred})), 2 + 100 + len(SAFE))
+        many = ' '.join(str(1000000 + i) for i in range(MAX_FIXTURES + 1))
+        with self.assertRaisesRegex(ValueError, 'at most 100'):
+            build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': many})
+        with self.assertRaisesRegex(ValueError, 'between'):
+            build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '51', 'FOTMOB_SITEMAP_INDEX': '1'})
+        with self.assertRaisesRegex(ValueError, 'whole number'):
+            build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '5 --all'})
+        with self.assertRaisesRegex(ValueError, 'at least one'):
+            build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': '  '})
+        with self.assertRaisesRegex(ValueError, 'Unknown command'):
+            build({'FOTMOB_COMMAND': 'ingest-raw'})
+
+    def test_other_commands(self):
+        self.assertEqual(build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '5', 'FOTMOB_SITEMAP_INDEX': '2',
+                                'FOTMOB_FORCE': 'false'}),
+                         ['collect-sitemap', '--limit', '5', '--sitemap-index', '2', *SAFE])
+        self.assertEqual(build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '10', 'FOTMOB_FORCE': 'true'}),
+                         ['update-fixtures', '--max-fixtures', '10', *SAFE])
+        self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', *SAFE])
+
+    def test_the_look_ahead_file_is_the_forecasts_all_league_predictions(self):
+        path = (REPO/'fobmob collector'/fotmob_run_args.LOOKAHEAD_FILE).resolve()
+        self.assertEqual(path, REPO/'football_output_v2'/'raw'/'all_leagues_predictions.csv')
+        header = path.read_text(encoding='utf-8').splitlines()[0].split(',')
+        self.assertTrue({'kickoff_utc', 'home_team', 'away_team'} <= set(header))
+        import shortlist_window
+        self.assertEqual(float(fotmob_run_args.LOOKAHEAD_HOURS), shortlist_window.DEFAULT_HOURS)
+
+    def test_cool_down_after_the_last_published_collection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp)/'index.json'
+            now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+            index.write_text(json.dumps({'updated_at_utc': '2026-12-01T11:55:00Z'}))
+            with self.assertRaisesRegex(ValueError, 'try again in 6 minute'):
+                build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '5'}, index=index, now=now)
+            self.assertEqual(build({'FOTMOB_COMMAND': 'report'}, index=index, now=now)[0], 'report')
+            cool_down(index, now + timedelta(minutes=6))
+            index.write_text('not json')
+            cool_down(index, now)
+
+    def test_main_prints_json_or_fails_with_code_2(self):
+        with patch('builtins.print') as printed:
+            self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'report'}), 0)
+        self.assertEqual(json.loads(printed.call_args.args[0])[0], 'report')
+        with patch('builtins.print'):
+            self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'nope'}), 2)
+
+
+class PublishTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(); self.root = Path(self.temp.name)
+        self.remote = self.root/'remote.git'; self.repo = self.root/'repo'; self.peer = self.root/'peer'
+        git(self.root, 'init', '--bare', str(self.remote))
+        git(self.root, 'init', '-b', 'main', str(self.repo))
+        for where in (self.repo,):
+            git(where, 'config', 'user.name', 'test'); git(where, 'config', 'user.email', 'test@example.test')
+        (self.repo/'baseline.txt').write_text('primary data')
+        git(self.repo, 'add', '.'); git(self.repo, 'commit', '-m', 'initial')
+        git(self.repo, 'remote', 'add', 'origin', str(self.remote)); git(self.repo, 'push', '-u', 'origin', 'main')
+        git(self.root, 'clone', '--branch', 'main', str(self.remote), str(self.peer))
+        git(self.peer, 'config', 'user.name', 'test'); git(self.peer, 'config', 'user.email', 'test@example.test')
+        self.data = self.repo/DATA
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def collect(self, fixture='6580843'):
+        for folder in ('raw/fotmob', 'normalized/fotmob', 'reports'):
+            (self.data/folder).mkdir(parents=True, exist_ok=True)
+        (self.data/f'raw/fotmob/{fixture}.json').write_text('{"raw": true}')
+        (self.data/f'normalized/fotmob/{fixture}.json').write_text(json.dumps({'fixture_id': fixture}))
+        (self.data/'reports/coverage_report.md').write_text('# report')
+        index = json.loads((self.data/'index.json').read_text()) if (self.data/'index.json').exists() else {}
+        index[fixture] = {'status': 'complete'}
+        (self.data/'index.json').write_text(json.dumps(index))
+
+    def pulled(self, path):
+        git(self.peer, 'pull', '--ff-only')
+        return (self.peer/DATA/path)
+
+    def test_publishes_normalised_data_without_raw_by_default_then_nothing_new(self):
+        self.collect()
+        self.assertTrue(publish(self.repo))
+        self.assertTrue(self.pulled('normalized/fotmob/6580843.json').exists())
+        self.assertTrue((self.peer/DATA/'index.json').exists())
+        self.assertFalse((self.peer/DATA/'raw').exists())
+        message = git(self.peer, 'log', '-1', '--format=%s').stdout
+        self.assertIn('[skip ci]', message)
+
+    def test_nothing_new_makes_no_commit(self):
+        self.collect()
+        git(self.repo, 'add', '.'); git(self.repo, 'commit', '-m', 'data already on main'); git(self.repo, 'push', 'origin', 'main')
+        head = git(self.repo, 'rev-parse', 'HEAD').stdout
+        self.assertFalse(publish(self.repo))
+        git(self.repo, 'fetch', 'origin', 'main')
+        self.assertEqual(git(self.repo, 'rev-parse', 'FETCH_HEAD').stdout, head)
+
+    def test_include_raw_commits_raw_payloads(self):
+        self.collect()
+        publish(self.repo, include_raw=True)
+        self.assertTrue(self.pulled('raw/fotmob/6580843.json').exists())
+
+    def test_retries_an_unrelated_push_race_and_keeps_the_other_commit(self):
+        self.collect(); raced = []
+        def racing(where, *args, **kwargs):
+            if args[0] == 'push' and not raced:
+                raced.append(True)
+                (self.peer/'baseline.txt').write_text('corrected primary data')
+                git(self.peer, 'add', '.'); git(self.peer, 'commit', '-m', 'concurrent correction')
+                git(self.peer, 'push', 'origin', 'main')
+            return git(where, *args, **kwargs)
+        with patch('publish_fotmob_data.git', side_effect=racing):
+            self.assertTrue(publish(self.repo))
+        self.assertTrue(self.pulled('normalized/fotmob/6580843.json').exists())
+        self.assertEqual((self.peer/'baseline.txt').read_text(), 'corrected primary data')
+
+    def test_refuses_to_overwrite_another_fotmob_run(self):
+        self.collect()
+        (self.peer/DATA).mkdir(parents=True)
+        (self.peer/DATA/'index.json').write_text('{"other": {}}')
+        git(self.peer, 'add', '.'); git(self.peer, 'commit', '-m', 'another FotMob run'); git(self.peer, 'push', 'origin', 'main')
+        with self.assertRaisesRegex(RuntimeError, 'Another FotMob run'):
+            publish(self.repo)
+
+    def test_needs_an_index(self):
+        with self.assertRaisesRegex(RuntimeError, 'No collector index'):
+            publish(self.repo)
+
+
+class WorkflowTests(unittest.TestCase):
+    def setUp(self):
+        self.text = (REPO/'.github/workflows/collect-fotmob.yml').read_text(encoding='utf-8')
+        self.flow = yaml.load(self.text, Loader=yaml.BaseLoader)
+
+    def test_manual_only_and_independent_of_the_forecast_schedule(self):
+        self.assertEqual(set(self.flow['on']), {'workflow_dispatch'})
+        forecasts = (REPO/'.github/workflows/scheduled-forecasts.yml').read_text(encoding='utf-8')
+        self.assertIn('schedule:', forecasts)
+        self.assertNotIn('fotmob', forecasts.lower())
+
+    def test_inputs_reach_the_shell_only_through_the_environment_and_safeguards_stay_on(self):
+        job = self.flow['jobs']['collect']
+        for step in job['steps']:
+            self.assertNotIn('${{ inputs.', step.get('run', ''), step.get('name'))
+        self.assertEqual(job['env']['RESEARCH_RESPECT_ROBOTS'], '1')
+        self.assertEqual(job['env']['RESEARCH_ALLOW_UNOFFICIAL_API'], '0')
+        self.assertEqual((job['env']['RESEARCH_MIN_DELAY_SECONDS'], job['env']['RESEARCH_REQUEST_JITTER_SECONDS']),
+                         ('1.0', '1.0'))
+        self.assertEqual(job['if'], "github.ref == 'refs/heads/main'")
+        self.assertEqual(self.flow['concurrency']['cancel-in-progress'], 'false')
+        self.assertEqual(self.flow['permissions']['contents'], 'write')
+
+
+    def test_unmet_coverage_requirements_fail_the_run_after_publishing(self):
+        steps = {step.get('name'): step for step in self.flow['jobs']['collect']['steps']}
+        names = list(steps)
+        report = steps['Refresh the coverage report and check its requirements']
+        self.assertIn('--check', report['run'])
+        self.assertIn('all_leagues_predictions.csv', report['run'])
+        failing = steps['Fail the run if the coverage requirements are not met']
+        self.assertEqual(failing['if'], "steps.coverage.outputs.result == '3'")
+        self.assertLess(names.index('Publish collected data to main'), names.index(failing['name']))
+
+
+class CollectorSuiteTests(unittest.TestCase):
+    def test_the_collectors_own_tests_pass(self):
+        """Runs `fobmob collector/tests` (its own `tests` package) in a child process so CI covers it."""
+        collector = REPO/'fobmob collector'
+        env = {k: v for k, v in os.environ.items() if not k.startswith('RESEARCH_') and not k.startswith('FOTMOB_')}
+        result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'],
+                                cwd=collector, env=env, capture_output=True, text=True, timeout=300)
+        self.assertEqual(result.returncode, 0, result.stderr[-4000:])
+
+
+if __name__ == '__main__':
+    unittest.main()

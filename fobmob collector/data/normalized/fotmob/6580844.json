@@ -4,19 +4,19 @@
   "fixture_id": "6580844",
   "collection_status": "complete",
   "collected_at_utc": "2026-11-30T16:22:28Z",
-  "updated_at_utc": "2026-11-30T16:22:30Z",
+  "updated_at_utc": "2026-12-01T06:51:22Z",
   "freshness": {
     "fetched_at_utc": "2026-11-30T16:22:28Z",
     "stale_after_hours": 12.0,
-    "is_stale": false
+    "is_stale": true
   },
   "source": {
     "provider": "fotmob",
     "url": "https://www.fotmob.com/matches/los-angeles-fc-vs-st-louis-city/xm2qlfzm",
-    "access_method": "ssr_next_data",
-    "http_status": 200,
-    "raw_content_type": "text/html; charset=utf-8",
-    "raw_file": "data\\raw\\fotmob\\6580844.json",
+    "access_method": "stored_raw_payload",
+    "http_status": null,
+    "raw_content_type": "application/json",
+    "raw_file": "data/raw/fotmob/6580844.json",
     "raw_sha256": "22b407d1f2ded77a6c005cfa69bc10772b563cb6896d3f8c03295268b8eb1985"
   },
   "match_identity": {
@@ -33,7 +33,8 @@
     "league_round_name": null,
     "parent_league_id": "130",
     "country_code": "USA",
-    "season": null
+    "season": "2026",
+    "season_derived": true
   },
   "kickoff_and_status": {
     "kickoff_utc": "2026-11-29T01:30:00.000Z",
@@ -5521,12 +5522,13 @@
       }
     ],
     "has_playoff": true,
-    "has_pass_network": true
+    "has_pass_network": true,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
   },
-  "missing_fields": [
-    "season",
-    "suspensions"
-  ],
+  "missing_fields": [],
   "field_provenance": {
     "match_identity": {
       "source_path": "__NEXT_DATA__.props.pageProps.general",
@@ -5537,6 +5539,11 @@
       "source_path": "__NEXT_DATA__.props.pageProps.general",
       "derived": false,
       "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
     },
     "kickoff_and_status": {
       "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
@@ -5569,6 +5576,11 @@
       "note": null
     },
     "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
       "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
       "derived": false,
       "note": null

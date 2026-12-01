@@ -78,6 +78,9 @@ def evaluate_field_presence(record: dict[str, Any]) -> dict[str, bool]:
         or (lineups.get("home") or {}).get("formation")
         or (lineups.get("away") or {}).get("formation")
     )
+    checked = add.get("availability_checked") if isinstance(add.get("availability_checked"), dict) else {}
+    # A team's lineup block without an "unavailable" list means FotMob reports no absences for it: a known zero.
+    availability_checked = bool(checked) and all(checked.get(side) for side in ("home", "away"))
     has_weather_venue = bool(
         add.get("weather")
         or ((add.get("info_box") or {}).get("Stadium") if isinstance(add.get("info_box"), dict) else None)
@@ -101,14 +104,50 @@ def evaluate_field_presence(record: dict[str, Any]) -> dict[str, bool]:
         "xg_match": xg.get("home_xg") is not None or xg.get("away_xg") is not None,
         "xga_match": xg.get("home_xga") is not None or xg.get("away_xga") is not None,
         "team_statistics": bool(record.get("team_statistics")),
-        "injuries_availability": bool(record.get("injuries_and_availability")),
-        "suspensions": bool(record.get("suspensions")),
+        "injuries_availability": bool(record.get("injuries_and_availability")) or availability_checked,
+        "suspensions": bool(record.get("suspensions")) or availability_checked,
         "team_news": bool(record.get("team_news")),
         "lineups_formations": has_lineups,
         "player_statistics": bool(record.get("player_statistics")),
         "head_to_head": bool(h2h.get("summary") or h2h.get("matches")),
         "weather_or_venue": has_weather_venue,
     }
+
+
+# Fields that only exist once a match has been played; they do not apply to a fixture before kickoff.
+POST_MATCH_ONLY_FIELDS: tuple[str, ...] = (
+    "xg_match",
+    "xga_match",
+    "team_statistics",
+    "player_statistics",
+)
+
+
+def record_phase(record: dict[str, Any]) -> str:
+    """"post_match" once FotMob marks the match finished, otherwise "pre_match"."""
+    status = record.get("kickoff_and_status") or {}
+    return "post_match" if status.get("finished") is True else "pre_match"
+
+
+def required_fields(record: dict[str, Any], requirements: dict[str, Any]) -> list[str]:
+    phase = (requirements.get("phases") or {}).get(record_phase(record)) or {}
+    return [f for f in phase.get("required", []) if f in TRACKED_RESEARCH_FIELDS]
+
+
+def applicable_fields(record: dict[str, Any], requirements: dict[str, Any]) -> list[str]:
+    phase = (requirements.get("phases") or {}).get(record_phase(record)) or {}
+    excluded = set(phase.get("not_applicable", []))
+    return [f for f in TRACKED_RESEARCH_FIELDS if f not in excluded]
+
+
+def unmet_requirements(record: dict[str, Any] | None, requirements: dict[str, Any]) -> list[str]:
+    """Required fields (for the record's phase) that the record does not have."""
+    if not record:
+        return []
+    if record.get("collection_status") == "failed":
+        return ["collection_failed"]
+    presence = evaluate_field_presence(record)
+    return [f for f in required_fields(record, requirements) if not presence.get(f, False)]
 
 
 def is_record_stale(collected_at_utc: str, stale_after_hours: float, now: datetime | None = None) -> bool:

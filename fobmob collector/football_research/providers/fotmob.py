@@ -32,6 +32,33 @@ _NEXT_DATA_RE = re.compile(
 )
 
 
+_SUSPENSION_WORDS = ("suspen", "ban", "red card", "yellow card", "red_card", "yellow_card")
+# Countries whose leagues play a calendar-year season; everywhere else a season runs from July to June.
+_CALENDAR_YEAR_COUNTRIES = frozenset(
+    {"USA", "CAN", "MEX", "BRA", "ARG", "CHL", "COL", "URY", "PER", "ECU", "PRY", "BOL", "JPN", "KOR", "CHN",
+     "NOR", "SWE", "FIN", "ISL", "IRL", "FRO", "LVA", "LTU", "EST", "BLR", "KAZ"}
+)
+
+
+def derive_season(kickoff: Any, country_code: Any) -> str | None:
+    """Season label from a kickoff date: "2026" for calendar-year leagues, else "2026/2027" from July."""
+    text = str(kickoff or "").strip()
+    match = re.match(r"(\d{4})-(\d{2})-\d{2}", text)
+    if match:
+        year, month = int(match.group(1)), int(match.group(2))
+    else:
+        found = re.search(r"\b(\w{3}) (\d{1,2}), (\d{4})", text)
+        months = {m: i for i, m in enumerate(("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
+                                               "Oct", "Nov", "Dec"), start=1)}
+        if not found or found.group(1) not in months:
+            return None
+        year, month = int(found.group(3)), months[found.group(1)]
+    if str(country_code or "").upper() in _CALENDAR_YEAR_COUNTRIES:
+        return str(year)
+    start = year if month >= 7 else year - 1
+    return f"{start}/{start + 1}"
+
+
 def parse_next_data_from_html(html: str) -> dict[str, Any]:
     """Extract and parse Next.js `__NEXT_DATA__` JSON from a public HTML page."""
     match = _NEXT_DATA_RE.search(html)
@@ -435,6 +462,19 @@ class FotMobProvider(ResearchProvider):
         }
         if league_season["league_id"] or league_season["league_name"]:
             mark("league_season", "general")
+        if not season_val:
+            derived_season = derive_season(
+                general.get("matchTimeUTCDate") or general.get("matchTimeUTC"), general.get("countryCode")
+            )
+            if derived_season:
+                league_season["season"] = derived_season
+                league_season["season_derived"] = True
+                mark(
+                    "season",
+                    "general.matchTimeUTCDate",
+                    derived=True,
+                    note="FotMob's match page carries no season; derived from the kickoff date and country calendar.",
+                )
 
         # 3. Kickoff & status
         header_status = _first_dict(header.get("status"))
@@ -527,9 +567,13 @@ class FotMobProvider(ResearchProvider):
         )
         if lineups_data["home"]["starters"] or lineups_data["away"]["starters"] or lineups_data["home"]["formation"] or lineups_data["away"]["formation"]:
             mark("lineups_and_formations", "content.lineup")
-        if unavailable_all:
+        availability_checked = {
+            side: bool(_first_dict(lineup_raw.get(key)))
+            for side, key in (("home", "homeTeam"), ("away", "awayTeam"))
+        }
+        if unavailable_all or all(availability_checked.values()):
             mark("injuries_and_availability", "content.lineup.*.unavailable")
-        if suspensions:
+        if suspensions or all(availability_checked.values()):
             mark("suspensions", "content.lineup.*.unavailable")
 
         # 8. Team news / previews / insights
@@ -599,6 +643,8 @@ class FotMobProvider(ResearchProvider):
         }
         if teams["home"]["name"] or teams["away"]["name"]:
             mark("teams", "general / header.teams")
+
+        additional["availability_checked"] = availability_checked
 
         extracted_fields = {
             "match_identity": match_identity,
@@ -843,9 +889,7 @@ class FotMobProvider(ResearchProvider):
                 )
                 expected_ret = unavail_info.get("expectedReturn") or item.get("expectedReturn")
                 reason_lower = str(reason or "").lower()
-                is_suspension = any(
-                    kw in reason_lower for kw in ("suspend", "ban", "red card", "yellow card")
-                )
+                is_suspension = any(kw in reason_lower for kw in _SUSPENSION_WORDS)
                 category = "suspension" if is_suspension else "injury_or_unavailable"
                 entry = {
                     "player_id": str(item["id"]) if item.get("id") is not None else None,

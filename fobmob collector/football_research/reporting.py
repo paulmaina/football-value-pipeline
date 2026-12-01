@@ -7,15 +7,43 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from . import lookahead as la
 from .models import utc_now_iso
-from .normalization import TRACKED_RESEARCH_FIELDS, evaluate_field_presence, is_record_stale
+from .normalization import (
+    TRACKED_RESEARCH_FIELDS,
+    applicable_fields,
+    evaluate_field_presence,
+    is_record_stale,
+    record_phase,
+    required_fields,
+    unmet_requirements,
+)
+
+REQUIREMENTS_PATH = Path(__file__).with_name("coverage_requirements.json")
+PHASES = ("pre_match", "post_match")
+# Key Feature Availability rows: report key -> (label, tracked field).
+KEY_FEATURES: dict[str, tuple[str, str]] = {
+    "xg_availability": ("xG availability", "xg_match"),
+    "injury_availability": ("Injury availability", "injuries_availability"),
+    "suspension_availability": ("Suspension availability", "suspensions"),
+    "team_news_availability": ("Team news availability", "team_news"),
+    "form_availability": ("Form availability", "team_form"),
+    "statistics_availability": ("Team statistics availability", "team_statistics"),
+    "player_statistics_availability": ("Player statistics availability", "player_statistics"),
+}
+
+
+def load_requirements(path: str | Path | None = None) -> dict[str, Any]:
+    """The coverage requirements (``coverage_requirements.json`` beside this module by default)."""
+    return json.loads(Path(path or REQUIREMENTS_PATH).read_text(encoding="utf-8"))
 
 
 class CoverageReporter:
     """Builds JSON and Markdown data coverage & quality reports from stored records."""
 
-    def __init__(self, stale_after_hours: float = 12.0) -> None:
+    def __init__(self, stale_after_hours: float = 12.0, requirements: dict[str, Any] | None = None) -> None:
         self.stale_after_hours = stale_after_hours
+        self.requirements = requirements or load_requirements()
 
     def build_report(
         self,
@@ -23,9 +51,14 @@ class CoverageReporter:
         run_errors: list[dict[str, Any]] | None = None,
         limitations: list[str] | None = None,
         attempted_override: int | None = None,
+        lookahead: list[la.LookaheadFixture] | None = None,
+        lookahead_hours: float = la.DEFAULT_LOOKAHEAD_HOURS,
+        now: datetime | None = None,
     ) -> dict[str, Any]:
-        """Compute aggregate coverage, availability, freshness, and failure metrics."""
-        now = datetime.now(timezone.utc)
+        """Compute aggregate coverage, availability, freshness, failure metrics and the requirement verdict."""
+        now = now or datetime.now(timezone.utc)
+        requirements = self.requirements
+        minimum = float(requirements.get("minimum_coverage_percent", 100.0))
         run_errors = run_errors or []
         attempted = attempted_override if attempted_override is not None else len(records)
 
@@ -36,6 +69,13 @@ class CoverageReporter:
         total_failures = failed_record_count + extra_failed
 
         field_counts: dict[str, int] = {f: 0 for f in TRACKED_RESEARCH_FIELDS}
+        applicable_counts: dict[str, int] = {f: 0 for f in TRACKED_RESEARCH_FIELDS}
+        # Per phase: records in the phase, and how many have each field.
+        phase_records: dict[str, int] = {phase: 0 for phase in PHASES}
+        phase_present: dict[str, dict[str, int]] = {
+            phase: {f: 0 for f in TRACKED_RESEARCH_FIELDS} for phase in PHASES
+        }
+        fixtures_missing: list[dict[str, Any]] = []
         fresh_count = 0
         stale_count = 0
         timestamps: list[str] = []
@@ -44,9 +84,32 @@ class CoverageReporter:
 
         for rec in records:
             presence = evaluate_field_presence(rec)
+            phase = record_phase(rec)
+            failed = rec.get("collection_status") == "failed"
+            phase_records[phase] += 1
+            applicable = set(applicable_fields(rec, requirements))
             for fname in TRACKED_RESEARCH_FIELDS:
-                if presence.get(fname, False):
-                    field_counts[fname] += 1
+                has = presence.get(fname, False) and not failed
+                if fname in applicable:
+                    applicable_counts[fname] += 1
+                    if has:
+                        field_counts[fname] += 1
+                if has:
+                    phase_present[phase][fname] += 1
+            missing_required = unmet_requirements(rec, requirements)
+            if missing_required:
+                teams_ = rec.get("teams") or {}
+                fixtures_missing.append(
+                    {
+                        "fixture_id": rec.get("fixture_id"),
+                        "match_name": (rec.get("match_identity") or {}).get("match_name")
+                        or f"{(teams_.get('home') or {}).get('name') or 'Home'} vs "
+                        f"{(teams_.get('away') or {}).get('name') or 'Away'}",
+                        "phase": phase,
+                        "kickoff_utc": (rec.get("kickoff_and_status") or {}).get("kickoff_utc"),
+                        "missing_required_fields": missing_required,
+                    }
+                )
 
             fetched_at = (rec.get("freshness") or {}).get("fetched_at_utc") or rec.get(
                 "updated_at_utc"
@@ -77,6 +140,11 @@ class CoverageReporter:
                     "match_name": (rec.get("match_identity") or {}).get("match_name")
                     or f"{home_name or 'Home'} vs {away_name or 'Away'}",
                     "status": rec.get("collection_status"),
+                    "phase": phase,
+                    "kickoff_utc": (rec.get("kickoff_and_status") or {}).get("kickoff_utc"),
+                    "home_team": home_name,
+                    "away_team": away_name,
+                    "missing_required_fields": missing_required,
                     "xg_available": presence.get("xg_match", False),
                     "injuries_available": presence.get("injuries_availability", False),
                     "suspensions_available": presence.get("suspensions", False),
@@ -88,49 +156,68 @@ class CoverageReporter:
                 }
             )
 
-        denom = len(records) if records else 0
-
-        def pct(count: int) -> float:
+        def pct(count: int, denom: int) -> float:
             return round((count / denom) * 100.0, 2) if denom > 0 else 0.0
+
+        # Requirement check, phase by phase: each required field must reach the minimum share of that phase's records.
+        unmet_fields: list[dict[str, Any]] = []
+        required_by_field: dict[str, list[str]] = {f: [] for f in TRACKED_RESEARCH_FIELDS}
+        for phase in PHASES:
+            phase_cfg = (requirements.get("phases") or {}).get(phase) or {}
+            for fname in phase_cfg.get("required", []):
+                if fname not in TRACKED_RESEARCH_FIELDS:
+                    continue
+                required_by_field[fname].append(phase)
+                total = phase_records[phase]
+                if total and pct(phase_present[phase][fname], total) < minimum:
+                    unmet_fields.append(
+                        {
+                            "field": fname,
+                            "phase": phase,
+                            "present_count": phase_present[phase][fname],
+                            "total_records": total,
+                            "coverage_percent": pct(phase_present[phase][fname], total),
+                        }
+                    )
+        unmet_keys = {(item["field"], item["phase"]) for item in unmet_fields}
+
+        def status(fname: str) -> str:
+            phases = [p for p in required_by_field[fname] if phase_records[p]]
+            if not phases:
+                return "n/a" if not applicable_counts[fname] else "reported"
+            return "NOT MET" if any((fname, p) in unmet_keys for p in phases) else "met"
 
         field_coverage = {
             fname: {
                 "present_count": field_counts[fname],
-                "total_records": denom,
-                "coverage_percent": pct(field_counts[fname]),
+                "total_records": applicable_counts[fname],
+                "not_applicable_records": len(records) - applicable_counts[fname],
+                "coverage_percent": pct(field_counts[fname], applicable_counts[fname]),
+                "required_in": required_by_field[fname],
+                "status": status(fname),
             }
             for fname in TRACKED_RESEARCH_FIELDS
         }
 
         key_highlights = {
-            "xg_availability": {
-                "count": field_counts["xg_match"],
-                "percent": pct(field_counts["xg_match"]),
-            },
-            "injury_availability": {
-                "count": field_counts["injuries_availability"],
-                "percent": pct(field_counts["injuries_availability"]),
-            },
-            "suspension_availability": {
-                "count": field_counts["suspensions"],
-                "percent": pct(field_counts["suspensions"]),
-            },
-            "team_news_availability": {
-                "count": field_counts["team_news"],
-                "percent": pct(field_counts["team_news"]),
-            },
-            "form_availability": {
-                "count": field_counts["team_form"],
-                "percent": pct(field_counts["team_form"]),
-            },
-            "statistics_availability": {
-                "count": field_counts["team_statistics"],
-                "percent": pct(field_counts["team_statistics"]),
-            },
-            "player_statistics_availability": {
-                "count": field_counts["player_statistics"],
-                "percent": pct(field_counts["player_statistics"]),
-            },
+            key: {
+                "label": label,
+                "field": fname,
+                "count": field_counts[fname],
+                "applicable": applicable_counts[fname],
+                "percent": pct(field_counts[fname], applicable_counts[fname]),
+                "status": status(fname),
+            }
+            for key, (label, fname) in KEY_FEATURES.items()
+        }
+
+        lookahead_section = self._lookahead_readiness(records, lookahead, lookahead_hours, requirements)
+        requirement_verdict = {
+            "minimum_coverage_percent": minimum,
+            "met": not unmet_fields and not fixtures_missing,
+            "unmet_fields": unmet_fields,
+            "fixtures_missing_required_fields": fixtures_missing,
+            "records_by_phase": phase_records,
         }
 
         default_limitations = limitations or [
@@ -150,6 +237,8 @@ class CoverageReporter:
                 "fixtures_partially_collected": partial_count,
                 "collection_failures": total_failures,
             },
+            "requirements": requirement_verdict,
+            "lookahead": lookahead_section,
             "key_availability": key_highlights,
             "field_coverage": field_coverage,
             "data_freshness": {
@@ -162,6 +251,45 @@ class CoverageReporter:
             "collection_limitations": default_limitations,
             "failures": failure_details,
             "fixtures": fixture_summaries,
+        }
+
+    @staticmethod
+    def _lookahead_readiness(
+        records: list[dict[str, Any]],
+        lookahead: list[la.LookaheadFixture] | None,
+        hours: float,
+        requirements: dict[str, Any],
+    ) -> dict[str, Any] | None:
+        """For each forecast fixture in the look-ahead: the FotMob record found and what it still misses."""
+        if lookahead is None:
+            return None
+        rows: list[dict[str, Any]] = []
+        for fixture in lookahead:
+            found = None
+            for rec in records:
+                teams = rec.get("teams") or {}
+                kickoff = la.parse_utc((rec.get("kickoff_and_status") or {}).get("kickoff_utc"))
+                if la.match_fixture(
+                    (teams.get("home") or {}).get("name"), (teams.get("away") or {}).get("name"), [fixture], kickoff
+                ):
+                    found = rec
+                    break
+            missing = unmet_requirements(found, requirements) if found else []
+            rows.append(
+                {
+                    **fixture.to_dict(),
+                    "fotmob_fixture_id": found.get("fixture_id") if found else None,
+                    "state": "not collected" if found is None else ("missing fields" if missing else "ready"),
+                    "missing_required_fields": missing,
+                }
+            )
+        return {
+            "hours": hours,
+            "fixtures": len(rows),
+            "ready": sum(1 for row in rows if row["state"] == "ready"),
+            "missing_fields": sum(1 for row in rows if row["state"] == "missing fields"),
+            "not_collected": sum(1 for row in rows if row["state"] == "not collected"),
+            "rows": rows,
         }
 
     def render_markdown(self, report: dict[str, Any]) -> str:
@@ -185,26 +313,89 @@ class CoverageReporter:
             f"| Partially collected | {s['fixtures_partially_collected']} |",
             f"| Collection failures | {s['collection_failures']} |",
             "",
-            "## Key Feature Availability",
-            "",
-            "| Feature | Available | Coverage |",
-            "|---|---:|---:|",
-            f"| xG availability | {ka['xg_availability']['count']} | {ka['xg_availability']['percent']}% |",
-            f"| Injury availability | {ka['injury_availability']['count']} | {ka['injury_availability']['percent']}% |",
-            f"| Suspension availability | {ka['suspension_availability']['count']} | {ka['suspension_availability']['percent']}% |",
-            f"| Team news availability | {ka['team_news_availability']['count']} | {ka['team_news_availability']['percent']}% |",
-            f"| Form availability | {ka['form_availability']['count']} | {ka['form_availability']['percent']}% |",
-            f"| Team statistics availability | {ka['statistics_availability']['count']} | {ka['statistics_availability']['percent']}% |",
-            f"| Player statistics availability | {ka['player_statistics_availability']['count']} | {ka['player_statistics_availability']['percent']}% |",
-            "",
-            "## Per-Field Coverage",
-            "",
-            "| Field | Present | Total | Coverage |",
-            "|---|---:|---:|---:|",
         ]
+        req = report.get("requirements") or {}
+        if req:
+            verdict = "MET" if req.get("met") else "NOT MET"
+            phases = req.get("records_by_phase") or {}
+            lines.extend(
+                [
+                    "## Coverage Requirements",
+                    "",
+                    f"- Verdict: **{verdict}** (every required field at {req.get('minimum_coverage_percent')}% "
+                    "of the fixtures in its phase)",
+                    f"- Fixtures by phase: pre-match `{phases.get('pre_match', 0)}`, "
+                    f"post-match `{phases.get('post_match', 0)}`",
+                    "- Before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, "
+                    "not required, until the match is played.",
+                    "",
+                ]
+            )
+            if req.get("fixtures_missing_required_fields"):
+                lines.extend(
+                    [
+                        "| Fixture ID | Match | Phase | Kickoff (UTC) | Missing required fields |",
+                        "|---|---|---|---|---|",
+                    ]
+                )
+                for fx in req["fixtures_missing_required_fields"]:
+                    lines.append(
+                        f"| `{fx['fixture_id']}` | {fx['match_name']} | {fx['phase']} | {fx.get('kickoff_utc') or ''} | "
+                        f"{', '.join(fx['missing_required_fields'])} |"
+                    )
+                lines.append("")
+
+        look = report.get("lookahead")
+        if look:
+            lines.extend(
+                [
+                    f"## Look-ahead Readiness (next {look['hours']:g} hours)",
+                    "",
+                    f"- Forecast fixtures: `{look['fixtures']}`; ready `{look['ready']}`, missing fields "
+                    f"`{look['missing_fields']}`, not collected `{look['not_collected']}`",
+                    "",
+                ]
+            )
+            if look["rows"]:
+                lines.extend(
+                    [
+                        "| Kickoff (UTC) | League | Match | FotMob ID | State | Missing required fields |",
+                        "|---|---|---|---|---|---|",
+                    ]
+                )
+                for row in look["rows"]:
+                    fid = f"`{row['fotmob_fixture_id']}`" if row["fotmob_fixture_id"] else ""
+                    lines.append(
+                        f"| {row['kickoff_utc']} | {row['league'] or ''} | {row['home_team']} vs {row['away_team']} | "
+                        f"{fid} | {row['state']} | {', '.join(row['missing_required_fields'])} |"
+                    )
+                lines.append("")
+
+        lines.extend(
+            [
+                "## Key Feature Availability",
+                "",
+                "| Feature | Available | Applicable | Coverage | Requirement |",
+                "|---|---:|---:|---:|---|",
+            ]
+        )
+        for info in ka.values():
+            lines.append(
+                f"| {info['label']} | {info['count']} | {info['applicable']} | {info['percent']}% | {info['status']} |"
+            )
+        lines.extend(
+            [
+                "",
+                "## Per-Field Coverage",
+                "",
+                "| Field | Present | Applicable | Coverage | Requirement |",
+                "|---|---:|---:|---:|---|",
+            ]
+        )
         for fname, info in report["field_coverage"].items():
             lines.append(
-                f"| `{fname}` | {info['present_count']} | {info['total_records']} | {info['coverage_percent']}% |"
+                f"| `{fname}` | {info['present_count']} | {info['total_records']} | {info['coverage_percent']}% | "
+                f"{info.get('status', '')} |"
             )
 
         lines.extend(
