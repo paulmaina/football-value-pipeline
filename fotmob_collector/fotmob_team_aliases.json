@@ -1,6 +1,11 @@
 {
   "leagues": {
     "Bundesliga": {
+      "10269": {
+        "fotmob_name": "VfB Stuttgart",
+        "pipeline_name": "Stuttgart",
+        "source": "reviewed"
+      },
       "178475": {
         "fotmob_name": "RB Leipzig",
         "pipeline_name": "RB Leipzig",
@@ -15,6 +20,11 @@
         "fotmob_name": "Holstein Kiel",
         "pipeline_name": "Holstein Kiel",
         "source": "exact"
+      },
+      "8178": {
+        "fotmob_name": "Bayer Leverkusen",
+        "pipeline_name": "Leverkusen",
+        "source": "reviewed"
       },
       "8226": {
         "fotmob_name": "Hoffenheim",
@@ -41,6 +51,11 @@
         "pipeline_name": "Wolfsburg",
         "source": "exact"
       },
+      "8722": {
+        "fotmob_name": "1. FC Köln",
+        "pipeline_name": "FC Koln",
+        "source": "reviewed"
+      },
       "94937": {
         "fotmob_name": "FC Heidenheim",
         "pipeline_name": "Heidenheim",
@@ -50,6 +65,21 @@
         "fotmob_name": "Borussia Mönchengladbach",
         "pipeline_name": "M'gladbach",
         "source": "exact"
+      },
+      "9789": {
+        "fotmob_name": "Borussia Dortmund",
+        "pipeline_name": "Dortmund",
+        "source": "reviewed"
+      },
+      "9790": {
+        "fotmob_name": "Hamburger SV",
+        "pipeline_name": "Hamburg",
+        "source": "reviewed"
+      },
+      "9810": {
+        "fotmob_name": "Eintracht Frankfurt",
+        "pipeline_name": "Ein Frankfurt",
+        "source": "reviewed"
       },
       "9823": {
         "fotmob_name": "Bayern München",
@@ -113,6 +143,11 @@
         "pipeline_name": "Liverpool",
         "source": "exact"
       },
+      "8667": {
+        "fotmob_name": "Hull City",
+        "pipeline_name": "Hull",
+        "source": "reviewed"
+      },
       "8668": {
         "fotmob_name": "Everton",
         "pipeline_name": "Everton",
@@ -133,6 +168,11 @@
         "pipeline_name": "Crystal Palace",
         "source": "exact"
       },
+      "9902": {
+        "fotmob_name": "Ipswich Town",
+        "pipeline_name": "Ipswich",
+        "source": "reviewed"
+      },
       "9937": {
         "fotmob_name": "Brentford",
         "pipeline_name": "Brentford",
@@ -144,6 +184,11 @@
         "fotmob_name": "Excelsior",
         "pipeline_name": "Excelsior",
         "source": "exact"
+      },
+      "10219": {
+        "fotmob_name": "RKC Waalwijk",
+        "pipeline_name": "Waalwijk",
+        "source": "reviewed"
       },
       "10228": {
         "fotmob_name": "SC Heerenveen",
@@ -165,6 +210,11 @@
         "pipeline_name": "Telstar",
         "source": "exact"
       },
+      "6422": {
+        "fotmob_name": "Fortuna Sittard",
+        "pipeline_name": "For Sittard",
+        "source": "reviewed"
+      },
       "6433": {
         "fotmob_name": "Go Ahead Eagles",
         "pipeline_name": "Go Ahead Eagles",
@@ -179,6 +229,11 @@
         "fotmob_name": "Vitesse",
         "pipeline_name": "Vitesse",
         "source": "exact"
+      },
+      "8464": {
+        "fotmob_name": "NEC Nijmegen",
+        "pipeline_name": "Nijmegen",
+        "source": "reviewed"
       },
       "8525": {
         "fotmob_name": "Willem II",
@@ -242,6 +297,11 @@
         "pipeline_name": "Elche",
         "source": "exact"
       },
+      "10281": {
+        "fotmob_name": "Real Valladolid",
+        "pipeline_name": "Valladolid",
+        "source": "reviewed"
+      },
       "7732": {
         "fotmob_name": "Girona",
         "pipeline_name": "Girona",
@@ -257,15 +317,35 @@
         "pipeline_name": "Getafe",
         "source": "exact"
       },
+      "8370": {
+        "fotmob_name": "Rayo Vallecano",
+        "pipeline_name": "Vallecano",
+        "source": "reviewed"
+      },
       "8371": {
         "fotmob_name": "Osasuna",
         "pipeline_name": "Osasuna",
         "source": "exact"
       },
+      "8558": {
+        "fotmob_name": "Espanyol",
+        "pipeline_name": "Espanol",
+        "source": "reviewed"
+      },
+      "8560": {
+        "fotmob_name": "Real Sociedad",
+        "pipeline_name": "Sociedad",
+        "source": "reviewed"
+      },
       "8581": {
         "fotmob_name": "Levante",
         "pipeline_name": "Levante",
         "source": "exact"
+      },
+      "8603": {
+        "fotmob_name": "Real Betis",
+        "pipeline_name": "Betis",
+        "source": "reviewed"
       },
       "8633": {
         "fotmob_name": "Real Madrid",
@@ -282,6 +362,11 @@
         "pipeline_name": "Mallorca",
         "source": "exact"
       },
+      "8696": {
+        "fotmob_name": "Racing Santander",
+        "pipeline_name": "Santander",
+        "source": "reviewed"
+      },
       "9864": {
         "fotmob_name": "Málaga",
         "pipeline_name": "Malaga",
@@ -291,6 +376,16 @@
         "fotmob_name": "Almeria",
         "pipeline_name": "Almeria",
         "source": "exact"
+      },
+      "9866": {
+        "fotmob_name": "Deportivo Alavés",
+        "pipeline_name": "Alaves",
+        "source": "reviewed"
+      },
+      "9910": {
+        "fotmob_name": "Celta Vigo",
+        "pipeline_name": "Celta",
+        "source": "reviewed"
       }
     },
     "Ligue1": {
@@ -313,6 +408,11 @@
         "fotmob_name": "Angers",
         "pipeline_name": "Angers",
         "source": "exact"
+      },
+      "8311": {
+        "fotmob_name": "Clermont Foot",
+        "pipeline_name": "Clermont",
+        "source": "reviewed"
       },
       "8521": {
         "fotmob_name": "Brest",
@@ -396,6 +496,16 @@
         "pipeline_name": "Maritimo",
         "source": "exact"
       },
+      "10264": {
+        "fotmob_name": "Braga",
+        "pipeline_name": "Sp Braga",
+        "source": "reviewed"
+      },
+      "1074320": {
+        "fotmob_name": "Estrela da Amadora",
+        "pipeline_name": "Estrela",
+        "source": "reviewed"
+      },
       "158085": {
         "fotmob_name": "Arouca",
         "pipeline_name": "Arouca",
@@ -411,6 +521,11 @@
         "pipeline_name": "Tondela",
         "source": "exact"
       },
+      "1889": {
+        "fotmob_name": "AVS Futebol SAD",
+        "pipeline_name": "AVS",
+        "source": "reviewed"
+      },
       "212821": {
         "fotmob_name": "Casa Pia AC",
         "pipeline_name": "Casa Pia",
@@ -425,6 +540,11 @@
         "fotmob_name": "Estoril",
         "pipeline_name": "Estoril",
         "source": "exact"
+      },
+      "7844": {
+        "fotmob_name": "Vitória de Guimarães",
+        "pipeline_name": "Guimaraes",
+        "source": "reviewed"
       },
       "8348": {
         "fotmob_name": "Moreirense",
@@ -445,6 +565,11 @@
         "fotmob_name": "Portimonense",
         "pipeline_name": "Portimonense",
         "source": "exact"
+      },
+      "9768": {
+        "fotmob_name": "Sporting CP",
+        "pipeline_name": "Sp Lisbon",
+        "source": "reviewed"
       },
       "9772": {
         "fotmob_name": "Benfica",
@@ -553,6 +678,11 @@
         "pipeline_name": "Napoli",
         "source": "exact"
       },
+      "9876": {
+        "fotmob_name": "Hellas Verona",
+        "pipeline_name": "Verona",
+        "source": "reviewed"
+      },
       "9888": {
         "fotmob_name": "Lecce",
         "pipeline_name": "Lecce",
@@ -575,15 +705,45 @@
         "pipeline_name": "Istanbulspor",
         "source": "exact"
       },
+      "1925": {
+        "fotmob_name": "Göztepe",
+        "pipeline_name": "Goztep",
+        "source": "reviewed"
+      },
+      "1926": {
+        "fotmob_name": "Adana Demirspor",
+        "pipeline_name": "Ad. Demirspor",
+        "source": "reviewed"
+      },
       "1931": {
         "fotmob_name": "Antalyaspor",
         "pipeline_name": "Antalyaspor",
         "source": "exact"
       },
+      "1933": {
+        "fotmob_name": "Başakşehir",
+        "pipeline_name": "Buyuksehyr",
+        "source": "reviewed"
+      },
+      "2088": {
+        "fotmob_name": "Fatih Karagümrük",
+        "pipeline_name": "Karagumruk",
+        "source": "reviewed"
+      },
       "2166": {
         "fotmob_name": "Rizespor",
         "pipeline_name": "Rizespor",
         "source": "exact"
+      },
+      "357274": {
+        "fotmob_name": "Çorum FK",
+        "pipeline_name": "Corum",
+        "source": "reviewed"
+      },
+      "4081": {
+        "fotmob_name": "Gaziantep FK",
+        "pipeline_name": "Gaziantep",
+        "source": "reviewed"
       },
       "4678": {
         "fotmob_name": "Alanyaspor",
@@ -652,6 +812,11 @@
         "pipeline_name": "FC Red Bull Salzburg",
         "source": "exact"
       },
+      "10171": {
+        "fotmob_name": "Como",
+        "pipeline_name": "Como 1907",
+        "source": "reviewed"
+      },
       "10205": {
         "fotmob_name": "Villarreal",
         "pipeline_name": "Villarreal CF",
@@ -682,6 +847,11 @@
         "pipeline_name": "SK Slavia Praha",
         "source": "exact"
       },
+      "8037": {
+        "fotmob_name": "Kairat Almaty",
+        "pipeline_name": "FK Kairat",
+        "source": "reviewed"
+      },
       "8302": {
         "fotmob_name": "Sevilla",
         "pipeline_name": "Sevilla FC",
@@ -691,6 +861,16 @@
         "fotmob_name": "Manchester City",
         "pipeline_name": "Manchester City FC",
         "source": "exact"
+      },
+      "8521": {
+        "fotmob_name": "Brest",
+        "pipeline_name": "Stade Brestois 29",
+        "source": "reviewed"
+      },
+      "8588": {
+        "fotmob_name": "Lens",
+        "pipeline_name": "Racing Club de Lens",
+        "source": "reviewed"
       },
       "8633": {
         "fotmob_name": "Real Madrid",
@@ -707,6 +887,16 @@
         "pipeline_name": "FC Internazionale Milano",
         "source": "exact"
       },
+      "8637": {
+        "fotmob_name": "Galatasaray",
+        "pipeline_name": "Galatasaray SK",
+        "source": "reviewed"
+      },
+      "8639": {
+        "fotmob_name": "Lille",
+        "pipeline_name": "Lille OSC",
+        "source": "reviewed"
+      },
       "8640": {
         "fotmob_name": "PSV Eindhoven",
         "pipeline_name": "PSV",
@@ -717,10 +907,20 @@
         "pipeline_name": "Liverpool FC",
         "source": "exact"
       },
+      "8695": {
+        "fotmob_name": "Fenerbahçe",
+        "pipeline_name": "Fenerbahçe SK",
+        "source": "reviewed"
+      },
       "9768": {
         "fotmob_name": "Sporting CP",
         "pipeline_name": "Sporting Clube de Portugal",
         "source": "exact"
+      },
+      "9772": {
+        "fotmob_name": "Benfica",
+        "pipeline_name": "Sport Lisboa e Benfica",
+        "source": "reviewed"
       },
       "9810": {
         "fotmob_name": "Eintracht Frankfurt",
@@ -759,6 +959,16 @@
         "pipeline_name": "az alkmaar",
         "source": "exact"
       },
+      "10247": {
+        "fotmob_name": "Sparta Prague",
+        "pipeline_name": "sparta praha",
+        "source": "reviewed"
+      },
+      "210173": {
+        "fotmob_name": "Ludogorets Razgrad",
+        "pipeline_name": "ludogorets",
+        "source": "reviewed"
+      },
       "2136": {
         "fotmob_name": "Aris Limassol",
         "pipeline_name": "aris limassol",
@@ -778,6 +988,16 @@
         "fotmob_name": "Slavia Prague",
         "pipeline_name": "slavia praha",
         "source": "exact"
+      },
+      "7978": {
+        "fotmob_name": "Union St.Gilloise",
+        "pipeline_name": "union sg",
+        "source": "reviewed"
+      },
+      "8178": {
+        "fotmob_name": "Bayer Leverkusen",
+        "pipeline_name": "leverkusen",
+        "source": "reviewed"
       },
       "8222": {
         "fotmob_name": "Ferencvaros",
@@ -814,6 +1034,11 @@
         "pipeline_name": "ajax",
         "source": "exact"
       },
+      "8619": {
+        "fotmob_name": "PAOK Thessaloniki",
+        "pipeline_name": "paok",
+        "source": "reviewed"
+      },
       "8632": {
         "fotmob_name": "Levski Sofia",
         "pipeline_name": "levski sofia",
@@ -839,6 +1064,11 @@
         "pipeline_name": "roma",
         "source": "exact"
       },
+      "8687": {
+        "fotmob_name": "FK Crvena Zvezda",
+        "pipeline_name": "crvena zvezda",
+        "source": "reviewed"
+      },
       "9748": {
         "fotmob_name": "Lyon",
         "pipeline_name": "lyon",
@@ -849,6 +1079,11 @@
         "pipeline_name": "sporting cp",
         "source": "exact"
       },
+      "9810": {
+        "fotmob_name": "Eintracht Frankfurt",
+        "pipeline_name": "frankfurt",
+        "source": "reviewed"
+      },
       "9831": {
         "fotmob_name": "Nice",
         "pipeline_name": "nice",
@@ -858,6 +1093,11 @@
         "fotmob_name": "FC Utrecht",
         "pipeline_name": "utrecht",
         "source": "exact"
+      },
+      "9910": {
+        "fotmob_name": "Celta Vigo",
+        "pipeline_name": "celta",
+        "source": "reviewed"
       },
       "9925": {
         "fotmob_name": "Celtic",
