@@ -12,7 +12,7 @@ A standalone, provider-independent Python application that collects fixture-leve
 
 | Capability | Status | Notes |
 |---|---|---|
-| Match detail retrieval | ✅ Working | Via public SSR match pages (`/matches/<slug>/<id>`) |
+| Match detail retrieval | ✅ Working | Via public SSR match pages, always `/match/<id>` (see "Fetching a match by its ID") |
 | Fixture discovery via sitemap | ✅ Working | Public XML sitemaps at `/sitemap/en/matches.xml` |
 | xG and xGA | ✅ Available | From `content.stats.Periods` or derived from shotmap |
 | Team form and recent results | ✅ Available | From `content.matchFacts.teamForm` |
@@ -35,6 +35,14 @@ A standalone, provider-independent Python application that collects fixture-leve
 | **No date-based fixture listing** | SSR homepage `/?date=YYYYMMDD` only contains `appFallback` without fixture listings |
 | **Season field** | Not consistently available across all leagues; depends on `infoBox.Tournament.seasonName` |
 | **Suspensions** | Only present when explicitly tagged in lineup `unavailable` entries; not always populated |
+
+### Fetching a match by its ID
+
+Every match is fetched from `https://www.fotmob.com/match/<id>`, built from the match ID whatever URL was given (FotMob integration step 2b, 1 Dec 2026). The listing and sitemap form `/matches/<slug>/<code>#<id>` does not work: the `#<id>` fragment never reaches the server, which serves the team pair's latest or next meeting instead (on the 1 Dec 2026 probe runs, 112 of 186 pages were another match). On 1 Dec 2026 `/match/<id>` served exactly the requested match for 4193490, 4216402 and 4257112 (Next.js route `/match/[matchId]`, HTTP 200, no redirect), while `/matches/<slug>/<code>?matchId=<id>` still served the pair's next meeting.
+
+Every fetch is verified: the page's `general.matchId` must equal the ID requested. On a mismatch the collector records `served_other_match` (requested ID, served ID, served kickoff, action) in the index (`served_other_match`, keyed by the requested ID), the command's JSON summary and the coverage report; the requested match gets no record, no checkpoint completion and no coverage or probe count, and it is not retried in the same run. The served page is kept, under its own ID, only when it is a finished match in one of our competitions; an unfinished page or another competition's is discarded. A page without `general.matchId` is a failed fixture.
+
+Competitions are identified by number, never by name: each record's `league_season.league_key` is the `league_registry.py` key whose `fotmob_id` equals the page's `parentLeagueId` (its `leagueId` when it has no parent), so "Super Lig" / "Süper Lig", "Champions League Grp. B" or "Europa League Final Stage" and a season's own league ID (Eredivisie 2026/2027 is 937276 under parent 57) all map correctly. A record whose number is not one of ours keeps `league_key` null and is listed under "Competitions" in the coverage report.
 
 ### How Data Is Accessed
 
@@ -85,8 +93,9 @@ All commands use `python -m football_research.fotmob_research <command> [options
 ### Collect Fixtures by Match URL or ID
 
 ```bash
-# Collect by full URL
-python -m football_research.fotmob_research collect-fixture --fixture "https://www.fotmob.com/matches/arsenal-vs-chelsea/4506398"
+# Collect by full URL (/match/<id>, or a listing URL that ends in #<id>; a slug URL without #<id> is refused)
+python -m football_research.fotmob_research collect-fixture --fixture "https://www.fotmob.com/match/4506398"
+python -m football_research.fotmob_research collect-fixture --fixture "https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e#4506398"
 
 # Collect by fixture ID
 python -m football_research.fotmob_research collect-fixture --fixture 4506398
@@ -123,7 +132,7 @@ python -m football_research.fotmob_research collect-date --date 20261130 --listi
 python -m football_research.fotmob_research collect-league --league EPL --season 2024/2025 --limit 20 --finished-only
 ```
 
-The league's identity (`fotmob_id`, `fotmob_slug`, `fotmob_name`, season format) comes from `league_registry.py` at the repository root, confirmed on 1 Dec 2026 from each league's public FotMob page. The command reads the public fixtures page `/leagues/<id>/fixtures/<slug>?season=2024-2025` (then `?season=2024/2025` if FotMob serves another season; the page's own season label is always checked), lists every match with its kickoff and status (UEFA knockout matches come from the page's bracket), and keeps only matches of that league and season. The list is stored in `data/checkpoints/league_<key>_<season>.json`, so the next run resumes where this one stopped: matches the checkpoint completed, and stored finished matches that already meet the coverage profile (`--profile`, default `backfill`), are skipped unless `--force`. A stored list is reused while every match on it is settled (finished, postponed or cancelled) or it is younger than `--stale-hours`. Matches are fetched through the usual collector (deduplication, freshness, request budget, politeness rules).
+The league's identity (`fotmob_id`, `fotmob_slug`, `fotmob_name`, season format) comes from `league_registry.py` at the repository root, confirmed on 1 Dec 2026 from each league's public FotMob page. The command reads the public fixtures page `/leagues/<id>/fixtures/<slug>?season=2024-2025` (then `?season=2024/2025` if FotMob serves another season; the page's own season label is always checked), lists every match with its kickoff and status (UEFA knockout matches come from the page's bracket), and keeps only matches of that league and season; each is fetched from `/match/<id>`, never the page's own match links. The list is stored in `data/checkpoints/league_<key>_<season>.json`, so the next run resumes where this one stopped: matches the checkpoint completed, and stored finished matches that already meet the coverage profile (`--profile`, default `backfill`), are skipped unless `--force`. A stored list is reused while every match on it is settled (finished, postponed or cancelled) or it is younger than `--stale-hours`. Matches are fetched through the usual collector (deduplication, freshness, request budget, politeness rules).
 
 ### Probe Field Coverage by League and Season
 
@@ -323,6 +332,7 @@ tests/
 ├── test_auth_and_http.py
 ├── test_protection_lookahead_requirements.py
 ├── test_league_collection.py   # collect-league, coverage profiles, probe
+├── test_match_by_id.py         # /match/<id>, served_other_match, competitions by number (step 2b)
 ├── payloads/                   # hand-made, trimmed league pages (normal, postponed, malformed)
 └── test_storage_reporting_cli.py
 ```

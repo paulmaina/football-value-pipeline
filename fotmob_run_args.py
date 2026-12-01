@@ -2,7 +2,7 @@
 
 The workflow passes its inputs as environment variables (never pasted into the shell), and this module checks
 them before anything reaches the collector: a known command, fixture references that are FotMob match IDs or
-match-page URLs, at most MAX_FIXTURES fixtures for collect-fixture (MAX_LIMIT for collect-sitemap and
+match-page URLs that name the match ID, at most MAX_FIXTURES fixtures for collect-fixture (MAX_LIMIT for collect-sitemap and
 update-fixtures, MAX_LEAGUE_LIMIT matches for collect-league, 1 to MAX_PER_SEASON matches per season for probe) so a
 manual run stays small, league keys from league_registry.py (leagues with a confirmed FotMob page) and seasons like
 2024/2025, a probe small enough for the request budget, a 1-2 second randomised gap between requests, a request
@@ -45,7 +45,12 @@ COOL_DOWN_MINUTES = 10
 INDEX = Path(__file__).resolve().parent/'fotmob_collector'/'data'/'index.json'
 _ID = re.compile(r'^\d{4,12}$')
 _SEASON = re.compile(r'^(\d{4})/(\d{4})$')
-_URL = re.compile(r'^https://www\.fotmob\.com/(?:[a-z]{2}(?:-[A-Za-z]{2})?/)?matches/[A-Za-z0-9-]+/[A-Za-z0-9#-]+$')
+# A match URL must name the match ID: /match/<id> (the form the collector fetches, FotMob step 2b) or
+# /matches/<slug>/<code>#<id>. A /matches/<slug>/<code> URL without #<id> names a team pair, not a match.
+_URL = re.compile(
+    r'^https://www\.fotmob\.com/(?:[a-z]{2}(?:-[A-Za-z]{2})?/)?'
+    r'(?:match/\d{4,12}(?:/[A-Za-z0-9-]+)*|matches/[A-Za-z0-9-]+/(?:[A-Za-z0-9-]+#\d{4,12}|\d{4,12}))$'
+)
 
 
 def fixture_refs(text):

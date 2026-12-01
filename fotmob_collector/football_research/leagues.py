@@ -13,6 +13,7 @@ import re
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +68,36 @@ def load_leagues(registry_file: str | Path | None = None) -> dict[str, FotMobLea
                           entry.fotmob_season_format)
         for key, entry in module.fotmob_leagues().items()
     }
+
+
+def match_url(fixture_id: Any) -> str:
+    """The public page that serves exactly this match: ``/match/<id>`` (confirmed 1 Dec 2026, FotMob step 2b).
+
+    The listing's ``/matches/<slug>/<code>#<id>`` form does not: the ``#<id>`` fragment never reaches the server,
+    which serves the team pair's latest or next meeting instead.
+    """
+    fid = str(fixture_id or "").strip()
+    if not _ID_RE.match(fid):
+        raise ValueError(f"Not a FotMob match ID: {fixture_id!r}")
+    return f"{BASE_URL}/match/{fid}"
+
+
+@lru_cache(maxsize=4)
+def _keys_by_fotmob_id(registry_file: str) -> dict[str, str]:
+    return {str(league.fotmob_id): key for key, league in load_leagues(registry_file).items()}
+
+
+def league_key_for(league_id: Any, parent_league_id: Any, registry_file: str | Path | None = None) -> str | None:
+    """The league_registry key of a FotMob page, by number: its ``parentLeagueId``, or its ``leagueId`` without one.
+
+    FotMob's names vary ("Super Lig" / "Süper Lig", "Champions League Grp. B", "Europa League Final Stage") and a
+    season or stage has its own ``leagueId`` (Eredivisie 2026/2027 is 937276 under parent 57), so names are never
+    used. Returns None when the number is not one of ours: the report lists it, nothing guesses.
+    """
+    number = parent_league_id if parent_league_id not in (None, "") else league_id
+    if number in (None, ""):
+        return None
+    return _keys_by_fotmob_id(str(Path(registry_file or REGISTRY_FILE))).get(str(number).strip())
 
 
 def get_league(key: str, registry_file: str | Path | None = None) -> FotMobLeague:
@@ -205,13 +236,12 @@ def parse_league_season(next_data: Any, league: FotMobLeague, season: str, sourc
             excluded.append({"fixture_id": fid, "reason": "other_season"})
             continue
         seen.add(fid)
-        page_url = match.get("pageUrl")
         home, away = _dict(match.get("home")), _dict(match.get("away"))
         matches.append(
             {
                 "fixture_id": fid,
-                "url": f"{BASE_URL}{page_url}" if isinstance(page_url, str) and page_url.startswith("/")
-                else f"{BASE_URL}/matches/match/{fid}",
+                # Never the listing's pageUrl: its "#<id>" is not sent, so it serves another meeting of the pair.
+                "url": match_url(fid),
                 "kickoff_utc": kickoff.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "status": state["status"],
                 "finished": state["finished"],

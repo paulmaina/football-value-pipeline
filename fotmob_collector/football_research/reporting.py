@@ -81,8 +81,12 @@ class CoverageReporter:
         lookahead: list[la.LookaheadFixture] | None = None,
         lookahead_hours: float = la.DEFAULT_LOOKAHEAD_HOURS,
         now: datetime | None = None,
+        served_other_match: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
-        """Compute aggregate coverage, availability, freshness, failure metrics and the requirement verdict."""
+        """Compute aggregate coverage, availability, freshness, failure metrics and the requirement verdict.
+
+        ``served_other_match`` are the index's notes of requests that served another match (listed, never counted).
+        """
         now = now or datetime.now(timezone.utc)
         requirements = self.requirements
         minimum = float(requirements.get("minimum_coverage_percent", 100.0))
@@ -260,6 +264,10 @@ class CoverageReporter:
         ]
 
         sorted_ts = sorted(timestamps)
+        competitions = self._competitions(records)
+        served_other = sorted(
+            served_other_match or [], key=lambda n: (str(n.get("recorded_at_utc") or ""), str(n.get("requested_id")))
+        )
         return {
             "generated_at_utc": utc_now_iso(),
             "summary": {
@@ -270,6 +278,8 @@ class CoverageReporter:
                 "collection_failures": total_failures,
             },
             "requirements": requirement_verdict,
+            "competitions": competitions,
+            "served_other_match": served_other,
             "lookahead": lookahead_section,
             "key_availability": key_highlights,
             "field_coverage": field_coverage,
@@ -284,6 +294,27 @@ class CoverageReporter:
             "failures": failure_details,
             "fixtures": fixture_summaries,
         }
+
+    @staticmethod
+    def _competitions(records: list[dict[str, Any]]) -> dict[str, Any]:
+        """Stored records by league_registry key (set by number at extraction); records without one are listed."""
+        by_key: dict[str, int] = {}
+        unmapped: list[dict[str, Any]] = []
+        for rec in records:
+            league = rec.get("league_season") or {}
+            key = league.get("league_key")
+            if key:
+                by_key[key] = by_key.get(key, 0) + 1
+            elif rec.get("collection_status") != "failed":
+                unmapped.append(
+                    {
+                        "fixture_id": rec.get("fixture_id"),
+                        "league_id": league.get("league_id"),
+                        "parent_league_id": league.get("parent_league_id"),
+                        "league_name": league.get("league_name"),
+                    }
+                )
+        return {"by_league_key": dict(sorted(by_key.items())), "unmapped": unmapped}
 
     @staticmethod
     def _lookahead_readiness(
@@ -384,6 +415,49 @@ class CoverageReporter:
                         f"{', '.join(fx['missing_required_fields'])} |"
                     )
                 lines.append("")
+
+        comps = report.get("competitions")
+        if comps is not None:
+            counts = ", ".join(f"{key} `{n}`" for key, n in comps["by_league_key"].items()) or "none"
+            lines.extend(
+                [
+                    "## Competitions",
+                    "",
+                    "- Mapped by FotMob number (parentLeagueId, else leagueId) to a league_registry key, never by name.",
+                    f"- Stored records by league: {counts}",
+                    f"- Unmapped records: `{len(comps['unmapped'])}`",
+                    "",
+                ]
+            )
+            if comps["unmapped"]:
+                lines.extend(["| Fixture ID | League ID | Parent league ID | FotMob league name |", "|---|---|---|---|"])
+                for row in comps["unmapped"]:
+                    lines.append(
+                        f"| `{row['fixture_id']}` | {row['league_id'] or ''} | {row['parent_league_id'] or ''} | "
+                        f"{row['league_name'] or ''} |"
+                    )
+                lines.append("")
+
+        served = report.get("served_other_match")
+        if served:
+            lines.extend(
+                [
+                    "## Served Another Match",
+                    "",
+                    "- Requests whose page carried a different match ID: never counted as the match requested. "
+                    "The served page is kept under its own ID only when it is a finished match in one of our "
+                    "competitions.",
+                    "",
+                    "| Requested ID | Served ID | Served kickoff (UTC) | Action | Recorded (UTC) |",
+                    "|---|---|---|---|---|",
+                ]
+            )
+            for note in served:
+                lines.append(
+                    f"| `{note.get('requested_id')}` | `{note.get('served_id')}` | {note.get('served_kickoff_utc') or ''} | "
+                    f"{note.get('action') or ''} | {note.get('recorded_at_utc') or ''} |"
+                )
+            lines.append("")
 
         look = report.get("lookahead")
         if look:

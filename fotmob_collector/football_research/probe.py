@@ -129,6 +129,12 @@ def render_markdown(report: dict[str, Any]) -> str:
         )
         for error in entry.get("errors") or []:
             notes.append(f"- {entry.get('league_key')} {entry.get('season')}: {error}")
+        for other in entry.get("served_other_match") or []:
+            notes.append(
+                f"- {entry.get('league_key')} {entry.get('season')}: served_other_match, requested "
+                f"`{other.get('requested_id')}`, served `{other.get('served_id')}` (kickoff "
+                f"{other.get('served_kickoff_utc') or 'unknown'}; {other.get('action')}); not counted"
+            )
     if notes:
         lines.extend(["", "## Problems", "", *notes])
     lines.append("")
