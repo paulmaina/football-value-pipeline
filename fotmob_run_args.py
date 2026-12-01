@@ -9,6 +9,11 @@ manual run stays small, league keys from league_registry.py (leagues with a conf
 budget, and a cool-down after the last published collection. Collection commands get the forecast's 24-hour
 look-ahead (LOOKAHEAD_FILE) so fixtures that kick off within it are fetched first.
 
+collect-upcoming fetches every match of our competitions kicking off within the next 1 to MAX_HOURS hours (the
+limit input) and writes its absence and lineup lists to the prematch captures, within the same budget. While a local
+backfill holds ``fotmob_collector/data/backfill.lock`` on main (FotMob step 5), every command is refused and the
+reason given. The backfill itself is never a workflow command.
+
 ``--coverage`` prints the coverage step's settings instead: the profile (the input, or "backfill" for collect-league
 and probe and "current" for every other command) and whether the run fails when it is not met (not after a probe,
 whose purpose is to find what is missing).
@@ -23,7 +28,8 @@ import sys
 
 import league_registry
 
-COMMANDS = ('collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe', 'report')
+COMMANDS = ('collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe', 'collect-upcoming',
+            'report')
 MAX_FIXTURES = 100
 MAX_LIMIT = 50
 DELAY_SECONDS = '1.0'
@@ -34,6 +40,7 @@ MAX_REQUESTS = str(MAX_FIXTURES + 50)
 # requests when the first season format is not honoured) and retries.
 MAX_LEAGUE_LIMIT = int(MAX_REQUESTS) - 10
 MAX_PER_SEASON = 5
+MAX_HOURS = 48  # collect-upcoming's window
 MAX_SEASONS = 6
 FIRST_SEASON = 2015  # FotMob's league pages list seasons from 2015/2016
 REQUIREMENTS = Path(__file__).resolve().parent/'fotmob_collector'/'football_research'/'coverage_requirements.json'
@@ -43,6 +50,7 @@ LOOKAHEAD_FILE = '../football_output_v2/raw/all_leagues_predictions.csv'
 LOOKAHEAD_HOURS = '24'
 COOL_DOWN_MINUTES = 10
 INDEX = Path(__file__).resolve().parent/'fotmob_collector'/'data'/'index.json'
+LOCK = INDEX.parent/'backfill.lock'
 _ID = re.compile(r'^\d{4,12}$')
 _SEASON = re.compile(r'^(\d{4})/(\d{4})$')
 # A match URL must name the match ID: /match/<id> (the form the collector fetches, FotMob step 2b) or
@@ -138,11 +146,33 @@ def cool_down(index=INDEX, now=None, minutes=COOL_DOWN_MINUTES):
                          f'{int(wait.total_seconds() // 60) + 1} minute(s)')
 
 
-def build(env, index=INDEX, now=None):
+class BackfillLocked(ValueError):
+    """A local backfill holds the lock on main: the workflow must not run."""
+
+
+def backfill_lock(lock=LOCK):
+    """Refuse every workflow command while a local backfill's lock file is on main (FotMob step 5)."""
+    path = Path(lock)
+    if not path.exists():
+        return
+    try:
+        held = json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        held = {}
+    held = held if isinstance(held, dict) else {}
+    raise BackfillLocked(
+        f'a local FotMob backfill holds fotmob_collector/data/backfill.lock (started {held.get("started_at_utc")}, '
+        f'seasons {", ".join(held.get("seasons") or []) or "?"}); the workflow cannot run until the backfill '
+        'finishes and its last publication removes the lock, or the lock is released '
+        '(python -m football_research.fotmob_research backfill --release-lock)')
+
+
+def build(env, index=INDEX, now=None, lock=None):
     """The collector argv (after the module name) for the workflow inputs in `env`."""
     command = (env.get('FOTMOB_COMMAND') or '').strip()
     if command not in COMMANDS:
         raise ValueError(f'Unknown command {command!r}; expected one of {", ".join(COMMANDS)}')
+    backfill_lock(Path(index).parent/'backfill.lock' if lock is None else lock)
     force = (env.get('FOTMOB_FORCE') or '').strip().lower() == 'true'
     argv = [command]
     if command != 'report':
@@ -169,6 +199,8 @@ def build(env, index=INDEX, now=None):
                  '--profile', coverage(env)['profile']]
         if (env.get('FOTMOB_FINISHED_ONLY') or '').strip().lower() == 'true':
             argv.append('--finished-only')
+    elif command == 'collect-upcoming':
+        argv += ['--hours', str(whole(env.get('FOTMOB_LIMIT'), 'hours', 1, MAX_HOURS))]
     elif command == 'probe':
         keys = league_keys(env.get('FOTMOB_LEAGUES'), allow_all=True)
         chosen = seasons(env.get('FOTMOB_SEASONS'))
@@ -197,6 +229,9 @@ def main(argv=None, env=None):
     source = os.environ if env is None else env
     try:
         print(json.dumps(coverage(source) if args.coverage else build(source)))
+    except BackfillLocked as error:
+        print(f'FotMob workflow refused: {error}', file=sys.stderr)
+        return 2
     except ValueError as error:
         print(f'Invalid FotMob workflow input: {error}', file=sys.stderr)
         return 2

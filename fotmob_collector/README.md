@@ -53,7 +53,7 @@ Data is extracted from the `__NEXT_DATA__` JSON embedded in FotMob's public serv
 3. Does **not** spoof browser fingerprints or user-agent strings
 4. Respects rate limiting: an idle gap of 1 to 2 seconds between one response and the next request (1 s plus up to 1 s of uniform random jitter); a robots.txt `Crawl-delay`, if longer, wins
    - Backs off when the site looks strained: a response slower than 3 s, a 5xx or a network error doubles the gap for the rest of the run (up to 8 s); retries use exponential backoff with jitter and honour `Retry-After`
-   - Stops early instead of pressing on: after 3 failed fixtures in a row, or at the run's request budget (150 by default, robots.txt included)
+   - Stops early instead of pressing on: after 3 failed fixtures in a row, or at the run's request budget (150 by default, robots.txt included); only the local one-time backfill has no budget (see "Running the full backfill")
    - Never rotates user agents, uses proxies or otherwise disguises itself; the manual workflow also refuses a new collection within 10 minutes of the last one published
 5. Respects robots.txt programmatically before each request
 6. Fails closed if robots.txt cannot be verified
@@ -142,6 +142,73 @@ python -m football_research.fotmob_research probe --leagues EPL,LaLiga --seasons
 ```
 
 Writes `data/reports/probe_report.json` and `probe_report.md`: for each league and season, how many of the sampled matches carry xG, xGOT, shots, shots on target, big chances, possession, team statistics, lineups, unavailable players and player statistics. Results merge across runs (a run replaces only the league-seasons it probed), so the probe can be split by league to stay within the 150-request budget: a league-season costs at most two page requests plus its sampled matches. Matches already stored are not fetched again, and the league-season fixture list is shared with `collect-league`. `--leagues all` probes every registry league; a run that reaches the request budget still writes what it probed and exits 2.
+
+### Collect Upcoming Matches (pre-kickoff captures)
+
+```bash
+# Every match of the ten competitions kicking off within the next 24 hours (1 to 48)
+python -m football_research.fotmob_research collect-upcoming --hours 24
+```
+
+Reads each competition's public fixtures page for its current season (one request each, no `?season=`), keeps the matches not yet started, finished, postponed or cancelled whose kickoff falls in the window, and fetches them from `/match/<id>`, soonest first. Each page captured before kickoff appends one line to `../.football_cache/fotmob/prematch/<yyyy-mm>.jsonl` with `captured_at_utc`, `minutes_before_kickoff`, the absences (`injured`, `suspended`, `doubtful`), the lineup status and the lineup lists (`lineups`: each side's formation and starters; prematch schema `fotmob-prematch-2`). xG and statistics do not exist before kickoff. It runs within the normal request budget: matches the budget cannot reach are listed as `deferred_for_budget`, and a failed capture is reported, never stored. The manual workflow offers it as `collect-upcoming` (the limit input is the number of hours, 1 to 48).
+
+### Running the full backfill (local only)
+
+The one-time backfill of 2023/24 to 2026/27 runs on Paul's PC in one continuous run with no daily cap (Paul's decision 3, 1 Dec 2026; `docs/plan.md` Phase 9 step 5). It never runs in the workflow, and the workflow cannot run while it does.
+
+What it does: every competition in this order, Eredivisie, PrimeiraLiga, SuperLig, EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL; for each, every season given, finished matches only, through `collect-league`. There is no request budget; every other politeness rule stays (1 to 2 s between one response and the next request, a longer robots.txt Crawl-delay wins, the gap doubles on slow answers or 5xx up to 8 s, Retry-After honoured on retries, robots.txt checked, never `/api/*` or `/auth/*`, one honest user agent, every match fetched from `/match/<id>` and kept only when it is that match). It stops on HTTP 401/403/429 or after 3 failed matches in a row. After each competition-season it writes that season's compact export and updates `data/reports/backfill_progress.md`; with `--publish` it publishes to main at the start, after each competition, on a stop and at the end. At the end it checks coverage (`report --check --profile backfill`), refreshes `data/reports/unresolved_teams.md` and prints a summary.
+
+Raw pages are kept gzip-compressed under `data/raw/fotmob/<id>.json.gz` (`--raw gz`, the default; `--raw none` keeps none), so `renormalize` can rebuild every record later without asking FotMob again. `data/raw/` is git-ignored and never published; the progress file shows how much disk it uses.
+
+At roughly 2 to 3 seconds a match, around 12,000 matches take most of a day. The progress file's "Est. left" column updates after every competition-season.
+
+**1. Before you start** (PowerShell):
+
+```powershell
+cd "K:\Betting Pipeline\FVP_v2"
+git checkout main
+git pull
+git status            # should say "nothing to commit, working tree clean"
+python --version      # 3.10 or later
+```
+
+On GitHub, check the Actions tab: no "Collect FotMob research data (manual)" run should be in progress. The backfill refuses to start if a FotMob run published to main in the last 10 minutes, if this checkout is behind main's FotMob data (pull again), or if another backfill holds the lock.
+
+Keep the PC on mains power and stop it sleeping for the run: Settings > System > Power & battery > Screen and sleep > "When plugged in, put my device to sleep after" > Never. Or in PowerShell, `powercfg /change standby-timeout-ac 0` now and `powercfg /change standby-timeout-ac 30` afterwards. Pause Windows Update for the day so it does not restart the PC.
+
+**2. Start the backfill:**
+
+```powershell
+cd "K:\Betting Pipeline\FVP_v2\fotmob_collector"
+python -m football_research.fotmob_research backfill --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --publish
+```
+
+Its first publication commits `fotmob_collector/data/backfill.lock` to main. While it is there, the manual workflow refuses every command and says a local backfill holds the lock, and only this backfill can publish FotMob data.
+
+**3. If it stops**, it saves what it collected, publishes it (with `--publish`), prints the reason and the exact command to resume, and exits non-zero (`$LASTEXITCODE` is 2, or 130 after Ctrl+C). The lock stays on main. To resume, run the same command again from `fotmob_collector`:
+
+```powershell
+python -m football_research.fotmob_research backfill --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --publish
+```
+
+Matches already stored are skipped and each league-season continues from its checkpoint, so nothing is fetched twice. After HTTP 403 or 429, wait before resuming: at least the Retry-After it printed, and a few hours if it gave none. After 3 failed matches in a row, wait 30 minutes. A Ctrl+C can be resumed straight away. If the backfill is abandoned for good, release the lock so the workflow can run again (this also publishes what is stored):
+
+```powershell
+python -m football_research.fotmob_research backfill --release-lock
+```
+
+**4. What to check in `fotmob_collector/data/reports/backfill_progress.md`** (also on GitHub after each publication): one row per competition and season, with status (`done`, `in_progress`, `stopped`, `unavailable` when FotMob has no such season, `pending`), finished matches listed, stored, failed, served_other_match (the page served another match; retried on the next run), elapsed time and estimated time left. Above the table: the latest run's outcome and reason, total requests, average seconds a match, the resume command and raw disk use. Stored should reach Listed in every row. A few failed or served_other_match rows are retried on the next run; many in one row point to a problem worth a look before resuming.
+
+**5. When it finishes**, it prints a summary (matches stored per competition and season, failures, requests, duration, the backfill coverage verdict) and its last publication removes the lock from main. Its publications were made from a separate worktree, so bring this checkout level with main (the same files are already there):
+
+```powershell
+cd "K:\Betting Pipeline\FVP_v2"
+git stash push --include-untracked -- fotmob_collector .football_cache/fotmob
+git pull
+git stash drop
+```
+
+Exit code 3 means everything was collected and published but the backfill coverage requirements were not met; `data/reports/coverage_report.md` lists the matches and the fields they miss.
 
 ### Ingest a Previously Saved Raw JSON File
 
@@ -258,6 +325,8 @@ python -m football_research.fotmob_research capabilities
 | `--log-json` | off | Emit structured JSON log lines |
 | `--features-dir` | `<repo>/.football_cache/fotmob` | Compact export and pre-kickoff captures |
 
+`--max-requests` must be at least 1: only the local `backfill` runs without a budget, and it has no `--max-requests`, `--delay` or `--jitter` options (its gap is always at least 1 s plus up to 1 s of jitter).
+
 ---
 
 ## Data Storage Structure
@@ -267,6 +336,7 @@ data/
 ├── raw/                        # Raw provider responses (preserved separately)
 │   └── fotmob/                 # git-ignored; the workflow uploads it as a run artifact
 │       ├── <fixture_id>.json   # Raw __NEXT_DATA__ envelope
+│       ├── <fixture_id>.json.gz  # the backfill's raw pages (--raw gz), never published
 │       └── ...
 ├── normalized/                 # Canonical research records, committed: the backup of the collected dataset
 │   └── fotmob/
@@ -275,10 +345,12 @@ data/
 │   ├── coverage_report.json
 │   ├── coverage_report.md
 │   ├── probe_report.{json,md}
+│   ├── backfill_progress.{json,md}  # the local backfill, per competition and season
 │   └── unresolved_teams.md
 ├── checkpoints/                # Collection run checkpoints
 ├── exports/                    # Exported datasets
 │   └── fixtures.csv
+├── backfill.lock               # only while a local backfill runs (on main too); the workflow refuses to start
 └── index.json                  # Deduplication and provenance index
 
 ../.football_cache/fotmob/       # Compact feature export (rebuilt from normalized/) and pre-kickoff captures
@@ -356,6 +428,7 @@ football_research/
 ├── team_aliases.py             # FotMob team ID -> pipeline name: exact-match seeding, unresolved report
 ├── timing.py                   # Per-field phase relative to kickoff; pre-kickoff captures
 ├── leagues.py                  # League identities (from league_registry.py) and league-season fixture lists
+├── backfill.py                 # The local full backfill: order, resume, progress file, lock, publishing
 ├── probe.py                    # Probe report: fields per league and season, merged across runs
 ├── reporting.py                # Coverage and quality reporting
 ├── collector.py                # High-level collection pipeline
@@ -372,6 +445,7 @@ tests/
 ├── test_league_collection.py   # collect-league, coverage profiles, probe
 ├── test_match_by_id.py         # /match/<id>, served_other_match, competitions by number (step 2b)
 ├── test_step4_store_export_aliases_timing.py  # compressed store, compact export, team aliases, timing (step 4)
+├── test_step5_backfill_upcoming.py  # backfill order, resume, stops, budget, raw gz, lock; collect-upcoming (step 5)
 ├── payloads/                   # hand-made, trimmed league pages (normal, postponed, malformed)
 └── test_storage_reporting_cli.py
 ```

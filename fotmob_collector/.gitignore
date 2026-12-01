@@ -2,3 +2,5 @@
 # Raw page payloads stay out of git: the manual workflow uploads them as a run artifact (Paul, 1 Dec 2026).
 # publish_fotmob_data.py --include-raw (the workflow's commit_raw input) still commits them on purpose.
 data/raw/
+# A write a stopped run left half done (files are written through <name>.tmp, then renamed).
+*.tmp

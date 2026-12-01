@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import Sequence
 
+from . import backfill as bf
 from .collector import ResearchCollector
 from .config import DEFAULT_FEATURES_DIR, CollectorConfig
 from .features import export_features
@@ -93,6 +94,27 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
     )
 
 
+def _add_backfill_flags(parser: argparse.ArgumentParser) -> None:
+    """The backfill's own flags: no --max-requests, --delay or --jitter (fixed politeness, no budget) and no look-ahead."""
+    parser.add_argument("--provider", default="fotmob", help=argparse.SUPPRESS)
+    parser.add_argument("--data-dir", default="data", help="Root directory for stored data (default: data).")
+    parser.add_argument("--timeout", type=float, default=20.0, help="HTTP request timeout in seconds (default: 20.0).")
+    parser.add_argument(
+        "--stale-hours",
+        type=float,
+        default=12.0,
+        help="Hours before a stored fixture list of an unfinished season is read again (default: 12.0).",
+    )
+    parser.add_argument("--log-level", default="INFO", choices=["DEBUG", "INFO", "WARNING", "ERROR"])
+    parser.add_argument("--log-json", action="store_true", help="Emit structured single-line JSON logs.")
+    parser.add_argument(
+        "--features-dir",
+        type=Path,
+        default=None,
+        help="Compact export (default: <repo>/.football_cache/fotmob).",
+    )
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="fotmob_research",
@@ -161,6 +183,45 @@ def build_parser() -> argparse.ArgumentParser:
         help="Comma-separated seasons, e.g. 2023/2024,2024/2025,2025/2026,2026/2027.",
     )
     p_probe.add_argument("--per-season", type=int, default=5, help="Finished matches sampled per season (1-5).")
+
+    # 3c. backfill (local only; FotMob step 5)
+    p_back = subparsers.add_parser(
+        "backfill",
+        help="Local one-time full backfill: every competition and season given, finished matches only, no request "
+        "budget, resumable (never in the workflow).",
+    )
+    _add_backfill_flags(p_back)
+    p_back.add_argument(
+        "--seasons",
+        default=None,
+        help="Comma-separated seasons, e.g. 2023/2024,2024/2025,2025/2026,2026/2027.",
+    )
+    p_back.add_argument(
+        "--publish",
+        action="store_true",
+        help="Publish to main (publish_fotmob_data.py) at the start (commits the lock), after each competition, "
+        "on a stop and at the end (removes the lock).",
+    )
+    p_back.add_argument(
+        "--raw",
+        default="gz",
+        choices=["gz", "none"],
+        help="Keep raw pages gzip-compressed under data/raw/ (git-ignored, never published) or not at all (default: gz).",
+    )
+    p_back.add_argument(
+        "--release-lock",
+        action="store_true",
+        help="Abandon a stopped backfill: remove its lock locally and from main (publishes what is stored).",
+    )
+
+    # 3d. collect-upcoming
+    p_up = subparsers.add_parser(
+        "collect-upcoming",
+        help="Fetch every match of our competitions kicking off within the next N hours (pre-kickoff captures).",
+    )
+    _add_common_flags(p_up)
+    p_up.add_argument("--hours", type=float, default=24.0, help="Window from now, 1 to 48 hours (default: 24).")
+    p_up.add_argument("--leagues", default=None, help="Comma-separated league keys (default: every competition).")
 
     # 4. collect-sitemap
     p_site = subparsers.add_parser(
@@ -302,6 +363,9 @@ def _build_collector(args: argparse.Namespace) -> ResearchCollector:
         cfg.request_jitter_seconds = args.jitter
     if args.max_requests is not None:
         cfg.max_requests_per_run = args.max_requests
+    if cfg.max_requests_per_run < 1:
+        # Only the local backfill runs without a budget; 0 never means "no limit".
+        raise ValueError("--max-requests (or RESEARCH_MAX_REQUESTS) must be at least 1")
     cfg.timeout_seconds = args.timeout
     cfg.stale_after_hours = args.stale_hours
     cfg.log_level = args.log_level
@@ -309,6 +373,47 @@ def _build_collector(args: argparse.Namespace) -> ResearchCollector:
     cfg.features_dir = args.features_dir or DEFAULT_FEATURES_DIR
     configure_logging(level=cfg.log_level, json_logs=cfg.log_json)
     return ResearchCollector(config=cfg)
+
+
+def _build_backfill_collector(args: argparse.Namespace) -> ResearchCollector:
+    """The backfill's collector: no request budget, every other politeness rule at least as strict as PR #256's.
+
+    The gap is at least 1 s plus up to 1 s of jitter whatever the environment says, robots.txt is always checked,
+    unofficial endpoints are never allowed and 3 failed matches in a row stop the run.
+    """
+    cfg = CollectorConfig.from_env(data_dir=args.data_dir)
+    cfg.provider = "fotmob"
+    cfg.min_request_interval_seconds = max(1.0, cfg.min_request_interval_seconds)
+    cfg.request_jitter_seconds = max(1.0, cfg.request_jitter_seconds)
+    cfg.max_interval_seconds = 8.0
+    cfg.max_consecutive_failures = 3
+    cfg.respect_robots_txt = True
+    cfg.allow_unofficial_api_endpoints = False
+    cfg.unlimited_requests = True
+    cfg.raw_mode = args.raw
+    cfg.timeout_seconds = args.timeout
+    cfg.stale_after_hours = args.stale_hours
+    cfg.log_level = args.log_level
+    cfg.log_json = args.log_json
+    cfg.features_dir = args.features_dir or DEFAULT_FEATURES_DIR
+    configure_logging(level=cfg.log_level, json_logs=cfg.log_json)
+    return ResearchCollector(config=cfg)
+
+
+def _run_backfill(args: argparse.Namespace, collector_override: ResearchCollector | None, publisher: object | None) -> int:
+    if args.release_lock:
+        return bf.release_lock(Path(args.data_dir) if collector_override is None
+                               else collector_override.config.data_dir, publisher=publisher)
+    seasons = bf.parse_seasons(args.seasons or "")
+    if collector_override is not None:
+        collector = collector_override
+        collector.config.unlimited_requests = True
+        collector.config.raw_mode = args.raw
+    else:
+        collector = _build_backfill_collector(args)
+    runner = bf.Backfill(collector, seasons, publish=args.publish, raw_mode=args.raw, publisher=publisher,
+                         data_dir_arg=args.data_dir)
+    return runner.run()
 
 
 def _features_dir(args: argparse.Namespace, collector: ResearchCollector | None) -> Path:
@@ -340,12 +445,20 @@ def _apply_lookahead(collector: ResearchCollector, args: argparse.Namespace) -> 
 def main(
     argv: Sequence[str] | None = None,
     collector_override: ResearchCollector | None = None,
+    publisher_override: object | None = None,
 ) -> int:
     parser = build_parser()
     args = parser.parse_args(list(argv) if argv is not None else None)
     if not args.command:
         parser.print_help()
         return 0
+
+    if args.command == "backfill":
+        try:
+            return _run_backfill(args, collector_override, publisher_override)
+        except (ValueError, FileNotFoundError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
 
     if args.command == "export-features" and args.from_store:
         try:
@@ -355,7 +468,11 @@ def main(
             return 2
         return 0
 
-    collector = collector_override or _build_collector(args)
+    try:
+        collector = collector_override or _build_collector(args)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     _apply_lookahead(collector, args)
 
     try:
@@ -388,6 +505,12 @@ def main(
                 profile=args.profile,
                 force_refresh=args.force,
             )
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2, ensure_ascii=False))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "collect-upcoming":
+            keys = [k.strip() for k in (args.leagues or "").split(",") if k.strip()] or None
+            result = collector.collect_upcoming(hours=args.hours, league_keys=keys)
             print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2, ensure_ascii=False))
             return 2 if result.get("aborted_reason") else 0
 

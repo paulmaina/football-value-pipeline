@@ -35,7 +35,8 @@ PRE_KICKOFF_FIELDS: tuple[str, ...] = (
     "team_news",
     "head_to_head",
 )
-PREMATCH_SCHEMA_VERSION = "fotmob-prematch-1"
+# 2 (FotMob step 5): adds the lineup lists (starters per side with formation); lines written as 1 stay as they are.
+PREMATCH_SCHEMA_VERSION = "fotmob-prematch-2"
 PREMATCH_DIR = "prematch"
 
 
@@ -86,11 +87,29 @@ def lineup_status(lineups: dict[str, Any] | None) -> str | None:
     return "confirmed" if has_starters else None
 
 
+def _starter(entry: dict[str, Any]) -> dict[str, Any]:
+    return {k: entry.get(k) for k in ("player_id", "name", "position", "shirt_number")}
+
+
+def lineup_lists(lineups: dict[str, Any] | None) -> dict[str, Any]:
+    """Each side's formation and starting players as FotMob shows them (empty lists before a lineup is out)."""
+    lineups = lineups or {}
+    out: dict[str, Any] = {}
+    for side in ("home", "away"):
+        team = lineups.get(side) if isinstance(lineups.get(side), dict) else {}
+        out[side] = {
+            "formation": team.get("formation"),
+            "starters": [_starter(p) for p in team.get("starters") or [] if isinstance(p, dict)],
+        }
+    return out
+
+
 def prematch_entry(record: dict[str, Any]) -> dict[str, Any] | None:
     """The prematch line for a record captured before kickoff; None for any other capture.
 
     ``suspended``: absences FotMob types as suspensions. ``doubtful``: other absences whose expected return is
     "Doubtful". ``injured``: every other absence, with FotMob's reason (injury, international duty, ...).
+    ``lineup``: the lineup's status (confirmed, predicted or None); ``lineups``: each side's formation and starters.
     """
     timing = record.get("field_timing") or record_field_timing(record)
     if not timing.get("captured_before_kickoff"):
@@ -116,6 +135,7 @@ def prematch_entry(record: dict[str, Any]) -> dict[str, Any] | None:
         "suspended": [_player(a) for a in suspended],
         "doubtful": [_player(a) for a in doubtful],
         "lineup": lineup_status(record.get("lineups_and_formations")),
+        "lineups": lineup_lists(record.get("lineups_and_formations")),
     }
 
 

@@ -278,6 +278,27 @@ class FotMobProvider(ResearchProvider):
             return listing
         raise LeagueSeasonError(f"{mismatch}; tried ?season= {' and '.join(season_url_values(season))}")
 
+    def fetch_league_current(self, league: Any) -> dict[str, Any]:
+        """The league's matches in the season its fixtures page shows by default (one request, no ``?season=``).
+
+        Used by collect-upcoming: the page's own season label (``details.selectedSeason``) names the season, and
+        the matches are read exactly as for a requested season.
+        """
+        from ..leagues import LeagueSeasonError, parse_league_season
+
+        try:
+            resp = self.http_client.get(league.fixtures_url())
+        except EndpointNotAvailableError as exc:
+            raise LeagueSeasonError(str(exc)) from exc
+        next_data = parse_next_data_from_html(resp.text)
+        details = (((next_data.get("props") or {}).get("pageProps") or {}).get("details") or {})
+        season = details.get("selectedSeason") if isinstance(details, dict) else None
+        if not isinstance(season, str) or not season.strip():
+            raise LeagueSeasonError(f"League page for {league.key} names no current season (details.selectedSeason)")
+        listing = parse_league_season(next_data, league, season.strip(), source_url=resp.url)
+        listing["season_param"] = None
+        return listing
+
     def discover_from_local_listing(
         self, listing_payload: dict[str, Any] | list[Any], source_label: str = "local_file"
     ) -> list[FixtureCandidate]:
