@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "fotmob",
+  "fixture_id": "5868204",
+  "collection_status": "partial",
+  "collected_at_utc": "2026-12-01T10:48:42Z",
+  "updated_at_utc": "2026-12-01T10:48:44Z",
+  "freshness": {
+    "fetched_at_utc": "2026-12-01T10:48:42Z",
+    "stale_after_hours": 12.0,
+    "is_stale": false
+  },
+  "source": {
+    "provider": "fotmob",
+    "url": "https://www.fotmob.com/matches/barcelona-vs-elche/2ydbmf#5868024",
+    "access_method": "ssr_next_data",
+    "http_status": 200,
+    "raw_content_type": "text/html; charset=utf-8",
+    "raw_file": "data/raw/fotmob/5868204.json",
+    "raw_sha256": "b6ba6a06517c426e63111a4f1b58154695922a24ba697bd1f1103f3e90534ba1"
+  },
+  "match_identity": {
+    "match_id": "5868204",
+    "match_name": "Barcelona-vs-Elche_Sun, Jan 17, 2027, 14:00 UTC",
+    "match_round": "20",
+    "coverage_level": "lower",
+    "gender": "male",
+    "seo_path": "barcelona-vs-elche"
+  },
+  "league_season": {
+    "league_id": "87",
+    "league_name": "LaLiga",
+    "league_round_name": "20",
+    "parent_league_id": "87",
+    "country_code": "ESP",
+    "season": "2026/2027",
+    "season_derived": true
+  },
+  "kickoff_and_status": {
+    "kickoff_utc": "2027-01-17T14:00:00.000Z",
+    "match_time_utc_display": "Sun, Jan 17, 2027, 14:00 UTC",
+    "started": false,
+    "finished": false,
+    "cancelled": false,
+    "score_str": null,
+    "status_text": null,
+    "live_time": null
+  },
+  "teams": {
+    "home": {
+      "team_id": "8634",
+      "name": "Barcelona",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": null,
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [],
+      "recent_results": [],
+      "goals_scored_recent": null,
+      "goals_conceded_recent": null
+    },
+    "away": {
+      "team_id": "10268",
+      "name": "Elche",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": null,
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [],
+      "recent_results": [],
+      "goals_scored_recent": null,
+      "goals_conceded_recent": null
+    }
+  },
+  "xg": {
+    "home_xg": null,
+    "away_xg": null,
+    "home_xga": null,
+    "away_xga": null,
+    "xg_source": null
+  },
+  "team_statistics": {},
+  "injuries_and_availability": [
+    {
+      "player_id": "449232",
+      "name": "Andreas Christensen",
+      "team_side": "home",
+      "team_name": "Barcelona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "638622",
+      "name": "Frenkie de Jong",
+      "team_side": "home",
+      "team_name": "Barcelona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Early January 2027"
+    },
+    {
+      "player_id": "1573126",
+      "name": "Marc Bernal",
+      "team_side": "home",
+      "team_name": "Barcelona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1708842",
+      "name": "Hamza Abdelkarim",
+      "team_side": "home",
+      "team_name": "Barcelona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1815149",
+      "name": "Xavi Espart",
+      "team_side": "home",
+      "team_name": "Barcelona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Early January 2027"
+    },
+    {
+      "player_id": "1315475",
+      "name": "Roony Bardghji",
+      "team_side": "home",
+      "team_name": "Barcelona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Late February 2027"
+    },
+    {
+      "player_id": "1577912",
+      "name": "Adam Boayar",
+      "team_side": "away",
+      "team_name": "Elche",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1330035",
+      "name": "Rubén Sánchez",
+      "team_side": "away",
+      "team_name": "Elche",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Mid December 2026"
+    },
+    {
+      "player_id": "468931",
+      "name": "Thomas Lemar",
+      "team_side": "away",
+      "team_name": "Elche",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Mid December 2026"
+    },
+    {
+      "player_id": "1137497",
+      "name": "Yago Santiago",
+      "team_side": "away",
+      "team_name": "Elche",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    }
+  ],
+  "suspensions": [],
+  "team_news": [],
+  "lineups_and_formations": {
+    "lineup_type": "standard",
+    "source": null,
+    "home": {
+      "formation": null,
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    },
+    "away": {
+      "formation": null,
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    }
+  },
+  "player_statistics": [],
+  "head_to_head": {
+    "summary": [
+      15,
+      1,
+      0
+    ],
+    "matches": [
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#5868024",
+        "time_utc": "2026-08-23T19:30:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 5",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#4837326",
+        "time_utc": "2026-01-31T20:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "1 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#4837212",
+        "time_utc": "2025-11-02T17:30:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "3 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3918204",
+        "time_utc": "2023-04-01T19:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 4",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3917979",
+        "time_utc": "2022-09-17T14:15:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3629363",
+        "time_utc": "2022-03-06T15:15:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3629265",
+        "time_utc": "2021-12-18T17:30:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "3 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3424040",
+        "time_utc": "2021-02-24T18:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3424237",
+        "time_utc": "2021-01-24T15:15:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#3446301",
+        "time_utc": "2020-09-19T17:00:00.000Z",
+        "league": "Club Friendlies",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#1778231",
+        "time_utc": "2015-01-24T17:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 6",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#1881022",
+        "time_utc": "2015-01-15T21:00:00.000Z",
+        "league": "Copa del Rey",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 4",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#1881021",
+        "time_utc": "2015-01-08T21:00:00.000Z",
+        "league": "Copa del Rey",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "5 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#1778041",
+        "time_utc": "2014-08-24T19:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#1506174",
+        "time_utc": "2014-05-11T17:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Elche",
+        "away_team": "Barcelona",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/barcelona-vs-elche/2ydbmf#1505984",
+        "time_utc": "2014-01-05T15:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Barcelona",
+        "away_team": "Elche",
+        "score_str": "4 - 0",
+        "finished": false
+      }
+    ]
+  },
+  "additional_match_data": {
+    "weather": null,
+    "info_box": {
+      "legInfo": null,
+      "Match Date": {
+        "utcTime": "2027-01-17T14:00:00.000Z",
+        "timezone": "UTC",
+        "isDateCorrect": true,
+        "matchDateTbd": true
+      },
+      "Tournament": {
+        "id": 87,
+        "parentLeagueId": 87,
+        "link": "/leagues/87/overview/laliga",
+        "leagueName": "LaLiga",
+        "roundName": "20",
+        "round": "20"
+      },
+      "Stadium": {
+        "name": "Spotify Camp Nou",
+        "country": ""
+      },
+      "Referee": {
+        "text": "",
+        "countryCode": "",
+        "country": ""
+      },
+      "Attendance": null
+    },
+    "events": {
+      "ongoing": true,
+      "events": [],
+      "eventTypes": [
+        "Injuries"
+      ],
+      "penaltyShootoutEvents": null
+    },
+    "player_of_the_match": {},
+    "attacking_zones": null,
+    "momentum_present": false,
+    "shot_count": null,
+    "shots": null,
+    "has_playoff": false,
+    "has_pass_network": false,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
+  },
+  "missing_fields": [
+    "team_form",
+    "recent_results",
+    "xg_match",
+    "xga_match",
+    "team_statistics",
+    "team_news",
+    "lineups_formations",
+    "player_statistics"
+  ],
+  "field_provenance": {
+    "match_identity": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "league_season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
+    },
+    "kickoff_and_status": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
+      "derived": false,
+      "note": null
+    },
+    "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "head_to_head": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.h2h",
+      "derived": false,
+      "note": null
+    },
+    "additional_match_data": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content",
+      "derived": false,
+      "note": null
+    },
+    "teams": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.teams",
+      "derived": false,
+      "note": null
+    }
+  },
+  "validation_issues": [],
+  "errors": []
+}

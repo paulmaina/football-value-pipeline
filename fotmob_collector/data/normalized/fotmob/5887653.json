@@ -1,0 +1,6060 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "fotmob",
+  "fixture_id": "5887653",
+  "collection_status": "complete",
+  "collected_at_utc": "2026-12-01T10:44:41Z",
+  "updated_at_utc": "2026-12-01T10:44:43Z",
+  "freshness": {
+    "fetched_at_utc": "2026-12-01T10:44:41Z",
+    "stale_after_hours": 12.0,
+    "is_stale": false
+  },
+  "source": {
+    "provider": "fotmob",
+    "url": "https://www.fotmob.com/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4233268",
+    "access_method": "ssr_next_data",
+    "http_status": 200,
+    "raw_content_type": "text/html; charset=utf-8",
+    "raw_file": "data/raw/fotmob/5887653.json",
+    "raw_sha256": "c08c9c822d25476183c7c7a5bac77b6e71809bf6d56383677ec7672a836c6bf5"
+  },
+  "match_identity": {
+    "match_id": "5887653",
+    "match_name": "Benfica-vs-Vitória de Guimarães_Sun, Oct 11, 2026, 17:00 UTC",
+    "match_round": "8",
+    "coverage_level": "xG",
+    "gender": "male",
+    "seo_path": "benfica-vs-vitoria-de-guimaraes"
+  },
+  "league_season": {
+    "league_id": "61",
+    "league_name": "Liga Portugal",
+    "league_round_name": "8",
+    "parent_league_id": "61",
+    "country_code": "POR",
+    "season": "2026/2027",
+    "season_derived": true
+  },
+  "kickoff_and_status": {
+    "kickoff_utc": "2026-10-11T17:00:00.000Z",
+    "match_time_utc_display": "Sun, Oct 11, 2026, 17:00 UTC",
+    "started": true,
+    "finished": true,
+    "cancelled": false,
+    "score_str": "2 - 0",
+    "status_text": "Full-Time",
+    "live_time": null
+  },
+  "teams": {
+    "home": {
+      "team_id": "9772",
+      "name": "Benfica",
+      "short_name": null,
+      "score": 2,
+      "red_cards": null,
+      "formation": "4-2-3-1",
+      "coach": "Marco Silva",
+      "xg": 2.42,
+      "xga": 0.43,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "L"
+      ],
+      "recent_results": [
+        {
+          "result": "W",
+          "score": "0 - 3",
+          "home": "Marítimo",
+          "away": "Benfica",
+          "date": "2026-09-05T17:00:00.000Z",
+          "match_link": "/matches/benfica-vs-maritimo/3aw9f8#5887622",
+          "tooltip": {
+            "utcTime": "2026-09-05T17:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Marítimo",
+            "homeTeamId": 10212,
+            "homeScore": "0",
+            "awayTeam": "Benfica",
+            "awayTeamId": 9772,
+            "awayScore": "3"
+          }
+        },
+        {
+          "result": "W",
+          "score": "0 - 4",
+          "home": "Moreirense",
+          "away": "Benfica",
+          "date": "2026-09-09T19:45:00.000Z",
+          "match_link": "/matches/moreirense-vs-benfica/2pr2r4#5887604",
+          "tooltip": {
+            "utcTime": "2026-09-09T19:45:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Moreirense",
+            "homeTeamId": 8348,
+            "homeScore": "0",
+            "awayTeam": "Benfica",
+            "awayTeamId": 9772,
+            "awayScore": "4"
+          }
+        },
+        {
+          "result": "W",
+          "score": "3 - 1",
+          "home": "Benfica",
+          "away": "Gil Vicente",
+          "date": "2026-09-13T17:00:00.000Z",
+          "match_link": "/matches/gil-vicente-vs-benfica/35mims#5887635",
+          "tooltip": {
+            "utcTime": "2026-09-13T17:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Benfica",
+            "homeTeamId": 9772,
+            "homeScore": "3",
+            "awayTeam": "Gil Vicente",
+            "awayTeamId": 9764,
+            "awayScore": "1"
+          }
+        },
+        {
+          "result": "W",
+          "score": "0 - 2",
+          "home": "Milan",
+          "away": "Benfica",
+          "date": "2026-09-16T19:00:00.000Z",
+          "match_link": "/matches/milan-vs-benfica/2s3gu4#6112254",
+          "tooltip": {
+            "utcTime": "2026-09-16T19:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Milan",
+            "homeTeamId": 8564,
+            "homeScore": "0",
+            "awayTeam": "Benfica",
+            "awayTeamId": 9772,
+            "awayScore": "2"
+          }
+        },
+        {
+          "result": "L",
+          "score": "3 - 1",
+          "home": "FC Porto",
+          "away": "Benfica",
+          "date": "2026-09-20T19:30:00.000Z",
+          "match_link": "/matches/benfica-vs-fc-porto/35qac2#5887641",
+          "tooltip": {
+            "utcTime": "2026-09-20T19:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "FC Porto",
+            "homeTeamId": 9773,
+            "homeScore": "3",
+            "awayTeam": "Benfica",
+            "awayTeamId": 9772,
+            "awayScore": "1"
+          }
+        }
+      ],
+      "goals_scored_recent": 13,
+      "goals_conceded_recent": 4
+    },
+    "away": {
+      "team_id": "7844",
+      "name": "Vitória de Guimarães",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": "4-2-3-1",
+      "coach": "Tiago Margarido",
+      "xg": 0.43,
+      "xga": 2.42,
+      "form": [
+        "W",
+        "L",
+        "D",
+        "L",
+        "D"
+      ],
+      "recent_results": [
+        {
+          "result": "W",
+          "score": "1 - 0",
+          "home": "Vitória de Guimarães",
+          "away": "Nacional",
+          "date": "2026-08-23T14:30:00.000Z",
+          "match_link": "/matches/vitoria-de-guimaraes-vs-nacional/2p2zvf#5887608",
+          "tooltip": {
+            "utcTime": "2026-08-23T14:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Vitória de Guimarães",
+            "homeTeamId": 7844,
+            "homeScore": "1",
+            "awayTeam": "Nacional",
+            "awayTeamId": 10214,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "L",
+          "score": "1 - 0",
+          "home": "Braga",
+          "away": "Vitória de Guimarães",
+          "date": "2026-08-31T19:15:00.000Z",
+          "match_link": "/matches/vitoria-de-guimaraes-vs-braga/2pmdje#5887612",
+          "tooltip": {
+            "utcTime": "2026-08-31T19:15:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Braga",
+            "homeTeamId": 10264,
+            "homeScore": "1",
+            "awayTeam": "Vitória de Guimarães",
+            "awayTeamId": 7844,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "D",
+          "score": "0 - 0",
+          "home": "Vitória de Guimarães",
+          "away": "Casa Pia AC",
+          "date": "2026-09-06T17:00:00.000Z",
+          "match_link": "/matches/vitoria-de-guimaraes-vs-casa-pia-ac/b6ncz3t#5887626",
+          "tooltip": {
+            "utcTime": "2026-09-06T17:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Vitória de Guimarães",
+            "homeTeamId": 7844,
+            "homeScore": "0",
+            "awayTeam": "Casa Pia AC",
+            "awayTeamId": 212821,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "L",
+          "score": "2 - 1",
+          "home": "Académico Viseu",
+          "away": "Vitória de Guimarães",
+          "date": "2026-09-12T19:30:00.000Z",
+          "match_link": "/matches/academico-viseu-vs-vitoria-de-guimaraes/rm3w5#5887627",
+          "tooltip": {
+            "utcTime": "2026-09-12T19:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Académico Viseu",
+            "homeTeamId": 1786,
+            "homeScore": "2",
+            "awayTeam": "Vitória de Guimarães",
+            "awayTeamId": 7844,
+            "awayScore": "1"
+          }
+        },
+        {
+          "result": "D",
+          "score": "1 - 1",
+          "home": "Vitória de Guimarães",
+          "away": "Moreirense",
+          "date": "2026-09-20T14:30:00.000Z",
+          "match_link": "/matches/vitoria-de-guimaraes-vs-moreirense/2622po#5887644",
+          "tooltip": {
+            "utcTime": "2026-09-20T14:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Vitória de Guimarães",
+            "homeTeamId": 7844,
+            "homeScore": "1",
+            "awayTeam": "Moreirense",
+            "awayTeamId": 8348,
+            "awayScore": "1"
+          }
+        }
+      ],
+      "goals_scored_recent": 3,
+      "goals_conceded_recent": 4
+    }
+  },
+  "xg": {
+    "home_xg": 2.42,
+    "away_xg": 0.43,
+    "home_xga": 0.43,
+    "away_xga": 2.42,
+    "xg_source": "content.stats.Periods.All"
+  },
+  "team_statistics": {
+    "All": {
+      "Top stats": [
+        {
+          "key": "BallPossesion",
+          "title": "Ball possession",
+          "home": 62,
+          "away": 38,
+          "type": "graph"
+        },
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": "2.42",
+          "away": "0.43",
+          "type": "text"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 23,
+          "away": 8,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 5,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "touches_opp_box",
+          "title": "Touches in opposition box",
+          "home": 51,
+          "away": 13,
+          "type": "text"
+        },
+        {
+          "key": "big_chance",
+          "title": "Big chances",
+          "home": 5,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "big_chance_missed_title",
+          "title": "Big chances missed",
+          "home": 4,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "accurate_passes",
+          "title": "Accurate passes",
+          "home": "476 (87%)",
+          "away": "260 (78%)",
+          "type": "text"
+        },
+        {
+          "key": "yellow_cards",
+          "title": "Yellow cards",
+          "home": 2,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "corners",
+          "title": "Corners",
+          "home": 11,
+          "away": 6,
+          "type": "text"
+        }
+      ],
+      "Shots": [
+        {
+          "key": "shots",
+          "title": "Shots",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 23,
+          "away": 8,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOffTarget",
+          "title": "Shots off target",
+          "home": 12,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 5,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "blocked_shots",
+          "title": "Blocked shots",
+          "home": 6,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "shots_woodwork",
+          "title": "Hit woodwork",
+          "home": 1,
+          "away": 1,
+          "type": "text"
+        },
+        {
+          "key": "shots_inside_box",
+          "title": "Shots inside box",
+          "home": 20,
+          "away": 6,
+          "type": "text"
+        },
+        {
+          "key": "shots_outside_box",
+          "title": "Shots outside box",
+          "home": 3,
+          "away": 2,
+          "type": "text"
+        }
+      ],
+      "Expected goals (xG)": [
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": "2.42",
+          "away": "0.43",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_open_play",
+          "title": "xG open play",
+          "home": "1.94",
+          "away": "0.21",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_set_play",
+          "title": "xG set play",
+          "home": "0.47",
+          "away": "0.21",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_non_penalty",
+          "title": "xG non-penalty",
+          "home": "2.42",
+          "away": "0.43",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_on_target",
+          "title": "xG on target (xGOT)",
+          "home": "1.82",
+          "away": "0.00",
+          "type": "text"
+        }
+      ],
+      "Passes": [
+        {
+          "key": "passes",
+          "title": "Passes",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "passes",
+          "title": "Passes",
+          "home": 549,
+          "away": 332,
+          "type": "text"
+        },
+        {
+          "key": "accurate_passes",
+          "title": "Accurate passes",
+          "home": "476 (87%)",
+          "away": "260 (78%)",
+          "type": "text"
+        },
+        {
+          "key": "own_half_passes",
+          "title": "Own half",
+          "home": 237,
+          "away": 134,
+          "type": "text"
+        },
+        {
+          "key": "opposition_half_passes",
+          "title": "Opposition half",
+          "home": 239,
+          "away": 126,
+          "type": "text"
+        },
+        {
+          "key": "long_balls_accurate",
+          "title": "Accurate long balls",
+          "home": "33 (67%)",
+          "away": "19 (48%)",
+          "type": "text"
+        },
+        {
+          "key": "accurate_crosses",
+          "title": "Accurate crosses",
+          "home": "7 (39%)",
+          "away": "5 (31%)",
+          "type": "text"
+        },
+        {
+          "key": "player_throws",
+          "title": "Throws",
+          "home": 19,
+          "away": 15,
+          "type": "text"
+        },
+        {
+          "key": "touches_opp_box",
+          "title": "Touches in opposition box",
+          "home": 51,
+          "away": 13,
+          "type": "text"
+        },
+        {
+          "key": "Offsides",
+          "title": "Offsides",
+          "home": 0,
+          "away": 2,
+          "type": "text"
+        }
+      ],
+      "Defence": [
+        {
+          "key": "defense",
+          "title": "Defence",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "matchstats.headers.tackles",
+          "title": "Tackles",
+          "home": 15,
+          "away": 21,
+          "type": "text"
+        },
+        {
+          "key": "interceptions",
+          "title": "Interceptions",
+          "home": 6,
+          "away": 15,
+          "type": "text"
+        },
+        {
+          "key": "shot_blocks",
+          "title": "Blocks",
+          "home": 3,
+          "away": 6,
+          "type": "text"
+        },
+        {
+          "key": "clearances",
+          "title": "Clearances",
+          "home": 16,
+          "away": 33,
+          "type": "text"
+        },
+        {
+          "key": "keeper_saves",
+          "title": "Keeper saves",
+          "home": 0,
+          "away": 3,
+          "type": "text"
+        }
+      ],
+      "Duels": [
+        {
+          "key": "duels",
+          "title": "Duels",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "duel_won",
+          "title": "Duels won",
+          "home": 64,
+          "away": 56,
+          "type": "text"
+        },
+        {
+          "key": "ground_duels_won",
+          "title": "Ground duels won",
+          "home": "49 (53%)",
+          "away": "44 (47%)",
+          "type": "text"
+        },
+        {
+          "key": "aerials_won",
+          "title": "Aerial duels won",
+          "home": "15 (56%)",
+          "away": "12 (44%)",
+          "type": "text"
+        },
+        {
+          "key": "dribbles_succeeded",
+          "title": "Successful dribbles",
+          "home": "11 (65%)",
+          "away": "14 (70%)",
+          "type": "text"
+        }
+      ],
+      "Discipline": [
+        {
+          "key": "discipline",
+          "title": "Discipline",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "yellow_cards",
+          "title": "Yellow cards",
+          "home": 2,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "red_cards",
+          "title": "Red cards",
+          "home": 0,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "fouls",
+          "title": "Fouls committed",
+          "home": 9,
+          "away": 23,
+          "type": "text"
+        }
+      ]
+    },
+    "FirstHalf": {
+      "Top stats": [
+        {
+          "key": "BallPossesion",
+          "title": "Ball possession",
+          "home": 66,
+          "away": 34,
+          "type": "graph"
+        },
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": "1.84",
+          "away": "0.25",
+          "type": "text"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 16,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 3,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "touches_opp_box",
+          "title": "Touches in opposition box",
+          "home": 34,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "big_chance",
+          "title": "Big chances",
+          "home": 4,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "big_chance_missed_title",
+          "title": "Big chances missed",
+          "home": 3,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "accurate_passes",
+          "title": "Accurate passes",
+          "home": "243 (86%)",
+          "away": "110 (77%)",
+          "type": "text"
+        },
+        {
+          "key": "yellow_cards",
+          "title": "Yellow cards",
+          "home": 0,
+          "away": 2,
+          "type": "text"
+        },
+        {
+          "key": "corners",
+          "title": "Corners",
+          "home": 9,
+          "away": 1,
+          "type": "text"
+        }
+      ],
+      "Shots": [
+        {
+          "key": "shots",
+          "title": "Shots",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 16,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOffTarget",
+          "title": "Shots off target",
+          "home": 7,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 3,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "blocked_shots",
+          "title": "Blocked shots",
+          "home": 6,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "shots_woodwork",
+          "title": "Hit woodwork",
+          "home": 1,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "shots_inside_box",
+          "title": "Shots inside box",
+          "home": 15,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "shots_outside_box",
+          "title": "Shots outside box",
+          "home": 1,
+          "away": 0,
+          "type": "text"
+        }
+      ],
+      "Expected goals (xG)": [
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": "1.84",
+          "away": "0.25",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_open_play",
+          "title": "xG open play",
+          "home": "1.41",
+          "away": "0.15",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_set_play",
+          "title": "xG set play",
+          "home": "0.42",
+          "away": "0.10",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_non_penalty",
+          "title": "xG non-penalty",
+          "home": "1.84",
+          "away": "0.25",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_on_target",
+          "title": "xG on target (xGOT)",
+          "home": "1.19",
+          "away": "0.00",
+          "type": "text"
+        }
+      ],
+      "Passes": [
+        {
+          "key": "passes",
+          "title": "Passes",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "passes",
+          "title": "Passes",
+          "home": 281,
+          "away": 143,
+          "type": "text"
+        },
+        {
+          "key": "accurate_passes",
+          "title": "Accurate passes",
+          "home": "243 (86%)",
+          "away": "110 (77%)",
+          "type": "text"
+        },
+        {
+          "key": "own_half_passes",
+          "title": "Own half",
+          "home": 98,
+          "away": 60,
+          "type": "text"
+        },
+        {
+          "key": "opposition_half_passes",
+          "title": "Opposition half",
+          "home": 145,
+          "away": 50,
+          "type": "text"
+        },
+        {
+          "key": "long_balls_accurate",
+          "title": "Accurate long balls",
+          "home": "17 (71%)",
+          "away": "4 (25%)",
+          "type": "text"
+        },
+        {
+          "key": "accurate_crosses",
+          "title": "Accurate crosses",
+          "home": "6 (43%)",
+          "away": "3 (43%)",
+          "type": "text"
+        },
+        {
+          "key": "player_throws",
+          "title": "Throws",
+          "home": 12,
+          "away": 8,
+          "type": "text"
+        },
+        {
+          "key": "touches_opp_box",
+          "title": "Touches in opposition box",
+          "home": 34,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "Offsides",
+          "title": "Offsides",
+          "home": 0,
+          "away": 2,
+          "type": "text"
+        }
+      ],
+      "Defence": [
+        {
+          "key": "defense",
+          "title": "Defence",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "matchstats.headers.tackles",
+          "title": "Tackles",
+          "home": 5,
+          "away": 12,
+          "type": "text"
+        },
+        {
+          "key": "interceptions",
+          "title": "Interceptions",
+          "home": 1,
+          "away": 9,
+          "type": "text"
+        },
+        {
+          "key": "shot_blocks",
+          "title": "Blocks",
+          "home": 0,
+          "away": 6,
+          "type": "text"
+        },
+        {
+          "key": "clearances",
+          "title": "Clearances",
+          "home": 7,
+          "away": 23,
+          "type": "text"
+        },
+        {
+          "key": "keeper_saves",
+          "title": "Keeper saves",
+          "home": 0,
+          "away": 2,
+          "type": "text"
+        }
+      ],
+      "Duels": [
+        {
+          "key": "duels",
+          "title": "Duels",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "duel_won",
+          "title": "Duels won",
+          "home": 32,
+          "away": 27,
+          "type": "text"
+        },
+        {
+          "key": "ground_duels_won",
+          "title": "Ground duels won",
+          "home": "24 (52%)",
+          "away": "22 (48%)",
+          "type": "text"
+        },
+        {
+          "key": "aerials_won",
+          "title": "Aerial duels won",
+          "home": "8 (62%)",
+          "away": "5 (38%)",
+          "type": "text"
+        },
+        {
+          "key": "dribbles_succeeded",
+          "title": "Successful dribbles",
+          "home": "7 (78%)",
+          "away": "6 (67%)",
+          "type": "text"
+        }
+      ],
+      "Discipline": [
+        {
+          "key": "discipline",
+          "title": "Discipline",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "yellow_cards",
+          "title": "Yellow cards",
+          "home": 0,
+          "away": 2,
+          "type": "text"
+        },
+        {
+          "key": "red_cards",
+          "title": "Red cards",
+          "home": 0,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "fouls",
+          "title": "Fouls committed",
+          "home": 4,
+          "away": 12,
+          "type": "text"
+        }
+      ]
+    },
+    "SecondHalf": {
+      "Top stats": [
+        {
+          "key": "BallPossesion",
+          "title": "Ball possession",
+          "home": 58,
+          "away": 42,
+          "type": "graph"
+        },
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": "0.58",
+          "away": "0.18",
+          "type": "text"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 7,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 2,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "touches_opp_box",
+          "title": "Touches in opposition box",
+          "home": 17,
+          "away": 8,
+          "type": "text"
+        },
+        {
+          "key": "big_chance",
+          "title": "Big chances",
+          "home": 1,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "big_chance_missed_title",
+          "title": "Big chances missed",
+          "home": 1,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "accurate_passes",
+          "title": "Accurate passes",
+          "home": "233 (87%)",
+          "away": "150 (79%)",
+          "type": "text"
+        },
+        {
+          "key": "yellow_cards",
+          "title": "Yellow cards",
+          "home": 2,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "corners",
+          "title": "Corners",
+          "home": 2,
+          "away": 5,
+          "type": "text"
+        }
+      ],
+      "Shots": [
+        {
+          "key": "shots",
+          "title": "Shots",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 7,
+          "away": 5,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOffTarget",
+          "title": "Shots off target",
+          "home": 5,
+          "away": 2,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 2,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "blocked_shots",
+          "title": "Blocked shots",
+          "home": 0,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "shots_woodwork",
+          "title": "Hit woodwork",
+          "home": 0,
+          "away": 1,
+          "type": "text"
+        },
+        {
+          "key": "shots_inside_box",
+          "title": "Shots inside box",
+          "home": 5,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "shots_outside_box",
+          "title": "Shots outside box",
+          "home": 2,
+          "away": 2,
+          "type": "text"
+        }
+      ],
+      "Expected goals (xG)": [
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "expected_goals",
+          "title": "Expected goals (xG)",
+          "home": "0.58",
+          "away": "0.18",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_open_play",
+          "title": "xG open play",
+          "home": "0.53",
+          "away": "0.07",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_set_play",
+          "title": "xG set play",
+          "home": "0.05",
+          "away": "0.11",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_non_penalty",
+          "title": "xG non-penalty",
+          "home": "0.58",
+          "away": "0.18",
+          "type": "text"
+        },
+        {
+          "key": "expected_goals_on_target",
+          "title": "xG on target (xGOT)",
+          "home": "0.63",
+          "away": "0.00",
+          "type": "text"
+        }
+      ],
+      "Passes": [
+        {
+          "key": "passes",
+          "title": "Passes",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "passes",
+          "title": "Passes",
+          "home": 268,
+          "away": 189,
+          "type": "text"
+        },
+        {
+          "key": "accurate_passes",
+          "title": "Accurate passes",
+          "home": "233 (87%)",
+          "away": "150 (79%)",
+          "type": "text"
+        },
+        {
+          "key": "own_half_passes",
+          "title": "Own half",
+          "home": 139,
+          "away": 74,
+          "type": "text"
+        },
+        {
+          "key": "opposition_half_passes",
+          "title": "Opposition half",
+          "home": 94,
+          "away": 76,
+          "type": "text"
+        },
+        {
+          "key": "long_balls_accurate",
+          "title": "Accurate long balls",
+          "home": "16 (64%)",
+          "away": "15 (63%)",
+          "type": "text"
+        },
+        {
+          "key": "accurate_crosses",
+          "title": "Accurate crosses",
+          "home": "1 (25%)",
+          "away": "2 (22%)",
+          "type": "text"
+        },
+        {
+          "key": "player_throws",
+          "title": "Throws",
+          "home": 7,
+          "away": 7,
+          "type": "text"
+        },
+        {
+          "key": "touches_opp_box",
+          "title": "Touches in opposition box",
+          "home": 17,
+          "away": 8,
+          "type": "text"
+        },
+        {
+          "key": "Offsides",
+          "title": "Offsides",
+          "home": 0,
+          "away": 0,
+          "type": "text"
+        }
+      ],
+      "Defence": [
+        {
+          "key": "defense",
+          "title": "Defence",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "matchstats.headers.tackles",
+          "title": "Tackles",
+          "home": 10,
+          "away": 9,
+          "type": "text"
+        },
+        {
+          "key": "interceptions",
+          "title": "Interceptions",
+          "home": 5,
+          "away": 6,
+          "type": "text"
+        },
+        {
+          "key": "shot_blocks",
+          "title": "Blocks",
+          "home": 3,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "clearances",
+          "title": "Clearances",
+          "home": 9,
+          "away": 10,
+          "type": "text"
+        },
+        {
+          "key": "keeper_saves",
+          "title": "Keeper saves",
+          "home": 0,
+          "away": 1,
+          "type": "text"
+        }
+      ],
+      "Duels": [
+        {
+          "key": "duels",
+          "title": "Duels",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "duel_won",
+          "title": "Duels won",
+          "home": 32,
+          "away": 29,
+          "type": "text"
+        },
+        {
+          "key": "ground_duels_won",
+          "title": "Ground duels won",
+          "home": "25 (53%)",
+          "away": "22 (47%)",
+          "type": "text"
+        },
+        {
+          "key": "aerials_won",
+          "title": "Aerial duels won",
+          "home": "7 (50%)",
+          "away": "7 (50%)",
+          "type": "text"
+        },
+        {
+          "key": "dribbles_succeeded",
+          "title": "Successful dribbles",
+          "home": "4 (50%)",
+          "away": "8 (73%)",
+          "type": "text"
+        }
+      ],
+      "Discipline": [
+        {
+          "key": "discipline",
+          "title": "Discipline",
+          "home": null,
+          "away": null,
+          "type": "title"
+        },
+        {
+          "key": "yellow_cards",
+          "title": "Yellow cards",
+          "home": 2,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "red_cards",
+          "title": "Red cards",
+          "home": 0,
+          "away": 0,
+          "type": "text"
+        },
+        {
+          "key": "fouls",
+          "title": "Fouls committed",
+          "home": 5,
+          "away": 11,
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "injuries_and_availability": [
+    {
+      "player_id": "488412",
+      "name": "Clément Lenglet",
+      "team_side": "home",
+      "team_name": "Benfica",
+      "category": "suspension",
+      "reason": "suspension",
+      "expected_return": "Mid October 2026"
+    },
+    {
+      "player_id": "1190493",
+      "name": "Alioune Ndoye",
+      "team_side": "away",
+      "team_name": "Vitória de Guimarães",
+      "category": "suspension",
+      "reason": "suspension",
+      "expected_return": "Late October 2026"
+    }
+  ],
+  "suspensions": [
+    {
+      "player_id": "488412",
+      "name": "Clément Lenglet",
+      "team_side": "home",
+      "team_name": "Benfica",
+      "category": "suspension",
+      "reason": "suspension",
+      "expected_return": "Mid October 2026"
+    },
+    {
+      "player_id": "1190493",
+      "name": "Alioune Ndoye",
+      "team_side": "away",
+      "team_name": "Vitória de Guimarães",
+      "category": "suspension",
+      "reason": "suspension",
+      "expected_return": "Late October 2026"
+    }
+  ],
+  "team_news": [
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Have scored 13 goals in their last 5 matches",
+      "team_id": 9772
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Benfica haven't lost to Vitória de Guimarães in their last 33 meetings (27W, 6D).",
+      "team_id": 9772
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Vangelis Pavlidis is the competition's top scorer (8)",
+      "team_id": 9772
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Have scored 3 goals in their last 5 matches",
+      "team_id": 7844
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Gustavo Silva has the most shots on target per match for Vitória de Guimarães (1.2)",
+      "team_id": 7844
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Tony Strata has created the most big chances for Vitória de Guimarães (3)",
+      "team_id": 7844
+    },
+    {
+      "section": "QAData",
+      "title": "Who won between Benfica and Vitória de Guimarães on Sun, 11 Oct 2026 17:00:00 GMT?",
+      "text": "Benfica won 2–0 over Vitória de Guimarães on Sun, 11 Oct 2026 17:00:00 GMT.",
+      "team_id": null
+    }
+  ],
+  "lineups_and_formations": {
+    "lineup_type": "standard",
+    "source": "enetpulse",
+    "home": {
+      "formation": "4-2-3-1",
+      "coach": "Marco Silva",
+      "starters": [
+        {
+          "player_id": "1201004",
+          "name": "Samuel Soares",
+          "team_side": "home",
+          "role": "starter",
+          "position": 0,
+          "shirt_number": "24",
+          "rating": 6.7,
+          "captain": null
+        },
+        {
+          "player_id": "734287",
+          "name": "Alexander Bah",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "6",
+          "rating": 6.4,
+          "captain": null
+        },
+        {
+          "player_id": "1318686",
+          "name": "Alessandro Circati",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "3",
+          "rating": 7.7,
+          "captain": null
+        },
+        {
+          "player_id": "1187283",
+          "name": "Tomás Araújo",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "44",
+          "rating": 7.7,
+          "captain": true
+        },
+        {
+          "player_id": "1085674",
+          "name": "Samuel Dahl",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "26",
+          "rating": 8.7,
+          "captain": null
+        },
+        {
+          "player_id": "930065",
+          "name": "Leandro Barreiro",
+          "team_side": "home",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "18",
+          "rating": 6.7,
+          "captain": null
+        },
+        {
+          "player_id": "524434",
+          "name": "João Palhinha",
+          "team_side": "home",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "36",
+          "rating": 6.5,
+          "captain": null
+        },
+        {
+          "player_id": "477023",
+          "name": "Rafa Silva",
+          "team_side": "home",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "27",
+          "rating": 6.6,
+          "captain": null
+        },
+        {
+          "player_id": "1363660",
+          "name": "Gianluca Prestianni",
+          "team_side": "home",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "25",
+          "rating": 8.2,
+          "captain": null
+        },
+        {
+          "player_id": "1228558",
+          "name": "Andreas Schjelderup",
+          "team_side": "home",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "21",
+          "rating": 7.7,
+          "captain": null
+        },
+        {
+          "player_id": "637749",
+          "name": "Vangelis Pavlidis",
+          "team_side": "home",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "14",
+          "rating": 8.2,
+          "captain": null
+        }
+      ],
+      "substitutes": [
+        {
+          "player_id": "310768",
+          "name": "Fredrik Aursnes",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "8",
+          "rating": 6.4,
+          "captain": null
+        },
+        {
+          "player_id": "1486264",
+          "name": "Claudio Echeverri",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "30",
+          "rating": 7.6,
+          "captain": null
+        },
+        {
+          "player_id": "1192398",
+          "name": "Georgiy Sudakov",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "10",
+          "rating": 7.4,
+          "captain": null
+        },
+        {
+          "player_id": "688876",
+          "name": "Dodi Lukébakio",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "11",
+          "rating": 6.7,
+          "captain": null
+        },
+        {
+          "player_id": "1088066",
+          "name": "Jhon Durán",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "22",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1022350",
+          "name": "Anatoliy Trubin",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 0,
+          "shirt_number": "1",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1817871",
+          "name": "Gabriel Índio",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "33",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1079500",
+          "name": "Souffian El Karouani",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "34",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1843149",
+          "name": "José Neto",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "62",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1198071",
+          "name": "Manu Silva",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "16",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1704818",
+          "name": "Tiago Freitas",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "88",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1760687",
+          "name": "Anísio Cabral",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "72",
+          "rating": null,
+          "captain": null
+        }
+      ]
+    },
+    "away": {
+      "formation": "4-2-3-1",
+      "coach": "Tiago Margarido",
+      "starters": [
+        {
+          "player_id": "1117055",
+          "name": "Oliwier Zych",
+          "team_side": "away",
+          "role": "starter",
+          "position": 0,
+          "shirt_number": "48",
+          "rating": 6.6,
+          "captain": null
+        },
+        {
+          "player_id": "1463449",
+          "name": "Tony Strata",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "23",
+          "rating": 7.4,
+          "captain": null
+        },
+        {
+          "player_id": "861962",
+          "name": "Toni Borevković",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "21",
+          "rating": 6.1,
+          "captain": null
+        },
+        {
+          "player_id": "1709721",
+          "name": "Thiago Balieiro",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "28",
+          "rating": 6.2,
+          "captain": null
+        },
+        {
+          "player_id": "1285528",
+          "name": "João Mendes",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "13",
+          "rating": 6.7,
+          "captain": null
+        },
+        {
+          "player_id": "1327518",
+          "name": "Lohann Doucet",
+          "team_side": "away",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "44",
+          "rating": 6.1,
+          "captain": null
+        },
+        {
+          "player_id": "1413628",
+          "name": "Gonçalo Nogueira",
+          "team_side": "away",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "8",
+          "rating": 7.3,
+          "captain": null
+        },
+        {
+          "player_id": "1793477",
+          "name": "Miguel Nogueira",
+          "team_side": "away",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "17",
+          "rating": 6.3,
+          "captain": null
+        },
+        {
+          "player_id": "667952",
+          "name": "Samu",
+          "team_side": "away",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "20",
+          "rating": 7.2,
+          "captain": true
+        },
+        {
+          "player_id": "1692879",
+          "name": "Oumar Camara",
+          "team_side": "away",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "7",
+          "rating": 6.3,
+          "captain": null
+        },
+        {
+          "player_id": "766730",
+          "name": "Arnel Jakupović",
+          "team_side": "away",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "9",
+          "rating": 6.4,
+          "captain": null
+        }
+      ],
+      "substitutes": [
+        {
+          "player_id": "1372284",
+          "name": "Beni",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "16",
+          "rating": 6.5,
+          "captain": null
+        },
+        {
+          "player_id": "1165477",
+          "name": "Telmo Arcanjo",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "18",
+          "rating": 5.8,
+          "captain": null
+        },
+        {
+          "player_id": "1553104",
+          "name": "Matija Mitrović",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "6",
+          "rating": 6.1,
+          "captain": null
+        },
+        {
+          "player_id": "1435443",
+          "name": "Patrick Ouotro",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "29",
+          "rating": 6.1,
+          "captain": null
+        },
+        {
+          "player_id": "1282445",
+          "name": "Maga",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "2",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1657950",
+          "name": "Lucas Furtado",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 0,
+          "shirt_number": "98",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1681988",
+          "name": "Ahmed Sidibé",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "5",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1793482",
+          "name": "Francisco Dias",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "82",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1323629",
+          "name": "Óscar Rivas",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "4",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "892751",
+          "name": "Alan",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "10",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1797877",
+          "name": "Santiago Verdi",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "56",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1388225",
+          "name": "Victor Andersson",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "19",
+          "rating": null,
+          "captain": null
+        }
+      ]
+    }
+  },
+  "player_statistics": [
+    {
+      "player_id": "310768",
+      "name": "Fredrik Aursnes",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.43,
+        "Minutes played": 29,
+        "Goals": 0,
+        "Assists": 0,
+        "Accurate passes": 18,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 3,
+        "Touches": 24,
+        "Touches in opposition box": 0,
+        "Passes into final third": 3,
+        "Accurate long balls": 0,
+        "Dispossessed": 0,
+        "Tackles": 0,
+        "Blocks": 1,
+        "Clearances": 1,
+        "Interceptions": 1,
+        "Recoveries": 0,
+        "Dribbled past": 0,
+        "Aerial duels won": 1,
+        "Was fouled": null,
+        "Fouls committed": 0,
+        "Duels won": 1
+      }
+    },
+    {
+      "player_id": "477023",
+      "name": "Rafa Silva",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.56,
+        "Minutes played": 73,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.44,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.06,
+        "xG + xA": 0.5,
+        "Total shots": 3,
+        "Accurate passes": 19,
+        "Chances created": 1,
+        "Shots on target": 0,
+        "Shots off target": 2,
+        "Blocked shots": 1,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 1,
+        "Big chances missed": 1,
+        "Hit woodwork": 1,
+        "Touches": 41,
+        "Touches in opposition box": 7,
+        "Successful dribbles": 1,
+        "Passes into final third": 1,
+        "Dispossessed": 6,
+        "xG Non-penalty": 0.44,
+        "Tackles": 1,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 4,
+        "Dribbled past": 1,
+        "Ground duels won": 3,
+        "Aerial duels won": 0,
+        "Was fouled": 1,
+        "Fouls committed": 0,
+        "Duels won": 3,
+        "Duels lost": 9
+      }
+    },
+    {
+      "player_id": "524434",
+      "name": "João Palhinha",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.54,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.03,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.02,
+        "xG + xA": 0.05,
+        "Total shots": 1,
+        "Accurate passes": 43,
+        "Chances created": 1,
+        "Shots on target": 0,
+        "Shots off target": 1,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 2,
+        "Touches": 66,
+        "Touches in opposition box": 1,
+        "Successful dribbles": 1,
+        "Passes into final third": 7,
+        "Accurate long balls": 1,
+        "Dispossessed": 3,
+        "xG Non-penalty": 0.03,
+        "Tackles": 2,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 1,
+        "Dribbled past": 6,
+        "Ground duels won": 6,
+        "Aerial duels won": 1,
+        "Was fouled": 3,
+        "Fouls committed": 1,
+        "Duels won": 7,
+        "Duels lost": 12
+      }
+    },
+    {
+      "player_id": "637749",
+      "name": "Vangelis Pavlidis",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 8.22,
+        "Minutes played": 82,
+        "Goals": 0,
+        "Assists": 1,
+        "Expected goals (xG)": 0.24,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.17,
+        "xG + xA": 0.41000000000000003,
+        "Total shots": 4,
+        "Accurate passes": 22,
+        "Chances created": 3,
+        "Big chances created": 1,
+        "Shots on target": 0,
+        "Shots off target": 2,
+        "Blocked shots": 2,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 1,
+        "Touches": 47,
+        "Touches in opposition box": 10,
+        "Successful dribbles": 1,
+        "Passes into final third": 3,
+        "Accurate crosses": 2,
+        "Accurate long balls": 0,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.24,
+        "Tackles": 1,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 6,
+        "Dribbled past": 0,
+        "Ground duels won": 5,
+        "Aerial duels won": 4,
+        "Was fouled": 3,
+        "Fouls committed": 0,
+        "Duels won": 9,
+        "Duels lost": 2
+      }
+    },
+    {
+      "player_id": "667952",
+      "name": "Samu",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.23,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.18,
+        "xG + xA": 0.18,
+        "Accurate passes": 26,
+        "Chances created": 4,
+        "Shotmap": 0,
+        "Defensive actions": 4,
+        "Touches": 55,
+        "Touches in opposition box": 1,
+        "Successful dribbles": 1,
+        "Passes into final third": 8,
+        "Accurate crosses": 3,
+        "Accurate long balls": 1,
+        "Corners": 4,
+        "Dispossessed": 0,
+        "Tackles": 2,
+        "Blocks": 0,
+        "Clearances": 1,
+        "Interceptions": 1,
+        "Recoveries": 2,
+        "Dribbled past": 1,
+        "Ground duels won": 5,
+        "Aerial duels won": 2,
+        "Was fouled": 2,
+        "Fouls committed": 4,
+        "Duels won": 7,
+        "Duels lost": 6
+      }
+    },
+    {
+      "player_id": "688876",
+      "name": "Dodi Lukébakio",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.65,
+        "Minutes played": 17,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.03,
+        "xG + xA": 0.03,
+        "Accurate passes": 8,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 0,
+        "Touches": 15,
+        "Touches in opposition box": 3,
+        "Successful dribbles": 2,
+        "Dispossessed": 0,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 1,
+        "Dribbled past": 0,
+        "Ground duels won": 4,
+        "Aerial duels won": 1,
+        "Was fouled": 2,
+        "Fouls committed": 0,
+        "Duels won": 5,
+        "Duels lost": 1
+      }
+    },
+    {
+      "player_id": "734287",
+      "name": "Alexander Bah",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.41,
+        "Minutes played": 73,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.07,
+        "xG + xA": 0.07,
+        "Accurate passes": 23,
+        "Chances created": 1,
+        "Shotmap": 0,
+        "Defensive actions": 0,
+        "Touches": 43,
+        "Touches in opposition box": 0,
+        "Passes into final third": 5,
+        "Accurate crosses": 0,
+        "Accurate long balls": 1,
+        "Dispossessed": 2,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 3,
+        "Dribbled past": 1,
+        "Ground duels won": 1,
+        "Aerial duels won": 0,
+        "Was fouled": 1,
+        "Fouls committed": 1,
+        "Duels won": 1,
+        "Duels lost": 6
+      }
+    },
+    {
+      "player_id": "766730",
+      "name": "Arnel Jakupović",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.39,
+        "Minutes played": 73,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.2,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.21000000000000002,
+        "Total shots": 3,
+        "Accurate passes": 22,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 3,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 2,
+        "Touches": 40,
+        "Touches in opposition box": 3,
+        "Successful dribbles": 3,
+        "Passes into final third": 4,
+        "Accurate long balls": 0,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.2,
+        "Tackles": 0,
+        "Blocks": 2,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 2,
+        "Dribbled past": 0,
+        "Ground duels won": 3,
+        "Aerial duels won": 1,
+        "Was fouled": null,
+        "Fouls committed": 1,
+        "Duels won": 4,
+        "Duels lost": 4
+      }
+    },
+    {
+      "player_id": "861962",
+      "name": "Toni Borevković",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.1,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Accurate passes": 22,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 9,
+        "Touches": 36,
+        "Touches in opposition box": 0,
+        "Passes into final third": 1,
+        "Accurate long balls": 1,
+        "Dispossessed": 0,
+        "Tackles": 2,
+        "Blocks": 0,
+        "Clearances": 5,
+        "Headed clearance": 2,
+        "Interceptions": 2,
+        "Recoveries": 2,
+        "Dribbled past": 1,
+        "Ground duels won": 2,
+        "Aerial duels won": 0,
+        "Was fouled": null,
+        "Fouls committed": 1,
+        "Duels won": 2,
+        "Duels lost": 4
+      }
+    },
+    {
+      "player_id": "892751",
+      "name": "Alan",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "930065",
+      "name": "Leandro Barreiro",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.65,
+        "Minutes played": 61,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.27,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.28,
+        "Total shots": 3,
+        "Accurate passes": 11,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 2,
+        "Blocked shots": 1,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 3,
+        "Touches": 31,
+        "Touches in opposition box": 4,
+        "Successful dribbles": 1,
+        "Passes into final third": 3,
+        "Accurate long balls": 0,
+        "Dispossessed": 1,
+        "xG Non-penalty": 0.27,
+        "Tackles": 1,
+        "Blocks": 1,
+        "Clearances": 0,
+        "Interceptions": 1,
+        "Recoveries": 0,
+        "Dribbled past": 0,
+        "Ground duels won": 4,
+        "Aerial duels won": 1,
+        "Was fouled": 2,
+        "Fouls committed": 3,
+        "Duels won": 5,
+        "Duels lost": 5
+      }
+    },
+    {
+      "player_id": "1022350",
+      "name": "Anatoliy Trubin",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": true,
+      "stats": {}
+    },
+    {
+      "player_id": "1079500",
+      "name": "Souffian El Karouani",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1085674",
+      "name": "Samuel Dahl",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 8.73,
+        "Minutes played": 90,
+        "Goals": 1,
+        "Assists": 0,
+        "Expected goals (xG)": 0.36,
+        "Expected goals on target (xGOT)": 0.62,
+        "Expected assists (xA)": 0.04,
+        "xG + xA": 0.39999999999999997,
+        "Total shots": 1,
+        "Accurate passes": 60,
+        "Chances created": 0,
+        "Shots on target": 1,
+        "Shots off target": 0,
+        "Shot accuracy": 1,
+        "Shotmap": 1,
+        "Defensive actions": 6,
+        "Touches": 91,
+        "Touches in opposition box": 4,
+        "Successful dribbles": 2,
+        "Passes into final third": 9,
+        "Accurate crosses": 0,
+        "Accurate long balls": 6,
+        "Corners": 1,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.36,
+        "Tackles": 4,
+        "Blocks": 0,
+        "Clearances": 1,
+        "Interceptions": 1,
+        "Recoveries": 5,
+        "Dribbled past": 2,
+        "Ground duels won": 7,
+        "Aerial duels won": 0,
+        "Was fouled": 1,
+        "Fouls committed": 0,
+        "Duels won": 7,
+        "Duels lost": 2
+      }
+    },
+    {
+      "player_id": "1088066",
+      "name": "Jhon Durán",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "Minutes played": 8,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.02,
+        "Expected goals on target (xGOT)": null,
+        "xG + xA": 0.02,
+        "Total shots": 1,
+        "Accurate passes": 5,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 1,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 0,
+        "Touches": 9,
+        "Touches in opposition box": 0,
+        "Accurate long balls": 0,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.02,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 1,
+        "Dribbled past": 0,
+        "Ground duels won": 0,
+        "Aerial duels won": 0,
+        "Was fouled": null,
+        "Fouls committed": 1,
+        "Duels lost": 1
+      }
+    },
+    {
+      "player_id": "1117055",
+      "name": "Oliwier Zych",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": true,
+      "stats": {
+        "FotMob rating": 6.58,
+        "Minutes played": 90,
+        "Saves": 3,
+        "Goals conceded": 2,
+        "xGOT faced": 1.82,
+        "Goals prevented": -0.18,
+        "Shotmap": 1,
+        "Accurate passes": 15,
+        "Accurate long balls": 7,
+        "Diving save": 2,
+        "Saves inside box": 3,
+        "Acted as sweeper": 1,
+        "Punches": 0,
+        "Throws": 2,
+        "High claim": 0,
+        "Recoveries": 10,
+        "Clearances": 2,
+        "Touches": 36,
+        "Defensive actions": 2,
+        "Was fouled": null,
+        "Fouls committed": 0,
+        "Tackles": 0,
+        "Passes into final third": 10,
+        "Interceptions": 0
+      }
+    },
+    {
+      "player_id": "1165477",
+      "name": "Telmo Arcanjo",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 5.81,
+        "Minutes played": 23,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.01,
+        "Accurate passes": 7,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 0,
+        "Touches": 16,
+        "Touches in opposition box": 0,
+        "Successful dribbles": 0,
+        "Passes into final third": 1,
+        "Accurate crosses": 0,
+        "Corners": 2,
+        "Dispossessed": 1,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 1,
+        "Dribbled past": 1,
+        "Ground duels won": 0,
+        "Aerial duels won": 0,
+        "Was fouled": null,
+        "Fouls committed": 0,
+        "Duels lost": 3
+      }
+    },
+    {
+      "player_id": "1187283",
+      "name": "Tomás Araújo",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.67,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.14,
+        "xG + xA": 0.14,
+        "Accurate passes": 85,
+        "Chances created": 1,
+        "Big chances created": 1,
+        "Shotmap": 0,
+        "Defensive actions": 6,
+        "Touches": 101,
+        "Touches in opposition box": 1,
+        "Passes into final third": 12,
+        "Accurate long balls": 10,
+        "Dispossessed": 0,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 5,
+        "Headed clearance": 4,
+        "Interceptions": 1,
+        "Recoveries": 2,
+        "Dribbled past": 0,
+        "Ground duels won": 0,
+        "Aerial duels won": 5,
+        "Was fouled": null,
+        "Fouls committed": 1,
+        "Duels won": 5,
+        "Duels lost": 3
+      }
+    },
+    {
+      "player_id": "1192398",
+      "name": "Georgiy Sudakov",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.38,
+        "Minutes played": 17,
+        "Goals": 1,
+        "Assists": 0,
+        "Expected goals (xG)": 0.1,
+        "Expected goals on target (xGOT)": 0.13,
+        "Expected assists (xA)": 0.05,
+        "xG + xA": 0.15000000000000002,
+        "Total shots": 1,
+        "Accurate passes": 8,
+        "Chances created": 1,
+        "Shots on target": 1,
+        "Shots off target": 0,
+        "Shot accuracy": 1,
+        "Shotmap": 1,
+        "Defensive actions": 4,
+        "Touches": 17,
+        "Touches in opposition box": 2,
+        "Accurate crosses": 1,
+        "Corners": 1,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.1,
+        "Tackles": 1,
+        "Blocks": 1,
+        "Clearances": 1,
+        "Interceptions": 1,
+        "Recoveries": 0,
+        "Dribbled past": 0,
+        "Ground duels won": 2,
+        "Aerial duels won": 0,
+        "Was fouled": 1,
+        "Fouls committed": 1,
+        "Duels won": 2,
+        "Duels lost": 3
+      }
+    },
+    {
+      "player_id": "1198071",
+      "name": "Manu Silva",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1201004",
+      "name": "Samuel Soares",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": true,
+      "stats": {
+        "FotMob rating": 6.72,
+        "Minutes played": 90,
+        "Saves": 0,
+        "Goals conceded": 0,
+        "Shotmap": 0,
+        "Accurate passes": 22,
+        "Accurate long balls": 10,
+        "Diving save": 0,
+        "Saves inside box": 0,
+        "Acted as sweeper": 0,
+        "Punches": 0,
+        "Throws": 4,
+        "High claim": 0,
+        "Recoveries": 7,
+        "Clearances": 0,
+        "Touches": 29,
+        "Defensive actions": 0,
+        "Was fouled": null,
+        "Fouls committed": 0,
+        "Tackles": 0,
+        "Passes into final third": 2,
+        "Interceptions": 0
+      }
+    },
+    {
+      "player_id": "1228558",
+      "name": "Andreas Schjelderup",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.69,
+        "Minutes played": 61,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.56,
+        "Expected goals on target (xGOT)": 0.53,
+        "Expected assists (xA)": 0.21,
+        "xG + xA": 0.77,
+        "Total shots": 3,
+        "Accurate passes": 29,
+        "Chances created": 4,
+        "Shots on target": 1,
+        "Shots off target": 1,
+        "Blocked shots": 1,
+        "Shot accuracy": 1,
+        "Shotmap": 1,
+        "Defensive actions": 2,
+        "Big chances missed": 2,
+        "Touches": 51,
+        "Touches in opposition box": 5,
+        "Passes into final third": 2,
+        "Accurate crosses": 1,
+        "Accurate long balls": 3,
+        "Corners": 4,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.56,
+        "Tackles": 2,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 4,
+        "Dribbled past": 2,
+        "Ground duels won": 5,
+        "Aerial duels won": 0,
+        "Was fouled": 3,
+        "Fouls committed": 0,
+        "Duels won": 5,
+        "Duels lost": 2
+      }
+    },
+    {
+      "player_id": "1282445",
+      "name": "Maga",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "Minutes played": 9,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.01,
+        "Accurate passes": 5,
+        "Chances created": 1,
+        "Shotmap": 0,
+        "Defensive actions": 1,
+        "Touches": 7,
+        "Touches in opposition box": 0,
+        "Passes into final third": 2,
+        "Accurate long balls": 1,
+        "Dispossessed": 1,
+        "Tackles": 1,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 1,
+        "Dribbled past": 0,
+        "Ground duels won": 1,
+        "Aerial duels won": 0,
+        "Was fouled": null,
+        "Fouls committed": 0,
+        "Duels won": 1,
+        "Duels lost": 1
+      }
+    },
+    {
+      "player_id": "1285528",
+      "name": "João Mendes",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.7,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.02,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.03,
+        "xG + xA": 0.05,
+        "Total shots": 1,
+        "Accurate passes": 23,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 0,
+        "Blocked shots": 1,
+        "Shotmap": 1,
+        "Defensive actions": 15,
+        "Touches": 57,
+        "Touches in opposition box": 0,
+        "Passes into final third": 5,
+        "Accurate crosses": 1,
+        "Accurate long balls": 2,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.02,
+        "Tackles": 5,
+        "Blocks": 2,
+        "Clearances": 6,
+        "Headed clearance": 3,
+        "Interceptions": 2,
+        "Recoveries": 6,
+        "Dribbled past": 2,
+        "Ground duels won": 5,
+        "Aerial duels won": 1,
+        "Was fouled": null,
+        "Fouls committed": 3,
+        "Duels won": 6,
+        "Duels lost": 8
+      }
+    },
+    {
+      "player_id": "1318686",
+      "name": "Alessandro Circati",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.71,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.03,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.04,
+        "Total shots": 2,
+        "Accurate passes": 70,
+        "Chances created": 1,
+        "Shots on target": 0,
+        "Shots off target": 2,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 8,
+        "Touches": 94,
+        "Touches in opposition box": 4,
+        "Passes into final third": 5,
+        "Accurate long balls": 1,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.03,
+        "Tackles": 1,
+        "Blocks": 0,
+        "Clearances": 7,
+        "Headed clearance": 2,
+        "Interceptions": 0,
+        "Recoveries": 5,
+        "Dribbled past": 0,
+        "Ground duels won": 1,
+        "Aerial duels won": 2,
+        "Was fouled": null,
+        "Fouls committed": 0,
+        "Duels won": 3,
+        "Duels lost": 1
+      }
+    },
+    {
+      "player_id": "1323629",
+      "name": "Óscar Rivas",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1327518",
+      "name": "Lohann Doucet",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.06,
+        "Minutes played": 66,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.01,
+        "Accurate passes": 15,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 7,
+        "Touches": 26,
+        "Touches in opposition box": 0,
+        "Passes into final third": 3,
+        "Accurate long balls": 3,
+        "Dispossessed": 0,
+        "Tackles": 0,
+        "Blocks": 1,
+        "Clearances": 4,
+        "Headed clearance": 1,
+        "Interceptions": 2,
+        "Recoveries": 0,
+        "Dribbled past": 0,
+        "Ground duels won": 0,
+        "Aerial duels won": 0,
+        "Was fouled": null,
+        "Fouls committed": 2,
+        "Duels lost": 3
+      }
+    },
+    {
+      "player_id": "1363660",
+      "name": "Gianluca Prestianni",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 8.17,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.2,
+        "Expected goals on target (xGOT)": 0.04,
+        "Expected assists (xA)": 0.4,
+        "xG + xA": 0.6000000000000001,
+        "Total shots": 3,
+        "Accurate passes": 39,
+        "Chances created": 5,
+        "Big chances created": 2,
+        "Shots on target": 1,
+        "Shots off target": 1,
+        "Blocked shots": 1,
+        "Shot accuracy": 1,
+        "Shotmap": 1,
+        "Defensive actions": 3,
+        "Touches": 76,
+        "Touches in opposition box": 7,
+        "Successful dribbles": 2,
+        "Passes into final third": 2,
+        "Accurate crosses": 3,
+        "Accurate long balls": 0,
+        "Corners": 4,
+        "Dispossessed": 3,
+        "xG Non-penalty": 0.2,
+        "Tackles": 2,
+        "Blocks": 0,
+        "Clearances": 1,
+        "Headed clearance": 1,
+        "Interceptions": 0,
+        "Recoveries": 8,
+        "Dribbled past": 1,
+        "Ground duels won": 8,
+        "Aerial duels won": 0,
+        "Was fouled": 4,
+        "Fouls committed": 1,
+        "Duels won": 8,
+        "Duels lost": 8
+      }
+    },
+    {
+      "player_id": "1372284",
+      "name": "Beni",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.45,
+        "Minutes played": 24,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.01,
+        "Accurate passes": 16,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 2,
+        "Touches": 29,
+        "Touches in opposition box": 0,
+        "Successful dribbles": 3,
+        "Passes into final third": 3,
+        "Accurate long balls": 0,
+        "Dispossessed": 2,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 1,
+        "Interceptions": 1,
+        "Recoveries": 2,
+        "Dribbled past": 0,
+        "Ground duels won": 3,
+        "Aerial duels won": 1,
+        "Was fouled": null,
+        "Fouls committed": 2,
+        "Duels won": 4,
+        "Duels lost": 4
+      }
+    },
+    {
+      "player_id": "1388225",
+      "name": "Victor Andersson",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1413628",
+      "name": "Gonçalo Nogueira",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.26,
+        "Minutes played": 73,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.02,
+        "xG + xA": 0.02,
+        "Accurate passes": 15,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 8,
+        "Touches": 33,
+        "Touches in opposition box": 0,
+        "Successful dribbles": 1,
+        "Passes into final third": 5,
+        "Accurate long balls": 2,
+        "Dispossessed": 1,
+        "Tackles": 6,
+        "Blocks": 0,
+        "Clearances": 2,
+        "Headed clearance": 2,
+        "Interceptions": 0,
+        "Recoveries": 3,
+        "Dribbled past": 0,
+        "Ground duels won": 11,
+        "Aerial duels won": 1,
+        "Was fouled": 4,
+        "Fouls committed": 2,
+        "Duels won": 12,
+        "Duels lost": 4
+      }
+    },
+    {
+      "player_id": "1435443",
+      "name": "Patrick Ouotro",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.08,
+        "Minutes played": 17,
+        "Goals": 0,
+        "Assists": 0,
+        "Accurate passes": 2,
+        "Chances created": 0,
+        "Shotmap": 0,
+        "Defensive actions": 0,
+        "Touches": 6,
+        "Touches in opposition box": 0,
+        "Dispossessed": 0,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 0,
+        "Dribbled past": 0,
+        "Ground duels won": 0,
+        "Aerial duels won": 2,
+        "Was fouled": null,
+        "Fouls committed": 1,
+        "Duels won": 2,
+        "Duels lost": 1
+      }
+    },
+    {
+      "player_id": "1463449",
+      "name": "Tony Strata",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.36,
+        "Minutes played": 81,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected assists (xA)": 0.02,
+        "xG + xA": 0.02,
+        "Accurate passes": 21,
+        "Chances created": 1,
+        "Shotmap": 0,
+        "Defensive actions": 9,
+        "Touches": 54,
+        "Touches in opposition box": 1,
+        "Successful dribbles": 2,
+        "Passes into final third": 2,
+        "Accurate crosses": 1,
+        "Dispossessed": 0,
+        "Offsides": 1,
+        "Tackles": 3,
+        "Blocks": 0,
+        "Clearances": 3,
+        "Headed clearance": 1,
+        "Interceptions": 3,
+        "Recoveries": 9,
+        "Dribbled past": 0,
+        "Ground duels won": 6,
+        "Aerial duels won": 0,
+        "Was fouled": 1,
+        "Fouls committed": 2,
+        "Duels won": 6,
+        "Duels lost": 3
+      }
+    },
+    {
+      "player_id": "1486264",
+      "name": "Claudio Echeverri",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 7.6,
+        "Minutes played": 29,
+        "Goals": 0,
+        "Assists": 1,
+        "Expected goals (xG)": 0.21,
+        "Expected goals on target (xGOT)": 0.5,
+        "Expected assists (xA)": 0.09,
+        "xG + xA": 0.3,
+        "Total shots": 1,
+        "Accurate passes": 14,
+        "Chances created": 1,
+        "Shots on target": 1,
+        "Shots off target": 0,
+        "Shot accuracy": 1,
+        "Shotmap": 1,
+        "Defensive actions": 1,
+        "Big chances missed": 1,
+        "Touches": 25,
+        "Touches in opposition box": 3,
+        "Successful dribbles": 1,
+        "Passes into final third": 3,
+        "Accurate long balls": 1,
+        "Corners": 1,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.21,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 1,
+        "Recoveries": 2,
+        "Dribbled past": 1,
+        "Ground duels won": 3,
+        "Aerial duels won": 0,
+        "Was fouled": 2,
+        "Fouls committed": 0,
+        "Duels won": 3,
+        "Duels lost": 1
+      }
+    },
+    {
+      "player_id": "1553104",
+      "name": "Matija Mitrović",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.07,
+        "Minutes played": 17,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.02,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.03,
+        "Total shots": 1,
+        "Accurate passes": 15,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 0,
+        "Blocked shots": 1,
+        "Shotmap": 1,
+        "Defensive actions": 0,
+        "Touches": 20,
+        "Touches in opposition box": 0,
+        "Passes into final third": 2,
+        "Accurate long balls": 1,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.02,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 0,
+        "Interceptions": 0,
+        "Recoveries": 2,
+        "Dribbled past": 1,
+        "Ground duels won": 1,
+        "Aerial duels won": 0,
+        "Was fouled": 1,
+        "Fouls committed": 0,
+        "Duels won": 1,
+        "Duels lost": 2
+      }
+    },
+    {
+      "player_id": "1657950",
+      "name": "Lucas Furtado",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": true,
+      "stats": {}
+    },
+    {
+      "player_id": "1681988",
+      "name": "Ahmed Sidibé",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1692879",
+      "name": "Oumar Camara",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.31,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.05,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.01,
+        "xG + xA": 0.060000000000000005,
+        "Total shots": 1,
+        "Accurate passes": 14,
+        "Chances created": 1,
+        "Shots on target": 0,
+        "Shots off target": 0,
+        "Blocked shots": 1,
+        "Shotmap": 1,
+        "Defensive actions": 3,
+        "Touches": 35,
+        "Touches in opposition box": 6,
+        "Successful dribbles": 1,
+        "Passes into final third": 1,
+        "Dispossessed": 2,
+        "Offsides": 1,
+        "xG Non-penalty": 0.05,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 2,
+        "Headed clearance": 1,
+        "Interceptions": 1,
+        "Recoveries": 3,
+        "Dribbled past": 1,
+        "Ground duels won": 2,
+        "Aerial duels won": 3,
+        "Was fouled": 1,
+        "Fouls committed": 0,
+        "Duels won": 5,
+        "Duels lost": 8
+      }
+    },
+    {
+      "player_id": "1704818",
+      "name": "Tiago Freitas",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1709721",
+      "name": "Thiago Balieiro",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.24,
+        "Minutes played": 90,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.04,
+        "Expected goals on target (xGOT)": null,
+        "xG + xA": 0.04,
+        "Total shots": 1,
+        "Accurate passes": 30,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 1,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 9,
+        "Touches": 42,
+        "Touches in opposition box": 1,
+        "Dispossessed": 0,
+        "xG Non-penalty": 0.04,
+        "Tackles": 2,
+        "Blocks": 1,
+        "Clearances": 3,
+        "Interceptions": 3,
+        "Recoveries": 4,
+        "Dribbled past": 2,
+        "Ground duels won": 2,
+        "Aerial duels won": 0,
+        "Was fouled": null,
+        "Fouls committed": 4,
+        "Duels won": 2,
+        "Duels lost": 6
+      }
+    },
+    {
+      "player_id": "1760687",
+      "name": "Anísio Cabral",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1793477",
+      "name": "Miguel Nogueira",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {
+        "FotMob rating": 6.27,
+        "Minutes played": 67,
+        "Goals": 0,
+        "Assists": 0,
+        "Expected goals (xG)": 0.1,
+        "Expected goals on target (xGOT)": null,
+        "Expected assists (xA)": 0.03,
+        "xG + xA": 0.13,
+        "Total shots": 1,
+        "Accurate passes": 12,
+        "Chances created": 0,
+        "Shots on target": 0,
+        "Shots off target": 1,
+        "Shot accuracy": 0,
+        "Shotmap": 1,
+        "Defensive actions": 4,
+        "Touches": 39,
+        "Touches in opposition box": 1,
+        "Successful dribbles": 3,
+        "Passes into final third": 4,
+        "Accurate crosses": 0,
+        "Accurate long balls": 1,
+        "Dispossessed": 2,
+        "xG Non-penalty": 0.1,
+        "Tackles": 0,
+        "Blocks": 0,
+        "Clearances": 4,
+        "Interceptions": 0,
+        "Recoveries": 2,
+        "Dribbled past": 2,
+        "Ground duels won": 3,
+        "Aerial duels won": 1,
+        "Was fouled": null,
+        "Fouls committed": 1,
+        "Duels won": 4,
+        "Duels lost": 7
+      }
+    },
+    {
+      "player_id": "1793482",
+      "name": "Francisco Dias",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1797877",
+      "name": "Santiago Verdi",
+      "team_id": "7844",
+      "team_side": "away",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1817871",
+      "name": "Gabriel Índio",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {}
+    },
+    {
+      "player_id": "1843149",
+      "name": "José Neto",
+      "team_id": "9772",
+      "team_side": "home",
+      "is_goalkeeper": false,
+      "stats": {}
+    }
+  ],
+  "head_to_head": {
+    "summary": [
+      31,
+      7,
+      3
+    ],
+    "matches": [
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#5887806",
+        "time_utc": "2027-03-07T17:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": null,
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4844403",
+        "time_utc": "2026-03-21T18:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4844250",
+        "time_utc": "2025-11-01T20:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4539328",
+        "time_utc": "2025-04-19T19:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4539392",
+        "time_utc": "2024-12-07T18:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4233427",
+        "time_utc": "2024-02-11T20:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "2 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#4233268",
+        "time_utc": "2023-09-02T19:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "4 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3937558",
+        "time_utc": "2023-03-18T18:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "5 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3937406",
+        "time_utc": "2022-10-01T19:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3647201",
+        "time_utc": "2022-02-27T18:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3717768",
+        "time_utc": "2021-10-27T18:30:00.000Z",
+        "league": "League Cup Grp. A",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "3 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3647048",
+        "time_utc": "2021-09-25T17:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "1 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3421933",
+        "time_utc": "2021-05-19T19:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "1 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3421770",
+        "time_utc": "2021-02-05T19:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3492736",
+        "time_utc": "2020-12-16T21:00:00.000Z",
+        "league": "League Cup Grp. A",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3096963",
+        "time_utc": "2020-07-14T20:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "2 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3096810",
+        "time_utc": "2020-01-04T20:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#3174178",
+        "time_utc": "2019-09-25T18:00:00.000Z",
+        "league": "League Cup Grp. A",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2815324",
+        "time_utc": "2019-01-18T21:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2951411",
+        "time_utc": "2019-01-15T20:45:00.000Z",
+        "league": "Cup",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2815170",
+        "time_utc": "2018-08-10T19:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2559259",
+        "time_utc": "2018-03-31T17:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "2 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2559106",
+        "time_utc": "2017-11-05T18:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "1 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2511126",
+        "time_utc": "2017-08-05T19:50:00.000Z",
+        "league": "Super Cup",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2484723",
+        "time_utc": "2017-05-28T16:20:00.000Z",
+        "league": "Cup",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2302498",
+        "time_utc": "2017-05-13T17:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "5 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2406832",
+        "time_utc": "2017-01-10T21:15:00.000Z",
+        "league": "League Cup Grp. A",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2302345",
+        "time_utc": "2017-01-07T18:20:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2016093",
+        "time_utc": "2016-04-29T18:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#2015940",
+        "time_utc": "2016-01-02T18:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1750769",
+        "time_utc": "2015-05-17T17:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1750614",
+        "time_utc": "2015-01-10T17:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1498165",
+        "time_utc": "2014-02-24T20:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1498042",
+        "time_utc": "2013-09-22T17:00:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1441822",
+        "time_utc": "2013-05-26T16:15:00.000Z",
+        "league": "Cup",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1256413",
+        "time_utc": "2013-03-17T20:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "0 - 4",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1256548",
+        "time_utc": "2012-11-03T20:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1042976",
+        "time_utc": "2012-02-20T20:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1138427",
+        "time_utc": "2012-01-03T20:45:00.000Z",
+        "league": "League Cup Grp. A",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "1 - 4",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#1042856",
+        "time_utc": "2011-09-10T17:30:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#859790",
+        "time_utc": "2011-02-13T18:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Benfica",
+        "away_team": "Vitória de Guimarães",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/vitoria-de-guimaraes-vs-benfica/2ke1w4#859671",
+        "time_utc": "2010-09-10T19:15:00.000Z",
+        "league": "Liga Portugal",
+        "home_team": "Vitória de Guimarães",
+        "away_team": "Benfica",
+        "score_str": "2 - 1",
+        "finished": false
+      }
+    ]
+  },
+  "additional_match_data": {
+    "weather": {
+      "temperature": 19,
+      "windSpeed": 5,
+      "windDirectionCardinal": "NNW",
+      "iconCode": 27,
+      "relativeHumidity": 76,
+      "precipitation": 0,
+      "snow": 0,
+      "cloudCover": 33,
+      "description": "Mostly Cloudy",
+      "apiUsed": "current",
+      "lastUpdated": "2026-10-11T18:30:00Z",
+      "localizedKey": "weather_condition_cloudy",
+      "defaultTitle": "Cloudy"
+    },
+    "info_box": {
+      "legInfo": null,
+      "Match Date": {
+        "utcTime": "2026-10-11T17:00:00.000Z",
+        "timezone": "UTC",
+        "isDateCorrect": true
+      },
+      "Tournament": {
+        "id": 61,
+        "parentLeagueId": 61,
+        "link": "/leagues/61/overview/liga-portugal",
+        "leagueName": "Liga Portugal",
+        "roundName": "8",
+        "round": "8"
+      },
+      "Stadium": {
+        "name": "Estádio do Sport Lisboa e Benfica (da Luz)",
+        "city": "Lisboa",
+        "country": "Portugal",
+        "lat": 38.75264836,
+        "long": -9.184699059,
+        "capacity": 68100,
+        "surface": "grass"
+      },
+      "Referee": {
+        "imgUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/por.png",
+        "text": "Luís Godinho",
+        "countryCode": "POR",
+        "country": "Portugal",
+        "id": 1001074226,
+        "leagueId": 61,
+        "leagueName": "Liga Portugal",
+        "stats": [
+          {
+            "type": "matches",
+            "value": 35,
+            "valueType": "total"
+          },
+          {
+            "type": "yellowCards",
+            "value": 5.11,
+            "valueType": "perMatch",
+            "average": 4.98,
+            "total": 179,
+            "averageType": "average",
+            "fillPercentage": 54.57,
+            "averagePercentage": 50
+          },
+          {
+            "type": "redCards",
+            "value": 3,
+            "valueType": "total"
+          },
+          {
+            "type": "unknown",
+            "value": 3,
+            "valueType": "total"
+          },
+          {
+            "type": "penalties",
+            "value": 11,
+            "valueType": "total"
+          },
+          {
+            "type": "fouls",
+            "value": 28.25,
+            "valueType": "perMatch",
+            "average": 27.55,
+            "total": 904,
+            "averageType": "above",
+            "fillPercentage": 57.71,
+            "averagePercentage": 50
+          }
+        ]
+      },
+      "Attendance": 63728
+    },
+    "events": {
+      "ongoing": false,
+      "events": [
+        {
+          "reactKey": "1456020617Card1463449undefinedfalse",
+          "timeStr": 17,
+          "type": "Card",
+          "time": 17,
+          "overloadTime": null,
+          "eventId": 14560206,
+          "player": {
+            "id": 1463449,
+            "name": "Tony Strata",
+            "profileUrl": "/players/1463449/tony-strata"
+          },
+          "homeScore": 0,
+          "awayScore": 0,
+          "profileUrl": "/players/1463449/tony-strata",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "nameStr": "Tony Strata",
+          "firstName": "Tony",
+          "lastName": "Strata",
+          "fullName": "Tony Strata",
+          "playerId": 1463449,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "1456029824Goal1085674undefinedtrue",
+          "timeStr": 24,
+          "type": "Goal",
+          "time": 24,
+          "overloadTime": null,
+          "eventId": 14560298,
+          "player": {
+            "id": 1085674,
+            "name": "Samuel Dahl",
+            "profileUrl": "/players/1085674/samuel-dahl"
+          },
+          "homeScore": 0,
+          "awayScore": 0,
+          "profileUrl": "/players/1085674/samuel-dahl",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "ownGoal": null,
+          "goalDescription": null,
+          "goalDescriptionKey": null,
+          "suffix": null,
+          "suffixKey": null,
+          "isPenaltyShootoutEvent": false,
+          "nameStr": "Samuel Dahl",
+          "firstName": "Samuel",
+          "lastName": "Dahl",
+          "fullName": "Samuel Dahl",
+          "playerId": 1085674,
+          "newScore": [
+            1,
+            0
+          ],
+          "penShootoutScore": null,
+          "shotmapEvent": {
+            "id": 2980458321,
+            "eventType": "Goal",
+            "teamId": 9772,
+            "playerId": 1085674,
+            "playerName": "Samuel Dahl",
+            "x": 97.4736842099,
+            "y": 41.9459375,
+            "min": 24,
+            "minAdded": null,
+            "isBlocked": false,
+            "isOnTarget": true,
+            "blockedX": null,
+            "blockedY": null,
+            "goalCrossedY": 32.24625,
+            "goalCrossedZ": 0.6485263126,
+            "expectedGoals": 0.36464762687683105,
+            "expectedGoalsOnTarget": 0.6180290579795837,
+            "shotType": "LeftFoot",
+            "situation": "RegularPlay",
+            "period": "FirstHalf",
+            "isOwnGoal": false,
+            "onGoalShot": {
+              "x": 1.4639550264550256,
+              "y": 0.17156780756613757,
+              "zoomRatio": 1
+            },
+            "isSavedOffLine": false,
+            "isFromInsideBox": true,
+            "keeperId": 1117055,
+            "firstName": "Samuel",
+            "lastName": "Dahl",
+            "fullName": "Samuel Dahl",
+            "teamColor": "#C00001"
+          },
+          "assistStr": "assist by Vangelis Pavlidis",
+          "assistProfileUrl": "/players/637749/vangelis-pavlidis",
+          "assistPlayerId": 637749,
+          "assistKey": "assist_by",
+          "assistInput": "Vangelis Pavlidis"
+        },
+        {
+          "reactKey": "1456043533Card1413628undefinedfalse",
+          "timeStr": 33,
+          "type": "Card",
+          "time": 33,
+          "overloadTime": null,
+          "eventId": 14560435,
+          "player": {
+            "id": 1413628,
+            "name": "Gonçalo Nogueira",
+            "profileUrl": "/players/1413628/goncalo-nogueira"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/1413628/goncalo-nogueira",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "nameStr": "Gonçalo Nogueira",
+          "firstName": "Gonçalo",
+          "lastName": "Nogueira",
+          "fullName": "Gonçalo Nogueira",
+          "playerId": 1413628,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined45HalfNaNundefinedundefined",
+          "timeStr": 45,
+          "type": "Half",
+          "time": 45,
+          "overloadTime": null,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "halfStrShort": "HT",
+          "halfStrKey": "halftime_short"
+        },
+        {
+          "reactKey": "1456084650Card861962undefinedfalse",
+          "timeStr": 50,
+          "type": "Card",
+          "time": 50,
+          "overloadTime": null,
+          "eventId": 14560846,
+          "player": {
+            "id": 861962,
+            "name": "Toni Borevković",
+            "profileUrl": "/players/861962/toni-borevkovic"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/861962/toni-borevkovic",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "nameStr": "Toni Borevković",
+          "firstName": "Toni",
+          "lastName": "Borevković",
+          "fullName": "Toni Borevković",
+          "playerId": 861962,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "1456086052Card930065undefinedtrue",
+          "timeStr": 52,
+          "type": "Card",
+          "time": 52,
+          "overloadTime": null,
+          "eventId": 14560860,
+          "player": {
+            "id": 930065,
+            "name": "Leandro Barreiro",
+            "profileUrl": "/players/930065/leandro-barreiro"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/930065/leandro-barreiro",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "nameStr": "Leandro Barreiro",
+          "firstName": "Leandro",
+          "lastName": "Barreiro",
+          "fullName": "Leandro Barreiro",
+          "playerId": 930065,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "1456089755Card1187283undefinedtrue",
+          "timeStr": 55,
+          "type": "Card",
+          "time": 55,
+          "overloadTime": null,
+          "eventId": 14560897,
+          "player": {
+            "id": 1187283,
+            "name": "Tomás Araújo",
+            "profileUrl": "/players/1187283/tomas-araujo"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/1187283/tomas-araujo",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "nameStr": "Tomás Araújo",
+          "firstName": "Tomás",
+          "lastName": "Araújo",
+          "fullName": "Tomás Araújo",
+          "playerId": 1187283,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "1456092056Card667952undefinedfalse",
+          "timeStr": 56,
+          "type": "Card",
+          "time": 56,
+          "overloadTime": null,
+          "eventId": 14560920,
+          "player": {
+            "id": 667952,
+            "name": "Samu",
+            "profileUrl": "/players/667952/samu"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/667952/samu",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "nameStr": "Samu",
+          "firstName": "",
+          "lastName": "Samu",
+          "fullName": "Samu",
+          "playerId": 667952,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined61SubstitutionNaN1486264true",
+          "timeStr": 61,
+          "type": "Substitution",
+          "time": 61,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Claudio Echeverri",
+              "id": "1486264",
+              "profileUrl": "/players/1486264/claudio-echeverri"
+            },
+            {
+              "name": "Andreas Schjelderup",
+              "id": "1228558",
+              "profileUrl": "/players/1228558/andreas-schjelderup"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined61SubstitutionNaN310768true",
+          "timeStr": 61,
+          "type": "Substitution",
+          "time": 61,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Fredrik Aursnes",
+              "id": "310768",
+              "profileUrl": "/players/310768/fredrik-aursnes"
+            },
+            {
+              "name": "Leandro Barreiro",
+              "id": "930065",
+              "profileUrl": "/players/930065/leandro-barreiro"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined66SubstitutionNaN1372284false",
+          "timeStr": 66,
+          "type": "Substitution",
+          "time": 66,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Beni",
+              "id": "1372284",
+              "profileUrl": "/players/1372284/beni"
+            },
+            {
+              "name": "Lohann Doucet",
+              "id": "1327518",
+              "profileUrl": "/players/1327518/lohann-doucet"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined66SubstitutionNaN1165477false",
+          "timeStr": 66,
+          "type": "Substitution",
+          "time": 66,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Telmo Arcanjo",
+              "id": "1165477",
+              "profileUrl": "/players/1165477/telmo-arcanjo"
+            },
+            {
+              "name": "Miguel Nogueira",
+              "id": "1793477",
+              "profileUrl": "/players/1793477/miguel-nogueira"
+            }
+          ]
+        },
+        {
+          "reactKey": "1456104672Card1709721undefinedfalse",
+          "timeStr": 72,
+          "type": "Card",
+          "time": 72,
+          "overloadTime": null,
+          "eventId": 14561046,
+          "player": {
+            "id": 1709721,
+            "name": "Thiago Balieiro",
+            "profileUrl": "/players/1709721/thiago-balieiro"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/1709721/thiago-balieiro",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "nameStr": "Thiago Balieiro",
+          "firstName": "Thiago",
+          "lastName": "Balieiro",
+          "fullName": "Thiago Balieiro",
+          "playerId": 1709721,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined73SubstitutionNaN688876true",
+          "timeStr": 73,
+          "type": "Substitution",
+          "time": 73,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Dodi Lukébakio",
+              "id": "688876",
+              "profileUrl": "/players/688876/dodi-lukebakio"
+            },
+            {
+              "name": "Rafa Silva",
+              "id": "477023",
+              "profileUrl": "/players/477023/rafa-silva"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined73SubstitutionNaN1192398true",
+          "timeStr": 73,
+          "type": "Substitution",
+          "time": 73,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Georgiy Sudakov",
+              "id": "1192398",
+              "profileUrl": "/players/1192398/georgiy-sudakov"
+            },
+            {
+              "name": "Alexander Bah",
+              "id": "734287",
+              "profileUrl": "/players/734287/alexander-bah"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined73SubstitutionNaN1553104false",
+          "timeStr": 73,
+          "type": "Substitution",
+          "time": 73,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Matija Mitrović",
+              "id": "1553104",
+              "profileUrl": "/players/1553104/matija-mitrovic"
+            },
+            {
+              "name": "Gonçalo Nogueira",
+              "id": "1413628",
+              "profileUrl": "/players/1413628/goncalo-nogueira"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined73SubstitutionNaN1435443false",
+          "timeStr": 73,
+          "type": "Substitution",
+          "time": 73,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Patrick Ouotro",
+              "id": "1435443",
+              "profileUrl": "/players/1435443/patrick-ouotro"
+            },
+            {
+              "name": "Arnel Jakupović",
+              "id": "766730",
+              "profileUrl": "/players/766730/arnel-jakupovic"
+            }
+          ]
+        },
+        {
+          "reactKey": "1456107175Goal1192398undefinedtrue",
+          "timeStr": 75,
+          "type": "Goal",
+          "time": 75,
+          "overloadTime": null,
+          "eventId": 14561071,
+          "player": {
+            "id": 1192398,
+            "name": "Georgiy Sudakov",
+            "profileUrl": "/players/1192398/georgiy-sudakov"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/1192398/georgiy-sudakov",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "ownGoal": null,
+          "goalDescription": null,
+          "goalDescriptionKey": null,
+          "suffix": null,
+          "suffixKey": null,
+          "isPenaltyShootoutEvent": false,
+          "nameStr": "Georgiy Sudakov",
+          "firstName": "Georgiy",
+          "lastName": "Sudakov",
+          "fullName": "Georgiy Sudakov",
+          "playerId": 1192398,
+          "newScore": [
+            2,
+            0
+          ],
+          "penShootoutScore": null,
+          "shotmapEvent": {
+            "id": 2980510869,
+            "eventType": "Goal",
+            "teamId": 9772,
+            "playerId": 1192398,
+            "playerName": "Georgiy Sudakov",
+            "x": 89.8,
+            "y": 29.127380951,
+            "min": 75,
+            "minAdded": null,
+            "isBlocked": false,
+            "isOnTarget": true,
+            "blockedX": null,
+            "blockedY": null,
+            "goalCrossedY": 34.915000000000006,
+            "goalCrossedZ": 0.1219999994,
+            "expectedGoals": 0.09666956216096878,
+            "expectedGoalsOnTarget": 0.12895038723945618,
+            "shotType": "RightFoot",
+            "situation": "RegularPlay",
+            "period": "SecondHalf",
+            "isOwnGoal": false,
+            "onGoalShot": {
+              "x": 0.7579365079365064,
+              "y": 0.032275132116402115,
+              "zoomRatio": 1
+            },
+            "isSavedOffLine": false,
+            "isFromInsideBox": true,
+            "keeperId": 1117055,
+            "firstName": "Georgiy",
+            "lastName": "Sudakov",
+            "fullName": "Georgiy Sudakov",
+            "teamColor": "#C00001"
+          },
+          "assistStr": "assist by Claudio Echeverri",
+          "assistProfileUrl": "/players/1486264/claudio-echeverri",
+          "assistPlayerId": 1486264,
+          "assistKey": "assist_by",
+          "assistInput": "Claudio Echeverri"
+        },
+        {
+          "reactKey": "undefined80SubstitutionNaN1282445false",
+          "timeStr": 80,
+          "type": "Substitution",
+          "time": 80,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 2,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Maga",
+              "id": "1282445",
+              "profileUrl": "/players/1282445/maga"
+            },
+            {
+              "name": "Tony Strata",
+              "id": "1463449",
+              "profileUrl": "/players/1463449/tony-strata"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined82SubstitutionNaN1088066true",
+          "timeStr": 82,
+          "type": "Substitution",
+          "time": 82,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 2,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Jhon Durán",
+              "id": "1088066",
+              "profileUrl": "/players/1088066/jhon-duran"
+            },
+            {
+              "name": "Vangelis Pavlidis",
+              "id": "637749",
+              "profileUrl": "/players/637749/vangelis-pavlidis"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined90HalfNaNundefinedundefined",
+          "timeStr": 90,
+          "type": "Half",
+          "time": 90,
+          "overloadTime": null,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 2,
+          "awayScore": 0,
+          "halfStrShort": "FT",
+          "halfStrKey": "fulltime_short"
+        }
+      ],
+      "eventTypes": [
+        "Card",
+        "Goal",
+        "Assist",
+        "Half",
+        "Substitution",
+        "Yellow",
+        "InternationalDuty"
+      ],
+      "penaltyShootoutEvents": null
+    },
+    "player_of_the_match": {
+      "id": 1085674,
+      "name": {
+        "firstName": "Samuel",
+        "lastName": "Dahl",
+        "fullName": "Samuel Dahl"
+      },
+      "teamName": "Benfica",
+      "teamId": 9772,
+      "rating": {
+        "num": "8.7",
+        "isTop": {
+          "isTopRating": true,
+          "isMatchFinished": true
+        }
+      },
+      "minutesPlayed": 90,
+      "shotmap": [
+        {
+          "id": 2980458321,
+          "eventType": "Goal",
+          "teamId": 9772,
+          "playerId": 1085674,
+          "playerName": "Samuel Dahl",
+          "x": 97.4736842099,
+          "y": 41.9459375,
+          "min": 24,
+          "minAdded": null,
+          "isBlocked": false,
+          "isOnTarget": true,
+          "blockedX": null,
+          "blockedY": null,
+          "goalCrossedY": 32.24625,
+          "goalCrossedZ": 0.6485263126,
+          "expectedGoals": 0.36464762687683105,
+          "expectedGoalsOnTarget": 0.6180290579795837,
+          "shotType": "LeftFoot",
+          "situation": "RegularPlay",
+          "period": "FirstHalf",
+          "isOwnGoal": false,
+          "onGoalShot": {
+            "x": 1.4639550264550256,
+            "y": 0.17156780756613757,
+            "zoomRatio": 1
+          },
+          "isSavedOffLine": false,
+          "isFromInsideBox": true,
+          "keeperId": 1117055,
+          "teamColor": "#C00001"
+        }
+      ],
+      "pageUrl": "/players/1085674/samuel-dahl",
+      "isHomeTeam": true,
+      "stats": [
+        {
+          "title": "Top stats",
+          "key": "top_stats",
+          "stats": {
+            "FotMob rating": {
+              "key": "rating_title",
+              "stat": {
+                "value": 8.73,
+                "type": "double"
+              }
+            },
+            "Minutes played": {
+              "key": "minutes_played",
+              "stat": {
+                "value": 90,
+                "type": "integer"
+              }
+            },
+            "Goals": {
+              "key": "goals",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              }
+            },
+            "Assists": {
+              "key": "assists",
+              "stat": {
+                "value": 0,
+                "type": "integer"
+              }
+            },
+            "Expected goals (xG)": {
+              "key": "expected_goals",
+              "stat": {
+                "value": 0.36,
+                "type": "double"
+              }
+            },
+            "Expected goals on target (xGOT)": {
+              "key": "expected_goals_on_target_variant",
+              "stat": {
+                "value": 0.62,
+                "type": "double"
+              }
+            },
+            "Expected assists (xA)": {
+              "key": "expected_assists",
+              "stat": {
+                "value": 0.04,
+                "type": "double"
+              }
+            },
+            "xG + xA": {
+              "key": "xg_and_xa",
+              "stat": {
+                "value": 0.39999999999999997,
+                "type": "double"
+              }
+            },
+            "Total shots": {
+              "key": "total_shots",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              },
+              "hideInPopupCard": true
+            },
+            "Accurate passes": {
+              "key": "accurate_passes",
+              "stat": {
+                "value": 60,
+                "total": 68,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Chances created": {
+              "key": "chances_created",
+              "stat": {
+                "value": 0,
+                "type": "integer"
+              }
+            },
+            "Shots on target": {
+              "key": "ShotsOnTarget",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              }
+            },
+            "Shots off target": {
+              "key": "ShotsOffTarget",
+              "stat": {
+                "value": 0,
+                "type": "integer"
+              }
+            },
+            "Shot accuracy": {
+              "key": "shot_accuracy",
+              "stat": {
+                "value": 1,
+                "total": 1,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Shotmap": {
+              "key": null,
+              "stat": {
+                "value": 1,
+                "type": "boolean"
+              }
+            },
+            "Defensive actions": {
+              "key": "defensive_actions",
+              "stat": {
+                "value": 6,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "title": "Attack",
+          "key": "attack",
+          "stats": {
+            "Touches": {
+              "key": "touches",
+              "stat": {
+                "value": 91,
+                "type": "integer"
+              }
+            },
+            "Touches in opposition box": {
+              "key": "touches_opp_box",
+              "stat": {
+                "value": 4,
+                "type": "integer"
+              }
+            },
+            "Successful dribbles": {
+              "key": "dribbles_succeeded",
+              "stat": {
+                "value": 2,
+                "total": 2,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Passes into final third": {
+              "key": "passes_into_final_third",
+              "stat": {
+                "value": 9,
+                "type": "integer"
+              }
+            },
+            "Accurate crosses": {
+              "key": "accurate_crosses",
+              "stat": {
+                "value": 0,
+                "total": 2,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Accurate long balls": {
+              "key": "long_balls_accurate",
+              "stat": {
+                "value": 6,
+                "total": 9,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Corners": {
+              "key": "corners",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              }
+            },
+            "Dispossessed": {
+              "key": "dispossessed",
+              "stat": {
+                "value": 0,
+                "type": "integer"
+              }
+            },
+            "xG Non-penalty": {
+              "key": "expected_goals_non_penalty",
+              "stat": {
+                "value": 0.36,
+                "type": "double"
+              }
+            }
+          }
+        },
+        {
+          "title": "Defense",
+          "key": "defense",
+          "stats": {
+            "Defensive actions": {
+              "key": "defensive_actions",
+              "stat": {
+                "value": 6,
+                "type": "integer"
+              }
+            },
+            "Tackles": {
+              "key": "matchstats.headers.tackles",
+              "stat": {
+                "value": 4,
+                "type": "integer"
+              }
+            },
+            "Blocks": {
+              "key": "shot_blocks",
+              "stat": {
+                "value": 0,
+                "type": "integer"
+              }
+            },
+            "Clearances": {
+              "key": "clearances",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              }
+            },
+            "Interceptions": {
+              "key": "interceptions",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              }
+            },
+            "Recoveries": {
+              "key": "recoveries",
+              "stat": {
+                "value": 5,
+                "type": "integer"
+              }
+            },
+            "Dribbled past": {
+              "key": "dribbled_past",
+              "stat": {
+                "value": 2,
+                "type": "integer"
+              }
+            }
+          }
+        },
+        {
+          "title": "Duels",
+          "key": "duels",
+          "stats": {
+            "Ground duels won": {
+              "key": "ground_duels_won",
+              "stat": {
+                "value": 7,
+                "total": 9,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Aerial duels won": {
+              "key": "aerials_won",
+              "stat": {
+                "value": 0,
+                "total": 0,
+                "type": "fractionWithPercentage"
+              }
+            },
+            "Was fouled": {
+              "key": "was_fouled",
+              "stat": {
+                "value": 1,
+                "type": "integer"
+              }
+            },
+            "Fouls committed": {
+              "key": "fouls",
+              "stat": {
+                "value": 0,
+                "type": "integer"
+              }
+            },
+            "Duels won": {
+              "key": "duel_won",
+              "stat": {
+                "value": 7,
+                "type": "integer"
+              },
+              "hideInPopupCard": true
+            },
+            "Duels lost": {
+              "key": "duel_lost",
+              "stat": {
+                "value": 2,
+                "type": "integer"
+              },
+              "hideInPopupCard": true
+            }
+          }
+        }
+      ],
+      "role": "Defender",
+      "teamData": {
+        "home": {
+          "id": 9772,
+          "color": "#C00001"
+        },
+        "away": {
+          "id": 7844,
+          "color": "#181818"
+        }
+      }
+    },
+    "attacking_zones": {
+      "home": {
+        "total": {
+          "left": 38,
+          "center": 23,
+          "right": 39
+        },
+        "firstHalf": {
+          "left": 34,
+          "center": 25,
+          "right": 41
+        },
+        "secondHalf": {
+          "left": 43,
+          "center": 20,
+          "right": 37
+        }
+      },
+      "away": {
+        "total": {
+          "left": 32,
+          "center": 22,
+          "right": 46
+        },
+        "firstHalf": {
+          "left": 35,
+          "center": 18,
+          "right": 47
+        },
+        "secondHalf": {
+          "left": 30,
+          "center": 24,
+          "right": 46
+        }
+      }
+    },
+    "momentum_present": true,
+    "shot_count": 31,
+    "shots": [
+      {
+        "id": 2980438391,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 1228558,
+        "playerName": "Andreas Schjelderup",
+        "x": 92.7,
+        "y": 37.756,
+        "min": 4,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 101.9655172416,
+        "blockedY": 35.0675,
+        "goalCrossedY": 31.78875,
+        "goalCrossedZ": 0.28252631440000003,
+        "expectedGoals": 0.12778256833553314,
+        "expectedGoalsOnTarget": 0.531161367893219,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.5849867724867723,
+          "y": 0.07474241121693122,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": 1117055,
+        "firstName": "Andreas",
+        "lastName": "Schjelderup",
+        "fullName": "Andreas Schjelderup",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980438445,
+        "eventType": "Post",
+        "teamId": 9772,
+        "playerId": 477023,
+        "playerName": "Rafa Silva",
+        "x": 100.9224137934,
+        "y": 27.866666666,
+        "min": 4,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 31.865,
+        "goalCrossedZ": 2.458,
+        "expectedGoals": 0.3874763250350952,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.5648148148148162,
+          "y": 0.6502645502645503,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Rafa",
+        "lastName": "Silva",
+        "fullName": "Rafa Silva",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980440575,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 1228558,
+        "playerName": "Andreas Schjelderup",
+        "x": 79.21893204,
+        "y": 36.135000000000005,
+        "min": 7,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 92.2,
+        "blockedY": 34.99125,
+        "goalCrossedY": 34.915000000000006,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.0666239857673645,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FreeKick",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.7579365079365064,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "keeperId": null,
+        "firstName": "Andreas",
+        "lastName": "Schjelderup",
+        "fullName": "Andreas Schjelderup",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980442403,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 930065,
+        "playerName": "Leandro Barreiro",
+        "x": 98.92105263139999,
+        "y": 40.889761905,
+        "min": 8,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 102.8189655174,
+        "blockedY": 31.4075,
+        "goalCrossedY": 21.4068789844,
+        "goalCrossedZ": 1.0723157842,
+        "expectedGoals": 0.037794072180986404,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.08515091555712404,
+          "zoomRatio": 0.3001638748104971
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Leandro",
+        "lastName": "Barreiro",
+        "fullName": "Leandro Barreiro",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980455095,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 1318686,
+        "playerName": "Alessandro Circati",
+        "x": 91.7,
+        "y": 30.291999999999998,
+        "min": 20,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 98.7280701752,
+        "blockedY": 33.695,
+        "goalCrossedY": 36.8975,
+        "goalCrossedZ": 4.7063448344,
+        "expectedGoals": 0.010830283164978027,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.5830462680964568,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.5439465423970294
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Alessandro",
+        "lastName": "Circati",
+        "fullName": "Alessandro Circati",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980455133,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 930065,
+        "playerName": "Leandro Barreiro",
+        "x": 98.24561403470001,
+        "y": 33.466249999999995,
+        "min": 20,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 99.01754385950001,
+        "blockedY": 33.61875,
+        "goalCrossedY": 34.533750000000005,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.1293283998966217,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "LeftFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.8587962962962951,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Leandro",
+        "lastName": "Barreiro",
+        "fullName": "Leandro Barreiro",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980455395,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 524434,
+        "playerName": "João Palhinha",
+        "x": 89.2,
+        "y": 33.77125,
+        "min": 20,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 96.1228070165,
+        "blockedY": 30.568749999999998,
+        "goalCrossedY": 26.227500000000003,
+        "goalCrossedZ": 0.44305262940000006,
+        "expectedGoals": 0.02842267043888569,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.05700258982309429,
+          "zoomRatio": 0.48633000964940537
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "João",
+        "lastName": "Palhinha",
+        "fullName": "João Palhinha",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980455647,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 1363660,
+        "playerName": "Gianluca Prestianni",
+        "x": 97.6666666661,
+        "y": 18.814522295299998,
+        "min": 21,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 103.8620689656,
+        "blockedY": 30.568749999999998,
+        "goalCrossedY": 34.533750000000005,
+        "goalCrossedZ": 0.160526315,
+        "expectedGoals": 0.026288071647286415,
+        "expectedGoalsOnTarget": 0.03858717530965805,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.8587962962962951,
+          "y": 0.042467279100529096,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": 1117055,
+        "firstName": "Gianluca",
+        "lastName": "Prestianni",
+        "fullName": "Gianluca Prestianni",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980456199,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 1228558,
+        "playerName": "Andreas Schjelderup",
+        "x": 98.8245614033,
+        "y": 42.235,
+        "min": 21,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 27.698571428000005,
+        "goalCrossedZ": 0.44305262940000006,
+        "expectedGoals": 0.3669902980327606,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.07030987090271515,
+          "zoomRatio": 0.5998639763681837
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Andreas",
+        "lastName": "Schjelderup",
+        "fullName": "Andreas Schjelderup",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980456975,
+        "eventType": "Miss",
+        "teamId": 7844,
+        "playerId": 1793477,
+        "playerName": "Miguel Nogueira",
+        "x": 94.7719298231,
+        "y": 30.568749999999998,
+        "min": 22,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 33.00875,
+        "goalCrossedZ": 7.1133793248,
+        "expectedGoals": 0.09939877688884735,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.0943746594508548,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.3598852082968283
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Miguel",
+        "lastName": "Nogueira",
+        "fullName": "Miguel Nogueira",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980458321,
+        "eventType": "Goal",
+        "teamId": 9772,
+        "playerId": 1085674,
+        "playerName": "Samuel Dahl",
+        "x": 97.4736842099,
+        "y": 41.9459375,
+        "min": 24,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 32.24625,
+        "goalCrossedZ": 0.6485263126,
+        "expectedGoals": 0.36464762687683105,
+        "expectedGoalsOnTarget": 0.6180290579795837,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.4639550264550256,
+          "y": 0.17156780756613757,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": 1117055,
+        "firstName": "Samuel",
+        "lastName": "Dahl",
+        "fullName": "Samuel Dahl",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980461477,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 930065,
+        "playerName": "Leandro Barreiro",
+        "x": 100.25862069,
+        "y": 27.194285714000003,
+        "min": 28,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 104.71551724140001,
+        "blockedY": 42.4084375,
+        "goalCrossedY": 50.9370700622,
+        "goalCrossedZ": 1.0723157842,
+        "expectedGoals": 0.10393955558538437,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.06331176409272726,
+          "zoomRatio": 0.22317909686375864
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Leandro",
+        "lastName": "Barreiro",
+        "fullName": "Leandro Barreiro",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980461759,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 1363660,
+        "playerName": "Gianluca Prestianni",
+        "x": 95.73684210409999,
+        "y": 48.2746496788,
+        "min": 28,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 97.4736842099,
+        "blockedY": 44.7714649638,
+        "goalCrossedY": 31.254999999999995,
+        "goalCrossedZ": 1.1622105206000002,
+        "expectedGoals": 0.02869473583996296,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.7261904761904774,
+          "y": 0.3074631006878307,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Gianluca",
+        "lastName": "Prestianni",
+        "fullName": "Gianluca Prestianni",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980463383,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 477023,
+        "playerName": "Rafa Silva",
+        "x": 96.0263157884,
+        "y": 19.515159238299997,
+        "min": 30,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 97.8596491223,
+        "blockedY": 22.597961787499997,
+        "goalCrossedY": 35.448750000000004,
+        "goalCrossedZ": 0.7127368386,
+        "expectedGoals": 0.03533967211842537,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.6167328042328032,
+          "y": 0.1885547192063492,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Rafa",
+        "lastName": "Silva",
+        "fullName": "Rafa Silva",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980464031,
+        "eventType": "Miss",
+        "teamId": 7844,
+        "playerId": 766730,
+        "playerName": "Arnel Jakupovic",
+        "x": 102.155172414,
+        "y": 28.118809523000003,
+        "min": 31,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 29.127380951,
+        "goalCrossedZ": 1.6951578864,
+        "expectedGoals": 0.10014759004116058,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.3478946064433037,
+          "zoomRatio": 0.7757634984363826
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Arnel",
+        "lastName": "Jakupovic",
+        "fullName": "Arnel Jakupovic",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980466609,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 637749,
+        "playerName": "Vangelis Pavlidis",
+        "x": 90.4,
+        "y": 32.0175,
+        "min": 34,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 93.2,
+        "blockedY": 32.09375,
+        "goalCrossedY": 32.3225,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.12574860453605652,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.4437830687830693,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Vangelis",
+        "lastName": "Pavlidis",
+        "fullName": "Vangelis Pavlidis",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980469497,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 637749,
+        "playerName": "Vangelis Pavlidis",
+        "x": 95.9298245603,
+        "y": 20.84636943,
+        "min": 38,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 96.9912280694,
+        "blockedY": 22.457834398899998,
+        "goalCrossedY": 34.4575,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.029188985005021095,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.8789682539682532,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Vangelis",
+        "lastName": "Pavlidis",
+        "fullName": "Vangelis Pavlidis",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980470811,
+        "eventType": "Miss",
+        "teamId": 7844,
+        "playerId": 766730,
+        "playerName": "Arnel Jakupovic",
+        "x": 100.732758621,
+        "y": 23.859108284899996,
+        "min": 39,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 101.77586206919999,
+        "blockedY": 68,
+        "goalCrossedY": 67.21289099479999,
+        "goalCrossedZ": 0.44305262940000006,
+        "expectedGoals": 0.04619281738996506,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.013339779107737626,
+          "zoomRatio": 0.1138112307233905
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Arnel",
+        "lastName": "Jakupovic",
+        "fullName": "Arnel Jakupovic",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980471733,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 1318686,
+        "playerName": "Alessandro Circati",
+        "x": 93.8,
+        "y": 33.466249999999995,
+        "min": 40,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 39.797142858,
+        "goalCrossedZ": 2.1382105158,
+        "expectedGoals": 0.018436623737215996,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": -2.220446049250313e-16,
+          "y": 0.36883867935896913,
+          "zoomRatio": 0.6520453424368587
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Alessandro",
+        "lastName": "Circati",
+        "fullName": "Alessandro Circati",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980489401,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 637749,
+        "playerName": "Vangelis Pavlidis",
+        "x": 93.3,
+        "y": 49.3956687876,
+        "min": 46,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 38.872619049,
+        "goalCrossedZ": 1.6951578864,
+        "expectedGoals": 0.0519455187022686,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.3478946064433037,
+          "zoomRatio": 0.7757634984363826
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Vangelis",
+        "lastName": "Pavlidis",
+        "fullName": "Vangelis Pavlidis",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980495461,
+        "eventType": "Miss",
+        "teamId": 7844,
+        "playerId": 1709721,
+        "playerName": "Thiago Balieiro",
+        "x": 95.640350876,
+        "y": 34.838750000000005,
+        "min": 54,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 100.5431034486,
+        "blockedY": 21.687133761599995,
+        "goalCrossedY": 13.4464455055,
+        "goalCrossedZ": 0.5329473658000001,
+        "expectedGoals": 0.03806544467806816,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.02592969337457487,
+          "zoomRatio": 0.183909795311147
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Thiago",
+        "lastName": "Balieiro",
+        "fullName": "Thiago Balieiro",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980496611,
+        "eventType": "AttemptSaved",
+        "teamId": 7844,
+        "playerId": 1285528,
+        "playerName": "João Mendes",
+        "x": 77.529611652,
+        "y": 17.4132484093,
+        "min": 56,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 93,
+        "blockedY": 26.343125,
+        "goalCrossedY": 34.61,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.0205564945936203,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "LeftFoot",
+        "situation": "FreeKick",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.8386243386243388,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "keeperId": null,
+        "firstName": "João",
+        "lastName": "Mendes",
+        "fullName": "João Mendes",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980497387,
+        "eventType": "Miss",
+        "teamId": 7844,
+        "playerId": 766730,
+        "playerName": "Arnel Jakupovic",
+        "x": 96.50877192889999,
+        "y": 34.68625,
+        "min": 57,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 37.744,
+        "goalCrossedZ": 5.7925517344,
+        "expectedGoals": 0.054272301495075226,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.5622621663332127,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.4419468512981988
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Arnel",
+        "lastName": "Jakupovic",
+        "fullName": "Arnel Jakupovic",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980502477,
+        "eventType": "AttemptSaved",
+        "teamId": 9772,
+        "playerId": 1486264,
+        "playerName": "Claudio Echeverri",
+        "x": 96.3157894727,
+        "y": 45.4020382125,
+        "min": 63,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 101.3965517244,
+        "blockedY": 38.200238096999996,
+        "goalCrossedY": 36.21125,
+        "goalCrossedZ": 0.5265263132,
+        "expectedGoals": 0.20807254314422607,
+        "expectedGoalsOnTarget": 0.4999386668205261,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.41501322751322767,
+          "y": 0.13929267544973545,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": 1117055,
+        "firstName": "Claudio",
+        "lastName": "Echeverri",
+        "fullName": "Claudio Echeverri",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980502837,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 477023,
+        "playerName": "Rafa Silva",
+        "x": 89,
+        "y": 20.3559235699,
+        "min": 64,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 28.791190475,
+        "goalCrossedZ": 5.1842758704000005,
+        "expectedGoals": 0.013737029395997524,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.6804536349980888,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.4938008825140857
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Rafa",
+        "lastName": "Silva",
+        "fullName": "Rafa Silva",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980508665,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 1363660,
+        "playerName": "Gianluca Prestianni",
+        "x": 87.21176470559999,
+        "y": 29.211428570000002,
+        "min": 71,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 37.27875,
+        "goalCrossedZ": 3.255172416,
+        "expectedGoals": 0.14792606234550476,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FastBreak",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.31784593356264734,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.7864406774329216
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "keeperId": null,
+        "firstName": "Gianluca",
+        "lastName": "Prestianni",
+        "fullName": "Gianluca Prestianni",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980510869,
+        "eventType": "Goal",
+        "teamId": 9772,
+        "playerId": 1192398,
+        "playerName": "Georgiy Sudakov",
+        "x": 89.8,
+        "y": 29.127380951,
+        "min": 75,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 34.915000000000006,
+        "goalCrossedZ": 0.1219999994,
+        "expectedGoals": 0.09666956216096878,
+        "expectedGoalsOnTarget": 0.12895038723945618,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.7579365079365064,
+          "y": 0.032275132116402115,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": 1117055,
+        "firstName": "Georgiy",
+        "lastName": "Sudakov",
+        "fullName": "Georgiy Sudakov",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980513033,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 637749,
+        "playerName": "Vangelis Pavlidis",
+        "x": 96.7017543851,
+        "y": 29.463571426999998,
+        "min": 78,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 98.14912280659999,
+        "blockedY": 38.704523811,
+        "goalCrossedY": 68,
+        "goalCrossedZ": 0.0898947364,
+        "expectedGoals": 0.03531425818800926,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.0026439628352941174,
+          "zoomRatio": 0.11117647058823531
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Vangelis",
+        "lastName": "Pavlidis",
+        "fullName": "Vangelis Pavlidis",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980519363,
+        "eventType": "AttemptSaved",
+        "teamId": 7844,
+        "playerId": 1553104,
+        "playerName": "Matija Mitrović",
+        "x": 83.6111650488,
+        "y": 50.7268789793,
+        "min": 86,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 86.0308823524,
+        "blockedY": 49.25554139900001,
+        "goalCrossedY": 36.36375,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.016830341890454292,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.37466931216931143,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "keeperId": null,
+        "firstName": "Matija",
+        "lastName": "Mitrović",
+        "fullName": "Matija Mitrović",
+        "teamColor": "#181818"
+      },
+      {
+        "id": 2980520391,
+        "eventType": "Miss",
+        "teamId": 9772,
+        "playerId": 1088066,
+        "playerName": "Jhon Durán",
+        "x": 86.4602941172,
+        "y": 19.304968155399997,
+        "min": 88,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 41.057857143,
+        "goalCrossedZ": 3.4984827616,
+        "expectedGoals": 0.024322861805558205,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.4956862530250848,
+          "zoomRatio": 0.5355733225273642
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "keeperId": null,
+        "firstName": "Jhon",
+        "lastName": "Durán",
+        "fullName": "Jhon Durán",
+        "teamColor": "#C00001"
+      },
+      {
+        "id": 2980524053,
+        "eventType": "AttemptSaved",
+        "teamId": 7844,
+        "playerId": 1692879,
+        "playerName": "Oumar Camara",
+        "x": 95.73684210409999,
+        "y": 47.854267513,
+        "min": 90,
+        "minAdded": 3,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 97.2807017537,
+        "blockedY": 45.3319745182,
+        "goalCrossedY": 32.0175,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.052467431873083115,
+        "expectedGoalsOnTarget": 0,
+        "shotType": "RightFoot",
+        "situation": "FastBreak",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.5244708994709,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "keeperId": null,
+        "firstName": "Oumar",
+        "lastName": "Camara",
+        "fullName": "Oumar Camara",
+        "teamColor": "#181818"
+      }
+    ],
+    "has_playoff": false,
+    "has_pass_network": true,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
+  },
+  "missing_fields": [],
+  "field_provenance": {
+    "match_identity": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "league_season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
+    },
+    "kickoff_and_status": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
+      "derived": false,
+      "note": null
+    },
+    "team_form": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts.teamForm",
+      "derived": false,
+      "note": null
+    },
+    "recent_results": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts.teamForm",
+      "derived": false,
+      "note": null
+    },
+    "team_statistics": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.stats.Periods",
+      "derived": false,
+      "note": null
+    },
+    "match_xg": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.stats.Periods",
+      "derived": false,
+      "note": null
+    },
+    "lineups_and_formations": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup",
+      "derived": false,
+      "note": null
+    },
+    "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "team_news": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts",
+      "derived": false,
+      "note": null
+    },
+    "player_statistics": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.playerStats",
+      "derived": false,
+      "note": null
+    },
+    "head_to_head": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.h2h",
+      "derived": false,
+      "note": null
+    },
+    "additional_match_data": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content",
+      "derived": false,
+      "note": null
+    },
+    "teams": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.teams",
+      "derived": false,
+      "note": null
+    }
+  },
+  "validation_issues": [],
+  "errors": []
+}
