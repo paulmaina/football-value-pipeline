@@ -4,12 +4,12 @@
 
 | List | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| value shortlist | per pick | 223 | -2.1% | -2.6% to -1.5% | 26% | 577 | +0.7% | -4.9% to +6.3% |
-| value shortlist | per fixture (a match's picks averaged) | 121 | -2.1% | -2.8% to -1.4% | 20% | 258 | +1.0% | -5.4% to +7.3% |
-| cagey tier | per pick | 184 | -2.2% | -2.9% to -1.5% | 27% | 405 | +1.2% | -5.7% to +8.1% |
-| cagey tier | per fixture (a match's picks averaged) | 107 | -2.3% | -3.0% to -1.6% | 24% | 208 | +1.5% | -5.4% to +8.4% |
-| master (live) | per pick | 98 | -2.4% | -3.1% to -1.7% | 21% | 137 | -1.3% | -11.2% to +8.7% |
-| master (live) | per fixture (a match's picks averaged) | 98 | -2.4% | -3.1% to -1.7% | 21% | 137 | -1.3% | -11.2% to +8.7% |
+| value shortlist | per pick | 223 | -2.1% | -2.6% to -1.5% | 26% | 578 | +0.8% | -4.8% to +6.4% |
+| value shortlist | per fixture (a match's picks averaged) | 121 | -2.1% | -2.8% to -1.4% | 20% | 259 | +1.1% | -5.2% to +7.5% |
+| cagey tier | per pick | 184 | -2.2% | -2.9% to -1.5% | 27% | 406 | +1.3% | -5.6% to +8.2% |
+| cagey tier | per fixture (a match's picks averaged) | 107 | -2.3% | -3.0% to -1.6% | 24% | 209 | +1.6% | -5.2% to +8.5% |
+| master (live) | per pick | 98 | -2.4% | -3.1% to -1.7% | 21% | 138 | -1.0% | -10.9% to +8.9% |
+| master (live) | per fixture (a match's picks averaged) | 98 | -2.4% | -3.1% to -1.7% | 21% | 138 | -1.0% | -10.9% to +8.9% |
 
 Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices. The headline CLV is clv_report's (the Pinnacle close with the margin removed by the power method). The STOP REVIEW rule and the tables below use this report's own CLV, with the same margin removal, priced from the latest near-kickoff observation after each pick was captured, so the two can still differ slightly.
 
@@ -18,15 +18,15 @@ Closing-line value (CLV) leads because it is the less noisy measure: it compares
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 2000 captured recommendations; 1979 graded; 261 distinct fixtures.
-cagey: 1404 captured recommendations; 1384 graded; 211 distinct fixtures.
+value: 2000 captured recommendations; 1982 graded; 261 distinct fixtures.
+cagey: 1404 captured recommendations; 1387 graded; 211 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 220 graded picks with mean CLV -2.18% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-01T07:43:24.151128+00:00. Frozen v27 picks: 582.
+Reviewed 2026-12-01T14:41:54.392814+00:00. Frozen v27 picks: 582.
 
-**Mean CLV vs Pinnacle close:** -2.18% ± 0.54% (n=220). **Flat-stake profit per bet:** +0.70% ± 5.77% (n=577).
+**Mean CLV vs Pinnacle close:** -2.18% ± 0.54% (n=220). **Flat-stake profit per bet:** +0.76% ± 5.76% (n=578).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 
 ## CLV by bookmaker
@@ -121,14 +121,14 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 
 ## Master shortlist: the previous master (the only master list since 28 Nov 2026)
 
-Frozen picks: 138; CLV -2.41% ± 0.72% (n=98); realised profit per bet -1.26% ± 9.97% (n=137). Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list runs, so nothing is compared with it (Paul, 28 Nov 2026).
+Frozen picks: 138; CLV -2.41% ± 0.72% (n=98); realised profit per bet -1.00% ± 9.92% (n=138). Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list runs, so nothing is compared with it (Paul, 28 Nov 2026).
 
 By tier:
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | fill | -1.40% ± 0.98% (n=31) | +1.01% ± 21.10% (n=46) |
-| safe | -2.88% ± 0.93% (n=67) | -2.41% ± 10.66% (n=91) |
+| safe | -2.88% ± 0.93% (n=67) | -2.00% ± 10.57% (n=92) |
 
 By labels:
 
@@ -138,7 +138,7 @@ By labels:
 | both agree | -2.07% ± 2.11% (n=7) | +24.04% ± 26.61% (n=11) |
 | one view missing | -1.43% ± 1.21% (n=19) | +2.58% ± 24.26% (n=31) |
 | one view missing; unvalidated view | -0.81% ± 4.94% (n=3) | +15.95% ± 57.77% (n=5) |
-| research too optimistic | -2.64% ± 1.28% (n=16) | -10.86% ± 32.88% (n=17) |
+| research too optimistic | -2.64% ± 1.28% (n=16) | -8.31% ± 31.40% (n=18) |
 | research too optimistic; unvalidated view | -5.23% ± 5.84% (n=8) | -13.52% ± 37.90% (n=10) |
 | unvalidated view | -1.99% ± 2.03% (n=11) | +6.52% ± 22.84% (n=15) |
 
@@ -257,7 +257,7 @@ Grading fact: selection-to-close movement:
 
 ## Both tiers (value and cagey)
 
-Cagey-tier picks frozen: 409; CLV -2.19% ± 0.60% (n=185); realised profit per bet +1.18% ± 6.01% (n=405). Correction-only value picks: CLV n/a (0).
+Cagey-tier picks frozen: 409; CLV -2.19% ± 0.60% (n=185); realised profit per bet +1.27% ± 5.99% (n=406). Correction-only value picks: CLV n/a (0).
 Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends cagey_correction_enabled = false; >= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false.
 
 ### Cagey-tier realised profit per bet by rule
@@ -265,7 +265,7 @@ Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends ca
 | rule | all picks | value-priced | below fair |
 |---|---|---|---|
 | narrow-63-flagged-v2 | +14.29% ± 11.83% (n=7) | +0.00% (n=2) | +20.00% ± 13.57% (n=5) |
-| no-loss-market-reference-120-200-v6 (active) | -1.69% ± 10.32% (n=149) | +34.69% ± 4.34% (n=2) | -2.18% ± 10.44% (n=147) |
+| no-loss-market-reference-120-200-v6 (active) | -1.44% ± 10.26% (n=150) | +34.69% ± 4.34% (n=2) | -1.93% ± 10.38% (n=148) |
 | no-loss-market-reference-v5 | +2.54% ± 7.57% (n=249) | +23.00% ± 33.26% (n=13) | +1.41% ± 7.76% (n=236) |
 
 Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
@@ -274,28 +274,28 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| cagey | -2.19% ± 0.60% (n=185) | +1.18% ± 6.01% (n=405) |
-| value | -2.18% ± 0.54% (n=220) | +0.70% ± 5.77% (n=577) |
+| cagey | -2.19% ± 0.60% (n=185) | +1.27% ± 5.99% (n=406) |
+| value | -2.18% ± 0.54% (n=220) | +0.76% ± 5.76% (n=578) |
 
 ### By policy
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| v28 | -2.18% ± 0.40% (n=405) | +0.90% ± 4.20% (n=982) |
+| v28 | -2.18% ± 0.40% (n=405) | +0.97% ± 4.19% (n=984) |
 
 ### By bookmaker
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | 1xBet | -0.38% ± 1.23% (n=52) | +7.86% ± 8.11% (n=242) |
-| Pinnacle | -2.45% ± 0.41% (n=353) | -1.37% ± 4.89% (n=740) |
+| Pinnacle | -2.45% ± 0.41% (n=353) | -1.27% ± 4.88% (n=742) |
 
 ### By reference_type
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 |  | -3.27% ± 0.55% (n=21) | -1.49% ± 9.55% (n=118) |
-| a | -2.15% ± 0.47% (n=332) | +1.26% ± 5.13% (n=739) |
+| a | -2.15% ± 0.47% (n=332) | +1.35% ± 5.12% (n=741) |
 | b | -1.95% ± 0.87% (n=52) | -1.14% ± 10.63% (n=108) |
 | c-cagey | n/a (0) | +14.82% ± 3.70% (n=17) |
 
@@ -304,7 +304,7 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | Q1 cagiest | -3.04% ± 0.94% (n=61) | +1.81% ± 11.11% (n=165) |
-| Q2 | -2.03% ± 0.68% (n=66) | -1.87% ± 9.97% (n=170) |
+| Q2 | -2.03% ± 0.68% (n=66) | -1.44% ± 9.87% (n=172) |
 | Q3 | -2.25% ± 0.63% (n=72) | +10.39% ± 9.63% (n=171) |
 | Q4 | -0.94% ± 0.93% (n=73) | -3.57% ± 9.82% (n=172) |
 | Q5 most open | -2.93% ± 1.32% (n=71) | -0.40% ± 8.79% (n=172) |
@@ -315,50 +315,50 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | no | -1.96% ± 0.47% (n=309) | +0.32% ± 4.94% (n=721) |
-| yes | -2.89% ± 0.74% (n=96) | +2.50% ± 7.94% (n=261) |
+| yes | -2.89% ± 0.74% (n=96) | +2.75% ± 7.89% (n=263) |
 
 ### By low_total
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -2.12% ± 0.41% (n=389) | +0.66% ± 4.33% (n=925) |
+| no | -2.12% ± 0.41% (n=389) | +0.74% ± 4.32% (n=927) |
 | yes | -3.74% ± 0.93% (n=16) | +4.81% ± 16.96% (n=57) |
 
 ### By high_draw
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -2.04% ± 0.46% (n=330) | +0.22% ± 4.61% (n=797) |
+| no | -2.04% ± 0.46% (n=330) | +0.31% ± 4.60% (n=799) |
 | yes | -2.80% ± 0.79% (n=75) | +3.84% ± 10.13% (n=185) |
 
 ### By even_odds
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -2.16% ± 0.42% (n=380) | +1.03% ± 4.32% (n=910) |
+| no | -2.16% ± 0.42% (n=380) | +1.10% ± 4.31% (n=912) |
 | yes | -2.60% ± 1.36% (n=25) | -0.70% ± 17.39% (n=72) |
 
 ### By qualified_only_by_correction
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -2.18% ± 0.40% (n=405) | +0.90% ± 4.20% (n=982) |
+| no | -2.18% ± 0.40% (n=405) | +0.97% ± 4.19% (n=984) |
 
 ### By cagey_tier_rule
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| n/a | -2.18% ± 0.54% (n=220) | +0.70% ± 5.77% (n=577) |
+| n/a | -2.18% ± 0.54% (n=220) | +0.76% ± 5.76% (n=578) |
 | narrow-63-flagged-v2 | -6.39% (n=1) | +14.29% ± 11.83% (n=7) |
-| no-loss-market-reference-120-200-v6 | -2.73% ± 0.82% (n=108) | -1.69% ± 10.32% (n=149) |
+| no-loss-market-reference-120-200-v6 | -2.73% ± 0.82% (n=108) | -1.44% ± 10.26% (n=150) |
 | no-loss-market-reference-v5 | -1.37% ± 0.84% (n=76) | +2.54% ± 7.57% (n=249) |
 
 ### By price_flag
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| below fair | -2.38% ± 0.60% (n=177) | +0.29% ± 6.16% (n=388) |
-| n/a | -2.18% ± 0.54% (n=220) | +0.70% ± 5.77% (n=577) |
+| below fair | -2.38% ± 0.60% (n=177) | +0.38% ± 6.15% (n=389) |
+| n/a | -2.18% ± 0.54% (n=220) | +0.76% ± 5.76% (n=578) |
 | value | +1.97% ± 2.79% (n=8) | +21.67% ± 25.55% (n=17) |
 
 ## Totals-line fallback (on since 30 Nov 2026)
@@ -368,19 +368,19 @@ Graded picks whose market fit used Pinnacle's main totals line instead of the O/
 | picks | graded | weeks | no-loss hit rate | cagey no-loss predicted | hit minus predicted | flat-stake ROI | mean CLV |
 |---|---|---|---|---|---|---|---|
 | pooled: main line (fallback) | 0 | 0 | n/a | n/a | n/a | n/a | n/a |
-| pooled: rest | 449 | 4 | 74.6% | 73.1% | +1.7 pts (-3.6 to +6.6) | +0.8% (-4.0 to +6.4) | -2.1% (-2.6 to -0.7) |
+| pooled: rest | 450 | 4 | 74.7% | 73.1% | +1.8 pts (-3.5 to +6.7) | +0.8% (-4.0 to +6.5) | -2.1% (-2.6 to -0.7) |
 | cagey tier: main line (fallback) | 0 | 0 | n/a | n/a | n/a | n/a | n/a |
-| cagey tier: rest | 405 | 4 | 75.3% | 73.0% | +2.3 pts (-2.3 to +6.6) | +1.2% (-4.6 to +7.6) | -2.2% (-2.8 to -0.7) |
+| cagey tier: rest | 406 | 4 | 75.4% | 73.0% | +2.3 pts (-2.2 to +6.7) | +1.3% (-4.6 to +8.1) | -2.2% (-2.8 to -0.7) |
 | master: main line (fallback) | 0 | 0 | n/a | n/a | n/a | n/a | n/a |
-| master: rest | 137 | 3 | 75.2% | 77.5% | -1.3 pts (-13.6 to +18.3) | -1.3% (-3.4 to +29.8) | -2.4% (-2.6 to -1.7) |
+| master: rest | 138 | 3 | 75.4% | 77.5% | -1.0 pts (-13.6 to +19.2) | -1.0% (-3.4 to +30.7) | -2.4% (-2.6 to -2.0) |
 
 ## Tagged candidates (narrow-margin hypothesis)
 
 Frozen tagged candidates: 3984 (3984 with an offered price).
 1xBet edge vs fair at capture: -3.80% ± 0.21% (n=529).
-Return at the capture fair price, all tagged lines: +1.35% ± 3.02% (n=3371); plus lines only: +1.20% ± 2.34% (n=2001).
+Return at the capture fair price, all tagged lines: +1.26% ± 3.00% (n=3404); plus lines only: +1.35% ± 2.32% (n=2020).
 
-- balanced: +1.94% ± 3.32% (n=2811)
+- balanced: +1.83% ± 3.29% (n=2844)
 - low_total: +0.66% ± 8.29% (n=442)
 - high_draw: +1.54% ± 4.43% (n=1607)
 - even_odds: +3.01% ± 7.61% (n=622)
@@ -389,7 +389,7 @@ Return at the capture fair price, all tagged lines: +1.35% ± 3.02% (n=3371); pl
 
 Forward monitoring of cagey-correction-monitoring-v1 started 2026-11-03T13:58:25Z (first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first pre-kickoff capture at least 20 minutes before kickoff. Quintiles use the fixed training-period boundaries stored with the model.
 
-Fixtures: eligible 250, pending 14, graded 236, excluded 81.
+Fixtures: eligible 250, pending 13, graded 237, excluded 81.
 
 | excluded because | fixtures |
 |---|---:|
@@ -400,18 +400,18 @@ Fixtures: eligible 250, pending 14, graded 236, excluded 81.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Q1 cagiest | 9 | 33.3% [16.7%, 66.7%] | 27.7% | 31.5% | 0.0% [0.0%, 0.0%] | 9.4% | 10.8% |
 | Q2 | 30 | 26.7% [25.0%, 30.0%] | 31.4% | 33.9% | 0.0% [0.0%, 0.0%] | 11.1% | 12.4% |
-| Q3 | 55 | 27.3% [20.0%, 34.2%] | 34.9% | 36.8% | 10.9% [4.0%, 17.1%] | 13.8% | 14.5% |
+| Q3 | 56 | 26.8% [16.7%, 33.8%] | 34.9% | 36.8% | 10.7% [3.8%, 16.9%] | 13.8% | 14.5% |
 | Q4 | 82 | 40.2% [31.6%, 45.0%] | 40.2% | 41.1% | 12.2% [6.8%, 18.4%] | 18.1% | 18.1% |
 | Q5 most open | 60 | 43.3% [41.5%, 57.1%] | 54.4% | 55.4% | 30.0% [28.0%, 42.9%] | 31.5% | 32.2% |
 
 | log loss | corrected | uncorrected | paired gain x 1e-3 [95%] |
 |---|---:|---:|---|
-| 2+ margin | 0.6502 | 0.6528 | +2.593 [-1.176, +7.993] (n=236) |
-| 3+ margin | 0.3909 | 0.3940 | +3.057 [-1.389, +7.317] (n=236) |
+| 2+ margin | 0.6493 | 0.6520 | +2.649 [-1.176, +8.183] (n=237) |
+| 3+ margin | 0.3899 | 0.3930 | +3.064 [-1.328, +7.317] (n=237) |
 
 Calibration diagnostic, NOT achievable bookmaker ROI: return per bet when every AH +1 to +2 line on both sides is settled at its own fair price (no margin). A calibrated price returns about 0.
-- at the corrected fair price: +3.332% [+0.837, +4.521] (n=2360)
-- at the uncorrected fair price: +4.193% [+2.001, +5.356] (n=2360)
+- at the corrected fair price: +3.403% [+1.408, +4.674] (n=2370)
+- at the uncorrected fair price: +4.264% [+2.558, +5.507] (n=2370)
 
 Actual rates show their 95% interval in brackets. Intervals: gameweek-block bootstrap (2000 resamples); every line of a fixture stays in its gameweek block. CORRECTION REVIEW: >= 200 graded fixtures with the 2+ paired log-loss gain interval entirely below 0; it recommends review only.
 

@@ -1,11 +1,11 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 85,
-      "not_replayed:no corrected D distribution": 53,
+      "matches_scored": 86,
+      "not_replayed:no corrected D distribution": 54,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.000685812250813163,
+    "d_pow2_minus_d_log_loss": 0.0007354481456604427,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 156,
@@ -17,13 +17,13 @@
     "graded_fallbacks": 0,
     "interval_95": [
       -0.0008557097539904683,
-      0.00822668305913774
+      0.0076813190838946515
     ],
     "log_loss": {
-      "D": 0.9214764663796896,
-      "D_pow2": 0.9221622786305027
+      "D": 0.919913177229737,
+      "D_pow2": 0.9206486253753973
     },
-    "matches": 85,
+    "matches": 86,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 3
@@ -435,22 +435,24 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 138,
+      "matches_scored": 139,
+      "no_in_scope_ah_offer": 1,
+      "offer_excluded:older than 24h before kickoff": 4,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
     },
     "eligible": false,
     "interval_95": [
-      -0.01398009376085423,
+      -0.016366642063435504,
       0.004118334232158044
     ],
     "log_loss": {
-      "v4": 0.9645829835757193,
-      "v5": 0.9668200172899226
+      "v4": 0.9632577116013253,
+      "v5": 0.9652750588602009
     },
-    "matches": 138,
+    "matches": 139,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.0022370337142032454,
+    "v5_minus_v4_log_loss": 0.002017347258875583,
     "weeks": 3
   },
   "ucl_live_check": {
