@@ -36,8 +36,9 @@ jobs:
         # Production workflows run Python 3.14 on Linux; local work uses 3.14 on Windows.
         python: ['3.14']
     runs-on: ${{ matrix.os }}
-    # Windows runners are slower and vary (24-45 min for the same suite on 23 Nov 2026): 60 minutes there.
-    timeout-minutes: ${{ matrix.os == 'windows-latest' && 60 || 45 }}
+    # Runners vary: Windows took 24-45 min for the same suite on 23 Nov 2026, and Ubuntu (two full passes) 22 min to
+    # over 45 min for the same commit on 30 Nov - 1 Dec 2026, timing out twice on PR #256. 60 minutes on both.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
