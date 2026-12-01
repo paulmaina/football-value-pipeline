@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-01T10:48:59Z",
+  "generated_at_utc": "2026-12-01T11:06:36Z",
   "description": "FotMob probe: for each league and season, how many of the sampled finished matches carry each field. Merged across runs; each run replaces only the league-seasons it probed.",
   "fields": [
     {
@@ -282,6 +282,606 @@
         "lineups": 3,
         "unavailable_players": 3,
         "player_statistics": 3
+      }
+    },
+    "Bundesliga 2023/2024": {
+      "league_key": "Bundesliga",
+      "fotmob_league_id": 54,
+      "season": "2023/2024",
+      "probed_at_utc": "2026-12-01T11:01:50Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 306,
+      "sample_ids": [
+        "4221751",
+        "4221950",
+        "4221898",
+        "4222124",
+        "4222356"
+      ],
+      "sampled": 0,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 0,
+        "xgot": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances": 0,
+        "possession": 0,
+        "team_statistics": 0,
+        "lineups": 0,
+        "unavailable_players": 0,
+        "player_statistics": 0
+      }
+    },
+    "Bundesliga 2024/2025": {
+      "league_key": "Bundesliga",
+      "fotmob_league_id": 54,
+      "season": "2024/2025",
+      "probed_at_utc": "2026-12-01T11:02:03Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 306,
+      "sample_ids": [
+        "4534573",
+        "4534630",
+        "4534696",
+        "4534753",
+        "4534818"
+      ],
+      "sampled": 2,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 2,
+        "xgot": 2,
+        "shots": 2,
+        "shots_on_target": 2,
+        "big_chances": 2,
+        "possession": 2,
+        "team_statistics": 2,
+        "lineups": 2,
+        "unavailable_players": 2,
+        "player_statistics": 2
+      }
+    },
+    "Bundesliga 2025/2026": {
+      "league_key": "Bundesliga",
+      "fotmob_league_id": 54,
+      "season": "2025/2026",
+      "probed_at_utc": "2026-12-01T11:02:19Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 306,
+      "sample_ids": [
+        "4829347",
+        "4829405",
+        "4829471",
+        "4829527",
+        "4829593"
+      ],
+      "sampled": 1,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 1,
+        "xgot": 1,
+        "shots": 1,
+        "shots_on_target": 1,
+        "big_chances": 1,
+        "possession": 1,
+        "team_statistics": 1,
+        "lineups": 1,
+        "unavailable_players": 1,
+        "player_statistics": 1
+      }
+    },
+    "Bundesliga 2026/2027": {
+      "league_key": "Bundesliga",
+      "fotmob_league_id": 54,
+      "season": "2026/2027",
+      "probed_at_utc": "2026-12-01T11:02:33Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 99,
+      "sample_ids": [
+        "5881159",
+        "5881173",
+        "5881195",
+        "5881208",
+        "5881232"
+      ],
+      "sampled": 4,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 4,
+        "xgot": 4,
+        "shots": 4,
+        "shots_on_target": 4,
+        "big_chances": 4,
+        "possession": 4,
+        "team_statistics": 4,
+        "lineups": 4,
+        "unavailable_players": 4,
+        "player_statistics": 4
+      }
+    },
+    "SerieA 2023/2024": {
+      "league_key": "SerieA",
+      "fotmob_league_id": 55,
+      "season": "2023/2024",
+      "probed_at_utc": "2026-12-01T11:02:48Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 380,
+      "sample_ids": [
+        "4230566",
+        "4230647",
+        "4230726",
+        "4230799",
+        "4230874"
+      ],
+      "sampled": 0,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 0,
+        "xgot": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances": 0,
+        "possession": 0,
+        "team_statistics": 0,
+        "lineups": 0,
+        "unavailable_players": 0,
+        "player_statistics": 0
+      }
+    },
+    "SerieA 2024/2025": {
+      "league_key": "SerieA",
+      "fotmob_league_id": 55,
+      "season": "2024/2025",
+      "probed_at_utc": "2026-12-01T11:03:01Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 380,
+      "sample_ids": [
+        "4535288",
+        "4535380",
+        "4535312",
+        "4535463",
+        "4535619"
+      ],
+      "sampled": 0,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 0,
+        "xgot": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances": 0,
+        "possession": 0,
+        "team_statistics": 0,
+        "lineups": 0,
+        "unavailable_players": 0,
+        "player_statistics": 0
+      }
+    },
+    "SerieA 2025/2026": {
+      "league_key": "SerieA",
+      "fotmob_league_id": 55,
+      "season": "2025/2026",
+      "probed_at_utc": "2026-12-01T11:03:15Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 380,
+      "sample_ids": [
+        "4803074",
+        "4803148",
+        "4803234",
+        "4803305",
+        "4803380"
+      ],
+      "sampled": 0,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 0,
+        "xgot": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances": 0,
+        "possession": 0,
+        "team_statistics": 0,
+        "lineups": 0,
+        "unavailable_players": 0,
+        "player_statistics": 0
+      }
+    },
+    "SerieA 2026/2027": {
+      "league_key": "SerieA",
+      "fotmob_league_id": 55,
+      "season": "2026/2027",
+      "probed_at_utc": "2026-12-01T11:03:27Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 130,
+      "sample_ids": [
+        "5749659",
+        "5749673",
+        "5749703",
+        "5749739",
+        "5749750"
+      ],
+      "sampled": 4,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 4,
+        "xgot": 4,
+        "shots": 4,
+        "shots_on_target": 4,
+        "big_chances": 4,
+        "possession": 4,
+        "team_statistics": 4,
+        "lineups": 4,
+        "unavailable_players": 4,
+        "player_statistics": 4
+      }
+    },
+    "Ligue1 2023/2024": {
+      "league_key": "Ligue1",
+      "fotmob_league_id": 53,
+      "season": "2023/2024",
+      "probed_at_utc": "2026-12-01T11:03:43Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 306,
+      "sample_ids": [
+        "4219283",
+        "4219352",
+        "4219192",
+        "4219246",
+        "4219519"
+      ],
+      "sampled": 0,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 0,
+        "xgot": 0,
+        "shots": 0,
+        "shots_on_target": 0,
+        "big_chances": 0,
+        "possession": 0,
+        "team_statistics": 0,
+        "lineups": 0,
+        "unavailable_players": 0,
+        "player_statistics": 0
+      }
+    },
+    "Ligue1 2024/2025": {
+      "league_key": "Ligue1",
+      "fotmob_league_id": 53,
+      "season": "2024/2025",
+      "probed_at_utc": "2026-12-01T11:03:56Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 306,
+      "sample_ids": [
+        "4513892",
+        "4513989",
+        "4513835",
+        "4513939",
+        "4514130"
+      ],
+      "sampled": 1,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 1,
+        "xgot": 1,
+        "shots": 1,
+        "shots_on_target": 1,
+        "big_chances": 1,
+        "possession": 1,
+        "team_statistics": 1,
+        "lineups": 1,
+        "unavailable_players": 1,
+        "player_statistics": 1
+      }
+    },
+    "Ligue1 2025/2026": {
+      "league_key": "Ligue1",
+      "fotmob_league_id": 53,
+      "season": "2025/2026",
+      "probed_at_utc": "2026-12-01T11:04:10Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 306,
+      "sample_ids": [
+        "4830487",
+        "4830552",
+        "4830614",
+        "4830669",
+        "4830735"
+      ],
+      "sampled": 2,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 2,
+        "xgot": 2,
+        "shots": 2,
+        "shots_on_target": 2,
+        "big_chances": 2,
+        "possession": 2,
+        "team_statistics": 2,
+        "lineups": 2,
+        "unavailable_players": 2,
+        "player_statistics": 2
+      }
+    },
+    "Ligue1 2026/2027": {
+      "league_key": "Ligue1",
+      "fotmob_league_id": 53,
+      "season": "2026/2027",
+      "probed_at_utc": "2026-12-01T11:04:24Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 108,
+      "sample_ids": [
+        "5802917",
+        "5802934",
+        "5802957",
+        "5802981",
+        "5802993"
+      ],
+      "sampled": 5,
+      "fetched_now": 4,
+      "fields": {
+        "xg": 5,
+        "xgot": 5,
+        "shots": 5,
+        "shots_on_target": 5,
+        "big_chances": 5,
+        "possession": 5,
+        "team_statistics": 5,
+        "lineups": 5,
+        "unavailable_players": 5,
+        "player_statistics": 5
+      }
+    },
+    "UCL 2023/2024": {
+      "league_key": "UCL",
+      "fotmob_league_id": 42,
+      "season": "2023/2024",
+      "probed_at_utc": "2026-12-01T11:04:36Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 125,
+      "sample_ids": [
+        "4315020",
+        "4315024",
+        "4315027",
+        "4315067",
+        "4446279"
+      ],
+      "sampled": 2,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 2,
+        "xgot": 2,
+        "shots": 2,
+        "shots_on_target": 2,
+        "big_chances": 2,
+        "possession": 2,
+        "team_statistics": 2,
+        "lineups": 2,
+        "unavailable_players": 2,
+        "player_statistics": 2
+      }
+    },
+    "UCL 2024/2025": {
+      "league_key": "UCL",
+      "fotmob_league_id": 42,
+      "season": "2024/2025",
+      "probed_at_utc": "2026-12-01T11:04:51Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 189,
+      "sample_ids": [
+        "4621640",
+        "4621497",
+        "4621522",
+        "4621549",
+        "4737561"
+      ],
+      "sampled": 3,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 3,
+        "xgot": 3,
+        "shots": 3,
+        "shots_on_target": 3,
+        "big_chances": 3,
+        "possession": 3,
+        "team_statistics": 3,
+        "lineups": 3,
+        "unavailable_players": 3,
+        "player_statistics": 3
+      }
+    },
+    "UCL 2025/2026": {
+      "league_key": "UCL",
+      "fotmob_league_id": 42,
+      "season": "2025/2026",
+      "probed_at_utc": "2026-12-01T11:05:05Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 189,
+      "sample_ids": [
+        "4947123",
+        "4947102",
+        "4947146",
+        "4947158",
+        "5205732"
+      ],
+      "sampled": 4,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 4,
+        "xgot": 4,
+        "shots": 4,
+        "shots_on_target": 4,
+        "big_chances": 4,
+        "possession": 4,
+        "team_statistics": 4,
+        "lineups": 4,
+        "unavailable_players": 4,
+        "player_statistics": 4
+      }
+    },
+    "UCL 2026/2027": {
+      "league_key": "UCL",
+      "fotmob_league_id": 42,
+      "season": "2026/2027",
+      "probed_at_utc": "2026-12-01T11:05:19Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 90,
+      "sample_ids": [
+        "6106246",
+        "6106309",
+        "6106312",
+        "6106330",
+        "6106391"
+      ],
+      "sampled": 5,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 5,
+        "xgot": 5,
+        "shots": 5,
+        "shots_on_target": 5,
+        "big_chances": 5,
+        "possession": 5,
+        "team_statistics": 5,
+        "lineups": 5,
+        "unavailable_players": 5,
+        "player_statistics": 5
+      }
+    },
+    "UEL 2023/2024": {
+      "league_key": "UEL",
+      "fotmob_league_id": 73,
+      "season": "2023/2024",
+      "probed_at_utc": "2026-12-01T11:05:34Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 141,
+      "sample_ids": [
+        "4315129",
+        "4315098",
+        "4315089",
+        "4384263",
+        "4430809"
+      ],
+      "sampled": 2,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 2,
+        "xgot": 2,
+        "shots": 2,
+        "shots_on_target": 2,
+        "big_chances": 2,
+        "possession": 2,
+        "team_statistics": 2,
+        "lineups": 2,
+        "unavailable_players": 2,
+        "player_statistics": 2
+      }
+    },
+    "UEL 2024/2025": {
+      "league_key": "UEL",
+      "fotmob_league_id": 73,
+      "season": "2024/2025",
+      "probed_at_utc": "2026-12-01T11:05:49Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 189,
+      "sample_ids": [
+        "4622031",
+        "4622076",
+        "4622091",
+        "4622061",
+        "4737595"
+      ],
+      "sampled": 5,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 5,
+        "xgot": 5,
+        "shots": 5,
+        "shots_on_target": 5,
+        "big_chances": 5,
+        "possession": 5,
+        "team_statistics": 5,
+        "lineups": 5,
+        "unavailable_players": 5,
+        "player_statistics": 5
+      }
+    },
+    "UEL 2025/2026": {
+      "league_key": "UEL",
+      "fotmob_league_id": 73,
+      "season": "2025/2026",
+      "probed_at_utc": "2026-12-01T11:06:03Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 189,
+      "sample_ids": [
+        "4947772",
+        "4947816",
+        "4947861",
+        "4947839",
+        "5206103"
+      ],
+      "sampled": 3,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 3,
+        "xgot": 3,
+        "shots": 3,
+        "shots_on_target": 3,
+        "big_chances": 3,
+        "possession": 3,
+        "team_statistics": 3,
+        "lineups": 3,
+        "unavailable_players": 3,
+        "player_statistics": 3
+      }
+    },
+    "UEL 2026/2027": {
+      "league_key": "UEL",
+      "fotmob_league_id": 73,
+      "season": "2026/2027",
+      "probed_at_utc": "2026-12-01T11:06:20Z",
+      "per_season": 5,
+      "errors": [],
+      "finished_in_season": 90,
+      "sample_ids": [
+        "6112373",
+        "6112274",
+        "6112285",
+        "6112242",
+        "6112261"
+      ],
+      "sampled": 5,
+      "fetched_now": 5,
+      "fields": {
+        "xg": 5,
+        "xgot": 5,
+        "shots": 5,
+        "shots_on_target": 5,
+        "big_chances": 5,
+        "possession": 5,
+        "team_statistics": 5,
+        "lineups": 5,
+        "unavailable_players": 5,
+        "player_statistics": 5
       }
     },
     "Eredivisie 2023/2024": {

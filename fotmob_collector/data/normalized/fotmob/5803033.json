@@ -1,0 +1,407 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "fotmob",
+  "fixture_id": "5803033",
+  "collection_status": "partial",
+  "collected_at_utc": "2026-12-01T11:04:06Z",
+  "updated_at_utc": "2026-12-01T11:04:08Z",
+  "freshness": {
+    "fetched_at_utc": "2026-12-01T11:04:06Z",
+    "stale_after_hours": 12.0,
+    "is_stale": false
+  },
+  "source": {
+    "provider": "fotmob",
+    "url": "https://www.fotmob.com/matches/angers-vs-toulouse/2p4l8e#4513939",
+    "access_method": "ssr_next_data",
+    "http_status": 200,
+    "raw_content_type": "text/html; charset=utf-8",
+    "raw_file": "data/raw/fotmob/5803033.json",
+    "raw_sha256": "75978e303899dd4bcc736baab0400b0422ee0ff2ffee54551836988fde419cfd"
+  },
+  "match_identity": {
+    "match_id": "5803033",
+    "match_name": "Toulouse-vs-Angers_Sat, Jan 2, 2027, 20:00 UTC",
+    "match_round": "15",
+    "coverage_level": "lower",
+    "gender": "male",
+    "seo_path": "toulouse-vs-angers"
+  },
+  "league_season": {
+    "league_id": "53",
+    "league_name": "Ligue 1",
+    "league_round_name": "15",
+    "parent_league_id": "53",
+    "country_code": "FRA",
+    "season": "2026/2027",
+    "season_derived": true
+  },
+  "kickoff_and_status": {
+    "kickoff_utc": "2027-01-02T20:00:00.000Z",
+    "match_time_utc_display": "Sat, Jan 2, 2027, 20:00 UTC",
+    "started": false,
+    "finished": false,
+    "cancelled": false,
+    "score_str": null,
+    "status_text": null,
+    "live_time": null
+  },
+  "teams": {
+    "home": {
+      "team_id": "9941",
+      "name": "Toulouse",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": null,
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [],
+      "recent_results": [],
+      "goals_scored_recent": null,
+      "goals_conceded_recent": null
+    },
+    "away": {
+      "team_id": "8121",
+      "name": "Angers",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": null,
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [],
+      "recent_results": [],
+      "goals_scored_recent": null,
+      "goals_conceded_recent": null
+    }
+  },
+  "xg": {
+    "home_xg": null,
+    "away_xg": null,
+    "home_xga": null,
+    "away_xga": null,
+    "xg_source": null
+  },
+  "team_statistics": {},
+  "injuries_and_availability": [
+    {
+      "player_id": "656491",
+      "name": "Rasmus Nicolaisen",
+      "team_side": "home",
+      "team_name": "Toulouse",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1640973",
+      "name": "Rafik Messali",
+      "team_side": "home",
+      "team_name": "Toulouse",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Early December 2026"
+    },
+    {
+      "player_id": "1958964",
+      "name": "Bané Diatta",
+      "team_side": "away",
+      "team_name": "Angers",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Early December 2026"
+    }
+  ],
+  "suspensions": [],
+  "team_news": [],
+  "lineups_and_formations": {
+    "lineup_type": "standard",
+    "source": null,
+    "home": {
+      "formation": null,
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    },
+    "away": {
+      "formation": null,
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    }
+  },
+  "player_statistics": [],
+  "head_to_head": {
+    "summary": [
+      7,
+      5,
+      4
+    ],
+    "matches": [
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#5803171",
+        "time_utc": "2027-05-08T00:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": null,
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#4830638",
+        "time_utc": "2026-02-08T16:15:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#5108149",
+        "time_utc": "2026-01-10T14:30:00.000Z",
+        "league": "Coupe de France",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#4830574",
+        "time_utc": "2025-11-23T16:15:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#4513939",
+        "time_utc": "2025-03-02T16:15:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "0 - 4",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#4513959",
+        "time_utc": "2024-10-20T15:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#3904544",
+        "time_utc": "2023-03-12T14:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "0 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#3904599",
+        "time_utc": "2022-10-16T11:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "3 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#3057491",
+        "time_utc": "2019-09-25T17:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "0 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#2774118",
+        "time_utc": "2019-01-27T19:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#2773949",
+        "time_utc": "2018-09-22T18:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#2525428",
+        "time_utc": "2018-04-21T18:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "2 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#2525179",
+        "time_utc": "2017-10-21T18:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#2241552",
+        "time_utc": "2017-02-05T14:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "4 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#2241422",
+        "time_utc": "2016-10-22T18:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#1990100",
+        "time_utc": "2016-05-14T19:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Angers",
+        "away_team": "Toulouse",
+        "score_str": "2 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/angers-vs-toulouse/2p4l8e#1989877",
+        "time_utc": "2015-10-17T18:00:00.000Z",
+        "league": "Ligue 1",
+        "home_team": "Toulouse",
+        "away_team": "Angers",
+        "score_str": "1 - 2",
+        "finished": false
+      }
+    ]
+  },
+  "additional_match_data": {
+    "weather": null,
+    "info_box": {
+      "legInfo": null,
+      "Match Date": {
+        "utcTime": "2027-01-02T20:00:00.000Z",
+        "timezone": "UTC",
+        "isDateCorrect": true
+      },
+      "Tournament": {
+        "id": 53,
+        "parentLeagueId": 53,
+        "link": "/leagues/53/overview/ligue-1",
+        "leagueName": "Ligue 1",
+        "roundName": "15",
+        "round": "15"
+      },
+      "Stadium": {
+        "name": "Stadium de Toulouse",
+        "city": "Toulouse",
+        "country": "France",
+        "lat": 43.583289762,
+        "long": 1.434037685,
+        "capacity": 33150,
+        "surface": "grass"
+      },
+      "Referee": null,
+      "Attendance": null
+    },
+    "events": {
+      "ongoing": true,
+      "events": [],
+      "eventTypes": [
+        "Injuries"
+      ],
+      "penaltyShootoutEvents": null
+    },
+    "player_of_the_match": {},
+    "attacking_zones": null,
+    "momentum_present": false,
+    "shot_count": null,
+    "shots": null,
+    "has_playoff": false,
+    "has_pass_network": false,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
+  },
+  "missing_fields": [
+    "team_form",
+    "recent_results",
+    "xg_match",
+    "xga_match",
+    "team_statistics",
+    "team_news",
+    "lineups_formations",
+    "player_statistics"
+  ],
+  "field_provenance": {
+    "match_identity": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "league_season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
+    },
+    "kickoff_and_status": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
+      "derived": false,
+      "note": null
+    },
+    "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "head_to_head": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.h2h",
+      "derived": false,
+      "note": null
+    },
+    "additional_match_data": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content",
+      "derived": false,
+      "note": null
+    },
+    "teams": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.teams",
+      "derived": false,
+      "note": null
+    }
+  },
+  "validation_issues": [],
+  "errors": []
+}

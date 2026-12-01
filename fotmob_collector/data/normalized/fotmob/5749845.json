@@ -1,0 +1,488 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "fotmob",
+  "fixture_id": "5749845",
+  "collection_status": "partial",
+  "collected_at_utc": "2026-12-01T11:03:08Z",
+  "updated_at_utc": "2026-12-01T11:03:10Z",
+  "freshness": {
+    "fetched_at_utc": "2026-12-01T11:03:08Z",
+    "stale_after_hours": 12.0,
+    "is_stale": false
+  },
+  "source": {
+    "provider": "fotmob",
+    "url": "https://www.fotmob.com/matches/parma-vs-genoa/3fwbbl#4535312",
+    "access_method": "ssr_next_data",
+    "http_status": 200,
+    "raw_content_type": "text/html; charset=utf-8",
+    "raw_file": "data/raw/fotmob/5749845.json",
+    "raw_sha256": "df898acb0660a07b422879eb7db19408197a7a181f1c3ba06686c2397e89b286"
+  },
+  "match_identity": {
+    "match_id": "5749845",
+    "match_name": "Genoa-vs-Parma_Sun, Jan 24, 2027, 17:30 UTC",
+    "match_round": "21",
+    "coverage_level": "lower",
+    "gender": "male",
+    "seo_path": "genoa-vs-parma"
+  },
+  "league_season": {
+    "league_id": "55",
+    "league_name": "Serie A",
+    "league_round_name": "21",
+    "parent_league_id": "55",
+    "country_code": "ITA",
+    "season": "2026/2027",
+    "season_derived": true
+  },
+  "kickoff_and_status": {
+    "kickoff_utc": "2027-01-24T17:30:00.000Z",
+    "match_time_utc_display": "Sun, Jan 24, 2027, 17:30 UTC",
+    "started": false,
+    "finished": false,
+    "cancelled": false,
+    "score_str": null,
+    "status_text": null,
+    "live_time": null
+  },
+  "teams": {
+    "home": {
+      "team_id": "10233",
+      "name": "Genoa",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": null,
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [],
+      "recent_results": [],
+      "goals_scored_recent": null,
+      "goals_conceded_recent": null
+    },
+    "away": {
+      "team_id": "10167",
+      "name": "Parma",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": null,
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [],
+      "recent_results": [],
+      "goals_scored_recent": null,
+      "goals_conceded_recent": null
+    }
+  },
+  "xg": {
+    "home_xg": null,
+    "away_xg": null,
+    "home_xga": null,
+    "away_xga": null,
+    "xg_source": null
+  },
+  "team_statistics": {},
+  "injuries_and_availability": [
+    {
+      "player_id": "921543",
+      "name": "Morten Frendrup",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1200591",
+      "name": "Tommaso Baldanzi",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "740944",
+      "name": "Leo Østigård",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "A few days"
+    },
+    {
+      "player_id": "1050163",
+      "name": "Lorenzo Colombo",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Out for season"
+    },
+    {
+      "player_id": "1891769",
+      "name": "Dominik Drobnič",
+      "team_side": "away",
+      "team_name": "Parma",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Mid December 2026"
+    },
+    {
+      "player_id": "1233748",
+      "name": "David Romero",
+      "team_side": "away",
+      "team_name": "Parma",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Late December 2026"
+    }
+  ],
+  "suspensions": [],
+  "team_news": [],
+  "lineups_and_formations": {
+    "lineup_type": "standard",
+    "source": null,
+    "home": {
+      "formation": null,
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    },
+    "away": {
+      "formation": null,
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    }
+  },
+  "player_statistics": [],
+  "head_to_head": {
+    "summary": [
+      7,
+      8,
+      8
+    ],
+    "matches": [
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#5749687",
+        "time_utc": "2026-09-20T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#4803242",
+        "time_utc": "2026-01-18T11:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#4803102",
+        "time_utc": "2025-10-19T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#4535312",
+        "time_utc": "2025-01-12T11:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#4535377",
+        "time_utc": "2024-11-04T17:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#3959048",
+        "time_utc": "2023-02-05T15:15:00.000Z",
+        "league": "Serie B",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "2 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#3958867",
+        "time_utc": "2022-09-03T14:15:00.000Z",
+        "league": "Serie B",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "3 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#3429090",
+        "time_utc": "2021-03-19T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#3429041",
+        "time_utc": "2020-11-30T19:50:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#3135726",
+        "time_utc": "2020-06-23T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "1 - 4",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#3135503",
+        "time_utc": "2019-10-20T16:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "5 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#2847760",
+        "time_utc": "2019-03-09T17:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#2846915",
+        "time_utc": "2018-10-07T10:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "1 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1786258",
+        "time_utc": "2015-04-15T16:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "2 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1786029",
+        "time_utc": "2014-10-05T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1536803",
+        "time_utc": "2014-03-23T11:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1536613",
+        "time_utc": "2013-10-30T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1287200",
+        "time_utc": "2013-02-10T11:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1287010",
+        "time_utc": "2012-09-26T18:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1083397",
+        "time_utc": "2012-02-25T17:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "2 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#1083008",
+        "time_utc": "2011-10-02T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "3 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#888373",
+        "time_utc": "2011-01-30T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Parma",
+        "score_str": "3 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/parma-vs-genoa/3fwbbl#888183",
+        "time_utc": "2010-09-19T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Parma",
+        "away_team": "Genoa",
+        "score_str": "1 - 1",
+        "finished": false
+      }
+    ]
+  },
+  "additional_match_data": {
+    "weather": null,
+    "info_box": {
+      "legInfo": null,
+      "Match Date": {
+        "utcTime": "2027-01-24T17:30:00.000Z",
+        "timezone": "UTC",
+        "isDateCorrect": true,
+        "matchDateTbd": true
+      },
+      "Tournament": {
+        "id": 55,
+        "parentLeagueId": 55,
+        "link": "/leagues/55/overview/serie",
+        "leagueName": "Serie A",
+        "roundName": "21",
+        "round": "21"
+      },
+      "Stadium": {
+        "name": "Stadio Luigi Ferraris",
+        "country": ""
+      },
+      "Referee": {
+        "text": "",
+        "countryCode": "",
+        "country": ""
+      },
+      "Attendance": null
+    },
+    "events": {
+      "ongoing": true,
+      "events": [],
+      "eventTypes": [
+        "Injuries"
+      ],
+      "penaltyShootoutEvents": null
+    },
+    "player_of_the_match": {},
+    "attacking_zones": null,
+    "momentum_present": false,
+    "shot_count": null,
+    "shots": null,
+    "has_playoff": false,
+    "has_pass_network": false,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
+  },
+  "missing_fields": [
+    "team_form",
+    "recent_results",
+    "xg_match",
+    "xga_match",
+    "team_statistics",
+    "team_news",
+    "lineups_formations",
+    "player_statistics"
+  ],
+  "field_provenance": {
+    "match_identity": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "league_season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
+    },
+    "kickoff_and_status": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
+      "derived": false,
+      "note": null
+    },
+    "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "head_to_head": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.h2h",
+      "derived": false,
+      "note": null
+    },
+    "additional_match_data": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content",
+      "derived": false,
+      "note": null
+    },
+    "teams": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.teams",
+      "derived": false,
+      "note": null
+    }
+  },
+  "validation_issues": [],
+  "errors": []
+}

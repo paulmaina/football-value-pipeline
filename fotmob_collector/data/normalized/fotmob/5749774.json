@@ -1,0 +1,813 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "fotmob",
+  "fixture_id": "5749774",
+  "collection_status": "complete",
+  "collected_at_utc": "2026-12-01T11:02:55Z",
+  "updated_at_utc": "2026-12-01T11:02:57Z",
+  "freshness": {
+    "fetched_at_utc": "2026-12-01T11:02:55Z",
+    "stale_after_hours": 12.0,
+    "is_stale": false
+  },
+  "source": {
+    "provider": "fotmob",
+    "url": "https://www.fotmob.com/matches/torino-vs-genoa/3bizsr#4230726",
+    "access_method": "ssr_next_data",
+    "http_status": 200,
+    "raw_content_type": "text/html; charset=utf-8",
+    "raw_file": "data/raw/fotmob/5749774.json",
+    "raw_sha256": "0bdff88c8f762fd13cf8b917804773d8d7edee271c845906ecddb234b01ad61d"
+  },
+  "match_identity": {
+    "match_id": "5749774",
+    "match_name": "Genoa-vs-Torino_Sun, Dec 6, 2026, 11:30 UTC",
+    "match_round": "14",
+    "coverage_level": "lower",
+    "gender": "male",
+    "seo_path": "genoa-vs-torino"
+  },
+  "league_season": {
+    "league_id": "55",
+    "league_name": "Serie A",
+    "league_round_name": "14",
+    "parent_league_id": "55",
+    "country_code": "ITA",
+    "season": "2026/2027",
+    "season_derived": true
+  },
+  "kickoff_and_status": {
+    "kickoff_utc": "2026-12-06T11:30:00.000Z",
+    "match_time_utc_display": "Sun, Dec 6, 2026, 11:30 UTC",
+    "started": false,
+    "finished": false,
+    "cancelled": false,
+    "score_str": null,
+    "status_text": null,
+    "live_time": null
+  },
+  "teams": {
+    "home": {
+      "team_id": "10233",
+      "name": "Genoa",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": "",
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [
+        "W",
+        "W",
+        "L",
+        "W",
+        "L"
+      ],
+      "recent_results": [
+        {
+          "result": "W",
+          "score": "2 - 0",
+          "home": "Genoa",
+          "away": "Juventus",
+          "date": "2026-10-28T19:45:00.000Z",
+          "match_link": "/matches/juventus-vs-genoa/3chuqi#5749724",
+          "tooltip": {
+            "utcTime": "2026-10-28T19:45:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Genoa",
+            "homeTeamId": 10233,
+            "homeScore": "2",
+            "awayTeam": "Juventus",
+            "awayTeamId": 9885,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "W",
+          "score": "1 - 2",
+          "home": "Lecce",
+          "away": "Genoa",
+          "date": "2026-11-01T17:00:00.000Z",
+          "match_link": "/matches/lecce-vs-genoa/3cj5b9#5749737",
+          "tooltip": {
+            "utcTime": "2026-11-01T17:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Lecce",
+            "homeTeamId": 9888,
+            "homeScore": "1",
+            "awayTeam": "Genoa",
+            "awayTeamId": 10233,
+            "awayScore": "2"
+          }
+        },
+        {
+          "result": "L",
+          "score": "1 - 2",
+          "home": "Genoa",
+          "away": "Milan",
+          "date": "2026-11-08T14:00:00.000Z",
+          "match_link": "/matches/milan-vs-genoa/2x6wdb#5749743",
+          "tooltip": {
+            "utcTime": "2026-11-08T14:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Genoa",
+            "homeTeamId": 10233,
+            "homeScore": "1",
+            "awayTeam": "Milan",
+            "awayTeamId": 8564,
+            "awayScore": "2"
+          }
+        },
+        {
+          "result": "W",
+          "score": "0 - 2",
+          "home": "Sassuolo",
+          "away": "Genoa",
+          "date": "2026-11-22T14:00:00.000Z",
+          "match_link": "/matches/sassuolo-vs-genoa/2qctjb#5749759",
+          "tooltip": {
+            "utcTime": "2026-11-22T14:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Sassuolo",
+            "homeTeamId": 7943,
+            "homeScore": "0",
+            "awayTeam": "Genoa",
+            "awayTeamId": 10233,
+            "awayScore": "2"
+          }
+        },
+        {
+          "result": "L",
+          "score": "4 - 0",
+          "home": "Inter",
+          "away": "Genoa",
+          "date": "2026-11-28T19:45:00.000Z",
+          "match_link": "/matches/inter-vs-genoa/2xzyqb#5749764",
+          "tooltip": {
+            "utcTime": "2026-11-28T19:45:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Inter",
+            "homeTeamId": 8636,
+            "homeScore": "4",
+            "awayTeam": "Genoa",
+            "awayTeamId": 10233,
+            "awayScore": "0"
+          }
+        }
+      ],
+      "goals_scored_recent": 7,
+      "goals_conceded_recent": 7
+    },
+    "away": {
+      "team_id": "9804",
+      "name": "Torino",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": "",
+      "coach": null,
+      "xg": null,
+      "xga": null,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "L"
+      ],
+      "recent_results": [
+        {
+          "result": "L",
+          "score": "1 - 3",
+          "home": "Torino",
+          "away": "Como",
+          "date": "2026-10-27T19:45:00.000Z",
+          "match_link": "/matches/torino-vs-como/3asep4#5749728",
+          "tooltip": {
+            "utcTime": "2026-10-27T19:45:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Torino",
+            "homeTeamId": 9804,
+            "homeScore": "1",
+            "awayTeam": "Como",
+            "awayTeamId": 10171,
+            "awayScore": "3"
+          }
+        },
+        {
+          "result": "L",
+          "score": "2 - 0",
+          "home": "Frosinone",
+          "away": "Torino",
+          "date": "2026-11-01T14:00:00.000Z",
+          "match_link": "/matches/torino-vs-frosinone/37hdbf#5749734",
+          "tooltip": {
+            "utcTime": "2026-11-01T14:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Frosinone",
+            "homeTeamId": 9891,
+            "homeScore": "2",
+            "awayTeam": "Torino",
+            "awayTeamId": 9804,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "D",
+          "score": "1 - 1",
+          "home": "Torino",
+          "away": "Lecce",
+          "date": "2026-11-07T14:00:00.000Z",
+          "match_link": "/matches/torino-vs-lecce/37g3q6#5749748",
+          "tooltip": {
+            "utcTime": "2026-11-07T14:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Torino",
+            "homeTeamId": 9804,
+            "homeScore": "1",
+            "awayTeam": "Lecce",
+            "awayTeamId": 9888,
+            "awayScore": "1"
+          }
+        },
+        {
+          "result": "L",
+          "score": "1 - 0",
+          "home": "Napoli",
+          "away": "Torino",
+          "date": "2026-11-21T19:45:00.000Z",
+          "match_link": "/matches/torino-vs-napoli/37am8z#5749757",
+          "tooltip": {
+            "utcTime": "2026-11-21T19:45:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Napoli",
+            "homeTeamId": 9875,
+            "homeScore": "1",
+            "awayTeam": "Torino",
+            "awayTeamId": 9804,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "L",
+          "score": "1 - 2",
+          "home": "Torino",
+          "away": "Lazio",
+          "date": "2026-11-28T17:00:00.000Z",
+          "match_link": "/matches/lazio-vs-torino/2s7sji#5749767",
+          "tooltip": {
+            "utcTime": "2026-11-28T17:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Torino",
+            "homeTeamId": 9804,
+            "homeScore": "1",
+            "awayTeam": "Lazio",
+            "awayTeamId": 8543,
+            "awayScore": "2"
+          }
+        }
+      ],
+      "goals_scored_recent": 3,
+      "goals_conceded_recent": 9
+    }
+  },
+  "xg": {
+    "home_xg": null,
+    "away_xg": null,
+    "home_xga": null,
+    "away_xga": null,
+    "xg_source": null
+  },
+  "team_statistics": {},
+  "injuries_and_availability": [
+    {
+      "player_id": "921543",
+      "name": "Morten Frendrup",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1200591",
+      "name": "Tommaso Baldanzi",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "740944",
+      "name": "Leo Østigård",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "1050163",
+      "name": "Lorenzo Colombo",
+      "team_side": "home",
+      "team_name": "Genoa",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Out for season"
+    },
+    {
+      "player_id": "1746591",
+      "name": "Alessio Cacciamani",
+      "team_side": "away",
+      "team_name": "Torino",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "115591",
+      "name": "Ricardo Rodríguez",
+      "team_side": "away",
+      "team_name": "Torino",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Doubtful"
+    },
+    {
+      "player_id": "750880",
+      "name": "Ardian Ismajli",
+      "team_side": "away",
+      "team_name": "Torino",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "About 1-2 weeks"
+    },
+    {
+      "player_id": "1231029",
+      "name": "Rafik Belghali",
+      "team_side": "away",
+      "team_name": "Torino",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Mid December 2026"
+    }
+  ],
+  "suspensions": [],
+  "team_news": [
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Have scored 7 goals in their last 5 matches",
+      "team_id": 10233
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Junior Messias has created the most big chances for Genoa (5)",
+      "team_id": 10233
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Vítinha has the most shots on target per match for Genoa (1)",
+      "team_id": 10233
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Have scored 3 goals in their last 5 matches",
+      "team_id": 9804
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Haven't kept a clean sheet in 6 matches",
+      "team_id": 9804
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Haven't won a match in 5 attempts",
+      "team_id": 9804
+    }
+  ],
+  "lineups_and_formations": {
+    "lineup_type": "unavailable",
+    "source": "enetpulse",
+    "home": {
+      "formation": "",
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    },
+    "away": {
+      "formation": "",
+      "coach": null,
+      "starters": [],
+      "substitutes": []
+    }
+  },
+  "player_statistics": [],
+  "head_to_head": {
+    "summary": [
+      5,
+      10,
+      12
+    ],
+    "matches": [
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#5749958",
+        "time_utc": "2027-04-18T16:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": null,
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#4803292",
+        "time_utc": "2026-02-22T11:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#4803117",
+        "time_utc": "2025-10-26T11:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#4535437",
+        "time_utc": "2025-02-08T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#4535534",
+        "time_utc": "2024-12-07T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#4230726",
+        "time_utc": "2024-01-13T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#4230557",
+        "time_utc": "2023-09-03T16:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3657195",
+        "time_utc": "2022-03-18T20:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3657083",
+        "time_utc": "2021-10-22T16:35:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "3 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3428899",
+        "time_utc": "2021-02-13T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3428889",
+        "time_utc": "2020-11-04T16:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3135791",
+        "time_utc": "2020-07-16T17:30:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "3 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3158149",
+        "time_utc": "2020-01-09T20:15:00.000Z",
+        "league": "Coppa Italia",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#3135562",
+        "time_utc": "2019-11-30T17:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2848050",
+        "time_utc": "2019-04-20T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2846983",
+        "time_utc": "2018-12-02T14:05:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2588703",
+        "time_utc": "2018-05-20T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "1 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2588508",
+        "time_utc": "2017-12-30T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2320055",
+        "time_utc": "2017-05-21T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2320045",
+        "time_utc": "2016-12-22T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2060463",
+        "time_utc": "2016-03-13T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "3 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#2060453",
+        "time_utc": "2015-10-28T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "3 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#1786360",
+        "time_utc": "2015-05-11T18:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "5 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#1786132",
+        "time_utc": "2014-12-21T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#1536845",
+        "time_utc": "2014-04-13T13:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#1536655",
+        "time_utc": "2013-11-30T19:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#1287320",
+        "time_utc": "2013-05-08T18:45:00.000Z",
+        "league": "Serie A",
+        "home_team": "Torino",
+        "away_team": "Genoa",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/torino-vs-genoa/3bizsr#1287130",
+        "time_utc": "2012-12-16T14:00:00.000Z",
+        "league": "Serie A",
+        "home_team": "Genoa",
+        "away_team": "Torino",
+        "score_str": "1 - 1",
+        "finished": false
+      }
+    ]
+  },
+  "additional_match_data": {
+    "weather": {
+      "temperature": 10,
+      "windSpeed": 6,
+      "windDirectionCardinal": "NNE",
+      "iconCode": 32,
+      "relativeHumidity": 52,
+      "precipChance": 1,
+      "precipitation": 0,
+      "snow": 0,
+      "cloudCover": 14,
+      "description": "Sunny",
+      "apiUsed": "forecast",
+      "lastUpdated": "2026-12-01T00:00:37Z",
+      "localizedKey": "weather_condition_sunny",
+      "defaultTitle": "Sunny"
+    },
+    "info_box": {
+      "legInfo": null,
+      "Match Date": {
+        "utcTime": "2026-12-06T11:30:00.000Z",
+        "timezone": "UTC",
+        "isDateCorrect": true
+      },
+      "Tournament": {
+        "id": 55,
+        "parentLeagueId": 55,
+        "link": "/leagues/55/overview/serie",
+        "leagueName": "Serie A",
+        "roundName": "14",
+        "round": "14"
+      },
+      "Stadium": {
+        "name": "Stadio Comunale Luigi Ferraris",
+        "city": "Genova",
+        "country": "Italy",
+        "lat": 44.416467178,
+        "long": 8.952527046,
+        "capacity": 36703,
+        "surface": "grass"
+      },
+      "Referee": {
+        "text": "",
+        "countryCode": "",
+        "country": ""
+      },
+      "Attendance": null
+    },
+    "events": {
+      "ongoing": true,
+      "events": [],
+      "eventTypes": [
+        "Injuries"
+      ],
+      "penaltyShootoutEvents": null
+    },
+    "player_of_the_match": {},
+    "attacking_zones": null,
+    "momentum_present": false,
+    "shot_count": null,
+    "shots": null,
+    "has_playoff": false,
+    "has_pass_network": false,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
+  },
+  "missing_fields": [
+    "xg_match",
+    "xga_match",
+    "team_statistics",
+    "lineups_formations",
+    "player_statistics"
+  ],
+  "field_provenance": {
+    "match_identity": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "league_season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
+    },
+    "kickoff_and_status": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
+      "derived": false,
+      "note": null
+    },
+    "team_form": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts.teamForm",
+      "derived": false,
+      "note": null
+    },
+    "recent_results": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts.teamForm",
+      "derived": false,
+      "note": null
+    },
+    "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "team_news": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts",
+      "derived": false,
+      "note": null
+    },
+    "head_to_head": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.h2h",
+      "derived": false,
+      "note": null
+    },
+    "additional_match_data": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content",
+      "derived": false,
+      "note": null
+    },
+    "teams": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.teams",
+      "derived": false,
+      "note": null
+    }
+  },
+  "validation_issues": [],
+  "errors": []
+}
