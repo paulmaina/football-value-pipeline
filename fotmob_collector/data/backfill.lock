@@ -1,0 +1,12 @@
+{
+  "schema_version": "fotmob-backfill-lock-1",
+  "lock_id": "6f2e4e2d509f45e0b37e90753bdd0bc4",
+  "started_at_utc": "2026-12-01T16:50:46Z",
+  "seasons": [
+    "2023/2024",
+    "2024/2025",
+    "2025/2026",
+    "2026/2027"
+  ],
+  "note": "A local FotMob backfill (docs/plan.md Phase 9 step 5) holds this lock: the manual workflow refuses to start and only this backfill publishes until it finishes. If the backfill is abandoned, release it from fotmob_collector with: python -m football_research.fotmob_research backfill --release-lock"
+}
