@@ -207,7 +207,8 @@ class RunArgsTests(unittest.TestCase):
         self.assertIn('FotMob workflow refused: a local FotMob backfill holds it', written)
 
     def test_main_prints_json_or_fails_with_code_2(self):
-        with patch('builtins.print') as printed:
+        # Independent of whether a running backfill's lock is on main right now (the test above covers the lock).
+        with patch('builtins.print') as printed, patch.object(fotmob_run_args, 'backfill_lock'):
             self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'report'}), 0)
         self.assertEqual(json.loads(printed.call_args.args[0])[0], 'report')
         with patch('builtins.print'):
