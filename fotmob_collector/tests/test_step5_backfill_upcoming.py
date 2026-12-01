@@ -147,6 +147,12 @@ class Base(unittest.TestCase):
         self.aliases = self.tmp / "aliases.json"
         self.cache = self.tmp / "cache"
         self.cache.mkdir()
+        # CI runs these tests under GitHub Actions, where the backfill rightly refuses to run; the test of that
+        # refusal sets the variable itself.
+        environ = patch.dict(os.environ)
+        environ.start()
+        self.addCleanup(environ.stop)
+        os.environ.pop("GITHUB_ACTIONS", None)
 
     def tearDown(self) -> None:
         self._tmp.cleanup()
