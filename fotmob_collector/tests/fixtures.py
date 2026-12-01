@@ -3,7 +3,23 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 from typing import Any
+
+# The coverage report places a match by its kickoff relative to "now" (current window: next 48 hours or last 7 days).
+# Tests that report on build_rich_next_data_payload's default match (finished, kickoff 30 Nov 2026 17:30 UTC) pin
+# the collector's clock here, so that match stays "recent" whenever the suite runs.
+REPORT_NOW = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+
+
+def with_kickoff(payload: dict[str, Any], kickoff: datetime) -> dict[str, Any]:
+    """Move a payload's kickoff (general and header status) to ``kickoff``; status flags are left as they are."""
+    stamp = kickoff.strftime("%Y-%m-%dT%H:%M:%SZ")
+    page = payload["props"]["pageProps"]
+    page["general"]["matchTimeUTCDate"] = stamp
+    page["general"]["matchTimeUTC"] = kickoff.strftime("%d %b %Y, %H:%M")
+    page["header"]["status"]["utcTime"] = stamp
+    return payload
 
 
 def build_rich_next_data_payload(

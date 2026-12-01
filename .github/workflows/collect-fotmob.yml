@@ -10,6 +10,9 @@ name: Collect FotMob research data (manual)
 # stopped; probe samples finished matches per league and season and merges data/reports/probe_report.md. Both are
 # judged by the "backfill" coverage profile unless another is chosen (a probe never fails on coverage: finding what
 # is missing is its purpose). FotMob integration step 2 (Paul, 1 Dec 2026).
+# The report judges upcoming and recent matches (kickoff within 48 hours ahead or 7 days back) by "current" and
+# every other stored match by "backfill", and gives both verdicts; the profile chosen here only decides which one
+# fails the run, so old records never fail a collect-fixture or collect-upcoming run (Paul, 1 Dec 2026).
 # After collecting, and before publishing, the team aliases are seeded (exact matches only; the rest listed in
 # fotmob_collector/data/reports/unresolved_teams.md) and the compact per-match export is rewritten from the
 # normalised store into .football_cache/fotmob/<league>/<season>.jsonl; neither makes a request. FotMob step 4.
