@@ -62,9 +62,12 @@ Data is extracted from the `__NEXT_DATA__` JSON embedded in FotMob's public serv
 
 ### Setup
 
-```powershell
-# Navigate to the project directory
-cd "k:\Betting Pipeline\fobmob scrapper"
+The collector lives in `fotmob_collector/` at the repository root. Every command below runs from that folder,
+as the manual workflow (`.github/workflows/collect-fotmob.yml`) does, so `data/` means `fotmob_collector/data/`.
+
+```bash
+# From the repository root
+cd fotmob_collector
 
 # Verify Python version
 python --version  # Should be 3.10+
@@ -77,67 +80,67 @@ python -m pip install pytest
 
 ## CLI Usage
 
-All commands use `python fotmob_research.py <command> [options]`.
+All commands use `python -m football_research.fotmob_research <command> [options]`, run from `fotmob_collector/`.
 
 ### Collect Fixtures by Match URL or ID
 
-```powershell
+```bash
 # Collect by full URL
-python fotmob_research.py collect-fixture --fixture "https://www.fotmob.com/matches/arsenal-vs-chelsea/4506398"
+python -m football_research.fotmob_research collect-fixture --fixture "https://www.fotmob.com/matches/arsenal-vs-chelsea/4506398"
 
 # Collect by fixture ID
-python fotmob_research.py collect-fixture --fixture 4506398
+python -m football_research.fotmob_research collect-fixture --fixture 4506398
 
 # Collect multiple fixtures
-python fotmob_research.py collect-fixture --fixture 4506398 4506399 4506400
+python -m football_research.fotmob_research collect-fixture --fixture 4506398 4506399 4506400
 
 # Force refresh (ignore cache)
-python fotmob_research.py collect-fixture --fixture 4506398 --force
+python -m football_research.fotmob_research collect-fixture --fixture 4506398 --force
 ```
 
 ### Discover and Collect from Sitemap
 
-```powershell
+```bash
 # Discover 5 matches from FotMob's public sitemap and collect them
-python fotmob_research.py collect-sitemap --limit 5
+python -m football_research.fotmob_research collect-sitemap --limit 5
 
 # Use a specific sub-sitemap index
-python fotmob_research.py collect-sitemap --limit 10 --sitemap-index 2
+python -m football_research.fotmob_research collect-sitemap --limit 10 --sitemap-index 2
 ```
 
 ### Collect by Date (requires a local listing file)
 
-```powershell
+```bash
 # Date-based SSR discovery is unavailable on FotMob; supply a local listing JSON
-python fotmob_research.py collect-date --date 20261130 --listing-file matches_20261130.json
+python -m football_research.fotmob_research collect-date --date 20261130 --listing-file matches_20261130.json
 ```
 
 ### Collect by League and Date
 
-```powershell
-python fotmob_research.py collect-league --league "Premier League" --date 20261130 --listing-file matches_20261130.json
+```bash
+python -m football_research.fotmob_research collect-league --league "Premier League" --date 20261130 --listing-file matches_20261130.json
 ```
 
 ### Ingest a Previously Saved Raw JSON File
 
-```powershell
-python fotmob_research.py ingest-raw --file data/raw/fotmob/4506398.json
+```bash
+python -m football_research.fotmob_research ingest-raw --file data/raw/fotmob/4506398.json
 ```
 
 ### Update Previously Collected Fixtures
 
-```powershell
+```bash
 # Update only stale/failed fixtures
-python fotmob_research.py update-fixtures
+python -m football_research.fotmob_research update-fixtures
 
 # Force re-fetch all fixtures
-python fotmob_research.py update-fixtures --all
+python -m football_research.fotmob_research update-fixtures --all
 ```
 
 ### Generate Coverage Report
 
-```powershell
-python fotmob_research.py report
+```bash
+python -m football_research.fotmob_research report
 # Output: data/reports/coverage_report.json and coverage_report.md
 ```
 
@@ -148,37 +151,37 @@ python fotmob_research.py report
 - **Pre-match** (not finished): identity, league, season, kickoff, teams, status, form, recent results, goals, injuries, suspensions, team news, head-to-head and venue. xG, team and player statistics do not exist before a match is played, so they are *n/a* and leave the coverage denominators; lineups are reported but not required (they appear about an hour before kickoff).
 - **Post-match** (finished): all 20 tracked fields.
 
-The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives the verdict and lists every fixture that misses a required field. `report --check` exits with code 3 when the verdict is NOT MET (the manual workflow then fails after publishing). A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
+The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives the verdict and lists every fixture that misses a required field. `report --check` exits with code 3 when the verdict is NOT MET (the manual workflow then fails after publishing). With no fixtures stored the verdict is **NO FIXTURES STORED**: nothing to check, so `report --check` exits 0 and says so. A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
 
 `update-fixtures` refreshes fixtures in the look-ahead first, then records that miss a required field (for example a match stored before kickoff that has finished since), then stale or failed ones. `renormalize` re-extracts every stored raw payload with the current rules without any request.
 
 ### Inspect Available Fields
 
-```powershell
+```bash
 # Show provider field catalog
-python fotmob_research.py inspect-fields
+python -m football_research.fotmob_research inspect-fields
 
 # Show fields from a specific collected fixture
-python fotmob_research.py inspect-fields --fixture-id 6580843
+python -m football_research.fotmob_research inspect-fields --fixture-id 4506398
 ```
 
 ### Export Collected Data
 
-```powershell
+```bash
 # Export to JSON (default)
-python fotmob_research.py export
+python -m football_research.fotmob_research export
 
 # Export to CSV
-python fotmob_research.py export --format csv
+python -m football_research.fotmob_research export --format csv
 
 # Export to JSONL
-python fotmob_research.py export --format jsonl --output my_export.jsonl
+python -m football_research.fotmob_research export --format jsonl --output my_export.jsonl
 ```
 
 ### Show Provider Capabilities
 
-```powershell
-python fotmob_research.py capabilities
+```bash
+python -m football_research.fotmob_research capabilities
 ```
 
 ### Common Options (all commands)
@@ -203,12 +206,12 @@ python fotmob_research.py capabilities
 ```
 data/
 ├── raw/                        # Raw provider responses (preserved separately)
-│   └── fotmob/
-│       ├── 6580843.json        # Raw __NEXT_DATA__ envelope
+│   └── fotmob/                 # git-ignored; the workflow uploads it as a run artifact
+│       ├── <fixture_id>.json   # Raw __NEXT_DATA__ envelope
 │       └── ...
 ├── normalized/                 # Canonical research records
 │   └── fotmob/
-│       ├── 6580843.json        # Normalized fixture record
+│       ├── <fixture_id>.json   # Normalized fixture record
 │       └── ...
 ├── reports/                    # Coverage reports
 │   ├── coverage_report.json
@@ -244,7 +247,7 @@ Each normalized record contains:
 
 ## Running Tests
 
-```powershell
+```bash
 # Run with unittest
 python -m unittest discover -s tests -v
 
@@ -271,9 +274,9 @@ The test suite covers:
 ## Architecture
 
 ```
-fotmob_research.py              # Entry point (legacy-compatible)
 football_research/
 ├── __init__.py                 # Package
+├── fotmob_research.py          # Entry point (python -m football_research.fotmob_research)
 ├── models.py                   # Provider-independent data models
 ├── config.py                   # Configuration (env vars, no hardcoded secrets)
 ├── logging_utils.py            # Structured logging with credential redaction
@@ -293,6 +296,7 @@ tests/
 ├── fixtures.py                 # Shared mock payloads
 ├── test_parsing_and_normalization.py
 ├── test_auth_and_http.py
+├── test_protection_lookahead_requirements.py
 └── test_storage_reporting_cli.py
 ```
 
