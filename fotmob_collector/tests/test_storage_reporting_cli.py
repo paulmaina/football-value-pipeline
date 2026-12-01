@@ -202,7 +202,7 @@ class StorageCollectorCliTests(unittest.TestCase):
             )
             self.assertEqual(rc_date_fail, 2)
 
-            # 3. collect-league with local listing file
+            # 3. collect-date with a local listing file (league filter: allowed leagues only)
             listing_path = tmp_path / "listing.json"
             listing_path.write_text(
                 json.dumps(
@@ -224,9 +224,7 @@ class StorageCollectorCliTests(unittest.TestCase):
             with redirect_stdout(buf):
                 rc_league = cli_main(
                     [
-                        "collect-league",
-                        "--league",
-                        "Premier League",
+                        "collect-date",
                         "--date",
                         "20261130",
                         "--listing-file",

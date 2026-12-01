@@ -11,6 +11,7 @@ from typing import Sequence
 from .collector import ResearchCollector
 from .config import CollectorConfig
 from .http_client import AccessBlockedError
+from .leagues import load_leagues
 from .logging_utils import configure_logging
 from .providers import DiscoveryUnavailableError
 
@@ -124,19 +125,33 @@ def build_parser() -> argparse.ArgumentParser:
     # 3. collect-league
     p_league = subparsers.add_parser(
         "collect-league",
-        help="Collect research data for a specified league and date (YYYYMMDD).",
+        help="Collect one league's matches in one season from its public FotMob fixtures page (resumable).",
     )
     _add_common_flags(p_league)
-    p_league.add_argument("--league", required=True, help="League ID or substring of league name.")
-    p_league.add_argument("--date", required=True, help="Date in YYYYMMDD format.")
-    p_league.add_argument("--max-matches", type=int, default=10, help="Max fixtures to collect.")
+    p_league.add_argument("--league", required=True, help="League key from league_registry.py (e.g. EPL, UCL).")
+    p_league.add_argument("--season", required=True, help="Season, e.g. 2024/2025.")
+    p_league.add_argument("--limit", type=int, default=None, help="Max matches fetched in this run.")
+    p_league.add_argument("--finished-only", action="store_true", help="Only matches FotMob lists as finished.")
     p_league.add_argument(
-        "--listing-file",
-        type=Path,
-        default=None,
-        help="Optional local match listing JSON file.",
+        "--profile",
+        default="backfill",
+        help="Coverage profile used to decide which stored matches are complete (default: backfill).",
     )
-    p_league.add_argument("--force", action="store_true", help="Ignore fresh cache and re-fetch.")
+    p_league.add_argument("--force", action="store_true", help="Re-fetch matches already stored.")
+
+    # 3b. probe
+    p_probe = subparsers.add_parser(
+        "probe",
+        help="Sample finished matches per league and season and report which fields FotMob carries.",
+    )
+    _add_common_flags(p_probe)
+    p_probe.add_argument("--leagues", required=True, help="Comma-separated league keys, or 'all'.")
+    p_probe.add_argument(
+        "--seasons",
+        required=True,
+        help="Comma-separated seasons, e.g. 2023/2024,2024/2025,2025/2026,2026/2027.",
+    )
+    p_probe.add_argument("--per-season", type=int, default=5, help="Finished matches sampled per season (1-5).")
 
     # 4. collect-sitemap
     p_site = subparsers.add_parser(
@@ -182,6 +197,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--check",
         action="store_true",
         help="Exit with code 3 when the coverage requirements are not met.",
+    )
+    p_rep.add_argument(
+        "--profile",
+        default="current",
+        help="Coverage profile from coverage_requirements.json: current (default) or backfill.",
     )
 
     # 7b. renormalize
@@ -289,14 +309,30 @@ def main(
             return 2 if result.get("aborted_reason") else 0
 
         if args.command == "collect-league":
-            result = collector.collect_by_league_date(
-                league=args.league,
-                date_str=args.date,
-                max_matches=args.max_matches,
-                listing_file=args.listing_file,
+            if args.limit is not None and args.limit < 1:
+                raise ValueError("--limit must be at least 1")
+            result = collector.collect_league(
+                league_key=args.league,
+                season=args.season,
+                limit=args.limit,
+                finished_only=args.finished_only,
+                profile=args.profile,
                 force_refresh=args.force,
             )
-            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2))
+            print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2, ensure_ascii=False))
+            return 2 if result.get("aborted_reason") else 0
+
+        if args.command == "probe":
+            if not 1 <= args.per_season <= 5:
+                raise ValueError("--per-season must be between 1 and 5")
+            keys = [k.strip() for k in args.leagues.split(",") if k.strip()]
+            if keys == ["all"]:
+                keys = list(load_leagues())
+            seasons = [s.strip() for s in args.seasons.split(",") if s.strip()]
+            if not keys or not seasons:
+                raise ValueError("probe needs at least one league and one season")
+            result = collector.probe(keys, seasons, per_season=args.per_season)
+            print(json.dumps({k: v for k, v in result.items() if k != "entries"}, indent=2, ensure_ascii=False))
             return 2 if result.get("aborted_reason") else 0
 
         if args.command == "collect-fixture":
@@ -342,13 +378,14 @@ def main(
             return 2 if result.get("aborted_reason") else 0
 
         if args.command == "report":
-            report, json_path, md_path = collector.generate_coverage_report(stem=args.stem)
+            report, json_path, md_path = collector.generate_coverage_report(stem=args.stem, profile=args.profile)
             print(
                 json.dumps(
                     {
                         "summary": report["summary"],
                         "requirements_met": report["requirements"]["met"],
                         "requirements_verdict": report["requirements"]["verdict"],
+                        "requirements_profile": report["requirements"]["profile"],
                         "key_availability": report["key_availability"],
                         "json_report": str(json_path),
                         "markdown_report": str(md_path),

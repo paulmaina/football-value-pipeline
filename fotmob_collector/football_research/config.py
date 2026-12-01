@@ -18,7 +18,16 @@ DEFAULT_ALLOWED_LEAGUES: tuple[str, ...] = (
     "Super Lig",
     "UEFA Champions League",
     "UEFA Europa League",
+    # FotMob's own names for the same leagues (league_registry.py fotmob_name, confirmed 1 Dec 2026).
+    "Champions League",
+    "Europa League",
+    "LaLiga",
+    "Liga Portugal",
+    "Süper Lig",
 )
+# FotMob league IDs of the same leagues (league_registry.py fotmob_id). A match page whose league or parent league
+# is one of these is allowed whatever its league name says (UEFA knockout pages can carry a stage name).
+DEFAULT_ALLOWED_LEAGUE_IDS: tuple[str, ...] = ("42", "47", "53", "54", "55", "57", "61", "71", "73", "87")
 
 
 @dataclass
@@ -49,14 +58,17 @@ class CollectorConfig:
     log_json: bool = False
     # Restrict collection to the requested competitions by default.
     allowed_leagues: tuple[str, ...] = DEFAULT_ALLOWED_LEAGUES
+    allowed_league_ids: tuple[str, ...] = DEFAULT_ALLOWED_LEAGUE_IDS
     # Optional authorized credentials/session settings read from env or file.
     auth_token_env: str = "FOTMOB_AUTH_TOKEN"
     cookie_header_env: str = "FOTMOB_COOKIE_HEADER"
     session_file: Path | None = None
     extra_headers: dict[str, str] = field(default_factory=dict)
 
-    def is_allowed_league(self, league_name: str | None) -> bool:
-        """Return whether a league name is in the configured collection allowlist."""
+    def is_allowed_league(self, league_name: str | None, *league_ids: object) -> bool:
+        """Return whether a league (by name, or by any of its FotMob league IDs) is in the collection allowlist."""
+        if any(lid is not None and str(lid) in self.allowed_league_ids for lid in league_ids):
+            return True
         if not league_name:
             return False
         normalized = " ".join(league_name.split()).casefold()

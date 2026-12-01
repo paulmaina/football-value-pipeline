@@ -91,6 +91,34 @@ class RegistryTests(OfflineQuotePolicyTestCase):
         with patch.object(league_registry, 'REGISTRY', (good[0], good[0])), self.assertRaises(ValueError):
             league_registry.validate()
 
+    def test_fotmob_keys_are_complete_valid_and_unique(self):
+        # Confirmed from each league's public FotMob page on 1 Dec 2026 (docs/plan.md, Decisions).
+        self.assertEqual({k: (l.fotmob_id, l.fotmob_slug) for k, l in league_registry.fotmob_leagues().items()},
+                         {'EPL': (47, 'premier-league'), 'LaLiga': (87, 'laliga'), 'Bundesliga': (54, 'bundesliga'),
+                          'SerieA': (55, 'serie'), 'Ligue1': (53, 'ligue-1'), 'UCL': (42, 'champions-league'),
+                          'UEL': (73, 'europa-league'), 'Eredivisie': (57, 'eredivisie'),
+                          'PrimeiraLiga': (61, 'liga-portugal'), 'SuperLig': (71, 'super-lig')})
+        self.assertEqual({l.fotmob_season_format for l in league_registry.REGISTRY}, {league_registry.FOTMOB_SPLIT_YEAR})
+        good = league_registry.REGISTRY
+        cls = good[0].__class__
+        bad = [cls(**{**good[0].__dict__, 'fotmob_slug': None}),
+               cls(**{**good[0].__dict__, 'fotmob_id': 0}),
+               cls(**{**good[0].__dict__, 'fotmob_slug': 'Premier League'}),
+               cls(**{**good[0].__dict__, 'fotmob_season_format': '2024-25'})]
+        for entry in bad:
+            with self.subTest(entry=entry), patch.object(league_registry, 'REGISTRY', (entry,)), \
+                    self.assertRaises(ValueError):
+                league_registry.validate()
+        twin = cls(**{**good[1].__dict__, 'fotmob_id': good[0].fotmob_id})
+        with patch.object(league_registry, 'REGISTRY', (good[0], twin)), self.assertRaisesRegex(ValueError, 'FotMob id'):
+            league_registry.validate()
+        no_fotmob = cls(**{**good[0].__dict__, 'fotmob_id': None, 'fotmob_slug': None, 'fotmob_name': None,
+                           'fotmob_season_format': None})
+        with patch.object(league_registry, 'REGISTRY', (no_fotmob, *good[1:])):
+            league_registry.validate()  # a league without a FotMob page is allowed; it is just not collected
+            self.assertNotIn(no_fotmob.key, league_registry.fotmob_leagues())
+            self.assertEqual(len(league_registry.fotmob_leagues()), len(good) - 1)
+
     def test_cli_lists_every_league(self):
         out = subprocess.run(['python', str(REPO/'league_registry.py'), '--json'], capture_output=True,
                              text=True, check=True, cwd=REPO).stdout

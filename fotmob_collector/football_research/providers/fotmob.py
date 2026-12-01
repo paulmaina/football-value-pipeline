@@ -251,6 +251,32 @@ class FotMobProvider(ResearchProvider):
             candidates.append(self.resolve_fixture(url, source_endpoint=sub_url))
         return candidates
 
+    def fetch_league_season(self, league: Any, season: str) -> dict[str, Any]:
+        """The league's matches in one season, from its public fixtures page (``/leagues/<id>/fixtures/<slug>``).
+
+        One request per attempt: the ``?season=`` value is tried as ``2024-2025`` and then ``2024/2025``, and a
+        page is used only when its own season label (``details.selectedSeason``) is the season requested.
+        """
+        from ..leagues import LeagueSeasonError, SeasonMismatchError, parse_league_season, season_url_values
+
+        base = league.fixtures_url()
+        mismatch: Exception | None = None
+        for value in season_url_values(season):
+            try:
+                resp = self.http_client.get(base, params={"season": value})
+            except EndpointNotAvailableError as exc:
+                raise LeagueSeasonError(str(exc)) from exc
+            try:
+                listing = parse_league_season(
+                    parse_next_data_from_html(resp.text), league, season, source_url=resp.url
+                )
+            except SeasonMismatchError as exc:
+                mismatch = exc
+                continue
+            listing["season_param"] = value
+            return listing
+        raise LeagueSeasonError(f"{mismatch}; tried ?season= {' and '.join(season_url_values(season))}")
+
     def discover_from_local_listing(
         self, listing_payload: dict[str, Any] | list[Any], source_label: str = "local_file"
     ) -> list[FixtureCandidate]:

@@ -2,10 +2,16 @@
 
 The workflow passes its inputs as environment variables (never pasted into the shell), and this module checks
 them before anything reaches the collector: a known command, fixture references that are FotMob match IDs or
-match-page URLs, at most MAX_FIXTURES fixtures for collect-fixture (MAX_LIMIT for the other commands) so a manual
-run stays small, a 1-2 second randomised gap between requests, a request budget, and a cool-down after the last
-published collection. Collection commands get the forecast's 24-hour look-ahead (LOOKAHEAD_FILE) so fixtures that
-kick off within it are fetched first.
+match-page URLs, at most MAX_FIXTURES fixtures for collect-fixture (MAX_LIMIT for collect-sitemap and
+update-fixtures, MAX_LEAGUE_LIMIT matches for collect-league, 1 to MAX_PER_SEASON matches per season for probe) so a
+manual run stays small, league keys from league_registry.py (leagues with a confirmed FotMob page) and seasons like
+2024/2025, a probe small enough for the request budget, a 1-2 second randomised gap between requests, a request
+budget, and a cool-down after the last published collection. Collection commands get the forecast's 24-hour
+look-ahead (LOOKAHEAD_FILE) so fixtures that kick off within it are fetched first.
+
+``--coverage`` prints the coverage step's settings instead: the profile (the input, or "backfill" for collect-league
+and probe and "current" for every other command) and whether the run fails when it is not met (not after a probe,
+whose purpose is to find what is missing).
 """
 import argparse
 from datetime import datetime, timedelta, timezone
@@ -15,18 +21,30 @@ from pathlib import Path
 import re
 import sys
 
-COMMANDS = ('collect-fixture', 'collect-sitemap', 'update-fixtures', 'report')
+import league_registry
+
+COMMANDS = ('collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe', 'report')
 MAX_FIXTURES = 100
 MAX_LIMIT = 50
 DELAY_SECONDS = '1.0'
 JITTER_SECONDS = '1.0'
 # Fixtures plus robots.txt, sitemap pages and the collector's own retries.
 MAX_REQUESTS = str(MAX_FIXTURES + 50)
+# collect-league: matches a run may fetch, leaving room in the budget for robots.txt, the league page (two
+# requests when the first season format is not honoured) and retries.
+MAX_LEAGUE_LIMIT = int(MAX_REQUESTS) - 10
+MAX_PER_SEASON = 5
+MAX_SEASONS = 6
+FIRST_SEASON = 2015  # FotMob's league pages list seasons from 2015/2016
+REQUIREMENTS = Path(__file__).resolve().parent/'fotmob_collector'/'football_research'/'coverage_requirements.json'
+LEAGUE_PROFILE = 'backfill'   # collect-league and probe
+DEFAULT_PROFILE = 'current'   # every other command
 LOOKAHEAD_FILE = '../football_output_v2/raw/all_leagues_predictions.csv'
 LOOKAHEAD_HOURS = '24'
 COOL_DOWN_MINUTES = 10
 INDEX = Path(__file__).resolve().parent/'fotmob_collector'/'data'/'index.json'
 _ID = re.compile(r'^\d{4,12}$')
+_SEASON = re.compile(r'^(\d{4})/(\d{4})$')
 _URL = re.compile(r'^https://www\.fotmob\.com/(?:[a-z]{2}(?:-[A-Za-z]{2})?/)?matches/[A-Za-z0-9-]+/[A-Za-z0-9#-]+$')
 
 
@@ -38,6 +56,57 @@ def fixture_refs(text):
     if len(refs) > MAX_FIXTURES:
         raise ValueError(f'{len(refs)} fixtures given; at most {MAX_FIXTURES} per run')
     return list(dict.fromkeys(refs))
+
+
+def league_keys(text, allow_all=False):
+    """Registry keys of leagues with a confirmed FotMob page (``all`` for every one when allowed), de-duplicated."""
+    known = list(league_registry.fotmob_leagues())
+    keys = [token for token in re.split(r'[\s,]+', text or '') if token]
+    if allow_all and keys == ['all']:
+        return known
+    bad = [key for key in keys if key not in known]
+    if bad or not keys:
+        raise ValueError(f'League must be one of {", ".join(known)}{" or all" if allow_all else ""}; '
+                         f'got {", ".join(bad[:5]) or "nothing"}')
+    return list(dict.fromkeys(keys))
+
+
+def seasons(text):
+    """Seasons like 2024/2025 (consecutive years, from 2015/2016), de-duplicated, at most MAX_SEASONS."""
+    found = [token for token in re.split(r'[\s,]+', text or '') if token]
+    if not found:
+        raise ValueError('At least one season is needed, e.g. 2024/2025')
+    for season in found:
+        match = _SEASON.match(season)
+        if not match or int(match.group(2)) != int(match.group(1)) + 1 or int(match.group(1)) < FIRST_SEASON \
+                or int(match.group(1)) > datetime.now(timezone.utc).year:
+            raise ValueError(f'Season must look like 2024/2025 (from {FIRST_SEASON}/{FIRST_SEASON + 1}); got {season[:20]!r}')
+    found = list(dict.fromkeys(found))
+    if len(found) > MAX_SEASONS:
+        raise ValueError(f'{len(found)} seasons given; at most {MAX_SEASONS} per run')
+    return found
+
+
+def probe_requests(n_leagues, n_seasons, per_season):
+    """Worst case for a probe run: robots.txt, then per league-season two page requests and the sampled matches."""
+    return 1 + n_leagues * n_seasons * (2 + per_season)
+
+
+def profiles():
+    return list(json.loads(REQUIREMENTS.read_text(encoding='utf-8'))['profiles'])
+
+
+def coverage(env):
+    """The coverage step's profile and whether unmet requirements fail the run."""
+    command = (env.get('FOTMOB_COMMAND') or '').strip()
+    if command not in COMMANDS:
+        raise ValueError(f'Unknown command {command!r}; expected one of {", ".join(COMMANDS)}')
+    chosen = (env.get('FOTMOB_PROFILE') or '').strip()
+    if chosen in ('', 'auto'):
+        chosen = LEAGUE_PROFILE if command in ('collect-league', 'probe') else DEFAULT_PROFILE
+    if chosen not in profiles():
+        raise ValueError(f'Coverage profile must be auto or one of {", ".join(profiles())}; got {chosen[:20]!r}')
+    return {'profile': chosen, 'check': command != 'probe'}
 
 
 def whole(text, name, low, high):
@@ -73,6 +142,8 @@ def build(env, index=INDEX, now=None):
     argv = [command]
     if command != 'report':
         cool_down(index, now)
+    if command == 'report':
+        argv += ['--profile', coverage(env)['profile']]
     if command == 'collect-fixture':
         refs = fixture_refs(env.get('FOTMOB_FIXTURES'))
         if not refs:
@@ -83,7 +154,26 @@ def build(env, index=INDEX, now=None):
                  '--sitemap-index', str(whole(env.get('FOTMOB_SITEMAP_INDEX'), 'sitemap index', 1, 10000))]
     elif command == 'update-fixtures':
         argv += ['--max-fixtures', str(whole(env.get('FOTMOB_LIMIT'), 'limit', 1, MAX_LIMIT))]
-    if force and command in ('collect-fixture', 'collect-sitemap'):
+    elif command == 'collect-league':
+        keys = league_keys(env.get('FOTMOB_LEAGUES'))
+        chosen = seasons(env.get('FOTMOB_SEASONS'))
+        if len(keys) != 1 or len(chosen) != 1:
+            raise ValueError('collect-league takes exactly one league and one season')
+        argv += ['--league', keys[0], '--season', chosen[0],
+                 '--limit', str(whole(env.get('FOTMOB_LIMIT'), 'limit', 1, MAX_LEAGUE_LIMIT)),
+                 '--profile', coverage(env)['profile']]
+        if (env.get('FOTMOB_FINISHED_ONLY') or '').strip().lower() == 'true':
+            argv.append('--finished-only')
+    elif command == 'probe':
+        keys = league_keys(env.get('FOTMOB_LEAGUES'), allow_all=True)
+        chosen = seasons(env.get('FOTMOB_SEASONS'))
+        per_season = whole(env.get('FOTMOB_LIMIT'), 'matches per season', 1, MAX_PER_SEASON)
+        needed = probe_requests(len(keys), len(chosen), per_season)
+        if needed > int(MAX_REQUESTS):
+            raise ValueError(f'This probe could need {needed} requests, over the budget of {MAX_REQUESTS}; '
+                             'split it by league (fewer leagues or seasons per run)')
+        argv += ['--leagues', ','.join(keys), '--seasons', ','.join(chosen), '--per-season', str(per_season)]
+    if force and command in ('collect-fixture', 'collect-sitemap', 'collect-league'):
         argv.append('--force')
     argv += ['--data-dir', 'data', '--delay', DELAY_SECONDS, '--jitter', JITTER_SECONDS, '--max-requests', MAX_REQUESTS,
              '--lookahead-file', LOOKAHEAD_FILE, '--lookahead-hours', LOOKAHEAD_HOURS]
@@ -91,12 +181,17 @@ def build(env, index=INDEX, now=None):
 
 
 def main(argv=None, env=None):
-    argparse.ArgumentParser(description=__doc__.splitlines()[0],
-                            epilog='Reads FOTMOB_COMMAND, FOTMOB_FIXTURES, FOTMOB_LIMIT, FOTMOB_SITEMAP_INDEX and '
-                                   'FOTMOB_FORCE from the environment and prints the collector arguments as JSON.'
-                            ).parse_args([] if argv is None and env is not None else argv)
+    parser = argparse.ArgumentParser(
+        description=__doc__.splitlines()[0],
+        epilog='Reads FOTMOB_COMMAND, FOTMOB_FIXTURES, FOTMOB_LIMIT, FOTMOB_SITEMAP_INDEX, FOTMOB_FORCE, FOTMOB_LEAGUES, '
+               'FOTMOB_SEASONS, FOTMOB_FINISHED_ONLY and FOTMOB_PROFILE from the environment and prints the collector '
+               'arguments as JSON.')
+    parser.add_argument('--coverage', action='store_true',
+                        help="Print the coverage step's profile and whether it fails the run, as JSON.")
+    args = parser.parse_args([] if argv is None and env is not None else argv)
+    source = os.environ if env is None else env
     try:
-        print(json.dumps(build(os.environ if env is None else env)))
+        print(json.dumps(coverage(source) if args.coverage else build(source)))
     except ValueError as error:
         print(f'Invalid FotMob workflow input: {error}', file=sys.stderr)
         return 2

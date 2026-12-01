@@ -1,0 +1,13 @@
+{
+  "_comment": "Hand-made malformed FotMob league page: the right league and season, but the fixture list is not a list.",
+  "props": {
+    "pageProps": {
+      "details": {"id": 47, "type": "league", "name": "Premier League", "selectedSeason": "2024/2025",
+                  "seopath": "premier-league"},
+      "allAvailableSeasons": ["2026/2027", "2025/2026", "2024/2025"],
+      "fixtures": {"allMatches": "temporarily unavailable"}
+    }
+  },
+  "page": "/leagues/[id]/[tab]/[[...slug]]",
+  "query": {"id": "47", "tab": "fixtures", "slug": ["premier-league"]}
+}

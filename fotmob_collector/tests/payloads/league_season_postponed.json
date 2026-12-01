@@ -1,0 +1,39 @@
+{
+  "_comment": "Hand-made, trimmed FotMob league fixtures page for Serie A 2023/2024 with called-off matches: one postponed and never played, one cancelled, one postponed then played later (finished, new kickoff), and one not yet played. Shaped like the real page read on 1 Dec 2026.",
+  "props": {
+    "pageProps": {
+      "details": {"id": 55, "type": "league", "name": "Serie A", "selectedSeason": "2023/2024",
+                  "latestSeason": "2026/2027", "country": "ITA", "seopath": "serie"},
+      "allAvailableSeasons": ["2026/2027", "2025/2026", "2024/2025", "2023/2024"],
+      "fixtures": {
+        "allMatches": [
+          {"round": "1", "pageUrl": "/matches/inter-vs-monza/ddd111#4200001", "id": "4200001",
+           "home": {"name": "Inter", "id": "8636"}, "away": {"name": "Monza", "id": "6504"},
+           "status": {"utcTime": "2023-08-19T18:45:00Z", "finished": true, "started": true, "cancelled": false,
+                      "scoreStr": "2 - 0", "reason": {"short": "FT", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "8", "pageUrl": "/matches/fiorentina-vs-napoli/ddd222#4200002", "id": "4200002",
+           "home": {"name": "Fiorentina", "id": "8535"}, "away": {"name": "Napoli", "id": "9875"},
+           "status": {"utcTime": "2023-10-08T18:45:00Z", "finished": false, "started": false, "cancelled": false,
+                      "reason": {"short": "PP", "shortKey": "postponed_short", "long": "Postponed", "longKey": "postponed"}}},
+          {"round": "9", "pageUrl": "/matches/lazio-vs-sassuolo/ddd333#4200003", "id": "4200003",
+           "home": {"name": "Lazio", "id": "8543"}, "away": {"name": "Sassuolo", "id": "7943"},
+           "status": {"utcTime": "2023-10-21T16:00:00Z", "finished": false, "started": false, "cancelled": true}},
+          {"round": "26", "pageUrl": "/matches/atalanta-vs-fiorentina/ddd444#4200004", "id": "4200004",
+           "home": {"name": "Atalanta", "id": "8524"}, "away": {"name": "Fiorentina", "id": "8535"},
+           "status": {"utcTime": "2024-04-02T16:45:00Z", "finished": true, "started": true, "cancelled": false,
+                      "scoreStr": "3 - 2", "reason": {"short": "FT", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "38", "pageUrl": "/matches/roma-vs-empoli/ddd555#4200005", "id": "4200005",
+           "home": {"name": "Roma", "id": "8686"}, "away": {"name": "Empoli", "id": "8534"},
+           "status": {"utcTime": "2024-05-26T18:45:00Z", "finished": true, "started": true, "cancelled": false,
+                      "scoreStr": "1 - 2", "reason": {"short": "FT", "long": "Full-Time", "longKey": "finished"}}},
+          {"round": "38", "pageUrl": "/matches/verona-vs-inter/ddd666#4200006", "id": "4200006",
+           "home": {"name": "Verona", "id": "9876"}, "away": {"name": "Inter", "id": "8636"},
+           "status": {"utcTime": "2024-05-26T18:45:00Z", "finished": false, "started": false, "cancelled": false}}
+        ]
+      },
+      "playoff": null
+    }
+  },
+  "page": "/leagues/[id]/[tab]/[[...slug]]",
+  "query": {"id": "55", "tab": "fixtures", "slug": ["serie"], "season": "2023-2024"}
+}
