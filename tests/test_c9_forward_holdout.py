@@ -207,7 +207,7 @@ class ForwardPeriodTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "already scored for candidate 'C9'"):
                 eh.validate_declaration(path, CFG, {'sha256': 'b' * 64}, ledger)
             path.write_text(json.dumps({**declaration, 'holdout_period': 'something-else'}), encoding='utf-8')
-            with self.assertRaisesRegex(ValueError, 'not the configured forward holdout'):
+            with self.assertRaisesRegex(ValueError, 'not a configured forward holdout'):
                 eh.validate_declaration(path, CFG, {'sha256': 'a' * 64}, Path(tmp) / 'other.json')
         self.assertFalse(any(e['candidate'] == 'C9' for e in json.loads(eh.LEDGER.read_text(encoding='utf-8'))))
 
