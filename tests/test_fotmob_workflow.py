@@ -34,10 +34,15 @@ class RunArgsTests(unittest.TestCase):
         self.assertEqual(argv, ['collect-fixture', '--fixture', '4506398',
                                 'https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e#4506398',
                                 '--force', *SAFE])
+        argv = build({'FOTMOB_COMMAND': 'collect-fixture',
+                      'FOTMOB_FIXTURES': 'https://www.fotmob.com/match/4193490 https://www.fotmob.com/en-GB/match/4216402'})
+        self.assertEqual(argv[2:4], ['https://www.fotmob.com/match/4193490', 'https://www.fotmob.com/en-GB/match/4216402'])
 
     def test_rejects_anything_that_is_not_a_fotmob_match(self):
         for bad in ('4506398; rm -rf /', 'https://www.fotmob.com/api/matchDetails?matchId=1',
-                    'https://example.com/matches/a/1', '$(whoami)', '12'):
+                    'https://example.com/matches/a/1', '$(whoami)', '12',
+                    # a team pair, not a match: the server would serve the pair's latest or next meeting
+                    'https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e'):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'Not a FotMob match'):
                 build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': bad})
 

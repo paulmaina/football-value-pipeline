@@ -21,6 +21,7 @@ from typing import Any
 from ..auth import AuthProvider, FotMobAuthProvider
 from ..config import CollectorConfig
 from ..http_client import AccessBlockedError, EndpointNotAvailableError, PoliteHttpClient
+from ..leagues import league_key_for, match_url
 from ..models import ExtractedMatchPayload, FixtureCandidate, utc_now_iso
 from .base import DiscoveryUnavailableError, ResearchProvider
 
@@ -351,48 +352,51 @@ class FotMobProvider(ResearchProvider):
     def resolve_fixture(
         self, fixture_ref: str, source_endpoint: str = "cli_input"
     ) -> FixtureCandidate:
-        """Resolve a FotMob match URL, `/matches/<slug>/<id>` path, or match ID."""
+        """Resolve a FotMob match ID, ``/match/<id>`` URL, or ``/matches/<slug>/<code>#<id>`` URL to its match ID.
+
+        Every candidate is fetched from ``/match/<id>`` (:func:`leagues.match_url`), the only public form the server
+        resolves to that exact match. A ``/matches/<slug>/<code>`` URL without a numeric ``#<id>`` names a team pair,
+        not a match, and is refused. The slug, when there is one, is kept for look-ahead matching.
+        """
         ref = fixture_ref.strip()
-        if ref.startswith("http://") or ref.startswith("https://"):
-            slug = None
-            fid = ref.rstrip("/").split("/")[-1]
-            m = re.search(r"/matches/([^/]+)/([^/?#]+)", ref)
-            if m:
-                slug, fid = m.group(1), m.group(2)
-            return FixtureCandidate(
-                provider=self.provider_name,
-                fixture_id=fid,
-                url=ref,
-                slug=slug,
-                source_endpoint=source_endpoint,
+        path, _, fragment = ref.partition("#")
+        path = re.sub(r"^https?://[^/]+", "", path).split("?")[0].strip("/")
+        parts = [p for p in path.split("/") if p]
+        if parts and re.fullmatch(r"[a-z]{2}(?:-[A-Za-z]{2})?", parts[0]) and len(parts) > 1:
+            parts = parts[1:]  # locale prefix (/en-GB/match/<id>)
+        slug = None
+        fid: str | None = None
+        if fragment.strip().isdigit():
+            fid = fragment.strip()
+        if len(parts) >= 2 and parts[0] == "match" and parts[1].isdigit():
+            fid = fid or parts[1]
+            slug = parts[2] if len(parts) > 2 else None
+        elif len(parts) >= 3 and parts[0] == "matches":
+            slug = parts[1]
+            if fid is None and parts[2].isdigit():
+                fid = parts[2]
+        elif len(parts) == 1 and parts[0].isdigit():
+            fid = parts[0]
+        if not fid:
+            raise ValueError(
+                f"{fixture_ref!r} names no FotMob match ID; give the ID, a /match/<id> URL, or a "
+                "/matches/<slug>/<code>#<id> URL (a URL without #<id> names a team pair, not a match)."
             )
-
-        if "/" in ref:
-            clean = ref.lstrip("/")
-            parts = clean.split("/")
-            fid = parts[-1]
-            slug = parts[-2] if len(parts) >= 2 else None
-            url = f"{self.BASE_URL}/{clean}"
-            return FixtureCandidate(
-                provider=self.provider_name,
-                fixture_id=fid,
-                url=url,
-                slug=slug,
-                source_endpoint=source_endpoint,
-            )
-
-        # Bare ID: match HTML route `/matches/match/<id>` or `/match/<id>`
         return FixtureCandidate(
             provider=self.provider_name,
-            fixture_id=ref,
-            url=f"{self.BASE_URL}/matches/match/{ref}",
+            fixture_id=fid,
+            url=match_url(fid),
+            slug=slug,
             source_endpoint=source_endpoint,
         )
 
     def fetch_match_detail(self, candidate: FixtureCandidate) -> ExtractedMatchPayload:
-        """Fetch match details via permitted public SSR page (or opted-in API)."""
+        """Fetch one match from its ``/match/<id>`` page (built from the ID, whatever URL the candidate carries).
+
+        The caller checks ``served_match_id`` against the ID requested before accepting the page.
+        """
         fetched_at = utc_now_iso()
-        target_url = candidate.url or f"{self.BASE_URL}/matches/match/{candidate.fixture_id}"
+        target_url = match_url(candidate.fixture_id)
 
         try:
             resp = self.http_client.get(target_url)
@@ -486,6 +490,8 @@ class FotMobProvider(ResearchProvider):
             "country_code": general.get("countryCode"),
             "season": season_val,
         }
+        # Our league_registry key, by number (parentLeagueId, else leagueId); None when it is not one of ours.
+        league_season["league_key"] = league_key_for(league_season["league_id"], league_season["parent_league_id"])
         if league_season["league_id"] or league_season["league_name"]:
             mark("league_season", "general")
         if not season_val:
@@ -700,6 +706,7 @@ class FotMobProvider(ResearchProvider):
             field_provenance=provenance,
             warnings=warnings,
             http_status=http_status,
+            served_match_id=str(general["matchId"]).strip() if general.get("matchId") not in (None, "") else None,
         )
 
     def _extract_team_form(

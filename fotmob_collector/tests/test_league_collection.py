@@ -123,7 +123,8 @@ class ParseLeagueSeasonTests(unittest.TestCase):
             [("", "no_match_id"), ("4300001", "other_season"), ("4599001", "other_competition")],
         )
         first = listing["matches"][0]
-        self.assertEqual(first["url"], "https://www.fotmob.com/matches/arsenal-vs-wolves/aaa111#4506001")
+        # Fetched from /match/<id>, never the listing's pageUrl, whose "#<id>" never reaches the server (step 2b).
+        self.assertEqual(first["url"], "https://www.fotmob.com/match/4506001")
         self.assertEqual((first["kickoff_utc"], first["home_team"], first["away_team"], first["status"]),
                          ("2024-08-17T14:00:00Z", "Arsenal", "Wolves", "FT"))
 
@@ -198,7 +199,7 @@ class CollectLeagueTests(unittest.TestCase):
         third = make_collector(self.tmp, site).collect_league("EPL", "2024/2025")
         self.assertEqual((third["attempted"], third["league"]["already_stored"], third["league"]["remaining"]), (0, 6, 0))
         self.assertEqual(site.count("/leagues/"), 1)
-        self.assertEqual(sorted(u.split("#")[-1] for u in site.requests if "/matches/" in u), NORMAL_IDS)
+        self.assertEqual(sorted(u.rsplit("/", 1)[-1] for u in site.requests if "/match/" in u), NORMAL_IDS)
 
     def test_a_stored_finished_match_is_skipped_even_without_the_checkpoint(self) -> None:
         site = FakeSite({(47, "2024/2025"): payload("normal")})

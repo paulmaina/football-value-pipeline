@@ -153,6 +153,7 @@ class ResearchStorage:
             or (f"{home_name} vs {away_name}" if home_name or away_name else None),
             "league_id": record.league_season.get("league_id"),
             "league_name": record.league_season.get("league_name"),
+            "league_key": record.league_season.get("league_key"),
             "kickoff_utc": record.kickoff_and_status.get("kickoff_utc"),
             "source_url": record.source.get("url"),
             "collection_status": record.collection_status,
@@ -165,6 +166,19 @@ class ResearchStorage:
         }
         self.save_index(index)
         return path
+
+    def record_served_other_match(self, provider: str, note: dict[str, Any]) -> None:
+        """Note in the index that asking for one match served another (FotMob step 2b), keyed by the ID requested.
+
+        The latest note per requested ID is kept; the requested fixture gets no index entry or record from it.
+        """
+        index = self.load_index()
+        index.setdefault("served_other_match", {})[self.record_key(provider, str(note["requested_id"]))] = note
+        self.save_index(index)
+
+    def served_other_matches(self, provider: str | None = None) -> list[dict[str, Any]]:
+        notes = (self.load_index().get("served_other_match") or {}).values()
+        return [n for n in notes if isinstance(n, dict) and (provider is None or n.get("provider") == provider)]
 
     def load_all_normalized(self, provider: str | None = None) -> list[dict[str, Any]]:
         """Load all stored normalized fixture records."""

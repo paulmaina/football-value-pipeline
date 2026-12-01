@@ -118,6 +118,9 @@ class ExtractedMatchPayload:
     field_provenance: dict[str, dict[str, Any]] = field(default_factory=dict)
     warnings: list[str] = field(default_factory=list)
     http_status: int | None = None
+    # The match ID the page itself carries (FotMob general.matchId); None when it carries none. A fetch is accepted
+    # only when it equals the ID requested (FotMob step 2b).
+    served_match_id: str | None = None
 
 
 @dataclass

@@ -138,6 +138,7 @@ class ResearchCollector:
 
         processed_records: list[NormalizedFixtureRecord] = []
         errors: list[dict[str, Any]] = []
+        served_other: list[dict[str, Any]] = []
         skipped: list[dict[str, str]] = []
         seen_ids: set[str] = set()
         attempted = 0
@@ -175,28 +176,17 @@ class ResearchCollector:
             attempted += 1
             try:
                 extracted = self.extractor.collect_and_extract(candidate)
+                if extracted.served_match_id is None:
+                    raise ValueError(f"The page for match {fid} carries no general.matchId, so it cannot be verified.")
+                if extracted.served_match_id != fid:
+                    # Never accepted as the match requested, never counted, never retried in this run.
+                    served_other.append(self._handle_served_other_match(candidate, extracted))
+                    consecutive_failures = 0  # the site answered; this is not strain
+                    continue
                 if not self._extracted_league_allowed(extracted):
                     skipped.append({"fixture_id": fid, "reason": "league_not_allowed"})
                     continue
-                raw_path, _, _ = self.storage.save_raw(
-                    provider=extracted.provider,
-                    fixture_id=extracted.fixture_id,
-                    raw_payload=extracted.raw_payload,
-                    source_url=extracted.source_url,
-                    fetched_at_utc=extracted.fetched_at_utc,
-                )
-                existing_entry = self.storage.get_index_entry(
-                    extracted.provider, extracted.fixture_id
-                )
-                existing_collected = (
-                    existing_entry.get("collected_at_utc") if existing_entry else None
-                )
-                record = self.normalizer.normalize(
-                    extracted=extracted,
-                    raw_path=str(raw_path),
-                    existing_collected_at_utc=existing_collected,
-                )
-                self.storage.save_normalized(record)
+                record = self._store_extracted(extracted)
                 processed_records.append(record)
                 consecutive_failures = 0
 
@@ -259,10 +249,65 @@ class ResearchCollector:
             "processed_count": len(processed_records),
             "skipped": skipped,
             "errors": errors,
+            "served_other_match": served_other,
             "aborted_reason": aborted_reason,
             "records": [r.to_dict() for r in processed_records],
             "_retry_candidates": retry_candidates,
         }
+
+    def _store_extracted(self, extracted: Any) -> NormalizedFixtureRecord:
+        """Save the raw page and its normalised record under the page's own match ID."""
+        raw_path, _, _ = self.storage.save_raw(
+            provider=extracted.provider,
+            fixture_id=extracted.fixture_id,
+            raw_payload=extracted.raw_payload,
+            source_url=extracted.source_url,
+            fetched_at_utc=extracted.fetched_at_utc,
+        )
+        existing_entry = self.storage.get_index_entry(extracted.provider, extracted.fixture_id)
+        record = self.normalizer.normalize(
+            extracted=extracted,
+            raw_path=str(raw_path),
+            existing_collected_at_utc=existing_entry.get("collected_at_utc") if existing_entry else None,
+        )
+        self.storage.save_normalized(record)
+        return record
+
+    def _handle_served_other_match(self, candidate: FixtureCandidate, extracted: Any) -> dict[str, Any]:
+        """Asking for one match served another: note it, and keep the served page only if it is worth keeping.
+
+        The served page is kept, under its own ID, only when it is a finished match in one of our competitions
+        (by number, ``league_season.league_key``); an unfinished page or another competition's is discarded. The
+        requested match gets nothing: no record, no checkpoint completion, no coverage or probe count.
+        """
+        status = extracted.extracted_fields.get("kickoff_and_status") or {}
+        league = extracted.extracted_fields.get("league_season") or {}
+        finished = status.get("finished") is True and not status.get("cancelled")
+        league_key = league.get("league_key")
+        if not finished:
+            action = "discarded_unfinished"
+        elif not league_key:
+            action = "discarded_other_competition"
+        else:
+            action = "kept_under_own_id"
+            self._store_extracted(extracted)
+        note = {
+            "provider": self.provider.provider_name,
+            "requested_id": candidate.fixture_id,
+            "served_id": extracted.served_match_id,
+            "served_kickoff_utc": status.get("kickoff_utc"),
+            "served_finished": finished,
+            "served_league_key": league_key,
+            "action": action,
+            "source_url": extracted.source_url,
+            "recorded_at_utc": utc_now_iso(),
+        }
+        self.storage.record_served_other_match(self.provider.provider_name, note)
+        logger.warning(
+            "Asked for match %s, served %s (kickoff %s): served_other_match, %s",
+            candidate.fixture_id, extracted.served_match_id, status.get("kickoff_utc"), action,
+        )
+        return note
 
     def collect_by_date(
         self,
@@ -478,6 +523,11 @@ class ResearchCollector:
                         sampled=len(usable),
                         fetched_now=result["attempted"],
                         fields=counts,
+                        # Samples whose page served another match: not counted in sampled or fields.
+                        served_other_match=[
+                            {k: n[k] for k in ("requested_id", "served_id", "served_kickoff_utc", "action")}
+                            for n in result["served_other_match"]
+                        ],
                     )
                     entry["errors"].extend(e["error"] for e in result["errors"])
                     if result.get("aborted_reason"):
@@ -530,6 +580,7 @@ class ResearchCollector:
             result["errors"] = [e for e in result["errors"] if e.get("fixture_id") not in recovered] + second["errors"]
             result["records"] = [r for r in result["records"] if r["fixture_id"] not in recovered] + second["records"]
             result["attempted"] += second["attempted"]
+            result["served_other_match"] += second["served_other_match"]
             result["aborted_reason"] = second.get("aborted_reason")
         # Look-ahead readiness of what this run stored: in-window records still missing a required field.
         requirements = load_requirements()
@@ -595,23 +646,7 @@ class ResearchCollector:
                 f"Fixture {resolved_id!r} belongs to disallowed league {extracted_league!r}. "
                 f"Allowed leagues: {', '.join(self.config.allowed_leagues)}"
             )
-        raw_path, _, _ = self.storage.save_raw(
-            provider=extracted.provider,
-            fixture_id=extracted.fixture_id,
-            raw_payload=extracted.raw_payload,
-            source_url=extracted.source_url,
-            fetched_at_utc=extracted.fetched_at_utc,
-        )
-        existing_entry = self.storage.get_index_entry(extracted.provider, extracted.fixture_id)
-        record = self.normalizer.normalize(
-            extracted=extracted,
-            raw_path=str(raw_path),
-            existing_collected_at_utc=(
-                existing_entry.get("collected_at_utc") if existing_entry else None
-            ),
-        )
-        self.storage.save_normalized(record)
-        return record
+        return self._store_extracted(extracted)
 
     def update_collected_fixtures(
         self,
@@ -652,16 +687,18 @@ class ResearchCollector:
                 if should_skip and not ((window and missing) or phase_due):
                     continue
             src_url = entry.get("source_url")
-            if isinstance(src_url, str) and src_url.startswith(("http://", "https://")):
-                ref = src_url
-            elif isinstance(src_url, str) and Path(src_url).exists():
+            if (
+                isinstance(src_url, str)
+                and not src_url.startswith(("http://", "https://"))
+                and Path(src_url).exists()
+            ):
                 # Local raw file record: re-ingest locally rather than requesting HTTP
                 self.ingest_raw_file(Path(src_url), fixture_id=fid)
                 continue
-            else:
-                ref = fid
+            # Always by the stored ID (fetched from /match/<id>), never the stored URL: an old "#<id>" URL served
+            # another meeting of the pair.
             rank = 0 if window else (1 if (missing or phase_due) else 2)
-            ranked.append((rank, entry.get("kickoff_utc") or "", self.provider.resolve_fixture(ref)))
+            ranked.append((rank, entry.get("kickoff_utc") or "", self.provider.resolve_fixture(fid)))
 
         ranked.sort(key=lambda item: (item[0], item[1]))
         candidates = [candidate for _, _, candidate in ranked]
@@ -738,6 +775,7 @@ class ResearchCollector:
             lookahead=self.lookahead_fixtures() if self.lookahead_file else None,
             lookahead_hours=self.lookahead_hours,
             now=self._now(),
+            served_other_match=self.storage.served_other_matches(self.provider.provider_name),
         )
         json_path, md_path = reporter.write_report(
             report, self.config.reports_dir, stem=stem
