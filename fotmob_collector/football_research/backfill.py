@@ -516,6 +516,8 @@ class Backfill:
             "duration_this_run": _duration(self.clock() - self.started),
             "elapsed_all_runs": _duration(self.state.get("totals", {}).get("elapsed_seconds")),
             "coverage_backfill": report["requirements"]["verdict"],
+            # Recent matches are judged by "current": reported here, never a reason for the backfill to fail.
+            "coverage_current_recent": report["requirements"]["scopes"]["current"]["verdict"],
             "unresolved_teams": aliases.get("unresolved"),
             "progress": self.progress_md.as_posix(),
         }

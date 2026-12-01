@@ -26,7 +26,7 @@ from football_research.http_client import (
 from football_research.normalization import evaluate_field_presence, record_phase, unmet_requirements
 from football_research.providers.fotmob import FotMobProvider, derive_season
 from football_research.reporting import load_requirements
-from tests.fixtures import build_rich_next_data_payload, wrap_next_data_html
+from tests.fixtures import REPORT_NOW, build_rich_next_data_payload, wrap_next_data_html
 
 ROBOTS = "User-agent: *\nAllow: /\nDisallow: /api/*\n"
 
@@ -362,7 +362,9 @@ class CliTests(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(cli_main(["ingest-raw", "--file", str(raw), "--data-dir", str(data)]), 0)
             out, err = io.StringIO(), io.StringIO()
-            with redirect_stdout(out), redirect_stderr(err):
+            with redirect_stdout(out), redirect_stderr(err), patch.object(
+                ResearchCollector, "_now", lambda self: REPORT_NOW
+            ):
                 self.assertEqual(cli_main(["report", "--data-dir", str(data), "--check"]), 3)
             self.assertFalse(json.loads(out.getvalue())["requirements_met"])
             with redirect_stdout(io.StringIO()):
