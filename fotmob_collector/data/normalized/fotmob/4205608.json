@@ -1,0 +1,2663 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "fotmob",
+  "fixture_id": "4205608",
+  "collection_status": "complete",
+  "collected_at_utc": "2026-12-01T12:35:01Z",
+  "updated_at_utc": "2026-12-01T12:35:05Z",
+  "freshness": {
+    "fetched_at_utc": "2026-12-01T12:35:01Z",
+    "stale_after_hours": 12.0,
+    "is_stale": false
+  },
+  "source": {
+    "provider": "fotmob",
+    "url": "https://www.fotmob.com/match/4205608",
+    "access_method": "ssr_next_data",
+    "http_status": 200,
+    "raw_content_type": "text/html; charset=utf-8",
+    "raw_file": "data/raw/fotmob/4205608.json",
+    "raw_sha256": "f15052ad7fab54791604a914f44a746143eada2ee8547cf4d123c09303822fdb"
+  },
+  "match_identity": {
+    "match_id": "4205608",
+    "match_name": "Mallorca-vs-Girona_Sun, Mar 3, 2024, 17:30 UTC",
+    "match_round": "27",
+    "coverage_level": "lower",
+    "gender": null,
+    "seo_path": "mallorca-vs-girona"
+  },
+  "league_season": {
+    "league_id": "87",
+    "league_name": "LaLiga",
+    "league_round_name": "27",
+    "parent_league_id": "87",
+    "country_code": "ESP",
+    "season": "2023/2024",
+    "league_key": "LaLiga",
+    "season_derived": true
+  },
+  "kickoff_and_status": {
+    "kickoff_utc": "2024-03-03T17:30:00.000Z",
+    "match_time_utc_display": "Sun, Mar 3, 2024, 17:30 UTC",
+    "started": true,
+    "finished": true,
+    "cancelled": false,
+    "score_str": "1 - 0",
+    "status_text": "Full-Time",
+    "live_time": null
+  },
+  "teams": {
+    "home": {
+      "team_id": "8661",
+      "name": "Mallorca",
+      "short_name": null,
+      "score": 1,
+      "red_cards": null,
+      "formation": "5-3-2",
+      "coach": "Javier Aguirre",
+      "xg": 1.2618,
+      "xga": 1.0149,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "D",
+        "D"
+      ],
+      "recent_results": [
+        {
+          "result": "D",
+          "score": "0 - 0",
+          "home": "Mallorca",
+          "away": "Real Sociedad",
+          "date": "2024-02-06T20:00:00.000Z",
+          "match_link": "/matches/real-sociedad-vs-mallorca/2gak04#4413875",
+          "tooltip": {
+            "utcTime": "2024-02-06T20:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Mallorca",
+            "homeTeamId": 8661,
+            "homeScore": "0",
+            "awayTeam": "Real Sociedad",
+            "awayTeamId": 8560,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "W",
+          "score": "2 - 1",
+          "home": "Mallorca",
+          "away": "Rayo Vallecano",
+          "date": "2024-02-11T15:15:00.000Z",
+          "match_link": "/matches/rayo-vallecano-vs-mallorca/2ect69#4205575",
+          "tooltip": {
+            "utcTime": "2024-02-11T15:15:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Mallorca",
+            "homeTeamId": 8661,
+            "homeScore": "2",
+            "awayTeam": "Rayo Vallecano",
+            "awayTeamId": 8370,
+            "awayScore": "1"
+          }
+        },
+        {
+          "result": "L",
+          "score": "1 - 2",
+          "home": "Mallorca",
+          "away": "Real Sociedad",
+          "date": "2024-02-18T17:30:00.000Z",
+          "match_link": "/matches/real-sociedad-vs-mallorca/2gak04#4205585",
+          "tooltip": {
+            "utcTime": "2024-02-18T17:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Mallorca",
+            "homeTeamId": 8661,
+            "homeScore": "1",
+            "awayTeam": "Real Sociedad",
+            "awayTeamId": 8560,
+            "awayScore": "2"
+          }
+        },
+        {
+          "result": "D",
+          "score": "1 - 1",
+          "home": "Deportivo Alaves",
+          "away": "Mallorca",
+          "date": "2024-02-24T17:30:00.000Z",
+          "match_link": "/matches/mallorca-vs-deportivo-alaves/2u6xcq#4205601",
+          "tooltip": {
+            "utcTime": "2024-02-24T17:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Deportivo Alaves",
+            "homeTeamId": 9866,
+            "homeScore": "1",
+            "awayTeam": "Mallorca",
+            "awayTeamId": 8661,
+            "awayScore": "1"
+          }
+        },
+        {
+          "result": "D",
+          "score": "1 - 1",
+          "home": "Real Sociedad",
+          "away": "Mallorca",
+          "date": "2024-02-27T20:30:00.000Z",
+          "match_link": "/matches/real-sociedad-vs-mallorca/2gak04#4413876",
+          "tooltip": {
+            "utcTime": "2024-02-27T20:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Real Sociedad",
+            "homeTeamId": 8560,
+            "homeScore": "1",
+            "awayTeam": "Mallorca",
+            "awayTeamId": 8661,
+            "awayScore": "1"
+          }
+        }
+      ],
+      "goals_scored_recent": 5,
+      "goals_conceded_recent": 5
+    },
+    "away": {
+      "team_id": "7732",
+      "name": "Girona",
+      "short_name": null,
+      "score": 0,
+      "red_cards": null,
+      "formation": "4-2-3-1",
+      "coach": "Michel",
+      "xg": 1.0149,
+      "xga": 1.2618,
+      "form": [
+        "W",
+        "D",
+        "L",
+        "L",
+        "W"
+      ],
+      "recent_results": [
+        {
+          "result": "W",
+          "score": "0 - 1",
+          "home": "Celta Vigo",
+          "away": "Girona",
+          "date": "2024-01-28T13:00:00.000Z",
+          "match_link": "/matches/girona-vs-celta-vigo/2knvod#4205555",
+          "tooltip": {
+            "utcTime": "2024-01-28T13:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Celta Vigo",
+            "homeTeamId": 9910,
+            "homeScore": "0",
+            "awayTeam": "Girona",
+            "awayTeamId": 7732,
+            "awayScore": "1"
+          }
+        },
+        {
+          "result": "D",
+          "score": "0 - 0",
+          "home": "Girona",
+          "away": "Real Sociedad",
+          "date": "2024-02-03T20:00:00.000Z",
+          "match_link": "/matches/girona-vs-real-sociedad/270w5m#4205565",
+          "tooltip": {
+            "utcTime": "2024-02-03T20:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Girona",
+            "homeTeamId": 7732,
+            "homeScore": "0",
+            "awayTeam": "Real Sociedad",
+            "awayTeamId": 8560,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "L",
+          "score": "4 - 0",
+          "home": "Real Madrid",
+          "away": "Girona",
+          "date": "2024-02-10T17:30:00.000Z",
+          "match_link": "/matches/girona-vs-real-madrid/27qfz8#4205581",
+          "tooltip": {
+            "utcTime": "2024-02-10T17:30:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Real Madrid",
+            "homeTeamId": 8633,
+            "homeScore": "4",
+            "awayTeam": "Girona",
+            "awayTeamId": 7732,
+            "awayScore": "0"
+          }
+        },
+        {
+          "result": "L",
+          "score": "3 - 2",
+          "home": "Athletic Club",
+          "away": "Girona",
+          "date": "2024-02-19T20:00:00.000Z",
+          "match_link": "/matches/girona-vs-athletic-club/24nz4z#4205583",
+          "tooltip": {
+            "utcTime": "2024-02-19T20:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Athletic Club",
+            "homeTeamId": 8315,
+            "homeScore": "3",
+            "awayTeam": "Girona",
+            "awayTeamId": 7732,
+            "awayScore": "2"
+          }
+        },
+        {
+          "result": "W",
+          "score": "3 - 0",
+          "home": "Girona",
+          "away": "Rayo Vallecano",
+          "date": "2024-02-26T20:00:00.000Z",
+          "match_link": "/matches/girona-vs-rayo-vallecano/256xdj#4205596",
+          "tooltip": {
+            "utcTime": "2024-02-26T20:00:00.000Z",
+            "timezone": "UTC",
+            "homeTeam": "Girona",
+            "homeTeamId": 7732,
+            "homeScore": "3",
+            "awayTeam": "Rayo Vallecano",
+            "awayTeamId": 8370,
+            "awayScore": "0"
+          }
+        }
+      ],
+      "goals_scored_recent": 6,
+      "goals_conceded_recent": 7
+    }
+  },
+  "xg": {
+    "home_xg": 1.2618,
+    "away_xg": 1.0149,
+    "home_xga": 1.0149,
+    "away_xga": 1.2618,
+    "xg_source": "derived_from_shotmap_sum"
+  },
+  "team_statistics": {
+    "All": {
+      "Top stats": [
+        {
+          "key": "BallPossesion",
+          "title": "Ball possession",
+          "home": 41,
+          "away": 59,
+          "type": "graph"
+        },
+        {
+          "key": "total_shots",
+          "title": "Total shots",
+          "home": 9,
+          "away": 9,
+          "type": "text"
+        },
+        {
+          "key": "ShotsOnTarget",
+          "title": "Shots on target",
+          "home": 2,
+          "away": 3,
+          "type": "text"
+        },
+        {
+          "key": "corners",
+          "title": "Corners",
+          "home": 8,
+          "away": 5,
+          "type": "text"
+        }
+      ]
+    }
+  },
+  "injuries_and_availability": [
+    {
+      "player_id": "612836",
+      "name": "Donny van de Beek",
+      "team_side": "away",
+      "team_name": "Girona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Early September 2025"
+    },
+    {
+      "player_id": "1287821",
+      "name": "Ricard Artero",
+      "team_side": "away",
+      "team_name": "Girona",
+      "category": "injury_or_unavailable",
+      "reason": "injury",
+      "expected_return": "Early August 2025"
+    }
+  ],
+  "suspensions": [],
+  "team_news": [
+    {
+      "section": "postReview",
+      "title": "Girona lose further ground in LaLiga title race with narrow defeat at Mallorca",
+      "text": "Girona lose further ground in LaLiga title race with narrow defeat at Mallorca",
+      "team_id": null
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Ranked 18 in goals scored per match (0.9 goals)",
+      "team_id": 8661
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Mallorca and Girona have not drawn any of their last 3 matches against each other.",
+      "team_id": 8661
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Cyle Larin has the most shots on target per match for Mallorca (1.5)",
+      "team_id": 8661
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Ranked 1 in goals scored per match (2.2 goals)",
+      "team_id": 7732
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Ranked 2 away from home this season",
+      "team_id": 7732
+    },
+    {
+      "section": "insights",
+      "title": null,
+      "text": "Miguel Gutiérrez is ranked 3 in big chances created in the competition (12)",
+      "team_id": 7732
+    },
+    {
+      "section": "QAData",
+      "title": "Who won between Mallorca and Girona on Sun, 03 Mar 2024 17:30:00 GMT?",
+      "text": "Mallorca won 1–0 over Girona on Sun, 03 Mar 2024 17:30:00 GMT.",
+      "team_id": null
+    }
+  ],
+  "lineups_and_formations": {
+    "lineup_type": "standard",
+    "source": "enetpulse",
+    "home": {
+      "formation": "5-3-2",
+      "coach": "Javier Aguirre",
+      "starters": [
+        {
+          "player_id": "435614",
+          "name": "Predrag Rajkovic",
+          "team_side": "home",
+          "role": "starter",
+          "position": 0,
+          "shirt_number": "1",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "521846",
+          "name": "Martin Valjent",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "24",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "640231",
+          "name": "Antonio Raillo",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "21",
+          "rating": null,
+          "captain": true
+        },
+        {
+          "player_id": "896402",
+          "name": "José Copete",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "6",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "729189",
+          "name": "Giovanni González",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "20",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "674518",
+          "name": "Toni Lato",
+          "team_side": "home",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "3",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1055327",
+          "name": "Antonio Sánchez",
+          "team_side": "home",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "18",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "359191",
+          "name": "Omar Mascarell",
+          "team_side": "home",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "5",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "213516",
+          "name": "Daniel Rodriguez",
+          "team_side": "home",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "14",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "544312",
+          "name": "Cyle Larin",
+          "team_side": "home",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "17",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "517052",
+          "name": "Vedat Muriqi",
+          "team_side": "home",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "7",
+          "rating": null,
+          "captain": null
+        }
+      ],
+      "substitutes": [
+        {
+          "player_id": "640238",
+          "name": "Nacho Vidal",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "22",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "784241",
+          "name": "Manu Morlanes",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "8",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "282472",
+          "name": "Sergi Darder",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "10",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "245311",
+          "name": "Abdon Prats",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "9",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1130583",
+          "name": "Samu",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "12",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "651910",
+          "name": "Dominik Greif",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 0,
+          "shirt_number": "13",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "33630",
+          "name": "Iván Cuéllar",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 0,
+          "shirt_number": "25",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "160844",
+          "name": "Jaume Costa",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "11",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "213485",
+          "name": "Matija Nastasic",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "2",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1572313",
+          "name": "Yuzun Ley",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "31",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1315828",
+          "name": "Javi Llabrés",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "19",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "719360",
+          "name": "Nemanja Radonjic",
+          "team_side": "home",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "23",
+          "rating": null,
+          "captain": null
+        }
+      ]
+    },
+    "away": {
+      "formation": "4-2-3-1",
+      "coach": "Michel",
+      "starters": [
+        {
+          "player_id": "278285",
+          "name": "Paulo Gazzaniga",
+          "team_side": "away",
+          "role": "starter",
+          "position": 0,
+          "shirt_number": "13",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1109171",
+          "name": "Yan Couto",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "20",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "940573",
+          "name": "Eric Garcia",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "25",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "174862",
+          "name": "Juanpe",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "15",
+          "rating": null,
+          "captain": true
+        },
+        {
+          "player_id": "942379",
+          "name": "Miguel Gutiérrez",
+          "team_side": "away",
+          "role": "starter",
+          "position": 1,
+          "shirt_number": "3",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1433032",
+          "name": "Jhon Solis",
+          "team_side": "away",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "22",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "642551",
+          "name": "Aleix Garcia",
+          "team_side": "away",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "14",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "564847",
+          "name": "Viktor Tsigankov",
+          "team_side": "away",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "8",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "967871",
+          "name": "Iván Martin",
+          "team_side": "away",
+          "role": "starter",
+          "position": 2,
+          "shirt_number": "23",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1174337",
+          "name": "Savinho",
+          "team_side": "away",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "16",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "655696",
+          "name": "Artem Dovbyk",
+          "team_side": "away",
+          "role": "starter",
+          "position": 3,
+          "shirt_number": "9",
+          "rating": null,
+          "captain": null
+        }
+      ],
+      "substitutes": [
+        {
+          "player_id": "282692",
+          "name": "Cristian Portu",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "24",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "58294",
+          "name": "Cristhian Stuani",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "7",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "246422",
+          "name": "Juan Carlos",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 0,
+          "shirt_number": "1",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1080241",
+          "name": "Toni Fuidias",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 0,
+          "shirt_number": "26",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1194892",
+          "name": "Arnau Martinez",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "4",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "161012",
+          "name": "Daley Blind",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 1,
+          "shirt_number": "17",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "175305",
+          "name": "Borja Garcia",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "10",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1233404",
+          "name": "Pablo Torre",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "18",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "977760",
+          "name": "Valery Fernández",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 2,
+          "shirt_number": "11",
+          "rating": null,
+          "captain": null
+        },
+        {
+          "player_id": "1554143",
+          "name": "Jastin Garcia",
+          "team_side": "away",
+          "role": "substitute",
+          "position": 3,
+          "shirt_number": "31",
+          "rating": null,
+          "captain": null
+        }
+      ]
+    }
+  },
+  "player_statistics": [],
+  "head_to_head": {
+    "summary": [
+      5,
+      4,
+      5
+    ],
+    "matches": [
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#4405514",
+        "time_utc": "2024-01-24T18:30:00.000Z",
+        "league": "Copa del Rey",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "3 - 2",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#4205397",
+        "time_utc": "2023-09-23T12:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "5 - 3",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#3918265",
+        "time_utc": "2023-05-04T17:30:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "2 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#3917967",
+        "time_utc": "2022-09-03T12:00:00.000Z",
+        "league": "LaLiga",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#3424683",
+        "time_utc": "2021-01-30T19:30:00.000Z",
+        "league": "LaLiga2",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#3424559",
+        "time_utc": "2020-11-14T17:30:00.000Z",
+        "league": "LaLiga2",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#2305042",
+        "time_utc": "2017-02-18T19:00:00.000Z",
+        "league": "LaLiga2",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#2304811",
+        "time_utc": "2016-09-18T18:00:00.000Z",
+        "league": "LaLiga2",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#2034563",
+        "time_utc": "2016-05-21T16:00:00.000Z",
+        "league": "Segunda Division",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "1 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#2034332",
+        "time_utc": "2015-12-19T17:00:00.000Z",
+        "league": "Segunda Division",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#1781015",
+        "time_utc": "2015-05-31T16:00:00.000Z",
+        "league": "Segunda Division",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "0 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#1780784",
+        "time_utc": "2015-01-10T17:00:00.000Z",
+        "league": "Segunda Division",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "0 - 0",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#1506708",
+        "time_utc": "2014-05-25T15:00:00.000Z",
+        "league": "Segunda Division",
+        "home_team": "Girona",
+        "away_team": "Mallorca",
+        "score_str": "1 - 1",
+        "finished": false
+      },
+      {
+        "match_url": "/matches/girona-vs-mallorca/2809vm#1506495",
+        "time_utc": "2013-12-22T16:00:00.000Z",
+        "league": "Segunda Division",
+        "home_team": "Mallorca",
+        "away_team": "Girona",
+        "score_str": "2 - 0",
+        "finished": false
+      }
+    ]
+  },
+  "additional_match_data": {
+    "weather": null,
+    "info_box": {
+      "legInfo": null,
+      "Match Date": {
+        "utcTime": "2024-03-03T17:30:00.000Z",
+        "timezone": "UTC",
+        "isDateCorrect": true
+      },
+      "Tournament": {
+        "id": 87,
+        "parentLeagueId": 87,
+        "link": "/leagues/87/overview/laliga",
+        "leagueName": "LaLiga",
+        "roundName": "27",
+        "round": "27"
+      },
+      "Stadium": {
+        "name": "Estadi Mallorca Son Moix",
+        "city": "Palma de Mallorca",
+        "country": "Spain",
+        "lat": 39.58994,
+        "long": 2.630078,
+        "capacity": 23142,
+        "surface": "grass"
+      },
+      "Referee": {
+        "imgUrl": "https://images.fotmob.com/image_resources/logo/teamlogo/esp.png",
+        "text": "Francisco José Hernández Maeso",
+        "countryCode": "ESP",
+        "country": "Spain"
+      },
+      "Attendance": 17769
+    },
+    "events": {
+      "ongoing": false,
+      "events": [
+        {
+          "reactKey": "1118803633Goal896402undefinedtrue",
+          "timeStr": 33,
+          "type": "Goal",
+          "time": 33,
+          "overloadTime": null,
+          "eventId": 11188036,
+          "player": {
+            "id": 896402,
+            "name": "José Copete",
+            "profileUrl": "/players/896402/jose-copete"
+          },
+          "homeScore": 0,
+          "awayScore": 0,
+          "profileUrl": "/players/896402/jose-copete",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "ownGoal": null,
+          "goalDescription": null,
+          "goalDescriptionKey": null,
+          "suffix": null,
+          "suffixKey": null,
+          "isPenaltyShootoutEvent": false,
+          "nameStr": "José Copete",
+          "firstName": "José",
+          "lastName": "Copete",
+          "fullName": "José Copete",
+          "playerId": 896402,
+          "newScore": [
+            1,
+            0
+          ],
+          "penShootoutScore": null,
+          "shotmapEvent": {
+            "id": 2654516033,
+            "eventType": "Goal",
+            "teamId": 8661,
+            "playerId": 896402,
+            "playerName": "José Copete",
+            "x": 96.0263157884,
+            "y": 40.973809524,
+            "min": 33,
+            "minAdded": null,
+            "isBlocked": false,
+            "isOnTarget": true,
+            "blockedX": null,
+            "blockedY": null,
+            "goalCrossedY": 36.21125,
+            "goalCrossedZ": 1.8685263066000002,
+            "expectedGoals": 0.31198129057884216,
+            "expectedGoalsOnTarget": 0.2931,
+            "shotType": "LeftFoot",
+            "situation": "FromCorner",
+            "period": "FirstHalf",
+            "isOwnGoal": false,
+            "onGoalShot": {
+              "x": 0.41501322751322767,
+              "y": 0.49431912873015876,
+              "zoomRatio": 1
+            },
+            "isSavedOffLine": false,
+            "isFromInsideBox": true,
+            "firstName": "José",
+            "lastName": "Copete",
+            "fullName": "José Copete",
+            "teamColor": "#c2071f"
+          },
+          "assistStr": "assist by Cyle Larin",
+          "assistProfileUrl": "/players/544312/cyle-larin",
+          "assistPlayerId": 544312,
+          "assistKey": "assist_by",
+          "assistInput": "Cyle Larin"
+        },
+        {
+          "reactKey": "1118807237Card521846undefinedtrue",
+          "timeStr": 37,
+          "type": "Card",
+          "time": 37,
+          "overloadTime": null,
+          "eventId": 11188072,
+          "player": {
+            "id": 521846,
+            "name": "Martin Valjent",
+            "profileUrl": "/players/521846/martin-valjent"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/521846/martin-valjent",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "nameStr": "Martin Valjent",
+          "firstName": "Martin",
+          "lastName": "Valjent",
+          "fullName": "Martin Valjent",
+          "playerId": 521846,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined45AddedTimeNaNundefinedundefined",
+          "timeStr": 45,
+          "type": "AddedTime",
+          "time": 45,
+          "overloadTime": null,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "minutesAddedStr": "+ 2 minutes added",
+          "minutesAddedKey": "added_injury_time",
+          "minutesAddedInput": 2
+        },
+        {
+          "reactKey": "1118813545Card2763undefinedfalse",
+          "timeStr": "45 + 3",
+          "type": "Card",
+          "time": 45,
+          "overloadTime": 3,
+          "eventId": 11188135,
+          "player": {
+            "id": 2763,
+            "name": "Michel",
+            "profileUrl": "/players/2763/michel"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/2763/michel",
+          "overloadTimeStr": "+3",
+          "isHome": false,
+          "nameStr": "Michel",
+          "firstName": "",
+          "lastName": "Michel",
+          "fullName": "Michel",
+          "playerId": 2763,
+          "card": "Yellow",
+          "cardDescription": {
+            "localizedKey": "coach",
+            "defaultText": "Coach"
+          },
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined45HalfNaNundefinedundefined",
+          "timeStr": 45,
+          "type": "Half",
+          "time": 45,
+          "overloadTime": null,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "halfStrShort": "HT",
+          "halfStrKey": "halftime_short"
+        },
+        {
+          "reactKey": "undefined55SubstitutionNaN784241true",
+          "timeStr": 55,
+          "type": "Substitution",
+          "time": 55,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Manu Morlanes",
+              "id": "784241",
+              "profileUrl": "/players/784241/manu-morlanes"
+            },
+            {
+              "name": "Antonio Sánchez",
+              "id": "1055327",
+              "profileUrl": "/players/1055327/antonio-sanchez"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined55SubstitutionNaN640238true",
+          "timeStr": 55,
+          "type": "Substitution",
+          "time": 55,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Nacho Vidal",
+              "id": "640238",
+              "profileUrl": "/players/640238/nacho-vidal"
+            },
+            {
+              "name": "Martin Valjent",
+              "id": "521846",
+              "profileUrl": "/players/521846/martin-valjent"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined55SubstitutionNaN282692false",
+          "timeStr": 55,
+          "type": "Substitution",
+          "time": 55,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Cristian Portu",
+              "id": "282692",
+              "profileUrl": "/players/282692/cristian-portu"
+            },
+            {
+              "name": "Iván Martin",
+              "id": "967871",
+              "profileUrl": "/players/967871/ivan-martin"
+            }
+          ]
+        },
+        {
+          "reactKey": "1118842059Card674518undefinedtrue",
+          "timeStr": 59,
+          "type": "Card",
+          "time": 59,
+          "overloadTime": null,
+          "eventId": 11188420,
+          "player": {
+            "id": 674518,
+            "name": "Toni Lato",
+            "profileUrl": "/players/674518/toni-lato"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/674518/toni-lato",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "nameStr": "Toni Lato",
+          "firstName": "Toni",
+          "lastName": "Lato",
+          "fullName": "Toni Lato",
+          "playerId": 674518,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined68SubstitutionNaN245311true",
+          "timeStr": 68,
+          "type": "Substitution",
+          "time": 68,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Abdon Prats",
+              "id": "245311",
+              "profileUrl": "/players/245311/abdon-prats"
+            },
+            {
+              "name": "Cyle Larin",
+              "id": "544312",
+              "profileUrl": "/players/544312/cyle-larin"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined68SubstitutionNaN282472true",
+          "timeStr": 68,
+          "type": "Substitution",
+          "time": 68,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Sergi Darder",
+              "id": "282472",
+              "profileUrl": "/players/282472/sergi-darder"
+            },
+            {
+              "name": "Daniel Rodriguez",
+              "id": "213516",
+              "profileUrl": "/players/213516/daniel-rodriguez"
+            }
+          ]
+        },
+        {
+          "reactKey": "1118851274Card359191undefinedtrue",
+          "timeStr": 74,
+          "type": "Card",
+          "time": 74,
+          "overloadTime": null,
+          "eventId": 11188512,
+          "player": {
+            "id": 359191,
+            "name": "Omar Mascarell",
+            "profileUrl": "/players/359191/omar-mascarell"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/359191/omar-mascarell",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "nameStr": "Omar Mascarell",
+          "firstName": "Omar",
+          "lastName": "Mascarell",
+          "fullName": "Omar Mascarell",
+          "playerId": 359191,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "1118855076Card729189undefinedtrue",
+          "timeStr": 76,
+          "type": "Card",
+          "time": 76,
+          "overloadTime": null,
+          "eventId": 11188550,
+          "player": {
+            "id": 729189,
+            "name": "Giovanni González",
+            "profileUrl": "/players/729189/giovanni-gonzalez"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/729189/giovanni-gonzalez",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "nameStr": "Giovanni González",
+          "firstName": "Giovanni",
+          "lastName": "González",
+          "fullName": "Giovanni González",
+          "playerId": 729189,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined78SubstitutionNaN1130583true",
+          "timeStr": 78,
+          "type": "Substitution",
+          "time": 78,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": true,
+          "injuredPlayerOut": true,
+          "swap": [
+            {
+              "name": "Samu",
+              "id": "1130583",
+              "profileUrl": "/players/1130583/samu"
+            },
+            {
+              "name": "Omar Mascarell",
+              "id": "359191",
+              "profileUrl": "/players/359191/omar-mascarell"
+            }
+          ]
+        },
+        {
+          "reactKey": "undefined78SubstitutionNaN58294false",
+          "timeStr": 78,
+          "type": "Substitution",
+          "time": 78,
+          "overloadTime": 0,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "",
+          "overloadTimeStr": false,
+          "isHome": false,
+          "injuredPlayerOut": false,
+          "swap": [
+            {
+              "name": "Cristhian Stuani",
+              "id": "58294",
+              "profileUrl": "/players/58294/cristhian-stuani"
+            },
+            {
+              "name": "Jhon Solis",
+              "id": "1433032",
+              "profileUrl": "/players/1433032/jhon-solis"
+            }
+          ]
+        },
+        {
+          "reactKey": "1118879590Card282472undefinedtrue",
+          "timeStr": "90 + 3",
+          "type": "Card",
+          "time": 90,
+          "overloadTime": 3,
+          "eventId": 11188795,
+          "player": {
+            "id": 282472,
+            "name": "Sergi Darder",
+            "profileUrl": "/players/282472/sergi-darder"
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "profileUrl": "/players/282472/sergi-darder",
+          "overloadTimeStr": "+3",
+          "isHome": true,
+          "nameStr": "Sergi Darder",
+          "firstName": "Sergi",
+          "lastName": "Darder",
+          "fullName": "Sergi Darder",
+          "playerId": 282472,
+          "card": "Yellow",
+          "cardDescription": null,
+          "cardReason": null
+        },
+        {
+          "reactKey": "undefined90HalfNaNundefinedundefined",
+          "timeStr": 90,
+          "type": "Half",
+          "time": 90,
+          "overloadTime": null,
+          "player": {
+            "id": null,
+            "profileUrl": ""
+          },
+          "homeScore": 1,
+          "awayScore": 0,
+          "halfStrShort": "FT",
+          "halfStrKey": "fulltime_short"
+        }
+      ],
+      "eventTypes": [
+        "Goal",
+        "Assist",
+        "Card",
+        "AddedTime",
+        "Half",
+        "Substitution",
+        "Yellow"
+      ],
+      "penaltyShootoutEvents": null
+    },
+    "player_of_the_match": {},
+    "attacking_zones": null,
+    "momentum_present": true,
+    "shot_count": 31,
+    "shots": [
+      {
+        "id": 2654489271,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 640231,
+        "playerName": "Antonio Raillo",
+        "x": 96.1228070165,
+        "y": 25.4759375,
+        "min": 6,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 99.97413793140001,
+        "blockedY": 30.05190476,
+        "goalCrossedY": 35.60125,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.01629445143043995,
+        "expectedGoalsOnTarget": null,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.5763888888888888,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Antonio",
+        "lastName": "Raillo",
+        "fullName": "Antonio Raillo",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654489315,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 729189,
+        "playerName": "Giovanni González",
+        "x": 83.723786408,
+        "y": 25.186875,
+        "min": 6,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 92.1,
+        "blockedY": 27.782619046999997,
+        "goalCrossedY": 32.474999999999994,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.05029420182108879,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.4034391534391548,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Giovanni",
+        "lastName": "González",
+        "fullName": "Giovanni González",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654493249,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 967871,
+        "playerName": "Iván Martin",
+        "x": 95.640350876,
+        "y": 30.34,
+        "min": 9,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 103.2931034484,
+        "blockedY": 32.3225,
+        "goalCrossedY": 34,
+        "goalCrossedZ": 1.3034736778000002,
+        "expectedGoals": 0.11379311233758926,
+        "expectedGoalsOnTarget": 0.1022,
+        "shotType": "Header",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1,
+          "y": 0.34483430629629636,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Iván",
+        "lastName": "Martin",
+        "fullName": "Iván Martin",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654493849,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 517052,
+        "playerName": "Vedat Muriqi",
+        "x": 79.8946601952,
+        "y": 23.2985987305,
+        "min": 10,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 102.4396551726,
+        "blockedY": 46.0326114612,
+        "goalCrossedY": 51.147261145099996,
+        "goalCrossedZ": 0.802631575,
+        "expectedGoals": 0.3217723071575165,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.04680815018842587,
+          "zoomRatio": 0.22044336806990156
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Vedat",
+        "lastName": "Muriqi",
+        "fullName": "Vedat Muriqi",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654494401,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 674518,
+        "playerName": "Toni Lato",
+        "x": 103.00862068980001,
+        "y": 46.7332484042,
+        "min": 10,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 103.2931034484,
+        "blockedY": 44.7714649638,
+        "goalCrossedY": 33.77125,
+        "goalCrossedZ": 0.3595789456,
+        "expectedGoals": 0.02825285494327545,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.0605158730158726,
+          "y": 0.09512670518518518,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": true,
+        "isFromInsideBox": true,
+        "firstName": "Toni",
+        "lastName": "Lato",
+        "fullName": "Toni Lato",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654497117,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 940573,
+        "playerName": "Eric Garcia",
+        "x": 99.01754385950001,
+        "y": 31.48375,
+        "min": 13,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 31.1025,
+        "goalCrossedZ": 5.427586216,
+        "expectedGoals": 0.12423419952392578,
+        "expectedGoalsOnTarget": null,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.3615470974082897,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.4716645481288473
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Eric",
+        "lastName": "Garcia",
+        "fullName": "Eric Garcia",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654498981,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 896402,
+        "playerName": "José Copete",
+        "x": 101.0172413796,
+        "y": 45.542165601099995,
+        "min": 14,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 101.58620689680001,
+        "blockedY": 43.650445855,
+        "goalCrossedY": 32.70374999999999,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.022066915407776833,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.3429232804232825,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "José",
+        "lastName": "Copete",
+        "fullName": "José Copete",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654499389,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 729189,
+        "playerName": "Giovanni González",
+        "x": 85.6014705876,
+        "y": 29.379523808000002,
+        "min": 15,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 30.279999999999998,
+        "goalCrossedZ": 5.1842758704000005,
+        "expectedGoals": 0.024240922182798386,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.4859627732678302,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.4938008825140857
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Giovanni",
+        "lastName": "González",
+        "fullName": "Giovanni González",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654515977,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 359191,
+        "playerName": "Omar Mascarell",
+        "x": 81.35873786479999,
+        "y": 32.09375,
+        "min": 33,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": false,
+        "blockedX": 97.0877192975,
+        "blockedY": 30.95,
+        "goalCrossedY": 30.34,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.013938549906015396,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.9682539682539673,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Omar",
+        "lastName": "Mascarell",
+        "fullName": "Omar Mascarell",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654516033,
+        "eventType": "Goal",
+        "teamId": 8661,
+        "playerId": 896402,
+        "playerName": "José Copete",
+        "x": 96.0263157884,
+        "y": 40.973809524,
+        "min": 33,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 36.21125,
+        "goalCrossedZ": 1.8685263066000002,
+        "expectedGoals": 0.31198129057884216,
+        "expectedGoalsOnTarget": 0.2931,
+        "shotType": "LeftFoot",
+        "situation": "FromCorner",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.41501322751322767,
+          "y": 0.49431912873015876,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "José",
+        "lastName": "Copete",
+        "fullName": "José Copete",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654518929,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 1174337,
+        "playerName": "Savio",
+        "x": 84.62475728160001,
+        "y": 44.2810191037,
+        "min": 36,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 23.9291719792,
+        "goalCrossedZ": 7.000413807199999,
+        "expectedGoals": 0.0529811754822731,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.9742931123401313,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.365692667677304
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "",
+        "lastName": "Savio",
+        "fullName": "Savio",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654520717,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 564847,
+        "playerName": "Viktor Tsigankov",
+        "x": 80.0072815544,
+        "y": 19.0947770725,
+        "min": 38,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 89.7,
+        "blockedY": 25.186875,
+        "goalCrossedY": 36.21125,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.033085960894823074,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "FreeKick",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.41501322751322767,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Viktor",
+        "lastName": "Tsigankov",
+        "fullName": "Viktor Tsigankov",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654520853,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 1433032,
+        "playerName": "Jhon Solis",
+        "x": 100.3534482762,
+        "y": 44.7014012695,
+        "min": 38,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 104.1465517242,
+        "blockedY": 36.5925,
+        "goalCrossedY": 34.68625,
+        "goalCrossedZ": 0.28252631440000003,
+        "expectedGoals": 0.051481351256370544,
+        "expectedGoalsOnTarget": 0.0478,
+        "shotType": "RightFoot",
+        "situation": "SetPiece",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.8184523809523807,
+          "y": 0.07474241121693122,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Jhon",
+        "lastName": "Solis",
+        "fullName": "Jhon Solis",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654521525,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 1055327,
+        "playerName": "Antonio Sánchez",
+        "x": 76.966504856,
+        "y": 36.05875,
+        "min": 39,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 25.7071875,
+        "goalCrossedZ": 3.6201379344000006,
+        "expectedGoals": 0.02660001441836357,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.4365392241052119,
+          "zoomRatio": 0.4558164072804012
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Antonio",
+        "lastName": "Sánchez",
+        "fullName": "Antonio Sánchez",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654524711,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 517052,
+        "playerName": "Vedat Muriqi",
+        "x": 89.6,
+        "y": 42.350624999999994,
+        "min": 43,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 96.605263157,
+        "blockedY": 37.58375000000001,
+        "goalCrossedY": 30.873749999999998,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.08616150170564651,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "FastBreak",
+        "period": "FirstHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.8270502645502642,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Vedat",
+        "lastName": "Muriqi",
+        "fullName": "Vedat Muriqi",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654541535,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 544312,
+        "playerName": "Cyle Larin",
+        "x": 90.8,
+        "y": 22.247643316,
+        "min": 48,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 93.4,
+        "blockedY": 23.9992356735,
+        "goalCrossedY": 31.941249999999997,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.04019341245293617,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.544642857142858,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Cyle",
+        "lastName": "Larin",
+        "fullName": "Cyle Larin",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654542181,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 640231,
+        "playerName": "Antonio Raillo",
+        "x": 97.1842105256,
+        "y": 32.551249999999996,
+        "min": 49,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 32.0175,
+        "goalCrossedZ": 4.0980689704,
+        "expectedGoals": 0.07053739577531815,
+        "expectedGoalsOnTarget": null,
+        "shotType": "Header",
+        "situation": "FromCorner",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.3276288203891435,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.6246844595566009
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Antonio",
+        "lastName": "Raillo",
+        "fullName": "Antonio Raillo",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654551699,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 1433032,
+        "playerName": "Jhon Solis",
+        "x": 81.80922330160001,
+        "y": 37.05,
+        "min": 60,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 31.48375,
+        "goalCrossedZ": 4.940965524800001,
+        "expectedGoals": 0.06116415560245514,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.344897566188941,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.518117357255518
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Jhon",
+        "lastName": "Solis",
+        "fullName": "Jhon Solis",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654556033,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 942379,
+        "playerName": "Miguel Gutiérrez",
+        "x": 86.99705882319999,
+        "y": 45.8224203783,
+        "min": 66,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 91.5,
+        "blockedY": 42.928749999999994,
+        "goalCrossedY": 33.77125,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.06910989433526993,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.0605158730158726,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Miguel",
+        "lastName": "Gutiérrez",
+        "fullName": "Miguel Gutiérrez",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654556295,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 544312,
+        "playerName": "Cyle Larin",
+        "x": 97.0877192975,
+        "y": 37.05,
+        "min": 67,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 98.92105263139999,
+        "blockedY": 49.7459872591,
+        "goalCrossedY": 56.0621800878,
+        "goalCrossedZ": 0.8925263114,
+        "expectedGoals": 0.1055721566081047,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.04045503698401735,
+          "zoomRatio": 0.1713339291473862
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Cyle",
+        "lastName": "Larin",
+        "fullName": "Cyle Larin",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654556683,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 1174337,
+        "playerName": "Savio",
+        "x": 94.7719298231,
+        "y": 33.31375,
+        "min": 67,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 33.5425,
+        "goalCrossedZ": 3.8547586247999996,
+        "expectedGoals": 0.05576314032077789,
+        "expectedGoalsOnTarget": null,
+        "shotType": "Header",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.0803789030648703,
+          "y": 0.6772486772486772,
+          "zoomRatio": 0.6641142154867928
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "",
+        "lastName": "Savio",
+        "fullName": "Savio",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654557907,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 245311,
+        "playerName": "Abdon Prats",
+        "x": 85.9235294112,
+        "y": 35.3725,
+        "min": 69,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 25.53375,
+        "goalCrossedZ": 0.44305262940000006,
+        "expectedGoals": 0.06663299351930618,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.052331626091835226,
+          "zoomRatio": 0.446478665288646
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Abdon",
+        "lastName": "Prats",
+        "fullName": "Abdon Prats",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654561109,
+        "eventType": "AttemptSaved",
+        "teamId": 8661,
+        "playerId": 282472,
+        "playerName": "Sergi Darder",
+        "x": 91,
+        "y": 22.597961787499997,
+        "min": 73,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 93.6,
+        "blockedY": 25.071250000000003,
+        "goalCrossedY": 36.66875,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.05705998092889786,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.29398148148148073,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Sergi",
+        "lastName": "Darder",
+        "fullName": "Sergi Darder",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654561371,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 282692,
+        "playerName": "Cristian Portu",
+        "x": 95.640350876,
+        "y": 43.044375,
+        "min": 73,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 101.681034483,
+        "blockedY": 37.05,
+        "goalCrossedY": 34,
+        "goalCrossedZ": 2.0290526216,
+        "expectedGoals": 0.07147330790758133,
+        "expectedGoalsOnTarget": 0.0503,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1,
+          "y": 0.5367864078306878,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Cristian",
+        "lastName": "Portu",
+        "fullName": "Cristian Portu",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654562755,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 1174337,
+        "playerName": "Savio",
+        "x": 98.3421052628,
+        "y": 28.791190475,
+        "min": 75,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 101.681034483,
+        "blockedY": 30.267999999999997,
+        "goalCrossedY": 31.4075,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.1120990514755249,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.6858465608465611,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "",
+        "lastName": "Savio",
+        "fullName": "Savio",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654567311,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 564847,
+        "playerName": "Viktor Tsigankov",
+        "x": 101.3965517244,
+        "y": 20.84636943,
+        "min": 80,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 28.791190475,
+        "goalCrossedZ": 0.6228421022,
+        "expectedGoals": 0.01797526516020298,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.11957475104640154,
+          "zoomRatio": 0.725693650700349
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Viktor",
+        "lastName": "Tsigankov",
+        "fullName": "Viktor Tsigankov",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654569601,
+        "eventType": "Miss",
+        "teamId": 8661,
+        "playerId": 245311,
+        "playerName": "Abdon Prats",
+        "x": 98.0526315785,
+        "y": 48.7650955389,
+        "min": 82,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 38.368333335,
+        "goalCrossedZ": 0.6228421022,
+        "expectedGoals": 0.02022845298051834,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.14258117557322342,
+          "zoomRatio": 0.8653185803642427
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Abdon",
+        "lastName": "Prats",
+        "fullName": "Abdon Prats",
+        "teamColor": "#c2071f"
+      },
+      {
+        "id": 2654571623,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 174862,
+        "playerName": "Juanpe",
+        "x": 96.79824561320001,
+        "y": 34.533750000000005,
+        "min": 84,
+        "minAdded": null,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": null,
+        "blockedY": null,
+        "goalCrossedY": 42.9865625,
+        "goalCrossedZ": 1.6951578864,
+        "expectedGoals": 0.08949003368616104,
+        "expectedGoalsOnTarget": null,
+        "shotType": "RightFoot",
+        "situation": "FromCorner",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0,
+          "y": 0.18863251509128218,
+          "zoomRatio": 0.4206280210035819
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "",
+        "lastName": "Juanpe",
+        "fullName": "Juanpe",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654572707,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 1174337,
+        "playerName": "Savio",
+        "x": 90.1,
+        "y": 29.463571426999998,
+        "min": 85,
+        "minAdded": null,
+        "isBlocked": true,
+        "isOnTarget": true,
+        "blockedX": 93.9,
+        "blockedY": 30.416249999999994,
+        "goalCrossedY": 35.143750000000004,
+        "goalCrossedZ": 1.2199999940000001,
+        "expectedGoals": 0.09900743514299393,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 0.6974206349206338,
+          "y": 0.32275132116402117,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "",
+        "lastName": "Savio",
+        "fullName": "Savio",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654576991,
+        "eventType": "Miss",
+        "teamId": 7732,
+        "playerId": 942379,
+        "playerName": "Miguel Gutiérrez",
+        "x": 86.13823529359999,
+        "y": 33.92375,
+        "min": 90,
+        "minAdded": 0,
+        "isBlocked": false,
+        "isOnTarget": false,
+        "blockedX": 92.6,
+        "blockedY": 31.4075,
+        "goalCrossedY": 27.698571428000005,
+        "goalCrossedZ": 0.7127368386,
+        "expectedGoals": 0.038177862763404846,
+        "expectedGoalsOnTarget": null,
+        "shotType": "LeftFoot",
+        "situation": "SetPiece",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 2,
+          "y": 0.11310718362610697,
+          "zoomRatio": 0.5998639763681837
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": false,
+        "firstName": "Miguel",
+        "lastName": "Gutiérrez",
+        "fullName": "Miguel Gutiérrez",
+        "teamColor": "#CF152D"
+      },
+      {
+        "id": 2654577899,
+        "eventType": "AttemptSaved",
+        "teamId": 7732,
+        "playerId": 1109171,
+        "playerName": "Yan Couto",
+        "x": 89.6,
+        "y": 17.8336305751,
+        "min": 90,
+        "minAdded": 1,
+        "isBlocked": false,
+        "isOnTarget": true,
+        "blockedX": 103.6724137932,
+        "blockedY": 32.3225,
+        "goalCrossedY": 33.5425,
+        "goalCrossedZ": 1.8299999910000002,
+        "expectedGoals": 0.02502027526497841,
+        "expectedGoalsOnTarget": 0.0451,
+        "shotType": "LeftFoot",
+        "situation": "RegularPlay",
+        "period": "SecondHalf",
+        "isOwnGoal": false,
+        "onGoalShot": {
+          "x": 1.121031746031747,
+          "y": 0.48412698174603175,
+          "zoomRatio": 1
+        },
+        "isSavedOffLine": false,
+        "isFromInsideBox": true,
+        "firstName": "Yan",
+        "lastName": "Couto",
+        "fullName": "Yan Couto",
+        "teamColor": "#CF152D"
+      }
+    ],
+    "has_playoff": false,
+    "has_pass_network": false,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
+  },
+  "missing_fields": [
+    "player_statistics"
+  ],
+  "field_provenance": {
+    "match_identity": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "league_season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general",
+      "derived": false,
+      "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
+    },
+    "kickoff_and_status": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
+      "derived": false,
+      "note": null
+    },
+    "team_form": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts.teamForm",
+      "derived": false,
+      "note": null
+    },
+    "recent_results": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts.teamForm",
+      "derived": false,
+      "note": null
+    },
+    "team_statistics": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.stats.Periods",
+      "derived": false,
+      "note": null
+    },
+    "match_xg": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.shotmap.shots",
+      "derived": true,
+      "note": "Summed expectedGoals per team from shotmap because team stats xG was absent."
+    },
+    "lineups_and_formations": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup",
+      "derived": false,
+      "note": null
+    },
+    "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "team_news": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.matchFacts",
+      "derived": false,
+      "note": null
+    },
+    "head_to_head": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.h2h",
+      "derived": false,
+      "note": null
+    },
+    "additional_match_data": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content",
+      "derived": false,
+      "note": null
+    },
+    "teams": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general / header.teams",
+      "derived": false,
+      "note": null
+    }
+  },
+  "validation_issues": [],
+  "errors": []
+}
