@@ -16,6 +16,7 @@ from .http_client import AccessBlockedError
 from .leagues import load_leagues
 from .logging_utils import configure_logging
 from .providers import DiscoveryUnavailableError
+from .reporting import CoverageReporter
 from .storage import ResearchStorage
 from .team_aliases import load_aliases
 
@@ -271,7 +272,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_rep.add_argument(
         "--profile",
         default="current",
-        help="Coverage profile from coverage_requirements.json: current (default) or backfill.",
+        help="Which verdict --check fails on: current (default; upcoming and recent matches) or backfill "
+        "(history). Both are always reported.",
     )
 
     # 7b. renormalize
@@ -578,6 +580,10 @@ def main(
                         "requirements_met": report["requirements"]["met"],
                         "requirements_verdict": report["requirements"]["verdict"],
                         "requirements_profile": report["requirements"]["profile"],
+                        "requirements_scopes": {
+                            name: {key: scope[key] for key in ("verdict", "met", "matches")}
+                            for name, scope in report["requirements"]["scopes"].items()
+                        },
                         "key_availability": report["key_availability"],
                         "json_report": str(json_path),
                         "markdown_report": str(md_path),
@@ -585,8 +591,16 @@ def main(
                     indent=2,
                 )
             )
+            # Both verdicts, always; only the one of the profile this command uses can fail it.
+            for line in CoverageReporter.scope_lines(report["requirements"]):
+                print(line, file=sys.stderr)
+            print(f"This run is judged by: {report['requirements']['profile']}", file=sys.stderr)
             if args.check and report["requirements"]["met"] is None:
-                print("No fixtures stored; nothing to check.", file=sys.stderr)
+                if report["summary"]["fixtures_stored"]:
+                    print(f"No matches in the {report['requirements']['profile']} scope; nothing to check.",
+                          file=sys.stderr)
+                else:
+                    print("No fixtures stored; nothing to check.", file=sys.stderr)
             if args.check and report["requirements"]["met"] is False:
                 print("Coverage requirements not met; see the report.", file=sys.stderr)
                 return 3
