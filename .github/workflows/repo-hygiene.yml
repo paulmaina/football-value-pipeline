@@ -24,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Full history: scripts/repo_hygiene.py lists files unchanged for 30+ days with git log.
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:

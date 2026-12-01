@@ -38,6 +38,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Full history: the push uses --force-with-lease, which needs the remote-tracking branches a full fetch brings.
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:

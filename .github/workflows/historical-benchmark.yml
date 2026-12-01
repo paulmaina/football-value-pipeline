@@ -33,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          # Full history: historical_benchmark.py reads the pinned data with git show <sha>.
           fetch-depth: 0
       - uses: actions/setup-python@v7
         with:

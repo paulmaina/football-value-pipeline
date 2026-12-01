@@ -210,6 +210,32 @@ python -m football_research.fotmob_research export --format csv
 python -m football_research.fotmob_research export --format jsonl --output my_export.jsonl
 ```
 
+### Compact Feature Export, Team Aliases and Timing (FotMob step 4)
+
+None of these makes a request; they read only the normalised store.
+
+```bash
+# Add exact-match team aliases from the store; list every other team in data/reports/unresolved_teams.md
+python -m football_research.fotmob_research seed-team-aliases
+
+# Write ../.football_cache/fotmob/<league_key>/<yyyy-yyyy>.jsonl (optionally --league EPL --season 2024/2025)
+python -m football_research.fotmob_research export-features
+
+# Rebuild every compact file from the store alone (no collector, no HTTP client); removes files the store no longer supports
+python -m football_research.fotmob_research export-features --from-store
+
+# Compress any plain .json record into its league-season .json.gz (adds field_timing if missing)
+python -m football_research.fotmob_research migrate-store
+```
+
+**Compact export.** One line per finished match in one of our competitions, sorted by kickoff then match ID; the same store always gives byte-identical files (LF, UTF-8, keys in allowlist order). Fields come from an explicit allowlist only (`features.ALLOWED_KEYS`): `schema_version`, `match_id`, `league_key`, `fotmob_league_id`, `season`, `kickoff_utc`, `round`, home/away FotMob team IDs and names, home/away pipeline team names, a `post_match` block (goals, xG, xGOT, shots, shots on target, big chances, big chances missed, possession, corners, fouls, yellow and red cards, home and away each) and `source_collected_at_utc` (when the page was fetched). A value the record lacks stays null, never zero. Nothing odds-like is exported: a key matching odds, probability, prediction, momentum or bet is refused before a line is written. About 0.9 KB a match.
+
+**Team aliases.** `fotmob_team_aliases.json` maps each FotMob team ID to the pipeline's name for it, separately per league key: domestic leagues use the football-data.co.uk names in `.football_cache`, UCL and UEL the names `european_results.py` reads. `seed-team-aliases` adds a team only on an exact match of the pipeline's `canonical_team_key` (read from `football_value_pipeline_v2_standalone.py` itself), never a fuzzy one, and never changes an existing entry. Every other team (no exact match, several pipeline names behind one key, or a pipeline name another FotMob team also matches) is listed in `data/reports/unresolved_teams.md` with candidate pipeline names; to resolve one, add it by hand with `"source": "reviewed"`. The export resolves names only through this file; an unresolved team's pipeline name is null. The look-ahead's fuzzy name matching only orders fetches.
+
+**Per-field timing.** Each normalised record carries `field_timing`: the capture time, kickoff, minutes before kickoff, and each field's phase. Goals, xG, team and player statistics are `post_match`. Absences, suspensions, lineups, form, recent results, team news and head-to-head are `pre_match` only when the page was captured before kickoff; read from a page captured at or after kickoff they are `captured_after_kickoff` (`unknown` without a capture or kickoff time). A pre-kickoff capture also appends one line to `../.football_cache/fotmob/prematch/<yyyy-mm>.jsonl` (month of the capture; append-only): match ID, league, team IDs, capture time, minutes before kickoff, `injured` (every absence that is neither a suspension nor doubtful, with FotMob's reason), `suspended`, `doubtful` (expected return "Doubtful") and `lineup` (`confirmed`, `predicted` or null). Lists from a finished page stay in the record, marked, and never go to prematch.
+
+The manual workflow runs `seed-team-aliases` and `export-features` after collecting and before publishing; `publish_fotmob_data.py` publishes the compressed records, index, reports, checkpoints, the compact export, the prematch captures and the alias file.
+
 ### Show Provider Capabilities
 
 ```bash
@@ -230,6 +256,7 @@ python -m football_research.fotmob_research capabilities
 | `--stale-hours` | `12.0` | Hours before a record is considered stale |
 | `--log-level` | `INFO` | Logging verbosity (DEBUG, INFO, WARNING, ERROR) |
 | `--log-json` | off | Emit structured JSON log lines |
+| `--features-dir` | `<repo>/.football_cache/fotmob` | Compact export and pre-kickoff captures |
 
 ---
 
@@ -241,18 +268,25 @@ data/
 │   └── fotmob/                 # git-ignored; the workflow uploads it as a run artifact
 │       ├── <fixture_id>.json   # Raw __NEXT_DATA__ envelope
 │       └── ...
-├── normalized/                 # Canonical research records
+├── normalized/                 # Canonical research records, committed: the backup of the collected dataset
 │   └── fotmob/
-│       ├── <fixture_id>.json   # Normalized fixture record
-│       └── ...
-├── reports/                    # Coverage reports
+│       └── <league_key>/<season>/<match_id>.json.gz   # one gzip-compressed record per match
+├── reports/                    # Coverage, probe and unresolved-team reports
 │   ├── coverage_report.json
-│   └── coverage_report.md
+│   ├── coverage_report.md
+│   ├── probe_report.{json,md}
+│   └── unresolved_teams.md
 ├── checkpoints/                # Collection run checkpoints
 ├── exports/                    # Exported datasets
 │   └── fixtures.csv
 └── index.json                  # Deduplication and provenance index
+
+../.football_cache/fotmob/       # Compact feature export (rebuilt from normalized/) and pre-kickoff captures
+├── <league_key>/<yyyy-yyyy>.jsonl
+└── prematch/<yyyy-mm>.jsonl
 ```
+
+Normalised records are written deterministically (canonical JSON with sorted keys, a fixed gzip header with no file name and mtime 0), so the same record always gives the same file. A finished match whose re-fetched record differs only in its fetch times keeps its stored file (no commit), and a failed re-fetch never replaces a stored record. A record without a mapped competition or season is stored under `_unmapped/_unknown/`. Every reader also reads a plain `.json` record (in either layout); `migrate-store` compresses it. Python on Windows bundles zlib-ng while Linux uses zlib, so the two may compress the same record to different bytes; a file whose decompressed content is unchanged is never rewritten, so neither platform churns the other's files.
 
 Each normalized record contains:
 
@@ -272,6 +306,7 @@ Each normalized record contains:
 - Weather and venue data
 - Missing field tracking
 - Field provenance (source path, whether derived)
+- Field timing (each field's phase relative to kickoff)
 - Collection timestamps and freshness metadata
 - Validation issues
 
@@ -316,7 +351,10 @@ football_research/
 ├── http_client.py              # Polite HTTP client (robots.txt, rate limiting, retries)
 ├── extraction.py               # Match research extraction orchestrator
 ├── normalization.py            # Data normalization, validation, field tracking
-├── storage.py                  # JSON storage, indexing, deduplication, exports
+├── storage.py                  # Compressed record storage (.json.gz, plain .json read), index, deduplication, exports
+├── features.py                 # Compact per-match export (allowlist, no odds-like key)
+├── team_aliases.py             # FotMob team ID -> pipeline name: exact-match seeding, unresolved report
+├── timing.py                   # Per-field phase relative to kickoff; pre-kickoff captures
 ├── leagues.py                  # League identities (from league_registry.py) and league-season fixture lists
 ├── probe.py                    # Probe report: fields per league and season, merged across runs
 ├── reporting.py                # Coverage and quality reporting
@@ -333,6 +371,7 @@ tests/
 ├── test_protection_lookahead_requirements.py
 ├── test_league_collection.py   # collect-league, coverage profiles, probe
 ├── test_match_by_id.py         # /match/<id>, served_other_match, competitions by number (step 2b)
+├── test_step4_store_export_aliases_timing.py  # compressed store, compact export, team aliases, timing (step 4)
 ├── payloads/                   # hand-made, trimmed league pages (normal, postponed, malformed)
 └── test_storage_reporting_cli.py
 ```

@@ -262,6 +262,34 @@ class PublishTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'No collector index'):
             publish(self.repo)
 
+    def test_publishes_the_compact_export_and_aliases_and_mirrors_moved_records(self):
+        """FotMob step 4: a record compressed into its league-season folder, or a pruned compact file, leaves
+        nothing behind on main; the compact export, prematch captures and alias file are published."""
+        features = self.repo/'.football_cache/fotmob'
+        aliases = self.repo/'fotmob_collector/fotmob_team_aliases.json'
+        self.collect()
+        (features/'EPL').mkdir(parents=True); (features/'prematch').mkdir()
+        (features/'EPL/2019-2020.jsonl').write_text('{}\n'); (features/'EPL/2024-2025.jsonl').write_text('{"a":1}\n')
+        (features/'prematch/2026-12.jsonl').write_text('{"match_id":"1"}\n')
+        aliases.write_text('{"leagues": {}}\n')
+        self.assertTrue(publish(self.repo))
+        self.assertTrue(self.pulled('normalized/fotmob/6580843.json').exists())
+        for path in ('.football_cache/fotmob/EPL/2019-2020.jsonl', '.football_cache/fotmob/prematch/2026-12.jsonl',
+                     'fotmob_collector/fotmob_team_aliases.json'):
+            self.assertTrue((self.peer/path).exists(), path)
+        # The next run starts from a fresh checkout of main, compresses the record and prunes a compact file.
+        shutil.rmtree(self.data); shutil.rmtree(features); aliases.unlink()
+        git(self.repo, 'pull', '--ff-only', 'origin', 'main')
+        (self.data/'normalized/fotmob/6580843.json').unlink()
+        moved = self.data/'normalized/fotmob/EPL/2024-2025/6580843.json.gz'
+        moved.parent.mkdir(parents=True); moved.write_bytes(b'\x1f\x8b compressed')
+        (features/'EPL/2019-2020.jsonl').unlink()
+        self.assertTrue(publish(self.repo))
+        self.assertFalse(self.pulled('normalized/fotmob/6580843.json').exists())
+        self.assertTrue((self.peer/DATA/'normalized/fotmob/EPL/2024-2025/6580843.json.gz').exists())
+        self.assertFalse((self.peer/'.football_cache/fotmob/EPL/2019-2020.jsonl').exists())
+        self.assertTrue((self.peer/'.football_cache/fotmob/prematch/2026-12.jsonl').exists())
+
 
 class WorkflowTests(unittest.TestCase):
     def setUp(self):
@@ -317,6 +345,89 @@ class WorkflowTests(unittest.TestCase):
         failing = steps['Fail the run if the coverage requirements are not met']
         self.assertEqual(failing['if'], "steps.coverage.outputs.result == '3'")
         self.assertLess(names.index('Publish collected data to main'), names.index(failing['name']))
+
+
+    def test_aliases_and_the_compact_export_are_written_after_collecting_and_before_publishing(self):
+        steps = {step.get('name'): step for step in self.flow['jobs']['collect']['steps']}
+        names = list(steps)
+        step = steps['Seed team aliases and write the compact export (no request)']
+        self.assertEqual(step['working-directory'], 'fotmob_collector')
+        self.assertEqual(step['if'], steps['Publish collected data to main']['if'])
+        self.assertIn('seed-team-aliases --data-dir data', step['run'])
+        self.assertIn('export-features --data-dir data', step['run'])
+        self.assertLess(names.index('Run the FotMob collector'), names.index(step['name']))
+        self.assertLess(names.index(step['name']), names.index('Publish collected data to main'))
+
+
+class CheckoutDepthTests(unittest.TestCase):
+    """Full history only where a step reads it (FotMob step 4: repository growth must not slow every run)."""
+    FULL_HISTORY = {
+        'forward-performance.yml': 'workflow_checks.py capture diffs before..after',
+        'historical-benchmark.yml': 'git show <pinned sha>',
+        'repo-hygiene.yml': 'git log --since',
+        'fetch-understat-history.yml': 'push --force-with-lease needs remote-tracking branches',
+    }
+
+    def test_every_checkout_is_shallow_unless_a_step_needs_history(self):
+        seen = set()
+        for path in sorted((REPO/'.github/workflows').glob('*.yml')):
+            flow = yaml.load(path.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
+            for job in flow.get('jobs', {}).values():
+                for step in job.get('steps', []):
+                    if not str(step.get('uses', '')).startswith('actions/checkout@'):
+                        continue
+                    depth = (step.get('with') or {}).get('fetch-depth', '1')
+                    expected = '0' if path.name in self.FULL_HISTORY else '1'
+                    self.assertEqual(depth, expected, path.name)
+                    seen.add(path.name)
+        self.assertLessEqual(set(self.FULL_HISTORY), seen)
+
+
+class CommittedStoreTests(unittest.TestCase):
+    """The committed FotMob store (FotMob step 4): compressed records, and an export the store regenerates."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(REPO/'fotmob_collector'))
+        from football_research import features, storage, team_aliases
+        cls.features, cls.storage, cls.aliases = features, storage, team_aliases
+
+    def tracked(self, *paths):
+        return subprocess.run(['git', '-C', str(REPO), 'ls-files', '--', *paths], capture_output=True, text=True,
+                              stdin=subprocess.DEVNULL, check=True).stdout.split()
+
+    def test_records_are_compressed_one_file_per_match_in_league_season_folders(self):
+        files = self.tracked('fotmob_collector/data/normalized')
+        self.assertTrue(files)
+        pattern = r'^fotmob_collector/data/normalized/fotmob/[A-Za-z0-9]+/\d{4}-\d{4}/\d+\.json\.gz$'
+        for name in files:
+            self.assertRegex(name, pattern)
+        ids = [Path(n).name for n in files]
+        self.assertEqual(len(ids), len(set(ids)))
+
+    def test_the_committed_export_regenerates_byte_for_byte_from_the_store(self):
+        root = REPO/'fotmob_collector/data/normalized/fotmob'
+        records = [self.storage.read_json_file(p) for p in sorted(root.rglob('*.json.gz'))]
+        committed = REPO/'.football_cache/fotmob'
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = self.features.export_features(records, Path(tmp), self.aliases.load_aliases())
+            self.assertEqual(summary['lines'], len(records))
+            names = sorted(p.relative_to(tmp).as_posix() for p in Path(tmp).rglob('*.jsonl'))
+            self.assertEqual(names, sorted(p.relative_to(committed).as_posix() for p in committed.glob('*/*.jsonl')
+                                           if p.parent.name != 'prematch'))
+            for name in names:
+                self.assertEqual((Path(tmp)/name).read_bytes(), (committed/name).read_bytes(), name)
+
+    def test_the_collector_uses_the_pipelines_own_canonical_team_key(self):
+        import football_value_pipeline_v2_standalone as pipeline
+        names = set()
+        for teams in self.aliases.read_alias_file()['leagues'].values():
+            for entry in teams.values():
+                names |= {entry['fotmob_name'], entry['pipeline_name']}
+        names |= {'Bodø/Glimt', 'Manchester United', 'Borussia Mönchengladbach', 'Paris Saint-Germain', 'Başakşehir'}
+        self.assertGreater(len(names), 50)
+        for name in sorted(names):
+            self.assertEqual(self.aliases.canonical_team_key(name), pipeline.canonical_team_key(name), name)
 
 
 class RenameTests(unittest.TestCase):
