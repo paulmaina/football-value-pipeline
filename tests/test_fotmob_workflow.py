@@ -216,7 +216,8 @@ class RunArgsTests(unittest.TestCase):
             self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'nope'}), 2)
 
 
-class PublishTests(unittest.TestCase):
+class GitRemoteCase(unittest.TestCase):
+    """A bare remote, this run's checkout (repo) and someone else's clone of main (peer)."""
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(); self.root = Path(self.temp.name)
         self.remote = self.root/'remote.git'; self.repo = self.root/'repo'; self.peer = self.root/'peer'
@@ -248,6 +249,8 @@ class PublishTests(unittest.TestCase):
         git(self.peer, 'pull', '--ff-only')
         return (self.peer/DATA/path)
 
+
+class PublishTests(GitRemoteCase):
     def test_publishes_normalised_data_without_raw_by_default_then_nothing_new(self):
         self.collect()
         self.assertTrue(publish(self.repo))
@@ -445,6 +448,156 @@ class PublishTests(unittest.TestCase):
         self.assertTrue((self.peer/DATA/'normalized/fotmob/EPL/2024-2025/6580843.json.gz').exists())
         self.assertFalse((self.peer/'.football_cache/fotmob/EPL/2019-2020.jsonl').exists())
         self.assertTrue((self.peer/'.football_cache/fotmob/prematch/2026-12.jsonl').exists())
+
+
+def _collector_modules():
+    if str(REPO/'fotmob_collector') not in sys.path:
+        sys.path.insert(0, str(REPO/'fotmob_collector'))
+    from football_research import features, storage, team_aliases
+    return features, storage, team_aliases
+
+
+def alias(name, source='exact', fotmob_name=None):
+    return {'fotmob_name': fotmob_name or name, 'pipeline_name': name, 'source': source}
+
+
+class AliasMergeTests(GitRemoteCase):
+    """Publishing merges the run's team alias file into main's instead of copying it over (1 Dec 2026)."""
+    ALIASES = Path('fotmob_collector/fotmob_team_aliases.json')
+    FEATURES = Path('.football_cache/fotmob')
+
+    def setUp(self):
+        super().setUp()
+        self.features, self.storage, self.team_aliases = _collector_modules()
+        for where in (self.repo, self.peer):  # compare the bytes git stores, whatever the machine's setting
+            git(where, 'config', 'core.autocrlf', 'false')
+
+    def write_aliases(self, where, leagues):
+        (where/self.ALIASES).parent.mkdir(parents=True, exist_ok=True)
+        self.team_aliases.write_alias_file({'schema_version': 1, 'rule': 'test', 'leagues': leagues},
+                                           where/self.ALIASES)
+
+    def main_aliases(self):
+        git(self.peer, 'pull', '--ff-only')
+        return self.team_aliases.read_alias_file(self.peer/self.ALIASES)['leagues']
+
+    def on_main(self, message, leagues=None, index=None):
+        """A commit on main by someone else (the peer): an alias added by review, or the starting state."""
+        if leagues is not None:
+            self.write_aliases(self.peer, leagues)
+        if index is not None:
+            (self.peer/DATA).mkdir(parents=True, exist_ok=True)
+            (self.peer/DATA/'index.json').write_text(index)
+        git(self.peer, 'add', '.'); git(self.peer, 'commit', '-m', message); git(self.peer, 'push', 'origin', 'main')
+
+    def store_match(self, fixture, home, away):
+        """A finished EPL match in the run's normalised store."""
+        self.storage.write_json_gz(self.data/f'normalized/fotmob/EPL/2024-2025/{fixture}.json.gz', {
+            'provider': 'fotmob', 'fixture_id': fixture, 'collection_status': 'complete',
+            'league_season': {'league_id': '47', 'league_key': 'EPL', 'season': '2024/2025'},
+            'kickoff_and_status': {'kickoff_utc': '2024-09-01T15:00:00Z', 'finished': True, 'cancelled': False},
+            'teams': {'home': {'team_id': home[0], 'name': home[1], 'score': 2},
+                      'away': {'team_id': away[0], 'name': away[1], 'score': 0}},
+            'freshness': {'fetched_at_utc': '2026-12-01T10:00:00Z'}})
+
+    def export_run(self):
+        """The run's own export, built with the run's alias file (as the workflow and the backfill do)."""
+        root = self.data/'normalized/fotmob'
+        records = [self.storage.read_json_file(p) for p in sorted(root.rglob('*.json.gz'))]
+        self.features.export_features(records, self.repo/self.FEATURES,
+                                      self.team_aliases.load_aliases(self.repo/self.ALIASES), prune=True)
+        return records
+
+    def start(self):
+        """Main and this checkout agree: one exact alias, an index; then this run collects a match."""
+        self.on_main('FotMob data so far', {'EPL': {'9825': alias('Arsenal')}}, index='{}')
+        git(self.repo, 'pull', '--ff-only', 'origin', 'main')
+        self.collect()
+
+    def test_an_alias_added_on_main_survives_a_publish_from_an_older_checkout(self):
+        self.start()
+        self.on_main('Review an alias', {'EPL': {'9825': alias('Arsenal'), '8455': alias('Chelsea', 'reviewed')}})
+        # This checkout predates the review and its seeding found another exact match.
+        self.write_aliases(self.repo, {'EPL': {'9825': alias('Arsenal'), '8650': alias('Liverpool')},
+                                       'UCL': {'9825': alias('Arsenal')}})
+        self.assertTrue(publish(self.repo))
+        self.assertEqual(self.main_aliases(), {
+            'EPL': {'9825': alias('Arsenal'), '8455': alias('Chelsea', 'reviewed'), '8650': alias('Liverpool')},
+            'UCL': {'9825': alias('Arsenal')}})
+        # Written by the collector's own writer: the format is unchanged.
+        text = (self.peer/self.ALIASES).read_text(encoding='utf-8')
+        self.team_aliases.write_alias_file(self.team_aliases.read_alias_file(self.peer/self.ALIASES),
+                                           self.peer/self.ALIASES)
+        self.assertEqual((self.peer/self.ALIASES).read_text(encoding='utf-8'), text)
+
+    def test_a_reviewed_entry_beats_an_exact_one_either_way(self):
+        self.start()
+        self.on_main('Review aliases', {'EPL': {'9825': alias('Arsenal FC', 'reviewed'), '8455': alias('Chelsea')}})
+        self.write_aliases(self.repo, {'EPL': {'9825': alias('Arsenal'), '8455': alias('Chelsea FC', 'reviewed')}})
+        self.assertTrue(publish(self.repo))
+        self.assertEqual(self.main_aliases(), {'EPL': {'9825': alias('Arsenal FC', 'reviewed'),
+                                                        '8455': alias('Chelsea FC', 'reviewed')}})
+
+    def test_two_different_reviewed_entries_stop_the_publication(self):
+        self.start()
+        self.on_main('Review aliases', {'EPL': {'9825': alias('Arsenal FC', 'reviewed'), '8455': alias('Chelsea')}})
+        before = git(self.peer, 'rev-parse', 'HEAD').stdout
+        self.write_aliases(self.repo, {'EPL': {'9825': alias('Arsenal', 'reviewed'), '8455': alias('Chelsea')}})
+        with self.assertRaisesRegex(RuntimeError, r"(?s)Two different reviewed.*EPL team 9825: main 'Arsenal FC', "
+                                                  r"this run 'Arsenal'"):
+            publish(self.repo)
+        git(self.repo, 'fetch', 'origin', 'main')
+        self.assertEqual(git(self.repo, 'rev-parse', 'FETCH_HEAD').stdout, before)
+        with patch('sys.stderr'):
+            self.assertEqual(publish_fotmob_data.main(['--repo', str(self.repo)]), 2)
+
+    def test_the_export_is_rebuilt_when_the_merge_adds_names(self):
+        self.start()
+        self.store_match('1001', ('9825', 'Arsenal'), ('10260', 'Manchester United'))
+        self.on_main('Review an alias', {'EPL': {'9825': alias('Arsenal'), '10260': alias('Man United', 'reviewed')}})
+        self.write_aliases(self.repo, {'EPL': {'9825': alias('Arsenal')}})
+        records = self.export_run()
+        line = json.loads((self.repo/self.FEATURES/'EPL/2024-2025.jsonl').read_text(encoding='utf-8'))
+        self.assertIsNone(line['away_team'])  # the run's export lacked the reviewed name
+        self.assertTrue(publish(self.repo))
+        git(self.peer, 'pull', '--ff-only')
+        committed = self.peer/self.FEATURES/'EPL/2024-2025.jsonl'
+        self.assertEqual(json.loads(committed.read_text(encoding='utf-8'))['away_team'], 'Man United')
+        # The committed export is exactly what the committed alias file and store rebuild.
+        with tempfile.TemporaryDirectory() as tmp:
+            self.features.export_features(records, Path(tmp), self.team_aliases.load_aliases(self.peer/self.ALIASES))
+            self.assertEqual((Path(tmp)/'EPL/2024-2025.jsonl').read_bytes(), committed.read_bytes())
+
+    def test_nothing_changes_when_the_files_agree(self):
+        self.start()
+        self.store_match('1001', ('9825', 'Arsenal'), ('10260', 'Manchester United'))
+        self.export_run()
+        exported = (self.repo/self.FEATURES/'EPL/2024-2025.jsonl').read_bytes()
+        aliases = (self.repo/self.ALIASES).read_bytes()
+        with patch('publish_fotmob_data.rebuild_export', side_effect=AssertionError('no rebuild')), \
+                patch.object(self.team_aliases, 'write_alias_file', side_effect=AssertionError('no rewrite')):
+            self.assertTrue(publish(self.repo))
+        git(self.peer, 'pull', '--ff-only')
+        self.assertEqual((self.peer/self.ALIASES).read_bytes(), aliases)
+        self.assertEqual((self.peer/self.FEATURES/'EPL/2024-2025.jsonl').read_bytes(), exported)
+        self.assertNotIn(str(self.ALIASES.as_posix()),
+                         git(self.peer, 'show', '--name-only', '--format=', 'HEAD').stdout)
+
+    def test_merge_rules(self):
+        merge = publish_fotmob_data.merge_aliases
+        main = {'leagues': {'EPL': {'1': alias('A')}}}
+        self.assertIsNone(merge(None, None))
+        self.assertEqual(merge(main, None), main)
+        self.assertEqual(merge(None, main), main)
+        # Two exact entries disagree: main's stays. An empty league in the run adds nothing.
+        self.assertEqual(merge(main, {'leagues': {'EPL': {'1': alias('B')}, 'UCL': {}}}), main)
+        # Entries that agree on the name keep main's entry as it is.
+        self.assertEqual(merge({'leagues': {'EPL': {'1': alias('A', 'reviewed', 'A1')}}},
+                               {'leagues': {'EPL': {'1': alias('A', 'reviewed', 'A2')}}}),
+                         {'leagues': {'EPL': {'1': alias('A', 'reviewed', 'A1')}}})
+        with self.assertRaisesRegex(RuntimeError, r"EPL team 1: main 'A', this run 'B'\n  UCL team 2"):
+            merge({'leagues': {'EPL': {'1': alias('A', 'reviewed')}, 'UCL': {'2': alias('C', 'reviewed')}}},
+                  {'leagues': {'EPL': {'1': alias('B', 'reviewed')}, 'UCL': {'2': alias('D', 'reviewed')}}})
 
 
 class WorkflowTests(unittest.TestCase):
