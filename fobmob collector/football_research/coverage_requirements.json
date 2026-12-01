@@ -1,0 +1,23 @@
+{
+  "description": "Coverage the FotMob report must meet (Paul, 1 Dec 2026). Every required field must reach minimum_coverage_percent across the stored fixtures of that phase; the report lists each fixture that misses one and the manual workflow run fails when any is missed. Pre-match fixtures have no xG, team or player statistics yet, so those do not apply before kickoff; lineups are published about an hour before kickoff, so they are reported but not required pre-match.",
+  "minimum_coverage_percent": 100.0,
+  "phases": {
+    "pre_match": {
+      "required": [
+        "match_id", "league_name", "season", "kickoff_utc", "home_team", "away_team", "match_status",
+        "team_form", "recent_results", "goals_scored_conceded", "injuries_availability", "suspensions",
+        "team_news", "head_to_head", "weather_or_venue"
+      ],
+      "not_applicable": ["xg_match", "xga_match", "team_statistics", "player_statistics"]
+    },
+    "post_match": {
+      "required": [
+        "match_id", "league_name", "season", "kickoff_utc", "home_team", "away_team", "match_status",
+        "team_form", "recent_results", "goals_scored_conceded", "xg_match", "xga_match", "team_statistics",
+        "injuries_availability", "suspensions", "team_news", "lineups_formations", "player_statistics",
+        "head_to_head", "weather_or_venue"
+      ],
+      "not_applicable": []
+    }
+  }
+}

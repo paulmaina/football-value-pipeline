@@ -21,6 +21,7 @@ _SUBCOMMANDS = {
     "ingest-raw",
     "update-fixtures",
     "report",
+    "renormalize",
     "inspect-fields",
     "export",
     "capabilities",

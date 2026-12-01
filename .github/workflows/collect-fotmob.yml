@@ -3,6 +3,9 @@ name: Collect FotMob research data (manual)
 # Manual only, by design (Paul, 30 Nov 2026): no schedule and no push trigger, so the FotMob collector
 # never runs on its own. It is independent of "Scheduled forecast collection", which stays daily.
 # Inputs reach the collector through environment variables and are validated by fotmob_run_args.py.
+# Fixtures kicking off within the forecast's 24-hour look-ahead (football_output_v2/raw/all_leagues_predictions.csv on
+# main) are fetched first, and the coverage report's requirements (fobmob collector/football_research/
+# coverage_requirements.json) must be met or the run fails after publishing what it collected (Paul, 1 Dec 2026).
 on:
   workflow_dispatch:
     inputs:
@@ -12,7 +15,7 @@ on:
         options: [collect-fixture, collect-sitemap, update-fixtures, report]
         default: collect-fixture
       fixtures:
-        description: 'collect-fixture: FotMob match IDs or match URLs, space- or comma-separated (max 50)'
+        description: 'collect-fixture: FotMob match IDs or match URLs, space- or comma-separated (max 100; fixtures in the 24-hour look-ahead go first)'
         type: string
         default: ''
       limit:
@@ -43,18 +46,23 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       FOTMOB_COMMAND: ${{ inputs.command }}
       FOTMOB_FIXTURES: ${{ inputs.fixtures }}
       FOTMOB_LIMIT: ${{ inputs.limit }}
       FOTMOB_SITEMAP_INDEX: ${{ inputs.sitemap_index }}
       FOTMOB_FORCE: ${{ inputs.force }}
-      # The collector's safeguards stay on: robots.txt is checked before every request, the disallowed
-      # /api/* endpoints are never probed, and it stops on 401/403/429 or any anti-bot challenge.
+      # The collector's safeguards stay on: robots.txt is checked before every request (its Crawl-delay is honoured),
+      # the disallowed /api/* endpoints are never probed, and it stops on 401/403/429 or any anti-bot challenge.
+      # Requests are 1 to 2 seconds apart (1 s plus up to 1 s of random jitter, after each response); slow answers
+      # and server errors widen the gap, 3 failed fixtures in a row or 150 requests end the run, and a new collection
+      # cannot start within 10 minutes of the last one published. It never rotates user agents or uses proxies.
       RESEARCH_RESPECT_ROBOTS: '1'
       RESEARCH_ALLOW_UNOFFICIAL_API: '0'
-      RESEARCH_MIN_DELAY_SECONDS: '2.0'
+      RESEARCH_MIN_DELAY_SECONDS: '1.0'
+      RESEARCH_REQUEST_JITTER_SECONDS: '1.0'
+      RESEARCH_MAX_REQUESTS: '150'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -86,10 +94,20 @@ jobs:
           elif [ "$code" -ne 0 ]; then
             exit "$code"
           fi
-      - name: Refresh the coverage report
+      - name: Refresh the coverage report and check its requirements
+        id: coverage
         if: steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2'
         working-directory: fobmob collector
-        run: python -m football_research.fotmob_research report --data-dir data
+        run: |
+          set +e
+          python -m football_research.fotmob_research report --data-dir data --check \
+            --lookahead-file ../football_output_v2/raw/all_leagues_predictions.csv --lookahead-hours 24
+          code=$?
+          set -e
+          echo "result=$code" >> "$GITHUB_OUTPUT"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 3 ]; then
+            exit "$code"
+          fi
       - name: Upload raw payloads as an artifact
         if: always()
         uses: actions/upload-artifact@v7
@@ -113,10 +131,16 @@ jobs:
         run: |
           {
             echo '### FotMob coverage'
-            sed -n '1,40p' 'fobmob collector/data/reports/coverage_report.md'
+            sed -n '/^## Coverage Requirements/,/^## Data Freshness/p' 'fobmob collector/data/reports/coverage_report.md'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail the run if the collector stopped early
         if: steps.collect.outputs.result == '2'
         run: |
           echo 'The collector stopped early; see its log above. Data collected before it stopped was published.'
+          exit 1
+      - name: Fail the run if the coverage requirements are not met
+        if: steps.coverage.outputs.result == '3'
+        run: |
+          echo 'Coverage requirements not met: the summary lists each fixture and the fields it misses.'
+          echo 'Re-run update-fixtures later (lineups and absences fill in closer to kickoff, statistics after full time).'
           exit 1

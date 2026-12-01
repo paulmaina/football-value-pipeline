@@ -16,5 +16,8 @@ dev = ["pytest>=8.0"]
 [project.scripts]
 fotmob-research = "football_research.cli:main"
 
+[tool.setuptools.package-data]
+football_research = ["coverage_requirements.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

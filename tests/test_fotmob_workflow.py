@@ -1,16 +1,28 @@
 """The manual FotMob workflow: input validation, publishing, and the workflow's own guarantees."""
+from datetime import datetime, timedelta, timezone
 import json
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 import yaml
 
-from fotmob_run_args import MAX_FIXTURES, build, main as args_main
+import fotmob_run_args
+from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, main as args_main
 from publish_fotmob_data import DATA, publish, git
 
 REPO = Path(__file__).resolve().parents[1]
+SAFE = ['--data-dir', 'data', '--delay', '1.0', '--jitter', '1.0', '--max-requests', '150',
+        '--lookahead-file', '../football_output_v2/raw/all_leagues_predictions.csv', '--lookahead-hours', '24']
+NO_INDEX = REPO/'tests'/'no-such-fotmob-index.json'
+
+
+def build(env, index=NO_INDEX, now=None):
+    return _build(env, index=index, now=now)
 
 
 class RunArgsTests(unittest.TestCase):
@@ -19,7 +31,7 @@ class RunArgsTests(unittest.TestCase):
                       'FOTMOB_FIXTURES': '4506398, https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e#4506398 4506398'})
         self.assertEqual(argv, ['collect-fixture', '--fixture', '4506398',
                                 'https://www.fotmob.com/matches/arsenal-vs-chelsea/2tcn8e#4506398',
-                                '--force', '--data-dir', 'data', '--delay', '2.0'])
+                                '--force', *SAFE])
 
     def test_rejects_anything_that_is_not_a_fotmob_match(self):
         for bad in ('4506398; rm -rf /', 'https://www.fotmob.com/api/matchDetails?matchId=1',
@@ -28,11 +40,14 @@ class RunArgsTests(unittest.TestCase):
                 build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': bad})
 
     def test_caps_fixtures_and_numbers(self):
+        self.assertEqual((MAX_FIXTURES, MAX_LIMIT), (100, 50))
+        hundred = ' '.join(str(1000000 + i) for i in range(MAX_FIXTURES))
+        self.assertEqual(len(build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': hundred})), 2 + 100 + len(SAFE))
         many = ' '.join(str(1000000 + i) for i in range(MAX_FIXTURES + 1))
-        with self.assertRaisesRegex(ValueError, 'at most'):
+        with self.assertRaisesRegex(ValueError, 'at most 100'):
             build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': many})
         with self.assertRaisesRegex(ValueError, 'between'):
-            build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '500', 'FOTMOB_SITEMAP_INDEX': '1'})
+            build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '51', 'FOTMOB_SITEMAP_INDEX': '1'})
         with self.assertRaisesRegex(ValueError, 'whole number'):
             build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '5 --all'})
         with self.assertRaisesRegex(ValueError, 'at least one'):
@@ -43,10 +58,30 @@ class RunArgsTests(unittest.TestCase):
     def test_other_commands(self):
         self.assertEqual(build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '5', 'FOTMOB_SITEMAP_INDEX': '2',
                                 'FOTMOB_FORCE': 'false'}),
-                         ['collect-sitemap', '--limit', '5', '--sitemap-index', '2', '--data-dir', 'data', '--delay', '2.0'])
+                         ['collect-sitemap', '--limit', '5', '--sitemap-index', '2', *SAFE])
         self.assertEqual(build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '10', 'FOTMOB_FORCE': 'true'}),
-                         ['update-fixtures', '--max-fixtures', '10', '--data-dir', 'data', '--delay', '2.0'])
-        self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', '--data-dir', 'data', '--delay', '2.0'])
+                         ['update-fixtures', '--max-fixtures', '10', *SAFE])
+        self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', *SAFE])
+
+    def test_the_look_ahead_file_is_the_forecasts_all_league_predictions(self):
+        path = (REPO/'fobmob collector'/fotmob_run_args.LOOKAHEAD_FILE).resolve()
+        self.assertEqual(path, REPO/'football_output_v2'/'raw'/'all_leagues_predictions.csv')
+        header = path.read_text(encoding='utf-8').splitlines()[0].split(',')
+        self.assertTrue({'kickoff_utc', 'home_team', 'away_team'} <= set(header))
+        import shortlist_window
+        self.assertEqual(float(fotmob_run_args.LOOKAHEAD_HOURS), shortlist_window.DEFAULT_HOURS)
+
+    def test_cool_down_after_the_last_published_collection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp)/'index.json'
+            now = datetime(2026, 12, 1, 12, 0, tzinfo=timezone.utc)
+            index.write_text(json.dumps({'updated_at_utc': '2026-12-01T11:55:00Z'}))
+            with self.assertRaisesRegex(ValueError, 'try again in 6 minute'):
+                build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '5'}, index=index, now=now)
+            self.assertEqual(build({'FOTMOB_COMMAND': 'report'}, index=index, now=now)[0], 'report')
+            cool_down(index, now + timedelta(minutes=6))
+            index.write_text('not json')
+            cool_down(index, now)
 
     def test_main_prints_json_or_fails_with_code_2(self):
         with patch('builtins.print') as printed:
@@ -154,9 +189,32 @@ class WorkflowTests(unittest.TestCase):
             self.assertNotIn('${{ inputs.', step.get('run', ''), step.get('name'))
         self.assertEqual(job['env']['RESEARCH_RESPECT_ROBOTS'], '1')
         self.assertEqual(job['env']['RESEARCH_ALLOW_UNOFFICIAL_API'], '0')
+        self.assertEqual((job['env']['RESEARCH_MIN_DELAY_SECONDS'], job['env']['RESEARCH_REQUEST_JITTER_SECONDS']),
+                         ('1.0', '1.0'))
         self.assertEqual(job['if'], "github.ref == 'refs/heads/main'")
         self.assertEqual(self.flow['concurrency']['cancel-in-progress'], 'false')
         self.assertEqual(self.flow['permissions']['contents'], 'write')
+
+
+    def test_unmet_coverage_requirements_fail_the_run_after_publishing(self):
+        steps = {step.get('name'): step for step in self.flow['jobs']['collect']['steps']}
+        names = list(steps)
+        report = steps['Refresh the coverage report and check its requirements']
+        self.assertIn('--check', report['run'])
+        self.assertIn('all_leagues_predictions.csv', report['run'])
+        failing = steps['Fail the run if the coverage requirements are not met']
+        self.assertEqual(failing['if'], "steps.coverage.outputs.result == '3'")
+        self.assertLess(names.index('Publish collected data to main'), names.index(failing['name']))
+
+
+class CollectorSuiteTests(unittest.TestCase):
+    def test_the_collectors_own_tests_pass(self):
+        """Runs `fobmob collector/tests` (its own `tests` package) in a child process so CI covers it."""
+        collector = REPO/'fobmob collector'
+        env = {k: v for k, v in os.environ.items() if not k.startswith('RESEARCH_') and not k.startswith('FOTMOB_')}
+        result = subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests', '-t', '.'],
+                                cwd=collector, env=env, capture_output=True, text=True, timeout=300)
+        self.assertEqual(result.returncode, 0, result.stderr[-4000:])
 
 
 if __name__ == '__main__':

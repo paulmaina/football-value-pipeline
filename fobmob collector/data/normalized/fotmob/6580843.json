@@ -4,19 +4,19 @@
   "fixture_id": "6580843",
   "collection_status": "complete",
   "collected_at_utc": "2026-11-30T16:22:27Z",
-  "updated_at_utc": "2026-11-30T16:22:28Z",
+  "updated_at_utc": "2026-12-01T06:51:22Z",
   "freshness": {
     "fetched_at_utc": "2026-11-30T16:22:27Z",
     "stale_after_hours": 12.0,
-    "is_stale": false
+    "is_stale": true
   },
   "source": {
     "provider": "fotmob",
     "url": "https://www.fotmob.com/matches/san-jose-earthquakes-vs-houston-dynamo-fc/1trfsc",
-    "access_method": "ssr_next_data",
-    "http_status": 200,
-    "raw_content_type": "text/html; charset=utf-8",
-    "raw_file": "data\\raw\\fotmob\\6580843.json",
+    "access_method": "stored_raw_payload",
+    "http_status": null,
+    "raw_content_type": "application/json",
+    "raw_file": "data/raw/fotmob/6580843.json",
     "raw_sha256": "e9d0918cbd8ddacf91e3ab3bb2fe883ece7b21dd60cb0ab084f7a74a76296788"
   },
   "match_identity": {
@@ -33,7 +33,8 @@
     "league_round_name": null,
     "parent_league_id": "130",
     "country_code": "USA",
-    "season": null
+    "season": "2026",
+    "season_derived": true
   },
   "kickoff_and_status": {
     "kickoff_utc": "2026-11-28T19:30:00.000Z",
@@ -1363,7 +1364,7 @@
       "name": "Agustin Resch",
       "team_side": "home",
       "team_name": "Houston Dynamo FC",
-      "category": "injury_or_unavailable",
+      "category": "suspension",
       "reason": "suspension",
       "expected_return": "Late November 2026"
     },
@@ -1386,7 +1387,17 @@
       "expected_return": "Late December 2026"
     }
   ],
-  "suspensions": [],
+  "suspensions": [
+    {
+      "player_id": "1910398",
+      "name": "Agustin Resch",
+      "team_side": "home",
+      "team_name": "Houston Dynamo FC",
+      "category": "suspension",
+      "reason": "suspension",
+      "expected_return": "Late November 2026"
+    }
+  ],
   "team_news": [
     {
       "section": "preReview",
@@ -5790,12 +5801,13 @@
       }
     ],
     "has_playoff": false,
-    "has_pass_network": true
+    "has_pass_network": true,
+    "availability_checked": {
+      "home": true,
+      "away": true
+    }
   },
-  "missing_fields": [
-    "season",
-    "suspensions"
-  ],
+  "missing_fields": [],
   "field_provenance": {
     "match_identity": {
       "source_path": "__NEXT_DATA__.props.pageProps.general",
@@ -5806,6 +5818,11 @@
       "source_path": "__NEXT_DATA__.props.pageProps.general",
       "derived": false,
       "note": null
+    },
+    "season": {
+      "source_path": "__NEXT_DATA__.props.pageProps.general.matchTimeUTCDate",
+      "derived": true,
+      "note": "FotMob's match page carries no season; derived from the kickoff date and country calendar."
     },
     "kickoff_and_status": {
       "source_path": "__NEXT_DATA__.props.pageProps.general / header.status",
@@ -5838,6 +5855,11 @@
       "note": null
     },
     "injuries_and_availability": {
+      "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
+      "derived": false,
+      "note": null
+    },
+    "suspensions": {
       "source_path": "__NEXT_DATA__.props.pageProps.content.lineup.*.unavailable",
       "derived": false,
       "note": null
