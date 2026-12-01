@@ -152,6 +152,9 @@ class NormalizedFixtureRecord:
     field_provenance: dict[str, dict[str, Any]]
     validation_issues: list[str] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
+    # Each field's phase relative to kickoff (timing.field_timing; FotMob step 4): post-match fields "post_match",
+    # absences and lineups "pre_match" only when the page was captured before kickoff.
+    field_timing: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
