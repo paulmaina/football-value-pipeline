@@ -3,47 +3,52 @@
   "runs": [
     {
       "started_at_utc": "2026-12-01T16:50:46Z",
-      "requests": 0,
+      "requests": 1026,
       "outcome": null,
-      "reason": null
+      "reason": null,
+      "ended_at_utc": "2026-12-01T20:14:59Z"
     }
   ],
   "entries": {
     "Eredivisie 2023/2024": {
       "league_key": "Eredivisie",
       "season": "2023/2024",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 3623.4,
+      "requests": 305,
+      "fetched": 304,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T16:51:12Z"
     },
     "Eredivisie 2024/2025": {
       "league_key": "Eredivisie",
       "season": "2024/2025",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 3599.4,
+      "requests": 304,
+      "fetched": 304,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T17:51:41Z"
     },
     "Eredivisie 2025/2026": {
       "league_key": "Eredivisie",
       "season": "2025/2026",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 3599.7,
+      "requests": 302,
+      "fetched": 302,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T18:51:46Z"
     },
     "Eredivisie 2026/2027": {
       "league_key": "Eredivisie",
       "season": "2026/2027",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 1368.6,
+      "requests": 115,
+      "fetched": 115,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T19:51:51Z"
     },
     "PrimeiraLiga 2023/2024": {
       "league_key": "PrimeiraLiga",
@@ -389,17 +394,17 @@
     "UEL"
   ],
   "raw_mode": "gz",
-  "updated_at_utc": "2026-12-01T16:50:46Z",
+  "updated_at_utc": "2026-12-01T20:14:59Z",
   "totals": {
     "listed": 10277,
-    "stored": 267,
+    "stored": 1292,
     "failed": 0,
     "served_other_match": 0,
-    "requests": 0,
-    "elapsed_seconds": 0.0,
-    "estimated_seconds_left": 30030.0,
-    "seconds_per_match": 3.0,
-    "raw_files": 0,
-    "raw_bytes": 0
+    "requests": 1026,
+    "elapsed_seconds": 12191.1,
+    "estimated_seconds_left": 106865.8,
+    "seconds_per_match": 11.89,
+    "raw_files": 1025,
+    "raw_bytes": 63536115
   }
 }
