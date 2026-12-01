@@ -9,11 +9,14 @@ from pathlib import Path
 from typing import Sequence
 
 from .collector import ResearchCollector
-from .config import CollectorConfig
+from .config import DEFAULT_FEATURES_DIR, CollectorConfig
+from .features import export_features
 from .http_client import AccessBlockedError
 from .leagues import load_leagues
 from .logging_utils import configure_logging
 from .providers import DiscoveryUnavailableError
+from .storage import ResearchStorage
+from .team_aliases import load_aliases
 
 
 def _add_common_flags(parser: argparse.ArgumentParser) -> None:
@@ -81,6 +84,12 @@ def _add_common_flags(parser: argparse.ArgumentParser) -> None:
         "--log-json",
         action="store_true",
         help="Emit structured single-line JSON logs.",
+    )
+    parser.add_argument(
+        "--features-dir",
+        type=Path,
+        default=None,
+        help="Compact export and pre-kickoff captures (default: <repo>/.football_cache/fotmob).",
     )
 
 
@@ -243,6 +252,38 @@ def build_parser() -> argparse.ArgumentParser:
         help="Output file path (default: <data-dir>/exports/fixtures.<format>).",
     )
 
+    # 9b. export-features
+    p_feat = subparsers.add_parser(
+        "export-features",
+        help="Write the compact per-match export (<features-dir>/<league>/<season>.jsonl) from the stored records.",
+    )
+    _add_common_flags(p_feat)
+    p_feat.add_argument(
+        "--from-store",
+        action="store_true",
+        help="Rebuild every file from the normalised store alone (no collector, no HTTP client) and remove compact "
+        "files whose league-season has no exportable record.",
+    )
+    p_feat.add_argument("--league", action="append", default=None, help="Only this league key (repeatable).")
+    p_feat.add_argument("--season", action="append", default=None, help="Only this season, e.g. 2024/2025 (repeatable).")
+    p_feat.add_argument("--aliases", type=Path, default=None, help="Team alias file (default: fotmob_team_aliases.json).")
+
+    # 9c. seed-team-aliases
+    p_seed = subparsers.add_parser(
+        "seed-team-aliases",
+        help="Add exact-match FotMob team aliases from the store; list the rest in reports/unresolved_teams.md.",
+    )
+    _add_common_flags(p_seed)
+    p_seed.add_argument("--aliases", type=Path, default=None, help="Team alias file (default: fotmob_team_aliases.json).")
+    p_seed.add_argument("--football-cache", type=Path, default=None, help="Pipeline name source (default: <repo>/.football_cache).")
+
+    # 9d. migrate-store
+    p_mig = subparsers.add_parser(
+        "migrate-store",
+        help="Compress plain .json normalised records into league-season .json.gz files (no network request).",
+    )
+    _add_common_flags(p_mig)
+
     # 10. capabilities
     p_cap = subparsers.add_parser(
         "capabilities",
@@ -265,8 +306,28 @@ def _build_collector(args: argparse.Namespace) -> ResearchCollector:
     cfg.stale_after_hours = args.stale_hours
     cfg.log_level = args.log_level
     cfg.log_json = args.log_json
+    cfg.features_dir = args.features_dir or DEFAULT_FEATURES_DIR
     configure_logging(level=cfg.log_level, json_logs=cfg.log_json)
     return ResearchCollector(config=cfg)
+
+
+def _features_dir(args: argparse.Namespace, collector: ResearchCollector | None) -> Path:
+    if args.features_dir is not None:
+        return args.features_dir
+    if collector is not None and collector.config.features_dir is not None:
+        return collector.config.features_dir
+    return DEFAULT_FEATURES_DIR
+
+
+def _export_from_store(args: argparse.Namespace, collector_override: ResearchCollector | None) -> dict:
+    """``export-features --from-store``: the normalised store alone; no collector, provider or HTTP client is built."""
+    if collector_override is not None:
+        storage, provider = collector_override.storage, collector_override.provider.provider_name
+    else:
+        storage, provider = ResearchStorage(CollectorConfig.from_env(data_dir=args.data_dir)), args.provider
+    records = storage.load_all_normalized(provider=provider)
+    return export_features(records, _features_dir(args, collector_override), load_aliases(args.aliases),
+                           leagues=args.league, seasons=args.season, prune=True)
 
 
 def _apply_lookahead(collector: ResearchCollector, args: argparse.Namespace) -> None:
@@ -284,6 +345,14 @@ def main(
     args = parser.parse_args(list(argv) if argv is not None else None)
     if not args.command:
         parser.print_help()
+        return 0
+
+    if args.command == "export-features" and args.from_store:
+        try:
+            print(json.dumps(_export_from_store(args, collector_override), indent=2, ensure_ascii=False))
+        except (ValueError, FileNotFoundError) as exc:
+            print(f"ERROR: {exc}", file=sys.stderr)
+            return 2
         return 0
 
     collector = collector_override or _build_collector(args)
@@ -404,15 +473,28 @@ def main(
             print(json.dumps(collector.renormalize_stored(), indent=2))
             return 0
 
+        if args.command == "migrate-store":
+            print(json.dumps(collector.migrate_store(), indent=2))
+            return 0
+
+        if args.command == "seed-team-aliases":
+            summary = collector.seed_team_aliases(aliases_file=args.aliases, cache_dir=args.football_cache)
+            print(json.dumps(summary, indent=2, ensure_ascii=False))
+            return 0
+
+        if args.command == "export-features":
+            summary = collector.export_features(
+                _features_dir(args, collector), aliases_file=args.aliases, leagues=args.league, seasons=args.season
+            )
+            print(json.dumps(summary, indent=2, ensure_ascii=False))
+            return 0
+
         if args.command == "inspect-fields":
             if args.fixture_id:
-                norm_path = collector.storage.normalized_path(
-                    collector.provider.provider_name, args.fixture_id
-                )
-                if not norm_path.exists():
+                rec = collector.storage.load_normalized(collector.provider.provider_name, args.fixture_id)
+                if rec is None:
                     print(f"No stored normalized record found for fixture {args.fixture_id!r}.", file=sys.stderr)
                     return 1
-                rec = json.loads(norm_path.read_text(encoding="utf-8"))
                 out = {
                     "fixture_id": rec["fixture_id"],
                     "collection_status": rec["collection_status"],

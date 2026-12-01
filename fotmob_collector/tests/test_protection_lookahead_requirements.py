@@ -331,7 +331,7 @@ class LookaheadTests(unittest.TestCase):
         state["finished"] = True
         result = collector.update_collected_fixtures(stale_only=True)
         self.assertEqual([r["fixture_id"] for r in result["records"]], ["5002"])
-        record = json.loads(collector.storage.normalized_path("fotmob", "5002").read_text())
+        record = collector.storage.load_normalized("fotmob", "5002")
         self.assertEqual(record_phase(record), "post_match")
         self.assertEqual(unmet_requirements(record, load_requirements()), [])
         result = collector.update_collected_fixtures(stale_only=False)

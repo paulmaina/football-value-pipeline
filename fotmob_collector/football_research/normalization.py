@@ -8,8 +8,10 @@ from datetime import datetime, timezone
 from typing import Any
 
 from .models import ExtractedMatchPayload, NormalizedFixtureRecord, utc_now_iso
+from .timing import field_timing
 
-SCHEMA_VERSION = "1.0.0"
+# 1.1.0 (FotMob step 4, 1 Dec 2026): every record carries field_timing.
+SCHEMA_VERSION = "1.1.0"
 
 # Tracked research fields used for per-field coverage calculation.
 TRACKED_RESEARCH_FIELDS: tuple[str, ...] = (
@@ -250,6 +252,7 @@ class DataNormalizer:
             field_provenance=extracted.field_provenance,
             validation_issues=validation_issues,
             errors=list(extracted.warnings),
+            field_timing=field_timing(extracted.fetched_at_utc, draft["kickoff_and_status"]),
         )
 
     def build_failed_record(
@@ -299,6 +302,7 @@ class DataNormalizer:
             field_provenance={},
             validation_issues=[],
             errors=[error_message],
+            field_timing=field_timing(now_iso, {}),
         )
 
     def _validate(self, draft: dict[str, Any]) -> list[str]:

@@ -139,7 +139,7 @@ class ServedOtherMatchTests(Base):
         self.assertEqual(index["fixtures"], {})  # neither the requested nor the served match is stored
         self.assertEqual(index["served_other_match"][f"fotmob:{REQUESTED}"]["served_id"], SERVED)
         for fid in (REQUESTED, SERVED):
-            self.assertFalse(collector.storage.normalized_path("fotmob", fid).exists())
+            self.assertIsNone(collector.storage.find_normalized_path("fotmob", fid))
             self.assertFalse(collector.storage.raw_path("fotmob", fid).exists())
         self.assertEqual(len(site.match_requests()), 1)  # not retried in the same run
 
@@ -158,8 +158,8 @@ class ServedOtherMatchTests(Base):
 
         self.assertEqual(result["records"], [])  # the run collected nothing for the match it asked for
         self.assertEqual(result["served_other_match"][0]["action"], "kept_under_own_id")
-        self.assertFalse(collector.storage.normalized_path("fotmob", REQUESTED).exists())
-        kept = json.loads(collector.storage.normalized_path("fotmob", "5781773").read_text(encoding="utf-8"))
+        self.assertIsNone(collector.storage.find_normalized_path("fotmob", REQUESTED))
+        kept = collector.storage.load_normalized("fotmob", "5781773")
         self.assertEqual((kept["fixture_id"], kept["league_season"]["league_key"]), ("5781773", "Eredivisie"))
         self.assertEqual(set(self.index()["fixtures"]), {"fotmob:5781773"})
 
@@ -249,7 +249,7 @@ class LeagueByNumberTests(Base):
         collector = self.collector(Site(serve))
         collector.collect_fixtures(["4300001", "4300002"])
         keys = {
-            fid: json.loads(collector.storage.normalized_path("fotmob", fid).read_text(encoding="utf-8"))[
+            fid: collector.storage.load_normalized("fotmob", fid)[
                 "league_season"]["league_key"]
             for fid in ("4300001", "4300002")
         }

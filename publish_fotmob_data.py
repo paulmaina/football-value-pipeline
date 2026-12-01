@@ -1,10 +1,15 @@
 """Publish the FotMob collector's data from a manual workflow run onto main.
 
-Copies what the collector wrote under ``fotmob_collector/data`` into a fresh worktree of the remote branch and
-pushes it, retrying when main moved on meanwhile (other workflows commit often). Raw page payloads are left
-out unless ``--include-raw`` is given; the workflow uploads them as a run artifact instead. ``data/raw/`` is
-git-ignored (fotmob_collector/.gitignore), so ``--include-raw`` adds it with ``git add --force``. If another FotMob
-run published since this run's checkout (the index on main changed), it stops rather than overwrite it.
+Copies what the collector wrote into a fresh worktree of the remote branch and pushes it, retrying when main moved
+on meanwhile (other workflows commit often). Published: the gzip-compressed normalised records, reports, checkpoints
+and exports under ``fotmob_collector/data``, its index, the team alias file
+(``fotmob_collector/fotmob_team_aliases.json``) and the compact export with the pre-kickoff captures
+(``.football_cache/fotmob``; FotMob integration step 4). The normalised records and the compact export are
+mirrored: a file this run no longer has (a record moved to its league-season folder, a plain ``.json`` compressed,
+a compact file pruned) is removed from main too. Raw page payloads are left out unless ``--include-raw`` is given;
+the workflow uploads them as a run artifact instead. ``data/raw/`` is git-ignored (fotmob_collector/.gitignore), so
+``--include-raw`` adds it with ``git add --force``. If another FotMob run published since this run's checkout (the
+index on main changed), it stops rather than overwrite it.
 """
 import argparse
 from pathlib import Path
@@ -17,6 +22,11 @@ DATA = Path('fotmob_collector/data')
 INDEX = DATA/'index.json'
 # Sub-folders the collector writes besides raw/ (normalised records, reports, checkpoints, exports).
 FOLDERS = ('normalized', 'reports', 'checkpoints', 'exports')
+# Mirrored onto main (files missing here are removed there): every record has exactly one file.
+MIRRORED = ('normalized',)
+# The compact per-match export and the pre-kickoff captures (mirrored), and the team alias file.
+FEATURES = Path('.football_cache/fotmob')
+ALIASES = Path('fotmob_collector/fotmob_team_aliases.json')
 MESSAGE = 'Collect FotMob research data (manual run) [skip ci]'
 
 
@@ -25,16 +35,24 @@ def index_at(repo, ref):
     return result.stdout if result.returncode == 0 else None
 
 
-def copy_tree(source, target):
+def copy_tree(source, target, mirror=False):
+    """Copy every file of ``source`` into ``target``; with ``mirror``, also remove target files source lacks."""
     if not source.exists():
         return
+    wanted = set()
     for file in sorted(source.rglob('*')):
         if file.is_symlink():
             raise ValueError(f'Symlink in FotMob data: {file}')
         if file.is_file():
-            dest = target/file.relative_to(source)
+            relative = file.relative_to(source)
+            wanted.add(relative)
+            dest = target/relative
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, dest)
+    if mirror and target.exists():
+        for file in sorted(target.rglob('*')):
+            if file.is_file() and file.relative_to(target) not in wanted:
+                file.unlink()
 
 
 def publish(repo, remote='origin', branch='main', include_raw=False, attempts=3):
@@ -55,10 +73,14 @@ def publish(repo, remote='origin', branch='main', include_raw=False, attempts=3)
             try:
                 target = work/DATA
                 for folder in folders:
-                    copy_tree(source/folder, target/folder)
+                    copy_tree(source/folder, target/folder, mirror=folder in MIRRORED)
                 target.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(source/'index.json', target/'index.json')
-                git(work, 'add', '--', str(DATA))
+                copy_tree(repo/FEATURES, work/FEATURES, mirror=True)
+                if (repo/ALIASES).is_file():
+                    shutil.copyfile(repo/ALIASES, work/ALIASES)
+                paths = [str(DATA)] + [str(p) for p in (FEATURES, ALIASES) if (work/p).exists()]
+                git(work, 'add', '-A', '--', *paths)
                 if include_raw and (target/'raw').exists():
                     git(work, 'add', '--force', '--', str(DATA/'raw'))
                 if git(work, 'diff', '--cached', '--quiet', check=False).returncode == 0:

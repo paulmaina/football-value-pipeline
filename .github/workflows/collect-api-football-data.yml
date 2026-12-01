@@ -25,7 +25,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
-          fetch-depth: 0
+          # Shallow: every step uses only the checked-out tip (fetch, worktree and push to main); none reads older history.
+          fetch-depth: 1
       - name: Check optional configuration
         id: configured
         env:

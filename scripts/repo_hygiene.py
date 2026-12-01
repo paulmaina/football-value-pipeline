@@ -32,6 +32,9 @@ CONFIG_JSON = re.compile(r'^[^/]+\.json$|^narrow_margin_models/|^\.github/')
 NOT_CODE = ('docs/', 'evaluation/', 'football_output_v2/', '.football_cache/', 'data/')
 ARCHIVED = re.compile(r'\bARCHIVED\b')
 TOKEN = re.compile(r'[A-Za-z0-9_./-]+')
+# Always reported with their tracked size and file count, so the growth of the committed FotMob dataset is watched
+# (FotMob step 4: the compressed normalised records are committed as its backup, Paul, 1 Dec 2026).
+WATCHED = ('fotmob_collector/data', 'fotmob_collector/data/normalized', '.football_cache/fotmob')
 # Names too generic to count as a reference by themselves.
 GENERIC = {'README.md', 'report.md', 'summary.json', 'results.json', 'manifest.json', 'metadata.json',
            'raw', 'state', 'data', 'docs', 'tests', 'scripts', 'performance', 'snapshots', 'weekly'}
@@ -105,6 +108,15 @@ def archived_folders(paths):
     return sorted(set(found))
 
 
+def watched_folders(sizes):
+    """Tracked size and file count of each WATCHED folder (zero when it holds nothing)."""
+    out = []
+    for folder in WATCHED:
+        inside = [size for path, size in sizes.items() if path.startswith(folder + '/')]
+        out.append({'path': folder, 'mb': round(sum(inside) / 1e6, 2), 'files': len(inside)})
+    return out
+
+
 def report(min_file_mb=1.0, min_folder_mb=5.0, stale_days=30):
     sizes = tracked()
     recent = changed_since(stale_days)
@@ -134,6 +146,7 @@ def report(min_file_mb=1.0, min_folder_mb=5.0, stale_days=30):
     covered = lambda p: any(p.startswith(c['path'] + '/') for c in outer)
     return {'settings': {'min_file_mb': min_file_mb, 'min_folder_mb': min_folder_mb, 'stale_days': stale_days},
             'tracked_files': len(sizes), 'tracked_mb': round(sum(sizes.values()) / 1e6, 1),
+            'watched': watched_folders(sizes),
             'folders': sorted(outer, key=lambda c: -c['mb']),
             'files': sorted((f for f in files if not covered(f['path'])), key=lambda f: -f['mb']),
             'archived_folders': archived_folders(sizes)}
@@ -156,6 +169,12 @@ def markdown(data):
         lines += [f"| `{f['path']}` | {f['mb']} |" for f in data['files']] + ['']
     if data['archived_folders']:
         lines += ['## Folders marked ARCHIVED', ''] + [f'- `{p}`' for p in data['archived_folders']] + ['']
+    if data.get('watched'):
+        lines += ['## FotMob data', '',
+                  'Tracked size of the committed FotMob dataset (compressed normalised records, reports, checkpoints, '
+                  'index; compact export and pre-kickoff captures). Watched for growth, not a finding.', '',
+                  '| Folder | MB | Files |', '| --- | ---: | ---: |']
+        lines += [f"| `{w['path']}` | {w['mb']} | {w['files']} |" for w in data['watched']] + ['']
     return '\n'.join(lines) + '\n'
 
 

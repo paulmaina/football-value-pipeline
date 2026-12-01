@@ -59,11 +59,11 @@ class StorageCollectorCliTests(unittest.TestCase):
 
             # Raw and normalized saved separately
             raw_file = collector.storage.raw_path("fotmob", "1001")
-            norm_file = collector.storage.normalized_path("fotmob", "1001")
+            norm_file = collector.storage.find_normalized_path("fotmob", "1001")
             self.assertTrue(raw_file.exists())
-            self.assertTrue(norm_file.exists())
+            self.assertTrue(norm_file is not None and norm_file.name.endswith(".json.gz"))
 
-            first_norm = json.loads(norm_file.read_text(encoding="utf-8"))
+            first_norm = collector.storage.load_normalized("fotmob", "1001")
             first_collected_at = first_norm["collected_at_utc"]
 
             # Second run without force -> skipped due to fresh cache
@@ -77,7 +77,7 @@ class StorageCollectorCliTests(unittest.TestCase):
             )
             self.assertEqual(fetch_count, 2)
             self.assertEqual(res3["attempted"], 1)
-            updated_norm = json.loads(norm_file.read_text(encoding="utf-8"))
+            updated_norm = collector.storage.load_normalized("fotmob", "1001")
             self.assertEqual(updated_norm["collected_at_utc"], first_collected_at)
 
             # Checkpoint file persisted
@@ -359,8 +359,8 @@ class StorageCollectorCliTests(unittest.TestCase):
             self.assertEqual(result["attempted"], 1)
             self.assertEqual(fetch_count, 1)
             self.assertTrue(all(r["reason"] != "league_not_allowed" for r in result["skipped"]))
-            self.assertTrue(collector.storage.normalized_path("fotmob", "5002").exists())
-            self.assertFalse(collector.storage.normalized_path("fotmob", "5001").exists())
+            self.assertIsNotNone(collector.storage.find_normalized_path("fotmob", "5002"))
+            self.assertIsNone(collector.storage.find_normalized_path("fotmob", "5001"))
 
 
 if __name__ == "__main__":

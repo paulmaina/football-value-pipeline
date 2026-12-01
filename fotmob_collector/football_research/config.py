@@ -28,6 +28,8 @@ DEFAULT_ALLOWED_LEAGUES: tuple[str, ...] = (
 # FotMob league IDs of the same leagues (league_registry.py fotmob_id). A match page whose league or parent league
 # is one of these is allowed whatever its league name says (UEFA knockout pages can carry a stage name).
 DEFAULT_ALLOWED_LEAGUE_IDS: tuple[str, ...] = ("42", "47", "53", "54", "55", "57", "61", "71", "73", "87")
+# The compact feature export and the pre-kickoff captures (FotMob step 4): <repo>/.football_cache/fotmob.
+DEFAULT_FEATURES_DIR = Path(__file__).resolve().parents[2] / ".football_cache" / "fotmob"
 
 
 @dataclass
@@ -64,6 +66,9 @@ class CollectorConfig:
     cookie_header_env: str = "FOTMOB_COOKIE_HEADER"
     session_file: Path | None = None
     extra_headers: dict[str, str] = field(default_factory=dict)
+    # Where pre-kickoff captures are appended (<features_dir>/prematch/<yyyy-mm>.jsonl). None: not written (the CLI
+    # sets DEFAULT_FEATURES_DIR unless --features-dir says otherwise).
+    features_dir: Path | None = None
 
     def is_allowed_league(self, league_name: str | None, *league_ids: object) -> bool:
         """Return whether a league (by name, or by any of its FotMob league IDs) is in the collection allowlist."""

@@ -23,3 +23,8 @@ tests/fixtures/master_release_pre_release/** text eol=lf
 tests/fixtures/master_release_pre_release/**/*.gz -text
 # The model activity log is append-only: one LF-terminated JSON line per event on every platform.
 football_output_v2/model_activity/** text eol=lf
+# FotMob step 4: the compact export and pre-kickoff captures regenerate byte for byte from the store (LF everywhere);
+# the normalised records are deterministic gzip bytes, never normalized.
+.football_cache/fotmob/** text eol=lf
+fotmob_collector/fotmob_team_aliases.json text eol=lf
+fotmob_collector/data/normalized/** -text

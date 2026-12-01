@@ -1,0 +1,876 @@
+{
+  "leagues": {
+    "Bundesliga": {
+      "178475": {
+        "fotmob_name": "RB Leipzig",
+        "pipeline_name": "RB Leipzig",
+        "source": "exact"
+      },
+      "8149": {
+        "fotmob_name": "Union Berlin",
+        "pipeline_name": "Union Berlin",
+        "source": "exact"
+      },
+      "8150": {
+        "fotmob_name": "Holstein Kiel",
+        "pipeline_name": "Holstein Kiel",
+        "source": "exact"
+      },
+      "8226": {
+        "fotmob_name": "Hoffenheim",
+        "pipeline_name": "Hoffenheim",
+        "source": "exact"
+      },
+      "8358": {
+        "fotmob_name": "Freiburg",
+        "pipeline_name": "Freiburg",
+        "source": "exact"
+      },
+      "8406": {
+        "fotmob_name": "Augsburg",
+        "pipeline_name": "Augsburg",
+        "source": "exact"
+      },
+      "8697": {
+        "fotmob_name": "Werder Bremen",
+        "pipeline_name": "Werder Bremen",
+        "source": "exact"
+      },
+      "8721": {
+        "fotmob_name": "Wolfsburg",
+        "pipeline_name": "Wolfsburg",
+        "source": "exact"
+      },
+      "94937": {
+        "fotmob_name": "FC Heidenheim",
+        "pipeline_name": "Heidenheim",
+        "source": "exact"
+      },
+      "9788": {
+        "fotmob_name": "Borussia Mönchengladbach",
+        "pipeline_name": "M'gladbach",
+        "source": "exact"
+      },
+      "9823": {
+        "fotmob_name": "Bayern München",
+        "pipeline_name": "Bayern Munich",
+        "source": "exact"
+      }
+    },
+    "EPL": {
+      "10203": {
+        "fotmob_name": "Nottingham Forest",
+        "pipeline_name": "Nott'm Forest",
+        "source": "exact"
+      },
+      "10252": {
+        "fotmob_name": "Aston Villa",
+        "pipeline_name": "Aston Villa",
+        "source": "exact"
+      },
+      "10260": {
+        "fotmob_name": "Manchester United",
+        "pipeline_name": "Man United",
+        "source": "exact"
+      },
+      "10261": {
+        "fotmob_name": "Newcastle United",
+        "pipeline_name": "Newcastle",
+        "source": "exact"
+      },
+      "8191": {
+        "fotmob_name": "Burnley",
+        "pipeline_name": "Burnley",
+        "source": "exact"
+      },
+      "8455": {
+        "fotmob_name": "Chelsea",
+        "pipeline_name": "Chelsea",
+        "source": "exact"
+      },
+      "8456": {
+        "fotmob_name": "Manchester City",
+        "pipeline_name": "Man City",
+        "source": "exact"
+      },
+      "8472": {
+        "fotmob_name": "Sunderland",
+        "pipeline_name": "Sunderland",
+        "source": "exact"
+      },
+      "8586": {
+        "fotmob_name": "Tottenham Hotspur",
+        "pipeline_name": "Tottenham",
+        "source": "exact"
+      },
+      "8602": {
+        "fotmob_name": "Wolverhampton Wanderers",
+        "pipeline_name": "Wolves",
+        "source": "exact"
+      },
+      "8650": {
+        "fotmob_name": "Liverpool",
+        "pipeline_name": "Liverpool",
+        "source": "exact"
+      },
+      "8668": {
+        "fotmob_name": "Everton",
+        "pipeline_name": "Everton",
+        "source": "exact"
+      },
+      "8678": {
+        "fotmob_name": "AFC Bournemouth",
+        "pipeline_name": "Bournemouth",
+        "source": "exact"
+      },
+      "9825": {
+        "fotmob_name": "Arsenal",
+        "pipeline_name": "Arsenal",
+        "source": "exact"
+      },
+      "9826": {
+        "fotmob_name": "Crystal Palace",
+        "pipeline_name": "Crystal Palace",
+        "source": "exact"
+      },
+      "9937": {
+        "fotmob_name": "Brentford",
+        "pipeline_name": "Brentford",
+        "source": "exact"
+      }
+    },
+    "Eredivisie": {
+      "10218": {
+        "fotmob_name": "Excelsior",
+        "pipeline_name": "Excelsior",
+        "source": "exact"
+      },
+      "10228": {
+        "fotmob_name": "SC Heerenveen",
+        "pipeline_name": "Heerenveen",
+        "source": "exact"
+      },
+      "10229": {
+        "fotmob_name": "AZ Alkmaar",
+        "pipeline_name": "AZ Alkmaar",
+        "source": "exact"
+      },
+      "10235": {
+        "fotmob_name": "Feyenoord",
+        "pipeline_name": "Feyenoord",
+        "source": "exact"
+      },
+      "6414": {
+        "fotmob_name": "Telstar",
+        "pipeline_name": "Telstar",
+        "source": "exact"
+      },
+      "6433": {
+        "fotmob_name": "Go Ahead Eagles",
+        "pipeline_name": "Go Ahead Eagles",
+        "source": "exact"
+      },
+      "6601": {
+        "fotmob_name": "FC Volendam",
+        "pipeline_name": "Volendam",
+        "source": "exact"
+      },
+      "8277": {
+        "fotmob_name": "Vitesse",
+        "pipeline_name": "Vitesse",
+        "source": "exact"
+      },
+      "8525": {
+        "fotmob_name": "Willem II",
+        "pipeline_name": "Willem II",
+        "source": "exact"
+      },
+      "8593": {
+        "fotmob_name": "Ajax",
+        "pipeline_name": "Ajax",
+        "source": "exact"
+      },
+      "8611": {
+        "fotmob_name": "FC Twente",
+        "pipeline_name": "Twente",
+        "source": "exact"
+      },
+      "8614": {
+        "fotmob_name": "Sparta Rotterdam",
+        "pipeline_name": "Sparta Rotterdam",
+        "source": "exact"
+      },
+      "8640": {
+        "fotmob_name": "PSV Eindhoven",
+        "pipeline_name": "PSV Eindhoven",
+        "source": "exact"
+      },
+      "8674": {
+        "fotmob_name": "FC Groningen",
+        "pipeline_name": "Groningen",
+        "source": "exact"
+      },
+      "9761": {
+        "fotmob_name": "NAC Breda",
+        "pipeline_name": "NAC Breda",
+        "source": "exact"
+      },
+      "9791": {
+        "fotmob_name": "Heracles",
+        "pipeline_name": "Heracles",
+        "source": "exact"
+      },
+      "9908": {
+        "fotmob_name": "FC Utrecht",
+        "pipeline_name": "Utrecht",
+        "source": "exact"
+      }
+    },
+    "LaLiga": {
+      "10205": {
+        "fotmob_name": "Villarreal",
+        "pipeline_name": "Villarreal",
+        "source": "exact"
+      },
+      "10267": {
+        "fotmob_name": "Valencia",
+        "pipeline_name": "Valencia",
+        "source": "exact"
+      },
+      "10268": {
+        "fotmob_name": "Elche",
+        "pipeline_name": "Elche",
+        "source": "exact"
+      },
+      "7732": {
+        "fotmob_name": "Girona",
+        "pipeline_name": "Girona",
+        "source": "exact"
+      },
+      "8302": {
+        "fotmob_name": "Sevilla",
+        "pipeline_name": "Sevilla",
+        "source": "exact"
+      },
+      "8305": {
+        "fotmob_name": "Getafe",
+        "pipeline_name": "Getafe",
+        "source": "exact"
+      },
+      "8371": {
+        "fotmob_name": "Osasuna",
+        "pipeline_name": "Osasuna",
+        "source": "exact"
+      },
+      "8581": {
+        "fotmob_name": "Levante",
+        "pipeline_name": "Levante",
+        "source": "exact"
+      },
+      "8633": {
+        "fotmob_name": "Real Madrid",
+        "pipeline_name": "Real Madrid",
+        "source": "exact"
+      },
+      "8634": {
+        "fotmob_name": "Barcelona",
+        "pipeline_name": "Barcelona",
+        "source": "exact"
+      },
+      "8661": {
+        "fotmob_name": "Mallorca",
+        "pipeline_name": "Mallorca",
+        "source": "exact"
+      },
+      "9864": {
+        "fotmob_name": "Málaga",
+        "pipeline_name": "Malaga",
+        "source": "exact"
+      },
+      "9865": {
+        "fotmob_name": "Almeria",
+        "pipeline_name": "Almeria",
+        "source": "exact"
+      }
+    },
+    "Ligue1": {
+      "10242": {
+        "fotmob_name": "Troyes",
+        "pipeline_name": "Troyes",
+        "source": "exact"
+      },
+      "10249": {
+        "fotmob_name": "Montpellier",
+        "pipeline_name": "Montpellier",
+        "source": "exact"
+      },
+      "6379": {
+        "fotmob_name": "Paris FC",
+        "pipeline_name": "Paris FC",
+        "source": "exact"
+      },
+      "8121": {
+        "fotmob_name": "Angers",
+        "pipeline_name": "Angers",
+        "source": "exact"
+      },
+      "8521": {
+        "fotmob_name": "Brest",
+        "pipeline_name": "Brest",
+        "source": "exact"
+      },
+      "8550": {
+        "fotmob_name": "Metz",
+        "pipeline_name": "Metz",
+        "source": "exact"
+      },
+      "8588": {
+        "fotmob_name": "Lens",
+        "pipeline_name": "Lens",
+        "source": "exact"
+      },
+      "8592": {
+        "fotmob_name": "Marseille",
+        "pipeline_name": "Marseille",
+        "source": "exact"
+      },
+      "8639": {
+        "fotmob_name": "Lille",
+        "pipeline_name": "Lille",
+        "source": "exact"
+      },
+      "8682": {
+        "fotmob_name": "Le Mans",
+        "pipeline_name": "Le Mans",
+        "source": "exact"
+      },
+      "8689": {
+        "fotmob_name": "Lorient",
+        "pipeline_name": "Lorient",
+        "source": "exact"
+      },
+      "9748": {
+        "fotmob_name": "Lyon",
+        "pipeline_name": "Lyon",
+        "source": "exact"
+      },
+      "9829": {
+        "fotmob_name": "Monaco",
+        "pipeline_name": "Monaco",
+        "source": "exact"
+      },
+      "9830": {
+        "fotmob_name": "Nantes",
+        "pipeline_name": "Nantes",
+        "source": "exact"
+      },
+      "9837": {
+        "fotmob_name": "Reims",
+        "pipeline_name": "Reims",
+        "source": "exact"
+      },
+      "9847": {
+        "fotmob_name": "Paris Saint-Germain",
+        "pipeline_name": "Paris SG",
+        "source": "exact"
+      },
+      "9848": {
+        "fotmob_name": "Strasbourg",
+        "pipeline_name": "Strasbourg",
+        "source": "exact"
+      },
+      "9851": {
+        "fotmob_name": "Rennes",
+        "pipeline_name": "Rennes",
+        "source": "exact"
+      },
+      "9941": {
+        "fotmob_name": "Toulouse",
+        "pipeline_name": "Toulouse",
+        "source": "exact"
+      }
+    },
+    "PrimeiraLiga": {
+      "10212": {
+        "fotmob_name": "Marítimo",
+        "pipeline_name": "Maritimo",
+        "source": "exact"
+      },
+      "158085": {
+        "fotmob_name": "Arouca",
+        "pipeline_name": "Arouca",
+        "source": "exact"
+      },
+      "1634": {
+        "fotmob_name": "Famalicão",
+        "pipeline_name": "Famalicao",
+        "source": "exact"
+      },
+      "188163": {
+        "fotmob_name": "Tondela",
+        "pipeline_name": "Tondela",
+        "source": "exact"
+      },
+      "212821": {
+        "fotmob_name": "Casa Pia AC",
+        "pipeline_name": "Casa Pia",
+        "source": "exact"
+      },
+      "7841": {
+        "fotmob_name": "Rio Ave",
+        "pipeline_name": "Rio Ave",
+        "source": "exact"
+      },
+      "7842": {
+        "fotmob_name": "Estoril",
+        "pipeline_name": "Estoril",
+        "source": "exact"
+      },
+      "8348": {
+        "fotmob_name": "Moreirense",
+        "pipeline_name": "Moreirense",
+        "source": "exact"
+      },
+      "8613": {
+        "fotmob_name": "Boavista",
+        "pipeline_name": "Boavista",
+        "source": "exact"
+      },
+      "9764": {
+        "fotmob_name": "Gil Vicente",
+        "pipeline_name": "Gil Vicente",
+        "source": "exact"
+      },
+      "9765": {
+        "fotmob_name": "Portimonense",
+        "pipeline_name": "Portimonense",
+        "source": "exact"
+      },
+      "9772": {
+        "fotmob_name": "Benfica",
+        "pipeline_name": "Benfica",
+        "source": "exact"
+      },
+      "9773": {
+        "fotmob_name": "FC Porto",
+        "pipeline_name": "Porto",
+        "source": "exact"
+      },
+      "9774": {
+        "fotmob_name": "Chaves",
+        "pipeline_name": "Chaves",
+        "source": "exact"
+      },
+      "9780": {
+        "fotmob_name": "Alverca",
+        "pipeline_name": "Alverca",
+        "source": "exact"
+      }
+    },
+    "SerieA": {
+      "10167": {
+        "fotmob_name": "Parma",
+        "pipeline_name": "Parma",
+        "source": "exact"
+      },
+      "10171": {
+        "fotmob_name": "Como",
+        "pipeline_name": "Como",
+        "source": "exact"
+      },
+      "10233": {
+        "fotmob_name": "Genoa",
+        "pipeline_name": "Genoa",
+        "source": "exact"
+      },
+      "6480": {
+        "fotmob_name": "Salernitana",
+        "pipeline_name": "Salernitana",
+        "source": "exact"
+      },
+      "6504": {
+        "fotmob_name": "Monza",
+        "pipeline_name": "Monza",
+        "source": "exact"
+      },
+      "7943": {
+        "fotmob_name": "Sassuolo",
+        "pipeline_name": "Sassuolo",
+        "source": "exact"
+      },
+      "8524": {
+        "fotmob_name": "Atalanta",
+        "pipeline_name": "Atalanta",
+        "source": "exact"
+      },
+      "8529": {
+        "fotmob_name": "Cagliari",
+        "pipeline_name": "Cagliari",
+        "source": "exact"
+      },
+      "8534": {
+        "fotmob_name": "Empoli",
+        "pipeline_name": "Empoli",
+        "source": "exact"
+      },
+      "8535": {
+        "fotmob_name": "Fiorentina",
+        "pipeline_name": "Fiorentina",
+        "source": "exact"
+      },
+      "8543": {
+        "fotmob_name": "Lazio",
+        "pipeline_name": "Lazio",
+        "source": "exact"
+      },
+      "8564": {
+        "fotmob_name": "Milan",
+        "pipeline_name": "Milan",
+        "source": "exact"
+      },
+      "8600": {
+        "fotmob_name": "Udinese",
+        "pipeline_name": "Udinese",
+        "source": "exact"
+      },
+      "8636": {
+        "fotmob_name": "Inter",
+        "pipeline_name": "Inter",
+        "source": "exact"
+      },
+      "8686": {
+        "fotmob_name": "Roma",
+        "pipeline_name": "Roma",
+        "source": "exact"
+      },
+      "9804": {
+        "fotmob_name": "Torino",
+        "pipeline_name": "Torino",
+        "source": "exact"
+      },
+      "9875": {
+        "fotmob_name": "Napoli",
+        "pipeline_name": "Napoli",
+        "source": "exact"
+      },
+      "9888": {
+        "fotmob_name": "Lecce",
+        "pipeline_name": "Lecce",
+        "source": "exact"
+      },
+      "9891": {
+        "fotmob_name": "Frosinone",
+        "pipeline_name": "Frosinone",
+        "source": "exact"
+      }
+    },
+    "SuperLig": {
+      "10188": {
+        "fotmob_name": "Beşiktaş",
+        "pipeline_name": "Besiktas",
+        "source": "exact"
+      },
+      "106560": {
+        "fotmob_name": "Istanbulspor",
+        "pipeline_name": "Istanbulspor",
+        "source": "exact"
+      },
+      "1931": {
+        "fotmob_name": "Antalyaspor",
+        "pipeline_name": "Antalyaspor",
+        "source": "exact"
+      },
+      "2166": {
+        "fotmob_name": "Rizespor",
+        "pipeline_name": "Rizespor",
+        "source": "exact"
+      },
+      "4678": {
+        "fotmob_name": "Alanyaspor",
+        "pipeline_name": "Alanyaspor",
+        "source": "exact"
+      },
+      "4681": {
+        "fotmob_name": "Eyüpspor",
+        "pipeline_name": "Eyupspor",
+        "source": "exact"
+      },
+      "4685": {
+        "fotmob_name": "Kasımpaşa",
+        "pipeline_name": "Kasimpasa",
+        "source": "exact"
+      },
+      "6265": {
+        "fotmob_name": "Sivasspor",
+        "pipeline_name": "Sivasspor",
+        "source": "exact"
+      },
+      "7800": {
+        "fotmob_name": "Gençlerbirliği",
+        "pipeline_name": "Genclerbirligi",
+        "source": "exact"
+      },
+      "8622": {
+        "fotmob_name": "Konyaspor",
+        "pipeline_name": "Konyaspor",
+        "source": "exact"
+      },
+      "8637": {
+        "fotmob_name": "Galatasaray",
+        "pipeline_name": "Galatasaray",
+        "source": "exact"
+      },
+      "8695": {
+        "fotmob_name": "Fenerbahçe",
+        "pipeline_name": "Fenerbahce",
+        "source": "exact"
+      },
+      "95749": {
+        "fotmob_name": "Hatayspor",
+        "pipeline_name": "Hatayspor",
+        "source": "exact"
+      },
+      "9742": {
+        "fotmob_name": "Ankaragücü",
+        "pipeline_name": "Ankaragucu",
+        "source": "exact"
+      },
+      "9750": {
+        "fotmob_name": "Samsunspor",
+        "pipeline_name": "Samsunspor",
+        "source": "exact"
+      },
+      "9752": {
+        "fotmob_name": "Trabzonspor",
+        "pipeline_name": "Trabzonspor",
+        "source": "exact"
+      }
+    },
+    "UCL": {
+      "10013": {
+        "fotmob_name": "Salzburg",
+        "pipeline_name": "FC Red Bull Salzburg",
+        "source": "exact"
+      },
+      "10205": {
+        "fotmob_name": "Villarreal",
+        "pipeline_name": "Villarreal CF",
+        "source": "exact"
+      },
+      "10235": {
+        "fotmob_name": "Feyenoord",
+        "pipeline_name": "Feyenoord Rotterdam",
+        "source": "exact"
+      },
+      "10252": {
+        "fotmob_name": "Aston Villa",
+        "pipeline_name": "Aston Villa FC",
+        "source": "exact"
+      },
+      "10261": {
+        "fotmob_name": "Newcastle United",
+        "pipeline_name": "Newcastle United FC",
+        "source": "exact"
+      },
+      "178475": {
+        "fotmob_name": "RB Leipzig",
+        "pipeline_name": "RB Leipzig",
+        "source": "exact"
+      },
+      "7787": {
+        "fotmob_name": "Slavia Prague",
+        "pipeline_name": "SK Slavia Praha",
+        "source": "exact"
+      },
+      "8302": {
+        "fotmob_name": "Sevilla",
+        "pipeline_name": "Sevilla FC",
+        "source": "exact"
+      },
+      "8456": {
+        "fotmob_name": "Manchester City",
+        "pipeline_name": "Manchester City FC",
+        "source": "exact"
+      },
+      "8633": {
+        "fotmob_name": "Real Madrid",
+        "pipeline_name": "Real Madrid CF",
+        "source": "exact"
+      },
+      "8634": {
+        "fotmob_name": "Barcelona",
+        "pipeline_name": "FC Barcelona",
+        "source": "exact"
+      },
+      "8636": {
+        "fotmob_name": "Inter",
+        "pipeline_name": "FC Internazionale Milano",
+        "source": "exact"
+      },
+      "8640": {
+        "fotmob_name": "PSV Eindhoven",
+        "pipeline_name": "PSV",
+        "source": "exact"
+      },
+      "8650": {
+        "fotmob_name": "Liverpool",
+        "pipeline_name": "Liverpool FC",
+        "source": "exact"
+      },
+      "9768": {
+        "fotmob_name": "Sporting CP",
+        "pipeline_name": "Sporting Clube de Portugal",
+        "source": "exact"
+      },
+      "9810": {
+        "fotmob_name": "Eintracht Frankfurt",
+        "pipeline_name": "Eintracht Frankfurt",
+        "source": "exact"
+      },
+      "9823": {
+        "fotmob_name": "Bayern München",
+        "pipeline_name": "FC Bayern München",
+        "source": "exact"
+      },
+      "9825": {
+        "fotmob_name": "Arsenal",
+        "pipeline_name": "Arsenal FC",
+        "source": "exact"
+      },
+      "9847": {
+        "fotmob_name": "Paris Saint-Germain",
+        "pipeline_name": "Paris Saint-Germain FC",
+        "source": "exact"
+      },
+      "9906": {
+        "fotmob_name": "Atlético Madrid",
+        "pipeline_name": "Club Atlético de Madrid",
+        "source": "exact"
+      }
+    },
+    "UEL": {
+      "10204": {
+        "fotmob_name": "Brighton & Hove Albion",
+        "pipeline_name": "brighton",
+        "source": "exact"
+      },
+      "10229": {
+        "fotmob_name": "AZ Alkmaar",
+        "pipeline_name": "az alkmaar",
+        "source": "exact"
+      },
+      "2136": {
+        "fotmob_name": "Aris Limassol",
+        "pipeline_name": "aris limassol",
+        "source": "exact"
+      },
+      "6033": {
+        "fotmob_name": "Viktoria Plzeň",
+        "pipeline_name": "viktoria plzen",
+        "source": "exact"
+      },
+      "7753": {
+        "fotmob_name": "OFI Crete",
+        "pipeline_name": "ofi crete",
+        "source": "exact"
+      },
+      "7787": {
+        "fotmob_name": "Slavia Prague",
+        "pipeline_name": "slavia praha",
+        "source": "exact"
+      },
+      "8222": {
+        "fotmob_name": "Ferencvaros",
+        "pipeline_name": "ferencvaros",
+        "source": "exact"
+      },
+      "8226": {
+        "fotmob_name": "Hoffenheim",
+        "pipeline_name": "hoffenheim",
+        "source": "exact"
+      },
+      "8476": {
+        "fotmob_name": "Lillestrøm",
+        "pipeline_name": "lillestrøm",
+        "source": "exact"
+      },
+      "8524": {
+        "fotmob_name": "Atalanta",
+        "pipeline_name": "atalanta",
+        "source": "exact"
+      },
+      "8548": {
+        "fotmob_name": "Rangers",
+        "pipeline_name": "rangers",
+        "source": "exact"
+      },
+      "8592": {
+        "fotmob_name": "Marseille",
+        "pipeline_name": "marseille",
+        "source": "exact"
+      },
+      "8593": {
+        "fotmob_name": "Ajax",
+        "pipeline_name": "ajax",
+        "source": "exact"
+      },
+      "8632": {
+        "fotmob_name": "Levski Sofia",
+        "pipeline_name": "levski sofia",
+        "source": "exact"
+      },
+      "8637": {
+        "fotmob_name": "Galatasaray",
+        "pipeline_name": "galatasaray",
+        "source": "exact"
+      },
+      "8638": {
+        "fotmob_name": "Olympiacos",
+        "pipeline_name": "olympiacos",
+        "source": "exact"
+      },
+      "8639": {
+        "fotmob_name": "Lille",
+        "pipeline_name": "lille",
+        "source": "exact"
+      },
+      "8686": {
+        "fotmob_name": "Roma",
+        "pipeline_name": "roma",
+        "source": "exact"
+      },
+      "9748": {
+        "fotmob_name": "Lyon",
+        "pipeline_name": "lyon",
+        "source": "exact"
+      },
+      "9768": {
+        "fotmob_name": "Sporting CP",
+        "pipeline_name": "sporting cp",
+        "source": "exact"
+      },
+      "9831": {
+        "fotmob_name": "Nice",
+        "pipeline_name": "nice",
+        "source": "exact"
+      },
+      "9908": {
+        "fotmob_name": "FC Utrecht",
+        "pipeline_name": "utrecht",
+        "source": "exact"
+      },
+      "9925": {
+        "fotmob_name": "Celtic",
+        "pipeline_name": "celtic",
+        "source": "exact"
+      },
+      "9941": {
+        "fotmob_name": "Toulouse",
+        "pipeline_name": "toulouse",
+        "source": "exact"
+      }
+    }
+  },
+  "rule": "FotMob team ID -> pipeline team name, per league key. Seeded only from exact matches of the pipeline's canonical_team_key (football_value_pipeline_v2_standalone.py); source 'exact' = seeded, 'reviewed' = chosen by review. Teams without an exact match are listed in data/reports/unresolved_teams.md, never guessed.",
+  "schema_version": 1
+}

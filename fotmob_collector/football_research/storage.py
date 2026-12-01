@@ -1,22 +1,116 @@
-"""Local JSON storage, indexing, deduplication, checkpoints, and exports."""
+"""Local JSON storage, indexing, deduplication, checkpoints, and exports.
+
+Normalised records are stored gzip-compressed, one file per match, in league-season folders:
+``normalized/<provider>/<league_key>/<season>/<match_id>.json.gz`` (FotMob step 4, Paul's decision 2 of
+1 Dec 2026: the committed records are the backup of the collected dataset). Every reader also reads a plain
+``.json`` record, in this layout or the old flat one (``normalized/<provider>/<match_id>.json``).
+"""
 
 from __future__ import annotations
 
+import copy
 import csv
+import gzip
 import json
+import os
 import re
+import struct
+import zlib
 from pathlib import Path
 from typing import Any
 
 from .config import CollectorConfig
 from .models import NormalizedFixtureRecord, utc_now_iso
-from .normalization import compute_raw_sha256, is_record_stale
+from .normalization import compute_raw_sha256, is_record_stale, record_phase
+
+GZ_SUFFIX = ".json.gz"
+# Folder names for a record whose competition or season is unknown (a failed fetch, an unmapped competition).
+UNMAPPED_LEAGUE = "_unmapped"
+UNKNOWN_SEASON = "_unknown"
+# A fixed gzip header (RFC 1952): magic, deflate, no flags, mtime 0, XFL 2 (best compression), OS 255 (unknown).
+# No file name and no time, so the same record always gives the same header on every platform.
+GZIP_HEADER = b"\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff"
+# Parts of a finished match's record that change on every fetch although the match does not: a re-fetched
+# finished match whose record differs only here keeps its stored file (no rewrite, no commit).
+VOLATILE_PATHS: tuple[tuple[str, ...], ...] = (
+    ("updated_at_utc",),
+    ("freshness",),
+    ("source", "raw_sha256"),
+    ("field_timing", "captured_at_utc"),
+    ("field_timing", "minutes_before_kickoff"),
+)
+_READ_ERRORS = (OSError, EOFError, ValueError, zlib.error)
 
 
 def safe_filename(value: str) -> str:
     """Convert an arbitrary identifier into a filesystem-safe filename stem."""
     cleaned = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(value)).strip("_")
     return cleaned[:100] or "fixture"
+
+
+def season_slug(season: Any) -> str | None:
+    """"2024/2025" -> "2024-2025" (a folder or file name); None when there is no season."""
+    text = str(season or "").strip()
+    return text.replace("/", "-") if text else None
+
+
+def canonical_json_bytes(payload: Any) -> bytes:
+    """Sorted keys, no spaces, UTF-8, one trailing newline: the same payload always gives the same bytes."""
+    return (json.dumps(payload, sort_keys=True, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
+
+
+def gzip_bytes(data: bytes) -> bytes:
+    """Gzip ``data`` with a fixed header (no file name, mtime 0) at the best compression level.
+
+    Byte-identical for the same input and the same zlib. Python on Windows bundles zlib-ng and Linux uses zlib,
+    which may compress the same input differently, so ``write_json_gz`` compares decompressed content before it
+    rewrites a file: a record written on one platform is never rewritten on the other just for that.
+    """
+    compressor = zlib.compressobj(9, zlib.DEFLATED, -zlib.MAX_WBITS)
+    body = compressor.compress(data) + compressor.flush()
+    return GZIP_HEADER + body + struct.pack("<II", zlib.crc32(data) & 0xFFFFFFFF, len(data) & 0xFFFFFFFF)
+
+
+def read_json_file(path: Path) -> Any:
+    """Read a JSON file, gzip-compressed (``.json.gz``) or plain (``.json``)."""
+    path = Path(path)
+    raw = path.read_bytes()
+    if path.name.endswith(".gz"):
+        raw = gzip.decompress(raw)
+    return json.loads(raw.decode("utf-8"))
+
+
+def write_json_gz(path: Path, payload: Any) -> bool:
+    """Write ``payload`` as canonical, deterministically gzipped JSON; False when the file already held it.
+
+    An existing file whose decompressed content equals the new content is left untouched, whichever zlib wrote
+    it. The write goes through a temporary file, so a reader never sees half a record.
+    """
+    path = Path(path)
+    data = canonical_json_bytes(payload)
+    if path.exists():
+        try:
+            if gzip.decompress(path.read_bytes()) == data:
+                return False
+        except _READ_ERRORS:
+            pass
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_bytes(gzip_bytes(data))
+    os.replace(temporary, path)
+    return True
+
+
+def content_signature(record: dict[str, Any]) -> bytes:
+    """The record without the parts that change on every fetch (``VOLATILE_PATHS``), as canonical bytes."""
+    trimmed = copy.deepcopy(record)
+    for path in VOLATILE_PATHS:
+        node: Any = trimmed
+        for key in path[:-1]:
+            node = node.get(key) if isinstance(node, dict) else None
+        if isinstance(node, dict):
+            node.pop(path[-1], None)
+    return canonical_json_bytes(trimmed)
 
 
 class ResearchStorage:
@@ -44,12 +138,52 @@ class ResearchStorage:
     def raw_path(self, provider: str, fixture_id: str) -> Path:
         return self.config.raw_dir / safe_filename(provider) / f"{safe_filename(fixture_id)}.json"
 
-    def normalized_path(self, provider: str, fixture_id: str) -> Path:
+    def normalized_target(self, provider: str, record: dict[str, Any]) -> Path:
+        """Where a record is stored: ``normalized/<provider>/<league_key>/<season>/<match_id>.json.gz``.
+
+        A record without a mapped competition or a season (a failed fetch, another competition) goes under
+        ``_unmapped`` / ``_unknown``.
+        """
+        league = record.get("league_season") or {}
         return (
             self.config.normalized_dir
             / safe_filename(provider)
-            / f"{safe_filename(fixture_id)}.json"
+            / safe_filename(league.get("league_key") or UNMAPPED_LEAGUE)
+            / safe_filename(season_slug(league.get("season")) or UNKNOWN_SEASON)
+            / f"{safe_filename(record['fixture_id'])}{GZ_SUFFIX}"
         )
+
+    def stored_copies(self, provider: str, fixture_id: str) -> list[Path]:
+        """Every stored file of one fixture: compressed or plain, in the league-season layout or the old flat one."""
+        base = self.config.normalized_dir / safe_filename(provider)
+        stem = safe_filename(fixture_id)
+        found = [base / f"{stem}{GZ_SUFFIX}", base / f"{stem}.json"]
+        found += sorted(base.glob(f"*/*/{stem}{GZ_SUFFIX}")) + sorted(base.glob(f"*/*/{stem}.json"))
+        return [p for p in found if p.is_file()]
+
+    def find_normalized_path(self, provider: str, fixture_id: str) -> Path | None:
+        """The stored record's file (``.json.gz`` preferred, a plain ``.json`` still read), or None."""
+        entry = self.get_index_entry(provider, fixture_id) or {}
+        if entry.get("league_key") or entry.get("season"):
+            hint = {"fixture_id": fixture_id,
+                    "league_season": {"league_key": entry.get("league_key"), "season": entry.get("season")}}
+            target = self.normalized_target(provider, hint)
+            if target.is_file():
+                return target
+        copies = self.stored_copies(provider, fixture_id)
+        compressed = [p for p in copies if p.name.endswith(GZ_SUFFIX)]
+        return (compressed or copies or [None])[0]
+
+    def load_normalized(self, provider: str, fixture_id: str) -> dict[str, Any] | None:
+        """The stored normalised record of one fixture, or None."""
+        path = self.find_normalized_path(provider, fixture_id)
+        if path is None:
+            return None
+        try:
+            data = read_json_file(path)
+        except _READ_ERRORS:
+            return None
+        return data if isinstance(data, dict) else None
 
     def load_index(self) -> dict[str, Any]:
         if not self.config.index_path.exists():
@@ -89,8 +223,7 @@ class ResearchStorage:
         status = entry.get("collection_status")
         if status == "failed":
             return False, None
-        norm_file = Path(entry["normalized_path"]) if entry.get("normalized_path") else None
-        if norm_file is None or not norm_file.exists():
+        if self.find_normalized_path(provider, fixture_id) is None:
             return False, None
         if not only_if_stale:
             return True, "duplicate_already_collected"
@@ -135,34 +268,61 @@ class ResearchStorage:
         path.write_text(json.dumps(envelope, indent=2, ensure_ascii=False), encoding="utf-8")
         return path, sha, True
 
-    def save_normalized(self, record: NormalizedFixtureRecord) -> Path:
-        """Persist normalized fixture record and update index."""
-        path = self.normalized_path(record.provider, record.fixture_id)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        payload = record.to_dict()
-        path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    def save_normalized(self, record: NormalizedFixtureRecord | dict[str, Any]) -> Path:
+        """Persist a normalised record gzip-compressed in its league-season folder and update the index.
+
+        The file is written deterministically (``write_json_gz``). A finished match whose stored record differs only
+        in what changes on every fetch (``VOLATILE_PATHS``) keeps its stored file, so an unchanged match never
+        creates a commit. Any other copy of the fixture (the old flat layout, a plain ``.json``, another
+        league-season folder) is removed, so each fixture has exactly one file.
+        """
+        payload = record.to_dict() if isinstance(record, NormalizedFixtureRecord) else record
+        provider = payload["provider"]
+        fixture_id = str(payload["fixture_id"])
+        path = self.normalized_target(provider, payload)
+        existing = None
+        if path.is_file():
+            try:
+                existing = read_json_file(path)
+            except _READ_ERRORS:
+                existing = None
+        keep = (
+            isinstance(existing, dict)
+            and record_phase(existing) == "post_match"
+            and record_phase(payload) == "post_match"
+            and content_signature(existing) == content_signature(payload)
+        )
+        if not keep:
+            write_json_gz(path, payload)
+        for other in self.stored_copies(provider, fixture_id):
+            if other != path:
+                other.unlink()
 
         index = self.load_index()
-        key = self.record_key(record.provider, record.fixture_id)
-        home_name = (record.teams.get("home") or {}).get("name")
-        away_name = (record.teams.get("away") or {}).get("name")
+        key = self.record_key(provider, fixture_id)
+        teams = payload.get("teams") or {}
+        league = payload.get("league_season") or {}
+        source = payload.get("source") or {}
+        home_name = (teams.get("home") or {}).get("name")
+        away_name = (teams.get("away") or {}).get("name")
         index["fixtures"][key] = {
-            "provider": record.provider,
-            "fixture_id": record.fixture_id,
-            "match_name": record.match_identity.get("match_name")
+            "provider": provider,
+            "fixture_id": fixture_id,
+            "match_name": (payload.get("match_identity") or {}).get("match_name")
             or (f"{home_name} vs {away_name}" if home_name or away_name else None),
-            "league_id": record.league_season.get("league_id"),
-            "league_name": record.league_season.get("league_name"),
-            "league_key": record.league_season.get("league_key"),
-            "kickoff_utc": record.kickoff_and_status.get("kickoff_utc"),
-            "source_url": record.source.get("url"),
-            "collection_status": record.collection_status,
-            "collected_at_utc": record.collected_at_utc,
-            "updated_at_utc": record.updated_at_utc,
-            "raw_path": record.source.get("raw_file"),
-            "raw_sha256": record.source.get("raw_sha256"),
-            "normalized_path": str(path),
-            "missing_count": len(record.missing_fields),
+            "league_id": league.get("league_id"),
+            "league_name": league.get("league_name"),
+            "league_key": league.get("league_key"),
+            "season": league.get("season"),
+            "kickoff_utc": (payload.get("kickoff_and_status") or {}).get("kickoff_utc"),
+            "source_url": source.get("url"),
+            "collection_status": payload.get("collection_status"),
+            "collected_at_utc": payload.get("collected_at_utc"),
+            "updated_at_utc": payload.get("updated_at_utc"),
+            "raw_path": source.get("raw_file"),
+            "raw_sha256": source.get("raw_sha256"),
+            "normalized_path": path.as_posix(),
+            "missing_count": len(payload.get("missing_fields") or []),
         }
         self.save_index(index)
         return path
@@ -180,22 +340,37 @@ class ResearchStorage:
         notes = (self.load_index().get("served_other_match") or {}).values()
         return [n for n in notes if isinstance(n, dict) and (provider is None or n.get("provider") == provider)]
 
+    def plain_records(self, provider: str | None = None) -> list[Path]:
+        """Stored records still uncompressed (``.json``), in either layout."""
+        base = self.config.normalized_dir
+        root = base / safe_filename(provider) if provider else base
+        return sorted(root.rglob("*.json")) if root.exists() else []
+
     def load_all_normalized(self, provider: str | None = None) -> list[dict[str, Any]]:
-        """Load all stored normalized fixture records."""
-        records: list[dict[str, Any]] = []
+        """Load all stored normalized fixture records (``.json.gz``, and any plain ``.json`` still present).
+
+        One record per provider and fixture (a compressed copy wins over a plain one), ordered by provider and
+        fixture ID.
+        """
         base = self.config.normalized_dir
         if not base.exists():
-            return records
-        pattern = (
-            f"{safe_filename(provider)}/*.json" if provider else "*/*.json"
-        )
-        for path in sorted(base.glob(pattern)):
-            try:
-                data = json.loads(path.read_text(encoding="utf-8"))
-                if isinstance(data, dict) and data.get("fixture_id"):
-                    records.append(data)
-            except Exception:
+            return []
+        roots = [base / safe_filename(provider)] if provider else sorted(p for p in base.iterdir() if p.is_dir())
+        chosen: dict[tuple[str, str], Path] = {}
+        for root in roots:
+            if not root.exists():
                 continue
+            for path in sorted(root.rglob(f"*{GZ_SUFFIX}")) + sorted(root.rglob("*.json")):
+                stem = path.name[: -len(GZ_SUFFIX)] if path.name.endswith(GZ_SUFFIX) else path.stem
+                chosen.setdefault((root.name, stem), path)
+        records: list[dict[str, Any]] = []
+        for _, path in sorted(chosen.items()):
+            try:
+                data = read_json_file(path)
+            except _READ_ERRORS:
+                continue
+            if isinstance(data, dict) and data.get("fixture_id"):
+                records.append(data)
         return records
 
     def load_raw_envelope(self, provider: str, fixture_id: str) -> dict[str, Any] | None:

@@ -20,9 +20,12 @@ from .http_client import (
     TransientRequestError,
 )
 from . import leagues as lg
+from . import features as ft
 from . import probe as pr
+from . import team_aliases as ta
+from . import timing as tm
 from .models import FixtureCandidate, NormalizedFixtureRecord, utc_now_iso
-from .normalization import DataNormalizer, is_record_stale, record_phase, unmet_requirements
+from .normalization import SCHEMA_VERSION, DataNormalizer, is_record_stale, record_phase, unmet_requirements
 from .providers import DiscoveryUnavailableError, ResearchProvider, get_provider
 from .reporting import CoverageReporter, load_requirements
 from .storage import ResearchStorage
@@ -206,11 +209,7 @@ class ResearchCollector:
                 logger.error("Stopping batch due to access/auth block on %s: %s", fid, err_msg)
                 errors.append({"fixture_id": fid, "error": err_msg, "fatal_block": True})
                 if save_failed_records:
-                    failed_rec = self.normalizer.build_failed_record(
-                        self.provider.provider_name, fid, candidate.url, err_msg
-                    )
-                    self.storage.save_normalized(failed_rec)
-                    processed_records.append(failed_rec)
+                    self._record_failure(candidate, err_msg, processed_records, errors[-1])
                 checkpoint.setdefault("failed_ids", [])
                 if fid not in checkpoint["failed_ids"]:
                     checkpoint["failed_ids"].append(fid)
@@ -222,11 +221,7 @@ class ResearchCollector:
                 logger.warning("Failed fixture %s: %s", fid, err_msg)
                 errors.append({"fixture_id": fid, "error": err_msg, "fatal_block": False})
                 if save_failed_records:
-                    failed_rec = self.normalizer.build_failed_record(
-                        self.provider.provider_name, fid, candidate.url, err_msg
-                    )
-                    self.storage.save_normalized(failed_rec)
-                    processed_records.append(failed_rec)
+                    self._record_failure(candidate, err_msg, processed_records, errors[-1])
                 checkpoint.setdefault("failed_ids", [])
                 if fid not in checkpoint["failed_ids"]:
                     checkpoint["failed_ids"].append(fid)
@@ -255,8 +250,29 @@ class ResearchCollector:
             "_retry_candidates": retry_candidates,
         }
 
+    def _record_failure(self, candidate: FixtureCandidate, err_msg: str, processed: list[NormalizedFixtureRecord],
+                        error: dict[str, Any]) -> None:
+        """Store a failed record, unless a usable record of the fixture is already stored.
+
+        The stored records are the backup of the collected dataset (Paul, decision 2, 1 Dec 2026): a failed re-fetch
+        (FotMob unreachable, a timeout) never replaces a good record; the error is reported and the record kept.
+        """
+        stored = self.storage.load_normalized(self.provider.provider_name, candidate.fixture_id)
+        if stored and stored.get("collection_status") != "failed":
+            error["kept_stored_record"] = True
+            return
+        failed_rec = self.normalizer.build_failed_record(
+            self.provider.provider_name, candidate.fixture_id, candidate.url, err_msg
+        )
+        self.storage.save_normalized(failed_rec)
+        processed.append(failed_rec)
+
     def _store_extracted(self, extracted: Any) -> NormalizedFixtureRecord:
-        """Save the raw page and its normalised record under the page's own match ID."""
+        """Save the raw page and its normalised record under the page's own match ID.
+
+        A page captured before kickoff also appends its absences and lineup to the prematch captures
+        (``timing.append_prematch``) when ``config.features_dir`` is set.
+        """
         raw_path, _, _ = self.storage.save_raw(
             provider=extracted.provider,
             fixture_id=extracted.fixture_id,
@@ -271,6 +287,10 @@ class ResearchCollector:
             existing_collected_at_utc=existing_entry.get("collected_at_utc") if existing_entry else None,
         )
         self.storage.save_normalized(record)
+        if self.config.features_dir is not None:
+            entry = tm.prematch_entry(record.to_dict())
+            if entry is not None:
+                tm.append_prematch(self.config.features_dir, entry)
         return record
 
     def _handle_served_other_match(self, candidate: FixtureCandidate, extracted: Any) -> dict[str, Any]:
@@ -711,13 +731,38 @@ class ResearchCollector:
         return result
 
     def _load_record(self, fixture_id: str) -> dict[str, Any] | None:
-        path = self.storage.normalized_path(self.provider.provider_name, fixture_id)
-        if not path.exists():
-            return None
-        try:
-            return json.loads(path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            return None
+        return self.storage.load_normalized(self.provider.provider_name, fixture_id)
+
+    def migrate_store(self) -> dict[str, Any]:
+        """Compress every plain ``.json`` record into its league-season ``.json.gz`` (no request).
+
+        A record without ``field_timing`` gets it from its own fetch time and status and the current schema
+        version; nothing else in it changes. The plain file is removed once the compressed one is written.
+        """
+        migrated: list[str] = []
+        for path in self.storage.plain_records():
+            record = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(record, dict) or not record.get("fixture_id") or not record.get("provider"):
+                continue
+            if "field_timing" not in record:
+                record["field_timing"] = tm.record_field_timing(record)
+                record["schema_version"] = SCHEMA_VERSION
+            self.storage.save_normalized(record)
+            migrated.append(str(record["fixture_id"]))
+        return {"migrated": len(migrated), "fixture_ids": migrated,
+                "plain_records_left": len(self.storage.plain_records())}
+
+    def seed_team_aliases(self, aliases_file: Path | None = None, cache_dir: Path | None = None) -> dict[str, Any]:
+        """Add exact-match FotMob team aliases from the store and rewrite ``unresolved_teams.md`` (no request)."""
+        records = self.storage.load_all_normalized(provider=self.provider.provider_name)
+        return ta.seed_and_report(records, self.config.reports_dir, aliases_file=aliases_file, cache_dir=cache_dir)
+
+    def export_features(self, features_dir: Path, aliases_file: Path | None = None, leagues: list[str] | None = None,
+                        seasons: list[str] | None = None, prune: bool = False) -> dict[str, Any]:
+        """Write the compact per-match export from the stored records (no request)."""
+        records = self.storage.load_all_normalized(provider=self.provider.provider_name)
+        return ft.export_features(records, features_dir, ta.load_aliases(aliases_file), leagues=leagues,
+                                  seasons=seasons, prune=prune)
 
     def renormalize_stored(self) -> dict[str, Any]:
         """Re-extract every stored raw payload with the current rules; makes no request."""
