@@ -3,10 +3,10 @@
   "runs": [
     {
       "started_at_utc": "2026-12-01T16:50:46Z",
-      "requests": 4376,
+      "requests": 5630,
       "outcome": null,
       "reason": null,
-      "ended_at_utc": "2026-12-02T07:20:04Z"
+      "ended_at_utc": "2026-12-02T11:36:40Z"
     }
   ],
   "entries": {
@@ -173,38 +173,42 @@
     "LaLiga 2023/2024": {
       "league_key": "LaLiga",
       "season": "2023/2024",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 4437.5,
+      "requests": 374,
+      "fetched": 374,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T07:21:21Z"
     },
     "LaLiga 2024/2025": {
       "league_key": "LaLiga",
       "season": "2024/2025",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 4529.0,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T08:36:41Z"
     },
     "LaLiga 2025/2026": {
       "league_key": "LaLiga",
       "season": "2025/2026",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 4615.1,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T09:52:25Z"
     },
     "LaLiga 2026/2027": {
       "league_key": "LaLiga",
       "season": "2026/2027",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 1543.5,
+      "requests": 130,
+      "fetched": 129,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T11:10:44Z"
     },
     "Bundesliga 2023/2024": {
       "league_key": "Bundesliga",
@@ -406,17 +410,17 @@
     "UEL"
   ],
   "raw_mode": "gz",
-  "updated_at_utc": "2026-12-02T07:20:04Z",
+  "updated_at_utc": "2026-12-02T11:36:40Z",
   "totals": {
     "listed": 10278,
-    "stored": 4639,
+    "stored": 5892,
     "failed": 0,
     "served_other_match": 0,
-    "requests": 4376,
-    "elapsed_seconds": 51847.4,
-    "estimated_seconds_left": 66872.8,
-    "seconds_per_match": 11.86,
-    "raw_files": 4372,
-    "raw_bytes": 271518849
+    "requests": 5630,
+    "elapsed_seconds": 66972.5,
+    "estimated_seconds_left": 52220.7,
+    "seconds_per_match": 11.91,
+    "raw_files": 5625,
+    "raw_bytes": 348964909
   }
 }
