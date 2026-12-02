@@ -24,7 +24,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 220 graded picks with mean CLV -2.18% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-01T14:41:54.392814+00:00. Frozen v27 picks: 582.
+Reviewed 2026-12-02T00:24:53.483443+00:00. Frozen v27 picks: 582.
 
 **Mean CLV vs Pinnacle close:** -2.18% ± 0.54% (n=220). **Flat-stake profit per bet:** +0.76% ± 5.76% (n=578).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -378,18 +378,18 @@ Graded picks whose market fit used Pinnacle's main totals line instead of the O/
 
 Frozen tagged candidates: 3984 (3984 with an offered price).
 1xBet edge vs fair at capture: -3.80% ± 0.21% (n=529).
-Return at the capture fair price, all tagged lines: +1.26% ± 3.00% (n=3404); plus lines only: +1.35% ± 2.32% (n=2020).
+Return at the capture fair price, all tagged lines: +1.22% ± 2.99% (n=3418); plus lines only: +1.20% ± 2.32% (n=2031).
 
-- balanced: +1.83% ± 3.29% (n=2844)
+- balanced: +1.78% ± 3.28% (n=2858)
 - low_total: +0.66% ± 8.29% (n=442)
-- high_draw: +1.54% ± 4.43% (n=1607)
+- high_draw: +1.45% ± 4.41% (n=1621)
 - even_odds: +3.01% ± 7.61% (n=622)
 
 ## Correction monitoring
 
 Forward monitoring of cagey-correction-monitoring-v1 started 2026-11-03T13:58:25Z (first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first pre-kickoff capture at least 20 minutes before kickoff. Quintiles use the fixed training-period boundaries stored with the model.
 
-Fixtures: eligible 250, pending 13, graded 237, excluded 81.
+Fixtures: eligible 250, pending 12, graded 238, excluded 81.
 
 | excluded because | fixtures |
 |---|---:|
@@ -400,18 +400,18 @@ Fixtures: eligible 250, pending 13, graded 237, excluded 81.
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Q1 cagiest | 9 | 33.3% [16.7%, 66.7%] | 27.7% | 31.5% | 0.0% [0.0%, 0.0%] | 9.4% | 10.8% |
 | Q2 | 30 | 26.7% [25.0%, 30.0%] | 31.4% | 33.9% | 0.0% [0.0%, 0.0%] | 11.1% | 12.4% |
-| Q3 | 56 | 26.8% [16.7%, 33.8%] | 34.9% | 36.8% | 10.7% [3.8%, 16.9%] | 13.8% | 14.5% |
+| Q3 | 57 | 28.1% [21.5%, 34.6%] | 34.9% | 36.8% | 10.5% [3.7%, 16.7%] | 13.8% | 14.5% |
 | Q4 | 82 | 40.2% [31.6%, 45.0%] | 40.2% | 41.1% | 12.2% [6.8%, 18.4%] | 18.1% | 18.1% |
 | Q5 most open | 60 | 43.3% [41.5%, 57.1%] | 54.4% | 55.4% | 30.0% [28.0%, 42.9%] | 31.5% | 32.2% |
 
 | log loss | corrected | uncorrected | paired gain x 1e-3 [95%] |
 |---|---:|---:|---|
-| 2+ margin | 0.6493 | 0.6520 | +2.649 [-1.176, +8.183] (n=237) |
-| 3+ margin | 0.3899 | 0.3930 | +3.064 [-1.328, +7.317] (n=237) |
+| 2+ margin | 0.6511 | 0.6536 | +2.518 [-1.176, +7.317] (n=238) |
+| 3+ margin | 0.3889 | 0.3919 | +3.088 [-1.231, +7.317] (n=238) |
 
 Calibration diagnostic, NOT achievable bookmaker ROI: return per bet when every AH +1 to +2 line on both sides is settled at its own fair price (no margin). A calibrated price returns about 0.
-- at the corrected fair price: +3.403% [+1.408, +4.674] (n=2370)
-- at the uncorrected fair price: +4.264% [+2.558, +5.507] (n=2370)
+- at the corrected fair price: +3.274% [+0.585, +4.365] (n=2380)
+- at the uncorrected fair price: +4.132% [+1.711, +5.194] (n=2380)
 
 Actual rates show their 95% interval in brackets. Intervals: gameweek-block bootstrap (2000 resamples); every line of a fixture stays in its gameweek block. CORRECTION REVIEW: >= 200 graded fixtures with the 2+ paired log-loss gain interval entirely below 0; it recommends review only.
 

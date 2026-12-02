@@ -1,0 +1,67 @@
+{
+  "fixtures": 112,
+  "history_failures": {
+    "Bundesliga": "FileNotFoundError: No cached football-data.co.uk seasons for Bundesliga",
+    "EPL": "FileNotFoundError: No cached football-data.co.uk seasons for EPL",
+    "Eredivisie": "FileNotFoundError: No cached football-data.co.uk seasons for Eredivisie",
+    "LaLiga": "FileNotFoundError: No cached football-data.co.uk seasons for LaLiga",
+    "Ligue1": "FileNotFoundError: No cached football-data.co.uk seasons for Ligue1",
+    "PrimeiraLiga": "FileNotFoundError: No cached football-data.co.uk seasons for PrimeiraLiga",
+    "SerieA": "FileNotFoundError: No cached football-data.co.uk seasons for SerieA",
+    "SuperLig": "FileNotFoundError: No cached football-data.co.uk seasons for SuperLig",
+    "UCL": "ValueError: No cached UCL history",
+    "UEL": "FileNotFoundError: [Errno 2] No such file or directory: 'football_output_v2/.football_cache/europa/training.json'"
+  },
+  "reviewed_at_utc": "2026-12-02T00:24:53Z",
+  "store": {
+    "export_dir": "football_output_v2/.football_cache/fotmob",
+    "lines": 0,
+    "matches_by_league_season": {},
+    "matches_read": 0,
+    "skipped": {},
+    "unresolved_team_sides": {}
+  },
+  "teams_by_league": {
+    "Bundesliga": {
+      "no history": 18,
+      "teams": 18
+    },
+    "EPL": {
+      "no history": 38,
+      "teams": 38
+    },
+    "Eredivisie": {
+      "no history": 18,
+      "teams": 18
+    },
+    "LaLiga": {
+      "no history": 24,
+      "teams": 24
+    },
+    "Ligue1": {
+      "no history": 18,
+      "teams": 18
+    },
+    "PrimeiraLiga": {
+      "no history": 16,
+      "teams": 16
+    },
+    "SerieA": {
+      "no history": 20,
+      "teams": 20
+    },
+    "SuperLig": {
+      "no history": 18,
+      "teams": 18
+    },
+    "UCL": {
+      "no history": 18,
+      "teams": 18
+    },
+    "UEL": {
+      "no history": 36,
+      "teams": 36
+    }
+  },
+  "window": 8
+}
