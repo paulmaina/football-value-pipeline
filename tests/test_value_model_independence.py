@@ -213,6 +213,38 @@ class FrozenRowOddsPerturbationTest(unittest.TestCase):
         self.assertEqual(json.loads(base['team_research_json'])['version'], tr.VERSION)  # C is C6 here
 
 
+class FotmobExportOddsFieldsTest(unittest.TestCase):
+    """FotMob feature builder (plan Phase 9 step 6): odds-like fields added to the FotMob export never reach
+    research. The builder refuses them, and research probabilities stay identical with such an export in place."""
+
+    @staticmethod
+    def export(folder, extra):
+        line = {'schema_version': 'fotmob-features-1', 'match_id': '1', 'league_key': 'EPL', 'season': '2026/2027',
+                'kickoff_utc': '2026-11-01T15:00:00Z', 'home_fotmob_team_id': '10204',
+                'away_fotmob_team_id': '9937', 'home_team': 'Brighton', 'away_team': 'Brentford',
+                'post_match': {f'{s}_{n}': 1.0 for n in ('goals', 'xg', 'xgot', 'shots', 'shots_on_target',
+                                                         'big_chances') for s in ('home', 'away')}}
+        line.update(extra)
+        path = Path(folder) / 'EPL' / '2026-2027.jsonl'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(line) + '\n', encoding='utf-8')
+
+    def test_odds_fields_in_the_export_are_refused_and_research_is_unchanged(self):
+        import fotmob_features as ff
+        row, evidence, cutoff, _ = frozen_row()
+        base = research_view(replay(row, evidence, cutoff))
+        with tempfile.TemporaryDirectory() as clean, tempfile.TemporaryDirectory() as poisoned:
+            self.export(clean, {})
+            self.export(poisoned, {'home_odds': 1.85, 'win_probability': .61, 'betting_market': 'x',
+                                   'post_match': {'home_predicted_goals': 2.0}})
+            self.assertEqual(ff.load_export(Path(clean)).summary['matches_read'], 1)
+            with self.assertRaisesRegex(ValueError, 'odds-like key'):
+                ff.load_export(Path(poisoned))
+            for folder in (clean, poisoned):
+                with patch.object(ff, 'EXPORT_DIR', Path(folder)):
+                    self.assertEqual(research_view(replay(row, evidence, cutoff)), base)
+
+
 def toy_model():
     model = DixonColesModel(max_goals=10)
     model.teams = ['Arsenal', 'Chelsea']
