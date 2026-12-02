@@ -8,7 +8,7 @@
       "offer_excluded:older than 24h before kickoff": 4,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0007354481456604427,
+    "d_pow2_minus_d_log_loss": 0.0007354481175302933,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 163,
@@ -19,12 +19,12 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.0008557097539904683,
-      0.0076813190838946515
+      -0.0008557097898023072,
+      0.007681319079737829
     ],
     "log_loss": {
-      "D": 0.919913177229737,
-      "D_pow2": 0.9206486253753973
+      "D": 0.9199131772247727,
+      "D_pow2": 0.920648625342303
     },
     "matches": 86,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
@@ -40,12 +40,12 @@
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 1.6405467415655874,
-              "home": 0.45862510255723665
+              "away": 1.6405467415655872,
+              "home": 0.4586251025572366
             },
             "CE3n": {
-              "away": 2.4590233539536124,
-              "home": 1.0831530051127474
+              "away": 2.459023353953612,
+              "home": 1.0831530051127476
             }
           }
         },
@@ -63,11 +63,11 @@
           "slopes": {
             "CE": {
               "away": 1.5309570685011784,
-              "home": 0.17845457276154203
+              "home": 0.17845457276154192
             },
             "CE3n": {
               "away": 1.6809838956264394,
-              "home": 0.1774330491621571
+              "home": 0.17743304916215702
             }
           }
         },
@@ -89,7 +89,7 @@
         },
         "CE3n": {
           "away": 2.0376469547716742,
-          "home": 0.4751091551743185
+          "home": 0.47510915517431845
         }
       }
     },
@@ -445,8 +445,8 @@
     },
     "eligible": false,
     "interval_95": [
-      -0.016366642063435504,
-      0.004118334232158044
+      -0.01636664206343565,
+      0.004118334232158036
     ],
     "log_loss": {
       "v4": 0.9632577116013253,
@@ -455,7 +455,7 @@
     "matches": 139,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.002017347258875583,
+    "v5_minus_v4_log_loss": 0.0020173472588755734,
     "weeks": 3
   },
   "ucl_live_check": {

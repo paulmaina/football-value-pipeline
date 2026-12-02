@@ -48059,7 +48059,7 @@
         "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
         "observations": 615,
         "rejected_files": [],
-        "reviewed_at_utc": "2026-12-02T00:30:59.404257+00:00",
+        "reviewed_at_utc": "2026-12-02T04:52:42.491065+00:00",
         "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
         "version": "local-closing-quotes-v4"
       },
@@ -48092,7 +48092,7 @@
       },
       "experiment_capture_counts": {},
       "forecast_freshness": {
-        "age_hours": 0.0076939447222222224,
+        "age_hours": 4.3696625025,
         "generated_at_utc": "2026-12-02T00:30:31.706056+00:00",
         "status": "WITHIN_24_HOURS",
         "upcoming_fixture_count": 17
@@ -48111,7 +48111,7 @@
         "unknown_kickoff_count": 0,
         "upcoming_kickoff_count": 18
       },
-      "reviewed_at_utc": "2026-12-02T00:30:59.404257+00:00",
+      "reviewed_at_utc": "2026-12-02T04:52:42.491065+00:00",
       "selection_policy_groups": {
         "48h-ah-price-edge-cagey-v28": {
           "brier": 0.208433,
@@ -48510,7 +48510,7 @@
             "completed_matches": 90,
             "corrected_scores": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-            "download_age_hours": 0.015990497222222223,
+            "download_age_hours": 4.377959055,
             "download_status": "VERIFIED_LIVE",
             "latest_completed_date": "2026-11-25",
             "latest_completed_utc": "2026-11-25T20:00:00+00:00",
@@ -48568,7 +48568,7 @@
               }
             },
             "status": "VERIFIED_WITHIN_24_HOURS",
-            "verified_at_utc": "2026-12-02T00:30:59.404257+00:00"
+            "verified_at_utc": "2026-12-02T04:52:42.491065+00:00"
           },
           "days_since_latest_result": 6,
           "diagnostics_sha256": "5b340cd7d2323f609ab3f0fe9f9e9ab35c9a400e7334a0c462815669a316aa4d",
