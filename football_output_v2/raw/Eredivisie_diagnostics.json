@@ -1,6 +1,6 @@
 {
   "league": "Eredivisie",
-  "training_matches": 1647,
+  "training_matches": 1656,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,8 +10,8 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "6a6942c4484010b7ee31ba0d63440397e3d2574de9f7102f07acd6e30191f1e0",
-  "training_as_of_utc": "2026-11-30T18:49:27.499356+00:00",
+  "training_sha256": "6f572ce07e8c0edee111853d976e08f9c2c9f1c7f093b6aff89b33ce2adeaa3c",
+  "training_as_of_utc": "2026-12-02T00:30:07.465361+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-11-30",
+    "cutoff_date": "2026-12-02",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -43,31 +43,31 @@
       ],
       "max_goal_rate_ratio": 1.25
     },
-    "shot_matches": 1647,
-    "tune_start_date": "2025-12-01",
-    "audit_start_date": "2026-06-01",
-    "training_shot_matches": 1349,
-    "tuning_matches": 181,
-    "audit_matches": 114,
-    "audit_matchdays": 39,
+    "shot_matches": 1656,
+    "tune_start_date": "2025-12-03",
+    "audit_start_date": "2026-06-03",
+    "training_shot_matches": 1350,
+    "tuning_matches": 180,
+    "audit_matches": 123,
+    "audit_matchdays": 42,
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.6352597969171745,
-    "audit_candidate_poisson_score": 0.6251634987724278,
-    "audit_gain": 0.010096298144746663,
-    "audit_gain_lower95": -0.0020148572871779304,
+    "audit_baseline_poisson_score": 0.649326067667315,
+    "audit_candidate_poisson_score": 0.6401549316025562,
+    "audit_gain": 0.009171136064758834,
+    "audit_gain_lower95": -0.001900761595695895,
     "audit_baseline_briers": [
-      0.6306087787604558,
-      0.10227563154613091,
-      0.2899086244663661,
-      0.22535918022054552
+      0.6341857132024166,
+      0.10729158268458841,
+      0.2819777773170021,
+      0.2260670535420751
     ],
     "audit_candidate_briers": [
-      0.6270112994617683,
-      0.10197452242813344,
-      0.28749327072729497,
-      0.21872565156889232
+      0.630406597234974,
+      0.10710631545055418,
+      0.28023433444914114,
+      0.21973189253917638
     ],
     "audit_brier_order": [
       "1x2",
@@ -76,15 +76,16 @@
       "btts_yes"
     ],
     "failed_gates": [
+      "audit_gain_below_minimum",
       "bootstrap_lower95_not_positive"
     ]
   },
-  "training_end": "2026-11-22",
+  "training_end": "2026-11-29",
   "fit_success": true,
-  "objective": 1639.2345652712665,
-  "base": 0.30973665601522693,
-  "home_adv": 0.16451869825202725,
-  "rho": -0.06773723832332554,
+  "objective": 1660.9658892933778,
+  "base": 0.3125561817109,
+  "home_adv": 0.16411215547885985,
+  "rho": -0.06613302642223338,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -93,28 +94,61 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 25,
-    "matches": 1647,
+    "matches": 1656,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-11-22"
+    "last_match_date": "2026-11-29"
   },
   "training_data_health": {
-    "training_end": "2026-11-22",
-    "days_since_latest_result": 8,
+    "training_end": "2026-11-29",
+    "days_since_latest_result": 3,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [],
+  "fixture_sources": [
+    "The Odds API"
+  ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 0,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 2,
+  "additional_event_odds_calls_used_before_this_league": 10,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
+  "over_1_5_in_window_quote_fixtures": 0,
+  "additional_odds_coverage_mode": "all",
+  "additional_odds_coverage": [
+    {
+      "fixture_id": "1640973599",
+      "event_id": "1640973599",
+      "home_team": "Telstar",
+      "away_team": "Groningen",
+      "kickoff_utc": "2026-12-04T19:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    }
+  ],
+  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_unrequested_linked_fixtures": 0,
+  "additional_event_odds_hard_cap_applies": false,
+  "additional_event_odds_calls_this_league": 0,
+  "totals_anchor_fixtures": {
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+  },
+  "shot_features_applied_fixtures": 0,
+  "goal_rate_features_used": {
+    "none": 1
+  },
+  "legacy_comparison_status": {
+    "None": 1
+  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

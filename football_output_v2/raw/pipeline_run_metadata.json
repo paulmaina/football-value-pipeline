@@ -6,11 +6,11 @@
     "pandas": "3.1.2",
     "python": "3.14.10",
     "python-dotenv": "1.2.4",
-    "rapidfuzz": "3.14.6",
+    "rapidfuzz": "3.14.7",
     "requests": "2.34.2",
     "scipy": "1.18.1"
   },
-  "generated_at_utc": "2026-11-30T18:49:48.076617+00:00",
+  "generated_at_utc": "2026-12-02T00:30:31.706056+00:00",
   "model_code_sha256": "19df5501c292662e68341b402c36a399693fedd28537e91c123030703fdbd30d",
   "model_component_sha256": {
     "api_football_data.py": "4b5dfbac002f41433019fc516cdf71e33acb97ab60938b27ebbf52a48451e315",
@@ -31,7 +31,7 @@
     "football_value_pipeline_v2_standalone.py": "19df5501c292662e68341b402c36a399693fedd28537e91c123030703fdbd30d",
     "goal_market_validation.py": "2d5a3b8058fa981a05c1652f44dfedd56082fff29daab8ad71aac9f2912822f7",
     "historical_benchmark.py": "05a05def03af17cf7d71c86dc44b875f680023d3e7b7d53a040e1c5222d3b474",
-    "league_registry.py": "09ab1ad80a45dffdd5a397add9481c4d01a107d328602d6b4ab00dcdc095f9b5",
+    "league_registry.py": "0262fa6ca185244b413628ad5a74607ce44f224608c8f5f60079916bf66c260b",
     "market_blend_validation.py": "1136fba8bdc85eaaed468ef3f8458781a366d1fcc7913e1057783b023692ea04",
     "market_implied.py": "ad69daeba8ff9caf7f88735d8d798bbed941033b048d4fea10a6a2b33e7320f9",
     "match_scores.py": "1e39b0fd63354fa734e768d5a34e2ea6782b3590f2af7ba7989123b17a7eec1a",
@@ -55,6 +55,6 @@
     "ucl_training.py": "1acf2d45aa2b85afda071d0871e24b2ca3f9b0f951959d6c60ca5ed97f379d47",
     "win_first_shortlist.py": "13a189d481338e75ee2f386a6de316df0ca9b73d8a96e8d5b9cdc3de91c59bb8"
   },
-  "predictions_sha256": "c3e8b27f1d4cc63ad1cbb4ebd1314ae4c1b97b62e59c960befa3903858e9940c",
+  "predictions_sha256": "9c49ab6ee555ae60f19af3a9ff56e317a38aa7f8b3a08458a0e7816d3f13bae9",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28"
 }

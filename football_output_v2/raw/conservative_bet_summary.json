@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-11-30T18:49:48.076617+00:00",
+  "generated_at_utc": "2026-12-02T00:30:31.706056+00:00",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28",
   "selection_objective": "TEAM_RESEARCH_PROFIT_PROBABILITY",
   "status": "QUALIFIED",
-  "n_fixtures": 15,
-  "n_markets_evaluated": 167,
-  "n_shortlisted": 6,
-  "n_strict_qualified": 6,
+  "n_fixtures": 17,
+  "n_markets_evaluated": 267,
+  "n_shortlisted": 18,
+  "n_strict_qualified": 18,
   "n_provisional_watchlist": 0,
-  "n_total_candidates": 6,
+  "n_total_candidates": 18,
   "target_distinct_matches": null,
   "shortfall": null,
-  "usable_distinct_fixtures": 15,
+  "usable_distinct_fixtures": 17,
   "shortlist_lookahead_hours": 24,
   "selected_matches_within_48_hours": false,
-  "shortlist_window_start_utc": "2026-11-30T18:49:48.076617+00:00",
-  "shortlist_window_end_utc": "2026-12-01T18:49:48.076617+00:00",
+  "shortlist_window_start_utc": "2026-12-02T00:30:31.706056+00:00",
+  "shortlist_window_end_utc": "2026-12-03T00:30:31.706056+00:00",
   "eligible_markets": [
     "Home win",
     "Away win",
@@ -108,22 +108,22 @@
     "use": "tracking only; never changes a decision"
   },
   "tagged_candidates": {
-    "balanced": 42,
-    "low_total": 30,
-    "high_draw": 44,
+    "balanced": 72,
+    "low_total": 0,
+    "high_draw": 14,
     "even_odds": 0
   },
   "tagged_fixtures": 4,
   "rejection_counts": {
-    "kickoff outside 20-minute to 24-hour window": 74,
-    "offered odds above 2.00": 61,
-    "no offered quote at an allowed bookmaker": 39,
-    "offered quote stale or unavailable": 39,
-    "offered odds must be greater than 1.20": 4,
-    "market excluded by shortlist configuration": 4
+    "offered odds above 2.00": 110,
+    "kickoff outside 20-minute to 24-hour window": 48,
+    "no offered quote at an allowed bookmaker": 38,
+    "offered quote stale or unavailable": 38,
+    "market excluded by shortlist configuration": 1,
+    "offered odds must be greater than 1.20": 1
   },
   "reference_type_counts": {
-    "a": 6
+    "a": 18
   },
   "selection_method": "Highest positive-return probability per fixture and market group; expected return then odds break ties; no cap; configured excluded markets are rejected before selection",
   "ranking_metric": "probability of positive net return descending",
@@ -156,8 +156,8 @@
   ],
   "min_edge_by_market_group": {},
   "value_market_group_counts": {
-    "asian_handicap": 4,
-    "match_winner": 2,
+    "asian_handicap": 10,
+    "match_winner": 8,
     "double_chance": 0
   },
   "cagey_correction_enabled": true,
@@ -168,9 +168,9 @@
     "enabled": true,
     "rule_version": "no-loss-market-reference-120-200-v6",
     "min_p_narrow": null,
-    "n_shortlisted": 6,
+    "n_shortlisted": 18,
     "value_picks": 0,
-    "below_fair_picks": 6,
+    "below_fair_picks": 18,
     "probability_basis": "market_specific_pinnacle_v1",
     "selection_objective": "NO_LOSS_PROBABILITY",
     "rule": "No narrow gate; per-market-source no-loss then expected return then odds; Over 1.5 uses uncorrected Pinnacle grid; binary price guard uses independent Pinnacle prices; narrow support is informational; odds (1.20, 2.00]; configured excluded markets are rejected before selection",
@@ -193,8 +193,8 @@
   "cagey_tier_labels_version": "cagey-own-probabilities-v1",
   "totals_line_fallback": true,
   "totals_line_fallback_fixtures": {
-    "fitted_on_2_5": 5,
-    "fitted_on_main_line": 10,
+    "fitted_on_2_5": 9,
+    "fitted_on_main_line": 8,
     "no_totals_line": 0
   },
   "price_edge_execution_version": 2,
@@ -322,7 +322,7 @@
       }
     },
     "config_sha256": "5bccc2ec511d96534b180b92543b4b699ff5155026b8eea8db29b20c44fe8abc",
-    "clock": "2026-11-30T18:49:48.076617+00:00",
+    "clock": "2026-12-02T00:30:31.706056+00:00",
     "sources": {
       "rest_and_congestion": "research evidence (ESPN results with competition) and ESPN fixture lists",
       "table": "the run's training history (combined_training_history, BBS fresh results included)",
@@ -330,8 +330,8 @@
       "absences": "no source"
     },
     "fixture_fetch": {
-      "requests": 8,
-      "fetched": 8,
+      "requests": 20,
+      "fetched": 20,
       "failed": 0,
       "skipped": 0,
       "not_fetched": 0,
@@ -339,31 +339,95 @@
       "retries": 0
     },
     "fixtures": {
-      "La Liga|espanyol|getafe|2026-11-30": {
-        "league": "La Liga",
-        "home_team": "Espanyol",
-        "away_team": "Getafe",
-        "kickoff_utc": "2026-11-30T20:00Z",
+      "Premier League|chelsea|crystal palace|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Chelsea",
+        "away_team": "Crystal Palace",
+        "kickoff_utc": "2026-12-02T19:30Z",
         "home": {
-          "rest_days": 10,
-          "last_match_utc": "2026-11-20T20:00Z",
+          "rest_days": 4,
+          "last_match_utc": "2026-11-27T20:00Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/88/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:54.747523+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/363/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.025936+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 14,
+          "table": {
+            "position": 11,
+            "points": 16,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 13,
+            "points_from_europe": 4,
+            "points_above_drop": 7,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T14:05Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/384/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.150275+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 20,
+            "points": 7,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 22,
+            "points_from_europe": 13,
+            "points_above_drop": -4,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": true,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "Premier League|hull city|nott m forest|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Hull City",
+        "away_team": "Nottingham Forest",
+        "kickoff_utc": "2026-12-02T19:30Z",
+        "home": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T14:05Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/306/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.247193+00:00",
             "status": "available"
           },
           "past_matches_known": 13,
           "table": {
-            "position": 12,
-            "points": 15,
-            "played": 13,
+            "position": 9,
+            "points": 17,
+            "played": 12,
             "teams": 20,
-            "remaining": 25,
-            "points_from_title": 24,
-            "points_from_europe": 7,
-            "points_above_drop": 3,
+            "remaining": 26,
+            "points_from_title": 12,
+            "points_from_europe": 3,
+            "points_above_drop": 8,
             "lead": null,
             "in_europe": false,
             "in_drop_zone": false,
@@ -375,33 +439,88 @@
         },
         "away": {
           "rest_days": 4,
-          "last_match_utc": "2026-11-26T17:45Z",
-          "nearby": [
-            {
-              "kind": "cup",
-              "competition": "Copa del Rey",
-              "slug": "esp.copa_del_rey",
-              "kickoff_utc": "2026-12-03T18:00Z",
-              "days": 2,
-              "when": "after"
-            }
-          ],
+          "last_match_utc": "2026-11-27T20:00Z",
+          "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2922/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:54.804080+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/393/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.364418+00:00",
             "status": "available"
           },
-          "past_matches_known": 20,
+          "past_matches_known": 13,
+          "table": {
+            "position": 14,
+            "points": 12,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 17,
+            "points_from_europe": 8,
+            "points_above_drop": 3,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "Premier League|liverpool|sunderland|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Liverpool",
+        "away_team": "Sunderland",
+        "kickoff_utc": "2026-12-02T19:30Z",
+        "home": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T12:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.407359+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 18,
+          "table": {
+            "position": 4,
+            "points": 22,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 7,
+            "points_from_europe": -2,
+            "points_above_drop": 13,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T14:05Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/366/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.534953+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
           "table": {
             "position": 18,
-            "points": 12,
-            "played": 13,
+            "points": 9,
+            "played": 12,
             "teams": 20,
-            "remaining": 25,
-            "points_from_title": 27,
-            "points_from_europe": 10,
-            "points_above_drop": 0,
+            "remaining": 26,
+            "points_from_title": 20,
+            "points_from_europe": 11,
+            "points_above_drop": -2,
             "lead": null,
             "in_europe": false,
             "in_drop_zone": true,
@@ -412,30 +531,286 @@
           "table_reason": null
         }
       },
-      "Serie A|cagliari|milan|2026-11-30": {
-        "league": "Serie A",
-        "home_team": "Cagliari",
-        "away_team": "AC Milan",
-        "kickoff_utc": "2026-11-30T19:45Z",
+      "Premier League|man city|leeds|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Manchester City",
+        "away_team": "Leeds United",
+        "kickoff_utc": "2026-12-02T19:30Z",
         "home": {
-          "rest_days": 9,
-          "last_match_utc": "2026-11-21T14:00Z",
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T16:30Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2925/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:54.844649+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.606235+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 2,
+            "points": 23,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 6,
+            "points_from_europe": -3,
+            "points_above_drop": 14,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 4,
+          "last_match_utc": "2026-11-28T15:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.691680+00:00",
             "status": "available"
           },
           "past_matches_known": 14,
           "table": {
-            "position": 11,
+            "position": 7,
+            "points": 20,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 9,
+            "points_from_europe": 0,
+            "points_above_drop": 11,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "Premier League|aston villa|everton|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Aston Villa",
+        "away_team": "Everton",
+        "kickoff_utc": "2026-12-02T20:15Z",
+        "home": {
+          "rest_days": 4,
+          "last_match_utc": "2026-11-28T17:30Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.754656+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 20,
+          "table": {
+            "position": 13,
+            "points": 15,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 14,
+            "points_from_europe": 5,
+            "points_above_drop": 6,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T12:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/368/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.808385+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 15,
+          "table": {
+            "position": 10,
+            "points": 17,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 12,
+            "points_from_europe": 3,
+            "points_above_drop": 8,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "Premier League|bournemouth|brighton|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Bournemouth",
+        "away_team": "Brighton",
+        "kickoff_utc": "2026-12-02T20:15Z",
+        "home": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T14:05Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/349/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:37.919755+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 5,
+            "points": 21,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 8,
+            "points_from_europe": -1,
+            "points_above_drop": 12,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T14:05Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:38.005969+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 3,
+            "points": 22,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 7,
+            "points_from_europe": -2,
+            "points_above_drop": 13,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "Premier League|brentford|arsenal|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Brentford",
+        "away_team": "Arsenal",
+        "kickoff_utc": "2026-12-02T20:15Z",
+        "home": {
+          "rest_days": 4,
+          "last_match_utc": "2026-11-28T15:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/337/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:38.074234+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 15,
+          "table": {
+            "position": 6,
+            "points": 20,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 9,
+            "points_from_europe": 0,
+            "points_above_drop": 11,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T16:30Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/359/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:38.220767+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 1,
+            "points": 29,
+            "played": 12,
+            "teams": 20,
+            "remaining": 26,
+            "points_from_title": 0,
+            "points_from_europe": -9,
+            "points_above_drop": 20,
+            "lead": 6,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "Premier League|newcastle|man united|2026-12-02": {
+        "league": "Premier League",
+        "home_team": "Newcastle United",
+        "away_team": "Manchester United",
+        "kickoff_utc": "2026-12-02T20:15Z",
+        "home": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T14:05Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/361/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:38.440942+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 15,
+          "table": {
+            "position": 12,
             "points": 16,
             "played": 12,
             "teams": 20,
             "remaining": 26,
-            "points_from_title": 19,
-            "points_from_europe": 7,
+            "points_from_title": 13,
+            "points_from_europe": 4,
             "points_above_drop": 7,
             "lead": null,
             "in_europe": false,
@@ -448,123 +823,24 @@
         },
         "away": {
           "rest_days": 4,
-          "last_match_utc": "2026-11-26T17:45Z",
+          "last_match_utc": "2026-11-28T15:00Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/103/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:54.895702+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:38.663433+00:00",
             "status": "available"
           },
-          "past_matches_known": 17,
+          "past_matches_known": 18,
           "table": {
-            "position": 5,
-            "points": 27,
+            "position": 19,
+            "points": 8,
             "played": 12,
             "teams": 20,
             "remaining": 26,
-            "points_from_title": 8,
-            "points_from_europe": -4,
-            "points_above_drop": 18,
-            "lead": null,
-            "in_europe": true,
-            "in_drop_zone": false,
-            "fighting": [],
-            "fighting_applies": false,
-            "nothing_to_play_for": false
-          },
-          "table_reason": null
-        }
-      },
-      "Primeira Liga|benfica|famalicao|2026-11-30": {
-        "league": "Primeira Liga",
-        "home_team": "Benfica",
-        "away_team": "Famalicao",
-        "kickoff_utc": "2026-11-30T20:15Z",
-        "home": {
-          "rest_days": 4,
-          "last_match_utc": "2026-11-26T17:45Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/1929/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:54.931653+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 23,
-          "table": {
-            "position": 2,
-            "points": 28,
-            "played": 11,
-            "teams": 18,
-            "remaining": 23,
-            "points_from_title": 5,
-            "points_from_europe": -8,
-            "points_above_drop": 20,
-            "lead": null,
-            "in_europe": true,
-            "in_drop_zone": false,
-            "fighting": [],
-            "fighting_applies": false,
-            "nothing_to_play_for": false
-          },
-          "table_reason": null
-        },
-        "away": {
-          "rest_days": 23,
-          "last_match_utc": "2026-11-06T20:45Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/12698/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:54.965797+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 12,
-          "table": {
-            "position": 10,
-            "points": 13,
-            "played": 11,
-            "teams": 18,
-            "remaining": 23,
-            "points_from_title": 20,
-            "points_from_europe": 7,
-            "points_above_drop": 5,
-            "lead": null,
-            "in_europe": false,
-            "in_drop_zone": false,
-            "fighting": [],
-            "fighting_applies": false,
-            "nothing_to_play_for": false
-          },
-          "table_reason": null
-        }
-      },
-      "Primeira Liga|casa pia|braga|2026-11-30": {
-        "league": "Primeira Liga",
-        "home_team": "Casa Pia",
-        "away_team": "Braga",
-        "kickoff_utc": "2026-11-30T20:15Z",
-        "home": {
-          "rest_days": 9,
-          "last_match_utc": "2026-11-21T11:00Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/21581/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:55.008173+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 13,
-          "table": {
-            "position": 16,
-            "points": 8,
-            "played": 11,
-            "teams": 18,
-            "remaining": 23,
-            "points_from_title": 25,
+            "points_from_title": 21,
             "points_from_europe": 12,
-            "points_above_drop": 0,
+            "points_above_drop": -3,
             "lead": null,
             "in_europe": false,
             "in_drop_zone": true,
@@ -573,29 +849,128 @@
             "nothing_to_play_for": false
           },
           "table_reason": null
-        },
-        "away": {
-          "rest_days": 4,
-          "last_match_utc": "2026-11-26T20:00Z",
+        }
+      },
+      "La Liga|real sociedad|real madrid|2026-12-02": {
+        "league": "La Liga",
+        "home_team": "Real Sociedad",
+        "away_team": "Real Madrid",
+        "kickoff_utc": "2026-12-02T18:00Z",
+        "home": {
+          "rest_days": 2,
+          "last_match_utc": "2026-11-29T20:00Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2994/schedule?fixture=true",
-            "observed_at_utc": "2026-11-30T18:49:55.057480+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/89/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:38.843097+00:00",
             "status": "available"
           },
-          "past_matches_known": 22,
+          "past_matches_known": 19,
           "table": {
-            "position": 8,
-            "points": 17,
-            "played": 11,
-            "teams": 18,
-            "remaining": 23,
-            "points_from_title": 16,
-            "points_from_europe": 3,
-            "points_above_drop": 9,
+            "position": 6,
+            "points": 22,
+            "played": 14,
+            "teams": 20,
+            "remaining": 24,
+            "points_from_title": 17,
+            "points_from_europe": 0,
+            "points_above_drop": 10,
             "lead": null,
-            "in_europe": false,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-28T20:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/86/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:39.040932+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 3,
+            "points": 33,
+            "played": 14,
+            "teams": 20,
+            "remaining": 24,
+            "points_from_title": 6,
+            "points_from_europe": -11,
+            "points_above_drop": 21,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        }
+      },
+      "La Liga|barcelona|ath madrid|2026-12-02": {
+        "league": "La Liga",
+        "home_team": "Barcelona",
+        "away_team": "Atletico Madrid",
+        "kickoff_utc": "2026-12-02T20:30Z",
+        "home": {
+          "rest_days": 3,
+          "last_match_utc": "2026-11-29T15:15Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/83/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:39.205306+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 1,
+            "points": 39,
+            "played": 14,
+            "teams": 20,
+            "remaining": 24,
+            "points_from_title": 0,
+            "points_from_europe": -17,
+            "points_above_drop": 27,
+            "lead": 5,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 4,
+          "last_match_utc": "2026-11-28T17:30Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/1068/schedule?fixture=true",
+            "observed_at_utc": "2026-12-02T00:30:39.319421+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 2,
+            "points": 34,
+            "played": 14,
+            "teams": 20,
+            "remaining": 24,
+            "points_from_title": 5,
+            "points_from_europe": -12,
+            "points_above_drop": 22,
+            "lead": null,
+            "in_europe": true,
             "in_drop_zone": false,
             "fighting": [],
             "fighting_applies": false,
@@ -606,64 +981,172 @@
       }
     },
     "offers": {
-      "La Liga|espanyol|getafe|2026-11-30|Asian Handicap Away +1.25|away|1.2500": {
-        "selection_fair": 0.7703411261696255,
-        "earliest_fair": 0.7553894083465152,
+      "Premier League|chelsea|crystal palace|2026-12-02|Asian Handicap Home +0.00|home|0.0000": {
+        "selection_fair": 0.7824433490000179,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|chelsea|crystal palace|2026-12-02|Asian Handicap Away +1.25|away|1.2500": {
+        "selection_fair": 0.5675286668499424,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|chelsea|crystal palace|2026-12-02|Home win|home|-0.5000": {
+        "selection_fair": 0.6172058157195658,
+        "earliest_fair": 0.6103771551874815,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "La Liga|espanyol|getafe|2026-11-30|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.7323654530262621,
-        "earliest_fair": 0.7142531833788222,
+      "Premier League|hull city|nott m forest|2026-12-02|Asian Handicap Home +1.25|home|1.2500": {
+        "selection_fair": 0.7161630733867991,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|hull city|nott m forest|2026-12-02|Asian Handicap Away +0.00|away|0.0000": {
+        "selection_fair": 0.6830078150029144,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|hull city|nott m forest|2026-12-02|Away win|away|-0.5000": {
+        "selection_fair": 0.49759897433194955,
+        "earliest_fair": 0.5048139392222903,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Serie A|cagliari|milan|2026-11-30|Asian Handicap Away +0.25|away|0.2500": {
-        "selection_fair": 0.7989846530323155,
-        "earliest_fair": 0.7784898506074748,
+      "Premier League|liverpool|sunderland|2026-12-02|Asian Handicap Home -0.50|home|-0.5000": {
+        "selection_fair": 0.7623502297158028,
+        "earliest_fair": 0.7558073563574315,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Serie A|cagliari|milan|2026-11-30|Asian Handicap Away +0.00|away|0.0000": {
-        "selection_fair": 0.7623580399296753,
-        "earliest_fair": 0.7399507833520942,
+      "Premier League|liverpool|sunderland|2026-12-02|Asian Handicap Away +2.25|away|2.2500": {
+        "selection_fair": 0.6811142129664715,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|liverpool|sunderland|2026-12-02|Home win|home|-0.5000": {
+        "selection_fair": 0.7623502297158028,
+        "earliest_fair": 0.7558073563574315,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Serie A|cagliari|milan|2026-11-30|Away win|away|-0.5000": {
-        "selection_fair": 0.5617684659521593,
-        "earliest_fair": 0.5725343136781396,
-        "earliest_generated_utc": "2026-11-28T06:36Z",
-        "reason": null
+      "Premier League|man city|leeds|2026-12-02|Asian Handicap Home +0.25|home|0.2500": {
+        "selection_fair": 0.7966000472484239,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
       },
-      "Primeira Liga|benfica|famalicao|2026-11-30|Asian Handicap Home -1.00|home|-1.0000": {
-        "selection_fair": 0.8113778180683257,
-        "earliest_fair": 0.8015924351392383,
+      "Premier League|man city|leeds|2026-12-02|Asian Handicap Home +0.00|home|0.0000": {
+        "selection_fair": 0.7653030150333433,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|man city|leeds|2026-12-02|Home win|home|-0.5000": {
+        "selection_fair": 0.5900502218868108,
+        "earliest_fair": 0.6000290490141084,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Primeira Liga|benfica|famalicao|2026-11-30|Asian Handicap Away +2.25|away|2.2500": {
-        "selection_fair": 0.5390725716921093,
-        "earliest_fair": 0.5465054153106191,
+      "Premier League|aston villa|everton|2026-12-02|Asian Handicap Home +0.25|home|0.2500": {
+        "selection_fair": 0.7250066572052012,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|aston villa|everton|2026-12-02|Asian Handicap Home +0.00|home|0.0000": {
+        "selection_fair": 0.6729486099865344,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|aston villa|everton|2026-12-02|Home win|home|-0.5000": {
+        "selection_fair": 0.49277498102931877,
+        "earliest_fair": 0.49518606077770966,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Primeira Liga|casa pia|braga|2026-11-30|Asian Handicap Home +2.00|home|2.0000": {
-        "selection_fair": 0.7811892567316913,
-        "earliest_fair": 0.790330988857518,
+      "Premier League|bournemouth|brighton|2026-12-02|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.7044713284299686,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|bournemouth|brighton|2026-12-02|Asian Handicap Home +0.25|home|0.2500": {
+        "selection_fair": 0.6766519128049574,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|brentford|arsenal|2026-12-02|Asian Handicap Home +1.25|home|1.2500": {
+        "selection_fair": 0.7148947516388399,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|brentford|arsenal|2026-12-02|Asian Handicap Away +0.00|away|0.0000": {
+        "selection_fair": 0.66731632665023,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|brentford|arsenal|2026-12-02|Away win|away|-0.5000": {
+        "selection_fair": 0.4879647452727985,
+        "earliest_fair": 0.5024010256680506,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Primeira Liga|casa pia|braga|2026-11-30|Asian Handicap Home +1.25|home|1.2500": {
-        "selection_fair": 0.5538252427489283,
-        "earliest_fair": 0.5656235423188891,
+      "Premier League|newcastle|man united|2026-12-02|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.737423972134304,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "Premier League|newcastle|man united|2026-12-02|Asian Handicap Home +0.25|home|0.2500": {
+        "selection_fair": 0.6157196004596351,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "La Liga|real sociedad|real madrid|2026-12-02|Asian Handicap Home +2.25|home|2.2500": {
+        "selection_fair": 0.6970506192000191,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "La Liga|real sociedad|real madrid|2026-12-02|Asian Handicap Away -1.00|away|-1.0000": {
+        "selection_fair": 0.6126938791507214,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "La Liga|real sociedad|real madrid|2026-12-02|Away win|away|-0.5000": {
+        "selection_fair": 0.7012729143873458,
+        "earliest_fair": 0.6647122350730015,
         "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       },
-      "Primeira Liga|casa pia|braga|2026-11-30|Away win|away|-0.5000": {
-        "selection_fair": 0.6627454685025498,
-        "earliest_fair": 0.6596573329043044,
-        "earliest_generated_utc": "2026-11-28T06:36Z",
+      "La Liga|barcelona|ath madrid|2026-12-02|Asian Handicap Away +2.25|away|2.2500": {
+        "selection_fair": 0.6821492759116247,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "La Liga|barcelona|ath madrid|2026-12-02|Asian Handicap Home -1.00|home|-1.0000": {
+        "selection_fair": 0.6223837494136644,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "La Liga|barcelona|ath madrid|2026-12-02|Home win|home|-0.5000": {
+        "selection_fair": 0.7044713284299686,
+        "earliest_fair": 0.7013052274068414,
+        "earliest_generated_utc": "2026-11-30T15:42Z",
         "reason": null
       }
     }
@@ -671,14 +1154,14 @@
   "master_shortlist": {
     "version": "master-new-fill-rule-v4-live-v18",
     "status": "live master: the previous master (master-new-fill-rule-v4), back live as the only master list by Paul's decision of 28 Nov 2026; no shadow list",
-    "generated_at_utc": "2026-11-30T18:49:48.076617+00:00",
+    "generated_at_utc": "2026-12-02T00:30:31.706056+00:00",
     "config_sha256": "2bb4675405bdc2164b2f37894463dacc32643c7fc0f85c51f5fb319912ee4162",
     "target_fixtures": 15,
-    "ranked_fixtures": 4,
-    "shortfall": 11,
-    "nominated_fixtures": 4,
-    "nominated_executable_fixtures": 4,
-    "fixtures_with_market_view": 4,
+    "ranked_fixtures": 10,
+    "shortfall": 5,
+    "nominated_fixtures": 10,
+    "nominated_executable_fixtures": 10,
+    "fixtures_with_market_view": 10,
     "fixtures_without_market_view": 0,
     "short_reason": "nominations cover fewer than 15 matches",
     "timing_check": {
@@ -694,42 +1177,42 @@
       "fixtures_losing_every_eligible_offer": 0
     },
     "picks_by_tier": {
-      "safe": 4,
-      "fill": 0,
+      "safe": 8,
+      "fill": 2,
       "risky fill": 0
     },
     "fill_candidates": {
-      "step_1": 4,
-      "step_2": 0,
+      "step_1": 8,
+      "step_2": 2,
       "step_3": 0
     },
     "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
-    "nominated_offers": 10,
+    "nominated_offers": 28,
     "not_executable_offers": 0,
-    "offers": 10,
-    "matches_with_a_pick_or_candidate": 4,
-    "matches": 4,
+    "offers": 28,
+    "matches_with_a_pick_or_candidate": 10,
+    "matches": 10,
     "offers_by_group": {
-      "included": 6,
-      "left_out": 4
+      "included": 13,
+      "left_out": 15
     },
     "gap_checks": {
-      "agree": 7,
-      "research_too_optimistic": 1,
-      "research_more_pessimistic": 2,
+      "agree": 6,
+      "research_too_optimistic": 10,
+      "research_more_pessimistic": 12,
       "no_research_check": 0,
       "one_view_missing": 0,
       "no_view": 0
     },
     "left_out_by_reason": {
-      "risky": 0,
-      "in between (not safe)": 4,
+      "risky": 3,
+      "in between (not safe)": 12,
       "one view missing: no Pinnacle reference": 0,
       "no view": 0
     },
     "labels_offers": {
-      "both agree": 4,
-      "research too optimistic": 1,
+      "both agree": 1,
+      "research too optimistic": 10,
       "research strongly disagrees": 0,
       "one view missing": 0,
       "no research check": 0,
@@ -737,8 +1220,8 @@
       "risky fill": 0
     },
     "labels_ranked": {
-      "both agree": 2,
-      "research too optimistic": 0,
+      "both agree": 0,
+      "research too optimistic": 1,
       "research strongly disagrees": 0,
       "one view missing": 0,
       "no research check": 0,
@@ -746,10 +1229,10 @@
       "risky fill": 0
     },
     "decisions": {
-      "SHORTLISTED": 4,
+      "SHORTLISTED": 10,
       "BEYOND_TARGET": 0,
-      "NOT_SELECTED": 2,
-      "LEFT_OUT": 4,
+      "NOT_SELECTED": 5,
+      "LEFT_OUT": 13,
       "NOT_EXECUTABLE": 0
     },
     "european_offers": 0,
@@ -763,97 +1246,211 @@
       {
         "new_master_rank": 1.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-11-30T20:15:00+00:00",
-        "league": "Primeira Liga",
-        "home_team": "Benfica",
-        "away_team": "Famalicao",
-        "market_to_bet": "Asian Handicap Home -1.00",
-        "offered_decimal_odds": 1.2114,
-        "cagey_no_loss_probability": 0.8486091587286011,
-        "ranking_no_loss_probability": 0.8486091587286011,
-        "ranking_profit_probability": 0.6313011686006711,
+        "kickoff_utc": "2026-12-02T19:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Chelsea",
+        "away_team": "Crystal Palace",
+        "market_to_bet": "Asian Handicap Home +0.00",
+        "offered_decimal_odds": 1.2577,
+        "cagey_no_loss_probability": 0.8223889443101303,
+        "ranking_no_loss_probability": 0.8223889443101303,
+        "ranking_profit_probability": 0.6147404692068592,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.6729066142764691,
-        "gap_points": -17.570254445213195,
-        "research_expected_return": -0.23762232262931648,
+        "research_no_loss_probability": 0.7951461099198737,
+        "gap_points": -2.7242834390256654,
+        "research_expected_return": -0.057058319123622275,
         "market_price": "fair",
         "new_master_labels": null
       },
       {
         "new_master_rank": 2.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-11-30T20:15:00+00:00",
-        "league": "Primeira Liga",
-        "home_team": "Casa Pia",
-        "away_team": "Braga",
-        "market_to_bet": "Asian Handicap Home +2.00",
-        "offered_decimal_odds": 1.2597,
-        "cagey_no_loss_probability": 0.8285093399346021,
-        "ranking_no_loss_probability": 0.8285093399346021,
-        "ranking_profit_probability": 0.6336721827669034,
+        "kickoff_utc": "2026-12-02T19:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Manchester City",
+        "away_team": "Leeds United",
+        "market_to_bet": "Asian Handicap Home +0.00",
+        "offered_decimal_odds": 1.2849,
+        "cagey_no_loss_probability": 0.8132289053892465,
+        "ranking_no_loss_probability": 0.8132289053892465,
+        "ranking_profit_probability": 0.5877439960495482,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8491892813096305,
-        "gap_points": 2.0679941375028377,
-        "research_expected_return": 0.020040086641216176,
+        "research_no_loss_probability": 0.8260989658821418,
+        "gap_points": 1.2870060492895297,
+        "research_expected_return": -0.0005259993675744978,
         "market_price": "fair",
-        "new_master_labels": "both agree"
+        "new_master_labels": null
       },
       {
         "new_master_rank": 3.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-11-30T19:45:00+00:00",
-        "league": "Serie A",
-        "home_team": "Cagliari",
-        "away_team": "AC Milan",
-        "market_to_bet": "Asian Handicap Away +0.00",
-        "offered_decimal_odds": 1.2924,
-        "cagey_no_loss_probability": 0.819808958845594,
-        "ranking_no_loss_probability": 0.819808958845594,
-        "ranking_profit_probability": 0.5607573079861163,
+        "kickoff_utc": "2026-12-02T20:15:00+00:00",
+        "league": "Premier League",
+        "home_team": "Newcastle United",
+        "away_team": "Manchester United",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3311,
+        "cagey_no_loss_probability": 0.772777986887169,
+        "ranking_no_loss_probability": 0.772777986887169,
+        "ranking_profit_probability": 0.5881904052465112,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8193419369357113,
-        "gap_points": -0.04670219098826811,
-        "research_expected_return": -0.015008360467783866,
-        "market_price": "fair",
+        "research_no_loss_probability": 0.7073345198006566,
+        "gap_points": -6.544346708651238,
+        "research_expected_return": -0.13387443743849264,
+        "market_price": "below fair",
         "new_master_labels": null
       },
       {
         "new_master_rank": 4.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-11-30T20:00:00+00:00",
-        "league": "La Liga",
-        "home_team": "Espanyol",
-        "away_team": "Getafe",
-        "market_to_bet": "Asian Handicap Away +1.00",
-        "offered_decimal_odds": 1.3436,
-        "cagey_no_loss_probability": 0.8092086973352627,
-        "ranking_no_loss_probability": 0.8092086973352627,
-        "ranking_profit_probability": 0.5541754819815089,
+        "kickoff_utc": "2026-12-02T19:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Hull City",
+        "away_team": "Nottingham Forest",
+        "market_to_bet": "Asian Handicap Away +0.00",
+        "offered_decimal_odds": 1.4367,
+        "cagey_no_loss_probability": 0.7647547095770174,
+        "ranking_no_loss_probability": 0.7647547095770174,
+        "ranking_profit_probability": 0.4972434772873215,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8208286951448939,
-        "gap_points": 1.1619997809631188,
-        "research_expected_return": 0.017068885792723032,
+        "research_no_loss_probability": 0.47505319983061145,
+        "gap_points": -28.970150974640596,
+        "research_expected_return": -0.43748896944636184,
         "market_price": "fair",
-        "new_master_labels": "both agree"
+        "new_master_labels": null
+      },
+      {
+        "new_master_rank": 5.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-02T20:15:00+00:00",
+        "league": "Premier League",
+        "home_team": "Bournemouth",
+        "away_team": "Brighton",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3906,
+        "cagey_no_loss_probability": 0.7607501955057605,
+        "ranking_no_loss_probability": 0.7607501955057605,
+        "ranking_profit_probability": 0.5494198020380576,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.750046326394877,
+        "gap_points": -1.0703869110883502,
+        "research_expected_return": -0.051508385867842926,
+        "market_price": "below fair",
+        "new_master_labels": null
+      },
+      {
+        "new_master_rank": 6.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-02T19:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Liverpool",
+        "away_team": "Sunderland",
+        "market_to_bet": "Home win",
+        "offered_decimal_odds": 1.2994,
+        "cagey_no_loss_probability": 0.7581218391452103,
+        "ranking_no_loss_probability": 0.7581218391452103,
+        "ranking_profit_probability": 0.7581218391452103,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.6741595136685539,
+        "gap_points": -8.396232547665639,
+        "research_expected_return": -0.12399712793908074,
+        "market_price": "fair",
+        "new_master_labels": null
+      },
+      {
+        "new_master_rank": 7.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-02T20:15:00+00:00",
+        "league": "Premier League",
+        "home_team": "Aston Villa",
+        "away_team": "Everton",
+        "market_to_bet": "Asian Handicap Home +0.00",
+        "offered_decimal_odds": 1.4566,
+        "cagey_no_loss_probability": 0.7560568184809352,
+        "ranking_no_loss_probability": 0.7560568184809352,
+        "ranking_profit_probability": 0.49303937346018784,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.8054007087446301,
+        "gap_points": 4.93438902636949,
+        "research_expected_return": 0.05049524186630952,
+        "market_price": "fair",
+        "new_master_labels": "research too optimistic"
+      },
+      {
+        "new_master_rank": 8.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-02T20:15:00+00:00",
+        "league": "Premier League",
+        "home_team": "Brentford",
+        "away_team": "Arsenal",
+        "market_to_bet": "Asian Handicap Away +0.00",
+        "offered_decimal_odds": 1.4695,
+        "cagey_no_loss_probability": 0.7524210889060521,
+        "ranking_no_loss_probability": 0.7524210889060521,
+        "ranking_profit_probability": 0.48596716268906637,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.6857952570741996,
+        "gap_points": -6.6625831831852445,
+        "research_expected_return": -0.11943543983758217,
+        "market_price": "below fair",
+        "new_master_labels": null
+      },
+      {
+        "new_master_rank": 9.0,
+        "new_master_tier": "fill",
+        "kickoff_utc": "2026-12-02T20:30:00+00:00",
+        "league": "La Liga",
+        "home_team": "Barcelona",
+        "away_team": "Atletico Madrid",
+        "market_to_bet": "Home win",
+        "offered_decimal_odds": 1.4032,
+        "cagey_no_loss_probability": 0.7003039048412273,
+        "ranking_no_loss_probability": 0.7003039048412273,
+        "ranking_profit_probability": 0.7003039048412273,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.5816291319834817,
+        "gap_points": -11.867477285774564,
+        "research_expected_return": -0.18385800200077831,
+        "market_price": "fair",
+        "new_master_labels": null
+      },
+      {
+        "new_master_rank": 10.0,
+        "new_master_tier": "fill",
+        "kickoff_utc": "2026-12-02T18:00:00+00:00",
+        "league": "La Liga",
+        "home_team": "Real Sociedad",
+        "away_team": "Real Madrid",
+        "market_to_bet": "Away win",
+        "offered_decimal_odds": 1.4082,
+        "cagey_no_loss_probability": 0.6976341105902972,
+        "ranking_no_loss_probability": 0.6976341105902972,
+        "ranking_profit_probability": 0.6976341105902972,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.5992356824427708,
+        "gap_points": -9.839842814752641,
+        "research_expected_return": -0.15615631198409022,
+        "market_price": "fair",
+        "new_master_labels": null
       }
     ],
     "note": "Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and old_master_same_offer are always empty.",
     "rule": "master-new-fill-rule-v4",
     "heads_up": {
       "version": "master-heads-up-v1",
-      "picks": 4,
+      "picks": 10,
       "by_verdict": {
-        "RED FLAG": 2,
-        "GREEN": 1,
-        "MIXED": 0,
-        "No flags": 1
+        "RED FLAG": 3,
+        "GREEN": 0,
+        "MIXED": 1,
+        "No flags": 6
       },
       "against": {
-        "congestion": 1,
+        "congestion": 0,
         "rest": 0,
         "price": 0,
         "stakes": 0,
-        "research": 1,
+        "research": 4,
         "absences": 0
       },
       "for": {
@@ -912,48 +1509,47 @@
       "pinnapi": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-11-30": 1
+          "2026-12-02": 1
         },
         "served": {
-          "event_odds": 4,
-          "events": 4,
-          "odds": 4
+          "event_odds": 10,
+          "events": 8,
+          "odds": 8
         },
         "failures": {
-          "empty": 7
+          "empty": 2
         },
         "daily_allowance": 100,
-        "requests_today": 6,
+        "requests_today": 1,
         "blocked_until_utc": null
       },
       "pinnodds": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-11-30": 1
+          "2026-12-02": 1
         },
         "served": {},
         "failures": {
-          "empty": 7
+          "empty": 2
         },
         "daily_allowance": 100,
-        "requests_today": 4,
+        "requests_today": 1,
         "blocked_until_utc": null
       },
       "the-odds-api": {
-        "requests": 7,
+        "requests": 2,
         "requests_by_utc_day": {
-          "2026-11-30": 7
+          "2026-12-02": 2
         },
         "served": {
-          "events": 6,
-          "odds": 1
+          "events": 2
         },
         "failures": {}
       }
     },
     "switches": [
       {
-        "at_utc": "2026-11-30T18:49:13Z",
+        "at_utc": "2026-12-02T00:30:04Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -961,66 +1557,24 @@
           "pinnodds": "empty"
         },
         "request": "events",
-        "league": "Bundesliga"
+        "league": "UCL"
       },
       {
-        "at_utc": "2026-11-30T18:49:19Z",
+        "at_utc": "2026-12-02T00:30:08Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
         "request": "events",
-        "league": "SerieA"
-      },
-      {
-        "at_utc": "2026-11-30T18:49:24Z",
-        "from": "pinnapi",
-        "to": "the-odds-api",
-        "reasons": {
-          "pinnapi": "empty",
-          "pinnodds": "empty"
-        },
-        "request": "events",
-        "league": "Ligue1"
-      },
-      {
-        "at_utc": "2026-11-30T18:49:32Z",
-        "from": "the-odds-api",
-        "to": "pinnapi",
-        "reasons": {},
-        "request": "events",
-        "league": "PrimeiraLiga"
-      },
-      {
-        "at_utc": "2026-11-30T18:49:36Z",
-        "from": "pinnapi",
-        "to": "the-odds-api",
-        "reasons": {
-          "pinnapi": "empty",
-          "pinnodds": "empty"
-        },
-        "request": "events",
-        "league": "SuperLig"
+        "league": "Eredivisie"
       }
     ],
     "first_served": {
-      "at_utc": "2026-11-30T18:49:00Z",
+      "at_utc": "2026-12-02T00:29:47Z",
       "provider": "pinnapi",
       "reasons": {},
       "request": "events",
       "league": "EPL"
     },
     "events_not_found": 0
-  },
-  "stale_fit_warning": {
-    "text": "STALE RESEARCH FIT: 15 of 15 forecasts used a stale C6 fit (window from 2026-11-16; the window for this day opened 2026-11-30). Research probabilities are not on the current fit until the refit workflow (research-c6-fits.yml) publishes it.",
-    "fits": {
-      "C6": {
-        "stale": true,
-        "origin": "2026-11-16",
-        "expected_origin": "2026-11-30",
-        "forecasts": 15,
-        "stale_forecasts": 15
-      }
-    }
   }
 }
