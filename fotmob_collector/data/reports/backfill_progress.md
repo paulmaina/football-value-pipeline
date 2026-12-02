@@ -3,11 +3,11 @@
 Phase 9 step 5 (Paul's decision 3, 1 Dec 2026): the whole backfill in one continuous local run, finished matches only. Counts come from each league-season's checkpoint and the index, so they stay right across stops and resumes. Elapsed time adds up every run; the time left is the matches not stored yet times the average time per fetched match so far (~: the season's list is not read yet, so a typical season's size is assumed).
 
 - Seasons: `2023/2024, 2024/2025, 2025/2026, 2026/2027`
-- Updated: `2026-12-02T19:17:44Z`
+- Updated: `2026-12-02T22:41:25Z`
 - Latest run: started `2026-12-01T16:50:46Z`, outcome `running`
-- Finished matches listed `10278`, stored `8127`, failed `0`, served_other_match `0`
-- Requests, all runs: `7867`; elapsed `26:12:38`; average `12.00` s a match; estimated time left `7:10:22`
-- Raw pages (`data/raw/`, git-ignored, never published; mode `gz`): `7860` files, `488.5 MB`
+- Finished matches listed `10278`, stored `9125`, failed `0`, served_other_match `0`
+- Requests, all runs: `8866`; elapsed `29:32:21`; average `12.01` s a match; estimated time left `3:50:42`
+- Raw pages (`data/raw/`, git-ignored, never published; mode `gz`): `8858` files, `549.7 MB`
 - Resume: `python -m football_research.fotmob_research backfill --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --publish` (from `fotmob_collector`)
 
 | Competition | Season | Status | Listed (finished) | Stored | Failed | served_other_match | Elapsed | Est. left | Note |
@@ -40,10 +40,10 @@ Phase 9 step 5 (Paul's decision 3, 1 Dec 2026): the whole backfill in one contin
 | SerieA | 2024/2025 | done | 380 | 380 | 0 | 0 | 1:18:14 | 0:00:00 |  |
 | SerieA | 2025/2026 | done | 380 | 380 | 0 | 0 | 1:17:24 | 0:00:00 |  |
 | SerieA | 2026/2027 | done | 130 | 130 | 0 | 0 | 0:24:16 | 0:00:00 |  |
-| Ligue1 | 2023/2024 | pending | 306 | 6 | 0 | 0 | 0:00:00 | 1:00:01 |  |
-| Ligue1 | 2024/2025 | pending | 306 | 5 | 0 | 0 | 0:00:00 | 1:00:13 |  |
-| Ligue1 | 2025/2026 | pending | 306 | 7 | 0 | 0 | 0:00:00 | 0:59:49 |  |
-| Ligue1 | 2026/2027 | pending | 108 | 10 | 0 | 0 | 0:00:00 | 0:19:36 |  |
+| Ligue1 | 2023/2024 | done | 306 | 306 | 0 | 0 | 0:59:50 | 0:00:00 |  |
+| Ligue1 | 2024/2025 | done | 306 | 306 | 0 | 0 | 1:01:34 | 0:00:00 |  |
+| Ligue1 | 2025/2026 | done | 306 | 306 | 0 | 0 | 0:58:49 | 0:00:00 |  |
+| Ligue1 | 2026/2027 | done | 108 | 108 | 0 | 0 | 0:19:31 | 0:00:00 |  |
 | UCL | 2023/2024 | pending | 125 | 6 | 0 | 0 | 0:00:00 | 0:23:49 |  |
 | UCL | 2024/2025 | pending | 189 | 6 | 0 | 0 | 0:00:00 | 0:36:37 |  |
 | UCL | 2025/2026 | pending | 189 | 6 | 0 | 0 | 0:00:00 | 0:36:37 |  |
