@@ -1,5 +1,5 @@
 {
-  "fixtures": 112,
+  "fixtures": 119,
   "history_failures": {
     "Bundesliga": "FileNotFoundError: No cached football-data.co.uk seasons for Bundesliga",
     "EPL": "FileNotFoundError: No cached football-data.co.uk seasons for EPL",
@@ -12,7 +12,7 @@
     "UCL": "ValueError: No cached UCL history",
     "UEL": "FileNotFoundError: [Errno 2] No such file or directory: 'football_output_v2/.football_cache/europa/training.json'"
   },
-  "reviewed_at_utc": "2026-12-02T00:24:53Z",
+  "reviewed_at_utc": "2026-12-02T00:30:59Z",
   "store": {
     "export_dir": "football_output_v2/.football_cache/fotmob",
     "lines": 0,
@@ -23,36 +23,36 @@
   },
   "teams_by_league": {
     "Bundesliga": {
-      "no history": 18,
-      "teams": 18
+      "no history": 20,
+      "teams": 20
     },
     "EPL": {
-      "no history": 38,
-      "teams": 38
+      "no history": 40,
+      "teams": 40
     },
     "Eredivisie": {
-      "no history": 18,
-      "teams": 18
+      "no history": 20,
+      "teams": 20
     },
     "LaLiga": {
-      "no history": 24,
-      "teams": 24
+      "no history": 26,
+      "teams": 26
     },
     "Ligue1": {
-      "no history": 18,
-      "teams": 18
+      "no history": 20,
+      "teams": 20
     },
     "PrimeiraLiga": {
       "no history": 16,
       "teams": 16
     },
     "SerieA": {
-      "no history": 20,
-      "teams": 20
+      "no history": 22,
+      "teams": 22
     },
     "SuperLig": {
-      "no history": 18,
-      "teams": 18
+      "no history": 20,
+      "teams": 20
     },
     "UCL": {
       "no history": 18,
