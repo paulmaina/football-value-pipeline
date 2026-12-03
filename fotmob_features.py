@@ -287,30 +287,31 @@ def history_rows(frame: Any) -> list[tuple[date, str, str]]:
 def training_history(league_key: str, now: Any, cache: Path | None = None) -> Any:
     """The results the research model trains on for this league at ``now``, from the committed cache only.
 
-    Domestic: football-data.co.uk season files for the league's history seasons, then
+    Domestic: the pipeline's own offline season loader (``FootballDataUK.history`` with downloads off, as the live
+    forecast run builds it: each season file validated and tagged with its ``Season`` code, results dated before
+    ``now``'s day only) over the live run's domestic season count, then
     ``bbs_integration.combined_training_history`` and ``api_football_integration.augment_history``, in the order
-    the pipeline applies them. UCL/UEL: ``european_results.load``. No network request is made."""
+    ``FootballValuePipelineV2._history_for_league`` applies them. UCL/UEL: ``european_results.load``. No network
+    request is made."""
     import pandas as pd
     import league_registry
     cache = Path(cache or ROOT / '.football_cache')
+    if not cache.is_dir():  # checked here: the season loader would create the folder
+        raise FileNotFoundError(f'No cache folder {cache}')
     clock = pd.Timestamp(utc(now))
     if league_key in EUROPEAN:
         import european_results
         return european_results.load(cache, league_key, clock)
-    import historical_benchmark as hb
     from api_football_integration import augment_history
     from bbs_integration import combined_training_history
-    from football_value_pipeline_v2_standalone import current_season_start_year, football_data_season_code
-    league = league_registry.get(league_key)
-    last = current_season_start_year(clock.to_pydatetime())
-    seasons = [football_data_season_code(y) for y in range(last - league.history_seasons + 1, last + 1)]
-    seasons = [s for s in seasons if (cache / f'{s}_{league.football_data_div}.csv').exists()]
-    if not seasons:
-        raise FileNotFoundError(f'No cached football-data.co.uk seasons for {league_key}')
-    end = (clock.tz_convert(None).normalize() + pd.Timedelta(days=1)).isoformat()
-    baseline, _, _ = hb.load_history(cache, league_key, {'seasons': seasons, 'test_end_exclusive': end})
-    result = combined_training_history(baseline, cache, league_key, clock.to_pydatetime(), league.history_seasons)
-    return augment_history(result, cache, league_key, clock.to_pydatetime(), league.history_seasons)
+    from football_value_pipeline_v2_standalone import LEAGUES, FootballDataUK
+    # The live run's domestic default (football_value_pipeline_v2_standalone.history_windows).
+    seasons_back = league_registry.history_seasons(league_registry.FOOTBALL_DATA_UK)
+    moment = clock.to_pydatetime()
+    source = FootballDataUK(cache_dir=cache, force_refresh=False, allow_training_download=False)
+    history = source.history(LEAGUES[league_key], seasons_back=seasons_back, now=moment)
+    result = combined_training_history(history, cache, league_key, moment, seasons_back)
+    return augment_history(result, cache, league_key, moment, seasons_back)
 
 
 # --- prematch captures ---------------------------------------------------------------------------------------------
