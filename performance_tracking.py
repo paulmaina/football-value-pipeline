@@ -1246,7 +1246,7 @@ def review(*, root: Path = ROOT, token: str = "",
         clv = None
     try:  # FotMob store coverage (docs/plan.md, Phase 9 step 6): report only, no decision reads it.
         from fotmob_features import store_coverage, training_history
-        cache = root / '.football_cache'
+        cache = root.parent / '.football_cache'  # the repository's cache, beside the output folder (as results use)
         fotmob_store = store_coverage(predictions, clock, cache / 'fotmob',
                                       lambda key, now: training_history(key, now, cache))
     except Exception as exc:
