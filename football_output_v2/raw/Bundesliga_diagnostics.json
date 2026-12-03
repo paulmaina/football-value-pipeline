@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "e605bf454e872a60585349a012b4064120e2c99cb76b23e097a756e206eb0a78",
-  "training_as_of_utc": "2026-12-02T00:29:54.154773+00:00",
+  "training_as_of_utc": "2026-12-03T05:35:42.694381+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 99,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-02",
+    "cutoff_date": "2026-12-03",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1628,
-    "tune_start_date": "2025-12-03",
-    "audit_start_date": "2026-06-03",
+    "tune_start_date": "2025-12-04",
+    "audit_start_date": "2026-06-04",
     "training_shot_matches": 1331,
     "tuning_matches": 198,
     "audit_matches": 91,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7055314061677792,
-    "audit_candidate_poisson_score": 0.6924411388701274,
-    "audit_gain": 0.013090267297651836,
-    "audit_gain_lower95": -0.0072019449279105705,
+    "audit_baseline_poisson_score": 0.7055620034365292,
+    "audit_candidate_poisson_score": 0.6924756233748127,
+    "audit_gain": 0.013086380061716474,
+    "audit_gain_lower95": -0.007211180359996475,
     "audit_baseline_briers": [
-      0.5898870556520254,
-      0.15605424841384652,
-      0.27548971751836576,
-      0.23936719662694889
+      0.5898997406463677,
+      0.15605117763006965,
+      0.2754900327847488,
+      0.2393619974007917
     ],
     "audit_candidate_briers": [
-      0.5860641936914021,
-      0.15463824081671437,
-      0.26982788374242744,
-      0.2405749588933802
+      0.5860743062336176,
+      0.15463808933619985,
+      0.2698298275016719,
+      0.24057354414276053
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-11-29",
   "fit_success": true,
-  "objective": 1619.3226391135079,
-  "base": 0.24603716983964238,
-  "home_adv": 0.23899140388105936,
-  "rho": -0.08160460820413444,
+  "objective": 1616.4906785929395,
+  "base": 0.24610604779522685,
+  "home_adv": 0.23895655708369412,
+  "rho": -0.08156151402041192,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,7 +114,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-29",
-    "days_since_latest_result": 3,
+    "days_since_latest_result": 4,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -124,10 +124,10 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
+  "live_odds_matched": 7,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 10,
+  "additional_event_odds_calls_used_before_this_league": 1,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -145,6 +145,84 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640973263",
+      "event_id": "1640973263",
+      "home_team": "Augsburg",
+      "away_team": "1. FC K\u00f6ln",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640973581",
+      "event_id": "1640973581",
+      "home_team": "Bayer Leverkusen",
+      "away_team": "Borussia Monchengladbach",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640941333",
+      "event_id": "1640941333",
+      "home_team": "Freiburg",
+      "away_team": "TSG Hoffenheim",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640973262",
+      "event_id": "1640973262",
+      "home_team": "RB Leipzig",
+      "away_team": "FSV Mainz 05",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640973264",
+      "event_id": "1640973264",
+      "home_team": "Union Berlin",
+      "away_team": "Hamburger SV",
+      "kickoff_utc": "2026-12-05T14:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640941334",
+      "event_id": "1640941334",
+      "home_team": "Eintracht Frankfurt",
+      "away_team": "Werder Bremen",
+      "kickoff_utc": "2026-12-05T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -152,14 +230,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 6,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 1
+    "none": 7
   },
   "legacy_comparison_status": {
-    "None": 1
+    "None": 7
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
