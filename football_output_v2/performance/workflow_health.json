@@ -33,7 +33,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 615,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-03T09:19:59.463188+00:00",
+      "reviewed_at_utc": "2026-12-03T12:25:05.273173+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -67,7 +67,7 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 3.723817141388889,
+      "age_hours": 6.808764359444445,
       "generated_at_utc": "2026-12-03T05:36:33.721479+00:00",
       "status": "WITHIN_24_HOURS",
       "upcoming_fixture_count": 42
@@ -86,7 +86,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 2
     },
-    "reviewed_at_utc": "2026-12-03T09:19:59.463188+00:00",
+    "reviewed_at_utc": "2026-12-03T12:25:05.273173+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.205984,
@@ -66884,7 +66884,7 @@
           "completed_matches": 90,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 3.734689808333333,
+          "download_age_hours": 6.8196370263888895,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-11-25",
           "latest_completed_utc": "2026-11-25T20:00:00+00:00",
@@ -66942,7 +66942,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-02T21:37:58.604149+00:00"
+          "verified_at_utc": "2026-12-03T12:25:05.273173+00:00"
         },
         "days_since_latest_result": 7,
         "diagnostics_sha256": "42fae91c9ad7029665f2dd045d838edc0788af8c33024a0655427a397ef830c4",
@@ -67089,7 +67089,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-03T09:19:59Z",
+  "reviewed_at_utc": "2026-12-03T12:25:05Z",
   "snapshots": 120,
   "shortlist": {
     "brier": 0.199223,
@@ -67293,9 +67293,7 @@
       "wins": 2
     }
   },
-  "provider_errors": {
-    "UEL": "HTTPSConnectionPool(host='fixturedownload.com', port=443): Read timed out. (read timeout=40)"
-  },
+  "provider_errors": {},
   "training_end_dates": {
     "Bundesliga": "2026-11-29",
     "EPL": "2026-12-01",
@@ -67310,7 +67308,6 @@
   },
   "experiments": {},
   "warnings": [
-    "Result provider has errors; cached verified results used where available",
     "UEL: live UEFA denied access; using reviewed factual attestations for covered matches only"
   ],
   "master_rollback": {},

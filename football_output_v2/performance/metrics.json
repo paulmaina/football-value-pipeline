@@ -2662,12 +2662,12 @@
         "per_fixture": {
           "clv": {
             "independent_fixtures": 19,
-            "mean": -0.002345449709126475,
+            "mean": -0.002345449709126478,
             "median": -0.00706421580953102,
             "n": 19,
             "positive_share": 0.3684210526315789,
-            "standard_error": 0.010017396336900321,
-            "t_stat": -0.23413765715615345
+            "standard_error": 0.010017396336900323,
+            "t_stat": -0.2341376571561537
           },
           "return": {
             "independent_fixtures": 96,
@@ -2682,11 +2682,11 @@
         "per_pick": {
           "clv": {
             "independent_fixtures": 19,
-            "mean": -0.01616088062477144,
+            "mean": -0.016160880624771442,
             "median": -0.019746453302053157,
             "n": 49,
             "positive_share": 0.2653061224489796,
-            "standard_error": 0.006626657062396353,
+            "standard_error": 0.006626657062396354,
             "t_stat": -2.4387682164025084
           },
           "return": {
@@ -2754,12 +2754,12 @@
         "per_fixture": {
           "clv": {
             "independent_fixtures": 62,
-            "mean": -0.023422785418113518,
+            "mean": -0.023422785418113528,
             "median": -0.022052561207275778,
             "n": 62,
             "positive_share": 0.14516129032258066,
             "standard_error": 0.004028272823567331,
-            "t_stat": -5.814597581643173
+            "t_stat": -5.814597581643175
           },
           "return": {
             "independent_fixtures": 95,
@@ -2846,12 +2846,12 @@
     "per_fixture": {
       "clv": {
         "independent_fixtures": 177,
-        "mean": -0.02072685535352401,
+        "mean": -0.020726855353524015,
         "median": -0.021054214222279488,
         "n": 177,
         "positive_share": 0.23163841807909605,
         "standard_error": 0.003568298957099681,
-        "t_stat": -5.808609537125452
+        "t_stat": -5.808609537125453
       },
       "return": {
         "independent_fixtures": 352,
@@ -2870,8 +2870,8 @@
         "median": -0.020198665641348312,
         "n": 279,
         "positive_share": 0.2724014336917563,
-        "standard_error": 0.002757984150890804,
-        "t_stat": -7.484482101389028
+        "standard_error": 0.0027579841508908044,
+        "t_stat": -7.484482101389027
       },
       "return": {
         "independent_fixtures": 352,
@@ -2891,10 +2891,8 @@
   },
   "prediction_1x2_multiclass_brier": 0.554117,
   "prediction_fixtures_graded": 564,
-  "provider_errors": {
-    "UEL": "HTTPSConnectionPool(host='fixturedownload.com', port=443): Read timed out. (read timeout=40)"
-  },
-  "reviewed_at_utc": "2026-12-03T09:19:59Z",
+  "provider_errors": {},
+  "reviewed_at_utc": "2026-12-03T12:25:05Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
