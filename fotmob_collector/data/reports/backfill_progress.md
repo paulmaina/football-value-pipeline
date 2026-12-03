@@ -3,11 +3,11 @@
 Phase 9 step 5 (Paul's decision 3, 1 Dec 2026): the whole backfill in one continuous local run, finished matches only. Counts come from each league-season's checkpoint and the index, so they stay right across stops and resumes. Elapsed time adds up every run; the time left is the matches not stored yet times the average time per fetched match so far (~: the season's list is not read yet, so a typical season's size is assumed).
 
 - Seasons: `2023/2024, 2024/2025, 2025/2026, 2026/2027`
-- Updated: `2026-12-03T00:36:32Z`
+- Updated: `2026-12-03T02:36:17Z`
 - Latest run: started `2026-12-01T16:50:46Z`, outcome `running`
-- Finished matches listed `10278`, stored `9693`, failed `0`, served_other_match `0`
-- Requests, all runs: `9435`; elapsed `31:24:56`; average `12.00` s a match; estimated time left `1:56:59`
-- Raw pages (`data/raw/`, git-ignored, never published; mode `gz`): `9426` files, `587.2 MB`
+- Finished matches listed `10278`, stored `10278`, failed `0`, served_other_match `0`
+- Requests, all runs: `10021`; elapsed `33:20:50`; average `11.99` s a match; estimated time left `0:00:00`
+- Raw pages (`data/raw/`, git-ignored, never published; mode `gz`): `10011` files, `623.0 MB`
 - Resume: `python -m football_research.fotmob_research backfill --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --publish` (from `fotmob_collector`)
 
 | Competition | Season | Status | Listed (finished) | Stored | Failed | served_other_match | Elapsed | Est. left | Note |
@@ -48,7 +48,7 @@ Phase 9 step 5 (Paul's decision 3, 1 Dec 2026): the whole backfill in one contin
 | UCL | 2024/2025 | done | 189 | 189 | 0 | 0 | 0:36:27 | 0:00:00 |  |
 | UCL | 2025/2026 | done | 189 | 189 | 0 | 0 | 0:36:07 | 0:00:00 |  |
 | UCL | 2026/2027 | done | 90 | 90 | 0 | 0 | 0:16:33 | 0:00:00 |  |
-| UEL | 2023/2024 | pending | 141 | 8 | 0 | 0 | 0:00:00 | 0:26:36 |  |
-| UEL | 2024/2025 | pending | 189 | 5 | 0 | 0 | 0:00:00 | 0:36:48 |  |
-| UEL | 2025/2026 | pending | 189 | 6 | 0 | 0 | 0:00:00 | 0:36:36 |  |
-| UEL | 2026/2027 | pending | 90 | 5 | 0 | 0 | 0:00:00 | 0:17:00 |  |
+| UEL | 2023/2024 | done | 141 | 141 | 0 | 0 | 0:26:02 | 0:00:00 |  |
+| UEL | 2024/2025 | done | 189 | 189 | 0 | 0 | 0:36:14 | 0:00:00 |  |
+| UEL | 2025/2026 | done | 189 | 189 | 0 | 0 | 0:35:59 | 0:00:00 |  |
+| UEL | 2026/2027 | done | 90 | 90 | 0 | 0 | 0:17:39 | 0:00:00 |  |
