@@ -88,7 +88,13 @@ Periods (configured in evaluation_harness_config.json):
                  docs/plan.md, Phase 2g-4), Bet365. Scored only by a declaration that names it
                  (`holdout_period`), once per candidate, recorded in its own ledger
                  (evaluation/forward_holdout_ledger.json); evaluation/holdout_ledger.json never
-                 records it. A plain run still labels these matches retrospective.
+                 records it. A plain run still labels these matches retrospective. It ends where
+                 forward holdout 2 starts.
+  forward holdout 2  Every priced match of the 8 leagues kicking off from 2 Dec 2026 (cfg['forward_holdout_2'];
+                 Paul, 1 Dec 2026), Bet365. LOCKED like the 16 Jan - 10 Oct holdout: a plain run labels its
+                 matches 'holdout', so no locked run trains on, forecasts or scores them. Scored only by a
+                 declaration that names it (`holdout_period`), once per candidate, recorded in its own ledger
+                 (evaluation/forward_holdout_2_ledger.json).
 
 Pinnacle prices in the files stop on 15 Jan 2026; Bet365 continues for every league.
 
@@ -201,6 +207,7 @@ RATE_VARIANTS = {'C8P1': {'l2': 1.}, 'C8P3': {'l2': 3.},
 SLOPE_FIT_END = 'development_end'  # C9's slope reads only matches played before cfg[SLOPE_FIT_END]
 WALK_FORWARD_CANDIDATES = frozenset({'C2', 'C5', 'C6', *RATE_CALIBRATION_CANDIDATES, *RATE_VARIANTS, 'C9'})  # fitted on earlier forecasts
 FORWARD_RUN = 'scoring_period'  # in memory only: set by forward_run_config for a forward holdout run
+FORWARD_HOLDOUTS = ('forward_holdout', 'forward_holdout_2')  # config keys of the forward periods, oldest first
 RESEARCH_BASELINES = ('C0', 'DC')  # diagnostics: scored wherever C is; never live and never a declared candidate
 QUOTE_REFERENCES = ('QPROP', 'QPOW')  # diagnostics: 1X2 forecasts only (no score grid), Pinnacle periods only
 GAP_CANDIDATES = ('MP', 'MB')  # Pinnacle and Bet365 market fits on the same matches
@@ -249,11 +256,16 @@ GROUPS = ('1X2', 'Over 1.5', 'AH all', 'AH draw-sensitive')
 def phase(date, league, cfg) -> str:
     """The period of one match. In a forward holdout run (cfg[FORWARD_RUN], set in memory only) the forward
     period is the run's 'holdout' and the spent 16 Jan - 10 Oct holdout is retrospective (training and fits
-    only); every other run labels exactly as before."""
+    only). Outside a forward run, a forward period marked `locked_in_plain_runs` (forward holdout 2) is
+    'holdout', so every locked run skips it as it skips the 16 Jan - 10 Oct holdout; every other match is
+    labelled exactly as before."""
     date = pd.Timestamp(date)
     forward = cfg.get(FORWARD_RUN)
     if forward is not None and date >= pd.Timestamp(forward['start']):
         return 'holdout' if league in forward['leagues'] else 'retrospective'
+    if forward is None and any(date >= pd.Timestamp(p['start']) and league in p['leagues']
+                               for p in forward_periods(cfg) if p.get('locked_in_plain_runs')):
+        return 'holdout'
     if date >= pd.Timestamp(cfg['holdout_start']):
         untouched = forward is None and league in cfg['holdout_leagues'] \
             and date < pd.Timestamp(cfg['holdout_end_exclusive'])
@@ -1637,25 +1649,45 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
     if any(e.get('setup_sha256') == setup['sha256'] and e['candidate'] == data['candidate'] for e in entries):
         raise ValueError(f"Holdout already scored for candidate {data['candidate']!r} on this frozen setup "
                          '(same code, data and config)')
-    period = data.get('holdout_period')  # absent: the 16 Jan - 10 Oct holdout; else it must name the forward holdout
-    if period is not None and (not domestic or period != (cfg.get('forward_holdout') or {}).get('name')):
-        raise ValueError(f"holdout_period {period!r} is not the configured forward holdout")
+    period = data.get('holdout_period')  # absent: the 16 Jan - 10 Oct holdout; else it must name a forward holdout
+    if period is not None and (not domestic or period not in {p['name'] for p in forward_periods(cfg)}):
+        raise ValueError(f"holdout_period {period!r} is not a configured forward holdout")
     digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     return {**data, 'calibration_rule': rule, 'sha256': digest}
 
 
 # ---------------------------------------------------------------------------
-# Forward holdout (docs/plan.md, Phase 2g-4): matches played after 10 Oct 2026
+# Forward holdouts (docs/plan.md, Phase 2g-4): matches played after 10 Oct 2026 (forward_holdout) and
+# from 2 Dec 2026 (forward_holdout_2, Paul, 1 Dec 2026)
 # ---------------------------------------------------------------------------
+
+def forward_periods(cfg) -> list:
+    """The configured forward periods, oldest first (FORWARD_HOLDOUTS); each starts after the one before."""
+    periods = [cfg[key] for key in FORWARD_HOLDOUTS if key in cfg]
+    if any(pd.Timestamp(b['start']) <= pd.Timestamp(a['start']) for a, b in zip(periods, periods[1:])):
+        raise ValueError('Each forward holdout starts after the one before')
+    return periods
+
+
+def forward_period(cfg, name=None) -> dict:
+    """The forward period a declaration names (`holdout_period`); None is the first, cfg['forward_holdout']."""
+    if name is None:
+        return cfg['forward_holdout']
+    for period in forward_periods(cfg):
+        if period['name'] == name:
+            return period
+    raise ValueError(f'holdout_period {name!r} is not a configured forward holdout')
+
 
 def declared_period(path):
     """The holdout a declaration names: None for the 16 Jan - 10 Oct holdout, else its `holdout_period`."""
     return json.loads(Path(path).read_text(encoding='utf-8')).get('holdout_period')
 
 
-def forward_ledger(cfg) -> Path:
-    """The forward holdout's own ledger; evaluation/holdout_ledger.json never records this period."""
-    return Path(__file__).parent / cfg['forward_holdout']['ledger']
+def forward_ledger(cfg, name=None) -> Path:
+    """A forward period's own ledger (`name` as in forward_period); evaluation/holdout_ledger.json never records
+    a forward period, and no forward period's ledger records another's."""
+    return Path(__file__).parent / forward_period(cfg, name)['ledger']
 
 
 def file_dates(path) -> pd.Series:
@@ -1678,23 +1710,28 @@ def file_dates(path) -> pd.Series:
     return dates.dt.normalize()
 
 
-def forward_end(cfg, cache) -> pd.Timestamp:
-    """The forward holdout's end (exclusive): the day after the last match of its leagues in the cached files.
-    Fixed by the data, so nothing is chosen at scoring time; dates only are read."""
+def forward_end(cfg, cache, name=None) -> pd.Timestamp:
+    """A forward period's end (exclusive): the day after the last match of its leagues in the cached files, and
+    never later than the next forward period's start, so a run on one period never reads the next one's matches.
+    Fixed by the data and the config, so nothing is chosen at scoring time; dates only are read."""
+    forward = forward_period(cfg, name)
     last = max(file_dates(Path(cache) / f"{season}_{hb.CODES[league]}.csv").max()
-               for league in cfg['forward_holdout']['leagues'] for season in cfg['seasons'])
-    return pd.Timestamp(last) + pd.Timedelta(days=1)
+               for league in forward['leagues'] for season in cfg['seasons'])
+    end = pd.Timestamp(last) + pd.Timedelta(days=1)
+    later = [pd.Timestamp(p['start']) for p in forward_periods(cfg) if pd.Timestamp(p['start']) > pd.Timestamp(forward['start'])]
+    return min([end, *later])
 
 
-def forward_run_config(cfg, cache) -> dict:
-    """The forward run's config, in memory only: the forward period is the run's 'holdout' (phase), its end the
-    day after the last cached match. The configured end (plain runs) and the spent holdout's dates are unchanged."""
-    forward = cfg['forward_holdout']
+def forward_run_config(cfg, cache, name=None) -> dict:
+    """A forward run's config, in memory only: the forward period (`name` as in forward_period) is the run's
+    'holdout' (phase), its end the day after the last cached match or the next forward period's start. The
+    configured end (plain runs) and the spent holdout's dates are unchanged."""
+    forward = forward_period(cfg, name)
     if sorted(forward['leagues']) != sorted(cfg['leagues']):
         raise ValueError('The forward holdout covers every configured league')
-    if pd.Timestamp(forward['start']) != pd.Timestamp(cfg['holdout_end_exclusive']):
+    if forward is forward_periods(cfg)[0] and pd.Timestamp(forward['start']) != pd.Timestamp(cfg['holdout_end_exclusive']):
         raise ValueError('The forward holdout starts where the 16 Jan - 10 Oct holdout ends')
-    end = forward_end(cfg, cache)
+    end = forward_end(cfg, cache, name)
     if end <= pd.Timestamp(forward['start']):
         raise ValueError('No cached match in the forward holdout yet')
     return {**cfg, FORWARD_RUN: forward, 'end_exclusive': end.date().isoformat()}
@@ -4150,8 +4187,9 @@ def main(argv=None):
     if args.declaration:
         if args.leagues:
             raise ValueError('A holdout run always covers every configured league')
-        if declared_period(args.declaration) is not None:  # the forward holdout: its own period and ledger
-            run_cfg, ledger, forward = forward_run_config(cfg, args.cache), forward_ledger(cfg), True
+        period = declared_period(args.declaration)
+        if period is not None:  # a forward holdout: its own period and ledger
+            run_cfg, ledger, forward = forward_run_config(cfg, args.cache, period), forward_ledger(cfg, period), True
         setup = setup_fingerprint(run_cfg, args.cache)
         declaration = validate_declaration(args.declaration, cfg, setup, ledger)
         keep = {declaration['candidate'], declaration['baseline'], 'M'}

@@ -156,7 +156,7 @@ Reads each competition's public fixtures page for its current season (one reques
 
 The one-time backfill of 2023/24 to 2026/27 runs on Paul's PC in one continuous run with no daily cap (Paul's decision 3, 1 Dec 2026; `docs/plan.md` Phase 9 step 5). It never runs in the workflow, and the workflow cannot run while it does.
 
-What it does: every competition in this order, Eredivisie, PrimeiraLiga, SuperLig, EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL; for each, every season given, finished matches only, through `collect-league`. There is no request budget; every other politeness rule stays (1 to 2 s between one response and the next request, a longer robots.txt Crawl-delay wins, the gap doubles on slow answers or 5xx up to 8 s, Retry-After honoured on retries, robots.txt checked, never `/api/*` or `/auth/*`, one honest user agent, every match fetched from `/match/<id>` and kept only when it is that match). It stops on HTTP 401/403/429 or after 3 failed matches in a row. After each competition-season it writes that season's compact export and updates `data/reports/backfill_progress.md`; with `--publish` it publishes to main at the start, after each competition, on a stop and at the end. At the end it checks coverage (`report --check --profile backfill`), refreshes `data/reports/unresolved_teams.md` and prints a summary.
+What it does: every competition in this order, Eredivisie, PrimeiraLiga, SuperLig, EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL; for each, every season given, finished matches only, through `collect-league`. There is no request budget; every other politeness rule stays (1 to 2 s between one response and the next request, a longer robots.txt Crawl-delay wins, the gap doubles on slow answers or 5xx up to 8 s, Retry-After honoured on retries, robots.txt checked, never `/api/*` or `/auth/*`, one honest user agent, every match fetched from `/match/<id>` and kept only when it is that match). It stops on HTTP 401/403/429 or after 3 failed matches in a row. After each competition-season it writes that season's compact export and updates `data/reports/backfill_progress.md`; with `--publish` it publishes to main at the start, after each competition, on a stop and at the end. At the end it checks coverage (`report --check --profile backfill`: history only; recent matches are reported under `current`, never a reason for it to fail), refreshes `data/reports/unresolved_teams.md` and prints a summary.
 
 Raw pages are kept gzip-compressed under `data/raw/fotmob/<id>.json.gz` (`--raw gz`, the default; `--raw none` keeps none), so `renormalize` can rebuild every record later without asking FotMob again. `data/raw/` is git-ignored and never published; the progress file shows how much disk it uses.
 
@@ -232,13 +232,18 @@ python -m football_research.fotmob_research update-fixtures --all
 python -m football_research.fotmob_research report
 # Output: data/reports/coverage_report.json and coverage_report.md
 
-# Judge the stored fixtures by the backfill profile instead of current; exit 3 if it is not met
+# Both verdicts are always reported; --check exits 3 when the verdict of --profile (default current) is not met
 python -m football_research.fotmob_research report --check --profile backfill
 ```
 
 ### Coverage Requirements
 
-`football_research/coverage_requirements.json` lists the fields every stored fixture must have, by phase, as named profiles. `report --profile <name>` picks one (default `current`); the manual workflow uses `backfill` for collect-league and probe runs and `current` for every other command, unless its coverage-profile input says otherwise.
+`football_research/coverage_requirements.json` lists the fields every stored fixture must have, by phase, as named profiles, and which stored matches each profile judges (its `scope` block; Paul, 1 Dec 2026):
+
+- **current (upcoming and recent)**: matches kicking off within the next `current_upcoming_hours` (48) or kicked off within the last `current_recent_days` (7), both edges inside. FotMob's page has no full-time timestamp, so a finished match's kickoff stands in for when it finished; a record without a kickoff (a failed fetch) is placed by when it was fetched. Judged by the `current` profile.
+- **backfill (history)**: every other stored match, judged by the `backfill` profile (the model's fields only).
+
+Every report gives both verdicts, e.g. `current (upcoming and recent): MET, 3 matches` and `backfill (history): NOT MET, 12000 matches` (in the Markdown, on stderr and as `requirements_scopes` in the printed JSON). `report --profile <name>` (default `current`) only picks which verdict is the report's own, the one `--check` fails on: `current` for collect-fixture, collect-upcoming, update-fixtures and collect-sitemap; `backfill` for collect-league, backfill and probe (the manual workflow does this unless its coverage-profile input says otherwise; a probe never fails on coverage). So an old match missing player statistics cannot fail a collect-upcoming run, and a match finished three days ago missing xG does. A history match missing a field only `current` requires is listed under **Information** (counted by field, the most recent 25 listed), never as a failure. A scope with no stored match is **NO MATCHES**: nothing to check there.
 
 **current** (today's rule, for upcoming and recent fixtures):
 
@@ -250,7 +255,7 @@ python -m football_research.fotmob_research report --check --profile backfill
 - **Post-match**: match ID, league, season, kickoff, home and away team, status, goals, xG, xGA and team statistics. Everything else is reported, not required.
 - **Pre-match**: identity and status only.
 
-The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives the verdict and lists every fixture that misses a required field. `report --check` exits with code 3 when the verdict is NOT MET (the manual workflow then fails after publishing). With no fixtures stored the verdict is **NO FIXTURES STORED**: nothing to check, so `report --check` exits 0 and says so. A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
+The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives both verdicts and lists, per scope, every fixture that misses a required field (marked as failing this run or not). `report --check` exits with code 3 when the verdict of its own profile's scope is NOT MET (the manual workflow then fails after publishing). With no fixtures stored the verdict is **NO FIXTURES STORED**: nothing to check, so `report --check` exits 0 and says so. A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
 
 `update-fixtures` refreshes fixtures in the look-ahead first, then records that miss a required field (for example a match stored before kickoff that has finished since), then stale or failed ones. `renormalize` re-extracts every stored raw payload with the current rules without any request.
 
@@ -301,7 +306,7 @@ python -m football_research.fotmob_research migrate-store
 
 **Per-field timing.** Each normalised record carries `field_timing`: the capture time, kickoff, minutes before kickoff, and each field's phase. Goals, xG, team and player statistics are `post_match`. Absences, suspensions, lineups, form, recent results, team news and head-to-head are `pre_match` only when the page was captured before kickoff; read from a page captured at or after kickoff they are `captured_after_kickoff` (`unknown` without a capture or kickoff time). A pre-kickoff capture also appends one line to `../.football_cache/fotmob/prematch/<yyyy-mm>.jsonl` (month of the capture; append-only): match ID, league, team IDs, capture time, minutes before kickoff, `injured` (every absence that is neither a suspension nor doubtful, with FotMob's reason), `suspended`, `doubtful` (expected return "Doubtful") and `lineup` (`confirmed`, `predicted` or null). Lists from a finished page stay in the record, marked, and never go to prematch.
 
-The manual workflow runs `seed-team-aliases` and `export-features` after collecting and before publishing; `publish_fotmob_data.py` publishes the compressed records, index, reports, checkpoints, the compact export, the prematch captures and the alias file.
+The manual workflow runs `seed-team-aliases` and `export-features` after collecting and before publishing; `publish_fotmob_data.py` publishes the compressed records, index, reports, checkpoints, the compact export, the prematch captures and the alias file. The alias file is merged into main's rather than copied over it (an alias added on main during a run survives; a reviewed entry beats an exact one; two different reviewed entries stop the publication), and the compact export is rebuilt from the store when the merge changes any name.
 
 ### Show Provider Capabilities
 

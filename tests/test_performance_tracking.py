@@ -117,6 +117,13 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertIn("competitions/PL/matches", session.calls[0][0])
         self.assertEqual(session.calls[0][1], {"X-Auth-Token": "fake-token"})
         self.assertTrue((self.root / "performance" / "weekly" / "2026-W41.md").exists())
+        # FotMob store coverage (report only; plan Phase 9 step 6): no export or history here, so the week's two
+        # teams are counted without a training history, and nothing else in the report changes.
+        weekly = (self.root / "performance" / "weekly" / "2026-W41.md").read_text(encoding="utf-8")
+        self.assertIn("## FotMob store (report only)", weekly)
+        store = json.loads((self.root / "performance" / "fotmob_store.json").read_text(encoding="utf-8"))
+        self.assertEqual((store["fixtures"], store["store"]["lines"]), (1, 0))
+        self.assertEqual(store["teams_by_league"], {"EPL": {"no history": 2, "teams": 2}})
 
     def two_picks_and_a_close(self):
         """Two picks on one match (one per market group) and a Pinnacle near-kickoff quote for it."""

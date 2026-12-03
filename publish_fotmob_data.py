@@ -17,8 +17,16 @@ may publish: anyone else is refused (the workflow refuses to start too, ``fotmob
 later publications need no index comparison. ``--check-backfill-start`` is the backfill's start check: no other
 backfill's lock on main, this checkout up to date with main's FotMob index, and no FotMob publication on main within
 the last 10 minutes. ``--release-backfill-lock`` removes the lock from main (an abandoned backfill).
+
+The team alias file is merged, never copied (1 Dec 2026): main's file is the start, and every entry of the run's file
+that main lacks is added, so an alias added on main while a run or the backfill was in progress survives. For the
+same league key and FotMob team ID, a "reviewed" entry beats an "exact" one; two reviewed entries naming different
+pipeline teams stop the publication and are listed; otherwise main's entry stays. When the merged names differ from
+those the run's export used, the compact export is rebuilt from the store in the publish worktree
+(``export-features --from-store``), so the committed export always matches the committed alias file.
 """
 import argparse
+import copy
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
@@ -41,6 +49,8 @@ MIRRORED = ('normalized',)
 FEATURES = Path('.football_cache/fotmob')
 ALIASES = Path('fotmob_collector/fotmob_team_aliases.json')
 MESSAGE = 'Collect FotMob research data (manual run) [skip ci]'
+COLLECTOR = Path(__file__).resolve().parent/'fotmob_collector'
+REVIEWED = 'reviewed'
 
 
 def index_at(repo, ref):
@@ -137,6 +147,78 @@ def copy_tree(source, target, mirror=False):
                 file.unlink()
 
 
+def _team_aliases():
+    """The collector's alias module (its reader and writer, so the file's format never changes here)."""
+    if str(COLLECTOR) not in sys.path:
+        sys.path.insert(0, str(COLLECTOR))
+    from football_research import team_aliases
+    return team_aliases
+
+
+def _read_aliases(path):
+    """The alias file's data, or None when there is none."""
+    return _team_aliases().read_alias_file(path) if path.is_file() else None
+
+
+def alias_names(data):
+    """League key -> {FotMob team ID -> pipeline name}: what the compact export resolves names with."""
+    return {league: {str(tid): entry['pipeline_name'] for tid, entry in teams.items() if entry.get('pipeline_name')}
+            for league, teams in ((data or {}).get('leagues') or {}).items()}
+
+
+def merge_aliases(main, run):
+    """Main's alias data plus every entry of the run's that main lacks; returns the merged data (main untouched).
+
+    Same league key and FotMob team ID with different pipeline names: a reviewed entry beats an exact one, main's
+    entry stays otherwise, and two reviewed entries raise RuntimeError listing every such team.
+    """
+    if main is None or run is None:
+        return copy.deepcopy(main if run is None else run)
+    merged = copy.deepcopy(main)
+    leagues = merged.setdefault('leagues', {})
+    conflicts = []
+    for league, teams in sorted((run.get('leagues') or {}).items()):
+        for tid, entry in sorted(teams.items()):
+            existing = leagues.setdefault(league, {})
+            ours = existing.get(tid)
+            if ours is None:
+                existing[tid] = copy.deepcopy(entry)
+            elif ours.get('pipeline_name') != entry.get('pipeline_name'):
+                reviewed = (ours.get('source') == REVIEWED, entry.get('source') == REVIEWED)
+                if all(reviewed):
+                    conflicts.append(f'{league} team {tid}: main {ours.get("pipeline_name")!r}, '
+                                     f'this run {entry.get("pipeline_name")!r}')
+                elif reviewed[1]:
+                    existing[tid] = copy.deepcopy(entry)
+    if conflicts:
+        raise RuntimeError('Two different reviewed FotMob team aliases for the same team; resolve them in '
+                           f'{ALIASES.as_posix()} on main and publish again:\n  ' + '\n  '.join(conflicts))
+    return merged
+
+
+def rebuild_export(work):
+    """Rebuild the compact export in the publish worktree from its store and alias file (no request)."""
+    result = subprocess.run(
+        [sys.executable, '-m', 'football_research.fotmob_research', 'export-features', '--from-store',
+         '--data-dir', str(work/DATA), '--features-dir', str(work/FEATURES), '--aliases', str(work/ALIASES)],
+        cwd=COLLECTOR, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    if result.returncode != 0:
+        raise RuntimeError(f'Rebuilding the FotMob export for the merged aliases failed: '
+                           f'{(result.stderr or result.stdout).strip()}')
+
+
+def publish_aliases(repo, work):
+    """Merge the run's alias file into main's in the worktree; rebuild the export when the names changed."""
+    main, run = _read_aliases(work/ALIASES), _read_aliases(repo/ALIASES)
+    merged = merge_aliases(main, run)
+    if merged is None:
+        return
+    if merged != main:
+        _team_aliases().write_alias_file(merged, work/ALIASES)
+    if alias_names(merged) != alias_names(run):
+        rebuild_export(work)
+
+
 def publish(repo, remote='origin', branch='main', include_raw=False, attempts=3, lock_id=None, release_lock=False):
     """Push the collected data; returns True when a commit was pushed, False when nothing changed.
 
@@ -173,8 +255,7 @@ def publish(repo, remote='origin', branch='main', include_raw=False, attempts=3,
                 elif (work/LOCK).exists() and (own or release_lock):
                     (work/LOCK).unlink()
                 copy_tree(repo/FEATURES, work/FEATURES, mirror=True)
-                if (repo/ALIASES).is_file():
-                    shutil.copyfile(repo/ALIASES, work/ALIASES)
+                publish_aliases(repo, work)
                 paths = [str(DATA)] + [str(p) for p in (FEATURES, ALIASES) if (work/p).exists()]
                 git(work, 'add', '-A', '--', *paths)
                 if include_raw and (target/'raw').exists():

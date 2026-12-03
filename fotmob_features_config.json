@@ -1,0 +1,9 @@
+{
+  "version": "fotmob-features-v1",
+  "note": "FotMob feature builder (docs/plan.md, Phase 9 step 6). Offline only: nothing live reads these features. Every value here is a chosen setting, none is fitted. window: league matches in the rolling means and in the staleness check. match_duration_minutes: a stored match counts as finished before a cutoff only when kickoff plus this many minutes is before the cutoff (the export has kickoff times, not final-whistle times; 180 covers extra time and penalties). date_tolerance_days: how far a stored kickoff's UTC date may sit from the training history's date for the same pairing. congestion_days: windows for the matches-played counts. xg_shrinkage_matches: the k in (n * mean xG + k * mean goals) / (n + k), the xG form shrunk towards the goals form of the same matches; 0 is no shrinkage, and a research candidate (step 7) sets its own value.",
+  "window": 8,
+  "match_duration_minutes": 180,
+  "date_tolerance_days": 1,
+  "congestion_days": [7, 14],
+  "xg_shrinkage_matches": 0
+}

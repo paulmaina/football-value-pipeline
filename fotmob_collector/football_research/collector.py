@@ -896,9 +896,13 @@ class ResearchCollector:
         stem: str = "coverage_report",
         profile: str | None = None,
     ) -> tuple[dict[str, Any], Path, Path]:
-        """Generate and save coverage report across all normalized records, judged by a coverage profile."""
+        """Generate and save coverage report across all normalized records.
+
+        Upcoming and recent matches are judged by "current", history by "backfill"; ``profile`` names the scope whose
+        verdict is the report's own (the one ``report --check`` fails on).
+        """
         reporter = (
-            CoverageReporter(stale_after_hours=self.config.stale_after_hours, requirements=load_requirements(profile=profile))
+            CoverageReporter(stale_after_hours=self.config.stale_after_hours, profile=profile)
             if profile
             else self.reporter
         )

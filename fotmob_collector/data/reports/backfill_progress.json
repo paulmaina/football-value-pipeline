@@ -1,0 +1,446 @@
+{
+  "schema_version": "fotmob-backfill-progress-1",
+  "runs": [
+    {
+      "started_at_utc": "2026-12-01T16:50:46Z",
+      "requests": 10021,
+      "outcome": "completed",
+      "reason": null,
+      "ended_at_utc": "2026-12-03T02:38:19Z"
+    }
+  ],
+  "entries": {
+    "Eredivisie 2023/2024": {
+      "league_key": "Eredivisie",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 3623.4,
+      "requests": 305,
+      "fetched": 304,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T16:51:12Z"
+    },
+    "Eredivisie 2024/2025": {
+      "league_key": "Eredivisie",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 3599.4,
+      "requests": 304,
+      "fetched": 304,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T17:51:41Z"
+    },
+    "Eredivisie 2025/2026": {
+      "league_key": "Eredivisie",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 3599.7,
+      "requests": 302,
+      "fetched": 302,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T18:51:46Z"
+    },
+    "Eredivisie 2026/2027": {
+      "league_key": "Eredivisie",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1368.6,
+      "requests": 115,
+      "fetched": 115,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T19:51:51Z"
+    },
+    "PrimeiraLiga 2023/2024": {
+      "league_key": "PrimeiraLiga",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 3590.1,
+      "requests": 301,
+      "fetched": 301,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T20:15:35Z"
+    },
+    "PrimeiraLiga 2024/2025": {
+      "league_key": "PrimeiraLiga",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 3531.8,
+      "requests": 300,
+      "fetched": 300,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T21:15:55Z"
+    },
+    "PrimeiraLiga 2025/2026": {
+      "league_key": "PrimeiraLiga",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 3531.4,
+      "requests": 298,
+      "fetched": 298,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T22:14:59Z"
+    },
+    "PrimeiraLiga 2026/2027": {
+      "league_key": "PrimeiraLiga",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1128.0,
+      "requests": 96,
+      "fetched": 95,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T23:13:59Z"
+    },
+    "SuperLig 2023/2024": {
+      "league_key": "SuperLig",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 4423.4,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-01T23:33:26Z"
+    },
+    "SuperLig 2024/2025": {
+      "league_key": "SuperLig",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 3954.0,
+      "requests": 335,
+      "fetched": 335,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T00:47:19Z"
+    },
+    "SuperLig 2025/2026": {
+      "league_key": "SuperLig",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 3545.7,
+      "requests": 301,
+      "fetched": 301,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T01:53:22Z"
+    },
+    "SuperLig 2026/2027": {
+      "league_key": "SuperLig",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1289.3,
+      "requests": 110,
+      "fetched": 109,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T02:52:36Z"
+    },
+    "EPL 2023/2024": {
+      "league_key": "EPL",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 4418.7,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T03:14:56Z"
+    },
+    "EPL 2024/2025": {
+      "league_key": "EPL",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 4482.0,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T04:28:48Z"
+    },
+    "EPL 2025/2026": {
+      "league_key": "EPL",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 4461.8,
+      "requests": 374,
+      "fetched": 374,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T05:43:42Z"
+    },
+    "EPL 2026/2027": {
+      "league_key": "EPL",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1300.1,
+      "requests": 110,
+      "fetched": 109,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T06:58:15Z"
+    },
+    "LaLiga 2023/2024": {
+      "league_key": "LaLiga",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 4437.5,
+      "requests": 374,
+      "fetched": 374,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T07:21:21Z"
+    },
+    "LaLiga 2024/2025": {
+      "league_key": "LaLiga",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 4529.0,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T08:36:41Z"
+    },
+    "LaLiga 2025/2026": {
+      "league_key": "LaLiga",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 4615.1,
+      "requests": 375,
+      "fetched": 375,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T09:52:25Z"
+    },
+    "LaLiga 2026/2027": {
+      "league_key": "LaLiga",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1543.5,
+      "requests": 130,
+      "fetched": 129,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T11:10:44Z"
+    },
+    "Bundesliga 2023/2024": {
+      "league_key": "Bundesliga",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 3607.4,
+      "requests": 301,
+      "fetched": 301,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T11:37:32Z"
+    },
+    "Bundesliga 2024/2025": {
+      "league_key": "Bundesliga",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 3664.9,
+      "requests": 301,
+      "fetched": 301,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T12:37:57Z"
+    },
+    "Bundesliga 2025/2026": {
+      "league_key": "Bundesliga",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 3605.8,
+      "requests": 300,
+      "fetched": 300,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T13:39:16Z"
+    },
+    "Bundesliga 2026/2027": {
+      "league_key": "Bundesliga",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1150.4,
+      "requests": 92,
+      "fetched": 91,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T14:39:39Z"
+    },
+    "SerieA 2023/2024": {
+      "league_key": "SerieA",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 4564.1,
+      "requests": 374,
+      "fetched": 374,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T15:00:37Z"
+    },
+    "SerieA 2024/2025": {
+      "league_key": "SerieA",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 4693.5,
+      "requests": 374,
+      "fetched": 374,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T16:16:58Z"
+    },
+    "SerieA 2025/2026": {
+      "league_key": "SerieA",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 4643.8,
+      "requests": 374,
+      "fetched": 374,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T17:35:32Z"
+    },
+    "SerieA 2026/2027": {
+      "league_key": "SerieA",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1455.8,
+      "requests": 121,
+      "fetched": 120,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T18:53:13Z"
+    },
+    "Ligue1 2023/2024": {
+      "league_key": "Ligue1",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 3589.5,
+      "requests": 300,
+      "fetched": 300,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T19:18:44Z"
+    },
+    "Ligue1 2024/2025": {
+      "league_key": "Ligue1",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 3693.5,
+      "requests": 301,
+      "fetched": 301,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T20:18:54Z"
+    },
+    "Ligue1 2025/2026": {
+      "league_key": "Ligue1",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 3528.9,
+      "requests": 299,
+      "fetched": 299,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T21:22:27Z"
+    },
+    "Ligue1 2026/2027": {
+      "league_key": "Ligue1",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1170.5,
+      "requests": 99,
+      "fetched": 98,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T22:21:38Z"
+    },
+    "UCL 2023/2024": {
+      "league_key": "UCL",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 1408.2,
+      "requests": 119,
+      "fetched": 119,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T22:42:34Z"
+    },
+    "UCL 2024/2025": {
+      "league_key": "UCL",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 2187.1,
+      "requests": 183,
+      "fetched": 183,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T23:06:20Z"
+    },
+    "UCL 2025/2026": {
+      "league_key": "UCL",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 2167.2,
+      "requests": 183,
+      "fetched": 183,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T23:43:06Z"
+    },
+    "UCL 2026/2027": {
+      "league_key": "UCL",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 993.3,
+      "requests": 84,
+      "fetched": 83,
+      "error": null,
+      "last_run_at_utc": "2026-12-03T00:19:34Z"
+    },
+    "UEL 2023/2024": {
+      "league_key": "UEL",
+      "season": "2023/2024",
+      "status": "done",
+      "elapsed_seconds": 1562.2,
+      "requests": 133,
+      "fetched": 133,
+      "error": null,
+      "last_run_at_utc": "2026-12-03T00:39:02Z"
+    },
+    "UEL 2024/2025": {
+      "league_key": "UEL",
+      "season": "2024/2025",
+      "status": "done",
+      "elapsed_seconds": 2173.7,
+      "requests": 184,
+      "fetched": 184,
+      "error": null,
+      "last_run_at_utc": "2026-12-03T01:05:23Z"
+    },
+    "UEL 2025/2026": {
+      "league_key": "UEL",
+      "season": "2025/2026",
+      "status": "done",
+      "elapsed_seconds": 2158.7,
+      "requests": 183,
+      "fetched": 183,
+      "error": null,
+      "last_run_at_utc": "2026-12-03T01:41:58Z"
+    },
+    "UEL 2026/2027": {
+      "league_key": "UEL",
+      "season": "2026/2027",
+      "status": "done",
+      "elapsed_seconds": 1059.2,
+      "requests": 86,
+      "fetched": 85,
+      "error": null,
+      "last_run_at_utc": "2026-12-03T02:18:17Z"
+    }
+  },
+  "seasons": [
+    "2023/2024",
+    "2024/2025",
+    "2025/2026",
+    "2026/2027"
+  ],
+  "order": [
+    "Eredivisie",
+    "PrimeiraLiga",
+    "SuperLig",
+    "EPL",
+    "LaLiga",
+    "Bundesliga",
+    "SerieA",
+    "Ligue1",
+    "UCL",
+    "UEL"
+  ],
+  "raw_mode": "gz",
+  "updated_at_utc": "2026-12-03T02:38:19Z",
+  "totals": {
+    "listed": 10278,
+    "stored": 10278,
+    "failed": 0,
+    "served_other_match": 0,
+    "requests": 10021,
+    "elapsed_seconds": 120050.2,
+    "estimated_seconds_left": 0.0,
+    "seconds_per_match": 11.99,
+    "raw_files": 10011,
+    "raw_bytes": 623048906
+  }
+}

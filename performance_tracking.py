@@ -998,7 +998,7 @@ def headline_lines(view: dict, title: str) -> list[str]:
 def report(root: Path, selections: list[dict], all_predictions: list[dict],
            failures: dict, reviewed_at: str | None = None, *,
            selection_history: list[dict] | None = None, research_check: dict | None = None,
-           clv: list | None = None) -> dict:
+           clv: list | None = None, fotmob_store: dict | None = None) -> dict:
     output = root / "performance"
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "shortlist_grades.csv", selections, SHORTLIST_COLUMNS)
@@ -1090,6 +1090,8 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
     banner = research_banner(research_check)
     if research_check:
         write_json(output / "research_v5_monitoring.json", research_check)
+    if fotmob_store is not None:
+        write_json(output / "fotmob_store.json", fotmob_store)
 
     intro = [*banner,
         "# Forward-only football performance dashboard",
@@ -1185,6 +1187,9 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         lines += ["", "Pending/unverified fixtures are excluded from win-rate and ROI denominators.", ""]
         if week == weeks[-1]:  # the cumulative research v5 checks, with the latest gameweek
             lines += research_lines[len(banner):]
+            if fotmob_store is not None:  # FotMob store coverage (report only; plan Phase 9 step 6)
+                from fotmob_features import report_lines as fotmob_lines
+                lines += fotmob_lines(fotmob_store)
         lines += provider_lines(usage_records, week)  # odds provider switch on only; else nothing
         (weeks_dir / f"{week}.md").write_text("\n".join(lines), encoding="utf-8")
     from performance_excel import write_workbook
@@ -1239,8 +1244,17 @@ def review(*, root: Path = ROOT, token: str = "",
     except Exception as exc:
         warnings.warn(f'Selection closing-line value failed ({type(exc).__name__}); report shows returns only')
         clv = None
+    try:  # FotMob store coverage (docs/plan.md, Phase 9 step 6): report only, no decision reads it.
+        from fotmob_features import store_coverage, training_history
+        cache = root / '.football_cache'
+        fotmob_store = store_coverage(predictions, clock, cache / 'fotmob',
+                                      lambda key, now: training_history(key, now, cache))
+    except Exception as exc:
+        warnings.warn(f'FotMob store view failed ({type(exc).__name__}); production report complete')
+        fotmob_store = {'unavailable': f'{type(exc).__name__}: {exc}'}
     result = report(root, selections_graded, predictions_graded, errors, reviewed_at=iso(clock),
-                    selection_history=history_graded, research_check=research_check, clv=clv)
+                    selection_history=history_graded, research_check=research_check, clv=clv,
+                    fotmob_store=fotmob_store)
     try:
         from closing_odds import review as review_closing
         review_closing(root, archived, clock)
