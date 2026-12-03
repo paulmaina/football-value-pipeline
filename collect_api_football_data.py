@@ -1,4 +1,4 @@
-"""Collect supplementary API-Football fixture/results and optional statistics."""
+"""Collect supplementary API-Football fixtures and results; statistics only when api_football_config.json enables them."""
 import argparse
 from datetime import datetime, timezone
 import json
@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 from api_key_config import load_api_keys
-from api_football_data import Client, LEAGUES, FREE_SEASONS, Store, collect, atomic_json
+from api_football_data import Client, LEAGUES, FREE_SEASONS, Store, collect, atomic_json, statistics_enabled
 from bbs_data import FetchError
 from prediction_runs import release_lock
 
@@ -20,7 +20,9 @@ def main(argv=None):
                         help='Season start years; defaults to free-plan historical seasons 2022 2023 2024')
     parser.add_argument('--daily-budget', type=int, help='Optional local ceiling; default uses provider allowance')
     parser.add_argument('--max-requests', type=int, help='Optional local ceiling; default has no per-run cap')
-    parser.add_argument('--stats-limit', type=int, help='Optional statistics cap; default processes all due candidates')
+    parser.add_argument('--stats-limit', type=int, help='Optional statistics cap; default processes all due candidates '
+                        '(only when api_football_config.json enables statistics)')
+    parser.add_argument('--config', type=Path, default=None, help='Default: api_football_config.json')
     args = parser.parse_args(argv)
     now = datetime.now(timezone.utc)
     seasons = sorted(set(args.seasons or FREE_SEASONS), reverse=True)
@@ -34,11 +36,12 @@ def main(argv=None):
         print('API-Football collector already active; verify it stopped before removing '+str(lock))
         return 2
     try:
+        statistics = statistics_enabled(args.config)
         load_api_keys(args.api_key_source)
         client = Client(Store(root/'state'), os.getenv('API_FOOTBALL_KEY', ''),
                         args.daily_budget, args.max_requests)
-        report = collect(client, args.leagues, seasons, args.stats_limit)
-        report.update(collected_at_utc=datetime.now(timezone.utc).isoformat(),
+        report = collect(client, args.leagues, seasons, args.stats_limit, statistics=statistics)
+        report.update(collected_at_utc=datetime.now(timezone.utc).isoformat(), statistics_enabled=statistics,
                       daily_budget=args.daily_budget, max_requests=args.max_requests,
                       role='supplementary', requested_seasons=seasons,
                       current_season_access='NOT_REQUESTED' if

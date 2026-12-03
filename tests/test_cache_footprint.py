@@ -128,7 +128,9 @@ class CacheFootprintTests(unittest.TestCase):
         espn = stores['data/feature_cache/espn_schedules']
         self.assertEqual((espn['local_only_files'], espn['disk_bytes']), (1, 8192))
         self.assertEqual(stores['.football_cache: football-data.co.uk season CSVs']['tracked_files'], 1)
-        self.assertEqual(stores['.football_cache: The Odds API payload cache']['files'], 1)
+        requests = stores['.football_cache: request caches (The Odds API payloads, closing quotes, fixtures.csv; '
+                          'git-ignored)']
+        self.assertEqual(requests['files'], 1)
         stats = stores['.football_cache/api_football: statistics observations']
         self.assertEqual((stats['files'], stats['bytes'], stats['tracked_files']), (1, 700, 1))
         self.assertEqual(stores[cache_footprint.OTHER]['tracked_files'], 2)  # reader.py and .gitignore
@@ -158,6 +160,9 @@ class CacheFootprintTests(unittest.TestCase):
         self.assertEqual(cache_footprint.store_of('.football_cache/domestic_backfill/1516_E0.csv'),
                          '.football_cache/domestic_backfill (2015/16-2020/21)')
         self.assertEqual(cache_footprint.store_of('scripts/cache_footprint.py'), cache_footprint.OTHER)
+        for name in ('.football_cache/fixtures.csv', '.football_cache/closing_v1_abc.json',
+                     '.football_cache/oddsapi_events_EPL.json'):
+            self.assertTrue(cache_footprint.store_of(name).startswith('.football_cache: request caches'), name)
 
     def test_largest_folders_skip_pass_through_parents(self):
         rows = cache_footprint.largest_folders([('a/b/c/f1', 10_000), ('a/b/c/f2', 10_000), ('d/f3', 100)], 4096)

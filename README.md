@@ -339,7 +339,8 @@ Located under `football_output_v2/raw/`:
   selections (2.5% per-bet cap, 10% slate cap; `--stake-*` flags)
 - `cagey_tier_stake_recommendations.csv` — separate cagey-list advisory plan;
   both plans label the required matrix source ([source rules](docs/cagey-correction-v28.md))
-- `shortlist_history/`
+- `shortlist_history/` — each run's decision rows, `conservative_decisions_<stamp>.csv.gz`
+  (deterministic gzip since 3 Dec 2026; earlier runs converted; `decision_history.py`)
 
 Prediction rows also carry informational venue-aware Elo columns
 (`elo_home_rating`, `elo_away_rating`, `elo_rating_diff`,

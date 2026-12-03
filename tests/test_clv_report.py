@@ -157,6 +157,31 @@ class ReportTests(unittest.TestCase):
         self.assertIn('1X2 @ Pinnacle', report)
         self.assertIn('sign agreement 75%', report)
 
+    def test_plain_and_gzip_decision_files_give_the_same_report(self):
+        import decision_history
+        late = observation('2026-10-18T16:26:00+00:00', CLOSE)
+        files = [[decision('Home win', 2.6, '1xBet', evaluated='2026-10-16T10:00:00+00:00')],
+                 [decision('Home win', 2.7, '1xBet', market_probability=0.36, raw_dc_probability=0.42),
+                  decision('Asian Handicap Home -0.50', 2.6, 'Pinnacle'),
+                  decision('Over 2.5', 2.0, 'Pinnacle', decision='SHORTLISTED')],
+                 [decision('Home win', 2.65, 'Pinnacle', evaluated='2026-10-17T10:00:00+00:00')]]
+        clock = datetime(2026, 10, 19, tzinfo=timezone.utc)
+        outputs = {}
+        for form in ('plain', 'gzip', 'mixed'):
+            root = self.root / form
+            write_root(root, [late], files)
+            history = root / 'raw' / 'shortlist_history'
+            for i, path in enumerate(sorted(history.glob('*.csv'))):
+                if form == 'gzip' or (form == 'mixed' and i % 2):
+                    path.with_name(path.name + '.gz').write_bytes(decision_history.gzip_bytes(path.read_bytes()))
+                    path.unlink()
+            summary = clv_report.build_report(root, root / 'out', clock=clock)
+            outputs[form] = summary, {p.name: p.read_bytes() for p in sorted((root / 'out').iterdir())}
+        self.assertEqual(outputs['plain'][0]['entry_files'], 3)
+        self.assertGreater(outputs['plain'][0]['candidates'], 0)
+        self.assertEqual(outputs['gzip'], outputs['plain'])
+        self.assertEqual(outputs['mixed'], outputs['plain'])
+
     def test_empty_inputs_and_statistics_helpers(self):
         summary = clv_report.build_report(self.root, self.root / 'out')
         self.assertEqual(summary['status'], 'NO_CANDIDATES_WITH_PINNACLE_CLOSE')

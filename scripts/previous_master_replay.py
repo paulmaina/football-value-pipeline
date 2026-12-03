@@ -30,6 +30,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import decision_history  # noqa: E402  (plain and .csv.gz decision files)
+
 SNAPSHOTS = ROOT / 'football_output_v2' / 'performance' / 'snapshots'
 PICK_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'fixture_id', 'market', 'market_to_bet',
                'handicap_side', 'handicap_line', 'offered_decimal_odds', 'new_master_rank', 'new_master_tier',
@@ -92,13 +94,13 @@ HISTORY = ROOT / 'football_output_v2' / 'raw' / 'shortlist_history'
 
 def recorded_decisions(summary: dict, history: Path = HISTORY):
     """The run's own decision rows, as the pipeline wrote them right after its lists and master
-    (raw/shortlist_history/conservative_decisions_<stamp>.csv: the first file stamped after the run's generation clock
-    and within 30 minutes of it), or None."""
+    (raw/shortlist_history/conservative_decisions_<stamp>.csv or .csv.gz: the first file stamped after the run's
+    generation clock and within 30 minutes of it), or None."""
     from performance_tracking import utc
     generated = utc(summary.get('generated_at_utc'))
     best = None
-    for path in sorted(Path(history).glob('conservative_decisions_*.csv')):
-        stamp = pd.to_datetime(path.stem.split('_')[-1], format='%Y%m%dT%H%M%S%fZ', utc=True)
+    for path in decision_history.files(history):
+        stamp = pd.to_datetime(decision_history.stamp(path), format='%Y%m%dT%H%M%S%fZ', utc=True)
         if generated <= stamp <= generated + pd.Timedelta(minutes=30):
             best = path
             break
@@ -126,7 +128,7 @@ def replay_run(directory: Path, summary: dict, mode: str = 'rebuild') -> dict:
         if path is None:
             entry.update(status='failed', error='no recorded decision rows for this run')
             return entry
-        entry['decisions_file'] = path.name
+        entry['decisions_file'] = decision_history.logical_name(path)  # the run's file by its stamp, plain or .gz
         recorded = pd.read_csv(path, low_memory=False)
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')

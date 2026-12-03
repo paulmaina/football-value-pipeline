@@ -49,6 +49,13 @@ football_output_v2/.prediction-prune-*/
 # Raw research HTTP responses are local; replay uses frozen prediction evidence.
 .football_cache/match_research/
 
+# Request caches of local runs (cache clean-up, 3 Dec 2026): The Odds API payloads, closing quotes and
+# football-data.co.uk's fixtures.csv. Every one is fetched again (stored fetch time, force_refresh or first call of a
+# run), so nothing reads a committed copy; deleted from the repo and never committed again.
+.football_cache/oddsapi_*
+.football_cache/closing_v1_*
+.football_cache/fixtures.csv
+
 # Private, user-recorded financial data and actual-bet ROI reports.
 .football_bets/
 

@@ -30,6 +30,15 @@ STAT_NAMES = dict(zip(('Shots on Goal', 'Shots off Goal', 'Total Shots', 'Blocke
 STATUSES = set('TBD NS 1H HT 2H ET BT P SUSP INT FT AET PEN PST CANC ABD AWD WO LIVE'.split())
 FINISHED = {'FT', 'AET', 'PEN'}
 FREE_SEASONS = (2022, 2023, 2024)
+CONFIG = Path(__file__).resolve().parent/'api_football_config.json'
+
+
+def statistics_enabled(path=None):
+    """The collector's statistics switch (api_football_config.json); a missing or non-boolean value is refused."""
+    value = json.loads(Path(path or CONFIG).read_text(encoding='utf-8')).get('statistics_enabled')
+    if not isinstance(value, bool):
+        raise ValueError('api_football_config.json: statistics_enabled must be true or false')
+    return value
 
 
 class QueryRejected(FetchError):
@@ -252,8 +261,13 @@ def observations(cache, kind, cutoff):
     return result
 
 
-def collect(client, leagues, seasons, stats_limit=None):
-    report = {'status': 'complete', 'queries': [], 'quarantined_matches': 0,
+def collect(client, leagues, seasons, stats_limit=None, statistics=True):
+    """Fixtures and results for each league and season, then (statistics=True) due /fixtures/statistics requests.
+
+    statistics=False (api_football_config.json since 3 Dec 2026) makes no statistics request and writes no statistics
+    observation; the /fixtures requests and the match, quarantine and schedule observations are the same either way.
+    """
+    report = {'status': 'complete', 'queries': [], 'quarantined_matches': 0, 'statistics_enabled': bool(statistics),
               'statistics_saved': 0, 'statistics_failures': [], 'requests': 0}
     known = {(r['league'], r['entity']): r for r in client.store.latest('match', client.clock().isoformat())}
     quarantine = {(r['league'], r['entity']): r for r in client.store.latest('quarantine', client.clock().isoformat())}
@@ -310,7 +324,7 @@ def collect(client, leagues, seasons, stats_limit=None):
     matches.sort(key=lambda r: r['payload']['kickoff_utc'], reverse=True)
     saved_stats = {(r['league'], r['entity']): r for r in client.store.latest('statistics', client.clock().isoformat())}
     count = 0
-    for row in matches:
+    for row in matches if statistics else ():
         if deferred or (stats_limit is not None and count >= stats_limit):
             break
         query = '/fixtures/statistics?'+urlencode([('fixture', row['payload']['id'])])

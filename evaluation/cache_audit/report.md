@@ -1,7 +1,8 @@
 # Cache overlap audit (3 Dec 2026)
 
 Report only. Nothing was deleted, moved or rewritten, and no request was made to FotMob, API-Football, ESPN, BBS or
-any odds provider. Every decision below is pending with Paul. Deletions, if any, go in a separate PR after he answers.
+any odds provider. Every decision below was pending with Paul when this report was written; he decided the same day
+(see "Decisions taken" at the end), and the clean-up followed in its own PR.
 
 Measured on Paul's checkout (`K:\Betting Pipeline\FVP_v2`, main at `dc4122a30`, 3 Dec 2026), git-ignored folders
 included, with `scripts/cache_footprint.py --git-history`. The full output is in `footprint.json`, and the headline
@@ -269,3 +270,20 @@ maintenance. That doesn't touch history. History rewriting is out of scope.
    The CLV report and master replay must be proven identical.
 5. **FotMob raw pages: keep, move to the backup drive, or delete** (594 MiB, Paul's disk only). Without them, a
    normaliser change means fetching 10,011 pages again.
+
+## Decisions taken (3 Dec 2026)
+
+Paul decided from this report; the cache clean-up PR carried out 1, 2 (narrowed) and 4, offline (plan, Decisions,
+"Cache clean-up (3 Dec 2026)"). Every live output stayed byte-identical: the live replay, the CLV report, the
+previous-master replay, the workflow raw, archive and report checks and the readable-views check gave the same output
+before and after each part.
+
+| # | Decision | Done |
+| --- | --- | --- |
+| 1 | Delete The Odds API payload cache | 566 files deleted from `.football_cache` (565 `oddsapi_*` and `closing_v1_*`, plus `fixtures.csv`; 4,590,194 bytes) and the three name patterns git-ignored, so local runs can't commit them again. |
+| 2 | Stop API-Football **statistics** only; keep fixtures and results | `api_football_config.json` `statistics_enabled` false, recorded in `collection_status.json`. Same `/fixtures` requests and match, quarantine and schedule observations (tested); the committed statistics files stay. Requests drop from about 3,000 a month to 18 fixtures refreshes every 30 days, new files from about 5,250 to about 18; commits stay about the same, as every run rewrites `collection_status.json`. |
+| 3 | Retire C6X's API-Football input | **Deferred** to Phase 9 step 7, which reuses C6X's model with FotMob xG and retires the old input (statistics and responses, `scripts/extract_api_football_xg.py`, `research_xg.py` and their tests) in the same PR. |
+| 4 | Compress `raw/shortlist_history` | New runs write deterministic `.csv.gz` (`decision_history.py`); the 140 files were converted, 393,259,205 bytes to 19,046,662 (375.0 to 18.2 MiB). Every run manifest's recorded hash still verifies by the decompressed content (82 entries; 15 Windows runs keep the CRLF bytes they recorded). Record: `shortlist_history_compression.json`. |
+| 5 | FotMob raw pages | **Deferred**: kept on Paul's disk until steps 7 and 8 settle which fields need renormalising, then moved to a backup outside the checkout. |
+
+Freed in every checkout: 378,802,737 bytes (361.3 MiB). Git history was not rewritten, so it keeps the old bytes.

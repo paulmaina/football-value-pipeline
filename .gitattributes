@@ -7,6 +7,8 @@ football_output_v2/performance/snapshots/** -text
 
 # Complete local prediction generations are immutable byte-bound bundles.
 football_output_v2/raw/prediction_runs/** -text
+# Decision history (cache clean-up, 3 Dec 2026): deterministic gzip bytes, verified by decompressed hash; never normalized.
+football_output_v2/raw/shortlist_history/*.gz -text
 # Preserve complementary-source observation/recovery bytes across Windows/Linux.
 .football_cache/api_football/** -text
 # BBS combined generations bind each CSV by its exact (CRLF) bytes in latest.json; never normalize.

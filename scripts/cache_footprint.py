@@ -32,8 +32,11 @@ REPO = Path(__file__).resolve().parents[1]
 # whole path, segment by segment (so '.football_cache/????_*.csv' takes only files directly in .football_cache).
 # A file belongs to the first store that matches it, so more specific stores come first.
 STORES = (
-    ('.football_cache: football-data.co.uk season CSVs', ('.football_cache/????_*.csv', '.football_cache/fixtures.csv')),
-    ('.football_cache: The Odds API payload cache', ('.football_cache/oddsapi_*', '.football_cache/closing_v1_*')),
+    ('.football_cache: football-data.co.uk season CSVs', ('.football_cache/????_*.csv',)),
+    # Deleted from the repo and git-ignored in the cache clean-up (3 Dec 2026): local runs still write them, so any
+    # file here is local-only.
+    ('.football_cache: request caches (The Odds API payloads, closing quotes, fixtures.csv; git-ignored)',
+     ('.football_cache/oddsapi_*', '.football_cache/closing_v1_*', '.football_cache/fixtures.csv')),
     ('.football_cache: football-data.org UCL/fixtures', ('.football_cache/fdorg_*',)),
     ('.football_cache/api_football: match observations', ('.football_cache/api_football/state/observations/match/',)),
     ('.football_cache/api_football: statistics observations', ('.football_cache/api_football/state/observations/statistics/',)),
