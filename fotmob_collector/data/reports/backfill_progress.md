@@ -3,8 +3,8 @@
 Phase 9 step 5 (Paul's decision 3, 1 Dec 2026): the whole backfill in one continuous local run, finished matches only. Counts come from each league-season's checkpoint and the index, so they stay right across stops and resumes. Elapsed time adds up every run; the time left is the matches not stored yet times the average time per fetched match so far (~: the season's list is not read yet, so a typical season's size is assumed).
 
 - Seasons: `2023/2024, 2024/2025, 2025/2026, 2026/2027`
-- Updated: `2026-12-03T02:36:17Z`
-- Latest run: started `2026-12-01T16:50:46Z`, outcome `running`
+- Updated: `2026-12-03T02:38:19Z`
+- Latest run: started `2026-12-01T16:50:46Z`, outcome `completed`
 - Finished matches listed `10278`, stored `10278`, failed `0`, served_other_match `0`
 - Requests, all runs: `10021`; elapsed `33:20:50`; average `11.99` s a match; estimated time left `0:00:00`
 - Raw pages (`data/raw/`, git-ignored, never published; mode `gz`): `10011` files, `623.0 MB`
