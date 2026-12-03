@@ -1,60 +1,92 @@
 {
   "fixtures": 145,
-  "history_failures": {
-    "Bundesliga": "FileNotFoundError: No cached football-data.co.uk seasons for Bundesliga",
-    "EPL": "FileNotFoundError: No cached football-data.co.uk seasons for EPL",
-    "Eredivisie": "FileNotFoundError: No cached football-data.co.uk seasons for Eredivisie",
-    "LaLiga": "FileNotFoundError: No cached football-data.co.uk seasons for LaLiga",
-    "Ligue1": "FileNotFoundError: No cached football-data.co.uk seasons for Ligue1",
-    "PrimeiraLiga": "FileNotFoundError: No cached football-data.co.uk seasons for PrimeiraLiga",
-    "SerieA": "FileNotFoundError: No cached football-data.co.uk seasons for SerieA",
-    "SuperLig": "FileNotFoundError: No cached football-data.co.uk seasons for SuperLig",
-    "UEL": "FileNotFoundError: [Errno 2] No such file or directory: 'football_output_v2/.football_cache/europa/training.json'"
-  },
-  "reviewed_at_utc": "2026-12-03T05:37:12Z",
+  "history_failures": {},
+  "reviewed_at_utc": "2026-12-03T08:57:52Z",
   "store": {
-    "export_dir": "football_output_v2/.football_cache/fotmob",
-    "lines": 0,
-    "matches_by_league_season": {},
-    "matches_read": 0,
+    "export_dir": ".football_cache/fotmob",
+    "lines": 10278,
+    "matches_by_league_season": {
+      "Bundesliga 2023/2024": 306,
+      "Bundesliga 2024/2025": 306,
+      "Bundesliga 2025/2026": 306,
+      "Bundesliga 2026/2027": 99,
+      "EPL 2023/2024": 380,
+      "EPL 2024/2025": 380,
+      "EPL 2025/2026": 380,
+      "EPL 2026/2027": 121,
+      "Eredivisie 2023/2024": 309,
+      "Eredivisie 2024/2025": 309,
+      "Eredivisie 2025/2026": 309,
+      "Eredivisie 2026/2027": 126,
+      "LaLiga 2023/2024": 380,
+      "LaLiga 2024/2025": 380,
+      "LaLiga 2025/2026": 380,
+      "LaLiga 2026/2027": 139,
+      "Ligue1 2023/2024": 306,
+      "Ligue1 2024/2025": 306,
+      "Ligue1 2025/2026": 306,
+      "Ligue1 2026/2027": 108,
+      "PrimeiraLiga 2023/2024": 306,
+      "PrimeiraLiga 2024/2025": 306,
+      "PrimeiraLiga 2025/2026": 306,
+      "PrimeiraLiga 2026/2027": 107,
+      "SerieA 2023/2024": 380,
+      "SerieA 2024/2025": 380,
+      "SerieA 2025/2026": 380,
+      "SerieA 2026/2027": 130,
+      "SuperLig 2023/2024": 380,
+      "SuperLig 2024/2025": 342,
+      "SuperLig 2025/2026": 306,
+      "SuperLig 2026/2027": 117,
+      "UCL 2023/2024": 125,
+      "UCL 2024/2025": 189,
+      "UCL 2025/2026": 189,
+      "UCL 2026/2027": 90,
+      "UEL 2023/2024": 141,
+      "UEL 2024/2025": 189,
+      "UEL 2025/2026": 189,
+      "UEL 2026/2027": 90
+    },
+    "matches_read": 10278,
     "skipped": {},
     "unresolved_team_sides": {}
   },
   "teams_by_league": {
     "Bundesliga": {
-      "no history": 32,
+      "fresh": 32,
       "teams": 32
     },
     "EPL": {
-      "no history": 54,
+      "fresh": 54,
       "teams": 54
     },
     "Eredivisie": {
-      "no history": 28,
+      "fresh": 28,
       "teams": 28
     },
     "LaLiga": {
-      "no history": 34,
+      "fresh": 34,
       "teams": 34
     },
     "Ligue1": {
-      "no history": 30,
+      "fresh": 30,
       "teams": 30
     },
     "PrimeiraLiga": {
-      "no history": 22,
+      "fresh": 22,
       "teams": 22
     },
     "SerieA": {
-      "no history": 28,
+      "fresh": 28,
       "teams": 28
     },
     "SuperLig": {
-      "no history": 26,
+      "fresh": 26,
       "teams": 26
     },
     "UEL": {
-      "no history": 36,
+      "fresh": 34,
+      "stale": 2,
       "teams": 36
     }
   },

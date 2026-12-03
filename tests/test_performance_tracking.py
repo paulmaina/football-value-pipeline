@@ -123,6 +123,9 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertIn("## FotMob store (report only)", weekly)
         store = json.loads((self.root / "performance" / "fotmob_store.json").read_text(encoding="utf-8"))
         self.assertEqual((store["fixtures"], store["store"]["lines"]), (1, 0))
+        # Read from the repository's cache beside the output folder, never from inside the output folder.
+        self.assertEqual(store["store"]["export_dir"], (self.root.parent / ".football_cache" / "fotmob").as_posix())
+        self.assertFalse((self.root.parent / ".football_cache").exists())  # a missing cache is never created
         self.assertEqual(store["teams_by_league"], {"EPL": {"no history": 2, "teams": 2}})
 
     def two_picks_and_a_close(self):

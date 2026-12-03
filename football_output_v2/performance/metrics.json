@@ -2891,8 +2891,10 @@
   },
   "prediction_1x2_multiclass_brier": 0.554117,
   "prediction_fixtures_graded": 564,
-  "provider_errors": {},
-  "reviewed_at_utc": "2026-12-03T05:37:12Z",
+  "provider_errors": {
+    "UEL": "HTTPSConnectionPool(host='fixturedownload.com', port=443): Read timed out. (read timeout=40)"
+  },
+  "reviewed_at_utc": "2026-12-03T08:57:52Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,

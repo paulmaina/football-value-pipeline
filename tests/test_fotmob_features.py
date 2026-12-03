@@ -437,6 +437,75 @@ class CoverageReportTest(unittest.TestCase):
         self.assertIn('unavailable', '\n'.join(ff.report_lines(None)))
 
 
+class TrainingHistoryTest(unittest.TestCase):
+    """The real ``training_history``: the pipeline's season loader, then the BBS and API-Football steps."""
+
+    def test_bbs_combined_rows_go_through_combined_training_history(self):
+        # combined_training_history reads Season on every baseline row once BBS has combined rows for the league:
+        # a baseline without it raised KeyError for EPL, LaLiga, Bundesliga, SerieA and Ligue1 (3 Dec 2026 fix).
+        import warnings
+        from bbs_data import Store, normal_match
+        from bbs_integration import build_dataset, write_dataset
+        from tests.test_bbs_data import NOW, base, match
+        added = match('m2', '2026-10-12', 1)
+        added['home'], added['away'] = {'id': 'a1', 'name': 'Arsenal'}, {'id': 'a2', 'name': 'Chelsea FC'}
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / '.football_cache'
+            store = Store(cache / 'bbs' / 'state')
+            try:
+                for row in (match(), added):
+                    value = normal_match(row, 'EPL', NOW.isoformat(), {})
+                    value['requested_season'] = 2026
+                    store.put('match', 'EPL', row['id'], NOW.isoformat(), value)
+                data = build_dataset(store, base(), NOW.isoformat(), {'EPL': {'a2': 'Chelsea'}})
+            finally:
+                store.close()
+            data['report']['collection'] = {'status': 'complete'}
+            write_dataset(data, cache / 'bbs' / 'combined')
+            (cache / '2627_E0.csv').write_text('Div,Date,HomeTeam,AwayTeam,FTHG,FTAG\n'
+                                               'E0,04/10/2026,Chelsea,Man United,0,0\n'
+                                               'E0,10/10/2026,Man United,Arsenal,2,1\n', encoding='utf-8')
+            with warnings.catch_warnings():
+                warnings.simplefilter('ignore', RuntimeWarning)  # the five earlier seasons aren't in this cache
+                history = ff.training_history('EPL', NOW + timedelta(hours=1), cache)
+        rows = history[['HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'Season', 'bbs_match_id']].to_dict('records')
+        self.assertEqual([(r['HomeTeam'], r['AwayTeam'], r['FTHG'], r['FTAG'], r['Season']) for r in rows],
+                         [('Chelsea', 'Man United', 0, 0, '2627'), ('Man United', 'Arsenal', 2, 1, '2627'),
+                          ('Arsenal', 'Chelsea', 1, 1, '2627')])
+        self.assertEqual([r['bbs_match_id'] for r in rows[1:]], ['m1', 'm2'])  # matched, then added by BBS
+        self.assertEqual(ff.history_rows(history)[-1], (datetime(2026, 10, 12).date(), 'Arsenal', 'Chelsea'))
+
+    def test_matches_the_pipeline_history_path_for_every_domestic_league(self):
+        # Parity on the committed cache at a fixed clock: the frame the live forecast run trains on
+        # (FootballValuePipelineV2._history_for_league with the CLI's default domestic season count).
+        import argparse
+        import league_registry
+        import pandas as pd
+        from football_value_pipeline_v2_standalone import LEAGUES, FootballValuePipelineV2, history_windows
+        cache = REPO / '.football_cache'
+        clock = ff.utc('2026-12-03T06:00:00Z')
+        seasons = history_windows(argparse.Namespace(seasons_back=None, domestic_seasons_back=None))
+        pipeline = FootballValuePipelineV2(cache_dir=cache, live_odds=False,
+                                           domestic_seasons_back=seasons['domestic_seasons_back'])
+        columns = ['Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG', 'Season']
+
+        def frame(history):
+            out = history[columns].copy()
+            out['Date'] = pd.to_datetime(out['Date']).dt.normalize()
+            out[['FTHG', 'FTAG']] = out[['FTHG', 'FTAG']].astype(int)
+            out['Season'] = out['Season'].astype(str)
+            return out.sort_values(columns[:3]).reset_index(drop=True)
+
+        domestic = [x.key for x in league_registry.REGISTRY if x.refresh_method == league_registry.FOOTBALL_DATA_UK]
+        self.assertEqual(len(domestic), 8)
+        for key in domestic:
+            with self.subTest(league=key):
+                ours = frame(ff.training_history(key, clock, cache))
+                theirs = frame(pipeline._history_for_league(LEAGUES[key], clock))
+                self.assertGreater(len(ours), 1000)
+                pd.testing.assert_frame_equal(ours, theirs)
+
+
 class NothingLiveReadsItTest(unittest.TestCase):
     def test_only_the_weekly_review_imports_it_inside_a_function(self):
         for path in REPO.glob('*.py'):
