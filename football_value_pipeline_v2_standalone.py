@@ -4690,12 +4690,10 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
 
     # Retain a timestamped historical audit even though the current raw
     # shortlist is overwritten each run. No picks are ever added by force.
-    archive = out_dir / "shortlist_history"
-    archive.mkdir(parents=True, exist_ok=True)
+    # Written once as deterministic .csv.gz (cache clean-up, 3 Dec 2026; decision_history).
+    import decision_history
     snapshot_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    decisions.to_csv(
-        archive / f"conservative_decisions_{snapshot_stamp}.csv", index=False
-    )
+    decision_history.write(decisions, out_dir / decision_history.FOLDER, snapshot_stamp)
     print(
         f"Conservative candidate filter: {selection_summary['status']} "
         f"({selection_summary['n_strict_qualified']} STRICT, "

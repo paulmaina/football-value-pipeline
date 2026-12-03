@@ -3,6 +3,7 @@
 from offline_test_case import OfflineQuotePolicyTestCase
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import gzip
 import json
 import os
 import tempfile
@@ -353,7 +354,10 @@ class TenMarketTests(OfflineQuotePolicyTestCase):
             self.assertTrue((raw / "conservative_strict_qualifiers.csv").exists())
             self.assertTrue((raw / "conservative_bet_rejections.csv").exists())
             self.assertTrue((raw / "conservative_bet_summary.json").exists())
-            self.assertEqual(len(list((raw / "shortlist_history").glob("*.csv"))), 1)
+            history = list((raw / "shortlist_history").iterdir())  # one deterministic .csv.gz per run
+            self.assertEqual([p.suffixes[-2:] for p in history], [[".csv", ".gz"]])
+            rejections = (raw / "conservative_bet_rejections.csv").read_bytes()
+            self.assertEqual(gzip.decompress(history[0].read_bytes()), rejections)  # the same decision rows
             summary = json.loads((raw / "conservative_bet_summary.json").read_text())
             # Production v27 picks one line per fixture with no cap.
             from asian_handicap import PRODUCTION_POLICY

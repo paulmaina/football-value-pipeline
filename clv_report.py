@@ -6,8 +6,9 @@ evaluated, shortlisted or rejected, so you can see where positive CLV
 appears, if anywhere, with a usable sample size.
 
 Inputs (read-only, already produced by the pipeline):
-  * entries: ``raw/shortlist_history/conservative_decisions_*.csv`` (every
-    evaluation, with offered price, bookmaker and timestamp);
+  * entries: ``raw/shortlist_history/conservative_decisions_*.csv[.gz]`` (every
+    evaluation, with offered price, bookmaker and timestamp; plain and
+    gzip-compressed files read alike, ``decision_history``);
   * closes: ``closing_odds/observations/*.json`` (live feed quotes observed
     within six minutes of kickoff, de-vigged with the power method).
 
@@ -42,6 +43,8 @@ from typing import Dict, Optional, Tuple
 
 import numpy as np
 import pandas as pd
+
+import decision_history
 
 VERSION = 'candidate-clv-v2-validated-fixture-clustered'
 OUTPUT_DIR = Path('performance') / 'clv_report'
@@ -146,7 +149,7 @@ def load_closes(root: Path, clock=None, rejected=None) -> Dict[tuple, dict]:
 def load_entries(root: Path, clock=None) -> pd.DataFrame:
     """Latest priced pre-kickoff evaluation per fixture, market and bookmaker."""
     from performance_tracking import fixture_key
-    files = sorted((root / 'raw' / 'shortlist_history').glob('conservative_decisions_*.csv'))
+    files = decision_history.files(root / 'raw' / decision_history.FOLDER)  # .csv and .csv.gz alike
     frames = [pd.read_csv(f, low_memory=False) for f in files]
     columns = ['league', 'home_team', 'away_team', 'kickoff_utc', 'evaluated_at_utc', 'market',
                'bookmaker', 'offered_decimal_odds', 'decision', 'selection_tier',
@@ -431,7 +434,7 @@ def build_report(root: Path, out_dir: Optional[Path] = None, clock=None) -> dict
                'candidates': int(len(frame)), 'fixtures': int(frame['fixture_key'].nunique()),
                'uncertainty_method': 'fixture-cluster-robust',
                'rejected_observation_files': frame.attrs.get('rejected_observation_files', []),
-               'entry_files': len(list((root / 'raw' / 'shortlist_history').glob('conservative_decisions_*.csv'))),
+               'entry_files': len(decision_history.files(root / 'raw' / decision_history.FOLDER)),
                'overall_pinnacle_fair': summarize(frame['clv_vs_pinnacle_fair'], frame['fixture_key']),
                'overall_same_book': summarize(frame['same_book_price_clv'], frame['fixture_key']),
                'shortlisted_pinnacle_fair': summarize(frame.loc[frame['decision_group'] == 'shortlisted', 'clv_vs_pinnacle_fair'], frame['fixture_key']),
