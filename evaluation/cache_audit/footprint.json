@@ -1,0 +1,1721 @@
+{
+ "checkout": {
+  "bytes": 1784604926,
+  "disk_bytes": 1895657472,
+  "files": 44145
+ },
+ "cluster_bytes": 4096,
+ "git_dir": {
+  "bytes": 1110638900,
+  "disk_bytes": 1115561984,
+  "files": 2091
+ },
+ "git_history": {
+  "count_objects": {
+   "count": "1963",
+   "garbage": "0",
+   "in-pack": "91856",
+   "packs": "3",
+   "prune-packable": "11",
+   "size": "601888",
+   "size-garbage": "0",
+   "size-pack": "446742"
+  },
+  "reachable_blobs": {
+   "blobs": 58511,
+   "packed_bytes": 409891451,
+   "raw_bytes": 12353491541
+  },
+  "stores": [
+   {
+    "blobs": 10731,
+    "packed_bytes": 153801965,
+    "raw_bytes": 210780769,
+    "store": "fotmob_collector/data/normalized (gzip records)"
+   },
+   {
+    "blobs": 3463,
+    "packed_bytes": 53552011,
+    "raw_bytes": 390027536,
+    "store": "football_output_v2/readable"
+   },
+   {
+    "blobs": 2464,
+    "packed_bytes": 41901917,
+    "raw_bytes": 444345234,
+    "store": "football_output_v2/raw/prediction_runs"
+   },
+   {
+    "blobs": 6342,
+    "packed_bytes": 30383368,
+    "raw_bytes": 5960488527,
+    "store": "football_output_v2/performance: other"
+   },
+   {
+    "blobs": 906,
+    "packed_bytes": 26712596,
+    "raw_bytes": 344050021,
+    "store": "football_output_v2/performance/snapshots"
+   },
+   {
+    "blobs": 1125,
+    "packed_bytes": 24362042,
+    "raw_bytes": 1107103515,
+    "store": ".football_cache/bbs: combined generations"
+   },
+   {
+    "blobs": 951,
+    "packed_bytes": 22668155,
+    "raw_bytes": 2746179279,
+    "store": "football_output_v2/performance/price_edge_v27"
+   },
+   {
+    "blobs": 137,
+    "packed_bytes": 13062126,
+    "raw_bytes": 389630856,
+    "store": "football_output_v2/raw/shortlist_history"
+   },
+   {
+    "blobs": 2018,
+    "packed_bytes": 7627281,
+    "raw_bytes": 101875401,
+    "store": "football_output_v2/raw: current run"
+   },
+   {
+    "blobs": 159,
+    "packed_bytes": 5324936,
+    "raw_bytes": 36132314,
+    "store": "evaluation"
+   },
+   {
+    "blobs": 2682,
+    "packed_bytes": 3525469,
+    "raw_bytes": 48388634,
+    "store": ".football_cache: The Odds API payload cache"
+   },
+   {
+    "blobs": 155,
+    "packed_bytes": 2819145,
+    "raw_bytes": 26162898,
+    "store": ".football_cache/fotmob (compact export, prematch)"
+   },
+   {
+    "blobs": 19,
+    "packed_bytes": 2651401,
+    "raw_bytes": 49442075,
+    "store": "fotmob_collector/data: index and other"
+   },
+   {
+    "blobs": 137,
+    "packed_bytes": 2317875,
+    "raw_bytes": 13092048,
+    "store": ".football_cache: football-data.co.uk season CSVs"
+   },
+   {
+    "blobs": 926,
+    "packed_bytes": 2219096,
+    "raw_bytes": 16305661,
+    "store": "other: tests"
+   },
+   {
+    "blobs": 49,
+    "packed_bytes": 1512885,
+    "raw_bytes": 5201985,
+    "store": ".football_cache/domestic_backfill (2015/16-2020/21)"
+   },
+   {
+    "blobs": 3715,
+    "packed_bytes": 1507950,
+    "raw_bytes": 20594382,
+    "store": ".football_cache/api_football: raw responses"
+   },
+   {
+    "blobs": 2963,
+    "packed_bytes": 1486810,
+    "raw_bytes": 4159923,
+    "store": ".football_cache/bbs: match observations"
+   },
+   {
+    "blobs": 2232,
+    "packed_bytes": 1472917,
+    "raw_bytes": 163505502,
+    "store": ".football_cache/bbs: raw responses"
+   },
+   {
+    "blobs": 643,
+    "packed_bytes": 1429779,
+    "raw_bytes": 58657394,
+    "store": "other: docs"
+   },
+   {
+    "blobs": 286,
+    "packed_bytes": 1209994,
+    "raw_bytes": 22209785,
+    "store": ".football_cache/match_research (raw research HTTP)"
+   },
+   {
+    "blobs": 3673,
+    "packed_bytes": 1172380,
+    "raw_bytes": 2952576,
+    "store": ".football_cache/api_football: statistics observations"
+   },
+   {
+    "blobs": 154,
+    "packed_bytes": 965182,
+    "raw_bytes": 17110088,
+    "store": "fotmob_collector/data/checkpoints"
+   },
+   {
+    "blobs": 6048,
+    "packed_bytes": 839678,
+    "raw_bytes": 2680123,
+    "store": ".football_cache/api_football: match observations"
+   },
+   {
+    "blobs": 256,
+    "packed_bytes": 668781,
+    "raw_bytes": 7779089,
+    "store": "other: paths no longer tracked (renamed or retired)"
+   },
+   {
+    "blobs": 55,
+    "packed_bytes": 570244,
+    "raw_bytes": 8497677,
+    "store": "fotmob_collector/data/reports"
+   },
+   {
+    "blobs": 1587,
+    "packed_bytes": 409918,
+    "raw_bytes": 768710,
+    "store": ".football_cache/bbs: team observations"
+   },
+   {
+    "blobs": 1430,
+    "packed_bytes": 391714,
+    "raw_bytes": 6550109,
+    "store": "football_output_v2/closing_odds"
+   },
+   {
+    "blobs": 115,
+    "packed_bytes": 356998,
+    "raw_bytes": 1882145,
+    "store": "other: scripts"
+   },
+   {
+    "blobs": 25,
+    "packed_bytes": 305589,
+    "raw_bytes": 3239772,
+    "store": ".football_cache/understat (historical xG)"
+   },
+   {
+    "blobs": 366,
+    "packed_bytes": 187591,
+    "raw_bytes": 18396011,
+    "store": ".football_cache: football-data.org UCL/fixtures"
+   },
+   {
+    "blobs": 98,
+    "packed_bytes": 178865,
+    "raw_bytes": 1758889,
+    "store": "other: fotmob_collector"
+   },
+   {
+    "blobs": 269,
+    "packed_bytes": 164149,
+    "raw_bytes": 42462805,
+    "store": ".football_cache/europa (UCL/UEL results, backfill)"
+   },
+   {
+    "blobs": 49,
+    "packed_bytes": 152799,
+    "raw_bytes": 7942583,
+    "store": "other: evaluation_harness.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 146784,
+    "raw_bytes": 1102005,
+    "store": "other: research_ce3n_live_fits.json"
+   },
+   {
+    "blobs": 121,
+    "packed_bytes": 123914,
+    "raw_bytes": 21642809,
+    "store": "other: football_value_pipeline_v2_standalone.py"
+   },
+   {
+    "blobs": 84,
+    "packed_bytes": 113990,
+    "raw_bytes": 7950807,
+    "store": "other: format_football_output.py"
+   },
+   {
+    "blobs": 262,
+    "packed_bytes": 69131,
+    "raw_bytes": 310934,
+    "store": ".football_cache/bbs: quarantine"
+   },
+   {
+    "blobs": 71,
+    "packed_bytes": 58461,
+    "raw_bytes": 3513010,
+    "store": "other: performance_tracking.py"
+   },
+   {
+    "blobs": 26,
+    "packed_bytes": 55461,
+    "raw_bytes": 1478162,
+    "store": "other: performance_report_layout.py"
+   },
+   {
+    "blobs": 34,
+    "packed_bytes": 46216,
+    "raw_bytes": 1848840,
+    "store": "other: price_edge_tracking.py"
+   },
+   {
+    "blobs": 142,
+    "packed_bytes": 46126,
+    "raw_bytes": 508751,
+    "store": "other: .github"
+   },
+   {
+    "blobs": 16,
+    "packed_bytes": 43812,
+    "raw_bytes": 593906,
+    "store": "other: team_research.py"
+   },
+   {
+    "blobs": 161,
+    "packed_bytes": 43399,
+    "raw_bytes": 10859333,
+    "store": "football_output_v2: other"
+   },
+   {
+    "blobs": 34,
+    "packed_bytes": 43191,
+    "raw_bytes": 1606912,
+    "store": "other: price_edge_cagey_shortlist.py"
+   },
+   {
+    "blobs": 8,
+    "packed_bytes": 43133,
+    "raw_bytes": 523417,
+    "store": "other: odds_provider.py"
+   },
+   {
+    "blobs": 87,
+    "packed_bytes": 41505,
+    "raw_bytes": 1329174,
+    "store": "other: CLAUDE.md"
+   },
+   {
+    "blobs": 118,
+    "packed_bytes": 38512,
+    "raw_bytes": 5669823,
+    "store": "other: workflow_checks.py"
+   },
+   {
+    "blobs": 10,
+    "packed_bytes": 31277,
+    "raw_bytes": 296226,
+    "store": "other: master_strong.py"
+   },
+   {
+    "blobs": 11,
+    "packed_bytes": 29492,
+    "raw_bytes": 395042,
+    "store": "other: master_reconciliation.py"
+   },
+   {
+    "blobs": 23,
+    "packed_bytes": 27697,
+    "raw_bytes": 621728,
+    "store": "other: closing_odds.py"
+   },
+   {
+    "blobs": 8,
+    "packed_bytes": 26554,
+    "raw_bytes": 305986,
+    "store": "other: historical_benchmark.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 26355,
+    "raw_bytes": 163003,
+    "store": "other: excel_book.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 26155,
+    "raw_bytes": 380744,
+    "store": ".football_cache: other"
+   },
+   {
+    "blobs": 16,
+    "packed_bytes": 25024,
+    "raw_bytes": 982203,
+    "store": "other: model_activity.py"
+   },
+   {
+    "blobs": 28,
+    "packed_bytes": 23303,
+    "raw_bytes": 504732,
+    "store": "other: goal_market_validation.py"
+   },
+   {
+    "blobs": 35,
+    "packed_bytes": 22819,
+    "raw_bytes": 880757,
+    "store": "other: master_shortlist.py"
+   },
+   {
+    "blobs": 38,
+    "packed_bytes": 22807,
+    "raw_bytes": 1182880,
+    "store": "other: conservative_bet_filter.py"
+   },
+   {
+    "blobs": 12,
+    "packed_bytes": 21578,
+    "raw_bytes": 349531,
+    "store": "other: bbs_integration.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 21238,
+    "raw_bytes": 70772,
+    "store": "other: ah_close_backtest.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 20578,
+    "raw_bytes": 63903,
+    "store": "other: fotmob_features.py"
+   },
+   {
+    "blobs": 45,
+    "packed_bytes": 19415,
+    "raw_bytes": 658643,
+    "store": "other: README.md"
+   },
+   {
+    "blobs": 10,
+    "packed_bytes": 18829,
+    "raw_bytes": 251259,
+    "store": "other: bbs_data.py"
+   },
+   {
+    "blobs": 20,
+    "packed_bytes": 18034,
+    "raw_bytes": 401340,
+    "store": "other: prediction_runs.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 17935,
+    "raw_bytes": 186751,
+    "store": "other: research_monitoring.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 17278,
+    "raw_bytes": 103481,
+    "store": "other: european_candidates.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 16603,
+    "raw_bytes": 108450,
+    "store": "other: master_strong_rules"
+   },
+   {
+    "blobs": 9,
+    "packed_bytes": 16087,
+    "raw_bytes": 121130,
+    "store": "other: master_reconciliation_config.json"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 15900,
+    "raw_bytes": 59912,
+    "store": "other: weak_links.py"
+   },
+   {
+    "blobs": 12,
+    "packed_bytes": 15629,
+    "raw_bytes": 415029,
+    "store": "other: price_edge_shortlist.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 15231,
+    "raw_bytes": 94292,
+    "store": "other: master_heads_up.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 14435,
+    "raw_bytes": 85864,
+    "store": "other: research_backtest.py"
+   },
+   {
+    "blobs": 16,
+    "packed_bytes": 14222,
+    "raw_bytes": 374403,
+    "store": "other: performance_excel.py"
+   },
+   {
+    "blobs": 27,
+    "packed_bytes": 13890,
+    "raw_bytes": 191492,
+    "store": "other: publish_scheduled_forecasts.py"
+   },
+   {
+    "blobs": 9,
+    "packed_bytes": 13874,
+    "raw_bytes": 296542,
+    "store": "other: predictions_workbook.py"
+   },
+   {
+    "blobs": 18,
+    "packed_bytes": 13697,
+    "raw_bytes": 619760,
+    "store": "other: asian_handicap.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 13649,
+    "raw_bytes": 133953,
+    "store": "other: research_c6_live_fits.json"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 13395,
+    "raw_bytes": 113745,
+    "store": "other: european_backfill.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 13132,
+    "raw_bytes": 111438,
+    "store": "other: evaluation_diagnostics.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 12517,
+    "raw_bytes": 241851,
+    "store": "other: research_ce3n_fits.json"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 12409,
+    "raw_bytes": 104470,
+    "store": "other: api_football_data.py"
+   },
+   {
+    "blobs": 11,
+    "packed_bytes": 12128,
+    "raw_bytes": 85199,
+    "store": "other: evaluation_harness_config.json"
+   },
+   {
+    "blobs": 33,
+    "packed_bytes": 11914,
+    "raw_bytes": 473386,
+    "store": "other: pipeline_health.py"
+   },
+   {
+    "blobs": 159,
+    "packed_bytes": 11779,
+    "raw_bytes": 218041,
+    "store": ".football_cache/api_football: other"
+   },
+   {
+    "blobs": 8,
+    "packed_bytes": 11375,
+    "raw_bytes": 116929,
+    "store": "other: narrow_margin_report.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 11286,
+    "raw_bytes": 103374,
+    "store": "other: european_results.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 10457,
+    "raw_bytes": 105653,
+    "store": "other: narrow_margin.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 9537,
+    "raw_bytes": 28192,
+    "store": "other: shot_features.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 9209,
+    "raw_bytes": 66762,
+    "store": "other: clv_report.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 8993,
+    "raw_bytes": 70077,
+    "store": "other: staking.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 8566,
+    "raw_bytes": 80584,
+    "store": "other: readable_views.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 8462,
+    "raw_bytes": 58620,
+    "store": "other: profit_shortlist.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 8298,
+    "raw_bytes": 39426,
+    "store": "other: count_markets.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 8074,
+    "raw_bytes": 48440,
+    "store": "other: master_strong_config.json"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 7675,
+    "raw_bytes": 39752,
+    "store": "other: price_edge_backtest.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 7235,
+    "raw_bytes": 22610,
+    "store": "other: research_corners.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 7080,
+    "raw_bytes": 69041,
+    "store": "other: master_inspection.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 6975,
+    "raw_bytes": 51577,
+    "store": "other: cagey_tier_v3.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 6963,
+    "raw_bytes": 37728,
+    "store": "other: market_implied_calibration.py"
+   },
+   {
+    "blobs": 117,
+    "packed_bytes": 6931,
+    "raw_bytes": 117278,
+    "store": ".football_cache/bbs: other"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 6597,
+    "raw_bytes": 53149,
+    "store": "other: cagey_margin_sharpen_fits.json"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 6470,
+    "raw_bytes": 21220,
+    "store": "other: api_football_integration.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 6348,
+    "raw_bytes": 57946,
+    "store": "other: master_selection.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 6199,
+    "raw_bytes": 37952,
+    "store": "other: master_strong_check.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 6083,
+    "raw_bytes": 46744,
+    "store": "other: fotmob_run_args.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 6051,
+    "raw_bytes": 15708,
+    "store": "other: research_rate_calibration.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 5961,
+    "raw_bytes": 42763,
+    "store": "other: publish_fotmob_data.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 5948,
+    "raw_bytes": 36278,
+    "store": "other: cagey_correction_report.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 5716,
+    "raw_bytes": 31468,
+    "store": "other: corners_cards_shortlist.py"
+   },
+   {
+    "blobs": 7,
+    "packed_bytes": 5591,
+    "raw_bytes": 103669,
+    "store": "other: github_closing_odds.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 5576,
+    "raw_bytes": 18878,
+    "store": "other: shortlist_entry_audit.py"
+   },
+   {
+    "blobs": 7,
+    "packed_bytes": 5543,
+    "raw_bytes": 76416,
+    "store": "other: europa_training.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 5496,
+    "raw_bytes": 45094,
+    "store": "other: market_implied.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 5493,
+    "raw_bytes": 53600,
+    "store": "other: refresh_training_data.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 5320,
+    "raw_bytes": 52724,
+    "store": "other: league_registry.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 5239,
+    "raw_bytes": 21790,
+    "store": "other: cagey_market_basis.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 4688,
+    "raw_bytes": 14530,
+    "store": "other: ah_blend.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 4508,
+    "raw_bytes": 33333,
+    "store": "other: per_market_shortlist.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 4505,
+    "raw_bytes": 11549,
+    "store": "other: research_rest.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 4452,
+    "raw_bytes": 27536,
+    "store": "other: match_context.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 4397,
+    "raw_bytes": 26972,
+    "store": "other: shortlist_schema.py"
+   },
+   {
+    "blobs": 36,
+    "packed_bytes": 4351,
+    "raw_bytes": 5064,
+    "store": ".football_cache/api_football: schedule observations"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 4112,
+    "raw_bytes": 13308,
+    "store": "other: bet365_pinnacle.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 4042,
+    "raw_bytes": 11701,
+    "store": "other: cagey_margin_sharpen.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 4015,
+    "raw_bytes": 17984,
+    "store": "other: odds_api_usage.py"
+   },
+   {
+    "blobs": 8,
+    "packed_bytes": 3769,
+    "raw_bytes": 11587,
+    "store": "other: narrow_margin_models"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 3629,
+    "raw_bytes": 21137,
+    "store": "other: win_first_shortlist.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 3627,
+    "raw_bytes": 24430,
+    "store": "other: collect_bbs_data.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 3463,
+    "raw_bytes": 8987,
+    "store": "other: cagey_sharpen.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 3383,
+    "raw_bytes": 9782,
+    "store": "other: research_live_check.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 3215,
+    "raw_bytes": 8560,
+    "store": "other: research_ce3n.py"
+   },
+   {
+    "blobs": 7,
+    "packed_bytes": 3202,
+    "raw_bytes": 17658,
+    "store": "other: bbs_team_aliases.json"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 3043,
+    "raw_bytes": 14210,
+    "store": "other: research_low_score_sharpen.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 2875,
+    "raw_bytes": 13318,
+    "store": "other: football_output_formatter_README.md"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 2871,
+    "raw_bytes": 21045,
+    "store": "other: research_sharpen.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 2812,
+    "raw_bytes": 14625,
+    "store": "other: no_loss_corners_shortlist.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2705,
+    "raw_bytes": 7796,
+    "store": "other: team_track_record.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 2694,
+    "raw_bytes": 10728,
+    "store": "other: shortlist_replay.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2689,
+    "raw_bytes": 7664,
+    "store": "other: elo_ratings.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 2651,
+    "raw_bytes": 15863,
+    "store": "other: master_selection_ah.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 2646,
+    "raw_bytes": 22024,
+    "store": "other: dc_decay_validation.py"
+   },
+   {
+    "blobs": 6,
+    "packed_bytes": 2611,
+    "raw_bytes": 14820,
+    "store": "other: historical_benchmark_config.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2602,
+    "raw_bytes": 6895,
+    "store": "other: understat_history.py"
+   },
+   {
+    "blobs": 15,
+    "packed_bytes": 2600,
+    "raw_bytes": 15001,
+    "store": "other: cagey_correction_config.json"
+   },
+   {
+    "blobs": 21,
+    "packed_bytes": 2549,
+    "raw_bytes": 14849,
+    "store": "other: .gitignore"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 2539,
+    "raw_bytes": 13464,
+    "store": "other: ucl_training.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2500,
+    "raw_bytes": 6728,
+    "store": "other: turkey_results.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2473,
+    "raw_bytes": 7106,
+    "store": "other: master_context_review.py"
+   },
+   {
+    "blobs": 7,
+    "packed_bytes": 2458,
+    "raw_bytes": 30355,
+    "store": "other: double_chance.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 2391,
+    "raw_bytes": 12202,
+    "store": "other: master_readable.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 2380,
+    "raw_bytes": 25905,
+    "store": "other: publish_performance.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2350,
+    "raw_bytes": 6113,
+    "store": "other: bet_ledger.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2329,
+    "raw_bytes": 10554,
+    "store": "other: research_xg.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2262,
+    "raw_bytes": 5341,
+    "store": "other: research_low_score.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 2252,
+    "raw_bytes": 11458,
+    "store": "other: benchmark_promotion_rules.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 2242,
+    "raw_bytes": 6630,
+    "store": "other: market_blend_validation.py"
+   },
+   {
+    "blobs": 5,
+    "packed_bytes": 2091,
+    "raw_bytes": 12368,
+    "store": "other: odds_provider_config.json"
+   },
+   {
+    "blobs": 7,
+    "packed_bytes": 1962,
+    "raw_bytes": 22305,
+    "store": "other: quote_policy.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 1945,
+    "raw_bytes": 4751,
+    "store": "other: european_alternates.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 1924,
+    "raw_bytes": 5276,
+    "store": "other: research_quality.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 1872,
+    "raw_bytes": 3672,
+    "store": "other: historical_benchmark_inputs.json"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 1803,
+    "raw_bytes": 8249,
+    "store": "other: publish_bbs_data.py"
+   },
+   {
+    "blobs": 8,
+    "packed_bytes": 1730,
+    "raw_bytes": 8869,
+    "store": "other: master_shortlist_config.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 1493,
+    "raw_bytes": 4354,
+    "store": "other: narrow_support.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 1487,
+    "raw_bytes": 6762,
+    "store": "other: master_selection_fifteen.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 1466,
+    "raw_bytes": 32917,
+    "store": "other: research_c6_fits.json"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 1379,
+    "raw_bytes": 4662,
+    "store": "other: odds_provider_team_aliases.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 1260,
+    "raw_bytes": 2833,
+    "store": "other: odds_provider_health.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 1260,
+    "raw_bytes": 5596,
+    "store": "other: refresh_ucl_training.py"
+   },
+   {
+    "blobs": 12,
+    "packed_bytes": 1253,
+    "raw_bytes": 11534,
+    "store": "other: .gitattributes"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 1148,
+    "raw_bytes": 2681,
+    "store": "other: recommendation_history.py"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 1097,
+    "raw_bytes": 5166,
+    "store": "other: register_closing_odds_task.ps1"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 1094,
+    "raw_bytes": 5170,
+    "store": "other: master_heads_up_config.json"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 1061,
+    "raw_bytes": 8353,
+    "store": "other: collect_api_football_data.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 928,
+    "raw_bytes": 2334,
+    "store": "other: master_selection_pinnacle_markets.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 878,
+    "raw_bytes": 2144,
+    "store": "other: score_probability.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 849,
+    "raw_bytes": 1572,
+    "store": "other: cagey_margin_sharpen_config.json"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 834,
+    "raw_bytes": 5134,
+    "store": "other: api_key_config.py"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 817,
+    "raw_bytes": 2587,
+    "store": "other: research_config.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 743,
+    "raw_bytes": 2042,
+    "store": "other: football_output_structure_README.md"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 725,
+    "raw_bytes": 1588,
+    "store": "other: understat_team_aliases.json"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 714,
+    "raw_bytes": 1808,
+    "store": "other: forecast_integrity.py"
+   },
+   {
+    "blobs": 11,
+    "packed_bytes": 695,
+    "raw_bytes": 1647,
+    "store": "other: shortlist_quote_policy.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 677,
+    "raw_bytes": 9564,
+    "store": "other: master_rule_v1.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 676,
+    "raw_bytes": 1312,
+    "store": "other: benchmark_forward_registry.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 640,
+    "raw_bytes": 3454,
+    "store": "other: publish_api_football_data.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 628,
+    "raw_bytes": 1184,
+    "store": "other: totals_anchor_registry.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 600,
+    "raw_bytes": 1372,
+    "store": "other: master_selection_no_totals.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 569,
+    "raw_bytes": 1117,
+    "store": "other: result_team_aliases.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 562,
+    "raw_bytes": 1031,
+    "store": "other: fotmob_features_config.json"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 495,
+    "raw_bytes": 896,
+    "store": "other: run_offline_tests.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 469,
+    "raw_bytes": 826,
+    "store": "other: csv_utils.py"
+   },
+   {
+    "blobs": 4,
+    "packed_bytes": 451,
+    "raw_bytes": 1265,
+    "store": "other: .env.example"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 432,
+    "raw_bytes": 887,
+    "store": "other: quote_freshness.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 352,
+    "raw_bytes": 660,
+    "store": "other: shortlist_window.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 297,
+    "raw_bytes": 642,
+    "store": "other: match_scores.py"
+   },
+   {
+    "blobs": 1,
+    "packed_bytes": 136,
+    "raw_bytes": 194,
+    "store": "other: .coveragerc"
+   },
+   {
+    "blobs": 3,
+    "packed_bytes": 129,
+    "raw_bytes": 221,
+    "store": "other: football_value_dev_requirements.txt"
+   },
+   {
+    "blobs": 2,
+    "packed_bytes": 101,
+    "raw_bytes": 151,
+    "store": "other: football_value_requirements.txt"
+   }
+  ]
+ },
+ "largest_folders": [
+  {
+   "disk_bytes": 868143104,
+   "files": 1918,
+   "folder": "football_output_v2"
+  },
+  {
+   "disk_bytes": 833830912,
+   "files": 20337,
+   "folder": "fotmob_collector/data"
+  },
+  {
+   "disk_bytes": 643510272,
+   "files": 10011,
+   "folder": "fotmob_collector/data/raw/fotmob"
+  },
+  {
+   "disk_bytes": 429035520,
+   "files": 1022,
+   "folder": "football_output_v2/performance"
+  },
+  {
+   "disk_bytes": 393629696,
+   "files": 140,
+   "folder": "football_output_v2/raw/shortlist_history"
+  },
+  {
+   "disk_bytes": 346292224,
+   "files": 965,
+   "folder": "football_output_v2/performance/snapshots"
+  },
+  {
+   "disk_bytes": 170004480,
+   "files": 10278,
+   "folder": "fotmob_collector/data/normalized/fotmob"
+  },
+  {
+   "disk_bytes": 126337024,
+   "files": 19125,
+   "folder": ".football_cache"
+  },
+  {
+   "disk_bytes": 61689856,
+   "files": 13451,
+   "folder": ".football_cache/api_football/state"
+  },
+  {
+   "disk_bytes": 50675712,
+   "files": 10,
+   "folder": "football_output_v2/performance/price_edge_v27"
+  },
+  {
+   "disk_bytes": 39964672,
+   "files": 9757,
+   "folder": ".football_cache/api_football/state/observations"
+  },
+  {
+   "disk_bytes": 31440896,
+   "files": 4886,
+   "folder": ".football_cache/bbs"
+  },
+  {
+   "disk_bytes": 26173440,
+   "files": 118,
+   "folder": "evaluation"
+  },
+  {
+   "disk_bytes": 22925312,
+   "files": 4874,
+   "folder": ".football_cache/bbs/state"
+  },
+  {
+   "disk_bytes": 21721088,
+   "files": 3693,
+   "folder": ".football_cache/api_football/state/responses"
+  },
+  {
+   "disk_bytes": 19709952,
+   "files": 4812,
+   "folder": ".football_cache/bbs/state/observations"
+  },
+  {
+   "disk_bytes": 19120128,
+   "files": 7,
+   "folder": "football_output_v2/performance/closing_odds"
+  },
+  {
+   "disk_bytes": 16826368,
+   "files": 47,
+   "folder": "football_output_v2/raw/prediction_runs/7d550dfdb7173c04ae7658147725617098ddd9cb8cf99259685d8eb2156938f7"
+  },
+  {
+   "disk_bytes": 14278656,
+   "files": 1673,
+   "folder": "data/feature_cache/espn_schedules"
+  },
+  {
+   "disk_bytes": 11083776,
+   "files": 11,
+   "folder": "football_output_v2/performance/snapshots/1dabcf85eb639cd0"
+  }
+ ],
+ "root": "K:/Betting Pipeline/FVP_v2",
+ "stores": [
+  {
+   "bytes": 6978343,
+   "disk_bytes": 7077888,
+   "files": 49,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache: football-data.co.uk season CSVs",
+   "tracked_bytes": 6978343,
+   "tracked_files": 49
+  },
+  {
+   "bytes": 4585158,
+   "disk_bytes": 5767168,
+   "files": 565,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache: The Odds API payload cache",
+   "tracked_bytes": 4585158,
+   "tracked_files": 565
+  },
+  {
+   "bytes": 797186,
+   "disk_bytes": 831488,
+   "files": 13,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache: football-data.org UCL/fixtures",
+   "tracked_bytes": 797186,
+   "tracked_files": 13
+  },
+  {
+   "bytes": 2680123,
+   "disk_bytes": 24772608,
+   "files": 6048,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/api_football: match observations",
+   "tracked_bytes": 2680123,
+   "tracked_files": 6048
+  },
+  {
+   "bytes": 2952576,
+   "disk_bytes": 15044608,
+   "files": 3673,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/api_football: statistics observations",
+   "tracked_bytes": 2952576,
+   "tracked_files": 3673
+  },
+  {
+   "bytes": 5064,
+   "disk_bytes": 147456,
+   "files": 36,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/api_football: schedule observations",
+   "tracked_bytes": 5064,
+   "tracked_files": 36
+  },
+  {
+   "bytes": 13963502,
+   "disk_bytes": 21721088,
+   "files": 3693,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/api_football: raw responses",
+   "tracked_bytes": 13963502,
+   "tracked_files": 3693
+  },
+  {
+   "bytes": 2591,
+   "disk_bytes": 8192,
+   "files": 2,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/api_football: other",
+   "tracked_bytes": 2591,
+   "tracked_files": 2
+  },
+  {
+   "bytes": 4159923,
+   "disk_bytes": 12136448,
+   "files": 2963,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/bbs: match observations",
+   "tracked_bytes": 4159923,
+   "tracked_files": 2963
+  },
+  {
+   "bytes": 768710,
+   "disk_bytes": 6500352,
+   "files": 1587,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/bbs: team observations",
+   "tracked_bytes": 768710,
+   "tracked_files": 1587
+  },
+  {
+   "bytes": 310934,
+   "disk_bytes": 1073152,
+   "files": 262,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/bbs: quarantine",
+   "tracked_bytes": 310934,
+   "tracked_files": 262
+  },
+  {
+   "bytes": 3061108,
+   "disk_bytes": 3211264,
+   "files": 61,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/bbs: raw responses",
+   "tracked_bytes": 3061108,
+   "tracked_files": 61
+  },
+  {
+   "bytes": 8484559,
+   "disk_bytes": 8515584,
+   "files": 12,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/bbs: combined generations",
+   "tracked_bytes": 8484559,
+   "tracked_files": 12
+  },
+  {
+   "bytes": 1437,
+   "disk_bytes": 4096,
+   "files": 1,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/bbs: other",
+   "tracked_bytes": 1437,
+   "tracked_files": 1
+  },
+  {
+   "bytes": 1790467,
+   "disk_bytes": 1884160,
+   "files": 48,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/europa (UCL/UEL results, backfill)",
+   "tracked_bytes": 1790467,
+   "tracked_files": 48
+  },
+  {
+   "bytes": 5201985,
+   "disk_bytes": 5287936,
+   "files": 49,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/domestic_backfill (2015/16-2020/21)",
+   "tracked_bytes": 5201985,
+   "tracked_files": 49
+  },
+  {
+   "bytes": 3187512,
+   "disk_bytes": 3235840,
+   "files": 23,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/understat (historical xG)",
+   "tracked_bytes": 3187512,
+   "tracked_files": 23
+  },
+  {
+   "bytes": 9027382,
+   "disk_bytes": 9117696,
+   "files": 40,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/fotmob (compact export, prematch)",
+   "tracked_bytes": 9027382,
+   "tracked_files": 40
+  },
+  {
+   "bytes": 0,
+   "disk_bytes": 0,
+   "files": 0,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache/match_research (raw research HTTP)",
+   "tracked_bytes": 0,
+   "tracked_files": 0
+  },
+  {
+   "bytes": 0,
+   "disk_bytes": 0,
+   "files": 0,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": ".football_cache: other",
+   "tracked_bytes": 0,
+   "tracked_files": 0
+  },
+  {
+   "bytes": 10856153,
+   "disk_bytes": 14278656,
+   "files": 1673,
+   "local_only_bytes": 10856153,
+   "local_only_files": 1673,
+   "store": "data/feature_cache/espn_schedules",
+   "tracked_bytes": 0,
+   "tracked_files": 0
+  },
+  {
+   "bytes": 0,
+   "disk_bytes": 0,
+   "files": 0,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "data/feature_cache/api_football_xg",
+   "tracked_bytes": 0,
+   "tracked_files": 0
+  },
+  {
+   "bytes": 0,
+   "disk_bytes": 0,
+   "files": 0,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "data: other",
+   "tracked_bytes": 0,
+   "tracked_files": 0
+  },
+  {
+   "bytes": 147752580,
+   "disk_bytes": 170004480,
+   "files": 10278,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "fotmob_collector/data/normalized (gzip records)",
+   "tracked_bytes": 147752580,
+   "tracked_files": 10278
+  },
+  {
+   "bytes": 623048906,
+   "disk_bytes": 643510272,
+   "files": 10011,
+   "local_only_bytes": 623048906,
+   "local_only_files": 10011,
+   "store": "fotmob_collector/data/raw (raw pages)",
+   "tracked_bytes": 0,
+   "tracked_files": 0
+  },
+  {
+   "bytes": 4417258,
+   "disk_bytes": 4501504,
+   "files": 40,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "fotmob_collector/data/checkpoints",
+   "tracked_bytes": 4417258,
+   "tracked_files": 40
+  },
+  {
+   "bytes": 7719372,
+   "disk_bytes": 7737344,
+   "files": 7,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "fotmob_collector/data/reports",
+   "tracked_bytes": 7719372,
+   "tracked_files": 7
+  },
+  {
+   "bytes": 8073459,
+   "disk_bytes": 8077312,
+   "files": 1,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "fotmob_collector/data: index and other",
+   "tracked_bytes": 8073459,
+   "tracked_files": 1
+  },
+  {
+   "bytes": 344064116,
+   "disk_bytes": 346292224,
+   "files": 965,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/performance/snapshots",
+   "tracked_bytes": 344064116,
+   "tracked_files": 965
+  },
+  {
+   "bytes": 50655551,
+   "disk_bytes": 50675712,
+   "files": 10,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/performance/price_edge_v27",
+   "tracked_bytes": 50655551,
+   "tracked_files": 10
+  },
+  {
+   "bytes": 31963196,
+   "disk_bytes": 32067584,
+   "files": 47,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/performance: other",
+   "tracked_bytes": 31963196,
+   "tracked_files": 47
+  },
+  {
+   "bytes": 393346958,
+   "disk_bytes": 393629696,
+   "files": 140,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/raw/shortlist_history",
+   "tracked_bytes": 393346958,
+   "tracked_files": 140
+  },
+  {
+   "bytes": 16729728,
+   "disk_bytes": 16826368,
+   "files": 47,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/raw/prediction_runs",
+   "tracked_bytes": 16729728,
+   "tracked_files": 47
+  },
+  {
+   "bytes": 15444286,
+   "disk_bytes": 15548416,
+   "files": 50,
+   "local_only_bytes": 1,
+   "local_only_files": 1,
+   "store": "football_output_v2/raw: current run",
+   "tracked_bytes": 15444285,
+   "tracked_files": 49
+  },
+  {
+   "bytes": 6018138,
+   "disk_bytes": 7208960,
+   "files": 618,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/closing_odds",
+   "tracked_bytes": 6018138,
+   "tracked_files": 618
+  },
+  {
+   "bytes": 5508866,
+   "disk_bytes": 5586944,
+   "files": 39,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2/readable",
+   "tracked_bytes": 5508866,
+   "tracked_files": 39
+  },
+  {
+   "bytes": 302798,
+   "disk_bytes": 307200,
+   "files": 2,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "football_output_v2: other",
+   "tracked_bytes": 302798,
+   "tracked_files": 2
+  },
+  {
+   "bytes": 25895946,
+   "disk_bytes": 26173440,
+   "files": 118,
+   "local_only_bytes": 0,
+   "local_only_files": 0,
+   "store": "evaluation",
+   "tracked_bytes": 25895946,
+   "tracked_files": 118
+  },
+  {
+   "bytes": 24849055,
+   "disk_bytes": 26894336,
+   "files": 974,
+   "local_only_bytes": 11503381,
+   "local_only_files": 387,
+   "store": "everything else (code, docs, tests, config)",
+   "tracked_bytes": 13345674,
+   "tracked_files": 587
+  }
+ ]
+}
