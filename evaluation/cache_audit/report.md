@@ -7,7 +7,10 @@ Measured on Paul's checkout (`K:\Betting Pipeline\FVP_v2`, main at `dc4122a30`, 
 included, with `scripts/cache_footprint.py --git-history`. The full output is in `footprint.json`, and the headline
 numbers are in `summary.json`. MiB = 1024² bytes. "On disk" rounds each file up to a 4 KiB cluster, so it is an upper
 bound for folders of tiny files. Growth is the files added between 2 Nov and 2 Dec 2026 that still exist at HEAD,
-counted at their HEAD size.
+counted at their HEAD size. `footprint.json` was regenerated after the first CI run so that history under
+renamed or retired paths is grouped as "paths no longer tracked". Its checkout and store figures are identical, and
+its `.git` and history totals are 2 to 20 MiB larger (this branch's own objects). The figures below and in
+`summary.json` are from the first measurement.
 
 ## Summary
 

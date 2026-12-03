@@ -142,6 +142,16 @@ class CacheFootprintTests(unittest.TestCase):
         self.assertNotIn('fotmob_collector/data/raw (raw pages)', history)  # never committed
         self.assertIn('count', data['git_history']['count_objects'])
 
+    def test_paths_no_longer_tracked_are_not_named(self):
+        (self.repo/'old name').mkdir(); (self.repo/'old name/f.txt').write_text('x')
+        git(self.repo, 'add', '-A'); git(self.repo, 'commit', '-q', '-m', 'old')
+        git(self.repo, 'rm', '-q', '-r', 'old name'); git(self.repo, 'commit', '-q', '-m', 'renamed')
+        out = self.run_main('--json', '--git-history')
+        self.assertNotIn('old name', out)
+        stores = {r['store'] for r in json.loads(out)['git_history']['stores']}
+        self.assertIn(cache_footprint.GONE, stores)
+        self.assertIn('other: reader.py', stores)
+
     def test_store_patterns(self):
         self.assertEqual(cache_footprint.store_of('.football_cache/2526_E0.csv'),
                          '.football_cache: football-data.co.uk season CSVs')

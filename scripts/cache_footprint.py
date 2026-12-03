@@ -72,6 +72,7 @@ STORES = (
     ('evaluation', ('evaluation/',)),
 )
 OTHER = 'everything else (code, docs, tests, config)'
+GONE = 'other: paths no longer tracked (renamed or retired)'
 MB = 1024 * 1024
 
 
@@ -152,8 +153,12 @@ def largest_folders(files, cluster, top=20, max_depth=4, pass_through=0.9):
     return sorted(rows, key=lambda r: -r['disk_bytes'])[:top]
 
 
-def history(root: Path):
-    """Git object totals and the weight of each store in history (blobs reachable from any ref)."""
+def history(root: Path, current_tops=None):
+    """Git object totals and the weight of each store in history (blobs reachable from any ref).
+
+    A blob outside every store is grouped by its top-level folder or file when that still exists among
+    `current_tops` (the tracked paths' first segments), otherwise under GONE: names of renamed or retired paths
+    are left out of the report."""
     counts = {}
     for line in git(root, 'count-objects', '-v').splitlines():
         key, _, value = line.partition(':')
@@ -175,7 +180,8 @@ def history(root: Path):
             continue
         name = store_of(parts[3])
         if name == OTHER:
-            name = 'other: ' + parts[3].split('/')[0]
+            top = parts[3].split('/')[0]
+            name = 'other: ' + top if current_tops is None or top in current_tops else GONE
         for g in (groups[name], total):
             g['blobs'] += 1; g['raw_bytes'] += int(parts[1]); g['packed_bytes'] += int(parts[2])
     stores = sorted(({'store': k, **v} for k, v in groups.items()), key=lambda r: -r['packed_bytes'])
@@ -204,7 +210,7 @@ def inventory(root: Path, cluster: int = 4096, git_history: bool = False, top: i
             'git_dir': {'files': git_dir[0], 'bytes': git_dir[1], 'disk_bytes': git_dir[2]},
             'largest_folders': largest_folders(files, cluster, top)}
     if git_history:
-        data['git_history'] = history(root)
+        data['git_history'] = history(root, {p.split('/')[0] for p in tracked})
     return data
 
 
