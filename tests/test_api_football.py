@@ -252,6 +252,49 @@ class ApiFootballTests(unittest.TestCase):
         self.assertEqual(api.collect(client, ['EPL'], [2026], 10)['requests'], 2)
         self.assertEqual(len(self.calls), 2)
 
+    def test_statistics_off_makes_the_same_fixture_requests_and_observations_minus_statistics(self):
+        future = match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS')
+        bad = match(4, 1, 1)  # quarantined: same team twice
+        fixtures = (200, {}, api.dumps(envelope([match(), future, bad])).encode())
+        runs = {}
+        for statistics in (True, False):
+            root = self.root/str(statistics); store = Store(root/'api_football/state'); calls = []
+            replies = iter([fixtures, (200, {}, api.dumps(envelope(stats())).encode())])
+            def sender(path, params, token, calls=calls, replies=replies):
+                calls.append((path, params)); return next(replies)
+            client = api.Client(store, 'SECRET_TOKEN', sender=sender, clock=lambda: NOW, sleeper=lambda _: None)
+            report = api.collect(client, ['EPL'], [2026], statistics=statistics)
+            state = root/'api_football/state'
+            files = {p.relative_to(state).as_posix(): p.read_bytes()
+                     for p in sorted(state.rglob('*.json')) if p.name != 'checkpoint.json'}
+            runs[statistics] = report, calls, files
+        (on, on_calls, on_files), (off, off_calls, off_files) = runs[True], runs[False]
+        self.assertEqual(off_calls, [c for c in on_calls if c[0] != '/fixtures/statistics'])
+        self.assertEqual(off_calls, [('/fixtures', {'league': api.LEAGUES['EPL'], 'season': 2026})])
+        self.assertEqual(len(on_calls), 2)
+        statistics_files = {n for n in on_files if n.startswith('observations/statistics/')}
+        statistics_files.add(next(n for n in on_files if n.startswith('responses/')
+                                  and '/fixtures/statistics' in json.loads(on_files[n])['query']))
+        self.assertEqual(len(statistics_files), 2)
+        self.assertEqual(off_files, {n: b for n, b in on_files.items() if n not in statistics_files})
+        for kind in ('match', 'quarantine', 'schedule'):
+            self.assertTrue(any(n.startswith(f'observations/{kind}/') for n in off_files), kind)
+        self.assertFalse(any(n.startswith('observations/statistics/') for n in off_files))
+        self.assertEqual((on['statistics_enabled'], on['statistics_saved']), (True, 1))
+        self.assertEqual((off['statistics_enabled'], off['statistics_saved'], off['statistics_failures']), (False, 0, []))
+        self.assertEqual({k: v for k, v in off.items() if k not in ('statistics_enabled', 'statistics_saved', 'requests')},
+                         {k: v for k, v in on.items() if k not in ('statistics_enabled', 'statistics_saved', 'requests')})
+        self.assertEqual((on['requests'], off['requests']), (2, 1))
+
+    def test_statistics_switch_is_off_and_refuses_a_missing_or_non_boolean_value(self):
+        self.assertIs(api.statistics_enabled(), False)  # the committed api_football_config.json
+        for body in ({}, {'statistics_enabled': 'false'}, {'statistics_enabled': 0}):
+            path = self.root/'config.json'; path.write_text(json.dumps(body))
+            with self.assertRaises(ValueError):
+                api.statistics_enabled(path)
+        path.write_text(json.dumps({'statistics_enabled': True}))
+        self.assertIs(api.statistics_enabled(path), True)
+
     def test_collection_quarantines_duplicate_or_invalid_fixtures_and_stats(self):
         bad = match(3); bad['fixture']['status']['short'] = 'timestamp'
         client = self.client([(200, {}, api.dumps(envelope([match(), match(), bad])).encode())])
@@ -430,8 +473,15 @@ class ApiFootballTests(unittest.TestCase):
             with patch('collect_api_football_data.collect', return_value={'status': 'complete'}) as collect_mock:
                 self.assertEqual(main(args), 0)
                 self.assertEqual(collect_mock.call_args.args[2], [2024, 2023, 2022])
+                self.assertIs(collect_mock.call_args.kwargs['statistics'], False)  # api_football_config.json
                 report = json.loads((self.cache/'api_football/collection_status.json').read_text())
                 self.assertEqual(report['current_season_access'], 'NOT_REQUESTED')
+                self.assertIs(report['statistics_enabled'], False)
+                config = self.root/'config.json'; config.write_text(json.dumps({'statistics_enabled': True}))
+                self.assertEqual(main(args+['--config', str(config)]), 0)
+                self.assertIs(collect_mock.call_args.kwargs['statistics'], True)
+                config.write_text('{}')
+                self.assertEqual(main(args+['--config', str(config)]), 2)  # a missing switch stops the run
                 self.assertEqual(main(args+['--seasons', '2026']), 0)
                 self.assertEqual(collect_mock.call_args.args[2], [2026])
             with patch('collect_api_football_data.collect', return_value={'status': 'partial'}):

@@ -1,0 +1,5 @@
+{
+  "version": "api-football-collection-v1",
+  "statistics_enabled": false,
+  "statistics": "Whether the daily collector (collect_api_football_data.py, collect-api-football-data.yml) requests /fixtures/statistics. false since the cache clean-up of 3 Dec 2026 (Paul, cache audit decision 2, narrowed to statistics): nothing live reads statistics observations (augment_history reads match and quarantine observations, supplement_fixtures those and schedule observations), FotMob covers every API-Football xG value, and the remaining backlog was 2022/23 statistics without xG. The /fixtures requests and the match, quarantine and schedule observations are unchanged. Every committed statistics observation and response stays: C6X's input (scripts/extract_api_football_xg.py) until plan Phase 9 step 7 retires it. Each run records the setting in collection_status.json (statistics_enabled). true restores the earlier collection."
+}
