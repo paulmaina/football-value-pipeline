@@ -33,7 +33,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 615,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-03T08:57:52.263335+00:00",
+      "reviewed_at_utc": "2026-12-03T09:19:59.463188+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -67,7 +67,7 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 3.3551505155555557,
+      "age_hours": 3.723817141388889,
       "generated_at_utc": "2026-12-03T05:36:33.721479+00:00",
       "status": "WITHIN_24_HOURS",
       "upcoming_fixture_count": 42
@@ -86,7 +86,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 2
     },
-    "reviewed_at_utc": "2026-12-03T08:57:52.263335+00:00",
+    "reviewed_at_utc": "2026-12-03T09:19:59.463188+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.205984,
@@ -66884,7 +66884,7 @@
           "completed_matches": 90,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 3.3660231824999998,
+          "download_age_hours": 3.734689808333333,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-11-25",
           "latest_completed_utc": "2026-11-25T20:00:00+00:00",
@@ -67089,7 +67089,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-03T08:57:52Z",
+  "reviewed_at_utc": "2026-12-03T09:19:59Z",
   "snapshots": 120,
   "shortlist": {
     "brier": 0.199223,
