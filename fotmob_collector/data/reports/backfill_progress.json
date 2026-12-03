@@ -3,10 +3,10 @@
   "runs": [
     {
       "started_at_utc": "2026-12-01T16:50:46Z",
-      "requests": 8866,
+      "requests": 9435,
       "outcome": null,
       "reason": null,
-      "ended_at_utc": "2026-12-02T22:41:25Z"
+      "ended_at_utc": "2026-12-03T00:36:32Z"
     }
   ],
   "entries": {
@@ -333,38 +333,42 @@
     "UCL 2023/2024": {
       "league_key": "UCL",
       "season": "2023/2024",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 1408.2,
+      "requests": 119,
+      "fetched": 119,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T22:42:34Z"
     },
     "UCL 2024/2025": {
       "league_key": "UCL",
       "season": "2024/2025",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 2187.1,
+      "requests": 183,
+      "fetched": 183,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T23:06:20Z"
     },
     "UCL 2025/2026": {
       "league_key": "UCL",
       "season": "2025/2026",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 2167.2,
+      "requests": 183,
+      "fetched": 183,
+      "error": null,
+      "last_run_at_utc": "2026-12-02T23:43:06Z"
     },
     "UCL 2026/2027": {
       "league_key": "UCL",
       "season": "2026/2027",
-      "status": "pending",
-      "elapsed_seconds": 0.0,
-      "requests": 0,
-      "fetched": 0,
-      "error": null
+      "status": "done",
+      "elapsed_seconds": 993.3,
+      "requests": 84,
+      "fetched": 83,
+      "error": null,
+      "last_run_at_utc": "2026-12-03T00:19:34Z"
     },
     "UEL 2023/2024": {
       "league_key": "UEL",
@@ -422,17 +426,17 @@
     "UEL"
   ],
   "raw_mode": "gz",
-  "updated_at_utc": "2026-12-02T22:41:25Z",
+  "updated_at_utc": "2026-12-03T00:36:32Z",
   "totals": {
     "listed": 10278,
-    "stored": 9125,
+    "stored": 9693,
     "failed": 0,
     "served_other_match": 0,
-    "requests": 8866,
-    "elapsed_seconds": 106340.6,
-    "estimated_seconds_left": 13841.8,
-    "seconds_per_match": 12.01,
-    "raw_files": 8858,
-    "raw_bytes": 549735926
+    "requests": 9435,
+    "elapsed_seconds": 113096.4,
+    "estimated_seconds_left": 7019.0,
+    "seconds_per_match": 12.0,
+    "raw_files": 9426,
+    "raw_bytes": 587179987
   }
 }
