@@ -330,7 +330,7 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-No provider errors detected.
+- UEL: HTTPSConnectionPool(host='fixturedownload.com', port=443): Read timed out. (read timeout=40)
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded
