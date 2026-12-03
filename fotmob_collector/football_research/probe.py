@@ -146,6 +146,7 @@ def write_report(reports_dir: Path, entries: dict[str, dict[str, Any]], league_o
     reports_dir.mkdir(parents=True, exist_ok=True)
     json_path, md_path = reports_dir / f"{stem}.json", reports_dir / f"{stem}.md"
     report = merge_report(json_path, entries, league_order)
-    json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-    md_path.write_text(render_markdown(report), encoding="utf-8")
+    # newline="\n": the same bytes on Windows and Linux (line endings, 3 Dec 2026).
+    json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+    md_path.write_text(render_markdown(report), encoding="utf-8", newline="\n")
     return report, json_path, md_path
