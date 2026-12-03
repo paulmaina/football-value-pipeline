@@ -52,6 +52,18 @@ class GeneratedPathsCoveredTest(unittest.TestCase):
         uncovered = sorted(p for p, (text, eol) in attributes(tracked).items() if not covered(text, eol))
         self.assertEqual(uncovered, [], 'generated files git may convert: add a .gitattributes rule')
 
+    def test_this_checkout_holds_the_committed_line_endings(self):
+        """On the Windows job (core.autocrlf true) too: no -text file's working copy differs from its commit in line
+        endings. A checkout made before 3 Dec 2026 fails here until its one-time rewrite (docs/plan.md, Decisions)."""
+        listing = git(ROOT, 'ls-files', '--eol', '-z', '--', *GENERATED).stdout.decode().split('\0')
+        stale = []
+        for entry in filter(None, listing):
+            info, path = entry.split('\t', 1)
+            index, worktree, attr = info.split()[:3]
+            if attr == 'attr/-text' and index[2:] in ('lf', 'crlf', 'mixed') and worktree[2:] != index[2:]:
+                stale.append(f'{path} ({index} {worktree})')
+        self.assertEqual(stale[:20], [])
+
     def test_every_path_the_writers_and_publishers_commit_is_covered(self):
         import github_closing_odds as closing
         import model_activity
