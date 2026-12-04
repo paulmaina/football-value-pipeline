@@ -20,7 +20,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | per pick | 279 | -2.1% | -2.6% to -1.5% | 27% | 681 | +1.5% | -3.5% to +6.6% |
 | per fixture (a match's picks averaged) | 177 | -2.1% | -2.8% to -1.4% | 23% | 353 | +2.2% | -3.5% to +7.8% |
 
-695 picks on 361 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
+728 picks on 380 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Research v5 (C6) rollback check
 
@@ -38,8 +38,8 @@ C6 was too confident on these leagues' home sides in the holdout (home slope 0.7
 |---|---|---|---|---|---|---|
 | Eredivisie | 8 | 11 | 8 | 60.1% | 59.1% | 25.0% |
 | Primeira Liga | 4 | 7 | 4 | 53.5% | 52.5% | 25.0% |
-| Super Lig | 10 | 16 | 9 | 61.7% | 60.7% | 77.8% |
-| All three | 22 | 34 | 21 | 59.5% | 58.5% | 47.6% |
+| Super Lig | 13 | 20 | 9 | 61.7% | 60.7% | 77.8% |
+| All three | 25 | 38 | 21 | 59.5% | 58.5% | 47.6% |
 
 ## Research v6 (CE3n, UCL/UEL) rollback check
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 39 | 1439 | 0 | 226 | 0 | 0 |
+| 40 | 1508 | 0 | 226 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -85,7 +85,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 |---|---:|---:|---:|---:|
 | All selections | 681 | 478-198 | 70.2% | +1.5% |
 
-Unsettled / unverified entries: **14**.
+Unsettled / unverified entries: **47**.
 Whole-fixture 1X2 multiclass Brier (n=565): 0.5547
 
 ## First-prediction reference — historical comparison
@@ -161,6 +161,7 @@ Whole-fixture 1X2 multiclass Brier (n=565): 0.5547
 | 2026-12-02T00:30:31.706056+00:00 | 18 | 15-3 | 83.3% | +20.6% |
 | 2026-12-03T05:36:33.721479+00:00 | 2 | 1-1 | 50.0% | -26.0% |
 | 2026-12-04T06:22:25.062299+00:00 | 0 | 0-0 | — | — |
+| 2026-12-04T16:47:22.330225+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -346,7 +347,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
 | Bundesliga | 2026-11-29 | 1631 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| EPL | 2026-12-02 | 2029 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| EPL | 2026-12-03 | 2030 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Eredivisie | 2026-11-29 | 1656 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | LaLiga | 2026-12-02 | 2041 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Ligue1 | 2026-11-29 | 1788 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
@@ -356,7 +357,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-11-25 | 593 | 9 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-11-26 | 750 | 8 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 10, "exchange_quotes": 0, "missing_quote_age": 10, "quote_age_over_24h": 0, "costs_recorded": 10, "bookmakers": {"Pinnacle": 10}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 10, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 40, "exchange_quotes": 0, "missing_quote_age": 40, "quote_age_over_24h": 0, "costs_recorded": 40, "bookmakers": {"Pinnacle": 40}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 40, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 

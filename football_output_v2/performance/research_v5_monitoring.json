@@ -8,23 +8,23 @@
       "offer_excluded:older than 24h before kickoff": 4,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0009069487344371207,
+    "d_pow2_minus_d_log_loss": 0.0009069487560298071,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 226,
-      "domestic_records": 1439,
+      "domestic_records": 1508,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 39
+      "runs": 40
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.0008557097898023072,
-      0.006279074111311261
+      -0.0008557097539904683,
+      0.006279074107898501
     ],
     "log_loss": {
-      "D": 0.9127205093899332,
-      "D_pow2": 0.9136274581243704
+      "D": 0.9127205093958196,
+      "D_pow2": 0.9136274581518493
     },
     "matches": 97,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
@@ -40,12 +40,12 @@
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 1.6405467415655872,
-              "home": 0.4586251025572366
+              "away": 1.6405467415655874,
+              "home": 0.45862510255723665
             },
             "CE3n": {
-              "away": 2.459023353953612,
-              "home": 1.0831530051127476
+              "away": 2.4590233539536124,
+              "home": 1.0831530051127474
             }
           }
         },
@@ -63,11 +63,11 @@
           "slopes": {
             "CE": {
               "away": 1.5309570685011784,
-              "home": 0.17845457276154192
+              "home": 0.17845457276154203
             },
             "CE3n": {
               "away": 1.6809838956264394,
-              "home": 0.17743304916215702
+              "home": 0.1774330491621571
             }
           }
         },
@@ -89,7 +89,7 @@
         },
         "CE3n": {
           "away": 2.0376469547716742,
-          "home": 0.47510915517431845
+          "home": 0.4751091551743185
         }
       }
     },
@@ -111,9 +111,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.47619047619047616,
-      "fixtures": 22,
+      "fixtures": 25,
       "graded": 21,
-      "picks": 34,
+      "picks": 38,
       "v4_predicted_home_win": 0.5851431729709027,
       "v5_predicted_home_win": 0.5951413663380196
     },
@@ -136,9 +136,9 @@
       },
       "Super Lig": {
         "actual_home_win": 0.7777777777777778,
-        "fixtures": 10,
+        "fixtures": 13,
         "graded": 9,
-        "picks": 16,
+        "picks": 20,
         "v4_predicted_home_win": 0.606798096926421,
         "v5_predicted_home_win": 0.6165230134619288
       }
@@ -320,6 +320,20 @@
         "v5_p_home": 0.40141417420335473
       },
       {
+        "fixture": "Amed SK v Alanyaspor",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-05T13:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home -0.50",
+          "Home win"
+        ],
+        "picks": 2,
+        "v4_p_home": 0.6908345962575283,
+        "v5_p_home": 0.7070789684526163
+      },
+      {
         "fixture": "Amed SK v Çaykur Rizespor",
         "graded": true,
         "home_won": false,
@@ -346,6 +360,19 @@
         "picks": 2,
         "v4_p_home": 0.5544094744029388,
         "v5_p_home": 0.5655573359549193
+      },
+      {
+        "fixture": "Basaksehir v Fenerbahce",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-05T16:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home +1.25"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.40138155076250737,
+        "v5_p_home": 0.397087106107259
       },
       {
         "fixture": "Fenerbahce v Erzurum BB",
@@ -430,6 +457,19 @@
         "v5_p_home": 0.5180061414883499
       },
       {
+        "fixture": "Torku Konyaspor v Gazişehir Gaziantep",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-05T10:30:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.457574735866676,
+        "v5_p_home": 0.46075817310020806
+      },
+      {
         "fixture": "Trabzonspor v Eyüpspor",
         "graded": true,
         "home_won": true,
@@ -458,8 +498,8 @@
     },
     "eligible": true,
     "interval_95": [
-      -0.015878125272868842,
-      0.004118334232158036
+      -0.01587812527286883,
+      0.004118334232158044
     ],
     "log_loss": {
       "v4": 0.9530704241339721,
@@ -468,7 +508,7 @@
     "matches": 150,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.0007245532781703219,
+    "v5_minus_v4_log_loss": 0.000724553278170326,
     "weeks": 3
   },
   "ucl_live_check": {
