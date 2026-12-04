@@ -24,7 +24,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 220 graded picks with mean CLV -2.18% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-04T06:23:54.278820+00:00. Frozen v27 picks: 612.
+Reviewed 2026-12-04T16:16:45.900723+00:00. Frozen v27 picks: 612.
 
 **Mean CLV vs Pinnacle close:** -2.18% ± 0.54% (n=220). **Flat-stake profit per bet:** +1.27% ± 5.64% (n=598).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
