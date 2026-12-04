@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "29a83f5383a9afbf8cbe833e55dde3933cb7253b3ced2526151e27b01a9a5d93",
-  "training_as_of_utc": "2026-12-04T06:21:29.717221+00:00",
+  "training_as_of_utc": "2026-12-04T16:46:38.628606+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8713825234728195,
-    "audit_candidate_poisson_score": 0.8659754274595304,
-    "audit_gain": 0.005407096013289148,
-    "audit_gain_lower95": -0.002957397742412635,
+    "audit_baseline_poisson_score": 0.8713825234515417,
+    "audit_candidate_poisson_score": 0.8659754274440501,
+    "audit_gain": 0.005407096007491563,
+    "audit_gain_lower95": -0.002957397752936772,
     "audit_baseline_briers": [
-      0.5350175571459237,
-      0.19586125535875,
-      0.2134385775652955,
-      0.25348252654312636
+      0.5350175571432054,
+      0.19586125534993645,
+      0.21343857756128623,
+      0.25348252653477793
     ],
     "audit_candidate_briers": [
-      0.5380278027335639,
-      0.19534583230548244,
-      0.2104596907655272,
-      0.2521040295914183
+      0.5380278027308243,
+      0.19534583229939442,
+      0.21045969076282442,
+      0.25210402958598305
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-11-30",
   "fit_success": true,
-  "objective": 1453.3744796774495,
-  "base": 0.08346277768177342,
-  "home_adv": 0.17650207704536475,
+  "objective": 1452.4638367697348,
+  "base": 0.08343985632315676,
+  "home_adv": 0.176534104902434,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -128,10 +128,10 @@
       "away_best_score": 95.0
     }
   ],
-  "additional_event_odds_calls_used_before_this_league": 5,
+  "additional_event_odds_calls_used_before_this_league": 20,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 0,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
@@ -140,12 +140,18 @@
       "home_team": "Nacional",
       "away_team": "Benfica",
       "kickoff_utc": "2026-12-05T15:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1641277229",
@@ -226,13 +232,14 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 0,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3,
-    "ANCHORED_MAIN": 4
+    "ANCHORED_ALTERNATE": 1,
+    "ANCHORED_MAIN": 3,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

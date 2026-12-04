@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "8ed4c3aa16aa903c458c91e77e5eb1e454027ed41904ab79a106cfc7dd90a8af",
-  "training_as_of_utc": "2026-12-04T06:20:52.935496+00:00",
+  "training_sha256": "035bceb59e3afcfcc219d07f2f43c675f0e18b763fb237f118ad6e8e68421d58",
+  "training_as_of_utc": "2026-12-04T16:46:11.638706+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 141,
-    "bbs_added_results": 2,
+    "bbs_added_results": 0,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -64,21 +64,21 @@
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8214522681132316,
-    "audit_candidate_poisson_score": 0.8233903194225993,
-    "audit_gain": -0.0019380513093677498,
-    "audit_gain_lower95": -0.011658794336323542,
+    "audit_baseline_poisson_score": 0.8214712411607219,
+    "audit_candidate_poisson_score": 0.8234063766969278,
+    "audit_gain": -0.0019351355362059453,
+    "audit_gain_lower95": -0.01165242170900565,
     "audit_baseline_briers": [
-      0.5580834120212657,
-      0.18477494270553435,
-      0.2050932305301216,
-      0.24741997311550198
+      0.5580756536930078,
+      0.18478027750291912,
+      0.20509320101607306,
+      0.24743134982383921
     ],
     "audit_candidate_briers": [
-      0.5670294663187817,
-      0.1832556701569557,
-      0.20604730795681178,
-      0.24446853875176067
+      0.5670204090417128,
+      0.1832621429776107,
+      0.20604865469658554,
+      0.24448142214583327
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-02",
   "fit_success": true,
-  "objective": 1861.012608339456,
-  "base": 0.11151977689291144,
-  "home_adv": 0.2584033972770004,
-  "rho": -0.02822251202696077,
+  "objective": 1859.846177291608,
+  "base": 0.11152474887485109,
+  "home_adv": 0.25841083801093445,
+  "rho": -0.028191674665252523,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -128,7 +128,7 @@
   "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 0,
+  "additional_event_odds_calls_used_before_this_league": 5,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 1,
@@ -159,10 +159,16 @@
       "home_team": "Real Racing Club de Santander",
       "away_team": "Deportivo La Coruna",
       "kickoff_utc": "2026-12-05T13:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -172,10 +178,16 @@
       "home_team": "Rayo Vallecano",
       "away_team": "Levante",
       "kickoff_utc": "2026-12-05T15:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -258,13 +270,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 3,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 3,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 8
+    "ANCHORED_ALTERNATE": 3,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 6
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "6f572ce07e8c0edee111853d976e08f9c2c9f1c7f093b6aff89b33ce2adeaa3c",
-  "training_as_of_utc": "2026-12-04T06:21:24.704900+00:00",
+  "training_as_of_utc": "2026-12-04T16:46:35.465280+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.6493272023050695,
-    "audit_candidate_poisson_score": 0.6401594851953676,
-    "audit_gain": 0.009167717109701878,
-    "audit_gain_lower95": -0.0019144708911099317,
+    "audit_baseline_poisson_score": 0.649326375586404,
+    "audit_candidate_poisson_score": 0.6401585605268565,
+    "audit_gain": 0.009167815059547557,
+    "audit_gain_lower95": -0.001913538614065721,
     "audit_baseline_briers": [
-      0.6341872040881794,
-      0.10729055317535298,
-      0.28198061079239706,
-      0.22606353497597229
+      0.6341905233398386,
+      0.10729062109788409,
+      0.28198015416331973,
+      0.2260635139798573
     ],
     "audit_candidate_briers": [
-      0.6304150940556441,
-      0.10710514396629171,
-      0.28023458740030843,
-      0.21972576962652846
+      0.6304180675361045,
+      0.10710497849344977,
+      0.2802335002705969,
+      0.21972559603420677
     ],
     "audit_brier_order": [
       "1x2",
@@ -82,10 +82,10 @@
   },
   "training_end": "2026-11-29",
   "fit_success": true,
-  "objective": 1655.5932094869574,
-  "base": 0.312592558168636,
-  "home_adv": 0.16412286430165451,
-  "rho": -0.06613866335992132,
+  "objective": 1654.5557298594858,
+  "base": 0.3126193648961768,
+  "home_adv": 0.16409969649965436,
+  "rho": -0.06613411134508762,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -116,7 +116,7 @@
   "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 4,
+  "additional_event_odds_calls_used_before_this_league": 18,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 1,
@@ -147,10 +147,16 @@
       "home_team": "Willem II",
       "away_team": "Feyenoord",
       "kickoff_utc": "2026-12-05T15:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -246,13 +252,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 8
+    "ANCHORED_ALTERNATE": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 7
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
