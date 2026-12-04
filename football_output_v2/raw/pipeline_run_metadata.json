@@ -10,10 +10,10 @@
     "requests": "2.34.2",
     "scipy": "1.18.1"
   },
-  "generated_at_utc": "2026-12-03T05:36:33.721479+00:00",
-  "model_code_sha256": "19df5501c292662e68341b402c36a399693fedd28537e91c123030703fdbd30d",
+  "generated_at_utc": "2026-12-04T06:22:25.062299+00:00",
+  "model_code_sha256": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
   "model_component_sha256": {
-    "api_football_data.py": "4b5dfbac002f41433019fc516cdf71e33acb97ab60938b27ebbf52a48451e315",
+    "api_football_data.py": "100c4c557eabdf5981eb8527ca63d344378f86f13bba07a48498cfa129d397c6",
     "api_football_integration.py": "c4c065b4a52d24a65a368a074aee936b3769ba700bb834575993bf70a48a1769",
     "api_key_config.py": "8878b5b7ec9ead4ebcde8f330416f29e8ecef4f59e25e12be9f43481faf3cf68",
     "asian_handicap.py": "284a9e7d6fbbf41b0eb2c6a2da7b6e04351ab041232711e753eb7a4229239de6",
@@ -28,7 +28,7 @@
     "dc_decay_validation.py": "26ca9299789c00051c20b974e22583035b45e8b0acd6d06145415b93b981b2a7",
     "double_chance.py": "0c113db43dff86b4398afeee97898a51a33370695bccb2ba51a91361804ad1e8",
     "elo_ratings.py": "e74edd69c0f90f6e22b0be61a2b88d6e4cea9cca60c88efeb579c7090ff9bc0d",
-    "football_value_pipeline_v2_standalone.py": "19df5501c292662e68341b402c36a399693fedd28537e91c123030703fdbd30d",
+    "football_value_pipeline_v2_standalone.py": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
     "goal_market_validation.py": "2d5a3b8058fa981a05c1652f44dfedd56082fff29daab8ad71aac9f2912822f7",
     "historical_benchmark.py": "05a05def03af17cf7d71c86dc44b875f680023d3e7b7d53a040e1c5222d3b474",
     "league_registry.py": "0262fa6ca185244b413628ad5a74607ce44f224608c8f5f60079916bf66c260b",
@@ -55,6 +55,6 @@
     "ucl_training.py": "1acf2d45aa2b85afda071d0871e24b2ca3f9b0f951959d6c60ca5ed97f379d47",
     "win_first_shortlist.py": "13a189d481338e75ee2f386a6de316df0ca9b73d8a96e8d5b9cdc3de91c59bb8"
   },
-  "predictions_sha256": "e7e28bec19d5e1e9ed0c038d8462c968ec881ced523511ca68740a69c238cd93",
+  "predictions_sha256": "646bd761ffd5150fcf829856c87d9a0d4d6191e7453341594b6e9d89273c9b73",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28"
 }

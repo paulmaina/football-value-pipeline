@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "1c1112d45094fdf86116d0ce7ddfd76f8a7baa672d589e8b6749c50df360a007",
-  "training_as_of_utc": "2026-12-03T05:35:50.613041+00:00",
+  "training_as_of_utc": "2026-12-04T06:21:12.774941+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 108,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-03",
+    "cutoff_date": "2026-12-04",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1786,
-    "tune_start_date": "2025-12-04",
-    "audit_start_date": "2026-06-04",
+    "tune_start_date": "2025-12-05",
+    "audit_start_date": "2026-06-05",
     "training_shot_matches": 1498,
     "tuning_matches": 180,
     "audit_matches": 103,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8416360774647353,
-    "audit_candidate_poisson_score": 0.836357654185275,
-    "audit_gain": 0.005278423279460376,
-    "audit_gain_lower95": -0.0010151798640908997,
+    "audit_baseline_poisson_score": 0.841644742086868,
+    "audit_candidate_poisson_score": 0.8363649460951774,
+    "audit_gain": 0.0052797959916905945,
+    "audit_gain_lower95": -0.0010107385962500684,
     "audit_baseline_briers": [
-      0.5773080507325106,
-      0.16126786914680916,
-      0.23405386098228673,
-      0.24323715064968934
+      0.5773048703770076,
+      0.16127458644141995,
+      0.23405406618935234,
+      0.24323624808450803
     ],
     "audit_candidate_briers": [
-      0.57656605854963,
-      0.1599731459811895,
-      0.2309102623328295,
-      0.241263953273192
+      0.5765650537382365,
+      0.15997792419143783,
+      0.2309103100464552,
+      0.24126341934806514
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-11-29",
   "fit_success": true,
-  "objective": 1611.4385500023457,
-  "base": 0.2076770297257781,
-  "home_adv": 0.19321242872341846,
-  "rho": -0.04214097004861281,
+  "objective": 1609.0404027096681,
+  "base": 0.20770485993678356,
+  "home_adv": 0.19323620408020137,
+  "rho": -0.042149154768566836,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,7 +114,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-29",
-    "days_since_latest_result": 4,
+    "days_since_latest_result": 5,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -124,10 +124,10 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 6,
+  "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 1,
+  "additional_event_odds_calls_used_before_this_league": 3,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -139,10 +139,16 @@
       "home_team": "Toulouse",
       "away_team": "Paris Saint-Germain",
       "kickoff_utc": "2026-12-04T19:45:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -210,22 +216,62 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640957654",
+      "event_id": "1640957654",
+      "home_team": "Troyes",
+      "away_team": "Lyon",
+      "kickoff_utc": "2026-12-06T14:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640969479",
+      "event_id": "1640969479",
+      "home_team": "Rennes",
+      "away_team": "Brest",
+      "kickoff_utc": "2026-12-06T16:15:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1640969480",
+      "event_id": "1640969480",
+      "home_team": "Marseille",
+      "away_team": "Nice",
+      "kickoff_utc": "2026-12-06T19:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 0,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
-    "ANCHORED_MAIN": 2
+    "ANCHORED_ALTERNATE": 1,
+    "ANCHORED_MAIN": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 6
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 6
+    "none": 9
   },
   "legacy_comparison_status": {
-    "None": 6
+    "None": 9
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
