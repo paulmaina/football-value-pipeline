@@ -1,23 +1,9 @@
 {
   "already_complete_fixtures": 0,
-  "checked_at_utc": "2026-12-04T19:39:36.132579+00:00",
+  "checked_at_utc": "2026-12-04T19:54:30.218982+00:00",
   "coverage_checks": [
     {
-      "event_id": "1640831620",
-      "missing_required_quotes": [],
-      "requested_markets": [
-        "alternate_spreads",
-        "draw_no_bet",
-        "h2h",
-        "spreads",
-        "totals"
-      ],
-      "returned_bookmakers": [
-        "pinnacle"
-      ]
-    },
-    {
-      "event_id": "1640836422",
+      "event_id": "1640822641",
       "missing_required_quotes": [],
       "requested_markets": [
         "alternate_spreads",
@@ -32,14 +18,14 @@
     }
   ],
   "daily_request_cap": 100,
-  "daily_requests": 13,
-  "eligible_fixtures": 2,
+  "daily_requests": 15,
+  "eligible_fixtures": 1,
   "errors": [],
   "reason": "CHECKED_ELIGIBLE_FIXTURES",
   "request_limit": 10,
-  "requests": 2,
+  "requests": 1,
   "reservation_allowance": 10,
-  "reservation_id": "actions-47369339840-1-4",
-  "reservation_used": 2,
-  "written": 2
+  "reservation_id": "actions-47369339840-1-5",
+  "reservation_used": 1,
+  "written": 1
 }
