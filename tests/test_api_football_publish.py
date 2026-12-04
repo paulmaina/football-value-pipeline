@@ -1,4 +1,5 @@
 """Publishing preserves concurrent source updates and durable free-plan accounting."""
+from datetime import timedelta
 from pathlib import Path
 import shutil
 import tempfile
@@ -6,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from bbs_data import Store, atomic_json
-from publish_api_football_data import publish, git
+from publish_api_football_data import STATUS_ONLY, publish, git
 from tests.test_api_football import NOW, match
 from api_football_data import normal_match
 
@@ -51,6 +52,38 @@ class PublishTests(unittest.TestCase):
         shutil.rmtree(self.cache)  # Remove generated untracked files in this temporary clone.
         git(self.repo, 'pull', '--ff-only')
         publish(self.repo)  # No-op publication is safe too.
+
+    def published_and_pulled(self):
+        """Publish the setUp run, then bring this checkout level with main (the next run's starting point)."""
+        self.assertEqual(publish(self.repo), 'committed')
+        shutil.rmtree(self.cache)  # Generated untracked files; main now holds the same bytes.
+        git(self.repo, 'pull', '--ff-only')
+        return git(self.remote, 'rev-parse', 'main').stdout.strip()
+
+    def test_status_only_run_makes_no_commit(self):
+        head = self.published_and_pulled()
+        later = NOW + timedelta(hours=8)
+        atomic_json(self.cache/'collection_status.json', {'collected_at_utc': later.isoformat(), 'status': 'complete'})
+        self.assertEqual(publish(self.repo), STATUS_ONLY)
+        self.assertEqual(git(self.remote, 'rev-parse', 'main').stdout.strip(), head)
+        from publish_api_football_data import main
+        with patch('builtins.print') as printed:
+            main(['--repo', str(self.repo)])
+        printed.assert_called_once_with('API-Football publication: status only: not committed')
+        self.assertEqual(git(self.remote, 'rev-parse', 'main').stdout.strip(), head)
+
+    def test_new_observations_are_committed_with_the_status(self):
+        head = self.published_and_pulled()
+        later = NOW + timedelta(hours=8)
+        Store(self.cache/'state').put('match', 'EPL', '2', later.isoformat(),
+                                      normal_match(match(entity=2), 'EPL', 2026, later.isoformat()))
+        atomic_json(self.cache/'collection_status.json', {'collected_at_utc': later.isoformat(), 'status': 'complete'})
+        self.assertEqual(publish(self.repo), 'committed')
+        changed = git(self.remote, 'diff', '--name-only', head, 'main').stdout.split()
+        self.assertIn('.football_cache/api_football/collection_status.json', changed)
+        self.assertEqual(len([name for name in changed if '/state/observations/match/' in name]), 1)
+        committed = git(self.remote, 'show', 'main:.football_cache/api_football/collection_status.json').stdout
+        self.assertIn(later.isoformat(), committed)
 
     def test_failed_push_without_race_retains_recoverable_state(self):
         def denied(where, *args, **kwargs):

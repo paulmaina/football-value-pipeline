@@ -745,6 +745,7 @@ class CoverageReporter:
         output_dir.mkdir(parents=True, exist_ok=True)
         json_path = output_dir / f"{stem}.json"
         md_path = output_dir / f"{stem}.md"
-        json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
-        md_path.write_text(self.render_markdown(report), encoding="utf-8")
+        # newline="\n": the same bytes on Windows and Linux (line endings, 3 Dec 2026).
+        json_path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8", newline="\n")
+        md_path.write_text(self.render_markdown(report), encoding="utf-8", newline="\n")
         return json_path, md_path

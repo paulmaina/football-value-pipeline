@@ -38,8 +38,11 @@ for 30 days; valid historical statistics are retained without routine weekly
 downloads. Unavailable historical statistics retry after seven days, allowing
 other matches to be attempted on intervening passes.
 
-Review `.football_cache/api_football/collection_status.json` and the Actions
-summary. Reports give fixture totals, saved statistics, requested seasons and safe
+Review the Actions summary, which holds each run's full
+`.football_cache/api_football/collection_status.json`. The committed copy changes
+only with a run that publishes something else too: a run whose only change is that
+file commits nothing, and its log says "status only: not committed" (3 Dec 2026).
+Reports give fixture totals, saved statistics, requested seasons and safe
 query failure categories such as `PLAN_RESTRICTED`. Arbitrary provider error text
 and credentials are never saved. Partial coverage produces an Actions warning;
 a green workflow means collection state was safely published, not that every query
