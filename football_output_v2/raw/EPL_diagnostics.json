@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "a59cb31c370aa21ce85c390a6a603eb31639edac4fb8a17160becf38f729fda3",
-  "training_as_of_utc": "2026-12-04T16:46:04.012344+00:00",
+  "training_sha256": "87bb0835a9fa014fa0771061240bbdef32a7119ecc582ca5700fe32cf230aa99",
+  "training_as_of_utc": "2026-12-05T10:36:06.366635+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 130,
-    "bbs_added_results": 1,
+    "bbs_added_results": 0,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-04",
+    "cutoff_date": "2026-12-05",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2029,
-    "tune_start_date": "2025-12-05",
-    "audit_start_date": "2026-06-05",
+    "tune_start_date": "2025-12-06",
+    "audit_start_date": "2026-06-06",
     "training_shot_matches": 1659,
     "tuning_matches": 240,
     "audit_matches": 121,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9202603466295937,
-    "audit_candidate_poisson_score": 0.9136345115266616,
-    "audit_gain": 0.006625835102932021,
-    "audit_gain_lower95": -0.0017324869982277657,
+    "audit_baseline_poisson_score": 0.9201081888250218,
+    "audit_candidate_poisson_score": 0.9134594329378359,
+    "audit_gain": 0.006648755887185831,
+    "audit_gain_lower95": -0.0016575707173572412,
     "audit_baseline_briers": [
-      0.6195463723141309,
-      0.15871224678348494,
-      0.22405789041611107,
-      0.2643921857515336
+      0.6196588950040998,
+      0.15884964301296797,
+      0.22391229494424608,
+      0.26455898278570167
     ],
     "audit_candidate_briers": [
-      0.621376203878001,
-      0.15771586747705563,
-      0.22215539685262506,
-      0.2606296011904493
+      0.6213293958416123,
+      0.15782562024717353,
+      0.2220368396920579,
+      0.26074633273524445
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-03",
   "fit_success": true,
-  "objective": 1914.1499296463057,
-  "base": 0.21180847262781025,
-  "home_adv": 0.18926346938110883,
-  "rho": -0.0678589925586564,
+  "objective": 1912.0973931420758,
+  "base": 0.21171395373239496,
+  "home_adv": 0.18929346568093416,
+  "rho": -0.06786796208346028,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -115,7 +115,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-03",
-    "days_since_latest_result": 1,
+    "days_since_latest_result": 2,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -131,7 +131,7 @@
   "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 0,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
@@ -235,12 +235,18 @@
       "home_team": "Nottingham Forest",
       "away_team": "Brighton",
       "kickoff_utc": "2026-12-05T17:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1641290955",
@@ -248,10 +254,16 @@
       "home_team": "Brentford",
       "away_team": "Manchester City",
       "kickoff_utc": "2026-12-05T20:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -295,14 +307,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 5,
+  "additional_odds_in_window_linked_fixtures": 7,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 5,
+  "additional_event_odds_calls_this_league": 7,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 5,
-    "ANCHORED_MAIN": 4,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "ANCHORED_ALTERNATE": 6,
+    "ANCHORED_MAIN": 4
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

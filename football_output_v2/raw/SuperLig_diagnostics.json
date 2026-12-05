@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "d28287ae1128336aefca46f3c7b0d1ebf4ae6b5e2e11665a934ae1a46b205179",
-  "training_as_of_utc": "2026-12-04T16:46:41.539241+00:00",
+  "training_as_of_utc": "2026-12-05T10:36:39.883344+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-04",
+    "cutoff_date": "2026-12-05",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,30 +44,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1836,
-    "tune_start_date": "2025-12-05",
-    "audit_start_date": "2026-06-05",
-    "training_shot_matches": 1539,
-    "tuning_matches": 180,
-    "audit_matches": 100,
-    "audit_matchdays": 43,
+    "tune_start_date": "2025-12-06",
+    "audit_start_date": "2026-06-06",
+    "training_shot_matches": 1540,
+    "tuning_matches": 179,
+    "audit_matches": 103,
+    "audit_matchdays": 44,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8141748462500462,
-    "audit_candidate_poisson_score": 0.810282191455554,
-    "audit_gain": 0.0038926547944921897,
-    "audit_gain_lower95": -0.007455674045086884,
+    "audit_baseline_poisson_score": 0.8217617484789556,
+    "audit_candidate_poisson_score": 0.815086342389046,
+    "audit_gain": 0.006675406089909575,
+    "audit_gain_lower95": -0.004098490336589401,
     "audit_baseline_briers": [
-      0.554468274501657,
-      0.17590084211065193,
-      0.21895872393492286,
-      0.25174364521748943
+      0.5660513860366365,
+      0.18135097897245278,
+      0.2156600024948297,
+      0.24713237244364844
     ],
     "audit_candidate_briers": [
-      0.557133878342141,
-      0.17411982485377425,
-      0.21438526068694105,
-      0.25186161443326843
+      0.5660694427389659,
+      0.17881308693824893,
+      0.21037614447641856,
+      0.2480707266491335
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-11-30",
   "fit_success": true,
-  "objective": 1680.6025475628655,
-  "base": 0.14303076428460088,
-  "home_adv": 0.2263931380742334,
-  "rho": -0.07744665379565627,
+  "objective": 1678.8006050227386,
+  "base": 0.14287742102171427,
+  "home_adv": 0.22642532659702747,
+  "rho": -0.07743944567103699,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -104,7 +104,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-30",
-    "days_since_latest_result": 4,
+    "days_since_latest_result": 5,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -114,47 +114,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 8,
+  "live_odds_matched": 7,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 21,
+  "additional_event_odds_calls_used_before_this_league": 32,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 3,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641196331",
-      "event_id": "1641196331",
-      "home_team": "Galatasaray",
-      "away_team": "Caykur Rizespor",
-      "kickoff_utc": "2026-12-04T17:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641268521",
-      "event_id": "1641268521",
-      "home_team": "Torku Konyaspor",
-      "away_team": "Gazi\u015fehir Gaziantep",
-      "kickoff_utc": "2026-12-05T10:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1641277205",
       "event_id": "1641277205",
@@ -199,12 +167,18 @@
       "home_team": "Erzurum BB",
       "away_team": "Kocaelispor",
       "kickoff_utc": "2026-12-06T10:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1641374544",
@@ -244,6 +218,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641409778",
+      "event_id": "1641409778",
+      "home_team": "Kasimpasa SK",
+      "away_team": "Goztepe",
+      "kickoff_utc": "2026-12-07T17:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 3,
@@ -251,16 +238,16 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 3,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
-    "ANCHORED_MAIN": 2,
-    "ANCHORED_ALTERNATE": 2
+    "ANCHORED_ALTERNATE": 3,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 8
+    "none": 7
   },
   "legacy_comparison_status": {
-    "None": 8
+    "None": 7
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

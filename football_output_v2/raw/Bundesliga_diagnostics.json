@@ -1,6 +1,6 @@
 {
   "league": "Bundesliga",
-  "training_matches": 1631,
+  "training_matches": 1632,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "e605bf454e872a60585349a012b4064120e2c99cb76b23e097a756e206eb0a78",
-  "training_as_of_utc": "2026-12-04T16:46:16.218557+00:00",
+  "training_sha256": "3af2a68245a5ca26128e35b11b4a71d3ee8899c11f055390a948096a4afb5c05",
+  "training_as_of_utc": "2026-12-05T10:36:18.311243+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 99,
-    "bbs_added_results": 0,
+    "bbs_confirmed_rows": 100,
+    "bbs_added_results": 1,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-04",
+    "cutoff_date": "2026-12-05",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1628,
-    "tune_start_date": "2025-12-05",
-    "audit_start_date": "2026-06-05",
-    "training_shot_matches": 1331,
-    "tuning_matches": 198,
+    "tune_start_date": "2025-12-06",
+    "audit_start_date": "2026-06-06",
+    "training_shot_matches": 1332,
+    "tuning_matches": 197,
     "audit_matches": 91,
     "audit_matchdays": 33,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7055691452865112,
-    "audit_candidate_poisson_score": 0.6924836695089058,
-    "audit_gain": 0.013085475777605327,
-    "audit_gain_lower95": -0.007213791137699292,
+    "audit_baseline_poisson_score": 0.7053012869672493,
+    "audit_candidate_poisson_score": 0.6922008145887883,
+    "audit_gain": 0.013100472378460903,
+    "audit_gain_lower95": -0.007180538345471627,
     "audit_baseline_briers": [
-      0.5898934075578554,
-      0.15605468386297439,
-      0.27548724649171336,
-      0.23936510681167136
+      0.5896458971105659,
+      0.15624088039322215,
+      0.2756493204346477,
+      0.23908262334941244
     ],
     "audit_candidate_briers": [
-      0.5860725866895097,
-      0.15463995299349018,
-      0.26982848170716495,
-      0.24057537645663812
+      0.5858654760747738,
+      0.15476594731267274,
+      0.26995300949185763,
+      0.24035926369702748
     ],
     "audit_brier_order": [
       "1x2",
@@ -91,12 +91,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-11-29",
+  "training_end": "2026-12-04",
   "fit_success": true,
-  "objective": 1613.0736251748856,
-  "base": 0.2460623518929923,
-  "home_adv": 0.23895274012246748,
-  "rho": -0.08162884315752897,
+  "objective": 1614.2039968366685,
+  "base": 0.23981182531407877,
+  "home_adv": 0.2384632271480574,
+  "rho": -0.07748526148224909,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -105,16 +105,16 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 1631,
+    "matches": 1632,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-11-29"
+    "last_match_date": "2026-12-04"
   },
   "training_data_health": {
-    "training_end": "2026-11-29",
-    "days_since_latest_result": 5,
+    "training_end": "2026-12-04",
+    "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -124,34 +124,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 9,
+  "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 8,
+  "additional_event_odds_calls_used_before_this_league": 11,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640941332",
-      "event_id": "1640941332",
-      "home_team": "Bayern Munich",
-      "away_team": "Paderborn",
-      "kickoff_utc": "2026-12-04T19:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640973263",
       "event_id": "1640973263",
@@ -253,10 +234,16 @@
       "home_team": "Eintracht Frankfurt",
       "away_team": "Werder Bremen",
       "kickoff_utc": "2026-12-05T17:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -292,16 +279,16 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 6,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 5,
-    "ANCHORED_ALTERNATE": 3,
+    "ANCHORED_ALTERNATE": 4,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 9
+    "none": 8
   },
   "legacy_comparison_status": {
-    "None": 9
+    "None": 8
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
