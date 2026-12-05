@@ -1,9 +1,65 @@
 {
   "already_complete_fixtures": 0,
-  "checked_at_utc": "2026-12-05T18:54:03.445848+00:00",
+  "checked_at_utc": "2026-12-05T19:39:39.451670+00:00",
   "coverage_checks": [
     {
-      "event_id": "1640973683",
+      "event_id": "1640923443",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1640923551",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1640923442",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1640923440",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1640923441",
       "missing_required_quotes": [],
       "requested_markets": [
         "alternate_spreads",
@@ -18,14 +74,14 @@
     }
   ],
   "daily_request_cap": 100,
-  "daily_requests": 43,
-  "eligible_fixtures": 1,
+  "daily_requests": 49,
+  "eligible_fixtures": 5,
   "errors": [],
   "reason": "CHECKED_ELIGIBLE_FIXTURES",
-  "request_limit": 10,
-  "requests": 1,
-  "reservation_allowance": 10,
-  "reservation_id": "actions-47532195097-1-10",
-  "reservation_used": 1,
-  "written": 1
+  "request_limit": 15,
+  "requests": 5,
+  "reservation_allowance": 15,
+  "reservation_id": "actions-47532195097-1-11",
+  "reservation_used": 5,
+  "written": 5
 }
