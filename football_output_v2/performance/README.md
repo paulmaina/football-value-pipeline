@@ -20,7 +20,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | per pick | 289 | -2.1% | -2.6% to -1.6% | 27% | 689 | +1.3% | -3.7% to +6.3% |
 | per fixture (a match's picks averaged) | 183 | -2.1% | -2.8% to -1.4% | 22% | 358 | +2.0% | -3.6% to +7.6% |
 
-752 picks on 397 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
+772 picks on 409 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Research v5 (C6) rollback check
 
@@ -36,10 +36,10 @@ C6 was too confident on these leagues' home sides in the holdout (home slope 0.7
 
 | League | Matches | Picks | Graded | v5 predicted home win | v4 on the same forecasts | Actual home win |
 |---|---|---|---|---|---|---|
-| Eredivisie | 8 | 11 | 8 | 60.1% | 59.1% | 25.0% |
-| Primeira Liga | 5 | 8 | 4 | 53.5% | 52.5% | 25.0% |
-| Super Lig | 13 | 20 | 9 | 61.7% | 60.7% | 77.8% |
-| All three | 26 | 39 | 21 | 59.5% | 58.5% | 47.6% |
+| Eredivisie | 10 | 13 | 8 | 60.1% | 59.1% | 25.0% |
+| Primeira Liga | 5 | 9 | 4 | 53.5% | 52.5% | 25.0% |
+| Super Lig | 15 | 22 | 9 | 61.7% | 60.7% | 77.8% |
+| All three | 30 | 44 | 21 | 59.5% | 58.5% | 47.6% |
 
 ## Research v6 (CE3n, UCL/UEL) rollback check
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 41 | 1575 | 0 | 231 | 0 | 0 |
+| 42 | 1633 | 0 | 231 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -85,7 +85,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 |---|---:|---:|---:|---:|
 | All selections | 689 | 483-201 | 70.1% | +1.3% |
 
-Unsettled / unverified entries: **63**.
+Unsettled / unverified entries: **83**.
 Whole-fixture 1X2 multiclass Brier (n=570): 0.5549
 
 ## First-prediction reference — historical comparison
@@ -163,6 +163,7 @@ Whole-fixture 1X2 multiclass Brier (n=570): 0.5549
 | 2026-12-04T06:22:25.062299+00:00 | 1 | 0-1 | 0.0% | -100.0% |
 | 2026-12-04T16:47:22.330225+00:00 | 7 | 5-2 | 71.4% | -5.6% |
 | 2026-12-05T10:37:21.292971+00:00 | 0 | 0-0 | — | — |
+| 2026-12-05T14:48:21.409757+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -358,7 +359,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-11-25 | 593 | 10 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-11-26 | 750 | 9 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 55, "exchange_quotes": 0, "missing_quote_age": 55, "quote_age_over_24h": 0, "costs_recorded": 55, "bookmakers": {"Pinnacle": 55}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 55, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 54, "exchange_quotes": 0, "missing_quote_age": 54, "quote_age_over_24h": 0, "costs_recorded": 54, "bookmakers": {"Pinnacle": 54}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 54, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 

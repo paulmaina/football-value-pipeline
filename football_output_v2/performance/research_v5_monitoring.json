@@ -12,10 +12,10 @@
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 231,
-      "domestic_records": 1575,
+      "domestic_records": 1633,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 41
+      "runs": 42
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -111,18 +111,18 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.47619047619047616,
-      "fixtures": 26,
+      "fixtures": 30,
       "graded": 21,
-      "picks": 39,
+      "picks": 44,
       "v4_predicted_home_win": 0.5851431729709027,
       "v5_predicted_home_win": 0.5951413663380196
     },
     "by_league": {
       "Eredivisie": {
         "actual_home_win": 0.25,
-        "fixtures": 8,
+        "fixtures": 10,
         "graded": 8,
-        "picks": 11,
+        "picks": 13,
         "v4_predicted_home_win": 0.5907155040895228,
         "v5_predicted_home_win": 0.6011445509083801
       },
@@ -130,15 +130,15 @@
         "actual_home_win": 0.25,
         "fixtures": 5,
         "graded": 4,
-        "picks": 8,
+        "picks": 9,
         "v4_predicted_home_win": 0.5252749318337468,
         "v5_predicted_home_win": 0.5350262911685024
       },
       "Super Lig": {
         "actual_home_win": 0.7777777777777778,
-        "fixtures": 13,
+        "fixtures": 15,
         "graded": 9,
-        "picks": 20,
+        "picks": 22,
         "v4_predicted_home_win": 0.606798096926421,
         "v5_predicted_home_win": 0.6165230134619288
       }
@@ -156,6 +156,19 @@
         "picks": 1,
         "v4_p_home": 0.7079324670932009,
         "v5_p_home": 0.7235116802851204
+      },
+      {
+        "fixture": "Ajax v FC Utrecht",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-06T13:30:00+00:00",
+        "league": "Eredivisie",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.5954451769136447,
+        "v5_p_home": 0.6093025382721976
       },
       {
         "fixture": "SC Cambuur v Sparta Rotterdam",
@@ -211,6 +224,19 @@
         "picks": 1,
         "v4_p_home": 0.6394886218410626,
         "v5_p_home": 0.6561165871214081
+      },
+      {
+        "fixture": "Heerenveen v SC Cambuur",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-06T11:15:00+00:00",
+        "league": "Eredivisie",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.523205714587876,
+        "v5_p_home": 0.5319540347660875
       },
       {
         "fixture": "PSV v Go Ahead Eagles",
@@ -285,11 +311,12 @@
         "kickoff_utc": "2026-12-05T20:30:00+00:00",
         "league": "Primeira Liga",
         "markets": [
+          "Asian Handicap Home -0.75",
           "Home win"
         ],
-        "picks": 1,
-        "v4_p_home": 0.574998949681488,
-        "v5_p_home": 0.5867815550563408
+        "picks": 2,
+        "v4_p_home": 0.6358786502216963,
+        "v5_p_home": 0.6495457786739542
       },
       {
         "fixture": "Gil Vicente v Estoril",
@@ -384,8 +411,21 @@
           "Asian Handicap Home +1.25"
         ],
         "picks": 1,
-        "v4_p_home": 0.40140410616119576,
-        "v5_p_home": 0.39711250377194235
+        "v4_p_home": 0.4014025084912264,
+        "v5_p_home": 0.3971107149122931
+      },
+      {
+        "fixture": "Besiktas v Samsunspor",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-06T13:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.6424831084287762,
+        "v5_p_home": 0.6568232556088243
       },
       {
         "fixture": "Fenerbahce v Erzurum BB",
@@ -427,6 +467,19 @@
         "picks": 2,
         "v4_p_home": 0.7241470520555653,
         "v5_p_home": 0.7397181058425233
+      },
+      {
+        "fixture": "Genclerbirligi SK v Eyupspor",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-06T13:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.5595639720601263,
+        "v5_p_home": 0.5705371723325383
       },
       {
         "fixture": "Genclerbirligi SK v Gazişehir Gaziantep",
