@@ -9,24 +9,24 @@ Last observed live quote within 6 minutes of scheduled kickoff, market age <=120
 {
   "1xbet": {
     "covered_selections": 37,
-    "missing_selections": 700,
-    "pending_selections": 35,
+    "missing_selections": 709,
+    "pending_selections": 26,
     "mean_fair_close_ev": -0.019197941154740654,
     "mean_same_book_offered_price_clv": 0.019371207678824987,
     "positive_fair_close_ev": 11
   },
   "pinnacle": {
-    "covered_selections": 312,
+    "covered_selections": 321,
     "missing_selections": 425,
-    "pending_selections": 35,
-    "mean_fair_close_ev": -0.018806695299571418,
-    "mean_same_book_offered_price_clv": -0.0028431902421651232,
-    "positive_fair_close_ev": 47
+    "pending_selections": 26,
+    "mean_fair_close_ev": -0.018482941475048986,
+    "mean_same_book_offered_price_clv": -0.002026920545466396,
+    "positive_fair_close_ev": 49
   },
   "bet365": {
     "covered_selections": 0,
-    "missing_selections": 737,
-    "pending_selections": 35,
+    "missing_selections": 746,
+    "pending_selections": 26,
     "mean_fair_close_ev": null,
     "mean_same_book_offered_price_clv": null,
     "positive_fair_close_ev": 0
@@ -38,24 +38,24 @@ Last observed live quote within 6 minutes of scheduled kickoff, market age <=120
 {
   "1xbet": {
     "covered_selections": 35,
-    "missing_selections": 702,
-    "pending_selections": 35,
+    "missing_selections": 711,
+    "pending_selections": 26,
     "mean_fair_close_ev": -0.019700242598333494,
     "mean_same_book_offered_price_clv": 0.020653396437256083,
     "positive_fair_close_ev": 9
   },
   "pinnacle": {
-    "covered_selections": 302,
+    "covered_selections": 311,
     "missing_selections": 435,
-    "pending_selections": 35,
-    "mean_fair_close_ev": -0.01925960974217074,
-    "mean_same_book_offered_price_clv": -0.00946808208260924,
-    "positive_fair_close_ev": 48
+    "pending_selections": 26,
+    "mean_fair_close_ev": -0.018843059027501934,
+    "mean_same_book_offered_price_clv": -0.008520337013255613,
+    "positive_fair_close_ev": 51
   },
   "bet365": {
     "covered_selections": 0,
-    "missing_selections": 737,
-    "pending_selections": 35,
+    "missing_selections": 746,
+    "pending_selections": 26,
     "mean_fair_close_ev": null,
     "mean_same_book_offered_price_clv": null,
     "positive_fair_close_ev": 0

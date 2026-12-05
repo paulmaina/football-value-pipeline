@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "FC Zwolle",
+    "home_team": "Fortuna Sittard",
+    "kickoff_utc": "2026-12-05T20:00:00+00:00",
+    "league": "Eredivisie",
+    "odds_event_id": "1640973682"
+  },
+  "observed_at_utc": "2026-12-05T19:54:14.038676+00:00",
+  "payload": {
+    "away_team": "FC Zwolle",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-05T19:54:14Z",
+            "outcomes": [
+              {
+                "name": "Fortuna Sittard",
+                "price": 2.3
+              },
+              {
+                "name": "FC Zwolle",
+                "price": 3.13
+              },
+              {
+                "name": "Draw",
+                "price": 3.61
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-05T19:54:14Z",
+            "outcomes": [
+              {
+                "name": "Fortuna Sittard",
+                "point": -0.25,
+                "price": 2.0
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.25,
+                "price": 1.9091
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-05T19:54:14Z",
+            "outcomes": [
+              {
+                "name": "Fortuna Sittard",
+                "point": -1.25,
+                "price": 3.88
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": -1.0,
+                "price": 3.46
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": -0.75,
+                "price": 2.7
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": -0.5,
+                "price": 2.3
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": 0.0,
+                "price": 1.6849
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": 0.25,
+                "price": 1.5102
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": 0.5,
+                "price": 1.4016
+              },
+              {
+                "name": "Fortuna Sittard",
+                "point": 0.75,
+                "price": 1.2849
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 1.25,
+                "price": 1.2857
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 1.0,
+                "price": 1.339
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.75,
+                "price": 1.5102
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.5,
+                "price": 1.6849
+              },
+              {
+                "name": "FC Zwolle",
+                "point": 0.0,
+                "price": 2.3
+              },
+              {
+                "name": "FC Zwolle",
+                "point": -0.25,
+                "price": 2.7
+              },
+              {
+                "name": "FC Zwolle",
+                "point": -0.5,
+                "price": 3.09
+              },
+              {
+                "name": "FC Zwolle",
+                "point": -0.75,
+                "price": 3.89
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-05T19:54:14Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.8929
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 2.0
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-05T20:00:00Z",
+    "home_team": "Fortuna Sittard",
+    "id": "1640973682",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_netherlands_eredivisie"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.42427775566518566,
+      "selection": "home",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.61,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.26676077105833845,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.13,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.308961473276476,
+      "selection": "away",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.89,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.09,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5102,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.339,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2857,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.88,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.46,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5102,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4016,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-05T19:54:14+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
