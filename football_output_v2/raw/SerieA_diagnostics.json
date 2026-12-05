@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "9d6e6f33307e24e37cfb52077282c2fc8bd722908f4e19a858b11bb6ad114feb",
-  "training_as_of_utc": "2026-12-05T10:36:22.111588+00:00",
+  "training_as_of_utc": "2026-12-05T14:47:25.924942+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 131,
     "bbs_added_results": 1,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-04",
   "fit_success": true,
-  "objective": 1833.833124996989,
-  "base": 0.13537019192723823,
-  "home_adv": 0.1337297419394437,
-  "rho": -0.017055512801261236,
+  "objective": 1833.3715537240646,
+  "base": 0.13535417347496656,
+  "home_adv": 0.13371988141104918,
+  "rho": -0.017061425938717557,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,34 +125,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 9,
+  "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 17,
+  "additional_event_odds_calls_used_before_this_league": 11,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 0,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640888055",
-      "event_id": "1640888055",
-      "home_team": "Monza",
-      "away_team": "Como",
-      "kickoff_utc": "2026-12-05T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640919592",
       "event_id": "1640919592",
@@ -197,12 +178,18 @@
       "home_team": "Genoa",
       "away_team": "Torino",
       "kickoff_utc": "2026-12-06T11:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1640951592",
@@ -210,10 +197,16 @@
       "home_team": "Lazio",
       "away_team": "Atalanta BC",
       "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -270,21 +263,21 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 3,
+  "additional_odds_in_window_linked_fixtures": 4,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 3,
+  "additional_event_odds_calls_this_league": 4,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 2,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 6,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
+    "ANCHORED_ALTERNATE": 3,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 9
+    "none": 8
   },
   "legacy_comparison_status": {
-    "None": 9
+    "None": 8
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

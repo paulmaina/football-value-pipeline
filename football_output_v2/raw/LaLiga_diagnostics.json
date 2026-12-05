@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2b0d4d27ff184ebf71a361209ca42c6bdb1fcb535aba0a220879dbc3bf997633",
-  "training_as_of_utc": "2026-12-05T10:36:13.608736+00:00",
+  "training_as_of_utc": "2026-12-05T14:47:18.545138+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 142,
     "bbs_added_results": 1,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-04",
   "fit_success": true,
-  "objective": 1861.0391809037103,
-  "base": 0.11243494721476445,
-  "home_adv": 0.25780817276670687,
-  "rho": -0.027964908369322795,
+  "objective": 1860.570729708123,
+  "base": 0.11245901418507416,
+  "home_adv": 0.2577948370448781,
+  "rho": -0.027963430039754798,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,34 +125,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 9,
+  "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 7,
+  "additional_event_odds_calls_used_before_this_league": 5,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 0,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640889399",
-      "event_id": "1640889399",
-      "home_team": "Real Racing Club de Santander",
-      "away_team": "Deportivo La Coruna",
-      "kickoff_utc": "2026-12-05T13:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640935529",
       "event_id": "1640935529",
@@ -216,12 +197,18 @@
       "home_team": "CA Osasuna",
       "away_team": "Elche",
       "kickoff_utc": "2026-12-06T13:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1640941011",
@@ -282,14 +269,14 @@
   "additional_event_odds_calls_this_league": 4,
   "totals_anchor_fixtures": {
     "ANCHORED_ALTERNATE": 4,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 5
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 9
+    "none": 8
   },
   "legacy_comparison_status": {
-    "None": 9
+    "None": 8
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
