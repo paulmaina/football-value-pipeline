@@ -9,24 +9,24 @@ Last observed live quote within 6 minutes of scheduled kickoff, market age <=120
 {
   "1xbet": {
     "covered_selections": 37,
-    "missing_selections": 696,
-    "pending_selections": 39,
+    "missing_selections": 697,
+    "pending_selections": 38,
     "mean_fair_close_ev": -0.019197941154740654,
     "mean_same_book_offered_price_clv": 0.019371207678824987,
     "positive_fair_close_ev": 11
   },
   "pinnacle": {
-    "covered_selections": 308,
+    "covered_selections": 309,
     "missing_selections": 425,
-    "pending_selections": 39,
+    "pending_selections": 38,
     "mean_fair_close_ev": -0.018843755159740037,
-    "mean_same_book_offered_price_clv": -0.002843987087985293,
+    "mean_same_book_offered_price_clv": -0.003171843017061378,
     "positive_fair_close_ev": 47
   },
   "bet365": {
     "covered_selections": 0,
-    "missing_selections": 733,
-    "pending_selections": 39,
+    "missing_selections": 734,
+    "pending_selections": 38,
     "mean_fair_close_ev": null,
     "mean_same_book_offered_price_clv": null,
     "positive_fair_close_ev": 0
@@ -38,24 +38,24 @@ Last observed live quote within 6 minutes of scheduled kickoff, market age <=120
 {
   "1xbet": {
     "covered_selections": 35,
-    "missing_selections": 698,
-    "pending_selections": 39,
+    "missing_selections": 699,
+    "pending_selections": 38,
     "mean_fair_close_ev": -0.019700242598333494,
     "mean_same_book_offered_price_clv": 0.020653396437256083,
     "positive_fair_close_ev": 9
   },
   "pinnacle": {
-    "covered_selections": 299,
+    "covered_selections": 300,
     "missing_selections": 434,
-    "pending_selections": 39,
+    "pending_selections": 38,
     "mean_fair_close_ev": -0.01923344778803231,
-    "mean_same_book_offered_price_clv": -0.009375238859892193,
+    "mean_same_book_offered_price_clv": -0.009662851364901465,
     "positive_fair_close_ev": 48
   },
   "bet365": {
     "covered_selections": 0,
-    "missing_selections": 733,
-    "pending_selections": 39,
+    "missing_selections": 734,
+    "pending_selections": 38,
     "mean_fair_close_ev": null,
     "mean_same_book_offered_price_clv": null,
     "positive_fair_close_ev": 0
