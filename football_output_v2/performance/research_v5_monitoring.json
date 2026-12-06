@@ -1,32 +1,32 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 132,
+      "matches_scored": 135,
       "no_in_scope_ah_offer": 1,
       "not_replayed:no corrected D distribution": 54,
       "not_verified_no_frozen_cagey_score": 1,
       "offer_excluded:older than 24h before kickoff": 4,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0037003337805843,
+    "d_pow2_minus_d_log_loss": 0.004086852119938351,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 231,
-      "domestic_records": 1665,
+      "domestic_records": 1685,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 43
+      "runs": 44
     },
     "graded_fallbacks": 0,
     "interval_95": [
       -0.0008557097539904683,
-      0.009063142942571104
+      0.00971935291214995
     ],
     "log_loss": {
-      "D": 0.9111938632535678,
-      "D_pow2": 0.9148941970341522
+      "D": 0.9091830435234137,
+      "D_pow2": 0.9132698956433519
     },
-    "matches": 132,
+    "matches": 135,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 3
@@ -559,8 +559,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.6068361264681521,
-        "v5_p_home": 0.6212621255795212
+        "v4_p_home": 0.6068362072477965,
+        "v5_p_home": 0.621262179294128
       },
       {
         "fixture": "Trabzonspor v Eyüpspor",
@@ -584,24 +584,24 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 185,
+      "matches_scored": 188,
       "no_in_scope_ah_offer": 2,
       "offer_excluded:older than 24h before kickoff": 8,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
     },
     "eligible": true,
     "interval_95": [
-      -0.00431039504280061,
+      -0.003859090120812613,
       0.004118334232158044
     ],
     "log_loss": {
-      "v4": 0.941961025059732,
-      "v5": 0.9427960011631844
+      "v4": 0.9384852028669064,
+      "v5": 0.9393701026792448
     },
-    "matches": 185,
+    "matches": 188,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.0008349761034523637,
+    "v5_minus_v4_log_loss": 0.0008848998123384325,
     "weeks": 3
   },
   "ucl_live_check": {
