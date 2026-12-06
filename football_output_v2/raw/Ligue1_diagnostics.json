@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "9e5728cfe9696b5b02a9684048e7b3287137acb4f1e6d40632042a2b465e117c",
-  "training_as_of_utc": "2026-12-06T10:42:43.345972+00:00",
+  "training_as_of_utc": "2026-12-06T14:42:10.865368+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 114,
     "bbs_added_results": 6,
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-05",
   "fit_success": true,
-  "objective": 1620.1822599137292,
-  "base": 0.20483847015789092,
-  "home_adv": 0.1835982370482418,
-  "rho": -0.04316595835508037,
+  "objective": 1619.7933044451831,
+  "base": 0.20480719683523282,
+  "home_adv": 0.18360945903665896,
+  "rho": -0.04314778504566981,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -124,34 +124,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 13,
+  "additional_event_odds_calls_used_before_this_league": 7,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
+  "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640957654",
-      "event_id": "1640957654",
-      "home_team": "Troyes",
-      "away_team": "Lyon",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1640969479",
       "event_id": "1640969479",
@@ -191,20 +172,19 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 3,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 3,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 1,
     "ANCHORED_ALTERNATE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

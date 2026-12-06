@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "e9c8d48c1643c1255a8b7a0fc966a97da34488734308d0ea0468b6f3822a0b77",
-  "training_as_of_utc": "2026-12-06T10:42:29.514444+00:00",
+  "training_as_of_utc": "2026-12-06T14:42:01.109734+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 146,
     "bbs_added_results": 5,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-05",
   "fit_success": true,
-  "objective": 1868.818795645019,
-  "base": 0.10989467913358743,
-  "home_adv": 0.2588728554323141,
-  "rho": -0.028057537328625443,
+  "objective": 1868.3700345234467,
+  "base": 0.10987916811569111,
+  "home_adv": 0.2588967288142787,
+  "rho": -0.028077991953649604,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,34 +125,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 5,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 3,
+  "additional_event_odds_calls_used_before_this_league": 1,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 2,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640951534",
-      "event_id": "1640951534",
-      "home_team": "CA Osasuna",
-      "away_team": "Elche",
-      "kickoff_utc": "2026-12-06T13:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1640941011",
       "event_id": "1640941011",
@@ -224,21 +205,20 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 4,
+  "additional_odds_in_window_linked_fixtures": 3,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 4,
+  "additional_event_odds_calls_this_league": 3,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 1,
     "ANCHORED_ALTERNATE": 3,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 5
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 5
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

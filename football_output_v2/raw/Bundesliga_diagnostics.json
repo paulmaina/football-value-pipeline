@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "fcc6c4bdd3dbc1a383af36290665f17191b5e6574b7986029d10249d827518de",
-  "training_as_of_utc": "2026-12-06T10:42:34.527221+00:00",
+  "training_as_of_utc": "2026-12-06T14:42:04.869781+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 106,
     "bbs_added_results": 7,
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-05",
   "fit_success": true,
-  "objective": 1628.1605379809519,
-  "base": 0.24181920147844574,
-  "home_adv": 0.23543398930714599,
-  "rho": -0.0804477044266129,
+  "objective": 1627.7696047385878,
+  "base": 0.24182359567790657,
+  "home_adv": 0.23543401149934814,
+  "rho": -0.08047415313730201,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -124,34 +124,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 2,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 7,
+  "additional_event_odds_calls_used_before_this_league": 4,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640951533",
-      "event_id": "1640951533",
-      "home_team": "Schalke 04",
-      "away_team": "Borussia Dortmund",
-      "kickoff_utc": "2026-12-06T14:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640941335",
       "event_id": "1640941335",
@@ -172,19 +153,19 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 2,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 2,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 2
+    "ANCHORED_ALTERNATE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 2
+    "none": 1
   },
   "legacy_comparison_status": {
-    "None": 2
+    "None": 1
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

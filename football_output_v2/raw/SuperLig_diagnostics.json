@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "d28287ae1128336aefca46f3c7b0d1ebf4ae6b5e2e11665a934ae1a46b205179",
-  "training_as_of_utc": "2026-12-06T10:42:57.454123+00:00",
+  "training_as_of_utc": "2026-12-06T14:42:20.780932+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-11-30",
   "fit_success": true,
-  "objective": 1676.3680147263976,
-  "base": 0.1429548596395501,
-  "home_adv": 0.226434657476472,
-  "rho": -0.07740748402621839,
+  "objective": 1675.9657120917266,
+  "base": 0.14294604982501755,
+  "home_adv": 0.22643939127941107,
+  "rho": -0.07740247701590555,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,53 +114,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 4,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 24,
+  "additional_event_odds_calls_used_before_this_league": 14,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 3,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641374544",
-      "event_id": "1641374544",
-      "home_team": "Besiktas",
-      "away_team": "Samsunspor",
-      "kickoff_utc": "2026-12-06T13:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641369571",
-      "event_id": "1641369571",
-      "home_team": "Genclerbirligi SK",
-      "away_team": "Eyupspor",
-      "kickoff_utc": "2026-12-06T13:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1641374540",
       "event_id": "1641374540",
@@ -194,21 +156,20 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 3,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 3,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 2,
-    "ANCHORED_MAIN": 1,
+    "ANCHORED_ALTERNATE": 1,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 4
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 4
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

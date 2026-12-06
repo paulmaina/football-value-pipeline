@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "29a83f5383a9afbf8cbe833e55dde3933cb7253b3ced2526151e27b01a9a5d93",
-  "training_as_of_utc": "2026-12-06T10:42:54.195262+00:00",
+  "training_as_of_utc": "2026-12-06T14:42:18.376382+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-11-30",
   "fit_success": true,
-  "objective": 1448.8042127170552,
-  "base": 0.0833701457677872,
-  "home_adv": 0.17651694144141974,
+  "objective": 1448.4565076769077,
+  "base": 0.08341688900938654,
+  "home_adv": 0.17654183706509058,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -117,7 +117,7 @@
   "live_odds_matched": 5,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 20,
+  "additional_event_odds_calls_used_before_this_league": 10,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 4,
@@ -218,8 +218,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 4,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 3,
-    "ANCHORED_MAIN": 1,
+    "ANCHORED_MAIN": 2,
+    "ANCHORED_ALTERNATE": 2,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,

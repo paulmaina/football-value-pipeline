@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "388f90370053d70159d48fc32a2c35e17161e03af63524efd7213fa100c65e8d",
-  "training_as_of_utc": "2026-12-06T10:42:23.597290+00:00",
+  "training_as_of_utc": "2026-12-06T14:41:56.961381+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 137,
     "bbs_added_results": 7,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-05",
   "fit_success": true,
-  "objective": 1929.7271070088373,
-  "base": 0.2098054594318339,
-  "home_adv": 0.19115513526430944,
-  "rho": -0.07448953630941085,
+  "objective": 1929.263657849143,
+  "base": 0.20976335463810575,
+  "home_adv": 0.1912026601368356,
+  "rho": -0.07444805394600996,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,53 +125,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 3,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641366464",
-      "event_id": "1641366464",
-      "home_team": "Everton",
-      "away_team": "Fulham",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641364776",
-      "event_id": "1641364776",
-      "home_team": "Newcastle United",
-      "away_team": "Sunderland",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1641364775",
       "event_id": "1641364775",
@@ -192,20 +154,19 @@
       "over_1_5_bookmakers": 1
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 3,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 3,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 2,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 1
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 1
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

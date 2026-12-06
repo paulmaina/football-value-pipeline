@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4ccb7077dab6aa38b053e0988f6150b54d3234af3e35546571c9067ce807b01d",
-  "training_as_of_utc": "2026-12-06T10:42:38.092628+00:00",
+  "training_as_of_utc": "2026-12-06T14:42:07.386149+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 134,
     "bbs_added_results": 4,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-05",
   "fit_success": true,
-  "objective": 1842.8985163758082,
-  "base": 0.13797075443276666,
-  "home_adv": 0.13573034860901953,
-  "rho": -0.010383285641463721,
+  "objective": 1842.456049048138,
+  "base": 0.13797219147730141,
+  "home_adv": 0.13572939439668383,
+  "rho": -0.010382442663049378,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,53 +125,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 6,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 9,
+  "additional_event_odds_calls_used_before_this_league": 5,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 2,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1640951530",
-      "event_id": "1640951530",
-      "home_team": "Genoa",
-      "away_team": "Torino",
-      "kickoff_utc": "2026-12-06T11:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1640951592",
-      "event_id": "1640951592",
-      "home_team": "Lazio",
-      "away_team": "Atalanta BC",
-      "kickoff_utc": "2026-12-06T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1640957652",
       "event_id": "1640957652",
@@ -237,21 +199,21 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 4,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 4,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4,
-    "ANCHORED_MAIN": 1,
+    "ANCHORED_MAIN": 2,
+    "ANCHORED_ALTERNATE": 1,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 6
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 6
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
