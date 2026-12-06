@@ -9,7 +9,7 @@
     "2026"
   ],
   "training_sha256": "0127a2126b76758b5e8ec2ed0ba64552f0ea79cd92a35d909adb86c998cb415a",
-  "training_as_of_utc": "2026-12-05T14:47:33.825912+00:00",
+  "training_as_of_utc": "2026-12-06T10:42:47.127613+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 90,
     "bbs_added_results": 0,
@@ -32,7 +32,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "NO_SHOT_DATA",
-    "cutoff_date": "2026-12-05",
+    "cutoff_date": "2026-12-06",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -56,9 +56,9 @@
   },
   "training_end": "2026-11-25",
   "fit_success": true,
-  "objective": 878.7262614491375,
-  "base": 0.20239730063645864,
-  "home_adv": 0.28003016915894957,
+  "objective": 877.6755043882179,
+  "base": 0.20233419496577768,
+  "home_adv": 0.28004370165540854,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -84,11 +84,11 @@
     "source_schedule_matches": 144,
     "provider": "football-data.org",
     "season_start": 2026,
-    "checked_at_utc": "2026-12-05T14:47:33.825912+00:00",
+    "checked_at_utc": "2026-12-06T10:42:47.127613+00:00",
     "download_status": "VERIFIED_LIVE",
     "added_matches": 0,
     "corrected_scores": 0,
-    "sha256": "065817b64a9003976e89e9cee853be612d1366a9355887617c90e7c2c265d5a5",
+    "sha256": "71d2a389912fa407ac6c99abb1882cf3ab3b6083eb6f1e40c4e563a6a73e52ec",
     "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
     "note": "Provider schedule comparison is not independent proof of complete coverage.",
     "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
@@ -101,24 +101,24 @@
   "training_source": "football-data.org",
   "fixture_provider_mode": "auto",
   "fixture_sources": [
-    "football-data.org"
+    "The Odds API"
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 0,
+  "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 21,
+  "additional_event_odds_calls_used_before_this_league": 16,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "fdorg:575414",
-      "event_id": null,
+      "fixture_id": "1641136064",
+      "event_id": "1641136064",
       "home_team": "Viking FK",
-      "away_team": "Feyenoord Rotterdam",
+      "away_team": "Feyenoord",
       "kickoff_utc": "2026-12-08T17:45:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -128,9 +128,9 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575413",
-      "event_id": null,
-      "home_team": "Villarreal CF",
+      "fixture_id": "1641055087",
+      "event_id": "1641055087",
+      "home_team": "Villarreal",
       "away_team": "Sabah FK",
       "kickoff_utc": "2026-12-08T17:45:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
@@ -141,10 +141,23 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575419",
-      "event_id": null,
+      "fixture_id": "1641079454",
+      "event_id": "1641079454",
+      "home_team": "AEK Athens",
+      "away_team": "Galatasaray",
+      "kickoff_utc": "2026-12-08T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641136611",
+      "event_id": "1641136611",
       "home_team": "AS Roma",
-      "away_team": "Sporting Clube de Portugal",
+      "away_team": "Sporting CP",
       "kickoff_utc": "2026-12-08T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -154,10 +167,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575416",
-      "event_id": null,
-      "home_team": "Aston Villa FC",
-      "away_team": "Paris Saint-Germain FC",
+      "fixture_id": "1641139863",
+      "event_id": "1641139863",
+      "home_team": "Aston Villa",
+      "away_team": "Paris Saint-Germain",
       "kickoff_utc": "2026-12-08T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -167,10 +180,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575415",
-      "event_id": null,
-      "home_team": "FC Barcelona",
-      "away_team": "Manchester City FC",
+      "fixture_id": "1641065511",
+      "event_id": "1641065511",
+      "home_team": "Barcelona",
+      "away_team": "Manchester City",
       "kickoff_utc": "2026-12-08T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -180,10 +193,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575417",
-      "event_id": null,
-      "home_team": "FC Bayern M\u00fcnchen",
-      "away_team": "SK Slavia Praha",
+      "fixture_id": "1641066452",
+      "event_id": "1641066452",
+      "home_team": "Bayern Munich",
+      "away_team": "Slavia Prague",
       "kickoff_utc": "2026-12-08T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -193,9 +206,9 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575420",
-      "event_id": null,
-      "home_team": "Manchester United FC",
+      "fixture_id": "1641136613",
+      "event_id": "1641136613",
+      "home_team": "Manchester United",
       "away_team": "RB Leipzig",
       "kickoff_utc": "2026-12-08T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
@@ -206,23 +219,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:575421",
-      "event_id": null,
-      "home_team": "PAE AEK",
-      "away_team": "Galatasaray SK",
-      "kickoff_utc": "2026-12-08T20:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "fdorg:575418",
-      "event_id": null,
-      "home_team": "SSC Napoli",
-      "away_team": "Club Brugge KV",
+      "fixture_id": "1641136066",
+      "event_id": "1641136066",
+      "home_team": "Napoli",
+      "away_team": "Club Brugge",
       "kickoff_utc": "2026-12-08T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -237,7 +237,7 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_NO_PINNACLE": 9
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 9
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
