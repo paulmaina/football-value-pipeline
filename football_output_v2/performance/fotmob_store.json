@@ -1,7 +1,7 @@
 {
-  "fixtures": 145,
+  "fixtures": 130,
   "history_failures": {},
-  "reviewed_at_utc": "2026-12-05T16:30:43Z",
+  "reviewed_at_utc": "2026-12-06T10:44:38Z",
   "store": {
     "export_dir": ".football_cache/fotmob",
     "lines": 10278,
@@ -53,38 +53,38 @@
   },
   "teams_by_league": {
     "Bundesliga": {
-      "fresh": 26,
-      "teams": 26
+      "fresh": 24,
+      "teams": 24
     },
     "EPL": {
-      "fresh": 36,
+      "fresh": 34,
       "stale": 18,
-      "teams": 54
+      "teams": 52
     },
     "Eredivisie": {
-      "fresh": 32,
-      "teams": 32
-    },
-    "LaLiga": {
-      "fresh": 34,
-      "stale": 4,
-      "teams": 38
-    },
-    "Ligue1": {
-      "fresh": 32,
-      "teams": 32
-    },
-    "PrimeiraLiga": {
-      "fresh": 26,
-      "teams": 26
-    },
-    "SerieA": {
-      "fresh": 36,
-      "teams": 36
-    },
-    "SuperLig": {
       "fresh": 28,
       "teams": 28
+    },
+    "LaLiga": {
+      "fresh": 30,
+      "stale": 4,
+      "teams": 34
+    },
+    "Ligue1": {
+      "fresh": 24,
+      "teams": 24
+    },
+    "PrimeiraLiga": {
+      "fresh": 22,
+      "teams": 22
+    },
+    "SerieA": {
+      "fresh": 32,
+      "teams": 32
+    },
+    "SuperLig": {
+      "fresh": 26,
+      "teams": 26
     },
     "UCL": {
       "fresh": 18,

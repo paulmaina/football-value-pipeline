@@ -1,10 +1,10 @@
 # Candidate closing-line value
 
-Generated 2026-12-05T16:30:43.378719+00:00; 4873 priced candidates on 339 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
+Generated 2026-12-06T10:44:38.395124+00:00; 5191 priced candidates on 355 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
 
-**Overall:** mean -3.6%, 25% positive, t = -37.04 (n = 4873).
+**Overall:** mean -3.6%, 26% positive, t = -39.17 (n = 5191).
 
-**Shortlisted picks:** mean -2.2%, n = 312.
+**Shortlisted picks:** mean -2.1%, n = 335.
 
 **Does the market move towards the model?** correlation -0.08, sign agreement 62% (independent fixtures = 173; descriptive only).
 
@@ -27,12 +27,12 @@ Generated 2026-12-05T16:30:43.378719+00:00; 4873 priced candidates on 339 fixtur
 | Goal totals | Pinnacle | 12 | 12 | -3.2% | 17% | -3.11 | -1.3% (12) |
 | Double chance | Pinnacle | 447 | 166 | -3.3% | 13% | -20.62 | -0.3% (103) |
 | 1X2 | Matchbook | 14 | 14 | -3.3% | 29% | -1.20 | — (0) |
-| Asian handicap | Pinnacle | 2826 | 178 | -3.7% | 25% | -64.39 | +0.1% (2826) |
+| Asian handicap | Pinnacle | 3112 | 194 | -3.7% | 26% | -67.18 | +0.1% (3112) |
 | Goal totals | 1xBet | 7 | 7 | -3.7% | 14% | -2.77 | +0.5% (4) |
 | 1X2 | Unibet (SE) | 17 | 15 | -3.7% | 53% | -1.82 | — (0) |
 | Double chance | 1xBet | 255 | 97 | -3.7% | 16% | -20.22 | +2.6% (60) |
 | Goal totals | Codere (IT) | 1 | 1 | -3.9% | 0% | — | — (0) |
-| 1X2 | Pinnacle | 652 | 296 | -4.1% | 26% | -17.48 | -0.2% (652) |
+| 1X2 | Pinnacle | 684 | 312 | -4.1% | 26% | -18.25 | -0.2% (684) |
 | Asian handicap | 1xBet | 194 | 43 | -5.0% | 26% | -12.17 | — (0) |
 | 1X2 | BetOnline.ag | 6 | 6 | -7.3% | 33% | -1.64 | — (0) |
 | BTTS | Pinnacle | 2 | 2 | -9.2% | 50% | -0.92 | -5.4% (2) |
@@ -45,29 +45,29 @@ Generated 2026-12-05T16:30:43.378719+00:00; 4873 priced candidates on 339 fixtur
 |---|---:|---:|---:|---:|---:|---:|
 | 48h+ | 346 | 107 | -2.1% | 41% | -2.91 | +2.1% (191) |
 | 6-24h | 1028 | 98 | -3.6% | 24% | -21.24 | +0.3% (734) |
-| <6h | 3411 | 288 | -3.7% | 24% | -44.46 | +0.2% (2944) |
+| <6h | 3729 | 304 | -3.7% | 25% | -47.26 | +0.1% (3262) |
 | 24-48h | 88 | 34 | -4.3% | 26% | -2.71 | -3.3% (30) |
 
 ## Shortlisted vs not selected
 
 | decision_group | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
-| shortlisted | 312 | 187 | -2.2% | 24% | -8.49 | -0.2% (278) |
-| not selected | 4561 | 339 | -3.7% | 25% | -35.06 | +0.3% (3621) |
+| shortlisted | 335 | 203 | -2.1% | 25% | -8.59 | -0.1% (301) |
+| not selected | 4856 | 355 | -3.7% | 26% | -37.07 | +0.2% (3916) |
 
 ## By league
 
 | league | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
-| Serie A | 654 | 47 | -3.1% | 27% | -9.99 | +0.5% (507) |
-| Ligue 1 | 400 | 30 | -3.3% | 24% | -10.54 | +0.4% (334) |
-| Premier League | 721 | 45 | -3.3% | 21% | -14.07 | +0.1% (557) |
-| La Liga | 608 | 38 | -3.5% | 28% | -20.28 | +0.1% (487) |
-| Bundesliga | 493 | 37 | -3.6% | 21% | -11.38 | +0.3% (378) |
+| Serie A | 694 | 49 | -3.2% | 27% | -10.70 | +0.4% (547) |
+| Premier League | 761 | 47 | -3.3% | 22% | -14.71 | +0.1% (597) |
+| Ligue 1 | 478 | 34 | -3.3% | 28% | -12.61 | +0.3% (412) |
+| La Liga | 648 | 40 | -3.6% | 28% | -19.39 | +0.0% (527) |
+| Bundesliga | 513 | 38 | -3.6% | 22% | -11.76 | +0.2% (398) |
 | UEFA Europa League | 466 | 37 | -3.7% | 30% | -12.87 | +0.6% (404) |
 | Super Lig | 274 | 16 | -3.8% | 27% | -17.05 | +0.1% (254) |
 | UEFA Champions League | 762 | 52 | -3.9% | 28% | -11.16 | +0.2% (508) |
-| Eredivisie | 262 | 20 | -3.9% | 27% | -22.15 | +0.1% (237) |
-| Primeira Liga | 233 | 17 | -4.1% | 17% | -20.50 | +0.1% (233) |
+| Eredivisie | 322 | 23 | -3.9% | 27% | -26.15 | +0.1% (297) |
+| Primeira Liga | 273 | 19 | -4.2% | 16% | -22.06 | -0.0% (273) |
 
 Near-kickoff feed quotes are not guaranteed official closing prices. Candidate rows within one fixture are dependent; standard errors are clustered by fixture. Market-movement figures use one averaged row per fixture and remain descriptive.
