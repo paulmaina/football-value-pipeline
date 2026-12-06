@@ -1,11 +1,20 @@
 {
-  "checked_at_utc": "2026-12-06T15:25:31.762104+00:00",
-  "incident_started_at_utc": "2026-12-05T15:29:40.273689+00:00",
+  "checked_at_utc": "2026-12-06T15:39:24.701567+00:00",
+  "incident_started_at_utc": "2026-12-06T15:39:24.701567+00:00",
   "last_failure": {
-    "at_utc": "2026-12-05T15:29:40.273689+00:00",
-    "category": "COLLECTION_ERROR",
-    "error": "ValueError"
+    "at_utc": "2026-12-06T15:39:24.701567+00:00",
+    "attempts": [
+      {
+        "credential": "THE_ODDS_API_KEY",
+        "http_status": 404,
+        "x-requests-last": 0,
+        "x-requests-remaining": 497,
+        "x-requests-used": 3
+      }
+    ],
+    "category": "HTTP_ERROR",
+    "error": "OddsProviderError"
   },
   "recovered_at_utc": "2026-12-05T15:54:46.021878+00:00",
-  "state": "AVAILABLE"
+  "state": "HTTP_ERROR"
 }
