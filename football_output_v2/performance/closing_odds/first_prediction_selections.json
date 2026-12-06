@@ -131606,13 +131606,25 @@
     "chance_of_positive_return": "0.756334637523471",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.5587,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "18d47c9336271003aef6de7b288272ecec09a055242b33c262ed4adc0df5ec82",
+        "observed_at_utc": "2026-12-06T15:09:30.962129+00:00",
+        "offered_price_clv": -0.007891191377429885,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 329.037871,
+        "selection": "Asian Handicap Home +1.50",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-06T15:09:30+00:00"
       }
     },
     "corrected_cagey_score": "0.4488627778891856",
@@ -134063,13 +134075,25 @@
     "chance_of_positive_return": "0.47666645834270877",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.5263,
+        "devig_method": "power_complete_1x2",
+        "fair_close_ev": 0.03609209113092482,
+        "fair_probability": 0.6450981203729063,
+        "observation_sha256": "18d47c9336271003aef6de7b288272ecec09a055242b33c262ed4adc0df5ec82",
+        "observed_at_utc": "2026-12-06T15:09:30.962129+00:00",
+        "offered_price_clv": null,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 329.037871,
+        "selection": "away",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-06T15:09:30+00:00"
       }
     },
     "corrected_cagey_score": "0.4488627778891856",
