@@ -26,6 +26,7 @@ from . import features as ft
 from . import team_aliases as ta
 from . import timing as tm
 from .models import FixtureCandidate, NormalizedFixtureRecord, utc_now_iso
+from .normalization import SCHEMA_VERSION as RECORD_SCHEMA
 from .normalization import DataNormalizer, is_record_stale, record_phase, unmet_requirements
 from .providers import DiscoveryUnavailableError, ResearchProvider, get_provider
 from .reporting import CoverageReporter, load_requirements
@@ -595,7 +596,8 @@ class ResearchCollector:
         finished match in, oldest first. Once every listed match of the current season is finished, cancelled or
         postponed, the next season's page is tried too (``?season=``; "not listed yet" until FotMob has it). The
         request budget is set by the caller from the plan; reaching it ends the run normally, with the matches
-        left for the next run counted. Writes ``reports/top_up_report.{json,md}``.
+        left for the next run counted. With the budget left, stored records normalised under an older record schema
+        are fetched again (``_refresh_outdated``; plan Phase 10 step 1). Writes ``reports/top_up_report.{json,md}``.
         """
         all_leagues = lg.load_leagues()
         keys = league_keys or list(all_leagues)
@@ -667,6 +669,16 @@ class ResearchCollector:
                 if result.get("aborted_reason"):
                     stopped = result["aborted_reason"]
                     break
+        outdated = self._refresh_outdated(keys, started, config) if not stopped else {
+            "found": len(self.outdated_records(keys, started, config)), "fetched": [], "refreshed": 0, "left": None,
+            "note": "not reached"}
+        if outdated.get("result"):
+            result = outdated.pop("result")
+            records.extend(result["records"])
+            errors.extend(result["errors"])
+            served_other.extend(result["served_other_match"])
+            if result.get("aborted_reason"):
+                stopped = result["aborted_reason"]
         budget_stop = bool(stopped) and self.budget_reached()
         left = sum(s.get("remaining", 0) for e in out.values() for s in e["seasons"].values())
         report = {
@@ -680,6 +692,7 @@ class ResearchCollector:
             "stopped": stopped,
             "budget_reached": budget_stop,
             "leagues": out,
+            "outdated_records": outdated,
         }
         self._write_top_up_report(report)
         return {
@@ -689,6 +702,56 @@ class ResearchCollector:
             "served_other_match": served_other,
             "records": records,
         }
+
+    # Requests kept back from the budget once the missing matches are collected (retries, robots.txt).
+    OUTDATED_RESERVE = 5
+    OUTDATED_RUN_ID = "top_up_outdated"
+
+    def outdated_records(self, league_keys: list[str], now: datetime, config: dict[str, Any]) -> list[dict[str, Any]]:
+        """Index entries of usable stored records of a match already played whose record schema is older than the
+        extractor's (plan Phase 10 step 1), newest kickoff first. Their raw page is not at hand in a workflow run, so
+        only fetching the match again brings them up to date."""
+        cutoff = now - timedelta(minutes=float(config["top_up"]["finished_after_minutes"]))
+        wanted = set(league_keys)
+        found = []
+        for entry in self.storage.load_index().get("fixtures", {}).values():
+            if (entry.get("provider") != self.provider.provider_name or entry.get("league_key") not in wanted
+                    or entry.get("collection_status") == "failed" or entry.get("schema_version") == RECORD_SCHEMA):
+                continue
+            kickoff = la.parse_utc(entry.get("kickoff_utc"))
+            if kickoff is not None and kickoff <= cutoff:
+                found.append(entry)
+        found.sort(key=lambda e: (e.get("kickoff_utc") or "", str(e.get("fixture_id"))), reverse=True)
+        return found
+
+    def _refresh_outdated(self, league_keys: list[str], now: datetime, config: dict[str, Any]) -> dict[str, Any]:
+        """Fetch outdated stored records again (``outdated_records``) with the budget left after the missing matches,
+        never more than ``top_up.outdated_refresh_max``; they never raise the budget. A failed fetch keeps the stored
+        record."""
+        entries = self.outdated_records(league_keys, now, config)
+        limit = int(config["top_up"].get("outdated_refresh_max", 0) or 0)
+        room = limit
+        if self.http_client is not None:
+            room = min(limit, max(0, self.config.max_requests_per_run - self.http_client.requests_made
+                                  - self.OUTDATED_RESERVE))
+        batch = entries[:room]
+        out: dict[str, Any] = {"record_schema": RECORD_SCHEMA, "found": len(entries), "fetched": [],
+                               "refreshed": 0, "left": len(entries) - len(batch), "limit": limit}
+        if not batch:
+            return out
+        candidates = [FixtureCandidate(provider=self.provider.provider_name, fixture_id=str(e["fixture_id"]),
+                                       url=lg.match_url(str(e["fixture_id"])), season=e.get("season"),
+                                       kickoff_utc=e.get("kickoff_utc"), source_endpoint=self.OUTDATED_RUN_ID)
+                      for e in batch]
+        self.storage.save_checkpoint({"run_id": self.OUTDATED_RUN_ID, "completed_ids": [], "failed_ids": [],
+                                      "skipped_ids": [], "created_at_utc": utc_now_iso()})
+        result = self.collect_candidates(candidates, run_id=self.OUTDATED_RUN_ID, force_refresh=True,
+                                         save_failed_records=False)
+        result.pop("_retry_candidates", None)
+        refreshed = [r["fixture_id"] for r in result["records"] if r.get("schema_version") == RECORD_SCHEMA]
+        out.update(fetched=[c.fixture_id for c in candidates], refreshed=len(refreshed),
+                   left=len(entries) - len(refreshed), result=result)
+        return out
 
     def _write_top_up_report(self, report: dict[str, Any]) -> None:
         folder = self.config.reports_dir
@@ -707,6 +770,15 @@ class ResearchCollector:
             f"- Requests made: `{report['requests_made']}`; matches stored: `{report['stored_now']}`; "
             f"left for the next run: `{report['left_for_next_run']}`",
             f"- Stopped: {report['stopped'] or 'no'}" + (" (request budget reached)" if report["budget_reached"] else ""),
+        ]
+        outdated = report.get("outdated_records") or {}
+        if outdated:
+            lines.append(
+                f"- Stored records on an older schema (fetched again with the budget left, at most "
+                f"{outdated.get('limit', 0)} a run): found `{outdated.get('found')}`, refreshed "
+                f"`{outdated.get('refreshed')}`, left `{outdated.get('left')}`"
+                + (f" ({outdated['note']})" if outdated.get("note") else ""))
+        lines += [
             "",
             "| Competition | Season | Listed | Finished | Already stored | Fetched | Stored now | Left | Note |",
             "|---|---|---:|---:|---:|---:|---:|---:|---|",
@@ -961,10 +1033,14 @@ class ResearchCollector:
 
     def renormalize_stored(self) -> dict[str, Any]:
         """Re-extract every stored raw payload with the current rules; makes no request."""
+        with self.storage.deferred_index():
+            return self._renormalize_stored()
+
+    def _renormalize_stored(self) -> dict[str, Any]:
         index = self.storage.load_index()
         updated: list[str] = []
         skipped: list[dict[str, str]] = []
-        for entry in index.get("fixtures", {}).values():
+        for entry in list(index.get("fixtures", {}).values()):
             if entry.get("provider") != self.provider.provider_name:
                 continue
             fid = entry.get("fixture_id")

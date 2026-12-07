@@ -37,7 +37,7 @@ def stats(hg, ag, hxg, axg, **extra):
 
 
 def line(match_id, league, season, kickoff, home, away, home_id, away_id, post):
-    """An export line with every key the collector writes, in its order (fotmob-features-2)."""
+    """An export line with every key the collector's schema 2 wrote, in its order (fotmob-features-2)."""
     return {'schema_version': 'fotmob-features-2', 'match_id': str(match_id), 'league_key': league,
             'fotmob_league_id': '57', 'season': season, 'kickoff_utc': kickoff, 'round': '1',
             'home_fotmob_team_id': home_id, 'away_fotmob_team_id': away_id, 'home_fotmob_name': home,
@@ -381,6 +381,50 @@ class IsolationTest(unittest.TestCase):
         self.assertEqual(ff.PREMATCH, timing.PREMATCH_DIR)
         for key in (*ff.IDENTITY_FIELDS, *ff.POST_MATCH_FIELDS, *ff.PREMATCH_FIELDS):
             self.assertIsNone(ff.FORBIDDEN_KEY.search(key), key)
+
+
+class Schema3Test(unittest.TestCase):
+    """Export schema 3 (plan Phase 10 step 1) appends blocks; the fields read here are the same as in schema 2."""
+
+    @staticmethod
+    def as_schema_3(row):
+        out = dict(row, schema_version='fotmob-features-3')
+        out.pop('source_collected_at_utc')
+        out['post_match'] = dict(row['post_match'], home_shots_inside_box=9, away_shots_inside_box=4, attendance=1)
+        out['lineups'] = {'lineup_type': 'standard', 'home': {'team_id': row['home_fotmob_team_id'],
+                          'formation': '4-3-3', 'average_starter_age': 26.0, 'total_starter_market_value': 1,
+                          'players': [['7', True, 11, 24, 1000, 90, None, None]]},
+                          'away': {'team_id': row['away_fotmob_team_id'], 'formation': None,
+                                   'average_starter_age': None, 'total_starter_market_value': None, 'players': []}}
+        out['venue'] = {'referee_name': 'R', 'referee_id': None, 'stadium_name': 'S', 'stadium_city': None,
+                        'stadium_country': None, 'stadium_lat': 52.0, 'stadium_long': 4.9, 'stadium_capacity': 1,
+                        'stadium_surface': 'grass'}
+        out['weather'] = None
+        out['source_collected_at_utc'] = row['source_collected_at_utc']
+        return out
+
+    def test_schema_3_reads_exactly_as_schema_2(self):
+        rows = league_lines()
+        with tempfile.TemporaryDirectory() as two, tempfile.TemporaryDirectory() as three:
+            write(two, rows)
+            write(three, [self.as_schema_3(r) for r in rows])
+            outs = [json.dumps(builder(folder).as_of('Ajax', 'Eredivisie', CUTOFF), sort_keys=True)
+                    for folder in (two, three)]
+        self.assertEqual(outs[0], outs[1])
+
+    def test_an_odds_key_inside_a_schema_3_block_is_refused(self):
+        bad = self.as_schema_3(league_lines()[0])
+        bad['lineups']['home']['odds'] = 1.5
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, [bad])
+            with self.assertRaises(ValueError):
+                ff.load_export(Path(tmp))
+
+    def test_an_unknown_schema_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, [dict(league_lines()[0], schema_version='fotmob-features-9')])
+            with self.assertRaises(ValueError):
+                ff.load_export(Path(tmp))
 
 
 class DeterminismTest(unittest.TestCase):

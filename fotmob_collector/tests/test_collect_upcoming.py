@@ -10,6 +10,7 @@ import io
 import json
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -155,6 +156,34 @@ class RawPageTests(Base):
         redone = collector.renormalize_stored()
         self.assertEqual((redone["renormalized"], redone["skipped"]), ([fid], []))
         self.assertFalse(plain.exists())  # reading never rewrites a page
+
+    def test_renormalize_writes_the_index_once_and_brings_every_record_to_the_current_schema(self) -> None:
+        """Plan Phase 10 step 1: the index is kept in memory during renormalize and written once at the end."""
+        from football_research.normalization import SCHEMA_VERSION
+        site = FakeFotMob()
+        collector = self.collector(site)
+        ids = [match_id(LEAGUES["EPL"], "2024/2025", n) for n in range(2)]
+        collector.collect_fixtures(ids)
+        index = collector.storage.load_index()
+        for fid in ids:
+            index["fixtures"][f"fotmob:{fid}"]["schema_version"] = "1.1.0"
+        collector.storage.save_index(index)
+        writes = []
+        original = st.write_text_atomic
+
+        def counting(path, text, *args, **kwargs):
+            if path == collector.config.index_path:
+                writes.append(path)
+            return original(path, text, *args, **kwargs)
+
+        with mock.patch.object(st, "write_text_atomic", counting):
+            redone = collector.renormalize_stored()
+        self.assertEqual(sorted(redone["renormalized"]), sorted(ids))
+        self.assertEqual(len(writes), 1)
+        on_disk = json.loads(collector.config.index_path.read_text(encoding="utf-8"))
+        self.assertEqual({on_disk["fixtures"][f"fotmob:{fid}"]["schema_version"] for fid in ids}, {SCHEMA_VERSION})
+        self.assertEqual({r["schema_version"] for r in collector.storage.load_all_normalized("fotmob")},
+                         {SCHEMA_VERSION})
 
 
 class CollectUpcomingTests(Base):

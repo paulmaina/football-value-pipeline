@@ -11,7 +11,9 @@ from .models import ExtractedMatchPayload, NormalizedFixtureRecord, utc_now_iso
 from .timing import field_timing
 
 # 1.1.0 (FotMob step 4, 1 Dec 2026): every record carries field_timing.
-SCHEMA_VERSION = "1.1.0"
+# 1.2.0 (plan Phase 10 step 1, 7 Dec 2026): lineup players carry market value, age, position ID, primary team ID and
+# substitution events; each lineup team its FotMob ID, average starter age and total starter market value.
+SCHEMA_VERSION = "1.2.0"
 
 # Tracked research fields used for per-field coverage calculation.
 TRACKED_RESEARCH_FIELDS: tuple[str, ...] = (

@@ -7,7 +7,7 @@ forecast run's master Heads-up, which freezes each master pick's pre-kickoff abs
 with the alias file's team IDs, ``load_aliases``) in its run summary.
 
 Input: the compact export the FotMob collector writes (``.football_cache/fotmob/<league_key>/<yyyy-yyyy>.jsonl``,
-schema ``fotmob-features-2``), read through pipeline team names only. A line whose home or away pipeline name is
+schema ``fotmob-features-2`` or ``-3``), read through pipeline team names only. A line whose home or away pipeline name is
 null (a FotMob team not yet in ``fotmob_collector/fotmob_team_aliases.json``) can't be matched to the training
 history, so it is skipped and counted. Only the fields in ``IDENTITY_FIELDS`` and ``STATISTICS`` are read; a line
 carrying any key that looks like odds, a probability, a prediction, momentum or a bet is refused, so the module
@@ -48,7 +48,10 @@ CONFIG_PATH = ROOT / 'fotmob_features_config.json'
 EXPORT_DIR = ROOT / '.football_cache' / 'fotmob'
 ALIASES_PATH = ROOT / 'fotmob_collector' / 'fotmob_team_aliases.json'
 PREMATCH = 'prematch'
-SCHEMA_VERSION = 'fotmob-features-2'
+SCHEMA_VERSION = 'fotmob-features-3'  # the collector's current export schema
+# Schemas read: 3 (plan Phase 10 step 1, 7 Dec 2026) keeps every schema 2 field in place and appends blocks this
+# module does not read yet, so the fields read here are the same in both.
+SCHEMA_VERSIONS = ('fotmob-features-2', 'fotmob-features-3')
 PREMATCH_SCHEMAS = ('fotmob-prematch-1', 'fotmob-prematch-2')
 # The collector's own guard (fotmob_collector/football_research/features.py, FORBIDDEN_KEY), repeated here so the
 # reader refuses what the writer must never write; tests keep the two identical.
@@ -166,8 +169,8 @@ def parse_line(line: dict[str, Any], where: str) -> dict[str, Any]:
     if not isinstance(line, dict):
         raise ValueError(f'{where}: not a JSON object')
     refuse_odds_keys(line, where)
-    if line.get('schema_version') != SCHEMA_VERSION:
-        raise ValueError(f'{where}: schema {line.get("schema_version")!r}, expected {SCHEMA_VERSION}')
+    if line.get('schema_version') not in SCHEMA_VERSIONS:
+        raise ValueError(f'{where}: schema {line.get("schema_version")!r}, expected one of {", ".join(SCHEMA_VERSIONS)}')
     missing = [k for k in IDENTITY_FIELDS if k not in line]
     post = line.get(POST_MATCH)
     if not isinstance(post, dict):
