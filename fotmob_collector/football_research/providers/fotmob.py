@@ -734,8 +734,10 @@ class FotMobProvider(ResearchProvider):
         result = {
             "lineup_type": lineup_raw.get("lineupType"),
             "source": lineup_raw.get("source"),
-            "home": {"formation": None, "coach": None, "starters": [], "substitutes": []},
-            "away": {"formation": None, "coach": None, "starters": [], "substitutes": []},
+            "home": {"team_id": None, "formation": None, "coach": None, "average_starter_age": None,
+                     "total_starter_market_value": None, "starters": [], "substitutes": []},
+            "away": {"team_id": None, "formation": None, "coach": None, "average_starter_age": None,
+                     "total_starter_market_value": None, "starters": [], "substitutes": []},
         }
         unavailable_all: list[dict[str, Any]] = []
         suspensions: list[dict[str, Any]] = []
@@ -751,6 +753,17 @@ class FotMobProvider(ResearchProvider):
                 "shirt_number": p.get("shirtNumber"),
                 "rating": _safe_float(perf.get("rating") or p.get("rating")),
                 "captain": p.get("isCaptain"),
+                # Plan Phase 10 step 1 (7 Dec 2026). Market value and age are recorded at match time (raw-page audit
+                # of 7 Dec 2026); a feature still takes a player's value from his most recent earlier match.
+                "market_value": _safe_int(p.get("marketValue")),
+                "age": _safe_int(p.get("age")),
+                "position_id": _safe_int(p.get("positionId")),
+                "primary_team_id": str(p["primaryTeamId"]) if p.get("primaryTeamId") is not None else None,
+                "substitution_events": [
+                    {"type": e.get("type"), "time": _safe_int(e.get("time")), "reason": e.get("reason")}
+                    for e in _first_list(perf.get("substitutionEvents"))
+                    if isinstance(e, dict)
+                ],
             }
 
         def parse_unavailable_list(items: Any, side: str, tname: str | None) -> None:
@@ -793,8 +806,12 @@ class FotMobProvider(ResearchProvider):
                 if isinstance(coach_obj, dict)
                 else (coach_obj if isinstance(coach_obj, str) else None)
             )
+            result[side]["team_id"] = str(team_obj["id"]) if team_obj.get("id") is not None else None
             result[side]["formation"] = team_obj.get("formation")
             result[side]["coach"] = coach_name
+            # FotMob's figures for the XI it lists (known at lineup announcement); kept as recorded.
+            result[side]["average_starter_age"] = _safe_float(team_obj.get("averageStarterAge"))
+            result[side]["total_starter_market_value"] = _safe_int(team_obj.get("totalStarterMarketValue"))
 
             starters_raw = _first_list(team_obj.get("starters"))
             # FotMob sometimes groups starters as nested lists by formation line or flat list
@@ -989,7 +1006,11 @@ class FotMobProvider(ResearchProvider):
             },
             {
                 "field_group": "lineups_and_formations",
-                "raw_path": "pageProps.content.lineup.{homeTeam,awayTeam}.{formation,coach,starters,subs}",
+                "raw_path": (
+                    "pageProps.content.lineup.{homeTeam,awayTeam}.{id,formation,coach,averageStarterAge,"
+                    "totalStarterMarketValue,starters,subs}; per player marketValue, age, positionId, primaryTeamId, "
+                    "performance.substitutionEvents"
+                ),
                 "availability": "Medium-High close to kickoff and post-match",
             },
             {

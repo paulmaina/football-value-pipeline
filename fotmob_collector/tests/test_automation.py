@@ -355,6 +355,49 @@ class TopUpTests(Fixtures):
         self.assertEqual(result["top_up"]["left_for_next_run"], 1)
         self.assertTrue(result["top_up"]["budget"]["capped"])
 
+    def outdate(self, collector, *names: str) -> None:
+        """Mark stored records as normalised under an older record schema (raw page not at hand)."""
+        index = collector.storage.load_index()
+        for name in names:
+            index["fixtures"][f"fotmob:{self.ids[name]}"]["schema_version"] = "1.1.0"
+        collector.storage.save_index(index)
+
+    def test_outdated_records_are_fetched_again_with_the_budget_left_newest_first(self) -> None:
+        code, _, err = self.run_cli()
+        self.assertEqual(code, 0, err)
+        collector = self.collector(self.site)
+        self.assertEqual(collector.outdated_records(["EPL"], self.now, CONFIG), [])  # all on the current schema
+        self.outdate(collector, "played", "old")
+        self.site.requests.clear()
+        code, result, err = self.run_cli(collector=collector)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(self.site.match_requests(), [self.ids["played"], self.ids["old"]])  # newest first
+        outdated = result["top_up"]["outdated_records"]
+        self.assertEqual((outdated["found"], outdated["refreshed"], outdated["left"]), (2, 2, 0))
+        self.assertEqual(collector.outdated_records(["EPL"], self.now, CONFIG), [])
+        report = (self.data / "reports" / "top_up_report.md").read_text(encoding="utf-8")
+        self.assertIn("found `2`, refreshed `2`, left `0`", report)
+
+    def test_outdated_records_never_raise_the_budget_and_respect_the_limit(self) -> None:
+        self.run_cli()
+        collector = self.collector(self.site)
+        self.outdate(collector, "played", "played2", "old")
+        plan = au.top_up_plan(collector.storage, "fotmob", ["EPL"], self.now, CONFIG)
+        self.assertFalse(plan["override"])  # outdated records are not part of what the budget is set from
+        limited = json.loads(json.dumps(CONFIG))
+        limited["top_up"]["outdated_refresh_max"] = 1
+        self.site.requests.clear()
+        result = collector.top_up(["EPL"], plan=plan, config=limited)
+        self.assertEqual(self.site.match_requests(), [self.ids["played2"]])
+        self.assertEqual(result["top_up"]["outdated_records"]["left"], 2)
+        # No budget left after the missing matches: nothing is fetched, everything is left for the next run.
+        tight = self.collector(self.site, max_requests_per_run=3)
+        self.site.requests.clear()
+        result = tight.top_up(["EPL"], plan=plan, config=CONFIG)
+        self.assertEqual(self.site.match_requests(), [])
+        self.assertEqual((result["top_up"]["outdated_records"]["refreshed"],
+                          result["top_up"]["outdated_records"]["left"]), (0, 2))
+
     def test_a_block_is_not_a_normal_end(self) -> None:
         self.site.responses[self.ids["old"]] = 403
         code, result, _ = self.run_cli()

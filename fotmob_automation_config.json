@@ -1,12 +1,13 @@
 {
-  "description": "FotMob automated (Paul, 3 Dec 2026; docs/plan.md, Decisions, \"FotMob automated (3 Dec 2026)\"). top_up: the weekly scheduled collect-league of the current season of all ten competitions (collect-fotmob.yml, Tuesdays 02:15 UTC). Its request budget is default_budget unless the backlog needs more: then fixture pages plus missing finished matches plus robots.txt, plus a margin (the larger of margin_min and margin_share of that), never above hard_cap; the override is logged in the run and in fotmob_collector/data/reports/top_up_report.md. lookahead_refresh: the forecast run's FotMob step (scheduled-forecasts.yml). A fixture kicking off within hours is fresh when its latest pre-kickoff capture is at most capture_max_age_hours old, or, kicking off within near_kickoff_hours, when the capture is at most near_kickoff_max_age_hours old or already has a confirmed lineup. Matches of the ten competitions that kicked off between finished_days ago and finished_after_minutes ago must be stored as finished. When anything is stale or missing the step collects within budget requests and wall_clock_minutes, publishes, and never fails the forecast, which waits for it at most forecast_wait_minutes. Politeness rules are the collector's own and are not set here.",
+  "description": "FotMob automated (Paul, 3 Dec 2026; docs/plan.md, Decisions, \"FotMob automated (3 Dec 2026)\"). top_up: the weekly scheduled collect-league of the current season of all ten competitions (collect-fotmob.yml, Tuesdays 02:15 UTC). Its request budget is default_budget unless the backlog needs more: then fixture pages plus missing finished matches plus robots.txt, plus a margin (the larger of margin_min and margin_share of that), never above hard_cap; the override is logged in the run and in fotmob_collector/data/reports/top_up_report.md. outdated_refresh_max (plan Phase 10 step 1, 7 Dec 2026): with the budget left after the missing matches, at most this many stored records normalised under an older record schema (their raw page is not in the checkout) are fetched again, newest first; they never raise the budget. lookahead_refresh: the forecast run's FotMob step (scheduled-forecasts.yml). A fixture kicking off within hours is fresh when its latest pre-kickoff capture is at most capture_max_age_hours old, or, kicking off within near_kickoff_hours, when the capture is at most near_kickoff_max_age_hours old or already has a confirmed lineup. Matches of the ten competitions that kicked off between finished_days ago and finished_after_minutes ago must be stored as finished. When anything is stale or missing the step collects within budget requests and wall_clock_minutes, publishes, and never fails the forecast, which waits for it at most forecast_wait_minutes. Politeness rules are the collector's own and are not set here.",
   "version": "fotmob-automation-v1",
   "top_up": {
     "default_budget": 150,
     "hard_cap": 600,
     "margin_min": 10,
     "margin_share": 0.1,
-    "finished_after_minutes": 150
+    "finished_after_minutes": 150,
+    "outdated_refresh_max": 100
   },
   "lookahead_refresh": {
     "hours": 48,

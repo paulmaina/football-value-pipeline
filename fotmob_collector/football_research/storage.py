@@ -16,8 +16,9 @@ import os
 import re
 import struct
 import zlib
+from contextlib import contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from .config import CollectorConfig
 from .models import NormalizedFixtureRecord, utc_now_iso
@@ -128,6 +129,8 @@ class ResearchStorage:
     def __init__(self, config: CollectorConfig) -> None:
         self.config = config
         self._index_cache: tuple[tuple[int, int], dict[str, Any]] | None = None
+        self._index_deferred = False
+        self._index_pending: dict[str, Any] | None = None
         self.ensure_directories()
 
     def ensure_directories(self) -> None:
@@ -223,6 +226,8 @@ class ResearchStorage:
 
         The parsed copy is handed out, so a caller that changes it must save it (as ``save_normalized`` does).
         """
+        if self._index_pending is not None:
+            return self._index_pending
         stamp = self._index_stamp()
         cached = self._index_cache
         if stamp is not None and cached is not None and cached[0] == stamp:
@@ -239,7 +244,24 @@ class ResearchStorage:
         self._index_cache = (stamp, data)
         return data
 
+    @contextmanager
+    def deferred_index(self) -> Iterator[None]:
+        """Keep index changes in memory and write the index once at the end (``renormalize`` saves every stored
+        record, and rewriting the whole index after each of 10,000 records takes over an hour). The index is
+        written even when the block raises, so every record saved before the error stays indexed."""
+        self._index_deferred = True
+        try:
+            yield
+        finally:
+            self._index_deferred = False
+            pending, self._index_pending = self._index_pending, None
+            if pending is not None:
+                self.save_index(pending)
+
     def save_index(self, index_data: dict[str, Any]) -> None:
+        if self._index_deferred:
+            self._index_pending = index_data
+            return
         index_data["updated_at_utc"] = utc_now_iso()
         write_text_atomic(self.config.index_path, json.dumps(index_data, indent=2, ensure_ascii=False))
         stamp = self._index_stamp()
@@ -368,6 +390,9 @@ class ResearchStorage:
             "raw_sha256": source.get("raw_sha256"),
             "normalized_path": path.as_posix(),
             "missing_count": len(payload.get("missing_fields") or []),
+            # The record schema it was normalised under (plan Phase 10 step 1): the weekly top-up re-fetches stored
+            # records of an older schema whose raw page is not at hand, with the budget it has left.
+            "schema_version": payload.get("schema_version"),
         }
         self.save_index(index)
         return path
