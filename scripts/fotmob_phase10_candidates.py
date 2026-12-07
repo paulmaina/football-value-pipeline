@@ -267,7 +267,7 @@ def coverage_table(research, features, s):
             for k in sorted({k for k, _ in table})}
 
 
-def summary(period, scores, calib, research, features, fits, cfg, name, s, events, margins):
+def summary(period, scores, calib, research, features, fits, cfg, name, s, events, margins, alpha=None):
     p = scores.loc[scores.phase == period]
     out = {'period': period, 'dates': SPLITS[period], 'candidate': name, 'families': list(s['families']),
            'coefficients': len(rf.parameters(s)), 'groups': {}}
@@ -277,7 +277,7 @@ def summary(period, scores, calib, research, features, fits, cfg, name, s, event
                                 'M_minus_candidate': eh.paired(g, 'M', name),
                                 'M_minus_C6': eh.paired(g, 'M', 'C6')}
     ah = p.loc[p.group == 'AH all']
-    out['ah_all_interval_bonferroni'] = bonferroni_interval(ah, 'C6', name, CANDIDATE_ALPHA)
+    out['ah_all_interval_bonferroni'] = bonferroni_interval(ah, 'C6', name, alpha or CANDIDATE_ALPHA)
     rules = eh.calibration_rules(cfg)
     rows = {c: [r for r in calib if r['phase'] == period and r['candidate'] == c] for c in ('C6', name)}
     out['calibration'] = {'candidate_v3_against_C6': eh.calibration_check(rows[name], rules[V3], rows['C6']),

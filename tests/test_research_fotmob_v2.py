@@ -45,6 +45,24 @@ class SpecTest(unittest.TestCase):
         self.assertIn('delta_home_artificial_surface', names)
         self.assertEqual(rf.spec(['context', 'xg'])['families'], ('xg', 'context'))
 
+    def test_the_follow_up_family_leaves_step_4_alone(self):
+        self.assertEqual(rf.FAMILIES, ('xg', 'shots', 'team', 'squad', 'rest', 'context'))
+        s = rf.spec(['dominance', 'xg'])
+        self.assertEqual(s['families'], ('xg', 'dominance'))
+        self.assertEqual([n for n, _, _ in s['side']],
+                         ['npxg_for', 'npxg_against', 'finishing', 'goalkeeping', 'dominance', 'xpts_minus_points'])
+        self.assertEqual([n for n, _, _ in rf.spec(['xg'])['side']],  # step 4's candidate, unchanged
+                         ['npxg_for', 'npxg_against', 'finishing', 'goalkeeping'])
+        with self.assertRaises(ValueError):
+            rf.spec(['odds'])
+
+    def test_side_values_read_the_dominance_family(self):
+        team = {'stale': False, 'dominance': {'dominance': {'value': -0.12, 'n': 8},
+                                              'xpts_minus_points': {'value': 0.3, 'n': 7}}}
+        out = rf.side_values(team)
+        self.assertEqual((out['dominance'], out['xpts_minus_points']), ((-0.12, 8), (0.3, 7)))
+        self.assertEqual(rf.side_values({'stale': False})['dominance'], (None, 0))
+
     def test_a_missing_feature_on_either_side_gives_no_features(self):
         s = rf.spec(['squad'])
         full = {'home': side(1.0), 'away': side(2.0), 'match': {}}

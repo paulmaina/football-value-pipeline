@@ -23,6 +23,11 @@ Fit: penalised Poisson maximum likelihood with C's log rates as offsets (normal 
 combined candidate's PRIOR_SD_COMBINED is fixed here, before any figure), on research rows played before each fold
 origin AND before cfg[FIT_END] (1 Jul 2025): development only. Neutral below MIN_MATCHES fit rows.
 
+Follow-up (F-dominance, after step 4's figures were read; evaluation/fotmob_phase10/dominance/choice_rule.md, committed
+before any of its figures): FOLLOW_UP_FAMILIES adds C6F2-dominance under the same rules, and the combined candidate
+C6F2-xg+dominance when dominance is eligible. Step 4's FAMILIES, and so its six candidates, Bonferroni count and
+results, are unchanged.
+
 Reads FotMob statistics of matches finished before the cutoff (through the builder), the training history's
 fixtures (dates and teams), the stored match's referee name, and C's goal rates and final scores before the fit's
 cut. Never odds, market fits or the published grid. Not used by the live pipeline.
@@ -72,13 +77,19 @@ SIDE_FEATURES = {
              ('matches_last_14_days', 'rest', 'matches_last_14_days', 'level', False),
              ('travel_100km', 'rest', 'travel_100km', 'level', False),
              ('european_away_trip', 'rest', 'european_away_trip', 'residual', False)],
+    # Follow-up family (F-dominance): (a) performance rating minus result rating (level, over the window); (b)
+    # expected points from the shot map minus points won, already shrunk towards zero by the builder (residual).
+    'dominance': [('dominance', 'dominance', 'dominance', 'level', True),
+                  ('xpts_minus_points', 'dominance', 'xpts_minus_points', 'residual', True)],
 }
 MATCH_FEATURES = {
     'context': [('referee_home_win_vs_competition', 'level'), ('referee_goals_vs_competition', 'level'),
                 ('referee_cards_vs_competition', 'level'), ('referee_penalties_vs_competition', 'level'),
                 ('artificial_surface', 'residual'), ('home_attendance_share', 'level')],
 }
-FAMILIES = ('xg', 'shots', 'team', 'squad', 'rest', 'context')
+FAMILIES = ('xg', 'shots', 'team', 'squad', 'rest', 'context')  # step 4's six candidates, unchanged
+FOLLOW_UP_FAMILIES = ('dominance',)  # tested after step 4's figures were read, never added to them
+ALL_FAMILIES = FAMILIES + FOLLOW_UP_FAMILIES  # the order features take in a candidate
 COMBINED = 'combined'
 
 
@@ -88,10 +99,13 @@ def candidate_name(family: str) -> str:
 
 def spec(families) -> dict:
     """The candidate's features: side (name, kind, windowed) and match (name, kind) lists, in a fixed order."""
-    side = [(name, kind, windowed) for f in FAMILIES if f in families for name, _, _, kind, windowed in
+    unknown = set(families) - set(ALL_FAMILIES)
+    if unknown:
+        raise ValueError(f'Unknown families {", ".join(sorted(unknown))}')
+    side = [(name, kind, windowed) for f in ALL_FAMILIES if f in families for name, _, _, kind, windowed in
             SIDE_FEATURES.get(f, [])]
-    match = [(name, kind) for f in FAMILIES if f in families for name, kind in MATCH_FEATURES.get(f, [])]
-    return {'families': tuple(f for f in FAMILIES if f in families), 'side': side, 'match': match}
+    match = [(name, kind) for f in ALL_FAMILIES if f in families for name, kind in MATCH_FEATURES.get(f, [])]
+    return {'families': tuple(f for f in ALL_FAMILIES if f in families), 'side': side, 'match': match}
 
 
 def parameters(s: dict) -> tuple:
@@ -146,6 +160,9 @@ def side_values(team: dict) -> dict | None:
     out['travel_100km'] = (float(km) / 100 if km is not None else None, int(km is not None))
     trip = rest.get('european_away_within_days')
     out['european_away_trip'] = (float(bool(trip)), 1) if trip is not None else (None, 0)
+    dominance = team.get('dominance') or {}
+    for name in ('dominance', 'xpts_minus_points'):
+        out[name] = _vn(dominance.get(name))
     return out
 
 
@@ -167,12 +184,14 @@ def match_values(match: dict) -> dict:
     return out
 
 
-def row_values(v2, league: str, home: str, away: str, day, referee: str | None) -> dict | None:
+def row_values(v2, league: str, home: str, away: str, day, referee: str | None, families=None) -> dict | None:
     """Every feature of one research row (both sides and the match), or None when either side is stale or the
-    league is not one of the eight."""
+    league is not one of the eight. ``families`` limits the builder's families (None: all switched on); a family
+    left out gives missing values, never zeros."""
     if league not in LEAGUES:
         return None
-    out = v2.match(home, away, league, rx.cutoff(day), referee=referee)
+    kw = {} if families is None else {'families': families}
+    out = v2.match(home, away, league, rx.cutoff(day), referee=referee, **kw)
     h, a = side_values(out['home']), side_values(out['away'])
     if h is None or a is None:
         return None
@@ -352,11 +371,11 @@ def stored_referee(store, league: str, home: str, away: str, day, tolerance_days
     return best.detail['venue'].get('referee_name')
 
 
-def research_values(research, v2, store) -> list[Any]:
+def research_values(research, v2, store, families=None) -> list[Any]:
     """row_values for every research row (fixture keys 'league|date|home|away'), in their order."""
     out = []
     for r in research:
         league, day, home, away = r['fixture_key'].split('|')
         referee = stored_referee(store, league, home, away, day) if league in LEAGUES else None
-        out.append(row_values(v2, league, home, away, day, referee))
+        out.append(row_values(v2, league, home, away, day, referee, families))
     return out
