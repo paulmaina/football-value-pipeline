@@ -24,7 +24,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 270 graded picks with mean CLV -2.02% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-07T17:33:28.728173+00:00. Frozen v27 picks: 719.
+Reviewed 2026-12-07T19:05:20.844405+00:00. Frozen v27 picks: 719.
 
 **Mean CLV vs Pinnacle close:** -2.02% ± 0.47% (n=270). **Flat-stake profit per bet:** +0.04% ± 5.22% (n=693).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -141,6 +141,15 @@ By labels:
 | research too optimistic | -2.44% ± 1.21% (n=21) | -0.53% ± 23.21% (n=29) |
 | research too optimistic; unvalidated view | -5.23% ± 5.84% (n=8) | -13.52% ± 37.90% (n=10) |
 | unvalidated view | -1.99% ± 2.03% (n=11) | +6.52% ± 22.84% (n=15) |
+
+## Lucky_Picks (display only)
+
+Six picks drawn at random from each run's master (4 Asian handicap, 2 home win / away win / 1X / X2; lucky-picks-v1), graded as the master, from runs since 2026-12-09. Display only: the master is unchanged.
+
+| list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |
+|---|---|---|---|---|---|
+| Lucky_Picks | 0 | — | — | n/a (0) | n/a (0) |
+| master, same runs | 0 | — | — | n/a (0) | n/a (0) |
 
 ## Heads-up vs losses
 
