@@ -12,10 +12,10 @@
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 231,
-      "domestic_records": 1685,
+      "domestic_records": 1688,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 44
+      "runs": 45
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -111,9 +111,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.5416666666666666,
-      "fixtures": 32,
+      "fixtures": 33,
       "graded": 24,
-      "picks": 47,
+      "picks": 48,
       "v4_predicted_home_win": 0.5851063041527901,
       "v5_predicted_home_win": 0.5953661271071721
     },
@@ -128,9 +128,9 @@
       },
       "Primeira Liga": {
         "actual_home_win": 0.4,
-        "fixtures": 5,
+        "fixtures": 6,
         "graded": 5,
-        "picks": 9,
+        "picks": 10,
         "v4_predicted_home_win": 0.5473956755113367,
         "v5_predicted_home_win": 0.5579301886695927
       },
@@ -303,6 +303,19 @@
         "picks": 1,
         "v4_p_home": 0.49230144327306224,
         "v5_p_home": 0.4993376689313786
+      },
+      {
+        "fixture": "Alverca v Moreirense",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-07T20:15:00+00:00",
+        "league": "Primeira Liga",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.4066250758141985,
+        "v5_p_home": 0.4049506561671965
       },
       {
         "fixture": "Arouca v Rio Ave",
