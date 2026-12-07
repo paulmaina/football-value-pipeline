@@ -126,11 +126,13 @@ PREVIOUS_LIVE_STATUS = ('live master: the previous master (master-new-fill-rule-
 PREVIOUS_LIVE_NOTE = ('Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master '
                       'list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and '
                       'old_master_same_offer are always empty.')
-# The market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 1): a candidate, not live. master_shortlist_config.json
-# `market_ratio` "off" (live) leaves the previous master exactly as it is; "on" splits its 15 picks into 10 Asian
+# The market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11): live since 7 Dec 2026 (Paul's exception, for market
+# variety). master_shortlist_config.json `market_ratio` "on" (live) splits the previous master's 15 picks into 10 Asian
 # handicap and 5 home win / away win / 1X / X2 slots (master_reconciliation.select_ratio, rule market_ratio_rule) and
-# records VERSION_RATIO_LIVE with the rule in the summary's market_ratio section. Going live is Paul's decision after
-# the Phase 11 step 2 backtest; that release adds its grading and rollback rule.
+# records VERSION_RATIO_LIVE with the rule in the summary's market_ratio section; "off" (rolled back) leaves the
+# previous master exactly as it was. Its graded picks continue the master's (price_edge_tracking.new_master_versions);
+# the weekly review replays the previous master with the ratio off from each run's frozen inputs for the rollback rule
+# (ratio_release.rollback; price_edge_tracking.ratio_rollback). No shadow list runs.
 RATIO_OFF, RATIO_ON = 'off', 'on'
 VERSION_RATIO_LIVE = 'master-market-ratio-v1-live-v19'
 RATIO_LIVE_STATUS = ('live master: the previous master (master-new-fill-rule-v4) with the market ratio '

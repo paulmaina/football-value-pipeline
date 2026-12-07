@@ -57,10 +57,11 @@ def summary(rows):
 
 
 class RuleTest(unittest.TestCase):
-    def test_the_committed_switch_is_off_and_the_rule_is_written(self):
+    def test_the_committed_switch_is_on_and_the_rule_is_written(self):
+        # Released by Paul on 7 Dec 2026 (ratio_release); rolling back is market_ratio "off".
         config = ms.load_config()
-        self.assertEqual(config['market_ratio'], 'off')
-        self.assertIsNone(ms.market_ratio())
+        self.assertEqual(config['market_ratio'], 'on')
+        self.assertEqual(ms.market_ratio(), RULE)
         self.assertEqual(RULE['version'], mr.RATIO_VERSION)
         self.assertEqual(RULE['slots'], {'asian_handicap': 10, 'other': 5})
         self.assertEqual(RULE['cross_fill_tiers'], ['safe', 'fill'])

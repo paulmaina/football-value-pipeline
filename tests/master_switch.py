@@ -15,10 +15,14 @@ import master_shortlist as ms
 
 
 @contextlib.contextmanager
-def switched(live: str):
-    """The committed master_shortlist_config.json with only its `live` switch set to `live`."""
+def switched(live: str, market_ratio: str = 'off'):
+    """The committed master_shortlist_config.json with only its `live` switch set to `live` and its `market_ratio`
+    switch to `market_ratio`: "off" by default, so tests of live "previous" test the previous master itself (the
+    ratio's rollback state; only live "previous" reads the ratio). The ratio's own live state (on since 7 Dec 2026)
+    is tested in test_master_ratio_release.py and test_master_market_ratio.py."""
     config = json.loads(ms.CONFIG.read_text(encoding='utf-8'))
     config['live'] = live
+    config['market_ratio'] = market_ratio
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'master_shortlist_config.json'
         path.write_text(json.dumps(config), encoding='utf-8')

@@ -353,6 +353,8 @@ def switch_state(master_config: Path | str, research_config: Path | str,
     state = {'master_live': master.get('live'), 'research_domestic': live.get('domestic'),
              'research_european': live.get('european'), 'master_config_version': master.get('version'),
              'research_config_version': research.get('version')}
+    if 'market_ratio' in master:  # the market ratio's switch (since 7 Dec 2026; live "on", rolled back "off")
+        state['master_market_ratio'] = master['market_ratio']
     if cagey_config is not None and Path(cagey_config).exists():
         data = load(cagey_config)
         cagey = data.get('cagey_correction_live')
@@ -369,6 +371,7 @@ SWITCH_NAMES = {
     'research_domestic': 'research_config.json live.domestic (domestic research version)',
     'research_european': 'research_config.json live.european (UCL/UEL research version)',
     'master_config_version': 'master_shortlist_config.json version',
+    'master_market_ratio': 'master_shortlist_config.json market_ratio (10 Asian handicap / 5 other picks)',
     'research_config_version': 'research_config.json version',
     'cagey_domestic': 'cagey_correction_config.json cagey_correction_live.domestic (domestic cagey correction)',
     'cagey_european': 'cagey_correction_config.json cagey_correction_live.european (UCL/UEL cagey correction)',
@@ -412,6 +415,31 @@ MASTER_RELEASE_LINES = {
     'previous': ('master shortlist (previous master, the only master list)', '2026-11-28',
                  'master-strong-team-v7-live-v17', 'master-new-fill-rule-v4-live-v18'),
 }
+
+
+# The market ratio's release (master_shortlist_config.json market_ratio "on"): logged once, like a master release.
+RATIO_RELEASE = ("The master's market ratio (master-market-ratio-v1) went live: the previous master's 15 picks split "
+                 "into 10 Asian handicap and 5 home win / away win / 1X / X2 picks (master_shortlist.csv, version "
+                 "master-market-ratio-v1-live-v19); every other master rule unchanged; no shadow list. Paul's "
+                 "exception of 7 Dec 2026, for market variety: the full-ladder backtest showed no measurable "
+                 "difference in return and no gain in no-loss rate. Rollback rule: each weekly report replays the "
+                 "previous master with the ratio off from the same frozen inputs; after 150 graded matches over 3 "
+                 "weeks on each list, ratio minus previous return per bet or no-loss rate with a 95% interval "
+                 'entirely below zero; rolling back is master_shortlist_config.json market_ratio "off". Takes effect '
+                 'with the merge of its PR.')
+RATIO_RELEASE_LINE = ('master shortlist (market ratio)', '2026-12-07', 'master-new-fill-rule-v4-live-v18',
+                      'master-market-ratio-v1-live-v19')
+
+
+def ratio_release_event(log: Sequence[Mapping], state: Mapping, when: Any = None,
+                        source: str = SOURCE_FORECAST) -> Optional[dict]:
+    """The market ratio's release line, the first time it is found on."""
+    if state.get('master_market_ratio') != 'on' or last(log, 'release:master market ratio') is not None:
+        return None
+    model, decided, before, after = RATIO_RELEASE_LINE
+    return event(RELEASE, model, f'RELEASED ({EXCEPTION})', RATIO_RELEASE, key='release:master market ratio',
+                 source=source, when=when,
+                 data={'decided': decided, 'decision': EXCEPTION, 'versions': {'before': before, 'after': after}})
 
 
 # Rule changes of the live lists made by editing the live rules (Paul, 24 Nov 2026; docs/plan.md Phase 4d), keyed by
@@ -508,6 +536,8 @@ def switch_settings_text(state: Mapping) -> str:
                  f'cagey correction UCL/UEL "{state.get("cagey_european")}"')
     if 'cagey_totals_line_fallback' in state:
         text += f', totals-line fallback {"on" if state["cagey_totals_line_fallback"] else "off"}'
+    if state.get('master_market_ratio') == 'on':
+        text += ', master market ratio on'
     return text
 
 
@@ -783,6 +813,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     master_release = master_release_event(log, state, when)
     if master_release is not None:
         events.append(master_release)
+    ratio_release = ratio_release_event(log, state, when)
+    if ratio_release is not None:
+        events.append(ratio_release)
     rule_release = rule_release_event(log, summary, when)
     if rule_release is not None:
         events.append(rule_release)

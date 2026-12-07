@@ -144,7 +144,8 @@ class TrackingTest(unittest.TestCase):
     def test_its_rows_count_with_the_rules_graded_history(self):
         import price_edge_tracking as tracking
         self.assertEqual(tracking.new_master_versions(),
-                         (mr.VERSION, master_shortlist.VERSION_NEW_LIVE, master_shortlist.VERSION_PREVIOUS_LIVE))
+                         (mr.VERSION, master_shortlist.VERSION_NEW_LIVE, master_shortlist.VERSION_PREVIOUS_LIVE,
+                          master_shortlist.VERSION_RATIO_LIVE))  # the ratio continues the history (7 Dec 2026)
 
     def test_the_weekly_report_shows_the_master_alone(self):
         import price_edge_tracking as tracking

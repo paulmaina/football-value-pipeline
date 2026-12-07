@@ -204,10 +204,12 @@ def latest_per_fixture(rows: List[dict]) -> List[dict]:
 def new_master_versions() -> tuple:
     """Versions that count as the new master rule: the rule in shadow (master_shortlist_new.csv), the same rule
     released as the live master (master_shortlist.csv since 14 Nov 2026) and, since 28 Nov 2026, the same rule live
-    alone (live "previous"), so its graded history continues. A rule change restarts the comparison."""
+    alone (live "previous"), so its graded history continues; since 7 Dec 2026 also the same rule with the market ratio
+    (VERSION_RATIO_LIVE: the live master's history continues, and the ratio's rollback rule compares only its own
+    runs). A rule change restarts the comparison."""
     import master_reconciliation as mr
-    from master_shortlist import VERSION_NEW_LIVE, VERSION_PREVIOUS_LIVE
-    return (mr.VERSION, VERSION_NEW_LIVE, VERSION_PREVIOUS_LIVE)
+    from master_shortlist import VERSION_NEW_LIVE, VERSION_PREVIOUS_LIVE, VERSION_RATIO_LIVE
+    return (mr.VERSION, VERSION_NEW_LIVE, VERSION_PREVIOUS_LIVE, VERSION_RATIO_LIVE)
 
 
 def _new_master_rows(root: Path, archive) -> List[dict]:
@@ -317,6 +319,206 @@ def lucky_report(summary: dict) -> List[str]:
         m = info[key]
         lines.append(f"| {name} | {m['settled']} | {rate(m['no_loss_rate'])} | {rate(m['win_rate'])} | "
                      f"{_fmt(m['profit'])} | {_fmt(m['clv'])} |")
+    return lines + ['']
+
+
+# The market ratio's release (Paul, 7 Dec 2026; master_shortlist_config.json ratio_release): no shadow list runs, so
+# the weekly review replays the previous master with the ratio off from each ratio run's frozen inputs.
+RATIO_ROLLBACK_MEASURES = (('flat_stake_return_per_bet', 'flat-stake return per bet'),
+                           ('no_loss_rate', 'no-loss rate'))
+
+
+def ratio_master_picks(master: pd.DataFrame) -> pd.DataFrame:
+    """The graded live master's picks made under the market ratio (VERSION_RATIO_LIVE)."""
+    from master_shortlist import VERSION_RATIO_LIVE
+    if not len(master) or 'new_master_version' not in master:
+        return master.iloc[0:0]
+    return master.loc[master['new_master_version'].eq(VERSION_RATIO_LIVE)]
+
+
+def frozen_ratio_baseline_picks(root: Path, archive) -> tuple:
+    """(picks, runs): today's previous master with the ratio off (master-new-fill-rule-v4), replayed from the same
+    frozen inputs as every archived run whose live master was the ratio master: the run's recorded decision rows
+    (raw/shortlist_history, the file its manifest records), its frozen predictions, cagey settings and totals-line
+    switch, at its own clock (master_shortlist.previous_live with no ratio, as the run would have written it with
+    market_ratio "off"). Graded exactly as the master: pre-kickoff captures only, the newest generation's pick per
+    fixture. `runs` counts the runs replayed and those without their frozen inputs (not replayed, reported)."""
+    import decision_history
+    import io
+    import json
+    import master_shortlist as ms
+    import warnings
+    from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
+    from performance_tracking import utc
+    root = Path(root)
+    history = root / 'raw' / decision_history.FOLDER
+    rows, runs = [], {'ratio_runs': 0, 'replayed': 0, 'missing_inputs': 0, 'missing_snapshots': []}
+    for meta, _, _ in sorted(archive, key=lambda item: item[0]['captured_at_utc']):
+        directory = root / 'performance' / 'snapshots' / meta['git_commit_sha'][:16]
+        try:
+            summary = json.loads((directory / 'selection_summary.json').read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            continue
+        if (summary.get('master_shortlist') or {}).get('version') != ms.VERSION_RATIO_LIVE:
+            continue
+        runs['ratio_runs'] += 1
+        path = decision_history.recorded_for_run(history, directory / 'run_manifest.json',
+                                                 summary.get('generated_at_utc'))
+        if path is None or not (directory / 'predictions.csv').exists():
+            runs['missing_inputs'] += 1
+            runs['missing_snapshots'].append(directory.name)
+            continue
+        decisions = pd.read_csv(io.BytesIO(decision_history.read_bytes(path)), low_memory=False)
+        predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
+        with warnings.catch_warnings(), totals_fallback_scope(recorded_totals_fallback(summary)):
+            warnings.simplefilter('ignore')
+            frame, _ = ms.previous_live(decisions, summary.get('generated_at_utc'), predictions,
+                                        summary.get('cagey_model_version'), ms.cagey_settings(summary), None, None)
+        runs['replayed'] += 1
+        captured, generated = utc(meta['captured_at_utc']), utc(meta['generated_at_utc'])
+        chosen = frame.loc[frame['new_master_decision'].eq('SHORTLISTED')]
+        for row in chosen.astype(object).where(chosen.notna(), None).to_dict('records'):
+            kick = utc(row.get('kickoff_utc'))
+            if kick is None or max(captured, generated) > kick - timedelta(minutes=MIN_LEAD_MINUTES):
+                continue
+            rows.append({**row, 'snapshot_commit': meta['git_commit_sha'],
+                         'snapshot_captured_utc': meta['captured_at_utc'],
+                         'snapshot_generated_utc': meta['generated_at_utc']})
+    return latest_per_fixture(rows), runs
+
+
+def _week_frame(frame: pd.DataFrame) -> pd.DataFrame:
+    """Settled picks with their kickoff week, flat-stake return and no-loss outcome."""
+    from performance_tracking import utc
+    if not len(frame) or 'unit_profit' not in frame:
+        return pd.DataFrame(columns=['_week', 'flat_stake_return_per_bet', 'no_loss_rate', 'offered_decimal_odds'])
+    profit = pd.to_numeric(frame['unit_profit'], errors='coerce')
+    settled = frame.loc[profit.notna()].copy()
+    stamps = [utc(k) for k in settled['kickoff_utc']]
+    settled['_week'] = [f'{s.isocalendar().year}-W{s.isocalendar().week:02d}' if s else None for s in stamps]
+    settled['flat_stake_return_per_bet'] = profit.loc[settled.index].astype(float)
+    settled['no_loss_rate'] = settled['result_status'].isin(NO_LOSS_STATUSES).astype(float)
+    return settled
+
+
+def ratio_rollback(ratio: pd.DataFrame, baseline: pd.DataFrame, runs: Optional[dict] = None,
+                   switch: Optional[str] = None) -> dict:
+    """The market ratio's rollback rule (master_shortlist_config.json ratio_release.rollback): after at least 150
+    graded matches over at least 3 calendar weeks on each list, ratio minus previous master (replayed with the ratio
+    off), flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks
+    for both lists; the live comparison's samples and seed), 95% intervals. Either interval entirely below zero:
+    ROLLBACK TRIGGERED. It only reports: nothing switches automatically."""
+    import master_reconciliation as mr
+    from master_shortlist import load_config, RATIO_ON
+    config = load_config()
+    rule = config['ratio_release']['rollback']
+    sampling = mr.load_config()['live_comparison']
+    switch = switch if switch is not None else config.get('market_ratio')
+    lists = {'ratio': _week_frame(ratio), 'previous': _week_frame(baseline)}
+    context = {name: {'graded_matches': int(len(f)), 'weeks': int(f['_week'].nunique()),
+                      **({'flat_stake_return_per_bet': float(f['flat_stake_return_per_bet'].mean()),
+                          'no_loss_rate': float(f['no_loss_rate'].mean()),
+                          'average_price': float(pd.to_numeric(f['offered_decimal_odds'], errors='coerce').mean())}
+                         if len(f) else {})}
+               for name, f in lists.items()}
+    out = {'rule': rule['rule'], 'min_graded_matches': rule['min_graded_matches'], 'min_weeks': rule['min_weeks'],
+           'market_ratio': switch, 'ratio_master': context['ratio'], 'previous_master_replayed': context['previous'],
+           'runs': dict(runs or {}), 'measures': {}, 'triggered': False}
+    if switch != RATIO_ON:
+        out.update(status='RATIO OFF', message='The market ratio is off (master_shortlist_config.json market_ratio '
+                                               '"off"); the rollback rule does not apply.')
+        return out
+    ready = all(c['graded_matches'] >= rule['min_graded_matches'] and c['weeks'] >= rule['min_weeks']
+                for c in context.values())
+    if not ready:
+        out.update(status='WAITING', message=f"Not triggered: waiting for at least {rule['min_graded_matches']} "
+                                             f"graded matches over at least {rule['min_weeks']} weeks on each list.")
+        return out
+    weeks = sorted(set(lists['ratio']['_week']) | set(lists['previous']['_week']))
+    draws = np.random.default_rng(sampling['seed']).integers(0, len(weeks),
+                                                             size=(sampling['bootstrap_samples'], len(weeks)))
+    below = []
+    for key, name in RATIO_ROLLBACK_MEASURES:
+        tables = {k: f.groupby('_week')[key].agg(['sum', 'count']).reindex(weeks, fill_value=0)
+                  for k, f in lists.items()}
+        with np.errstate(invalid='ignore', divide='ignore'):
+            sample = (tables['ratio']['sum'].to_numpy()[draws].sum(1)
+                      / tables['ratio']['count'].to_numpy()[draws].sum(1)
+                      - tables['previous']['sum'].to_numpy()[draws].sum(1)
+                      / tables['previous']['count'].to_numpy()[draws].sum(1))
+        sample = sample[np.isfinite(sample)]
+        lo, hi = (float(v) for v in np.quantile(sample, [.025, .975]))
+        difference = float(lists['ratio'][key].mean() - lists['previous'][key].mean())
+        out['measures'][key] = {'difference': difference, 'interval_95': [lo, hi], 'below_zero': hi < 0}
+        if hi < 0:
+            below.append(f'{name} {difference:+.2%} (95% interval {lo:+.2%} to {hi:+.2%})')
+    out['weeks_resampled'] = len(weeks)
+    if below:
+        out.update(status=ROLLBACK_TRIGGERED, triggered=True,
+                   message=f"{ROLLBACK_TRIGGERED}: ratio master minus previous master (replayed with the ratio off), "
+                           f"{'; '.join(below)}, entirely below zero ({context['ratio']['graded_matches']} and "
+                           f"{context['previous']['graded_matches']} graded matches, {len(weeks)} weeks resampled). "
+                           'Nothing has been switched: Paul decides; rolling back is setting market_ratio to "off" in '
+                           'master_shortlist_config.json.')
+    else:
+        parts = []
+        for key, name in RATIO_ROLLBACK_MEASURES:
+            m = out['measures'][key]
+            parts.append(f"{name} {m['difference']:+.2%} (95% interval {m['interval_95'][0]:+.2%} to "
+                         f"{m['interval_95'][1]:+.2%})")
+        text = '; '.join(parts)
+        out.update(status='NOT TRIGGERED', message=f'Not triggered: ratio minus previous {text}; neither interval '
+                                                   'entirely below zero.')
+    return out
+
+
+def ratio_by_group(ratio: pd.DataFrame) -> dict:
+    """The ratio master's graded picks by its groups (10 Asian handicap / 5 others), context only."""
+    import master_reconciliation as mr
+    if not len(ratio):
+        return {}
+    groups = [mr.ratio_group(row) for row in ratio.to_dict('records')]
+    return {g: lucky_figures(ratio.loc[[x == g for x in groups]]) for g in mr.RATIO_GROUPS}
+
+
+def ratio_report(summary: dict) -> List[str]:
+    """The market ratio's section: its rollback rule's status and the two lists side by side."""
+    info = summary.get('ratio_rollback')
+    if not info:
+        return []
+    rate = lambda c, k: f'{100 * c[k]:.1f}%' if k in c else 'n/a'
+    ret = lambda c: f"{c['flat_stake_return_per_bet']:+.2%}" if 'flat_stake_return_per_bet' in c else 'n/a'
+    runs = info.get('runs') or {}
+    lines = ['## Market ratio (live since 7 Dec 2026): rollback check', '',
+             "The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap "
+             "and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow "
+             "list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs "
+             f"({runs.get('replayed', 0)} of {runs.get('ratio_runs', 0)} runs replayed"
+             + (f"; {runs['missing_inputs']} without their recorded decision rows or predictions, not replayed"
+                if runs.get('missing_inputs') else '') + ').', '',
+             f"Rollback rule (Paul, 7 Dec 2026): {info['rule']}", '',
+             f"**Rollback status: {info['status']}.** {info['message']}", '',
+             '| list | graded matches | weeks | flat-stake return per bet | no-loss rate | average price |',
+             '|---|---|---|---|---|---|']
+    for name, key in (('ratio master (live)', 'ratio_master'),
+                      ('previous master (replayed, ratio off)', 'previous_master_replayed')):
+        c = info[key]
+        lines.append(f"| {name} | {c['graded_matches']} | {c['weeks']} | {ret(c)} | {rate(c, 'no_loss_rate')} | "
+                     + (f"{c['average_price']:.2f} |" if 'average_price' in c else 'n/a |'))
+    if info.get('measures'):
+        lines += ['', '| ratio minus previous | difference | 95% interval |', '|---|---|---|']
+        for key, name in RATIO_ROLLBACK_MEASURES:
+            m = info['measures'][key]
+            lines.append(f"| {name} | {m['difference']:+.2%} | {m['interval_95'][0]:+.2%} to "
+                         f"{m['interval_95'][1]:+.2%} |")
+    groups = summary.get('ratio_by_group') or {}
+    if groups:
+        rate2 = lambda v: '—' if v is None else f'{100 * v:.1f}%'
+        lines += ['', 'Ratio master by group (context only; the rule never reads it):', '',
+                  '| group | settled picks | no-loss rate | win rate | flat-stake return per bet (n) |',
+                  '|---|---|---|---|---|']
+        lines += [f"| {g} | {m['settled']} | {rate2(m['no_loss_rate'])} | {rate2(m['win_rate'])} | "
+                  f"{_fmt(m['profit'])} |" for g, m in groups.items()]
     return lines + ['']
 
 
@@ -1321,6 +1523,12 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     tier = grade(bind_event_ids(frozen_tier_picks(root, archive), archive), observations, records, clock)
     new_master = grade(bind_event_ids(frozen_new_master_picks(root, archive), archive), observations, records, clock)
     lucky = grade(bind_event_ids(frozen_lucky_picks(root, archive), archive), observations, records, clock)
+    # The market ratio (live since 7 Dec 2026): the previous master replayed with the ratio off, for its rollback rule.
+    ratio_on = _market_ratio_switch() == 'on'
+    ratio = ratio_master_picks(new_master)
+    if ratio_on:
+        baseline_rows, ratio_runs = frozen_ratio_baseline_picks(root, archive)
+        ratio_baseline = grade(bind_event_ids(baseline_rows, archive), observations, records, clock)
     import master_heads_up
     if 'heads_up_price_selection_fair' in new_master:  # picks with a heads-up: selection-to-close move (grading only)
         new_master['heads_up_close_move_points'] = master_heads_up.close_movement(new_master)
@@ -1394,6 +1602,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'master_heads_up_review': master_heads_up.review(new_master),
         # Lucky_Picks (since 7 Dec 2026; display only): graded beside the master over the same runs.
         'lucky_picks': lucky_summary(lucky, new_master),
+        # The market ratio's rollback rule (since 7 Dec 2026): ratio master minus the previous master replayed.
+        **({'ratio_rollback': ratio_rollback(ratio, ratio_baseline, ratio_runs, 'on'),
+            'ratio_by_group': ratio_by_group(ratio)} if ratio_on else {}),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1411,6 +1622,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     # the old master logic's are master_shortlist_old_picks.csv (both eras); the shadow-period name is removed.
     new_master.to_csv(dest / GRADED_FILES['new'], index=False)
     lucky.to_csv(dest / LUCKY_GRADED_FILE, index=False)
+    if ratio_on:  # the replayed previous master (ratio off): the rollback rule's baseline, kept for audit
+        ratio_baseline.to_csv(dest / RATIO_BASELINE_GRADED_FILE, index=False)
     if not alone:  # live "previous": the old and strong masters' graded files stay as last written
         master.to_csv(dest / GRADED_FILES['old'], index=False)
         strong.to_csv(dest / STRONG_GRADED_FILE, index=False)
@@ -1480,6 +1693,12 @@ def master_release_incidents(root: Path, archive) -> dict:
     return out
 
 
+def _market_ratio_switch() -> str:
+    """master_shortlist_config.json market_ratio: "on" (live since 7 Dec 2026) or "off"."""
+    from master_shortlist import load_config, RATIO_OFF
+    return load_config().get('market_ratio', RATIO_OFF)
+
+
 def _live_list() -> str:
     """Which master is live: "strong" (the strong-team release, 23 Nov 2026), "new" (the 14 Nov release) or "old"
     (master_shortlist_config.json, live)."""
@@ -1491,6 +1710,7 @@ ROLLBACK_TRIGGERED = 'ROLLBACK TRIGGERED'
 GRADED_FILES = {'new': 'master_shortlist_picks.csv', 'old': 'master_shortlist_old_picks.csv'}
 STRONG_GRADED_FILE = 'master_shortlist_strong_picks.csv'  # the strong-team master (shadow, Phase 4c)
 LUCKY_GRADED_FILE = 'lucky_picks_picks.csv'  # Lucky_Picks (display only, since 7 Dec 2026)
+RATIO_BASELINE_GRADED_FILE = 'master_shortlist_ratio_baseline_picks.csv'  # previous master replayed, ratio off
 LEGACY_GRADED_NEW_FILE = 'master_shortlist_new_picks.csv'  # the new master's graded picks while it was in shadow
 BASELINE_MISSING_STATUS = 'COMPARISON BASELINE MISSING'
 
@@ -1687,6 +1907,9 @@ def report(summary: dict) -> str:
     if rollback.get('triggered'):  # the release's rollback rule: at the very top, never acted on automatically
         lines += [f"> **{ROLLBACK_TRIGGERED}** (master shortlist): {rollback['message']}", '']
     strong_back = (summary.get('strong_master') or {}).get('rollback') or {}
+    ratio_back = summary.get('ratio_rollback') or {}
+    if ratio_back.get('triggered'):  # the market ratio's rollback rule (7 Dec 2026), likewise
+        lines += [f"> **{ROLLBACK_TRIGGERED}** (master market ratio): {ratio_back['message']}", '']
     if strong_back.get('triggered'):  # the strong release's rollback rule, likewise
         lines += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
     fallback = summary.get('totals_line_fallback_review') or {}
@@ -1730,6 +1953,7 @@ def report(summary: dict) -> str:
         lines += [f'| {k} | {_fmt(v)} |' for k, v in groups.items()] or ['| none | n/a |']
         lines.append('')
     lines += previous_master_report(summary)
+    lines += ratio_report(summary)
     lines += lucky_report(summary)
     import master_heads_up
     lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))
