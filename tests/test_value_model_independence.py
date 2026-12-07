@@ -232,7 +232,11 @@ class FotmobExportOddsFieldsTest(unittest.TestCase):
         line = {'schema_version': ff_schema(), 'match_id': '1', 'league_key': 'EPL', 'season': '2026/2027',
                 'kickoff_utc': '2026-11-01T15:00:00Z', 'home_fotmob_team_id': '10204',
                 'away_fotmob_team_id': '9937', 'home_team': 'Brighton', 'away_team': 'Brentford',
-                'post_match': {f'{s}_{n}': 1.0 for n in ff_statistics() for s in ('home', 'away')}}
+                'post_match': {f'{s}_{n}': 1.0 for n in ff_statistics() for s in ('home', 'away')},
+                # Schema 3 lines carry these blocks (plan Phase 10 step 1); empty ones read as no lineups or venue.
+                'lineups': {'lineup_type': None, 'home': {'team_id': '10204', 'players': []},
+                            'away': {'team_id': '9937', 'players': []}},
+                'venue': {}, 'weather': None}
         line.update(extra)
         path = Path(folder) / 'EPL' / '2026-2027.jsonl'
         path.parent.mkdir(parents=True, exist_ok=True)
