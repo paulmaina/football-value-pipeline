@@ -51,8 +51,16 @@
     "min_points": 8.0
   },
   "absences": {
-    "source": null,
-    "reason": "no source"
+    "source": "FotMob pre-kickoff captures (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl, fotmob-prematch-2) on disk at record time and taken before the run's clock, team names through fotmob_collector/fotmob_team_aliases.json only (fotmob_features.FotmobFeatures.absences)",
+    "counted": ["injured", "suspended"],
+    "importance": null,
+    "importance_note": "FotMob's captures mark no player as first-choice or important, so the rule counts players out (injured and suspended; doubtful players are shown, not counted)",
+    "min_out": 4,
+    "min_margin": 2,
+    "rule": "against the pick (verdict RED FLAG, or MIXED/amber when another fact is for it) when the backed side has at least min_out players out and at least min_margin more than the opponent; for the pick in the mirror case; display only, never applied to picks",
+    "names_shown": 2,
+    "kickoff_tolerance_hours": 6,
+    "declared": "3 Dec 2026, before any absence was recorded or graded; reviewed in the weekly Heads-up vs losses section (absences: by verdict) under the report bar below"
   },
   "close_movement": {
     "min_points": 2.0

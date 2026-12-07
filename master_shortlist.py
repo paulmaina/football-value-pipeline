@@ -150,16 +150,18 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
                    'live_only': 'old_only', **LIVE_RENAMES}
 
 
-def live_columns(fit: bool = False, heads_up: bool = False) -> List[str]:
+def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
     decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
-    inputs (master_heads_up.SUMMARY_KEY, since 30 Nov 2026): its columns last, filled on ranked picks only."""
+    inputs (master_heads_up.SUMMARY_KEY, since 30 Nov 2026): its columns last, filled on ranked picks only.
+    `absences`: those inputs include FotMob absences (since 3 Dec 2026): master_heads_up.ABSENCE_COLUMNS after them."""
     import master_reconciliation as mr
     import master_inspection
     import master_heads_up
     return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit)] + list(master_inspection.COLUMNS)
-            + (list(master_heads_up.COLUMNS) if heads_up else []))
+            + (list(master_heads_up.COLUMNS) if heads_up else [])
+            + (list(master_heads_up.ABSENCE_COLUMNS) if heads_up and absences else []))
 
 
 def _renamed(value):
@@ -545,7 +547,8 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
     import master_reconciliation as mr
     import master_heads_up
     wanted = live_columns(all(c in expected.columns for c in mr.FIT_COLUMNS),
-                          all(c in expected.columns for c in master_heads_up.COLUMNS))
+                          all(c in expected.columns for c in master_heads_up.COLUMNS),
+                          all(c in expected.columns for c in master_heads_up.ABSENCE_COLUMNS))
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -646,8 +649,9 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     the rule in 'rule'. The summary carries no overlap section: no other list runs.
 
     `heads_up`: the run's frozen heads-up inputs (master_heads_up.recorded(run summary); None for runs before 30 Nov
-    2026). With them, master_heads_up.COLUMNS are appended (filled on the ranked picks) and the summary gets their
-    counts; every other column, row and decision is the same either way (display and reporting only)."""
+    2026). With them, master_heads_up.columns(heads_up) are appended (filled on the ranked picks; the absence columns
+    only for runs that recorded absences, since 3 Dec 2026) and the summary gets their counts; every other column,
+    row and decision is the same either way (display and reporting only)."""
     import master_reconciliation as mr
     import master_heads_up
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
