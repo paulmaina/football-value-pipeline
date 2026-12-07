@@ -4,20 +4,26 @@ Phase 11 step 2b). Report only: nothing live changes.
 Step 2 (scripts/master_ratio_backtest.py) ran on the files' own offers: home and away win and the main AH line only,
 so neither list could pick plus lines and neither resembled the live master. Here every historical match of the
 locked master backtest (evaluation_harness.master_league: development, validation and retrospective; the holdout is
-refused) gets the offers the live feed has, priced as rule cagey-events-v1 (b) priced its lines:
+refused) gets the offers the live feed has. Method (a), chosen by Paul on 7 Dec 2026 after the odds check
+(evaluation/master_market_ratio_ladder/odds_check.md), before any result was read:
 
 - real quotes: home win, away win and the main AH line (both sides) at the period bookmaker's own price (Pinnacle to
   15 Jan 2026, Bet365 after);
-- priced from M: every other line of the rule's 25 (-3.00 to +3.00 in quarters), both sides, at M's fair odds
-  (1 / effective probability from M's goal-margin distribution) divided by 1 + that bookmaker's average AH margin
-  (evaluation_harness_config.json, cagey-events-v1 synthetic_ah_margin: Pinnacle 2.70%, Bet365 4.15%); Double Chance
-  1X and X2 (and 12, which only the value list can nominate) the same way, from M's P(margin >= 0), P(margin <= 0)
-  and P(margin != 0).
+- priced from M, the live-like ladder: every other AH line within one goal of the main line (main +/-1.00 in
+  quarters, both sides; Pinnacle's live ladder), at M's fair odds (1 / effective probability from M's goal-margin
+  distribution) divided by 1 + live Pinnacle's margin at that distance from the main line (LIVE_MARGINS, measured on
+  the decision rows of live runs since 14 Nov 2026: 0.25 3.12%, 0.50 3.44%, 0.75 3.82%, 1.00 3.78%); Double Chance
+  1X and X2 from M's P(margin >= 0) and P(margin <= 0) with the margin of the matching +0.5 line (so 1X prices as AH
+  home +0.5), and 12 (only the value list can nominate it) with the mean of those two;
+- 15 picks per kickoff day (a live run's window), not per gameweek; intervals still resample whole weeks.
+
+The odds check's other setups stay reproducible for the record (--ladder full: the 25 lines of cagey-events-v1 at its
+flat margin, Pinnacle 2.70% / Bet365 4.15%; --pool gameweek), odds stage only.
 
 Every master rule is unchanged: the value list (research C6, best chance of profit per market group, grouped by label
 as profit_shortlist does) and the cagey tier (cagey D, best no-loss per market group, grouped by line as the live tier
 does: AH -0.5 with the wins, AH +0.5 with double chance; its 1.15x price guard) nominate within odds (1.20, 2.00]; the
-master draws only on their nominations, double chance 1X and X2 only, the tiers, one pick per match, 15 per gameweek
+master draws only on their nominations, double chance 1X and X2 only, the tiers, one pick per match, 15 per pool
 (master_reconciliation.select / select_ratio through evaluation_harness.master_select_week).
 
 Returns are at these prices: real quotes for the wins and the main line, priced from M (not quoted) for everything
@@ -70,21 +76,23 @@ def _p(distribution, keep) -> float:
     return float(probs[keep(margins)].sum())
 
 
-SENSITIVITY = {'width': None, 'margins': None}  # odds-only sensitivity (--live-ladder); never the recorded method
+# Live Pinnacle AH margin (1/home + 1/away - 1) by distance from the main line, decision rows of live runs since
+# 14 Nov 2026 (fixtures with at least six quoted pairs; main line = the pair with the closest prices; main 2.50%).
+LIVE_MARGINS = {0.25: 0.0312, 0.50: 0.0344, 0.75: 0.0382, 1.00: 0.0378}
+LIVE_WIDTH = 1.0
+METHOD = {'ladder': 'live', 'pool': 'day'}  # Paul's (a), 7 Dec 2026; the other values are odds-check setups only
 
 
-def _margin_at(base: float, distance: float) -> float:
-    table = SENSITIVITY['margins']
-    if not table:
-        return base
-    return float(table[min(table, key=lambda d: abs(float(d) - distance))])
+def _margin_at(rule: Mapping, fixture: Mapping, distance: float) -> float:
+    if METHOD['ladder'] == 'full':
+        return float(rule['synthetic_ah_margin'][fixture['market_book']]['margin'])
+    return LIVE_MARGINS[min(LIVE_MARGINS, key=lambda d: abs(d - distance))]
 
 
 def ladder_offers(fixture: Mapping, rule: Mapping) -> List[dict]:
     """Every offer of one match: the real quotes, every other ladder line and double chance priced from M."""
     import market_implied as mi
     from ah_close_backtest import effective_probability, outcome_probabilities
-    margin = float(rule['synthetic_ah_margin'][fixture['market_book']]['margin'])
     h, d, a = mi.devig_three_way(*fixture['hda'])
     line, ph, pa = fixture['ah']
     binary = {('home', -.5): h, ('away', -.5): a, ('home', .5): h + d, ('away', .5): d + a}
@@ -99,11 +107,11 @@ def ladder_offers(fixture: Mapping, rule: Mapping) -> List[dict]:
         for point in rule['lines']:
             point = float(point)
             main_here = line if side == 'home' else -line
-            if SENSITIVITY['width'] is not None and abs(point - main_here) > SENSITIVITY['width'] + 1e-9:
+            if METHOD['ladder'] == 'live' and abs(point - main_here) > LIVE_WIDTH + 1e-9:
                 continue
             price, kind = quoted.get((side, round(point * 4))), REAL
             if price is None:
-                margin_line = _margin_at(margin, abs(point - main_here))
+                margin_line = _margin_at(rule, fixture, abs(point - main_here))
                 fair = outcome_probabilities(side_margins, m_probs, point)
                 q = effective_probability(fair)
                 if fair['p_win'] + fair['p_half_win'] + fair['p_loss'] + fair['p_half_loss'] <= 0 or q <= 0:
@@ -111,13 +119,15 @@ def ladder_offers(fixture: Mapping, rule: Mapping) -> List[dict]:
                 price, kind = 1 / (q * (1 + margin_line)), FROM_M
             offers.append({'market': f'Asian Handicap {side.title()} {point:+.2f}', 'side': side, 'line': point,
                            'price': float(price), 'binary': binary.get((side, point)), 'price_kind': kind})
+    dc_margin = {'home': _margin_at(rule, fixture, abs(.5 - line)), 'away': _margin_at(rule, fixture, abs(.5 + line))}
+    dc_margin[None] = (dc_margin['home'] + dc_margin['away']) / 2
     for market, side, keep, p_binary in (('Double Chance 1X', 'home', lambda m: m >= 0, h + d),
                                          ('Double Chance X2', 'away', lambda m: m <= 0, d + a),
                                          ('Double Chance 12', None, lambda m: m != 0, h + a)):
         p = _p(fixture['M'], keep)
         if p > 0:
-            offers.append({'market': market, 'side': side, 'line': .5 if side else None, 'price': 1 / (p * (1 + margin)),
-                           'binary': p_binary, 'price_kind': FROM_M})
+            offers.append({'market': market, 'side': side, 'line': .5 if side else None,
+                           'price': 1 / (p * (1 + dc_margin[side])), 'binary': p_binary, 'price_kind': FROM_M})
     return offers
 
 
@@ -213,14 +223,53 @@ def ladder_fixture(fixture: Mapping, rcfg: Mapping, rule: Mapping, research: str
     return rows
 
 
+def pool_of(fixture: Mapping) -> str:
+    """The selection pool: the kickoff day (a live run's window; method (a)) or the harness's gameweek."""
+    return str(pd.Timestamp(fixture['date']).date()) if METHOD['pool'] == 'day' else str(fixture['week'])
+
+
 def ladder_frame(fixtures: List[Mapping], rule: Mapping) -> pd.DataFrame:
+    """Every nominated offer, both masters' selections per pool (today's in new_master_*). The harness's gameweek
+    stays in `week`, the unit the intervals resample; `pool` is the unit each master's 15 are chosen in."""
     rcfg = mr.load_config()
     if any(f['phase'] not in eh.MASTER_PERIODS for f in fixtures):
         raise ValueError('The ladder backtest reached a period outside development, validation, retrospective')
-    weeks: Dict[tuple, List[dict]] = {}
+    pools: Dict[tuple, List[dict]] = {}
     for f in fixtures:
-        weeks.setdefault((f['phase'], f['week']), []).extend(ladder_fixture(f, rcfg, rule))
-    return pd.DataFrame([r for key in sorted(weeks) for r in eh.master_select_week(weeks[key], rcfg, FINAL)])
+        rows = ladder_fixture(f, rcfg, rule)
+        for row in rows:
+            row['pool'] = pool_of(f)
+        pools.setdefault((f['phase'], pool_of(f)), []).extend(rows)
+    return pd.DataFrame([r for key in sorted(pools) for r in eh.master_select_week(pools[key], rcfg, FINAL)])
+
+
+def select_lists(frame: pd.DataFrame, ratio_rule: Mapping) -> pd.DataFrame:
+    """scripts/master_ratio_backtest.offline_select per pool: the ratio master on the same classified rows, and
+    today's master re-selected on copies as a check against the harness's selection."""
+    floor = float(mr.load_config()['fill']['step_2_min_no_loss'])
+    rows = frame.astype(object).where(frame.notna(), None).to_dict('records')
+    pools: Dict[tuple, List[dict]] = {}
+    for r in rows:
+        pools.setdefault((r['phase'], r['pool']), []).append(r)
+    mismatched = 0
+    for part in pools.values():
+        base = [{**r, '_match': r['fixture_key'], 'new_master_nominated': r['nominated'], 'new_master_executable': True,
+                 'new_master_labels': r.get('new_master_labels'), 'risky_fill': False} for r in part]
+        today = [dict(b) for b in base]
+        mr.select(today, mrb.TARGET, fill_min_no_loss=floor)
+        ratio = [dict(b) for b in base]
+        mr.select_ratio(ratio, ratio_rule, fill_min_no_loss=floor)
+        for r, t, q in zip(part, today, ratio):
+            mismatched += (t['new_master_decision'] == 'SHORTLISTED') != (r['new_master_decision'] == 'SHORTLISTED')
+            r.update({f'ratio_{k}': q[f'new_master_{k}'] for k in mrb.RATIO_FIELDS})
+            r.update(market_ratio_group=q['market_ratio_group'], market_ratio_slot=q['market_ratio_slot'],
+                     market_ratio_cross_fill=q['market_ratio_cross_fill'])
+    if mismatched:
+        raise ValueError(f"today's master re-selected on copies differs from the harness on {mismatched} rows")
+    out = pd.DataFrame(rows)
+    out['market_kind'] = out.market.map(mrb.market_kind)
+    out['won'] = (out['return'] > 1e-12).astype(float)
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -255,29 +304,85 @@ def band_stats(rows: pd.DataFrame) -> dict:
                                                           & rows.offered_decimal_odds.le(hi)]) for lo, hi in BANDS}
 
 
-def full_figures(table: pd.DataFrame, evaluated: pd.DataFrame, ratio_rule: Mapping) -> dict:
-    figures = mrb.offline_figures(table, evaluated, ratio_rule)
+def empty_by_group(period_rows: pd.DataFrame, pools, ratio_rule: Mapping) -> dict:
+    """mrb.empty_by_group per pool: empty ratio slots per group by reason (a pool with no nominated offer leaves every
+    slot empty for 'no unused match ...')."""
+    totals = {g: {'empty': 0, 'by_reason': {reason: 0 for reason in mr.RATIO_EMPTY_REASONS}} for g in mr.RATIO_GROUPS}
+    slots = mr.ratio_slots(ratio_rule)
+    grouped = dict(tuple(period_rows.groupby('pool'))) if len(period_rows) else {}
+    for pool in pools:
+        rows = grouped.get(pool)
+        if rows is None:
+            for g in mr.RATIO_GROUPS:
+                totals[g]['empty'] += slots[g]
+                totals[g]['by_reason'][mr.RATIO_EMPTY_REASONS[1]] += slots[g]
+            continue
+        frame = pd.DataFrame({'fixture_key': rows.fixture_key, 'market': rows.market,
+                              'new_master_decision': rows.ratio_decision, 'new_master_step': rows.ratio_step,
+                              **{c: rows[c] for c in mr.RATIO_COLUMNS}})
+        info = mr.ratio_summary(frame, ratio_rule, match_key=lambda r: r['fixture_key'])
+        for g, v in info['groups'].items():
+            if v['empty'] > 0:
+                totals[g]['empty'] += v['empty']
+                totals[g]['by_reason'][v['empty_reason']] += v['empty']
+    return totals
+
+
+def full_figures(table: pd.DataFrame, fixtures: List[Mapping], ratio_rule: Mapping) -> dict:
+    """Per period and list: mrb.list_stats (rates, return with whole weeks resampled), fill per pool (all 15 filled,
+    empty slots), by group, by odds band, by price kind; the ratio's cross-group fills and empty slots by group."""
     lists = mrb.offline_lists(table)
-    for period, entry in figures.items():
-        for name, rows in lists.items():
-            part = rows.loc[rows.phase.eq(period)]
-            entry[name]['priced_from_m'] = float(part.price_kind.eq(FROM_M).mean()) if len(part) else None
-            entry[name]['by_odds_band'] = band_stats(part)
-            entry[name]['by_price_kind'] = {k: mrb.list_stats(part.loc[part.price_kind.eq(k)]) for k in (REAL, FROM_M)}
-    return figures
+    out = {}
+    for period in eh.MASTER_PERIODS:
+        pools = sorted({pool_of(f) for f in fixtures if f['phase'] == period})
+        part = {k: v.loc[v.phase.eq(period)] for k, v in lists.items()}
+        entry = {'pools': len(pools), 'pool': METHOD['pool'],
+                 'weeks': int(len({f['week'] for f in fixtures if f['phase'] == period}))}
+        for name, rows in part.items():
+            per_pool = rows.groupby('pool').size().reindex(pools, fill_value=0)
+            stats = mrb.list_stats(rows)
+            stats.update(pools_all_15_filled=int((per_pool >= mrb.TARGET).sum()),
+                         empty_slots=int((mrb.TARGET - per_pool).clip(lower=0).sum()),
+                         empty_slots_per_pool=float((mrb.TARGET - per_pool).clip(lower=0).mean()) if pools else None,
+                         by_group=mrb.by_group(rows), by_odds_band=band_stats(rows),
+                         priced_from_m=float(rows.price_kind.eq(FROM_M).mean()) if len(rows) else None,
+                         by_price_kind={k: mrb.list_stats(rows.loc[rows.price_kind.eq(k)]) for k in (REAL, FROM_M)})
+            if name == 'ratio':
+                stats['filled_across_groups'] = int(rows.market_ratio_cross_fill.eq(True).sum())
+                stats['by_slot'] = {g: {'own_group': mrb.list_stats(rows.loc[rows.market_ratio_slot.eq(g)
+                                                                             & ~rows.market_ratio_cross_fill.eq(True)]),
+                                        'across_groups': mrb.list_stats(rows.loc[rows.market_ratio_slot.eq(g)
+                                                                                 & rows.market_ratio_cross_fill.eq(True)])}
+                                    for g in mr.RATIO_GROUPS}
+                stats['empty_slots_by_group'] = empty_by_group(table.loc[table.phase.eq(period)], pools, ratio_rule)
+            entry[name] = stats
+        entry['ratio_minus_today'] = mrb.difference(part['ratio'], part['today'])
+        entry['same_pick'] = int(len(set(zip(part['ratio'].fixture_key, part['ratio'].market))
+                                     & set(zip(part['today'].fixture_key, part['today'].market))))
+        out[period] = entry
+    return out
 
 
 # ---------------------------------------------------------------------------
 # Report
 # ---------------------------------------------------------------------------
 
+def setup_text() -> str:
+    ladder = ('the live-like ladder (main line +/-1 goal, live Pinnacle margins by distance from the main line: '
+              + ', '.join(f'{d:.2f} {100 * m:.2f}%' for d, m in LIVE_MARGINS.items()) + ')'
+              if METHOD['ladder'] == 'live' else
+              "cagey-events-v1's 25 lines (-3 to +3) at its flat margin (Pinnacle 2.70%, Bet365 4.15%)")
+    pool = '15 picks per kickoff day (a live run\'s window)' if METHOD['pool'] == 'day' else '15 picks per gameweek'
+    return (f'Real quotes: home and away win and the main AH line; every other AH line and 1X/X2 priced from M on '
+            f'{ladder}; {pool}.')
+
+
 def odds_report(stage: dict, source_commit: str) -> str:
     lines = ['# Master market ratio on a full AH ladder: odds and line mix before any result (Phase 11 step 2b)', '',
-             'Paul asked for each list\'s average odds and line mix before any result is read; today\'s master should '
-             'be close to live (about 1.25-1.30 average). No outcome is read or written at this stage. Real quotes: '
-             'home and away win and the main AH line; everything else priced from M plus the period bookmaker\'s AH '
-             f'margin (cagey-events-v1 (b)). Generated by `scripts/master_ratio_ladder_backtest.py --stage odds` at '
-             f'{source_commit[:12]}.', '',
+             'Each list\'s average odds and line mix before any result is read; today\'s master should be close to '
+             'live (about 1.25-1.30 average; archived live picks with Pinnacle\'s full ladder: 1.316). No outcome is '
+             f'read or written at this stage. {setup_text()} Generated by `scripts/master_ratio_ladder_backtest.py '
+             f'--stage odds` (ladder {METHOD["ladder"]}, pool {METHOD["pool"]}) at {source_commit[:12]}.', '',
              '| Period | List | Picks | Average odds | Median odds | Priced from M | 1.20-1.30 | 1.30-1.40 | 1.40-1.60 '
              '| 1.60-2.00 |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
     for period, entry in stage.items():
@@ -316,21 +421,42 @@ def kind_lines(entry: dict) -> List[str]:
     return lines
 
 
+def table_lines(entry: dict) -> List[str]:
+    """mrb.table_lines with the fill counted per pool (kickoff day)."""
+    lines = ['| | Picks | No-loss rate | Win rate | Return per bet (95%) | Average odds | Priced from M | All 15 filled '
+             '| Empty slots | Filled across groups |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
+    for name in mrb.LISTS:
+        s = entry[name]
+        across = s.get('filled_across_groups', '—') if name == 'ratio' else '—'
+        lines.append(f"| {mrb.LIST_NAMES[name]} | {s['picks']} | {mrb._pct(s.get('no_loss_rate'))} | "
+                     f"{mrb._pct(s.get('win_rate'))} | {mrb._ci(s.get('flat_stake_return'))} | "
+                     f"{s.get('mean_odds', 0):.3f} | {mrb._pct(s.get('priced_from_m'))} | {s['pools_all_15_filled']} of "
+                     f"{entry['pools']} days | {s['empty_slots']} | {across} |")
+    d = entry['ratio_minus_today']
+    lines += ['', f"Ratio minus today's master, per bet: return {mrb._ci(d.get('flat_stake_return'))} "
+                  f"(**{d.get('reading', 'not measurable')}**); no-loss rate {mrb._ci(d.get('no_loss_rate'))} "
+                  f"(**{d.get('no_loss_reading', 'not measurable')}**); win rate {mrb._ci(d.get('win_rate'))}; "
+                  f"{(d.get('flat_stake_return') or {}).get('weeks', 0)} kickoff weeks resampled."]
+    return lines
+
+
 def full_report(result: dict) -> str:
     lines = ['# Master market ratio on a full AH ladder: backtest against today\'s master (Phase 11 step 2b)', '',
              'Report only; nothing live changes. Rule `master-market-ratio-v1` against `master-new-fill-rule-v4` on the '
-             'same offers: the historical periods with a full AH ladder, real quotes for home and away win and the '
-             'main AH line, every other line and 1X/X2 priced from M plus the period bookmaker\'s average AH margin '
-             '(cagey-events-v1 (b): Pinnacle 2.70%, Bet365 4.15%). **Returns are at those prices: for picks priced '
-             'from M they are not quoted prices**; each table gives the share priced from M, and the returns are '
-             'split by price kind. Every master rule unchanged (odds 1.20-2.00, 1X/X2 only, tiers, one pick per '
-             'match, 15 a gameweek). Whole kickoff weeks resampled, 2,000 samples, seed 136, 95%. '
-             f"Odds and line mix were reported before any result ([odds_check.md](odds_check.md)). Generated by "
-             f"`scripts/master_ratio_ladder_backtest.py --stage full` at {result['source_commit'][:12]}.", '']
+             f"same offers, method (a) (Paul, 7 Dec 2026). {setup_text()} **Returns are at those prices: for picks "
+             'priced from M they are not quoted prices**; each table gives the share priced from M, and the returns '
+             'are also split by price kind. Every master rule unchanged (odds 1.20-2.00, 1X/X2 only, tiers, one pick '
+             'per match, 15 per pool). Whole kickoff weeks resampled (the harness\'s gameweeks), 2,000 samples, '
+             'seed 136, 95%. The odds check and the choice of method were recorded before any result '
+             '([odds_check.md](odds_check.md), [odds_method_a.md](odds_method_a.md)): the backtest still has more AH +1 '
+             'and fewer -1 lines and wins than live. Generated by `scripts/master_ratio_ladder_backtest.py --stage '
+             f"full` at {result['source_commit'][:12]}.", '']
     for period, entry in result['offline'].items():
         share = ', '.join(f"{mrb.LIST_NAMES[n]} {100 * (entry[n]['priced_from_m'] or 0):.0f}%" for n in mrb.LISTS)
-        lines += [f'## {period.capitalize()} ({entry["weeks"]} weeks)', '', f'Picks priced from M: {share}.', '',
-                  *mrb.table_lines(entry, 'weeks'), '', 'By group:', '', *mrb.group_lines(entry), '',
+        lines += [f'## {period.capitalize()} ({entry["pools"]} kickoff days, {entry["weeks"]} weeks)', '',
+                  f'Picks priced from M: {share}.', '',
+                  *table_lines(entry), '', 'By group (the ratio\'s groups: AH 10 / other 5):', '',
+                  *mrb.group_lines(entry), '',
                   'By odds band:', '', *band_lines(entry), '', 'By price kind:', '', *kind_lines(entry), '',
                   'Line mix:', '', *mrb.mix_line(entry), '']
         empty = entry['ratio']['empty_slots_by_group']
@@ -361,37 +487,41 @@ def main(argv=None) -> int:
     parser.add_argument('--stage', choices=('odds', 'full'), required=True)
     parser.add_argument('--live-start', default='2026-11-14')
     parser.add_argument('--live-split', default='2026-11-28')
-    parser.add_argument('--live-ladder', type=Path,
-                        help='odds stage only: JSON {"width": 1.0, "margins": {"0.25": m, ...}} for a sensitivity check')
+    parser.add_argument('--ladder', choices=('live', 'full'), default='live',
+                        help='full: the odds check\'s cagey-events-v1 ladder (odds stage only)')
+    parser.add_argument('--pool', choices=('day', 'gameweek'), default='day',
+                        help='gameweek: the odds check\'s first setup (odds stage only)')
+    parser.add_argument('--odds-name', default='odds_method_a', help='odds stage output name')
     args = parser.parse_args(argv)
-    if args.live_ladder:
-        if args.stage != 'odds':
-            raise ValueError('--live-ladder is an odds-only sensitivity check')
-        SENSITIVITY.update(json.loads(args.live_ladder.read_text(encoding='utf-8')))
+    METHOD.update(ladder=args.ladder, pool=args.pool)
+    if (args.ladder, args.pool) != ('live', 'day') and args.stage != 'odds':
+        raise ValueError('only method (a) (--ladder live --pool day) runs the full stage')
     cfg = json.loads(args.config.read_text(encoding='utf-8'))
     rule, ratio_rule = events_rule(cfg), mrb.rule()
     fixtures = pickle.loads(args.fixtures.read_bytes())
     if any(f['phase'] == 'holdout' for f in fixtures):
         raise ValueError('holdout rows reached the ladder backtest')
     frame = ladder_frame(fixtures, rule)
-    table = mrb.offline_select(frame, ratio_rule)
+    table = select_lists(frame, ratio_rule)
     args.output.mkdir(parents=True, exist_ok=True)
     commit = eh.git_commit()
     if args.stage == 'odds':
         stage = odds_stage(table)
-        (args.output / 'odds_check.json').write_text(json.dumps({'source_commit': commit, 'lists': stage}, indent=2)
-                                                     + '\n', encoding='utf-8', newline='\n')
-        (args.output / 'odds_check.md').write_text(odds_report(stage, commit), encoding='utf-8', newline='\n')
+        (args.output / f'{args.odds_name}.json').write_text(
+            json.dumps({'source_commit': commit, 'method': dict(METHOD), 'lists': stage}, indent=2) + '\n',
+            encoding='utf-8', newline='\n')
+        (args.output / f'{args.odds_name}.md').write_text(odds_report(stage, commit), encoding='utf-8', newline='\n')
         print(json.dumps({p: {n: round(e[n]['mean_odds'], 3) for n in mrb.LISTS} for p, e in stage.items()}))
         return 0
     result = {'rule': ratio_rule['version'], 'today': mr.VERSION, 'source_commit': commit,
+              'method': dict(METHOD),
               'pricing': {'real': 'home win, away win, main AH line at the period bookmaker\'s quote',
-                          'from_m': 'every other line and 1X/X2: M fair odds / (1 + synthetic_ah_margin)',
-                          'margins': {k: v['margin'] for k, v in rule['synthetic_ah_margin'].items()
-                                      if isinstance(v, dict)}},
-              'bootstrap': {'samples': 2000, 'seed': 136, 'unit': 'whole kickoff weeks'},
-              'offline': full_figures(table, eh.master_evaluated(fixtures), ratio_rule)}
-    keep = ['phase', 'week', 'league', 'fixture_key', 'home_team', 'away_team', 'kickoff_utc', 'market',
+                          'from_m': 'AH lines within one goal of the main line, 1X/X2: M fair odds / (1 + live '
+                                    'Pinnacle margin at that distance from the main line)',
+                          'live_margins': {f'{d:.2f}': m for d, m in LIVE_MARGINS.items()}},
+              'bootstrap': {'samples': 2000, 'seed': 136, 'unit': 'whole kickoff weeks (harness gameweeks)'},
+              'offline': full_figures(table, fixtures, ratio_rule)}
+    keep = ['phase', 'week', 'pool', 'league', 'fixture_key', 'home_team', 'away_team', 'kickoff_utc', 'market',
             'offered_decimal_odds', 'price_kind', 'return', 'observed_no_loss', 'in_value_shortlist', 'in_cagey_tier',
             'ranking_no_loss_probability', 'ranking_profit_probability', 'new_master_rank', 'new_master_tier',
             'new_master_decision', 'ratio_rank', 'ratio_tier', 'ratio_decision', 'ratio_reason', 'market_ratio_group',

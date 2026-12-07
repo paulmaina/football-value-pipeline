@@ -41,3 +41,9 @@ Why, from odds-only sensitivity checks (no outcome read; `scripts/master_ratio_l
 2. Smaller: the specified ladder (all 25 lines at a flat margin) is wider and cheaper than Pinnacle's live ladder, which quotes the main line +/-1 goal (lines further out appear in 62 of about 4,400 live pairs) at 3.1-3.8% on the alternates. That alone moves the average by about 0.01.
 
 Live Pinnacle margins were measured on the decision rows of runs since 14 Nov 2026 (fixtures with at least six quoted pairs; main line = the pair with the closest prices).
+
+## Paul's choice: method (a) (7 Dec 2026, before any result was read)
+
+15 picks per kickoff day, the live-like ladder (the main line +/-1 goal) at live Pinnacle's margins on the alternates; home and away win (and the main AH line) at their real historical quotes; only the other AH lines and 1X/X2 derived from M (1X and X2 at the margin of the matching +0.5 line). The four setups above were rerun with the final code (`scripts/master_ratio_ladder_odds_sensitivity.py`, `odds_sensitivity.json`): same figures. Method (a)'s own odds stage: [odds_method_a.md](odds_method_a.md), today's master 1.300 (median 1.290), ratio master 1.286.
+
+Line mix under method (a) against live: the backtest still has more AH +1 and fewer -1 lines and wins than live. Today's master: AH +1 48%, AH 0 28%, AH +2 14%, AH +3 2%, AH -1 2%, home and away win 0.5% (6,497 picks); live picks with the full ladder: AH +1 25%, AH 0 24%, AH +2 11%, AH -1 10%, home and away win 9% (258 picks).
