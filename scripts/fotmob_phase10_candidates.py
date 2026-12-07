@@ -524,7 +524,9 @@ def report():
                      f"{yes(c['c_development_calibration_v3_against_c6'])} | {'yes' if c['eligible'] else 'no'} |")
     first = next(iter(dev['candidates'].values()))
     lines += ['', f"C6's development slopes on the same fixtures: {_slopes(first['calibration']['C6_v2'])}. "
-              f"Combined candidate families: {', '.join(dev.get('combined_families') or []) or 'none (fewer than two eligible)'}.",
+              + (f"Combined candidate: built from {', '.join(dev['combined_families'])}." if len(dev.get('combined_families') or []) >= 2
+               else 'Combined candidate: not built (eligible families: '
+               + (', '.join(dev.get('combined_families') or []) or 'none') + '; it needs at least two).'),
               '', '### Other groups on development (C6 minus candidate)', '',
               '| Candidate | AH draw-sensitive | 1X2 | Over 1.5 | M minus candidate, AH all |', '| --- | --- | --- | --- | --- |']
     for name, r in dev['candidates'].items():
