@@ -1,0 +1,3651 @@
+{
+  "rule": "master-market-ratio-v1",
+  "today": "master-new-fill-rule-v4",
+  "source_commit": "eb8fa1d3297b80eff094e09f456f9d24abc74422",
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 136,
+    "unit": "whole kickoff weeks"
+  },
+  "offline": {
+    "development": {
+      "weeks": 106,
+      "today": {
+        "picks": 1533,
+        "fixtures": 1533,
+        "weeks": 106,
+        "no_loss_rate": 0.7279843444227005,
+        "win_rate": 0.7266797129810828,
+        "mean_odds": 1.4177495107632092,
+        "flat_stake_return": {
+          "value": -0.0008219178082191823,
+          "interval_95": [
+            -0.030841505240179302,
+            0.029151536800986838
+          ],
+          "weeks": 106,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.00": 8,
+          "AH +0.25": 164,
+          "AH +0.50": 7,
+          "AH +1.25": 9,
+          "AH +2.25": 13,
+          "AH +2.75": 1,
+          "AH +3.25": 1,
+          "AH -0.25": 3,
+          "AH -0.50": 4,
+          "AH -0.75": 12,
+          "Away win": 353,
+          "Home win": 958
+        },
+        "weeks_all_15_filled": 99,
+        "empty_slots": 57,
+        "empty_slots_per_week": 0.5377358490566038,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 222,
+            "fixtures": 222,
+            "weeks": 70,
+            "no_loss_rate": 0.5945945945945946,
+            "win_rate": 0.5855855855855856,
+            "mean_odds": 1.8386936936936937,
+            "flat_stake_return": {
+              "value": -0.022342342342342322,
+              "interval_95": [
+                -0.13783970521541947,
+                0.10190179649758441
+              ],
+              "weeks": 70,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "AH +0.00": 8,
+              "AH +0.25": 164,
+              "AH +0.50": 7,
+              "AH +1.25": 9,
+              "AH +2.25": 13,
+              "AH +2.75": 1,
+              "AH +3.25": 1,
+              "AH -0.25": 3,
+              "AH -0.50": 4,
+              "AH -0.75": 12
+            }
+          },
+          "other": {
+            "picks": 1311,
+            "fixtures": 1311,
+            "weeks": 105,
+            "no_loss_rate": 0.7505720823798627,
+            "win_rate": 0.7505720823798627,
+            "mean_odds": 1.3464683447749812,
+            "flat_stake_return": {
+              "value": 0.0028222730739893166,
+              "interval_95": [
+                -0.027209489090371013,
+                0.033168763306673926
+              ],
+              "weeks": 105,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 353,
+              "Home win": 958
+            }
+          }
+        }
+      },
+      "ratio": {
+        "picks": 1533,
+        "fixtures": 1533,
+        "weeks": 106,
+        "no_loss_rate": 0.6621004566210046,
+        "win_rate": 0.6607958251793868,
+        "mean_odds": 1.6572407045009785,
+        "flat_stake_return": {
+          "value": -0.006842791911285063,
+          "interval_95": [
+            -0.043489802465450554,
+            0.02984130836800737
+          ],
+          "weeks": 106,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.00": 8,
+          "AH +0.25": 726,
+          "AH +0.50": 11,
+          "AH +1.25": 205,
+          "AH +1.50": 4,
+          "AH +2.25": 32,
+          "AH +2.75": 1,
+          "AH +3.25": 1,
+          "AH -0.25": 3,
+          "AH -0.50": 4,
+          "AH -0.75": 29,
+          "Away win": 101,
+          "Home win": 408
+        },
+        "weeks_all_15_filled": 99,
+        "empty_slots": 57,
+        "empty_slots_per_week": 0.5377358490566038,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 1024,
+            "fixtures": 1024,
+            "weeks": 105,
+            "no_loss_rate": 0.6005859375,
+            "win_rate": 0.5986328125,
+            "mean_odds": 1.85439453125,
+            "flat_stake_return": {
+              "value": -0.0032421874999999916,
+              "interval_95": [
+                -0.05476898102884216,
+                0.050378445747800565
+              ],
+              "weeks": 105,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "AH +0.00": 8,
+              "AH +0.25": 726,
+              "AH +0.50": 11,
+              "AH +1.25": 205,
+              "AH +1.50": 4,
+              "AH +2.25": 32,
+              "AH +2.75": 1,
+              "AH +3.25": 1,
+              "AH -0.25": 3,
+              "AH -0.50": 4,
+              "AH -0.75": 29
+            }
+          },
+          "other": {
+            "picks": 509,
+            "fixtures": 509,
+            "weeks": 105,
+            "no_loss_rate": 0.7858546168958742,
+            "win_rate": 0.7858546168958742,
+            "mean_odds": 1.2606090373280945,
+            "flat_stake_return": {
+              "value": -0.014086444007858556,
+              "interval_95": [
+                -0.06590020997205448,
+                0.03302747590041742
+              ],
+              "weeks": 105,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 101,
+              "Home win": 408
+            }
+          }
+        },
+        "filled_across_groups": 0,
+        "by_slot": {
+          "asian_handicap": {
+            "own_group": {
+              "picks": 1024,
+              "fixtures": 1024,
+              "weeks": 105,
+              "no_loss_rate": 0.6005859375,
+              "win_rate": 0.5986328125,
+              "mean_odds": 1.85439453125,
+              "flat_stake_return": {
+                "value": -0.0032421874999999916,
+                "interval_95": [
+                  -0.05476898102884216,
+                  0.050378445747800565
+                ],
+                "weeks": 105,
+                "interval_reading": "spans zero"
+              },
+              "market_mix": {
+                "AH +0.00": 8,
+                "AH +0.25": 726,
+                "AH +0.50": 11,
+                "AH +1.25": 205,
+                "AH +1.50": 4,
+                "AH +2.25": 32,
+                "AH +2.75": 1,
+                "AH +3.25": 1,
+                "AH -0.25": 3,
+                "AH -0.50": 4,
+                "AH -0.75": 29
+              }
+            },
+            "across_groups": {
+              "picks": 0
+            }
+          },
+          "other": {
+            "own_group": {
+              "picks": 509,
+              "fixtures": 509,
+              "weeks": 105,
+              "no_loss_rate": 0.7858546168958742,
+              "win_rate": 0.7858546168958742,
+              "mean_odds": 1.2606090373280945,
+              "flat_stake_return": {
+                "value": -0.014086444007858556,
+                "interval_95": [
+                  -0.06590020997205448,
+                  0.03302747590041742
+                ],
+                "weeks": 105,
+                "interval_reading": "spans zero"
+              },
+              "market_mix": {
+                "Away win": 101,
+                "Home win": 408
+              }
+            },
+            "across_groups": {
+              "picks": 0
+            }
+          }
+        },
+        "empty_slots_by_group": {
+          "asian_handicap": {
+            "empty": 36,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 36
+            }
+          },
+          "other": {
+            "empty": 21,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 21
+            }
+          }
+        }
+      },
+      "ratio_minus_today": {
+        "flat_stake_return": {
+          "value": -0.006020874103065881,
+          "interval_95": [
+            -0.044498303137836884,
+            0.03327259146544639
+          ],
+          "weeks": 106,
+          "interval_reading": "spans zero"
+        },
+        "no_loss_rate": {
+          "value": -0.06588388780169596,
+          "interval_95": [
+            -0.09006947149720819,
+            -0.04053134432067392
+          ],
+          "weeks": 106,
+          "interval_reading": "below zero"
+        },
+        "win_rate": {
+          "value": -0.06588388780169596,
+          "interval_95": [
+            -0.09006947149720808,
+            -0.040531344320674026
+          ],
+          "weeks": 106,
+          "interval_reading": "below zero"
+        },
+        "reading": "no measurable difference",
+        "no_loss_reading": "ratio lower"
+      },
+      "same_pick": 731
+    },
+    "validation": {
+      "weeks": 22,
+      "today": {
+        "picks": 315,
+        "fixtures": 315,
+        "weeks": 22,
+        "no_loss_rate": 0.7492063492063492,
+        "win_rate": 0.746031746031746,
+        "mean_odds": 1.4571111111111112,
+        "flat_stake_return": {
+          "value": 0.05088888888888889,
+          "interval_95": [
+            -0.02368305201698514,
+            0.12130725359911403
+          ],
+          "weeks": 22,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.00": 4,
+          "AH +0.25": 48,
+          "AH +0.50": 3,
+          "AH +1.25": 4,
+          "AH +2.25": 4,
+          "AH -0.25": 1,
+          "AH -0.50": 2,
+          "AH -0.75": 3,
+          "Away win": 69,
+          "Home win": 177
+        },
+        "weeks_all_15_filled": 20,
+        "empty_slots": 15,
+        "empty_slots_per_week": 0.6818181818181818,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 69,
+            "fixtures": 69,
+            "weeks": 18,
+            "no_loss_rate": 0.5942028985507246,
+            "win_rate": 0.5797101449275363,
+            "mean_odds": 1.8330434782608693,
+            "flat_stake_return": {
+              "value": 0.0008695652173913148,
+              "interval_95": [
+                -0.2162017518939394,
+                0.17153658391024104
+              ],
+              "weeks": 18,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "AH +0.00": 4,
+              "AH +0.25": 48,
+              "AH +0.50": 3,
+              "AH +1.25": 4,
+              "AH +2.25": 4,
+              "AH -0.25": 1,
+              "AH -0.50": 2,
+              "AH -0.75": 3
+            }
+          },
+          "other": {
+            "picks": 246,
+            "fixtures": 246,
+            "weeks": 21,
+            "no_loss_rate": 0.7926829268292683,
+            "win_rate": 0.7926829268292683,
+            "mean_odds": 1.3516666666666668,
+            "flat_stake_return": {
+              "value": 0.06491869918699186,
+              "interval_95": [
+                -0.004293841673856786,
+                0.13087621974230415
+              ],
+              "weeks": 21,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 69,
+              "Home win": 177
+            }
+          }
+        }
+      },
+      "ratio": {
+        "picks": 315,
+        "fixtures": 315,
+        "weeks": 22,
+        "no_loss_rate": 0.6285714285714286,
+        "win_rate": 0.6253968253968254,
+        "mean_odds": 1.6581587301587304,
+        "flat_stake_return": {
+          "value": -0.06687301587301586,
+          "interval_95": [
+            -0.15594384171168266,
+            0.02048870736918483
+          ],
+          "weeks": 22,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.00": 4,
+          "AH +0.25": 135,
+          "AH +0.50": 3,
+          "AH +1.00": 3,
+          "AH +1.25": 53,
+          "AH +2.25": 5,
+          "AH +2.50": 1,
+          "AH -0.25": 1,
+          "AH -0.50": 2,
+          "AH -0.75": 4,
+          "Away win": 21,
+          "Home win": 83
+        },
+        "weeks_all_15_filled": 20,
+        "empty_slots": 15,
+        "empty_slots_per_week": 0.6818181818181818,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 211,
+            "fixtures": 211,
+            "weeks": 22,
+            "no_loss_rate": 0.5308056872037915,
+            "win_rate": 0.5260663507109005,
+            "mean_odds": 1.8504739336492892,
+            "flat_stake_return": {
+              "value": -0.12116113744075828,
+              "interval_95": [
+                -0.22892271596827926,
+                -0.017675355450236963
+              ],
+              "weeks": 22,
+              "interval_reading": "below zero"
+            },
+            "market_mix": {
+              "AH +0.00": 4,
+              "AH +0.25": 135,
+              "AH +0.50": 3,
+              "AH +1.00": 3,
+              "AH +1.25": 53,
+              "AH +2.25": 5,
+              "AH +2.50": 1,
+              "AH -0.25": 1,
+              "AH -0.50": 2,
+              "AH -0.75": 4
+            }
+          },
+          "other": {
+            "picks": 104,
+            "fixtures": 104,
+            "weeks": 21,
+            "no_loss_rate": 0.8269230769230769,
+            "win_rate": 0.8269230769230769,
+            "mean_odds": 1.2679807692307692,
+            "flat_stake_return": {
+              "value": 0.04326923076923077,
+              "interval_95": [
+                -0.06972619047619048,
+                0.14619523809523804
+              ],
+              "weeks": 21,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 21,
+              "Home win": 83
+            }
+          }
+        },
+        "filled_across_groups": 0,
+        "by_slot": {
+          "asian_handicap": {
+            "own_group": {
+              "picks": 211,
+              "fixtures": 211,
+              "weeks": 22,
+              "no_loss_rate": 0.5308056872037915,
+              "win_rate": 0.5260663507109005,
+              "mean_odds": 1.8504739336492892,
+              "flat_stake_return": {
+                "value": -0.12116113744075828,
+                "interval_95": [
+                  -0.22892271596827926,
+                  -0.017675355450236963
+                ],
+                "weeks": 22,
+                "interval_reading": "below zero"
+              },
+              "market_mix": {
+                "AH +0.00": 4,
+                "AH +0.25": 135,
+                "AH +0.50": 3,
+                "AH +1.00": 3,
+                "AH +1.25": 53,
+                "AH +2.25": 5,
+                "AH +2.50": 1,
+                "AH -0.25": 1,
+                "AH -0.50": 2,
+                "AH -0.75": 4
+              }
+            },
+            "across_groups": {
+              "picks": 0
+            }
+          },
+          "other": {
+            "own_group": {
+              "picks": 104,
+              "fixtures": 104,
+              "weeks": 21,
+              "no_loss_rate": 0.8269230769230769,
+              "win_rate": 0.8269230769230769,
+              "mean_odds": 1.2679807692307692,
+              "flat_stake_return": {
+                "value": 0.04326923076923077,
+                "interval_95": [
+                  -0.06972619047619048,
+                  0.14619523809523804
+                ],
+                "weeks": 21,
+                "interval_reading": "spans zero"
+              },
+              "market_mix": {
+                "Away win": 21,
+                "Home win": 83
+              }
+            },
+            "across_groups": {
+              "picks": 0
+            }
+          }
+        },
+        "empty_slots_by_group": {
+          "asian_handicap": {
+            "empty": 9,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 9
+            }
+          },
+          "other": {
+            "empty": 6,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 6
+            }
+          }
+        }
+      },
+      "ratio_minus_today": {
+        "flat_stake_return": {
+          "value": -0.11776190476190476,
+          "interval_95": [
+            -0.1887838097877732,
+            -0.04415727797710233
+          ],
+          "weeks": 22,
+          "interval_reading": "below zero"
+        },
+        "no_loss_rate": {
+          "value": -0.12063492063492065,
+          "interval_95": [
+            -0.16772151898734178,
+            -0.07301587301587309
+          ],
+          "weeks": 22,
+          "interval_reading": "below zero"
+        },
+        "win_rate": {
+          "value": -0.12063492063492065,
+          "interval_95": [
+            -0.16772151898734178,
+            -0.07301587301587298
+          ],
+          "weeks": 22,
+          "interval_reading": "below zero"
+        },
+        "reading": "ratio worse",
+        "no_loss_reading": "ratio lower"
+      },
+      "same_pick": 173
+    },
+    "retrospective": {
+      "weeks": 29,
+      "today": {
+        "picks": 423,
+        "fixtures": 423,
+        "weeks": 29,
+        "no_loss_rate": 0.6903073286052009,
+        "win_rate": 0.6903073286052009,
+        "mean_odds": 1.5176260367875931,
+        "flat_stake_return": {
+          "value": -0.008496464054612686,
+          "interval_95": [
+            -0.0775557281506709,
+            0.060669731504095534
+          ],
+          "weeks": 29,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.25": 101,
+          "AH +1.25": 5,
+          "AH -0.25": 1,
+          "AH -0.75": 3,
+          "Away win": 76,
+          "Home win": 237
+        },
+        "weeks_all_15_filled": 28,
+        "empty_slots": 12,
+        "empty_slots_per_week": 0.41379310344827586,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 110,
+            "fixtures": 110,
+            "weeks": 26,
+            "no_loss_rate": 0.5272727272727272,
+            "win_rate": 0.5272727272727272,
+            "mean_odds": 1.8421524355115704,
+            "flat_stake_return": {
+              "value": -0.155428068777924,
+              "interval_95": [
+                -0.3189682647406738,
+                -0.009840225338255564
+              ],
+              "weeks": 26,
+              "interval_reading": "below zero"
+            },
+            "market_mix": {
+              "AH +0.25": 101,
+              "AH +1.25": 5,
+              "AH -0.25": 1,
+              "AH -0.75": 3
+            }
+          },
+          "other": {
+            "picks": 313,
+            "fixtures": 313,
+            "weeks": 28,
+            "no_loss_rate": 0.7476038338658147,
+            "win_rate": 0.7476038338658147,
+            "mean_odds": 1.403575225734438,
+            "flat_stake_return": {
+              "value": 0.04314084111971399,
+              "interval_95": [
+                -0.038761490218993215,
+                0.11565723943796745
+              ],
+              "weeks": 28,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 76,
+              "Home win": 237
+            }
+          }
+        }
+      },
+      "ratio": {
+        "picks": 423,
+        "fixtures": 423,
+        "weeks": 29,
+        "no_loss_rate": 0.6288416075650118,
+        "win_rate": 0.6288416075650118,
+        "mean_odds": 1.6831390231192356,
+        "flat_stake_return": {
+          "value": -0.05025664068232258,
+          "interval_95": [
+            -0.11835420134364637,
+            0.02614702063186147
+          ],
+          "weeks": 29,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.25": 204,
+          "AH +0.50": 4,
+          "AH +1.25": 49,
+          "AH +1.50": 2,
+          "AH +3.25": 1,
+          "AH -0.25": 1,
+          "AH -0.50": 1,
+          "AH -0.75": 21,
+          "Away win": 34,
+          "Home win": 106
+        },
+        "weeks_all_15_filled": 28,
+        "empty_slots": 12,
+        "empty_slots_per_week": 0.41379310344827586,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 283,
+            "fixtures": 283,
+            "weeks": 29,
+            "no_loss_rate": 0.5547703180212014,
+            "win_rate": 0.5547703180212014,
+            "mean_odds": 1.8681670722045869,
+            "flat_stake_return": {
+              "value": -0.08159598923289961,
+              "interval_95": [
+                -0.17001249843295294,
+                0.011987989765131582
+              ],
+              "weeks": 29,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "AH +0.25": 204,
+              "AH +0.50": 4,
+              "AH +1.25": 49,
+              "AH +1.50": 2,
+              "AH +3.25": 1,
+              "AH -0.25": 1,
+              "AH -0.50": 1,
+              "AH -0.75": 21
+            }
+          },
+          "other": {
+            "picks": 140,
+            "fixtures": 140,
+            "weeks": 28,
+            "no_loss_rate": 0.7785714285714286,
+            "win_rate": 0.7785714285714286,
+            "mean_odds": 1.3091180381824183,
+            "flat_stake_return": {
+              "value": 0.013093613887772432,
+              "interval_95": [
+                -0.0962945102593237,
+                0.11047985104936797
+              ],
+              "weeks": 28,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 34,
+              "Home win": 106
+            }
+          }
+        },
+        "filled_across_groups": 0,
+        "by_slot": {
+          "asian_handicap": {
+            "own_group": {
+              "picks": 283,
+              "fixtures": 283,
+              "weeks": 29,
+              "no_loss_rate": 0.5547703180212014,
+              "win_rate": 0.5547703180212014,
+              "mean_odds": 1.8681670722045869,
+              "flat_stake_return": {
+                "value": -0.08159598923289961,
+                "interval_95": [
+                  -0.17001249843295294,
+                  0.011987989765131582
+                ],
+                "weeks": 29,
+                "interval_reading": "spans zero"
+              },
+              "market_mix": {
+                "AH +0.25": 204,
+                "AH +0.50": 4,
+                "AH +1.25": 49,
+                "AH +1.50": 2,
+                "AH +3.25": 1,
+                "AH -0.25": 1,
+                "AH -0.50": 1,
+                "AH -0.75": 21
+              }
+            },
+            "across_groups": {
+              "picks": 0
+            }
+          },
+          "other": {
+            "own_group": {
+              "picks": 140,
+              "fixtures": 140,
+              "weeks": 28,
+              "no_loss_rate": 0.7785714285714286,
+              "win_rate": 0.7785714285714286,
+              "mean_odds": 1.3091180381824183,
+              "flat_stake_return": {
+                "value": 0.013093613887772432,
+                "interval_95": [
+                  -0.0962945102593237,
+                  0.11047985104936797
+                ],
+                "weeks": 28,
+                "interval_reading": "spans zero"
+              },
+              "market_mix": {
+                "Away win": 34,
+                "Home win": 106
+              }
+            },
+            "across_groups": {
+              "picks": 0
+            }
+          }
+        },
+        "empty_slots_by_group": {
+          "asian_handicap": {
+            "empty": 7,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 7
+            }
+          },
+          "other": {
+            "empty": 5,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 5
+            }
+          }
+        }
+      },
+      "ratio_minus_today": {
+        "flat_stake_return": {
+          "value": -0.041760176627709894,
+          "interval_95": [
+            -0.10991138395863932,
+            0.026759725108598115
+          ],
+          "weeks": 29,
+          "interval_reading": "spans zero"
+        },
+        "no_loss_rate": {
+          "value": -0.0614657210401891,
+          "interval_95": [
+            -0.10707379763276803,
+            -0.018369630973986806
+          ],
+          "weeks": 29,
+          "interval_reading": "below zero"
+        },
+        "win_rate": {
+          "value": -0.0614657210401891,
+          "interval_95": [
+            -0.10707379763276803,
+            -0.018369630973986806
+          ],
+          "weeks": 29,
+          "interval_reading": "below zero"
+        },
+        "reading": "no measurable difference",
+        "no_loss_reading": "ratio lower"
+      },
+      "same_pick": 250
+    }
+  },
+  "live_start": "2026-11-14",
+  "live_split": "2026-11-28",
+  "live_runs_ok": 44,
+  "graded_at_utc": "2026-12-07T14:57:49.396718+00:00",
+  "live": {
+    "all_runs": {
+      "runs": 44,
+      "today": {
+        "picks": 192,
+        "fixtures": 192,
+        "weeks": 3,
+        "no_loss_rate": 0.7864583333333334,
+        "win_rate": 0.6666666666666666,
+        "mean_odds": 1.3698968750000002,
+        "flat_stake_return": {
+          "value": 0.022340625000000003,
+          "interval_95": [
+            -0.033958333333333326,
+            0.12515
+          ],
+          "weeks": 3,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.00": 44,
+          "AH +0.25": 10,
+          "AH +0.50": 2,
+          "AH +1.00": 45,
+          "AH +1.25": 8,
+          "AH +1.50": 1,
+          "AH +2.00": 16,
+          "AH +2.25": 3,
+          "AH +3.00": 2,
+          "AH +3.25": 1,
+          "AH -0.50": 3,
+          "AH -0.75": 4,
+          "AH -1.00": 12,
+          "Away win": 13,
+          "Home win": 28
+        },
+        "runs_all_15_filled": 20,
+        "empty_slots": 212,
+        "empty_slots_per_run": 4.818181818181818,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 151,
+            "fixtures": 151,
+            "weeks": 3,
+            "no_loss_rate": 0.8079470198675497,
+            "win_rate": 0.6556291390728477,
+            "mean_odds": 1.3529192052980132,
+            "flat_stake_return": {
+              "value": 0.027396026490066224,
+              "interval_95": [
+                -0.1165,
+                0.11224912280701756
+              ],
+              "weeks": 3,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "AH +0.00": 44,
+              "AH +0.25": 10,
+              "AH +0.50": 2,
+              "AH +1.00": 45,
+              "AH +1.25": 8,
+              "AH +1.50": 1,
+              "AH +2.00": 16,
+              "AH +2.25": 3,
+              "AH +3.00": 2,
+              "AH +3.25": 1,
+              "AH -0.50": 3,
+              "AH -0.75": 4,
+              "AH -1.00": 12
+            }
+          },
+          "other": {
+            "picks": 41,
+            "fixtures": 41,
+            "weeks": 3,
+            "no_loss_rate": 0.7073170731707317,
+            "win_rate": 0.7073170731707317,
+            "mean_odds": 1.4324243902439024,
+            "flat_stake_return": {
+              "value": 0.003721951219512197,
+              "interval_95": [
+                -0.16582000000000002,
+                0.37026666666666663
+              ],
+              "weeks": 3,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 13,
+              "Home win": 28
+            }
+          }
+        }
+      },
+      "ratio": {
+        "picks": 190,
+        "fixtures": 190,
+        "weeks": 3,
+        "no_loss_rate": 0.7736842105263158,
+        "win_rate": 0.6789473684210526,
+        "mean_odds": 1.4010810526315793,
+        "flat_stake_return": {
+          "value": 0.03526631578947369,
+          "interval_95": [
+            -0.03177407407407407,
+            0.11604166666666667
+          ],
+          "weeks": 3,
+          "interval_reading": "spans zero"
+        },
+        "market_mix": {
+          "AH +0.00": 38,
+          "AH +0.25": 10,
+          "AH +0.50": 9,
+          "AH +1.00": 38,
+          "AH +1.25": 7,
+          "AH +1.50": 1,
+          "AH +2.00": 12,
+          "AH +2.25": 1,
+          "AH +3.00": 2,
+          "AH +3.25": 1,
+          "AH -0.50": 4,
+          "AH -0.75": 2,
+          "AH -1.00": 11,
+          "Away win": 15,
+          "Home win": 39
+        },
+        "runs_all_15_filled": 20,
+        "empty_slots": 212,
+        "empty_slots_per_run": 4.818181818181818,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 136,
+            "fixtures": 136,
+            "weeks": 3,
+            "no_loss_rate": 0.8235294117647058,
+            "win_rate": 0.6911764705882353,
+            "mean_odds": 1.3955874999999998,
+            "flat_stake_return": {
+              "value": 0.08469632352941175,
+              "interval_95": [
+                0.02718448275862069,
+                0.16714285714285712
+              ],
+              "weeks": 3,
+              "interval_reading": "above zero"
+            },
+            "market_mix": {
+              "AH +0.00": 38,
+              "AH +0.25": 10,
+              "AH +0.50": 9,
+              "AH +1.00": 38,
+              "AH +1.25": 7,
+              "AH +1.50": 1,
+              "AH +2.00": 12,
+              "AH +2.25": 1,
+              "AH +3.00": 2,
+              "AH +3.25": 1,
+              "AH -0.50": 4,
+              "AH -0.75": 2,
+              "AH -1.00": 11
+            }
+          },
+          "other": {
+            "picks": 54,
+            "fixtures": 54,
+            "weeks": 3,
+            "no_loss_rate": 0.6481481481481481,
+            "win_rate": 0.6481481481481481,
+            "mean_odds": 1.4149166666666668,
+            "flat_stake_return": {
+              "value": -0.08922407407407407,
+              "interval_95": [
+                -0.18045217391304344,
+                0.044500000000000005
+              ],
+              "weeks": 3,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 15,
+              "Home win": 39
+            }
+          }
+        },
+        "filled_across_groups_per_run_total": 12,
+        "graded_picks_filled_across_groups": 9,
+        "empty_slots_by_group": {
+          "asian_handicap": {
+            "empty": 125,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 125
+            }
+          },
+          "other": {
+            "empty": 87,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 87
+            }
+          }
+        },
+        "ineligible_market_offers": 0
+      },
+      "ratio_minus_today": {
+        "flat_stake_return": {
+          "value": 0.012925690789473684,
+          "interval_95": [
+            -0.06442377049180328,
+            0.15
+          ],
+          "weeks": 3,
+          "interval_reading": "spans zero"
+        },
+        "no_loss_rate": {
+          "value": -0.012774122807017618,
+          "interval_95": [
+            -0.04726775956284146,
+            0.0625
+          ],
+          "weeks": 3,
+          "interval_reading": "spans zero"
+        },
+        "win_rate": {
+          "value": 0.012280701754386003,
+          "interval_95": [
+            -0.04508196721311475,
+            0.0625
+          ],
+          "weeks": 3,
+          "interval_reading": "spans zero"
+        },
+        "reading": "no measurable difference",
+        "no_loss_reading": "no measurable difference"
+      }
+    },
+    "since_2026-11-28": {
+      "runs": 16,
+      "today": {
+        "picks": 98,
+        "fixtures": 98,
+        "weeks": 2,
+        "no_loss_rate": 0.8673469387755102,
+        "win_rate": 0.7040816326530612,
+        "mean_odds": 1.3279846938775512,
+        "flat_stake_return": {
+          "value": 0.09121377551020408,
+          "interval_95": [
+            0.03763026315789474,
+            0.12515
+          ],
+          "weeks": 2,
+          "interval_reading": "above zero"
+        },
+        "market_mix": {
+          "AH +0.00": 33,
+          "AH +0.25": 4,
+          "AH +1.00": 28,
+          "AH +1.25": 4,
+          "AH +1.50": 1,
+          "AH +2.00": 11,
+          "AH +2.25": 1,
+          "AH +3.25": 1,
+          "AH -0.75": 1,
+          "AH -1.00": 9,
+          "Away win": 2,
+          "Home win": 3
+        },
+        "runs_all_15_filled": 7,
+        "empty_slots": 69,
+        "empty_slots_per_run": 4.3125,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 93,
+            "fixtures": 93,
+            "weeks": 2,
+            "no_loss_rate": 0.8709677419354839,
+            "win_rate": 0.6989247311827957,
+            "mean_odds": 1.3217387096774194,
+            "flat_stake_return": {
+              "value": 0.09234139784946237,
+              "interval_95": [
+                0.06082083333333335,
+                0.11224912280701754
+              ],
+              "weeks": 2,
+              "interval_reading": "above zero"
+            },
+            "market_mix": {
+              "AH +0.00": 33,
+              "AH +0.25": 4,
+              "AH +1.00": 28,
+              "AH +1.25": 4,
+              "AH +1.50": 1,
+              "AH +2.00": 11,
+              "AH +2.25": 1,
+              "AH +3.25": 1,
+              "AH -0.75": 1,
+              "AH -1.00": 9
+            }
+          },
+          "other": {
+            "picks": 5,
+            "fixtures": 5,
+            "weeks": 2,
+            "no_loss_rate": 0.8,
+            "win_rate": 0.8,
+            "mean_odds": 1.4441599999999999,
+            "flat_stake_return": {
+              "value": 0.07024,
+              "interval_95": [
+                -0.3798,
+                0.3702666666666667
+              ],
+              "weeks": 2,
+              "interval_reading": "spans zero"
+            },
+            "market_mix": {
+              "Away win": 2,
+              "Home win": 3
+            }
+          }
+        }
+      },
+      "ratio": {
+        "picks": 97,
+        "fixtures": 97,
+        "weeks": 2,
+        "no_loss_rate": 0.8350515463917526,
+        "win_rate": 0.711340206185567,
+        "mean_odds": 1.3355412371134021,
+        "flat_stake_return": {
+          "value": 0.06509948453608248,
+          "interval_95": [
+            0.06072622950819672,
+            0.07250972222222224
+          ],
+          "weeks": 2,
+          "interval_reading": "above zero"
+        },
+        "market_mix": {
+          "AH +0.00": 29,
+          "AH +0.25": 4,
+          "AH +1.00": 21,
+          "AH +1.25": 3,
+          "AH +1.50": 1,
+          "AH +2.00": 8,
+          "AH +3.25": 1,
+          "AH -0.75": 1,
+          "AH -1.00": 8,
+          "Away win": 8,
+          "Home win": 13
+        },
+        "runs_all_15_filled": 7,
+        "empty_slots": 69,
+        "empty_slots_per_run": 4.3125,
+        "by_group": {
+          "asian_handicap": {
+            "picks": 76,
+            "fixtures": 76,
+            "weeks": 2,
+            "no_loss_rate": 0.881578947368421,
+            "win_rate": 0.7236842105263158,
+            "mean_odds": 1.3133907894736843,
+            "flat_stake_return": {
+              "value": 0.10528092105263157,
+              "interval_95": [
+                0.10523999999999999,
+                0.10535961538461538
+              ],
+              "weeks": 2,
+              "interval_reading": "above zero"
+            },
+            "market_mix": {
+              "AH +0.00": 29,
+              "AH +0.25": 4,
+              "AH +1.00": 21,
+              "AH +1.25": 3,
+              "AH +1.50": 1,
+              "AH +2.00": 8,
+              "AH +3.25": 1,
+              "AH -0.75": 1,
+              "AH -1.00": 8
+            }
+          },
+          "other": {
+            "picks": 21,
+            "fixtures": 21,
+            "weeks": 2,
+            "no_loss_rate": 0.6666666666666666,
+            "win_rate": 0.6666666666666666,
+            "mean_odds": 1.415704761904762,
+            "flat_stake_return": {
+              "value": -0.08031904761904761,
+              "interval_95": [
+                -0.1416090909090909,
+                -0.012899999999999977
+              ],
+              "weeks": 2,
+              "interval_reading": "below zero"
+            },
+            "market_mix": {
+              "Away win": 8,
+              "Home win": 13
+            }
+          }
+        },
+        "filled_across_groups_per_run_total": 6,
+        "graded_picks_filled_across_groups": 6,
+        "empty_slots_by_group": {
+          "asian_handicap": {
+            "empty": 35,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 35
+            }
+          },
+          "other": {
+            "empty": 34,
+            "by_reason": {
+              "only risky-fill picks of the other group were left (not good enough to fill across groups)": 0,
+              "no unused match left with an eligible offer in either group": 34
+            }
+          }
+        },
+        "ineligible_market_offers": 0
+      },
+      "ratio_minus_today": {
+        "flat_stake_return": {
+          "value": -0.0261142909741216,
+          "interval_95": [
+            -0.06442377049180328,
+            0.034879459064327496
+          ],
+          "weeks": 2,
+          "interval_reading": "spans zero"
+        },
+        "no_loss_rate": {
+          "value": -0.03229539238375756,
+          "interval_95": [
+            -0.04726775956284146,
+            -0.00877192982456132
+          ],
+          "weeks": 2,
+          "interval_reading": "below zero"
+        },
+        "win_rate": {
+          "value": 0.007258573532505808,
+          "interval_95": [
+            -0.04508196721311475,
+            0.09064327485380119
+          ],
+          "weeks": 2,
+          "interval_reading": "spans zero"
+        },
+        "reading": "no measurable difference",
+        "no_loss_reading": "ratio lower"
+      }
+    }
+  },
+  "live_runs": [
+    {
+      "snapshot": "469ce0e7185fc0c4",
+      "generated_at_utc": "2026-11-18T21:46:12.965167+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 0,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 0,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 0,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 10,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "63476bad81b64d71",
+      "generated_at_utc": "2026-11-19T11:07:54.199872+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 0,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 0,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 0,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 10,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "0495c2e1c84c474b",
+      "generated_at_utc": "2026-11-19T14:47:26.685676+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 0,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 0,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 0,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 10,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "f150add07ae37ba2",
+      "generated_at_utc": "2026-11-20T14:29:07.564363+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 9,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 9,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 9,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 8,
+              "filled_by_own_group": 8,
+              "filled_across_groups": 0,
+              "empty": 2,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 1,
+              "filled_by_own_group": 1,
+              "filled_across_groups": 0,
+              "empty": 4,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "a70d2da9d08a65b4",
+      "generated_at_utc": "2026-11-20T16:53:14.319920+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "9c9667cfcb1247f2",
+      "generated_at_utc": "2026-11-21T06:14:27.791363+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "6427a2b35067d627",
+      "generated_at_utc": "2026-11-21T06:34:39.298501+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "e2dfce6d37af3b0c",
+      "generated_at_utc": "2026-11-21T07:01:33.507334+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "ade5525ba97ab60f",
+      "generated_at_utc": "2026-11-21T10:01:28.692132+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "d05dd51bbb0080d8",
+      "generated_at_utc": "2026-11-21T14:06:56.472831+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "73bec19412e3305d",
+      "generated_at_utc": "2026-11-21T16:19:45.112160+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 1,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 9,
+              "filled_across_groups": 1,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "798f4423ef75c577",
+      "generated_at_utc": "2026-11-22T12:26:43.290856+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 4,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 6,
+              "filled_across_groups": 4,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "f7279a9615c4f889",
+      "generated_at_utc": "2026-11-22T13:50:47.131378+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 9,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 9,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 9,
+          "all_slots_filled": false,
+          "filled_across_groups": 1,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 4,
+              "filled_by_own_group": 3,
+              "filled_across_groups": 1,
+              "empty": 6,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "878a28dde724b68b",
+      "generated_at_utc": "2026-11-23T06:15:00.240474+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 4,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 4,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 4,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 4,
+              "filled_by_own_group": 4,
+              "filled_across_groups": 0,
+              "empty": 6,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "6ad0ac014ab6ed49",
+      "generated_at_utc": "2026-11-23T18:16:57.482339+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 5,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 5,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 5,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 4,
+              "filled_by_own_group": 4,
+              "filled_across_groups": 0,
+              "empty": 6,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 1,
+              "filled_by_own_group": 1,
+              "filled_across_groups": 0,
+              "empty": 4,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "dbe5785220fbd4e8",
+      "generated_at_utc": "2026-11-24T06:48:02.319374+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 0,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 0,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 0,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 10,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "1aab16904d679df5",
+      "generated_at_utc": "2026-11-24T08:10:20.197784+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 8,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 8,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 8,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 6,
+              "filled_by_own_group": 6,
+              "filled_across_groups": 0,
+              "empty": 4,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 2,
+              "filled_by_own_group": 2,
+              "filled_across_groups": 0,
+              "empty": 3,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "64884d4b4b076a27",
+      "generated_at_utc": "2026-11-24T15:20:26.167153+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 8,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 8,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 8,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 3,
+              "filled_by_own_group": 3,
+              "filled_across_groups": 0,
+              "empty": 2,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "826c1dc6dc8cde37",
+      "generated_at_utc": "2026-11-24T15:50:27.507236+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 8,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 8,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 8,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 3,
+              "filled_by_own_group": 3,
+              "filled_across_groups": 0,
+              "empty": 2,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "ca33161908025996",
+      "generated_at_utc": "2026-11-24T16:35:48.587606+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 8,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 8,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 8,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 3,
+              "filled_by_own_group": 3,
+              "filled_across_groups": 0,
+              "empty": 2,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "42e91c6d0e8d8637",
+      "generated_at_utc": "2026-11-24T22:40:13.534279+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 7,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 7,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 7,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 2,
+              "filled_by_own_group": 2,
+              "filled_across_groups": 0,
+              "empty": 3,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "c9182abda0e79b92",
+      "generated_at_utc": "2026-11-25T14:22:45.129589+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 7,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 7,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 7,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 2,
+              "filled_by_own_group": 2,
+              "filled_across_groups": 0,
+              "empty": 3,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "cd0f19c84f316e80",
+      "generated_at_utc": "2026-11-25T22:13:52.669675+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "bec91d58601ca478",
+      "generated_at_utc": "2026-11-26T12:32:19.639898+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "9ea3aca03407148f",
+      "generated_at_utc": "2026-11-26T15:49:19.625728+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "8a75c1e629c8ab57",
+      "generated_at_utc": "2026-11-27T10:45:41.761501+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 9,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 9,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 9,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 9,
+              "filled_by_own_group": 9,
+              "filled_across_groups": 0,
+              "empty": 1,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "bf414d6de9d3d437",
+      "generated_at_utc": "2026-11-27T15:36:04.906790+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "787586d4478e05a3",
+      "generated_at_utc": "2026-11-27T16:30:32.302317+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "7ac710a9bfb10238",
+      "generated_at_utc": "2026-11-28T06:36:59.683925+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "12ec4e707e6ea1a5",
+      "generated_at_utc": "2026-11-28T11:22:15.171041+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "bd2e3f735780b9d4",
+      "generated_at_utc": "2026-11-28T14:32:23.269158+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "e4ba4c240bb7905a",
+      "generated_at_utc": "2026-11-29T14:34:24.062750+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 14,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 14,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 14,
+          "all_slots_filled": false,
+          "filled_across_groups": 2,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 4,
+              "filled_by_own_group": 2,
+              "filled_across_groups": 2,
+              "empty": 1,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "6532fbc930e92ea6",
+      "generated_at_utc": "2026-11-30T15:42:15.378766+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 6,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 6,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 6,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 6,
+              "filled_by_own_group": 6,
+              "filled_across_groups": 0,
+              "empty": 4,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "5d3b66ab099ae982",
+      "generated_at_utc": "2026-11-30T15:56:26.988665+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 6,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 6,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 6,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 6,
+              "filled_by_own_group": 6,
+              "filled_across_groups": 0,
+              "empty": 4,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "1c00cd55d67576b6",
+      "generated_at_utc": "2026-11-30T17:26:50.328001+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 5,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 5,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 5,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "c33267781bdf162b",
+      "generated_at_utc": "2026-11-30T18:49:48.076617+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 4,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 4,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 4,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 4,
+              "filled_by_own_group": 4,
+              "filled_across_groups": 0,
+              "empty": 6,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "41f70328f7eca62e",
+      "generated_at_utc": "2026-12-02T00:30:31.706056+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 10,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 10,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 10,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 7,
+              "filled_by_own_group": 7,
+              "filled_across_groups": 0,
+              "empty": 3,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 3,
+              "filled_by_own_group": 3,
+              "filled_across_groups": 0,
+              "empty": 2,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "9e73eccb01e322cd",
+      "generated_at_utc": "2026-12-03T05:36:33.721479+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 1,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 1,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 1,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 1,
+              "filled_by_own_group": 1,
+              "filled_across_groups": 0,
+              "empty": 9,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "fdfc2e17ef38103f",
+      "generated_at_utc": "2026-12-04T06:22:25.062299+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 6,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 6,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 6,
+          "all_slots_filled": false,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 6,
+              "filled_by_own_group": 6,
+              "filled_across_groups": 0,
+              "empty": 4,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 0,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 0,
+              "empty": 5,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "7a723fd7166c311b",
+      "generated_at_utc": "2026-12-04T16:47:22.330225+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "3e54872cbb5fee65",
+      "generated_at_utc": "2026-12-05T10:37:21.292971+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "b983dc41bc1d4758",
+      "generated_at_utc": "2026-12-05T14:48:21.409757+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "19200cd050050eda",
+      "generated_at_utc": "2026-12-06T10:43:27.680316+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 15,
+        "all_slots_filled": true
+      },
+      "ratio": {
+        "picks": 15,
+        "all_slots_filled": true,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 15,
+          "all_slots_filled": true,
+          "filled_across_groups": 0,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 5,
+              "filled_by_own_group": 5,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    },
+    {
+      "snapshot": "4e930c48e895b7d0",
+      "generated_at_utc": "2026-12-06T14:42:42.784977+00:00",
+      "status": "ok",
+      "today": {
+        "picks": 14,
+        "all_slots_filled": false
+      },
+      "ratio": {
+        "picks": 14,
+        "all_slots_filled": false,
+        "market_ratio": {
+          "version": "master-market-ratio-v1",
+          "switch": "on",
+          "slots": {
+            "asian_handicap": 10,
+            "other": 5
+          },
+          "cross_fill_tiers": [
+            "safe",
+            "fill"
+          ],
+          "picks": 14,
+          "all_slots_filled": false,
+          "filled_across_groups": 4,
+          "groups": {
+            "asian_handicap": {
+              "name": "Asian handicap",
+              "slots": 10,
+              "filled": 10,
+              "filled_by_own_group": 10,
+              "filled_across_groups": 0,
+              "empty": 0,
+              "empty_reason": null
+            },
+            "other": {
+              "name": "home win, away win, 1X and X2",
+              "slots": 5,
+              "filled": 4,
+              "filled_by_own_group": 0,
+              "filled_across_groups": 4,
+              "empty": 1,
+              "empty_reason": "no unused match left with an eligible offer in either group"
+            }
+          },
+          "ineligible_market_offers": {
+            "nominated": 0,
+            "executable_under_todays_rule": 0,
+            "by_market": {}
+          }
+        }
+      }
+    }
+  ]
+}
