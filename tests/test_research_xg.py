@@ -325,3 +325,17 @@ def test_no_odds_or_market_input():
     source = eh.fotmob_xg_candidate.__code__.co_names + eh.fotmob_feature_builder.__code__.co_names
     for name in ('book_prices', 'market_matrix', 'devig', 'cagey_inputs'):
         assert name not in source
+
+
+def test_c6x_api_football_input_is_retired():
+    # Phase 9 step 7 (7 Dec 2026): C6X's API-Football xG input and the collector's statistics are gone.
+    for path in ('scripts/extract_api_football_xg.py', 'scripts/c6_xg_report.py', 'evaluation/c6_xg',
+                 'api_football_config.json', '.football_cache/api_football/state/observations/statistics'):
+        assert not (ROOT / path).exists(), path
+    assert not hasattr(rx, 'load_xg') and not hasattr(rx, 'XG_TABLE')
+    responses = ROOT / '.football_cache/api_football/state/responses'
+    for path in responses.glob('*.json'):
+        assert not json.loads(path.read_text(encoding='utf-8'))['query'].startswith('/fixtures/statistics'), path.name
+    import api_football_data as afd
+    assert not [name for name in ('normal_statistics', 'statistics_enabled', 'STAT_NAMES', 'STAT_FIELDS')
+                if hasattr(afd, name)]
