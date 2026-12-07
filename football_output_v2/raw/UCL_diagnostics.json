@@ -9,7 +9,7 @@
     "2026"
   ],
   "training_sha256": "0127a2126b76758b5e8ec2ed0ba64552f0ea79cd92a35d909adb86c998cb415a",
-  "training_as_of_utc": "2026-12-06T14:42:13.617670+00:00",
+  "training_as_of_utc": "2026-12-07T17:32:28.541514+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 90,
     "bbs_added_results": 0,
@@ -32,7 +32,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "NO_SHOT_DATA",
-    "cutoff_date": "2026-12-06",
+    "cutoff_date": "2026-12-07",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -56,9 +56,9 @@
   },
   "training_end": "2026-11-25",
   "fit_success": true,
-  "objective": 877.4651622602762,
-  "base": 0.20227592156900878,
-  "home_adv": 0.28007469147578357,
+  "objective": 876.0518628586835,
+  "base": 0.20231322087709588,
+  "home_adv": 0.28012204855799605,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -84,11 +84,11 @@
     "source_schedule_matches": 144,
     "provider": "football-data.org",
     "season_start": 2026,
-    "checked_at_utc": "2026-12-06T14:42:13.617670+00:00",
+    "checked_at_utc": "2026-12-07T17:32:28.541514+00:00",
     "download_status": "VERIFIED_LIVE",
     "added_matches": 0,
     "corrected_scores": 0,
-    "sha256": "065817b64a9003976e89e9cee853be612d1366a9355887617c90e7c2c265d5a5",
+    "sha256": "2f01b77d615344913020a2ac62b3ccfe0ade11e99d85d397c24258cf75c24758",
     "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
     "note": "Provider schedule comparison is not independent proof of complete coverage.",
     "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
@@ -105,10 +105,10 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 9,
+  "live_odds_matched": 18,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 9,
+  "additional_event_odds_calls_used_before_this_league": 2,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -230,6 +230,123 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641135999",
+      "event_id": "1641135999",
+      "home_team": "Real Betis",
+      "away_team": "Como",
+      "kickoff_utc": "2026-12-09T17:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641124073",
+      "event_id": "1641124073",
+      "home_team": "\u0160K Slovan Bratislava",
+      "away_team": "Shakhtar Donetsk",
+      "kickoff_utc": "2026-12-09T17:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641136065",
+      "event_id": "1641136065",
+      "home_team": "Arsenal",
+      "away_team": "Real Madrid",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641136042",
+      "event_id": "1641136042",
+      "home_team": "Borussia Dortmund",
+      "away_team": "Inter Milan",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641136601",
+      "event_id": "1641136601",
+      "home_team": "LASK",
+      "away_team": "Fenerbahce",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641139841",
+      "event_id": "1641139841",
+      "home_team": "Liverpool",
+      "away_team": "Porto",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641139829",
+      "event_id": "1641139829",
+      "home_team": "PSV",
+      "away_team": "Atletico Madrid",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641136612",
+      "event_id": "1641136612",
+      "home_team": "RC Lens",
+      "away_team": "Bod\u00f8/Glimt",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641136043",
+      "event_id": "1641136043",
+      "home_team": "VfB Stuttgart",
+      "away_team": "Lille",
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -237,14 +354,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 9
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 18
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 9
+    "none": 18
   },
   "legacy_comparison_status": {
-    "None": 9
+    "None": 18
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

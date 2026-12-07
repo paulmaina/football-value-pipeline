@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "d28287ae1128336aefca46f3c7b0d1ebf4ae6b5e2e11665a934ae1a46b205179",
-  "training_as_of_utc": "2026-12-06T14:42:20.780932+00:00",
+  "training_as_of_utc": "2026-12-07T17:32:36.127545+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-06",
+    "cutoff_date": "2026-12-07",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,30 +44,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1836,
-    "tune_start_date": "2025-12-07",
-    "audit_start_date": "2026-06-07",
-    "training_shot_matches": 1543,
-    "tuning_matches": 176,
+    "tune_start_date": "2025-12-08",
+    "audit_start_date": "2026-06-08",
+    "training_shot_matches": 1546,
+    "tuning_matches": 173,
     "audit_matches": 103,
     "audit_matchdays": 44,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8230363287078762,
-    "audit_candidate_poisson_score": 0.8159734145930754,
-    "audit_gain": 0.007062914114800867,
-    "audit_gain_lower95": -0.0037628753797089146,
+    "audit_baseline_poisson_score": 0.8227024045228422,
+    "audit_candidate_poisson_score": 0.815946028182704,
+    "audit_gain": 0.006756376340138148,
+    "audit_gain_lower95": -0.004098957242637982,
     "audit_baseline_briers": [
-      0.5712704703331575,
-      0.18052183312836279,
-      0.21322525079171584,
-      0.24515570321173696
+      0.5729787066969207,
+      0.1793786731419623,
+      0.21400916622806573,
+      0.24429026044370417
     ],
     "audit_candidate_briers": [
-      0.5697291443282065,
-      0.17842309658315247,
-      0.2087474350155881,
-      0.24686393474920268
+      0.5710743782727956,
+      0.1775631187824273,
+      0.20939828570365454,
+      0.24621918371187865
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-11-30",
   "fit_success": true,
-  "objective": 1675.9657120917266,
-  "base": 0.14294604982501755,
-  "home_adv": 0.22643939127941107,
-  "rho": -0.07740247701590555,
+  "objective": 1673.2621204298023,
+  "base": 0.14293432803027697,
+  "home_adv": 0.2264445127110246,
+  "rho": -0.07742678678445228,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -104,72 +104,26 @@
   },
   "training_data_health": {
     "training_end": "2026-11-30",
-    "days_since_latest_result": 6,
+    "days_since_latest_result": 7,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [
-    "The Odds API"
-  ],
+  "fixture_sources": [],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 2,
-  "excluded_started_fixtures": [],
-  "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 14,
-  "additional_event_odds_calls_budget": null,
-  "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
-  "additional_odds_coverage_mode": "all",
-  "additional_odds_coverage": [
+  "live_odds_matched": 0,
+  "excluded_started_fixtures": [
     {
-      "fixture_id": "1641374540",
-      "event_id": "1641374540",
-      "home_team": "Trabzonspor",
-      "away_team": "\u00c7orum FK",
-      "kickoff_utc": "2026-12-06T16:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641409778",
-      "event_id": "1641409778",
-      "home_team": "Kasimpasa SK",
-      "away_team": "Goztepe",
-      "kickoff_utc": "2026-12-07T17:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "home_team": "Kasimpasa",
+      "away_team": "Goztep",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
-  "additional_odds_unrequested_linked_fixtures": 0,
-  "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
-  "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
-  },
-  "shot_features_applied_fixtures": 0,
-  "goal_rate_features_used": {
-    "none": 2
-  },
-  "legacy_comparison_status": {
-    "None": 2
-  },
+  "excluded_unresolved_team_fixtures": [],
+  "additional_event_odds_calls_used_before_this_league": 3,
+  "additional_event_odds_calls_budget": null,
+  "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

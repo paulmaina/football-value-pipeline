@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "29a83f5383a9afbf8cbe833e55dde3933cb7253b3ced2526151e27b01a9a5d93",
-  "training_as_of_utc": "2026-12-06T14:42:18.376382+00:00",
+  "training_as_of_utc": "2026-12-07T17:32:33.841654+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-06",
+    "cutoff_date": "2026-12-07",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,30 +44,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1637,
-    "tune_start_date": "2025-12-07",
-    "audit_start_date": "2026-06-07",
-    "training_shot_matches": 1336,
-    "tuning_matches": 194,
+    "tune_start_date": "2025-12-08",
+    "audit_start_date": "2026-06-08",
+    "training_shot_matches": 1340,
+    "tuning_matches": 190,
     "audit_matches": 103,
     "audit_matchdays": 46,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8754889207566355,
-    "audit_candidate_poisson_score": 0.8692953924118227,
-    "audit_gain": 0.006193528344812793,
-    "audit_gain_lower95": -0.0027240211572215527,
+    "audit_baseline_poisson_score": 0.8756753481401033,
+    "audit_candidate_poisson_score": 0.8693222371152735,
+    "audit_gain": 0.006353111024829827,
+    "audit_gain_lower95": -0.0022515337891460853,
     "audit_baseline_briers": [
-      0.541002342745362,
-      0.1968134657836705,
-      0.21420528078547757,
-      0.2537007236554948
+      0.5420903896194561,
+      0.19632243240153502,
+      0.21443143209392732,
+      0.25362792927885414
     ],
     "audit_candidate_briers": [
-      0.5426299407384524,
-      0.19626386178687752,
-      0.21129456727849283,
-      0.2520952087706566
+      0.5434282507244877,
+      0.1958665100298651,
+      0.21141549710291502,
+      0.2520638384066056
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-11-30",
   "fit_success": true,
-  "objective": 1448.4565076769077,
-  "base": 0.08341688900938654,
-  "home_adv": 0.17654183706509058,
+  "objective": 1446.1199614497225,
+  "base": 0.08344921964111394,
+  "home_adv": 0.1765345631015498,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -104,7 +104,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-30",
-    "days_since_latest_result": 6,
+    "days_since_latest_result": 7,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -114,120 +114,48 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 5,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 10,
+  "additional_event_odds_calls_used_before_this_league": 2,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 4,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641402005",
-      "event_id": "1641402005",
-      "home_team": "CF Estrela",
-      "away_team": "Gil Vicente",
-      "kickoff_utc": "2026-12-06T15:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641376928",
-      "event_id": "1641376928",
-      "home_team": "Rio Ave",
-      "away_team": "Casa Pia",
-      "kickoff_utc": "2026-12-06T15:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641385408",
-      "event_id": "1641385408",
-      "home_team": "Estoril",
-      "away_team": "Vit\u00f3ria SC",
-      "kickoff_utc": "2026-12-06T18:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641376925",
-      "event_id": "1641376925",
-      "home_team": "Famalicao",
-      "away_team": "Academico de Viseu",
-      "kickoff_utc": "2026-12-06T20:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1641410200",
       "event_id": "1641410200",
       "home_team": "Alverca",
       "away_team": "Moreirense",
       "kickoff_utc": "2026-12-07T20:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 4,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 4,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 2,
-    "ANCHORED_ALTERNATE": 2,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "ANCHORED_ALTERNATE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 5
+    "none": 1
   },
   "legacy_comparison_status": {
-    "None": 5
+    "None": 1
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

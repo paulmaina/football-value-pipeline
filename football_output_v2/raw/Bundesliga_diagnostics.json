@@ -1,6 +1,6 @@
 {
   "league": "Bundesliga",
-  "training_matches": 1638,
+  "training_matches": 1640,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "fcc6c4bdd3dbc1a383af36290665f17191b5e6574b7986029d10249d827518de",
-  "training_as_of_utc": "2026-12-06T14:42:04.869781+00:00",
+  "training_sha256": "88db3703ff074b6049be7a4882bea3edb3b093d34c4c83b26ba0d5af391ba7b5",
+  "training_as_of_utc": "2026-12-07T17:32:19.805654+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 106,
-    "bbs_added_results": 7,
+    "bbs_confirmed_rows": 108,
+    "bbs_added_results": 9,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-06",
+    "cutoff_date": "2026-12-07",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1628,
-    "tune_start_date": "2025-12-07",
-    "audit_start_date": "2026-06-07",
-    "training_shot_matches": 1338,
-    "tuning_matches": 191,
+    "tune_start_date": "2025-12-08",
+    "audit_start_date": "2026-06-08",
+    "training_shot_matches": 1340,
+    "tuning_matches": 189,
     "audit_matches": 91,
     "audit_matchdays": 33,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7111451197056037,
-    "audit_candidate_poisson_score": 0.6973646970764679,
-    "audit_gain": 0.013780422629135813,
-    "audit_gain_lower95": -0.0067092116303103765,
+    "audit_baseline_poisson_score": 0.7146187422401233,
+    "audit_candidate_poisson_score": 0.700249811089687,
+    "audit_gain": 0.01436893115043636,
+    "audit_gain_lower95": -0.006522613092624649,
     "audit_baseline_briers": [
-      0.5874185657738781,
-      0.15658491255810303,
-      0.2780762063992983,
-      0.23904393470465002
+      0.5918967041280226,
+      0.15684000335194662,
+      0.2785291199859946,
+      0.23858228370227663
     ],
     "audit_candidate_briers": [
-      0.5845322679201667,
-      0.15471861035177056,
-      0.2718142323916823,
-      0.2398611704721805
+      0.5885700207954315,
+      0.15494496770114108,
+      0.2721214781953909,
+      0.2394903506304676
     ],
     "audit_brier_order": [
       "1x2",
@@ -91,12 +91,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-05",
+  "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1627.7696047385878,
-  "base": 0.24182359567790657,
-  "home_adv": 0.23543401149934814,
-  "rho": -0.08047415313730201,
+  "objective": 1632.015094087429,
+  "base": 0.2419007902062911,
+  "home_adv": 0.2396750153863531,
+  "rho": -0.07525367404392329,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -105,67 +105,28 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 1638,
+    "matches": 1640,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-05"
+    "last_match_date": "2026-12-06"
   },
   "training_data_health": {
-    "training_end": "2026-12-05",
+    "training_end": "2026-12-06",
     "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [
-    "The Odds API"
-  ],
+  "fixture_sources": [],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
+  "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 4,
+  "additional_event_odds_calls_used_before_this_league": 1,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 0,
-  "additional_odds_coverage_mode": "all",
-  "additional_odds_coverage": [
-    {
-      "fixture_id": "1640941335",
-      "event_id": "1640941335",
-      "home_team": "Elversberg",
-      "away_team": "VfB Stuttgart",
-      "kickoff_utc": "2026-12-06T16:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    }
-  ],
-  "additional_odds_in_window_linked_fixtures": 1,
-  "additional_odds_unrequested_linked_fixtures": 0,
-  "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
-  "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1
-  },
-  "shot_features_applied_fixtures": 0,
-  "goal_rate_features_used": {
-    "none": 1
-  },
-  "legacy_comparison_status": {
-    "None": 1
-  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
