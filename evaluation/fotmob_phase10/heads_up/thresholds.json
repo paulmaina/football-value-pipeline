@@ -1,0 +1,102 @@
+{
+  "script": "scripts/heads_up_fotmob_thresholds.py",
+  "period": [
+    "2023-08-01",
+    "2025-07-01"
+  ],
+  "weather_before": "2026-01-16",
+  "leagues": [
+    "EPL",
+    "LaLiga",
+    "Bundesliga",
+    "SerieA",
+    "Ligue1",
+    "Eredivisie",
+    "PrimeiraLiga",
+    "SuperLig"
+  ],
+  "cutoff": "start of the match day (research_xg.cutoff)",
+  "families": [
+    "squad",
+    "rest",
+    "team",
+    "dominance",
+    "context"
+  ],
+  "features_version": "fotmob-features-v2-2",
+  "reads_outcomes": false,
+  "counts": {
+    "matches": 5456,
+    "both_sides_fresh": 4743,
+    "side_xi_value_vs_usual": 9559,
+    "side_travel_km": 9636,
+    "side_xpts_minus_points": 9673,
+    "side_late_swing": 9673,
+    "side_dominance": 9634,
+    "side_european_away_true": 280,
+    "abs_log_ratio": 4696,
+    "referee_lean": 5444,
+    "weather_blocks": 1348
+  },
+  "thresholds": {
+    "xi_value": {
+      "weakened_at_most": 0.8895
+    },
+    "squad_gap": {
+      "abs_log_ratio_at_least": 2.1854
+    },
+    "travel": {
+      "km_at_least": 785.5
+    },
+    "xg_form": {
+      "low_at_most": -0.3385,
+      "high_at_least": 0.3469
+    },
+    "second_half": {
+      "low_at_most": -0.75,
+      "high_at_least": 0.75
+    },
+    "dominance": {
+      "low_at_most": -0.1353,
+      "high_at_least": 0.1725
+    },
+    "referee": {
+      "low_at_most": -0.0834,
+      "high_at_least": 0.0887
+    },
+    "weather": {
+      "temperature_at_most": 0.0,
+      "temperature_at_least": 28.0,
+      "wind_speed_at_least": 8.0,
+      "precipitation_at_least": 1.1013,
+      "snow_above": 0.0
+    }
+  },
+  "share_at_or_beyond": {
+    "xg_form": {
+      "low": 0.1001,
+      "high": 0.1001
+    },
+    "second_half": {
+      "low": 0.131,
+      "high": 0.1247
+    },
+    "dominance": {
+      "low": 0.1,
+      "high": 0.1
+    },
+    "referee": {
+      "low": 0.0997,
+      "high": 0.1001
+    },
+    "xi_value": {
+      "low": 0.1
+    },
+    "squad_gap": {
+      "high": 0.1001
+    },
+    "travel": {
+      "high": 0.1002
+    }
+  }
+}

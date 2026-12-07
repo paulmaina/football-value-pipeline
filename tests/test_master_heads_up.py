@@ -556,7 +556,8 @@ class ByteIdenticalPicksTest(unittest.TestCase):
         annotated, info = ms.previous_live(decisions, clock, predictions, summary.get('cagey_model_version'),
                                            ms.cagey_settings(summary), hu.recorded(recorded))
         self.assertTrue(hu.absences_recorded(hu.recorded(recorded)))
-        self.assertEqual(list(annotated.columns), [*plain.columns, *hu.COLUMNS, *hu.ABSENCE_COLUMNS])
+        self.assertEqual(list(annotated.columns), [*plain.columns, *hu.COLUMNS, *hu.ABSENCE_COLUMNS,
+                                                        *hu.FOTMOB_COLUMNS])
         self.assertEqual(annotated[plain.columns].to_csv(index=False), plain.to_csv(index=False))  # byte for byte
         self.assertEqual({k: v for k, v in info.items() if k != 'heads_up'}, plain_info)
         picks = annotated.new_master_decision.eq('SHORTLISTED')
@@ -567,8 +568,19 @@ class ByteIdenticalPicksTest(unittest.TestCase):
         self.assertTrue(ms.matches_new(ms._as_csv(annotated), annotated))
         self.assertFalse(ms.matches_new(ms._as_csv(plain), annotated))
         self.assertFalse(ms.matches_new(ms._as_csv(annotated.drop(columns=hu.ABSENCE_COLUMNS)), annotated))
+        self.assertFalse(ms.matches_new(ms._as_csv(annotated.drop(columns=hu.FOTMOB_COLUMNS)), annotated))
+        # A run recorded before the FotMob facts (3 to 7 Dec 2026) gets COLUMNS and ABSENCE_COLUMNS only, and every
+        # heads-up cell exactly as the facts' absence leaves it.
+        absences_only = copy.deepcopy(hu.recorded(recorded))
+        absences_only.pop('fotmob')
+        for entry in absences_only['fixtures'].values():
+            entry.pop('fotmob', None)
+        middle, _ = ms.previous_live(decisions, clock, predictions, summary.get('cagey_model_version'),
+                                     ms.cagey_settings(summary), absences_only)
+        self.assertEqual(list(middle.columns), [*plain.columns, *hu.COLUMNS, *hu.ABSENCE_COLUMNS])
+        self.assertFalse(middle.heads_up.fillna('').str.contains('FotMob facts').any())
         # A run recorded before absences (no 'absences' in its inputs) gets COLUMNS only, picks unchanged.
-        older = copy.deepcopy(hu.recorded(recorded))
+        older = copy.deepcopy(absences_only)
         older.pop('absences')
         before, before_info = ms.previous_live(decisions, clock, predictions, summary.get('cagey_model_version'),
                                                ms.cagey_settings(summary), older)
@@ -637,13 +649,14 @@ class RawCheckTest(unittest.TestCase):
                     raw_check(Path(tmp), raw_dir=raw)
             frame = pd.read_csv(raw / master_shortlist.FILE)
             wanted = hu.columns(hu.recorded(summary))
-            self.assertEqual(wanted, [*hu.COLUMNS, *hu.ABSENCE_COLUMNS])
+            self.assertEqual(wanted, [*hu.COLUMNS, *hu.ABSENCE_COLUMNS, *hu.FOTMOB_COLUMNS])
             self.assertEqual(list(frame.columns[-len(wanted):]), wanted)
             check()
             stored = (raw / master_shortlist.FILE).read_bytes()
             for tampered in (frame.assign(heads_up='RED FLAG · tampered'), frame.drop(columns=hu.COLUMNS),
-                             frame.drop(columns=hu.ABSENCE_COLUMNS),
-                             frame.assign(heads_up_absences_direction='against')):
+                             frame.drop(columns=hu.ABSENCE_COLUMNS), frame.drop(columns=hu.FOTMOB_COLUMNS),
+                             frame.assign(heads_up_absences_direction='against'),
+                             frame.assign(heads_up_fotmob_status='computed')):
                 tampered.to_csv(raw / master_shortlist.FILE, index=False)
                 with self.assertRaisesRegex(Exception, 'Current master shortlist differs from deterministic replay'):
                     check()
@@ -765,7 +778,7 @@ class AbsencesRecordTest(unittest.TestCase):
         _, inputs = self.record()
         self.assertEqual(inputs['fixtures'][self.key]['absences']['status'], hu.NOT_CAPTURED)
         out = hu.assess(pick(), inputs)
-        self.assertTrue(out['heads_up'].endswith('absences: not captured'))
+        self.assertIn('absences: not captured', out['heads_up'].split(hu.SEP))
         self.assertEqual((out['heads_up_absences'], out['heads_up_absences_direction']),
                          ('not captured', 'not captured'))
         self.assertIsNone(out['heads_up_home_out'])
@@ -773,7 +786,7 @@ class AbsencesRecordTest(unittest.TestCase):
     def test_no_captures_on_disk_is_not_captured(self):
         _, inputs = self.record()
         self.assertEqual((inputs['absences']['status'], inputs['absences']['captures_on_disk']), ('read', 0))
-        self.assertTrue(hu.assess(pick(), inputs)['heads_up'].endswith('absences: not captured'))
+        self.assertIn('absences: not captured', hu.assess(pick(), inputs)['heads_up'].split(hu.SEP))
 
     def test_a_capture_of_another_match_is_never_read(self):
         self.write(prematch('2026-12-05T06:10:00Z', kickoff='2026-12-09T19:45:00Z', **FOUR_OUT))  # a later match
@@ -807,7 +820,7 @@ class AbsencesRecordTest(unittest.TestCase):
         self.assertEqual(inputs['absences']['status'], hu.ABSENCES_UNAVAILABLE)
         self.assertIn('ValueError', inputs['absences']['reason'])
         out = hu.assess(pick(), inputs)
-        self.assertTrue(out['heads_up'].endswith('absences: unavailable (ValueError)'))
+        self.assertIn('absences: unavailable (ValueError)', out['heads_up'].split(hu.SEP))
 
 
 class AbsencesVerdictTest(unittest.TestCase):

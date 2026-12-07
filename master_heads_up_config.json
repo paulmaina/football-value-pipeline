@@ -62,6 +62,54 @@
     "kickoff_tolerance_hours": 6,
     "declared": "3 Dec 2026, before any absence was recorded or graded; reviewed in the weekly Heads-up vs losses section (absences: by verdict) under the report bar below"
   },
+  "fotmob_facts": {
+    "source": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock",
+    "status": "display only (docs/plan.md Phase 10 step 5): a fact turns the cell red, green or amber like the other facts; nothing else reads it until it passes step 6 and Paul approves a role",
+    "thresholds_source": "evaluation/fotmob_phase10/heads_up/thresholds.json (scripts/heads_up_fotmob_thresholds.py): percentiles of each feature over the development period's domestic matches (1 Aug 2023 to 30 Jun 2025, eight leagues, start of the match day), no outcome, price or pick read; weather from every stored block before 16 Jan 2026. Fixed 7 Dec 2026 before step 6 read any outcome",
+    "rules": {
+      "xi_value": "against when the backed side's expected XI is worth at most weakened_at_most of its usual XI and the opponent's is not; for in the mirror case (10th percentile)",
+      "squad_gap": "against when the opponent's expected XI is worth exp(abs_log_ratio_at_least) times the backed side's or more; for in the mirror case (90th percentile of |log ratio|)",
+      "travel": "against when the backed side travelled at least km_at_least since its last match (stadium to stadium) or played a UCL/UEL away match ending within 4 days, and the opponent did neither; for in the mirror case (90th percentile)",
+      "xg_form": "expected points from the shot map minus points won (shrunk over 4): at least high_at_least is 'results below xG' (for that team), at most low_at_most 'results above xG' (against it); 10th and 90th percentiles",
+      "second_half": "second-half minus first-half goal difference per match: high 'strong after the break', low 'fades after the break'",
+      "dominance": "F-dominance (a), performance rating minus result rating: high 'out-playing results', low 'results flatter performance'",
+      "referee": "the referee's shrunk home-win share minus the competition's: high favours the home side, low the away side",
+      "two_sided": "a side fact on both teams pointing opposite ways is context, never a direction",
+      "weather": "context only (no side): temperature at most or at least the bounds, wind speed and precipitation at least the bounds, any snow"
+    },
+    "xi_value": {
+      "weakened_at_most": 0.8895
+    },
+    "squad_gap": {
+      "abs_log_ratio_at_least": 2.1854
+    },
+    "travel": {
+      "km_at_least": 785.5
+    },
+    "xg_form": {
+      "low_at_most": -0.3385,
+      "high_at_least": 0.3469
+    },
+    "second_half": {
+      "low_at_most": -0.75,
+      "high_at_least": 0.75
+    },
+    "dominance": {
+      "low_at_most": -0.1353,
+      "high_at_least": 0.1725
+    },
+    "referee": {
+      "low_at_most": -0.0834,
+      "high_at_least": 0.0887
+    },
+    "weather": {
+      "temperature_at_most": 0.0,
+      "temperature_at_least": 28.0,
+      "wind_speed_at_least": 8.0,
+      "precipitation_at_least": 1.1013,
+      "snow_above": 0.0
+    }
+  },
   "close_movement": {
     "min_points": 2.0
   },
