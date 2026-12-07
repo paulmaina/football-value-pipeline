@@ -7,12 +7,13 @@ import io
 import json
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
 from football_research.cli import main as cli_main
 from football_research.collector import ResearchCollector
 from football_research.config import CollectorConfig
+from football_research.models import FixtureCandidate
 from football_research.http_client import HttpResponse, PoliteHttpClient
 from football_research.providers.fotmob import FotMobProvider
 from football_research.fotmob_research import main as legacy_entry_main
@@ -150,24 +151,10 @@ class StorageCollectorCliTests(unittest.TestCase):
                 rows = list(csv.DictReader(fh))
             self.assertEqual(len(rows), 3)
 
-    def test_cli_commands_and_local_listing_and_sitemap(self) -> None:
+    def test_cli_commands_and_retired_commands(self) -> None:
         def transport(url: str, headers: dict[str, str], timeout: float) -> HttpResponse:
             if url.endswith("/robots.txt"):
                 return HttpResponse(url=url, status=200, headers={}, text="User-agent: *\nAllow: /\nDisallow: /api/*\n")
-            if url.endswith("/sitemap/en/matches.xml"):
-                return HttpResponse(
-                    url=url,
-                    status=200,
-                    headers={"Content-Type": "application/xml"},
-                    text='<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://www.fotmob.com/sitemap/en/matches/1.xml</loc></sitemap></sitemapindex>',
-                )
-            if url.endswith("/sitemap/en/matches/1.xml"):
-                return HttpResponse(
-                    url=url,
-                    status=200,
-                    headers={"Content-Type": "application/xml"},
-                    text='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.fotmob.com/matches/a-vs-b/3001</loc></url></urlset>',
-                )
             if "3001" in url or "3002" in url:
                 fid = "3001" if "3001" in url else "3002"
                 return HttpResponse(
@@ -175,13 +162,6 @@ class StorageCollectorCliTests(unittest.TestCase):
                     status=200,
                     headers={"Content-Type": "text/html"},
                     text=wrap_next_data_html(build_rich_next_data_payload(match_id=fid)),
-                )
-            if url.startswith("https://www.fotmob.com/?date="):
-                return HttpResponse(
-                    url=url,
-                    status=200,
-                    headers={"Content-Type": "text/html"},
-                    text=wrap_next_data_html({"props": {"pageProps": {"appFallback": {}}}}),
                 )
             return HttpResponse(url=url, status=404, headers={}, text="")
 
@@ -196,57 +176,22 @@ class StorageCollectorCliTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertIn('"official_api": false', buf.getvalue())
 
-            # 2. collect-date without listing file -> cleanly returns code 2 (DiscoveryUnavailableError)
-            rc_date_fail = cli_main(
-                ["collect-date", "--date", "20261130", "--data-dir", str(tmp_path)],
-                collector_override=collector,
-            )
-            self.assertEqual(rc_date_fail, 2)
-
-            # 3. collect-date with a local listing file (league filter: allowed leagues only)
-            listing_path = tmp_path / "listing.json"
-            listing_path.write_text(
-                json.dumps(
-                    {
-                        "leagues": [
-                            {
-                                "id": 47,
-                                "name": "Premier League",
-                                "matches": [
-                                    {"id": "3002", "pageUrl": "/matches/arsenal-vs-chelsea/3002"}
-                                ],
-                            }
-                        ]
-                    }
-                ),
-                encoding="utf-8",
-            )
+            # 2. collect-fixture (manual repair: match IDs or /match/<id> URLs)
             buf = io.StringIO()
             with redirect_stdout(buf):
-                rc_league = cli_main(
-                    [
-                        "collect-date",
-                        "--date",
-                        "20261130",
-                        "--listing-file",
-                        str(listing_path),
-                        "--data-dir",
-                        str(tmp_path),
-                    ],
+                rc_fix = cli_main(
+                    ["collect-fixture", "--fixture", "3001", "https://www.fotmob.com/match/3002",
+                     "--data-dir", str(tmp_path)],
                     collector_override=collector,
                 )
-            self.assertEqual(rc_league, 0)
-            self.assertEqual(json.loads(buf.getvalue())["attempted"], 1)
+            self.assertEqual(rc_fix, 0)
+            self.assertEqual(json.loads(buf.getvalue())["attempted"], 2)
 
-            # 4. collect-sitemap
-            buf = io.StringIO()
-            with redirect_stdout(buf):
-                rc_site = cli_main(
-                    ["collect-sitemap", "--limit", "1", "--data-dir", str(tmp_path)],
-                    collector_override=collector,
-                )
-            self.assertEqual(rc_site, 0)
-            self.assertEqual(json.loads(buf.getvalue())["attempted"], 1)
+            # 3. retired commands are refused by the parser (exit 2), before any request
+            for retired in ("collect-date", "collect-sitemap", "probe", "migrate-store", "backfill"):
+                with self.subTest(retired=retired), redirect_stderr(io.StringIO()),                         self.assertRaises(SystemExit) as stop:
+                    cli_main([retired, "--data-dir", str(tmp_path)], collector_override=collector)
+                self.assertEqual(stop.exception.code, 2)
 
             # 5. ingest-raw
             raw_input = tmp_path / "raw_input.json"
@@ -332,34 +277,18 @@ class StorageCollectorCliTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             collector = self._make_collector(tmp_path, transport)
-            listing_path = tmp_path / "listing.json"
-            listing_path.write_text(
-                json.dumps(
-                    {
-                        "leagues": [
-                            {
-                                "id": 999,
-                                "name": "MLS",
-                                "matches": [{"id": "5001", "pageUrl": "/matches/a-vs-b/5001"}],
-                            },
-                            {
-                                "id": 47,
-                                "name": "Premier League",
-                                "matches": [{"id": "5002", "pageUrl": "/matches/a-vs-b/5002"}],
-                            },
-                        ]
-                    }
-                ),
-                encoding="utf-8",
-            )
-
-            result = collector.collect_by_date(
-                "20261130", listing_file=listing_path, max_matches=10
-            )
+            # A league fixtures page gives each match its competition: one outside the allowlist is never fetched.
+            candidates = [
+                FixtureCandidate(provider="fotmob", fixture_id="5001", url="https://www.fotmob.com/match/5001",
+                                 league_id="999", league_name="MLS"),
+                FixtureCandidate(provider="fotmob", fixture_id="5002", url="https://www.fotmob.com/match/5002",
+                                 league_id="47", league_name="Premier League"),
+            ]
+            result = collector.collect_candidates(candidates)
 
             self.assertEqual(result["attempted"], 1)
             self.assertEqual(fetch_count, 1)
-            self.assertTrue(all(r["reason"] != "league_not_allowed" for r in result["skipped"]))
+            self.assertEqual([r["fixture_id"] for r in result["skipped"] if r["reason"] == "league_not_allowed"], ["5001"])
             self.assertIsNotNone(collector.storage.find_normalized_path("fotmob", "5002"))
             self.assertIsNone(collector.storage.find_normalized_path("fotmob", "5001"))
 

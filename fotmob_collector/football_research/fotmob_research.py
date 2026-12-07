@@ -2,9 +2,9 @@
 """Entry point for the standalone FotMob / Football Research Data Collector.
 
 Supports all structured subcommands in `football_research.cli` (e.g.
-`collect-fixture`, `collect-date`, `collect-league`, `update-fixtures`,
-`probe`, `report`, `inspect-fields`, `export`, `capabilities`), while preserving
-compatibility with the original probe flags (`--date`, `--match-ids`).
+`collect-fixture`, `collect-league`, `collect-upcoming`, `top-up`, `refresh-lookahead`,
+`update-fixtures`, `report`, `inspect-fields`, `export`, `capabilities`), while preserving
+compatibility with the original `--match-ids` flag.
 """
 
 from __future__ import annotations
@@ -14,11 +14,11 @@ import sys
 from football_research.cli import main as cli_main
 
 _SUBCOMMANDS = {
-    "collect-date",
     "collect-fixture",
     "collect-league",
-    "collect-sitemap",
-    "probe",
+    "collect-upcoming",
+    "top-up",
+    "refresh-lookahead",
     "ingest-raw",
     "update-fixtures",
     "report",
@@ -33,10 +33,8 @@ _SUBCOMMANDS = {
 
 def main(argv: list[str] | None = None) -> int:
     args = list(sys.argv[1:] if argv is None else argv)
-    if args and args[0] not in _SUBCOMMANDS and any(
-        flag in args for flag in ("--date", "--match-ids")
-    ):
-        # Translate legacy probe flags into the modular CLI subcommands.
+    if args and args[0] not in _SUBCOMMANDS and "--match-ids" in args:
+        # Translate the legacy --match-ids flag into collect-fixture.
         if "--match-ids" in args:
             idx = args.index("--match-ids")
             rest = args[:idx]
@@ -52,7 +50,6 @@ def main(argv: list[str] | None = None) -> int:
                     tail.append(token)
             translated = ["collect-fixture", "--fixture", *ids, *rest, *tail]
             return cli_main(translated)
-        return cli_main(["collect-date", *args])
     return cli_main(args)
 
 

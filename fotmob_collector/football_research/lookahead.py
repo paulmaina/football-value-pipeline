@@ -18,7 +18,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Iterable
 
-DEFAULT_LOOKAHEAD_HOURS = 24.0
+DEFAULT_LOOKAHEAD_HOURS = 48.0  # FotMob automated (3 Dec 2026): the forecast run refreshes 48 hours ahead
 # Kickoffs within this many hours of a look-ahead kickoff count as the same fixture.
 KICKOFF_TOLERANCE_HOURS = 3.0
 _NOISE = {

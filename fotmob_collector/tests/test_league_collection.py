@@ -1,4 +1,5 @@
-"""League identities, collect-league, coverage profiles and the probe (FotMob integration step 2, 1 Dec 2026)."""
+"""League identities, collect-league and coverage profiles (FotMob integration step 2, 1 Dec 2026; the probe was retired
+3 Dec 2026)."""
 
 from __future__ import annotations
 
@@ -17,7 +18,6 @@ from football_research.collector import ResearchCollector
 from football_research.config import DEFAULT_ALLOWED_LEAGUE_IDS, DEFAULT_ALLOWED_LEAGUES, CollectorConfig
 from football_research.http_client import HttpResponse, PoliteHttpClient
 from football_research.normalization import TRACKED_RESEARCH_FIELDS
-from football_research.probe import probe_fields
 from football_research.providers.fotmob import FotMobProvider
 from football_research.reporting import load_requirements, profile_names
 from tests.fixtures import REPORT_NOW, build_rich_next_data_payload, with_kickoff, wrap_next_data_html
@@ -164,14 +164,6 @@ class ParseLeagueSeasonTests(unittest.TestCase):
         listing = lg.parse_league_season(page, LEAGUES["UCL"], "2024/2025")
         self.assertEqual([m["fixture_id"] for m in listing["matches"]], ["4506001", "4600001"])
 
-    def test_spread_sample_takes_finished_matches_across_the_season(self) -> None:
-        matches = lg.parse_league_season(payload("normal"), EPL, "2024/2025")["matches"]
-        self.assertEqual([m["fixture_id"] for m in lg.spread_sample(matches, 3)], ["4506002", "4506004", "4506006"])
-        self.assertEqual(len(lg.spread_sample(matches, 10)), 6)
-        serie = lg.parse_league_season(payload("postponed"), SERIE_A, "2023/2024")["matches"]
-        self.assertEqual([m["fixture_id"] for m in lg.spread_sample(serie, 5)], ["4200001", "4200004", "4200005"])
-
-
 class CollectLeagueTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp = tempfile.TemporaryDirectory()
@@ -310,87 +302,6 @@ class CoverageProfileTests(unittest.TestCase):
             out = io.StringIO()
             with redirect_stdout(io.StringIO()), redirect_stderr(out):
                 self.assertEqual(cli_main(["report", "--data-dir", str(data), "--profile", "lenient"]), 2)
-
-
-class ProbeTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self.temp = tempfile.TemporaryDirectory()
-        self.tmp = Path(self.temp.name)
-        self.site = FakeSite({(47, "2024/2025"): payload("normal"), (55, "2023/2024"): payload("postponed")})
-
-    def tearDown(self) -> None:
-        self.temp.cleanup()
-
-    def report(self) -> dict:
-        return json.loads((self.tmp / "reports" / "probe_report.json").read_text(encoding="utf-8"))
-
-    def test_probe_samples_across_the_season_and_merges_runs(self) -> None:
-        result = make_collector(self.tmp, self.site).probe(["EPL"], ["2024/2025"], per_season=3)
-        self.assertIsNone(result["aborted_reason"])
-        entry = self.report()["entries"]["EPL 2024/2025"]
-        self.assertEqual(entry["sample_ids"], ["4506002", "4506004", "4506006"])
-        self.assertEqual((entry["sampled"], entry["finished_in_season"], entry["fetched_now"]), (3, 6, 3))
-        self.assertEqual(entry["fields"], {"xg": 3, "xgot": 0, "shots": 3, "shots_on_target": 0, "big_chances": 0,
-                                           "possession": 3, "team_statistics": 3, "lineups": 3,
-                                           "unavailable_players": 3, "player_statistics": 3})
-
-        make_collector(self.tmp, self.site).probe(["SerieA"], ["2023/2024"], per_season=5)
-        entries = self.report()["entries"]
-        self.assertEqual(list(entries), ["EPL 2024/2025", "SerieA 2023/2024"])
-        self.assertEqual(entries["SerieA 2023/2024"]["sampled"], 3)  # only three matches were played
-        markdown = (self.tmp / "reports" / "probe_report.md").read_text(encoding="utf-8")
-        self.assertIn("| EPL | 2024/2025 | 6 | 3 | 3/3 | 0/3 |", markdown)
-        self.assertIn("| SerieA | 2023/2024 |", markdown)
-
-        before = len(self.site.requests)
-        again = make_collector(self.tmp, self.site).probe(["EPL"], ["2024/2025"], per_season=3)
-        self.assertEqual((again["attempted"], len(self.site.requests)), (0, before))  # stored list and matches reused
-        self.assertEqual(list(self.report()["entries"]), ["EPL 2024/2025", "SerieA 2023/2024"])
-
-    def test_probe_stops_at_the_request_budget_and_still_writes_its_report(self) -> None:
-        collector = make_collector(self.tmp, self.site, max_requests_per_run=3)  # robots, league page, one match
-        code, out, _ = quiet(["probe", "--leagues", "EPL,SerieA", "--seasons", "2024/2025", "--per-season", "3",
-                              "--data-dir", str(self.tmp)], collector)
-        self.assertEqual(code, 2)
-        self.assertIn("budget", json.loads(out)["aborted_reason"])
-        entry = self.report()["entries"]["EPL 2024/2025"]
-        self.assertEqual(entry["sampled"], 1)
-        self.assertNotIn("SerieA 2024/2025", self.report()["entries"])
-
-    def test_a_season_fotmob_does_not_have_is_reported_not_fatal(self) -> None:
-        make_collector(self.tmp, self.site).probe(["EPL"], ["2014/2015", "2024/2025"], per_season=1)
-        entries = self.report()["entries"]
-        self.assertIn("404", entries["EPL 2014/2015"]["errors"][0])
-        self.assertEqual(entries["EPL 2024/2025"]["sampled"], 1)
-
-    def test_cli_probe_inputs(self) -> None:
-        collector = make_collector(self.tmp, self.site)
-        with patch.object(collector, "probe", return_value={"probed": [], "aborted_reason": None}) as probe:
-            code, _, _ = quiet(["probe", "--leagues", "all", "--seasons", "2023/2024,2024/2025",
-                                "--data-dir", str(self.tmp)], collector)
-        self.assertEqual(code, 0)
-        self.assertEqual(probe.call_args.args, (list(LEAGUES), ["2023/2024", "2024/2025"]))
-        self.assertEqual(probe.call_args.kwargs, {"per_season": 5})
-        for argv in (["--leagues", "EPL", "--seasons", "2024/2025", "--per-season", "6"],
-                     ["--leagues", "MLS", "--seasons", "2024/2025"],
-                     ["--leagues", "EPL", "--seasons", "2024-2025"]):
-            with self.subTest(argv=argv):
-                self.assertEqual(quiet(["probe", *argv, "--data-dir", str(self.tmp)], collector)[0], 2)
-
-    def test_probe_fields_read_statistics_by_key_or_title(self) -> None:
-        record = {
-            "collection_status": "complete",
-            "team_statistics": {"All": {"Shots": [
-                {"key": "expected_goals_on_target", "title": "xG on target (xGOT)", "home": 1.2, "away": 0.4},
-                {"key": "ShotsOnTarget", "title": "Shots on target", "home": 5, "away": 2},
-                {"key": "big_chance", "title": "Big chances", "home": 3, "away": 1},
-                {"key": "BallPossesion", "title": "Ball possession", "home": None, "away": None},
-            ]}},
-        }
-        fields = probe_fields(record)
-        self.assertTrue(fields["xgot"] and fields["shots_on_target"] and fields["big_chances"])
-        self.assertFalse(fields["possession"])  # a row without values does not count
-        self.assertFalse(any(probe_fields({**record, "collection_status": "failed"}).values()))
 
 
 if __name__ == "__main__":
