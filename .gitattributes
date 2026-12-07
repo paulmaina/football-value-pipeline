@@ -1,3 +1,19 @@
+# Generated data (line endings and status-only commits, 3 Dec 2026): -text, so git never converts a generated file's
+# line endings. Every checkout (Windows with core.autocrlf true, or Linux) holds exactly the bytes the writer wrote, a
+# hash recorded when the file was written verifies on both, and a writer that rewrites a file with the bytes it already
+# had leaves `git status` clean. Source code, scripts, tests and docs keep the default handling. These broad rules come
+# first: a later matching line overrides them, so the narrower rules below (some LF-normalised with text eol=lf) keep
+# their meaning. tests/test_gitattributes.py checks that every generated path is covered and that written bytes survive
+# a commit and checkout.
+.football_cache/** -text
+football_output_v2/** -text
+fotmob_collector/data/** -text
+evaluation/** -text
+/research_c6_live_fits.json -text
+/research_ce3n_live_fits.json -text
+docs/training_refresh_status.json -text
+docs/ucl_training_refresh_status.json -text
+
 # Current forecast CSVs have a consistent repository representation.
 football_output_v2/raw/*.csv text eol=lf
 # UCL refresh metadata binds these files by their exact UTF-8/LF hash.

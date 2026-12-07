@@ -9,6 +9,8 @@ from publish_performance import git, merge_snapshots
 
 CACHE = Path('.football_cache/api_football')
 CHECKPOINT = CACHE/'state/checkpoint.json'
+STATUS = CACHE/'collection_status.json'
+STATUS_ONLY = 'status only: not committed'
 
 
 def checkpoint(repo, ref):
@@ -44,14 +46,20 @@ def publish(repo, remote='origin', branch='main', attempts=3):
                 shutil.copyfile(source/'state/checkpoint.json', target/'state/checkpoint.json')
                 shutil.copyfile(source/'collection_status.json', target/'collection_status.json')
                 git(work, 'add', '--', str(CACHE))
-                if git(work, 'diff', '--cached', '--quiet', check=False).returncode == 0:
-                    return
+                staged = [name for name in git(work, 'diff', '--cached', '--name-only', '-z').stdout.split('\0') if name]
+                if not staged:
+                    return 'nothing new: not committed'
+                # Every run rewrites collection_status.json (its collected_at_utc). Nothing reads the committed copy
+                # (the workflow summarises the run's own file and its job summary keeps the whole report), so a run
+                # that changed nothing else commits nothing (line endings and status-only commits, 3 Dec 2026).
+                if staged == [STATUS.as_posix()]:
+                    return STATUS_ONLY
                 git(work, '-c', 'user.name=github-actions[bot]', '-c',
                     'user.email=41898282+github-actions[bot]@users.noreply.github.com',
                     'commit', '-m', 'Collect supplementary API-Football observations [skip ci]')
                 pushed = git(work, 'push', remote, f'HEAD:refs/heads/{branch}', check=False)
                 if pushed.returncode == 0:
-                    return
+                    return 'committed'
                 git(repo, 'fetch', remote, branch)
                 if git(repo, 'rev-parse', 'FETCH_HEAD').stdout.strip() == base:
                     raise RuntimeError('API-Football publication failed')
@@ -64,7 +72,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parent)
     args = parser.parse_args(argv)
-    publish(args.repo)
+    print(f'API-Football publication: {publish(args.repo)}')
 
 
 if __name__ == '__main__':

@@ -40,8 +40,11 @@ fixtures/results continue through the existing sources. These historical seasons
 can fill training gaps only where they overlap the model's requested training window.
 Completed-season fixture responses are cached for 30 days.
 
-Review `.football_cache/api_football/collection_status.json` and the Actions
-summary. Reports give fixture totals, requested seasons and safe
+Review the Actions summary, which holds each run's full
+`.football_cache/api_football/collection_status.json`. The committed copy changes
+only with a run that publishes something else too: a run whose only change is that
+file commits nothing, and its log says "status only: not committed" (3 Dec 2026).
+Reports give fixture totals, requested seasons and safe
 query failure categories such as `PLAN_RESTRICTED`. Arbitrary provider error text
 and credentials are never saved. Partial coverage produces an Actions warning;
 a green workflow means collection state was safely published, not that every query
