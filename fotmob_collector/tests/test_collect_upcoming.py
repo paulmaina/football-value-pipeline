@@ -185,6 +185,21 @@ class RawPageTests(Base):
         self.assertEqual({r["schema_version"] for r in collector.storage.load_all_normalized("fotmob")},
                          {SCHEMA_VERSION})
 
+    def test_renormalize_never_replaces_a_record_built_from_another_page(self) -> None:
+        """A record refreshed from a page that is not on this disk keeps its content; renormalize skips it."""
+        site = FakeFotMob()
+        collector = self.collector(site)
+        fid = match_id(LEAGUES["EPL"], "2024/2025", 0)
+        collector.collect_fixtures([fid])
+        index = collector.storage.load_index()
+        index["fixtures"][f"fotmob:{fid}"]["raw_sha256"] = "0" * 64  # built from a newer page fetched elsewhere
+        collector.storage.save_index(index)
+        before = {p: p.read_bytes() for p in (self.data / "normalized").rglob("*.json.gz")}
+        redone = collector.renormalize_stored()
+        self.assertEqual(redone["renormalized"], [])
+        self.assertEqual(redone["skipped"], [{"fixture_id": fid, "reason": "raw_page_is_not_the_records_source"}])
+        self.assertEqual({p: p.read_bytes() for p in (self.data / "normalized").rglob("*.json.gz")}, before)
+
 
 class CollectUpcomingTests(Base):
     def setUp(self) -> None:

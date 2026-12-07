@@ -27,7 +27,7 @@ from . import team_aliases as ta
 from . import timing as tm
 from .models import FixtureCandidate, NormalizedFixtureRecord, utc_now_iso
 from .normalization import SCHEMA_VERSION as RECORD_SCHEMA
-from .normalization import DataNormalizer, is_record_stale, record_phase, unmet_requirements
+from .normalization import DataNormalizer, compute_raw_sha256, is_record_stale, record_phase, unmet_requirements
 from .providers import DiscoveryUnavailableError, ResearchProvider, get_provider
 from .reporting import CoverageReporter, load_requirements
 from .storage import ResearchStorage
@@ -1047,6 +1047,11 @@ class ResearchCollector:
             envelope = self.storage.load_raw_envelope(self.provider.provider_name, fid) if fid else None
             if not envelope or "payload" not in envelope:
                 skipped.append({"fixture_id": str(fid), "reason": "no_raw_payload"})
+                continue
+            # Only the page the stored record was built from: a record refreshed since (by a workflow, from a page
+            # that is not on this disk) is never replaced by an older local page. The top-up refreshes it instead.
+            if entry.get("raw_sha256") and compute_raw_sha256(envelope["payload"]) != entry["raw_sha256"]:
+                skipped.append({"fixture_id": str(fid), "reason": "raw_page_is_not_the_records_source"})
                 continue
             extracted = self.extractor.extract_from_raw(
                 raw_payload=envelope["payload"],
