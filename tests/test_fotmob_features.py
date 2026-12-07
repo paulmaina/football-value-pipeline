@@ -224,6 +224,52 @@ class CutoffTest(unittest.TestCase):
         self.assertEqual(other, {'status': ff.NOT_CAPTURED})
 
 
+class AliasAbsencesTest(unittest.TestCase):
+    """Step 8: team IDs from fotmob_team_aliases.json, and a capture narrowed to the fixture's side and kickoff."""
+
+    def aliases(self, tmp):
+        path = Path(tmp) / 'aliases.json'
+        path.write_text(json.dumps({'schema_version': 1, 'leagues': {'Eredivisie': {
+            '1': {'fotmob_name': 'Ajax Amsterdam', 'pipeline_name': 'Ajax', 'source': 'exact'},
+            '9': {'fotmob_name': 'NAC Breda', 'pipeline_name': 'NAC Breda', 'source': 'reviewed'}}}}),
+            encoding='utf-8')
+        return ff.load_aliases(path)
+
+    def test_alias_file_maps_pipeline_names_to_team_ids(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            aliases = self.aliases(tmp)
+        self.assertEqual(aliases[('Eredivisie', 'Ajax')], frozenset({'1'}))
+        self.assertNotIn(('Eredivisie', 'Ajax Amsterdam'), aliases)  # FotMob names are never pipeline names
+        committed = ff.load_aliases()
+        self.assertTrue(committed)
+        self.assertTrue(all(isinstance(i, str) for ids in committed.values() for i in ids))
+
+    def test_a_team_with_no_stored_match_is_found_through_the_alias_file(self):
+        kickoff = CUTOFF
+        with tempfile.TemporaryDirectory() as tmp:
+            write_prematch(tmp, [capture(201, kickoff, '2026-09-20T12:00:00Z', home_id='9', away_id='1')])
+            b = ff.FotmobFeatures(ff.FotmobStore([], {}), None, CFG, ff.load_prematch(Path(tmp)), self.aliases(tmp))
+            nac = b.absences('NAC Breda', 'Eredivisie', CUTOFF)
+            unknown = b.absences('Utrecht', 'Eredivisie', CUTOFF)
+            wrong_side = b.absences('Ajax', 'Eredivisie', CUTOFF, side='home')
+            right_side = b.absences('Ajax', 'Eredivisie', CUTOFF, side='away')
+        self.assertEqual((nac['status'], nac['side'], nac['match_id']), (ff.CAPTURED, 'home', '201'))
+        self.assertEqual(unknown, {'status': ff.NOT_CAPTURED})
+        self.assertEqual(wrong_side, {'status': ff.NOT_CAPTURED})
+        self.assertEqual(right_side['injured'][0]['name'], 'B Player')
+
+    def test_kickoff_narrows_to_the_fixture_itself(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write_prematch(tmp, [capture(301, '2026-09-20T14:30:00Z', '2026-09-20T09:00:00Z'),
+                                 capture(302, '2026-09-23T18:00:00Z', '2026-09-20T10:00:00Z')])  # a later match
+            b = ff.FotmobFeatures(ff.FotmobStore([], {}), None, CFG, ff.load_prematch(Path(tmp)), self.aliases(tmp))
+            loose = b.absences('Ajax', 'Eredivisie', '2026-09-20T11:00:00Z')
+            narrow = b.absences('Ajax', 'Eredivisie', '2026-09-20T11:00:00Z', kickoff_utc='2026-09-20T14:30:00Z',
+                                kickoff_tolerance_hours=6)
+        self.assertEqual(loose['match_id'], '302')  # newest capture of any match not yet kicked off
+        self.assertEqual(narrow['match_id'], '301')
+
+
 class StalenessTest(unittest.TestCase):
     def test_a_missing_match_makes_the_window_stale_and_listed(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -507,7 +553,8 @@ class TrainingHistoryTest(unittest.TestCase):
 
 
 class NothingLiveReadsItTest(unittest.TestCase):
-    def test_only_the_weekly_review_imports_it_inside_a_function(self):
+    def test_only_the_weekly_review_and_the_heads_up_import_it_inside_a_function(self):
+        # The weekly review (report only) and the master Heads-up's absences (display only, step 8).
         for path in REPO.glob('*.py'):
             if path.name == 'fotmob_features.py':
                 continue
@@ -517,7 +564,7 @@ class NothingLiveReadsItTest(unittest.TestCase):
             anywhere = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
             anywhere |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
             self.assertNotIn('fotmob_features', module_level, path.name)
-            if path.name != 'performance_tracking.py':
+            if path.name not in ('performance_tracking.py', 'master_heads_up.py'):
                 self.assertNotIn('fotmob_features', anywhere, path.name)
 
     def test_importing_it_loads_no_pipeline_research_or_shortlist_module(self):
