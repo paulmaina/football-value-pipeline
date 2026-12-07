@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "AS Roma",
+    "home_team": "Bologna",
+    "kickoff_utc": "2026-12-04T19:45:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1640836422"
+  },
+  "observed_at_utc": "2026-12-04T19:39:44.026261+00:00",
+  "payload": {
+    "away_team": "AS Roma",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-04T19:39:43Z",
+            "outcomes": [
+              {
+                "name": "Bologna",
+                "price": 4.22
+              },
+              {
+                "name": "AS Roma",
+                "price": 1.9901
+              },
+              {
+                "name": "Draw",
+                "price": 3.48
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-04T19:39:43Z",
+            "outcomes": [
+              {
+                "name": "Bologna",
+                "point": 0.5,
+                "price": 1.9259
+              },
+              {
+                "name": "AS Roma",
+                "point": -0.5,
+                "price": 2.0
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-04T19:39:43Z",
+            "outcomes": [
+              {
+                "name": "Bologna",
+                "point": -0.5,
+                "price": 4.16
+              },
+              {
+                "name": "Bologna",
+                "point": -0.25,
+                "price": 3.6
+              },
+              {
+                "name": "Bologna",
+                "point": 0.0,
+                "price": 3.05
+              },
+              {
+                "name": "Bologna",
+                "point": 0.25,
+                "price": 2.27
+              },
+              {
+                "name": "Bologna",
+                "point": 0.75,
+                "price": 1.6897
+              },
+              {
+                "name": "Bologna",
+                "point": 1.0,
+                "price": 1.4673
+              },
+              {
+                "name": "Bologna",
+                "point": 1.25,
+                "price": 1.3717
+              },
+              {
+                "name": "Bologna",
+                "point": 1.5,
+                "price": 1.3106
+              },
+              {
+                "name": "AS Roma",
+                "point": 0.5,
+                "price": 1.2646
+              },
+              {
+                "name": "AS Roma",
+                "point": 0.25,
+                "price": 1.3268
+              },
+              {
+                "name": "AS Roma",
+                "point": 0.0,
+                "price": 1.431
+              },
+              {
+                "name": "AS Roma",
+                "point": -0.25,
+                "price": 1.7092
+              },
+              {
+                "name": "AS Roma",
+                "point": -0.75,
+                "price": 2.3
+              },
+              {
+                "name": "AS Roma",
+                "point": -1.0,
+                "price": 2.89
+              },
+              {
+                "name": "AS Roma",
+                "point": -1.25,
+                "price": 3.31
+              },
+              {
+                "name": "AS Roma",
+                "point": -1.5,
+                "price": 3.73
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-04T19:39:43Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.9615
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.9434
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-04T19:45:00Z",
+    "home_team": "Bologna",
+    "id": "1640836422",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.22,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.22825170530204777,
+      "selection": "home",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.48,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2781802945899936,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9901,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.4935680001079587,
+      "selection": "away",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9259,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.31,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.89,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7092,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.431,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3268,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2646,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.16,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.6,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.05,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6897,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4673,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3717,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3106,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.49759897433194955,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9434,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5024010256680506,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-04T19:39:43+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
