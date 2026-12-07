@@ -345,7 +345,8 @@ def _raw_check(raw):
                     decisions, summary.get('generated_at_utc'),
                     pd.read_csv(raw/'all_leagues_predictions.csv', low_memory=False),
                     summary.get('cagey_model_version'), master_shortlist.cagey_settings(summary),
-                    master_heads_up.recorded(summary))  # the run's frozen heads-up inputs (display only)
+                    master_heads_up.recorded(summary),  # the run's frozen heads-up inputs (display only)
+                    master_shortlist.recorded_ratio(live_info))  # the market ratio, only if the run recorded it
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:
