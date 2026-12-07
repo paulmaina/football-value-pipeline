@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 import warnings
+from unittest import mock
 from pathlib import Path
 
 import pandas as pd
@@ -275,6 +276,13 @@ class WorkbookTest(unittest.TestCase):
 
 class GradingTest(unittest.TestCase):
     """The weekly review draws each archived run's Lucky_Picks again from its archived master and grades them."""
+
+    def setUp(self):
+        # Pinned release date, so the test does not depend on the date set at release in lucky_picks_config.json.
+        config = {**lp.load_config(), 'graded_from_utc': '2026-12-08T00:00:00Z'}
+        patcher = mock.patch.object(lp, 'load_config', return_value=config)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def archive(self, root, generated, captured, kickoff, n=8):
         import hashlib

@@ -2,8 +2,8 @@
   "version": "lucky-picks-v1",
   "decided": "Paul, 7 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks; Phase 11 step 3): released directly, display only. The master shortlist is unchanged and nothing reads Lucky_Picks to decide anything.",
   "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
-  "graded_from_utc": "2026-12-08T00:00:00Z",
-  "graded_from": "The weekly review grades the Lucky_Picks of runs generated from graded_from_utc (the first runs after the release); every such run writes raw/lucky_picks.csv, which the reports check requires and replays.",
+  "graded_from_utc": "2026-12-09T00:00:00Z",
+  "graded_from": "The weekly review grades the Lucky_Picks of runs generated from graded_from_utc (set after the release, so every run it covers was made by the released code); every such run writes raw/lucky_picks.csv, which the reports check requires and replays.",
   "picks": {
     "asian_handicap": 4,
     "other": 2
