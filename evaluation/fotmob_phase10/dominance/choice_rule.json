@@ -1,0 +1,32 @@
+{
+ "development": {
+  "C6F2-xg": {
+   "eligible": true,
+   "development_ah_all_gain": 0.003487967659287227,
+   "coefficients": 8,
+   "source": "step 4 (eligibility at 1 - 0.05/7, as read)",
+   "rescored_development_ah_all_gain": 0.003487967659287227,
+   "reproduces_step_4": true,
+   "bonferroni_8_interval_information_only": [
+    0.001015489387182318,
+    0.006127945397295399
+   ]
+  },
+  "C6F2-dominance": {
+   "a_development_ah_all_positive_and_clear_bonferroni_8": false,
+   "c_development_calibration_v3_against_c6": true,
+   "development_ah_all_gain": 0.00039111241051323565,
+   "coefficients": 4,
+   "eligible": false
+  }
+ },
+ "chosen_on_development": "C6F2-xg",
+ "validation_candidate": "C6F2-dominance",
+ "validation_role": "information only: no follow-up candidate passed on development",
+ "validation": {
+  "b_validation_ah_all_not_negative": true,
+  "c_validation_calibration_v3_against_c6": false
+ },
+ "put_forward": null,
+ "next": "C6F2-xg remains the step 4 candidate; STOP for Paul (declaration decision unchanged)"
+}

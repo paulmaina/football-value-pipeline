@@ -1,6 +1,6 @@
 """FotMob Phase 10 step 2: coverage and live-parity audit (docs/plan.md, Phase 10). Report only.
 
-Reads the committed compact export (schema ``fotmob-features-3``), the archived forecast snapshots
+Reads the committed compact export (schema ``fotmob-features-3`` or ``-4``), the archived forecast snapshots
 (``football_output_v2/performance/snapshots/*/{metadata.json,predictions.csv}``) and the pre-kickoff captures
 (``.football_cache/fotmob/prematch/*.jsonl``). No request to any site, no raw page, nothing live reads the output.
 
@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 EXPORT = ROOT / '.football_cache' / 'fotmob'
 SNAPSHOTS = ROOT / 'football_output_v2' / 'performance' / 'snapshots'
 OUTPUT = ROOT / 'evaluation' / 'fotmob_phase10' / 'audit'
-SCHEMA = 'fotmob-features-3'
+SCHEMAS = ('fotmob-features-3', 'fotmob-features-4')  # 4 appends shotmap_xpts, which the audit does not read
 CAPTURES_FROM = datetime(2026, 12, 3, tzinfo=timezone.utc)
 LEAGUE_NAMES = {'EPL': 'EPL', 'Premier League': 'EPL', 'La Liga': 'LaLiga', 'LaLiga': 'LaLiga',
                 'Bundesliga': 'Bundesliga', 'Serie A': 'SerieA', 'SerieA': 'SerieA', 'Ligue 1': 'Ligue1',
@@ -48,8 +48,8 @@ def read_export(folder: Path) -> list[dict]:
         for text in path.read_text(encoding='utf-8').splitlines():
             if text.strip():
                 line = json.loads(text)
-                if line.get('schema_version') != SCHEMA:
-                    raise SystemExit(f'{path}: schema {line.get("schema_version")!r}, expected {SCHEMA}')
+                if line.get('schema_version') not in SCHEMAS:
+                    raise SystemExit(f'{path}: schema {line.get("schema_version")!r}, expected one of {SCHEMAS}')
                 lines.append(line)
     return lines
 
@@ -234,7 +234,7 @@ def write_report(summary: dict, folder: Path) -> None:
     fields = cov['fields']
     lines = ['# FotMob Phase 10 step 2: coverage and live parity (report only)', '',
              'Written by `scripts/fotmob_phase10_audit.py` from the committed compact export (schema '
-             f'`{SCHEMA}`, {cov["by_league_season"]["all"]["matches"]} finished matches), the archived forecast '
+             f'`{summary["export_schema"]}`, {cov["by_league_season"]["all"]["matches"]} finished matches), the archived forecast '
              'snapshots and the pre-kickoff captures. No request, no raw page; nothing live reads it.', '',
              '## Coverage by league and season', '',
              'Share of stored finished matches carrying each field (both sides where the field is per side; a '
@@ -311,7 +311,7 @@ def main(argv: list[str] | None = None) -> int:
     lines = read_export(args.export)
     summary = {
         'version': 'fotmob-phase10-audit-v1',
-        'export_schema': SCHEMA,
+        'export_schema': ', '.join(sorted({line['schema_version'] for line in lines})),
         'coverage': coverage(lines),
         'weather': weather_timing(lines),
         'live_parity': live_parity(runs(args.snapshots), captures(args.export)),

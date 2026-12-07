@@ -207,13 +207,13 @@ class ExtractorKeepsLineupFieldsTest(unittest.TestCase):
                          {(None, None, None)})
 
 
-class ExportSchema3Test(unittest.TestCase):
+class ExportSchema3And4Test(unittest.TestCase):
     def line(self, envelope=None) -> dict:
         return ft.build_line(normalised(envelope), ALIASES)
 
     def test_schema_2_fields_unchanged_and_in_place(self):
         line = self.line()
-        self.assertEqual(line["schema_version"], "fotmob-features-3")
+        self.assertEqual(line["schema_version"], "fotmob-features-4")
         schema2 = ("goals", "xg", "xgot", "shots", "shots_on_target", "big_chances", "big_chances_missed",
                    "possession", "corners", "fouls", "yellow_cards", "red_cards", "npxg", "xg_open_play",
                    "xg_set_play", "touches_opp_box", "penalty_goals")
@@ -245,6 +245,36 @@ class ExportSchema3Test(unittest.TestCase):
         self.assertEqual(pairs["passes_final_third"], (7, 7))
         self.assertEqual(post["attendance"], 31765)
 
+    def test_shot_xpts(self):
+        """Schema 4: each regulation shot an independent chance at its xG (the own goal left out). Home 0.33;
+        away 0.40, 0.20, 0.05 -> P(home win) 0.15048, P(draw) 0.45138, P(away win) 0.39814."""
+        post = self.line()["post_match"]
+        self.assertEqual((post["home_shotmap_xpts"], post["away_shotmap_xpts"]), (0.9028, 1.6458))
+        self.assertEqual(list(post)[-3:], ["home_shotmap_xpts", "away_shotmap_xpts", "attendance"])
+
+    def test_shot_xpts_needs_every_xg(self):
+        envelope = raw_envelope()
+        shots = envelope["payload"]["props"]["pageProps"]["content"]["shotmap"]["shots"]
+        shots[1]["expectedGoals"] = None
+        post = self.line(envelope)["post_match"]
+        self.assertEqual((post["home_shotmap_xpts"], post["away_shotmap_xpts"]), (None, None))
+        self.assertIsNotNone(post["away_shotmap_xg"])  # the aggregate keeps its own rule
+
+    def test_shot_xpts_regulation_only(self):
+        envelope = raw_envelope()
+        shots = envelope["payload"]["props"]["pageProps"]["content"]["shotmap"]["shots"]
+        shots.append({"id": 6, "teamId": HOME, "expectedGoals": 0.9, "eventType": "Goal",
+                      "period": "PenaltyShootout", "situation": "Penalty", "isOwnGoal": False})
+        shots.append({"id": 7, "teamId": HOME, "expectedGoals": None, "eventType": "Miss",
+                      "period": "ExtraTimeFirstHalf", "situation": "RegularPlay", "isOwnGoal": False})
+        post = self.line(envelope)["post_match"]
+        self.assertEqual((post["home_shotmap_xpts"], post["away_shotmap_xpts"]), (0.9028, 1.6458))
+
+    def test_goal_distribution(self):
+        self.assertEqual(ft._goal_distribution([]), [1.0])
+        dist = ft._goal_distribution([0.4, 0.2, 0.05])
+        self.assertEqual([round(v, 6) for v in dist], [0.456, 0.442, 0.098, 0.004])
+
     def test_lineups_venue_weather(self):
         line = self.line()
         home = line["lineups"]["home"]
@@ -273,7 +303,8 @@ class ExportSchema3Test(unittest.TestCase):
         content["matchFacts"]["infoBox"].pop("Attendance")
         line = self.line(envelope)
         post = line["post_match"]
-        for name in ("shotmap_shots", "shotmap_xg", "goals_first_half", "goals_second_half", "passes_final_third"):
+        for name in ("shotmap_shots", "shotmap_xg", "goals_first_half", "goals_second_half", "passes_final_third",
+                     "shotmap_xpts"):
             self.assertEqual((post[f"home_{name}"], post[f"away_{name}"]), (None, None), name)
         self.assertIsNone(post["attendance"])
         self.assertIsNone(line["weather"])

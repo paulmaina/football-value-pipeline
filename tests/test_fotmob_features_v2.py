@@ -322,6 +322,72 @@ class V2EuropeTest(unittest.TestCase):
         self.assertEqual(out['xg']['match_ids'], ['201'])
 
 
+def dominance_lines(schema='fotmob-features-4'):
+    """league_lines with accurate passes (home 400, away 300) and expected points (home 1.5, away 1.2)."""
+    lines = league_lines(post={'home_passes_accurate': 400, 'away_passes_accurate': 300,
+                               'home_shotmap_xpts': 1.5, 'away_shotmap_xpts': 1.2})
+    for row in lines:
+        row['schema_version'] = schema
+    return lines
+
+
+class V2DominanceTest(unittest.TestCase):
+    """F-dominance (Phase 10 follow-up): Ajax's four matches before CUTOFF are 101 (home, 2-1), 102 (away, 0-0),
+    103 (home, 3-2) and 105 (away, 4-1)."""
+
+    def test_performance_minus_results_and_expected_points_minus_points(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, dominance_lines())
+            out = features(tmp).team('Ajax', 'Eredivisie', CUTOFF)['dominance']
+        xg_share = (1.8 + 1.1 + 2.4 + 2.9) / (2.7 + 1.8 + 4.0 + 3.7)
+        # Shots on target, box touches, big chances, corners and accurate passes alternate home/away: 0.5 each.
+        performance = (xg_share + 5 * 0.5) / 6 - 0.5
+        result = (9 / 13 + 10 / 12) / 2 - 0.5
+        self.assertEqual(out['matches_used'], 4)
+        self.assertAlmostEqual(out['performance_shares']['xg']['value'], xg_share, places=6)
+        self.assertAlmostEqual(out['performance_rating']['value'], performance, places=6)
+        self.assertAlmostEqual(out['result_rating']['value'], result, places=6)
+        self.assertAlmostEqual(out['dominance']['value'], performance - result, places=5)
+        self.assertLess(out['dominance']['value'], 0)  # flattered by its results
+        self.assertEqual(out['dominance']['n'], 4)
+        self.assertAlmostEqual(out['xpts']['value'], 1.35, places=6)
+        self.assertAlmostEqual(out['points']['value'], 2.5, places=6)
+        # (1.5 - 3) + (1.2 - 1) + (1.5 - 3) + (1.2 - 3) = -4.6, shrunk over 4 matches plus k = 4.
+        self.assertAlmostEqual(out['xpts_minus_points']['value'], -4.6 / 8, places=6)
+
+    def test_a_missing_value_is_counted_and_a_missing_statistic_leaves_the_rating_missing(self):
+        lines = dominance_lines()
+        lines[2]['post_match']['home_passes_accurate'] = None
+        lines[0]['post_match']['home_shotmap_xpts'] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, lines)
+            out = features(tmp).team('Ajax', 'Eredivisie', CUTOFF)['dominance']
+        self.assertEqual(out['performance_shares']['passes_accurate']['n'], 3)
+        self.assertEqual(out['dominance']['n'], 3)
+        self.assertEqual(out['xpts']['n'], 3)
+        self.assertEqual(out['xpts_minus_points']['n'], 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            write(tmp, league_lines())  # schema 3 without accurate passes or expected points
+            out = features(tmp).team('Ajax', 'Eredivisie', CUTOFF)['dominance']
+        self.assertEqual(out['performance_rating'], {'value': None, 'n': 0})
+        self.assertEqual(out['dominance'], {'value': None, 'n': 0})
+        self.assertIsNotNone(out['result_rating']['value'])
+        self.assertEqual(out['xpts_minus_points']['n'], 0)
+
+    def test_later_matches_change_nothing_and_schema_3_and_4_read_alike(self):
+        later = match_line(106, 'Eredivisie', CUTOFF, 'Ajax', 'PSV', 0, 5, 0.1, 4.0,
+                           post={'home_passes_accurate': 1, 'away_passes_accurate': 900,
+                                 'home_shotmap_xpts': 0.0, 'away_shotmap_xpts': 3.0})
+        later['schema_version'] = 'fotmob-features-4'
+        outs = []
+        for lines in (dominance_lines(), dominance_lines() + [later], dominance_lines('fotmob-features-3')):
+            with tempfile.TemporaryDirectory() as tmp:
+                write(tmp, lines)
+                outs.append(dump(features(tmp).team('Ajax', 'Eredivisie', CUTOFF)['dominance']))
+        self.assertEqual(outs[0], outs[1])
+        self.assertEqual(outs[0], outs[2])
+
+
 class V2DeterminismAndIndependenceTest(unittest.TestCase):
     def test_same_export_and_cutoff_same_output_whatever_the_line_order(self):
         lines = league_lines()
