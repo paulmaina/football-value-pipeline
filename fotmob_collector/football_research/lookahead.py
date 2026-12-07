@@ -79,6 +79,12 @@ def slug_teams(slug: str | None) -> tuple[str, str] | None:
     return home.replace("-", " "), away.replace("-", " ")
 
 
+# The forecast file carries long JSON columns (team_research_json passed csv's default limit of 131,072 characters
+# per field in the 6 Dec 2026 file, so reading it raised and every look-ahead refresh stopped before its first
+# request). Only the identity columns are read here; the limit is raised for this process.
+FIELD_SIZE_LIMIT = 2**31 - 1  # the largest a C long holds on every platform
+
+
 def load_lookahead(
     path: str | Path | None,
     now: datetime | None = None,
@@ -94,6 +100,7 @@ def load_lookahead(
     end = now + timedelta(hours=hours)
     fixtures: list[LookaheadFixture] = []
     seen: set[tuple[str, str, str]] = set()
+    csv.field_size_limit(max(csv.field_size_limit(), FIELD_SIZE_LIMIT))
     with source.open(newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
             kickoff = parse_utc(row.get("kickoff_utc"))

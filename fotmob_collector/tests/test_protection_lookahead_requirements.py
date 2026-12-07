@@ -216,6 +216,20 @@ class LookaheadTests(unittest.TestCase):
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
+    def test_a_field_longer_than_csvs_default_limit_is_read(self) -> None:
+        """The forecast file's team_research_json passed 131,072 characters (6 Dec 2026): reading it raised."""
+        path = self.root / "long.csv"
+        with path.open("w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["league", "kickoff_utc", "home_team", "away_team", "team_research_json"])
+            writer.writerow(["EPL", iso(self.now + timedelta(hours=10)), "Arsenal", "Chelsea", "x" * 200_000])
+        previous = csv.field_size_limit(131072)  # the default, whatever an earlier test set
+        try:
+            fixtures = la.load_lookahead(path, now=self.now)
+        finally:
+            csv.field_size_limit(max(previous, csv.field_size_limit()))
+        self.assertEqual([(f.home_team, f.away_team) for f in fixtures], [("Arsenal", "Chelsea")])
+
     def test_loads_only_the_window_and_matches_names_loosely(self) -> None:
         fixtures = la.load_lookahead(self.csv, now=self.now)  # the 48-hour default (FotMob automated, 3 Dec 2026)
         self.assertEqual([(f.home_team, f.away_team) for f in fixtures], [("Arsenal", "Chelsea")])
