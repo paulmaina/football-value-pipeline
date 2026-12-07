@@ -17,8 +17,8 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 329 | -1.9% | -2.4% to -1.5% | 29% | 776 | +0.4% | -4.3% to +5.1% |
-| per fixture (a match's picks averaged) | 209 | -1.9% | -2.5% to -1.3% | 23% | 413 | +1.1% | -4.0% to +6.3% |
+| per pick | 335 | -2.0% | -2.4% to -1.5% | 29% | 776 | +0.4% | -4.3% to +5.1% |
+| per fixture (a match's picks averaged) | 212 | -1.9% | -2.5% to -1.3% | 23% | 413 | +1.1% | -4.0% to +6.3% |
 
 802 picks on 427 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
@@ -86,7 +86,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 | All selections | 776 | 540-231 | 69.6% | +0.4% |
 
 Unsettled / unverified entries: **26**.
-Whole-fixture 1X2 multiclass Brier (n=625): 0.5648
+Whole-fixture 1X2 multiclass Brier (n=626): 0.5648
 
 ## First-prediction reference — historical comparison
 
@@ -321,8 +321,8 @@ Whole-fixture 1X2 multiclass Brier (n=625): 0.5648
 | 2026-W48 | per fixture (a match's picks averaged) | 62 | -2.3% | -3.1% to -1.6% | 15% | 95 | -4.1% | -14.8% to +6.6% |
 | 2026-W49 | per pick | 59 | -1.3% | -2.1% to -0.6% | 37% | 124 | -2.1% | -13.0% to +8.7% |
 | 2026-W49 | per fixture (a match's picks averaged) | 38 | -1.3% | -2.1% to -0.5% | 24% | 77 | -0.5% | -11.6% to +10.7% |
-| 2026-W50 | per pick | 0 | — | — | — | 0 | — | — |
-| 2026-W50 | per fixture (a match's picks averaged) | 0 | — | — | — | 0 | — | — |
+| 2026-W50 | per pick | 6 | -2.7% | -3.7% to -1.7% | 17% | 0 | — | — |
+| 2026-W50 | per fixture (a match's picks averaged) | 3 | -2.7% | -3.7% to -1.7% | 0% | 0 | — | — |
 
 ## Confidence calibration of shortlisted markets
 
@@ -365,7 +365,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-11-25 | 593 | 12 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-11-26 | 750 | 11 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 6, "exchange_quotes": 0, "missing_quote_age": 6, "quote_age_over_24h": 0, "costs_recorded": 6, "bookmakers": {"Pinnacle": 6}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 6, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 6, "exchange_quotes": 0, "missing_quote_age": 6, "quote_age_over_24h": 0, "costs_recorded": 6, "bookmakers": {"Pinnacle": 6}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 6, "upcoming_kickoff_count": 0, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
