@@ -243,6 +243,83 @@ def frozen_new_master_picks(root: Path, archive) -> List[dict]:
                                if r.get('new_master_decision') == 'SHORTLISTED'])
 
 
+def frozen_lucky_picks(root: Path, archive) -> List[dict]:
+    """Lucky_Picks (Paul, 7 Dec 2026; display only) of every archived run since they were released
+    (lucky_picks_config.json graded_from_utc): drawn again from the run's archived master_shortlist.csv with the run's
+    own seed (lucky_picks.draw: the same six the run wrote, which the reports check confirms on every run), then
+    graded exactly as the master: pre-kickoff captures only, the newest generation's pick per fixture."""
+    import lucky_picks
+    from master_shortlist import FILE as MASTER_FILE
+    from performance_tracking import utc
+    config = lucky_picks.load_config()
+    start = utc(config['graded_from_utc'])
+    rows = []
+    for meta, _, _ in sorted(archive, key=lambda item: item[0]['captured_at_utc']):
+        path = Path(root) / 'performance' / 'snapshots' / meta['git_commit_sha'][:16] / MASTER_FILE
+        if MASTER_FILE not in meta.get('sha256', {}) or not path.exists():
+            continue
+        captured, generated = utc(meta['captured_at_utc']), utc(meta['generated_at_utc'])
+        if generated is None or generated < start:
+            continue
+        drawn = lucky_picks.draw(pd.read_csv(path, low_memory=False), meta['generated_at_utc'], config)
+        for row in drawn.astype(object).where(drawn.notna(), None).to_dict('records'):
+            kick = utc(row.get('kickoff_utc'))
+            if kick is None or max(captured, generated) > kick - timedelta(minutes=MIN_LEAD_MINUTES):
+                continue
+            rows.append({**row, 'snapshot_commit': meta['git_commit_sha'],
+                         'snapshot_captured_utc': meta['captured_at_utc'],
+                         'snapshot_generated_utc': meta['generated_at_utc']})
+    return latest_per_fixture(rows)
+
+
+NO_LOSS_STATUSES, WIN_STATUSES = ('WON', 'HALF_WON', 'REFUNDED'), ('WON', 'HALF_WON')
+
+
+def lucky_figures(frame: pd.DataFrame) -> dict:
+    """Settled picks' no-loss rate, win rate and flat-stake return per bet at the offered Pinnacle price, and CLV."""
+    settled = frame
+    if len(frame):
+        settled = frame.loc[pd.to_numeric(frame.get('unit_profit', pd.Series(dtype=float)), errors='coerce').notna()]
+    status = settled['result_status'] if len(settled) else pd.Series(dtype=str)
+    return {'picks': int(len(frame)), 'settled': int(len(settled)),
+            'no_loss_rate': float(status.isin(NO_LOSS_STATUSES).mean()) if len(settled) else None,
+            'win_rate': float(status.isin(WIN_STATUSES).mean()) if len(settled) else None,
+            'profit': summarize(settled['unit_profit'] if len(settled) else []),
+            'clv': summarize(frame['clv'] if len(frame) and 'clv' in frame else [])}
+
+
+def lucky_summary(lucky: pd.DataFrame, master: pd.DataFrame) -> dict:
+    """Lucky_Picks beside the master over the same runs (master picks from runs since graded_from_utc)."""
+    import lucky_picks
+    from performance_tracking import utc
+    start = utc(lucky_picks.load_config()['graded_from_utc'])
+    same = master.iloc[0:0]
+    if len(master) and 'snapshot_generated_utc' in master:
+        same = master.loc[[utc(v) is not None and utc(v) >= start for v in master.snapshot_generated_utc]]
+    return {'version': lucky_picks.VERSION, 'graded_from_utc': start.isoformat(),
+            'lucky_picks': lucky_figures(lucky), 'master_same_runs': lucky_figures(same),
+            'by_group': {g: lucky_figures(lucky.loc[lucky.lucky_group.eq(g)] if len(lucky) else lucky)
+                         for g in lucky_picks.GROUPS}}
+
+
+def lucky_report(summary: dict) -> List[str]:
+    info = summary.get('lucky_picks')
+    if not info:
+        return []
+    rate = lambda v: '—' if v is None else f'{100 * v:.1f}%'
+    lines = ['## Lucky_Picks (display only)', '',
+             f"Six picks drawn at random from each run's master (4 Asian handicap, 2 home win / away win / 1X / X2; "
+             f"{info['version']}), graded as the master, from runs since {info['graded_from_utc'][:10]}. Display "
+             'only: the master is unchanged.', '',
+             '| list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |',
+             '|---|---|---|---|---|---|']
+    for name, key in (('Lucky_Picks', 'lucky_picks'), ('master, same runs', 'master_same_runs')):
+        m = info[key]
+        lines.append(f"| {name} | {m['settled']} | {rate(m['no_loss_rate'])} | {rate(m['win_rate'])} | "
+                     f"{_fmt(m['profit'])} | {_fmt(m['clv'])} |")
+    return lines + ['']
+
+
 def frozen_strong_master_picks(root: Path, archive) -> List[dict]:
     """Latest-generation pre-kickoff archived strong-master pick per fixture (master_shortlist_strong.csv, shadow),
     graded exactly as the other master lists; only picks made under the current rule count."""
@@ -1243,6 +1320,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     tagged = grade(bind_event_ids(frozen_candidates(root, archive), archive), observations, records, clock)
     tier = grade(bind_event_ids(frozen_tier_picks(root, archive), archive), observations, records, clock)
     new_master = grade(bind_event_ids(frozen_new_master_picks(root, archive), archive), observations, records, clock)
+    lucky = grade(bind_event_ids(frozen_lucky_picks(root, archive), archive), observations, records, clock)
     import master_heads_up
     if 'heads_up_price_selection_fair' in new_master:  # picks with a heads-up: selection-to-close move (grading only)
         new_master['heads_up_close_move_points'] = master_heads_up.close_movement(new_master)
@@ -1314,6 +1392,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'totals_line_fallback_review': totals_line_review({'cagey tier': tier, 'master': new_master}),
         # Heads-up vs losses (since 30 Nov 2026; reporting only): each fact against the cagey prediction.
         'master_heads_up_review': master_heads_up.review(new_master),
+        # Lucky_Picks (since 7 Dec 2026; display only): graded beside the master over the same runs.
+        'lucky_picks': lucky_summary(lucky, new_master),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1330,6 +1410,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     # Since the release the live list's graded picks are master_shortlist_picks.csv (the new master, both eras) and
     # the old master logic's are master_shortlist_old_picks.csv (both eras); the shadow-period name is removed.
     new_master.to_csv(dest / GRADED_FILES['new'], index=False)
+    lucky.to_csv(dest / LUCKY_GRADED_FILE, index=False)
     if not alone:  # live "previous": the old and strong masters' graded files stay as last written
         master.to_csv(dest / GRADED_FILES['old'], index=False)
         strong.to_csv(dest / STRONG_GRADED_FILE, index=False)
@@ -1409,6 +1490,7 @@ def _live_list() -> str:
 ROLLBACK_TRIGGERED = 'ROLLBACK TRIGGERED'
 GRADED_FILES = {'new': 'master_shortlist_picks.csv', 'old': 'master_shortlist_old_picks.csv'}
 STRONG_GRADED_FILE = 'master_shortlist_strong_picks.csv'  # the strong-team master (shadow, Phase 4c)
+LUCKY_GRADED_FILE = 'lucky_picks_picks.csv'  # Lucky_Picks (display only, since 7 Dec 2026)
 LEGACY_GRADED_NEW_FILE = 'master_shortlist_new_picks.csv'  # the new master's graded picks while it was in shadow
 BASELINE_MISSING_STATUS = 'COMPARISON BASELINE MISSING'
 
@@ -1648,6 +1730,7 @@ def report(summary: dict) -> str:
         lines += [f'| {k} | {_fmt(v)} |' for k, v in groups.items()] or ['| none | n/a |']
         lines.append('')
     lines += previous_master_report(summary)
+    lines += lucky_report(summary)
     import master_heads_up
     lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))
     released = summary.get('live_master_list', 'old') == 'new'

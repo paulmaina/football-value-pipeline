@@ -1,0 +1,325 @@
+"""Lucky_Picks (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 3): six picks drawn at random from the run's master only,
+4 Asian handicap and 2 home win / away win / 1X / X2, seeded from the run; display only."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+import warnings
+from pathlib import Path
+
+import pandas as pd
+
+import lucky_picks as lp
+
+CLOCK = '2026-12-06T14:42:42.784977+00:00'
+VERSION = 'master-new-fill-rule-v4-live-v18'
+
+
+def master(n_ah, n_other, extra=0, version=VERSION):
+    """A master file: n_ah Asian handicap picks, n_other home/away win or double chance picks, `extra` unranked rows."""
+    rows = []
+    markets = ['Home win', 'Away win', 'Double Chance 1X', 'Double Chance X2']
+    for i in range(n_ah + n_other):
+        ah = i < n_ah
+        rows.append({'new_master_rank': i + 1, 'new_master_decision': 'SHORTLISTED', 'new_master_tier': 'safe',
+                     'kickoff_utc': f'2026-12-{8 + i % 3:02d}T15:00:00+00:00', 'league': 'Premier League',
+                     'home_team': f'Home {i}', 'away_team': f'Away {i}',
+                     'market': f'Asian Handicap Home {0.25 * (i % 5):+.2f}' if ah else markets[i % 4],
+                     'offered_decimal_odds': 1.5 + i / 100, 'new_master_version': version})
+    for j in range(extra):
+        rows.append({'new_master_rank': None, 'new_master_decision': 'NOT_SELECTED', 'kickoff_utc': CLOCK,
+                     'league': 'L', 'home_team': f'x{j}', 'away_team': 'y', 'market': 'Home win',
+                     'offered_decimal_odds': 1.4, 'new_master_version': version})
+    return pd.DataFrame(rows)
+
+
+def drawn(frame):
+    return [(r['home_team'], r['lucky_group'], r['lucky_place'], bool(r['lucky_filled_from_other_group']))
+            for r in frame.to_dict('records')]
+
+
+class SeedTest(unittest.TestCase):
+    def test_same_run_same_draw_whatever_the_clock_format(self):
+        m = master(10, 5)
+        a = lp.draw(m, CLOCK)
+        b = lp.draw(m.sample(frac=1, random_state=3), '2026-12-06T14:42:42.784977Z')  # snapshot metadata form
+        self.assertEqual(drawn(a), drawn(b))
+        self.assertEqual(lp.seed(CLOCK, VERSION), lp.seed('2026-12-06T14:42:42.784977Z', VERSION))
+
+    def test_a_different_run_draws_again(self):
+        m = master(10, 5)
+        draws = {tuple(drawn(lp.draw(m, f'2026-12-{d:02d}T10:00:00+00:00'))) for d in range(1, 11)}
+        self.assertGreater(len(draws), 5)
+        self.assertNotEqual(lp.seed(CLOCK, VERSION), lp.seed(CLOCK, 'master-market-ratio-v1-live-v19'))
+
+    def test_the_draw_is_recorded(self):
+        out = lp.draw(master(10, 5), CLOCK)
+        self.assertEqual(list(out.lucky_draw_order), [1, 2, 3, 4, 5, 6])
+        self.assertTrue(out.lucky_seed.eq(lp.seed(CLOCK, VERSION)).all())
+        self.assertTrue(out.lucky_version.eq(lp.VERSION).all())
+        keys = list(out.lucky_draw_key)
+        self.assertEqual(keys[:4], sorted(keys[:4], reverse=True))  # each group's places by key
+        self.assertEqual(keys[4:], sorted(keys[4:], reverse=True))
+
+    def test_equal_weights_draw_every_pick_about_equally_often(self):
+        m = master(8, 0)
+        counts = {f'Home {i}': 0 for i in range(8)}
+        for d in range(400):
+            for team in lp.draw(m, pd.Timestamp('2026-01-01', tz='UTC') + pd.Timedelta(hours=d)).home_team:
+                counts[team] += 1
+        expected = 400 * 6 / 8
+        self.assertTrue(all(abs(c - expected) < 0.2 * expected for c in counts.values()), counts)
+
+
+class SplitTest(unittest.TestCase):
+    def test_four_and_two(self):
+        out = lp.draw(master(10, 5, extra=4), CLOCK)
+        self.assertEqual(list(out.lucky_group), ['asian_handicap'] * 4 + ['other'] * 2)
+        self.assertFalse(out.lucky_filled_from_other_group.any())
+
+    def test_asian_handicap_short(self):
+        out = lp.draw(master(2, 6), CLOCK)
+        self.assertEqual(len(out), 6)
+        self.assertEqual(list(out.lucky_group), ['asian_handicap'] * 2 + ['other'] * 4)
+        self.assertEqual(list(out.lucky_place), ['asian_handicap'] * 2 + ['other'] * 2 + ['asian_handicap'] * 2)
+        self.assertEqual(list(out.lucky_filled_from_other_group), [False] * 4 + [True] * 2)
+
+    def test_other_group_short(self):
+        out = lp.draw(master(9, 1), CLOCK)
+        self.assertEqual(list(out.lucky_group), ['asian_handicap'] * 4 + ['other'] + ['asian_handicap'])
+        self.assertEqual(list(out.lucky_filled_from_other_group), [False] * 5 + [True])
+
+    def test_both_short_and_fewer_than_six_picks(self):
+        m = master(2, 1)
+        out = lp.draw(m, CLOCK)
+        self.assertEqual(sorted(out.home_team), sorted(m.home_team))  # all of them
+        self.assertEqual(lp.draw(master(0, 0), CLOCK).shape[0], 0)
+        self.assertEqual(lp.draw(None, CLOCK).shape[0], 0)
+
+    def test_picks_always_come_from_the_master(self):
+        m = master(10, 5, extra=6)
+        ranked = m.loc[m.new_master_decision.eq('SHORTLISTED')]
+        for d in range(30):
+            out = lp.draw(m, f'2026-11-{1 + d % 28:02d}T0{d % 10}:00:00Z')
+            self.assertTrue(set(out.home_team) <= set(ranked.home_team))
+            self.assertEqual(out.home_team.nunique(), len(out))
+            self.assertTrue(out.new_master_decision.eq('SHORTLISTED').all())
+            # Every master column is carried unchanged.
+            for r in out.to_dict('records'):
+                source = ranked.loc[ranked.home_team.eq(r['home_team'])].iloc[0].to_dict()
+                self.assertEqual({k: r[k] for k in source}, source)
+
+
+class WeightTest(unittest.TestCase):
+    def test_weights_are_empty_until_paul_approves_one(self):
+        config = lp.load_config()
+        self.assertEqual(config['weights']['by_fact'], {})
+        self.assertEqual(config['picks'], {'asian_handicap': 4, 'other': 2})
+        self.assertIn('Paul, 7 Dec 2026', config['decided'])
+
+    def test_an_approved_weight_changes_the_odds_of_a_draw(self):
+        m = master(8, 0).assign(heads_up=['RED FLAG: x'] + ['No flags'] * 7)
+        config = {**lp.load_config(), 'weights': {'by_fact': {'RED FLAG': 0.05}}}
+        hits = sum('Home 0' in set(lp.draw(m, f'2026-10-{1 + d % 28:02d}T{d % 24:02d}:00:00Z', config).home_team)
+                   for d in range(200))
+        self.assertLess(hits, 200 * 6 / 8 * 0.5)
+
+
+class WriteTest(unittest.TestCase):
+    def test_files_and_summary(self):
+        m = master(10, 5)
+        with tempfile.TemporaryDirectory() as tmp:
+            lucky = lp.write(m, tmp, CLOCK)
+            written = pd.read_csv(Path(tmp) / lp.FILE)
+            info = json.loads((Path(tmp) / lp.SUMMARY_FILE).read_text(encoding='utf-8'))
+            self.assertEqual(list(written.columns), [*m.columns, *lp.DRAW_COLUMNS])
+            self.assertEqual(list(written.home_team), list(lucky.home_team))
+            self.assertEqual(info['seed'], lp.seed(CLOCK, VERSION))
+            self.assertEqual([p['draw_order'] for p in info['picks']], [1, 2, 3, 4, 5, 6])
+            self.assertEqual(info['weights'], 'equal')
+            self.assertEqual(info['master_picks_by_group'], {'asian_handicap': 10, 'other': 5})
+            lp.remove(tmp)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+
+
+class RefreshTest(unittest.TestCase):
+    """The run writes Lucky_Picks beside the master; every other file is exactly what it was without them."""
+
+    @classmethod
+    def setUpClass(cls):
+        from test_master_reconciliation import production_run
+        cls.predictions, cls.decisions, cls.summary = production_run()
+
+    def refresh(self, seeded=(), policy=True, **patches):
+        import master_shortlist as ms
+        from master_switch import switched
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp, switched('previous'), warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            for name in seeded:
+                (Path(tmp) / name).write_text('seeded', encoding='utf-8')
+            run = json.loads(json.dumps(self.summary))
+            if not policy:
+                run['selection_policy_version'] = 'another-policy'
+            with mock.patch.multiple(lp, **patches) if patches else mock.patch.object(lp, 'VERSION', lp.VERSION):
+                ms.refresh(self.decisions, tmp, run, self.predictions)
+            return {p.name: p.read_bytes() for p in sorted(Path(tmp).iterdir())}, run
+
+    def test_lucky_files_beside_the_master_and_nothing_else_changes(self):
+        import io
+        import master_shortlist as ms
+        files, run = self.refresh()
+        self.assertIn(lp.FILE, files)
+        self.assertIn(lp.SUMMARY_FILE, files)
+        without, run_without = self.refresh(write=lambda *a, **k: None)
+        self.assertEqual({k: v for k, v in files.items() if k not in (lp.FILE, lp.SUMMARY_FILE)}, without)
+        self.assertEqual(run, run_without)  # the run summary is untouched
+        master = pd.read_csv(io.BytesIO(files[ms.FILE]), low_memory=False)
+        lucky = pd.read_csv(io.BytesIO(files[lp.FILE]), low_memory=False)
+        ranked = master.loc[master.new_master_decision.eq('SHORTLISTED')]
+        self.assertEqual(len(lucky), min(6, len(ranked)))
+        self.assertTrue(set(zip(lucky.home_team, lucky.market)) <= set(zip(ranked.home_team, ranked.market)))
+        info = json.loads(files[lp.SUMMARY_FILE])
+        self.assertEqual(info['seed'], lp.seed(run['generated_at_utc'], ms.VERSION_PREVIOUS_LIVE))
+        # The reports check: drawn again from the written master, the same picks.
+        import workflow_checks
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, data in files.items():
+                (Path(tmp) / name).write_bytes(data)
+            workflow_checks.lucky_check(Path(tmp), master, run)
+            tampered = lucky.copy()
+            tampered.loc[0, 'lucky_draw_order'] = 99
+            tampered.to_csv(Path(tmp) / lp.FILE, index=False)
+            with self.assertRaisesRegex(ValueError, 'Lucky_Picks differ'):
+                workflow_checks.lucky_check(Path(tmp), master, run)
+            (Path(tmp) / lp.FILE).unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing Lucky_Picks'):
+                workflow_checks.lucky_check(Path(tmp), master, {'generated_at_utc': '2026-12-09T06:00:00Z'})
+            workflow_checks.lucky_check(Path(tmp), master, run)  # a run before the release: none expected
+
+    def test_without_a_master_seeded_copies_are_removed(self):
+        files, _ = self.refresh(seeded=(lp.FILE, lp.SUMMARY_FILE), policy=False)
+        self.assertNotIn(lp.FILE, files)
+        self.assertNotIn(lp.SUMMARY_FILE, files)
+
+    def test_a_failure_only_warns_and_never_touches_the_master(self):
+        def boom(*args, **kwargs):
+            raise RuntimeError('boom')
+        files, run = self.refresh(seeded=(lp.FILE,), write=boom)
+        plain, plain_run = self.refresh(write=lambda *a, **k: None)
+        self.assertNotIn(lp.FILE, files)
+        self.assertEqual(files, plain)
+        self.assertEqual(run, plain_run)
+
+
+class WorkbookTest(unittest.TestCase):
+    """The Lucky_Picks tab sits right after the master tab, with the master tab's columns plus draw order."""
+
+    def setUp(self):
+        import master_shortlist as ms
+        from master_switch import switched
+        from test_league_predictions_workbook import league_rows, master_files
+        context = switched('previous')
+        context.__enter__()
+        self.addCleanup(context.__exit__, None, None, None)
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.raw = self.root / 'raw'
+        self.raw.mkdir()
+        pd.DataFrame(league_rows('Premier League', 2)).to_csv(self.raw / 'EPL_predictions.csv', index=False)
+        master_files(self.raw)
+        frame = pd.read_csv(self.raw / ms.FILE)
+        frame['new_master_version'] = ms.VERSION_PREVIOUS_LIVE
+        frame['market'] = frame['market_to_bet']  # the fixture names the bet only in market_to_bet
+        frame.to_csv(self.raw / ms.FILE, index=False)
+        (self.raw / ms.OLD_FILE).unlink()
+        (self.raw / 'conservative_bet_summary.json').write_text(json.dumps({
+            'generated_at_utc': '2026-12-08T09:00:00+00:00',
+            'master_shortlist': {'version': ms.VERSION_PREVIOUS_LIVE, 'rule': 'master-new-fill-rule-v4'}}))
+        self.frame = frame
+
+    def book(self):
+        import excel_book as xb
+        from format_football_output import write_predictions_workbook
+        return xb.read_workbook(write_predictions_workbook(
+            [('EPL', pd.DataFrame({'League': ['Premier League'], 'Home team': ['A'], 'Away team': ['B']}))],
+            self.root / 'book.xlsx', None, self.raw))
+
+    def test_no_tab_for_a_run_without_lucky_picks(self):
+        self.assertEqual(self.book()['sheets'], ['Master shortlist', 'Value shortlist', 'Cagey tier', 'EPL'])
+
+    def test_tab_after_the_master_with_draw_order_then_the_master_columns(self):
+        import master_readable
+        from test_league_predictions_workbook import table
+        lucky = lp.write(self.frame, self.raw, '2026-12-08T09:00:00+00:00')
+        book = self.book()
+        self.assertEqual(book['sheets'], ['Master shortlist', 'Lucky_Picks', 'Value shortlist', 'Cagey tier', 'EPL'])
+        headers, rows = table(book, 'Lucky_Picks')
+        self.assertEqual(headers, ['Draw order', *master_readable.COLUMNS])
+        self.assertEqual([r['Draw order'] for r in rows], list(range(1, len(lucky) + 1)))
+        _, master_rows = table(book, 'Master shortlist')
+        by_rank = {r['Rank']: r for r in master_rows}
+        for row in rows:  # the same cells as the pick's row on the master tab
+            self.assertEqual({k: v for k, v in row.items() if k != 'Draw order'}, by_rank[row['Rank']])
+
+    def test_an_empty_draw_says_why(self):
+        lp.write(self.frame.iloc[0:0], self.raw, '2026-12-08T09:00:00+00:00')
+        book = self.book()
+        self.assertIn('Lucky_Picks', book['sheets'])
+        cells = book['cells']['Lucky_Picks']
+        self.assertTrue(any('No master picks in this run' in str(v) for v in cells.values()))
+
+
+class GradingTest(unittest.TestCase):
+    """The weekly review draws each archived run's Lucky_Picks again from its archived master and grades them."""
+
+    def archive(self, root, generated, captured, kickoff, n=8):
+        import hashlib
+        sha = hashlib.sha1(generated.encode()).hexdigest() + 'abcd'
+        folder = Path(root) / 'performance' / 'snapshots' / sha[:16]
+        folder.mkdir(parents=True)
+        m = master(n - 3, 3).assign(kickoff_utc=kickoff)
+        m.to_csv(folder / 'master_shortlist.csv', index=False)
+        meta = {'git_commit_sha': sha, 'captured_at_utc': captured, 'generated_at_utc': generated,
+                'sha256': {'master_shortlist.csv': 'x' * 64}}
+        return (meta, [], []), m
+
+    def test_frozen_lucky_picks_are_the_runs_draw_pre_kickoff_and_since_release(self):
+        import price_edge_tracking as pet
+        with tempfile.TemporaryDirectory() as tmp:
+            early, _ = self.archive(tmp, '2026-12-01T06:00:00Z', '2026-12-01T06:10:00Z', '2026-12-02T15:00:00Z')
+            run, m = self.archive(tmp, '2026-12-08T06:00:00Z', '2026-12-08T06:10:00Z', '2026-12-09T15:00:00Z')
+            late, _ = self.archive(tmp, '2026-12-09T14:50:00Z', '2026-12-09T14:55:00Z', '2026-12-09T15:00:00Z')
+            rows = pet.frozen_lucky_picks(Path(tmp), [early, run, late])
+        expected = lp.draw(m, '2026-12-08T06:00:00+00:00')
+        self.assertEqual(sorted(r['home_team'] for r in rows), sorted(expected.home_team))
+        self.assertTrue(all(r['snapshot_generated_utc'] == '2026-12-08T06:00:00Z' for r in rows))
+
+    def test_summary_and_report(self):
+        import price_edge_tracking as pet
+        lucky = pd.DataFrame({'unit_profit': [0.5, -1.0, 0.0, None], 'clv': [0.01, -0.02, 0.0, None],
+                              'result_status': ['WON', 'LOST', 'REFUNDED', None],
+                              'lucky_group': ['asian_handicap'] * 3 + ['other'],
+                              'snapshot_generated_utc': ['2026-12-08T06:00:00Z'] * 4})
+        master_rows = lucky.drop(columns='lucky_group').assign(snapshot_generated_utc=[
+            '2026-12-01T06:00:00Z', '2026-12-08T06:00:00Z', '2026-12-08T06:00:00Z', '2026-12-08T06:00:00Z'])
+        info = pet.lucky_summary(lucky, master_rows)
+        self.assertEqual(info['lucky_picks']['settled'], 3)
+        self.assertAlmostEqual(info['lucky_picks']['no_loss_rate'], 2 / 3)
+        self.assertAlmostEqual(info['lucky_picks']['win_rate'], 1 / 3)
+        self.assertAlmostEqual(info['lucky_picks']['profit']['mean'], -0.5 / 3)
+        self.assertEqual(info['master_same_runs']['settled'], 2)  # the 1 Dec run predates Lucky_Picks
+        self.assertEqual(info['by_group']['other']['settled'], 0)
+        lines = '\n'.join(pet.lucky_report({'lucky_picks': info}))
+        self.assertIn('## Lucky_Picks (display only)', lines)
+        self.assertIn('| Lucky_Picks | 3 | 66.7% | 33.3% |', lines)
+        self.assertEqual(pet.lucky_report({}), [])
+        empty = pet.lucky_summary(pd.DataFrame(), pd.DataFrame())
+        self.assertEqual(empty['lucky_picks']['settled'], 0)
+        self.assertIsNone(empty['lucky_picks']['no_loss_rate'])
+
+if __name__ == '__main__':
+    unittest.main()

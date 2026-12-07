@@ -13,6 +13,7 @@ from unittest import mock
 import pandas as pd
 
 import master_reconciliation as mr
+import lucky_picks
 import master_shortlist
 import master_strong
 from master_switch import switched
@@ -65,7 +66,9 @@ class PreviousReleaseTest(unittest.TestCase):
             files = sorted(p.name for p in Path(out).iterdir())
             live = pd.read_csv(Path(out) / master_shortlist.FILE)
             summary = json.loads((Path(out) / master_shortlist.SUMMARY_FILE).read_text(encoding='utf-8'))
-        self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE]))
+        # Lucky_Picks (Phase 11 step 3) is drawn from the master and written beside it, display only.
+        self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE,
+                                        lucky_picks.FILE, lucky_picks.SUMMARY_FILE]))
         # fit_totals_line follows the run's decision rows (runs that record the totals-line fallback switch).
         self.assertEqual(list(live.columns), master_shortlist.live_columns(mr.has_fit_columns(decisions)))
         self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_PREVIOUS_LIVE).all())

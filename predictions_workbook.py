@@ -1,8 +1,9 @@
 """league_predictions.xlsx: the run's lists and league views in one workbook (display only; standard library).
 
 Since 28 Nov 2026 (live "previous": the previous master is the only master list, no shadow): tabs, in order, Master
-shortlist (the readable master's columns, master_readable.COLUMNS, times in UTC), Value shortlist, Cagey tier, then
-one tab per league with fixtures. Runs before that keep their layout: Master shortlist, the shadow master with the
+shortlist (the readable master's columns, master_readable.COLUMNS, times in UTC), Lucky_Picks (since 7 Dec 2026:
+the run's frozen raw/lucky_picks.csv, draw order then the master's columns; only runs that wrote it), Value
+shortlist, Cagey tier, then one tab per league with fixtures. Runs before that keep their layout: Master shortlist, the shadow master with the
 same columns, Value shortlist, Cagey tier, then one
 tab per league with fixtures. Only the columns used to choose or review a bet are shown; every tab's title line
 names the CSV that keeps the full columns. Kickoff and quote times are in Nairobi time (EAT, UTC+3). Blank inputs
@@ -37,7 +38,9 @@ MASTER_TAB, OLD_TAB, VALUE_TAB, CAGEY_TAB = 'Master shortlist', 'Old master (sha
 # With the strong-team master live (released 23 Nov 2026) the shadow tab shows the previous master, the rollback
 # baseline (master_shortlist_new.csv); earlier runs keep OLD_TAB.
 PREVIOUS_TAB, PREVIOUS_FILE = 'Previous master (shadow)', 'master_shortlist_new.csv'
-LIST_TABS = (MASTER_TAB, OLD_TAB, PREVIOUS_TAB, VALUE_TAB, CAGEY_TAB)
+# Lucky_Picks (Paul, 7 Dec 2026; display only): six picks drawn from the run's master, right after the master tab.
+LUCKY_TAB = 'Lucky_Picks'
+LIST_TABS = (MASTER_TAB, LUCKY_TAB, OLD_TAB, PREVIOUS_TAB, VALUE_TAB, CAGEY_TAB)
 RELEASED = '14 Nov 2026'
 MASTER_COLUMNS = ['Rank', 'Kickoff (EAT)', 'League', 'Match', 'Bet', 'Price', 'Tier', 'Cagey no-loss chance',
                   'Chance of profit', 'Research no-loss chance', 'Research gap (points)', 'Labels and flags',
@@ -154,6 +157,8 @@ class MasterFiles:
         info = summary.get('master_shortlist')
         self.previous_era = ms.is_previous_live(info) or (not info and ms.configured_live() == ms.LIVE_PREVIOUS)
         self.new_all = live if new_schema else _csv(base / PREVIOUS_FILE) if base else None
+        import lucky_picks
+        self.lucky = _csv(base / lucky_picks.FILE) if base else None  # frozen with the run; never redrawn here
         if self.strong_era:
             # The old master (v9) is no longer written; a leftover master_shortlist_old.csv is never read.
             self.old = None
@@ -390,11 +395,17 @@ PREVIOUS_KINDS = {'int': 'int', 'text': 'text', 'time': 'datetime', 'odds': 'odd
 def readable_master_rows(files: MasterFiles) -> List[List[Any]]:
     """The live master's ranked picks in master_readable.COLUMNS, typed for Excel; a blank number says why."""
     import master_readable as mrd
+    return readable_rows(mrd.ranked(files.new_all).to_dict('records'))
+
+
+def readable_rows(records: Sequence[Mapping]) -> List[List[Any]]:
+    """Master rows in master_readable.COLUMNS, typed for Excel (the master tab and the Lucky_Picks tab)."""
+    import master_readable as mrd
     missing_research = lambda r: str(r.get('missing_evidence_reason') or '').strip() or 'no research view'
     reasons = {'Cagey no-loss': lambda r: 'no cagey score', 'Research no-loss': missing_research,
                'Research gap (points)': missing_research}
     rows = []
-    for r in mrd.ranked(files.new_all).to_dict('records'):
+    for r in records:
         row = []
         for (name, column, kind) in mrd.FIELDS:
             value = mrd.research_disagreement(r) if column is None else r.get(column)
@@ -446,6 +457,48 @@ def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     s.highlight(table.column_range('Research gap (points)'), 'bad', 'below', -4)
     s.highlight(table.column_range('Research gap (points)'), 'good', 'above', 4)
     # Heads-up: the cell alone (never the row) by its verdict; "No flags" and blank cells stay unfilled.
+    heads_up = table.column_range('Heads-up')
+    for look, word in HEADS_UP_FILLS:
+        s.highlight(heads_up, look, 'begins', word)
+
+
+def lucky_rows(files: MasterFiles) -> List[List[Any]]:
+    """The run's frozen Lucky_Picks (raw/lucky_picks.csv) in draw order: the draw order, then the master's columns."""
+    lucky = files.lucky
+    if lucky is None or lucky.empty or 'lucky_draw_order' not in lucky.columns:
+        return []
+    lucky = lucky.assign(_order=pd.to_numeric(lucky.lucky_draw_order, errors='coerce')).sort_values('_order')
+    records = lucky.drop(columns='_order').astype(object).where(lucky.notna(), None).to_dict('records')
+    return [[xb.number(r.get('lucky_draw_order')), *row] for r, row in zip(records, readable_rows(records))]
+
+
+def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
+    """Lucky_Picks (Paul, 7 Dec 2026; display only), right after the master tab: the master tab's columns plus draw
+    order, read from the run's frozen raw/lucky_picks.csv."""
+    import master_readable as mrd
+    import lucky_picks
+    s = book.sheet(LUCKY_TAB, xb.NAVY)
+    config = lucky_picks.load_config()
+    wanted = config['picks']
+    s.title("Lucky_Picks: six picks drawn at random from this run's master shortlist",
+            f"Run {run}. Display only: {wanted['asian_handicap']} of the master's Asian handicap picks and "
+            f'{wanted["other"]} of its home win, away win, 1X and X2 picks, drawn at random with equal weights; a '
+            'short group is filled from the other group, and a master with fewer than six picks gives them all. The '
+            'draw is seeded from the run, so this run always shows the same six. The master is unchanged. Times in '
+            'UTC. Re-check every price at Pinnacle before betting. Full columns: raw/lucky_picks.csv.', span=12)
+    empty = 'No master picks in this run, so no Lucky_Picks.'
+    kinds = ['int', *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
+    columns = ['Draw order', *mrd.COLUMNS]
+    for name in ('Labels', 'Heads-up'):
+        kinds[columns.index(name)] = 'wrap'
+    kinds[-1] = 'wrap'
+    table = s.table(4, columns, lucky_rows(files), kinds, freeze_columns=7, empty=empty,
+                    widths={'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
+                            'Tier (safe / fill / risky fill)': 14, 'Heads-up': 60})
+    tier = table.column_range('Tier (safe / fill / risky fill)')
+    s.highlight(tier, 'good', 'equals', 'safe')
+    s.highlight(tier, 'info', 'equals', 'fill')
+    s.highlight(tier, 'warn', 'equals', 'risky fill')
     heads_up = table.column_range('Heads-up')
     for look, word in HEADS_UP_FILLS:
         s.highlight(heads_up, look, 'begins', word)
@@ -633,6 +686,8 @@ def build(frames: Sequence[Tuple[str, pd.DataFrame]], shortlists: Optional[Seque
     run = run_time(input_dir, files)
     book = xb.Book()
     master_tab(book, files, run, 'new')
+    if getattr(files, 'lucky', None) is not None:  # Lucky_Picks: only runs that wrote them (since 7 Dec 2026)
+        lucky_tab(book, files, run)
     master_tab(book, files, run, 'old')
     lists = {name: (frame, message) for name, frame, message in (shortlists or ())}
     for name, csv, heading in ((VALUE_TAB, 'conservative_bet_shortlist_readable.csv',

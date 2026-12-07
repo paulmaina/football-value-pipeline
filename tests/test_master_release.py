@@ -34,12 +34,14 @@ from test_master_reconciliation import production_run
 
 # The strong-team master (master_strong.py) writes its own shadow files after either master; these tests are about
 # the live and old/new master lists, so their file listings leave the strong shadow's files out
-# (tests/test_master_strong.py covers them).
+# (tests/test_master_strong.py covers them). Lucky_Picks (Phase 11 step 3, display only) is drawn from whichever
+# master is live and written beside it; tests/test_lucky_picks.py covers it.
 STRONG_FILES = ('master_shortlist_strong.csv', 'master_shortlist_strong_summary.json')
+LUCKY_FILES = ('lucky_picks.csv', 'lucky_picks_summary.json')
 
 
 def master_listing(out) -> list:
-    return sorted(p.name for p in Path(out).iterdir() if p.name not in STRONG_FILES)
+    return sorted(p.name for p in Path(out).iterdir() if p.name not in STRONG_FILES + LUCKY_FILES)
 
 REPO = Path(__file__).resolve().parents[1]
 GOLDEN = mg.INDEX

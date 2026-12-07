@@ -793,7 +793,29 @@ def refresh(decisions: pd.DataFrame, out_dir, run_summary: Mapping, predictions:
     from price_edge_cagey_shortlist import POLICY
     from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
     with totals_fallback_scope(recorded_totals_fallback(run_summary)):  # the run's switch, for every fit rebuilt here
-        return _refresh(decisions, out_dir, run_summary, predictions, POLICY)
+        frame = _refresh(decisions, out_dir, run_summary, predictions, POLICY)
+    lucky(frame, out_dir, run_summary)
+    return frame
+
+
+def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping) -> None:
+    """Lucky_Picks (Paul, 7 Dec 2026; display only): six picks drawn from the master just written (lucky_picks.py),
+    written beside it as raw/lucky_picks.csv and its summary. Only a new-schema master (master-new-fill-rule-v4, live
+    or with the market ratio) has them; otherwise any copy seeded from an earlier run is removed. It never changes the
+    master, the run summary or any decision, and a failure only warns and removes its own files."""
+    import warnings
+    import lucky_picks
+    try:
+        if frame is None or 'new_master_decision' not in frame.columns:
+            lucky_picks.remove(out_dir)
+        else:
+            lucky_picks.write(frame, out_dir, run_summary.get('generated_at_utc'))
+    except Exception as exc:  # display only: never break or alter the run
+        warnings.warn(f'Lucky_Picks skipped ({type(exc).__name__}: {exc})')
+        try:
+            lucky_picks.remove(out_dir)
+        except Exception:
+            pass
 
 
 def _refresh(decisions, out_dir, run_summary, predictions, POLICY):
