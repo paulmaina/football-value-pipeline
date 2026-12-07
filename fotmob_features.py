@@ -590,7 +590,7 @@ class FotmobFeatures:
 # * team: possession, pass accuracy, passes into the final third, share of duels won, tackles, interceptions and
 #   clearances, and first- against second-half xG and goal difference (late strength or collapse);
 # * squad (lineup variant "expected", plan Phase 10 step 2): an expected XI from the team's earlier lineups only, each
-#   player's market value and age from his most recent earlier match (never the match's own), the XI's value against
+#   player's market value and age from their most recent earlier match (never the match's own), the XI's value against
 #   the team's usual XI value, its average age, its minutes over the last 7 and 14 days, and regular starters missing
 #   from the latest matchday squad (lineups only, never FotMob's injury lists);
 # * rest: days since the last match and matches in the last 7 and 14 days across the stored competitions, travel
