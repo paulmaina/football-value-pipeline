@@ -199,28 +199,6 @@ class ServedOtherMatchTests(Base):
         self.assertEqual(checkpoint["completed_ids"], ["4506002"])
         self.assertEqual(result["league"]["remaining"], 5)  # 6 listed, only 4506002 done
 
-    def test_a_probe_sample_served_another_match_is_not_counted(self) -> None:
-        listing = json.loads((Path(__file__).with_name("payloads") / "league_season_normal.json").read_text(
-            encoding="utf-8"))
-        finished = [m for m in lg.parse_league_season(listing, lg.get_league("EPL"), "2024/2025")["matches"]
-                    if m["finished"]]
-        sample = [m["fixture_id"] for m in lg.spread_sample(finished, 2)]
-
-        def serve(requested):
-            if requested == "league":
-                return listing
-            return page(SERVED, finished=False) if requested == sample[0] else page(requested)
-
-        collector = self.collector(Site(serve))
-        result = collector.probe(["EPL"], ["2024/2025"], per_season=2)
-        entry = result["entries"]["EPL 2024/2025"]
-        self.assertEqual(entry["sampled"], 1)
-        self.assertEqual(entry["fields"]["xg"], 1)
-        self.assertEqual(entry["served_other_match"][0]["requested_id"], sample[0])
-        md = Path(result["markdown_report"]).read_text(encoding="utf-8")
-        self.assertIn(f"served_other_match, requested `{sample[0]}`, served `{SERVED}`", md)
-
-
 class LeagueByNumberTests(Base):
     def test_parent_league_id_maps_to_the_registry_key(self) -> None:
         cases = [

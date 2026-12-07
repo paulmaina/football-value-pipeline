@@ -44,7 +44,7 @@ prediction path (`FootballValuePipelineV2._predict_row`).
 | `blend70` | `dc` with H/D/A reweighted to 0.70 x Pinnacle opening 1X2 (power de-vig), as production blends. |
 | `prod` | `blend70` plus the Pinnacle opening O/U 2.5 totals anchor. Its model-version tag matches the production identity. |
 
-BBS and API-Football statistics cannot be rebuilt from the CSVs and are off.
+BBS and API-Football statistics were retired (25 Nov and 7 Dec 2026) and play no part here.
 Production trains on up to six seasons; here the training window grows from
 one season (2122) at the first scored week.
 

@@ -55,6 +55,14 @@ candidate is scored on the same matches:
      the month's walk-forward fit in cagey_margin_sharpen_fits.json (fitted on matches before the month,
      both holdouts excluded). Computed only when asked; offline only, judged on validation by
      scripts/cagey_margin_sharpen_study.py; no holdout declaration exists
+  C6F-xG-F1, -F2, -F3 feature candidates (docs/plan.md, Phase 9 step 7; FEATURE_CANDIDATES): C's goal rates
+     adjusted by rolling pre-kickoff FotMob team features (research_xg.py; fotmob_features.FotmobFeatures.as_of,
+     last 8 league matches finished before the match day): F1 non-penalty xG for and against shrunk towards goals
+     form, F2 F1 plus finishing and keeping regression, F3 F1 plus open-play and set-piece xG, big chances and
+     touches in the opposition box; priced on C6's own fitted grid, every parameter fitted walk-forward on
+     development matches only (before 1 Jul 2025). Where either side's window is stale each equals C6 exactly.
+     Computed only when asked (--feature-candidates) or declared, so a plain run fits and scores exactly what it
+     did before (uses no odds)
   A  published-grid production proxy (benchmark only; mixes model and market)
 
 Diagnostic references (15 Nov 2026; reporting only, never live; scored wherever C is, locked runs only):
@@ -190,6 +198,20 @@ CAGEY_CANDIDATES = {
           "margin times s, s the month's walk-forward fit (cagey_margin_sharpen.tilt_grid, "
           'cagey_margin_sharpen_fits.json; docs/plan.md, Phase 3e; offline only)',
 }
+# Research candidates on FotMob features (docs/plan.md, Phase 9 step 7). Kept apart from CANDIDATES and computed only
+# when asked (--feature-candidates, locked runs) or declared, so a plain run writes exactly the bytes it did before.
+FEATURE_CANDIDATES = {
+    'C6F-xG-F1': "candidate: C's goal rates adjusted by rolling pre-kickoff FotMob non-penalty xG minus non-penalty goals, "
+                 'for and against (the last 8 league matches finished before the match day, '
+                 'fotmob_features.FotmobFeatures.as_of; shrunk n / (n + 4)), coefficients fitted walk-forward by penalised '
+                 "Poisson likelihood on development matches only (before 1 Jul 2025), priced on C6's own fitted grid; C6 "
+                 "exactly where either side's window is stale (research_xg.py, variant F1; uses no odds)",
+    'C6F-xG-F2': 'candidate: C6F-xG-F1 plus finishing regression (xGOT minus xG for) and keeping regression (goals '
+                 'conceded minus xGOT faced), same window, shrinkage, fit and grid (research_xg.py, variant F2; uses no odds)',
+    'C6F-xG-F3': 'candidate: C6F-xG-F1 plus open-play and set-piece xG, big chances and touches in the opposition box, '
+                 'for and against, each centred and scaled on the development fit rows and shrunk towards that centre; '
+                 'same window, fit and grid (research_xg.py, variant F3; uses no odds)',
+}
 # Cagey candidates that are D_pow2's grid with its margins sharpened (cagey_margin_sharpen): same correction model
 # and method as D_pow2, then the month's walk-forward parameter applied (margin_sharpened_grid).
 MARGIN_SHARPENED = ('S1',)
@@ -205,7 +227,8 @@ RATE_VARIANTS = {'C8P1': {'l2': 1.}, 'C8P3': {'l2': 3.},
                  'C8P1S70': {'l2': 1., 'season_carry_over': .7}, 'C8P1S50': {'l2': 1., 'season_carry_over': .5},
                  'C8P3S70': {'l2': 3., 'season_carry_over': .7}, 'C8P3S50': {'l2': 3., 'season_carry_over': .5}}
 SLOPE_FIT_END = 'development_end'  # C9's slope reads only matches played before cfg[SLOPE_FIT_END]
-WALK_FORWARD_CANDIDATES = frozenset({'C2', 'C5', 'C6', *RATE_CALIBRATION_CANDIDATES, *RATE_VARIANTS, 'C9'})  # fitted on earlier forecasts
+WALK_FORWARD_CANDIDATES = frozenset({'C2', 'C5', 'C6', *RATE_CALIBRATION_CANDIDATES, *RATE_VARIANTS, 'C9',
+                                     *FEATURE_CANDIDATES})  # fitted on earlier forecasts
 FORWARD_RUN = 'scoring_period'  # in memory only: set by forward_run_config for a forward holdout run
 FORWARD_HOLDOUTS = ('forward_holdout', 'forward_holdout_2')  # config keys of the forward periods, oldest first
 RESEARCH_BASELINES = ('C0', 'DC')  # diagnostics: scored wherever C is; never live and never a declared candidate
@@ -226,7 +249,8 @@ SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benc
                'research_low_score.py', 'understat_history.py', 'understat_team_aliases.json',
                'research_sharpen.py', 'research_low_score_sharpen.py', 'research_rate_calibration.py',
                'elo_ratings.py', 'narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json',
-               'cagey_margin_sharpen.py', 'cagey_margin_sharpen_fits.json')
+               'cagey_margin_sharpen.py', 'cagey_margin_sharpen_fits.json',
+               'research_xg.py', 'fotmob_features.py', 'fotmob_features_config.json')
 CALIBRATION_MIN_BIN = 30  # diagnostics' smallest reported band; the release rule's own minimum is in the config
 CAGEY_EVENT_CANDIDATES = ('D', 'M')  # calib rows carry their margin distribution for rule cagey-events-v1
 # What decides a declared verdict; a declaration without one is log-loss superiority.
@@ -1123,6 +1147,81 @@ def rate_calibration_slope_candidate(research, cfg, end, keep=None):
     return records, calib, coverage, fits
 
 
+def fotmob_feature_builder(cfg, cache, end, include_holdout, store=None):
+    """C6F-xG's feature source for one run: fotmob_features over the FotMob compact export (cache/fotmob), checked
+    against the training history the harness itself trains on (historical_benchmark.load_history, every league).
+
+    The store keeps only matches kicking off before the run end, and a locked run (no holdout scored) drops every
+    stored match of a holdout period (phase 'holdout'), so no locked run's features read a holdout result; a window
+    reaching one is stale and the match is C6. The history is the run's full fixture list (dates and teams only),
+    so a stale window is never refilled from older matches. `store` replaces the export (tests, placebo)."""
+    import fotmob_features as ff
+    import research_xg as rx
+    stop = rx.cutoff(end)
+    store = store if store is not None else ff.load_export(Path(cache) / 'fotmob')
+    store = rx.feature_store(store, lambda m: m.kickoff < stop and (
+        include_holdout or phase(m.kickoff.date(), m.league_key, cfg) != 'holdout'))
+    load_cfg = {**cfg, 'test_end_exclusive': pd.Timestamp(end).date().isoformat()}
+    histories = {}
+
+    def history(league):
+        if league not in histories:
+            data, _, _ = hb.load_history(Path(cache), league, load_cfg)
+            histories[league] = data.loc[data.Date < pd.Timestamp(end), ['Date', 'HomeTeam', 'AwayTeam']]
+        return histories[league]
+    return rx.builder_for(store, history)
+
+
+def fotmob_xg_candidate(research, cfg, end, cache, include_holdout, variant, keep=None, builder=None, name=None,
+                        values=None):
+    """C6F-xG's `variant` (research_xg.VARIANTS) for every scored match: C's goal rates adjusted by FotMob form,
+    on C6's own fitted grid.
+
+    C6's fits are exactly C6's (c6_walk_forward on C's rates), so a match without fresh FotMob windows for both
+    sides gets C6's grid exactly. The four xG coefficients (research_xg.walk_forward) are fitted on C's rates and
+    the final scores of matches played before the fold origin and before cfg[research_xg.FIT_END] (1 Jul 2025):
+    development only, whatever the run. Features come from matches finished before the match day
+    (research_xg.cutoff). Reads C's goal rates, final scores and FotMob post-match statistics only: no odds.
+    `builder` replaces the run's feature source (fotmob_feature_builder) and `name` the candidate's label (a placebo
+    study scores another store under another name); `values`, one research_xg.match_values_both value per research row
+    in date order, replaces the builder (a study scoring several variants on the same values)."""
+    import research_low_score_sharpen as c6
+    import research_xg as rx
+    name = name or rx.candidate_name(variant)
+    records, calib, coverage, fits = [], [], Counter(), []
+    if (keep is not None and rx.candidate_name(variant) not in keep and name not in keep) or not research:
+        return records, calib, coverage, fits
+    research, low, windows = c6_walk_forward(research, cfg, end)
+    if values is None:
+        builder = builder or fotmob_feature_builder(cfg, cache, end, include_holdout)
+        values = rx.research_values(research, builder)
+    elif len(values) != len(research):
+        raise ValueError('One feature value per research row')
+    features = rx.variant_features(values, variant)
+    adjusted, fits = rx.walk_forward(research, features, variant, fold_windows(cfg, end), pd.Timestamp(cfg[rx.FIT_END]))
+    outcomes = np.array([0 if r['home_goals'] > r['away_goals'] else 1 if r['home_goals'] == r['away_goals'] else 2
+                         for r in research])
+    for window in windows:
+        for i in window['scored']:
+            r = research[i]
+            league = r['identity']['league']
+            coverage[f"{league}:{name}:{'fotmob_features' if features[i] is not None else 'stale_equals_C6'}"] += 1
+            try:
+                matrix = rb.matrix_value(c6.grid(adjusted[i], low[i], window['slope']))
+            except ValueError as exc:
+                coverage[f'{league}:{name}:{exc}'] += 1
+                continue
+            coverage[f'{league}:{name}:available'] += 1
+            hg, ag = r['home_goals'], r['away_goals']
+            records.extend(rb.score_fixture(r['identity'], {name: matrix}, hg, ag))
+            h, a = np.indices(matrix.shape)
+            calib.append({'phase': r['identity']['phase'], 'league': league,
+                          'fixture_key': r['identity']['fixture_key'], 'candidate': name,
+                          'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()), float(matrix[h < a].sum())],
+                          'outcome': int(outcomes[i])})
+    return records, calib, coverage, fits
+
+
 RATE_GOALS_COLUMNS = ['phase', 'league', 'fixture_key', 'candidate', 'expected_home_goals', 'expected_away_goals',
                       'home_goals', 'away_goals']
 
@@ -1578,6 +1677,9 @@ def setup_fingerprint(cfg, cache, root=Path(__file__).parent) -> dict:
     for league in cfg['leagues']:
         for path in uh.files(cache, league) if league in uh.LEAGUES else []:
             parts['data/understat/' + path.name] = file_sha256(path)
+    for league in cfg['leagues']:  # the FotMob compact export C6F-xG reads (Phase 9 step 7)
+        for path in sorted((Path(cache) / 'fotmob' / league).glob('*.jsonl')):
+            parts[f'data/fotmob/{league}/{path.name}'] = file_sha256(path)
     digest = hashlib.sha256(json.dumps({'parts': parts, 'config': cfg}, sort_keys=True).encode()).hexdigest()
     return {'sha256': digest, 'parts': parts}
 
@@ -1592,7 +1694,7 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
     the setup; different declared candidates may share one. The rule's records are unchanged (C6, D, CE3n).
     `candidates` is the registry it must name (CANDIDATES; EUROPEAN_CANDIDATES for the European holdout)."""
     domestic = candidates is None or candidates is CANDIDATES
-    registry = {**CANDIDATES, **CAGEY_CANDIDATES} if domestic else candidates
+    registry = {**CANDIDATES, **CAGEY_CANDIDATES, **FEATURE_CANDIDATES} if domestic else candidates
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     missing = [k for k in DECLARATION_FIELDS if data.get(k) in (None, '', [])]
     if missing:
@@ -2969,13 +3071,16 @@ def european_summary(records, calib, coverage, cfg, metadata):
 # Entry point
 # ---------------------------------------------------------------------------
 
-def historical(cache, cfg, *, include_holdout=False, keep=None, leagues=None, workers=None, variants=(), cagey=()):
+def historical(cache, cfg, *, include_holdout=False, keep=None, leagues=None, workers=None, variants=(), cagey=(),
+               features=()):
     """`variants` are the C8 variants (RATE_VARIANTS) to score beside the candidates; a declared variant
     (`keep`) is always among them. None by default: a plain run fits and scores exactly what it did before.
-    `cagey` are the cagey candidates (CAGEY_CANDIDATES) to compute beside D, on the same terms."""
+    `cagey` are the cagey candidates (CAGEY_CANDIDATES) to compute beside D, on the same terms, and `features`
+    the FotMob feature candidates (FEATURE_CANDIDATES)."""
     leagues = list(leagues or cfg['leagues'])
     variants = [name for name in RATE_VARIANTS if name in {*variants, *(keep or ())}]
     cagey = tuple(name for name in CAGEY_CANDIDATES if name in {*cagey, *(keep or ())})
+    features = tuple(name for name in FEATURE_CANDIDATES if name in {*features, *(keep or ())})
     records, folds, coverage, overrounds, sources, calib, research = [], [], Counter(), [], [], [], []
     variant_rates = {name: {} for name in variants}
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -3006,6 +3111,16 @@ def historical(cache, cfg, *, include_holdout=False, keep=None, leagues=None, wo
     r, k, c, fits = rate_calibration_slope_candidate(research, cfg, pd.Timestamp(cfg['end_exclusive']), keep)
     records += r; calib += k; coverage.update(c)
     folds.append({'candidate': 'C9', 'walk_forward_fits': fits})
+    if features:  # never in a plain run, so its fold list is unchanged
+        import research_xg as rx
+        end = pd.Timestamp(cfg['end_exclusive'])
+        ordered = sorted(research, key=lambda r: r['date'])
+        values = rx.research_values(ordered, fotmob_feature_builder(cfg, cache, end, include_holdout))
+        for name in features:
+            variant = name.rsplit('-', 1)[1]
+            r, k, c, fits = fotmob_xg_candidate(ordered, cfg, end, cache, include_holdout, variant, values=values)
+            records += r; calib += k; coverage.update(c)
+            folds.append({'candidate': name, 'walk_forward_fits': fits})
     for name in variants:
         r, k, c, fits = rate_calibration_candidate(with_variant_rates(research, variant_rates[name], name), cfg,
                                                    pd.Timestamp(cfg['end_exclusive']), name, keep)
@@ -4126,11 +4241,15 @@ def main(argv=None):
                         help='Historical locked runs only: also score these C8 variants (offline research)')
     parser.add_argument('--cagey-candidates', nargs='+', choices=sorted(CAGEY_CANDIDATES), default=[],
                         help='Historical locked runs only: also score these cagey candidates (offline research)')
+    parser.add_argument('--feature-candidates', nargs='+', choices=sorted(FEATURE_CANDIDATES), default=[],
+                        help='Historical locked runs only: also score these FotMob feature candidates (offline research)')
     args = parser.parse_args(argv)
     if args.rate_variants and (args.mode != 'historical' or args.declaration):
         raise ValueError('--rate-variants is for locked historical runs only')
     if args.cagey_candidates and (args.mode != 'historical' or args.declaration):
         raise ValueError('--cagey-candidates is for locked historical runs only')
+    if args.feature_candidates and (args.mode != 'historical' or args.declaration):
+        raise ValueError('--feature-candidates is for locked historical runs only')
     args.output.mkdir(parents=True, exist_ok=True)
     commit = git_commit()
     if args.mode == 'live':
@@ -4195,7 +4314,8 @@ def main(argv=None):
         keep = {declaration['candidate'], declaration['baseline'], 'M'}
     records, folds, coverage, overrounds, sources, calib = historical(
         args.cache, run_cfg, include_holdout=declaration is not None, keep=keep, leagues=args.leagues,
-        workers=args.workers, variants=args.rate_variants, cagey=args.cagey_candidates)
+        workers=args.workers, variants=args.rate_variants, cagey=args.cagey_candidates,
+        features=args.feature_candidates)
     metadata = {'mode': 'forward_holdout' if forward else 'holdout' if declaration else 'historical',
                 'source_commit': commit, 'folds': folds, 'inputs': sources,
                 'config_sha256': hashlib.sha256(json.dumps(run_cfg, sort_keys=True).encode()).hexdigest()}
@@ -4203,6 +4323,9 @@ def main(argv=None):
     scored_cagey = [c for c in CAGEY_CANDIDATES if c in {*args.cagey_candidates, *(keep or ())}]
     if scored_cagey:  # never in a plain run: its results.json is unchanged
         summary['cagey_candidates'] = {c: CAGEY_CANDIDATES[c] for c in scored_cagey}
+    scored_features = [c for c in FEATURE_CANDIDATES if c in {*args.feature_candidates, *(keep or ())}]
+    if scored_features:  # never in a plain run: its results.json is unchanged
+        summary['feature_candidates'] = {c: FEATURE_CANDIDATES[c] for c in scored_features}
     summary['calibration_1x2'] = calibration(calib)
     summary['calibration_tolerance_check'] = calibration_checks(calib, cfg['calibration_tolerance'])
     cagey_rules = [r for r in calibration_rules(cfg).values() if r.get('kind') == 'cagey_events']

@@ -213,17 +213,26 @@ class FrozenRowOddsPerturbationTest(unittest.TestCase):
         self.assertEqual(json.loads(base['team_research_json'])['version'], tr.VERSION)  # C is C6 here
 
 
+def ff_statistics():
+    import fotmob_features
+    return fotmob_features.STATISTICS
+
+
+def ff_schema():
+    import fotmob_features
+    return fotmob_features.SCHEMA_VERSION
+
+
 class FotmobExportOddsFieldsTest(unittest.TestCase):
     """FotMob feature builder (plan Phase 9 step 6): odds-like fields added to the FotMob export never reach
     research. The builder refuses them, and research probabilities stay identical with such an export in place."""
 
     @staticmethod
     def export(folder, extra):
-        line = {'schema_version': 'fotmob-features-1', 'match_id': '1', 'league_key': 'EPL', 'season': '2026/2027',
+        line = {'schema_version': ff_schema(), 'match_id': '1', 'league_key': 'EPL', 'season': '2026/2027',
                 'kickoff_utc': '2026-11-01T15:00:00Z', 'home_fotmob_team_id': '10204',
                 'away_fotmob_team_id': '9937', 'home_team': 'Brighton', 'away_team': 'Brentford',
-                'post_match': {f'{s}_{n}': 1.0 for n in ('goals', 'xg', 'xgot', 'shots', 'shots_on_target',
-                                                         'big_chances') for s in ('home', 'away')}}
+                'post_match': {f'{s}_{n}': 1.0 for n in ff_statistics() for s in ('home', 'away')}}
         line.update(extra)
         path = Path(folder) / 'EPL' / '2026-2027.jsonl'
         path.parent.mkdir(parents=True, exist_ok=True)

@@ -85,7 +85,7 @@ class GeneratedPathsCoveredTest(unittest.TestCase):
                    publish_performance.SNAPSHOTS/'0123456789abcdef', out/'odds_api_usage', Path('.football_cache'),
                    Path('.football_cache/europa/sources'), Path('.football_cache/understat'),
                    Path('evaluation'), Path('evaluation/declarations'), Path('evaluation/new_study')]
-        files = [api_football.STATUS, api_football.CHECKPOINT, bbs.CHECKPOINT, fotmob.INDEX, fotmob.LOCK, fotmob.ALIASES,
+        files = [api_football.STATUS, api_football.CHECKPOINT, bbs.CHECKPOINT, fotmob.INDEX, fotmob.ALIASES,
                  closing.BUDGET, model_activity.LOG, odds_api_usage.LOG, refresh_training_data.STATUS,
                  ucl_training.STATUS, Path('research_c6_live_fits.json'), Path('research_ce3n_live_fits.json')]
         paths = [f.as_posix() for f in files] + [(d/name).as_posix() for d in folders for name in SAMPLE_NAMES]

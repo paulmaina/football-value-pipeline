@@ -13,7 +13,7 @@ Model variants (all refit weekly on matches dated strictly before the refit date
            production blends its reference 1X2.
   prod     blend70 plus the Pinnacle opening O/U 2.5 totals anchor: the closest
            historical replica of the full production identity.
-BBS / API-Football statistics are not rebuildable from CSV and stay disabled.
+BBS and API-Football statistics were retired (25 Nov and 7 Dec 2026) and play no part here.
 
 Pinnacle closing AH prices (AHCh/PCAHH/PCAHA) are evaluation targets only and are
 never fed into any prediction. AHh/AHCh are the HOME handicap (negative = home

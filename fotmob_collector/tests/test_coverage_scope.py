@@ -2,7 +2,7 @@
 
 "current" judges only matches kicking off within the next 48 hours or kicked off within the last 7 days; every
 other stored match is history, judged by "backfill". The report gives both verdicts and a run fails only on the
-profile its command uses: current for collect-fixture, collect-upcoming, update-fixtures and collect-sitemap.
+profile its command uses: current for collect-fixture, collect-upcoming and update-fixtures; backfill for top-up and collect-league.
 """
 
 from __future__ import annotations
@@ -96,7 +96,7 @@ class WindowTests(unittest.TestCase):
 
 class ScopedCheckTests(unittest.TestCase):
     """`report --check` as the workflow runs it after a collection: --profile current unless the command is a
-    collect-league, backfill or probe (fotmob_run_args.coverage)."""
+    top-up or collect-league (fotmob_run_args.coverage)."""
 
     def setUp(self) -> None:
         self._tmp = tempfile.TemporaryDirectory()

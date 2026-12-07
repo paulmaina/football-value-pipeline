@@ -78,7 +78,7 @@ class CacheFootprintTests(unittest.TestCase):
         files = {
             '.football_cache/2526_E0.csv': 1000,
             '.football_cache/oddsapi_odds_EPL_eu.json': 300,
-            '.football_cache/api_football/state/observations/statistics/a.json': 700,
+            '.football_cache/api_football/state/observations/match/a.json': 700,
             '.football_cache/api_football/state/responses/b.json': 5000,
             '.football_cache/bbs/state/observations/match/c.json': 10,
             'fotmob_collector/data/normalized/fotmob/EPL/2025/1.json.gz': 9000,
@@ -131,8 +131,8 @@ class CacheFootprintTests(unittest.TestCase):
         requests = stores['.football_cache: request caches (The Odds API payloads, closing quotes, fixtures.csv; '
                           'git-ignored)']
         self.assertEqual(requests['files'], 1)
-        stats = stores['.football_cache/api_football: statistics observations']
-        self.assertEqual((stats['files'], stats['bytes'], stats['tracked_files']), (1, 700, 1))
+        matches = stores['.football_cache/api_football: match observations']
+        self.assertEqual((matches['files'], matches['bytes'], matches['tracked_files']), (1, 700, 1))
         self.assertEqual(stores[cache_footprint.OTHER]['tracked_files'], 2)  # reader.py and .gitignore
         self.assertEqual(data['checkout']['files'], 11)
 

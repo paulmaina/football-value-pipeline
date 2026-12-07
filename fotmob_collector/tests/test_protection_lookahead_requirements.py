@@ -210,15 +210,16 @@ class LookaheadTests(unittest.TestCase):
             writer = csv.writer(handle)
             writer.writerow(["league", "kickoff_utc", "home_team", "away_team"])
             writer.writerow(["EPL", iso(self.now + timedelta(hours=10)), "Arsenal", "Chelsea"])
-            writer.writerow(["SerieA", iso(self.now + timedelta(hours=30)), "Inter", "Milan"])
+            writer.writerow(["SerieA", iso(self.now + timedelta(hours=60)), "Inter", "Milan"])  # beyond 48 h
             writer.writerow(["LaLiga", iso(self.now - timedelta(hours=1)), "Sevilla", "Betis"])
 
     def tearDown(self) -> None:
         self.tmp.cleanup()
 
     def test_loads_only_the_window_and_matches_names_loosely(self) -> None:
-        fixtures = la.load_lookahead(self.csv, now=self.now, hours=24)
+        fixtures = la.load_lookahead(self.csv, now=self.now)  # the 48-hour default (FotMob automated, 3 Dec 2026)
         self.assertEqual([(f.home_team, f.away_team) for f in fixtures], [("Arsenal", "Chelsea")])
+        self.assertEqual(len(la.load_lookahead(self.csv, now=self.now, hours=72)), 2)
         self.assertTrue(la.same_team("Arsenal FC", "arsenal"))
         self.assertTrue(la.same_team("FC Bayern München", "Bayern Munchen"))
         self.assertFalse(la.same_team("Arsenal", "Chelsea"))
@@ -226,7 +227,7 @@ class LookaheadTests(unittest.TestCase):
         self.assertEqual(la.load_lookahead(self.root / "missing.csv"), [])
         self.assertEqual(la.priority("arsenal-vs-chelsea", None, fixtures, self.now), la.IN_WINDOW)
         self.assertEqual(la.priority("inter-vs-milan", None, fixtures, self.now), la.UNKNOWN)
-        known_late = {"kickoff_utc": iso(self.now + timedelta(hours=40))}
+        known_late = {"kickoff_utc": iso(self.now + timedelta(hours=50))}
         self.assertEqual(la.priority("arsenal-vs-chelsea", known_late, fixtures, self.now), la.OUT_OF_WINDOW)
 
     def collector(self, transport) -> ResearchCollector:
@@ -270,7 +271,7 @@ class LookaheadTests(unittest.TestCase):
         self.assertEqual(report["lookahead"]["rows"][0]["fotmob_fixture_id"], "3001")
         md = md_path.read_text(encoding="utf-8")
         self.assertIn("Verdict: **MET**", md)
-        self.assertIn("Look-ahead Readiness (next 24 hours)", md)
+        self.assertIn("Look-ahead Readiness (next 48 hours)", md)
 
     def test_transient_failures_trip_the_breaker_and_look_ahead_failures_are_retried(self) -> None:
         attempts: dict[str, int] = {}

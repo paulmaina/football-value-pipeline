@@ -6,7 +6,8 @@ regenerated offline from the store. The same records always give byte-identical 
 
 Fields come from an explicit allowlist and nothing else: identity, FotMob and pipeline team names, and the
 post-match block (goals, xG, xGOT, shots, shots on target, big chances, big chances missed, possession, corners,
-fouls, yellow and red cards). A value the record does not have stays null, never zero. Nothing odds-like is
+fouls, yellow and red cards; from schema 2, 3 Dec 2026, also non-penalty xG, open-play and set-piece xG, touches in
+the opposition box and regulation-time penalty goals, the last counted from the record's shot map). A value the record does not have stays null, never zero. Nothing odds-like is
 exported (no betting odds, win probabilities, momentum or prediction widgets): every key is checked against
 ``FORBIDDEN_KEY`` before a line is written.
 
@@ -25,7 +26,7 @@ from .storage import season_slug
 from .team_aliases import pipeline_name
 from .timing import POST_MATCH, PREMATCH_DIR
 
-SCHEMA_VERSION = "fotmob-features-1"
+SCHEMA_VERSION = "fotmob-features-2"
 FORBIDDEN_KEY = re.compile(r"odds|probab|predict|momentum|bet", re.IGNORECASE)
 
 IDENTITY_KEYS: tuple[str, ...] = (
@@ -58,7 +59,14 @@ STATISTICS: tuple[tuple[str, str | None], ...] = (
     ("fouls", "fouls"),
     ("yellow_cards", "yellow_cards"),
     ("red_cards", "red_cards"),
+    # Schema 2 (3 Dec 2026; research candidate C6F-xG, plan Phase 9 step 7).
+    ("npxg", "expected_goals_non_penalty"),
+    ("xg_open_play", "expected_goals_open_play"),
+    ("xg_set_play", "expected_goals_set_play"),
+    ("touches_opp_box", "touches_opp_box"),
+    ("penalty_goals", None),
 )
+REGULATION_PERIODS = ("FirstHalf", "SecondHalf")
 POST_MATCH_KEYS: tuple[str, ...] = tuple(f"{side}_{name}" for name, _ in STATISTICS for side in ("home", "away"))
 TRAILER_KEYS: tuple[str, ...] = ("source_collected_at_utc",)
 # Every key a line may carry, in order; the post-match block is the phase marker of every field inside it.
@@ -94,6 +102,22 @@ def _statistic(record: dict[str, Any], key: str) -> tuple[Any, Any]:
     return None, None
 
 
+def _penalty_goals(record: dict[str, Any], home_id: Any, away_id: Any) -> tuple[Any, Any]:
+    """(home, away) penalties scored in regulation time, from the record's shot map; None when it has no shot map.
+
+    A shot counts when its situation is "Penalty", its event a goal and its period the first or second half (a
+    penalty shootout is never a goal of the match)."""
+    shots = (record.get("additional_match_data") or {}).get("shots")
+    if not isinstance(shots, list) or not shots or home_id is None or away_id is None:
+        return None, None
+    counts = {str(home_id): 0, str(away_id): 0}
+    for shot in shots:
+        if (isinstance(shot, dict) and shot.get("situation") == "Penalty" and shot.get("eventType") == "Goal"
+                and shot.get("period") in REGULATION_PERIODS and str(shot.get("teamId")) in counts):
+            counts[str(shot["teamId"])] += 1
+    return counts[str(home_id)], counts[str(away_id)]
+
+
 def skip_reason(record: dict[str, Any]) -> str | None:
     """Why a stored record has no export line (None when it has one)."""
     if record.get("collection_status") == "failed":
@@ -121,6 +145,8 @@ def build_line(record: dict[str, Any], aliases: dict[str, dict[str, str]]) -> di
     for name, key in STATISTICS:
         if name == "goals":
             values = (_number(home.get("score")), _number(away.get("score")))
+        elif name == "penalty_goals":
+            values = _penalty_goals(record, home.get("team_id"), away.get("team_id"))
         elif name == "xg" and (xg.get("home_xg") is not None or xg.get("away_xg") is not None):
             values = (_number(xg.get("home_xg")), _number(xg.get("away_xg")))
         else:

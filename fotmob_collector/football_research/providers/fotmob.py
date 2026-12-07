@@ -5,7 +5,7 @@ Follows FotMob's observed robots.txt and Terms of Use findings:
 - robots.txt disallows `/api/*` and `/auth/*` for `User-agent: *`.
 - Legacy `/api/matches`, `/api/match`, and `/api/matchDetails` returned HTTP 404
   in direct unauthenticated probing.
-- Public SSR match pages (`/matches/<slug>/<id>`) and sitemaps (`/sitemap/en/*.xml`)
+- Public SSR match pages (`/match/<id>`) and league fixture pages (`/leagues/<id>/fixtures/<slug>`)
   are `Allow: /` in robots.txt and embed Next.js `__NEXT_DATA__` `pageProps` JSON,
   subject to FotMob's Terms of Use restricting systematic/automated services.
 """
@@ -15,7 +15,6 @@ from __future__ import annotations
 import json
 import logging
 import re
-import xml.etree.ElementTree as ET
 from typing import Any
 
 from ..auth import AuthProvider, FotMobAuthProvider
@@ -23,7 +22,7 @@ from ..config import CollectorConfig
 from ..http_client import AccessBlockedError, EndpointNotAvailableError, PoliteHttpClient
 from ..leagues import league_key_for, match_url
 from ..models import ExtractedMatchPayload, FixtureCandidate, utc_now_iso
-from .base import DiscoveryUnavailableError, ResearchProvider
+from .base import ResearchProvider
 
 logger = logging.getLogger("football_research.providers.fotmob")
 
@@ -109,7 +108,7 @@ def _first_list(obj: Any) -> list[Any]:
 
 
 class FotMobProvider(ResearchProvider):
-    """Provider implementation for FotMob public match pages and sitemaps."""
+    """Provider implementation for FotMob public match pages and league fixture pages."""
 
     BASE_URL = "https://www.fotmob.com"
     API_BASE = "https://www.fotmob.com/api"
@@ -141,116 +140,12 @@ class FotMobProvider(ResearchProvider):
             ),
             "date_listing_via_ssr": False,
             "match_detail_via_ssr_url": True,
-            "sitemap_discovery": True,
+            "league_fixture_pages": True,
             "unofficial_api_enabled_in_config": (
                 self.config.allow_unofficial_api_endpoints
                 and not self.config.respect_robots_txt
             ),
         }
-
-    def discover_by_date(
-        self, date_str: str, max_matches: int | None = None
-    ) -> list[FixtureCandidate]:
-        """Attempt permitted fixture discovery for a YYYYMMDD date.
-
-        FotMob's homepage SSR (`/?date=YYYYMMDD`) only embeds `appFallback` without
-        the fixture list, while `/api/*` is disallowed by `robots.txt` (and
-        `/api/matches` returned HTTP 404). Unless the user explicitly opts out of
-        both `respect_robots_txt` and unofficial API blocks for testing, this
-        raises DiscoveryUnavailableError with clear remediation options.
-        """
-        if not re.fullmatch(r"\d{8}", date_str):
-            raise ValueError(f"date_str must be YYYYMMDD, got {date_str!r}")
-
-        # 1. Check permitted SSR homepage first (Allow: /)
-        homepage_url = f"{self.BASE_URL}/?date={date_str}"
-        resp = self.http_client.get(homepage_url)
-        try:
-            next_data = parse_next_data_from_html(resp.text)
-            page_props = _first_dict(_first_dict(next_data.get("props")).get("pageProps"))
-            candidates = self._extract_candidates_from_listing_payload(
-                page_props, source_endpoint=homepage_url
-            )
-            if candidates:
-                return candidates[:max_matches] if max_matches is not None else candidates
-        except ValueError:
-            pass
-
-        # 2. If user explicitly disabled robots check and enabled unofficial API probing:
-        if self.config.allow_unofficial_api_endpoints and not self.config.respect_robots_txt:
-            api_url = f"{self.API_BASE}/matches"
-            api_resp = self.http_client.get(api_url, params={"date": date_str})
-            payload = json.loads(api_resp.text)
-            candidates = self._extract_candidates_from_listing_payload(
-                payload, source_endpoint=f"{api_url}?date={date_str}"
-            )
-            return candidates[:max_matches] if max_matches is not None else candidates
-
-        raise DiscoveryUnavailableError(
-            f"Automated date-based fixture discovery for {date_str} is unavailable on FotMob "
-            "via permitted public paths: SSR homepage '/?date=...' contains only 'appFallback' "
-            "without fixture listings, and '/api/*' is disallowed in robots.txt (with "
-            "'/api/matches' also returning HTTP 404 in direct probing). "
-            "Use explicit fixture URLs/IDs (--fixture), sitemap discovery (--from-sitemap), "
-            "or a local listing JSON file (--listing-file)."
-        )
-
-    def discover_by_league_date(
-        self, league: str, date_str: str, max_matches: int | None = None
-    ) -> list[FixtureCandidate]:
-        """Discover fixtures filtered by league ID or name for a YYYYMMDD date."""
-        all_candidates = self.discover_by_date(date_str, max_matches=None)
-        needle = league.strip().lower()
-        filtered = [
-            c
-            for c in all_candidates
-            if (c.league_id and str(c.league_id).lower() == needle)
-            or (c.league_name and needle in c.league_name.lower())
-        ]
-        return filtered[:max_matches] if max_matches is not None else filtered
-
-    def discover_from_sitemap(
-        self, limit: int = 10, sitemap_index: int = 1
-    ) -> list[FixtureCandidate]:
-        """Discover public match URLs from FotMob's public XML sitemaps (Allow: /)."""
-        index_url = f"{self.BASE_URL}/sitemap/en/matches.xml"
-        resp = self.http_client.get(index_url)
-        root = ET.fromstring(resp.text)
-        ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
-        sub_urls = [
-            el.text.strip()
-            for el in root.findall(".//sm:loc", ns)
-            if el.text and el.text.strip()
-        ]
-        if not sub_urls:
-            sub_urls = [
-                el.text.strip()
-                for el in root.findall(".//loc")
-                if el.text and el.text.strip()
-            ]
-        if not sub_urls:
-            return []
-
-        target_idx = min(max(0, sitemap_index - 1), len(sub_urls) - 1)
-        sub_url = sub_urls[target_idx]
-        sub_resp = self.http_client.get(sub_url)
-        sub_root = ET.fromstring(sub_resp.text)
-        match_urls = [
-            el.text.strip()
-            for el in sub_root.findall(".//sm:loc", ns)
-            if el.text and el.text.strip()
-        ]
-        if not match_urls:
-            match_urls = [
-                el.text.strip()
-                for el in sub_root.findall(".//loc")
-                if el.text and el.text.strip()
-            ]
-
-        candidates: list[FixtureCandidate] = []
-        for url in match_urls[: max(0, limit)]:
-            candidates.append(self.resolve_fixture(url, source_endpoint=sub_url))
-        return candidates
 
     def fetch_league_season(self, league: Any, season: str) -> dict[str, Any]:
         """The league's matches in one season, from its public fixtures page (``/leagues/<id>/fixtures/<slug>``).
@@ -298,77 +193,6 @@ class FotMobProvider(ResearchProvider):
         listing = parse_league_season(next_data, league, season.strip(), source_url=resp.url)
         listing["season_param"] = None
         return listing
-
-    def discover_from_local_listing(
-        self, listing_payload: dict[str, Any] | list[Any], source_label: str = "local_file"
-    ) -> list[FixtureCandidate]:
-        """Extract FixtureCandidates from a locally supplied match listing JSON."""
-        return self._extract_candidates_from_listing_payload(
-            listing_payload, source_endpoint=source_label
-        )
-
-    def _extract_candidates_from_listing_payload(
-        self, payload: Any, source_endpoint: str
-    ) -> list[FixtureCandidate]:
-        candidates: list[FixtureCandidate] = []
-        raw_matches: list[tuple[dict[str, Any], dict[str, Any]]] = []
-
-        if isinstance(payload, list):
-            for item in payload:
-                if isinstance(item, dict):
-                    raw_matches.append((item, {}))
-        elif isinstance(payload, dict):
-            for key in ("matches", "fixtures", "data"):
-                val = payload.get(key)
-                if isinstance(val, list):
-                    for item in val:
-                        if isinstance(item, dict):
-                            raw_matches.append((item, {}))
-            leagues = payload.get("leagues")
-            if isinstance(leagues, list):
-                for league_group in leagues:
-                    if not isinstance(league_group, dict):
-                        continue
-                    for item in _first_list(league_group.get("matches")):
-                        if isinstance(item, dict):
-                            raw_matches.append((item, league_group))
-
-        for m, league_group in raw_matches:
-            fid = m.get("id") or m.get("matchId") or m.get("match_id")
-            if not fid:
-                continue
-            home = _first_dict(m.get("home") or m.get("homeTeam"))
-            away = _first_dict(m.get("away") or m.get("awayTeam"))
-            page_url = m.get("pageUrl")
-            full_url = (
-                f"{self.BASE_URL}{page_url}"
-                if isinstance(page_url, str) and page_url.startswith("/")
-                else (page_url if isinstance(page_url, str) else None)
-            )
-            status_obj = _first_dict(m.get("status"))
-            candidates.append(
-                FixtureCandidate(
-                    provider=self.provider_name,
-                    fixture_id=str(fid),
-                    url=full_url,
-                    match_name=m.get("name")
-                    or f"{home.get('name') or 'Home'} vs {away.get('name') or 'Away'}",
-                    league_id=(
-                        str(league_group.get("id") or m.get("leagueId"))
-                        if (league_group.get("id") or m.get("leagueId")) is not None
-                        else None
-                    ),
-                    league_name=league_group.get("name") or m.get("leagueName"),
-                    kickoff_utc=status_obj.get("utcTime") or m.get("time"),
-                    home_team=home.get("name"),
-                    away_team=away.get("name"),
-                    status=status_obj.get("reason", {}).get("short")
-                    if isinstance(status_obj.get("reason"), dict)
-                    else None,
-                    source_endpoint=source_endpoint,
-                )
-            )
-        return candidates
 
     def resolve_fixture(
         self, fixture_ref: str, source_endpoint: str = "cli_input"

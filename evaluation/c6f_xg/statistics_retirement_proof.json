@@ -1,0 +1,56 @@
+{
+ "purpose": "Proof that nothing live reads API-Football statistics before their retirement (plan Phase 9 step 7, 7 Dec 2026).",
+ "method": "Spy on api_football_data.observations and api_football_integration.observations while building each league's research training history (fotmob_features.training_history: domestic seasons, combined_training_history, augment_history) and supplement_fixtures at 2026-12-03T12:00Z; sha256 of pandas.util.hash_pandas_object of each history. Run with the 3,673 statistics observations and 3,669 /fixtures/statistics responses present, then again after deleting them.",
+ "observation_kinds_read": [
+  "match",
+  "quarantine",
+  "schedule"
+ ],
+ "before_deletion_equals_after": true,
+ "leagues": {
+  "EPL": {
+   "history_sha256": "7b133020dfbcf89dae7e9ba50c7367ec5cefd5c6245266ae9758143b68927024",
+   "rows": 2029,
+   "supplement_fixtures": "empty"
+  },
+  "LaLiga": {
+   "history_sha256": "ad0a82abdaf2dd20edca55603cacc8fb0d2d5f18ea10dbdc2a6325509225e645",
+   "rows": 2041,
+   "supplement_fixtures": "empty"
+  },
+  "Bundesliga": {
+   "history_sha256": "f40686fb1b95d88dffaeece3085e66c330e20bba9752c9b69be39d414ef2eb4f",
+   "rows": 1631,
+   "supplement_fixtures": "empty"
+  },
+  "SerieA": {
+   "history_sha256": "3aba86751bb7dcd283e68cdd63c4d1d7e6a77683dd810e61f60ab21670541880",
+   "rows": 2030,
+   "supplement_fixtures": "empty"
+  },
+  "Ligue1": {
+   "history_sha256": "fafa19a6566e47208dcc1aadd39ba2d14d6f92a5fa0907c6c35df1aeddd0bcb9",
+   "rows": 1788,
+   "supplement_fixtures": "empty"
+  },
+  "Eredivisie": {
+   "history_sha256": "0e664d0d953ff738cf1b0f7e7b2a2c307daab3e3916285d8a92b7fa1fadd7c44",
+   "rows": 1656,
+   "supplement_fixtures": "empty"
+  },
+  "PrimeiraLiga": {
+   "history_sha256": "d5c3b0a64316a60620abb4fca2ac39f3d1f87da15e34caca00e37a1bbf95fbb5",
+   "rows": 1637,
+   "supplement_fixtures": "empty"
+  },
+  "SuperLig": {
+   "history_sha256": "8f0fa3008360ca49f5a5d4f6d1896c0f8782a6f9e2750c9c5d1bb338b0e43c3e",
+   "rows": 1867,
+   "supplement_fixtures": "empty"
+  }
+ },
+ "deleted": {
+  "statistics_observations": 3673,
+  "statistics_responses": 3669
+ }
+}

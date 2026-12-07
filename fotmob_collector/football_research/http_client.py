@@ -157,19 +157,16 @@ class PoliteHttpClient:
     def _count_request(self, url: str) -> None:
         """Enforce the per-run request budget before any outbound request.
 
-        Every command has a budget of at least one request; only the local backfill (FotMob step 5, Paul's
-        decision 3) runs without one (``config.unlimited_requests``), and its requests are still counted.
+        Every command has a budget of at least one request (the weekly top-up's is set from its plan, never above
+        the hard cap in fotmob_automation_config.json).
         """
-        if not self.config.unlimited_requests:
-            budget = self.config.max_requests_per_run
-            if not isinstance(budget, int) or budget < 1:
-                raise RequestBudgetExceeded(
-                    f"No valid request budget ({budget!r}) before {url}; only the local backfill runs without one."
-                )
-            if self.requests_made >= budget:
-                raise RequestBudgetExceeded(
-                    f"Request budget of {budget} for this run reached before {url}; stopping."
-                )
+        budget = self.config.max_requests_per_run
+        if not isinstance(budget, int) or budget < 1:
+            raise RequestBudgetExceeded(f"No valid request budget ({budget!r}) before {url}; every run needs one.")
+        if self.requests_made >= budget:
+            raise RequestBudgetExceeded(
+                f"Request budget of {budget} for this run reached before {url}; stopping."
+            )
         self.requests_made += 1
 
     def _backoff_seconds(self, attempt: int) -> float:
