@@ -1,0 +1,55 @@
+{
+ "development": {
+  "C6F2-xg": {
+   "a_development_ah_all_positive_and_clear_bonferroni_7": true,
+   "c_development_calibration_v3_against_c6": true,
+   "development_ah_all_gain": 0.003487967659287227,
+   "coefficients": 8,
+   "eligible": true
+  },
+  "C6F2-shots": {
+   "a_development_ah_all_positive_and_clear_bonferroni_7": false,
+   "c_development_calibration_v3_against_c6": true,
+   "development_ah_all_gain": -0.0005777874835986561,
+   "coefficients": 20,
+   "eligible": false
+  },
+  "C6F2-team": {
+   "a_development_ah_all_positive_and_clear_bonferroni_7": false,
+   "c_development_calibration_v3_against_c6": false,
+   "development_ah_all_gain": 0.0004889589438057602,
+   "coefficients": 20,
+   "eligible": false
+  },
+  "C6F2-squad": {
+   "a_development_ah_all_positive_and_clear_bonferroni_7": false,
+   "c_development_calibration_v3_against_c6": false,
+   "development_ah_all_gain": 0.0018320503349436416,
+   "coefficients": 12,
+   "eligible": false
+  },
+  "C6F2-rest": {
+   "a_development_ah_all_positive_and_clear_bonferroni_7": false,
+   "c_development_calibration_v3_against_c6": true,
+   "development_ah_all_gain": -0.00019516425114484706,
+   "coefficients": 10,
+   "eligible": false
+  },
+  "C6F2-context": {
+   "a_development_ah_all_positive_and_clear_bonferroni_7": false,
+   "c_development_calibration_v3_against_c6": true,
+   "development_ah_all_gain": -0.0009438861778052363,
+   "coefficients": 12,
+   "eligible": false
+  }
+ },
+ "chosen_on_development": "C6F2-xg",
+ "validation_candidate": "C6F2-xg",
+ "validation_role": "deciding",
+ "validation": {
+  "b_validation_ah_all_not_negative": true,
+  "c_validation_calibration_v3_against_c6": true
+ },
+ "put_forward": true,
+ "next": "STOP: Paul decides whether to declare it and on which holdout (forward holdout 2 by default)"
+}
