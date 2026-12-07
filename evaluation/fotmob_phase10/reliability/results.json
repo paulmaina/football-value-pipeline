@@ -1,0 +1,3471 @@
+{
+  "script": "scripts/fotmob_phase10_heads_up_reliability.py",
+  "source_commit": "16c5ff1365c202d1827e6ba244eb0821f7d886e5",
+  "choice_rule": "evaluation/fotmob_phase10/reliability/choice_rule.md",
+  "leakage": {
+    "holdout rows in the backtest": 0,
+    "European holdout matches in the store": 0,
+    "store matches of a holdout phase": 0,
+    "matches read that had not finished before the cutoff": 0,
+    "matches read in total": 3474573
+  },
+  "bootstrap": {
+    "samples": 2000,
+    "seed": 4251,
+    "unit": "whole kickoff weeks"
+  },
+  "min_picks": 40,
+  "tests": 42,
+  "coverage": [
+    {
+      "list": "value shortlist",
+      "period": "development",
+      "picks": 10602,
+      "computed": 8297,
+      "any_fact": 6361
+    },
+    {
+      "list": "value shortlist",
+      "period": "validation",
+      "picks": 2002,
+      "computed": 2002,
+      "any_fact": 1617
+    },
+    {
+      "list": "value shortlist",
+      "period": "retrospective",
+      "picks": 2209,
+      "computed": 2209,
+      "any_fact": 1663
+    },
+    {
+      "list": "cagey tier",
+      "period": "development",
+      "picks": 10602,
+      "computed": 8297,
+      "any_fact": 6361
+    },
+    {
+      "list": "cagey tier",
+      "period": "validation",
+      "picks": 2002,
+      "computed": 2002,
+      "any_fact": 1617
+    },
+    {
+      "list": "cagey tier",
+      "period": "retrospective",
+      "picks": 2209,
+      "computed": 2209,
+      "any_fact": 1663
+    },
+    {
+      "list": "master",
+      "period": "development",
+      "picks": 1533,
+      "computed": 1152,
+      "any_fact": 927
+    },
+    {
+      "list": "master",
+      "period": "validation",
+      "picks": 315,
+      "computed": 315,
+      "any_fact": 272
+    },
+    {
+      "list": "master",
+      "period": "retrospective",
+      "picks": 423,
+      "computed": 423,
+      "any_fact": 333
+    }
+  ],
+  "reliability": {
+    "value shortlist | xi_value | against": {
+      "development": {
+        "picks": 607,
+        "weeks": 69,
+        "observed_no_loss": 0.586490939044481,
+        "predicted_no_loss": 0.5806892500846671,
+        "difference": {
+          "value": 0.005801688959813926,
+          "interval_95": [
+            -0.0405147876534811,
+            0.053369071519530346
+          ],
+          "weeks": 69,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 162,
+        "weeks": 21,
+        "observed_no_loss": 0.5987654320987654,
+        "predicted_no_loss": 0.588801773856781,
+        "difference": {
+          "value": 0.009963658241984483,
+          "interval_95": [
+            -0.06571613241118486,
+            0.08734068904649285
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 178,
+        "weeks": 28,
+        "observed_no_loss": 0.5449438202247191,
+        "predicted_no_loss": 0.5925703299899862,
+        "difference": {
+          "value": -0.04762650976526703,
+          "interval_95": [
+            -0.119825168982106,
+            0.030599755863658724
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | xi_value | for": {
+      "development": {
+        "picks": 706,
+        "weeks": 69,
+        "observed_no_loss": 0.6402266288951841,
+        "predicted_no_loss": 0.5765471114581273,
+        "difference": {
+          "value": 0.0636795174370568,
+          "interval_95": [
+            0.021699541019259614,
+            0.10667132819302656
+          ],
+          "weeks": 69,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 167,
+        "weeks": 21,
+        "observed_no_loss": 0.6107784431137725,
+        "predicted_no_loss": 0.5857025718138704,
+        "difference": {
+          "value": 0.02507587129990201,
+          "interval_95": [
+            -0.04984732903721938,
+            0.10289916032473424
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 202,
+        "weeks": 28,
+        "observed_no_loss": 0.5396039603960396,
+        "predicted_no_loss": 0.5729849319188507,
+        "difference": {
+          "value": -0.03338097152281113,
+          "interval_95": [
+            -0.0940627331732291,
+            0.039131735823707166
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "value shortlist | squad_gap | against": {
+      "development": {
+        "picks": 272,
+        "weeks": 68,
+        "observed_no_loss": 0.5551470588235294,
+        "predicted_no_loss": 0.617741813892218,
+        "difference": {
+          "value": -0.0625947550686887,
+          "interval_95": [
+            -0.12382031044078234,
+            0.001373036321765479
+          ],
+          "weeks": 68,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 89,
+        "weeks": 21,
+        "observed_no_loss": 0.5280898876404494,
+        "predicted_no_loss": 0.6078813386864356,
+        "difference": {
+          "value": -0.07979145104598606,
+          "interval_95": [
+            -0.18187976178880477,
+            0.013757934203713875
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 44,
+        "weeks": 22,
+        "observed_no_loss": 0.3409090909090909,
+        "predicted_no_loss": 0.6218227529731958,
+        "difference": {
+          "value": -0.2809136620641048,
+          "interval_95": [
+            -0.4196142689981588,
+            -0.15480224397053804
+          ],
+          "weeks": 22,
+          "interval_reading": "below zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | squad_gap | for": {
+      "development": {
+        "picks": 549,
+        "weeks": 70,
+        "observed_no_loss": 0.6994535519125683,
+        "predicted_no_loss": 0.6298780605994694,
+        "difference": {
+          "value": 0.06957549131309891,
+          "interval_95": [
+            0.020274392520572972,
+            0.114727019308812
+          ],
+          "weeks": 70,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 146,
+        "weeks": 21,
+        "observed_no_loss": 0.7534246575342466,
+        "predicted_no_loss": 0.6458926983285518,
+        "difference": {
+          "value": 0.10753195920569483,
+          "interval_95": [
+            0.03623655804265814,
+            0.1839494317615723
+          ],
+          "weeks": 21,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 99,
+        "weeks": 26,
+        "observed_no_loss": 0.7878787878787878,
+        "predicted_no_loss": 0.6034509535580219,
+        "difference": {
+          "value": 0.18442783432076593,
+          "interval_95": [
+            0.07904185305915615,
+            0.2910049166851156
+          ],
+          "weeks": 26,
+          "interval_reading": "above zero"
+        }
+      },
+      "reliable": true
+    },
+    "value shortlist | travel | against": {
+      "development": {
+        "picks": 662,
+        "weeks": 69,
+        "observed_no_loss": 0.581570996978852,
+        "predicted_no_loss": 0.5876574718547428,
+        "difference": {
+          "value": -0.006086474875890875,
+          "interval_95": [
+            -0.04669447518267804,
+            0.034459283657544054
+          ],
+          "weeks": 69,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 127,
+        "weeks": 21,
+        "observed_no_loss": 0.6771653543307087,
+        "predicted_no_loss": 0.5912932041659442,
+        "difference": {
+          "value": 0.08587215016476446,
+          "interval_95": [
+            0.023203225439997602,
+            0.14928783249547153
+          ],
+          "weeks": 21,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 151,
+        "weeks": 26,
+        "observed_no_loss": 0.5364238410596026,
+        "predicted_no_loss": 0.5809068893396716,
+        "difference": {
+          "value": -0.044483048280069014,
+          "interval_95": [
+            -0.1562391509540376,
+            0.02983567319019844
+          ],
+          "weeks": 26,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | travel | for": {
+      "development": {
+        "picks": 551,
+        "weeks": 69,
+        "observed_no_loss": 0.5662431941923775,
+        "predicted_no_loss": 0.5769457797272183,
+        "difference": {
+          "value": -0.010702585534840783,
+          "interval_95": [
+            -0.05474957207115123,
+            0.034989445913485344
+          ],
+          "weeks": 69,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 120,
+        "weeks": 19,
+        "observed_no_loss": 0.48333333333333334,
+        "predicted_no_loss": 0.5749419010218357,
+        "difference": {
+          "value": -0.09160856768850234,
+          "interval_95": [
+            -0.19134462928592091,
+            0.0009098879213833261
+          ],
+          "weeks": 19,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 138,
+        "weeks": 29,
+        "observed_no_loss": 0.5144927536231884,
+        "predicted_no_loss": 0.5673538881829328,
+        "difference": {
+          "value": -0.05286113455974429,
+          "interval_95": [
+            -0.1490355879084116,
+            0.06646889552623671
+          ],
+          "weeks": 29,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | xg_form | against": {
+      "development": {
+        "picks": 1490,
+        "weeks": 73,
+        "observed_no_loss": 0.5718120805369128,
+        "predicted_no_loss": 0.60001056929964,
+        "difference": {
+          "value": -0.02819848876272725,
+          "interval_95": [
+            -0.05909866168300351,
+            0.002086817570061789
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 392,
+        "weeks": 21,
+        "observed_no_loss": 0.6020408163265306,
+        "predicted_no_loss": 0.6043519343613268,
+        "difference": {
+          "value": -0.0023111180347961655,
+          "interval_95": [
+            -0.050056851262896086,
+            0.05716375062840128
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 476,
+        "weeks": 28,
+        "observed_no_loss": 0.569327731092437,
+        "predicted_no_loss": 0.6031814488703575,
+        "difference": {
+          "value": -0.03385371777792053,
+          "interval_95": [
+            -0.08807833363022581,
+            0.018174122165136378
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | xg_form | for": {
+      "development": {
+        "picks": 1044,
+        "weeks": 71,
+        "observed_no_loss": 0.6283524904214559,
+        "predicted_no_loss": 0.5617673885400809,
+        "difference": {
+          "value": 0.06658510188137513,
+          "interval_95": [
+            0.02925975044624933,
+            0.10090962178053803
+          ],
+          "weeks": 71,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 276,
+        "weeks": 20,
+        "observed_no_loss": 0.572463768115942,
+        "predicted_no_loss": 0.5614016451781965,
+        "difference": {
+          "value": 0.011062122937745576,
+          "interval_95": [
+            -0.05087680512036878,
+            0.0763136823804465
+          ],
+          "weeks": 20,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 331,
+        "weeks": 28,
+        "observed_no_loss": 0.6042296072507553,
+        "predicted_no_loss": 0.5523506576568066,
+        "difference": {
+          "value": 0.05187894959394872,
+          "interval_95": [
+            -0.00856764049701909,
+            0.10833200775688448
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "value shortlist | second_half | against": {
+      "development": {
+        "picks": 1423,
+        "weeks": 76,
+        "observed_no_loss": 0.5952213633169361,
+        "predicted_no_loss": 0.5794564795751495,
+        "difference": {
+          "value": 0.01576488374178659,
+          "interval_95": [
+            -0.012959926760363083,
+            0.04501950515975383
+          ],
+          "weeks": 76,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 362,
+        "weeks": 21,
+        "observed_no_loss": 0.5552486187845304,
+        "predicted_no_loss": 0.5766360794759923,
+        "difference": {
+          "value": -0.02138746069146184,
+          "interval_95": [
+            -0.0729027423267239,
+            0.02992144794796888
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 353,
+        "weeks": 28,
+        "observed_no_loss": 0.5864022662889519,
+        "predicted_no_loss": 0.570079845992727,
+        "difference": {
+          "value": 0.016322420296224733,
+          "interval_95": [
+            -0.038989378124189275,
+            0.07478149927753648
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | second_half | for": {
+      "development": {
+        "picks": 1609,
+        "weeks": 76,
+        "observed_no_loss": 0.579241765071473,
+        "predicted_no_loss": 0.5842914533427721,
+        "difference": {
+          "value": -0.0050496882712992045,
+          "interval_95": [
+            -0.029484710079765462,
+            0.01789208834731876
+          ],
+          "weeks": 76,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 374,
+        "weeks": 21,
+        "observed_no_loss": 0.6042780748663101,
+        "predicted_no_loss": 0.588322909975411,
+        "difference": {
+          "value": 0.015955164890899102,
+          "interval_95": [
+            -0.04327160780941167,
+            0.07242057445204134
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 379,
+        "weeks": 28,
+        "observed_no_loss": 0.5672823218997362,
+        "predicted_no_loss": 0.5877762695945362,
+        "difference": {
+          "value": -0.020493947694800115,
+          "interval_95": [
+            -0.08731514065857152,
+            0.04525249770122185
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | referee | against": {
+      "development": {
+        "picks": 835,
+        "weeks": 73,
+        "observed_no_loss": 0.5976047904191617,
+        "predicted_no_loss": 0.5773395640791483,
+        "difference": {
+          "value": 0.020265226340013376,
+          "interval_95": [
+            -0.021577894508549928,
+            0.05856722499257695
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 135,
+        "weeks": 21,
+        "observed_no_loss": 0.5703703703703704,
+        "predicted_no_loss": 0.5824888193880681,
+        "difference": {
+          "value": -0.012118449017697668,
+          "interval_95": [
+            -0.10810489901741178,
+            0.08748973067287213
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 136,
+        "weeks": 28,
+        "observed_no_loss": 0.5514705882352942,
+        "predicted_no_loss": 0.5754067216993942,
+        "difference": {
+          "value": -0.023936133464100104,
+          "interval_95": [
+            -0.12655465736877766,
+            0.0682100690276147
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | referee | for": {
+      "development": {
+        "picks": 840,
+        "weeks": 73,
+        "observed_no_loss": 0.5666666666666667,
+        "predicted_no_loss": 0.5824584147897308,
+        "difference": {
+          "value": -0.015791748123064258,
+          "interval_95": [
+            -0.050018331793383386,
+            0.021903799747882757
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 146,
+        "weeks": 21,
+        "observed_no_loss": 0.6506849315068494,
+        "predicted_no_loss": 0.5839852072034432,
+        "difference": {
+          "value": 0.06669972430340615,
+          "interval_95": [
+            -0.004200494118124839,
+            0.14462041591052618
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 171,
+        "weeks": 28,
+        "observed_no_loss": 0.5555555555555556,
+        "predicted_no_loss": 0.5792603240837442,
+        "difference": {
+          "value": -0.023704768528188626,
+          "interval_95": [
+            -0.12173626438726363,
+            0.06515296407312964
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | dominance | against": {
+      "development": {
+        "picks": 1542,
+        "weeks": 75,
+        "observed_no_loss": 0.5726329442282749,
+        "predicted_no_loss": 0.6017294395398484,
+        "difference": {
+          "value": -0.0290964953115734,
+          "interval_95": [
+            -0.05422156382927752,
+            -0.0030754994922247347
+          ],
+          "weeks": 75,
+          "interval_reading": "below zero"
+        }
+      },
+      "validation": {
+        "picks": 393,
+        "weeks": 21,
+        "observed_no_loss": 0.6106870229007634,
+        "predicted_no_loss": 0.6080606321239791,
+        "difference": {
+          "value": 0.0026263907767842855,
+          "interval_95": [
+            -0.05139431518882845,
+            0.06529663030550478
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 438,
+        "weeks": 28,
+        "observed_no_loss": 0.5547945205479452,
+        "predicted_no_loss": 0.6097995051109396,
+        "difference": {
+          "value": -0.055004984562994394,
+          "interval_95": [
+            -0.11960880655022767,
+            0.011049655277086625
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "value shortlist | dominance | for": {
+      "development": {
+        "picks": 1018,
+        "weeks": 73,
+        "observed_no_loss": 0.6227897838899804,
+        "predicted_no_loss": 0.5631893045552351,
+        "difference": {
+          "value": 0.05960047933474535,
+          "interval_95": [
+            0.02601713000613081,
+            0.09091414044292265
+          ],
+          "weeks": 73,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 266,
+        "weeks": 21,
+        "observed_no_loss": 0.5714285714285714,
+        "predicted_no_loss": 0.5569020629309884,
+        "difference": {
+          "value": 0.014526508497583086,
+          "interval_95": [
+            -0.03348372578791648,
+            0.06141927140443434
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 260,
+        "weeks": 28,
+        "observed_no_loss": 0.55,
+        "predicted_no_loss": 0.5468162265569703,
+        "difference": {
+          "value": 0.0031837734430296373,
+          "interval_95": [
+            -0.07320700967949881,
+            0.07714716391945628
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "cagey tier | xi_value | against": {
+      "development": {
+        "picks": 609,
+        "weeks": 69,
+        "observed_no_loss": 0.5894909688013136,
+        "predicted_no_loss": 0.5741598795268659,
+        "difference": {
+          "value": 0.015331089274447656,
+          "interval_95": [
+            -0.02890265376864593,
+            0.06142017790773408
+          ],
+          "weeks": 69,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 163,
+        "weeks": 21,
+        "observed_no_loss": 0.588957055214724,
+        "predicted_no_loss": 0.5797464139426515,
+        "difference": {
+          "value": 0.009210641272072459,
+          "interval_95": [
+            -0.05959538579186182,
+            0.07681664376994732
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 180,
+        "weeks": 28,
+        "observed_no_loss": 0.5611111111111111,
+        "predicted_no_loss": 0.5754808655842747,
+        "difference": {
+          "value": -0.01436975447316368,
+          "interval_95": [
+            -0.08049453244757195,
+            0.05447357375158733
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | xi_value | for": {
+      "development": {
+        "picks": 704,
+        "weeks": 68,
+        "observed_no_loss": 0.6434659090909091,
+        "predicted_no_loss": 0.5798484665428911,
+        "difference": {
+          "value": 0.06361744254801797,
+          "interval_95": [
+            0.021093130455260595,
+            0.10697411293397867
+          ],
+          "weeks": 68,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 166,
+        "weeks": 21,
+        "observed_no_loss": 0.608433734939759,
+        "predicted_no_loss": 0.5782797931845522,
+        "difference": {
+          "value": 0.03015394175520682,
+          "interval_95": [
+            -0.04830134589576693,
+            0.11832134700623834
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 200,
+        "weeks": 28,
+        "observed_no_loss": 0.545,
+        "predicted_no_loss": 0.5831551180125868,
+        "difference": {
+          "value": -0.03815511801258683,
+          "interval_95": [
+            -0.09479212879931107,
+            0.027557343108634644
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "cagey tier | squad_gap | against": {
+      "development": {
+        "picks": 276,
+        "weeks": 67,
+        "observed_no_loss": 0.5579710144927537,
+        "predicted_no_loss": 0.5875198366785255,
+        "difference": {
+          "value": -0.02954882218577191,
+          "interval_95": [
+            -0.0903254134075631,
+            0.032063885987463375
+          ],
+          "weeks": 67,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 85,
+        "weeks": 21,
+        "observed_no_loss": 0.5411764705882353,
+        "predicted_no_loss": 0.5941483048514935,
+        "difference": {
+          "value": -0.052971834263258216,
+          "interval_95": [
+            -0.15072776179196082,
+            0.03073655376165017
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 37,
+        "weeks": 21,
+        "observed_no_loss": 0.40540540540540543,
+        "predicted_no_loss": 0.575697242488987,
+        "difference": {
+          "value": -0.17029183708358167,
+          "interval_95": [
+            -0.3250862759605419,
+            -0.021374663904686248
+          ],
+          "weeks": 21,
+          "interval_reading": "below zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | squad_gap | for": {
+      "development": {
+        "picks": 545,
+        "weeks": 70,
+        "observed_no_loss": 0.7027522935779816,
+        "predicted_no_loss": 0.6438377526685164,
+        "difference": {
+          "value": 0.05891454090946512,
+          "interval_95": [
+            0.007222320723081218,
+            0.10490242222755741
+          ],
+          "weeks": 70,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 150,
+        "weeks": 21,
+        "observed_no_loss": 0.7533333333333333,
+        "predicted_no_loss": 0.6472856287803017,
+        "difference": {
+          "value": 0.10604770455303164,
+          "interval_95": [
+            0.05091180751545774,
+            0.16609558566757454
+          ],
+          "weeks": 21,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 106,
+        "weeks": 26,
+        "observed_no_loss": 0.8018867924528302,
+        "predicted_no_loss": 0.636961000946181,
+        "difference": {
+          "value": 0.16492579150664932,
+          "interval_95": [
+            0.08540548971881128,
+            0.24587072388151607
+          ],
+          "weeks": 26,
+          "interval_reading": "above zero"
+        }
+      },
+      "reliable": true
+    },
+    "cagey tier | travel | against": {
+      "development": {
+        "picks": 659,
+        "weeks": 69,
+        "observed_no_loss": 0.5872534142640364,
+        "predicted_no_loss": 0.5853567047779767,
+        "difference": {
+          "value": 0.0018967094860596412,
+          "interval_95": [
+            -0.03687625408526769,
+            0.040621014465893036
+          ],
+          "weeks": 69,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 130,
+        "weeks": 20,
+        "observed_no_loss": 0.6615384615384615,
+        "predicted_no_loss": 0.5836468930174623,
+        "difference": {
+          "value": 0.07789156852099924,
+          "interval_95": [
+            0.017250899356450158,
+            0.14202015168580914
+          ],
+          "weeks": 20,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 147,
+        "weeks": 26,
+        "observed_no_loss": 0.5510204081632653,
+        "predicted_no_loss": 0.5789735293616015,
+        "difference": {
+          "value": -0.02795312119833629,
+          "interval_95": [
+            -0.13025723715878068,
+            0.04602003980194218
+          ],
+          "weeks": 26,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | travel | for": {
+      "development": {
+        "picks": 554,
+        "weeks": 69,
+        "observed_no_loss": 0.5685920577617328,
+        "predicted_no_loss": 0.5731947530128101,
+        "difference": {
+          "value": -0.0046026952510772705,
+          "interval_95": [
+            -0.048978808532962326,
+            0.041330874220773806
+          ],
+          "weeks": 69,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 117,
+        "weeks": 21,
+        "observed_no_loss": 0.49572649572649574,
+        "predicted_no_loss": 0.5820609413156199,
+        "difference": {
+          "value": -0.08633444558912429,
+          "interval_95": [
+            -0.1972855206724528,
+            0.012820590848445914
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 142,
+        "weeks": 29,
+        "observed_no_loss": 0.5352112676056338,
+        "predicted_no_loss": 0.5672580090758227,
+        "difference": {
+          "value": -0.03204674147018888,
+          "interval_95": [
+            -0.12383337410697073,
+            0.07996864148276686
+          ],
+          "weeks": 29,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | xg_form | against": {
+      "development": {
+        "picks": 1413,
+        "weeks": 73,
+        "observed_no_loss": 0.581033262561925,
+        "predicted_no_loss": 0.5844197328684264,
+        "difference": {
+          "value": -0.00338647030650152,
+          "interval_95": [
+            -0.030627008592245666,
+            0.02421726575225454
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 381,
+        "weeks": 21,
+        "observed_no_loss": 0.6141732283464567,
+        "predicted_no_loss": 0.5858853782312681,
+        "difference": {
+          "value": 0.028287850115188577,
+          "interval_95": [
+            -0.01861091639780478,
+            0.08203022489517127
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 454,
+        "weeks": 28,
+        "observed_no_loss": 0.5770925110132159,
+        "predicted_no_loss": 0.5846954303562631,
+        "difference": {
+          "value": -0.007602919343047272,
+          "interval_95": [
+            -0.056931020745209476,
+            0.040747673065523425
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | xg_form | for": {
+      "development": {
+        "picks": 1121,
+        "weeks": 73,
+        "observed_no_loss": 0.6306868867082962,
+        "predicted_no_loss": 0.578214340657967,
+        "difference": {
+          "value": 0.0524725460503292,
+          "interval_95": [
+            0.019687954163846857,
+            0.0829655968505307
+          ],
+          "weeks": 73,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 287,
+        "weeks": 21,
+        "observed_no_loss": 0.5923344947735192,
+        "predicted_no_loss": 0.5848437068818805,
+        "difference": {
+          "value": 0.007490787891638746,
+          "interval_95": [
+            -0.06219944487407912,
+            0.07270423111706709
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 353,
+        "weeks": 28,
+        "observed_no_loss": 0.603399433427762,
+        "predicted_no_loss": 0.5722707668342305,
+        "difference": {
+          "value": 0.03112866659353151,
+          "interval_95": [
+            -0.03054341349741476,
+            0.0925287475866492
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "cagey tier | second_half | against": {
+      "development": {
+        "picks": 1455,
+        "weeks": 76,
+        "observed_no_loss": 0.6,
+        "predicted_no_loss": 0.5769747260978625,
+        "difference": {
+          "value": 0.02302527390213747,
+          "interval_95": [
+            -0.005687015281575132,
+            0.05403135490908714
+          ],
+          "weeks": 76,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 369,
+        "weeks": 21,
+        "observed_no_loss": 0.5826558265582655,
+        "predicted_no_loss": 0.5762064934076631,
+        "difference": {
+          "value": 0.006449333150602441,
+          "interval_95": [
+            -0.04055753897272432,
+            0.05082329672172349
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 359,
+        "weeks": 28,
+        "observed_no_loss": 0.5905292479108635,
+        "predicted_no_loss": 0.5736904956399516,
+        "difference": {
+          "value": 0.016838752270911816,
+          "interval_95": [
+            -0.034212817589579475,
+            0.06888939327605445
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | second_half | for": {
+      "development": {
+        "picks": 1577,
+        "weeks": 76,
+        "observed_no_loss": 0.585288522511097,
+        "predicted_no_loss": 0.5823530157829455,
+        "difference": {
+          "value": 0.002935506728151548,
+          "interval_95": [
+            -0.0228314665794469,
+            0.026926333857289757
+          ],
+          "weeks": 76,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 367,
+        "weeks": 21,
+        "observed_no_loss": 0.6294277929155313,
+        "predicted_no_loss": 0.5795213448251375,
+        "difference": {
+          "value": 0.04990644809039387,
+          "interval_95": [
+            -0.00623487815880897,
+            0.10121097511653991
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 373,
+        "weeks": 28,
+        "observed_no_loss": 0.5710455764075067,
+        "predicted_no_loss": 0.5860149430643934,
+        "difference": {
+          "value": -0.014969366656886671,
+          "interval_95": [
+            -0.07969488351853882,
+            0.04987086412988001
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | referee | against": {
+      "development": {
+        "picks": 839,
+        "weeks": 73,
+        "observed_no_loss": 0.6078665077473182,
+        "predicted_no_loss": 0.5770363374776445,
+        "difference": {
+          "value": 0.03083017026967376,
+          "interval_95": [
+            -0.007312026672894905,
+            0.06688336608113898
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 135,
+        "weeks": 21,
+        "observed_no_loss": 0.5851851851851851,
+        "predicted_no_loss": 0.5809758835332778,
+        "difference": {
+          "value": 0.004209301651907348,
+          "interval_95": [
+            -0.09055697885246278,
+            0.10156695063802457
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 134,
+        "weeks": 28,
+        "observed_no_loss": 0.5671641791044776,
+        "predicted_no_loss": 0.5769415764111869,
+        "difference": {
+          "value": -0.009777397306709438,
+          "interval_95": [
+            -0.1042879193038208,
+            0.07796564562753741
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | referee | for": {
+      "development": {
+        "picks": 836,
+        "weeks": 73,
+        "observed_no_loss": 0.5729665071770335,
+        "predicted_no_loss": 0.5810010865675134,
+        "difference": {
+          "value": -0.008034579390479817,
+          "interval_95": [
+            -0.042366275035626275,
+            0.027996815545743094
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 146,
+        "weeks": 20,
+        "observed_no_loss": 0.6506849315068494,
+        "predicted_no_loss": 0.5742033877682923,
+        "difference": {
+          "value": 0.07648154373855709,
+          "interval_95": [
+            0.0052171333880614715,
+            0.1516687050452761
+          ],
+          "weeks": 20,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 173,
+        "weeks": 28,
+        "observed_no_loss": 0.5549132947976878,
+        "predicted_no_loss": 0.584264887695155,
+        "difference": {
+          "value": -0.029351592897467214,
+          "interval_95": [
+            -0.12537632241682295,
+            0.06082331531221455
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | dominance | against": {
+      "development": {
+        "picks": 1445,
+        "weeks": 75,
+        "observed_no_loss": 0.5792387543252595,
+        "predicted_no_loss": 0.585772142405799,
+        "difference": {
+          "value": -0.006533388080539552,
+          "interval_95": [
+            -0.031634627072686154,
+            0.019156760864505906
+          ],
+          "weeks": 75,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 367,
+        "weeks": 21,
+        "observed_no_loss": 0.6267029972752044,
+        "predicted_no_loss": 0.5856203291461514,
+        "difference": {
+          "value": 0.04108266812905295,
+          "interval_95": [
+            -0.015281938202397205,
+            0.10563703398312684
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 413,
+        "weeks": 28,
+        "observed_no_loss": 0.5641646489104116,
+        "predicted_no_loss": 0.5888573867182793,
+        "difference": {
+          "value": -0.0246927378078677,
+          "interval_95": [
+            -0.08784313270763973,
+            0.04035322000162567
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "cagey tier | dominance | for": {
+      "development": {
+        "picks": 1115,
+        "weeks": 74,
+        "observed_no_loss": 0.62152466367713,
+        "predicted_no_loss": 0.5767190125968824,
+        "difference": {
+          "value": 0.044805651080247685,
+          "interval_95": [
+            0.013057347138253319,
+            0.0752704058803103
+          ],
+          "weeks": 74,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 292,
+        "weeks": 21,
+        "observed_no_loss": 0.5787671232876712,
+        "predicted_no_loss": 0.5795381555741617,
+        "difference": {
+          "value": -0.0007710322864904739,
+          "interval_95": [
+            -0.04768092684359936,
+            0.041472653697811925
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 285,
+        "weeks": 28,
+        "observed_no_loss": 0.5649122807017544,
+        "predicted_no_loss": 0.5742017192501447,
+        "difference": {
+          "value": -0.009289438548390375,
+          "interval_95": [
+            -0.07562961267560002,
+            0.05855137385001591
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | xi_value | against": {
+      "development": {
+        "picks": 71,
+        "weeks": 44,
+        "observed_no_loss": 0.7323943661971831,
+        "predicted_no_loss": 0.6792925392392528,
+        "difference": {
+          "value": 0.053101826957930295,
+          "interval_95": [
+            -0.05517014771485712,
+            0.1511666198342912
+          ],
+          "weeks": 44,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 24,
+        "weeks": 13,
+        "observed_no_loss": 0.75,
+        "predicted_no_loss": 0.6664969307983765,
+        "difference": {
+          "value": 0.08350306920162358,
+          "interval_95": [
+            -0.13229321727162688,
+            0.25179185590414793
+          ],
+          "weeks": 13,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 21,
+        "weeks": 13,
+        "observed_no_loss": 0.6190476190476191,
+        "predicted_no_loss": 0.6641070108273796,
+        "difference": {
+          "value": -0.04505939177976052,
+          "interval_95": [
+            -0.2213020906794541,
+            0.13102041977307827
+          ],
+          "weeks": 13,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | xi_value | for": {
+      "development": {
+        "picks": 98,
+        "weeks": 47,
+        "observed_no_loss": 0.8061224489795918,
+        "predicted_no_loss": 0.702887877845663,
+        "difference": {
+          "value": 0.10323457113392889,
+          "interval_95": [
+            0.02596676609413464,
+            0.17707356768512436
+          ],
+          "weeks": 47,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 26,
+        "weeks": 15,
+        "observed_no_loss": 0.8461538461538461,
+        "predicted_no_loss": 0.6872511625423828,
+        "difference": {
+          "value": 0.15890268361146337,
+          "interval_95": [
+            0.019330567714255866,
+            0.27973781164104683
+          ],
+          "weeks": 15,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 54,
+        "weeks": 25,
+        "observed_no_loss": 0.6851851851851852,
+        "predicted_no_loss": 0.6586370354353859,
+        "difference": {
+          "value": 0.026548149749799466,
+          "interval_95": [
+            -0.09841258567142826,
+            0.14703422319568046
+          ],
+          "weeks": 25,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "master | squad_gap | against": {
+      "development": {
+        "picks": 9,
+        "weeks": 9,
+        "observed_no_loss": 0.7777777777777778,
+        "predicted_no_loss": 0.6221998192932134,
+        "difference": {
+          "value": 0.15557795848456435,
+          "interval_95": [
+            -0.1737504600436969,
+            0.3836261840154987
+          ],
+          "weeks": 9,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 4,
+        "weeks": 4,
+        "observed_no_loss": 0.75,
+        "predicted_no_loss": 0.626680198831101,
+        "difference": {
+          "value": 0.1233198011688989,
+          "interval_95": [
+            -0.36478333246959227,
+            0.37518501789886427
+          ],
+          "weeks": 4,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 1,
+        "weeks": 1,
+        "observed_no_loss": 0.0,
+        "predicted_no_loss": 0.668385186815575,
+        "difference": {
+          "value": -0.668385186815575,
+          "interval_95": null,
+          "weeks": 1,
+          "interval_reading": null
+        }
+      },
+      "reliable": false
+    },
+    "master | squad_gap | for": {
+      "development": {
+        "picks": 282,
+        "weeks": 68,
+        "observed_no_loss": 0.7624113475177305,
+        "predicted_no_loss": 0.731508909476734,
+        "difference": {
+          "value": 0.03090243804099654,
+          "interval_95": [
+            -0.018329034923769635,
+            0.07544284740857546
+          ],
+          "weeks": 68,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 87,
+        "weeks": 21,
+        "observed_no_loss": 0.8160919540229885,
+        "predicted_no_loss": 0.7244595309495544,
+        "difference": {
+          "value": 0.091632423073434,
+          "interval_95": [
+            0.027725848685318,
+            0.15650023617123987
+          ],
+          "weeks": 21,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 51,
+        "weeks": 25,
+        "observed_no_loss": 0.9019607843137255,
+        "predicted_no_loss": 0.7429430885184494,
+        "difference": {
+          "value": 0.1590176957952762,
+          "interval_95": [
+            0.05748134544335792,
+            0.24201526694514736
+          ],
+          "weeks": 25,
+          "interval_reading": "above zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | travel | against": {
+      "development": {
+        "picks": 130,
+        "weeks": 55,
+        "observed_no_loss": 0.7461538461538462,
+        "predicted_no_loss": 0.7020414958331274,
+        "difference": {
+          "value": 0.04411235032071868,
+          "interval_95": [
+            -0.02691243046115481,
+            0.1145705554358516
+          ],
+          "weeks": 55,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 18,
+        "weeks": 12,
+        "observed_no_loss": 0.7222222222222222,
+        "predicted_no_loss": 0.682732384677813,
+        "difference": {
+          "value": 0.03948983754440927,
+          "interval_95": [
+            -0.14716951404198939,
+            0.22736540235993957
+          ],
+          "weeks": 12,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 27,
+        "weeks": 12,
+        "observed_no_loss": 0.7777777777777778,
+        "predicted_no_loss": 0.6822243048458538,
+        "difference": {
+          "value": 0.09555347293192398,
+          "interval_95": [
+            -0.16274626150331886,
+            0.2437045897543136
+          ],
+          "weeks": 12,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | travel | for": {
+      "development": {
+        "picks": 49,
+        "weeks": 38,
+        "observed_no_loss": 0.7959183673469388,
+        "predicted_no_loss": 0.6979332925973567,
+        "difference": {
+          "value": 0.09798507474958207,
+          "interval_95": [
+            0.004876559912022425,
+            0.19076891653016903
+          ],
+          "weeks": 38,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 18,
+        "weeks": 11,
+        "observed_no_loss": 0.5555555555555556,
+        "predicted_no_loss": 0.6596314746293502,
+        "difference": {
+          "value": -0.10407591907379454,
+          "interval_95": [
+            -0.33443992297382624,
+            0.09868331150481029
+          ],
+          "weeks": 11,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 22,
+        "weeks": 16,
+        "observed_no_loss": 0.7272727272727273,
+        "predicted_no_loss": 0.6629107650317952,
+        "difference": {
+          "value": 0.06436196224093182,
+          "interval_95": [
+            -0.1161713313551829,
+            0.27716175672278043
+          ],
+          "weeks": 16,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | xg_form | against": {
+      "development": {
+        "picks": 268,
+        "weeks": 71,
+        "observed_no_loss": 0.7276119402985075,
+        "predicted_no_loss": 0.7106510226929641,
+        "difference": {
+          "value": 0.0169609176055434,
+          "interval_95": [
+            -0.03675577840752148,
+            0.07097703243709899
+          ],
+          "weeks": 71,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 76,
+        "weeks": 20,
+        "observed_no_loss": 0.9078947368421053,
+        "predicted_no_loss": 0.6982067555906813,
+        "difference": {
+          "value": 0.20968798125142404,
+          "interval_95": [
+            0.14863617986503533,
+            0.27782760277565766
+          ],
+          "weeks": 20,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 110,
+        "weeks": 28,
+        "observed_no_loss": 0.7363636363636363,
+        "predicted_no_loss": 0.6749609496585762,
+        "difference": {
+          "value": 0.06140268670506021,
+          "interval_95": [
+            -0.015809789049115442,
+            0.1393499348397932
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | xg_form | for": {
+      "development": {
+        "picks": 98,
+        "weeks": 50,
+        "observed_no_loss": 0.7448979591836735,
+        "predicted_no_loss": 0.6807534300308528,
+        "difference": {
+          "value": 0.06414452915282078,
+          "interval_95": [
+            -0.03958940764866207,
+            0.15413889215014662
+          ],
+          "weeks": 50,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 40,
+        "weeks": 18,
+        "observed_no_loss": 0.7,
+        "predicted_no_loss": 0.6713490712221019,
+        "difference": {
+          "value": 0.02865092877789808,
+          "interval_95": [
+            -0.09008764974608288,
+            0.13176049858177416
+          ],
+          "weeks": 18,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 49,
+        "weeks": 24,
+        "observed_no_loss": 0.6530612244897959,
+        "predicted_no_loss": 0.6538756709148095,
+        "difference": {
+          "value": -0.0008144464250135135,
+          "interval_95": [
+            -0.1332855778032436,
+            0.12010445353244945
+          ],
+          "weeks": 24,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | second_half | against": {
+      "development": {
+        "picks": 166,
+        "weeks": 64,
+        "observed_no_loss": 0.7771084337349398,
+        "predicted_no_loss": 0.6943559885988848,
+        "difference": {
+          "value": 0.08275244513605488,
+          "interval_95": [
+            0.018122824792222738,
+            0.14488023561521055
+          ],
+          "weeks": 64,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 65,
+        "weeks": 21,
+        "observed_no_loss": 0.7076923076923077,
+        "predicted_no_loss": 0.6765315501042511,
+        "difference": {
+          "value": 0.03116075758805658,
+          "interval_95": [
+            -0.09972141923883864,
+            0.1508791476568887
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 55,
+        "weeks": 24,
+        "observed_no_loss": 0.6545454545454545,
+        "predicted_no_loss": 0.6603019555225689,
+        "difference": {
+          "value": -0.0057565009771142674,
+          "interval_95": [
+            -0.10464270717151258,
+            0.09197337189431029
+          ],
+          "weeks": 24,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | second_half | for": {
+      "development": {
+        "picks": 247,
+        "weeks": 73,
+        "observed_no_loss": 0.7449392712550608,
+        "predicted_no_loss": 0.7047153012596639,
+        "difference": {
+          "value": 0.04022396999539689,
+          "interval_95": [
+            -0.016058867753345713,
+            0.08864953150722404
+          ],
+          "weeks": 73,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 67,
+        "weeks": 21,
+        "observed_no_loss": 0.7611940298507462,
+        "predicted_no_loss": 0.6823550179772077,
+        "difference": {
+          "value": 0.07883901187353863,
+          "interval_95": [
+            -0.05061871536068701,
+            0.1862064817034303
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 85,
+        "weeks": 28,
+        "observed_no_loss": 0.7176470588235294,
+        "predicted_no_loss": 0.6803039398043804,
+        "difference": {
+          "value": 0.03734311901914897,
+          "interval_95": [
+            -0.05222091935975892,
+            0.1265332172847653
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | referee | against": {
+      "development": {
+        "picks": 118,
+        "weeks": 57,
+        "observed_no_loss": 0.711864406779661,
+        "predicted_no_loss": 0.6995279198081684,
+        "difference": {
+          "value": 0.012336486971492595,
+          "interval_95": [
+            -0.06765147778559019,
+            0.08266514511781173
+          ],
+          "weeks": 57,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 16,
+        "weeks": 13,
+        "observed_no_loss": 0.8125,
+        "predicted_no_loss": 0.6749834460841133,
+        "difference": {
+          "value": 0.13751655391588677,
+          "interval_95": [
+            -0.10030341756404847,
+            0.3001509518778464
+          ],
+          "weeks": 13,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 24,
+        "weeks": 19,
+        "observed_no_loss": 0.5833333333333334,
+        "predicted_no_loss": 0.6495195453373768,
+        "difference": {
+          "value": -0.06618621200404338,
+          "interval_95": [
+            -0.26565286773894015,
+            0.10541432084679084
+          ],
+          "weeks": 19,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | referee | for": {
+      "development": {
+        "picks": 122,
+        "weeks": 62,
+        "observed_no_loss": 0.7704918032786885,
+        "predicted_no_loss": 0.6992235756482421,
+        "difference": {
+          "value": 0.07126822763044642,
+          "interval_95": [
+            0.005088286909914005,
+            0.13614546954823753
+          ],
+          "weeks": 62,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 23,
+        "weeks": 14,
+        "observed_no_loss": 0.8260869565217391,
+        "predicted_no_loss": 0.6858100288760514,
+        "difference": {
+          "value": 0.1402769276456878,
+          "interval_95": [
+            0.01908319764896225,
+            0.24791887632696108
+          ],
+          "weeks": 14,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 35,
+        "weeks": 21,
+        "observed_no_loss": 0.6857142857142857,
+        "predicted_no_loss": 0.6648541185760929,
+        "difference": {
+          "value": 0.020860167138192887,
+          "interval_95": [
+            -0.12054310064936898,
+            0.1614655093961873
+          ],
+          "weeks": 21,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": true
+    },
+    "master | dominance | against": {
+      "development": {
+        "picks": 309,
+        "weeks": 72,
+        "observed_no_loss": 0.7249190938511327,
+        "predicted_no_loss": 0.7124529557181795,
+        "difference": {
+          "value": 0.012466138132953199,
+          "interval_95": [
+            -0.03901199463711153,
+            0.06640248812962635
+          ],
+          "weeks": 72,
+          "interval_reading": "spans zero"
+        }
+      },
+      "validation": {
+        "picks": 80,
+        "weeks": 21,
+        "observed_no_loss": 0.825,
+        "predicted_no_loss": 0.7004304478708774,
+        "difference": {
+          "value": 0.12456955212912262,
+          "interval_95": [
+            0.059539204512417496,
+            0.19396578713087473
+          ],
+          "weeks": 21,
+          "interval_reading": "above zero"
+        }
+      },
+      "retrospective": {
+        "picks": 114,
+        "weeks": 28,
+        "observed_no_loss": 0.7105263157894737,
+        "predicted_no_loss": 0.679527618699883,
+        "difference": {
+          "value": 0.030998697089590743,
+          "interval_95": [
+            -0.060718213092451984,
+            0.1178410681859
+          ],
+          "weeks": 28,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    },
+    "master | dominance | for": {
+      "development": {
+        "picks": 80,
+        "weeks": 47,
+        "observed_no_loss": 0.7875,
+        "predicted_no_loss": 0.6689357763636417,
+        "difference": {
+          "value": 0.11856422363635824,
+          "interval_95": [
+            0.014216223348471209,
+            0.21458625764173112
+          ],
+          "weeks": 47,
+          "interval_reading": "above zero"
+        }
+      },
+      "validation": {
+        "picks": 25,
+        "weeks": 16,
+        "observed_no_loss": 0.64,
+        "predicted_no_loss": 0.6667571868230957,
+        "difference": {
+          "value": -0.026757186823095712,
+          "interval_95": [
+            -0.2220776962326848,
+            0.13459746429493194
+          ],
+          "weeks": 16,
+          "interval_reading": "spans zero"
+        }
+      },
+      "retrospective": {
+        "picks": 38,
+        "weeks": 23,
+        "observed_no_loss": 0.5789473684210527,
+        "predicted_no_loss": 0.6333438463624447,
+        "difference": {
+          "value": -0.05439647794139221,
+          "interval_95": [
+            -0.21912229060516114,
+            0.10070487632133304
+          ],
+          "weeks": 23,
+          "interval_reading": "spans zero"
+        }
+      },
+      "reliable": false
+    }
+  },
+  "reliable": [
+    "value shortlist | xi_value | for",
+    "value shortlist | squad_gap | for",
+    "value shortlist | xg_form | for",
+    "value shortlist | dominance | for",
+    "cagey tier | xi_value | for",
+    "cagey tier | squad_gap | for",
+    "cagey tier | xg_form | for",
+    "master | xi_value | for",
+    "master | referee | for"
+  ],
+  "today": {
+    "development": {
+      "picks": 1533,
+      "no_loss_rate": 0.7279843444227005,
+      "return_per_bet": -0.0008219178082191803,
+      "weeks": 106,
+      "weeks_all_15": 99
+    },
+    "validation": {
+      "picks": 315,
+      "no_loss_rate": 0.7492063492063492,
+      "return_per_bet": 0.05088888888888889,
+      "weeks": 22,
+      "weeks_all_15": 20
+    },
+    "retrospective": {
+      "picks": 423,
+      "no_loss_rate": 0.6903073286052009,
+      "return_per_bet": -0.00849646405461268,
+      "weeks": 29,
+      "weeks_all_15": 28
+    }
+  },
+  "list_overlap": 0.9241207047863363,
+  "roles": {
+    "xi_value | drop red": {
+      "development": {
+        "picks_changed": 70,
+        "tiers_changed": 0,
+        "picks": 1532,
+        "no_loss_rate": 0.7251958224543081,
+        "return_per_bet": 0.0007473890339425556,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.00278852196839241,
+            "interval_95": [
+              -0.00997658279209244,
+              0.004343403684703828
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0015693068421617417,
+            "interval_95": [
+              -0.010467124834962288,
+              0.013296592473151875
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 20,
+        "tiers_changed": 0,
+        "picks": 311,
+        "no_loss_rate": 0.729903536977492,
+        "return_per_bet": 0.026157556270096458,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.019302812228857213,
+            "interval_95": [
+              -0.03988233147906584,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.024731332618792432,
+            "interval_95": [
+              -0.057151602971952216,
+              0.007065804275633043
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 21,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -7.868479147941759e-05,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              -0.011494252873563204,
+              0.011494252873563204
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.008417779263133278,
+            "interval_95": [
+              -0.009128550635350412,
+              0.026271452676160798
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "xi_value | green before red": {
+      "development": {
+        "picks_changed": 314,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.7279843444227005,
+        "return_per_bet": 0.028303979125896935,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              -0.015904661361052477,
+              0.01564819657900884
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.02912589693411611,
+            "interval_95": [
+              0.0035764252948885977,
+              0.054495570300394834
+            ],
+            "weeks": 106,
+            "interval_reading": "above zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 76,
+        "tiers_changed": 0,
+        "picks": 315,
+        "no_loss_rate": 0.6888888888888889,
+        "return_per_bet": -0.00963492063492064,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.060317460317460325,
+            "interval_95": [
+              -0.09722222222222221,
+              -0.025475684966130833
+            ],
+            "weeks": 22,
+            "interval_reading": "below zero"
+          },
+          "return": {
+            "value": -0.060523809523809535,
+            "interval_95": [
+              -0.11569401155717764,
+              -0.008662979094076671
+            ],
+            "weeks": 22,
+            "interval_reading": "below zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 81,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6666666666666666,
+        "return_per_bet": -0.033134161133149424,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.023640661938534313,
+            "interval_95": [
+              -0.05673758865248235,
+              0.007092198581560294
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.02463769707853674,
+            "interval_95": [
+              -0.08151015918462384,
+              0.031891671333291904
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "xi_value | no red in the top tier": {
+      "development": {
+        "picks_changed": 0,
+        "tiers_changed": 14,
+        "picks": 1533,
+        "no_loss_rate": 0.7279843444227005,
+        "return_per_bet": -0.0008219178082191803,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 0,
+        "tiers_changed": 2,
+        "picks": 315,
+        "no_loss_rate": 0.7492063492063492,
+        "return_per_bet": 0.05088888888888889,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 0,
+        "tiers_changed": 3,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -0.00849646405461268,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "squad_gap | drop red": {
+      "development": {
+        "picks_changed": 9,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.726027397260274,
+        "return_per_bet": -0.004406392694063931,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.001956947162426559,
+            "interval_95": [
+              -0.0046389875742229355,
+              0.0006566096032538909
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.0035844748858447485,
+            "interval_95": [
+              -0.008544270117478162,
+              0.0010128306341224674
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 3,
+        "tiers_changed": 0,
+        "picks": 314,
+        "no_loss_rate": 0.7484076433121019,
+        "return_per_bet": 0.04748407643312101,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.0007987058942473535,
+            "interval_95": [
+              -0.0028489340647916556,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.003404812455767861,
+            "interval_95": [
+              -0.010136607260722547,
+              0.0003973509933774752
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 1,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6926713947990544,
+        "return_per_bet": -0.004954618006368054,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0023640661938534313,
+            "interval_95": [
+              0.0,
+              0.007299270072992803
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.003541846048244629,
+            "interval_95": [
+              0.0,
+              0.010935772835091083
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "squad_gap | green before red": {
+      "development": {
+        "picks_changed": 86,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.7292889758643183,
+        "return_per_bet": 0.00555772994129158,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.001304631441617743,
+            "interval_95": [
+              -0.007838656408877936,
+              0.010146977450532937
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.006379647749510766,
+            "interval_95": [
+              -0.007520020568299299,
+              0.019809131605162785
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 24,
+        "tiers_changed": 0,
+        "picks": 315,
+        "no_loss_rate": 0.7555555555555555,
+        "return_per_bet": 0.06977777777777777,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.006349206349206327,
+            "interval_95": [
+              -0.012751507993419661,
+              0.02547770700636942
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.018888888888888893,
+            "interval_95": [
+              -0.01307014280154201,
+              0.050209096337579646
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 13,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6950354609929078,
+        "return_per_bet": 0.0037728445145311707,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.004728132387706863,
+            "interval_95": [
+              -0.006896551724137945,
+              0.01654846335697402
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.012269308569143855,
+            "interval_95": [
+              -0.005915581465739599,
+              0.03226284437702945
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "squad_gap | no red in the top tier": {
+      "development": {
+        "picks_changed": 0,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.7279843444227005,
+        "return_per_bet": -0.0008219178082191803,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 0,
+        "tiers_changed": 0,
+        "picks": 315,
+        "no_loss_rate": 0.7492063492063492,
+        "return_per_bet": 0.05088888888888889,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 0,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -0.00849646405461268,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "xg_form | drop red": {
+      "development": {
+        "picks_changed": 267,
+        "tiers_changed": 0,
+        "picks": 1532,
+        "no_loss_rate": 0.716710182767624,
+        "return_per_bet": 0.013642297650130551,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.011274161655076553,
+            "interval_95": [
+              -0.025597593147210256,
+              0.003255261349755628
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.014464215458349727,
+            "interval_95": [
+              -0.006922977817861279,
+              0.03658603224868626
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 74,
+        "tiers_changed": 0,
+        "picks": 313,
+        "no_loss_rate": 0.65814696485623,
+        "return_per_bet": -0.04619808306709265,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.09105938435011918,
+            "interval_95": [
+              -0.12323942339269561,
+              -0.060633715100253095
+            ],
+            "weeks": 22,
+            "interval_reading": "below zero"
+          },
+          "return": {
+            "value": -0.09708697195598154,
+            "interval_95": [
+              -0.14597610246564444,
+              -0.05128724418266517
+            ],
+            "weeks": 22,
+            "interval_reading": "below zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 110,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6572104018912529,
+        "return_per_bet": -0.019804743143950095,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.03309692671394804,
+            "interval_95": [
+              -0.06206896551724139,
+              -0.00243136442856897
+            ],
+            "weeks": 29,
+            "interval_reading": "below zero"
+          },
+          "return": {
+            "value": -0.011308279089337401,
+            "interval_95": [
+              -0.05956577189282135,
+              0.04006351548853976
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "xg_form | green before red": {
+      "development": {
+        "picks_changed": 483,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.7129810828440966,
+        "return_per_bet": 0.03051859099804305,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.015003261578603988,
+            "interval_95": [
+              -0.03656189865298265,
+              0.005424469847180494
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.031340508806262234,
+            "interval_95": [
+              -0.0007736934779812794,
+              0.061837892242340896
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 108,
+        "tiers_changed": 0,
+        "picks": 315,
+        "no_loss_rate": 0.7142857142857143,
+        "return_per_bet": 0.05703174603174603,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.03492063492063491,
+            "interval_95": [
+              -0.0696969696969697,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.006142857142857137,
+            "interval_95": [
+              -0.058718465045592694,
+              0.07131074051220643
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 149,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6572104018912529,
+        "return_per_bet": -0.004649771776330358,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.03309692671394804,
+            "interval_95": [
+              -0.07591198926084407,
+              0.010061792412064443
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.003846692278282338,
+            "interval_95": [
+              -0.06954670979830138,
+              0.0761495378475769
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "xg_form | no red in the top tier": {
+      "development": {
+        "picks_changed": 0,
+        "tiers_changed": 78,
+        "picks": 1533,
+        "no_loss_rate": 0.7279843444227005,
+        "return_per_bet": -0.0008219178082191803,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 0,
+        "tiers_changed": 23,
+        "picks": 315,
+        "no_loss_rate": 0.7492063492063492,
+        "return_per_bet": 0.05088888888888889,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 0,
+        "tiers_changed": 17,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -0.00849646405461268,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "referee | drop red": {
+      "development": {
+        "picks_changed": 118,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.7221135029354208,
+        "return_per_bet": 0.0026744944553163687,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.005870841487279788,
+            "interval_95": [
+              -0.014514203856345855,
+              0.002589080658658868
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0034964122635355553,
+            "interval_95": [
+              -0.009552891220182349,
+              0.01585350360638767
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 15,
+        "tiers_changed": 0,
+        "picks": 314,
+        "no_loss_rate": 0.7292993630573248,
+        "return_per_bet": 0.02277070063694266,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.01990698614902442,
+            "interval_95": [
+              -0.03974357960377383,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.02811818825194622,
+            "interval_95": [
+              -0.05837940865859151,
+              0.0015316979655158438
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 24,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -0.004149776577609286,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              -0.014184397163120588,
+              0.014598540145985384
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0043466874770034004,
+            "interval_95": [
+              -0.018017001338502273,
+              0.02847727219319028
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "referee | green before red": {
+      "development": {
+        "picks_changed": 363,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.6966731898238747,
+        "return_per_bet": -0.01330724070450098,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.03131115459882583,
+            "interval_95": [
+              -0.04765367020557796,
+              -0.014393061771201454
+            ],
+            "weeks": 106,
+            "interval_reading": "below zero"
+          },
+          "return": {
+            "value": -0.012485322896281799,
+            "interval_95": [
+              -0.03688742806725711,
+              0.012472665608341857
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 71,
+        "tiers_changed": 0,
+        "picks": 315,
+        "no_loss_rate": 0.7365079365079366,
+        "return_per_bet": 0.06634920634920634,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.012698412698412653,
+            "interval_95": [
+              -0.04848800505050503,
+              0.021276595744680774
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.015460317460317445,
+            "interval_95": [
+              -0.04213622428797468,
+              0.07445189393939386
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 72,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6832151300236406,
+        "return_per_bet": -0.003065425491337378,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.007092198581560294,
+            "interval_95": [
+              -0.03309692671394793,
+              0.01892633431692287
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.005431038563275295,
+            "interval_95": [
+              -0.03862326810992386,
+              0.05095940576369997
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "referee | no red in the top tier": {
+      "development": {
+        "picks_changed": 0,
+        "tiers_changed": 25,
+        "picks": 1533,
+        "no_loss_rate": 0.7279843444227005,
+        "return_per_bet": -0.0008219178082191803,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 0,
+        "tiers_changed": 4,
+        "picks": 315,
+        "no_loss_rate": 0.7492063492063492,
+        "return_per_bet": 0.05088888888888889,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 0,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -0.00849646405461268,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "dominance | drop red": {
+      "development": {
+        "picks_changed": 308,
+        "tiers_changed": 0,
+        "picks": 1532,
+        "no_loss_rate": 0.7160574412532638,
+        "return_per_bet": 0.019869451697127942,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.011926903169436787,
+            "interval_95": [
+              -0.0275974141549961,
+              0.004343676420193741
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.02069136950534712,
+            "interval_95": [
+              -0.0038725714353144884,
+              0.046484154975165504
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 79,
+        "tiers_changed": 0,
+        "picks": 314,
+        "no_loss_rate": 0.6719745222929936,
+        "return_per_bet": -0.026974522292993637,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.07723182691335562,
+            "interval_95": [
+              -0.10904968704331762,
+              -0.04545352857433391
+            ],
+            "weeks": 22,
+            "interval_reading": "below zero"
+          },
+          "return": {
+            "value": -0.07786341118188252,
+            "interval_95": [
+              -0.1294679799163594,
+              -0.02650543593283883
+            ],
+            "weeks": 22,
+            "interval_reading": "below zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 114,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6548463356973995,
+        "return_per_bet": -0.018320060718685992,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.03546099290780147,
+            "interval_95": [
+              -0.06898556535685649,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.009823596664073295,
+            "interval_95": [
+              -0.06415129734503991,
+              0.048290298693729396
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "dominance | green before red": {
+      "development": {
+        "picks_changed": 502,
+        "tiers_changed": 0,
+        "picks": 1533,
+        "no_loss_rate": 0.6986301369863014,
+        "return_per_bet": 0.013431180691454662,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.02935420743639916,
+            "interval_95": [
+              -0.04957737291327876,
+              -0.009644914515505653
+            ],
+            "weeks": 106,
+            "interval_reading": "below zero"
+          },
+          "return": {
+            "value": 0.014253098499673843,
+            "interval_95": [
+              -0.014145114942528732,
+              0.04321742890638374
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 128,
+        "tiers_changed": 0,
+        "picks": 315,
+        "no_loss_rate": 0.707936507936508,
+        "return_per_bet": 0.06228571428571428,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.041269841269841234,
+            "interval_95": [
+              -0.08253968253968258,
+              0.0031748559296330956
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.011396825396825384,
+            "interval_95": [
+              -0.07019311846689892,
+              0.097260119047619
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 129,
+        "tiers_changed": 0,
+        "picks": 423,
+        "no_loss_rate": 0.6572104018912529,
+        "return_per_bet": -0.01542866540217805,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": -0.03309692671394804,
+            "interval_95": [
+              -0.07055961070559613,
+              0.0045977011494253706
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": -0.006932201347565364,
+            "interval_95": [
+              -0.06385902951873039,
+              0.05020108330863771
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    },
+    "dominance | no red in the top tier": {
+      "development": {
+        "picks_changed": 0,
+        "tiers_changed": 88,
+        "picks": 1533,
+        "no_loss_rate": 0.7279843444227005,
+        "return_per_bet": -0.0008219178082191803,
+        "weeks": 106,
+        "weeks_all_15": 99,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 106,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "validation": {
+        "picks_changed": 0,
+        "tiers_changed": 20,
+        "picks": 315,
+        "no_loss_rate": 0.7492063492063492,
+        "return_per_bet": 0.05088888888888889,
+        "weeks": 22,
+        "weeks_all_15": 20,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 22,
+            "interval_reading": "spans zero"
+          }
+        }
+      },
+      "retrospective": {
+        "picks_changed": 0,
+        "tiers_changed": 22,
+        "picks": 423,
+        "no_loss_rate": 0.6903073286052009,
+        "return_per_bet": -0.00849646405461268,
+        "weeks": 29,
+        "weeks_all_15": 28,
+        "minus_today": {
+          "no_loss": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          },
+          "return": {
+            "value": 0.0,
+            "interval_95": [
+              0.0,
+              0.0
+            ],
+            "weeks": 29,
+            "interval_reading": "spans zero"
+          }
+        }
+      }
+    }
+  }
+}
