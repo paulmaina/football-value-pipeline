@@ -13,7 +13,7 @@ A standalone, provider-independent Python application that collects fixture-leve
 | Capability | Status | Notes |
 |---|---|---|
 | Match detail retrieval | ✅ Working | Via public SSR match pages, always `/match/<id>` (see "Fetching a match by its ID") |
-| Fixture discovery via sitemap | ✅ Working | Public XML sitemaps at `/sitemap/en/matches.xml` |
+| Fixture discovery | ✅ Working | Each competition's public fixtures page `/leagues/<id>/fixtures/<slug>` (see "Collect a League Season") |
 | xG and xGA | ✅ Available | From `content.stats.Periods` or derived from shotmap |
 | Team form and recent results | ✅ Available | From `content.matchFacts.teamForm` |
 | Team statistics | ✅ Available | Possession, shots, corners, passes, etc. |
@@ -38,9 +38,9 @@ A standalone, provider-independent Python application that collects fixture-leve
 
 ### Fetching a match by its ID
 
-Every match is fetched from `https://www.fotmob.com/match/<id>`, built from the match ID whatever URL was given (FotMob integration step 2b, 1 Dec 2026). The listing and sitemap form `/matches/<slug>/<code>#<id>` does not work: the `#<id>` fragment never reaches the server, which serves the team pair's latest or next meeting instead (on the 1 Dec 2026 probe runs, 112 of 186 pages were another match). On 1 Dec 2026 `/match/<id>` served exactly the requested match for 4193490, 4216402 and 4257112 (Next.js route `/match/[matchId]`, HTTP 200, no redirect), while `/matches/<slug>/<code>?matchId=<id>` still served the pair's next meeting.
+Every match is fetched from `https://www.fotmob.com/match/<id>`, built from the match ID whatever URL was given (FotMob integration step 2b, 1 Dec 2026). The listing and sitemap form `/matches/<slug>/<code>#<id>` does not work: the `#<id>` fragment never reaches the server, which serves the team pair's latest or next meeting instead (on the 1 Dec 2026 probe runs, since retired, 112 of 186 pages were another match). On 1 Dec 2026 `/match/<id>` served exactly the requested match for 4193490, 4216402 and 4257112 (Next.js route `/match/[matchId]`, HTTP 200, no redirect), while `/matches/<slug>/<code>?matchId=<id>` still served the pair's next meeting.
 
-Every fetch is verified: the page's `general.matchId` must equal the ID requested. On a mismatch the collector records `served_other_match` (requested ID, served ID, served kickoff, action) in the index (`served_other_match`, keyed by the requested ID), the command's JSON summary and the coverage report; the requested match gets no record, no checkpoint completion and no coverage or probe count, and it is not retried in the same run. The served page is kept, under its own ID, only when it is a finished match in one of our competitions; an unfinished page or another competition's is discarded. A page without `general.matchId` is a failed fixture.
+Every fetch is verified: the page's `general.matchId` must equal the ID requested. On a mismatch the collector records `served_other_match` (requested ID, served ID, served kickoff, action) in the index (`served_other_match`, keyed by the requested ID), the command's JSON summary and the coverage report; the requested match gets no record, no checkpoint completion and no coverage count, and it is not retried in the same run. The served page is kept, under its own ID, only when it is a finished match in one of our competitions; an unfinished page or another competition's is discarded. A page without `general.matchId` is a failed fixture.
 
 Competitions are identified by number, never by name: each record's `league_season.league_key` is the `league_registry.py` key whose `fotmob_id` equals the page's `parentLeagueId` (its `leagueId` when it has no parent), so "Super Lig" / "Süper Lig", "Champions League Grp. B" or "Europa League Final Stage" and a season's own league ID (Eredivisie 2026/2027 is 937276 under parent 57) all map correctly. A record whose number is not one of ours keeps `league_key` null and is listed under "Competitions" in the coverage report.
 
@@ -53,8 +53,8 @@ Data is extracted from the `__NEXT_DATA__` JSON embedded in FotMob's public serv
 3. Does **not** spoof browser fingerprints or user-agent strings
 4. Respects rate limiting: an idle gap of 1 to 2 seconds between one response and the next request (1 s plus up to 1 s of uniform random jitter); a robots.txt `Crawl-delay`, if longer, wins
    - Backs off when the site looks strained: a response slower than 3 s, a 5xx or a network error doubles the gap for the rest of the run (up to 8 s); retries use exponential backoff with jitter and honour `Retry-After`
-   - Stops early instead of pressing on: after 3 failed fixtures in a row, or at the run's request budget (150 by default, robots.txt included); only the local one-time backfill has no budget (see "Running the full backfill")
-   - Never rotates user agents, uses proxies or otherwise disguises itself; the manual workflow also refuses a new collection within 10 minutes of the last one published
+   - Stops early instead of pressing on: after 3 failed fixtures in a row, or at the run's request budget (150 by default, robots.txt included; every run has one). Only the weekly top-up may raise it, to what its backlog needs plus a margin and never above the hard cap of 600 (see "Automation")
+   - Never rotates user agents, uses proxies or otherwise disguises itself; no collection starts within 10 minutes of the last one published (the scheduled top-up waits the cool-down out, a manual run is refused, the forecast run's refresh skips)
 5. Respects robots.txt programmatically before each request
 6. Fails closed if robots.txt cannot be verified
 7. Stops immediately on HTTP 401, 403, 429, or any CAPTCHA/anti-bot challenge
@@ -71,7 +71,7 @@ Data is extracted from the `__NEXT_DATA__` JSON embedded in FotMob's public serv
 ### Setup
 
 The collector lives in `fotmob_collector/` at the repository root. Every command below runs from that folder,
-as the manual workflow (`.github/workflows/collect-fotmob.yml`) does, so `data/` means `fotmob_collector/data/`.
+as the workflows (`.github/workflows/collect-fotmob.yml`, `scheduled-forecasts.yml`) do, so `data/` means `fotmob_collector/data/`.
 
 ```bash
 # From the repository root
@@ -107,23 +107,6 @@ python -m football_research.fotmob_research collect-fixture --fixture 4506398 45
 python -m football_research.fotmob_research collect-fixture --fixture 4506398 --force
 ```
 
-### Discover and Collect from Sitemap
-
-```bash
-# Discover 5 matches from FotMob's public sitemap and collect them
-python -m football_research.fotmob_research collect-sitemap --limit 5
-
-# Use a specific sub-sitemap index
-python -m football_research.fotmob_research collect-sitemap --limit 10 --sitemap-index 2
-```
-
-### Collect by Date (requires a local listing file)
-
-```bash
-# Date-based SSR discovery is unavailable on FotMob; supply a local listing JSON
-python -m football_research.fotmob_research collect-date --date 20261130 --listing-file matches_20261130.json
-```
-
 ### Collect a League Season
 
 ```bash
@@ -134,81 +117,42 @@ python -m football_research.fotmob_research collect-league --league EPL --season
 
 The league's identity (`fotmob_id`, `fotmob_slug`, `fotmob_name`, season format) comes from `league_registry.py` at the repository root, confirmed on 1 Dec 2026 from each league's public FotMob page. The command reads the public fixtures page `/leagues/<id>/fixtures/<slug>?season=2024-2025` (then `?season=2024/2025` if FotMob serves another season; the page's own season label is always checked), lists every match with its kickoff and status (UEFA knockout matches come from the page's bracket), and keeps only matches of that league and season; each is fetched from `/match/<id>`, never the page's own match links. The list is stored in `data/checkpoints/league_<key>_<season>.json`, so the next run resumes where this one stopped: matches the checkpoint completed, and stored finished matches that already meet the coverage profile (`--profile`, default `backfill`), are skipped unless `--force`. A stored list is reused while every match on it is settled (finished, postponed or cancelled) or it is younger than `--stale-hours`. Matches are fetched through the usual collector (deduplication, freshness, request budget, politeness rules).
 
-### Probe Field Coverage by League and Season
+### Weekly Top-up (current seasons)
 
 ```bash
-# For each league and season: up to 5 finished matches spread across the season
-python -m football_research.fotmob_research probe --leagues EPL,LaLiga --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --per-season 5
+# The current season of all ten competitions: finished matches not yet stored, resuming from the checkpoints
+python -m football_research.fotmob_research top-up
+# Only some competitions
+python -m football_research.fotmob_research top-up --leagues EPL,UCL
 ```
 
-Writes `data/reports/probe_report.json` and `probe_report.md`: for each league and season, how many of the sampled matches carry xG, xGOT, shots, shots on target, big chances, possession, team statistics, lineups, unavailable players and player statistics. Results merge across runs (a run replaces only the league-seasons it probed), so the probe can be split by league to stay within the 150-request budget: a league-season costs at most two page requests plus its sampled matches. Matches already stored are not fetched again, and the league-season fixture list is shared with `collect-league`. `--leagues all` probes every registry league; a run that reaches the request budget still writes what it probed and exits 2.
+Reads each competition's current fixtures page (one request each; the stored list is refreshed), then runs `collect-league --finished-only` (profile `backfill`) for the current season, and for an older season of a competition whose stored list still misses finished matches. When every match of a competition's latest listed season is settled, it also tries the next season, so the rollover in summer needs nothing by hand (a season FotMob does not list yet is noted, "next season: not listed yet", and tried again the next week). Matches already stored that meet the profile are skipped. `top-up` has no `--max-requests`: its budget is 150 unless the backlog needs more, and then it is the fixture pages plus the missing finished matches plus robots.txt, plus a margin (the larger of 10 and 10% of that), never above the hard cap of 600 (`fotmob_automation_config.json` `top_up`). A raised budget is logged on stderr ("FotMob top-up: budget raised from 150 to N ..."), in the run's job summary and in `data/reports/top_up_report.{json,md}`, which also lists, per competition and season, the matches listed, finished, already stored, fetched, stored now and left. Reaching the budget is a normal end: what is left is fetched the next week.
+
+### Forecast-run Look-ahead Refresh
+
+```bash
+python -m football_research.fotmob_research refresh-lookahead --lookahead-file ../football_output_v2/raw/all_leagues_predictions.csv
+```
+
+Decides from what is stored, without a request, whether anything needs fetching: every match of the ten competitions kicking off in the next 48 hours (from the stored fixture lists, plus any forecast fixture no stored list matches, which makes it read every current list) needs a pre-kickoff capture made at most 12 hours ago, or, within 3 hours of kickoff, at most 1 hour ago or one that already has a confirmed lineup; every match that kicked off between 7 days and 150 minutes ago must be stored as finished. When everything is fresh it makes no request. Otherwise it runs `collect-upcoming` over the competitions it needs (fresh captures are skipped), then fetches the missing finished matches, within 150 requests and `--wall-clock-minutes` (10): no new fetch starts after the cap. The forecast run calls it through `fotmob_refresh.py` (see "Automation").
 
 ### Collect Upcoming Matches (pre-kickoff captures)
 
 ```bash
-# Every match of the ten competitions kicking off within the next 24 hours (1 to 48)
-python -m football_research.fotmob_research collect-upcoming --hours 24
+# Every match of the ten competitions kicking off within the next 48 hours (1 to 48; default 48)
+python -m football_research.fotmob_research collect-upcoming --hours 48
 ```
 
-Reads each competition's public fixtures page for its current season (one request each, no `?season=`), keeps the matches not yet started, finished, postponed or cancelled whose kickoff falls in the window, and fetches them from `/match/<id>`, soonest first. Each page captured before kickoff appends one line to `../.football_cache/fotmob/prematch/<yyyy-mm>.jsonl` with `captured_at_utc`, `minutes_before_kickoff`, the absences (`injured`, `suspended`, `doubtful`), the lineup status and the lineup lists (`lineups`: each side's formation and starters; prematch schema `fotmob-prematch-2`). xG and statistics do not exist before kickoff. It runs within the normal request budget: matches the budget cannot reach are listed as `deferred_for_budget`, and a failed capture is reported, never stored. The manual workflow offers it as `collect-upcoming` (the limit input is the number of hours, 1 to 48).
+Reads each competition's public fixtures page for its current season (one request each, no `?season=`), keeps the matches not yet started, finished, postponed or cancelled whose kickoff falls in the window, and fetches them from `/match/<id>`, soonest first. Each page captured before kickoff appends one line to `../.football_cache/fotmob/prematch/<yyyy-mm>.jsonl` with `captured_at_utc`, `minutes_before_kickoff`, the absences (`injured`, `suspended`, `doubtful`), the lineup status and the lineup lists (`lineups`: each side's formation and starters; prematch schema `fotmob-prematch-2`). xG and statistics do not exist before kickoff. It runs within the normal request budget: matches the budget cannot reach are listed as `deferred_for_budget`, and a failed capture is reported, never stored. The workflow offers it as `collect-upcoming` (the limit input is the number of hours, 1 to 48).
 
-### Running the full backfill (local only)
+### Automation (3 Dec 2026)
 
-The one-time backfill of 2023/24 to 2026/27 runs on Paul's PC in one continuous run with no daily cap (Paul's decision 3, 1 Dec 2026; `docs/plan.md` Phase 9 step 5). It never runs in the workflow, and the workflow cannot run while it does.
+FotMob collection runs on its own (Paul, 3 Dec 2026; `docs/plan.md`, Decisions, "FotMob automated (3 Dec 2026)"). Settings in `fotmob_automation_config.json` at the repository root. Nothing live reads FotMob data: every forecast, probability, shortlist, master pick and grade is the same with or without it.
 
-What it does: every competition in this order, Eredivisie, PrimeiraLiga, SuperLig, EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL; for each, every season given, finished matches only, through `collect-league`. There is no request budget; every other politeness rule stays (1 to 2 s between one response and the next request, a longer robots.txt Crawl-delay wins, the gap doubles on slow answers or 5xx up to 8 s, Retry-After honoured on retries, robots.txt checked, never `/api/*` or `/auth/*`, one honest user agent, every match fetched from `/match/<id>` and kept only when it is that match). It stops on HTTP 401/403/429 or after 3 failed matches in a row. After each competition-season it writes that season's compact export and updates `data/reports/backfill_progress.md`; with `--publish` it publishes to main at the start, after each competition, on a stop and at the end. At the end it checks coverage (`report --check --profile backfill`: history only; recent matches are reported under `current`, never a reason for it to fail), refreshes `data/reports/unresolved_teams.md` and prints a summary.
-
-Raw pages are kept gzip-compressed under `data/raw/fotmob/<id>.json.gz` (`--raw gz`, the default; `--raw none` keeps none), so `renormalize` can rebuild every record later without asking FotMob again. `data/raw/` is git-ignored and never published; the progress file shows how much disk it uses.
-
-At roughly 2 to 3 seconds a match, around 12,000 matches take most of a day. The progress file's "Est. left" column updates after every competition-season.
-
-**1. Before you start** (PowerShell):
-
-```powershell
-cd "K:\Betting Pipeline\FVP_v2"
-git checkout main
-git pull
-git status            # should say "nothing to commit, working tree clean"
-python --version      # 3.10 or later
-```
-
-On GitHub, check the Actions tab: no "Collect FotMob research data (manual)" run should be in progress. The backfill refuses to start if a FotMob run published to main in the last 10 minutes, if this checkout is behind main's FotMob data (pull again), or if another backfill holds the lock.
-
-Keep the PC on mains power and stop it sleeping for the run: Settings > System > Power & battery > Screen and sleep > "When plugged in, put my device to sleep after" > Never. Or in PowerShell, `powercfg /change standby-timeout-ac 0` now and `powercfg /change standby-timeout-ac 30` afterwards. Pause Windows Update for the day so it does not restart the PC.
-
-**2. Start the backfill:**
-
-```powershell
-cd "K:\Betting Pipeline\FVP_v2\fotmob_collector"
-python -m football_research.fotmob_research backfill --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --publish
-```
-
-Its first publication commits `fotmob_collector/data/backfill.lock` to main. While it is there, the manual workflow refuses every command and says a local backfill holds the lock, and only this backfill can publish FotMob data.
-
-**3. If it stops**, it saves what it collected, publishes it (with `--publish`), prints the reason and the exact command to resume, and exits non-zero (`$LASTEXITCODE` is 2, or 130 after Ctrl+C). The lock stays on main. To resume, run the same command again from `fotmob_collector`:
-
-```powershell
-python -m football_research.fotmob_research backfill --seasons 2023/2024,2024/2025,2025/2026,2026/2027 --publish
-```
-
-Matches already stored are skipped and each league-season continues from its checkpoint, so nothing is fetched twice. After HTTP 403 or 429, wait before resuming: at least the Retry-After it printed, and a few hours if it gave none. After 3 failed matches in a row, wait 30 minutes. A Ctrl+C can be resumed straight away. If the backfill is abandoned for good, release the lock so the workflow can run again (this also publishes what is stored):
-
-```powershell
-python -m football_research.fotmob_research backfill --release-lock
-```
-
-**4. What to check in `fotmob_collector/data/reports/backfill_progress.md`** (also on GitHub after each publication): one row per competition and season, with status (`done`, `in_progress`, `stopped`, `unavailable` when FotMob has no such season, `pending`), finished matches listed, stored, failed, served_other_match (the page served another match; retried on the next run), elapsed time and estimated time left. Above the table: the latest run's outcome and reason, total requests, average seconds a match, the resume command and raw disk use. Stored should reach Listed in every row. A few failed or served_other_match rows are retried on the next run; many in one row point to a problem worth a look before resuming.
-
-**5. When it finishes**, it prints a summary (matches stored per competition and season, failures, requests, duration, the backfill coverage verdict) and its last publication removes the lock from main. Its publications were made from a separate worktree, so bring this checkout level with main (the same files are already there):
-
-```powershell
-cd "K:\Betting Pipeline\FVP_v2"
-git stash push --include-untracked -- fotmob_collector .football_cache/fotmob
-git pull
-git stash drop
-```
-
-Exit code 3 means everything was collected and published but the backfill coverage requirements were not met; `data/reports/coverage_report.md` lists the matches and the fields they miss.
+- **Weekly top-up**: `.github/workflows/collect-fotmob.yml` runs `top-up` every Tuesday at 02:15 UTC, after the weekend's and Monday's matches and before the 05:45 forecast run. It waits out the 10-minute cool-down when the last publication was recent, seeds the team aliases, writes the compact export and the coverage report (`report --check --profile backfill`), and publishes through `publish_fotmob_data.py` ("weekly top-up").
+- **Forecast-run refresh**: the daily forecast run (`.github/workflows/scheduled-forecasts.yml`) has a "FotMob look-ahead refresh" job: `fotmob_refresh.py refresh` runs `refresh-lookahead` (150 requests, 10 minutes), seeds the aliases, writes the export and publishes ("forecast look-ahead refresh"), so the captures are on main before the forecast reads it. It never fails: every outcome is one line in the job summary, "FotMob: fresh (...)", "FotMob: refreshed (...)" or "FotMob: not refreshed (<reason>)". The forecast job waits for it at most 15 minutes (`fotmob_refresh.py wait`) and then goes ahead whatever happened; a refresh that finishes after that publishes nothing, so it never disturbs the forecast's own push.
+- **One writer at a time**: the top-up, the refresh and manual runs share the concurrency group `fotmob-collection`.
+- **Manual runs**: the workflow's Run workflow button (workflow_dispatch) offers top-up, collect-fixture, update-fixtures, collect-league, collect-upcoming and report, validated by `fotmob_run_args.py`. The commands probe, collect-sitemap, collect-date, migrate-store and backfill were retired on 3 Dec 2026 and are refused.
 
 ### Ingest a Previously Saved Raw JSON File
 
@@ -243,7 +187,7 @@ python -m football_research.fotmob_research report --check --profile backfill
 - **current (upcoming and recent)**: matches kicking off within the next `current_upcoming_hours` (48) or kicked off within the last `current_recent_days` (7), both edges inside. FotMob's page has no full-time timestamp, so a finished match's kickoff stands in for when it finished; a record without a kickoff (a failed fetch) is placed by when it was fetched. Judged by the `current` profile.
 - **backfill (history)**: every other stored match, judged by the `backfill` profile (the model's fields only).
 
-Every report gives both verdicts, e.g. `current (upcoming and recent): MET, 3 matches` and `backfill (history): NOT MET, 12000 matches` (in the Markdown, on stderr and as `requirements_scopes` in the printed JSON). `report --profile <name>` (default `current`) only picks which verdict is the report's own, the one `--check` fails on: `current` for collect-fixture, collect-upcoming, update-fixtures and collect-sitemap; `backfill` for collect-league, backfill and probe (the manual workflow does this unless its coverage-profile input says otherwise; a probe never fails on coverage). So an old match missing player statistics cannot fail a collect-upcoming run, and a match finished three days ago missing xG does. A history match missing a field only `current` requires is listed under **Information** (counted by field, the most recent 25 listed), never as a failure. A scope with no stored match is **NO MATCHES**: nothing to check there.
+Every report gives both verdicts, e.g. `current (upcoming and recent): MET, 3 matches` and `backfill (history): NOT MET, 12000 matches` (in the Markdown, on stderr and as `requirements_scopes` in the printed JSON). `report --profile <name>` (default `current`) only picks which verdict is the report's own, the one `--check` fails on: `current` for collect-fixture, collect-upcoming and update-fixtures; `backfill` for top-up and collect-league (the workflow does this unless its coverage-profile input says otherwise). So an old match missing player statistics cannot fail a collect-upcoming run, and a match finished three days ago missing xG does. A history match missing a field only `current` requires is listed under **Information** (counted by field, the most recent 25 listed), never as a failure. A scope with no stored match is **NO MATCHES**: nothing to check there.
 
 **current** (today's rule, for upcoming and recent fixtures):
 
@@ -255,7 +199,7 @@ Every report gives both verdicts, e.g. `current (upcoming and recent): MET, 3 ma
 - **Post-match**: match ID, league, season, kickoff, home and away team, status, goals, xG, xGA and team statistics. Everything else is reported, not required.
 - **Pre-match**: identity and status only.
 
-The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives both verdicts and lists, per scope, every fixture that misses a required field (marked as failing this run or not). `report --check` exits with code 3 when the verdict of its own profile's scope is NOT MET (the manual workflow then fails after publishing). With no fixtures stored the verdict is **NO FIXTURES STORED**: nothing to check, so `report --check` exits 0 and says so. A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
+The report's Key Feature Availability and Per-Field Coverage tables show each field's requirement status, and a **Coverage Requirements** section gives both verdicts and lists, per scope, every fixture that misses a required field (marked as failing this run or not). `report --check` exits with code 3 when the verdict of its own profile's scope is NOT MET (the workflow then fails after publishing). With no fixtures stored the verdict is **NO FIXTURES STORED**: nothing to check, so `report --check` exits 0 and says so. A team whose lineup block lists no absences counts as a known zero for injuries and suspensions; a page without a lineup block is missing them. FotMob's pages carry no season, so the season is derived from the kickoff date (July to June, or the calendar year for leagues such as MLS) and flagged as derived in `field_provenance`.
 
 `update-fixtures` refreshes fixtures in the look-ahead first, then records that miss a required field (for example a match stored before kickoff that has finished since), then stale or failed ones. `renormalize` re-extracts every stored raw payload with the current rules without any request.
 
@@ -295,9 +239,6 @@ python -m football_research.fotmob_research export-features
 
 # Rebuild every compact file from the store alone (no collector, no HTTP client); removes files the store no longer supports
 python -m football_research.fotmob_research export-features --from-store
-
-# Compress any plain .json record into its league-season .json.gz (adds field_timing if missing)
-python -m football_research.fotmob_research migrate-store
 ```
 
 **Compact export.** One line per finished match in one of our competitions, sorted by kickoff then match ID; the same store always gives byte-identical files (LF, UTF-8, keys in allowlist order). Fields come from an explicit allowlist only (`features.ALLOWED_KEYS`): `schema_version`, `match_id`, `league_key`, `fotmob_league_id`, `season`, `kickoff_utc`, `round`, home/away FotMob team IDs and names, home/away pipeline team names, a `post_match` block (goals, xG, xGOT, shots, shots on target, big chances, big chances missed, possession, corners, fouls, yellow and red cards, home and away each) and `source_collected_at_utc` (when the page was fetched). A value the record lacks stays null, never zero. Nothing odds-like is exported: a key matching odds, probability, prediction, momentum or bet is refused before a line is written. About 0.9 KB a match.
@@ -306,7 +247,7 @@ python -m football_research.fotmob_research migrate-store
 
 **Per-field timing.** Each normalised record carries `field_timing`: the capture time, kickoff, minutes before kickoff, and each field's phase. Goals, xG, team and player statistics are `post_match`. Absences, suspensions, lineups, form, recent results, team news and head-to-head are `pre_match` only when the page was captured before kickoff; read from a page captured at or after kickoff they are `captured_after_kickoff` (`unknown` without a capture or kickoff time). A pre-kickoff capture also appends one line to `../.football_cache/fotmob/prematch/<yyyy-mm>.jsonl` (month of the capture; append-only): match ID, league, team IDs, capture time, minutes before kickoff, `injured` (every absence that is neither a suspension nor doubtful, with FotMob's reason), `suspended`, `doubtful` (expected return "Doubtful") and `lineup` (`confirmed`, `predicted` or null). Lists from a finished page stay in the record, marked, and never go to prematch.
 
-The manual workflow runs `seed-team-aliases` and `export-features` after collecting and before publishing; `publish_fotmob_data.py` publishes the compressed records, index, reports, checkpoints, the compact export, the prematch captures and the alias file. The alias file is merged into main's rather than copied over it (an alias added on main during a run survives; a reviewed entry beats an exact one; two different reviewed entries stop the publication), and the compact export is rebuilt from the store when the merge changes any name.
+The workflows run `seed-team-aliases` and `export-features` after collecting and before publishing; `publish_fotmob_data.py` publishes the compressed records, index, reports, checkpoints, the compact export, the prematch captures and the alias file. The alias file is merged into main's rather than copied over it (an alias added on main during a run survives; a reviewed entry beats an exact one; two different reviewed entries stop the publication), and the compact export is rebuilt from the store when the merge changes any name.
 
 ### Show Provider Capabilities
 
@@ -323,14 +264,14 @@ python -m football_research.fotmob_research capabilities
 | `--jitter` | `1.0` | Extra random gap, uniform 0 to this many seconds, added to `--delay` |
 | `--max-requests` | `150` | Stop the run after this many HTTP requests (robots.txt included) |
 | `--lookahead-file` | none | CSV of upcoming fixtures (`kickoff_utc`, `home_team`, `away_team`); fixtures in its look-ahead are fetched first and the report shows their readiness |
-| `--lookahead-hours` | `24` | Look-ahead window for `--lookahead-file` |
+| `--lookahead-hours` | `48` | Look-ahead window for `--lookahead-file` |
 | `--timeout` | `20.0` | HTTP request timeout in seconds |
 | `--stale-hours` | `12.0` | Hours before a record is considered stale |
 | `--log-level` | `INFO` | Logging verbosity (DEBUG, INFO, WARNING, ERROR) |
 | `--log-json` | off | Emit structured JSON log lines |
 | `--features-dir` | `<repo>/.football_cache/fotmob` | Compact export and pre-kickoff captures |
 
-`--max-requests` must be at least 1: only the local `backfill` runs without a budget, and it has no `--max-requests`, `--delay` or `--jitter` options (its gap is always at least 1 s plus up to 1 s of jitter).
+`--max-requests` must be at least 1: every run has a request budget. `top-up` sets its own (see "Weekly Top-up") and refuses `--max-requests`.
 
 ---
 
@@ -341,21 +282,19 @@ data/
 ├── raw/                        # Raw provider responses (preserved separately)
 │   └── fotmob/                 # git-ignored; the workflow uploads it as a run artifact
 │       ├── <fixture_id>.json   # Raw __NEXT_DATA__ envelope
-│       ├── <fixture_id>.json.gz  # the backfill's raw pages (--raw gz), never published
+│       ├── <fixture_id>.json.gz  # raw pages kept gzip-compressed by the retired local backfill; renormalize reads them
 │       └── ...
 ├── normalized/                 # Canonical research records, committed: the backup of the collected dataset
 │   └── fotmob/
 │       └── <league_key>/<season>/<match_id>.json.gz   # one gzip-compressed record per match
-├── reports/                    # Coverage, probe and unresolved-team reports
+├── reports/                    # Coverage, top-up and unresolved-team reports
 │   ├── coverage_report.json
 │   ├── coverage_report.md
-│   ├── probe_report.{json,md}
-│   ├── backfill_progress.{json,md}  # the local backfill, per competition and season
+│   ├── top_up_report.{json,md}  # the latest top-up: budget, override, per competition and season
 │   └── unresolved_teams.md
 ├── checkpoints/                # Collection run checkpoints
 ├── exports/                    # Exported datasets
 │   └── fixtures.csv
-├── backfill.lock               # only while a local backfill runs (on main too); the workflow refuses to start
 └── index.json                  # Deduplication and provenance index
 
 ../.football_cache/fotmob/       # Compact feature export (rebuilt from normalized/) and pre-kickoff captures
@@ -363,7 +302,7 @@ data/
 └── prematch/<yyyy-mm>.jsonl
 ```
 
-Normalised records are written deterministically (canonical JSON with sorted keys, a fixed gzip header with no file name and mtime 0), so the same record always gives the same file. A finished match whose re-fetched record differs only in its fetch times keeps its stored file (no commit), and a failed re-fetch never replaces a stored record. A record without a mapped competition or season is stored under `_unmapped/_unknown/`. Every reader also reads a plain `.json` record (in either layout); `migrate-store` compresses it. Python on Windows bundles zlib-ng while Linux uses zlib, so the two may compress the same record to different bytes; a file whose decompressed content is unchanged is never rewritten, so neither platform churns the other's files.
+Normalised records are written deterministically (canonical JSON with sorted keys, a fixed gzip header with no file name and mtime 0), so the same record always gives the same file. A finished match whose re-fetched record differs only in its fetch times keeps its stored file (no commit), and a failed re-fetch never replaces a stored record. A record without a mapped competition or season is stored under `_unmapped/_unknown/`. Every reader also reads a plain `.json` record (in either layout); the next write of that match compresses it. Python on Windows bundles zlib-ng while Linux uses zlib, so the two may compress the same record to different bytes; a file whose decompressed content is unchanged is never rewritten, so neither platform churns the other's files.
 
 Each normalized record contains:
 
@@ -433,8 +372,7 @@ football_research/
 ├── team_aliases.py             # FotMob team ID -> pipeline name: exact-match seeding, unresolved report
 ├── timing.py                   # Per-field phase relative to kickoff; pre-kickoff captures
 ├── leagues.py                  # League identities (from league_registry.py) and league-season fixture lists
-├── backfill.py                 # The local full backfill: order, resume, progress file, lock, publishing
-├── probe.py                    # Probe report: fields per league and season, merged across runs
+├── automation.py               # Weekly top-up plan and budget; look-ahead freshness (no request)
 ├── reporting.py                # Coverage and quality reporting
 ├── collector.py                # High-level collection pipeline
 ├── cli.py                      # Configurable CLI with all subcommands
@@ -447,10 +385,11 @@ tests/
 ├── test_parsing_and_normalization.py
 ├── test_auth_and_http.py
 ├── test_protection_lookahead_requirements.py
-├── test_league_collection.py   # collect-league, coverage profiles, probe
+├── test_league_collection.py   # collect-league, coverage profiles
 ├── test_match_by_id.py         # /match/<id>, served_other_match, competitions by number (step 2b)
 ├── test_step4_store_export_aliases_timing.py  # compressed store, compact export, team aliases, timing (step 4)
-├── test_step5_backfill_upcoming.py  # backfill order, resume, stops, budget, raw gz, lock; collect-upcoming (step 5)
+├── test_collect_upcoming.py    # collect-upcoming, prematch captures, raw gz pages
+├── test_automation.py          # top-up plan, budget and rollover; look-ahead freshness and refresh
 ├── payloads/                   # hand-made, trimmed league pages (normal, postponed, malformed)
 └── test_storage_reporting_cli.py
 ```
