@@ -126,6 +126,15 @@ PREVIOUS_LIVE_STATUS = ('live master: the previous master (master-new-fill-rule-
 PREVIOUS_LIVE_NOTE = ('Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master '
                       'list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and '
                       'old_master_same_offer are always empty.')
+# The market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 1): a candidate, not live. master_shortlist_config.json
+# `market_ratio` "off" (live) leaves the previous master exactly as it is; "on" splits its 15 picks into 10 Asian
+# handicap and 5 home win / away win / 1X / X2 slots (master_reconciliation.select_ratio, rule market_ratio_rule) and
+# records VERSION_RATIO_LIVE with the rule in the summary's market_ratio section. Going live is Paul's decision after
+# the Phase 11 step 2 backtest; that release adds its grading and rollback rule.
+RATIO_OFF, RATIO_ON = 'off', 'on'
+VERSION_RATIO_LIVE = 'master-market-ratio-v1-live-v19'
+RATIO_LIVE_STATUS = ('live master: the previous master (master-new-fill-rule-v4) with the market ratio '
+                     '(master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks)')
 OLD_FILE = 'master_shortlist_old.csv'
 OLD_AUDIT_FILE = 'master_shortlist_old_audit.csv'
 SUMMARY_FILE = 'master_shortlist_summary.json'
@@ -150,16 +159,17 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
                    'live_only': 'old_only', **LIVE_RENAMES}
 
 
-def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False) -> List[str]:
+def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False, ratio: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
     decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
     inputs (master_heads_up.SUMMARY_KEY, since 30 Nov 2026): its columns last, filled on ranked picks only.
-    `absences`: those inputs include FotMob absences (since 3 Dec 2026): master_heads_up.ABSENCE_COLUMNS after them."""
+    `absences`: those inputs include FotMob absences (since 3 Dec 2026): master_heads_up.ABSENCE_COLUMNS after them.
+    `ratio`: the run used the market ratio (master_reconciliation.RATIO_COLUMNS after the rule's columns)."""
     import master_reconciliation as mr
     import master_inspection
     import master_heads_up
-    return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit)] + list(master_inspection.COLUMNS)
+    return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit, ratio)] + list(master_inspection.COLUMNS)
             + (list(master_heads_up.COLUMNS) if heads_up else [])
             + (list(master_heads_up.ABSENCE_COLUMNS) if heads_up and absences else []))
 
@@ -214,6 +224,31 @@ def configured_live() -> str:
     if live not in (LIVE_PREVIOUS, LIVE_NEW, LIVE_OLD, LIVE_STRONG):
         raise ValueError('master_shortlist_config.json: live must be "previous", "strong", "new" or "old"')
     return live
+
+
+def market_ratio() -> Optional[dict]:
+    """The market ratio's rule when master_shortlist_config.json `market_ratio` is "on", None when "off" (live)."""
+    config = load_config()
+    switch = config.get('market_ratio', RATIO_OFF)
+    if switch == RATIO_OFF:
+        return None
+    if switch != RATIO_ON:
+        raise ValueError('master_shortlist_config.json: market_ratio must be "off" or "on"')
+    rule = config['market_ratio_rule']
+    import master_reconciliation as mr
+    if rule.get('version') != mr.RATIO_VERSION:
+        raise ValueError('Unknown market ratio rule version')
+    mr.ratio_slots(rule)
+    return rule
+
+
+def recorded_ratio(info: Optional[Mapping]) -> Optional[dict]:
+    """The market ratio rule a run recorded in its master summary (market_ratio), or None: the run ran without it."""
+    section = (info or {}).get('market_ratio')
+    if not section:
+        return None
+    return {'version': section['version'], 'slots': dict(section['slots']),
+            'cross_fill_tiers': list(section['cross_fill_tiers'])}
 
 
 def strong_rule(live_version: Optional[str]) -> Optional[str]:
@@ -548,7 +583,8 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
     import master_heads_up
     wanted = live_columns(all(c in expected.columns for c in mr.FIT_COLUMNS),
                           all(c in expected.columns for c in master_heads_up.COLUMNS),
-                          all(c in expected.columns for c in master_heads_up.ABSENCE_COLUMNS))
+                          all(c in expected.columns for c in master_heads_up.ABSENCE_COLUMNS),
+                          all(c in expected.columns for c in mr.RATIO_COLUMNS))
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -620,7 +656,7 @@ def cagey_settings(summary: Mapping) -> Optional[dict]:
 def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], generated_at_utc=None,
              predictions: Optional[pd.DataFrame] = None, cagey_model_version: Optional[str] = None,
              cagey: Optional[Mapping] = None, *, version: str = VERSION_NEW_LIVE, status: str = LIVE_STATUS,
-             note: str = LIVE_NOTE):
+             note: str = LIVE_NOTE, ratio: Optional[Mapping] = None):
     """The live master under the release: (frame, summary). Exactly the new master's shadow output (the rule's
     reconcile and summary on the same inputs) with VERSION_NEW_LIVE in place of the rule version and the live status
     and note; the overlap columns compare with the old master and are named after it (LIVE_RENAMES). Each pick the
@@ -629,9 +665,9 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
     import master_reconciliation as mr
     import master_inspection
     config = mr.load_config()
-    frame = mr.reconcile(decisions, old_master, config, predictions, generated_at_utc, version=version)
+    frame = mr.reconcile(decisions, old_master, config, predictions, generated_at_utc, version=version, ratio=ratio)
     frame = mr.stable_order(frame)  # platform-independent row order (ties in theory no longer follow float noise)
-    info = _renamed(mr.summary(frame, old_master, config, generated_at_utc))
+    info = _renamed(mr.summary(frame, old_master, config, generated_at_utc, ratio=ratio))
     clock = mr.run_clock(mr._records(decisions), generated_at_utc)
     frame, details = master_inspection.annotate(frame, predictions, clock, config, cagey_model_version, cagey)
     by_rank = {frame.at[i, 'new_master_rank']: d for i, d in details.items()}
@@ -643,7 +679,7 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
 
 def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: Optional[pd.DataFrame] = None,
                   cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None,
-                  heads_up: Optional[Mapping] = None):
+                  heads_up: Optional[Mapping] = None, ratio: Optional[Mapping] = None):
     """The live master under live "previous": (frame, summary). Exactly new_live with no old master (the rule's
     reconcile, ranks, tiers, labels and inspection details on the same inputs), recorded as VERSION_PREVIOUS_LIVE with
     the rule in 'rule'. The summary carries no overlap section: no other list runs.
@@ -651,11 +687,19 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     `heads_up`: the run's frozen heads-up inputs (master_heads_up.recorded(run summary); None for runs before 30 Nov
     2026). With them, master_heads_up.columns(heads_up) are appended (filled on the ranked picks; the absence columns
     only for runs that recorded absences, since 3 Dec 2026) and the summary gets their counts; every other column,
-    row and decision is the same either way (display and reporting only)."""
+    row and decision is the same either way (display and reporting only).
+
+    `ratio`: the market ratio's rule (market_ratio(), or recorded_ratio() in a replay) when it is on: the picks come
+    from master_reconciliation.select_ratio, the rows record VERSION_RATIO_LIVE and the summary gets market_ratio.
+    None (the switch "off", the live value) is exactly the output before the ratio existed."""
     import master_reconciliation as mr
     import master_heads_up
+    if ratio is None:
+        version, status = VERSION_PREVIOUS_LIVE, PREVIOUS_LIVE_STATUS
+    else:
+        version, status = VERSION_RATIO_LIVE, RATIO_LIVE_STATUS
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
-                           version=VERSION_PREVIOUS_LIVE, status=PREVIOUS_LIVE_STATUS, note=PREVIOUS_LIVE_NOTE)
+                           version=version, status=status, note=PREVIOUS_LIVE_NOTE, ratio=ratio)
     info.pop(SUMMARY_RENAMES['overlap_with_live_master'], None)
     for pick in info.get('top_picks') or []:
         pick.pop('in_old_master', None)
@@ -685,7 +729,7 @@ def previous_release(decisions: pd.DataFrame, out_dir, run_summary: Mapping,
     import master_heads_up
     frame, info = previous_live(decisions, run_summary.get('generated_at_utc'), predictions,
                                 run_summary.get('cagey_model_version'), cagey_settings(run_summary),
-                                master_heads_up.recorded(run_summary))
+                                master_heads_up.recorded(run_summary), market_ratio())
     frame.to_csv(out / FILE, index=False)
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2, default=str) + '\n', encoding='utf-8')
     run_summary['master_shortlist'] = info
@@ -784,7 +828,7 @@ def _refresh(decisions, out_dir, run_summary, predictions, POLICY):
 
 def is_previous_live(info: Optional[Mapping]) -> bool:
     """A run summary's master_shortlist section belongs to the previous master live alone (live "previous")."""
-    return (info or {}).get('version') == VERSION_PREVIOUS_LIVE
+    return (info or {}).get('version') in (VERSION_PREVIOUS_LIVE, VERSION_RATIO_LIVE)
 
 
 def strong_shadow(decisions, out_dir, run_summary: Mapping, predictions=None, live=None) -> None:

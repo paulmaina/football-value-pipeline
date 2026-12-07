@@ -1,6 +1,7 @@
 {
   "version": "master-profit-15-pinnacle-markets-v9",
   "live": "previous",
+  "market_ratio": "off",
   "release": {
     "decided": "Paul, 14 Nov 2026: a deliberate exception to the release gate, released without waiting for the live shadow comparison verdict (docs/plan.md, Decisions: Master shortlist release).",
     "switch": "live: \"new\" = the new master rule (master_reconciliation, master-new-fill-rule-v4 with the fill and quote timing checks) writes master_shortlist.csv (version master-new-fill-rule-v4-live-v10) and the old master (version above) runs in shadow as master_shortlist_old.csv; \"old\" = the pre-release output byte for byte (old master in master_shortlist.csv, new master in shadow as master_shortlist_new.csv).",
@@ -25,5 +26,26 @@
     "decided": "Paul, 28 Nov 2026: previous master back live as the only master list; the backtest and the 25–26 Nov live picks both leaned against the strong master; no shadow lists.",
     "switch": "live: \"previous\" = the previous master (master_reconciliation, rule master-new-fill-rule-v4, unchanged: selection, settings, odds window, ranking, tiers, labels and fill) writes master_shortlist.csv (version master-new-fill-rule-v4-live-v18) and no shadow list runs: no master_shortlist_strong.csv, no master_shortlist_new.csv, no master_shortlist_old.csv. Its graded picks continue in master_shortlist_picks.csv. \"strong\" = the 23 Nov state (strong master live, previous master in shadow); \"new\" = the 14 Nov state (previous master live, old master and strong master in shadow).",
     "comparisons": "Retired with this decision: the strong-vs-previous rollback rule (strong_release.rollback) and the new-vs-old rollback rule (release.rollback) are no longer evaluated or reported while live is \"previous\". The strong and old masters' graded files (master_shortlist_strong_picks.csv, master_shortlist_old_picks.csv) stay as last written; their code and configs stay, dormant, so a rollback stays possible."
+  },
+  "market_ratio_rule": {
+    "version": "master-market-ratio-v1",
+    "decided": "Paul, 7 Dec 2026 (docs/plan.md, Decisions: Master market ratio; Phase 11 step 1): a candidate, not live. It goes live only if Paul approves it after the Phase 11 step 2 backtest, with a rollback rule in the master's form (150 graded matches over 3+ weeks) and no shadow list.",
+    "switch": "market_ratio: \"off\" (live) = the previous master exactly as before, every output byte-identical; \"on\" = the previous master's picks chosen by master_reconciliation.select_ratio with this rule, recorded as master-market-ratio-v1-live-v19 with the rule in the summary's market_ratio section.",
+    "slots": {
+      "asian_handicap": 10,
+      "other": 5
+    },
+    "groups": {
+      "asian_handicap": "any Asian handicap line (0, -0.5 and +0.5 included)",
+      "other": "Home win, Away win, Double Chance 1X and Double Chance X2",
+      "ineligible": "any other market a list nominates (Over 1.5, for example): not eligible under the ratio; counted in the summary (market_ratio.ineligible_market_offers)"
+    },
+    "unchanged": "Everything else is today's master (master-new-fill-rule-v4, master_reconciliation_config.json): the cagey tier's and value shortlist's nominations only, one pick per match, the odds window, the double-chance limit (1X and X2 only), the tiers (safe, fill, risky fill), the ranking and the timing checks.",
+    "filling": "1. Candidates: for each group, each match's best offer among that group's offers by today's three steps restricted to the group (safe by no-loss, else fill by chance of profit, else risky fill). 2. Today's ranking: every candidate in today's order (step, then no-loss or chance of profit to 9 decimals, then higher odds, kickoff, league, teams, market, side, line). 3. Walk the ranking once: a candidate takes a slot of its own group while the group has room and its match has no pick yet, so a match whose best offer lands in a full group is considered with its best offer in the other group, at that offer's own place in the ranking. 4. If one group still has empty slots, walk again and fill them with unused matches' candidates of the other group whose tier is in cross_fill_tiers. Slots still empty stay empty, with the reason in the summary. Picks are ranked in today's order.",
+    "cross_fill_tiers": [
+      "safe",
+      "fill"
+    ],
+    "good_enough": "A pick may fill the other group's slots only if it qualifies under today's master as safe or fill tier, never risky fill. A risky-fill pick may still take a slot of its own group, as today."
   }
 }

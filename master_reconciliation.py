@@ -97,12 +97,14 @@ COLUMNS = ['new_master_rank', 'new_master_tier', 'new_master_step', 'new_master_
 FIT_COLUMNS = ['fit_totals_line']
 
 
-def columns_for(fit: bool) -> List[str]:
-    """COLUMNS, with FIT_COLUMNS after the identity columns when `fit` (the decision rows carry them)."""
-    if not fit:
-        return list(COLUMNS)
-    at = COLUMNS.index(IDENTITY_COLUMNS[-1]) + 1
-    return [*COLUMNS[:at], *FIT_COLUMNS, *COLUMNS[at:]]
+def columns_for(fit: bool, ratio: bool = False) -> List[str]:
+    """COLUMNS, with FIT_COLUMNS after the identity columns when `fit` (the decision rows carry them), and
+    RATIO_COLUMNS last when `ratio` (the market ratio is on; never while it is off)."""
+    out = list(COLUMNS)
+    if fit:
+        at = COLUMNS.index(IDENTITY_COLUMNS[-1]) + 1
+        out = [*COLUMNS[:at], *FIT_COLUMNS, *COLUMNS[at:]]
+    return out + (list(RATIO_COLUMNS) if ratio else [])
 
 
 def has_fit_columns(decisions: pd.DataFrame) -> bool:
@@ -351,6 +353,174 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
 
 
 # ---------------------------------------------------------------------------
+# Market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 1): a candidate, not live. Behind
+# master_shortlist_config.json `market_ratio` ("off" live: select() above runs exactly as before and every output is
+# byte-identical; "on": select_ratio() with the rule in `market_ratio_rule`).
+# ---------------------------------------------------------------------------
+
+RATIO_VERSION = 'master-market-ratio-v1'
+RATIO_GROUPS = ('asian_handicap', 'other')
+RATIO_GROUP_NAMES = {'asian_handicap': 'Asian handicap', 'other': 'home win, away win, 1X and X2'}
+RATIO_OTHER_MARKETS = ('Home win', 'Away win', 'Double Chance 1X', 'Double Chance X2')
+# Written after new_master_version, only when the ratio is on (columns_for(..., ratio=True)).
+RATIO_COLUMNS = ['market_ratio_group', 'market_ratio_slot', 'market_ratio_cross_fill']
+RATIO_INELIGIBLE = 'market outside the ratio groups (not eligible under the market ratio)'
+RATIO_EMPTY_REASONS = ('only risky-fill picks of the other group were left (not good enough to fill across groups)',
+                       'no unused match left with an eligible offer in either group')
+
+
+def ratio_group(row: Mapping) -> Optional[str]:
+    """The ratio group of an offer: 'asian_handicap' for any Asian handicap line (0 and +/-0.5 included), 'other' for
+    home win, away win, 1X and X2, None for any other market (not eligible under the ratio)."""
+    from asian_handicap import parse_label
+    market = row.get('market')
+    if market in RATIO_OTHER_MARKETS:
+        return 'other'
+    return 'asian_handicap' if parse_label(market) is not None else None
+
+
+def ratio_slots(rule: Mapping) -> Dict[str, int]:
+    slots = {g: int(rule['slots'][g]) for g in RATIO_GROUPS}
+    if any(n < 0 for n in slots.values()):
+        raise ValueError('market ratio slots must not be negative')
+    return slots
+
+
+def select_ratio(rows: List[Dict[str, object]], rule: Mapping, match_key: str = '_match', prefix: str = 'new_master',
+                 fill_min_no_loss: float = 0.5) -> List[Dict[str, object]]:
+    """The market ratio's selection (rule master-market-ratio-v1; `rule` is master_shortlist_config.json
+    market_ratio_rule): today's fill rule (select) with the 15 picks split into group slots, 10 Asian handicap and 5
+    home win / away win / 1X / X2. Deterministic, in four steps:
+
+    1. Candidates: for each group, each match's best offer among that group's offers, by exactly today's three steps
+       (select) restricted to the group: safe (step 1, highest no-loss), else fill (step 2, not risky, highest chance
+       of profit), else risky fill (step 3). A match can have one candidate per group. Only nominated, executable
+       offers of the two groups are candidates; any other market is not eligible (RATIO_INELIGIBLE).
+    2. Today's ranking: every candidate ordered as today's master orders its picks: step, then step 1 by no-loss and
+       steps 2-3 by chance of profit (9 decimals), then the same deterministic ties (higher odds, kickoff, league,
+       teams, market, side, line). Each match's best offer overall is its first candidate in this order.
+    3. Walk the ranking once: a candidate takes a slot of its own group while the group has room and its match has
+       no pick yet. So a match whose best offer lands in a full group is considered with its best offer in the other
+       group, at that offer's own place in the ranking.
+    4. Filling across groups: if one group still has empty slots, walk the ranking again and give them to unused
+       matches' candidates of the other group, only if their tier is good enough (`cross_fill_tiers`: safe or fill,
+       never risky fill). Slots still empty stay empty (the summary gives the reason).
+
+    The picks are ranked by today's ordering (step 2's order). Mutates and returns `rows` with select's fields
+    (<prefix>_rank, _tier, _step, _decision, _reason) and RATIO_COLUMNS: market_ratio_group (the offer's group),
+    market_ratio_slot (the group whose slot a pick takes) and market_ratio_cross_fill (True when that is the other
+    group's slot)."""
+    group, rank, decision, reason, tier, step = (f'{prefix}_{k}' for k in
+                                                 ('group', 'rank', 'decision', 'reason', 'tier', 'step'))
+    slots = ratio_slots(rule)
+    cross_tiers = set(rule['cross_fill_tiers'])
+    if not cross_tiers <= {'safe', 'fill'}:
+        raise ValueError('market ratio: only safe and fill picks may fill across groups')
+    executable = lambda r: r.get(f'{prefix}_executable', True) is not False
+    nominated = lambda r: r.get(f'{prefix}_nominated', True) is not False
+    names = {1: 'safe', 2: 'fill', 3: 'risky fill'}
+    for row in rows:
+        row.update({rank: None, tier: None, step: None, 'market_ratio_group': ratio_group(row),
+                    'market_ratio_slot': None, 'market_ratio_cross_fill': None})
+    candidates = []  # (step, key, row): one per match and group
+    for g in RATIO_GROUPS:
+        mine = [r for r in rows if r['market_ratio_group'] == g and executable(r) and nominated(r)]
+        first = _best_per_match(mine, match_key, _tie_key, lambda r: r[group] in RANKED)
+        taken = set(first)
+        has_view = lambda r: (r[match_key] not in taken and _number(r.get('ranking_no_loss_probability')) is not None
+                              and _number(r.get('ranking_profit_probability')) is not None)
+        second = _best_per_match(mine, match_key, _fill_key, lambda r: has_view(r) and _number(
+            r.get('ranking_no_loss_probability')) + TOLERANCE >= fill_min_no_loss)
+        taken |= set(second)
+        third = _best_per_match(mine, match_key, _fill_key, has_view)
+        for number, best, key in ((1, first, _tie_key), (2, second, _fill_key), (3, third, _fill_key)):
+            for row in best.values():
+                row[step] = number
+                candidates.append((number, key(row), row))
+    candidates.sort(key=lambda c: (c[0], c[1]))  # stable: equal keys keep group, then decision-row order
+    filled, used, picked = dict.fromkeys(RATIO_GROUPS, 0), set(), {}
+    for number, _, row in candidates:  # step 3: own group only
+        g = row['market_ratio_group']
+        if row[match_key] not in used and filled[g] < slots[g]:
+            filled[g] += 1
+            used.add(row[match_key])
+            picked[id(row)] = (g, False)
+    for g in RATIO_GROUPS:  # step 4: across groups, safe or fill only
+        for number, _, row in candidates:
+            if filled[g] >= slots[g]:
+                break
+            if (row['market_ratio_group'] != g and row[match_key] not in used and names[number] in cross_tiers):
+                filled[g] += 1
+                used.add(row[match_key])
+                picked[id(row)] = (g, True)
+    position = 0
+    for number, _, row in candidates:
+        if id(row) in picked:
+            position += 1
+            slot, cross = picked[id(row)]
+            row.update({rank: position, tier: names[number], decision: 'SHORTLISTED', reason: '',
+                        'market_ratio_slot': slot, 'market_ratio_cross_fill': cross})
+            if number == 3:
+                row['risky_fill'] = True
+                row['new_master_labels'] = '; '.join(t for t in (row.get('new_master_labels'), 'risky fill') if t)
+        elif row[match_key] in used:
+            row.update({decision: 'NOT_SELECTED', reason: 'another offer chosen for this match'})
+        else:
+            g = row['market_ratio_group']
+            other = RATIO_GROUPS[1 - RATIO_GROUPS.index(g)]
+            text = f"{RATIO_GROUP_NAMES[g]} group full ({slots[g]} slots)"
+            if filled[other] < slots[other]:
+                text += f'; {names[number]}: not good enough to fill the {RATIO_GROUP_NAMES[other]} group'
+            row.update({decision: 'BEYOND_TARGET', reason: text})
+    chosen = {id(row) for _, _, row in candidates}
+    for row in rows:
+        if id(row) in chosen:
+            continue
+        if not executable(row):
+            row.update({decision: 'NOT_EXECUTABLE', reason: row.get(reason) or 'not executable'})
+        elif not nominated(row):
+            row.update({decision: 'NOT_SELECTED', reason: 'not nominated by either list'})
+        elif row['market_ratio_group'] is None:
+            row.update({decision: 'NOT_SELECTED', reason: RATIO_INELIGIBLE})
+        elif row[group] in RANKED:
+            row.update({decision: 'NOT_SELECTED', reason: 'another offer chosen for this match'})
+        else:
+            row.update({decision: 'LEFT_OUT', reason: row.get('left_out_reason') or 'left out by rule'})
+    return rows
+
+
+def ratio_summary(frame: pd.DataFrame, rule: Mapping, match_key=None) -> Dict[str, object]:
+    """The market ratio's section of a run summary: slots, picks per group (own and across groups), empty slots with
+    their reason, and the nominated offers the ratio leaves out because their market is in neither group."""
+    from performance_tracking import fixture_key
+    slots = ratio_slots(rule)
+    key = match_key or (lambda r: fixture_key(r))
+    records = frame.astype(object).where(frame.notna(), None).to_dict('records') if len(frame) else []
+    picks = [r for r in records if r.get('new_master_decision') == 'SHORTLISTED']
+    used = {key(r) for r in picks}
+    leftover = [r for r in records if r.get('new_master_step') is not None and r.get('market_ratio_group') is not None
+                and key(r) not in used]
+    groups = {}
+    for g in RATIO_GROUPS:
+        mine = [r for r in picks if r.get('market_ratio_slot') == g]
+        cross = sum(r.get('market_ratio_cross_fill') is True for r in mine)
+        empty = slots[g] - len(mine)
+        other = [r for r in leftover if r.get('market_ratio_group') != g]
+        groups[g] = {'name': RATIO_GROUP_NAMES[g], 'slots': slots[g], 'filled': len(mine),
+                     'filled_by_own_group': len(mine) - cross, 'filled_across_groups': cross, 'empty': empty,
+                     'empty_reason': None if empty <= 0 else RATIO_EMPTY_REASONS[0] if other else RATIO_EMPTY_REASONS[1]}
+    outside = [r for r in records if r.get('market_ratio_group') is None]
+    return {'version': rule['version'], 'switch': 'on', 'slots': slots, 'cross_fill_tiers': list(rule['cross_fill_tiers']),
+            'picks': len(picks), 'all_slots_filled': len(picks) == sum(slots.values()),
+            'filled_across_groups': sum(v['filled_across_groups'] for v in groups.values()), 'groups': groups,
+            'ineligible_market_offers': {
+                'nominated': len(outside),
+                'executable_under_todays_rule': sum(r.get('new_master_decision') != 'NOT_EXECUTABLE' for r in outside),
+                'by_market': {m: sum(r.get('market') == m for r in outside)
+                              for m in sorted({str(r.get('market')) for r in outside})}}}
+
+
+# ---------------------------------------------------------------------------
 # Live shadow: a pure function of one run's decision rows (and, for overlap only, its live master list)
 # ---------------------------------------------------------------------------
 
@@ -534,7 +704,8 @@ def offer_row(record: Mapping, config: Mapping, clock, by_fixture: Mapping, fits
 
 def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = None,
               config: Optional[Mapping] = None, predictions: Optional[pd.DataFrame] = None,
-              generated_at_utc=None, version: Optional[str] = None) -> pd.DataFrame:
+              generated_at_utc=None, version: Optional[str] = None,
+              ratio: Optional[Mapping] = None) -> pd.DataFrame:
     """The new master of one run: every nominated offer with both views, its timing check, gap check, group, tier
     and decision.
 
@@ -544,14 +715,19 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     master_shortlist.csv frame) is used for the overlap columns only and never changes a group, a rank or a decision.
     `version` (default: the rule's) is what each row records in new_master_version; since the release the live
     master_shortlist.csv records master_shortlist.VERSION_NEW_LIVE, with the old master as `live_master`.
+    `ratio`: the market ratio's rule (master_shortlist_config.json market_ratio_rule) when the ratio is on: picks by
+    select_ratio and RATIO_COLUMNS last; None (the switch "off") is exactly the selection and columns before it.
     """
     config = config or load_config()
     records = pool(decisions)
     clock = run_clock(_records(decisions), generated_at_utc)
     by_fixture, fits = forecasts(predictions), {}
     rows = [offer_row(record, config, clock, by_fixture, fits) for record in records]
-    select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
-    wanted = columns_for(has_fit_columns(decisions))
+    if ratio is None:
+        select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
+    else:
+        select_ratio(rows, ratio, fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
+    wanted = columns_for(has_fit_columns(decisions), ratio is not None)
     frame = pd.DataFrame(rows, columns=[*wanted, '_match'])
     frame['new_master_version'] = version or config['version']
     frame = overlap(frame, live_master)
@@ -612,10 +788,12 @@ INSPECTION_FIELDS = ('new_master_rank', 'kickoff_utc', 'league', 'home_team', 'a
 
 
 def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, config: Optional[Mapping] = None,
-            generated_at_utc: Optional[str] = None, top: int = 15) -> Dict[str, object]:
+            generated_at_utc: Optional[str] = None, top: int = 15,
+            ratio: Optional[Mapping] = None) -> Dict[str, object]:
     """Counts of included and left-out offers, labels and flags, the "For inspection" section (ranked picks the
     research view strongly disputes, with p_r, p_c and g) and overlap with the live master. Counts are over the
-    executable (Pinnacle, native market, odds window) offers; others are counted apart."""
+    executable (Pinnacle, native market, odds window) offers; others are counted apart. `ratio` (the market ratio's
+    rule, when it is on) adds its section, market_ratio (ratio_summary); None leaves the summary exactly as before."""
     from performance_tracking import fixture_key
     config = config or load_config()
     ranked = frame.loc[frame.new_master_decision.eq('SHORTLISTED')]
@@ -644,7 +822,7 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
              for r in ranked.head(top).to_dict('records')]
     flag = config['inspection_flag']
     sharpening = config['cagey_sharpening']
-    return {
+    out = {
         'version': config['version'], 'status': config['status'], 'generated_at_utc': generated_at_utc,
         'config_sha256': hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest(),
         'target_fixtures': int(config['target_fixtures']), 'ranked_fixtures': int(len(ranked)),
@@ -697,6 +875,9 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
             'live_only': len(live_keys - ranked_keys), 'new_only': len(ranked_keys - live_keys)},
         'top_picks': picks,
         'note': 'Shadow only: master_shortlist.csv, every probability, pick and stake are unchanged.'}
+    if ratio is not None:
+        out['market_ratio'] = ratio_summary(frame, ratio)
+    return out
 
 
 def write_shadow(decisions: pd.DataFrame, out_dir, live_master: Optional[pd.DataFrame] = None,
