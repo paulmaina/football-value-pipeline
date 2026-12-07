@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
 import json
-import math
 from pathlib import Path
 import re
 import time
@@ -19,28 +18,9 @@ import league_registry
 
 BASE = 'https://v3.football.api-sports.io'
 LEAGUES = league_registry.api_football_ids()
-STAT_NAMES = dict(zip(('Shots on Goal', 'Shots off Goal', 'Total Shots', 'Blocked Shots',
-    'Shots insidebox', 'Shots outsidebox', 'Fouls', 'Corner Kicks', 'Offsides',
-    'Ball Possession', 'Yellow Cards', 'Red Cards', 'Goalkeeper Saves', 'Total passes',
-    'Passes accurate', 'Passes %'),
-    ('shots_on_target', 'shots_off_target', 'total_shots', 'blocked_shots',
-    'shots_inside_box', 'shots_outside_box', 'fouls', 'corner_kicks', 'offsides',
-    'ball_possession', 'yellow_cards', 'red_cards', 'goalkeeper_saves', 'total_passes',
-    'accurate_passes', 'pass_percentage')))
 STATUSES = set('TBD NS 1H HT 2H ET BT P SUSP INT FT AET PEN PST CANC ABD AWD WO LIVE'.split())
 FINISHED = {'FT', 'AET', 'PEN'}
 FREE_SEASONS = (2022, 2023, 2024)
-CONFIG = Path(__file__).resolve().parent/'api_football_config.json'
-
-
-def statistics_enabled(path=None):
-    """The collector's statistics switch (api_football_config.json); a missing or non-boolean value is refused."""
-    value = json.loads(Path(path or CONFIG).read_text(encoding='utf-8')).get('statistics_enabled')
-    if not isinstance(value, bool):
-        raise ValueError('api_football_config.json: statistics_enabled must be true or false')
-    return value
-
-
 class QueryRejected(FetchError):
     def __init__(self, reason):
         self.reason = reason
@@ -195,59 +175,6 @@ def normal_match(row, league, year, observed):
         'training_scope_eligible': league != 'UCL' or main_ucl_stage(competition.get('round'))}
 
 
-STAT_FIELDS = ('shots_on_target', 'shots_off_target', 'total_shots', 'blocked_shots',
- 'shots_inside_box', 'shots_outside_box', 'fouls', 'corner_kicks', 'offsides',
- 'ball_possession', 'yellow_cards', 'red_cards', 'goalkeeper_saves', 'total_passes',
- 'accurate_passes', 'pass_percentage')
-
-
-def clean(values):
-    """Validate one side's statistics (moved unchanged from the retired BBS statistics model)."""
-    if not isinstance(values, dict):
-        raise ValueError('Invalid statistics side')
-    out = {}
-    for key in STAT_FIELDS:
-        value = values.get(key)
-        if value is not None:
-            if (isinstance(value, bool) or not isinstance(value, (int, float))
-                    or not math.isfinite(value) or value < 0
-                    or (key in ('ball_possession', 'pass_percentage') and value > 100)
-                    or (key not in ('ball_possession', 'pass_percentage') and value != int(value))):
-                raise ValueError('Invalid feature statistic: '+key)
-        out[key] = value
-    for part, total in [('shots_on_target', 'total_shots'), ('accurate_passes', 'total_passes')]:
-        if out[part] is not None and out[total] is not None and out[part] > out[total]:
-            raise ValueError('Inconsistent feature statistics')
-    return out
-
-
-def normal_statistics(rows, match):
-    if match['status'] != 'FT':
-        raise ValueError('API-Football extra-time statistics are not regulation-only features')
-    if len(rows) != 2:
-        raise ValueError('API-Football statistics require two teams')
-    output = {'available': True, 'team_ids': {s: str(match[s]['id']) for s in ('home', 'away')}}
-    indexed = {r['team']['id']: r for r in rows}
-    if len(indexed) != 2 or set(indexed) != {match[s]['id'] for s in ('home', 'away')}:
-        raise ValueError('API-Football statistics team mismatch')
-    for side in ('home', 'away'):
-        values = {}; seen = set()
-        for stat in indexed[match[side]['id']]['statistics']:
-            name = stat.get('type')
-            if name not in STAT_NAMES:
-                continue
-            if name in seen:
-                raise ValueError('Duplicate API-Football statistic')
-            seen.add(name)
-            value = stat.get('value')
-            if isinstance(value, str) and name in ('Ball Possession', 'Passes %'):
-                value = float(value.removesuffix('%'))
-            values[STAT_NAMES[name]] = value
-        output[side] = clean(values)
-    output['available'] = all(any(v is not None for v in output[s].values()) for s in ('home', 'away'))
-    return output
-
-
 def observations(cache, kind, cutoff):
     """Verify immutable observation hashes before exposing cached provider data."""
     result = []
@@ -261,14 +188,12 @@ def observations(cache, kind, cutoff):
     return result
 
 
-def collect(client, leagues, seasons, stats_limit=None, statistics=True):
-    """Fixtures and results for each league and season, then (statistics=True) due /fixtures/statistics requests.
+def collect(client, leagues, seasons):
+    """Fixtures and results for each league and season (match, quarantine and schedule observations).
 
-    statistics=False (api_football_config.json since 3 Dec 2026) makes no statistics request and writes no statistics
-    observation; the /fixtures requests and the match, quarantine and schedule observations are the same either way.
+    API-Football statistics were retired on 7 Dec 2026 (plan Phase 9 step 7): no /fixtures/statistics request.
     """
-    report = {'status': 'complete', 'queries': [], 'quarantined_matches': 0, 'statistics_enabled': bool(statistics),
-              'statistics_saved': 0, 'statistics_failures': [], 'requests': 0}
+    report = {'status': 'complete', 'queries': [], 'quarantined_matches': 0, 'requests': 0}
     known = {(r['league'], r['entity']): r for r in client.store.latest('match', client.clock().isoformat())}
     quarantine = {(r['league'], r['entity']): r for r in client.store.latest('quarantine', client.clock().isoformat())}
     deferred = False
@@ -312,60 +237,6 @@ def collect(client, leagues, seasons, stats_limit=None, statistics=True):
                 report['queries'].append({'league': league, 'season': year, 'status': type(exc).__name__,
                                           'reason': exc.reason if isinstance(exc, QueryRejected) else
                                           'REQUEST_BUDGET_OR_RATE_LIMIT' if isinstance(exc, Deferred) else 'FETCH_FAILED'})
-    matches = client.store.latest('match', client.clock().isoformat())
-    held = {(r['league'], r['entity']): r for r in client.store.latest('quarantine', client.clock().isoformat())}
-    matches = [r for r in matches if r['league'] in leagues and r['payload']['season'] in seasons
-               and r['payload']['status'] == 'FT'
-               and r['payload']['training_scope_eligible']
-               and utc(r['payload']['kickoff_utc']) < client.clock()
-               and ((r['league'], r['entity']) not in held or
-                    utc(held[(r['league'], r['entity'])]['observed']) < utc(r['observed']))]
-    # Newest results first; cached historical statistics allow backfill to advance.
-    matches.sort(key=lambda r: r['payload']['kickoff_utc'], reverse=True)
-    saved_stats = {(r['league'], r['entity']): r for r in client.store.latest('statistics', client.clock().isoformat())}
-    count = 0
-    for row in matches if statistics else ():
-        if deferred or (stats_limit is not None and count >= stats_limit):
-            break
-        query = '/fixtures/statistics?'+urlencode([('fixture', row['payload']['id'])])
-        old = client.store.latest_response(query)
-        saved = saved_stats.get((row['league'], row['entity']))
-        historical = row['payload']['season'] < client.clock().year - (client.clock().month < 7) - 1
-        if saved and saved['payload'].get('available'):
-            ttl = 36500*86400 if historical else 7*86400
-        else:
-            ttl = 7*86400 if historical else 21600
-        if (old and saved and old['observed'] == saved['observed']
-                and (client.clock()-utc(old['observed'])).total_seconds() < ttl):
-            if not saved['payload'].get('available'):
-                report['status'] = 'partial'
-            continue
-        if old and decode(old['payload']).get('unavailable') and 0 <= (client.clock()-utc(old['observed'])).total_seconds() < 21600:
-            report['status'] = 'partial'
-            report['statistics_failures'].append({'league': row['league'], 'fixture': row['entity'],
-                                                  'reason': 'CACHED_QUERY_REJECTED'})
-            continue
-        count += 1
-        try:
-            data, observed = client.get('/fixtures/statistics', {'fixture': row['payload']['id']}, ttl=ttl)
-            try:
-                value = normal_statistics(data['response'], row['payload'])
-            except (ValueError, KeyError, TypeError, AttributeError):
-                value = {'available': False}
-                report['status'] = 'partial'
-            if not value.get('available'):
-                report['status'] = 'partial'
-            client.store.put('statistics', row['league'], row['entity'], observed, value)
-            report['statistics_saved'] += 1
-        except (FetchError, ValueError, OSError) as exc:
-            deferred = isinstance(exc, Deferred)
-            report['status'] = 'partial'
-            report['statistics_failures'].append({'league': row['league'], 'fixture': row['entity'],
-                'reason': exc.reason if isinstance(exc, QueryRejected) else
-                          'REQUEST_BUDGET_OR_RATE_LIMIT' if isinstance(exc, Deferred) else 'FETCH_FAILED'})
-            # A failed request is not a new observation about the match. Keep
-            # valid saved statistics; only a received invalid/empty revision
-            # above can supersede them with an unavailable tombstone.
     report['fixtures_collected'] = sum(q.get('fixtures', 0) for q in report['queries'])
     report['plan_restricted_queries'] = sum(q.get('reason') == 'PLAN_RESTRICTED' for q in report['queries'])
     report['request_limit_policy'] = 'PROVIDER_ALLOWANCE' if client.daily_budget is None and client.max_requests is None else 'EXPLICIT_LOCAL_LIMIT'

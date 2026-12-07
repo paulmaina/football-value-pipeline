@@ -49,7 +49,7 @@ class NewLeagueRegistryTests(OfflineQuotePolicyTestCase):
             self.assertEqual(league.refresh_method, league_registry.FOOTBALL_DATA_UK)
             self.assertEqual(league.history_seasons, 6)
             self.assertEqual(league.shortlist_approval, league_registry.PER_MARKET_APPROVAL)
-            # Not collected by the optional statistics providers.
+            # Not collected by the optional results collectors (BBS, API-Football).
             self.assertIsNone(league.bbs_slug)
             self.assertIsNone(league.api_football_id)
         import bbs_data, bbs_integration, api_football_data, conservative_bet_filter, goal_market_validation

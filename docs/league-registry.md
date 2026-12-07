@@ -12,7 +12,7 @@
 | `history_seasons` | Seasons of history kept in the repository and used for training |
 | `refresh_method` | `football-data.co.uk`, `football-data.org` or `europa-reconciled` |
 | `shortlist_approval` | `per-market` for every league: each market needs its own passing audit |
-| `bbs_slug`, `bbs_display_names`, `api_football_id` | Optional statistics collectors; blank means not collected |
+| `bbs_slug`, `bbs_display_names`, `api_football_id` | Optional results collectors (BBS, API-Football fixtures and results); blank means not collected |
 
 Everything else derives from it: the pipeline's `LEAGUES`/`LeagueConfig`, the scheduled forecast league list and committed training files, the training refresh jobs, odds-request budgets, shortlist league eligibility, BBS and API-Football collectors, the historical benchmark, pipeline health and `workflow_checks.py smoke`, which fails if a league has no scheduled refresh.
 

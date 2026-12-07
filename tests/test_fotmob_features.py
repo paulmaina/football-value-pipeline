@@ -27,14 +27,18 @@ def stats(hg, ag, hxg, axg, **extra):
             'away_shots_on_target': 3, 'home_big_chances': 2, 'away_big_chances': 1, 'home_big_chances_missed': 1,
             'away_big_chances_missed': 0, 'home_possession': 55, 'away_possession': 45, 'home_corners': 6,
             'away_corners': 3, 'home_fouls': 10, 'away_fouls': 12, 'home_yellow_cards': 1, 'away_yellow_cards': 2,
-            'home_red_cards': 0, 'away_red_cards': 0}
+            'home_red_cards': 0, 'away_red_cards': 0,
+            # schema 2
+            'home_npxg': hxg, 'away_npxg': axg, 'home_xg_open_play': hxg * .9, 'away_xg_open_play': axg * .9,
+            'home_xg_set_play': hxg * .1, 'away_xg_set_play': axg * .1, 'home_touches_opp_box': 25,
+            'away_touches_opp_box': 18, 'home_penalty_goals': 0, 'away_penalty_goals': 0}
     post.update(extra)
     return post
 
 
 def line(match_id, league, season, kickoff, home, away, home_id, away_id, post):
-    """An export line with every key the collector writes, in its order (fotmob-features-1)."""
-    return {'schema_version': 'fotmob-features-1', 'match_id': str(match_id), 'league_key': league,
+    """An export line with every key the collector writes, in its order (fotmob-features-2)."""
+    return {'schema_version': 'fotmob-features-2', 'match_id': str(match_id), 'league_key': league,
             'fotmob_league_id': '57', 'season': season, 'kickoff_utc': kickoff, 'round': '1',
             'home_fotmob_team_id': home_id, 'away_fotmob_team_id': away_id, 'home_fotmob_name': home,
             'away_fotmob_name': away, 'home_team': home, 'away_team': away, 'post_match': post,
@@ -553,8 +557,11 @@ class TrainingHistoryTest(unittest.TestCase):
 
 
 class NothingLiveReadsItTest(unittest.TestCase):
-    def test_only_the_weekly_review_and_the_heads_up_import_it_inside_a_function(self):
-        # The weekly review (report only) and the master Heads-up's absences (display only, step 8).
+    # The weekly review (report only), offline research: research candidate C6F-xG (research_xg.py) and the harness
+    # that scores it (Phase 9 step 7), and the master Heads-up's absences (display only, step 8). Inside functions only.
+    READERS = ('performance_tracking.py', 'research_xg.py', 'evaluation_harness.py', 'master_heads_up.py')
+
+    def test_only_the_weekly_review_offline_research_and_the_heads_up_import_it_inside_a_function(self):
         for path in REPO.glob('*.py'):
             if path.name == 'fotmob_features.py':
                 continue
@@ -564,7 +571,7 @@ class NothingLiveReadsItTest(unittest.TestCase):
             anywhere = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
             anywhere |= {n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
             self.assertNotIn('fotmob_features', module_level, path.name)
-            if path.name not in ('performance_tracking.py', 'master_heads_up.py'):
+            if path.name not in self.READERS:
                 self.assertNotIn('fotmob_features', anywhere, path.name)
 
     def test_importing_it_loads_no_pipeline_research_or_shortlist_module(self):

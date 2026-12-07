@@ -1,0 +1,824 @@
+{
+ "period": "validation",
+ "dates": [
+  "2025-07-01",
+  "2026-01-16"
+ ],
+ "version": "research-xg-fotmob-c6f-v1",
+ "run_end_exclusive": "2026-01-16",
+ "shrink": 4.0,
+ "window": 8,
+ "min_side_matches": 3,
+ "min_matches": 600,
+ "prior_sd": 0.2,
+ "fit_end": "2025-07-01",
+ "variants": {
+  "F1": {
+   "period": "validation",
+   "dates": [
+    "2025-07-01",
+    "2026-01-16"
+   ],
+   "groups": {
+    "1X2": {
+     "C6_minus_candidate": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": 0.0013364383593906096,
+      "interval_95": [
+       -0.0018462096376190278,
+       0.004595114210003861
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_candidate": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.020032990077400302,
+      "interval_95": [
+       -0.031602297618620226,
+       -0.0075581639992650254
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_C6": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.021628486372544848,
+      "interval_95": [
+       -0.03471443293938516,
+       -0.008409579086997056
+      ],
+      "clear_of_zero": false
+     },
+     "C6_minus_placebo": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": -0.0002666782406482109,
+      "interval_95": [
+       -0.002576039652753892,
+       0.0021428451193834597
+      ],
+      "clear_of_zero": false
+     },
+     "mean_log_loss": {
+      "C": 0.9827496484113785,
+      "C6": 0.9790132769418142,
+      "C6F-xG-F1": 0.9776768385824234,
+      "C6F-xG-F1placebo": 0.9792799551824624,
+      "M": 0.9588321006743454
+     }
+    },
+    "Over 1.5": {
+     "C6_minus_candidate": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": 0.0013084193479340088,
+      "interval_95": [
+       -0.0008765948025485139,
+       0.00363107669110787
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_candidate": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.008271125443089663,
+      "interval_95": [
+       -0.013566774539536546,
+       -0.0026737296609390905
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_C6": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.010174190088197518,
+      "interval_95": [
+       -0.015872888499259497,
+       -0.0041547012534967976
+      ],
+      "clear_of_zero": false
+     },
+     "C6_minus_placebo": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": 0.0020471318792737096,
+      "interval_95": [
+       -0.0010851319123494124,
+       0.0047876267799344075
+      ],
+      "clear_of_zero": false
+     },
+     "mean_log_loss": {
+      "C": 0.5325601560798551,
+      "C6": 0.5323833904268914,
+      "C6F-xG-F1": 0.5310749710789573,
+      "C6F-xG-F1placebo": 0.5303362585476178,
+      "M": 0.5212375600414398
+     }
+    },
+    "AH all": {
+     "C6_minus_candidate": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": 0.000630697341561729,
+      "interval_95": [
+       -0.0016372938314887823,
+       0.0029226954621343953
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_candidate": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.014376575833930429,
+      "interval_95": [
+       -0.02197115079194267,
+       -0.006140513652332378
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_C6": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.015362674134690368,
+      "interval_95": [
+       -0.023663024324103388,
+       -0.006754339300757398
+      ],
+      "clear_of_zero": false
+     },
+     "C6_minus_placebo": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": -0.0009314826842290038,
+      "interval_95": [
+       -0.0024280862149437354,
+       0.0005219522876194493
+      ],
+      "clear_of_zero": false
+     },
+     "mean_log_loss": {
+      "C": 0.7069178948596436,
+      "C6": 0.7051425993909853,
+      "C6F-xG-F1": 0.7045119020494236,
+      "C6F-xG-F1placebo": 0.7060740820752144,
+      "M": 0.6904037875153038
+     }
+    },
+    "AH draw-sensitive": {
+     "C6_minus_candidate": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": 0.0012792818773313987,
+      "interval_95": [
+       -0.0013532081884491936,
+       0.003933009598535937
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_candidate": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.015917622894397458,
+      "interval_95": [
+       -0.024853458682721014,
+       -0.006431792920937481
+      ],
+      "clear_of_zero": false
+     },
+     "M_minus_C6": {
+      "fixtures": 1305,
+      "weeks": 22,
+      "mean_gain": -0.017357523222228242,
+      "interval_95": [
+       -0.027507347996646475,
+       -0.006821443594466496
+      ],
+      "clear_of_zero": false
+     },
+     "C6_minus_placebo": {
+      "fixtures": 1354,
+      "weeks": 22,
+      "mean_gain": -0.00034864543426137693,
+      "interval_95": [
+       -0.00225809270933618,
+       0.001660864169898982
+      ],
+      "clear_of_zero": false
+     },
+     "mean_log_loss": {
+      "C": 0.7111235244454583,
+      "C6": 0.7085028842330447,
+      "C6F-xG-F1": 0.7072236023557134,
+      "C6F-xG-F1placebo": 0.7088515296673061,
+      "M": 0.691647722059006
+     }
+    }
+   },
+   "calibration": {
+    "candidate_v3_against_C6": {
+     "rule": "slopes-0.90-1.10-or-closer-than-baseline-bands-30-5pp-bonferroni-v3",
+     "forecasts": 1354,
+     "relative_slopes": {
+      "fixtures_compared": 1354,
+      "candidate_on_common_fixtures": {
+       "home": 1.1647478582935862,
+       "away": 1.1566739468790552
+      },
+      "baseline_on_common_fixtures": {
+       "home": 1.092703336159376,
+       "away": 1.0967800548190465
+      },
+      "in_band": {
+       "home": false,
+       "away": false
+      },
+      "closer_to_one_than_baseline": {
+       "home": false,
+       "away": false
+      },
+      "slope_passes": {
+       "home": false,
+       "away": false
+      }
+     },
+     "slopes": {
+      "home": 1.1647478582935862,
+      "away": 1.1566739468790552
+     },
+     "slopes_pass": false,
+     "bands_checked": 17,
+     "band_z_threshold": 2.973819901220312,
+     "failing_bands": [],
+     "worst_band": {
+      "outcome": "home",
+      "band_lower": 0.6,
+      "n": 139,
+      "mean_forecast": 0.6447353186982294,
+      "observed_rate": 0.7266187050359713,
+      "observed_minus_forecast": 0.08188338633774184,
+      "z": 2.017141883738875
+     },
+     "bands_pass": true,
+     "passes": false
+    },
+    "C6_v2": {
+     "rule": "slopes-0.90-1.10-bands-30-5pp-bonferroni-v2",
+     "forecasts": 1354,
+     "slopes": {
+      "home": 1.092703336159376,
+      "away": 1.0967800548190465
+     },
+     "slopes_pass": true,
+     "bands_checked": 17,
+     "band_z_threshold": 2.973819901220312,
+     "failing_bands": [],
+     "worst_band": {
+      "outcome": "home",
+      "band_lower": 0.6,
+      "n": 142,
+      "mean_forecast": 0.6453630038470374,
+      "observed_rate": 0.7112676056338029,
+      "observed_minus_forecast": 0.0659046017867655,
+      "z": 1.6415943923246803
+     },
+     "bands_pass": true,
+     "passes": true
+    },
+    "candidate_v2": {
+     "rule": "slopes-0.90-1.10-bands-30-5pp-bonferroni-v2",
+     "forecasts": 1354,
+     "slopes": {
+      "home": 1.1647478582935862,
+      "away": 1.1566739468790552
+     },
+     "slopes_pass": false,
+     "bands_checked": 17,
+     "band_z_threshold": 2.973819901220312,
+     "failing_bands": [],
+     "worst_band": {
+      "outcome": "home",
+      "band_lower": 0.6,
+      "n": 139,
+      "mean_forecast": 0.6447353186982294,
+      "observed_rate": 0.7266187050359713,
+      "observed_minus_forecast": 0.08188338633774184,
+      "z": 2.017141883738875
+     },
+     "bands_pass": true,
+     "passes": false
+    }
+   },
+   "leagues": {
+    "EPL": {
+     "fixtures": 208,
+     "weeks": 19,
+     "mean_gain": 0.0016784183353906715,
+     "interval_95": [
+      -0.002595883848293325,
+      0.006464778217788846
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.0038078832972795597,
+      0.008178499097828563
+     ],
+     "clearly_worse": false
+    },
+    "LaLiga": {
+     "fixtures": 187,
+     "weeks": 20,
+     "mean_gain": 0.001420481032697238,
+     "interval_95": [
+      -0.0023753609829266597,
+      0.004868815090788067
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.003830891147741825,
+      0.00600567415875956
+     ],
+     "clearly_worse": false
+    },
+    "Bundesliga": {
+     "fixtures": 149,
+     "weeks": 17,
+     "mean_gain": -0.0019121301766150383,
+     "interval_95": [
+      -0.010708730895203572,
+      0.00749773734481956
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.012923947964350035,
+      0.01115199631155546
+     ],
+     "clearly_worse": false
+    },
+    "SerieA": {
+     "fixtures": 199,
+     "weeks": 19,
+     "mean_gain": 0.001541515274457315,
+     "interval_95": [
+      -0.004834765175929438,
+      0.007961527455069943
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.007598306678031833,
+      0.009521163975818717
+     ],
+     "clearly_worse": false
+    },
+    "Ligue1": {
+     "fixtures": 151,
+     "weeks": 16,
+     "mean_gain": 0.0040697053921777086,
+     "interval_95": [
+      -0.0030948718108300883,
+      0.010466872740337477
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.005693882857412135,
+      0.01252245715932033
+     ],
+     "clearly_worse": false
+    },
+    "Eredivisie": {
+     "fixtures": 159,
+     "weeks": 18,
+     "mean_gain": 0.0035753568157457756,
+     "interval_95": [
+      -0.003903614503323323,
+      0.01136665422127183
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.006308574805245634,
+      0.01512059346108458
+     ],
+     "clearly_worse": false
+    },
+    "PrimeiraLiga": {
+     "fixtures": 152,
+     "weeks": 19,
+     "mean_gain": -0.004682705166945469,
+     "interval_95": [
+      -0.011528824513908131,
+      0.00178700025046628
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.01349874332186703,
+      0.004308206839472268
+     ],
+     "clearly_worse": false
+    },
+    "SuperLig": {
+     "fixtures": 149,
+     "weeks": 18,
+     "mean_gain": -0.0017038051828800558,
+     "interval_95": [
+      -0.00575035399077631,
+      0.0032298370281065485
+     ],
+     "clear_of_zero": false,
+     "interval_bonferroni": [
+      -0.00752089988318931,
+      0.004902585263808748
+     ],
+     "clearly_worse": false
+    }
+   },
+   "segment_both_fresh": {
+    "AH all": {
+     "fixtures": 1315,
+     "weeks": 22,
+     "mean_gain": 0.000649402433820974,
+     "interval_95": [
+      -0.0016829834903123932,
+      0.003018390848142952
+     ],
+     "clear_of_zero": false
+    },
+    "AH draw-sensitive": {
+     "fixtures": 1315,
+     "weeks": 22,
+     "mean_gain": 0.0013172225565830527,
+     "interval_95": [
+      -0.0013844906754680864,
+      0.004042736777638689
+     ],
+     "clear_of_zero": false
+    },
+    "1X2": {
+     "fixtures": 1315,
+     "weeks": 22,
+     "mean_gain": 0.0013760741738516242,
+     "interval_95": [
+      -0.0018728304654777464,
+      0.004705046626283482
+     ],
+     "clear_of_zero": false
+    }
+   },
+   "largest_1x2_move_from_C6_on_fresh": {
+    "mean": 0.021136110969654457,
+    "p90": 0.04063507718331279,
+    "max": 0.11704321764032555
+   },
+   "features": {
+    "research_rows": 1354,
+    "both_fresh": 1315
+   },
+   "xg_fits": {
+    "windows": 13,
+    "fitted": 13,
+    "first": {
+     "origin": "2025-07-28",
+     "end_exclusive": "2025-08-11",
+     "alpha_npxg_for": 0.13391344241241215,
+     "alpha_npxg_against": 0.04277462807975964,
+     "gamma_npxg_for": 0.0372228478355644,
+     "gamma_npxg_against": 0.219781252182695,
+     "se_alpha_npxg_for": 0.034107265887207285,
+     "se_alpha_npxg_against": 0.03700223812007782,
+     "se_gamma_npxg_for": 0.036243501490835286,
+     "se_gamma_npxg_against": 0.03574788789684565,
+     "matches": 4717,
+     "status": "fitted",
+     "objective_gain_per_match": 0.006158091859131852,
+     "scales": {},
+     "fit_rows_before": "2025-07-01",
+     "fit_rows_last_date": "2025-06-01"
+    },
+    "last": {
+     "origin": "2026-01-12",
+     "end_exclusive": "2026-01-16",
+     "alpha_npxg_for": 0.13391344241241215,
+     "alpha_npxg_against": 0.04277462807975964,
+     "gamma_npxg_for": 0.0372228478355644,
+     "gamma_npxg_against": 0.219781252182695,
+     "se_alpha_npxg_for": 0.034107265887207285,
+     "se_alpha_npxg_against": 0.03700223812007782,
+     "se_gamma_npxg_for": 0.036243501490835286,
+     "se_gamma_npxg_against": 0.03574788789684565,
+     "matches": 4717,
+     "status": "fitted",
+     "objective_gain_per_match": 0.006158091859131852,
+     "scales": {},
+     "fit_rows_before": "2025-07-01",
+     "fit_rows_last_date": "2025-06-01"
+    },
+    "median": {
+     "alpha_npxg_for": 0.13391344241241215,
+     "alpha_npxg_against": 0.04277462807975964,
+     "gamma_npxg_for": 0.0372228478355644,
+     "gamma_npxg_against": 0.219781252182695
+    }
+   },
+   "candidate": "C6F-xG-F1",
+   "variant": "F1",
+   "coverage": {
+    "Bundesliga 2023/24 development": {
+     "matches": 302,
+     "both_fresh": 234,
+     "both_fresh_3_plus": 234
+    },
+    "Bundesliga 2024/25 development": {
+     "matches": 304,
+     "both_fresh": 304,
+     "both_fresh_3_plus": 300
+    },
+    "Bundesliga 2025/26 validation": {
+     "matches": 149,
+     "both_fresh": 149,
+     "both_fresh_3_plus": 147
+    },
+    "EPL 2023/24 development": {
+     "matches": 378,
+     "both_fresh": 300,
+     "both_fresh_3_plus": 300
+    },
+    "EPL 2024/25 development": {
+     "matches": 378,
+     "both_fresh": 363,
+     "both_fresh_3_plus": 362
+    },
+    "EPL 2025/26 validation": {
+     "matches": 208,
+     "both_fresh": 200,
+     "both_fresh_3_plus": 199
+    },
+    "Eredivisie 2023/24 development": {
+     "matches": 305,
+     "both_fresh": 233,
+     "both_fresh_3_plus": 233
+    },
+    "Eredivisie 2024/25 development": {
+     "matches": 305,
+     "both_fresh": 290,
+     "both_fresh_3_plus": 288
+    },
+    "Eredivisie 2025/26 validation": {
+     "matches": 159,
+     "both_fresh": 159,
+     "both_fresh_3_plus": 157
+    },
+    "LaLiga 2023/24 development": {
+     "matches": 379,
+     "both_fresh": 299,
+     "both_fresh_3_plus": 299
+    },
+    "LaLiga 2024/25 development": {
+     "matches": 378,
+     "both_fresh": 363,
+     "both_fresh_3_plus": 363
+    },
+    "LaLiga 2025/26 validation": {
+     "matches": 187,
+     "both_fresh": 172,
+     "both_fresh_3_plus": 171
+    },
+    "Ligue1 2023/24 development": {
+     "matches": 305,
+     "both_fresh": 233,
+     "both_fresh_3_plus": 233
+    },
+    "Ligue1 2024/25 development": {
+     "matches": 306,
+     "both_fresh": 283,
+     "both_fresh_3_plus": 283
+    },
+    "Ligue1 2025/26 validation": {
+     "matches": 151,
+     "both_fresh": 151,
+     "both_fresh_3_plus": 150
+    },
+    "PrimeiraLiga 2023/24 development": {
+     "matches": 304,
+     "both_fresh": 234,
+     "both_fresh_3_plus": 234
+    },
+    "PrimeiraLiga 2024/25 development": {
+     "matches": 305,
+     "both_fresh": 297,
+     "both_fresh_3_plus": 293
+    },
+    "PrimeiraLiga 2025/26 validation": {
+     "matches": 152,
+     "both_fresh": 144,
+     "both_fresh_3_plus": 142
+    },
+    "SerieA 2023/24 development": {
+     "matches": 378,
+     "both_fresh": 300,
+     "both_fresh_3_plus": 300
+    },
+    "SerieA 2024/25 development": {
+     "matches": 377,
+     "both_fresh": 369,
+     "both_fresh_3_plus": 366
+    },
+    "SerieA 2025/26 validation": {
+     "matches": 199,
+     "both_fresh": 191,
+     "both_fresh_3_plus": 189
+    },
+    "SuperLig 2023/24 development": {
+     "matches": 378,
+     "both_fresh": 300,
+     "both_fresh_3_plus": 300
+    },
+    "SuperLig 2024/25 development": {
+     "matches": 338,
+     "both_fresh": 330,
+     "both_fresh_3_plus": 329
+    },
+    "SuperLig 2025/26 validation": {
+     "matches": 149,
+     "both_fresh": 149,
+     "both_fresh_3_plus": 147
+    }
+   },
+   "ah_all_interval_bonferroni_variants": [
+    -0.002234993236626781,
+    0.0033461081910708314
+   ],
+   "placebo_fits_median": {
+    "alpha_npxg_for": 0.008393941595906673,
+    "alpha_npxg_against": 0.12006333117399287,
+    "gamma_npxg_for": 0.09865963773519101,
+    "gamma_npxg_against": 0.058285243790350855
+   },
+   "scored_coverage": {
+    "Ligue1:C6F-xG-F1:stale_equals_C6": 355,
+    "Ligue1:C6F-xG-F1:available": 1022,
+    "LaLiga:C6F-xG-F1:stale_equals_C6": 361,
+    "LaLiga:C6F-xG-F1:available": 1195,
+    "SerieA:C6F-xG-F1:stale_equals_C6": 344,
+    "SerieA:C6F-xG-F1:available": 1204,
+    "EPL:C6F-xG-F1:stale_equals_C6": 345,
+    "EPL:C6F-xG-F1:available": 1208,
+    "SuperLig:C6F-xG-F1:stale_equals_C6": 303,
+    "SuperLig:C6F-xG-F1:available": 1082,
+    "PrimeiraLiga:C6F-xG-F1:stale_equals_C6": 196,
+    "PrimeiraLiga:C6F-xG-F1:available": 871,
+    "Bundesliga:C6F-xG-F1:stale_equals_C6": 176,
+    "Bundesliga:C6F-xG-F1:available": 863,
+    "Eredivisie:C6F-xG-F1:stale_equals_C6": 186,
+    "Eredivisie:C6F-xG-F1:available": 868,
+    "LaLiga:C6F-xG-F1:fotmob_features": 834,
+    "Ligue1:C6F-xG-F1:fotmob_features": 667,
+    "EPL:C6F-xG-F1:fotmob_features": 863,
+    "SerieA:C6F-xG-F1:fotmob_features": 860,
+    "Eredivisie:C6F-xG-F1:fotmob_features": 682,
+    "SuperLig:C6F-xG-F1:fotmob_features": 779,
+    "Bundesliga:C6F-xG-F1:fotmob_features": 687,
+    "PrimeiraLiga:C6F-xG-F1:fotmob_features": 675
+   }
+  }
+ },
+ "window_coverage": {
+  "Bundesliga 2023/24 development": {
+   "matches": 302,
+   "both_fresh": 234,
+   "both_fresh_3_plus": 233
+  },
+  "Bundesliga 2024/25 development": {
+   "matches": 304,
+   "both_fresh": 304,
+   "both_fresh_3_plus": 300
+  },
+  "Bundesliga 2025/26 validation": {
+   "matches": 149,
+   "both_fresh": 149,
+   "both_fresh_3_plus": 147
+  },
+  "EPL 2023/24 development": {
+   "matches": 378,
+   "both_fresh": 300,
+   "both_fresh_3_plus": 293
+  },
+  "EPL 2024/25 development": {
+   "matches": 378,
+   "both_fresh": 363,
+   "both_fresh_3_plus": 362
+  },
+  "EPL 2025/26 validation": {
+   "matches": 208,
+   "both_fresh": 200,
+   "both_fresh_3_plus": 199
+  },
+  "Eredivisie 2023/24 development": {
+   "matches": 305,
+   "both_fresh": 233,
+   "both_fresh_3_plus": 226
+  },
+  "Eredivisie 2024/25 development": {
+   "matches": 305,
+   "both_fresh": 290,
+   "both_fresh_3_plus": 288
+  },
+  "Eredivisie 2025/26 validation": {
+   "matches": 159,
+   "both_fresh": 159,
+   "both_fresh_3_plus": 157
+  },
+  "LaLiga 2023/24 development": {
+   "matches": 379,
+   "both_fresh": 299,
+   "both_fresh_3_plus": 286
+  },
+  "LaLiga 2024/25 development": {
+   "matches": 378,
+   "both_fresh": 363,
+   "both_fresh_3_plus": 363
+  },
+  "LaLiga 2025/26 validation": {
+   "matches": 187,
+   "both_fresh": 172,
+   "both_fresh_3_plus": 171
+  },
+  "Ligue1 2023/24 development": {
+   "matches": 305,
+   "both_fresh": 233,
+   "both_fresh_3_plus": 230
+  },
+  "Ligue1 2024/25 development": {
+   "matches": 306,
+   "both_fresh": 283,
+   "both_fresh_3_plus": 283
+  },
+  "Ligue1 2025/26 validation": {
+   "matches": 151,
+   "both_fresh": 151,
+   "both_fresh_3_plus": 150
+  },
+  "PrimeiraLiga 2023/24 development": {
+   "matches": 304,
+   "both_fresh": 234,
+   "both_fresh_3_plus": 223
+  },
+  "PrimeiraLiga 2024/25 development": {
+   "matches": 305,
+   "both_fresh": 297,
+   "both_fresh_3_plus": 293
+  },
+  "PrimeiraLiga 2025/26 validation": {
+   "matches": 152,
+   "both_fresh": 144,
+   "both_fresh_3_plus": 142
+  },
+  "SerieA 2023/24 development": {
+   "matches": 378,
+   "both_fresh": 300,
+   "both_fresh_3_plus": 300
+  },
+  "SerieA 2024/25 development": {
+   "matches": 377,
+   "both_fresh": 369,
+   "both_fresh_3_plus": 366
+  },
+  "SerieA 2025/26 validation": {
+   "matches": 199,
+   "both_fresh": 191,
+   "both_fresh_3_plus": 189
+  },
+  "SuperLig 2023/24 development": {
+   "matches": 378,
+   "both_fresh": 300,
+   "both_fresh_3_plus": 298
+  },
+  "SuperLig 2024/25 development": {
+   "matches": 338,
+   "both_fresh": 330,
+   "both_fresh_3_plus": 329
+  },
+  "SuperLig 2025/26 validation": {
+   "matches": 149,
+   "both_fresh": 149,
+   "both_fresh_3_plus": 147
+  }
+ },
+ "fotmob_store": {
+  "matches_used": 7684,
+  "first_kickoff": "2023-08-11T17:30:00+00:00",
+  "last_kickoff": "2026-01-15T19:45:00+00:00",
+  "export_files_sha256": "451fa44b27efb418bb16aefc676db577fe3c5aed8b35b41b03aa1884603ec6f7"
+ },
+ "leakage_checks": {
+  "feature_matches_not_finished_before_cutoff": 0,
+  "research_rows_on_or_after_run_end": 0,
+  "stored_matches_on_or_after_run_end": 0,
+  "stored_holdout_matches_read": 0,
+  "stored_matches_from_forward_holdouts": 0,
+  "stored_matches_from_forward_holdout_2": 0,
+  "fits_reading_rows_on_or_after_fit_end": 0,
+  "odds_or_market_inputs_read_by_candidate": 0
+ },
+ "feature_calls": 14469
+}
