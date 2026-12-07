@@ -26,13 +26,6 @@ def match(entity=1, home=1, away=2, day='2026-10-10T15:00:00Z', status='FT', hg=
         'extratime': {'home': None, 'away': None}, 'penalty': {'home': None, 'away': None}}}
 
 
-def stats(home=1, away=2, shots=10):
-    return [{'team': {'id': entity}, 'statistics': [
-        {'type': 'Total Shots', 'value': shots}, {'type': 'Shots on Goal', 'value': 4},
-        {'type': 'Ball Possession', 'value': '50%'}, {'type': 'Passes %', 'value': '80%'}]}
-        for entity in (home, away)]
-
-
 def envelope(rows, errors=None):
     return {'response': rows, 'results': len(rows), 'errors': errors or [],
             'paging': {'current': 1, 'total': 1}}
@@ -62,13 +55,10 @@ class ApiFootballTests(unittest.TestCase):
         return api.Client(self.store, 'SECRET_TOKEN', sender=sender, clock=lambda: NOW,
                           sleeper=lambda _: None, **kwargs)
 
-    def add(self, row=None, observed=NOW, statistics=True, league='EPL'):
+    def add(self, row=None, observed=NOW, league='EPL'):
         row = row or match()
         value = api.normal_match(row, league, 2026, observed.isoformat())
         self.store.put('match', league, row['fixture']['id'], observed.isoformat(), value)
-        if statistics and value['status'] in api.FINISHED:
-            self.store.put('statistics', league, row['fixture']['id'], observed.isoformat(),
-                           api.normal_statistics(stats(row['teams']['home']['id'], row['teams']['away']['id']), value))
 
     def test_cached_response_reservations_survive_restart_and_observation_time_is_not_rewritten(self):
         client = self.client()
@@ -128,13 +118,15 @@ class ApiFootballTests(unittest.TestCase):
             with self.assertRaises(Deferred):client.get('/fixtures', {'league': 39})
             self.assertEqual(float(self.store.setting('blocked_until')), NOW.timestamp()+delay)
 
-    def test_default_collect_processes_more_than_ten_statistics(self):
+    def test_collection_requests_fixtures_only_and_writes_no_statistics(self):
+        # API-Football statistics were retired on 7 Dec 2026 (plan Phase 9 step 7).
         rows = [match(i) for i in range(1, 13)]
-        replies = [(200, {}, api.dumps(envelope(rows)).encode())]
-        replies += [(200, {}, api.dumps(envelope(stats())).encode())]*12
-        report = api.collect(self.client(replies), ['EPL'], [2026])
-        self.assertEqual(report['statistics_saved'], 12)
-        self.assertEqual(report['requests'], 13)
+        report = api.collect(self.client([(200, {}, api.dumps(envelope(rows)).encode())]), ['EPL'], [2026])
+        self.assertEqual(self.calls, [('/fixtures', {'league': api.LEAGUES['EPL'], 'season': 2026})])
+        self.assertEqual((report['status'], report['requests'], report['fixtures_collected']), ('complete', 1, 12))
+        self.assertFalse([k for k in report if 'statistic' in k])
+        self.assertEqual(sorted(p.name for p in (self.store.path/'observations').iterdir()), ['match', 'schedule'])
+        self.assertFalse(hasattr(api, 'normal_statistics') or hasattr(api, 'statistics_enabled'))
 
     def test_budget_denied_plan_and_malformed_envelopes_never_silently_succeed(self):
         for budget in (0, -1):
@@ -164,7 +156,7 @@ class ApiFootballTests(unittest.TestCase):
         client = self.client([(200, {}, api.dumps(envelope([], {'plan':
             'SECRET_TOKEN: Free plans do not have access to this season'})).encode())])
         for attempt in range(2):
-            report = api.collect(client, ['EPL'], [2026], 0)
+            report = api.collect(client, ['EPL'], [2026])
             self.assertEqual(report['queries'][0]['reason'], 'PLAN_RESTRICTED')
             self.assertEqual(report['plan_restricted_queries'], 1)
             self.assertEqual(report['fixtures_collected'], 0)
@@ -174,40 +166,6 @@ class ApiFootballTests(unittest.TestCase):
         self.assertEqual(api.rejection_reason({'token': 'secret'}), 'CREDENTIALS_REJECTED')
         self.assertEqual(api.rejection_reason({'requests': 'limit'}), 'REQUEST_LIMIT')
         self.assertEqual(api.rejection_reason(['secret']), 'QUERY_REJECTED')
-
-    def test_historical_statistics_backfill_advances_with_cached_season_and_budget(self):
-        rows = [match(1, day='2024-10-10T15:00:00Z'),
-                match(2, day='2024-10-09T15:00:00Z')]
-        for row in rows:row['league']['season'] = 2024
-        client = self.client([(200, {}, api.dumps(envelope(rows)).encode()),
-                              (200, {}, api.dumps(envelope(stats())).encode())], max_requests=2)
-        first = api.collect(client, ['EPL'], [2024], 10)
-        self.assertEqual(first['fixtures_collected'], 2)
-        self.assertEqual(first['statistics_saved'], 1)
-        self.assertEqual(first['status'], 'partial')
-        self.assertEqual(first['requests'], 2)
-        client = self.client([(200, {}, api.dumps(envelope(stats())).encode())])
-        second = api.collect(client, ['EPL'], [2024], 10)
-        self.assertEqual(second['status'], 'complete')
-        self.assertEqual(second['requests'], 1)
-        self.assertEqual(self.calls, [('/fixtures/statistics', {'fixture': 2})])
-        self.assertEqual(len(self.store.latest('statistics', NOW.isoformat())), 2)
-        # Historical season cache lasts beyond the former six-hour polling TTL.
-        client.clock = lambda: NOW + timedelta(days=8)
-        self.assertEqual(api.collect(client, ['EPL'], [2024], 10)['requests'], 1)
-        self.assertEqual(len(self.calls), 1)
-
-    def test_cached_statistics_denial_does_not_block_other_backfill_candidates(self):
-        rows = [match(1, day='2024-10-10T15:00:00Z'), match(2, day='2024-10-09T15:00:00Z')]
-        for row in rows:row['league']['season'] = 2024
-        client = self.client([(200, {}, api.dumps(envelope(rows)).encode()),
-                              (200, {}, api.dumps(envelope([], {'plan': 'denied'})).encode())])
-        first = api.collect(client, ['EPL'], [2024], 1)
-        self.assertEqual(first['statistics_failures'][0]['reason'], 'PLAN_RESTRICTED')
-        client = self.client([(200, {}, api.dumps(envelope(stats())).encode())])
-        second = api.collect(client, ['EPL'], [2024], 1)
-        self.assertEqual(second['statistics_saved'], 1)
-        self.assertEqual(self.calls, [('/fixtures/statistics', {'fixture': 2})])
 
     def test_normal_match_uses_regulation_scores_for_extra_time_and_penalties(self):
         for status in ('FT', 'AET', 'PEN', 'NS', 'TBD', 'PST', 'AWD', 'WO', 'ABD'):
@@ -225,99 +183,32 @@ class ApiFootballTests(unittest.TestCase):
             row = match(); mutate(row)
             with self.assertRaises(ValueError):api.normal_match(row, 'EPL', 2026, NOW.isoformat())
 
-    def test_statistics_validate_team_identity_missing_values_percentages_and_consistency(self):
-        value = api.normal_match(match(), 'EPL', 2026, NOW.isoformat())
-        result = api.normal_statistics(stats(), value)
-        self.assertEqual(result['home']['ball_possession'], 50)
-        with self.assertRaises(ValueError):api.normal_statistics(stats(), {**value, 'status': 'AET'})
-        for rows in ([], stats(1, 1), stats(1, 3), stats(shots=2)):
-            with self.assertRaises(ValueError):api.normal_statistics(rows, value)
-        rows = stats(); rows[0]['statistics'] *= 2
-        with self.assertRaises(ValueError):api.normal_statistics(rows, value)
-        rows = stats(); rows[0]['statistics'][0]['value'] = -1
-        with self.assertRaises(ValueError):api.normal_statistics(rows, value)
-        rows = stats(); rows[0]['statistics'].append({'type': 'Unknown field', 'value': 'ignored'})
-        self.assertTrue(api.normal_statistics(rows, value)['available'])
-        rows = [{'team': {'id': i}, 'statistics': []} for i in (1, 2)]
-        self.assertFalse(api.normal_statistics(rows, value)['available'])
-
-    def test_collection_retains_all_fixtures_and_statistics_without_live_model_calls(self):
+    def test_collection_retains_all_fixtures_without_live_model_calls(self):
         future = match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS')
-        client = self.client([(200, {}, api.dumps(envelope([match(), future])).encode()),
-                              (200, {}, api.dumps(envelope(stats())).encode())])
-        report = api.collect(client, ['EPL'], [2026], 10)
+        client = self.client([(200, {}, api.dumps(envelope([match(), future])).encode())])
+        report = api.collect(client, ['EPL'], [2026])
         self.assertEqual(report['status'], 'complete')
-        self.assertEqual(report['statistics_saved'], 1)
         self.assertEqual(len(self.store.latest('match', NOW.isoformat())), 2)
-        self.assertEqual(api.collect(client, ['EPL'], [2026], 10)['requests'], 2)
-        self.assertEqual(len(self.calls), 2)
+        self.assertEqual(api.collect(client, ['EPL'], [2026])['requests'], 1)
+        self.assertEqual(len(self.calls), 1)
 
-    def test_statistics_off_makes_the_same_fixture_requests_and_observations_minus_statistics(self):
-        future = match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS')
-        bad = match(4, 1, 1)  # quarantined: same team twice
-        fixtures = (200, {}, api.dumps(envelope([match(), future, bad])).encode())
-        runs = {}
-        for statistics in (True, False):
-            root = self.root/str(statistics); store = Store(root/'api_football/state'); calls = []
-            replies = iter([fixtures, (200, {}, api.dumps(envelope(stats())).encode())])
-            def sender(path, params, token, calls=calls, replies=replies):
-                calls.append((path, params)); return next(replies)
-            client = api.Client(store, 'SECRET_TOKEN', sender=sender, clock=lambda: NOW, sleeper=lambda _: None)
-            report = api.collect(client, ['EPL'], [2026], statistics=statistics)
-            state = root/'api_football/state'
-            files = {p.relative_to(state).as_posix(): p.read_bytes()
-                     for p in sorted(state.rglob('*.json')) if p.name != 'checkpoint.json'}
-            runs[statistics] = report, calls, files
-        (on, on_calls, on_files), (off, off_calls, off_files) = runs[True], runs[False]
-        self.assertEqual(off_calls, [c for c in on_calls if c[0] != '/fixtures/statistics'])
-        self.assertEqual(off_calls, [('/fixtures', {'league': api.LEAGUES['EPL'], 'season': 2026})])
-        self.assertEqual(len(on_calls), 2)
-        statistics_files = {n for n in on_files if n.startswith('observations/statistics/')}
-        statistics_files.add(next(n for n in on_files if n.startswith('responses/')
-                                  and '/fixtures/statistics' in json.loads(on_files[n])['query']))
-        self.assertEqual(len(statistics_files), 2)
-        self.assertEqual(off_files, {n: b for n, b in on_files.items() if n not in statistics_files})
-        for kind in ('match', 'quarantine', 'schedule'):
-            self.assertTrue(any(n.startswith(f'observations/{kind}/') for n in off_files), kind)
-        self.assertFalse(any(n.startswith('observations/statistics/') for n in off_files))
-        self.assertEqual((on['statistics_enabled'], on['statistics_saved']), (True, 1))
-        self.assertEqual((off['statistics_enabled'], off['statistics_saved'], off['statistics_failures']), (False, 0, []))
-        self.assertEqual({k: v for k, v in off.items() if k not in ('statistics_enabled', 'statistics_saved', 'requests')},
-                         {k: v for k, v in on.items() if k not in ('statistics_enabled', 'statistics_saved', 'requests')})
-        self.assertEqual((on['requests'], off['requests']), (2, 1))
-
-    def test_statistics_switch_is_off_and_refuses_a_missing_or_non_boolean_value(self):
-        self.assertIs(api.statistics_enabled(), False)  # the committed api_football_config.json
-        for body in ({}, {'statistics_enabled': 'false'}, {'statistics_enabled': 0}):
-            path = self.root/'config.json'; path.write_text(json.dumps(body))
-            with self.assertRaises(ValueError):
-                api.statistics_enabled(path)
-        path.write_text(json.dumps({'statistics_enabled': True}))
-        self.assertIs(api.statistics_enabled(path), True)
-
-    def test_collection_quarantines_duplicate_or_invalid_fixtures_and_stats(self):
+    def test_collection_quarantines_duplicate_or_invalid_fixtures(self):
         bad = match(3); bad['fixture']['status']['short'] = 'timestamp'
         client = self.client([(200, {}, api.dumps(envelope([match(), match(), bad])).encode())])
-        report = api.collect(client, ['EPL'], [2026], 10)
+        report = api.collect(client, ['EPL'], [2026])
         self.assertEqual(report['quarantined_matches'], 2)
-        self.assertEqual(records(self.cache, 'EPL', NOW.isoformat()), [])
-        client = self.client([(200, {}, api.dumps(envelope([match(4)])).encode()),
-                              (200, {}, api.dumps(envelope([{}])).encode())])
-        # Remove the old response to exercise a newly received season revision.
-        self.store.response_path('/fixtures?league=39&season=2026').unlink()
-        report = api.collect(client, ['EPL'], [2026], 10)
         self.assertEqual(report['status'], 'partial')
-        self.assertFalse(self.store.latest('statistics', NOW.isoformat())[0]['payload']['available'])
+        self.assertEqual(records(self.cache, 'EPL', NOW.isoformat()), [])
 
     def test_unchanged_matches_are_not_duplicated_and_schedule_freshness_is_bound_to_download(self):
         future = match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS')
         body = api.dumps(envelope([match(), future])).encode()
         client = self.client([(200, {}, body)])
-        api.collect(client, ['EPL'], [2026], 0)
+        api.collect(client, ['EPL'], [2026])
         later = NOW+timedelta(hours=25)
         client = api.Client(self.store, 'test', sender=lambda *args: (200, {}, body),
                             clock=lambda: later, sleeper=lambda _: None)
-        api.collect(client, ['EPL'], [2026], 0)
+        api.collect(client, ['EPL'], [2026])
         self.assertEqual(len(list((self.store.path/'observations/match').glob('*.json'))), 2)
         self.assertEqual(len(list((self.store.path/'observations/schedule').glob('*.json'))), 2)
         result = supplement_fixtures(pd.DataFrame(), baseline(), self.cache, 'EPL', later, 10)
@@ -327,40 +218,16 @@ class ApiFootballTests(unittest.TestCase):
         self.assertTrue(supplement_fixtures(pd.DataFrame(), baseline(), self.cache, 'EPL',
                         later-timedelta(seconds=1), 10).empty)
 
-    def test_incomplete_statistics_retry_and_cached_responses_recover_interrupted_normalization(self):
-        body = api.dumps(envelope([match()])).encode()
-        client = self.client([(200, {}, body), (200, {}, api.dumps(envelope([])).encode())])
-        self.assertEqual(api.collect(client, ['EPL'], [2026], 1)['status'], 'partial')
-        later = NOW+timedelta(hours=8)
-        replies = iter([(200, {}, body), (200, {}, api.dumps(envelope(stats())).encode())])
-        client = api.Client(self.store, 'test', sender=lambda *args: next(replies),
-                            clock=lambda: later, sleeper=lambda _: None)
-        self.assertEqual(api.collect(client, ['EPL'], [2026], 1)['status'], 'complete')
-        self.assertTrue(self.store.latest('statistics', later.isoformat())[0]['payload']['available'])
-        for file in (self.store.path/'observations/statistics').glob('*.json'):file.unlink()
-        self.store = Store(self.store.path)
-        client = api.Client(self.store, 'test', sender=lambda *args: self.fail('cached recovery must not request'),
-                            clock=lambda: later, sleeper=lambda _: None)
-        self.assertEqual(api.collect(client, ['EPL'], [2026], 1)['statistics_saved'], 1)
-        self.assertEqual(client.requests, 0)
-
-    def test_no_access_empty_queries_and_failed_statistics_are_visible(self):
+    def test_no_access_empty_and_failed_queries_are_visible(self):
         client = self.client([(200, {}, api.dumps(envelope([], {'plan': 'not allowed'})).encode())])
-        report = api.collect(client, ['EPL'], [2026], 0)
+        report = api.collect(client, ['EPL'], [2026])
         self.assertEqual(report['status'], 'partial')
         client = self.client([(200, {}, api.dumps(envelope([])).encode())])
-        self.assertEqual(api.collect(client, ['UCL'], [2026], 0)['status'], 'partial')
-        client = self.client([(200, {}, api.dumps(envelope([match()])).encode()), (500, {}, b'')])
+        self.assertEqual(api.collect(client, ['UCL'], [2026])['status'], 'partial')
         self.store.response_path('/fixtures?league=39&season=2026').unlink()
-        report = api.collect(client, ['EPL'], [2026], 1)
-        self.assertEqual(report['status'], 'partial')
-        self.assertEqual(self.store.latest('statistics', NOW.isoformat()), [])
-        value = api.normal_match(match(), 'EPL', 2026, NOW.isoformat())
-        self.store.put('statistics', 'EPL', '1', (NOW-timedelta(days=8)).isoformat(),
-                       api.normal_statistics(stats(), value))
         client = self.client([(500, {}, b'')])
-        self.assertEqual(api.collect(client, ['EPL'], [2026], 1)['status'], 'partial')
-        self.assertTrue(self.store.latest('statistics', NOW.isoformat())[0]['payload']['available'])
+        report = api.collect(client, ['EPL'], [2026])
+        self.assertEqual((report['status'], report['queries'][0]['reason']), ('partial', 'FETCH_FAILED'))
 
     def test_reconciliation_preserves_prices_and_primary_scores_and_adds_missing_results_once(self):
         self.add(); self.add(match(2, 2, 3))
@@ -399,7 +266,7 @@ class ApiFootballTests(unittest.TestCase):
         self.assertEqual(len(records(self.cache, 'EPL', NOW.isoformat())), 1)
 
     def test_cached_fixtures_fill_gaps_but_not_conflicting_dates_or_stale_schedules(self):
-        self.add(match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS'), statistics=False)
+        self.add(match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS'))
         result = supplement_fixtures(pd.DataFrame(), baseline(), self.cache, 'EPL', NOW, 10)
         self.assertEqual(len(result), 1)
         self.assertEqual(result.iloc[0]['fixture_source'], 'API-Football cached')
@@ -422,7 +289,7 @@ class ApiFootballTests(unittest.TestCase):
     def test_pipeline_uses_cached_schedule_as_union_or_last_resort_without_api_calls(self):
         from football_value_pipeline_v2_standalone import FootballValuePipelineV2, LEAGUES
         from types import SimpleNamespace
-        self.add(match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS'), statistics=False)
+        self.add(match(2, 2, 3, day='2026-10-21T15:00:00Z', status='NS'))
         pipeline = FootballValuePipelineV2(cache_dir=self.cache)
         pipeline._validation_history = baseline()
         primary = pd.DataFrame([{'Date': pd.Timestamp('2026-10-21T18:00:00'),
@@ -442,13 +309,13 @@ class ApiFootballTests(unittest.TestCase):
     def test_ucl_scope_retains_regulation_scores_but_excludes_qualifiers_and_unknown_phases(self):
         history = baseline(); history['Season'] = '2026'
         self.add(match(1, league='UCL'), league='UCL')
-        self.add(match(2, 2, 3, day='2026-10-11T15:00:00Z', league='UCL', status='AET'), league='UCL', statistics=False)
+        self.add(match(2, 2, 3, day='2026-10-11T15:00:00Z', league='UCL', status='AET'), league='UCL')
         result = augment_history(history, self.cache, 'UCL', NOW, 4)
         self.assertEqual(result.attrs['api_football']['added_results'], 1)
         self.assertEqual(result.loc[result.history_source.eq('api-football'), 'Date'].iloc[0].hour, 15)
         row = match(3, 2, 3, day='2026-06-25T15:00:00Z', league='UCL')
         row['league']['round'] = '1st Qualifying Round'
-        self.add(row, league='UCL', statistics=False)
+        self.add(row, league='UCL')
         self.assertEqual(augment_history(history, self.cache, 'UCL', NOW, 4).attrs['api_football']['excluded_phase'], 1)
         self.assertFalse(api.main_ucl_stage(None)); self.assertFalse(api.main_ucl_stage('Play-offs'))
 
@@ -468,20 +335,15 @@ class ApiFootballTests(unittest.TestCase):
 
     def test_collector_cli_success_partial_missing_key_and_lock(self):
         from collect_api_football_data import main
-        args = ['--cache', str(self.cache), '--leagues', 'EPL', '--stats-limit', '0']
+        args = ['--cache', str(self.cache), '--leagues', 'EPL']
         with patch('collect_api_football_data.load_api_keys'), patch.dict('os.environ', {'API_FOOTBALL_KEY': 'test'}):
             with patch('collect_api_football_data.collect', return_value={'status': 'complete'}) as collect_mock:
                 self.assertEqual(main(args), 0)
                 self.assertEqual(collect_mock.call_args.args[2], [2024, 2023, 2022])
-                self.assertIs(collect_mock.call_args.kwargs['statistics'], False)  # api_football_config.json
+                self.assertEqual(collect_mock.call_args.kwargs, {})
                 report = json.loads((self.cache/'api_football/collection_status.json').read_text())
                 self.assertEqual(report['current_season_access'], 'NOT_REQUESTED')
-                self.assertIs(report['statistics_enabled'], False)
-                config = self.root/'config.json'; config.write_text(json.dumps({'statistics_enabled': True}))
-                self.assertEqual(main(args+['--config', str(config)]), 0)
-                self.assertIs(collect_mock.call_args.kwargs['statistics'], True)
-                config.write_text('{}')
-                self.assertEqual(main(args+['--config', str(config)]), 2)  # a missing switch stops the run
+                self.assertFalse([k for k in report if 'statistic' in k])
                 self.assertEqual(main(args+['--seasons', '2026']), 0)
                 self.assertEqual(collect_mock.call_args.args[2], [2026])
             with patch('collect_api_football_data.collect', return_value={'status': 'partial'}):
@@ -491,7 +353,8 @@ class ApiFootballTests(unittest.TestCase):
             (self.cache/'api_football/.collect.lock').mkdir()
             self.assertEqual(main(args), 2)
         (self.cache/'api_football/.collect.lock').rmdir()
-        with self.assertRaises(SystemExit):main(args+['--stats-limit', '-1'])
+        for extra in (['--stats-limit', '0'], ['--seasons', '1999']):
+            with self.assertRaises(SystemExit):main(args+extra)
 
 
 if __name__ == '__main__':

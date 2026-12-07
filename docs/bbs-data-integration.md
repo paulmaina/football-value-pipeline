@@ -15,8 +15,8 @@ columns, the `--no-bbs-statistics` and `--bbs-statistics-validation` options and
 and coverage requests and their observation folders. In 779 committed league-runs from 9 Oct to
 25 Nov 2026 it applied to no fixture (its gate never passed), so no published probability ever
 used it. The shot-feature gate keeps its thresholds, which it used to import from that model
-(`shot_features.py`). API-Football's collector still saves statistics (unchanged on purpose);
-nothing reads them now. The code, the data and the forward report are in git history before the
+(`shot_features.py`). API-Football's statistics collection, which nothing read, was retired
+on 7 Dec 2026 with its committed observations (plan Phase 9 step 7). The code, the data and the forward report are in git history before the
 removal.
 
 At the same time the match observations were compacted. The collector used to store every

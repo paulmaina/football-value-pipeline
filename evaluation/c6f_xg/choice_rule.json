@@ -1,0 +1,34 @@
+{
+ "development": {
+  "F1": {
+   "a_development_ah_all_positive_and_clear_bonferroni_3": true,
+   "c_development_calibration_v3_against_c6": true,
+   "d_no_league_clearly_worse_development": true,
+   "development_ah_all_gain": 0.0010297328552968611,
+   "eligible": true
+  },
+  "F2": {
+   "a_development_ah_all_positive_and_clear_bonferroni_3": false,
+   "c_development_calibration_v3_against_c6": true,
+   "d_no_league_clearly_worse_development": true,
+   "development_ah_all_gain": 0.0009326521303837025,
+   "eligible": false
+  },
+  "F3": {
+   "a_development_ah_all_positive_and_clear_bonferroni_3": true,
+   "c_development_calibration_v3_against_c6": false,
+   "d_no_league_clearly_worse_development": true,
+   "development_ah_all_gain": 0.0032130799125049945,
+   "eligible": false
+  }
+ },
+ "chosen_on_development": "F1",
+ "validation_variant": "F1",
+ "validation_role": "deciding",
+ "validation": {
+  "b_validation_ah_all_not_negative": true,
+  "c_validation_calibration_v3_against_c6": false
+ },
+ "put_forward_for_declaration": false,
+ "declared_candidate": null
+}

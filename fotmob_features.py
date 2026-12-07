@@ -1,11 +1,11 @@
 """FotMob feature builder for the research model (docs/plan.md, Phase 9 step 6). Offline only.
 
-Nothing live calls this module: no forecast, research probability, shortlist or master reads it, and no research
-candidate is registered on it (step 7 does that, after research is reopened and a new forward holdout registered).
-The weekly performance review reads it for one report-only section ("FotMob store"); no decision reads that.
+Nothing live calls this module: no forecast, research probability, shortlist or master reads it. Research candidate
+C6F-xG (step 7, research_xg.py; harness feature candidates) reads it offline. The weekly performance review reads it
+for one report-only section ("FotMob store"); no decision reads that.
 
 Input: the compact export the FotMob collector writes (``.football_cache/fotmob/<league_key>/<yyyy-yyyy>.jsonl``,
-schema ``fotmob-features-1``), read through pipeline team names only. A line whose home or away pipeline name is
+schema ``fotmob-features-2``), read through pipeline team names only. A line whose home or away pipeline name is
 null (a FotMob team not yet in ``fotmob_collector/fotmob_team_aliases.json``) can't be matched to the training
 history, so it is skipped and counted. Only the fields in ``IDENTITY_FIELDS`` and ``STATISTICS`` are read; a line
 carrying any key that looks like odds, a probability, a prediction, momentum or a bet is refused, so the module
@@ -14,9 +14,10 @@ fails rather than passes such a value on (the research model stays independent o
 ``FotmobFeatures.as_of(team, league_key, cutoff_utc, window=N)`` uses only matches that finished before the cutoff
 (kickoff plus ``match_duration_minutes`` before it; a match finished at or after the cutoff is never used):
 
-* rolling means of goals, xG, xGOT, shots, shots on target and big chances, for and against, over the team's last N
-  league matches, each with the number of matches that had the value (missing stays missing, never zero), and the
-  xG form shrunk towards the goals form by ``xg_shrinkage_matches`` (0 in this PR: no fitted values);
+* rolling means of goals, xG, xGOT, shots, shots on target, big chances, non-penalty xG, open-play and set-piece
+  xG, touches in the opposition box and penalty goals, for and against, over the team's last N league matches, each
+  with the number of matches that had the value (missing stays missing, never zero), each used match's own values
+  (``per_match``), and the xG form shrunk towards the goals form by ``xg_shrinkage_matches`` (0: no shrinkage);
 * days since the last match and matches in the last 7 and 14 days across every stored competition (the eight
   leagues, UCL and UEL; domestic cups aren't collected), identified across competitions by FotMob team ID;
 * the kickoff of the latest match used;
@@ -44,7 +45,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / 'fotmob_features_config.json'
 EXPORT_DIR = ROOT / '.football_cache' / 'fotmob'
 PREMATCH = 'prematch'
-SCHEMA_VERSION = 'fotmob-features-1'
+SCHEMA_VERSION = 'fotmob-features-2'
 PREMATCH_SCHEMAS = ('fotmob-prematch-1', 'fotmob-prematch-2')
 # The collector's own guard (fotmob_collector/football_research/features.py, FORBIDDEN_KEY), repeated here so the
 # reader refuses what the writer must never write; tests keep the two identical.
@@ -53,7 +54,8 @@ POST_MATCH = 'post_match'
 # The only export fields this module reads.
 IDENTITY_FIELDS = ('schema_version', 'match_id', 'league_key', 'season', 'kickoff_utc',
                    'home_fotmob_team_id', 'away_fotmob_team_id', 'home_team', 'away_team')
-STATISTICS = ('goals', 'xg', 'xgot', 'shots', 'shots_on_target', 'big_chances')
+STATISTICS = ('goals', 'xg', 'xgot', 'shots', 'shots_on_target', 'big_chances',
+              'npxg', 'xg_open_play', 'xg_set_play', 'touches_opp_box', 'penalty_goals')  # the last five: schema 2
 POST_MATCH_FIELDS = tuple(f'{side}_{name}' for name in STATISTICS for side in ('home', 'away'))
 PREMATCH_FIELDS = ('schema_version', 'match_id', 'league_key', 'kickoff_utc', 'home_fotmob_team_id',
                    'away_fotmob_team_id', 'captured_at_utc', 'injured', 'suspended', 'doubtful', 'lineup')
@@ -467,8 +469,14 @@ class FotmobFeatures:
             pairs = [(x, g) for x, g in pairs if x is not None and g is not None]
             n = len(pairs)
             value = ((sum(x for x, _ in pairs) + k * sum(g for _, g in pairs) / n) / (n + k)) if n else None
+            goals = sum(g for _, g in pairs) / n if n else None  # the goals form of the same matches
             features[f'xg_{direction}_shrunk'] = {'mean': round(value, ROUND) if value is not None else None,
-                                                  'n': n, 'shrinkage_matches': k}
+                                                  'n': n, 'shrinkage_matches': k,
+                                                  'goals_mean': round(goals, ROUND) if goals is not None else None}
+        features['per_match'] = [{'match_id': m.match_id, 'kickoff_utc': iso(m.kickoff),
+                                  'for': {name: m.stat(own, name) for name in STATISTICS},
+                                  'against': {name: m.stat(other, name) for name in STATISTICS}}
+                                 for m, (own, other) in sorted(zip(used, sides), key=lambda x: (x[0].kickoff, x[0].match_id))]
         features['latest_match_utc'] = iso(max(m.kickoff for m in used))
         features['match_ids'] = [m.match_id for m in sorted(used, key=lambda m: (m.kickoff, m.match_id))]
         features['congestion'] = self._congestion(team, league_key, cutoff)
