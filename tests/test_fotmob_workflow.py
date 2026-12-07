@@ -1,4 +1,8 @@
-"""The manual FotMob workflow: input validation, publishing, and the workflow's own guarantees."""
+"""The FotMob workflows: input validation, publishing, the weekly top-up and the forecast run's look-ahead refresh.
+
+FotMob automated (Paul, 3 Dec 2026): collect-fotmob.yml runs the weekly top-up on a schedule and the kept commands by
+hand; scheduled-forecasts.yml refreshes the 48-hour look-ahead in its own fail-soft job.
+"""
 from datetime import datetime, timedelta, timezone
 import json
 import os
@@ -12,20 +16,23 @@ from unittest.mock import patch
 
 import yaml
 
+import fotmob_refresh
 import fotmob_run_args
 import league_registry
 from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, coverage, main as args_main
 import publish_fotmob_data
-from publish_fotmob_data import DATA, LOCK, check_backfill_start, publish, git
+from publish_fotmob_data import DATA, publish, git
 
 REPO = Path(__file__).resolve().parents[1]
 SAFE = ['--data-dir', 'data', '--delay', '1.0', '--jitter', '1.0', '--max-requests', '150',
-        '--lookahead-file', '../football_output_v2/raw/all_leagues_predictions.csv', '--lookahead-hours', '24']
+        '--lookahead-file', '../football_output_v2/raw/all_leagues_predictions.csv', '--lookahead-hours', '48']
+# The top-up sets its own budget from fotmob_automation_config.json: no --max-requests.
+SAFE_TOP_UP = [arg for arg in SAFE if arg not in ('--max-requests', '150')]
 NO_INDEX = REPO/'tests'/'no-such-fotmob-index.json'
 
 
-def build(env, index=NO_INDEX, now=None, lock=None):
-    return _build(env, index=index, now=now, lock=lock)
+def build(env, index=NO_INDEX, now=None, sleep=None):
+    return _build(env, index=index, now=now, **({} if sleep is None else {'sleep': sleep}))
 
 
 class RunArgsTests(unittest.TestCase):
@@ -55,7 +62,7 @@ class RunArgsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'at most 100'):
             build({'FOTMOB_COMMAND': 'collect-fixture', 'FOTMOB_FIXTURES': many})
         with self.assertRaisesRegex(ValueError, 'between'):
-            build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '51', 'FOTMOB_SITEMAP_INDEX': '1'})
+            build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '51'})
         with self.assertRaisesRegex(ValueError, 'whole number'):
             build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '5 --all'})
         with self.assertRaisesRegex(ValueError, 'at least one'):
@@ -64,9 +71,6 @@ class RunArgsTests(unittest.TestCase):
             build({'FOTMOB_COMMAND': 'ingest-raw'})
 
     def test_other_commands(self):
-        self.assertEqual(build({'FOTMOB_COMMAND': 'collect-sitemap', 'FOTMOB_LIMIT': '5', 'FOTMOB_SITEMAP_INDEX': '2',
-                                'FOTMOB_FORCE': 'false'}),
-                         ['collect-sitemap', '--limit', '5', '--sitemap-index', '2', *SAFE])
         self.assertEqual(build({'FOTMOB_COMMAND': 'update-fixtures', 'FOTMOB_LIMIT': '10', 'FOTMOB_FORCE': 'true'}),
                          ['update-fixtures', '--max-fixtures', '10', *SAFE])
         self.assertEqual(build({'FOTMOB_COMMAND': 'report'}), ['report', '--profile', 'current', *SAFE])
@@ -98,34 +102,40 @@ class RunArgsTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
                 build({**env, **change})
 
-    def test_probe_leagues_seasons_per_season_and_budget(self):
-        env = {'FOTMOB_COMMAND': 'probe', 'FOTMOB_LEAGUES': 'EPL, LaLiga,EPL', 'FOTMOB_LIMIT': '5',
-               'FOTMOB_SEASONS': '2023/2024,2024/2025,2025/2026,2026/2027', 'FOTMOB_FORCE': 'true',
-               'FOTMOB_FINISHED_ONLY': 'true'}
-        self.assertEqual(build(env), ['probe', '--leagues', 'EPL,LaLiga', '--seasons',
-                                      '2023/2024,2024/2025,2025/2026,2026/2027', '--per-season', '5', *SAFE])
-        self.assertEqual(fotmob_run_args.probe_requests(2, 4, 5), 57)
-        # Every league at once is over the 150-request budget, so the probe is split by league.
-        with self.assertRaisesRegex(ValueError, 'split it by league'):
-            build({**env, 'FOTMOB_LEAGUES': 'all'})
-        argv = build({**env, 'FOTMOB_LEAGUES': 'all', 'FOTMOB_SEASONS': '2024/2025', 'FOTMOB_LIMIT': '5'})
-        self.assertEqual(argv[2], ','.join(league_registry.fotmob_leagues()))
-        for change, message in ((dict(FOTMOB_LIMIT='6'), 'between 1 and 5'), (dict(FOTMOB_LIMIT='0'), 'between 1 and 5'),
-                                (dict(FOTMOB_LEAGUES='EPL;rm'), 'League must be one of'),
-                                (dict(FOTMOB_SEASONS='2016/2017 2017/2018 2018/2019 2019/2020 2020/2021 2021/2022 '
-                                                    '2022/2023'), 'at most 6')):
-            with self.subTest(change=change), self.assertRaisesRegex(ValueError, message):
-                build({**env, **change})
+    def test_top_up_takes_every_competition_or_some_and_sets_its_own_budget(self):
+        self.assertEqual(build({'FOTMOB_COMMAND': 'top-up'}), ['top-up', *SAFE_TOP_UP])  # the schedule: no inputs
+        self.assertEqual(build({'FOTMOB_COMMAND': 'top-up', 'FOTMOB_LEAGUES': 'all', 'FOTMOB_FORCE': 'true'}),
+                         ['top-up', *SAFE_TOP_UP])  # all is every competition; --force does not apply
+        self.assertEqual(build({'FOTMOB_COMMAND': 'top-up', 'FOTMOB_LEAGUES': 'UCL, EPL,UCL'}),
+                         ['top-up', '--leagues', 'UCL,EPL', *SAFE_TOP_UP])
+        self.assertNotIn('--max-requests', build({'FOTMOB_COMMAND': 'top-up'}))
+        with self.assertRaisesRegex(ValueError, 'League must be one of'):
+            build({'FOTMOB_COMMAND': 'top-up', 'FOTMOB_LEAGUES': 'MLS'})
+
+    def test_the_scheduled_top_up_waits_out_the_cool_down_a_manual_run_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            index = Path(tmp)/'index.json'
+            now = datetime(2026, 12, 8, 2, 15, tzinfo=timezone.utc)
+            index.write_text(json.dumps({'updated_at_utc': '2026-12-08T02:10:00Z'}))
+            slept = []
+            with patch('sys.stderr'):
+                argv = build({'FOTMOB_COMMAND': 'top-up', 'FOTMOB_WAIT_COOL_DOWN': 'true'}, index=index, now=now,
+                             sleep=slept.append)
+            self.assertEqual(argv[0], 'top-up')
+            self.assertEqual(slept, [301.0])  # 5 minutes left, plus a second
+            with self.assertRaisesRegex(ValueError, 'try again in 6 minute'):
+                build({'FOTMOB_COMMAND': 'top-up', 'FOTMOB_WAIT_COOL_DOWN': 'false'}, index=index, now=now,
+                      sleep=slept.append)
+            self.assertEqual(len(slept), 1)
 
     def test_league_keys_are_the_registry_leagues_with_a_fotmob_page(self):
         self.assertEqual(fotmob_run_args.league_keys('all', allow_all=True), list(league_registry.fotmob_leagues()))
         self.assertEqual(len(league_registry.fotmob_leagues()), 10)
 
-    def test_coverage_profile_defaults_by_command_and_probe_never_fails_on_coverage(self):
-        expected = {'collect-fixture': ('current', True), 'collect-sitemap': ('current', True),
+    def test_coverage_profile_defaults_by_command(self):
+        expected = {'collect-fixture': ('current', True), 'top-up': ('backfill', True),
                     'update-fixtures': ('current', True), 'report': ('current', True),
-                    'collect-league': ('backfill', True), 'probe': ('backfill', False),
-                    'collect-upcoming': ('current', True)}
+                    'collect-league': ('backfill', True), 'collect-upcoming': ('current', True)}
         self.assertEqual(set(expected), set(fotmob_run_args.COMMANDS))
         for command, (profile, check) in expected.items():
             for chosen in ('', 'auto'):
@@ -137,16 +147,18 @@ class RunArgsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Coverage profile'):
             coverage({'FOTMOB_COMMAND': 'report', 'FOTMOB_PROFILE': 'backfill; id'})
         with patch('builtins.print') as printed:
-            self.assertEqual(args_main(['--coverage'], env={'FOTMOB_COMMAND': 'probe'}), 0)
-        self.assertEqual(json.loads(printed.call_args.args[0]), {'profile': 'backfill', 'check': False})
+            self.assertEqual(args_main(['--coverage'], env={'FOTMOB_COMMAND': 'top-up'}), 0)
+        self.assertEqual(json.loads(printed.call_args.args[0]), {'profile': 'backfill', 'check': True})
 
     def test_the_look_ahead_file_is_the_forecasts_all_league_predictions(self):
         path = (REPO/'fotmob_collector'/fotmob_run_args.LOOKAHEAD_FILE).resolve()
         self.assertEqual(path, REPO/'football_output_v2'/'raw'/'all_leagues_predictions.csv')
         header = path.read_text(encoding='utf-8').splitlines()[0].split(',')
         self.assertTrue({'kickoff_utc', 'home_team', 'away_team'} <= set(header))
-        import shortlist_window
-        self.assertEqual(float(fotmob_run_args.LOOKAHEAD_HOURS), shortlist_window.DEFAULT_HOURS)
+        # 48 hours (FotMob automated, 3 Dec 2026): the forecast run's refresh window, not the shortlist's 24.
+        config = json.loads((REPO/'fotmob_automation_config.json').read_text(encoding='utf-8'))
+        self.assertEqual(float(fotmob_run_args.LOOKAHEAD_HOURS), float(config['lookahead_refresh']['hours']))
+        self.assertEqual(float(fotmob_run_args.LOOKAHEAD_HOURS), 48.0)
 
     def test_cool_down_after_the_last_published_collection(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -170,46 +182,30 @@ class RunArgsTests(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, message):
                 build({'FOTMOB_COMMAND': 'collect-upcoming', 'FOTMOB_LIMIT': bad})
 
-    def test_the_backfill_is_never_a_workflow_command(self):
-        self.assertNotIn('backfill', fotmob_run_args.COMMANDS)
-        with self.assertRaisesRegex(ValueError, 'Unknown command'):
-            build({'FOTMOB_COMMAND': 'backfill', 'FOTMOB_SEASONS': '2024/2025'})
-
-    def test_every_command_is_refused_while_a_local_backfill_holds_the_lock(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            lock = Path(tmp)/'backfill.lock'
-            lock.write_text(json.dumps({'lock_id': 'abc', 'started_at_utc': '2026-12-02T08:00:00Z',
-                                        'seasons': ['2023/2024', '2024/2025']}))
-            envs = {'collect-fixture': {'FOTMOB_FIXTURES': '4506398'}, 'collect-sitemap': {'FOTMOB_LIMIT': '5',
-                    'FOTMOB_SITEMAP_INDEX': '1'}, 'update-fixtures': {'FOTMOB_LIMIT': '5'},
-                    'collect-league': {'FOTMOB_LEAGUES': 'EPL', 'FOTMOB_SEASONS': '2024/2025', 'FOTMOB_LIMIT': '5'},
-                    'probe': {'FOTMOB_LEAGUES': 'EPL', 'FOTMOB_SEASONS': '2024/2025', 'FOTMOB_LIMIT': '1'},
-                    'collect-upcoming': {'FOTMOB_LIMIT': '24'}, 'report': {}}
-            self.assertEqual(set(envs), set(fotmob_run_args.COMMANDS))
-            for command, env in envs.items():
-                with self.subTest(command=command):
-                    with self.assertRaisesRegex(fotmob_run_args.BackfillLocked,
-                                                r'local FotMob backfill holds .*started 2026-12-02T08:00:00Z.*'
-                                                r'--release-lock'):
-                        build({'FOTMOB_COMMAND': command, **env}, lock=lock)
-                    lock_free = Path(tmp)/'none.lock'
-                    self.assertEqual(build({'FOTMOB_COMMAND': command, **env}, lock=lock_free)[0], command)
-            # The lock sits beside the index the workflow checks out.
-            self.assertEqual(fotmob_run_args.LOCK, REPO/LOCK)
-            index = Path(tmp)/'index.json'
-            with self.assertRaises(fotmob_run_args.BackfillLocked):
-                _build({'FOTMOB_COMMAND': 'report'}, index=index)
-        with patch.object(fotmob_run_args, 'backfill_lock',
-                          side_effect=fotmob_run_args.BackfillLocked('a local FotMob backfill holds it')), \
-                patch('sys.stderr') as stderr:
-            self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'report'}), 2)
-        written = ''.join(call.args[0] for call in stderr.write.call_args_list)
-        self.assertIn('FotMob workflow refused: a local FotMob backfill holds it', written)
+    def test_retired_commands_are_refused_and_say_why(self):
+        self.assertEqual(fotmob_run_args.RETIRED, ('probe', 'collect-sitemap', 'collect-date', 'migrate-store', 'backfill'))
+        for command in fotmob_run_args.RETIRED:
+            with self.subTest(command=command):
+                self.assertNotIn(command, fotmob_run_args.COMMANDS)
+                with self.assertRaisesRegex(ValueError, 'retired on 3 Dec 2026'):
+                    build({'FOTMOB_COMMAND': command, 'FOTMOB_SEASONS': '2024/2025'})
+                with self.assertRaisesRegex(ValueError, 'retired on 3 Dec 2026'):
+                    coverage({'FOTMOB_COMMAND': command})
+        # The collector's own command line has no such subcommand any more.
+        for command in fotmob_run_args.RETIRED:
+            result = subprocess.run([sys.executable, '-m', 'football_research.fotmob_research', command, '--help'],
+                                    cwd=REPO/'fotmob_collector', capture_output=True, text=True,
+                                    stdin=subprocess.DEVNULL)
+            self.assertEqual(result.returncode, 2, command)
+            self.assertIn('invalid choice', result.stderr)
+        for gone in ('backfill.py', 'probe.py'):
+            self.assertFalse((REPO/'fotmob_collector'/'football_research'/gone).exists(), gone)
+        for gone in ('probe_report.md', 'probe_report.json', 'backfill_progress.md', 'backfill_progress.json'):
+            self.assertFalse((REPO/DATA/'reports'/gone).exists(), gone)
+        self.assertFalse((REPO/DATA/'backfill.lock').exists())
 
     def test_main_prints_json_or_fails_with_code_2(self):
-        # Independent of main's own lock file: a running local backfill commits fotmob_collector/data/backfill.lock,
-        # which would make this test fail on every branch until the backfill ends (the lock has its own test above).
-        with patch('builtins.print') as printed, patch.object(fotmob_run_args, 'backfill_lock'):
+        with patch('builtins.print') as printed:
             self.assertEqual(args_main(env={'FOTMOB_COMMAND': 'report'}), 0)
         self.assertEqual(json.loads(printed.call_args.args[0])[0], 'report')
         with patch('builtins.print'):
@@ -279,9 +275,6 @@ class PublishTests(GitRemoteCase):
             result = subprocess.run(['git', '-C', str(REPO), 'check-ignore', '-q', '--no-index', path],
                                     capture_output=True, stdin=subprocess.DEVNULL)
             self.assertEqual(result.returncode, 0, path)
-        result = subprocess.run(['git', '-C', str(REPO), 'check-ignore', '-q', '--no-index',
-                                 'fotmob_collector/data/backfill.lock'], capture_output=True, stdin=subprocess.DEVNULL)
-        self.assertEqual(result.returncode, 1)  # the lock is published on purpose
 
     def test_raw_payloads_are_git_ignored_unless_include_raw_is_given(self):
         ignore = (REPO/DATA.parent/'.gitignore').read_text(encoding='utf-8')
@@ -321,49 +314,6 @@ class PublishTests(GitRemoteCase):
         with self.assertRaisesRegex(RuntimeError, 'Another FotMob run'):
             publish(self.repo)
 
-    def take_lock(self, lock_id='backfill-1'):
-        """The backfill's first publication: the lock file goes to main with the data."""
-        (self.data).mkdir(parents=True, exist_ok=True)
-        (self.repo/LOCK).write_text(json.dumps({'lock_id': lock_id, 'started_at_utc': '2026-12-02T08:00:00Z'}))
-        self.assertTrue(publish(self.repo, lock_id=lock_id))
-        self.assertTrue(self.pulled('backfill.lock').exists())
-
-    def test_the_backfill_lock_goes_to_main_with_the_first_publication_and_leaves_with_the_last(self):
-        self.collect()
-        self.take_lock()
-        # Later publications by the holder: main's index is the backfill's own, not this checkout's HEAD.
-        self.collect('6580850')
-        self.assertTrue(publish(self.repo, lock_id='backfill-1'))
-        self.assertTrue(self.pulled('normalized/fotmob/6580850.json').exists())
-        self.assertTrue((self.peer/DATA/'backfill.lock').exists())
-        # The last publication runs once the backfill removed its lock file: main loses it too.
-        (self.repo/LOCK).unlink()
-        self.collect('6580851')
-        self.assertTrue(publish(self.repo, lock_id='backfill-1'))
-        self.assertFalse(self.pulled('backfill.lock').exists())
-        self.assertTrue((self.peer/DATA/'normalized/fotmob/6580851.json').exists())
-
-    def test_while_main_holds_a_lock_only_its_holder_publishes(self):
-        self.collect()
-        self.take_lock()
-        for kwargs in ({}, {'lock_id': 'someone-else'}, {'include_raw': True}):
-            with self.subTest(kwargs=kwargs), self.assertRaisesRegex(RuntimeError, 'A local FotMob backfill holds'):
-                publish(self.repo, **kwargs)
-        # The command line says so and exits 2 (the workflow's publish step then fails).
-        with patch('sys.stderr'):
-            self.assertEqual(publish_fotmob_data.main(['--repo', str(self.repo)]), 2)
-
-    def test_releasing_the_lock_removes_it_from_main(self):
-        self.collect()
-        self.take_lock()
-        (self.repo/LOCK).unlink()
-        self.assertTrue(publish(self.repo, release_lock=True))
-        self.assertFalse(self.pulled('backfill.lock').exists())
-        self.collect('6580860')  # the workflow can publish again (its checkout now has main's index)
-        git(self.repo, 'fetch', 'origin', 'main'); git(self.repo, 'stash', '-u'); git(self.repo, 'reset', '--hard', 'FETCH_HEAD')
-        self.collect('6580861')
-        self.assertTrue(publish(self.repo))
-
     def test_half_written_files_are_never_published(self):
         self.collect()
         (self.data/'checkpoints').mkdir(parents=True, exist_ok=True)
@@ -373,49 +323,18 @@ class PublishTests(GitRemoteCase):
         self.assertTrue(self.pulled('checkpoints/league_EPL_2024-2025.json').exists())
         self.assertFalse((self.peer/DATA/'checkpoints/league_EPL_2024-2025.json.tmp').exists())
 
-    def test_backfill_start_check(self):
-        now = datetime.now(timezone.utc)
-        # Nothing published yet: the backfill may start.
-        self.assertEqual(check_backfill_start(self.repo, 'b1', now=now), 'Start check passed.')
-        # A FotMob run published 3 minutes ago (the peer stands in for the workflow).
-        (self.peer/DATA).mkdir(parents=True)
-        (self.peer/DATA/'index.json').write_text(json.dumps({'updated_at_utc': now.isoformat()}))
-        git(self.peer, 'add', '.'); git(self.peer, 'commit', '-m', 'workflow run'); git(self.peer, 'push', 'origin', 'main')
-        with self.assertRaisesRegex(RuntimeError, 'pull main first'):
-            check_backfill_start(self.repo, 'b1', now=now)
-        git(self.repo, 'pull', '--ff-only', 'origin', 'main')
-        with self.assertRaisesRegex(RuntimeError, r'published to main under 10 minutes ago.*try again in \d+ minute'):
-            check_backfill_start(self.repo, 'b1', now=now + timedelta(minutes=3))
-        self.assertEqual(check_backfill_start(self.repo, 'b1', now=now + timedelta(minutes=11)), 'Start check passed.')
-        # Another backfill's lock refuses; this backfill's own lock means it is resuming (its own recent publication).
-        (self.repo/LOCK).write_text(json.dumps({'lock_id': 'b1', 'started_at_utc': 'x'}))
-        self.assertTrue(publish(self.repo, lock_id='b1'))
-        self.assertIn('Resuming', check_backfill_start(self.repo, 'b1', now=now))
-        with self.assertRaisesRegex(RuntimeError, 'A local FotMob backfill holds'):
-            check_backfill_start(self.repo, 'b2', now=now + timedelta(hours=1))
-        with self.assertRaisesRegex(RuntimeError, 'A local FotMob backfill holds'):
-            check_backfill_start(self.repo, None, now=now + timedelta(hours=1))
-        with patch('sys.stderr'):
-            self.assertEqual(publish_fotmob_data.main(['--repo', str(self.repo), '--check-backfill-start',
-                                                       '--backfill-lock-id', 'b2']), 2)
-
-    def test_the_backfill_drives_the_real_command_line(self):
-        """The collector's GitPublisher runs this script: start check, publications under the lock, release."""
-        sys.path.insert(0, str(REPO/'fotmob_collector'))
-        from football_research import backfill
-        publisher = backfill.GitPublisher(repo=self.repo, script=REPO/'publish_fotmob_data.py')
-        publisher.check_start('cli-1')
+    def test_the_commit_message_names_the_run_kind(self):
         self.collect()
-        (self.repo/LOCK).write_text(json.dumps({'lock_id': 'cli-1', 'started_at_utc': 'x'}))
-        self.assertIn('Published FotMob data', publisher.publish('cli-1'))
-        self.assertTrue(self.pulled('backfill.lock').exists())
-        with self.assertRaisesRegex(backfill.BackfillRefused, 'A local FotMob backfill holds'):
-            publisher.check_start('cli-2')
-        with self.assertRaisesRegex(backfill.PublishFailed, 'A local FotMob backfill holds'):
-            publisher.publish('cli-2')
-        (self.repo/LOCK).unlink()
-        publisher.release()
-        self.assertFalse(self.pulled('backfill.lock').exists())
+        self.assertTrue(publish(self.repo, run_kind='refresh'))
+        message = git(self.remote, 'log', '-1', '--format=%s', 'main').stdout.strip()
+        self.assertEqual(message, 'Collect FotMob research data (forecast look-ahead refresh) [skip ci]')
+        self.assertEqual(publish_fotmob_data.RUN_KINDS, {'manual': 'manual run', 'top-up': 'weekly top-up',
+                                                          'refresh': 'forecast look-ahead refresh'})
+        with self.assertRaisesRegex(RuntimeError, 'Unknown FotMob run kind'):
+            publish(self.repo, run_kind='backfill')
+        for retired in ('--backfill-lock-id', '--check-backfill-start', '--release-backfill-lock'):
+            with self.subTest(retired=retired), patch('sys.stderr'), self.assertRaises(SystemExit):
+                publish_fotmob_data.main(['--repo', str(self.repo), retired])
 
     def test_needs_an_index(self):
         with self.assertRaisesRegex(RuntimeError, 'No collector index'):
@@ -604,35 +523,50 @@ class WorkflowTests(unittest.TestCase):
     def setUp(self):
         self.text = (REPO/'.github/workflows/collect-fotmob.yml').read_text(encoding='utf-8')
         self.flow = yaml.load(self.text, Loader=yaml.BaseLoader)
+        self.forecasts = yaml.load((REPO/'.github/workflows/scheduled-forecasts.yml').read_text(encoding='utf-8'),
+                                   Loader=yaml.BaseLoader)
 
-    def test_manual_only_and_independent_of_the_forecast_schedule(self):
-        self.assertEqual(set(self.flow['on']), {'workflow_dispatch'})
-        forecasts = (REPO/'.github/workflows/scheduled-forecasts.yml').read_text(encoding='utf-8')
-        self.assertIn('schedule:', forecasts)
-        self.assertNotIn('fotmob', forecasts.lower())
+    def test_weekly_top_up_on_tuesdays_after_the_matches_and_before_the_forecast(self):
+        self.assertEqual(set(self.flow['on']), {'schedule', 'workflow_dispatch'})
+        self.assertEqual(self.flow['on']['schedule'], [{'cron': '15 2 * * 2'}])
+        self.assertEqual(self.forecasts['on']['schedule'], [{'cron': '45 5 * * *'}])  # 3.5 hours later
+        env = self.flow['jobs']['collect']['env']
+        self.assertEqual(env['FOTMOB_COMMAND'], "${{ inputs.command || 'top-up' }}")
+        self.assertEqual(env['FOTMOB_WAIT_COOL_DOWN'], "${{ github.event_name == 'schedule' }}")
+        self.assertLessEqual(int(self.flow['jobs']['collect']['timeout-minutes']), 45)  # done before 05:45
+
+    def test_one_fotmob_writer_at_a_time_in_a_shared_concurrency_group(self):
+        top_up = self.flow['jobs']['collect']['concurrency']
+        refresh = self.forecasts['jobs']['fotmob']['concurrency']
+        self.assertEqual(top_up, {'group': 'fotmob-collection', 'cancel-in-progress': 'false'})
+        self.assertEqual(refresh, top_up)
+        self.assertNotIn('concurrency', self.flow)  # job level, so the group is the same name in both workflows
+        # The forecast job itself is not in the group: it never queues behind a FotMob run.
+        self.assertNotIn('concurrency', self.forecasts['jobs']['collect'])
 
     def test_inputs_reach_the_shell_only_through_the_environment_and_safeguards_stay_on(self):
-        job = self.flow['jobs']['collect']
-        for step in job['steps']:
-            self.assertNotIn('${{ inputs.', step.get('run', ''), step.get('name'))
-        self.assertEqual(job['env']['RESEARCH_RESPECT_ROBOTS'], '1')
-        self.assertEqual(job['env']['RESEARCH_ALLOW_UNOFFICIAL_API'], '0')
-        self.assertEqual((job['env']['RESEARCH_MIN_DELAY_SECONDS'], job['env']['RESEARCH_REQUEST_JITTER_SECONDS']),
-                         ('1.0', '1.0'))
-        self.assertEqual(job['if'], "github.ref == 'refs/heads/main'")
-        self.assertEqual(self.flow['concurrency']['cancel-in-progress'], 'false')
+        for job in (self.flow['jobs']['collect'], self.forecasts['jobs']['fotmob']):
+            for step in job['steps']:
+                self.assertNotIn('${{ inputs.', step.get('run', ''), step.get('name'))
+            self.assertEqual(job['env']['RESEARCH_RESPECT_ROBOTS'], '1')
+            self.assertEqual(job['env']['RESEARCH_ALLOW_UNOFFICIAL_API'], '0')
+            self.assertEqual((job['env']['RESEARCH_MIN_DELAY_SECONDS'], job['env']['RESEARCH_REQUEST_JITTER_SECONDS']),
+                             ('1.0', '1.0'))
+            self.assertEqual(job['env']['RESEARCH_MAX_REQUESTS'], '150')
+            self.assertEqual(job['if'], "github.ref == 'refs/heads/main'")
         self.assertEqual(self.flow['permissions']['contents'], 'write')
 
-    def test_league_and_probe_inputs_reach_the_validator_and_the_coverage_profile_reaches_the_report(self):
+    def test_the_kept_commands_reach_the_validator_and_the_coverage_profile_reaches_the_report(self):
         inputs = self.flow['on']['workflow_dispatch']['inputs']
         self.assertLessEqual(len(inputs), 10)  # workflow_dispatch's input limit
         self.assertEqual(inputs['command']['options'],
-                         ['collect-fixture', 'collect-sitemap', 'update-fixtures', 'collect-league', 'probe',
-                          'collect-upcoming', 'report'])
+                         ['top-up', 'collect-fixture', 'update-fixtures', 'collect-league', 'collect-upcoming', 'report'])
         self.assertEqual(inputs['command']['options'], list(fotmob_run_args.COMMANDS))
+        self.assertNotIn('sitemap_index', inputs)
         self.assertIn('collect-upcoming: hours ahead (1-48)', inputs['limit']['description'])
         self.assertEqual(inputs['coverage_profile']['options'], ['auto', 'current', 'backfill'])
-        self.assertEqual(inputs['seasons']['default'], '2023/2024,2024/2025,2025/2026,2026/2027')
+        for retired in ('probe_report', 'sitemap', 'collect-date', 'migrate-store', 'backfill.lock', 'backfill_progress'):
+            self.assertNotIn(retired, self.text)
         env = self.flow['jobs']['collect']['env']
         for name, source in (('FOTMOB_LEAGUES', 'leagues'), ('FOTMOB_SEASONS', 'seasons'),
                              ('FOTMOB_FINISHED_ONLY', 'finished_only'), ('FOTMOB_PROFILE', 'coverage_profile')):
@@ -643,10 +577,12 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(report['env'], {'COVERAGE_PROFILE': '${{ steps.args.outputs.profile }}',
                                          'COVERAGE_CHECK': '${{ steps.args.outputs.check }}'})
         self.assertIn('--profile "$COVERAGE_PROFILE"', report['run'])
-        probe = steps['Summarize the probe']
-        self.assertIn('probe_report.md', probe['run'])
-        self.assertIn("env.FOTMOB_COMMAND == 'probe'", probe['if'])
-
+        self.assertIn('--lookahead-hours 48', report['run'])
+        summary = steps['Summarize the top-up (budget and any override)']
+        self.assertIn('top_up_report.md', summary['run'])
+        publish_step = steps['Publish collected data to main']
+        self.assertIn('--run-kind "$kind"', publish_step['run'])
+        self.assertIn("kind=top-up", publish_step['run'])
 
     def test_unmet_coverage_requirements_fail_the_run_after_publishing(self):
         steps = {step.get('name'): step for step in self.flow['jobs']['collect']['steps']}
@@ -658,7 +594,6 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(failing['if'], "steps.coverage.outputs.result == '3'")
         self.assertLess(names.index('Publish collected data to main'), names.index(failing['name']))
 
-
     def test_aliases_and_the_compact_export_are_written_after_collecting_and_before_publishing(self):
         steps = {step.get('name'): step for step in self.flow['jobs']['collect']['steps']}
         names = list(steps)
@@ -669,6 +604,219 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('export-features --data-dir data', step['run'])
         self.assertLess(names.index('Run the FotMob collector'), names.index(step['name']))
         self.assertLess(names.index(step['name']), names.index('Publish collected data to main'))
+
+
+class ForecastRefreshWorkflowTests(unittest.TestCase):
+    """scheduled-forecasts.yml: the FotMob job is fail soft and the forecast never waits longer than its cap."""
+    def setUp(self):
+        self.flow = yaml.load((REPO/'.github/workflows/scheduled-forecasts.yml').read_text(encoding='utf-8'),
+                              Loader=yaml.BaseLoader)
+        self.settings = fotmob_refresh.load_settings()
+
+    def test_the_fotmob_job_is_fail_soft_and_bounded(self):
+        job = self.flow['jobs']['fotmob']
+        self.assertEqual(job['name'], fotmob_refresh.JOB_NAME)
+        step = next(s for s in job['steps'] if s.get('name') == 'Refresh the FotMob look-ahead (fail soft)')
+        self.assertEqual(step['run'], 'python fotmob_refresh.py refresh')
+        self.assertEqual(step['continue-on-error'], 'true')
+        cap = float(self.settings['wall_clock_minutes']) + fotmob_refresh.COLLECTOR_GRACE_SECONDS / 60
+        self.assertLess(cap, float(step['timeout-minutes']))
+        self.assertLessEqual(float(step['timeout-minutes']), float(job['timeout-minutes']))
+        self.assertLessEqual(float(job['timeout-minutes']), float(self.settings['forecast_wait_minutes']))
+
+    def test_the_forecast_job_does_not_need_the_fotmob_job_and_waits_at_most_its_cap(self):
+        job = self.flow['jobs']['collect']
+        self.assertNotIn('needs', job)
+        names = [s.get('name') for s in job['steps']]
+        wait_step = job['steps'][names.index('Wait for the FotMob look-ahead refresh (at most 15 minutes)')]
+        self.assertEqual(wait_step['run'], 'python fotmob_refresh.py wait')
+        self.assertEqual(wait_step['continue-on-error'], 'true')
+        self.assertEqual(float(self.settings['forecast_wait_minutes']), 15)
+        self.assertLessEqual(float(wait_step['timeout-minutes']), float(self.settings['forecast_wait_minutes']) + 1)
+        # The wait comes before the forecast fetches main, so a refresh that finished in time is on main.
+        self.assertLess(names.index(wait_step['name']), names.index('Generate, capture, grade and publish on latest main'))
+        self.assertEqual(self.flow['permissions'], {'contents': 'write', 'actions': 'read'})
+
+
+class RefreshDriverTests(unittest.TestCase):
+    """fotmob_refresh.py: one summary line, never an exception, nothing outside the FotMob paths touched."""
+
+    def setUp(self):
+        self.settings = fotmob_refresh.load_settings()
+        self.temp = tempfile.TemporaryDirectory(); self.repo = Path(self.temp.name)
+        (self.repo/'fotmob_collector'/'data').mkdir(parents=True)
+        (self.repo/'fotmob_collector'/'data'/'index.json').write_text(
+            json.dumps({'updated_at_utc': '2026-12-05T01:00:00Z'}))
+        # Stand-ins for the forecast outputs: they must stay byte-identical whatever FotMob does.
+        raw = self.repo/'football_output_v2'/'raw'
+        raw.mkdir(parents=True)
+        (raw/'all_leagues_predictions.csv').write_bytes(b'league,kickoff_utc,home_team,away_team\r\nEPL,x,A,B\r\n')
+        (raw/'master_shortlist.csv').write_bytes(b'fixture,pick\nA v B,AH -0.5\n')
+        self.now = datetime(2026, 12, 5, 5, 50, tzinfo=timezone.utc)
+        self.published = []
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def snapshot(self):
+        return {p.relative_to(self.repo).as_posix(): p.read_bytes() for p in sorted(self.repo.rglob('*'))
+                if p.is_file() and 'fotmob_collector' not in p.parts}
+
+    def publisher(self, repo, run_kind):
+        self.published.append(run_kind)
+        return True
+
+    def runner(self, outcomes):
+        calls = []
+
+        def run(argv, **kwargs):
+            command = argv[3]
+            calls.append(command)
+            outcome = outcomes.get(command, (0, '{}', ''))
+            if isinstance(outcome, BaseException):
+                raise outcome
+            code, out, err = outcome
+            return subprocess.CompletedProcess(argv, code, out, err)
+        run.calls = calls
+        return run
+
+    def refresh(self, outcomes, **kwargs):
+        before = self.snapshot()
+        runner = self.runner(outcomes)
+        line = fotmob_refresh.refresh(self.repo, self.settings, runner=runner, publisher=self.publisher, now=self.now,
+                                      **kwargs)
+        self.assertEqual(self.snapshot(), before, 'a FotMob refresh touched a file outside the FotMob paths')
+        self.assertIsInstance(line, str)
+        return line, runner.calls
+
+    @staticmethod
+    def result(status, **extra):
+        refresh = {'status': status, 'plan': {'counts': {'fresh': 3}}, **extra}
+        return json.dumps({'refresh': refresh, 'aborted_reason': extra.pop('aborted', None), 'errors': []})
+
+    def test_fresh_makes_no_request_and_publishes_nothing(self):
+        line, calls = self.refresh({'refresh-lookahead': (0, self.result('fresh'), '')})
+        self.assertTrue(line.startswith('FotMob: fresh (3 matches in the next 48 h'), line)
+        self.assertEqual((calls, self.published), (['refresh-lookahead'], []))
+
+    def test_refreshed_seeds_exports_and_publishes(self):
+        out = self.result('refreshed', upcoming={'prematch_captures': ['1', '2']}, finished_fetched=['9'])
+        line, calls = self.refresh({'refresh-lookahead': (0, out, '')})
+        self.assertEqual(line, 'FotMob: refreshed (2 pre-kickoff captures, 1 finished matches; published)')
+        self.assertEqual(calls, ['refresh-lookahead', 'seed-team-aliases', 'export-features'])
+        self.assertEqual(self.published, ['refresh'])
+
+    def test_every_failure_is_one_not_refreshed_line(self):
+        cases = {
+            'error': ({'refresh-lookahead': (1, '', 'Traceback\nKeyError: x')}, 'collector error (exit 1): KeyError: x'),
+            'crash': ({'refresh-lookahead': OSError('no python')}, 'error: OSError: no python'),
+            'timeout': ({'refresh-lookahead': subprocess.TimeoutExpired('x', 1)}, 'timeout'),
+            'block': ({'refresh-lookahead': (2, json.dumps({'refresh': {'status': 'stopped'}, 'errors': [],
+                                                           'aborted_reason': 'Access blocked (HTTP 403)'}), '')},
+                      'Access blocked (HTTP 403)'),
+            'budget': ({'refresh-lookahead': (0, self.result('partial', deferred=['1', '2']), '')},
+                       'request budget: 2 matches left for the next run'),
+            'wall clock': ({'refresh-lookahead': (2, json.dumps({'refresh': {'status': 'stopped'}, 'errors': [],
+                                                                'aborted_reason': 'Wall-clock cap reached; no further '
+                                                                                  'fetch started.'}), '')},
+                           'Wall-clock cap reached'),
+            'garbage': ({'refresh-lookahead': (0, 'not json', '')}, 'error:'),
+            'export': ({'refresh-lookahead': (0, self.result('refreshed'), ''),
+                        'export-features': (2, '', 'ERROR: disk full')}, 'export-features failed: ERROR: disk full'),
+        }
+        for name, (outcomes, reason) in cases.items():
+            with self.subTest(name=name):
+                line, _ = self.refresh(outcomes)
+                self.assertTrue(line.startswith('FotMob: not refreshed ('), line)
+                self.assertIn(reason, line)
+        # Only the partial and stopped runs that got that far published what they collected.
+        self.assertEqual(self.published, ['refresh', 'refresh', 'refresh'])
+
+    def test_a_publish_failure_or_a_late_finish_is_not_refreshed(self):
+        def failing(repo, run_kind):
+            raise RuntimeError('Another FotMob run published since this checkout')
+        line = fotmob_refresh.refresh(self.repo, self.settings, runner=self.runner(
+            {'refresh-lookahead': (0, self.result('refreshed'), '')}), publisher=failing, now=self.now)
+        self.assertIn('not refreshed (error: RuntimeError: Another FotMob run published', line)
+        line, _ = self.refresh({'refresh-lookahead': (0, self.result('refreshed'), '')},
+                               deadline=datetime.now(timezone.utc) - timedelta(seconds=1))
+        self.assertIn('finished after the forecast stopped waiting; nothing published', line)
+        self.assertEqual(self.published, [])
+
+    def test_the_cool_down_is_respected(self):
+        (self.repo/'fotmob_collector'/'data'/'index.json').write_text(
+            json.dumps({'updated_at_utc': '2026-12-05T05:45:00Z'}))
+        line, calls = self.refresh({})
+        self.assertIn('not refreshed (cool-down', line)
+        self.assertEqual(calls, [])
+
+    def test_main_always_exits_0_and_writes_the_summary(self):
+        summary = self.repo/'summary.md'
+        with patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': str(summary)}), \
+                patch.object(fotmob_refresh, 'refresh', side_effect=RuntimeError('boom')), patch('builtins.print'):
+            self.assertEqual(fotmob_refresh.main(['refresh', '--repo', str(REPO)]), 0)
+        self.assertIn('FotMob: not refreshed (error: RuntimeError: boom)', summary.read_text(encoding='utf-8'))
+
+    def test_the_collector_is_called_with_the_refresh_settings(self):
+        seen = {}
+
+        def run(argv, **kwargs):
+            seen['argv'], seen['timeout'] = argv, kwargs['timeout']
+            return subprocess.CompletedProcess(argv, 0, self.result('fresh'), '')
+        fotmob_refresh.refresh(self.repo, self.settings, runner=run, publisher=self.publisher, now=self.now)
+        argv = seen['argv'][3:]
+        self.assertEqual(argv[:1], ['refresh-lookahead'])
+        for flag, value in (('--max-requests', '150'), ('--wall-clock-minutes', '10'), ('--lookahead-hours', '48'),
+                            ('--delay', '1.0'), ('--jitter', '1.0'),
+                            ('--lookahead-file', '../football_output_v2/raw/all_leagues_predictions.csv')):
+            self.assertEqual(argv[argv.index(flag) + 1], value, flag)
+        self.assertEqual(seen['timeout'], 10 * 60 + fotmob_refresh.COLLECTOR_GRACE_SECONDS)
+
+
+class ForecastWaitTests(unittest.TestCase):
+    settings = {'forecast_wait_minutes': 15}
+
+    def wait(self, states):
+        clock = [0.0]
+        states = iter(states)
+
+        def fetch():
+            state = next(states)
+            if isinstance(state, BaseException):
+                raise state
+            return {'jobs': [] if state is None else [{'name': fotmob_refresh.JOB_NAME, 'status': state[0],
+                                                       'conclusion': state[1]}]}
+        line = fotmob_refresh.wait(self.settings, fetch=fetch, clock=lambda: clock[0],
+                                   sleep=lambda s: clock.__setitem__(0, clock[0] + s), poll=60)
+        return line, clock[0]
+
+    def test_goes_ahead_as_soon_as_the_job_finishes(self):
+        line, waited = self.wait([('queued', None), ('in_progress', None), ('completed', 'success')])
+        self.assertIn('job finished (success) after 120 s', line)
+        self.assertEqual(waited, 120)
+
+    def test_never_waits_longer_than_the_cap(self):
+        line, waited = self.wait([('queued', None)] * 100)
+        self.assertEqual(waited, 15 * 60)
+        self.assertTrue(line.startswith('FotMob: not refreshed (job still queued after 15 minutes)'), line)
+
+    def test_a_missing_job_or_an_unreadable_state_does_not_hold_the_forecast(self):
+        import urllib.error
+        line, waited = self.wait([None])
+        self.assertEqual(waited, 0)
+        self.assertIn('no "FotMob look-ahead refresh" job', line)
+        line, waited = self.wait([urllib.error.HTTPError('u', 403, 'Forbidden', {}, None)])
+        self.assertEqual((waited, 'HTTP 403' in line), (0, True))
+        line, waited = self.wait([OSError('network')] * 100)
+        self.assertEqual(waited, 15 * 60)
+        self.assertIn('job state unreadable', line)
+
+    def test_the_publish_deadline_is_the_runs_start_plus_the_wait_less_a_minute(self):
+        deadline = fotmob_refresh.publish_deadline(self.settings, fetch=lambda: {'run_started_at': '2026-12-05T05:45:10Z'})
+        self.assertEqual(deadline, datetime(2026, 12, 5, 5, 59, 10, tzinfo=timezone.utc))
+        started = datetime(2026, 12, 5, 6, 0, tzinfo=timezone.utc)
+        fallback = fotmob_refresh.publish_deadline(self.settings, fetch=lambda: {}, started=started)
+        self.assertEqual(fallback, started + timedelta(minutes=14))
 
 
 class CheckoutDepthTests(unittest.TestCase):

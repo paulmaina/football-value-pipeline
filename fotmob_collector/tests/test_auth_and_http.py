@@ -52,7 +52,7 @@ class AuthAndHttpTests(unittest.TestCase):
 
         for robots in (True, False):
             cfg = CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=robots,
-                                  allow_unofficial_api_endpoints=True, unlimited_requests=True)
+                                  allow_unofficial_api_endpoints=True)
             client = PoliteHttpClient(cfg, transport=transport)
             for url in ("https://www.fotmob.com/api/matches?date=20261130", "https://www.fotmob.com/api",
                         "https://fotmob.com/auth/login", "https://www.fotmob.com/auth/"):
@@ -60,8 +60,8 @@ class AuthAndHttpTests(unittest.TestCase):
                     client.get(url)
         self.assertEqual(called_urls, [])
 
-    def test_every_command_but_the_backfill_has_a_request_budget(self) -> None:
-        """FotMob step 5: a budget of 0 (or less) never means "no limit"; only unlimited_requests (the backfill) does."""
+    def test_every_command_has_a_request_budget(self) -> None:
+        """A budget of 0 (or less) never means "no limit": no run goes without one (the backfill was retired 3 Dec 2026)."""
         calls: list[str] = []
 
         def transport(url: str, headers: dict[str, str], timeout: float) -> HttpResponse:
@@ -79,12 +79,6 @@ class AuthAndHttpTests(unittest.TestCase):
         client.get("https://www.fotmob.com/match/4506398")
         with self.assertRaisesRegex(AccessBlockedError, "budget of 1"):
             client.get("https://www.fotmob.com/match/4506399")
-        unlimited = PoliteHttpClient(CollectorConfig(min_request_interval_seconds=0.0, respect_robots_txt=False,
-                                                     max_requests_per_run=1, unlimited_requests=True),
-                                     transport=transport)
-        for n in range(5):
-            unlimited.get(f"https://www.fotmob.com/match/450640{n}")
-        self.assertEqual(unlimited.requests_made, 5)  # still counted
 
     def test_access_blocked_403_and_captcha_never_retry(self) -> None:
         for status, body in (

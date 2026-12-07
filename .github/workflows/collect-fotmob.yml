@@ -1,62 +1,60 @@
-name: Collect FotMob research data (manual)
+name: Collect FotMob research data
 
-# Manual only, by design (Paul, 30 Nov 2026): no schedule and no push trigger, so the FotMob collector
-# never runs on its own. It is independent of "Scheduled forecast collection", which stays daily.
-# Inputs reach the collector through environment variables and are validated by fotmob_run_args.py.
-# Fixtures kicking off within the forecast's 24-hour look-ahead (football_output_v2/raw/all_leagues_predictions.csv on
-# main) are fetched first, and the coverage report's requirements (fotmob_collector/football_research/
-# coverage_requirements.json) must be met or the run fails after publishing what it collected (Paul, 1 Dec 2026).
-# collect-league reads one league's season from its public FotMob fixtures page and resumes where the last run
-# stopped; probe samples finished matches per league and season and merges data/reports/probe_report.md. Both are
-# judged by the "backfill" coverage profile unless another is chosen (a probe never fails on coverage: finding what
-# is missing is its purpose). FotMob integration step 2 (Paul, 1 Dec 2026).
-# The report judges upcoming and recent matches (kickoff within 48 hours ahead or 7 days back) by "current" and
-# every other stored match by "backfill", and gives both verdicts; the profile chosen here only decides which one
-# fails the run, so old records never fail a collect-fixture or collect-upcoming run (Paul, 1 Dec 2026).
-# After collecting, and before publishing, the team aliases are seeded (exact matches only; the rest listed in
-# fotmob_collector/data/reports/unresolved_teams.md) and the compact per-match export is rewritten from the
-# normalised store into .football_cache/fotmob/<league>/<season>.jsonl; neither makes a request. FotMob step 4.
-# collect-upcoming reads each competition's fixtures page (one request each) and fetches every match kicking off
-# within the next 1-48 hours (the limit input), writing absences and lineups to the prematch captures. While a local
-# backfill holds fotmob_collector/data/backfill.lock on main, input validation refuses every command and says why;
-# the backfill itself runs only on Paul's machine, never here. FotMob step 5 (Paul, 1 Dec 2026).
+# FotMob automated (Paul, 3 Dec 2026; docs/plan.md, Decisions, "FotMob automated (3 Dec 2026)"), reversing the
+# 30 Nov 2026 "manual only" decision. The schedule runs the weekly top-up: every finished match of the current season
+# of the ten competitions not stored yet, resumed from the league-season checkpoints, following FotMob's default
+# fixtures page into a new season (and trying the next season's page once every match of the current one is
+# played). Tuesdays 02:15 UTC: after the weekend's and Monday's matches, and well before the 05:45 forecast run.
+# Its request budget is 150 unless the backlog needs more: then robots.txt, the fixture pages and the missing matches
+# plus a margin, never above the hard cap of 600 (fotmob_automation_config.json); the override is logged in the run
+# summary and in fotmob_collector/data/reports/top_up_report.md. Reaching the budget ends the run normally; the rest
+# waits for next week. The forecast run keeps its own 48-hour look-ahead fresh (scheduled-forecasts.yml, job "FotMob
+# look-ahead refresh"). Manual runs remain for the kept commands (top-up, collect-fixture for repairs,
+# update-fixtures, collect-league, collect-upcoming, report). Every FotMob writer (this job, the forecast run's
+# refresh job) shares the fotmob-collection concurrency group, so one runs at a time; a scheduled top-up that meets
+# the 10-minute cool-down after the last publication waits it out, a manual run is refused and told when to retry.
+# Inputs reach the collector through environment variables and are validated by fotmob_run_args.py. The coverage
+# report's requirements (fotmob_collector/football_research/coverage_requirements.json) must be met or the run fails
+# after publishing what it collected: "backfill" for top-up and collect-league, "current" otherwise; the report
+# judges upcoming and recent matches by "current" and the rest by "backfill" and gives both verdicts. After
+# collecting, and before publishing, the team aliases are seeded (exact matches only; the rest listed in
+# fotmob_collector/data/reports/unresolved_teams.md) and the compact export is rewritten from the normalised store;
+# neither makes a request.
 on:
+  schedule:
+    - cron: '15 2 * * 2'
   workflow_dispatch:
     inputs:
       command:
         description: Collector command
         type: choice
-        options: [collect-fixture, collect-sitemap, update-fixtures, collect-league, probe, collect-upcoming, report]
-        default: collect-fixture
+        options: [top-up, collect-fixture, update-fixtures, collect-league, collect-upcoming, report]
+        default: top-up
       fixtures:
-        description: 'collect-fixture: FotMob match IDs or match URLs, space- or comma-separated (max 100; fixtures in the 24-hour look-ahead go first)'
+        description: 'collect-fixture: FotMob match IDs or match URLs, space- or comma-separated (max 100; fixtures in the 48-hour look-ahead go first)'
         type: string
         default: ''
       limit:
-        description: 'collect-sitemap / update-fixtures: fixtures (1-50); collect-league: matches this run (1-140); probe: finished matches per season (1-5); collect-upcoming: hours ahead (1-48)'
+        description: 'update-fixtures: fixtures (1-50); collect-league: matches this run (1-140); collect-upcoming: hours ahead (1-48)'
         type: string
         default: '5'
       leagues:
-        description: 'collect-league: one league key; probe: league keys, comma-separated, or all (EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL, Eredivisie, PrimeiraLiga, SuperLig)'
+        description: 'top-up: league keys, comma-separated, or all (default); collect-league: one league key (EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL, Eredivisie, PrimeiraLiga, SuperLig)'
         type: string
         default: ''
       seasons:
-        description: 'collect-league: one season; probe: seasons, comma-separated (e.g. 2023/2024,2024/2025)'
+        description: 'collect-league: one season, e.g. 2026/2027'
         type: string
-        default: '2023/2024,2024/2025,2025/2026,2026/2027'
+        default: ''
       finished_only:
         description: 'collect-league: only matches FotMob lists as finished'
         type: boolean
         default: true
       coverage_profile:
-        description: 'Coverage profile for the check: auto (backfill for collect-league and probe, current otherwise), current or backfill'
+        description: 'Coverage profile for the check: auto (backfill for top-up and collect-league, current otherwise), current or backfill'
         type: choice
         options: [auto, current, backfill]
         default: auto
-      sitemap_index:
-        description: 'collect-sitemap: sub-sitemap number (1-based)'
-        type: string
-        default: '1'
       force:
         description: Re-fetch fixtures even if the stored copy is fresh
         type: boolean
@@ -69,20 +67,21 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: fotmob-collection
-  cancel-in-progress: false
-
 jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # One FotMob writer at a time: shared with the forecast run's look-ahead refresh job (scheduled-forecasts.yml).
+    concurrency:
+      group: fotmob-collection
+      cancel-in-progress: false
     env:
-      FOTMOB_COMMAND: ${{ inputs.command }}
+      # The schedule passes no inputs: it runs the weekly top-up and waits out the cool-down if it meets one.
+      FOTMOB_COMMAND: ${{ inputs.command || 'top-up' }}
+      FOTMOB_WAIT_COOL_DOWN: ${{ github.event_name == 'schedule' }}
       FOTMOB_FIXTURES: ${{ inputs.fixtures }}
       FOTMOB_LIMIT: ${{ inputs.limit }}
-      FOTMOB_SITEMAP_INDEX: ${{ inputs.sitemap_index }}
       FOTMOB_FORCE: ${{ inputs.force }}
       FOTMOB_LEAGUES: ${{ inputs.leagues }}
       FOTMOB_SEASONS: ${{ inputs.seasons }}
@@ -91,8 +90,9 @@ jobs:
       # The collector's safeguards stay on: robots.txt is checked before every request (its Crawl-delay is honoured),
       # the disallowed /api/* endpoints are never probed, and it stops on 401/403/429 or any anti-bot challenge.
       # Requests are 1 to 2 seconds apart (1 s plus up to 1 s of random jitter, after each response); slow answers
-      # and server errors widen the gap, 3 failed fixtures in a row or 150 requests end the run, and a new collection
-      # cannot start within 10 minutes of the last one published. It never rotates user agents or uses proxies.
+      # and server errors widen the gap, 3 failed fixtures in a row or the request budget end the run (150; the
+      # top-up's from its plan, at most 600), and a new collection cannot start within 10 minutes of the last one
+      # published. It never rotates user agents or uses proxies.
       RESEARCH_RESPECT_ROBOTS: '1'
       RESEARCH_ALLOW_UNOFFICIAL_API: '0'
       RESEARCH_MIN_DELAY_SECONDS: '1.0'
@@ -156,7 +156,7 @@ jobs:
           if [ "$COVERAGE_CHECK" = 'true' ]; then check='--check'; fi
           set +e
           python -m football_research.fotmob_research report --data-dir data $check --profile "$COVERAGE_PROFILE" \
-            --lookahead-file ../football_output_v2/raw/all_leagues_predictions.csv --lookahead-hours 24
+            --lookahead-file ../football_output_v2/raw/all_leagues_predictions.csv --lookahead-hours 48
           code=$?
           set -e
           echo "result=$code" >> "$GITHUB_OUTPUT"
@@ -176,10 +176,12 @@ jobs:
         env:
           COMMIT_RAW: ${{ inputs.commit_raw }}
         run: |
+          kind=manual
+          if [ "$FOTMOB_COMMAND" = 'top-up' ]; then kind=top-up; fi
           if [ "$COMMIT_RAW" = 'true' ]; then
-            python publish_fotmob_data.py --include-raw
+            python publish_fotmob_data.py --include-raw --run-kind "$kind"
           else
-            python publish_fotmob_data.py
+            python publish_fotmob_data.py --run-kind "$kind"
           fi
       - name: Summarize coverage
         if: steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2'
@@ -188,12 +190,12 @@ jobs:
             echo '### FotMob coverage'
             sed -n '/^## Coverage Requirements/,/^## Data Freshness/p' 'fotmob_collector/data/reports/coverage_report.md'
           } >> "$GITHUB_STEP_SUMMARY"
-      - name: Summarize the probe
-        if: env.FOTMOB_COMMAND == 'probe' && (steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2')
+      - name: Summarize the top-up (budget and any override)
+        if: env.FOTMOB_COMMAND == 'top-up' && (steps.collect.outputs.result == '0' || steps.collect.outputs.result == '2')
         run: |
           {
-            echo '### FotMob probe (merged across runs)'
-            cat 'fotmob_collector/data/reports/probe_report.md'
+            echo '### FotMob weekly top-up'
+            sed -n '/^- Run:/,$p' 'fotmob_collector/data/reports/top_up_report.md'
           } >> "$GITHUB_STEP_SUMMARY"
       - name: Fail the run if the collector stopped early
         if: steps.collect.outputs.result == '2'

@@ -265,13 +265,3 @@ def parse_league_season(next_data: Any, league: FotMobLeague, season: str, sourc
         "excluded": excluded,
     }
 
-
-def spread_sample(matches: list[dict[str, Any]], count: int) -> list[dict[str, Any]]:
-    """Up to ``count`` finished matches spread evenly across the season (earliest to latest kickoff)."""
-    finished = sorted((m for m in matches if m.get("finished")), key=lambda m: (m["kickoff_utc"], m["fixture_id"]))
-    if count <= 0 or not finished:
-        return []
-    if count >= len(finished):
-        return finished
-    picks = sorted({min(len(finished) - 1, int((i + 0.5) * len(finished) / count)) for i in range(count)})
-    return [finished[i] for i in picks]

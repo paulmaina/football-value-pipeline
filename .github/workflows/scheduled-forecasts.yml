@@ -10,12 +10,60 @@ on:
 
 permissions:
   contents: write
+  actions: read  # the forecast job reads the FotMob job's state (fotmob_refresh.py wait)
 
 concurrency:
   group: scheduled-forecast-collection
   cancel-in-progress: false
 
 jobs:
+  # FotMob automated (Paul, 3 Dec 2026): keep the 48-hour look-ahead's pre-kickoff captures fresh and the last week's
+  # finished matches stored, so their captures are on main before the forecast below reads it (the Heads-up reads
+  # them, display only). Decided from what is stored first (no request when fresh); otherwise at most 150 requests and
+  # 10 minutes of collecting, then published (fotmob_automation_config.json, fotmob_refresh.py). Fail soft: it always
+  # ends green with one line in the summary, "FotMob: not refreshed (<reason>)" on an error, timeout, budget or block.
+  # One FotMob writer at a time: it shares the fotmob-collection group with the weekly top-up and manual runs
+  # (collect-fotmob.yml). The forecast job does not need this job; it waits for it at most 15 minutes.
+  fotmob:
+    name: FotMob look-ahead refresh
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: fotmob-collection
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      # The collector's safeguards, as in collect-fotmob.yml: robots.txt checked, /api/* and /auth/* never requested,
+      # 1 to 2 s between requests with back-off, stop on 401/403/429 or 3 failed fixtures in a row.
+      RESEARCH_RESPECT_ROBOTS: '1'
+      RESEARCH_ALLOW_UNOFFICIAL_API: '0'
+      RESEARCH_MIN_DELAY_SECONDS: '1.0'
+      RESEARCH_REQUEST_JITTER_SECONDS: '1.0'
+      RESEARCH_MAX_REQUESTS: '150'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # Shallow: publishing needs only main's tip (fetch, worktree, push), never older history.
+          fetch-depth: 1
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - name: Refresh the FotMob look-ahead (fail soft)
+        continue-on-error: true
+        timeout-minutes: 14
+        run: python fotmob_refresh.py refresh
+      - name: Upload raw payloads as an artifact
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: fotmob-raw-${{ github.run_id }}
+          path: fotmob_collector/data/raw/
+          if-no-files-found: ignore
+          retention-days: 14
+
   collect:
     runs-on: ubuntu-latest
     timeout-minutes: 150
@@ -54,6 +102,13 @@ jobs:
       - name: Install dependencies
         if: steps.credentials.outputs.ready == 'true'
         run: python -m pip install -r football_value_dev_requirements.txt
+      # Never fails and never waits longer than forecast_wait_minutes (15): the FotMob job's captures are on main by
+      # the time the step below fetches main, or the forecast goes ahead without them.
+      - name: Wait for the FotMob look-ahead refresh (at most 15 minutes)
+        if: steps.credentials.outputs.ready == 'true'
+        continue-on-error: true
+        timeout-minutes: 16
+        run: python fotmob_refresh.py wait
       - name: Generate, capture, grade and publish on latest main
         id: publish
         if: steps.credentials.outputs.ready == 'true'
