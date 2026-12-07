@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -12,6 +13,7 @@ from typing import Any
 from .auth import SessionExpiredError, SessionManager
 from .config import CollectorConfig
 from .extraction import MatchResearchExtractor
+from . import automation as au
 from . import lookahead as la
 from .http_client import (
     AccessBlockedError,
@@ -21,16 +23,18 @@ from .http_client import (
 )
 from . import leagues as lg
 from . import features as ft
-from . import probe as pr
 from . import team_aliases as ta
 from . import timing as tm
 from .models import FixtureCandidate, NormalizedFixtureRecord, utc_now_iso
-from .normalization import SCHEMA_VERSION, DataNormalizer, is_record_stale, record_phase, unmet_requirements
+from .normalization import DataNormalizer, is_record_stale, record_phase, unmet_requirements
 from .providers import DiscoveryUnavailableError, ResearchProvider, get_provider
 from .reporting import CoverageReporter, load_requirements
 from .storage import ResearchStorage
 
 logger = logging.getLogger("football_research.collector")
+
+
+WALL_CLOCK_REASON = "Wall-clock cap reached; no further fetch started."
 
 
 class LeagueNotAllowedError(ValueError):
@@ -72,6 +76,16 @@ class ResearchCollector:
         self.extractor = MatchResearchExtractor(self.provider)
         self.lookahead_file: Path | None = None
         self.lookahead_hours: float = la.DEFAULT_LOOKAHEAD_HOURS
+        # Wall-clock cap (``time.monotonic()`` value): no new fetch starts after it (the forecast run's FotMob step).
+        self.stop_at: float | None = None
+
+    def past_wall_clock(self) -> bool:
+        return self.stop_at is not None and time.monotonic() >= self.stop_at
+
+    def budget_reached(self) -> bool:
+        """The run used its whole request budget (a normal end for the top-up, not a block)."""
+        client = self.http_client
+        return client is not None and client.requests_made >= self.config.max_requests_per_run
 
     # ----- look-ahead priority -------------------------------------------------------------------------
 
@@ -182,6 +196,10 @@ class ResearchCollector:
                 self.storage.save_checkpoint(checkpoint)
                 continue
 
+            if self.past_wall_clock():
+                aborted_reason = WALL_CLOCK_REASON
+                logger.warning(aborted_reason)
+                break
             attempted += 1
             try:
                 extracted = self.extractor.collect_and_extract(candidate)
@@ -336,33 +354,7 @@ class ResearchCollector:
         )
         return note
 
-    def collect_by_date(
-        self,
-        date_str: str,
-        max_matches: int | None = None,
-        listing_file: Path | None = None,
-        force_refresh: bool = False,
-    ) -> dict[str, Any]:
-        """Discover fixtures for a date (or local listing file) and collect details."""
-        if listing_file is not None:
-            payload = json.loads(listing_file.read_text(encoding="utf-8"))
-            if hasattr(self.provider, "discover_from_local_listing"):
-                candidates = self.provider.discover_from_local_listing(
-                    payload, source_label=str(listing_file)
-                )
-            else:
-                raise DiscoveryUnavailableError("Provider does not support local listing files.")
-            candidates, _ = self._filter_candidates_by_allowed_leagues(candidates)
-            if max_matches is not None:
-                candidates = candidates[:max_matches]
-        else:
-            candidates = self.provider.discover_by_date(date_str, max_matches=max_matches)
-            candidates, _ = self._filter_candidates_by_allowed_leagues(candidates)
-        return self.collect_candidates(
-            candidates, run_id=f"date_{date_str}", force_refresh=force_refresh
-        )
-
-    # ----- league seasons (collect-league, probe) -------------------------------------------------------
+    # ----- league seasons (collect-league, top-up) -------------------------------------------------------
 
     @staticmethod
     def league_checkpoint_id(league_key: str, season: str) -> str:
@@ -387,13 +379,18 @@ class ResearchCollector:
         if not hasattr(self.provider, "fetch_league_season"):
             raise DiscoveryUnavailableError("Provider does not support league-season fixture lists.")
         fetched = self.provider.fetch_league_season(league, season)
+        return self.store_league_list(league, season, fetched), True
+
+    def store_league_list(self, league: lg.FotMobLeague, season: str, fetched: dict[str, Any]) -> dict[str, Any]:
+        """Save a fixture list just read into its league-season checkpoint (completions and failures kept)."""
+        checkpoint = self.storage.load_checkpoint(self.league_checkpoint_id(league.key, season))
         checkpoint.update(
             {
                 "league_key": league.key,
                 "fotmob_league_id": league.fotmob_id,
                 "league_name": fetched.get("league_name"),
                 "season": season,
-                "list_fetched_at_utc": utc_now_iso(),
+                "list_fetched_at_utc": self._now().strftime("%Y-%m-%dT%H:%M:%SZ"),  # the clock the staleness check reads
                 "list_source_url": fetched.get("source_url"),
                 "season_param": fetched.get("season_param"),
                 "fixture_list": fetched["matches"],
@@ -401,7 +398,7 @@ class ResearchCollector:
             }
         )
         self.storage.save_checkpoint(checkpoint)
-        return checkpoint, True
+        return checkpoint
 
     def _league_candidate(self, league: lg.FotMobLeague, season: str, entry: dict[str, Any],
                           source: str | None) -> FixtureCandidate:
@@ -486,119 +483,23 @@ class ResearchCollector:
         result["missing_required_fields"] = gaps
         return result
 
-    def probe(
-        self,
-        league_keys: list[str],
-        seasons: list[str],
-        per_season: int = 5,
-        stem: str = "probe_report",
-    ) -> dict[str, Any]:
-        """Sample finished matches spread across each league-season, fetch them, and merge the probe report.
-
-        Matches already stored are not fetched again. The report is written even when the run stops early (request
-        budget, access block), with the league-seasons probed so far; a stopped run returns ``aborted_reason``.
-        """
-        all_leagues = lg.load_leagues()
-        unknown = [key for key in league_keys if key not in all_leagues]
-        if unknown:
-            raise lg.LeagueSeasonError(f"Unknown league(s) {', '.join(unknown)}; choose from {', '.join(all_leagues)}")
-        for season in seasons:
-            lg.parse_season(season)
-        entries: dict[str, dict[str, Any]] = {}
-        aborted: str | None = None
-        attempted = 0
-        try:
-            for key in league_keys:
-                league = all_leagues[key]
-                for season in seasons:
-                    entry: dict[str, Any] = {
-                        "league_key": key,
-                        "fotmob_league_id": league.fotmob_id,
-                        "season": season,
-                        "probed_at_utc": utc_now_iso(),
-                        "per_season": per_season,
-                        "errors": [],
-                    }
-                    entries[pr.entry_key(key, season)] = entry
-                    try:
-                        checkpoint, _ = self.league_season_fixtures(league, season)
-                    except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
-                        entry.update(sampled=0, fields={}, finished_in_season=None)
-                        entry["errors"].append(str(exc))
-                        continue
-                    listing = checkpoint.get("fixture_list") or []
-                    sample = lg.spread_sample(listing, per_season)
-                    candidates = [
-                        self._league_candidate(league, season, e, checkpoint.get("list_source_url")) for e in sample
-                    ]
-                    stored_finished = {
-                        c.fixture_id for c in candidates
-                        if (r := self._load_record(c.fixture_id)) and r.get("collection_status") != "failed"
-                        and record_phase(r) == "post_match"
-                    }
-                    result = self.collect_candidates(
-                        [c for c in candidates if c.fixture_id not in stored_finished],
-                        run_id=self.league_checkpoint_id(key, season),
-                        force_refresh=False,
-                    )
-                    attempted += result["attempted"]
-                    records = [self._load_record(c.fixture_id) for c in candidates]
-                    usable = [r for r in records if r and r.get("collection_status") != "failed"]
-                    counts = {k: 0 for k, _ in pr.PROBE_FIELDS}
-                    for record in usable:
-                        for k, has in pr.probe_fields(record).items():
-                            counts[k] += int(has)
-                    entry.update(
-                        finished_in_season=sum(1 for m in listing if m.get("finished")),
-                        sample_ids=[c.fixture_id for c in candidates],
-                        sampled=len(usable),
-                        fetched_now=result["attempted"],
-                        fields=counts,
-                        # Samples whose page served another match: not counted in sampled or fields.
-                        served_other_match=[
-                            {k: n[k] for k in ("requested_id", "served_id", "served_kickoff_utc", "action")}
-                            for n in result["served_other_match"]
-                        ],
-                    )
-                    entry["errors"].extend(e["error"] for e in result["errors"])
-                    if result.get("aborted_reason"):
-                        aborted = result["aborted_reason"]
-                        return self._finish_probe(entries, all_leagues, stem, aborted, attempted)
-        except AccessBlockedError as exc:  # the league page itself was blocked or the budget ran out
-            aborted = str(exc)
-            last = list(entries.values())[-1] if entries else None
-            if last is not None:
-                last.setdefault("fields", {})
-                last.setdefault("sampled", 0)
-                last["errors"].append(aborted)
-        return self._finish_probe(entries, all_leagues, stem, aborted, attempted)
-
-    def _finish_probe(self, entries: dict[str, dict[str, Any]], all_leagues: dict[str, lg.FotMobLeague], stem: str,
-                      aborted: str | None, attempted: int) -> dict[str, Any]:
-        _, json_path, md_path = pr.write_report(self.config.reports_dir, entries, list(all_leagues), stem=stem)
-        return {
-            "probed": list(entries),
-            "attempted": attempted,
-            "aborted_reason": aborted,
-            "entries": entries,
-            "json_report": str(json_path),
-            "markdown_report": str(md_path),
-        }
-
     # ----- upcoming matches (collect-upcoming, FotMob step 5) ---------------------------------------------
 
     UPCOMING_RUN_ID = "upcoming"
     # Requests kept back from the budget for retries once the league pages are read.
     UPCOMING_RESERVE = 5
 
-    def collect_upcoming(self, hours: float, league_keys: list[str] | None = None) -> dict[str, Any]:
+    def collect_upcoming(self, hours: float, league_keys: list[str] | None = None,
+                         skip_ids: set[str] | None = None) -> dict[str, Any]:
         """Fetch every match of our competitions that kicks off within the next ``hours`` (pre-kickoff captures).
 
         Reads each competition's public fixtures page for its current season (one request each, no ``?season=``),
-        keeps matches not yet started, finished, postponed or cancelled whose kickoff is within the window, and
-        fetches them from ``/match/<id>``, soonest first. Each page captured before kickoff appends its absences
-        and lineup lists to the prematch captures (``timing.append_prematch``, step 4's timing rules); xG and
-        statistics do not exist yet. Matches the request budget cannot reach are listed as ``deferred``.
+        saves the list in that season's checkpoint, keeps matches not yet started, finished, postponed or cancelled
+        whose kickoff is within the window, and fetches them from ``/match/<id>``, soonest first. Each page captured
+        before kickoff appends its absences and lineup lists to the prematch captures (``timing.append_prematch``,
+        step 4's timing rules); xG and statistics do not exist yet. Matches in ``skip_ids`` (a capture still fresh,
+        the forecast run's look-ahead check) are not fetched again. Matches the request budget cannot reach are
+        listed as ``deferred``; no page or match is requested once the wall-clock cap has passed.
         """
         if not 0 < hours <= 48:
             raise ValueError("--hours must be more than 0 and at most 48")
@@ -609,12 +510,17 @@ class ResearchCollector:
         unknown = [key for key in keys if key not in all_leagues]
         if unknown:
             raise lg.LeagueSeasonError(f"Unknown league(s) {', '.join(unknown)}; choose from {', '.join(all_leagues)}")
+        skip_ids = set(skip_ids or ())
         now = self._now()
         end = now + timedelta(hours=hours)
         pages: dict[str, dict[str, Any]] = {}
         upcoming: list[tuple[str, lg.FotMobLeague, str, dict[str, Any], str | None]] = []
+        skipped_fresh: list[str] = []
         aborted: str | None = None
         for key in keys:
+            if self.past_wall_clock():
+                aborted = WALL_CLOCK_REASON
+                break
             league = all_leagues[key]
             try:
                 fetched = self.provider.fetch_league_current(league)
@@ -626,19 +532,23 @@ class ResearchCollector:
                 pages[key] = {"error": str(exc)}
                 continue
             season = fetched["season"]
+            self.store_league_list(league, season, fetched)
             in_window = []
             for entry in fetched["matches"]:
                 kickoff = la.parse_utc(entry.get("kickoff_utc"))
                 settled = entry.get("finished") or entry.get("cancelled") or entry.get("postponed")
                 if kickoff is not None and not settled and now < kickoff <= end:
-                    in_window.append(entry)
+                    if str(entry["fixture_id"]) in skip_ids:
+                        skipped_fresh.append(str(entry["fixture_id"]))
+                    else:
+                        in_window.append(entry)
             pages[key] = {"season": season, "listed": len(fetched["matches"]), "in_window": len(in_window)}
             upcoming.extend((e["kickoff_utc"], league, season, e, fetched.get("source_url")) for e in in_window)
         upcoming.sort(key=lambda item: (item[0], str(item[3]["fixture_id"])))
         candidates = [self._league_candidate(league, season, e, src) for _, league, season, e, src in upcoming]
         deferred: list[str] = []
         budget = self.config.max_requests_per_run
-        if not self.config.unlimited_requests and self.http_client is not None:
+        if self.http_client is not None:
             room = max(0, budget - self.http_client.requests_made - self.UPCOMING_RESERVE)
             deferred = [c.fixture_id for c in candidates[room:]]
             candidates = candidates[:room]
@@ -666,8 +576,230 @@ class ResearchCollector:
             "in_window": [c.fixture_id for c in candidates] + deferred,
             "fetched": [c.fixture_id for c in candidates] if aborted is None else [],
             "deferred_for_budget": deferred,
+            "skipped_fresh": skipped_fresh,
             "prematch_captures": prematch,
         }
+        return result
+
+    # ----- weekly top-up (FotMob automated, 3 Dec 2026) ---------------------------------------------------
+
+    TOP_UP_REPORT = "top_up_report"
+
+    def top_up(self, league_keys: list[str] | None = None, plan: dict[str, Any] | None = None,
+               config: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Collect every finished match of the current season of our competitions that is not stored yet.
+
+        Per competition: its fixtures page for the season FotMob shows by default (one request; the list is saved
+        in that season's checkpoint, so the season rollover follows FotMob), then ``collect-league --finished-only``
+        for that season and for every older stored season the plan (:func:`automation.top_up_plan`) found a missing
+        finished match in, oldest first. Once every listed match of the current season is finished, cancelled or
+        postponed, the next season's page is tried too (``?season=``; "not listed yet" until FotMob has it). The
+        request budget is set by the caller from the plan; reaching it ends the run normally, with the matches
+        left for the next run counted. Writes ``reports/top_up_report.{json,md}``.
+        """
+        all_leagues = lg.load_leagues()
+        keys = league_keys or list(all_leagues)
+        unknown = [key for key in keys if key not in all_leagues]
+        if unknown:
+            raise lg.LeagueSeasonError(f"Unknown league(s) {', '.join(unknown)}; choose from {', '.join(all_leagues)}")
+        config = config or au.load_config()
+        started = self._now()
+        if plan is None:
+            plan = au.top_up_plan(self.storage, self.provider.provider_name, keys, started, config)
+        out: dict[str, Any] = {}
+        records: list[dict[str, Any]] = []
+        errors: list[dict[str, Any]] = []
+        served_other: list[dict[str, Any]] = []
+        stopped: str | None = None
+        failures = 0
+        for key in keys:
+            league = all_leagues[key]
+            entry: dict[str, Any] = {"seasons": {}}
+            out[key] = entry
+            if stopped:
+                entry["not_reached"] = True
+                continue
+            try:
+                fetched = self.provider.fetch_league_current(league)
+            except AccessBlockedError as exc:
+                stopped = str(exc)
+                entry["error"] = stopped
+                continue
+            except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
+                entry["error"] = str(exc)
+                continue
+            current = fetched["season"]
+            self.store_league_list(league, current, fetched)
+            entry["current_season"] = current
+            seasons = set((plan.get("leagues", {}).get(key) or {}).get("seasons") or {}) | {current}
+            if all(m.get("finished") or m.get("cancelled") or m.get("postponed") for m in fetched["matches"]):
+                following = au.next_season(current)
+                try:
+                    self.store_league_list(league, following, self.provider.fetch_league_season(league, following))
+                    seasons.add(following)
+                    entry["next_season"] = {"season": following, "listed": True}
+                except AccessBlockedError as exc:
+                    stopped = str(exc)
+                    entry["next_season"] = {"season": following, "error": stopped}
+                    continue
+                except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
+                    entry["next_season"] = {"season": following, "listed": False, "note": str(exc)}
+            for season in sorted(seasons, key=lg.parse_season):
+                try:
+                    result = self.collect_league(key, season, finished_only=True, profile=au.TOP_UP_PROFILE,
+                                                 initial_failures=failures)
+                except AccessBlockedError as exc:
+                    stopped = str(exc)
+                    entry["seasons"][season] = {"error": stopped}
+                    break
+                except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
+                    entry["seasons"][season] = {"error": str(exc)}
+                    continue
+                failures = result.get("consecutive_failures", 0)
+                records.extend(result["records"])
+                errors.extend(result["errors"])
+                served_other.extend(result["served_other_match"])
+                summary = result["league"]
+                entry["seasons"][season] = {k: summary[k] for k in ("listed", "finished", "already_stored",
+                                                                     "this_run", "remaining")}
+                entry["seasons"][season]["stored_now"] = sum(
+                    1 for r in result["records"] if r.get("collection_status") != "failed")
+                if result.get("aborted_reason"):
+                    stopped = result["aborted_reason"]
+                    break
+        budget_stop = bool(stopped) and self.budget_reached()
+        left = sum(s.get("remaining", 0) for e in out.values() for s in e["seasons"].values())
+        report = {
+            "generated_at_utc": utc_now_iso(),
+            "started_at_utc": started.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "budget": {k: plan[k] for k in ("needed", "margin", "default_budget", "hard_cap", "budget", "override",
+                                             "capped", "note") if k in plan},
+            "requests_made": self.http_client.requests_made if self.http_client is not None else None,
+            "stored_now": sum(1 for r in records if r.get("collection_status") != "failed"),
+            "left_for_next_run": left,
+            "stopped": stopped,
+            "budget_reached": budget_stop,
+            "leagues": out,
+        }
+        self._write_top_up_report(report)
+        return {
+            "top_up": report,
+            "aborted_reason": None if budget_stop else stopped,
+            "errors": errors,
+            "served_other_match": served_other,
+            "records": records,
+        }
+
+    def _write_top_up_report(self, report: dict[str, Any]) -> None:
+        folder = self.config.reports_dir
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / f"{self.TOP_UP_REPORT}.json").write_text(
+            json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
+        budget = report["budget"]
+        lines = [
+            "# FotMob weekly top-up",
+            "",
+            "FotMob automated (Paul, 3 Dec 2026): every finished match of the current season of the ten competitions "
+            "not stored yet, resumed from the league-season checkpoints. Written by the latest top-up run.",
+            "",
+            f"- Run: started `{report['started_at_utc']}`",
+            f"- Budget: {budget.get('note', '')}" + (" (**override**)" if budget.get("override") else ""),
+            f"- Requests made: `{report['requests_made']}`; matches stored: `{report['stored_now']}`; "
+            f"left for the next run: `{report['left_for_next_run']}`",
+            f"- Stopped: {report['stopped'] or 'no'}" + (" (request budget reached)" if report["budget_reached"] else ""),
+            "",
+            "| Competition | Season | Listed | Finished | Already stored | Fetched | Stored now | Left | Note |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---|",
+        ]
+        for key, entry in report["leagues"].items():
+            notes = []
+            if entry.get("error"):
+                notes.append(f"page: {entry['error']}")
+            if entry.get("not_reached"):
+                notes.append("not reached")
+            following = entry.get("next_season")
+            if following:
+                notes.append(f"next season {following['season']}: "
+                             + ("listed" if following.get("listed") else "not listed yet"))
+            if not entry["seasons"]:
+                lines.append(f"| {key} | - | | | | | | | {'; '.join(notes)} |")
+            for season, s in entry["seasons"].items():
+                if "error" in s:
+                    lines.append(f"| {key} | {season} | | | | | | | {s['error']} |")
+                    continue
+                lines.append(f"| {key} | {season} | {s['listed']} | {s['finished']} | {s['already_stored']} | "
+                             f"{s['this_run']} | {s['stored_now']} | {s['remaining']} | {'; '.join(notes)} |")
+                notes = []
+        (folder / f"{self.TOP_UP_REPORT}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # ----- forecast run: look-ahead refresh (FotMob automated, 3 Dec 2026) -------------------------------
+
+    FINISHED_RUN_ID = "lookahead_finished"
+    FINISHED_RESERVE = 2
+
+    def refresh_lookahead(self, forecast_file: Path | None = None, config: dict[str, Any] | None = None) -> dict[str, Any]:
+        """Keep the 48-hour look-ahead's pre-kickoff captures fresh and the last week's finished matches stored.
+
+        Decides from what is stored (:func:`automation.lookahead_plan`, no request). When nothing is stale or
+        missing it returns ``status`` "fresh" without a request. Otherwise: ``collect_upcoming`` over the leagues
+        with a stale or missing capture (matches still fresh are not fetched again), then, with the budget left,
+        the missing finished matches by ID (a pre-match record of a match played since is replaced). The budget
+        and the wall-clock cap (``stop_at``) are the caller's.
+        """
+        config = config or au.load_config()
+        settings = config["lookahead_refresh"]
+        plan = au.lookahead_plan(self.storage, self.provider.provider_name, self.config.features_dir, forecast_file,
+                                 self._now(), config)
+        summary = {k: plan[k] for k in ("hours", "window_start_utc", "window_end_utc", "counts", "unlisted",
+                                        "leagues_to_read")}
+        summary["finished_missing"] = [m["fixture_id"] for m in plan["finished_missing"]]
+        summary["due"] = [{k: m[k] for k in ("fixture_id", "league_key", "kickoff_utc", "status", "reason")}
+                          for m in plan["upcoming"] if m["status"] != au.FRESH]
+        refresh: dict[str, Any] = {"plan": summary}
+        result: dict[str, Any] = {"refresh": refresh, "aborted_reason": None, "errors": [], "served_other_match": [],
+                                  "records": []}
+        if not plan["needed"]:
+            refresh["status"] = "fresh"
+            return result
+        aborted: str | None = None
+        deferred: list[str] = []
+        if summary["due"] or plan["unlisted"]:
+            upcoming = self.collect_upcoming(float(settings["hours"]), league_keys=plan["leagues_to_read"],
+                                             skip_ids=set(plan["fresh_ids"]))
+            aborted = upcoming.get("aborted_reason")
+            deferred += upcoming["upcoming"]["deferred_for_budget"]
+            refresh["upcoming"] = upcoming["upcoming"]
+            for key in ("errors", "served_other_match", "records"):
+                result[key] += upcoming[key]
+        missing = summary["finished_missing"]
+        fetched: list[str] = []
+        if missing and aborted is None:
+            room = len(missing)
+            if self.http_client is not None:
+                room = max(0, self.config.max_requests_per_run - self.http_client.requests_made - self.FINISHED_RESERVE)
+            fetched, later = missing[:room], missing[room:]
+            deferred += later
+            self.storage.save_checkpoint({"run_id": self.FINISHED_RUN_ID, "completed_ids": [], "failed_ids": [],
+                                          "skipped_ids": [], "created_at_utc": utc_now_iso()})
+            if fetched:
+                finished = self.collect_candidates([self.provider.resolve_fixture(fid) for fid in fetched],
+                                                   run_id=self.FINISHED_RUN_ID, force_refresh=True,
+                                                   save_failed_records=False)
+                finished.pop("_retry_candidates", None)
+                aborted = finished.get("aborted_reason")
+                for key in ("errors", "served_other_match", "records"):
+                    result[key] += finished[key]
+        elif missing:
+            deferred += missing
+        refresh["finished_fetched"] = fetched
+        refresh["deferred"] = deferred
+        if aborted:
+            refresh["status"] = "stopped"
+        elif deferred or result["errors"]:
+            refresh["status"] = "partial"
+        else:
+            refresh["status"] = "refreshed"
+        result["aborted_reason"] = aborted
         return result
 
     def collect_fixtures(
@@ -716,20 +848,6 @@ class ResearchCollector:
             "missing_required_fields": gaps,
         }
         return result
-
-    def collect_from_sitemap(
-        self, limit: int = 5, sitemap_index: int = 1, force_refresh: bool = False
-    ) -> dict[str, Any]:
-        """Discover fixtures from FotMob's public match sitemap and collect them."""
-        if not hasattr(self.provider, "discover_from_sitemap"):
-            raise DiscoveryUnavailableError("Provider does not support sitemap discovery.")
-        candidates = self.provider.discover_from_sitemap(
-            limit=limit, sitemap_index=sitemap_index
-        )
-        candidates, _ = self._filter_candidates_by_allowed_leagues(candidates)
-        return self._collect_prioritized(
-            candidates, run_id=f"sitemap_{sitemap_index}", force_refresh=force_refresh
-        )
 
     def ingest_raw_file(
         self, raw_file: Path, fixture_id: str | None = None, source_url: str | None = None
@@ -828,25 +946,6 @@ class ResearchCollector:
 
     def _load_record(self, fixture_id: str) -> dict[str, Any] | None:
         return self.storage.load_normalized(self.provider.provider_name, fixture_id)
-
-    def migrate_store(self) -> dict[str, Any]:
-        """Compress every plain ``.json`` record into its league-season ``.json.gz`` (no request).
-
-        A record without ``field_timing`` gets it from its own fetch time and status and the current schema
-        version; nothing else in it changes. The plain file is removed once the compressed one is written.
-        """
-        migrated: list[str] = []
-        for path in self.storage.plain_records():
-            record = json.loads(path.read_text(encoding="utf-8"))
-            if not isinstance(record, dict) or not record.get("fixture_id") or not record.get("provider"):
-                continue
-            if "field_timing" not in record:
-                record["field_timing"] = tm.record_field_timing(record)
-                record["schema_version"] = SCHEMA_VERSION
-            self.storage.save_normalized(record)
-            migrated.append(str(record["fixture_id"]))
-        return {"migrated": len(migrated), "fixture_ids": migrated,
-                "plain_records_left": len(self.storage.plain_records())}
 
     def seed_team_aliases(self, aliases_file: Path | None = None, cache_dir: Path | None = None) -> dict[str, Any]:
         """Add exact-match FotMob team aliases from the store and rewrite ``unresolved_teams.md`` (no request)."""

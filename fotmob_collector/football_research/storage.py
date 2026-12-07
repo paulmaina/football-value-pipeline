@@ -145,9 +145,10 @@ class ResearchStorage:
     def record_key(provider: str, fixture_id: str) -> str:
         return f"{provider.lower()}:{fixture_id}"
 
-    def raw_path(self, provider: str, fixture_id: str, mode: str | None = None) -> Path:
-        """Where a raw page is written: ``raw/<provider>/<id>.json``, or ``.json.gz`` under raw mode "gz"."""
-        suffix = GZ_SUFFIX if (mode or self.config.raw_mode) == "gz" else ".json"
+    def raw_path(self, provider: str, fixture_id: str, mode: str = "json") -> Path:
+        """Where a raw page is written (``raw/<provider>/<id>.json``) or, with ``mode`` "gz", where a compressed one
+        is read: the pages of the finished one-time backfill (git-ignored, on Paul's disk) are ``<id>.json.gz``."""
+        suffix = GZ_SUFFIX if mode == "gz" else ".json"
         return self.config.raw_dir / safe_filename(provider) / f"{safe_filename(fixture_id)}{suffix}"
 
     def find_raw_path(self, provider: str, fixture_id: str) -> Path | None:
@@ -286,16 +287,10 @@ class ResearchStorage:
         Returns `(path, sha256, changed)` and avoids unnecessary disk writes when
         the raw payload SHA-256 is unchanged.
 
-        Raw mode (``config.raw_mode``): "json" writes ``<id>.json``; "gz" writes ``<id>.json.gz`` (compact,
-        deterministically gzipped; a plain copy of the same match is removed); "none" keeps nothing and returns
-        ``(None, sha, False)``.
+        Written as ``<id>.json``; a compressed page of the same match (the finished backfill's) is read, never
+        written, by ``load_raw_envelope`` and ``renormalize``.
         """
         sha = compute_raw_sha256(raw_payload)
-        mode = self.config.raw_mode
-        if mode == "none":
-            return None, sha, False
-        if mode not in ("json", "gz"):
-            raise ValueError(f"Unknown raw mode {mode!r}; use json, gz or none")
         path = self.raw_path(provider, fixture_id)
         path.parent.mkdir(parents=True, exist_ok=True)
 
@@ -315,13 +310,7 @@ class ResearchStorage:
             "raw_sha256": sha,
             "payload": raw_payload,
         }
-        if mode == "gz":
-            write_json_gz(path, envelope)
-            plain = self.raw_path(provider, fixture_id, mode="json")
-            if plain.is_file():
-                plain.unlink()
-        else:
-            path.write_text(json.dumps(envelope, indent=2, ensure_ascii=False), encoding="utf-8")
+        path.write_text(json.dumps(envelope, indent=2, ensure_ascii=False), encoding="utf-8")
         return path, sha, True
 
     def save_normalized(self, record: NormalizedFixtureRecord | dict[str, Any]) -> Path:
@@ -395,12 +384,6 @@ class ResearchStorage:
     def served_other_matches(self, provider: str | None = None) -> list[dict[str, Any]]:
         notes = (self.load_index().get("served_other_match") or {}).values()
         return [n for n in notes if isinstance(n, dict) and (provider is None or n.get("provider") == provider)]
-
-    def plain_records(self, provider: str | None = None) -> list[Path]:
-        """Stored records still uncompressed (``.json``), in either layout."""
-        base = self.config.normalized_dir
-        root = base / safe_filename(provider) if provider else base
-        return sorted(root.rglob("*.json")) if root.exists() else []
 
     def load_all_normalized(self, provider: str | None = None) -> list[dict[str, Any]]:
         """Load all stored normalized fixture records (``.json.gz``, and any plain ``.json`` still present).

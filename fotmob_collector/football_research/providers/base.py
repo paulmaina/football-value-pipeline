@@ -31,18 +31,6 @@ class ResearchProvider(ABC):
         """Describe supported, restricted, and unavailable capabilities."""
 
     @abstractmethod
-    def discover_by_date(
-        self, date_str: str, max_matches: int | None = None
-    ) -> list[FixtureCandidate]:
-        """Discover fixtures for a YYYYMMDD date."""
-
-    @abstractmethod
-    def discover_by_league_date(
-        self, league: str, date_str: str, max_matches: int | None = None
-    ) -> list[FixtureCandidate]:
-        """Discover fixtures for a league (ID or name) and YYYYMMDD date."""
-
-    @abstractmethod
     def resolve_fixture(self, fixture_ref: str) -> FixtureCandidate:
         """Resolve a fixture ID or URL into a FixtureCandidate."""
 

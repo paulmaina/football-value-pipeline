@@ -1,7 +1,7 @@
 """Look-ahead priority: collect the fixtures that kick off within the next N hours first.
 
 The look-ahead list is any CSV with ``kickoff_utc``, ``home_team`` and ``away_team`` columns (the forecast
-pipeline's ``football_output_v2/raw/all_leagues_predictions.csv`` in the manual workflow). A FotMob reference is
+pipeline's ``football_output_v2/raw/all_leagues_predictions.csv`` in the FotMob workflows). A FotMob reference is
 in the look-ahead when the collector's index already knows its kickoff falls in the window, or when its match-URL
 slug (``home-vs-away``) names the two teams of a look-ahead fixture. Matching is by normalised team names only;
 nothing here makes a request.
@@ -18,7 +18,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any, Iterable
 
-DEFAULT_LOOKAHEAD_HOURS = 24.0
+DEFAULT_LOOKAHEAD_HOURS = 48.0  # FotMob automated (3 Dec 2026): the forecast run refreshes 48 hours ahead
 # Kickoffs within this many hours of a look-ahead kickoff count as the same fixture.
 KICKOFF_TOLERANCE_HOURS = 3.0
 _NOISE = {

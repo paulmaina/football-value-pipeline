@@ -355,7 +355,7 @@ class CompressedStoreTests(TempDir):
         storage.save_normalized(changed)
         self.assertEqual(storage.load_normalized("fotmob", "1001")["xg"]["home_xg"], 1.9)
 
-    def test_plain_json_is_read_transparently_and_migrated(self) -> None:
+    def test_plain_json_is_read_transparently(self) -> None:
         storage = self.storage()
         flat = storage.config.normalized_dir / "fotmob" / "1001.json"
         flat.parent.mkdir(parents=True)
@@ -370,22 +370,6 @@ class CompressedStoreTests(TempDir):
         self.assertEqual(storage.load_normalized("fotmob", "1001")["fixture_id"], "1001")
         self.assertEqual([r["fixture_id"] for r in storage.load_all_normalized("fotmob")], ["1001", "1002", "1003"])
 
-        from football_research.collector import ResearchCollector
-        from football_research.http_client import PoliteHttpClient
-        from football_research.providers.fotmob import FotMobProvider
-
-        cfg = storage.config
-        client = PoliteHttpClient(cfg, transport=lambda *a, **k: (_ for _ in ()).throw(AssertionError("no request")))
-        collector = ResearchCollector(config=cfg, provider=FotMobProvider(client, cfg), http_client=client)
-        summary = collector.migrate_store()
-        self.assertEqual((summary["migrated"], summary["plain_records_left"]), (2, 0))
-        self.assertFalse(flat.exists() or nested.exists())
-        migrated = storage.load_normalized("fotmob", "1001")
-        self.assertEqual(migrated["schema_version"], "1.1.0")
-        self.assertEqual(migrated["field_timing"]["fields"]["suspensions"], tm.AFTER_KICKOFF)
-        trimmed = {k: v for k, v in migrated.items() if k not in ("field_timing", "schema_version")}
-        self.assertEqual(trimmed, {k: v for k, v in legacy.items() if k != "schema_version"})
-        self.assertTrue(storage.find_normalized_path("fotmob", "1001").name.endswith(".json.gz"))
 
     def test_export_from_store_rebuilds_byte_identically_without_any_request(self) -> None:
         storage = self.storage()
