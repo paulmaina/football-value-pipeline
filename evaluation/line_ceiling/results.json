@@ -1,0 +1,1768 @@
+{
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 136,
+  "unit": "whole kickoff weeks"
+ },
+ "live": {
+  "counts": {
+   "fixtures_with_a_favourite_line_quoted": 359,
+   "lopsided_without_cagey_view": 71,
+   "no_verified_result": 11,
+   "not_lopsided": 161,
+   "runs": 65
+  },
+  "figures": {
+   "ceiling": {
+    "-1.00": {
+     "bets": 67,
+     "cagey": {
+      "bets": 67,
+      "no_loss": {
+       "observed": 0.5671641791044776,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.18132759877729998,
+         0.030691803819431596
+        ],
+        "value": -0.08085226646678301
+       },
+       "predicted": 0.6480164455712606,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.29850746268656714,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.19110998955764863,
+         -0.06159396155701202
+        ],
+        "value": -0.11782741300663147
+       },
+       "predicted": 0.4163348756931986,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 67,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.1816989710024029,
+       -0.09273279576174737
+      ],
+      "value": -0.1349143963575543
+     },
+     "hit_rate": 0.40816326530612246,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.5430776616636768,
+     "mean_odds": 1.8729402985074628,
+     "outcomes": {
+      "LOST": 29,
+      "REFUNDED": 18,
+      "WON": 20
+     },
+     "research": {
+      "bets": 67,
+      "no_loss": {
+       "observed": 0.5671641791044776,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.15052452913910497,
+         0.08207585985903687
+        ],
+        "value": -0.038316158783898824
+       },
+       "predicted": 0.6054803378883764,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.29850746268656714,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.14527099719967435,
+         -0.03710891409341188
+        ],
+        "value": -0.07908225977643918
+       },
+       "predicted": 0.3775897224630063,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.20596459577368473,
+     "return_quoted": {
+      "interval_95": [
+       -0.3446666666666667,
+       -0.18362575757575755
+      ],
+      "value": -0.22286268656716418
+     },
+     "return_reading": "negative",
+     "weeks": 4
+    },
+    "-1.25": {
+     "bets": 69,
+     "cagey": {
+      "bets": 69,
+      "no_loss": {
+       "observed": 0.3188405797101449,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16495776532860862,
+         -0.06669147368647138
+        ],
+        "value": -0.10945862202539458
+       },
+       "predicted": 0.4282992017355395,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3188405797101449,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16495776532860862,
+         -0.06669147368647138
+        ],
+        "value": -0.10945862202539458
+       },
+       "predicted": 0.4282992017355395,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 69,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.1619147570840075,
+       -0.10030977557085774
+      ],
+      "value": -0.12238489394640306
+     },
+     "hit_rate": 0.36666666666666664,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.4890515606130697,
+     "mean_odds": 2.113831884057971,
+     "outcomes": {
+      "HALF_LOST": 18,
+      "LOST": 29,
+      "WON": 22
+     },
+     "research": {
+      "bets": 69,
+      "no_loss": {
+       "observed": 0.3188405797101449,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.11769781496437759,
+         -0.041083346589540104
+        ],
+        "value": -0.06827047749087584
+       },
+       "predicted": 0.38711105720102074,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3188405797101449,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.11769781496437759,
+         -0.041083346589540104
+        ],
+        "value": -0.06827047749087584
+       },
+       "predicted": 0.38711105720102074,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.24671074911203203,
+     "return_quoted": {
+      "interval_95": [
+       -0.3825925925925926,
+       -0.18714040404040402
+      ],
+      "value": -0.2664971014492753
+     },
+     "return_reading": "negative",
+     "weeks": 4
+    },
+    "-1.50": {
+     "bets": 70,
+     "cagey": {
+      "bets": 70,
+      "no_loss": {
+       "observed": 0.3142857142857143,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.18393939432876744,
+         -0.06669147368647138
+        ],
+        "value": -0.11757295240121601
+       },
+       "predicted": 0.4318586666869303,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3142857142857143,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.18393939432876744,
+         -0.06669147368647138
+        ],
+        "value": -0.11757295240121601
+       },
+       "predicted": 0.4318586666869303,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 70,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.1843594861099493,
+       -0.07401835916073934
+      ],
+      "value": -0.12283764448233431
+     },
+     "hit_rate": 0.3142857142857143,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.4371233587680486,
+     "mean_odds": 2.3676785714285717,
+     "outcomes": {
+      "LOST": 48,
+      "WON": 22
+     },
+     "research": {
+      "bets": 70,
+      "no_loss": {
+       "observed": 0.3142857142857143,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.13291463236038437,
+         -0.041083346589540104
+        ],
+        "value": -0.07650398538686576
+       },
+       "predicted": 0.39078969967258004,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3142857142857143,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.13291463236038437,
+         -0.041083346589540104
+        ],
+        "value": -0.07650398538686576
+       },
+       "predicted": 0.39078969967258004,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.30996562339349726,
+     "return_quoted": {
+      "interval_95": [
+       -0.49259259259259264,
+       -0.1708737373737374
+      ],
+      "value": -0.3319214285714286
+     },
+     "return_reading": "negative",
+     "weeks": 4
+    },
+    "domestic": {
+     "bets": 171,
+     "cagey": {
+      "bets": 171,
+      "no_loss": {
+       "observed": 0.40350877192982454,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.14311765588908704,
+         -0.03629557892393359
+        ],
+        "value": -0.08564612910081748
+       },
+       "predicted": 0.489154901030642,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.30994152046783624,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.18005221865720772,
+         -0.001995019447132651
+        ],
+        "value": -0.10255315583804775
+       },
+       "predicted": 0.412494676305884,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 59,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.17630161693611662,
+       -0.033780149916996294
+      ],
+      "value": -0.10795701682371867
+     },
+     "hit_rate": 0.36054421768707484,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.4685012345107935,
+     "mean_odds": 2.190743859649123,
+     "outcomes": {
+      "HALF_LOST": 16,
+      "LOST": 86,
+      "REFUNDED": 16,
+      "WON": 53
+     },
+     "research": {
+      "bets": 171,
+      "no_loss": {
+       "observed": 0.40350877192982454,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.09792597436503037,
+         0.009787391961939396
+        ],
+        "value": -0.03812984039608269
+       },
+       "predicted": 0.44163861232590723,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.30994152046783624,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.13050405119546993,
+         0.03991227671705844
+        ],
+        "value": -0.05521311555575459
+       },
+       "predicted": 0.36515463602359083,
+       "reading": "no measurable difference"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.24362196771128547,
+     "return_quoted": {
+      "interval_95": [
+       -0.4044047619047619,
+       -0.097497311827957
+      ],
+      "value": -0.26249005847953216
+     },
+     "return_reading": "negative",
+     "weeks": 4
+    },
+    "european": {
+     "bets": 35,
+     "cagey": {
+      "bets": 35,
+      "no_loss": {
+       "observed": 0.37142857142857144,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.18726758185348658,
+         -0.18726758185348658
+        ],
+        "value": -0.18726758185348658
+       },
+       "predicted": 0.558696153282058,
+       "reading": "too few"
+      },
+      "profit": {
+       "observed": 0.3142857142857143,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.17544567459929977,
+         -0.17544567459929977
+        ],
+        "value": -0.17544567459929977
+       },
+       "predicted": 0.48973138888501405,
+       "reading": "too few"
+      },
+      "weeks": 1
+     },
+     "fixtures": 12,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.20883914684315952,
+       -0.20883914684315952
+      ],
+      "value": -0.20883914684315952
+     },
+     "hit_rate": 0.34375,
+     "hit_reading": "too few",
+     "implied_rate": 0.5525891468431595,
+     "mean_odds": 1.78462,
+     "outcomes": {
+      "HALF_LOST": 2,
+      "LOST": 20,
+      "REFUNDED": 2,
+      "WON": 11
+     },
+     "research": {
+      "bets": 35,
+      "no_loss": {
+       "observed": 0.37142857142857144,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.17465491013548928,
+         -0.17465491013548928
+        ],
+        "value": -0.17465491013548928
+       },
+       "predicted": 0.5460834815640607,
+       "reading": "too few"
+      },
+      "profit": {
+       "observed": 0.3142857142857143,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16922887339824055,
+         -0.16922887339824055
+        ],
+        "value": -0.16922887339824055
+       },
+       "predicted": 0.48351458768395483,
+       "reading": "too few"
+      },
+      "weeks": 1
+     },
+     "return_fair": -0.3103116218423452,
+     "return_quoted": {
+      "interval_95": [
+       -0.3333942857142857,
+       -0.3333942857142857
+      ],
+      "value": -0.3333942857142857
+     },
+     "return_reading": "too few",
+     "weeks": 1
+    },
+    "pooled": {
+     "bets": 206,
+     "cagey": {
+      "bets": 206,
+      "no_loss": {
+       "observed": 0.39805825242718446,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.14311765588908704,
+         -0.06625008469307647
+        ],
+        "value": -0.10291190990830973
+       },
+       "predicted": 0.5009701623354942,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3106796116504854,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.18005221865720772,
+         -0.06458030738863618
+        ],
+        "value": -0.11493780708389151
+       },
+       "predicted": 0.4256174187343769,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 71,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.17630161693611662,
+       -0.09695839879076745
+      ],
+      "value": -0.1259918110171382
+     },
+     "hit_rate": 0.3575418994413408,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.483533710458479,
+     "mean_odds": 2.1217422330097087,
+     "outcomes": {
+      "HALF_LOST": 18,
+      "LOST": 106,
+      "REFUNDED": 18,
+      "WON": 64
+     },
+     "research": {
+      "bets": 206,
+      "no_loss": {
+       "observed": 0.39805825242718446,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.11381211240634365,
+         -0.020515981188584498
+        ],
+        "value": -0.06132584739064206
+       },
+       "predicted": 0.4593840998178265,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3106796116504854,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.13050405119546993,
+         -0.03980026208291604
+        ],
+        "value": -0.0745847248979245
+       },
+       "predicted": 0.3852643365484099,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.2549527341898636,
+     "return_quoted": {
+      "interval_95": [
+       -0.4044047619047619,
+       -0.1826147766323024
+      ],
+      "value": -0.2745368932038835
+     },
+     "return_reading": "negative",
+     "weeks": 4
+    }
+   },
+   "safe line open": {
+    "-1.00": {
+     "bets": 46,
+     "cagey": {
+      "bets": 46,
+      "no_loss": {
+       "observed": 0.6304347826086957,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.25565500745572123,
+         0.24985108638095
+        ],
+        "value": -0.04476868049733318
+       },
+       "predicted": 0.6752034631060289,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.34782608695652173,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414594,
+         -0.007390390241122757
+        ],
+        "value": -0.08573821042343316
+       },
+       "predicted": 0.4335642973799549,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 46,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.2634010097558296,
+       0.2727355581811912
+      ],
+      "value": -0.09814063435174969
+     },
+     "hit_rate": 0.48484848484848486,
+     "hit_reading": "no measurable difference",
+     "implied_rate": 0.5829891192002346,
+     "mean_odds": 1.7301956521739128,
+     "outcomes": {
+      "LOST": 17,
+      "REFUNDED": 13,
+      "WON": 16
+     },
+     "research": {
+      "bets": 46,
+      "no_loss": {
+       "observed": 0.6304347826086957,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.17821224254333023,
+         0.3224978249414967
+        ],
+        "value": 0.025388173075851728
+       },
+       "predicted": 0.605046609532844,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.34782608695652173,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.09776417491492806,
+         0.0568279755142484
+        ],
+        "value": -0.023736785145887174
+       },
+       "predicted": 0.3715628721024089,
+       "reading": "no measurable difference"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.12178286010756097,
+     "return_quoted": {
+      "interval_95": [
+       -0.398621052631579,
+       0.24416666666666664
+      ],
+      "value": -0.13946956521739132
+     },
+     "return_reading": "no measurable difference",
+     "weeks": 4
+    },
+    "-1.25": {
+     "bets": 48,
+     "cagey": {
+      "bets": 48,
+      "no_loss": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414594,
+         -0.07132225811562504
+        ],
+        "value": -0.10858186955425408
+       },
+       "predicted": 0.4419152028875874,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414594,
+         -0.07132225811562504
+        ],
+        "value": -0.10858186955425408
+       },
+       "predicted": 0.4419152028875874,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 48,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.2098213525129714,
+       -0.012288907352155043
+      ],
+      "value": -0.11524217491038069
+     },
+     "hit_rate": 0.3950617283950617,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.5103039033054424,
+     "mean_odds": 1.9660166666666667,
+     "outcomes": {
+      "HALF_LOST": 15,
+      "LOST": 17,
+      "WON": 16
+     },
+     "research": {
+      "bets": 48,
+      "no_loss": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.09776417491492806,
+         0.0031649361610968096
+        ],
+        "value": -0.040229459024468506
+       },
+       "predicted": 0.3735627923578018,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.09776417491492806,
+         0.0031649361610968096
+        ],
+        "value": -0.040229459024468506
+       },
+       "predicted": 0.3735627923578018,
+       "reading": "no measurable difference"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.18771557195545707,
+     "return_quoted": {
+      "interval_95": [
+       -0.41468947368421055,
+       0.021428571428571415
+      ],
+      "value": -0.208525
+     },
+     "return_reading": "no measurable difference",
+     "weeks": 4
+    },
+    "-1.50": {
+     "bets": 48,
+     "cagey": {
+      "bets": 48,
+      "no_loss": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414594,
+         -0.07132225811562504
+        ],
+        "value": -0.10858186955425408
+       },
+       "predicted": 0.4419152028875874,
+       "reading": "model too high"
+      },
+      "profit": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414594,
+         -0.07132225811562504
+        ],
+        "value": -0.10858186955425408
+       },
+       "predicted": 0.4419152028875874,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 48,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.17125593988866056,
+       -0.08546082699141583
+      ],
+      "value": -0.12068467209044087
+     },
+     "hit_rate": 0.3333333333333333,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.4540180054237742,
+     "mean_odds": 2.2217687500000003,
+     "outcomes": {
+      "LOST": 32,
+      "WON": 16
+     },
+     "research": {
+      "bets": 48,
+      "no_loss": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.09776417491492806,
+         0.0031649361610968096
+        ],
+        "value": -0.040229459024468506
+       },
+       "predicted": 0.3735627923578018,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.3333333333333333,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.09776417491492806,
+         0.0031649361610968096
+        ],
+        "value": -0.040229459024468506
+       },
+       "predicted": 0.3735627923578018,
+       "reading": "no measurable difference"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.2591936343098103,
+     "return_quoted": {
+      "interval_95": [
+       -0.42806315789473676,
+       -0.14792909090909093
+      ],
+      "value": -0.28311041666666664
+     },
+     "return_reading": "negative",
+     "weeks": 4
+    },
+    "domestic": {
+     "bets": 121,
+     "cagey": {
+      "bets": 121,
+      "no_loss": {
+       "observed": 0.4380165289256198,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.19529032826133763,
+         0.028306046362114645
+        ],
+        "value": -0.08029976058413568
+       },
+       "predicted": 0.5183162895097555,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.34710743801652894,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414578,
+         -0.014963771063038811
+        ],
+        "value": -0.0929387023812126
+       },
+       "predicted": 0.44004614039774154,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 41,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.21219338443723484,
+       0.02384172160663145
+      ],
+      "value": -0.09982015938944455
+     },
+     "hit_rate": 0.4057971014492754,
+     "hit_reading": "no measurable difference",
+     "implied_rate": 0.5056172608387199,
+     "mean_odds": 1.9785991735537192,
+     "outcomes": {
+      "HALF_LOST": 13,
+      "LOST": 55,
+      "REFUNDED": 11,
+      "WON": 42
+     },
+     "research": {
+      "bets": 121,
+      "no_loss": {
+       "observed": 0.4380165289256198,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.12458019745772869,
+         0.11393082789765308
+        ],
+        "value": -0.00298455647690532
+       },
+       "predicted": 0.44100108540252514,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.34710743801652894,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.097764174914928,
+         0.06633874117960992
+        ],
+        "value": -0.017520957708324125
+       },
+       "predicted": 0.36462839572485306,
+       "reading": "no measurable difference"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.17067630174979492,
+     "return_quoted": {
+      "interval_95": [
+       -0.4137912280701755,
+       0.05927536231884056
+      ],
+      "value": -0.19162066115702478
+     },
+     "return_reading": "no measurable difference",
+     "weeks": 4
+    },
+    "european": {
+     "bets": 21,
+     "cagey": {
+      "bets": 21,
+      "no_loss": {
+       "observed": 0.38095238095238093,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.13175941663834845,
+         -0.13175941663834845
+        ],
+        "value": -0.13175941663834845
+       },
+       "predicted": 0.5127117975907294,
+       "reading": "too few"
+      },
+      "profit": {
+       "observed": 0.2857142857142857,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.14867781755045678,
+         -0.14867781755045678
+        ],
+        "value": -0.14867781755045678
+       },
+       "predicted": 0.4343921032647425,
+       "reading": "too few"
+      },
+      "weeks": 1
+     },
+     "fixtures": 7,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.1870792656117673,
+       -0.1870792656117673
+      ],
+      "value": -0.1870792656117673
+     },
+     "hit_rate": 0.3333333333333333,
+     "hit_reading": "too few",
+     "implied_rate": 0.5204125989451006,
+     "mean_odds": 1.9615333333333336,
+     "outcomes": {
+      "HALF_LOST": 2,
+      "LOST": 11,
+      "REFUNDED": 2,
+      "WON": 6
+     },
+     "research": {
+      "bets": 21,
+      "no_loss": {
+       "observed": 0.38095238095238093,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.11109717957877402,
+         -0.11109717957877402
+        ],
+        "value": -0.11109717957877402
+       },
+       "predicted": 0.49204956053115495,
+       "reading": "too few"
+      },
+      "profit": {
+       "observed": 0.2857142857142857,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.13494687144536055,
+         -0.13494687144536055
+        ],
+        "value": -0.13494687144536055
+       },
+       "predicted": 0.42066115715964625,
+       "reading": "too few"
+      },
+      "weeks": 1
+     },
+     "return_fair": -0.3048486168550215,
+     "return_quoted": {
+      "interval_95": [
+       -0.3251428571428572,
+       -0.3251428571428572
+      ],
+      "value": -0.3251428571428572
+     },
+     "return_reading": "too few",
+     "weeks": 1
+    },
+    "pooled": {
+     "bets": 142,
+     "cagey": {
+      "bets": 142,
+      "no_loss": {
+       "observed": 0.4295774647887324,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.19529032826133763,
+         0.011207478816179228
+        ],
+        "value": -0.08790999140905453
+       },
+       "predicted": 0.5174874561977869,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.3380281690140845,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.16510798866414578,
+         -0.05831366826858836
+        ],
+        "value": -0.10118181096257972
+       },
+       "predicted": 0.4392099799766642,
+       "reading": "model too high"
+      },
+      "weeks": 4
+     },
+     "fixtures": 48,
+     "hit_minus_implied": {
+      "interval_95": [
+       -0.21219338443723484,
+       -0.002118636131517415
+      ],
+      "value": -0.11274743438534429
+     },
+     "hit_rate": 0.3950617283950617,
+     "hit_reading": "favourite worse than the price",
+     "implied_rate": 0.507809162780406,
+     "mean_odds": 1.9760753521126762,
+     "outcomes": {
+      "HALF_LOST": 15,
+      "LOST": 66,
+      "REFUNDED": 13,
+      "WON": 48
+     },
+     "research": {
+      "bets": 142,
+      "no_loss": {
+       "observed": 0.4295774647887324,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.12458019745772869,
+         0.08889003696781411
+        ],
+        "value": -0.018973042991970335
+       },
+       "predicted": 0.4485505077807027,
+       "reading": "no measurable difference"
+      },
+      "profit": {
+       "observed": 0.3380281690140845,
+       "observed_minus_predicted": {
+        "interval_95": [
+         -0.097764174914928,
+         0.019800204969988577
+        ],
+        "value": -0.03488676185253364
+       },
+       "predicted": 0.37291493086661814,
+       "reading": "no measurable difference"
+      },
+      "weeks": 4
+     },
+     "return_fair": -0.19051868637803268,
+     "return_quoted": {
+      "interval_95": [
+       -0.4137912280701755,
+       0.022249999999999985
+      ],
+      "value": -0.21136690140845069
+     },
+     "return_reading": "no measurable difference",
+     "weeks": 4
+    }
+   }
+  }
+ },
+ "method": "evaluation/line_ceiling/method.md",
+ "proxy": {
+  "counts": {
+   "after_duplicates": 20103,
+   "closing_line_missing": 30,
+   "locked_rows_left_out": 488,
+   "main_line_1_5_or_bigger": 2739,
+   "rows_read": 20103,
+   "with_a_model_view": 237,
+   "without_prices_or_score": 8
+  },
+  "figures": {
+   "-1.50": {
+    "bets": 1082,
+    "cagey": {
+     "bets": 71,
+     "no_loss": {
+      "observed": 0.49295774647887325,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.11812563264315032,
+        0.1246604756345063
+       ],
+       "value": 0.00727339100573382
+      },
+      "predicted": 0.48568435547313943,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.49295774647887325,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.11812563264315032,
+        0.1246604756345063
+       ],
+       "value": 0.00727339100573382
+      },
+      "predicted": 0.48568435547313943,
+      "reading": "no measurable difference"
+     },
+     "weeks": 54
+    },
+    "fixtures": 1082,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.0543178041850828,
+      0.005501659294086483
+     ],
+     "value": -0.02505708348993313
+    },
+    "hit_rate": 0.46950092421441775,
+    "hit_reading": "no measurable difference",
+    "implied_rate": 0.4945580077043509,
+    "mean_odds": 1.9762199630314232,
+    "outcomes": {
+     "LOST": 574,
+     "WON": 508
+    },
+    "research": {
+     "bets": 71,
+     "no_loss": {
+      "observed": 0.49295774647887325,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.12293168622828722,
+        0.13323118364196973
+       ],
+       "value": 0.008669357695115343
+      },
+      "predicted": 0.4842883887837579,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.49295774647887325,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.12293168622828722,
+        0.13323118364196973
+       ],
+       "value": 0.008669357695115343
+      },
+      "predicted": 0.4842883887837579,
+      "reading": "no measurable difference"
+     },
+     "weeks": 54
+    },
+    "return_fair": -0.04921052306849023,
+    "return_quoted": {
+     "interval_95": [
+      -0.1302369518716578,
+      -0.012338932545088901
+     ],
+     "value": -0.07280036968576711
+    },
+    "return_reading": "negative",
+    "weeks": 266
+   },
+   "-1.75": {
+    "bets": 626,
+    "cagey": {
+     "bets": 118,
+     "no_loss": {
+      "observed": 0.5254237288135594,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.10302267564610684,
+        0.07843996045025096
+       ],
+       "value": -0.01147208966541513
+      },
+      "predicted": 0.5368958184789745,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5254237288135594,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.10302267564610684,
+        0.07843996045025096
+       ],
+       "value": -0.01147208966541513
+      },
+      "predicted": 0.5368958184789745,
+      "reading": "no measurable difference"
+     },
+     "weeks": 82
+    },
+    "fixtures": 626,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.04504269574107109,
+      0.03362965342668391
+     ],
+     "value": -0.008030109139206654
+    },
+    "hit_rate": 0.4914950760966876,
+    "hit_reading": "no measurable difference",
+    "implied_rate": 0.49952518523589423,
+    "mean_odds": 1.9506709265175717,
+    "outcomes": {
+     "HALF_WON": 135,
+     "LOST": 284,
+     "WON": 207
+    },
+    "research": {
+     "bets": 118,
+     "no_loss": {
+      "observed": 0.5254237288135594,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.06466190727387307,
+        0.12899731452076033
+       ],
+       "value": 0.03264571131992661
+      },
+      "predicted": 0.49277801749363276,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5254237288135594,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.06466190727387307,
+        0.12899731452076033
+       ],
+       "value": 0.03264571131992661
+      },
+      "predicted": 0.49277801749363276,
+      "reading": "no measurable difference"
+     },
+     "weeks": 82
+    },
+    "return_fair": -0.01287178859687372,
+    "return_quoted": {
+     "interval_95": [
+      -0.10319587167689163,
+      0.03453170084267759
+     ],
+     "value": -0.03762779552715656
+    },
+    "return_reading": "no measurable difference",
+    "weeks": 238
+   },
+   "-2.00": {
+    "bets": 493,
+    "cagey": {
+     "bets": 31,
+     "no_loss": {
+      "observed": 0.6129032258064516,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.15937689718193576,
+        0.16523069622041972
+       ],
+       "value": 0.005271167612393324
+      },
+      "predicted": 0.6076320581940583,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.45161290322580644,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.11104957333926847,
+        0.26121670994844304
+       ],
+       "value": 0.06876313498078596
+      },
+      "predicted": 0.3828497682450205,
+      "reading": "no measurable difference"
+     },
+     "weeks": 26
+    },
+    "fixtures": 493,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.09870621176839708,
+      0.006115665680554504
+     ],
+     "value": -0.04735875679224183
+    },
+    "hit_rate": 0.4476439790575916,
+    "hit_reading": "no measurable difference",
+    "implied_rate": 0.49500273584983345,
+    "mean_odds": 1.9631845841784987,
+    "outcomes": {
+     "LOST": 211,
+     "REFUNDED": 111,
+     "WON": 171
+    },
+    "research": {
+     "bets": 31,
+     "no_loss": {
+      "observed": 0.6129032258064516,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.14716750972032422,
+        0.1826543569704281
+       ],
+       "value": 0.01925999416624491
+      },
+      "predicted": 0.5936432316402067,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.45161290322580644,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.10971985770584353,
+        0.2557304402491377
+       ],
+       "value": 0.06523620408404324
+      },
+      "predicted": 0.3863766991417632,
+      "reading": "no measurable difference"
+     },
+     "weeks": 26
+    },
+    "return_fair": -0.07334984804047219,
+    "return_quoted": {
+     "interval_95": [
+      -0.1741002534366541,
+      -0.01315790042250824
+     ],
+     "value": -0.0939553752535497
+    },
+    "return_reading": "negative",
+    "weeks": 219
+   },
+   "-2.25": {
+    "bets": 232,
+    "cagey": {
+     "bets": 5,
+     "no_loss": {
+      "observed": 0.4,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.4280126574494017,
+        0.39090768833402356
+       ],
+       "value": -0.018552484557689097
+      },
+      "predicted": 0.4185524845576891,
+      "reading": "too few"
+     },
+     "profit": {
+      "observed": 0.4,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.4280126574494017,
+        0.39090768833402356
+       ],
+       "value": -0.018552484557689097
+      },
+      "predicted": 0.4185524845576891,
+      "reading": "too few"
+     },
+     "weeks": 5
+    },
+    "fixtures": 232,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.09777754440270302,
+      0.033470957719266045
+     ],
+     "value": -0.03177100639777908
+    },
+    "hit_rate": 0.46454767726161367,
+    "hit_reading": "no measurable difference",
+    "implied_rate": 0.49631868365939275,
+    "mean_odds": 1.9616379310344827,
+    "outcomes": {
+     "HALF_LOST": 55,
+     "LOST": 82,
+     "WON": 95
+    },
+    "research": {
+     "bets": 5,
+     "no_loss": {
+      "observed": 0.4,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.39778191491630893,
+        0.17429950936861105
+       ],
+       "value": -0.11262348239097031
+      },
+      "predicted": 0.5126234823909703,
+      "reading": "too few"
+     },
+     "profit": {
+      "observed": 0.4,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.39778191491630893,
+        0.17429950936861105
+       ],
+       "value": -0.11262348239097031
+      },
+      "predicted": 0.5126234823909703,
+      "reading": "too few"
+     },
+     "weeks": 5
+    },
+    "return_fair": -0.06218639389005318,
+    "return_quoted": {
+     "interval_95": [
+      -0.19718678743961357,
+      0.028265015714119407
+     ],
+     "value": -0.08530172413793104
+    },
+    "return_reading": "no measurable difference",
+    "weeks": 155
+   },
+   "-2.50 or bigger": {
+    "bets": 298,
+    "cagey": {
+     "bets": 12,
+     "no_loss": {
+      "observed": 0.5833333333333334,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.19990874712798995,
+        0.4146412195833697
+       ],
+       "value": 0.09328571884897358
+      },
+      "predicted": 0.4900476144843598,
+      "reading": "too few"
+     },
+     "profit": {
+      "observed": 0.5833333333333334,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.1933252354871553,
+        0.43788661628195097
+       ],
+       "value": 0.10783181372514739
+      },
+      "predicted": 0.475501519608186,
+      "reading": "too few"
+     },
+     "weeks": 11
+    },
+    "fixtures": 298,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.09823643823468256,
+      0.016598213928458786
+     ],
+     "value": -0.04034989884681117
+    },
+    "hit_rate": 0.4543828264758497,
+    "hit_reading": "no measurable difference",
+    "implied_rate": 0.4947327253226609,
+    "mean_odds": 1.9729530201342285,
+    "outcomes": {
+     "HALF_LOST": 5,
+     "HALF_WON": 10,
+     "LOST": 150,
+     "REFUNDED": 11,
+     "WON": 122
+    },
+    "research": {
+     "bets": 12,
+     "no_loss": {
+      "observed": 0.5833333333333334,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.19283535450198425,
+        0.41991993332635674
+       ],
+       "value": 0.10173977574500281
+      },
+      "predicted": 0.48159355758833056,
+      "reading": "too few"
+     },
+     "profit": {
+      "observed": 0.5833333333333334,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.1856637412685245,
+        0.4507257686166001
+       ],
+       "value": 0.11823262727373635
+      },
+      "predicted": 0.465100706059597,
+      "reading": "too few"
+     },
+     "weeks": 11
+    },
+    "return_fair": -0.06825595954921272,
+    "return_quoted": {
+     "interval_95": [
+      -0.20399275322324267,
+      0.013407581891792388
+     ],
+     "value": -0.09456375838926175
+    },
+    "return_reading": "no measurable difference",
+    "weeks": 177
+   },
+   "Bet365 closing (margin removed)": {
+    "bets": 243,
+    "cagey": {
+     "bets": 31,
+     "no_loss": {
+      "observed": 0.5161290322580645,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.19613328507191646,
+        0.17998428169740432
+       ],
+       "value": -0.010560065520654804
+      },
+      "predicted": 0.5266890977787193,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5161290322580645,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.17181561096867548,
+        0.21220322264769975
+       ],
+       "value": 0.015892547715904315
+      },
+      "predicted": 0.5002364845421602,
+      "reading": "no measurable difference"
+     },
+     "weeks": 17
+    },
+    "fixtures": 243,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.048842814887423175,
+      0.08424421026027785
+     ],
+     "value": 0.016731694966281185
+    },
+    "hit_rate": 0.5144124168514412,
+    "hit_reading": "no measurable difference",
+    "implied_rate": 0.49768072188516005,
+    "mean_odds": 1.9281069958847736,
+    "outcomes": {
+     "HALF_LOST": 3,
+     "HALF_WON": 18,
+     "LOST": 108,
+     "REFUNDED": 7,
+     "WON": 107
+    },
+    "research": {
+     "bets": 31,
+     "no_loss": {
+      "observed": 0.5161290322580645,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.16226608505920115,
+        0.245539481203639
+       ],
+       "value": 0.04641063211121793
+      },
+      "predicted": 0.46971840014684657,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5161290322580645,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.13765213016777023,
+        0.27075481415021874
+       ],
+       "value": 0.07089195498472256
+      },
+      "predicted": 0.44523707727334194,
+      "reading": "no measurable difference"
+     },
+     "weeks": 17
+    },
+    "return_fair": 0.030860104316485563,
+    "return_quoted": {
+     "interval_95": [
+      -0.12771710015527954,
+      0.11233506365153031
+     ],
+     "value": -0.009670781893004136
+    },
+    "return_reading": "no measurable difference",
+    "weeks": 26
+   },
+   "Pinnacle closing": {
+    "bets": 2488,
+    "cagey": {
+     "bets": 206,
+     "no_loss": {
+      "observed": 0.529126213592233,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.06979185284355453,
+        0.07251516628538028
+       ],
+       "value": 0.0033016437447177527
+      },
+      "predicted": 0.5258245698475152,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5048543689320388,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.06328466782260761,
+        0.08397156882567527
+       ],
+       "value": 0.00972287246608139
+      },
+      "predicted": 0.49513149646595744,
+      "reading": "no measurable difference"
+     },
+     "weeks": 94
+    },
+    "fixtures": 2488,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.0517222947834808,
+      -0.009901677366268872
+     ],
+     "value": -0.031229982523418243
+    },
+    "hit_rate": 0.4644892590968873,
+    "hit_reading": "favourite worse than the price",
+    "implied_rate": 0.49571924162030556,
+    "mean_odds": 1.9701567524115755,
+    "outcomes": {
+     "HALF_LOST": 57,
+     "HALF_WON": 127,
+     "LOST": 1193,
+     "REFUNDED": 115,
+     "WON": 996
+    },
+    "research": {
+     "bets": 206,
+     "no_loss": {
+      "observed": 0.529126213592233,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.05559345207632144,
+        0.09407691372683274
+       ],
+       "value": 0.02079518666405611
+      },
+      "predicted": 0.5083310269281769,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5048543689320388,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.05077259818687005,
+        0.10030286819867376
+       ],
+       "value": 0.02499060276462839
+      },
+      "predicted": 0.47986376616741044,
+      "reading": "no measurable difference"
+     },
+     "weeks": 94
+    },
+    "return_fair": -0.056162188658667955,
+    "return_quoted": {
+     "interval_95": [
+      -0.1151481377579528,
+      -0.039070927713743965
+     ],
+     "value": -0.0780807877813505
+    },
+    "return_reading": "negative",
+    "weeks": 250
+   },
+   "pooled": {
+    "bets": 2731,
+    "cagey": {
+     "bets": 237,
+     "no_loss": {
+      "observed": 0.5274261603375527,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.06737532939858112,
+        0.0653416485052734
+       ],
+       "value": 0.0014885087775170502
+      },
+      "predicted": 0.5259376515600357,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5063291139240507,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.05806830670816146,
+        0.07724609133262868
+       ],
+       "value": 0.010529876401712213
+      },
+      "predicted": 0.49579923752233845,
+      "reading": "no measurable difference"
+     },
+     "weeks": 110
+    },
+    "fixtures": 2731,
+    "hit_minus_implied": {
+     "interval_95": [
+      -0.047051184940413764,
+      -0.006264365385291826
+     ],
+     "value": -0.026915058017562443
+    },
+    "hit_rate": 0.4689806503091961,
+    "hit_reading": "favourite worse than the price",
+    "implied_rate": 0.49589570832675856,
+    "mean_odds": 1.966415232515562,
+    "outcomes": {
+     "HALF_LOST": 60,
+     "HALF_WON": 145,
+     "LOST": 1301,
+     "REFUNDED": 122,
+     "WON": 1103
+    },
+    "research": {
+     "bets": 237,
+     "no_loss": {
+      "observed": 0.5274261603375527,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.04603770772236854,
+        0.09210000852331619
+       ],
+       "value": 0.02414573016136412
+      },
+      "predicted": 0.5032804301761886,
+      "reading": "no measurable difference"
+     },
+     "profit": {
+      "observed": 0.5063291139240507,
+      "observed_minus_predicted": {
+       "interval_95": [
+        -0.041708263467272876,
+        0.10024654744943627
+       ],
+       "value": 0.030994577105653454
+      },
+      "predicted": 0.4753345368183972,
+      "reading": "no measurable difference"
+     },
+     "weeks": 110
+    },
+    "return_fair": -0.048419084596799666,
+    "return_quoted": {
+     "interval_95": [
+      -0.10844024914360172,
+      -0.03526635813643339
+     ],
+     "value": -0.07199377517392898
+    },
+    "return_reading": "negative",
+    "weeks": 275
+   }
+  }
+ },
+ "source_commit": "6e3df382f76714879673ac257942a3ea397f4eda"
+}
