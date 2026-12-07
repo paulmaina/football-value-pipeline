@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Groningen",
+    "home_team": "Telstar",
+    "kickoff_utc": "2026-12-04T19:00:00+00:00",
+    "league": "Eredivisie",
+    "odds_event_id": "1640973599"
+  },
+  "observed_at_utc": "2026-12-04T18:54:13.905468+00:00",
+  "payload": {
+    "away_team": "Groningen",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-04T18:54:13Z",
+            "outcomes": [
+              {
+                "name": "Telstar",
+                "price": 3.23
+              },
+              {
+                "name": "Groningen",
+                "price": 2.16
+              },
+              {
+                "name": "Draw",
+                "price": 3.88
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-04T18:54:13Z",
+            "outcomes": [
+              {
+                "name": "Telstar",
+                "point": 0.25,
+                "price": 2.02
+              },
+              {
+                "name": "Groningen",
+                "point": -0.25,
+                "price": 1.8929
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-04T18:54:13Z",
+            "outcomes": [
+              {
+                "name": "Telstar",
+                "point": -0.75,
+                "price": 4.0
+              },
+              {
+                "name": "Telstar",
+                "point": -0.5,
+                "price": 3.19
+              },
+              {
+                "name": "Telstar",
+                "point": -0.25,
+                "price": 2.82
+              },
+              {
+                "name": "Telstar",
+                "point": 0.0,
+                "price": 2.43
+              },
+              {
+                "name": "Telstar",
+                "point": 0.5,
+                "price": 1.7692
+              },
+              {
+                "name": "Telstar",
+                "point": 0.75,
+                "price": 1.5848
+              },
+              {
+                "name": "Telstar",
+                "point": 1.0,
+                "price": 1.3984
+              },
+              {
+                "name": "Telstar",
+                "point": 1.25,
+                "price": 1.3311
+              },
+              {
+                "name": "Groningen",
+                "point": 0.75,
+                "price": 1.2732
+              },
+              {
+                "name": "Groningen",
+                "point": 0.5,
+                "price": 1.3831
+              },
+              {
+                "name": "Groningen",
+                "point": 0.25,
+                "price": 1.4762
+              },
+              {
+                "name": "Groningen",
+                "point": 0.0,
+                "price": 1.6173
+              },
+              {
+                "name": "Groningen",
+                "point": -0.5,
+                "price": 2.15
+              },
+              {
+                "name": "Groningen",
+                "point": -0.75,
+                "price": 2.5
+              },
+              {
+                "name": "Groningen",
+                "point": -1.0,
+                "price": 3.12
+              },
+              {
+                "name": "Groningen",
+                "point": -1.25,
+                "price": 3.51
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-04T18:54:13Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.9009
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 1.9901
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-04T19:00:00Z",
+    "home_team": "Telstar",
+    "id": "1640973599",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_netherlands_eredivisie"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.23,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2993219331543686,
+      "selection": "home",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.88,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.24786600694836025,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.16,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.452812059897271,
+      "selection": "away",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8929,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.51,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.12,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.15,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6173,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4762,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3831,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2732,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7692,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5848,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3984,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3311,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-04T18:54:13+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
