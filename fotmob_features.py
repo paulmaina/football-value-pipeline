@@ -49,10 +49,11 @@ CONFIG_PATH = ROOT / 'fotmob_features_config.json'
 EXPORT_DIR = ROOT / '.football_cache' / 'fotmob'
 ALIASES_PATH = ROOT / 'fotmob_collector' / 'fotmob_team_aliases.json'
 PREMATCH = 'prematch'
-SCHEMA_VERSION = 'fotmob-features-3'  # the collector's current export schema
-# Schemas read: 3 (plan Phase 10 step 1, 7 Dec 2026) keeps every schema 2 field in place and appends blocks this
-# module does not read yet, so the fields read here are the same in both.
-SCHEMA_VERSIONS = ('fotmob-features-2', 'fotmob-features-3')
+SCHEMA_VERSION = 'fotmob-features-4'  # the collector's current export schema
+# Schemas read: 3 (plan Phase 10 step 1, 7 Dec 2026) keeps every schema 2 field in place and appends blocks only the
+# v2 builder reads, so the fields v1 reads are the same in every schema; 4 (Phase 10 F-dominance) appends one
+# post-match value per side, shotmap_xpts (expected points from the shot map), read by the v2 builder only.
+SCHEMA_VERSIONS = ('fotmob-features-2', 'fotmob-features-3', 'fotmob-features-4')
 PREMATCH_SCHEMAS = ('fotmob-prematch-1', 'fotmob-prematch-2')
 # The collector's own guard (fotmob_collector/football_research/features.py, FORBIDDEN_KEY), repeated here so the
 # reader refuses what the writer must never write; tests keep the two identical.
@@ -200,11 +201,12 @@ def parse_line(line: dict[str, Any], where: str) -> dict[str, Any]:
             raise ValueError(f'{where}: {key} must be text or null')
     out['kickoff'] = utc(out['kickoff_utc'])
     out[POST_MATCH] = {k: _value(post[k], where, k) for k in POST_MATCH_FIELDS}
-    out['detail'] = _detail(line, where) if line['schema_version'] == SCHEMA_3 else None
+    out['detail'] = _detail(line, where) if line['schema_version'] in DETAIL_SCHEMAS else None
     return out
 
 
 SCHEMA_3 = 'fotmob-features-3'
+DETAIL_SCHEMAS = (SCHEMA_3, 'fotmob-features-4')  # lines carrying the lineups, venue and the other post-match values
 LINEUP_COLUMNS = ('player_id', 'starter', 'position_id', 'age', 'market_value', 'minutes', 'sub_in_minute',
                   'sub_out_minute')
 VENUE_FIELDS = ('referee_name', 'referee_id', 'stadium_name', 'stadium_city', 'stadium_country', 'stadium_lat',
@@ -597,6 +599,12 @@ class FotmobFeatures:
 #   from the previous match's stadium to this one (great-circle km), a UCL/UEL away match within 4 days;
 # * europe (UCL/UEL fixtures): the team's domestic xG form from its domestic league matches in the store, with the
 #   league named so a candidate can scale it by league strength;
+# * dominance (plan Phase 10, F-dominance, 7 Dec 2026): (a) a performance rating, the mean of the team's shares of
+#   xG, shots on target, touches in the opposition box, big chances, accurate passes and corners over the window
+#   (each sum(own) / sum(own + opponent)), minus a result rating, the mean of its share of the goals and of the points
+#   available, both as shares minus 0.5, so a team out-playing its results is positive and one flattered by them
+#   negative; (b) expected points from the shot map (the export's shotmap_xpts: every regulation shot an independent
+#   chance at its xG) against the points won, the mean difference shrunk towards zero like finishing;
 # * context (match level): referee tendencies from earlier stored matches (home wins, goals, cards, penalties, red
 #   cards; each shrunk towards the competition's rate over the same earlier matches), stadium capacity and surface,
 #   and the home side's average earlier attendance as a share of capacity. Weather is left out (step 2).
@@ -606,11 +614,12 @@ class FotmobFeatures:
 # and settings always give the same output. Nothing here reads odds: the export refuses odds-like keys.
 
 V2_CONFIG_PATH = ROOT / 'fotmob_features_v2_config.json'
-FAMILIES = ('xg', 'shots', 'team', 'squad', 'rest', 'europe', 'context')
+FAMILIES = ('xg', 'shots', 'team', 'squad', 'rest', 'europe', 'context', 'dominance')
 V2_CONFIG_KEYS = ('version', 'window', 'families', 'shrinkage_matches', 'squad', 'rest', 'context')
 LINEUP_VARIANTS = ('expected', 'confirmed')
 XG_STATISTICS = ('goals', 'xg', 'npxg', 'xgot', 'xg_open_play', 'xg_set_play', 'big_chances', 'touches_opp_box')
 EARTH_KM = 6371.0088
+PERFORMANCE_STATISTICS = ('xg', 'shots_on_target', 'touches_opp_box', 'big_chances', 'passes_accurate', 'corners')
 
 
 def load_v2_config(path: Path = V2_CONFIG_PATH) -> dict[str, Any]:
@@ -685,6 +694,16 @@ def _coordinates(venue: Mapping[str, Any] | None) -> tuple[float, float] | None:
 
 def _referee_key(name: Any) -> str | None:
     return ' '.join(name.casefold().split()) if isinstance(name, str) and name.strip() else None
+
+
+def _post(match: Match, side: str, name: str) -> float | None:
+    """One side's post-match value: a schema 2 statistic, else a schema 3 or 4 extra."""
+    return match.stat(side, name) if name in STATISTICS else match.extra(side, name)
+
+
+def _points(match: Match, own: str, other: str) -> float | None:
+    a, b = match.stat(own, 'goals'), match.stat(other, 'goals')
+    return None if a is None or b is None else 3. if a > b else 1. if a == b else 0.
 
 
 def _pair_sum(match: Match, name: str) -> float | None:
@@ -836,6 +855,8 @@ class FotmobFeaturesV2:
             out['rest'] = self._rest(team, league_key, cutoff, venue)
         if 'europe' in wanted and league_key in EUROPEAN:
             out['europe'] = self._europe(team, league_key, cutoff)
+        if 'dominance' in wanted:
+            out['dominance'] = self._dominance(used, sides)
         return out
 
     def match(self, home: str, away: str, league_key: str, cutoff_utc: Any, *, referee: str | None = None,
@@ -934,6 +955,42 @@ class FotmobFeaturesV2:
         out['goal_diff_second_half'] = _mean_n(second_goals)
         out['late_swing'] = _mean_n([b - a if a is not None and b is not None else None
                                      for a, b in zip(first_goals, second_goals)])
+        return out
+
+    def _dominance(self, used: list[Match], sides: list[tuple[str, str]]) -> dict[str, Any]:
+        """F-dominance over the window's league matches: (a) performance rating minus result rating, (b) expected
+        points from the shot map against points won. A rating is None (n 0) unless every share in it is present."""
+        out: dict[str, Any] = {'matches_used': len(used), 'performance_shares': {}}
+
+        def share(name: str) -> dict[str, Any]:
+            pairs = []
+            for m, (own, other) in zip(used, sides):
+                a, b = _post(m, own, name), _post(m, other, name)
+                pairs.append((a, a + b) if a is not None and b is not None else (None, None))
+            return _ratio(pairs)
+
+        for name in PERFORMANCE_STATISTICS:
+            out['performance_shares'][name] = share(name)
+        points = [_points(m, own, other) for m, (own, other) in zip(used, sides)]
+        out['goal_share'] = share('goals')
+        out['points_share'] = _mean_n([p / 3 if p is not None else None for p in points])
+
+        def rating(parts: list[dict[str, Any]]) -> dict[str, Any]:
+            if any(p['value'] is None for p in parts):
+                return _value_n(None, 0)
+            return _value_n(sum(p['value'] for p in parts) / len(parts) - 0.5, min(p['n'] for p in parts))
+
+        performance = rating(list(out['performance_shares'].values()))
+        result = rating([out['goal_share'], out['points_share']])
+        out['performance_rating'], out['result_rating'] = performance, result
+        both = performance['value'] is not None and result['value'] is not None
+        out['dominance'] = _value_n(performance['value'] - result['value'] if both else None,
+                                    min(performance['n'], result['n']) if both else 0)
+        xpts = [m.extra(own, 'shotmap_xpts') for m, (own, _) in zip(used, sides)]
+        out['xpts'] = _mean_n(xpts)
+        out['points'] = _mean_n(points)
+        out['xpts_minus_points'] = _shrunk([x - p if x is not None and p is not None else None
+                                            for x, p in zip(xpts, points)], self.config['shrinkage_matches'])
         return out
 
     def _lineup_matches(self, team: str, league_key: str, cutoff: datetime) -> list[Match]:

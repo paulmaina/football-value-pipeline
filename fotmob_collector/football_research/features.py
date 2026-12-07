@@ -22,6 +22,8 @@ FotMob's average starter age and total starter market value, and one row per lis
 order: ID, starter, position ID, age, market value at the match, minutes played, minute subbed on, minute subbed
 off), ``venue`` (referee name and ID, stadium name, city, country, latitude, longitude, capacity and surface) and
 ``weather`` (as FotMob shows it; whether it is a forecast or an observation is plan Phase 10 step 2's question).
+Schema 4 (plan Phase 10, F-dominance, 7 Dec 2026) appends one post-match value per side, ``shotmap_xpts``: expected
+points from the shot map, every regulation-time shot an independent chance at its xG (``_shot_xpts``).
 None of them carries the injury and suspension lists (collection-time on historical pages), the info box's referee
 statistics, team news, the poll, momentum, top players or scorers, or fantasy fields.
 
@@ -40,7 +42,7 @@ from .storage import season_slug
 from .team_aliases import pipeline_name
 from .timing import POST_MATCH, PREMATCH_DIR
 
-SCHEMA_VERSION = "fotmob-features-3"
+SCHEMA_VERSION = "fotmob-features-4"
 FORBIDDEN_KEY = re.compile(r"odds|probab|predict|momentum|bet", re.IGNORECASE)
 
 IDENTITY_KEYS: tuple[str, ...] = (
@@ -112,6 +114,8 @@ STATISTICS: tuple[tuple[str, str | None], ...] = (
     ("shotmap_penalties", None),
     # Summed over the players' statistics.
     ("passes_final_third", None),
+    # Schema 4 (7 Dec 2026; plan Phase 10, F-dominance). Expected points from the shot map (``_shot_xpts``).
+    ("shotmap_xpts", None),
 )
 REGULATION_PERIODS = ("FirstHalf", "SecondHalf")
 HALF_PERIODS = {"xg_first_half": "FirstHalf", "xg_second_half": "SecondHalf"}
@@ -355,6 +359,48 @@ def _penalty_goals(record: dict[str, Any], home_id: Any, away_id: Any) -> tuple[
     return counts[str(home_id)], counts[str(away_id)]
 
 
+def _goal_distribution(chances: list[float]) -> list[float]:
+    """P(0), P(1), ... goals when each chance is scored independently with its own probability."""
+    dist = [1.0]
+    for p in chances:
+        new = [0.0] * (len(dist) + 1)
+        for goals, mass in enumerate(dist):
+            new[goals] += mass * (1 - p)
+            new[goals + 1] += mass * p
+        dist = new
+    return dist
+
+
+def _shot_xpts(record: dict[str, Any], home_id: Any, away_id: Any) -> tuple[Any, Any]:
+    """(home, away) expected points from the shot map: every shot of regulation time (own goals left out) an
+    independent chance at its xG, giving each side's goal distribution and from them P(win), P(draw), P(loss);
+    expected points 3 P(win) + P(draw). None for both when the record has no shot map or any of those shots lacks an
+    xG between 0 and 1 (a missing xG is never taken as zero)."""
+    shots = (record.get("additional_match_data") or {}).get("shots")
+    if not isinstance(shots, list) or not shots or home_id is None or away_id is None:
+        return None, None
+    chances: dict[str, list[float]] = {str(home_id): [], str(away_id): []}
+    for shot in shots:
+        if not isinstance(shot, dict) or shot.get("isOwnGoal") or shot.get("period") not in REGULATION_PERIODS:
+            continue
+        side = chances.get(str(shot.get("teamId")))
+        if side is None:
+            continue
+        xg = _number(shot.get("expectedGoals"))
+        if xg is None or not 0 <= xg <= 1:
+            return None, None
+        side.append(float(xg))
+    home, away = _goal_distribution(chances[str(home_id)]), _goal_distribution(chances[str(away_id)])
+    below = 0.0  # P(away goals < home goals so far)
+    win = draw = 0.0
+    for goals, mass in enumerate(home):
+        draw += mass * (away[goals] if goals < len(away) else 0.0)
+        win += mass * below
+        below += away[goals] if goals < len(away) else 0.0
+    loss = max(0.0, 1.0 - win - draw)
+    return round(3 * win + draw, 4), round(3 * loss + draw, 4)
+
+
 def skip_reason(record: dict[str, Any]) -> str | None:
     """Why a stored record has no export line (None when it has one)."""
     if record.get("collection_status") == "failed":
@@ -392,6 +438,8 @@ def build_line(record: dict[str, Any], aliases: dict[str, dict[str, str]]) -> di
             values = halves[name]
         elif name in shotmap:
             values = shotmap[name]
+        elif name == "shotmap_xpts":
+            values = _shot_xpts(record, home.get("team_id"), away.get("team_id"))
         elif name == "passes_final_third":
             values = _final_third(record, home.get("team_id"), away.get("team_id"))
         elif name in HALF_PERIODS:
