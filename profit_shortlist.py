@@ -1,4 +1,4 @@
-"""Versioned qualification by positive-return probability, with frozen team research.
+"""Versioned qualification by positive-return probability (v1-v3) or no-loss probability, with frozen team research.
 
 Full/half settlement is evaluated at the offered odds after the recorded stake
 cost. A push is never a profitable outcome. Expected value is displayed but is
@@ -17,15 +17,42 @@ RULE = 'team-research-profit-v1'
 RULE_V2 = 'local-research-profit-115-200-dc12-v2'
 # Odds floor raised from 1.15 to 1.20 (Paul, 24 Nov 2026; docs/plan.md Phase 4d, Part 1). v2 stays for replay.
 RULE_V3 = 'local-research-profit-120-200-dc12-v3'
-LOCAL_RULES = (RULE_V2, RULE_V3)
+# No-loss first (Paul, 7 Dec 2026; docs/plan.md Phase 12 Part A): v3's eligibility, ranked by the research no-loss
+# probability; home win, away win, 1X, X2 and Asian handicap only (no Over 1.5, no Double Chance 12). v3 stays for replay.
+RULE_NO_LOSS = 'local-research-no-loss-120-200-v1'
+NO_LOSS_RULES = (RULE_NO_LOSS,)
+LOCAL_RULES = (RULE_V2, RULE_V3, RULE_NO_LOSS)
 RULES = (RULE, *LOCAL_RULES)
 # Offered odds must be above the floor and at most 2.00 (local-research rules).
-ODDS_FLOOR = {RULE_V2: 1.15, RULE_V3: 1.20}
+ODDS_FLOOR = {RULE_V2: 1.15, RULE_V3: 1.20, RULE_NO_LOSS: 1.20}
+# The markets the no-loss rule may nominate: these labels and every 'Asian Handicap <side> <line>' label.
+NO_LOSS_MARKETS = ('Home win', 'Away win', 'Double Chance 1X', 'Double Chance X2')
+NO_LOSS_MARKET_REASON = 'market not eligible under the no-loss research rule'
 BASIS = 'team_form_poisson_v1'
 COLUMNS = ['profit_model_fair_odds', 'profit_model_edge', 'profit_probability', 'profit_expected_return', 'profit_price_flag', 'research_probability_basis',
            'research_coverage', 'research_warnings', 'research_summary', 'research_details', 'research_sources',
            'research_p_win', 'research_p_half_win', 'research_p_push', 'research_p_half_loss', 'research_p_loss',
            'price_edge_decision', 'price_edge_rejection_reasons']
+# Written only by the no-loss rule, so v2 and v3 runs replay byte for byte. research_no_loss_probability is P(net >= 0)
+# (a push counts), research_positive_return_probability P(net > 0), research_expected_return the expected net return
+# per unit staked after the stake cost, research_expected_value the expected gross payout per unit staked (stake back
+# included; 1 + expected return). Identifiers: the rule, the research version frozen with the forecast, the
+# evaluation clock, the research data cutoff (the evidence's observation time), the sha256 of the frozen research
+# JSON, the quote's identity and the odds provider that supplied it. Eligibility: before selection (select()).
+NO_LOSS_COLUMNS = ['research_no_loss_probability', 'research_positive_return_probability', 'research_expected_return',
+                   'research_expected_value', 'research_rule_version', 'research_model_version',
+                   'research_evaluated_at_utc', 'research_data_cutoff_utc', 'research_snapshot_id', 'research_quote_id',
+                   'research_quote_provenance', 'research_eligibility_status', 'research_exclusion_reasons']
+
+
+def columns(rule) -> list:
+    """The columns annotate() adds under `rule`."""
+    return [*COLUMNS, *(NO_LOSS_COLUMNS if rule in NO_LOSS_RULES else [])]
+
+
+def no_loss_market(item) -> bool:
+    label = str(item.get('market') or '')
+    return label in NO_LOSS_MARKETS or label.startswith('Asian Handicap ')
 
 
 def context(row, now):
@@ -106,6 +133,8 @@ def annotate(row, item, now, cost, rule=RULE):
     if rule in LOCAL_RULES:
         from europa_training import eligibility
         reasons.extend(eligibility(row))
+    if rule in NO_LOSS_RULES and not no_loss_market(item):
+        reasons.append(NO_LOSS_MARKET_REASON)
     price = number(item.get('offered_decimal_odds'))
     kickoff, offered = quote_utc(row.get('kickoff_utc')), quote_utc(item.get('offered_last_update_utc'))
     if kickoff is None or not now+pd.Timedelta(minutes=MIN_MINUTES) <= kickoff <= now+pd.Timedelta(hours=shortlist_window.hours()):
@@ -141,9 +170,37 @@ def annotate(row, item, now, cost, rule=RULE):
                         predicted_probability=p_profit, rank_probability=p_profit,
                         p_no_loss=float(mass[returns >= -1e-12].sum()))
         item.update({'research_p_' + k: probs['p_' + k] for k in kinds})
+    if rule in NO_LOSS_RULES:
+        no_loss_fields(item, row, evidence, now, rule, probs, price, cost)
     item.update(rejection_reasons='; '.join(reasons), decision='REJECTED' if reasons else 'ELIGIBLE',
                 qualified_only_by_correction=False)
     return item
+
+
+def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
+    """NO_LOSS_COLUMNS for one offer; the ranking metric goes into rank_probability and predicted_probability."""
+    import hashlib
+    item.update({column: None for column in NO_LOSS_COLUMNS})
+    if probs is not None and price is not None:
+        mass = np.array([probs['p_' + k] for k in ('win', 'half_win', 'push', 'half_loss', 'loss')])
+        returns = np.array([price-1, (price-1)/2, 0, -.5, -1]) - cost
+        no_loss = float(mass[returns >= -1e-12].sum())
+        expected = float(mass @ returns)
+        item.update(research_no_loss_probability=no_loss,
+                    research_positive_return_probability=float(mass[returns > 1e-12].sum()),
+                    research_expected_return=expected, research_expected_value=1+expected,
+                    rank_probability=no_loss, predicted_probability=no_loss)
+    frozen = row.get('team_research_json')
+    item.update(research_rule_version=rule,
+                research_model_version=evidence.get('version') or row.get('research_version'),
+                research_evaluated_at_utc=pd.Timestamp(now).isoformat(),
+                research_data_cutoff_utc=evidence.get('observed_at_utc'),
+                research_snapshot_id=hashlib.sha256(frozen.encode('utf-8')).hexdigest()
+                if isinstance(frozen, str) and frozen else None,
+                research_quote_id='|'.join(str(item.get(k)) for k in (
+                    'bookmaker', 'source_market', 'market', 'handicap_side', 'handicap_line', 'offered_decimal_odds',
+                    'offered_last_update_utc')),
+                research_quote_provenance=row.get('odds_provider'))
 
 
 def dc12_candidates(row, pin, fit, fit_info, now, policy):
@@ -174,23 +231,38 @@ def dc12_candidates(row, pin, fit, fit_info, now, policy):
              'value_market_group': 'double_chance'} for book, price, stamp in offers]
 
 
-def rank(frame):
+def rank(frame, rule=RULE_V3):
+    """v1-v3: positive-return probability, expected return, odds, kickoff. The no-loss rule: research no-loss
+    probability, expected return, positive-return probability, higher odds, earlier kickoff (market and bookmaker
+    only make the order total)."""
+    if rule in NO_LOSS_RULES:
+        return frame.sort_values(['research_no_loss_probability', 'research_expected_return',
+                                  'research_positive_return_probability', 'offered_decimal_odds', 'kickoff_utc',
+                                  'market', 'bookmaker'],
+                                 ascending=[False, False, False, False, True, True, True], kind='stable')
     return frame.sort_values(['profit_probability', 'profit_expected_return', 'offered_decimal_odds',
                               'kickoff_utc', 'market', 'bookmaker'],
                              ascending=[False, False, False, True, True, True], kind='stable')
 
 
-def select(decisions):
-    """One pick per match and existing market group. No forced quota or minimum edge."""
+def select(decisions, rule=RULE_V3):
+    """One pick per match and existing market group. No forced quota, minimum edge or minimum no-loss chance."""
     from performance_tracking import fixture_key
     frame = decisions.copy()
     frame['selection_tier'] = frame['selection_tier'].astype(object)
+    if rule in NO_LOSS_RULES:
+        # Eligibility before selection, after every exclusion (the configured market exclusions included).
+        eligible_rows = frame.decision.eq('ELIGIBLE')
+        frame['research_eligibility_status'] = np.where(eligible_rows, 'ELIGIBLE', 'NOT_ELIGIBLE')
+        frame['research_exclusion_reasons'] = frame.rejection_reasons.where(~eligible_rows, '')
     eligible = frame.loc[frame.decision.eq('ELIGIBLE')].copy()
     if eligible.empty:
         return frame.iloc[0:0].copy(), frame
     eligible['_identity'] = eligible.apply(fixture_key, axis=1) + '#' + eligible.value_market_group
-    chosen = rank(eligible).drop_duplicates('_identity').index
+    chosen = rank(eligible, rule).drop_duplicates('_identity').index
     frame.loc[eligible.index, 'decision'] = 'NOT_SELECTED'
-    frame.loc[eligible.index, 'rejection_reasons'] = 'higher profit-probability pick chosen in this market group'
+    frame.loc[eligible.index, 'rejection_reasons'] = ('higher no-loss-probability pick chosen in this market group'
+                                                      if rule in NO_LOSS_RULES else
+                                                      'higher profit-probability pick chosen in this market group')
     frame.loc[chosen, ['decision', 'rejection_reasons', 'selection_tier']] = ['SHORTLISTED', '', 'STRICT']
-    return rank(frame.loc[chosen]).reset_index(drop=True), frame
+    return rank(frame.loc[chosen], rule).reset_index(drop=True), frame

@@ -1671,6 +1671,28 @@ def process_price_edge_shortlist(raw: pd.DataFrame, summary: dict, output_dir: P
                 for r in (json.loads(v) if isinstance(v, str) and v else []))),
             'Offered quote age (min)': raw.offered_quote_age_minutes.map(lambda v: decimal(v, 0)),
         })
+        from profit_shortlist import NO_LOSS_RULES
+        if summary.get('value_rule') in NO_LOSS_RULES:
+            # No-loss first (docs/plan.md Phase 12): the ranking figure leads; identifiers and eligibility follow.
+            # The comparable schema already shows chance of no loss, chance of positive return, expected return and
+            # the five settlement probabilities (shortlist_schema.readable); they are added here only without it.
+            first = pd.DataFrame({
+                **({} if 'shortlist_schema_version' in raw else {
+                    'Chance of no loss': raw.research_no_loss_probability.map(pct),
+                    'Chance of positive return': raw.research_positive_return_probability.map(pct),
+                    'Expected return after cost': raw.research_expected_return.map(signed_pct),
+                    **{k.replace('_', ' ').title(): raw['research_p_' + k].map(pct)
+                       for k in ('win', 'half_win', 'push', 'half_loss', 'loss')}}),
+                'Expected value (payout per unit)': raw.research_expected_value.map(decimal)})
+            readable = readable.drop(columns=[c for c in first if c in readable])
+            last = pd.DataFrame({
+                'Rule': raw.research_rule_version, 'Research version': raw.research_model_version,
+                'Evaluated (UTC)': raw.research_evaluated_at_utc, 'Research data cutoff (UTC)': raw.research_data_cutoff_utc,
+                'Research snapshot': raw.research_snapshot_id, 'Quote': raw.research_quote_id,
+                'Odds provider': raw.research_quote_provenance, 'Eligibility': raw.research_eligibility_status,
+                'Exclusion reasons': raw.research_exclusion_reasons})
+            at = list(readable).index('Price') + 1
+            readable = pd.concat([readable.iloc[:, :at], first, readable.iloc[:, at:], last], axis=1)
     if 'shortlist_schema_version' in raw:
         from shortlist_schema import readable as common_readable
         common = common_readable(raw, pct, decimal, signed_pct, GROUP_NAMES)
@@ -2179,7 +2201,8 @@ def process_conservative_shortlist(
 
     summary = load_json_file(input_dir / "conservative_bet_summary.json")
     from price_edge_shortlist import OBJECTIVE as PRICE_EDGE_OBJECTIVE
-    if summary.get('selection_objective') in (PRICE_EDGE_OBJECTIVE, 'TEAM_RESEARCH_PROFIT_PROBABILITY'):
+    if summary.get('selection_objective') in (PRICE_EDGE_OBJECTIVE, 'TEAM_RESEARCH_PROFIT_PROBABILITY',
+                                              'TEAM_RESEARCH_NO_LOSS_PROBABILITY'):
         return process_price_edge_shortlist(raw, summary, output_dir, input_dir)
     balanced = summary.get('selection_objective') == 'BALANCED_PROBABILITY_EV'
     per_market = summary.get('selection_objective') == 'PER_MARKET_PROBABILITY_WEIGHTED'

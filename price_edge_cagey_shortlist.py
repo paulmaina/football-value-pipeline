@@ -105,7 +105,10 @@ VALUE_RULE_PROFIT = 'team-research-profit-v1'
 VALUE_RULE_LOCAL_RESEARCH = 'local-research-profit-115-200-dc12-v2'
 # The same with the odds floor raised to 1.20 (Paul, 24 Nov 2026; docs/plan.md Phase 4d, Part 1).
 VALUE_RULE_LOCAL_RESEARCH_120 = 'local-research-profit-120-200-dc12-v3'
-LOCAL_RESEARCH_RULES = (VALUE_RULE_LOCAL_RESEARCH, VALUE_RULE_LOCAL_RESEARCH_120)
+# v3's eligibility ranked by the research no-loss probability, without Over 1.5 and Double Chance 12 (Paul, 7 Dec 2026;
+# docs/plan.md Phase 12 Part A; profit_shortlist.RULE_NO_LOSS).
+VALUE_RULE_LOCAL_NO_LOSS = 'local-research-no-loss-120-200-v1'
+LOCAL_RESEARCH_RULES = (VALUE_RULE_LOCAL_RESEARCH, VALUE_RULE_LOCAL_RESEARCH_120, VALUE_RULE_LOCAL_NO_LOSS)
 PROFIT_RULES = (VALUE_RULE_PROFIT, *LOCAL_RESEARCH_RULES)
 VALUE_RULES = (VALUE_RULE_ONE, VALUE_RULE_PER_MARKET, *PROFIT_RULES)
 # Quote timing rules. skew-5min-v1 (runs that record none): a quote may be stamped up to 5 minutes after the
@@ -1055,6 +1058,9 @@ def cagey_tier_list(decisions: pd.DataFrame, labels: Optional[str] = TIER_LABELS
     if 'cagey_tier_decision' not in decisions:
         return pd.DataFrame(columns=tier_output_columns(rule))
     picks = _tier_rank(decisions.loc[decisions.cagey_tier_decision == 'SHORTLISTED'])
+    # The no-loss research rule's own columns stay on the value list, so the cagey file keeps its columns.
+    from profit_shortlist import NO_LOSS_COLUMNS
+    picks = picks.drop(columns=[c for c in NO_LOSS_COLUMNS if c in picks])
     columns = tier_output_columns(rule)
     result = picks.reindex(columns=list(dict.fromkeys([*columns, *picks.columns]))).reset_index(drop=True)
     if labels is not None:
@@ -1158,15 +1164,16 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
                 name: {'model_version': model['version'] if name == CORRECTION_D else table[name]['model_version'],
                        'devig_method': CORRECTION_METHODS[name]} for name in sorted(set(live.values()) | {CORRECTION_D})})
     if value_rule(settings) in PROFIT_RULES:
-        from profit_shortlist import COLUMNS as PROFIT_COLUMNS, annotate, select
+        from profit_shortlist import columns as profit_columns, annotate, select
         from performance_tracking import fixture_key
+        PROFIT_COLUMNS = profit_columns(value_rule(settings))
         roster = {fixture_key(r): r for r in predictions.astype(object).where(predictions.notna(), None).to_dict('records')}
         records = [annotate(roster[fixture_key(item)], item, pd.Timestamp(summary['generated_at_utc']), cost, rule=value_rule(settings))
                    for item in decisions.to_dict('records')]
         for item in records:
             apply_market_exclusions(item, settings)
         decisions = pd.DataFrame(records, columns=list(dict.fromkeys([*decisions.columns, *PROFIT_COLUMNS])))
-        selected, decisions = select(decisions)
+        selected, decisions = select(decisions, value_rule(settings))
     for frame in (selected, decisions):
         if 'selection_policy_version' in frame:
             frame['selection_policy_version'] = POLICY
@@ -1218,7 +1225,8 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
         # Recorded so replays reproduce it; skew-5min-v1 runs record nothing, exactly as before.
         summary['quote_timing_rule'] = timing_rule(settings)
     if value_rule(settings) in PROFIT_RULES:
-        from profit_shortlist import BASIS
+        from profit_shortlist import BASIS, NO_LOSS_RULES
+        no_loss = value_rule(settings) in NO_LOSS_RULES
         rejected = decisions.loc[decisions.decision.eq('REJECTED'), 'rejection_reasons']
         reasons = pd.Series([r for text in rejected for r in str(text).split('; ') if r]).value_counts()
         summary.update(value_rule=value_rule(settings), selection_objective='TEAM_RESEARCH_PROFIT_PROBABILITY',
@@ -1232,12 +1240,24 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
             rejection_counts={str(k): int(v) for k, v in reasons.items()},
             research_missing_policy='eligible with visible coverage warnings',
             research_rule='ten recent games weighted newest first; venue splits; verified xG if supplied; Poisson goal rates; context evidence shown separately')
+        if no_loss:
+            summary.update(selection_objective='TEAM_RESEARCH_NO_LOSS_PROBABILITY',
+                ranking_metric='research no-loss probability (P(net return >= 0); a push counts) descending',
+                selection_method='Highest research no-loss probability per fixture and market group; expected return, '
+                                 'positive-return probability, higher odds and earlier kickoff break ties; no cap, '
+                                 'no minimum no-loss chance, no expected-value gate, no filling')
+            # Over 1.5 is not a market of this rule (its rows stay in the decisions, rejected, for the cagey tier).
+            summary['value_market_groups'] = [g for g in summary.get('value_market_groups', []) if g != GROUP_OVER_1_5]
+            summary['value_market_group_counts'].pop(GROUP_OVER_1_5, None)
     if value_rule(settings) in LOCAL_RESEARCH_RULES:
         from profit_shortlist import ODDS_FLOOR
+        from profit_shortlist import NO_LOSS_RULES, no_loss_market
         floor = ODDS_FLOOR[value_rule(settings)]
+        no_loss = value_rule(settings) in NO_LOSS_RULES
         summary.update(min_offered_odds_exclusive=floor, max_offered_odds=2.0,
-            eligible_markets=[*summary['eligible_markets'], 'Double Chance 12'],
-            asian_handicap_selection=f'Highest positive-net-return probability among available quoted AH lines within ({floor:.2f}, 2.00]; one per fixture/group',
+            eligible_markets=[m for m in summary['eligible_markets'] if no_loss_market({'market': m})] if no_loss
+            else [*summary['eligible_markets'], 'Double Chance 12'],
+            asian_handicap_selection=f'Highest {"research no-loss" if no_loss else "positive-net-return"} probability among available quoted AH lines within ({floor:.2f}, 2.00]; one per fixture/group',
             training_rule='Verified local competition history plus pre-cutoff free-source research; refresh failure retains valid cache with a warning',
             model_role='Researched settlement probabilities select and rank the main shortlist',
             warning='Research probabilities are model estimates and have not passed a forward calibration gate. Negative expected return remains eligible and flagged.')

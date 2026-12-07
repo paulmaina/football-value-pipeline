@@ -16,7 +16,9 @@ def harmonize(frame, tier, value_rule='local-research-profit-115-200-dc12-v2'):
     out['shortlist_schema_version'] = SCHEMA
     out['shortlist_source'] = tier
     out['selection_rule'] = out.cagey_tier_rule if cagey else value_rule
-    out['selection_objective'] = 'NO_LOSS_PROBABILITY' if cagey else 'POSITIVE_RETURN_PROBABILITY'
+    from profit_shortlist import NO_LOSS_RULES
+    out['selection_objective'] = ('NO_LOSS_PROBABILITY' if cagey or value_rule in NO_LOSS_RULES
+                                  else 'POSITIVE_RETURN_PROBABILITY')
     out['source_probability_basis'] = out.cagey_probability_basis if cagey else 'team_form_poisson_v1'
     out['fixture_key'] = out.apply(fixture_key, axis=1) if len(out) else pd.Series(dtype=str)
     if cagey:
