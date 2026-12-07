@@ -85,12 +85,15 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 # The pipeline writes the master shortlist beside the other lists and records it in the summary.
                 # Since 28 Nov 2026 (live "previous") the live master_shortlist.csv is the previous master (rule
                 # master-new-fill-rule-v4; every nominated offer, its picks SHORTLISTED, one per match, at most 15),
-                # the only master list: no shadow file of any kind.
+                # the only master list: no shadow file of any kind. Since 7 Dec 2026 with the market ratio (10 Asian
+                # handicap / 5 other picks, version master-market-ratio-v1-live-v19, the rule recorded in the summary).
                 live = pd.read_csv(raw/'master_shortlist.csv')
                 import master_shortlist
-                self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_PREVIOUS_LIVE)
+                self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_RATIO_LIVE)
                 self.assertEqual(summary['master_shortlist']['rule'], 'master-new-fill-rule-v4')
-                self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_PREVIOUS_LIVE).all())
+                self.assertEqual(summary['master_shortlist']['market_ratio']['slots'],
+                                 {'asian_handicap': 10, 'other': 5})
+                self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_RATIO_LIVE).all())
                 picks_live = live.loc[live.new_master_decision.eq('SHORTLISTED')]
                 self.assertEqual(len(picks_live), summary['master_shortlist']['ranked_fixtures'])
                 self.assertEqual(len(picks_live[['league','home_team','away_team','kickoff_utc']].drop_duplicates()),
