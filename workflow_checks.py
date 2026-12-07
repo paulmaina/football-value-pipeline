@@ -66,6 +66,37 @@ def close(actual, expected, label):
                 and abs(float(actual)-expected) <= 1e-6, f'{label}: inconsistent value')
 
 
+LUCKY_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'offered_decimal_odds', 'new_master_rank',
+                'lucky_draw_order', 'lucky_group', 'lucky_place', 'lucky_filled_from_other_group', 'lucky_seed',
+                'lucky_version')
+
+
+def lucky_check(raw, master, summary):
+    """Lucky_Picks (Paul, 7 Dec 2026; display only): a run generated since lucky_picks_config.json graded_from_utc
+    must have written raw/lucky_picks.csv, and any run that wrote it must give the same six, in the same draw order,
+    when drawn again from its written master file with its own seed (lucky_picks.draw)."""
+    import io
+    import pandas as pd
+    import lucky_picks
+    from performance_tracking import utc
+    path = Path(raw) / lucky_picks.FILE
+    generated = utc(summary.get('generated_at_utc'))
+    config = lucky_picks.load_config()
+    if not path.exists():
+        require(generated is None or generated < utc(config['graded_from_utc']), 'Missing Lucky_Picks file')
+        return
+    try:
+        actual = pd.read_csv(path, low_memory=False)
+    except pd.errors.EmptyDataError:
+        actual = pd.DataFrame(columns=list(LUCKY_FIELDS))
+    expected = lucky_picks.draw(master, summary.get('generated_at_utc'), config)
+    if len(expected):  # compared as written and read back, as the run's file was
+        expected = pd.read_csv(io.StringIO(expected.to_csv(index=False)), low_memory=False)
+    norm = lambda frame: [tuple('' if pd.isna(v) else str(v) for v in row)
+                          for row in frame.reindex(columns=list(LUCKY_FIELDS)).astype(object).itertuples(index=False)]
+    require(norm(actual) == norm(expected), 'Lucky_Picks differ from the seeded draw on the run master')
+
+
 def raw_check(root, *, raw_dir=None):
     """Every replay below runs under the run's recorded totals-line fallback switch (none recorded: off)."""
     from prediction_runs import resolve_raw
@@ -355,6 +386,7 @@ def _raw_check(raw):
                         'Current master shortlist differs from deterministic replay')
                 require(equivalent(live_info, previous_summary_expected),
                         'Current master shortlist summary differs from replay')
+                lucky_check(raw, previous_actual, summary)  # Lucky_Picks (display only): the run's seeded draw
             elif strong_rule is not None:
                 # Live "strong" (23 Nov 2026): the strong-team master is master_shortlist.csv and today's master its
                 # shadow baseline (master_shortlist_new.csv); no old master shadow.

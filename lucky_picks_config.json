@@ -1,0 +1,19 @@
+{
+  "version": "lucky-picks-v1",
+  "decided": "Paul, 7 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks; Phase 11 step 3): released directly, display only. The master shortlist is unchanged and nothing reads Lucky_Picks to decide anything.",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "graded_from_utc": "2026-12-09T00:00:00Z",
+  "graded_from": "The weekly review grades the Lucky_Picks of runs generated from graded_from_utc (set after the release, so every run it covers was made by the released code); every such run writes raw/lucky_picks.csv, which the reports check requires and replays.",
+  "picks": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "groups": "asian_handicap: any Asian handicap line; other: home win, away win, 1X and X2 (master_reconciliation.ratio_group).",
+  "fill": "If a group has fewer master picks than its places, the other group's remaining picks fill them (by draw key); if the master has fewer than six picks, all of them are drawn.",
+  "seed": "sha256 of \"lucky-picks-v1|<the run's generation clock, canonical UTC>|<the master's version>\": the same run always draws the same six, a different run draws again.",
+  "draw": "Each pick's key is sha256(seed, its kickoff, league, teams and market) read as u in (0, 1), raised to 1 / weight (weighted sampling without replacement). Highest keys first: the group draws (Asian handicap places, then the other group's), then the places filled from the other group. Draw order is that sequence.",
+  "weights": {
+    "rule": "Equal weights by default. A Heads-up fact becomes a weight only if it passes Phase 10 step 6's reliability test and Paul approves it as a weight; it is then listed in by_fact as {\"<text the Heads-up cell contains>\": <weight > 0>}.",
+    "by_fact": {}
+  }
+}

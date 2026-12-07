@@ -233,7 +233,8 @@ class StrongLiveTest(StrongMasterLive, unittest.TestCase):
             run, predictions, decisions = self.run_refresh(out)
             files = sorted(p.name for p in Path(out).iterdir())
             self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE,
-                                            mr.load_config()['file'], mr.load_config()['summary_file']]))
+                                            mr.load_config()['file'], mr.load_config()['summary_file'],
+                                            'lucky_picks.csv', 'lucky_picks_summary.json']))
             live = pd.read_csv(Path(out) / master_shortlist.FILE)
             baseline = pd.read_csv(Path(out) / mr.load_config()['file'])
         self.assertEqual(list(live.columns), master_shortlist.strong_live_columns())
@@ -284,7 +285,8 @@ class StrongLiveTest(StrongMasterLive, unittest.TestCase):
             files = sorted(p.name for p in Path(out).iterdir())
         self.assertEqual(run[master_shortlist.RELEASE_STATUS_KEY]['status'], master_shortlist.BASELINE_MISSING)
         self.assertEqual(run['master_shortlist']['version'], master_shortlist.VERSION_STRONG_LIVE)
-        self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE]))
+        self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE,
+                                        'lucky_picks.csv', 'lucky_picks_summary.json']))
 
     def test_both_failing_fails_the_run(self):
         import master_reconciliation as mr
