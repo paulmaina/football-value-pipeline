@@ -33,7 +33,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 652,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-07T03:26:48.653452+00:00",
+      "reviewed_at_utc": "2026-12-07T15:30:31.972780+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -67,9 +67,9 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 12.73496346527778,
+      "age_hours": 24.796996611944444,
       "generated_at_utc": "2026-12-06T14:42:42.784977+00:00",
-      "status": "WITHIN_24_HOURS",
+      "status": "OLDER_THAN_24_HOURS",
       "upcoming_fixture_count": 14
     },
     "quote_audit": {
@@ -86,7 +86,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 0
     },
-    "reviewed_at_utc": "2026-12-07T03:26:48.653452+00:00",
+    "reviewed_at_utc": "2026-12-07T15:30:31.972780+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.204367,
@@ -69226,11 +69226,11 @@
         "current_source_health": {
           "added_matches": 0,
           "cache_hash_verified": true,
-          "checked_at_utc": "2026-12-06T22:52:12.296815+00:00",
+          "checked_at_utc": "2026-12-07T08:46:01.030888+00:00",
           "completed_matches": 90,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 4.5767657325,
+          "download_age_hours": 6.741928303333333,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-11-25",
           "latest_completed_utc": "2026-11-25T20:00:00+00:00",
@@ -69239,7 +69239,7 @@
           "overdue_unfinished_match_ids": [],
           "provider": "football-data.org",
           "season_start": 2026,
-          "sha256": "71d2a389912fa407ac6c99abb1882cf3ab3b6083eb6f1e40c4e563a6a73e52ec",
+          "sha256": "2f01b77d615344913020a2ac62b3ccfe0ade11e99d85d397c24258cf75c24758",
           "source_schedule_matches": 144,
           "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
           "training_end": "2026-11-25"
@@ -69288,7 +69288,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-07T03:26:48.653452+00:00"
+          "verified_at_utc": "2026-12-07T15:30:31.972780+00:00"
         },
         "days_since_latest_result": 11,
         "diagnostics_sha256": "06b4fe78a744a58cf6df51ece27f5f8393adeb9c027cd3d1460ff82f8195cafc",
@@ -69435,7 +69435,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-07T03:26:48Z",
+  "reviewed_at_utc": "2026-12-07T15:30:31Z",
   "snapshots": 126,
   "shortlist": {
     "brier": 0.198623,
@@ -69655,6 +69655,7 @@
   "experiments": {},
   "warnings": [
     "UEL: live UEFA denied access; using reviewed factual attestations for covered matches only",
+    "Stored forecast freshness: OLDER_THAN_24_HOURS",
     "Stored shortlist has no remaining future kickoffs; regenerate forecasts for current selections"
   ],
   "master_rollback": {},
