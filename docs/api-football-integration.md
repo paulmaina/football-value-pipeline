@@ -1,9 +1,15 @@
 # Supplementary API-Football data on the free plan
 
 API-Football is an additional source alongside football-data.co.uk,
-football-data.org and BBS. Existing sources remain active. Relevant fixture,
-result and match-statistics responses are collected independently of prediction
-generation. The model reads committed observations without API calls.
+football-data.org and BBS. Existing sources remain active. Relevant fixture and
+result responses are collected independently of prediction generation. The model
+reads committed observations without API calls.
+
+Statistics collection (`/fixtures/statistics`) was switched off on 3 Dec 2026 and
+retired on 7 Dec 2026 (plan Phase 9 step 7): its code, its switch
+`api_football_config.json`, the committed statistics observations and their raw
+responses were removed. Nothing live read them; their only reader was the offline
+C6X study, whose xG now comes from FotMob (C6F-xG). They remain in git history.
 
 ## Setup
 
@@ -14,7 +20,7 @@ or chat. Missing configuration leaves the scheduled collector inactive.
 
 The **Collect supplementary API-Football data** workflow runs at 06:13, 14:13
 and 22:13 EAT, and can be started manually on main. Collection has no default
-local daily ceiling, per-run ceiling, statistics-candidate cap or reserved calls.
+local daily ceiling, per-run ceiling or reserved calls.
 Due queries can use the provider's full remaining free allowance. Requests remain
 seven seconds apart; confirmed zero remaining daily calls stops further requests
 until the next UTC day. HTTP 429 respects the provider's retry window. Request
@@ -24,7 +30,7 @@ counts remain persisted as telemetry, not a local allowance. Old reserve-based
 Caches, entitlement checks and data validation remain active. Collection ends
 when all due work is processed, the provider refuses further calls, or the workflow
 reaches its execution timeout. It does not issue duplicate calls just to burn quota.
-Optional `--daily-budget`, `--max-requests` and `--stats-limit` arguments remain
+Optional `--daily-budget` and `--max-requests` arguments remain
 available for deliberately restricted local runs; scheduled runs set none of them.
 
 The account's live response confirmed free-plan access to season start years
@@ -32,14 +38,10 @@ The account's live response confirmed free-plan access to season start years
 collect 2024, 2023 and 2022 for all six competitions, newest first. Current-season
 fixtures/results continue through the existing sources. These historical seasons
 can fill training gaps only where they overlap the model's requested training window.
-Historical statistics backfill continues through all due candidates until the
-provider allowance is exhausted. Completed-season fixture responses are cached
-for 30 days; valid historical statistics are retained without routine weekly
-downloads. Unavailable historical statistics retry after seven days, allowing
-other matches to be attempted on intervening passes.
+Completed-season fixture responses are cached for 30 days.
 
 Review `.football_cache/api_football/collection_status.json` and the Actions
-summary. Reports give fixture totals, saved statistics, requested seasons and safe
+summary. Reports give fixture totals, requested seasons and safe
 query failure categories such as `PLAN_RESTRICTED`. Arbitrary provider error text
 and credentials are never saved. Partial coverage produces an Actions warning;
 a green workflow means collection state was safely published, not that every query
@@ -78,38 +80,20 @@ local fits; the next prediction generation consumes them.
 * Recently observed, mapped NS fixtures can fill schedule gaps. Existing fixture
   pairs win when schedules disagree. API schedules older than 24 hours are not
   used. Odds still come through the existing odds pipeline.
-* Match statistics remain observations of completed matches. They can influence
-  **later** predictions only through the existing lagged-form validation gates,
-  chronological partitions, evidence minimums and bounded goal-rate adjustment.
-  Missing data or failed gates retain the ordinary model. The existing
-  `--no-bbs-statistics` switch disables the shared supplementary statistics model.
-  Statistics from AET/PEN matches are excluded because aggregate statistics can
-  include extra time even when the score breakdown supplies a 90-minute result.
-* BBS and API-Football observations of the same physical match count once in team
-  form. Each provider's revisions/tombstones resolve at the prediction origin;
-  available BBS fields retain precedence; consistent API observations can fill
-  missing fields without counting another match. Statistics inconsistent with
-  primary or BBS recorded fields are ineligible.
+* No statistic reaches the model: the BBS statistics adjustment was retired on
+  25 Nov 2026 and API-Football's statistics collection on 7 Dec 2026.
 
-The legacy `bbs_statistics_*` model/report fields remain compatible. When
-API-Football observations enter that validation path, `input_providers` identifies
-them. Diagnostics also include explicit API-Football matched/added/conflicting
-result counts, unmapped/ambiguous identities and statistics-observation counts.
-The workbook health sheet displays the supplementary result counts. Collected
-statistics are not a promise that any prediction adjustment passed validation.
+Diagnostics include explicit API-Football matched/added/conflicting result counts
+and unmapped/ambiguous identities. The workbook health sheet displays the
+supplementary result counts.
 
 ## Integrity, freshness and recovery
 
 Raw successful responses and immutable normalized observations are retained
 with actual observation timestamps. Training/feature fingerprints include the
 new inputs and adapter code. Newer quarantine records suppress old valid match
-records; received invalid/empty statistics revisions suppress older revisions.
-Network failures, plan denials and provider quota exhaustion retain existing valid
-statistics rather than manufacturing a newer unavailable observation. Optional source
-corruption is reported and retains the existing primary/BBS history.
-Recent-season valid statistics refresh weekly; unavailable/invalid responses retry
-after six hours. Historical statistics use the longer cache periods described above. Cached successful responses can rebuild an interrupted
-normalization step without another request.
+records. Optional source corruption is reported and retains the existing
+primary/BBS history.
 Unchanged normalized matches reuse their original observations. Compact,
 timestamped schedule manifests bind unchanged upcoming fixtures to later
 successful downloads without copying every season match on each polling pass.
@@ -122,8 +106,7 @@ merely because its request counter was unpublished: the provider controls the
 allowance. Recover unpublished observations when needed; concurrent checkpoint
 changes still stop publication to protect observation history.
 
-Scope: fixture/results and the match-statistics fields consumed by the existing
-model. Standings, injuries, lineups, vendor predictions and bookmaker odds are
+Scope: fixtures and results. Standings, injuries, lineups, vendor predictions and bookmaker odds are
 not polled just because endpoints exist. Settlement/performance grading keeps
 its existing football-data.org verification path. This integration does not
 silently replace independent grading or add unvalidated predictor features.

@@ -1,7 +1,7 @@
 """Look-ahead priority: collect the fixtures that kick off within the next N hours first.
 
 The look-ahead list is any CSV with ``kickoff_utc``, ``home_team`` and ``away_team`` columns (the forecast
-pipeline's ``football_output_v2/raw/all_leagues_predictions.csv`` in the manual workflow). A FotMob reference is
+pipeline's ``football_output_v2/raw/all_leagues_predictions.csv`` in the FotMob workflows). A FotMob reference is
 in the look-ahead when the collector's index already knows its kickoff falls in the window, or when its match-URL
 slug (``home-vs-away``) names the two teams of a look-ahead fixture. Matching is by normalised team names only;
 nothing here makes a request.

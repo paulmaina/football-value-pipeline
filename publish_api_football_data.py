@@ -20,7 +20,7 @@ def publish(repo, remote='origin', branch='main', attempts=3):
     from api_football_data import observations
     repo = Path(repo).resolve(); source = repo/CACHE
     status = decode((source/'collection_status.json').read_text(encoding='utf-8'))
-    for kind in ('match', 'statistics', 'quarantine', 'schedule'):
+    for kind in ('match', 'quarantine', 'schedule'):
         observations(repo/'.football_cache', kind, status['collected_at_utc'])
     expected = checkpoint(repo, 'HEAD')
     with tempfile.TemporaryDirectory(prefix='api-football-publish-') as temporary:
