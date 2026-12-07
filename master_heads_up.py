@@ -11,14 +11,21 @@ record()   at the live forecast run, before the master is built: the facts that 
            runner), and the league table from the run's own training history (combined_training_history, BBS fresh
            results included). Per nominated offer: Pinnacle's margin-free share for the bet at selection (the run's
            forecast row) and at the earliest archived snapshot that quotes it (football_output_v2/performance/
-           snapshots, generated and captured before the run's clock).
+           snapshots, generated and captured before the run's clock). Per fixture, both teams' pre-kickoff absences
+           (since 3 Dec 2026, docs/plan.md Phase 9 step 8): FotMob's prematch captures on disk at record time
+           (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl) taken before the run's clock, of the fixture itself
+           (kickoff within the configured hours), read through fotmob_features.FotmobFeatures.absences with team
+           names mapped only through fotmob_collector/fotmob_team_aliases.json: injured, suspended and doubtful
+           players (name, reason, expected return), the lineup status (predicted or confirmed) and the capture time,
+           or "not captured".
 annotate() on the master's ranked picks: the backed side, each fact's direction relative to it, the verdict and the
            one-cell text, from the frozen facts and the row's research gap only. Runs whose summary has no SUMMARY_KEY
-           (every run before this change) get no heads-up columns, so their files replay byte for byte.
+           (every run before 30 Nov 2026) get no heads-up columns, and runs that recorded no absences (before 3 Dec
+           2026) get no absence columns and keep "absences: no source", so their files replay byte for byte.
 
-Absences: no source in the repo gives confirmed absences before kickoff (the API-Football collector requests
-fixtures and match statistics only; ESPN's injury lists were empty on every live forecast row checked), so absences
-are recorded as unavailable ("absences: no source").
+Absences are display and reporting only, like every other fact: the config's count rule (players out against the
+backed side) can turn the cell red or amber, and the weekly "Heads-up vs losses" section reviews it; nothing else
+reads it.
 """
 from __future__ import annotations
 
@@ -48,6 +55,14 @@ COLUMNS = ['heads_up', 'heads_up_direction', 'heads_up_version', 'heads_up_backe
            'heads_up_for', 'heads_up_unavailable', 'heads_up_price_selection_fair', 'heads_up_price_earliest_fair',
            'heads_up_price_earliest_utc', 'heads_up_price_move_points',
            *[f'heads_up_{side}_{field}' for side in SIDES for field in TEAM_FIELDS], 'heads_up_absences']
+# Absences (since 3 Dec 2026): appended after COLUMNS only for runs that recorded them (absences_recorded).
+ABSENCES_VERSION = 'master-heads-up-absences-v1'
+ABSENCE_FIELDS = ('out', 'out_players', 'doubtful')
+ABSENCE_COLUMNS = ['heads_up_absences_version', 'heads_up_absences_direction', 'heads_up_absences_captured_utc',
+                   'heads_up_absences_lineup', 'heads_up_absences_match_id',
+                   *[f'heads_up_{side}_{field}' for side in SIDES for field in ABSENCE_FIELDS]]
+CAPTURED, NOT_CAPTURED, NOT_MAPPED, ABSENCES_UNAVAILABLE = 'captured', 'not captured', 'not mapped', 'unavailable'
+NOT_RECORDED = 'not recorded'
 TOLERANCE = 1e-9
 _TEAM_ID = re.compile(r'/teams/(\d+)/schedule')
 
@@ -63,6 +78,17 @@ def recorded(run_summary: Optional[Mapping]) -> Optional[Mapping]:
     """The run's frozen heads-up inputs, or None for runs recorded before the heads-up existed."""
     value = (run_summary or {}).get(SUMMARY_KEY)
     return value if isinstance(value, Mapping) and value.get('version') == VERSION else None
+
+
+def absences_recorded(inputs: Optional[Mapping]) -> bool:
+    """True when the run froze FotMob absences with its heads-up inputs (since 3 Dec 2026)."""
+    value = (inputs or {}).get('absences')
+    return isinstance(value, Mapping) and value.get('version') == ABSENCES_VERSION
+
+
+def columns(inputs: Optional[Mapping]) -> List[str]:
+    """The heads-up columns a run's master file carries: COLUMNS, then ABSENCE_COLUMNS if it recorded absences."""
+    return list(COLUMNS) + (list(ABSENCE_COLUMNS) if absences_recorded(inputs) else [])
 
 
 # ---------------------------------------------------------------------------
@@ -428,6 +454,150 @@ def offer_key(row: Mapping) -> str:
 
 
 # ---------------------------------------------------------------------------
+# (d) Absences: FotMob pre-kickoff captures
+# ---------------------------------------------------------------------------
+
+def _text(value) -> Optional[str]:
+    if value is None or isinstance(value, float) and math.isnan(value):
+        return None
+    text = str(value).strip()
+    return text if text and text.lower() not in ('nan', 'none') else None
+
+
+def record_absences(rows: Mapping[str, Mapping], by_fixture: Mapping, clock: pd.Timestamp, config: Mapping,
+                    prematch_dir: Optional[Path] = None, aliases_path: Optional[Path] = None) -> Tuple[dict, dict]:
+    """(source record, absences per fixture key) for the heads-up inputs. Reads the prematch captures on disk now
+    (a FotMob refresh earlier in the run may have just written them), keeps captures taken before the run's clock
+    of the fixture itself, per side, and never raises: an unreadable capture or alias file makes every fixture
+    "unavailable" with the reason."""
+    import fotmob_features as ff
+    from master_selection import identity
+    rule = config['absences']
+    folder = Path(prematch_dir) if prematch_dir is not None else ff.EXPORT_DIR
+    cutoff = clock.to_pydatetime()
+    meta = {'version': ABSENCES_VERSION, 'source': rule['source']}
+    try:
+        prematch = ff.load_prematch(folder)
+        aliases = ff.load_aliases(Path(aliases_path) if aliases_path is not None else ff.ALIASES_PATH)
+        keys = ff._league_keys_by_name()
+        features = ff.FotmobFeatures(ff.FotmobStore([], {}), None, prematch=prematch, aliases=aliases)
+    except Exception as exc:  # noqa: BLE001 - display only: a broken source never stops the heads-up
+        reason = f'{type(exc).__name__}: {exc}'
+        meta.update(status=ABSENCES_UNAVAILABLE, reason=reason)
+        return meta, {key: {'status': ABSENCES_UNAVAILABLE, 'reason': reason} for key in rows}
+    captures = folder / ff.PREMATCH
+    files = sorted(path.name for path in captures.glob('*.jsonl')) if captures.is_dir() else []
+    meta.update(status='read', prematch_files=files, captures_on_disk=len(prematch),
+                captures_before_clock=sum(1 for entry in prematch if entry['captured'] < cutoff))
+    tolerance = float(rule['kickoff_tolerance_hours'])
+    out = {}
+    for key, row in rows.items():
+        forecast = by_fixture.get(identity(row)) or {}
+        league = row.get('league')
+        league_key = keys.get(str(league or '').casefold())
+        kickoff = _utc(row.get('kickoff_utc'))
+        entry: Dict[str, object] = {'league_key': league_key}
+        for side in SIDES:
+            shown = _text(row.get(f'{side}_team')) or side
+            if league_key is None:
+                entry[side] = {'status': NOT_MAPPED, 'team': shown, 'reason': f'{league} has no FotMob league key'}
+                continue
+            # The forecast's own model names first (the pipeline names the alias file maps), then the row's.
+            names = [n for n in (_text(forecast.get(f'model_{side}_team')), _text(row.get(f'{side}_team'))) if n]
+            team = next((n for n in names if features.team_ids(n, league_key)), None)
+            if team is None:
+                entry[side] = {'status': NOT_MAPPED, 'team': names[0] if names else shown,
+                               'reason': 'not in fotmob_team_aliases.json'}
+                continue
+            got = features.absences(team, league_key, cutoff, side=side,
+                                    kickoff_utc=None if kickoff is None else kickoff.to_pydatetime(),
+                                    kickoff_tolerance_hours=tolerance)
+            entry[side] = {'team': team, 'fotmob_team_ids': sorted(features.team_ids(team, league_key)), **got}
+        statuses = [entry[s]['status'] for s in SIDES]
+        status = next((x for x in (ABSENCES_UNAVAILABLE, NOT_MAPPED, NOT_CAPTURED) if x in statuses), CAPTURED)
+        if status == CAPTURED and entry['home'].get('match_id') != entry['away'].get('match_id'):
+            status, entry['reason'] = NOT_CAPTURED, 'home and away captures are of different matches'
+        entry['status'] = status
+        out[key] = entry
+    return meta, out
+
+
+def _player_text(player: Mapping, kind: str) -> str:
+    """'Saka (injury, return: A few days)': FotMob's reason (else the list) and the expected return when known."""
+    name = _text(player.get('name')) or 'unnamed'
+    bits = [_text(player.get('reason')) or kind]
+    back = _text(player.get('expected_return'))
+    if back and back.casefold() != 'unknown':
+        bits.append(f'return: {back}')
+    return f"{name} ({', '.join(bits)})"
+
+
+def _side_text(side: str, out: Sequence[Mapping], doubtful: Sequence[Mapping], shown: int) -> str:
+    """'home 3 out incl. A, B', 'away 2 out (A, B)', 'home none'; ', 1 doubtful' when FotMob lists any."""
+    names = [_text(p.get('name')) or 'unnamed' for p in out]
+    if not names:
+        text = f'{side} none'
+    elif len(names) <= shown:
+        text = f"{side} {len(names)} out ({', '.join(names)})"
+    else:
+        text = f"{side} {len(names)} out incl. {', '.join(names[:shown])}"
+    return text + (f', {len(doubtful)} doubtful' if doubtful else '')
+
+
+def absence_facts(recorded_: Mapping, backed: Optional[str], rule: Mapping, clock) -> Dict[str, object]:
+    """The absences fact for one pick: its direction ('against' / 'for' the backed side, 'none', or why there is
+    none), the cell phrase and the raw columns. Count rule (FotMob captures carry no importance marker): against
+    when the backed side has at least min_out players out (the counted lists) and at least min_margin more than the
+    opponent; for in the mirror case."""
+    status = recorded_.get('status')
+    sides = {s: recorded_.get(s) or {} for s in SIDES}
+    cols: Dict[str, object] = {'heads_up_absences_version': ABSENCES_VERSION, 'heads_up_absences_direction': None,
+                               'heads_up_absences_captured_utc': None, 'heads_up_absences_lineup': None,
+                               'heads_up_absences_match_id': None,
+                               **{f'heads_up_{s}_{f}': None for s in SIDES for f in ABSENCE_FIELDS}}
+    if status != CAPTURED:
+        if status == NOT_MAPPED:
+            value = 'not mapped (' + ', '.join(str(sides[s].get('team') or s) for s in SIDES
+                                               if sides[s].get('status') == NOT_MAPPED) + ')'
+        elif status == ABSENCES_UNAVAILABLE:
+            reason = recorded_.get('reason') or next((sides[s].get('reason') for s in SIDES if sides[s].get('reason')),
+                                                     None)
+            value = f"unavailable ({str(reason).split(':', 1)[0]})" if reason else 'unavailable'
+        elif status == NOT_CAPTURED:
+            value = NOT_CAPTURED
+        else:
+            status, value = NOT_RECORDED, NOT_RECORDED
+        cols['heads_up_absences_direction'] = status
+        return {'direction': status, 'text': f'absences: {value}', 'value': value, 'columns': cols}
+    counted = list(rule['counted'])
+    out = {s: [(p, kind) for kind in counted for p in sides[s].get(kind) or []] for s in SIDES}
+    doubtful = {s: list(sides[s].get('doubtful') or []) for s in SIDES}
+    n = {s: len(out[s]) for s in SIDES}
+    captured = min(_utc(sides[s].get('captured_at_utc')) for s in SIDES)
+    clock = _utc(clock)
+    lineup = _text(sides['home'].get('lineup')) or _text(sides['away'].get('lineup'))
+    when = captured.strftime('%H:%M') if clock is not None and captured.date() == clock.date() else \
+        captured.strftime('%a %H:%M')
+    phrase = '; '.join(_side_text(s, [p for p, _ in out[s]], doubtful[s], int(rule['names_shown'])) for s in SIDES)
+    value = f"{phrase} (FotMob {when}" + (f', {lineup} lineup' if lineup else '') + ')'
+    direction = 'none'
+    if backed in SIDES:
+        other = 'away' if backed == 'home' else 'home'
+        least, margin = int(rule['min_out']), int(rule['min_margin'])
+        if n[backed] >= least and n[backed] >= n[other] + margin:
+            direction = 'against'
+        elif n[other] >= least and n[other] >= n[backed] + margin:
+            direction = 'for'
+    cols.update({'heads_up_absences_direction': direction, 'heads_up_absences_captured_utc': _iso(captured),
+                 'heads_up_absences_lineup': lineup, 'heads_up_absences_match_id': sides['home'].get('match_id')})
+    for s in SIDES:
+        cols[f'heads_up_{s}_out'] = n[s]
+        cols[f'heads_up_{s}_out_players'] = '; '.join(_player_text(p, kind) for p, kind in out[s]) or None
+        cols[f'heads_up_{s}_doubtful'] = '; '.join(_player_text(p, 'doubtful') for p in doubtful[s]) or None
+    return {'direction': direction, 'text': f'absences: {value}', 'value': value, 'columns': cols}
+
+
+# ---------------------------------------------------------------------------
 # record(): the live run freezes its inputs in the run summary
 # ---------------------------------------------------------------------------
 
@@ -437,9 +607,12 @@ def _config_digest(config: Mapping) -> str:
 
 def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_summary: dict,
            histories: Optional[Mapping[str, pd.DataFrame]] = None, *, online: bool = False,
-           client=None, snapshots: Optional[Path] = None, config: Optional[Mapping] = None) -> dict:
+           client=None, snapshots: Optional[Path] = None, config: Optional[Mapping] = None,
+           prematch_dir: Optional[Path] = None, aliases_path: Optional[Path] = None) -> dict:
     """Freeze this run's heads-up inputs in run_summary[SUMMARY_KEY] (and return them). Only the live forecast run
-    calls this; replays read what it froze. `histories` maps league name to the run's training history."""
+    calls this; replays read what it froze. `histories` maps league name to the run's training history.
+    `prematch_dir` (default fotmob_features.EXPORT_DIR) holds the FotMob prematch captures read for absences,
+    `aliases_path` (default fotmob_features.ALIASES_PATH) the alias file that maps team names."""
     import master_reconciliation as mr
     import weak_links
     from master_selection import identity
@@ -500,6 +673,9 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
                     facts['table'], facts['table_reason'] = table_facts(table, name, stakes['leagues'][league], stakes)
             entry[side] = facts
         fixtures[key] = entry
+    absences_source, absences = record_absences(first, by_fixture, clock, config, prematch_dir, aliases_path)
+    for key, entry in fixtures.items():
+        entry['absences'] = absences.get(key)
     offers = {}
     for row in pool:
         key = offer_key(row)
@@ -522,8 +698,8 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
                   'rest_and_congestion': 'research evidence (ESPN results with competition) and ESPN fixture lists',
                   'table': 'the run\'s training history (combined_training_history, BBS fresh results included)',
                   'price_movement': 'archived forecast snapshots generated and captured before the run (Pinnacle)',
-                  'absences': config['absences']['reason']},
-              'fixture_fetch': fetch, 'fixtures': fixtures, 'offers': offers}
+                  'absences': config['absences']['source']},
+              'fixture_fetch': fetch, 'absences': absences_source, 'fixtures': fixtures, 'offers': offers}
     run_summary[SUMMARY_KEY] = json.loads(json.dumps(inputs, default=_json_default, allow_nan=False))
     return run_summary[SUMMARY_KEY]
 
@@ -659,9 +835,21 @@ def assess(row: Mapping, inputs: Mapping) -> Dict[str, object]:
         add('research', 'for', f"research {gap:.0f} pts higher")
     elif gap is None:
         unavailable.append('research gap: one view missing')
-    # Absences: recorded only with a confirmed pre-kickoff source (none in the repo).
-    absences_reason = config['absences']['reason']
-    unavailable.append(f'absences: {absences_reason}')
+    # Absences: FotMob pre-kickoff captures for runs that recorded them (since 3 Dec 2026); earlier runs replay
+    # their recorded reason ("no source") unchanged.
+    absence_columns = {}
+    if absences_recorded(inputs):
+        found = absence_facts(fixture.get('absences') or {}, backed, config['absences'], inputs.get('clock'))
+        if found['direction'] in ('against', 'for'):
+            add('absences', found['direction'], found['text'])
+        elif found['direction'] == 'none':
+            context.append(found['text'])
+        else:
+            unavailable.append(found['text'])
+        absences_value, absence_columns = found['value'], found['columns']
+    else:
+        absences_value = config['absences'].get('reason') or 'no source'  # what every earlier run recorded
+        unavailable.append(f'absences: {absences_value}')
     verdict = ('MIXED' if against and for_ else 'RED FLAG' if against else 'GREEN' if for_ else 'No flags')
     parts = [verdict, *[t for _, t in sorted(against, key=lambda x: x[0])], *[t for _, t in sorted(for_, key=lambda x: x[0])],
              *context, *unavailable]
@@ -670,7 +858,7 @@ def assess(row: Mapping, inputs: Mapping) -> Dict[str, object]:
            'heads_up_for': '; '.join(fired['for']) or None, 'heads_up_unavailable': '; '.join(unavailable) or None,
            'heads_up_price_selection_fair': now, 'heads_up_price_earliest_fair': then,
            'heads_up_price_earliest_utc': offer.get('earliest_generated_utc'), 'heads_up_price_move_points': move,
-           'heads_up_absences': absences_reason}
+           'heads_up_absences': absences_value}
     for s in SIDES:
         t = table[s] or {}
         nearby = facts[s].get('nearby') or []
@@ -684,6 +872,7 @@ def assess(row: Mapping, inputs: Mapping) -> Dict[str, object]:
                     f'heads_up_{s}_nothing_to_play_for': (None if not t else 'yes' if ntp[s] else 'no'),
                     f'heads_up_{s}_fighting': (None if not t else ', '.join(fight[s]) or
                                                ('no' if t.get('fighting_applies', True) else 'first half'))})
+    out.update(absence_columns)
     return out
 
 
@@ -699,7 +888,7 @@ def annotate(frame: pd.DataFrame, inputs: Optional[Mapping]) -> pd.DataFrame:
     if inputs is None:
         return frame
     frame = frame.copy()
-    for column in COLUMNS:
+    for column in columns(inputs):
         frame[column] = None
     for i, row in zip(frame.index, frame.to_dict('records')):
         if row.get('new_master_decision') == 'SHORTLISTED':
@@ -715,10 +904,18 @@ def summary(frame: pd.DataFrame) -> Dict[str, object]:
     words = picks['heads_up'].map(verdict) if len(picks) else pd.Series(dtype=object)
     count = lambda column, fact: int(picks[column].fillna('').str.split('; ').map(lambda xs: fact in xs).sum()) \
         if len(picks) else 0
-    return {'version': VERSION, 'picks': int(len(picks)), 'by_verdict': {v: int(words.eq(v).sum()) for v in VERDICTS},
-            'against': {f: count('heads_up_against', f) for f in FACTS},
-            'for': {f: count('heads_up_for', f) for f in FACTS},
-            'note': 'An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.'}
+    out = {'version': VERSION, 'picks': int(len(picks)), 'by_verdict': {v: int(words.eq(v).sum()) for v in VERDICTS},
+           'against': {f: count('heads_up_against', f) for f in FACTS},
+           'for': {f: count('heads_up_for', f) for f in FACTS},
+           'note': 'An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.'}
+    if 'heads_up_absences_direction' in frame:  # runs that recorded absences (since 3 Dec 2026)
+        directions = picks['heads_up_absences_direction'].fillna(NOT_RECORDED).astype(str) if len(picks) else \
+            pd.Series(dtype=str)
+        out['absences'] = {'version': ABSENCES_VERSION,
+                           'by_direction': {d: int(directions.eq(d).sum()) for d in
+                                            ('against', 'for', 'none', NOT_CAPTURED, NOT_MAPPED,
+                                             ABSENCES_UNAVAILABLE, NOT_RECORDED)}}
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -842,6 +1039,19 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
         verdicts.append(fig)
     tables['verdict: red flags vs the rest'] = split(words.eq('RED FLAG') if total else pd.Series(dtype=bool),
                                                      'RED FLAG', 'the rest', True)
+    # Absences (since 3 Dec 2026) by their own direction and the cell's verdict (red / amber / green); picks from
+    # runs before absences were recorded form their own group.
+    absent = (frame.get('heads_up_absences_direction', pd.Series(index=frame.index, dtype=object))
+              .fillna(BEFORE_ABSENCES).astype(str)) if total else pd.Series(dtype=str)
+    groups = []
+    for name, mask, warn in absence_groups(absent, words):
+        part = frame.loc[mask] if total else frame
+        fig = group_figures(part, halves, draws, seed) if len(part) else {
+            'picks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
+            'first_half': 0.0, 'second_half': 0.0}
+        fig.update(group=name, status=status(fig, warn), warning_test=warn)
+        groups.append(fig)
+    tables['absences: by verdict'] = groups
     limit = float(config['close_movement']['min_points'])
     moved = frame['_close_move'] <= -limit + TOLERANCE if total else pd.Series(dtype=bool)
     closes = int(frame['_close_move'].notna().sum()) if total else 0
@@ -862,6 +1072,24 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
                      'missing); riskier groups are supposed to lose more, so only actual minus expected counts. Many '
                      'facts are tested at once, so one can pass by chance. A fact that passes becomes a candidate rule '
                      'for Paul\'s decision through the release gate; nothing changes automatically.')}
+
+
+BEFORE_ABSENCES = 'before absences'
+
+
+def absence_groups(absent: pd.Series, words: pd.Series) -> List[Tuple[str, pd.Series, bool]]:
+    """(group, mask, warning test) for the review's absences table: absences against the pick by the cell's verdict
+    (RED FLAG red, MIXED amber), for the pick (GREEN, MIXED), captured but neither way, not captured / not mapped /
+    unavailable, and picks from runs before absences were recorded."""
+    against, for_ = absent.eq('against'), absent.eq('for')
+    return [('absences against the pick, RED FLAG (red)', against & words.eq('RED FLAG'), True),
+            ('absences against the pick, MIXED (amber)', against & words.eq('MIXED'), True),
+            ('absences for the pick, GREEN', for_ & words.eq('GREEN'), False),
+            ('absences for the pick, MIXED (amber)', for_ & words.eq('MIXED'), False),
+            ('absences captured, neither way', absent.eq('none'), False),
+            ('absences not captured, not mapped or unavailable',
+             absent.isin([NOT_CAPTURED, NOT_MAPPED, ABSENCES_UNAVAILABLE, NOT_RECORDED]), False),
+            ('runs before absences were recorded (3 Dec 2026)', absent.eq(BEFORE_ABSENCES), False)]
 
 
 def report_lines(review_: Optional[Mapping]) -> List[str]:

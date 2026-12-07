@@ -551,10 +551,12 @@ class ByteIdenticalPicksTest(unittest.TestCase):
                                              ms.cagey_settings(summary))
         recorded = dict(summary)
         with tempfile.TemporaryDirectory() as empty:
-            hu.record(decisions, predictions, recorded, {}, client=None, snapshots=Path(empty))
+            hu.record(decisions, predictions, recorded, {}, client=None, snapshots=Path(empty),
+                      prematch_dir=Path(empty))
         annotated, info = ms.previous_live(decisions, clock, predictions, summary.get('cagey_model_version'),
                                            ms.cagey_settings(summary), hu.recorded(recorded))
-        self.assertEqual(list(annotated.columns), [*plain.columns, *hu.COLUMNS])
+        self.assertTrue(hu.absences_recorded(hu.recorded(recorded)))
+        self.assertEqual(list(annotated.columns), [*plain.columns, *hu.COLUMNS, *hu.ABSENCE_COLUMNS])
         self.assertEqual(annotated[plain.columns].to_csv(index=False), plain.to_csv(index=False))  # byte for byte
         self.assertEqual({k: v for k, v in info.items() if k != 'heads_up'}, plain_info)
         picks = annotated.new_master_decision.eq('SHORTLISTED')
@@ -564,6 +566,16 @@ class ByteIdenticalPicksTest(unittest.TestCase):
         self.assertEqual(info['heads_up']['picks'], int(picks.sum()))
         self.assertTrue(ms.matches_new(ms._as_csv(annotated), annotated))
         self.assertFalse(ms.matches_new(ms._as_csv(plain), annotated))
+        self.assertFalse(ms.matches_new(ms._as_csv(annotated.drop(columns=hu.ABSENCE_COLUMNS)), annotated))
+        # A run recorded before absences (no 'absences' in its inputs) gets COLUMNS only, picks unchanged.
+        older = copy.deepcopy(hu.recorded(recorded))
+        older.pop('absences')
+        before, before_info = ms.previous_live(decisions, clock, predictions, summary.get('cagey_model_version'),
+                                               ms.cagey_settings(summary), older)
+        self.assertEqual(list(before.columns), [*plain.columns, *hu.COLUMNS])
+        self.assertEqual(before[plain.columns].to_csv(index=False), plain.to_csv(index=False))
+        self.assertNotIn('absences', before_info['heads_up'])
+        self.assertTrue(before.loc[picks, 'heads_up'].str.endswith('absences: no source').all())
 
     def test_refresh_writes_heads_up_only_for_runs_that_recorded_it(self):
         import master_shortlist as ms
@@ -577,7 +589,8 @@ class ByteIdenticalPicksTest(unittest.TestCase):
             ms.refresh(decisions, old, dict(summary), predictions)
             recorded = dict(summary)
             with tempfile.TemporaryDirectory() as empty:
-                hu.record(decisions, predictions, recorded, {}, client=None, snapshots=Path(empty))
+                hu.record(decisions, predictions, recorded, {}, client=None, snapshots=Path(empty),
+                          prematch_dir=Path(empty))
             ms.refresh(decisions, new, recorded, predictions)
             before = pd.read_csv(old / ms.FILE)
             after = pd.read_csv(new / ms.FILE)
@@ -611,7 +624,8 @@ class RawCheckTest(unittest.TestCase):
             selected.to_csv(raw / 'conservative_bet_shortlist.csv', index=False)
             v28.cagey_tier_list(decisions).to_csv(raw / v28.TIER_FILE, index=False)
             v28.record_monitoring(summary, monitoring, raw)
-            hu.record(decisions, case.predictions, summary, {}, client=None, snapshots=Path(empty))
+            hu.record(decisions, case.predictions, summary, {}, client=None, snapshots=Path(empty),
+                      prematch_dir=Path(empty))
             with warnings.catch_warnings():
                 warnings.simplefilter('ignore')
                 master_shortlist.refresh(decisions, raw, summary, case.predictions)
@@ -622,15 +636,262 @@ class RawCheckTest(unittest.TestCase):
                 with mock.patch.object(v28, 'load_settings', return_value=settings):
                     raw_check(Path(tmp), raw_dir=raw)
             frame = pd.read_csv(raw / master_shortlist.FILE)
-            self.assertEqual(list(frame.columns[-len(hu.COLUMNS):]), hu.COLUMNS)
+            wanted = hu.columns(hu.recorded(summary))
+            self.assertEqual(wanted, [*hu.COLUMNS, *hu.ABSENCE_COLUMNS])
+            self.assertEqual(list(frame.columns[-len(wanted):]), wanted)
             check()
             stored = (raw / master_shortlist.FILE).read_bytes()
-            for tampered in (frame.assign(heads_up='RED FLAG · tampered'), frame.drop(columns=hu.COLUMNS)):
+            for tampered in (frame.assign(heads_up='RED FLAG · tampered'), frame.drop(columns=hu.COLUMNS),
+                             frame.drop(columns=hu.ABSENCE_COLUMNS),
+                             frame.assign(heads_up_absences_direction='against')):
                 tampered.to_csv(raw / master_shortlist.FILE, index=False)
                 with self.assertRaisesRegex(Exception, 'Current master shortlist differs from deterministic replay'):
                     check()
             (raw / master_shortlist.FILE).write_bytes(stored)
             check()
+
+
+# ---------------------------------------------------------------------------
+# Absences from FotMob pre-kickoff captures (Phase 9 step 8, 3 Dec 2026)
+# ---------------------------------------------------------------------------
+
+RUN_CLOCK = '2026-12-05T10:00:00+00:00'
+
+
+def player(name, side, reason='injury', back='Unknown', pid=None):
+    return {'player_id': pid or name, 'name': name, 'team_side': side, 'reason': reason, 'expected_return': back}
+
+
+def prematch(captured, kickoff=KICK, injured=(), suspended=(), doubtful=(), lineup='predicted', match_id='4813001',
+             home_id='9825', away_id='9937'):
+    return {'schema_version': 'fotmob-prematch-2', 'match_id': match_id, 'league_key': 'EPL', 'season': '2026/2027',
+            'kickoff_utc': kickoff, 'home_fotmob_team_id': home_id, 'away_fotmob_team_id': away_id,
+            'captured_at_utc': captured, 'minutes_before_kickoff': 60.0, 'injured': list(injured),
+            'suspended': list(suspended), 'doubtful': list(doubtful), 'lineup': lineup,
+            'lineups': {'home': {'formation': None, 'starters': []}, 'away': {'formation': None, 'starters': []}}}
+
+
+FOUR_OUT = dict(injured=[player('Saka', 'home', 'Hamstring injury', 'Late December'), player('Odegaard', 'home'),
+                         player('Rice', 'home', 'Knee injury'), player('Mbeumo', 'away', 'Ankle injury')],
+                suspended=[player('Gabriel', 'home', 'Red card')], doubtful=[player('White', 'home', 'Knock', 'Doubtful')])
+
+
+def absences_entry(home_out=0, away_out=0, captured='2026-12-05T06:10:00Z', lineup='predicted', status='captured'):
+    side = lambda s, n: {'status': status, 'team': s, 'match_id': '1', 'captured_at_utc': captured, 'side': s,
+                         'injured': [{'name': f'{s}{i}', 'reason': 'injury', 'expected_return': None} for i in range(n)],
+                         'suspended': [], 'doubtful': [], 'lineup': lineup}
+    return {'league_key': 'EPL', 'status': status, 'home': side('home', home_out), 'away': side('away', away_out)}
+
+
+def inputs_with_absences(entry, **kw):
+    out = inputs(**kw)
+    out['clock'] = RUN_CLOCK
+    out['absences'] = {'version': hu.ABSENCES_VERSION, 'source': 'test', 'status': 'read'}
+    next(iter(out['fixtures'].values()))['absences'] = entry
+    return out
+
+
+class AbsencesRecordTest(unittest.TestCase):
+    """record(): captures on disk at record time, taken before the run's clock, mapped through the alias file."""
+
+    def setUp(self):
+        from performance_tracking import fixture_key
+        self.decision = {'league': 'Premier League', 'home_team': 'Arsenal', 'away_team': 'Brentford',
+                         'kickoff_utc': KICK, 'market': 'Home win', 'handicap_side': None, 'handicap_line': None,
+                         'decision': 'SHORTLISTED', 'cagey_tier_decision': None}
+        self.forecast = {'league': 'Premier League', 'home_team': 'Arsenal', 'away_team': 'Brentford',
+                         'kickoff_utc': KICK, 'model_home_team': 'Arsenal', 'model_away_team': 'Brentford',
+                         **forecast({'home': 1.8, 'draw': 3.8, 'away': 4.6})}
+        self.key = fixture_key(self.decision)
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        self.aliases = self.dir / 'aliases.json'
+        self.aliases.write_text(json.dumps({'schema_version': 1, 'leagues': {'EPL': {
+            '9825': {'fotmob_name': 'Arsenal', 'pipeline_name': 'Arsenal', 'source': 'exact'},
+            '9937': {'fotmob_name': 'Brentford', 'pipeline_name': 'Brentford', 'source': 'exact'}}}}), encoding='utf-8')
+
+    def write(self, *entries, month='2026-12'):
+        folder = self.dir / 'fotmob' / 'prematch'
+        folder.mkdir(parents=True, exist_ok=True)
+        with (folder / f'{month}.jsonl').open('a', encoding='utf-8') as handle:
+            for entry in entries:
+                handle.write(json.dumps(entry) + '\n')
+
+    def record(self, decision=None, forecast_=None):
+        summary = {'generated_at_utc': RUN_CLOCK}
+        with tempfile.TemporaryDirectory() as empty:
+            inputs = hu.record(pd.DataFrame([decision or self.decision]), pd.DataFrame([forecast_ or self.forecast]),
+                               summary, {}, client=None, snapshots=Path(empty), prematch_dir=self.dir / 'fotmob',
+                               aliases_path=self.aliases)
+        return summary, inputs
+
+    def test_only_captures_before_the_run_clock_are_frozen(self):
+        self.write(prematch('2026-12-05T06:10:00Z', **FOUR_OUT),
+                   prematch('2026-12-05T10:30:00Z', injured=[player('Late', 'home')], lineup='confirmed'))
+        summary, inputs = self.record()
+        self.assertTrue(hu.absences_recorded(hu.recorded(summary)))
+        json.dumps(inputs, allow_nan=False)
+        self.assertEqual((inputs['absences']['captures_on_disk'], inputs['absences']['captures_before_clock']), (2, 1))
+        frozen = inputs['fixtures'][self.key]['absences']
+        self.assertEqual(frozen['status'], hu.CAPTURED)
+        home = frozen['home']
+        self.assertEqual((home['captured_at_utc'], home['lineup'], home['fotmob_team_ids']),
+                         ('2026-12-05T06:10:00Z', 'predicted', ['9825']))
+        self.assertEqual([p['name'] for p in home['injured']], ['Saka', 'Odegaard', 'Rice'])
+        self.assertEqual(home['injured'][0], {'player_id': 'Saka', 'name': 'Saka', 'reason': 'Hamstring injury',
+                                              'expected_return': 'Late December'})
+        self.assertEqual([p['name'] for p in home['suspended']], ['Gabriel'])
+        self.assertEqual([p['name'] for p in frozen['away']['injured']], ['Mbeumo'])
+        out = hu.assess(pick(), inputs)
+        phrase = ('absences: home 4 out incl. Saka, Odegaard, 1 doubtful; away 1 out (Mbeumo) '
+                  '(FotMob 06:10, predicted lineup)')
+        self.assertIn(f'{M} {phrase}', out['heads_up'])
+        self.assertTrue(out['heads_up'].startswith('RED FLAG · '))
+        self.assertNotIn('Late', out['heads_up'])
+        self.assertEqual(out['heads_up_against'], 'absences')
+        self.assertEqual(out['heads_up_absences'], phrase[len('absences: '):])
+        self.assertEqual((out['heads_up_absences_direction'], out['heads_up_home_out'], out['heads_up_away_out']),
+                         ('against', 4, 1))
+        self.assertEqual(out['heads_up_home_out_players'],
+                         'Saka (Hamstring injury, return: Late December); Odegaard (injury); Rice (Knee injury); '
+                         'Gabriel (Red card)')
+        self.assertEqual(out['heads_up_home_doubtful'], 'White (Knock, return: Doubtful)')
+        self.assertEqual((out['heads_up_absences_captured_utc'], out['heads_up_absences_match_id']),
+                         ('2026-12-05T06:10Z', '4813001'))
+
+    def test_a_capture_after_the_clock_alone_is_not_captured(self):
+        self.write(prematch('2026-12-05T10:00:00Z', **FOUR_OUT))  # at the clock: not before it
+        _, inputs = self.record()
+        self.assertEqual(inputs['fixtures'][self.key]['absences']['status'], hu.NOT_CAPTURED)
+        out = hu.assess(pick(), inputs)
+        self.assertTrue(out['heads_up'].endswith('absences: not captured'))
+        self.assertEqual((out['heads_up_absences'], out['heads_up_absences_direction']),
+                         ('not captured', 'not captured'))
+        self.assertIsNone(out['heads_up_home_out'])
+
+    def test_no_captures_on_disk_is_not_captured(self):
+        _, inputs = self.record()
+        self.assertEqual((inputs['absences']['status'], inputs['absences']['captures_on_disk']), ('read', 0))
+        self.assertTrue(hu.assess(pick(), inputs)['heads_up'].endswith('absences: not captured'))
+
+    def test_a_capture_of_another_match_is_never_read(self):
+        self.write(prematch('2026-12-05T06:10:00Z', kickoff='2026-12-09T19:45:00Z', **FOUR_OUT))  # a later match
+        _, inputs = self.record()
+        self.assertEqual(inputs['fixtures'][self.key]['absences']['status'], hu.NOT_CAPTURED)
+
+    def test_names_map_through_the_alias_file_only(self):
+        self.write(prematch('2026-12-05T06:10:00Z', **FOUR_OUT))
+        # The odds feed's names differ; the forecast's model names are the pipeline names the alias file maps.
+        decision = {**self.decision, 'home_team': 'Arsenal FC', 'away_team': 'Brentford FC'}
+        forecast_ = {**self.forecast, 'home_team': 'Arsenal FC', 'away_team': 'Brentford FC'}
+        from performance_tracking import fixture_key
+        _, inputs = self.record(decision, forecast_)
+        self.assertEqual(inputs['fixtures'][fixture_key(decision)]['absences']['status'], hu.CAPTURED)
+        # A team the alias file lacks (FotMob's own name is never matched) is "not mapped", with the name.
+        unknown = {**self.forecast, 'model_away_team': 'Brentford Bees', 'away_team': 'Brentford Bees'}
+        _, inputs = self.record({**self.decision, 'away_team': 'Brentford Bees'}, unknown)
+        key = fixture_key({**self.decision, 'away_team': 'Brentford Bees'})
+        frozen = inputs['fixtures'][key]['absences']
+        self.assertEqual((frozen['status'], frozen['away']['reason']), (hu.NOT_MAPPED,
+                                                                        'not in fotmob_team_aliases.json'))
+        out = hu.assess(pick(away_team='Brentford Bees'), inputs)
+        self.assertIn('absences: not mapped (Brentford Bees)', out['heads_up'])
+        league = {**self.decision, 'league': 'Scottish Premiership'}
+        _, inputs = self.record(league, {**self.forecast, 'league': 'Scottish Premiership'})
+        self.assertEqual(inputs['fixtures'][fixture_key(league)]['absences']['status'], hu.NOT_MAPPED)
+
+    def test_an_unreadable_source_is_unavailable_never_a_failure(self):
+        self.write({'schema_version': 'fotmob-prematch-9'})
+        summary, inputs = self.record()
+        self.assertEqual(inputs['absences']['status'], hu.ABSENCES_UNAVAILABLE)
+        self.assertIn('ValueError', inputs['absences']['reason'])
+        out = hu.assess(pick(), inputs)
+        self.assertTrue(out['heads_up'].endswith('absences: unavailable (ValueError)'))
+
+
+class AbsencesVerdictTest(unittest.TestCase):
+    """The config's count rule: display only, against / for the backed side."""
+
+    def test_committed_rule(self):
+        rule = CONFIG['absences']
+        self.assertEqual((rule['counted'], rule['importance'], rule['min_out'], rule['min_margin']),
+                         (['injured', 'suspended'], None, 4, 2))
+
+    def test_against_for_and_neither(self):
+        against = hu.assess(pick(), inputs_with_absences(absences_entry(home_out=4, away_out=2)))
+        self.assertEqual((hu.verdict(against['heads_up']), against['heads_up_absences_direction']),
+                         ('RED FLAG', 'against'))
+        backed_away = hu.assess(pick(market='Away win'), inputs_with_absences(absences_entry(home_out=4, away_out=2)))
+        self.assertEqual((hu.verdict(backed_away['heads_up']), backed_away['heads_up_for']), ('GREEN', 'absences'))
+        self.assertIn('+ absences: home 4 out incl. home0, home1; away 2 out (away0, away1)', backed_away['heads_up'])
+        close = hu.assess(pick(), inputs_with_absences(absences_entry(home_out=4, away_out=3)))  # margin 1 < 2
+        few = hu.assess(pick(), inputs_with_absences(absences_entry(home_out=3, away_out=0)))  # 3 < 4
+        for out in (close, few):
+            self.assertEqual((hu.verdict(out['heads_up']), out['heads_up_absences_direction']), ('No flags', 'none'))
+            self.assertIn(' · absences: home ', out['heads_up'])  # neutral context, not a fact
+        no_side = hu.assess(pick(market='Over 2.5'), inputs_with_absences(absences_entry(home_out=6)))
+        self.assertEqual(no_side['heads_up_absences_direction'], 'none')  # no backed side: neither way
+
+    def test_against_with_a_fact_for_the_pick_is_amber(self):
+        out = hu.assess(pick(gap_points=10.0), inputs_with_absences(absences_entry(home_out=5)))
+        self.assertEqual(hu.verdict(out['heads_up']), 'MIXED')
+        self.assertEqual((out['heads_up_against'], out['heads_up_for']), ('absences', 'research'))
+
+    def test_cell_text(self):
+        out = hu.assess(pick(), inputs_with_absences(absences_entry(captured='2026-12-04T22:05:00Z', lineup=None)))
+        self.assertIn(' · absences: home none; away none (FotMob Fri 22:05) · ', out['heads_up'])  # context
+        self.assertIsNone(out['heads_up_absences_lineup'])
+        confirmed = hu.assess(pick(), inputs_with_absences(absences_entry(away_out=2, lineup='confirmed')))
+        self.assertIn('absences: home none; away 2 out (away0, away1) (FotMob 06:10, confirmed lineup)',
+                      confirmed['heads_up'])
+        self.assertEqual(confirmed['heads_up_away_out_players'], 'away0 (injury); away1 (injury)')
+
+    def test_annotate_and_summary_count_absences(self):
+        frame = pd.DataFrame([pick(), pick(new_master_decision='LEFT_OUT')])
+        out = hu.annotate(frame, inputs_with_absences(absences_entry(home_out=4)))
+        self.assertEqual(list(out.columns), [*frame.columns, *hu.COLUMNS, *hu.ABSENCE_COLUMNS])
+        self.assertTrue(out.loc[1, hu.ABSENCE_COLUMNS].isna().all())
+        self.assertEqual(hu.summary(out)['absences']['by_direction']['against'], 1)
+
+
+class AbsencesOldRunsTest(unittest.TestCase):
+    """Runs recorded before absences replay byte for byte."""
+
+    def test_old_inputs_keep_columns_and_text(self):
+        old = inputs()
+        old['config']['absences'] = {'source': None, 'reason': 'no source'}  # the config every earlier run froze
+        self.assertFalse(hu.absences_recorded(old))
+        self.assertEqual(hu.columns(old), hu.COLUMNS)
+        out = hu.assess(pick(), old)
+        self.assertTrue(out['heads_up'].endswith('absences: no source'))
+        self.assertEqual(out['heads_up_absences'], 'no source')
+        self.assertFalse(set(hu.ABSENCE_COLUMNS) & set(out))
+
+    def test_committed_heads_up_runs_replay_unchanged(self):
+        import master_shortlist as ms
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+        import previous_master_replay as pmr
+        from master_switch import switched
+        snapshots = Path(__file__).resolve().parents[1] / 'football_output_v2' / 'performance' / 'snapshots'
+        found = [(d, summary) for _, d, summary in pmr.runs('2026-11-30', snapshots)
+                 if hu.recorded(summary) is not None and not hu.absences_recorded(hu.recorded(summary))
+                 and (d / ms.FILE).exists() and pmr.recorded_decisions(summary) is not None]
+        if not found:
+            self.skipTest('no committed run recorded the heads-up before absences')
+        directory, summary = found[-1]
+        decisions = pd.read_csv(pmr.recorded_decisions(summary), low_memory=False)
+        predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
+        with switched('previous'), warnings.catch_warnings():
+            warnings.simplefilter('ignore')
+            frame, info = ms.previous_live(decisions, summary.get('generated_at_utc'), predictions,
+                                           summary.get('cagey_model_version'), ms.cagey_settings(summary),
+                                           hu.recorded(summary))
+        stored = pd.read_csv(directory / ms.FILE, low_memory=False)
+        self.assertEqual(list(stored.columns[-len(hu.COLUMNS):]), hu.COLUMNS)
+        self.assertTrue(ms.matches_new(stored, frame))
+        self.assertEqual(json.loads(json.dumps(info['heads_up'])), summary['master_shortlist']['heads_up'])
 
 
 # ---------------------------------------------------------------------------
@@ -715,6 +976,32 @@ class ReportTest(unittest.TestCase):
         red = next(f for f in split['verdicts'] if f['group'] == 'RED FLAG')
         self.assertLess(red['first_half'], 0)
         self.assertEqual(red['status'], 'not proven')
+
+    def test_absences_by_verdict(self):
+        frame = graded(n_weeks=2, per_week=6)
+        directions = ['against', 'against', 'for', 'none', 'not captured', None] * 2
+        frame['heads_up_absences_direction'] = directions
+        frame.loc[1, 'heads_up'] = 'MIXED · x'
+        frame.loc[2, 'heads_up'] = 'GREEN · x'
+        out = hu.review(frame)
+        groups = {f['group']: f for f in out['tables']['absences: by verdict']}
+        self.assertEqual(list(groups), ['absences against the pick, RED FLAG (red)',
+                                        'absences against the pick, MIXED (amber)', 'absences for the pick, GREEN',
+                                        'absences for the pick, MIXED (amber)', 'absences captured, neither way',
+                                        'absences not captured, not mapped or unavailable',
+                                        'runs before absences were recorded (3 Dec 2026)'])
+        words = frame.heads_up.map(hu.verdict)
+        red = frame.heads_up_absences_direction.eq('against') & words.eq('RED FLAG')
+        self.assertEqual(groups['absences against the pick, RED FLAG (red)']['picks'], int(red.sum()))
+        self.assertEqual(groups['absences against the pick, MIXED (amber)']['picks'], 1)
+        self.assertEqual(groups['absences for the pick, GREEN']['picks'], 1)
+        self.assertEqual(groups['absences captured, neither way']['picks'], 2)
+        self.assertEqual(groups['runs before absences were recorded (3 Dec 2026)']['picks'], 2)
+        self.assertTrue(all(f['status'] == 'collecting' for f in groups.values()))  # 12 of 300 graded picks
+        self.assertTrue(groups['absences against the pick, RED FLAG (red)']['warning_test'])
+        self.assertIn('Absences: by verdict:', hu.report_lines(out))
+        older = hu.review(graded(n_weeks=2, per_week=6))  # picks before absences: one group holds them all
+        self.assertEqual(older['tables']['absences: by verdict'][-1]['picks'], 12)
 
     def test_empty_review(self):
         out = hu.review(pd.DataFrame())

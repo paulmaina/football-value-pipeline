@@ -1,8 +1,10 @@
-"""FotMob feature builder for the research model (docs/plan.md, Phase 9 step 6). Offline only.
+"""FotMob feature builder for the research model (docs/plan.md, Phase 9 step 6). Offline, except one display read.
 
-Nothing live calls this module: no forecast, research probability, shortlist or master reads it. Research candidate
-C6F-xG (step 7, research_xg.py; harness feature candidates) reads it offline. The weekly performance review reads it
-for one report-only section ("FotMob store"); no decision reads that.
+No forecast, research probability, shortlist pick, rank, tier, label or grade reads this module. Research candidate
+C6F-xG (step 7, research_xg.py; harness feature candidates) reads it offline. Two other readers, both display or
+reporting only: the weekly performance review ("FotMob store", report only) and, since step 8 (3 Dec 2026), the live
+forecast run's master Heads-up, which freezes each master pick's pre-kickoff absences (``FotmobFeatures.absences``
+with the alias file's team IDs, ``load_aliases``) in its run summary.
 
 Input: the compact export the FotMob collector writes (``.football_cache/fotmob/<league_key>/<yyyy-yyyy>.jsonl``,
 schema ``fotmob-features-2``), read through pipeline team names only. A line whose home or away pipeline name is
@@ -44,6 +46,7 @@ from typing import Any, Callable, Iterable, Mapping
 ROOT = Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / 'fotmob_features_config.json'
 EXPORT_DIR = ROOT / '.football_cache' / 'fotmob'
+ALIASES_PATH = ROOT / 'fotmob_collector' / 'fotmob_team_aliases.json'
 PREMATCH = 'prematch'
 SCHEMA_VERSION = 'fotmob-features-2'
 PREMATCH_SCHEMAS = ('fotmob-prematch-1', 'fotmob-prematch-2')
@@ -340,6 +343,22 @@ def load_prematch(export_dir: Path = EXPORT_DIR) -> list[dict[str, Any]]:
     return out
 
 
+def load_aliases(path: Path = ALIASES_PATH) -> dict[tuple[str, str], frozenset[str]]:
+    """FotMob team IDs per (league key, pipeline team name), from ``fotmob_team_aliases.json`` only (the collector's
+    alias file: domestic football-data.co.uk names, UCL/UEL ``european_results.py`` names)."""
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    leagues = data.get('leagues') if isinstance(data, dict) else None
+    if not isinstance(leagues, dict):
+        raise ValueError(f'{Path(path).name}: no leagues')
+    out: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for league_key, teams in leagues.items():
+        for team_id, entry in (teams or {}).items():
+            name = (entry or {}).get('pipeline_name') if isinstance(entry, dict) else None
+            if isinstance(name, str) and name:
+                out[(str(league_key), name)].add(str(team_id))
+    return {key: frozenset(ids) for key, ids in out.items()}
+
+
 def _players(entries: Any, side: str) -> list[dict[str, Any]]:
     return [{k: p.get(k) for k in PLAYER_FIELDS} for p in entries or []
             if isinstance(p, dict) and p.get('team_side') == side]
@@ -356,15 +375,23 @@ class FotmobFeatures:
     """Features from one export, checked against the training histories the research model uses.
 
     ``histories`` maps a league key to that league's training history (a DataFrame or rows with Date, HomeTeam and
-    AwayTeam), or is a callable ``(league_key) -> history``; a league without one gives ``stale=True``."""
+    AwayTeam), or is a callable ``(league_key) -> history``; a league without one gives ``stale=True``. ``aliases``
+    (``load_aliases``) adds the alias file's FotMob team IDs to those of the store, so a team with no stored match yet
+    is still found in the prematch captures."""
 
     def __init__(self, store: FotmobStore, histories: Mapping[str, Any] | Callable[[str], Any] | None = None,
-                 config: dict[str, Any] | None = None, prematch: list[dict[str, Any]] | None = None):
+                 config: dict[str, Any] | None = None, prematch: list[dict[str, Any]] | None = None,
+                 aliases: Mapping[tuple[str, str], Iterable[str]] | None = None):
         self.store = store
         self.config = config or load_config()
         self.prematch = list(prematch or [])
+        self.aliases = {key: frozenset(ids) for key, ids in (aliases or {}).items()}
         self._histories = histories
         self._rows: dict[str, list[tuple[date, str, str]] | None] = {}
+
+    def team_ids(self, team: str, league_key: str) -> frozenset[str]:
+        """FotMob team IDs behind a pipeline name in one competition: the store's and the alias file's."""
+        return self.store.team_ids(team, league_key) | self.aliases.get((league_key, team), frozenset())
 
     @classmethod
     def from_export(cls, export_dir: Path = EXPORT_DIR, histories=None, config=None) -> 'FotmobFeatures':
@@ -409,21 +436,29 @@ class FotmobFeatures:
         return {'stale': bool(missing), 'stale_reason': STALE_MISSING if missing else None,
                 'history_matches': len(played), 'missing': missing, 'matched': matched}
 
-    def absences(self, team: str, league_key: str, cutoff_utc: Any, match_id: str | None = None) -> dict[str, Any]:
+    def absences(self, team: str, league_key: str, cutoff_utc: Any, match_id: str | None = None, *,
+                 side: str | None = None, kickoff_utc: Any = None,
+                 kickoff_tolerance_hours: float | None = None) -> dict[str, Any]:
         """The newest pre-kickoff capture taken before the cutoff of a match not yet kicked off at the cutoff
-        (``match_id`` narrows it to one match); the team's own absences from it. "not captured" when none."""
+        (``match_id`` narrows it to one match; ``side`` to captures with the team on that side; ``kickoff_utc`` to
+        matches kicking off within ``kickoff_tolerance_hours`` of it, so a team's later match is never read for an
+        earlier one); the team's own absences from it. "not captured" when none."""
         cutoff = utc(cutoff_utc)
-        ids = self.store.team_ids(team, league_key)
+        ids = self.team_ids(team, league_key)
+        kickoff = utc(kickoff_utc) if kickoff_utc is not None else None
+        tolerance = timedelta(hours=float(kickoff_tolerance_hours or 0))
         options = []
         for entry in self.prematch:
             if not (entry['captured'] < cutoff <= entry['kickoff']) or entry['league_key'] != league_key:
                 continue
             if match_id is not None and str(entry['match_id']) != str(match_id):
                 continue
-            side = ('home' if entry['home_fotmob_team_id'] in ids else
-                    'away' if entry['away_fotmob_team_id'] in ids else None)
-            if side:
-                options.append((entry['captured'], str(entry['match_id']), side, entry))
+            if kickoff is not None and abs(entry['kickoff'] - kickoff) > tolerance:
+                continue
+            found = ('home' if str(entry['home_fotmob_team_id']) in ids else
+                     'away' if str(entry['away_fotmob_team_id']) in ids else None)
+            if found and (side is None or found == side):
+                options.append((entry['captured'], str(entry['match_id']), found, entry))
         if not options:
             return {'status': NOT_CAPTURED}
         options.sort(key=lambda o: (o[0], o[1]), reverse=True)
