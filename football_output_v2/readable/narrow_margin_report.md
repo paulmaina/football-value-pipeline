@@ -1,53 +1,40 @@
 # Narrow-margin report
 
-Run 2026-12-03T05:36:33.721479+00:00. Narrow = draw or one-goal win. P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. Quotes are the Pinnacle prices that fed the fit. Uncertain probabilities, not predictions or betting advice.
+Run 2026-12-06T14:42:42.784977+00:00. Narrow = draw or one-goal win. P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. Quotes are the Pinnacle prices that fed the fit. Uncertain probabilities, not predictions or betting advice.
 
 Out of domain = competition not in the training data (eight domestic leagues); treat those figures as less certain.
 
 | Kick-off (UTC) | League | Match | Pinnacle 1X2 | O/U 2.5 | Main AH (home) | P(narrow) | P(draw) | P(margin 3+) | Quintile | Quote age at kick-off (h) | Out of domain |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-05T19:45:00+00:00 | Ligue 1 | Strasbourg v Lorient | 2.08 / 3.50 / 3.78 | 2.05 / 1.85 | -0.50 @ 2.07 / 1.83 | 69% | 28% | 11% | Q2 | 62.1 | no |
-| 2026-12-05T17:30:00+00:00 | Premier League | Nottingham Forest v Brighton | 2.91 / 3.42 / 2.54 | 1.91 / 1.98 | +0.00 @ 2.10 / 1.83 | 68% | 29% | 11% | Q2 | 59.9 | no |
-| 2026-12-05T14:30:00+00:00 | Bundesliga | Union Berlin v Hamburger SV | 2.54 / 3.45 / 2.88 | 1.85 / 2.03 | +0.00 @ 1.83 / 2.08 | 67% | 29% | 11% | Q2 | 56.9 | no |
-| 2026-12-05T10:30:00+00:00 | Super Lig | Torku Konyaspor v Gazişehir Gaziantep | 1.91 / 3.62 / 4.01 | 1.85 / 1.98 | -0.50 @ 1.91 / 1.94 | 66% | 26% | 14% | Q3 | 52.9 | no |
-| 2026-12-03T20:00:00+00:00 | Premier League | Tottenham Hotspur v Fulham | 1.79 / 3.77 / 4.81 | 1.95 / 1.93 | -0.75 @ 2.02 / 1.89 | 65% | 26% | 14% | Q3 | 14.4 | no |
-| 2026-12-05T20:30:00+00:00 | Primeira Liga | Braga v Arouca | 1.54 / 4.09 / 6.25 | 1.93 / 1.91 | -1.00 @ 1.96 / 1.89 | 62% | 23% | 17% | Q4 | 62.9 | no |
-| 2026-12-05T16:15:00+00:00 | Ligue 1 | Lille v Auxerre | 1.55 / 4.32 / 6.28 | 1.91 / 1.98 | -1.00 @ 1.94 / 1.96 | 61% | 22% | 18% | Q4 | 58.6 | no |
-| 2026-12-05T13:00:00+00:00 | Super Lig | Amed SK v Alanyaspor | 1.55 / 4.22 / 5.89 | 1.83 / 2.02 | -1.00 @ 1.93 / 1.92 | 60% | 22% | 18% | Q4 | 55.4 | no |
-| 2026-12-05T18:00:00+00:00 | Primeira Liga | Santa Clara v Porto | 7.94 / 4.52 / 1.41 | 1.96 / 1.88 | +1.25 @ 1.85 / 2.01 | 59% | 20% | 19% | Q4 | 60.4 | no |
+| 2026-12-06T17:30:00+00:00 | La Liga | Getafe v Valencia | 2.81 / 2.90 / 3.09 | 2.91 / 1.43 | +0.00 @ 1.87 / 2.06 | 78% | 35% | 6% | Q1 cagiest | 2.8 | no |
+| 2026-12-06T15:30:00+00:00 | Primeira Liga | Rio Ave v Casa Pia | 2.52 / 3.25 / 3.07 | 2.12 / 1.78 | -0.25 @ 2.15 / 1.79 | 71% | 31% | 9% | Q1 cagiest | 0.8 | no |
+| 2026-12-06T20:30:00+00:00 | Primeira Liga | Famalicao v Academico de Viseu | 2.19 / 3.15 / 3.90 | 2.19 / 1.73 | -0.25 @ 1.85 / 2.06 | 71% | 31% | 10% | Q1 cagiest | 5.8 | no |
+| 2026-12-06T15:30:00+00:00 | Primeira Liga | CF Estrela v Gil Vicente | 3.35 / 3.36 / 2.30 | 2.07 / 1.83 | +0.25 @ 1.93 / 1.97 | 70% | 29% | 10% | Q2 | 0.8 | no |
+| 2026-12-06T18:00:00+00:00 | Primeira Liga | Estoril v Vitória SC | 2.78 / 3.47 / 2.62 | 1.85 / 2.05 | +0.00 @ 2.01 / 1.89 | 67% | 29% | 11% | Q2 | 3.3 | no |
+| 2026-12-07T17:30:00+00:00 | Serie A | Venezia v Sassuolo | 2.18 / 3.49 / 3.49 | 1.86 / 2.01 | -0.25 @ 1.89 / 2.02 | 67% | 28% | 13% | Q3 | 26.8 | no |
+| 2026-12-06T16:30:00+00:00 | Premier League | Tottenham Hotspur v Arsenal | 4.23 / 3.53 / 1.97 | 1.91 / 2.00 | +0.50 @ 1.94 / 1.98 | 66% | 28% | 14% | Q3 | 1.8 | no |
+| 2026-12-06T19:45:00+00:00 | Ligue 1 | Marseille v Nice | 2.07 / 3.70 / 3.67 | 1.68 / 2.30 | -0.50 @ 2.08 / 1.86 | 63% | 27% | 15% | Q3 | 5.0 | no |
+| 2026-12-06T17:00:00+00:00 | Serie A | Juventus v Udinese | 1.53 / 4.21 / 7.19 | 2.08 / 1.84 | -1.00 @ 1.92 / 2.01 | 62% | 23% | 17% | Q4 | 2.3 | no |
+| 2026-12-06T16:15:00+00:00 | Ligue 1 | Rennes v Brest | 2.05 / 3.97 / 3.48 | 1.57 / 2.54 | -0.50 @ 2.06 / 1.87 | 61% | 25% | 17% | Q4 | 1.6 | no |
+| 2026-12-06T16:30:00+00:00 | Bundesliga | Elversberg v VfB Stuttgart | 3.43 / 4.19 / 2.02 | 1.39 / 3.09 | +0.50 @ 1.90 / 2.02 | 57% | 24% | 21% | Q4 | 1.8 | no |
+| 2026-12-06T20:00:00+00:00 | La Liga | Atletico Madrid v Real Betis | 1.53 / 4.51 / 6.31 | 1.63 / 2.39 | -1.00 @ 1.86 / 2.04 | 56% | 21% | 22% | Q4 | 5.3 | no |
+| 2026-12-06T15:15:00+00:00 | La Liga | Athletic Bilbao v Real Madrid | 5.50 / 4.60 / 1.59 | 1.53 / 2.61 | +1.00 @ 1.90 / 2.03 | 56% | 21% | 23% | Q4 | 0.6 | no |
+| 2026-12-06T19:45:00+00:00 | Serie A | AC Milan v Parma | 1.28 / 6.10 / 11.21 | 1.61 / 2.40 | -1.50 @ 1.84 / 2.05 | 47% | 15% | 29% | Q5 most open | 5.0 | no |
+| 2026-12-06T16:00:00+00:00 | Super Lig | Trabzonspor v Çorum FK | 1.28 / 6.48 / 10.39 | 1.39 / 3.09 | -1.75 @ 1.98 / 1.93 | 43% | 14% | 35% | Q5 most open | 1.3 | no |
 
-## Not scored (33)
+## Not scored (14)
 
-- 2026-12-04T17:00:00+00:00 Galatasaray v Caykur Rizespor [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.542189; not shown
-- 2026-12-04T19:00:00+00:00 Telstar v Groningen [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.395349; not shown
-- 2026-12-04T19:30:00+00:00 Bayern Munich v Paderborn [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.683690; not shown
-- 2026-12-04T19:45:00+00:00 Bologna v AS Roma [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.396139; not shown
-- 2026-12-04T19:45:00+00:00 Toulouse v Paris Saint-Germain [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.477768; not shown
-- 2026-12-04T20:00:00+00:00 Alaves v Espanyol [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.303214; not shown
-- 2026-12-05T12:30:00+00:00 Chelsea v Liverpool [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.400197; not shown
-- 2026-12-05T13:00:00+00:00 Real Racing Club de Santander v Deportivo La Coruna [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.389181; not shown
-- 2026-12-05T14:00:00+00:00 Monza v Como [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.492968; not shown
-- 2026-12-05T14:30:00+00:00 Augsburg v 1. FC Köln [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.415719; not shown
-- 2026-12-05T14:30:00+00:00 Bayer Leverkusen v Borussia Monchengladbach [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.587980; not shown
-- 2026-12-05T14:30:00+00:00 Freiburg v TSG Hoffenheim [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.404501; not shown
-- 2026-12-05T14:30:00+00:00 RB Leipzig v FSV Mainz 05 [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.500843; not shown
-- 2026-12-05T15:00:00+00:00 Aston Villa v Crystal Palace [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.406272; not shown
-- 2026-12-05T15:00:00+00:00 Bournemouth v Hull City [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.476031; not shown
-- 2026-12-05T15:00:00+00:00 Leeds United v Ipswich Town [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.438943; not shown
-- 2026-12-05T15:00:00+00:00 Manchester United v Coventry City [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.462060; not shown
-- 2026-12-05T15:15:00+00:00 Rayo Vallecano v Levante [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.367390; not shown
-- 2026-12-05T15:30:00+00:00 Willem II v Feyenoord [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.638341; not shown
-- 2026-12-05T15:30:00+00:00 Nacional v Benfica [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.648806; not shown
-- 2026-12-05T16:00:00+00:00 Basaksehir v Fenerbahce [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.400484; not shown
-- 2026-12-05T17:00:00+00:00 Frosinone v Internazionale [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.523730; not shown
-- 2026-12-05T17:30:00+00:00 Villarreal v Real Sociedad [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.438627; not shown
-- 2026-12-05T17:30:00+00:00 Eintracht Frankfurt v Werder Bremen [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.417605; not shown
-- 2026-12-05T17:45:00+00:00 Sparta Rotterdam v NEC Nijmegen [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.418138; not shown
-- 2026-12-05T19:00:00+00:00 AZ Alkmaar v PSV [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.428895; not shown
-- 2026-12-05T19:45:00+00:00 Napoli v Lecce [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.510446; not shown
-- 2026-12-05T19:45:00+00:00 AS Monaco v Angers [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.555355; not shown
-- 2026-12-05T19:45:00+00:00 Paris FC v Le Mans [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.445796; not shown
-- 2026-12-05T19:45:00+00:00 RC Lens v Le Havre [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.520687; not shown
-- 2026-12-05T20:00:00+00:00 Brentford v Manchester City [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.393649; not shown
-- 2026-12-05T20:00:00+00:00 Barcelona v Celta Vigo [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.697539; not shown
-- 2026-12-05T20:00:00+00:00 Fortuna Sittard v FC Zwolle [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.353736; not shown
+- 2026-12-06T15:45:00+00:00 ADO Den Haag v Excelsior [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-07T17:00:00+00:00 Kasimpasa SK v Goztepe [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.339852; not shown
+- 2026-12-07T19:45:00+00:00 Fiorentina v Cagliari [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.377331; not shown
+- 2026-12-07T20:00:00+00:00 Sevilla v Malaga [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.422552; not shown
+- 2026-12-07T20:15:00+00:00 Alverca v Moreirense [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.315417; not shown
+- 2026-12-08T17:45:00+00:00 Viking FK v Feyenoord [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.443242; not shown
+- 2026-12-08T17:45:00+00:00 Villarreal v Sabah FK [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.674949; not shown
+- 2026-12-08T20:00:00+00:00 AEK Athens v Galatasaray [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.394427; not shown
+- 2026-12-08T20:00:00+00:00 AS Roma v Sporting CP [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.484178; not shown
+- 2026-12-08T20:00:00+00:00 Aston Villa v Paris Saint-Germain [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.414565; not shown
+- 2026-12-08T20:00:00+00:00 Barcelona v Manchester City [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.482226; not shown
+- 2026-12-08T20:00:00+00:00 Bayern Munich v Slavia Prague [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.689696; not shown
+- 2026-12-08T20:00:00+00:00 Manchester United v RB Leipzig [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.453482; not shown
+- 2026-12-08T20:00:00+00:00 Napoli v Club Brugge [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.442581; not shown

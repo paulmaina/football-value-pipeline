@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Lorient",
+    "home_team": "Strasbourg",
+    "kickoff_utc": "2026-12-05T19:45:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1640923440"
+  },
+  "observed_at_utc": "2026-12-05T19:39:47.393522+00:00",
+  "payload": {
+    "away_team": "Lorient",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "Strasbourg",
+                "price": 2.08
+              },
+              {
+                "name": "Lorient",
+                "price": 3.91
+              },
+              {
+                "name": "Draw",
+                "price": 3.47
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "Strasbourg",
+                "point": -0.5,
+                "price": 2.08
+              },
+              {
+                "name": "Lorient",
+                "point": 0.5,
+                "price": 1.8547
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "Strasbourg",
+                "point": -1.5,
+                "price": 4.07
+              },
+              {
+                "name": "Strasbourg",
+                "point": -1.25,
+                "price": 3.6
+              },
+              {
+                "name": "Strasbourg",
+                "point": -1.0,
+                "price": 3.15
+              },
+              {
+                "name": "Strasbourg",
+                "point": -0.75,
+                "price": 2.44
+              },
+              {
+                "name": "Strasbourg",
+                "point": -0.25,
+                "price": 1.7813
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.0,
+                "price": 1.4878
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.25,
+                "price": 1.3676
+              },
+              {
+                "name": "Strasbourg",
+                "point": 0.5,
+                "price": 1.2959
+              },
+              {
+                "name": "Lorient",
+                "point": 1.5,
+                "price": 1.2732
+              },
+              {
+                "name": "Lorient",
+                "point": 1.25,
+                "price": 1.3268
+              },
+              {
+                "name": "Lorient",
+                "point": 1.0,
+                "price": 1.4098
+              },
+              {
+                "name": "Lorient",
+                "point": 0.75,
+                "price": 1.6289
+              },
+              {
+                "name": "Lorient",
+                "point": 0.25,
+                "price": 2.16
+              },
+              {
+                "name": "Lorient",
+                "point": 0.0,
+                "price": 2.82
+              },
+              {
+                "name": "Lorient",
+                "point": -0.25,
+                "price": 3.33
+              },
+              {
+                "name": "Lorient",
+                "point": -0.5,
+                "price": 3.86
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 2.07
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.8475
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-05T19:45:00Z",
+    "home_team": "Strasbourg",
+    "id": "1640923440",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.08,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.47252024458368386,
+      "selection": "home",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.47,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2798348799262215,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.91,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.24764487549009453,
+      "selection": "away",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8547,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.86,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.16,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4098,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3268,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2732,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.07,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.6,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.15,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7813,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4878,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3676,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2959,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.07,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.4705798531352897,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8475,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5294201468647103,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

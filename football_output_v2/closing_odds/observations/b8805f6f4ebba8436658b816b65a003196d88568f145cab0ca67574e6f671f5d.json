@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Angers",
+    "home_team": "AS Monaco",
+    "kickoff_utc": "2026-12-05T19:45:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1640923443"
+  },
+  "observed_at_utc": "2026-12-05T19:39:47.183451+00:00",
+  "payload": {
+    "away_team": "Angers",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "AS Monaco",
+                "price": 1.2315
+              },
+              {
+                "name": "Angers",
+                "price": 13.1
+              },
+              {
+                "name": "Draw",
+                "price": 6.87
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "AS Monaco",
+                "point": -1.75,
+                "price": 1.8475
+              },
+              {
+                "name": "Angers",
+                "point": 1.75,
+                "price": 2.07
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "AS Monaco",
+                "point": -2.75,
+                "price": 3.26
+              },
+              {
+                "name": "AS Monaco",
+                "point": -2.5,
+                "price": 2.71
+              },
+              {
+                "name": "AS Monaco",
+                "point": -2.25,
+                "price": 2.42
+              },
+              {
+                "name": "AS Monaco",
+                "point": -2.0,
+                "price": 2.11
+              },
+              {
+                "name": "AS Monaco",
+                "point": -1.5,
+                "price": 1.6667
+              },
+              {
+                "name": "AS Monaco",
+                "point": -1.25,
+                "price": 1.4902
+              },
+              {
+                "name": "AS Monaco",
+                "point": -1.0,
+                "price": 1.3106
+              },
+              {
+                "name": "AS Monaco",
+                "point": -0.75,
+                "price": 1.2597
+              },
+              {
+                "name": "Angers",
+                "point": 2.75,
+                "price": 1.3717
+              },
+              {
+                "name": "Angers",
+                "point": 2.5,
+                "price": 1.5
+              },
+              {
+                "name": "Angers",
+                "point": 2.25,
+                "price": 1.6173
+              },
+              {
+                "name": "Angers",
+                "point": 2.0,
+                "price": 1.7937
+              },
+              {
+                "name": "Angers",
+                "point": 1.5,
+                "price": 2.32
+              },
+              {
+                "name": "Angers",
+                "point": 1.25,
+                "price": 2.77
+              },
+              {
+                "name": "Angers",
+                "point": 1.0,
+                "price": 3.67
+              },
+              {
+                "name": "Angers",
+                "point": 0.75,
+                "price": 4.14
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-05T19:39:47Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8264
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 2.08
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-05T19:45:00Z",
+    "home_team": "AS Monaco",
+    "id": "1640923443",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2315,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.802783325211631,
+      "selection": "home",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 6.87,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.13093996093527266,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 13.1,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.06627671385309622,
+      "selection": "away",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.07,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8475,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.67,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.77,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7937,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6173,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3717,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.26,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.71,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.42,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6667,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4902,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3106,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2597,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-05T19:39:47+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
