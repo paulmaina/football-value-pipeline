@@ -1,0 +1,28 @@
+{
+ "candidates": {
+  "C6-NL0": {
+   "development_gain": 0.0010052710264672306,
+   "development_low_95": 1.8218993914912894e-05,
+   "1_development_clear": true,
+   "3_check_development": true,
+   "validation_gain": 0.0016446131596015634,
+   "2_validation_not_negative": true,
+   "3_check_validation": true,
+   "eligible": true
+  },
+  "C6S": {
+   "development_gain": 0.005526466462608161,
+   "development_low_95": 0.0035157726557180505,
+   "1_development_clear": true,
+   "3_check_development": true,
+   "validation_gain": 0.003980063071262235,
+   "2_validation_not_negative": true,
+   "3_check_validation": false,
+   "eligible": false
+  }
+ },
+ "eligible": [
+  "C6-NL0"
+ ],
+ "outcome": "declare C6-NL0 on the first forward holdout (one declaration), then STOP for Paul before scoring"
+}

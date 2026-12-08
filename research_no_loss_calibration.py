@@ -77,7 +77,12 @@ def fit(p, y) -> Tuple[float, float]:
 
 def fit_level(p, y) -> Tuple[float, float]:
     """Unpenalised logistic MLE of the intercept alone, logit p an offset (slope fixed at 1); from a = 0."""
-    x, y = logit(p), np.asarray(y, float)
+    return fit_intercept(p, y, 1.0), 1.0
+
+
+def fit_intercept(p, y, b: float) -> float:
+    """Unpenalised logistic MLE of the intercept with the slope fixed at `b` (offset b * logit p); from a = 0."""
+    x, y = float(b) * logit(p), np.asarray(y, float)
 
     def loss(beta):
         eta = beta[0] + x
@@ -89,7 +94,7 @@ def fit_level(p, y) -> Tuple[float, float]:
     result = minimize(loss, np.zeros(1), jac=grad, method='BFGS', options={'gtol': 1e-10, 'maxiter': 1000})
     if not np.all(np.isfinite(result.x)):
         raise ValueError('no-loss level fit diverged')
-    return float(result.x[0]), 1.0
+    return float(result.x[0])
 
 
 def fit_families(events: pd.DataFrame, min_events: int = MIN_EVENTS, level_only: bool = False) -> Dict[str, dict]:
@@ -144,3 +149,151 @@ def log_loss(p, y) -> np.ndarray:
 
 def families_of(markets: Iterable[str], lines: Iterable[Optional[float]]) -> list:
     return [family(m, l) for m, l in zip(markets, lines)]
+
+
+# ---------------------------------------------------------------------------
+# C6S (Phase 12 step B8, evaluation/research_no_loss_model/c6s_rule.md, fixed before any figure)
+# ---------------------------------------------------------------------------
+
+SHRUNK_VERSION = 'no-loss-calibration-shrunk-v1'
+SLOPE_BOUNDS = (0.85, 1.25)
+GRID = tuple(round(0.05 * i, 2) for i in range(21))  # w and k: 0, 0.05, ..., 1
+GROUPS = ('blend', 'c6_fallback')
+
+
+def fitted_slopes(events: pd.DataFrame, min_events: int = MIN_EVENTS) -> Dict[str, Optional[float]]:
+    """B1's fitted slope per family for one group (None where the family is the identity); the win family takes the
+    dc slope (too small for its own)."""
+    out = {}
+    for name in FAMILIES:
+        part = events.loc[events.family.eq(name)]
+        out[name] = fit(part.p, part.y)[1] if len(part) >= min_events else None
+    out['win'] = out['dc']
+    return out
+
+
+def shrunk_slope(b_hat: Optional[float], k: float) -> float:
+    """b = 1 + k (b_hat - 1), bounded to SLOPE_BOUNDS; 1 when there is no fitted slope."""
+    if b_hat is None:
+        return 1.0
+    return float(np.clip(1 + k * (b_hat - 1), *SLOPE_BOUNDS))
+
+
+def shrunk_families(events: pd.DataFrame, k: float, slopes: Optional[dict] = None,
+                    min_events: int = MIN_EVENTS) -> Dict[str, dict]:
+    """(a, b) per family for one group under shrinkage k: b shrunk and bounded, a refitted with b as an offset; the
+    identity below `min_events` of the family's own events."""
+    slopes = fitted_slopes(events, min_events) if slopes is None else slopes
+    out = {}
+    for name in FAMILIES:
+        part = events.loc[events.family.eq(name)]
+        if len(part) < min_events:
+            out[name] = {'a': 0.0, 'b': 1.0, 'b_hat': slopes.get(name), 'events': int(len(part)), 'identity': True}
+            continue
+        b = shrunk_slope(slopes[name], k)
+        out[name] = {'a': fit_intercept(part.p, part.y, b), 'b': b, 'b_hat': slopes[name], 'events': int(len(part)),
+                     'identity': False}
+    return out
+
+
+def choose_w(p_by_w: Dict[float, np.ndarray], y: np.ndarray, mask: np.ndarray, min_events: int = MIN_EVENTS) -> float:
+    """The w with the lowest mean raw no-loss log loss over the masked (fresh, earlier) events; ties to the smaller
+    w; 0 below `min_events`."""
+    if mask.sum() < min_events:
+        return 0.0
+    best, best_loss = 0.0, None
+    for w in GRID:
+        loss = float(log_loss(p_by_w[w][mask], y[mask]).mean())
+        if best_loss is None or loss < best_loss:
+            best, best_loss = w, loss
+    return best
+
+
+def _group_fits(frame: pd.DataFrame, train: np.ndarray, fresh: np.ndarray, min_events: int) -> Dict[str, dict]:
+    """Per group, the fitted slopes and the (a, b) per family for every k on the grid."""
+    out = {}
+    for group, rows in (('blend', fresh), ('c6_fallback', ~fresh)):
+        part = frame.loc[train & rows]
+        slopes = fitted_slopes(part, min_events)
+        out[group] = {k: shrunk_families(part, k, slopes, min_events) for k in GRID}
+    return out
+
+
+def apply_c6s(p, families, fresh, params: Dict[str, Dict[str, dict]]) -> np.ndarray:
+    """Calibrated p under one group-and-family parameter set ({group: {family: {'a', 'b'}}})."""
+    p, families, fresh = np.asarray(p, float), np.asarray(families), np.asarray(fresh, bool)
+    out = np.full(len(p), np.nan)
+    for group, rows in (('blend', fresh), ('c6_fallback', ~fresh)):
+        for name in FAMILIES:
+            sel = rows & (families == name)
+            if sel.any():
+                out[sel] = apply(p[sel], (params[group][name]['a'], params[group][name]['b']))
+    return out
+
+
+def c6s_walk_forward(events: pd.DataFrame, p_by_w: Dict[float, np.ndarray], origins: Sequence[pd.Timestamp],
+                     fit_end: pd.Timestamp, min_events: int = MIN_EVENTS) -> Tuple[np.ndarray, list, dict]:
+    """C6S's calibrated no-loss p for every event, the choices per window and the freeze at `fit_end`.
+
+    `events`: columns kickoff, family, y and fresh (both sides fresh: the blend; else the C6 fallback). `p_by_w`: for
+    every w on GRID the base no-loss p of every event (a fallback event carries C6's p in every column). At each
+    origin t, with cut = min(t, fit_end): w by choose_w on the fresh events before the cut; per group and family the
+    fitted slope and, for every k, (a, b) on the group's events before the cut, computed at that w; k the value with the
+    lowest mean log loss of the earlier windows' own walk-forward predictions (events before the cut), ties to the
+    smaller k (so 0 before any fit). The freeze (w, k and the fits at `fit_end`) is returned whether or not a window
+    reaches it, with k chosen over every window's predictions of events before `fit_end`."""
+    events = events.reset_index(drop=True)
+    kickoff = pd.DatetimeIndex(events.kickoff)
+    y = events.y.to_numpy(float)
+    fresh = events.fresh.to_numpy(bool)
+    fit_end = pd.Timestamp(fit_end)
+    origins = sorted(pd.Timestamp(o) for o in origins)
+    if len(events) and (not origins or kickoff.min() < origins[0]):
+        raise ValueError('an event before the first origin cannot be calibrated')
+    window_of = np.full(len(events), -1)
+    losses = np.full((len(GRID), len(events)), np.nan)
+    out = np.full(len(events), np.nan)
+    w_cache, fit_cache, records = {}, {}, []
+
+    def state(cut):
+        if cut not in w_cache:
+            w_cache[cut] = choose_w(p_by_w, y, fresh & np.asarray(kickoff < cut), min_events)
+        w = w_cache[cut]
+        if cut not in fit_cache:
+            frame = events.assign(p=p_by_w[w])
+            fit_cache[cut] = _group_fits(frame, np.asarray(kickoff < cut), fresh, min_events)
+        return w, fit_cache[cut]
+
+    def choose_k(mask):
+        if not mask.any():
+            return 0.0
+        totals = np.nanmean(losses[:, mask], axis=1)
+        return GRID[int(np.argmin(totals))]  # argmin takes the first minimum: the smaller k
+
+    for j, (origin, stop) in enumerate(zip(origins, [*origins[1:], pd.Timestamp.max])):
+        inside = np.flatnonzero((kickoff >= origin) & (kickoff < stop))
+        if not len(inside):
+            continue
+        cut = min(origin, fit_end)
+        w, fits = state(cut)
+        k = choose_k((window_of >= 0) & np.asarray(kickoff < cut))
+        base = p_by_w[w][inside]
+        fam, fr = events.family.to_numpy()[inside], fresh[inside]
+        for i, kk in enumerate(GRID):
+            pred = apply_c6s(base, fam, fr, fits_at(fits, kk))
+            losses[i, inside] = log_loss(pred, y[inside])
+            if kk == k:
+                out[inside] = pred
+        window_of[inside] = j
+        records.append({'origin': origin.isoformat(), 'frozen': origin >= fit_end, 'w': w, 'k': k,
+                        'groups': fits_at(fits, k)})
+    if np.isnan(out).any():
+        raise ValueError('an event before the first origin cannot be calibrated')
+    w, fits = state(fit_end)
+    k = choose_k((window_of >= 0) & np.asarray(kickoff < fit_end))
+    frozen = {'fit_end': fit_end.isoformat(), 'w': w, 'k': k, 'groups': fits_at(fits, k)}
+    return out, records, frozen
+
+
+def fits_at(fits: Dict[str, dict], k: float) -> Dict[str, dict]:
+    return {group: fits[group][k] for group in GROUPS}
