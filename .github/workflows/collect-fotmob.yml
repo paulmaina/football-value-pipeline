@@ -5,8 +5,9 @@ name: Collect FotMob research data
 # of the ten competitions not stored yet, resumed from the league-season checkpoints, following FotMob's default
 # fixtures page into a new season (and trying the next season's page once every match of the current one is
 # played). Tuesdays 02:15 UTC: after the weekend's and Monday's matches, and well before the 05:45 forecast run.
-# Its request budget is 150 unless the backlog needs more: then robots.txt, the fixture pages and the missing matches
-# plus a margin, never above the hard cap of 600 (fotmob_automation_config.json); the override is logged in the run
+# Its request budget is 300 (Paul, 8 Dec 2026; was 150) unless the backlog needs more: then robots.txt, the fixture
+# pages and the missing matches plus a margin, never above the hard cap of 600 (fotmob_automation_config.json); the
+# override is logged in the run
 # summary and in fotmob_collector/data/reports/top_up_report.md. Reaching the budget ends the run normally; the rest
 # waits for next week. The forecast run keeps its own 48-hour look-ahead fresh (scheduled-forecasts.yml, job "FotMob
 # look-ahead refresh"). Manual runs remain for the kept commands (top-up, collect-fixture for repairs,
@@ -19,7 +20,9 @@ name: Collect FotMob research data
 # judges upcoming and recent matches by "current" and the rest by "backfill" and gives both verdicts. After
 # collecting, and before publishing, the team aliases are seeded (exact matches only; the rest listed in
 # fotmob_collector/data/reports/unresolved_teams.md) and the compact export is rewritten from the normalised store;
-# neither makes a request.
+# neither makes a request. The log shows the collector's progress live (8 Dec 2026): a plan line, one line per
+# fixtures page or match (outcome, requests used of the budget, minutes elapsed) and a closing line with the totals
+# and why it stopped; each competition is a foldable group.
 on:
   schedule:
     - cron: '15 2 * * 2'
@@ -71,7 +74,10 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # A top-up at the 600-request hard cap: up to 10 minutes of cool-down, about 3 s a request in recent runs (30 min;
+    # 40 at 4 s), then seeding, export, coverage report and publication (about 5 min). 60 minutes covers it, and a
+    # Tuesday 02:15 run still ends long before the 05:45 forecast run.
+    timeout-minutes: 60
     # One FotMob writer at a time: shared with the forecast run's look-ahead refresh job (scheduled-forecasts.yml).
     concurrency:
       group: fotmob-collection
@@ -90,14 +96,18 @@ jobs:
       # The collector's safeguards stay on: robots.txt is checked before every request (its Crawl-delay is honoured),
       # the disallowed /api/* endpoints are never probed, and it stops on 401/403/429 or any anti-bot challenge.
       # Requests are 1 to 2 seconds apart (1 s plus up to 1 s of random jitter, after each response); slow answers
-      # and server errors widen the gap, 3 failed fixtures in a row or the request budget end the run (150; the
-      # top-up's from its plan, at most 600), and a new collection cannot start within 10 minutes of the last one
+      # and server errors widen the gap, 3 failed fixtures in a row or the request budget end the run (150 for a
+      # manual command; the top-up's from its plan: 300 by default, at most 600), and a new collection cannot start
+      # within 10 minutes of the last one
       # published. It never rotates user agents or uses proxies.
       RESEARCH_RESPECT_ROBOTS: '1'
       RESEARCH_ALLOW_UNOFFICIAL_API: '0'
       RESEARCH_MIN_DELAY_SECONDS: '1.0'
       RESEARCH_REQUEST_JITTER_SECONDS: '1.0'
-      RESEARCH_MAX_REQUESTS: '150'
+      # The top-up (scheduled or manual) starts from 300 (its budget comes from its plan); other commands keep 150.
+      RESEARCH_MAX_REQUESTS: ${{ (inputs.command || 'top-up') == 'top-up' && '300' || '150' }}
+      # Progress lines reach the log as they are written.
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v7
         with:

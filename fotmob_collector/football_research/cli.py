@@ -285,6 +285,11 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+# Commands that fetch pages: they write live progress lines to stderr (football_research.progress).
+PROGRESS_COMMANDS = frozenset({"collect-fixture", "update-fixtures", "collect-league", "collect-upcoming", "top-up",
+                               "refresh-lookahead"})
+
+
 def _build_collector(args: argparse.Namespace) -> ResearchCollector:
     cfg = CollectorConfig.from_env(data_dir=args.data_dir)
     cfg.provider = args.provider
@@ -355,6 +360,9 @@ def main(
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     _apply_lookahead(collector, args)
+    if args.command in PROGRESS_COMMANDS:
+        # Live progress lines on stderr (8 Dec 2026); the JSON result on stdout is unchanged.
+        collector.progress.enabled = True
 
     try:
         if args.command == "capabilities":
@@ -406,6 +414,7 @@ def main(
             if float(minutes) <= 0:
                 raise ValueError("--wall-clock-minutes must be more than 0")
             collector.stop_at = time.monotonic() + float(minutes) * 60
+            collector.progress.start(cap_minutes=float(minutes))
             collector.lookahead_hours = float(settings["hours"])
             result = collector.refresh_lookahead(forecast_file=args.lookahead_file, config=config)
             print(json.dumps({k: v for k, v in result.items() if k != "records"}, indent=2, ensure_ascii=False))

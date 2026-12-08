@@ -1,7 +1,9 @@
 """The FotMob workflows: input validation, publishing, the weekly top-up and the forecast run's look-ahead refresh.
 
 FotMob automated (Paul, 3 Dec 2026): collect-fotmob.yml runs the weekly top-up on a schedule and the kept commands by
-hand; scheduled-forecasts.yml refreshes the 48-hour look-ahead in its own fail-soft job.
+hand; scheduled-forecasts.yml refreshes the 48-hour look-ahead in its own fail-soft job. Budgets, time limits and live
+progress in the log (Paul, 8 Dec 2026): 300 requests and 30 minutes of collecting for the refresh, a 35-minute
+forecast wait, a top-up default budget of 300 (hard cap 600).
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -11,6 +13,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
+import time
 import unittest
 from unittest.mock import patch
 
@@ -533,7 +537,12 @@ class WorkflowTests(unittest.TestCase):
         env = self.flow['jobs']['collect']['env']
         self.assertEqual(env['FOTMOB_COMMAND'], "${{ inputs.command || 'top-up' }}")
         self.assertEqual(env['FOTMOB_WAIT_COOL_DOWN'], "${{ github.event_name == 'schedule' }}")
-        self.assertLessEqual(int(self.flow['jobs']['collect']['timeout-minutes']), 45)  # done before 05:45
+        # A top-up at the hard cap fits (up to 10 minutes of cool-down, 600 requests at about 3 s each in recent runs,
+        # about 5 minutes of seeding, export, coverage report and publication) and a 02:15 run ends before 05:45.
+        timeout = int(self.flow['jobs']['collect']['timeout-minutes'])
+        config = json.loads((REPO/'fotmob_automation_config.json').read_text(encoding='utf-8'))
+        self.assertGreater(timeout, fotmob_run_args.COOL_DOWN_MINUTES + config['top_up']['hard_cap'] * 3 / 60 + 5)
+        self.assertLessEqual(timeout, 60)
 
     def test_one_fotmob_writer_at_a_time_in_a_shared_concurrency_group(self):
         top_up = self.flow['jobs']['collect']['concurrency']
@@ -552,8 +561,18 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(job['env']['RESEARCH_ALLOW_UNOFFICIAL_API'], '0')
             self.assertEqual((job['env']['RESEARCH_MIN_DELAY_SECONDS'], job['env']['RESEARCH_REQUEST_JITTER_SECONDS']),
                              ('1.0', '1.0'))
-            self.assertEqual(job['env']['RESEARCH_MAX_REQUESTS'], '150')
+            self.assertEqual(job['env']['PYTHONUNBUFFERED'], '1')  # progress lines reach the log as they are written
             self.assertEqual(job['if'], "github.ref == 'refs/heads/main'")
+        # Paul, 8 Dec 2026: the refresh and the top-up start from 300 requests (fotmob_automation_config.json); manual
+        # commands other than the top-up keep 150 (fotmob_run_args passes --max-requests 150 to them).
+        config = json.loads((REPO/'fotmob_automation_config.json').read_text(encoding='utf-8'))
+        self.assertEqual(self.forecasts['jobs']['fotmob']['env']['RESEARCH_MAX_REQUESTS'],
+                         str(config['lookahead_refresh']['budget']))
+        self.assertEqual(self.flow['jobs']['collect']['env']['RESEARCH_MAX_REQUESTS'],
+                         "${{ (inputs.command || 'top-up') == 'top-up' && '%d' || '150' }}"
+                         % config['top_up']['default_budget'])
+        self.assertEqual((config['lookahead_refresh']['budget'], config['top_up']['default_budget'],
+                          config['top_up']['hard_cap']), (300, 300, 600))
         self.assertEqual(self.flow['permissions']['contents'], 'write')
 
     def test_the_kept_commands_reach_the_validator_and_the_coverage_profile_reaches_the_report(self):
@@ -619,19 +638,30 @@ class ForecastRefreshWorkflowTests(unittest.TestCase):
         step = next(s for s in job['steps'] if s.get('name') == 'Refresh the FotMob look-ahead (fail soft)')
         self.assertEqual(step['run'], 'python fotmob_refresh.py refresh')
         self.assertEqual(step['continue-on-error'], 'true')
-        cap = float(self.settings['wall_clock_minutes']) + fotmob_refresh.COLLECTOR_GRACE_SECONDS / 60
-        self.assertLess(cap, float(step['timeout-minutes']))
-        self.assertLessEqual(float(step['timeout-minutes']), float(job['timeout-minutes']))
-        self.assertLessEqual(float(job['timeout-minutes']), float(self.settings['forecast_wait_minutes']))
+        self.assertEqual((float(self.settings['wall_clock_minutes']), float(self.settings['forecast_wait_minutes'])),
+                         (30, 35))  # Paul, 8 Dec 2026
+        # The step outlasts 30 minutes of collecting, the collector's grace for a request in flight, then the alias
+        # seeding, export and publication; and a publication that starts just before the deadline (the run's start
+        # plus forecast_wait_minutes less one) has time to push. The job outlasts the step (checkout, setup, artifact).
+        collecting = float(self.settings['wall_clock_minutes']) + fotmob_refresh.COLLECTOR_GRACE_SECONDS / 60
+        step_minutes, job_minutes = float(step['timeout-minutes']), float(job['timeout-minutes'])
+        self.assertGreater(step_minutes, collecting + fotmob_refresh.POST_COLLECTION_MINUTES)
+        self.assertGreaterEqual(step_minutes,
+                                float(self.settings['forecast_wait_minutes']) - 1 + fotmob_refresh.PUBLISH_MINUTES)
+        self.assertGreater(job_minutes, step_minutes)
+        self.assertEqual(job['env']['PYTHONUNBUFFERED'], '1')
 
     def test_the_forecast_job_does_not_need_the_fotmob_job_and_waits_at_most_its_cap(self):
         job = self.flow['jobs']['collect']
         self.assertNotIn('needs', job)
         names = [s.get('name') for s in job['steps']]
-        wait_step = job['steps'][names.index('Wait for the FotMob look-ahead refresh (at most 15 minutes)')]
+        wait_step = job['steps'][names.index('Wait for the FotMob look-ahead refresh (at most 35 minutes)')]
         self.assertEqual(wait_step['run'], 'python fotmob_refresh.py wait')
         self.assertEqual(wait_step['continue-on-error'], 'true')
-        self.assertEqual(float(self.settings['forecast_wait_minutes']), 15)
+        self.assertEqual(wait_step['env'], {'PYTHONUNBUFFERED': '1'})
+        self.assertEqual(float(self.settings['forecast_wait_minutes']), 35)
+        # The wait ends itself (and prints its final line) before the step's timeout, and never much later than 35.
+        self.assertGreater(float(wait_step['timeout-minutes']), float(self.settings['forecast_wait_minutes']))
         self.assertLessEqual(float(wait_step['timeout-minutes']), float(self.settings['forecast_wait_minutes']) + 1)
         # The wait comes before the forecast fetches main, so a refresh that finished in time is on main.
         self.assertLess(names.index(wait_step['name']), names.index('Generate, capture, grade and publish on latest main'))
@@ -766,11 +796,11 @@ class RefreshDriverTests(unittest.TestCase):
         fotmob_refresh.refresh(self.repo, self.settings, runner=run, publisher=self.publisher, now=self.now)
         argv = seen['argv'][3:]
         self.assertEqual(argv[:1], ['refresh-lookahead'])
-        for flag, value in (('--max-requests', '150'), ('--wall-clock-minutes', '10'), ('--lookahead-hours', '48'),
+        for flag, value in (('--max-requests', '300'), ('--wall-clock-minutes', '30'), ('--lookahead-hours', '48'),
                             ('--delay', '1.0'), ('--jitter', '1.0'),
                             ('--lookahead-file', '../football_output_v2/raw/all_leagues_predictions.csv')):
             self.assertEqual(argv[argv.index(flag) + 1], value, flag)
-        self.assertEqual(seen['timeout'], 10 * 60 + fotmob_refresh.COLLECTOR_GRACE_SECONDS)
+        self.assertEqual(seen['timeout'], 30 * 60 + fotmob_refresh.COLLECTOR_GRACE_SECONDS)
 
 
 class ForecastWaitTests(unittest.TestCase):
@@ -786,8 +816,10 @@ class ForecastWaitTests(unittest.TestCase):
                 raise state
             return {'jobs': [] if state is None else [{'name': fotmob_refresh.JOB_NAME, 'status': state[0],
                                                        'conclusion': state[1]}]}
+        self.status = []
         line = fotmob_refresh.wait(self.settings, fetch=fetch, clock=lambda: clock[0],
-                                   sleep=lambda s: clock.__setitem__(0, clock[0] + s), poll=60)
+                                   sleep=lambda s: clock.__setitem__(0, clock[0] + s), poll=60,
+                                   report=self.status.append)
         return line, clock[0]
 
     def test_goes_ahead_as_soon_as_the_job_finishes(self):
@@ -798,7 +830,8 @@ class ForecastWaitTests(unittest.TestCase):
     def test_never_waits_longer_than_the_cap(self):
         line, waited = self.wait([('queued', None)] * 100)
         self.assertEqual(waited, 15 * 60)
-        self.assertTrue(line.startswith('FotMob: not refreshed (job still queued after 15 minutes)'), line)
+        self.assertTrue(line.startswith('FotMob: not refreshed (wait timed out: job still queued after 15 minutes)'),
+                        line)
 
     def test_a_missing_job_or_an_unreadable_state_does_not_hold_the_forecast(self):
         import urllib.error
@@ -817,6 +850,155 @@ class ForecastWaitTests(unittest.TestCase):
         started = datetime(2026, 12, 5, 6, 0, tzinfo=timezone.utc)
         fallback = fotmob_refresh.publish_deadline(self.settings, fetch=lambda: {}, started=started)
         self.assertEqual(fallback, started + timedelta(minutes=14))
+
+
+class WaitStatusTests(unittest.TestCase):
+    """The forecast job's wait prints a status line about every 30 seconds and a final line (8 Dec 2026)."""
+    settings = {'forecast_wait_minutes': 35}
+
+    def wait(self, states):
+        clock = [0.0]
+        states = iter(states)
+        status = []
+
+        def fetch():
+            state = next(states)
+            if isinstance(state, BaseException):
+                raise state
+            return {'jobs': [{'name': fotmob_refresh.JOB_NAME, 'status': state[0], 'conclusion': state[1]}]}
+        line = fotmob_refresh.wait(self.settings, fetch=fetch, clock=lambda: clock[0],
+                                   sleep=lambda s: clock.__setitem__(0, clock[0] + s), report=status.append)
+        return line, clock[0], status
+
+    def test_status_every_30_seconds_then_finished(self):
+        line, waited, status = self.wait([('in_progress', None)] * 28 + [('completed', 'success')])
+        self.assertEqual(waited, 28 * fotmob_refresh.POLL_SECONDS)  # 7 minutes
+        self.assertEqual(len(status), 13)  # 0m30s .. 6m30s
+        self.assertEqual(status[0], 'FotMob look-ahead still running: 0m30s of 35m')
+        self.assertEqual(status[-1], 'FotMob look-ahead still running: 6m30s of 35m')
+        self.assertEqual(line, 'FotMob refresh: job finished (success) after 420 s; the forecast goes ahead')
+
+    def test_timed_out_after_35_minutes_exactly(self):
+        line, waited, status = self.wait([('queued', None)] * 1000)
+        self.assertEqual(waited, 35 * 60)
+        self.assertEqual(status[-1], 'FotMob look-ahead still queued: 34m30s of 35m')
+        self.assertEqual(len(status), 69)
+        self.assertTrue(line.startswith('FotMob: not refreshed (wait timed out: job still queued after 35 minutes)'),
+                        line)
+
+    def test_unreadable_state_is_said_while_waiting_and_at_the_end(self):
+        line, waited, status = self.wait([OSError('network')] * 1000)
+        self.assertEqual(waited, 35 * 60)
+        self.assertEqual(status[0], 'FotMob look-ahead still in an unreadable state, retrying: 0m30s of 35m')
+        self.assertIn('wait timed out: job state unreadable: network after 35 minutes', line)
+
+    def test_main_prints_the_status_lines_and_the_final_line(self):
+        printed = []
+        states = iter([('in_progress', None)] * 3 + [('completed', 'success')])
+        with patch.object(fotmob_refresh, 'job_state', lambda fetch=None: next(states)), \
+                patch.object(fotmob_refresh, 'POLL_SECONDS', 0.01), patch.object(fotmob_refresh, 'STATUS_SECONDS', 0.0), \
+                patch('builtins.print', lambda *a, **k: printed.append(' '.join(map(str, a)))), \
+                patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': ''}):
+            self.assertEqual(fotmob_refresh.main(['wait', '--repo', str(REPO)]), 0)
+        self.assertTrue(printed[0].startswith('FotMob look-ahead still running: 0m'), printed)
+        self.assertTrue(printed[-1].startswith('FotMob refresh: job finished (success)'), printed)
+
+
+class StreamingTests(unittest.TestCase):
+    """fotmob_refresh passes the collector's stderr to the log as it arrives; stdout stays the JSON result."""
+    CHILD = textwrap.dedent('''
+        import sys, time
+        for i in range(3):
+            print(f"FotMob progress {i}", file=sys.stderr, flush=True)
+            time.sleep(0.3)
+        time.sleep(1.5)
+        print('{"refresh": {"status": "fresh", "plan": {"counts": {"fresh": 2}}}, "aborted_reason": null}')
+    ''')
+
+    def test_lines_arrive_in_order_before_the_process_ends_and_the_json_parses(self):
+        seen = []
+        done = fotmob_refresh.stream_run([sys.executable, '-c', self.CHILD], timeout=60,
+                                         echo=lambda line: seen.append((line, time.monotonic())))
+        ended = time.monotonic()
+        self.assertEqual([line for line, _ in seen], ['FotMob progress 0', 'FotMob progress 1', 'FotMob progress 2'])
+        for _, at in seen:
+            self.assertLess(at, ended - 1.0)  # shown while the collector was still running
+        self.assertEqual(done.returncode, 0)
+        self.assertEqual(json.loads(done.stdout)['refresh']['status'], 'fresh')
+        self.assertIn('FotMob progress 2', done.stderr)  # kept for the error tail
+
+    def test_a_timeout_kills_the_collector_and_raises_as_run_does(self):
+        started = time.monotonic()
+        with self.assertRaises(subprocess.TimeoutExpired):
+            fotmob_refresh.stream_run([sys.executable, '-c', 'import time; time.sleep(60)'], timeout=1,
+                                      echo=lambda line: None)
+        self.assertLess(time.monotonic() - started, 30)
+
+    def test_a_refresh_streams_the_collector_and_logs_its_own_steps(self):
+        """End to end with a stand-in collector package: progress lines first, then each step's start and end."""
+        with tempfile.TemporaryDirectory() as temp:
+            repo = Path(temp)
+            package = repo/'fotmob_collector'/'football_research'
+            package.mkdir(parents=True)
+            (package/'__init__.py').write_text('')
+            (package/'fotmob_research.py').write_text(textwrap.dedent('''
+                import json, sys, time
+                command = sys.argv[1]
+                if command == 'refresh-lookahead':
+                    print('FotMob plan: 2 fixtures in the next 48 h', file=sys.stderr, flush=True)
+                    for n in (1, 2):
+                        time.sleep(0.2)
+                        print(f'FotMob 05:46:1{n}Z | capture {n}/2 | EPL | captured, lineup predicted', file=sys.stderr,
+                              flush=True)
+                    print('FotMob closing: captured 2 | stopped: done', file=sys.stderr, flush=True)
+                    print(json.dumps({'refresh': {'status': 'refreshed', 'plan': {},
+                                                  'upcoming': {'prematch_captures': ['1', '2']}, 'finished_fetched': []},
+                                      'aborted_reason': None, 'errors': []}))
+                else:
+                    print(f'{command} working', file=sys.stderr, flush=True)
+                    print('{}')
+            '''))
+            data = repo/'fotmob_collector'/'data'
+            data.mkdir()
+            (data/'index.json').write_text(json.dumps({'updated_at_utc': '2026-12-05T01:00:00Z'}))
+            logged, published = [], []
+            with patch.object(fotmob_refresh, 'log', logged.append), patch.dict(os.environ, {'GITHUB_ACTIONS': 'true'}):
+                line = fotmob_refresh.refresh(repo, fotmob_refresh.load_settings(),
+                                              publisher=lambda repo, run_kind: published.append(run_kind) or True,
+                                              now=datetime(2026, 12, 5, 5, 50, tzinfo=timezone.utc),
+                                              deadline=datetime.now(timezone.utc) + timedelta(minutes=10))
+        self.assertEqual(line, 'FotMob: refreshed (2 pre-kickoff captures, 0 finished matches; published)')
+        self.assertEqual(published, ['refresh'])
+        def index(prefix):
+            return next(i for i, entry in enumerate(logged) if entry.startswith(prefix))
+        order = [index('FotMob refresh-lookahead: started'), index('FotMob plan: 2 fixtures'),
+                 index('FotMob 05:46:11Z | capture 1/2'), index('FotMob 05:46:12Z | capture 2/2'),
+                 index('FotMob closing: captured 2'), index('FotMob refresh-lookahead: finished (exit 0) after'),
+                 index('FotMob seed-team-aliases: started'), index('::group::FotMob seeding the team aliases'),
+                 index('seed-team-aliases working'), index('FotMob seed-team-aliases: finished (exit 0) after'),
+                 index('FotMob export-features: started'), index('export-features working'),
+                 index('FotMob export-features: finished (exit 0) after'), index('FotMob publish: started'),
+                 index('::group::FotMob publishing to main'), index('FotMob publish: finished in')]
+        self.assertEqual(order, sorted(order))
+        self.assertEqual(sum(e.startswith('::group::') for e in logged), logged.count('::endgroup::'))
+
+    def test_past_the_deadline_the_store_is_not_read_again(self):
+        calls = []
+
+        def run(argv, **kwargs):
+            calls.append(argv[3])
+            return subprocess.CompletedProcess(argv, 0, json.dumps({'refresh': {'status': 'refreshed', 'plan': {}},
+                                                                    'errors': []}), '')
+        with tempfile.TemporaryDirectory() as temp, patch.object(fotmob_refresh, 'log', lambda line: None):
+            data = Path(temp)/'fotmob_collector'/'data'
+            data.mkdir(parents=True)
+            (data/'index.json').write_text(json.dumps({'updated_at_utc': '2026-12-05T01:00:00Z'}))
+            line = fotmob_refresh.refresh(Path(temp), fotmob_refresh.load_settings(), runner=run,
+                                          publisher=lambda *a, **k: self.fail('published after the deadline'),
+                                          now=datetime(2026, 12, 5, 5, 50, tzinfo=timezone.utc),
+                                          deadline=datetime.now(timezone.utc) - timedelta(seconds=1))
+        self.assertIn('finished after the forecast stopped waiting; nothing published', line)
+        self.assertEqual(calls, ['refresh-lookahead'])  # no seeding or export once nothing can be published
 
 
 class CheckoutDepthTests(unittest.TestCase):
