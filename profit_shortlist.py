@@ -180,11 +180,31 @@ def annotate(row, item, now, cost, rule=RULE):
 def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
     """NO_LOSS_COLUMNS for one offer; the ranking metric goes into rank_probability and predicted_probability."""
     import hashlib
+    import research_no_loss_live as nll
     item.update({column: None for column in NO_LOSS_COLUMNS})
+    # C6S2 (Phase 12 B8, 8 Dec 2026): a forecast frozen with its block is read through it for these columns only;
+    # research_p_* stay C6's (the master's research view). Without a block nothing differs, columns included.
+    block = nll.active_block(evidence)
+    view = None
+    if block is not None:
+        item.update(research_no_loss_model=nll.ROLLBACK, research_no_loss_group=block.get('group'),
+                    research_no_loss_probability_c6=None)
+        if probs is not None and no_loss_market(item):
+            try:
+                view = nll.no_loss_view(block, item, probs)
+            except (ValueError, TypeError, KeyError):
+                view = None
     if probs is not None and price is not None:
-        mass = np.array([probs['p_' + k] for k in ('win', 'half_win', 'push', 'half_loss', 'loss')])
+        kinds = ('win', 'half_win', 'push', 'half_loss', 'loss')
+        mass = np.array([probs['p_' + k] for k in kinds])
         returns = np.array([price-1, (price-1)/2, 0, -.5, -1]) - cost
         no_loss = float(mass[returns >= -1e-12].sum())
+        if block is not None:
+            item['research_no_loss_probability_c6'] = no_loss
+        if view is not None:
+            mass = np.array([view[0]['p_' + k] for k in kinds])
+            no_loss = nll.calibrated(float(mass[returns >= -1e-12].sum()), view[2], view[1])
+            item['research_no_loss_model'] = nll.VERSION
         expected = float(mass @ returns)
         item.update(research_no_loss_probability=no_loss,
                     research_positive_return_probability=float(mass[returns > 1e-12].sum()),

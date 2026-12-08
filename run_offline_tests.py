@@ -11,7 +11,10 @@ def main(argv=None):
     parser.add_argument('--model-self-test', action='store_true')
     args = parser.parse_args(argv)
     repo = Path(__file__).resolve().parent
-    with patch.object(quote_policy, 'CONFIG', repo/'tests'/'offline_quote_policy.json'):
+    import research_no_loss_live
+    # C6S2 held at C6, as tests/__init__.py holds it (a missing switch file reads as C6).
+    with patch.object(quote_policy, 'CONFIG', repo/'tests'/'offline_quote_policy.json'), \
+            patch.object(research_no_loss_live, 'CONFIG', repo/'tests'/'research_config.offline-absent.json'):
         if args.model_self_test:
             from football_value_pipeline_v2_standalone import self_test
             self_test()
