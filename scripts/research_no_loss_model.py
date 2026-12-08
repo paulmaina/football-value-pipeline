@@ -612,6 +612,18 @@ def level_report() -> str:
              '2026). Events, prices and base models are B2\'s. Gains are C6 minus variant (positive: the variant is '
              'better).', '',
              f"**Outcome: {choice['outcome']}.** Qualified: {', '.join(choice['qualified']) or 'none'}.", '',
+             '## Reading the result', '',
+             '- C6-NL0 corrects the levels. Every family is within 1.3 points of observed in both periods; C6 is up '
+             'to 4.9 points low on AH 0 and minus lines and on wins.',
+             '- C6-NL0 is better than C6 on no-loss log loss in both periods, with 95% intervals clear of zero, but '
+             'the 97.5% interval of its development gain reaches -0.00012, so it fails (1).',
+             '- C6-NL0 also fails (3) on development: its walk-forward intercepts change between windows, which makes '
+             'its pooled slopes 0.004 to 0.04 flatter than those of C6. On validation, with one frozen intercept per '
+             'family, its slopes equal those of C6 and it passes.',
+             '- C6F2xg-NL0 passes on development. On validation its slopes are flatter than those of C6 in three families '
+             '(AH plus 0.62 against 0.64, AH 0 and minus 0.81 against 0.82, 1X/X2 0.64 against 0.66), so it fails '
+             '(3). Its validation 95% intervals include zero.',
+             '- Under the rule nothing qualifies, so no forward holdout declaration is written and C6 stays.', '',
              '## Choice rule', '',
              '| Variant | (1) Development gain, no-loss log loss | Bonferroni low (97.5%) | (1) | (2) Validation gain | '
              '(2) | (3) Level and slope dev / val | Qualifies |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
