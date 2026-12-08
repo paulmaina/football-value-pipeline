@@ -1,15 +1,94 @@
 {
-  "already_complete_fixtures": 1,
-  "checked_at_utc": "2026-12-08T17:40:13.257856+00:00",
+  "already_complete_fixtures": 0,
+  "checked_at_utc": "2026-12-08T19:54:28.008202+00:00",
   "coverage_checks": [
     {
-      "event_id": "1641055087",
-      "missing_required_quotes": [
-        {
-          "bookmaker": "pinnacle",
-          "selection": "Asian Handicap Away +3.25"
-        }
+      "event_id": "1641079454",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
       ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1641136611",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1641139863",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1641065511",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1641066452",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1641136613",
+      "missing_required_quotes": [],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
+    },
+    {
+      "event_id": "1641136066",
+      "missing_required_quotes": [],
       "requested_markets": [
         "alternate_spreads",
         "draw_no_bet",
@@ -23,14 +102,14 @@
     }
   ],
   "daily_request_cap": 100,
-  "daily_requests": 10,
-  "eligible_fixtures": 2,
+  "daily_requests": 24,
+  "eligible_fixtures": 7,
   "errors": [],
   "reason": "CHECKED_ELIGIBLE_FIXTURES",
-  "request_limit": 8,
-  "requests": 1,
-  "reservation_allowance": 10,
-  "reservation_id": "actions-48115939341-1-1",
-  "reservation_used": 3,
-  "written": 1
+  "request_limit": 21,
+  "requests": 7,
+  "reservation_allowance": 21,
+  "reservation_id": "actions-48115939341-1-2",
+  "reservation_used": 7,
+  "written": 7
 }

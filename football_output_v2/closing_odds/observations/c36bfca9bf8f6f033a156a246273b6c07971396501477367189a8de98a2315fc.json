@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Club Brugge",
+    "home_team": "Napoli",
+    "kickoff_utc": "2026-12-08T20:00:00+00:00",
+    "league": "UEFA Champions League",
+    "odds_event_id": "1641136066"
+  },
+  "observed_at_utc": "2026-12-08T19:54:36.438896+00:00",
+  "payload": {
+    "away_team": "Club Brugge",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-08T19:54:35Z",
+            "outcomes": [
+              {
+                "name": "Napoli",
+                "price": 1.7299
+              },
+              {
+                "name": "Club Brugge",
+                "price": 4.35
+              },
+              {
+                "name": "Draw",
+                "price": 4.37
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-08T19:54:35Z",
+            "outcomes": [
+              {
+                "name": "Napoli",
+                "point": -0.75,
+                "price": 1.9259
+              },
+              {
+                "name": "Club Brugge",
+                "point": 0.75,
+                "price": 2.0
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-08T19:54:35Z",
+            "outcomes": [
+              {
+                "name": "Napoli",
+                "point": -1.75,
+                "price": 3.29
+              },
+              {
+                "name": "Napoli",
+                "point": -1.5,
+                "price": 2.75
+              },
+              {
+                "name": "Napoli",
+                "point": -1.25,
+                "price": 2.47
+              },
+              {
+                "name": "Napoli",
+                "point": -1.0,
+                "price": 2.19
+              },
+              {
+                "name": "Napoli",
+                "point": -0.5,
+                "price": 1.7299
+              },
+              {
+                "name": "Napoli",
+                "point": -0.25,
+                "price": 1.5435
+              },
+              {
+                "name": "Napoli",
+                "point": 0.0,
+                "price": 1.3509
+              },
+              {
+                "name": "Napoli",
+                "point": 0.25,
+                "price": 1.2907
+              },
+              {
+                "name": "Club Brugge",
+                "point": 1.75,
+                "price": 1.3704
+              },
+              {
+                "name": "Club Brugge",
+                "point": 1.5,
+                "price": 1.4926
+              },
+              {
+                "name": "Club Brugge",
+                "point": 1.25,
+                "price": 1.5988
+              },
+              {
+                "name": "Club Brugge",
+                "point": 1.0,
+                "price": 1.7519
+              },
+              {
+                "name": "Club Brugge",
+                "point": 0.5,
+                "price": 2.21
+              },
+              {
+                "name": "Club Brugge",
+                "point": 0.25,
+                "price": 2.62
+              },
+              {
+                "name": "Club Brugge",
+                "point": 0.0,
+                "price": 3.41
+              },
+              {
+                "name": "Club Brugge",
+                "point": -0.25,
+                "price": 3.87
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-08T19:54:35Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.5,
+                "price": 1.8696
+              },
+              {
+                "name": "Under",
+                "point": 3.5,
+                "price": 2.0
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-08T20:00:00Z",
+    "home_team": "Napoli",
+    "id": "1641136066",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_champs_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7299,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5661831152798,
+      "selection": "home",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.37,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.21639208860602394,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.35,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.21742479611417606,
+      "selection": "away",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9259,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.87,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.62,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7519,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5988,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4926,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3704,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.29,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.75,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.47,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7299,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3509,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2907,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5177259970364217,
+      "selection": "over_3_5",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.48227400296357825,
+      "selection": "under_3_5",
+      "updated_at_utc": "2026-12-08T19:54:35+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
