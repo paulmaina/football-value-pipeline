@@ -1,0 +1,27 @@
+{
+ "candidates": {
+  "C6-NL0": {
+   "development_gain": 0.0010052710264672306,
+   "bonferroni_low": -0.00011853494044271909,
+   "1_development_clear": false,
+   "3_check_development": false,
+   "validation_gain": 0.0016446131596015634,
+   "2_validation_not_negative": true,
+   "3_check_validation": true,
+   "qualifies": false
+  },
+  "C6F2xg-NL0": {
+   "development_gain": 0.003398070159394862,
+   "bonferroni_low": 0.0005933141844039119,
+   "1_development_clear": true,
+   "3_check_development": true,
+   "validation_gain": 0.0016046436849726964,
+   "2_validation_not_negative": true,
+   "3_check_validation": false,
+   "qualifies": false
+  }
+ },
+ "qualified": [],
+ "chosen": null,
+ "outcome": "none qualifies: C6 stays; report and STOP"
+}

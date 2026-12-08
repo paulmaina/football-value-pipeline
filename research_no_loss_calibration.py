@@ -13,6 +13,10 @@ Fits are unpenalised logistic maximum likelihood, walk-forward: at each fold ori
 kicked off before the origin and before the fit end count, and a family with fewer than MIN_EVENTS such events is the
 identity (a = 0, b = 1). From the first origin on or after the fit end every family uses the fit on all events before
 the fit end. Only the no-loss probability changes; the settlement distribution behind it does not.
+
+`no-loss-calibration-level-v1` (Phase 12 step B7, evaluation/research_no_loss_model/level_rule.md, fixed before any
+figure): the same step with the slope fixed at 1, p' = sigmoid(a_f + logit p), one intercept per family
+(`level_only=True`); the same families, walk-forward, minimum and freeze.
 """
 from __future__ import annotations
 
@@ -23,6 +27,7 @@ import pandas as pd
 from scipy.optimize import minimize
 
 VERSION = 'no-loss-calibration-v1'
+LEVEL_VERSION = 'no-loss-calibration-level-v1'
 FAMILIES = ('ah_plus', 'ah_zero_minus', 'win', 'dc')
 MIN_EVENTS = 500
 EPS = 1e-6
@@ -70,23 +75,43 @@ def fit(p, y) -> Tuple[float, float]:
     return float(result.x[0]), float(result.x[1])
 
 
-def fit_families(events: pd.DataFrame, min_events: int = MIN_EVENTS) -> Dict[str, dict]:
-    """(a, b) per family from `events` (columns family, p, y); the identity below `min_events`."""
+def fit_level(p, y) -> Tuple[float, float]:
+    """Unpenalised logistic MLE of the intercept alone, logit p an offset (slope fixed at 1); from a = 0."""
+    x, y = logit(p), np.asarray(y, float)
+
+    def loss(beta):
+        eta = beta[0] + x
+        return float(np.mean(np.logaddexp(0, eta) - y * eta))
+
+    def grad(beta):
+        return np.array([(1 / (1 + np.exp(-(beta[0] + x))) - y).mean()])
+
+    result = minimize(loss, np.zeros(1), jac=grad, method='BFGS', options={'gtol': 1e-10, 'maxiter': 1000})
+    if not np.all(np.isfinite(result.x)):
+        raise ValueError('no-loss level fit diverged')
+    return float(result.x[0]), 1.0
+
+
+def fit_families(events: pd.DataFrame, min_events: int = MIN_EVENTS, level_only: bool = False) -> Dict[str, dict]:
+    """(a, b) per family from `events` (columns family, p, y); the identity below `min_events`. With `level_only`
+    the slope is fixed at 1 and only a is fitted."""
+    method = fit_level if level_only else fit
     out = {}
     for name in FAMILIES:
         part = events.loc[events.family.eq(name)]
-        params = fit(part.p, part.y) if len(part) >= min_events else IDENTITY
+        params = method(part.p, part.y) if len(part) >= min_events else IDENTITY
         out[name] = {'a': params[0], 'b': params[1], 'events': int(len(part)), 'identity': len(part) < min_events}
     return out
 
 
 def walk_forward(events: pd.DataFrame, origins: Sequence[pd.Timestamp], fit_end: pd.Timestamp,
-                 min_events: int = MIN_EVENTS) -> Tuple[np.ndarray, list]:
+                 min_events: int = MIN_EVENTS, level_only: bool = False) -> Tuple[np.ndarray, list]:
     """Calibrated p for every event, and the fits per window.
 
     `events`: columns kickoff (Timestamp), family, p (the base model's no-loss probability) and y (1 when the bet
     did not lose). `origins`: the fold boundaries in order; an event is calibrated by the fit at the last origin at or
-    before its kickoff. From the first origin on or after `fit_end`, the fit on every event before `fit_end`."""
+    before its kickoff. From the first origin on or after `fit_end`, the fit on every event before `fit_end`.
+    `level_only`: the slope fixed at 1 (no-loss-calibration-level-v1)."""
     events = events.reset_index(drop=True)
     kickoff = pd.DatetimeIndex(events.kickoff)
     origins = sorted(pd.Timestamp(o) for o in origins)
@@ -98,10 +123,10 @@ def walk_forward(events: pd.DataFrame, origins: Sequence[pd.Timestamp], fit_end:
             continue
         if origin >= fit_end:
             if frozen is None:
-                frozen = fit_families(events.loc[kickoff < fit_end], min_events)
+                frozen = fit_families(events.loc[kickoff < fit_end], min_events, level_only)
             params = frozen
         else:
-            params = fit_families(events.loc[kickoff < origin], min_events)
+            params = fit_families(events.loc[kickoff < origin], min_events, level_only)
         fits.append({'origin': origin.isoformat(), 'frozen': origin >= fit_end, 'families': params})
         for name in FAMILIES:
             rows = inside[events.family.to_numpy()[inside] == name]
