@@ -2322,7 +2322,28 @@
     }
   },
   "rejected_observation_files": [],
-  "reviewed_at_utc": "2026-12-08T01:21:30.758657+00:00",
+  "research_rule_review": {
+    "baseline_rule": "local-research-profit-120-200-dc12-v3",
+    "eligible": false,
+    "live": {
+      "fixtures": 0,
+      "picks": 0,
+      "weeks": 0
+    },
+    "live_rule": "local-research-no-loss-120-200-v1",
+    "message": null,
+    "rule": "After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.",
+    "runs": {},
+    "status": "collecting (0 of 150 graded fixtures, 0 of 3 weeks)",
+    "switch_back": false,
+    "v3_replayed": {
+      "fixtures": 0,
+      "picks": 0,
+      "weeks": 0
+    },
+    "version": "research-rule-review-v1"
+  },
+  "reviewed_at_utc": "2026-12-08T02:45:16.551540+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {

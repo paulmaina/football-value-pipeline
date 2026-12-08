@@ -52209,7 +52209,7 @@
         "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
         "observations": 655,
         "rejected_files": [],
-        "reviewed_at_utc": "2026-12-08T01:21:30.758657+00:00",
+        "reviewed_at_utc": "2026-12-08T02:45:16.551540+00:00",
         "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
         "version": "local-closing-quotes-v4"
       },
@@ -52242,7 +52242,7 @@
       },
       "experiment_capture_counts": {},
       "forecast_freshness": {
-        "age_hours": 0.014503370555555554,
+        "age_hours": 1.4105569491666667,
         "generated_at_utc": "2026-12-08T01:20:38.546523+00:00",
         "status": "WITHIN_24_HOURS",
         "upcoming_fixture_count": 42
@@ -52261,7 +52261,7 @@
         "unknown_kickoff_count": 0,
         "upcoming_kickoff_count": 14
       },
-      "reviewed_at_utc": "2026-12-08T01:21:30.758657+00:00",
+      "reviewed_at_utc": "2026-12-08T02:45:16.551540+00:00",
       "selection_policy_groups": {
         "48h-ah-price-edge-cagey-v28": {
           "brier": 0.207235,
@@ -52656,11 +52656,11 @@
           "current_source_health": {
             "added_matches": 0,
             "cache_hash_verified": true,
-            "checked_at_utc": "2026-12-08T01:19:50.928658+00:00",
+            "checked_at_utc": "2026-12-08T02:27:17.813898+00:00",
             "completed_matches": 90,
             "corrected_scores": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-            "download_age_hours": 0.027730555277777777,
+            "download_age_hours": 0.299649345,
             "download_status": "VERIFIED_LIVE",
             "latest_completed_date": "2026-11-25",
             "latest_completed_utc": "2026-11-25T20:00:00+00:00",
@@ -52718,7 +52718,7 @@
               }
             },
             "status": "VERIFIED_WITHIN_24_HOURS",
-            "verified_at_utc": "2026-12-08T01:21:30.758657+00:00"
+            "verified_at_utc": "2026-12-08T02:45:16.551540+00:00"
           },
           "days_since_latest_result": 12,
           "diagnostics_sha256": "28f3f2845f45e66d3589c45c48d9a16ccedf558a2c2c5fd59bcf9395b7fb7662",

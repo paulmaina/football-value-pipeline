@@ -24,7 +24,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 276 graded picks with mean CLV -2.04% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-08T01:21:30.758657+00:00. Frozen v27 picks: 733.
+Reviewed 2026-12-08T02:45:16.551540+00:00. Frozen v27 picks: 733.
 
 **Mean CLV vs Pinnacle close:** -2.04% ± 0.47% (n=276). **Flat-stake profit per bet:** -0.36% ± 5.16% (n=714).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -170,6 +170,17 @@ Six picks drawn at random from each run's master (4 Asian handicap, 2 home win /
 |---|---|---|---|---|---|
 | Lucky_Picks | 0 | — | — | n/a (0) | n/a (0) |
 | master, same runs | 0 | — | — | n/a (0) | n/a (0) |
+
+## Research shortlist: no-loss rule against v3 replayed on the same runs
+
+Live rule local-research-no-loss-120-200-v1 since Phase 12 step A4; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
+
+Status: **collecting (0 of 150 graded fixtures, 0 of 3 weeks)**. Runs: none yet.
+
+| list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
+|---|---|---|---|---|---|---|---|
+| no-loss rule (live) | 0 | 0 | 0 | n/a | n/a | n/a | n/a |
+| v3 (replayed) | 0 | 0 | 0 | n/a | n/a | n/a | n/a |
 
 ## Heads-up vs losses
 
