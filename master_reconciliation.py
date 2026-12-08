@@ -95,20 +95,32 @@ COLUMNS = ['new_master_rank', 'new_master_tier', 'new_master_step', 'new_master_
 # Written after the identity columns only where the run's decision rows carry it (runs that record the totals-line
 # fallback switch), so every earlier run, and the pre-release output live "old" restores, keeps COLUMNS exactly.
 FIT_COLUMNS = ['fit_totals_line']
+# C6S2 everywhere (9 Dec 2026): where the run's decision rows were priced through the research view (research_model),
+# the research no-loss, gap, gap check and labels above are C6S2's (research_no_loss_live.view_no_loss); these raw
+# columns keep the research model of the row and C6's classification beside them (classify on c6_research_p_*).
+# Written last, only for such runs; never in the readable master (master_readable.COLUMNS).
+VIEW_COLUMNS = ['research_model', 'c6_research_no_loss_probability', 'c6_gap_points', 'c6_gap_check', 'c6_both_agree',
+                'c6_inspection_flag']
 
 
-def columns_for(fit: bool, ratio: bool = False) -> List[str]:
-    """COLUMNS, with FIT_COLUMNS after the identity columns when `fit` (the decision rows carry them), and
-    RATIO_COLUMNS last when `ratio` (the market ratio is on; never while it is off)."""
+def columns_for(fit: bool, ratio: bool = False, view: bool = False) -> List[str]:
+    """COLUMNS, with FIT_COLUMNS after the identity columns when `fit` (the decision rows carry them),
+    RATIO_COLUMNS after them when `ratio` (the market ratio is on; never while it is off) and VIEW_COLUMNS last when
+    `view` (the decision rows were priced through the research view)."""
     out = list(COLUMNS)
     if fit:
         at = COLUMNS.index(IDENTITY_COLUMNS[-1]) + 1
         out = [*COLUMNS[:at], *FIT_COLUMNS, *COLUMNS[at:]]
-    return out + (list(RATIO_COLUMNS) if ratio else [])
+    return out + (list(RATIO_COLUMNS) if ratio else []) + (list(VIEW_COLUMNS) if view else [])
 
 
 def has_fit_columns(decisions: pd.DataFrame) -> bool:
     return all(c in decisions.columns for c in FIT_COLUMNS)
+
+
+def has_view_columns(decisions: pd.DataFrame) -> bool:
+    """The run's decision rows were priced through the research view (research_model; C6S2 everywhere)."""
+    return decisions is not None and VIEW_COLUMNS[0] in decisions.columns
 
 
 def load_config(path: Optional[Path] = None) -> Dict[str, object]:
@@ -167,7 +179,7 @@ def classify(research: Optional[np.ndarray], cagey: Optional[np.ndarray], price:
              european: bool, config: Mapping, research_reason: Optional[str] = None,
              cagey_reason: Optional[str] = None, pinnacle_profit: Optional[float] = None,
              cagey_sharpened: Optional[Sequence[float]] = None, use_sharpened: Optional[bool] = None,
-             line_kind: Optional[str] = None) -> Dict[str, object]:
+             line_kind: Optional[str] = None, research_no_loss: Optional[float] = None) -> Dict[str, object]:
     """Both views on one offer, its step-1 inclusion, its market view for the fill and its labels, exactly as
     master_reconciliation_config.json says.
 
@@ -178,6 +190,8 @@ def classify(research: Optional[np.ndarray], cagey: Optional[np.ndarray], price:
     profit), used for the thresholds, the ranking and the chance of profit only when `use_sharpened` (default: the
     config's cagey_sharpening.use_sharpened). Labels and flags always read the current cagey probabilities, as in
     #172. Inclusion and fill read the market view only; the research view only labels and flags.
+    `research_no_loss` replaces the research view's no-loss probability (p_r, so the gap, gap check and labels) where
+    the row was priced through the research view (C6S2's calibrated no-loss; None: win, half win or push of `research`).
     """
     gap, view, edge_rule = config['gap'], config['market_view'], config['research_edge']
     flag, include = config['inspection_flag'], config['inclusion']
@@ -192,6 +206,8 @@ def classify(research: Optional[np.ndarray], cagey: Optional[np.ndarray], price:
     pin_fair = pin_fair if pin_fair is not None and pin_fair > 1 else None
     out.update(pinnacle_no_loss_probability=pin, pinnacle_fair_odds=pin_fair, pinnacle_profit_probability=pin_profit)
     r = scored(research, price, cost) if research is not None else None
+    if r is not None and research_no_loss is not None:
+        r['no_loss'] = float(research_no_loss)
     c = scored(cagey, price, cost) if cagey is not None else None
     sharp = None
     if c is not None and cagey_sharpened is not None:
@@ -688,10 +704,23 @@ def offer_row(record: Mapping, config: Mapping, clock, by_fixture: Mapping, fits
     row = {k: record.get(k) for k in [*IDENTITY_COLUMNS, *FIT_COLUMNS]}
     row.update(in_value_shortlist=record.get('decision') == 'SHORTLISTED',
                in_cagey_tier=record.get('cagey_tier_decision') == 'SHORTLISTED')
-    row.update(classify(research, cagey, price or 0., cost, *pinnacle_reference(record),
-                        european=record.get('league') in set(config['european']['leagues']), config=config,
-                        research_reason=research_reason, cagey_reason=cagey_reason,
-                        pinnacle_profit=pinnacle_profit(record, kind), line_kind=kind))
+    european = record.get('league') in set(config['european']['leagues'])
+    model = record.get('research_model')
+    model = model if isinstance(model, str) else None  # set only for rows priced through the research view
+    view_no_loss = None
+    if model is not None and research is not None:
+        from research_no_loss_live import view_no_loss as calibrated_view
+        view_no_loss = calibrated_view(record)
+    row.update(classify(research, cagey, price or 0., cost, *pinnacle_reference(record), european=european,
+                        config=config, research_reason=research_reason, cagey_reason=cagey_reason,
+                        pinnacle_profit=pinnacle_profit(record, kind), line_kind=kind, research_no_loss=view_no_loss))
+    if model is not None:  # C6's classification beside C6S2's (raw columns only; nothing reads them to decide)
+        c6 = settlement_mass([record.get('c6_research_p_' + k) for k in KINDS]) if research is not None else None
+        c6_view = classify(c6, cagey, price or 0., cost, *pinnacle_reference(record), european=european,
+                           config=config, pinnacle_profit=pinnacle_profit(record, kind), line_kind=kind)
+        row.update(research_model=model, c6_research_no_loss_probability=c6_view['research_no_loss_probability'],
+                   c6_gap_points=c6_view['gap_points'], c6_gap_check=c6_view['gap_check'],
+                   c6_both_agree=c6_view['both_agree'], c6_inspection_flag=c6_view['inspection_flag'])
     late = timing(record, clock, by_fixture.get(identity(record)), row.get('probability_source'), fits)
     row['timing_check'] = late or 'ok'
     if blocked is None and late is not None:
@@ -727,7 +756,7 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
         select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
     else:
         select_ratio(rows, ratio, fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
-    wanted = columns_for(has_fit_columns(decisions), ratio is not None)
+    wanted = columns_for(has_fit_columns(decisions), ratio is not None, has_view_columns(decisions))
     frame = pd.DataFrame(rows, columns=[*wanted, '_match'])
     frame['new_master_version'] = version or config['version']
     frame = overlap(frame, live_master)

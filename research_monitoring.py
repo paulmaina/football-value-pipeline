@@ -96,7 +96,9 @@ def latest_v5_forecasts(archived, records, versions=None):
 
 def version_grids(research):
     """(v5 grid, v4 grid) from a v5 forecast's frozen goal rates and C6 fit. Raises if the rebuilt grids don't
-    reproduce the frozen v5 and shadow-v4 margin distributions."""
+    reproduce the frozen v5 and shadow-v4 margin distributions. A forecast frozen under the research view "C6S2"
+    with a usable blend (C6S2 everywhere, 9 Dec 2026) is scored as the live research reads it: v5's grid is C6S2's
+    blended grid (research_no_loss_live.view_grid), checked against the block."""
     from asian_handicap import margins
     from research_low_score_sharpen import live_grid
     from team_research import research_grid
@@ -107,6 +109,13 @@ def version_grids(research):
         rebuilt = json.loads(margins(grids[name]))
         if not frozen or set(frozen) != set(rebuilt) or max(abs(frozen[k] - rebuilt[k]) for k in frozen) > TOLERANCE:
             raise ValueError(f'{name} grid does not reproduce the frozen research')
+    import research_no_loss_live as nll
+    view = nll.view_grid(research)
+    if view is not None:
+        frozen, rebuilt = nll.view_block(research)['margin_distribution'], json.loads(margins(view))
+        if set(frozen) != set(rebuilt) or max(abs(frozen[k] - rebuilt[k]) for k in frozen) > TOLERANCE:
+            raise ValueError('C6S2 grid does not reproduce the frozen research')
+        grids['v5'] = view
     return grids['v5'], grids['v4']
 
 

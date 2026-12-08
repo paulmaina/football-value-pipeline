@@ -16,12 +16,25 @@ evaluation/research_no_loss_model/c6s2_frozen_parameters.json, checked by sha256
 2. profit_shortlist reads the block for the research shortlist's own no-loss columns only (research no-loss
    probability, positive-return probability, expected return), calibrated per line family and group with the
    frozen parameters, and records C6's no-loss probability beside it (NO_LOSS_MODEL_COLUMNS). The research
-   settlement probabilities (research_p_*), and so the master's research view, stay C6's; the cagey tier and the
+   settlement probabilities (research_p_*), and so the master's research view, stay C6's unless the research view
+   below is "C6S2" (C6S2 everywhere, 9 Dec 2026); the cagey tier and the
    master rules are unchanged.
 
 The live switch is research_config.json `no_loss` `domestic`: "C6S2" or "C6" (rolling back: new forecasts get no
 block, so the value list uses C6 exactly). Frozen forecasts replay from their own block whatever it says. The weekly
 price-edge report compares C6S2 with C6 replayed on the same runs (research_no_loss_review.py). Reads no odds.
+
+C6S2 everywhere (Paul, 9 Dec 2026, a deliberate exception: research has no say in master inclusion or ranking, so no
+pick changes; docs/plan.md, Decisions). Behind research_config.json `research_view` ("C6S2" or "C6"; absent: C6),
+read at forecast time: under "C6S2" each block is frozen with VIEW_KEY = "C6S2" (and, for a blend, P(Over 1.5) of
+the blended grid), and every reader of research settlement probabilities reads the forecast through it: research_p_*
+(home/draw/away and Over 1.5 on the forecast, the five settlement probabilities on each offer) come from the blended
+grid; a research no-loss probability that is shown or compared (master p_r and gap, labels, inspection flag, the
+Heads-up research-gap fact, readable views) is C6S2's calibrated one for the line family (view_no_loss). A
+'c6_fallback' or 'unavailable' block gives C6 exactly, flagged ("C6 fallback" in research_model). C6's values stay
+beside them in c6_* columns in raw files. "C6" freezes no marker, so every output is byte-identical to the release
+before; a frozen forecast replays under the marker it carries (none: C6), which is what its run summary records
+(`research_view`). c6_only() ignores the marker with the block.
 """
 from __future__ import annotations
 
@@ -47,6 +60,15 @@ ROLLBACK = 'C6'
 BLEND, FALLBACK, UNAVAILABLE = 'blend', 'c6_fallback', 'unavailable'
 # Decision-row columns written only when a forecast carries a block, so runs before the release replay byte for byte.
 NO_LOSS_MODEL_COLUMNS = ['research_no_loss_model', 'research_no_loss_group', 'research_no_loss_probability_c6']
+# C6S2 everywhere (9 Dec 2026): the research view. VIEW_KEY in a block marks a forecast made under "C6S2".
+VIEW_KEY = 'research_view'
+VIEW_LIVE, VIEW_ROLLBACK = 'C6S2', 'C6'
+MODEL_C6S2, MODEL_FALLBACK = 'C6S2', 'C6 fallback'  # research_model: the view a row's research_p_* come from
+KINDS = ('win', 'half_win', 'push', 'half_loss', 'loss')
+# Written only for forecasts and offers whose block carries the marker (none under "C6": byte-identical outputs).
+FORECAST_VIEW_COLUMNS = ['research_model', 'c6_research_p_home', 'c6_research_p_draw', 'c6_research_p_away',
+                         'c6_research_p_over_1_5']
+OFFER_VIEW_COLUMNS = ['research_model', *('c6_research_p_' + k for k in KINDS)]
 
 _C6_ONLY = False
 
@@ -135,8 +157,29 @@ def is_domestic_v5(row: Mapping, context: Mapping) -> bool:
             and bool(context.get('goal_rates')) and bool(context.get('margin_distribution')))
 
 
-def block(row: Mapping, context: Mapping, features: Optional[Features], error: Optional[str] = None) -> dict:
-    """The frozen block for one domestic v5 forecast (`features` None with `error`: the source failed)."""
+def block(row: Mapping, context: Mapping, features: Optional[Features], error: Optional[str] = None,
+          view: bool = False) -> dict:
+    """The frozen block for one domestic v5 forecast (`features` None with `error`: the source failed). `view`: the
+    research view is "C6S2", so the block carries VIEW_KEY and a blend also P(Over 1.5) of its blended grid."""
+    out = _block(row, context, features, error)
+    return mark_view(out, context) if view else out
+
+
+def mark_view(out: dict, context: Mapping) -> dict:
+    """Freeze the research view's marker in a block (C6S2 everywhere): VIEW_KEY, and for a blend P(Over 1.5) of the
+    blended grid on the forecast's C6 fit. A failure leaves the blend read as C6, flagged (view_model)."""
+    out[VIEW_KEY] = VIEW_LIVE
+    if out.get('group') == BLEND:
+        import research_low_score_sharpen as c6
+        from team_research import grid_outputs
+        try:
+            out['p_over_1_5'] = grid_outputs(c6.live_grid(out['blended_goal_rates'], context['c6_fit']))['p_over_1_5']
+        except Exception as exc:  # noqa: BLE001 - read as C6, flagged (view_model: C6 fallback)
+            out['view_reason'] = f'blended grid unavailable ({type(exc).__name__}: {exc})'
+    return out
+
+
+def _block(row: Mapping, context: Mapping, features: Optional[Features], error: Optional[str] = None) -> dict:
     import research_low_score_sharpen as c6
     from asian_handicap import margins as margin_json
     try:
@@ -177,17 +220,19 @@ class Recorder:
 
     def __init__(self):
         self.features, self.error, self.built = None, None, False
+        self.view = None
 
     def __call__(self, row: Mapping, context: Mapping, clock) -> Optional[dict]:
         if configured() != LIVE or not is_domestic_v5(row, context):
             return None
         if not self.built:
             self.built = True
+            self.view = view_configured() == VIEW_LIVE
             try:
                 self.features = Features(clock)
             except Exception as exc:  # noqa: BLE001 - every fixture falls back, flagged
                 self.error = f'{type(exc).__name__}: {exc}'
-        return block(row, context, self.features, self.error)
+        return block(row, context, self.features, self.error, view=self.view)
 
 
 # ---------------------------------------------------------------------------
@@ -222,3 +267,82 @@ def no_loss_view(block: Mapping, item: Mapping, c6_probs: Optional[dict]):
     if probs is None:
         return None
     return probs, group, family
+
+
+# ---------------------------------------------------------------------------
+# The research view (C6S2 everywhere, 9 Dec 2026)
+# ---------------------------------------------------------------------------
+
+def view_configured(path: Optional[Path] = None) -> str:
+    """The research view switch: 'C6S2' or 'C6' (research_config.json research_view; absent means C6)."""
+    try:
+        data = json.loads(Path(path or CONFIG).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return VIEW_ROLLBACK
+    value = data.get(VIEW_KEY, VIEW_ROLLBACK) if isinstance(data, dict) else VIEW_ROLLBACK
+    if value not in (VIEW_LIVE, VIEW_ROLLBACK):
+        raise ValueError(f'research_config.json research_view must be {VIEW_LIVE!r} or {VIEW_ROLLBACK!r}')
+    return value
+
+
+def view_block(evidence: Mapping) -> Optional[dict]:
+    """The forecast's block when it was frozen under the "C6S2" view (and c6_only() is not in force), else None."""
+    found = active_block(evidence)
+    return found if found is not None and found.get(VIEW_KEY) == VIEW_LIVE else None
+
+
+def view_model(found: Optional[Mapping]) -> Optional[str]:
+    """research_model for a view block: 'C6S2' for a usable blend, 'C6 fallback' otherwise; None without one."""
+    if found is None:
+        return None
+    usable = found.get('group') == BLEND and isinstance(found.get('margin_distribution'), dict) \
+        and found.get('p_over_1_5') is not None
+    return MODEL_C6S2 if usable else MODEL_FALLBACK
+
+
+def view_context(evidence: Mapping) -> Optional[dict]:
+    """C6S2's research outputs (margin distribution and P(Over 1.5) of the blended grid) for a forecast read through
+    the view, in the shape profit_shortlist.probabilities and team_research.outcome_columns read; None: C6 exactly."""
+    found = view_block(evidence)
+    if view_model(found) != MODEL_C6S2:
+        return None
+    return {'margin_distribution': found['margin_distribution'], 'p_over_1_5': found['p_over_1_5']}
+
+
+def view_grid(evidence: Mapping):
+    """C6S2's blended score grid rebuilt from the block (blended goal rates on the forecast's frozen C6 fit), or None
+    when the forecast is not read through a usable C6S2 view. Callers check it against the frozen block."""
+    found = view_block(evidence)
+    if view_model(found) != MODEL_C6S2 or not evidence.get('c6_fit'):
+        return None
+    import research_low_score_sharpen as c6
+    return c6.live_grid([float(v) for v in found['blended_goal_rates']], evidence['c6_fit'])
+
+
+def calibrated_no_loss(p: Optional[float], market, line=None) -> Optional[float]:
+    """C6S2's calibrated no-loss probability for a raw blended-grid no-loss `p` on one bet (its line family, group
+    blend); None when the bet has no family or `p` is missing."""
+    import research_no_loss_calibration as nlc
+    if p is None:
+        return None
+    try:
+        line = None if line is None or (isinstance(line, float) and np.isnan(line)) else float(line)
+        family = nlc.family(str(market), line)
+    except (ValueError, TypeError):
+        return None
+    return calibrated(min(max(float(p), 1e-12), 1 - 1e-12), family, BLEND)
+
+
+def view_no_loss(record: Mapping) -> Optional[float]:
+    """The research no-loss probability to show or compare for an offer row read through the C6S2 view: C6S2's
+    calibrated no-loss (win, half win or push of research_p_*, calibrated for the line family); None for any row
+    not priced by C6S2 (no marker, or C6 fallback), where the readers use their raw research no-loss as before."""
+    if record.get('research_model') != MODEL_C6S2:
+        return None
+    try:
+        mass = [float(record.get('research_p_' + k)) for k in KINDS]
+    except (TypeError, ValueError):
+        return None
+    if not all(np.isfinite(mass)):
+        return None
+    return calibrated_no_loss(mass[0] + mass[1] + mass[2], record.get('market'), record.get('handicap_line'))

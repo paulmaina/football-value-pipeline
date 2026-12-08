@@ -836,6 +836,20 @@ def outcome_columns(outputs, prefix):
     return out
 
 
+def view_columns(context):
+    """A forecast row's research view columns (C6S2 everywhere, 9 Dec 2026): for a context frozen under the research
+    view "C6S2" (research_no_loss_live.view_block), research_p_* from C6S2's blended grid where the blend is usable,
+    C6's outcome columns beside them in c6_research_p_* and research_model ('C6S2' or 'C6 fallback'); {} otherwise,
+    so forecasts made without the view keep exactly their columns."""
+    from research_no_loss_live import view_block, view_context, view_model
+    view = view_block(context)
+    if view is None:
+        return {}
+    out = outcome_columns(view_context(context) or context, 'research_p_')
+    out.update(research_model=view_model(view), **outcome_columns(context, 'c6_research_p_'))
+    return out
+
+
 def enrich(predictions, cache, fetch=False, client=None, clock=None):
     """Called before saving a run. Replay/price refresh use the frozen columns, with no network."""
     out = predictions.copy()
@@ -845,7 +859,8 @@ def enrich(predictions, cache, fetch=False, client=None, clock=None):
         client = FreeSources(cache, online=fetch, clock=clock)
     rows = []
     # C6S2's frozen block on domestic v5 forecasts (research_no_loss_live; Phase 12 B8, 8 Dec 2026): read only by the
-    # research shortlist's no-loss columns, never by this context's probabilities. None under the C6 switch.
+    # research shortlist's no-loss columns, never by this context's probabilities. None under the C6 switch. Under the
+    # research view "C6S2" (9 Dec 2026) the block carries its marker and the row's research_p_* are read through it.
     from research_no_loss_live import BLOCK as NO_LOSS_BLOCK, Recorder as NoLossRecorder
     no_loss_recorder = NoLossRecorder()
     for row in out.astype(object).where(out.notna(), None).to_dict('records'):
@@ -870,6 +885,7 @@ def enrich(predictions, cache, fetch=False, client=None, clock=None):
         if no_loss_block is not None:
             context[NO_LOSS_BLOCK] = no_loss_block
         row.update(outcome_columns(context, 'research_p_'))
+        row.update(view_columns(context))  # C6S2 everywhere (9 Dec 2026); nothing without the view marker
         if 'shadow_v4' in context:  # rollback comparison: v4 on the same inputs, never read by the shortlists
             row.update(outcome_columns(context['shadow_v4'], SHADOW_PREFIX))
         row['research_version'] = context['version']

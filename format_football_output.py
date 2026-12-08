@@ -565,6 +565,10 @@ def view_model_text(view_name: str, info: Mapping[str, Any], row: Mapping[str, A
     if view_name == "Research":
         version = str(view.get("version") or row.get("research_version") or "")
         grid = {"team-form-research-v5": "v5, C6", "team-form-research-v6": "v6, CE3n"}.get(version, version)
+        if view.get("model") == "C6S2":  # C6S2 everywhere (9 Dec 2026)
+            grid = "v5, C6S2"
+        elif view.get("model"):
+            grid = f"{grid}; {view['model']}"
         text = f"research {grid}" if grid else "research"
         if not view.get("frozen", True):
             text += " (forecast saved without research: computed at the run clock, as the value shortlist does)"

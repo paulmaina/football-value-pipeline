@@ -1324,6 +1324,34 @@ def holdout_probabilities(frame: pd.DataFrame, rows: dict, freeze: dict, c6_marg
     return frame, margins
 
 
+def comparison_c6s2(frame: pd.DataFrame, rows: dict, c6_margins: dict) -> tuple:
+    """The live comparison baseline C6S2 (evaluation_harness.COMPARISON_BASELINES; C6S2 everywhere, 9 Dec 2026) on
+    any scored events frame (columns fixture_key, side, line, family, fresh_features, p_C6; development or validation
+    rows: never a holdout a candidate has not declared): adds p_C6S2_raw and p_C6S2 from the frozen live parameters
+    (research_no_loss_live.parameters(), the file the release names), exactly as holdout_probabilities priced it, and
+    returns (frame, C6S2's margins per fixture). Future research candidates report against it beside C6."""
+    import research_no_loss_live as nll
+    if frame.get('phase', pd.Series(dtype=object)).astype(str).eq('holdout').any():
+        raise ValueError('comparison_c6s2 scores development and validation rows only')
+    return holdout_probabilities(frame, rows, nll.parameters(), c6_margins)
+
+
+def comparison_c6s2_ah(inputs: dict, records: list = ()) -> pd.DataFrame:
+    """AH all lines fixture scores of the live comparison baseline C6S2 (its blended grid at the frozen live w) on the
+    rows of `inputs` (c6s_inputs' shape, development and validation), beside any harness score `records` given (C6's,
+    a candidate's) on the same fixtures."""
+    import research_backtest as rb
+    import research_no_loss_live as nll
+    if any(r['identity'].get('phase') == 'holdout' for r in inputs['rows'].values()):
+        raise ValueError('comparison_c6s2_ah scores development and validation rows only')
+    w = float(nll.parameters()[nll.LIVE]['w'])
+    recs = []
+    for _, r in sorted(inputs['rows'].items()):
+        recs.extend(rb.score_fixture(r['identity'], {C6S2: blended_matrix(r, w)}, *r['goals']))
+    scores = eh.fixture_scores([*records, *recs])
+    return scores.loc[scores.group.eq('AH all') & scores.fixture_key.isin(set(inputs['rows']))]
+
+
 def holdout_ah(inputs: dict, w: float) -> pd.DataFrame:
     """AH all lines fixture scores on the holdout: C6 (the harness's) and C6S2's blended grid at the frozen w."""
     import research_backtest as rb

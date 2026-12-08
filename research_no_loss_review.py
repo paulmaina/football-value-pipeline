@@ -19,6 +19,12 @@ weeks, with week-resampled 95% intervals, ROLLBACK TRIGGERED at the top of the p
 C6 minus C6S2 (so that below zero means C6S2 is worse in both), has its interval entirely below zero. Rolling back is
 setting research_config.json no_loss.domestic to "C6" (Paul decides). Each line family's level (mean forecast minus
 observed no-loss rate on the graded eligible bets) for C6S2 and C6 is reported every week, report only.
+
+C6S2 everywhere (9 Dec 2026; research_config.json `research_view`): for every saved run whose summary records the
+research view (`research_view`), the master's research labels and gaps under C6S2 against C6 replayed on the same
+picks (the master file's own C6S2 columns beside its c6_* columns, both from master_reconciliation.classify), and the
+value list's advisory stakes (staking.stake_recommendations with the run's staking settings) on research_p_* against
+the same stakes on c6_research_p_*. Report only: no rule, nothing switches; no pick or rank depends on either.
 """
 from __future__ import annotations
 
@@ -27,6 +33,7 @@ import json
 import math
 from collections import Counter
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -40,6 +47,11 @@ ROLLBACK_TRIGGERED = 'ROLLBACK TRIGGERED'
 EPS = 1e-6
 FAMILIES = ('ah_plus', 'ah_zero_minus', 'win', 'dc')
 SUMMARY_KEY = 'research_no_loss_model'
+VIEW_SUMMARY_KEY = 'research_view'
+GAP_CHECKS = ('agree', 'research_too_optimistic', 'research_more_pessimistic', 'no_research_check',
+              'one_view_missing', 'no_view')
+KINDS = ('win', 'half_win', 'push', 'half_loss', 'loss')
+STAKE_SETTINGS = ('bankroll', 'multiplier', 'max_fraction', 'max_total_exposure')
 
 
 def _number(value):
@@ -122,13 +134,100 @@ def levels(bets: pd.DataFrame) -> dict:
     return out
 
 
+def _truthy(series: pd.Series) -> pd.Series:
+    return series.astype(str).str.strip().str.lower().eq('true')
+
+
+def master_view(master: pd.DataFrame) -> Optional[dict]:
+    """One run's master picks: research labels and gaps under C6S2 (the file's own columns) and under C6 replayed on
+    the same picks (its c6_* columns). None when the file was not priced through the research view."""
+    import master_reconciliation as mr
+    if master is None or 'new_master_decision' not in master or not all(c in master for c in mr.VIEW_COLUMNS):
+        return None
+    picks = master.loc[master.new_master_decision.eq('SHORTLISTED')].copy()
+    # Rows outside the view (UCL/UEL, CE3n; forecasts without a block) carry no c6_* values: C6 replayed is the
+    # row's own classification there.
+    outside = picks.research_model.isna()
+    for live, c6 in (('gap_points', 'c6_gap_points'), ('gap_check', 'c6_gap_check'), ('both_agree', 'c6_both_agree'),
+                     ('inspection_flag', 'c6_inspection_flag')):
+        picks[c6] = picks[c6].astype(object).where(~outside, picks[live].astype(object))
+
+    def side(gap, check, agree, flag):
+        points = pd.to_numeric(picks[gap], errors='coerce').dropna()
+        return {'gap_check': {c: int(picks[check].astype(str).eq(c).sum()) for c in GAP_CHECKS},
+                'both_agree': int(_truthy(picks[agree]).sum()), 'inspection_flag': int(_truthy(picks[flag]).sum()),
+                'gap_points_sum': float(points.sum()), 'gap_points_n': int(len(points))}
+    return {'picks': int(len(picks)), 'priced_by_c6s2': int(picks.research_model.astype(str).eq('C6S2').sum()),
+            'gap_check_changed': int((picks.gap_check.astype(str) != picks.c6_gap_check.astype(str)).sum()),
+            'c6s2': side('gap_points', 'gap_check', 'both_agree', 'inspection_flag'),
+            'c6': side('c6_gap_points', 'c6_gap_check', 'c6_both_agree', 'c6_inspection_flag')}
+
+
+def stakes_view(shortlist: pd.DataFrame, settings: Optional[dict]) -> Optional[dict]:
+    """One run's value-list advisory stakes on research_p_* (C6S2 where priced by it) against the same stakes with
+    c6_research_p_* in their place. None when the list was not priced through the research view."""
+    import staking
+    if shortlist is None or not len(shortlist):
+        return None
+    value = shortlist.loc[shortlist.shortlist_source.eq('value')] if 'shortlist_source' in shortlist else shortlist
+    columns = ['c6_research_p_' + k for k in KINDS]
+    if 'research_model' not in value or not all(c in value for c in columns):
+        return None
+    kwargs = {k: float(settings[k]) for k in STAKE_SETTINGS
+              if isinstance(settings, dict) and settings.get(k) is not None}
+    c6_frame = value.copy()
+    priced = value[columns].notna().all(axis=1)
+    for kind in KINDS:
+        c6_frame.loc[priced, 'research_p_' + kind] = value.loc[priced, 'c6_research_p_' + kind]
+    live = pd.to_numeric(staking.stake_recommendations(value, **kwargs)['stake_units'], errors='coerce').fillna(0.)
+    c6 = pd.to_numeric(staking.stake_recommendations(c6_frame, **kwargs)['stake_units'], errors='coerce').fillna(0.)
+    live, c6 = live.to_numpy(float), c6.to_numpy(float)
+    return {'picks': int(len(value)), 'staked_c6s2': int((live > 0).sum()), 'staked_c6': int((c6 > 0).sum()),
+            'units_c6s2': float(live.sum()), 'units_c6': float(c6.sum()),
+            'picks_with_different_stake': int((np.abs(live - c6) > 1e-9).sum()),
+            'abs_difference_units': float(np.abs(live - c6).sum())}
+
+
+def _add(total: dict, part: Optional[dict]) -> dict:
+    if part is None:
+        return total
+    for key, value in part.items():
+        if isinstance(value, dict):
+            total[key] = _add(total.get(key, {}), value)
+        else:
+            total[key] = total.get(key, 0) + value
+    return total
+
+
+def view_figures(runs: list) -> dict:
+    """The research view section over runs [(master frame, shortlist frame, staking settings)]."""
+    master, stakes = {}, {}
+    for frame, shortlist, settings in runs:
+        master = _add(master, master_view(frame))
+        stakes = _add(stakes, stakes_view(shortlist, settings))
+    for name in ('c6s2', 'c6'):
+        part = master.get(name)
+        if part:
+            part['mean_gap_points'] = part['gap_points_sum'] / part['gap_points_n'] if part['gap_points_n'] else None
+    return {'runs': len(runs), 'master': master or None, 'stakes': stakes or None}
+
+
+def _snapshot_csv(path: Path) -> Optional[pd.DataFrame]:
+    if not path.exists():
+        return None
+    try:
+        return pd.read_csv(path, low_memory=False)
+    except (pd.errors.EmptyDataError, ValueError):
+        return None
+
+
 def review(root, archive, observations, records, clock) -> dict:
     """The comparison over every saved run that recorded C6S2."""
     import decision_history
     import research_no_loss_live as nll
     root = Path(root)
     history = root / 'raw' / decision_history.FOLDER
-    live_runs, c6_runs, bet_runs, notes = [], [], [], Counter()
+    live_runs, c6_runs, bet_runs, view_runs, notes = [], [], [], [], Counter()
     for meta, _, shortlist in sorted(archive, key=lambda item: item[0]['captured_at_utc']):
         folder = root / 'performance' / 'snapshots' / meta['git_commit_sha'][:16]
         path = folder / 'selection_summary.json'
@@ -138,6 +237,9 @@ def review(root, archive, observations, records, clock) -> dict:
             summary = json.loads(path.read_text(encoding='utf-8'))
         except ValueError:
             continue
+        if summary.get(VIEW_SUMMARY_KEY):  # C6S2 everywhere: the run's master and value list as stored
+            view_runs.append((_snapshot_csv(folder / 'master_shortlist.csv'), _snapshot_csv(folder / 'shortlist.csv'),
+                              summary.get('staking_settings')))
         if not summary.get(SUMMARY_KEY):
             continue
         try:
@@ -159,7 +261,10 @@ def review(root, archive, observations, records, clock) -> dict:
     live = rrr._graded(live_runs, archive, observations, records, clock) if live_runs else pd.DataFrame()
     c6 = rrr._graded(c6_runs, archive, observations, records, clock) if c6_runs else pd.DataFrame()
     bets = _graded_bets(bet_runs, archive, observations, records, clock) if bet_runs else pd.DataFrame()
-    return {'version': VERSION, 'model': nll.VERSION, 'runs': dict(notes), **decide(live, c6, bets)}
+    out = {'version': VERSION, 'model': nll.VERSION, 'runs': dict(notes), **decide(live, c6, bets)}
+    if view_runs:
+        out[VIEW_SUMMARY_KEY] = view_figures(view_runs)
+    return out
 
 
 def decide(live: pd.DataFrame, c6: pd.DataFrame, bets: pd.DataFrame) -> dict:
@@ -236,4 +341,36 @@ def markdown(result) -> list[str]:
         f = result['levels'].get(family, {'bets': 0})
         lines.append(f"| {family} | {f['bets']} | {rrr._pct(f.get('observed_no_loss'))} | "
                      f"{_level(f.get('level_c6s2_points'))} | {_level(f.get('level_c6_points'))} |")
-    return lines + ['']
+    return lines + [''] + view_markdown(result.get(VIEW_SUMMARY_KEY))
+
+
+def view_markdown(view) -> list[str]:
+    """The research view's section (C6S2 everywhere): master labels and gaps, advisory stakes; report only."""
+    if not view:
+        return []
+    lines = ['### Research view: C6S2 everywhere against C6 replayed (report only)', '',
+             f"Runs recorded under the research view: {view['runs']}. No master pick or rank reads the research view; "
+             'the master columns compare its labels and gaps on the same picks, the stakes the value list\'s '
+             'advisory stakes on the same picks.', '']
+    master = view.get('master')
+    if master:
+        lines += [f"Master picks: {master['picks']} ({master['priced_by_c6s2']} priced by C6S2; gap check changed on "
+                  f"{master['gap_check_changed']}).", '',
+                  '| research view | agree | research too optimistic | research more pessimistic | no research check | '
+                  'both agree | inspection flag | mean gap (points) |', '|---|---|---|---|---|---|---|---|']
+        for label, key in (('C6S2 (live)', 'c6s2'), ('C6 (replayed)', 'c6')):
+            part = master[key]
+            checks = part['gap_check']
+            mean = part.get('mean_gap_points')
+            lines.append(f"| {label} | {checks.get('agree', 0)} | {checks.get('research_too_optimistic', 0)} | "
+                         f"{checks.get('research_more_pessimistic', 0)} | {checks.get('no_research_check', 0)} | "
+                         f"{part['both_agree']} | {part['inspection_flag']} | "
+                         f"{'n/a' if mean is None else format(mean, '+.1f')} |")
+        lines.append('')
+    stakes = view.get('stakes')
+    if stakes:
+        lines += [f"Value-list advisory stakes on {stakes['picks']} picks: C6S2 {stakes['units_c6s2']:.2f} units "
+                  f"({stakes['staked_c6s2']} staked), C6 replayed {stakes['units_c6']:.2f} units "
+                  f"({stakes['staked_c6']} staked); {stakes['picks_with_different_stake']} picks staked differently, "
+                  f"{stakes['abs_difference_units']:.2f} units of absolute difference.", '']
+    return lines

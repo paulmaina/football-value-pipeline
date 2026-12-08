@@ -153,6 +153,8 @@ def annotate(row, item, now, cost, rule=RULE):
         probs = probabilities(row, item, evidence)
     except (ValueError, TypeError):
         probs = None
+    c6_probs = probs  # the research no-loss columns keep reading C6 (and their own C6S2 block), as before
+    probs = view_probabilities(row, item, evidence, probs)
     if probs is None:
         reasons.append('team goal-rate distribution unavailable at evaluation')
     else:
@@ -171,10 +173,36 @@ def annotate(row, item, now, cost, rule=RULE):
                         p_no_loss=float(mass[returns >= -1e-12].sum()))
         item.update({'research_p_' + k: probs['p_' + k] for k in kinds})
     if rule in NO_LOSS_RULES:
-        no_loss_fields(item, row, evidence, now, rule, probs, price, cost)
+        no_loss_fields(item, row, evidence, now, rule, c6_probs, price, cost)
     item.update(rejection_reasons='; '.join(reasons), decision='REJECTED' if reasons else 'ELIGIBLE',
                 qualified_only_by_correction=False)
     return item
+
+
+def view_probabilities(row, item, evidence, probs):
+    """The offer's research settlement probabilities under the research view (C6S2 everywhere, 9 Dec 2026).
+
+    A forecast frozen under the "C6S2" view (research_no_loss_live.view_block) is priced on C6S2's blended grid, with
+    research_model 'C6S2' and C6's five probabilities kept in c6_research_p_* (OFFER_VIEW_COLUMNS); a C6 fallback or
+    unavailable block gives C6 exactly, research_model 'C6 fallback'. Any other forecast returns `probs` (C6)
+    untouched and writes nothing, so runs made without the view replay byte for byte. Reads no price."""
+    import research_no_loss_live as nll
+    found = nll.view_block(evidence)
+    if found is None:
+        return probs
+    item.update(research_model=nll.MODEL_FALLBACK,
+                **{'c6_research_p_' + k: None if probs is None else probs['p_' + k] for k in nll.KINDS})
+    context = nll.view_context(evidence)
+    if probs is None or context is None:
+        return probs
+    try:
+        view = probabilities(row, item, context)
+    except (ValueError, TypeError):
+        view = None
+    if view is None:
+        return probs
+    item['research_model'] = nll.MODEL_C6S2
+    return view
 
 
 def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
@@ -183,7 +211,8 @@ def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
     import research_no_loss_live as nll
     item.update({column: None for column in NO_LOSS_COLUMNS})
     # C6S2 (Phase 12 B8, 8 Dec 2026): a forecast frozen with its block is read through it for these columns only;
-    # research_p_* stay C6's (the master's research view). Without a block nothing differs, columns included.
+    # these columns read C6's settlement (`probs`) and the block, never the research view's research_p_* (C6S2
+    # everywhere, 9 Dec 2026: view_probabilities). Without a block nothing differs, columns included.
     block = nll.active_block(evidence)
     view = None
     if block is not None:
