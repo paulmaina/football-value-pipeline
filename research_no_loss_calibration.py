@@ -156,19 +156,23 @@ def families_of(markets: Iterable[str], lines: Iterable[Optional[float]]) -> lis
 # ---------------------------------------------------------------------------
 
 SHRUNK_VERSION = 'no-loss-calibration-shrunk-v1'
+# C6S2 (Paul, 8 Dec 2026, a deliberate post-hoc fix after B8.2): the same step with the win family level-only, its own
+# intercept and slope 1, no borrowed 1X/X2 slope (`win_level=True`).
+SHRUNK_WIN_LEVEL_VERSION = 'no-loss-calibration-shrunk-win-level-v1'
 SLOPE_BOUNDS = (0.85, 1.25)
 GRID = tuple(round(0.05 * i, 2) for i in range(21))  # w and k: 0, 0.05, ..., 1
 GROUPS = ('blend', 'c6_fallback')
 
 
-def fitted_slopes(events: pd.DataFrame, min_events: int = MIN_EVENTS) -> Dict[str, Optional[float]]:
+def fitted_slopes(events: pd.DataFrame, min_events: int = MIN_EVENTS,
+                  win_level: bool = False) -> Dict[str, Optional[float]]:
     """B1's fitted slope per family for one group (None where the family is the identity); the win family takes the
-    dc slope (too small for its own)."""
+    dc slope (too small for its own), or none with `win_level` (C6S2: wins level-only, slope 1)."""
     out = {}
     for name in FAMILIES:
         part = events.loc[events.family.eq(name)]
         out[name] = fit(part.p, part.y)[1] if len(part) >= min_events else None
-    out['win'] = out['dc']
+    out['win'] = None if win_level else out['dc']
     return out
 
 
@@ -209,12 +213,13 @@ def choose_w(p_by_w: Dict[float, np.ndarray], y: np.ndarray, mask: np.ndarray, m
     return best
 
 
-def _group_fits(frame: pd.DataFrame, train: np.ndarray, fresh: np.ndarray, min_events: int) -> Dict[str, dict]:
+def _group_fits(frame: pd.DataFrame, train: np.ndarray, fresh: np.ndarray, min_events: int,
+                win_level: bool = False) -> Dict[str, dict]:
     """Per group, the fitted slopes and the (a, b) per family for every k on the grid."""
     out = {}
     for group, rows in (('blend', fresh), ('c6_fallback', ~fresh)):
         part = frame.loc[train & rows]
-        slopes = fitted_slopes(part, min_events)
+        slopes = fitted_slopes(part, min_events, win_level)
         out[group] = {k: shrunk_families(part, k, slopes, min_events) for k in GRID}
     return out
 
@@ -232,7 +237,8 @@ def apply_c6s(p, families, fresh, params: Dict[str, Dict[str, dict]]) -> np.ndar
 
 
 def c6s_walk_forward(events: pd.DataFrame, p_by_w: Dict[float, np.ndarray], origins: Sequence[pd.Timestamp],
-                     fit_end: pd.Timestamp, min_events: int = MIN_EVENTS) -> Tuple[np.ndarray, list, dict]:
+                     fit_end: pd.Timestamp, min_events: int = MIN_EVENTS,
+                     win_level: bool = False) -> Tuple[np.ndarray, list, dict]:
     """C6S's calibrated no-loss p for every event, the choices per window and the freeze at `fit_end`.
 
     `events`: columns kickoff, family, y and fresh (both sides fresh: the blend; else the C6 fallback). `p_by_w`: for
@@ -261,7 +267,7 @@ def c6s_walk_forward(events: pd.DataFrame, p_by_w: Dict[float, np.ndarray], orig
         w = w_cache[cut]
         if cut not in fit_cache:
             frame = events.assign(p=p_by_w[w])
-            fit_cache[cut] = _group_fits(frame, np.asarray(kickoff < cut), fresh, min_events)
+            fit_cache[cut] = _group_fits(frame, np.asarray(kickoff < cut), fresh, min_events, win_level)
         return w, fit_cache[cut]
 
     def choose_k(mask):

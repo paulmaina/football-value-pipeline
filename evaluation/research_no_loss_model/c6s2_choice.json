@@ -1,0 +1,29 @@
+{
+ "candidates": {
+  "C6-NL0": {
+   "development_gain": 0.0010052710264672306,
+   "development_low_95": 1.8218993914912894e-05,
+   "1_development_clear": true,
+   "3_check_development": true,
+   "validation_gain": 0.0016446131596015634,
+   "2_validation_not_negative": true,
+   "3_check_validation": true,
+   "eligible": true
+  },
+  "C6S2": {
+   "development_gain": 0.005424499149993796,
+   "development_low_95": 0.0034272162967109053,
+   "1_development_clear": true,
+   "3_check_development": true,
+   "validation_gain": 0.004004179302056566,
+   "2_validation_not_negative": true,
+   "3_check_validation": true,
+   "eligible": true
+  }
+ },
+ "eligible_under_c6s_rule": [
+  "C6-NL0",
+  "C6S2"
+ ],
+ "outcome": "for the record only (C6S2 is a post-hoc fix; not evidence): C6-NL0 and C6S2 are declared together on the first forward holdout by Paul's decision, which decides"
+}

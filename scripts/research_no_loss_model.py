@@ -725,6 +725,13 @@ C6S_MODELS = ('C6-NL0', C6S)
 C6S_GAP = 0.02
 C6S_SLOPE_MARGIN = 0.05
 C6S_VERSION = 'c6s-v1'
+C6S2 = 'C6S2'
+# C6S2 (Paul, 8 Dec 2026; a deliberate post-hoc fix after B8.2): C6S unchanged except the win family, level-only (its
+# own intercept, slope 1, no borrowed 1X/X2 slope). Its development and validation figures are for the record only.
+VARIANTS = {C6S: {'win_level': False, 'prefix': 'c6s', 'version': C6S_VERSION,
+                  'calibration': nlc.SHRUNK_VERSION},
+            C6S2: {'win_level': True, 'prefix': 'c6s2', 'version': 'c6s2-v1',
+                   'calibration': nlc.SHRUNK_WIN_LEVEL_VERSION}}
 
 
 def blended_matrix(row: dict, w: float):
@@ -767,19 +774,19 @@ def window_w(dates, records) -> list:
     return out
 
 
-def calibrate_c6s(frame: pd.DataFrame, rows: dict, cfg, end):
-    """C6-NL0 (B7's, unchanged) and C6S (c6s-v1) walk-forward on development, frozen from 1 Jul 2025."""
+def calibrate_c6s(frame: pd.DataFrame, rows: dict, cfg, end, model: str = C6S):
+    """C6-NL0 (B7's, unchanged) and C6S (c6s-v1) or C6S2 walk-forward on development, frozen from 1 Jul 2025."""
     frame, level_fits = calibrate_level(frame, cfg, end)
     origins = [start for start, _ in eh.fold_windows(cfg, end)]
     p_by_w = blend_probabilities(frame, rows)
     part = frame[['kickoff', 'family', 'y']].assign(fresh=frame.fresh_features.to_numpy(bool))
-    frame[f'p_{C6S}'], records, frozen = nlc.c6s_walk_forward(part, p_by_w, origins, FIT_END)
+    frame[f'p_{model}'], records, frozen = nlc.c6s_walk_forward(part, p_by_w, origins, FIT_END,
+                                                               win_level=VARIANTS[model]['win_level'])
     frame['c6s_w'] = window_w(frame.kickoff, records)
-    frame['p_C6S_base'] = [p_by_w[w][i] for i, w in enumerate(frame.c6s_w)]
-    return frame, {'C6-NL0': level_fits['C6-NL0'], C6S: records}, frozen, p_by_w
+    return frame, {'C6-NL0': level_fits['C6-NL0'], model: records}, frozen, p_by_w
 
 
-def c6s_ah(rows: dict, records: list, ah: pd.DataFrame) -> pd.DataFrame:
+def c6s_ah(rows: dict, records: list, ah: pd.DataFrame, model: str = C6S) -> pd.DataFrame:
     """AH all lines fixture scores for C6S (the blended grid at each fixture's window w) beside C6's."""
     import research_backtest as rb
     keys = sorted(rows)
@@ -787,7 +794,7 @@ def c6s_ah(rows: dict, records: list, ah: pd.DataFrame) -> pd.DataFrame:
     recs = []
     for k, w in zip(keys, ws):
         r = rows[k]
-        recs.extend(rb.score_fixture(r['identity'], {C6S: blended_matrix(r, w)}, *r['goals']))
+        recs.extend(rb.score_fixture(r['identity'], {model: blended_matrix(r, w)}, *r['goals']))
     scores = eh.fixture_scores(recs)
     return pd.concat([ah.loc[ah.candidate.eq('C6')], scores.loc[scores.group.eq('AH all')]], ignore_index=True)
 
@@ -815,9 +822,10 @@ def c6s_check(frame: pd.DataFrame, candidate: str, base: str = 'C6') -> dict:
     return {'families': families, 'passes': bool(passes)}
 
 
-def c6s_period_summary(frame: pd.DataFrame, period: str, ah: pd.DataFrame, records: list) -> dict:
+def c6s_period_summary(frame: pd.DataFrame, period: str, ah: pd.DataFrame, records: list, model: str = C6S) -> dict:
     part = frame.loc[frame.phase.eq(period)]
-    names = ('C6', *C6S_MODELS)
+    models = ('C6-NL0', model)
+    names = ('C6', *models)
     fixtures = part.drop_duplicates('fixture_key')
     out = {'period': period, 'dates': SPLITS[period], 'events': int(len(part)),
            'fixtures': int(part.fixture_key.nunique()), 'weeks': int(part.week.nunique()),
@@ -835,11 +843,11 @@ def c6s_period_summary(frame: pd.DataFrame, period: str, ah: pd.DataFrame, recor
            'candidates': {}}
     ah = ah.assign(phase=ah.fixture_key.map(lambda k: fpc.phase_of(k.split('|')[1])))
     ah_part = ah.loc[ah.phase.eq(period) & ah.fixture_key.isin(set(part.fixture_key))]
-    for name in C6S_MODELS:
+    for name in models:
         out['candidates'][name] = {
             'no_loss_log_loss': gain(part, name, 'log_loss'), 'no_loss_brier': gain(part, name, 'brier'),
             'check': c6s_check(part, name),
-            'ah_all': eh.paired(ah_part, 'C6', C6S) if name == C6S else
+            'ah_all': eh.paired(ah_part, 'C6', model) if name == model else
             {'note': 'identical to C6 (the step does not touch the grid)', 'mean_gain': 0.0},
             'leagues': {lg: {'log_loss': gain(g, name, 'log_loss'), 'brier': gain(g, name, 'brier'),
                              'levels': levels(g, ('C6', name))}
@@ -847,9 +855,10 @@ def c6s_period_summary(frame: pd.DataFrame, period: str, ah: pd.DataFrame, recor
     return out
 
 
-def c6s_verdicts(dev: dict, val: dict | None) -> dict:
+def c6s_verdicts(dev: dict, val: dict | None, model: str = C6S) -> dict:
     out = {}
-    for name in C6S_MODELS:
+    models = ('C6-NL0', model)
+    for name in models:
         d = dev['candidates'][name]['no_loss_log_loss']
         low = (d.get('interval_95') or [None])[0]
         entry = {'development_gain': d['mean_gain'], 'development_low_95': low,
@@ -865,27 +874,32 @@ def c6s_verdicts(dev: dict, val: dict | None) -> dict:
         out[name] = entry
     if val is None:
         return {'candidates': out}
-    eligible = [n for n in C6S_MODELS if out[n]['eligible']]
+    eligible = [n for n in models if out[n]['eligible']]
+    if model == C6S2:
+        return {'candidates': out, 'eligible_under_c6s_rule': eligible,
+                'outcome': 'for the record only (C6S2 is a post-hoc fix; not evidence): C6-NL0 and C6S2 are declared '
+                           'together on the first forward holdout by Paul\'s decision, which decides'}
     return {'candidates': out, 'eligible': eligible,
             'outcome': (f"declare {' and '.join(eligible)} on the first forward holdout (one declaration), then STOP "
                         'for Paul before scoring' if eligible else 'neither model is eligible: report and STOP')}
 
 
-def c6s_freeze(frame: pd.DataFrame, p_by_w: dict, cfg, end, xg_fit) -> dict:
+def c6s_freeze(frame: pd.DataFrame, p_by_w: dict, cfg, end, xg_fit, model: str = C6S) -> dict:
     """The development-plus-validation freeze (events before 16 Jan 2026) for the declaration and the live replay."""
     origins = [start for start, _ in eh.fold_windows(cfg, end)]
     part = frame[['kickoff', 'family', 'y']].assign(fresh=frame.fresh_features.to_numpy(bool))
-    _, _, frozen = nlc.c6s_walk_forward(part, p_by_w, origins, fpc.RUN_END)
+    _, _, frozen = nlc.c6s_walk_forward(part, p_by_w, origins, fpc.RUN_END, win_level=VARIANTS[model]['win_level'])
     c6 = frame[['family', 'p_C6', 'y']].rename(columns={'p_C6': 'p'})
     nl0 = nlc.fit_families(c6.loc[frame.kickoff < fpc.RUN_END], level_only=True)
-    return {'version': C6S_VERSION, 'calibration_version': nlc.SHRUNK_VERSION, 'fit_end_exclusive': '2026-01-16',
-            'events': int(len(frame)), 'C6S': frozen, 'C6-NL0': {'version': nlc.LEVEL_VERSION, 'families': nl0},
+    return {'version': VARIANTS[model]['version'], 'calibration_version': VARIANTS[model]['calibration'],
+            'fit_end_exclusive': '2026-01-16', 'events': int(len(frame)), model: frozen, 'C6-NL0': {'version': nlc.LEVEL_VERSION, 'families': nl0},
             'C6F2xg_fit': {'note': 'development fit (rows before 1 Jul 2025), frozen as in B1 and B7',
                            **{k: v for k, v in (xg_fit or {}).items()}}}
 
 
-def run_c6s(period: str, fixtures_path: Path, workers=None):
-    dev_path, val_path = OUT / 'c6s_development.json', OUT / 'c6s_validation.json'
+def run_c6s(period: str, fixtures_path: Path, workers=None, model: str = C6S):
+    prefix = VARIANTS[model]['prefix']
+    dev_path, val_path = OUT / f'{prefix}_development.json', OUT / f'{prefix}_validation.json'
     if period == 'validation' and not dev_path.exists():
         raise ValueError('development first: validation is computed once, after the development verdicts')
     if period == 'validation' and val_path.exists():
@@ -897,34 +911,35 @@ def run_c6s(period: str, fixtures_path: Path, workers=None):
         raise ValueError('holdout rows reached the study')
     lines = cfg['calibration_tolerance_rules']['rules']['cagey-events-v1']['lines']
     frame = events(fixtures, margins, fresh, lines)
-    frame, fits, frozen, p_by_w = calibrate_c6s(frame, inputs['rows'], cfg, end)
+    frame, fits, frozen, p_by_w = calibrate_c6s(frame, inputs['rows'], cfg, end, model)
     leakage = {**leakage, 'level_fit_events_on_or_after_fit_end': sum(
         1 for w in fits['C6-NL0'] if not w['frozen'] and pd.Timestamp(w['origin']) > FIT_END),
-        'c6s_fits_on_or_after_fit_end': sum(1 for w in fits[C6S] if not w['frozen']
+        'c6s_fits_on_or_after_fit_end': sum(1 for w in fits[model] if not w['frozen']
                                             and pd.Timestamp(w['origin']) > FIT_END),
         'c6s_input_feature_matches_not_finished_before_cutoff': inputs['late_feature_matches'],
         'events_outside_development_and_validation': int((~frame.phase.isin(list(SPLITS))).sum())}
-    summary = c6s_period_summary(frame, period, c6s_ah(inputs['rows'], fits[C6S], ah), fits[C6S])
-    summary.update(version=C6S_VERSION, calibration_version=nlc.SHRUNK_VERSION, leakage_checks=leakage,
+    summary = c6s_period_summary(frame, period, c6s_ah(inputs['rows'], fits[model], ah, model), fits[model], model)
+    summary.update(version=VARIANTS[model]['version'], calibration_version=VARIANTS[model]['calibration'],
+                   leakage_checks=leakage,
                    development_freeze=frozen if period == 'validation' else None,
                    level_fits={'C6-NL0': [w for w in fits['C6-NL0'] if fpc.phase_of(w['origin'][:10]) == period
                                           or (period == 'validation' and w['frozen'])][-1:]},
-                   c6s_last_window=[w for w in fits[C6S] if fpc.phase_of(w['origin'][:10]) == period
+                   c6s_last_window=[w for w in fits[model] if fpc.phase_of(w['origin'][:10]) == period
                                     or (period == 'validation' and w['frozen'])][-1:])
     OUT.mkdir(parents=True, exist_ok=True)
     if period == 'development':
-        summary['verdicts'] = c6s_verdicts(summary, None)
+        summary['verdicts'] = c6s_verdicts(summary, None, model)
     else:
         dev = json.loads(dev_path.read_text(encoding='utf-8'))
-        choice = c6s_verdicts(dev, summary)
-        (OUT / 'c6s_choice.json').write_text(json.dumps(choice, indent=1, default=str) + '\n', encoding='utf-8',
+        choice = c6s_verdicts(dev, summary, model)
+        (OUT / f'{prefix}_choice.json').write_text(json.dumps(choice, indent=1, default=str) + '\n', encoding='utf-8',
                                              newline='\n')
-        freeze = c6s_freeze(frame, p_by_w, cfg, end, inputs['xg_fit'])
-        (OUT / 'c6s_frozen_parameters.json').write_text(json.dumps(freeze, indent=1, default=str) + '\n',
+        freeze = c6s_freeze(frame, p_by_w, cfg, end, inputs['xg_fit'], model)
+        (OUT / f'{prefix}_frozen_parameters.json').write_text(json.dumps(freeze, indent=1, default=str) + '\n',
                                                         encoding='utf-8', newline='\n')
     (dev_path if period == 'development' else val_path).write_text(
         json.dumps(summary, indent=1, default=str) + '\n', encoding='utf-8', newline='\n')
-    print(json.dumps(summary.get('verdicts') or json.loads((OUT / 'c6s_choice.json').read_text()), indent=1))
+    print(json.dumps(summary.get('verdicts') or json.loads((OUT / f'{prefix}_choice.json').read_text()), indent=1))
 
 
 def _pp(x, signed=True):
@@ -940,9 +955,10 @@ def _ci(e, signed=True):
     return body
 
 
-def c6s_practical_lines() -> list:
+def c6s_practical_lines(model: str = C6S) -> list:
     lines = []
-    hist_path, live_path = OUT / 'c6s_shortlist_historical.json', OUT / 'c6s_shortlist_live.json'
+    prefix = VARIANTS[model]['prefix']
+    hist_path, live_path = OUT / f'{prefix}_shortlist_historical.json', OUT / f'{prefix}_shortlist_live.json'
     if hist_path.exists():
         h = json.loads(hist_path.read_text(encoding='utf-8'))
         lines += ['', '## Practical comparison 1: historical support setup (step A3; labelled as priced from M)', '',
@@ -955,24 +971,24 @@ def c6s_practical_lines() -> list:
             lines += [f'**{label}**', '', '| List | Picks | No-loss rate | Strict win rate | Return per bet | Average odds | '
                       'AH plus / AH 0 and minus / wins / 1X-X2 | Priced from M | Also cagey tier |',
                       '| --- | --- | --- | --- | --- | --- | --- | --- | --- |']
-            for m in ('C6', 'C6-NL0', 'C6S'):
+            for m in ('C6', 'C6-NL0', model):
                 f = e[m]
                 mixes = ' / '.join(f"{100 * (v['share'] or 0):.0f}%" for v in f['market_mix'].values())
                 lines.append(f"| {m} | {f['picks']} | {_ci(f['no_loss_rate_interval'], False)} | "
                              f"{_ci(f['strict_win_interval'], False)} | {_ci(f['return_interval'])} | "
                              f"{f['average_odds']:.3f} | {mixes} | {100 * f['priced_from_m']:.0f}% | "
                              f"{100 * f['also_nominated_by_cagey_tier']:.0f}% |")
-            for m in ('C6-NL0', 'C6S'):
+            for m in ('C6-NL0', model):
                 d = e[f'{m}_minus_C6']
                 lines.append(f"| {m} minus C6 | same picks {d['picks']['same_picks']}, changed {d['picks']['only_model']} | "
                              f"{_ci(d['no_loss_rate'])} | {_ci(d['strict_win_rate'])} | {_ci(d['return_per_bet'])} | | | | |")
             lines.append('')
         lines += ['Master picks that would change (Phase 11 step 2b\'s ladder master, market ratio on, each model\'s value '
                   'nominations, cagey tier unchanged):', '', '| Period | C6 master picks | Pools | C6-NL0 added / removed '
-                  '(pools changed) | C6S added / removed (pools changed) |', '| --- | --- | --- | --- | --- |']
+                  f'(pools changed) | {model} added / removed (pools changed) |', '| --- | --- | --- | --- | --- |']
         for period, e in h['master'].items():
             lines.append(f"| {period} | {e['C6_picks']} | {e['pools']} | " + ' | '.join(
-                f"{e[m]['added']} / {e[m]['removed']} ({e[m]['pools_changed']})" for m in ('C6-NL0', 'C6S')) + ' |')
+                f"{e[m]['added']} / {e[m]['removed']} ({e[m]['pools_changed']})" for m in ('C6-NL0', model)) + ' |')
     if live_path.exists():
         lv = json.loads(live_path.read_text(encoding='utf-8'))
         lines += ['', '## Practical comparison 2: saved live runs (Pinnacle\'s full ladder; picks only)', '',
@@ -984,7 +1000,7 @@ def c6s_practical_lines() -> list:
                   '| List | Picks (all runs) | Distinct offers | Average odds | AH plus / AH 0 and minus / wins / 1X-X2 | '
                   'Also cagey tier | Value picks added / removed against C6 (runs changed) | Master picks added / removed '
                   '(runs changed, of rebuilt) |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
-        for m in ('C6', 'C6-NL0', 'C6S'):
+        for m in ('C6', 'C6-NL0', model):
             f = lv['lists'][m]
             mixes = ' / '.join(f"{100 * (v['share'] or 0):.0f}%" for v in (f['market_mix'] or {}).values())
             a = f.get('against_C6') or {}
@@ -1030,19 +1046,46 @@ C6S_READING = [
 ]
 
 
-def c6s_report() -> str:
-    dev = json.loads((OUT / 'c6s_development.json').read_text(encoding='utf-8'))
-    val = json.loads((OUT / 'c6s_validation.json').read_text(encoding='utf-8'))
-    choice = json.loads((OUT / 'c6s_choice.json').read_text(encoding='utf-8'))
-    freeze = json.loads((OUT / 'c6s_frozen_parameters.json').read_text(encoding='utf-8'))
-    lines = ['# Phase 12 step B8: C6S, one combined domestic research model, against C6', '',
+C6S2_READING = [  # written after the figures were computed (record only)
+    '## Reading the result (for the record)', '',
+    '- C6S2 differs from C6S only in the win family, so its other families, w (frozen 0.90; 0.80 on development plus '
+    'validation) and k (1) are those of C6S, and its AH all lines figures are the same (development +0.0032, '
+    'validation +0.0025).',
+    '- The validation slope of the win family is 1.001 against 1.036 for C6 (C6S: 1.174), and its level is within '
+    '1.2 points of observed. No-loss log loss: development +0.0054 (+0.0034 to +0.0074), validation +0.0040 (+0.0002 '
+    'to +0.0077), against +0.0055 and +0.0040 for C6S.',
+    '- These periods were read before the fix was made, so they show only that it does what it was made to do. The '
+    'first forward holdout decides, with C6-NL0 in the same declaration.',
+]
+
+
+def c6s_report(model: str = C6S) -> str:
+    prefix = VARIANTS[model]['prefix']
+    models = ('C6-NL0', model)
+    dev = json.loads((OUT / f'{prefix}_development.json').read_text(encoding='utf-8'))
+    val = json.loads((OUT / f'{prefix}_validation.json').read_text(encoding='utf-8'))
+    choice = json.loads((OUT / f'{prefix}_choice.json').read_text(encoding='utf-8'))
+    freeze = json.loads((OUT / f'{prefix}_frozen_parameters.json').read_text(encoding='utf-8'))
+    eligible = choice.get('eligible', choice.get('eligible_under_c6s_rule')) or []
+    head = (['# Phase 12 step B8: C6S, one combined domestic research model, against C6', '',
              'Generated by `scripts/research_no_loss_model.py --c6s --report`. Rule: [c6s_rule.md](c6s_rule.md), '
              'committed and pushed before any figure. C6S was designed after B2\'s and B7\'s results, so neither period '
              'here is fresh evidence for it, and C6-NL0\'s figures are B7\'s. Offline; no holdout, forward-holdout or '
              'European-holdout match read (run end 16 Jan 2026). Events, prices and base models are B2\'s. Gains are C6 '
              'minus model (positive: the model is better).', '',
-             f"**Outcome: {choice['outcome']}.** Eligible: {', '.join(choice['eligible']) or 'none'}.", '',
-             *C6S_READING, '',
+             f"**Outcome: {choice['outcome']}.** Eligible: {', '.join(eligible) or 'none'}.", '',
+             *C6S_READING, ''] if model == C6S else
+            ['# Phase 12 step B8: C6S2 (C6S with level-only wins), for the record', '',
+             'Generated by `scripts/research_no_loss_model.py --c6s2 --report`. C6S2 is C6S (c6s_rule.md) unchanged '
+             'except the win family: level-only, its own intercept with the slope fixed at 1, no borrowed 1X/X2 slope '
+             '(Paul, 8 Dec 2026; docs/plan.md Phase 12 step B8). **A deliberate post-hoc fix**, made after C6S\'s '
+             'validation win slope was read (c6s_report.md), so neither period here is evidence for it: the first '
+             'forward holdout decides (evaluation/declarations/c6_nl0_c6s2_forward_holdout.json). Same events, base '
+             'models, procedures and tables as C6S; C6-NL0\'s figures are B7\'s. Offline; no holdout, '
+             'forward-holdout or European-holdout match read. Gains are C6 minus model.', '',
+             f"**{choice['outcome']}.** C6S\'s eligibility conditions, for the record: "
+             f"{', '.join(eligible) or 'none'} would meet them.", '', *C6S2_READING, ''])
+    lines = [*head,
              '## Eligibility for the first forward holdout', '',
              '| Model | (1) Development gain, no-loss log loss | 95% low | (1) | (2) Validation gain | (2) | '
              '(3) Level and slope dev / val | Eligible |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
@@ -1056,7 +1099,7 @@ def c6s_report() -> str:
         b = s['blend']
         lines += ['', f"## {period} ({s['dates'][0]} to {s['dates'][1]}): {s['events']} events, {s['fixtures']} "
                       f"fixtures, {s['weeks']} weeks", '',
-                  f"C6S on the blend: {b['fixtures']} fixtures ({100 * b['fixture_share']:.0f}%), {b['events']} events; "
+                  f"{model} on the blend: {b['fixtures']} fixtures ({100 * b['fixture_share']:.0f}%), {b['events']} events; "
                   f"C6 fallback: {b['c6_fallback_fixtures']} fixtures. Priced from M: {100 * s['priced_from_m']:.0f}% of "
                   'events.', '',
                   '| Model | No-loss log loss | Brier | Gain, log loss (95%) | Gain, Brier (95%) | AH all gain (95%) | '
@@ -1082,21 +1125,22 @@ def c6s_report() -> str:
                              + (f" **fails {' and '.join(fail)}**" if fail else ''))
             lines.append(f"| {name} | " + ' | '.join(cells) + ' |')
         lines += ['', 'No-loss levels by line family (mean forecast; observed):', '',
-                  '| Family | Events | Observed | C6 | C6-NL0 | C6S |', '| --- | --- | --- | --- | --- | --- |']
+                  f'| Family | Events | Observed | C6 | C6-NL0 | {model} |', '| --- | --- | --- | --- | --- | --- |']
         for fam, e in s['levels'].items():
             lines.append(f"| {fam} | {e['events']} | {e['observed']:.3f} | {e['C6']:.3f} | {e['C6-NL0']:.3f} | "
-                         f"{e['C6S']:.3f} |")
-        lines += ['', 'By league (no-loss log loss gain, 95%):', '', '| League | C6-NL0 | C6S |', '| --- | --- | --- |']
+                         f"{e[model]:.3f} |")
+        lines += ['', 'By league (no-loss log loss gain, 95%):', '', f'| League | C6-NL0 | {model} |',
+                  '| --- | --- | --- |']
         for lg in sorted(s['candidates']['C6-NL0']['leagues']):
             lines.append(f"| {lg} | " + ' | '.join(_g(s['candidates'][n]['leagues'][lg]['log_loss'])
-                                                   for n in C6S_MODELS) + ' |')
+                                                   for n in models) + ' |')
         ws = s['windows']
-        lines += ['', 'C6S\'s w and k per window: ' + ', '.join(
+        lines += ['', f'{model}\'s w and k per window: ' + ', '.join(
             f"{w['origin'][:10]}{' (frozen)' if w['frozen'] else ''} w={w['w']:.2f} k={w['k']:.2f}" for w in ws[-6:])
-            + (f" (last 6 of {len(ws)} windows; all in c6s_{period.lower()}.json)" if len(ws) > 6 else '') + '.']
-    c = freeze['C6S']
-    lines += ['', '## Development-plus-validation freeze (c6s_frozen_parameters.json; for the declaration and the live '
-                  'replay)', '', f"C6S: w = {c['w']:.2f}, k = {c['k']:.2f}.", '',
+            + (f" (last 6 of {len(ws)} windows; all in {prefix}_{period.lower()}.json)" if len(ws) > 6 else '') + '.']
+    c = freeze[model]
+    lines += ['', f'## Development-plus-validation freeze ({prefix}_frozen_parameters.json; for the declaration and the '
+                  'live replay)', '', f"{model}: w = {c['w']:.2f}, k = {c['k']:.2f}.", '',
               '| Group | ah_plus a; b | ah_zero_minus a; b | win a; b | dc a; b |', '| --- | --- | --- | --- | --- |']
     for group, fams in c['groups'].items():
         lines.append(f"| {group} | " + ' | '.join(
@@ -1104,7 +1148,7 @@ def c6s_report() -> str:
             for f in nlc.FAMILIES) + ' |')
     lines += ['', 'C6-NL0 intercepts: ' + ', '.join(f"{f} {v['a']:+.3f}" for f, v in freeze['C6-NL0']['families'].items())
               + '.']
-    lines += c6s_practical_lines()
+    lines += c6s_practical_lines(model)
     lines += ['', '## Leakage checks (all must be zero)', '']
     lines += [f"- {k}: {v}" for k, v in val['leakage_checks'].items()]
     lines.append('- live_run_outcomes_read: 0 (the live comparison opens no result or grade file)')
@@ -1119,6 +1163,7 @@ def main(argv=None) -> int:
     parser.add_argument('--workers', type=int, default=None)
     parser.add_argument('--level', action='store_true', help='step B7: the level-only variants (level_rule.md)')
     parser.add_argument('--c6s', action='store_true', help='step B8: C6S and C6-NL0 against C6 (c6s_rule.md)')
+    parser.add_argument('--c6s2', action='store_true', help='step B8: C6S2 (level-only wins) for the record')
     parser.add_argument('--live-parity', action='store_true', help='(re)measure live staleness into validation.json')
     args = parser.parse_args(argv)
     if args.live_parity:
@@ -1129,11 +1174,14 @@ def main(argv=None) -> int:
         print(json.dumps({k: v for k, v in data['live_parity'].items() if k != 'per_run'}, indent=1))
         return 0
     if args.report:
-        name, text = (('c6s_report.md', c6s_report()) if args.c6s else ('level_report.md', level_report()) if args.level
+        name, text = (('c6s2_report.md', c6s_report(C6S2)) if args.c6s2 else ('c6s_report.md', c6s_report()) if args.c6s else ('level_report.md', level_report()) if args.level
                       else ('report.md', report()))
         (OUT / name).write_text(text, encoding='utf-8', newline='\n')
         sys.stdout.reconfigure(encoding='utf-8')
         print((OUT / name).read_text(encoding='utf-8'))
+        return 0
+    if args.c6s2:
+        run_c6s(args.period, args.fixtures, args.workers, C6S2)
         return 0
     (run_c6s if args.c6s else run_level if args.level else run)(args.period, args.fixtures, args.workers)
     return 0

@@ -240,6 +240,17 @@ class C6SStepTest(unittest.TestCase):
         win = frame.loc[frame.family.eq('win')]
         self.assertAlmostEqual(fits['win']['a'], nlc.fit_intercept(win.p, win.y, fits['dc']['b']), places=12)
 
+    def test_c6s2_wins_are_level_only(self):
+        frame = mixed().rename(columns={'q': 'p'})
+        slopes = nlc.fitted_slopes(frame, win_level=True)
+        self.assertIsNone(slopes['win'])
+        self.assertEqual(slopes['dc'], nlc.fitted_slopes(frame)['dc'])
+        fits = nlc.shrunk_families(frame, 1.0, slopes)
+        win = frame.loc[frame.family.eq('win')]
+        self.assertEqual(fits['win']['b'], 1.0)
+        self.assertAlmostEqual(fits['win']['a'], nlc.fit_level(win.p, win.y)[0], places=12)
+        self.assertEqual(fits['dc'], nlc.shrunk_families(frame, 1.0)['dc'])
+
     def test_k_zero_is_a_level_step_and_identity_below_the_minimum(self):
         frame = mixed().rename(columns={'q': 'p'})
         zero = nlc.shrunk_families(frame, 0.0)
