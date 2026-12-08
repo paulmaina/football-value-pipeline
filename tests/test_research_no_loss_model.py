@@ -152,5 +152,61 @@ class OddsIndependenceTest(unittest.TestCase):
         self.assertNotIn('price', source)
 
 
+class LevelStepTest(unittest.TestCase):
+    """Step B7 (level_rule.md): no-loss-calibration-level-v1, the slope fixed at 1 and one intercept per family."""
+
+    def test_level_fit_recovers_the_intercept_with_slope_one(self):
+        frame = synthetic(40000, 0.35, 1.0, seed=5)
+        a, b = nlc.fit_level(frame.p, frame.y)
+        self.assertEqual(b, 1.0)
+        self.assertAlmostEqual(a, 0.35, delta=0.06)
+
+    def test_level_fits_never_move_the_slope(self):
+        frame = synthetic(20000, 0.2, 0.6, seed=6)  # a true slope of 0.6 is still fitted with slope 1
+        fits = nlc.fit_families(frame, level_only=True)
+        self.assertEqual(fits['win']['b'], 1.0)
+        self.assertFalse(fits['win']['identity'])
+
+    def test_identity_below_the_minimum(self):
+        fits = nlc.fit_families(synthetic(499, 1.0, 1.0), level_only=True)
+        self.assertTrue(fits['win']['identity'])
+        self.assertEqual((fits['win']['a'], fits['win']['b']), nlc.IDENTITY)
+
+    def test_ranking_within_a_family_is_unchanged(self):
+        frame = synthetic(6000, 0.4, 1.0, start='2024-01-01')
+        origins = list(pd.date_range('2024-01-01', '2024-10-01', freq='14D'))
+        calibrated, fits = nlc.walk_forward(frame, origins, pd.Timestamp('2024-06-01'), min_events=500,
+                                            level_only=True)
+        self.assertTrue(all(f['families']['win']['b'] == 1.0 for f in fits))
+        first_frozen = min(o for o in origins if o >= pd.Timestamp('2024-06-01'))  # one frozen fit from here on
+        frozen = (frame.kickoff >= first_frozen).to_numpy()
+        order = np.argsort(frame.p.to_numpy()[frozen])
+        self.assertTrue(np.all(np.diff(calibrated[frozen][order]) >= 0))
+
+    def test_level_check(self):
+        import research_no_loss_model as nlm
+        rng = np.random.default_rng(7)
+        rows = []
+        for fam in nlc.FAMILIES:
+            p = rng.uniform(0.4, 0.8, 4000)
+            y = (rng.uniform(size=4000) < nlc.apply(p, (0.3, 1.0))).astype(int)
+            rows.append(pd.DataFrame({'family': fam, 'fixture_key': np.arange(4000), 'y': y, 'p_C6': p,
+                                      'p_good': nlc.apply(p, (0.3, 1.0)), 'p_flat': nlc.apply(p, (0.3, 0.5))}))
+        frame = pd.concat(rows, ignore_index=True)
+        self.assertFalse(nlm.level_check(frame, 'C6')['passes'])  # about 5 points low
+        good = nlm.level_check(frame, 'good')
+        self.assertTrue(good['passes'])
+        self.assertTrue(all(abs(e['level_gap']) <= 0.02 for e in good['families'].values()))
+        self.assertFalse(nlm.level_check(frame, 'flat')['passes'])  # its slope is further from 1 than C6's
+
+    def test_level_inputs_carry_no_price(self):
+        import inspect
+        import research_no_loss_model as nlm
+        source = inspect.getsource(nlm.calibrate_level)
+        self.assertIn("[['kickoff', 'family', f'p_{base}', 'y']]", source)
+        self.assertIn('level_only=True', source)
+        self.assertNotIn('price', source)
+
+
 if __name__ == '__main__':
     unittest.main()

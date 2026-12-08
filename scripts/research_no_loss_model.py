@@ -12,6 +12,9 @@ by fixture key; prices only decide which bets are events.
     python scripts/research_no_loss_model.py --fixtures FIXTURES.pkl --period development
     python scripts/research_no_loss_model.py --fixtures FIXTURES.pkl --period validation   # once, after development
     python scripts/research_no_loss_model.py --report
+
+Step B7 (evaluation/research_no_loss_model/level_rule.md): the level-only variants C6-NL0 and C6F2xg-NL0 on the same
+events and base models, with `--level` (level_development.json, then level_validation.json once, level_report.md).
 """
 from __future__ import annotations
 
@@ -90,10 +93,18 @@ def base_models(workers=None):
     return {'C6': c6_margins, XG: xg_margins}, ah, fresh, dict(coverage), leakage, last_fit, cfg, end
 
 
+def _cache_bytes(path: Path) -> bytes:
+    """A file's bytes for the cache key; a JSON config without its free-text `note`, which no computation reads."""
+    if path.suffix == '.json':
+        data = json.loads(path.read_text(encoding='utf-8'))
+        return json.dumps({k: v for k, v in data.items() if k != 'note'}, sort_keys=True).encode('utf-8')
+    return path.read_bytes()
+
+
 def cached_base(workers=None):
     files = ['evaluation_harness.py', 'research_fotmob_v2.py', 'fotmob_features.py', 'research_low_score_sharpen.py',
              'scripts/fotmob_phase10_candidates.py', 'fotmob_features_v2_config.json']
-    key = hashlib.sha256(b''.join(hashlib.sha256((REPO / f).read_bytes()).digest() for f in files)).hexdigest()[:16]
+    key = hashlib.sha256(b''.join(hashlib.sha256(_cache_bytes(REPO / f)).digest() for f in files)).hexdigest()[:16]
     path = CACHE / f'base_{key}.pkl'
     if path.exists():
         return pickle.loads(path.read_bytes())
@@ -462,12 +473,206 @@ def report() -> str:
     return '\n'.join(lines) + '\n'
 
 
+# ---------------------------------------------------------------------------
+# Step B7: level-only calibration (evaluation/research_no_loss_model/level_rule.md, fixed before any figure)
+# ---------------------------------------------------------------------------
+
+LEVEL_CANDIDATES = ('C6-NL0', f'{XG}-NL0')
+LEVEL_ALPHA = 0.05 / len(LEVEL_CANDIDATES)
+LEVEL_GAP = 0.02
+SLOPE_TOLERANCE = 1e-9
+
+
+def calibrate_level(frame: pd.DataFrame, cfg, end):
+    """The -NL0 variants: no-loss-calibration-level-v1 walk-forward on each base model's development events."""
+    origins = [start for start, _ in eh.fold_windows(cfg, end)]
+    fits = {}
+    for base in ('C6', XG):
+        part = frame[['kickoff', 'family', f'p_{base}', 'y']].rename(columns={f'p_{base}': 'p'})
+        frame[f'p_{base}-NL0'], fits[f'{base}-NL0'] = nlc.walk_forward(part, origins, FIT_END, level_only=True)
+    # level_rule.md: a fixture without fresh features takes C6-NL0's probability (the fits read every C6F2xg event)
+    frame[f'p_{XG}-NL0'] = np.where(frame.fresh_features, frame[f'p_{XG}-NL0'], frame['p_C6-NL0'])
+    return frame, fits
+
+
+def level_check(frame: pd.DataFrame, candidate: str, base: str = 'C6') -> dict:
+    """The level-and-slope check: per family the level within 2 points of observed, and the slope no further from 1
+    than the base model's on the same events (ties pass, 1e-9 allowed)."""
+    families, passes = {}, True
+    for name in nlc.FAMILIES:
+        part = frame.loc[frame.family.eq(name)]
+        if part.empty:
+            families[name] = {'events': 0, 'passes': False}
+            passes = False
+            continue
+        forecast, observed = float(part[f'p_{candidate}'].mean()), float(part.y.mean())
+        b, b6 = slope(part[f'p_{candidate}'], part.y), slope(part[f'p_{base}'], part.y)
+        level_ok = abs(forecast - observed) <= LEVEL_GAP
+        slope_ok = b is not None and b6 is not None and abs(b - 1) <= abs(b6 - 1) + SLOPE_TOLERANCE
+        ok = bool(level_ok and slope_ok)
+        passes &= ok
+        families[name] = {'events': int(len(part)), 'fixtures': int(part.fixture_key.nunique()),
+                          'mean_forecast': forecast, 'observed_rate': observed, 'level_gap': forecast - observed,
+                          'level_passes': bool(level_ok), 'slope': b, 'base_slope': b6, 'slope_passes': bool(slope_ok),
+                          'passes': ok}
+    return {'families': families, 'passes': bool(passes)}
+
+
+def level_period_summary(frame: pd.DataFrame, period: str, ah: pd.DataFrame) -> dict:
+    part = frame.loc[frame.phase.eq(period)]
+    names = ('C6', *LEVEL_CANDIDATES)
+    out = {'period': period, 'dates': SPLITS[period], 'events': int(len(part)),
+           'fixtures': int(part.fixture_key.nunique()), 'weeks': int(part.week.nunique()),
+           'priced_from_m': float(part.price_kind.eq(sup.FROM_M).mean()),
+           'fresh_feature_share': float(part.drop_duplicates('fixture_key').fresh_features.mean()),
+           'log_loss': {n: float(nlc.log_loss(part[f'p_{n}'], part.y).mean()) for n in names},
+           'brier': {n: float(((part[f'p_{n}'] - part.y) ** 2).mean()) for n in names},
+           'levels': levels(part, names), 'C6_check': level_check(part, 'C6'), 'candidates': {}}
+    ah = ah.assign(phase=ah.fixture_key.map(lambda k: fpc.phase_of(k.split('|')[1])))
+    ah_part = ah.loc[ah.phase.eq(period) & ah.fixture_key.isin(set(part.fixture_key))]
+    ah_xg = eh.paired(ah_part, 'C6', XG)
+    for name in LEVEL_CANDIDATES:
+        out['candidates'][name] = {
+            'no_loss_log_loss': gain(part, name, 'log_loss', LEVEL_ALPHA),
+            'no_loss_brier': gain(part, name, 'brier', LEVEL_ALPHA),
+            'check': level_check(part, name),
+            'ah_all': ah_xg if name.startswith(XG) else {'note': 'identical to C6 (the step does not touch the grid)',
+                                                         'mean_gain': 0.0},
+            'leagues': {lg: {'log_loss': gain(g, name, 'log_loss'), 'brier': gain(g, name, 'brier'),
+                             'levels': levels(g, ('C6', name))}
+                        for lg, g in part.groupby('league')}}
+    return out
+
+
+def level_verdicts(dev: dict, val: dict | None) -> dict:
+    out = {}
+    for name in LEVEL_CANDIDATES:
+        d = dev['candidates'][name]
+        low = (d['no_loss_log_loss'].get('interval_bonferroni') or [None])[0]
+        one = bool(d['no_loss_log_loss']['mean_gain'] > 0 and low is not None and low > 0)
+        entry = {'development_gain': d['no_loss_log_loss']['mean_gain'], 'bonferroni_low': low,
+                 '1_development_clear': one, '3_check_development': d['check']['passes']}
+        if val is not None:
+            v = val['candidates'][name]
+            entry.update({'validation_gain': v['no_loss_log_loss']['mean_gain'],
+                          '2_validation_not_negative': bool(v['no_loss_log_loss']['mean_gain'] >= 0),
+                          '3_check_validation': v['check']['passes']})
+            entry['qualifies'] = bool(one and entry['3_check_development'] and entry['2_validation_not_negative']
+                                      and entry['3_check_validation'])
+        out[name] = entry
+    if val is None:
+        return {'candidates': out}
+    qualified = [n for n in LEVEL_CANDIDATES if out[n]['qualifies']]
+    chosen = max(qualified, key=lambda n: out[n]['development_gain']) if qualified else None
+    return {'candidates': out, 'qualified': qualified, 'chosen': chosen,
+            'outcome': (f'{chosen} qualifies: a first forward holdout declaration, then STOP for Paul' if chosen
+                        else 'none qualifies: C6 stays; report and STOP')}
+
+
+def run_level(period: str, fixtures_path: Path, workers=None):
+    dev_path, val_path = OUT / 'level_development.json', OUT / 'level_validation.json'
+    if period == 'validation' and not dev_path.exists():
+        raise ValueError('development first: validation is computed once, after the development verdicts')
+    if period == 'validation' and val_path.exists():
+        raise ValueError('validation was already computed once')
+    margins, ah, fresh, coverage, leakage, last_fit, cfg, end = cached_base(workers)
+    fixtures = pickle.loads(fixtures_path.read_bytes())
+    if any(f['phase'] == 'holdout' for f in fixtures):
+        raise ValueError('holdout rows reached the study')
+    lines = cfg['calibration_tolerance_rules']['rules']['cagey-events-v1']['lines']
+    frame = events(fixtures, margins, fresh, lines)
+    frame, fits = calibrate_level(frame, cfg, end)
+    leakage = {**leakage, 'level_fit_events_on_or_after_fit_end': sum(
+        1 for name in fits for w in fits[name] if not w['frozen'] and pd.Timestamp(w['origin']) > FIT_END)}
+    summary = level_period_summary(frame, period, ah)
+    summary.update(version=nlc.LEVEL_VERSION, leakage_checks=leakage,
+                   level_fits={n: [w for w in f if fpc.phase_of(w['origin'][:10]) == period
+                                   or (period == 'validation' and w['frozen'])][-1:] for n, f in fits.items()})
+    OUT.mkdir(parents=True, exist_ok=True)
+    if period == 'development':
+        summary['verdicts'] = level_verdicts(summary, None)
+    else:
+        dev = json.loads(dev_path.read_text(encoding='utf-8'))
+        choice = level_verdicts(dev, summary)
+        (OUT / 'level_choice.json').write_text(json.dumps(choice, indent=1, default=str) + '\n', encoding='utf-8',
+                                               newline='\n')
+    (dev_path if period == 'development' else val_path).write_text(
+        json.dumps(summary, indent=1, default=str) + '\n', encoding='utf-8', newline='\n')
+    print(json.dumps(summary.get('verdicts') or json.loads((OUT / 'level_choice.json').read_text()), indent=1))
+
+
+def level_report() -> str:
+    dev = json.loads((OUT / 'level_development.json').read_text(encoding='utf-8'))
+    val = json.loads((OUT / 'level_validation.json').read_text(encoding='utf-8'))
+    choice = json.loads((OUT / 'level_choice.json').read_text(encoding='utf-8'))
+    lines = ['# Phase 12 step B7: level-only no-loss calibration (domestic)', '',
+             'Generated by `scripts/research_no_loss_model.py --level --report`. Rule: [level_rule.md](level_rule.md), '
+             'committed before any figure. The step was designed after B2\'s results, so neither period here is fresh '
+             'evidence for it. Offline; no holdout, forward-holdout or European-holdout match read (run end 16 Jan '
+             '2026). Events, prices and base models are B2\'s. Gains are C6 minus variant (positive: the variant is '
+             'better).', '',
+             f"**Outcome: {choice['outcome']}.** Qualified: {', '.join(choice['qualified']) or 'none'}.", '',
+             '## Choice rule', '',
+             '| Variant | (1) Development gain, no-loss log loss | Bonferroni low (97.5%) | (1) | (2) Validation gain | '
+             '(2) | (3) Level and slope dev / val | Qualifies |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
+    for name, v in choice['candidates'].items():
+        lines.append(f"| {name} | {v['development_gain']:+.5f} | {v['bonferroni_low']:+.5f} | "
+                     f"{'pass' if v['1_development_clear'] else 'fail'} | {v['validation_gain']:+.5f} | "
+                     f"{'pass' if v['2_validation_not_negative'] else 'fail'} | "
+                     f"{'pass' if v['3_check_development'] else 'fail'} / "
+                     f"{'pass' if v['3_check_validation'] else 'fail'} | {'yes' if v['qualifies'] else 'no'} |")
+    for period, s in (('Development', dev), ('Validation', val)):
+        lines += ['', f"## {period} ({s['dates'][0]} to {s['dates'][1]}): {s['events']} events, {s['fixtures']} "
+                      f"fixtures, {s['weeks']} weeks", '',
+                  '| Model | No-loss log loss | Brier | Gain, log loss (95%) | Gain, Brier (95%) | AH all gain (95%) | '
+                  'Level and slope |', '| --- | --- | --- | --- | --- | --- | --- |',
+                  f"| C6 | {s['log_loss']['C6']:.5f} | {s['brier']['C6']:.5f} | — | — | — | "
+                  f"{'pass' if s['C6_check']['passes'] else 'fail'} (levels) |"]
+        for name, c in s['candidates'].items():
+            lines.append(f"| {name} | {s['log_loss'][name]:.5f} | {s['brier'][name]:.5f} | "
+                         f"{_g(c['no_loss_log_loss'])} | {_g(c['no_loss_brier'])} | "
+                         f"{_g(c['ah_all']) if 'interval_95' in (c['ah_all'] or {}) else 'same as C6'} | "
+                         f"{'pass' if c['check']['passes'] else 'fail'} |")
+        lines += ['', 'Per line family: level (forecast minus observed, points) and slope (C6\'s slope):', '',
+                  '| Model | ah_plus | ah_zero_minus | win | dc |', '| --- | --- | --- | --- | --- |']
+        for name in ('C6', *s['candidates']):
+            check = s['C6_check'] if name == 'C6' else s['candidates'][name]['check']
+            cells = []
+            for fam in nlc.FAMILIES:
+                e = check['families'][fam]
+                cells.append('n/a' if not e.get('events') else
+                             f"{100 * e['level_gap']:+.1f}; {e['slope']:.2f} ({e['base_slope']:.2f})"
+                             f"{'' if e['passes'] or name == 'C6' else ' fail'}")
+            lines.append(f"| {name} | " + ' | '.join(cells) + ' |')
+        lines += ['', 'No-loss levels by line family (mean forecast; observed):', '',
+                  '| Family | Events | Observed | C6 | C6-NL0 | C6F2xg-NL0 |', '| --- | --- | --- | --- | --- | --- |']
+        for fam, e in s['levels'].items():
+            lines.append(f"| {fam} | {e['events']} | {e['observed']:.3f} | {e['C6']:.3f} | {e['C6-NL0']:.3f} | "
+                         f"{e[XG + '-NL0']:.3f} |")
+        lines += ['', 'By league (no-loss log loss gain, 95%):', '', '| League | C6-NL0 | C6F2xg-NL0 |',
+                  '| --- | --- | --- |']
+        for lg in sorted(s['candidates']['C6-NL0']['leagues']):
+            lines.append(f"| {lg} | " + ' | '.join(_g(s['candidates'][n]['leagues'][lg]['log_loss'])
+                                                   for n in LEVEL_CANDIDATES) + ' |')
+        fit = (s.get('level_fits') or {})
+        lines += ['', 'Level fits (intercepts per family, the last window of the period):', '']
+        for name, windows in fit.items():
+            for w in windows:
+                lines.append(f"- {name}, origin {w['origin'][:10]}{' (frozen)' if w['frozen'] else ''}: " + ', '.join(
+                    f"{fam} a={v['a']:+.3f} ({v['events']} events{', identity' if v['identity'] else ''})"
+                    for fam, v in w['families'].items()))
+    lines += ['', '## Leakage checks (all must be zero)', '']
+    lines += [f"- {k}: {v}" for k, v in val['leakage_checks'].items()]
+    return '\n'.join(lines) + '\n'
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--fixtures', type=Path)
     parser.add_argument('--period', choices=('development', 'validation'))
     parser.add_argument('--report', action='store_true')
     parser.add_argument('--workers', type=int, default=None)
+    parser.add_argument('--level', action='store_true', help='step B7: the level-only variants (level_rule.md)')
     parser.add_argument('--live-parity', action='store_true', help='(re)measure live staleness into validation.json')
     args = parser.parse_args(argv)
     if args.live_parity:
@@ -478,11 +683,12 @@ def main(argv=None) -> int:
         print(json.dumps({k: v for k, v in data['live_parity'].items() if k != 'per_run'}, indent=1))
         return 0
     if args.report:
-        (OUT / 'report.md').write_text(report(), encoding='utf-8', newline='\n')
+        name, text = ('level_report.md', level_report()) if args.level else ('report.md', report())
+        (OUT / name).write_text(text, encoding='utf-8', newline='\n')
         sys.stdout.reconfigure(encoding='utf-8')
-        print((OUT / 'report.md').read_text(encoding='utf-8'))
+        print((OUT / name).read_text(encoding='utf-8'))
         return 0
-    run(args.period, args.fixtures, args.workers)
+    (run_level if args.level else run)(args.period, args.fixtures, args.workers)
     return 0
 
 
