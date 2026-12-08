@@ -24,7 +24,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 276 graded picks with mean CLV -2.04% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-08T02:45:16.551540+00:00. Frozen v27 picks: 733.
+Reviewed 2026-12-08T16:31:02.393650+00:00. Frozen v27 picks: 733.
 
 **Mean CLV vs Pinnacle close:** -2.04% ± 0.47% (n=276). **Flat-stake profit per bet:** -0.36% ± 5.16% (n=714).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -181,6 +181,29 @@ Status: **collecting (0 of 150 graded fixtures, 0 of 3 weeks)**. Runs: none yet.
 |---|---|---|---|---|---|---|---|
 | no-loss rule (live) | 0 | 0 | 0 | n/a | n/a | n/a | n/a |
 | v3 (replayed) | 0 | 0 | 0 | n/a | n/a | n/a | n/a |
+
+## Research no-loss model: C6S2 against C6 replayed on the same runs
+
+C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
+
+Status: **collecting (0 of 150 graded picks, 0 of 3 weeks)**. Runs: none yet.
+
+| list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
+|---|---|---|---|---|---|---|---|
+| C6S2 (live) | 0 | 0 | 0 | n/a | n/a | n/a | n/a |
+| C6 (replayed) | 0 | 0 | 0 | n/a | n/a | n/a | n/a |
+
+(a) Shortlist no-loss rate, C6S2 minus C6, points (week-resampled 95%): n/a; return per bet n/a.
+(b) No-loss log loss, C6 minus C6S2, on 0 graded eligible bets (week-resampled 95%): n/a.
+
+Level by line family (forecast minus observed no-loss rate, points; report only):
+
+| family | graded eligible bets | observed no-loss | C6S2 level | C6 level |
+|---|---|---|---|---|
+| ah_plus | 0 | n/a | n/a | n/a |
+| ah_zero_minus | 0 | n/a | n/a | n/a |
+| win | 0 | n/a | n/a | n/a |
+| dc | 0 | n/a | n/a | n/a |
 
 ## Heads-up vs losses
 

@@ -2322,6 +2322,44 @@
     }
   },
   "rejected_observation_files": [],
+  "research_no_loss_review": {
+    "c6_replayed": {
+      "fixtures": 0,
+      "picks": 0,
+      "weeks": 0
+    },
+    "eligible": false,
+    "eligible_bets": {
+      "bets": 0,
+      "weeks": 0
+    },
+    "levels": {
+      "ah_plus": {
+        "bets": 0
+      },
+      "ah_zero_minus": {
+        "bets": 0
+      },
+      "dc": {
+        "bets": 0
+      },
+      "win": {
+        "bets": 0
+      }
+    },
+    "live": {
+      "fixtures": 0,
+      "picks": 0,
+      "weeks": 0
+    },
+    "message": null,
+    "model": "c6s2-v1",
+    "rule": "After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to \"C6\".",
+    "runs": {},
+    "status": "collecting (0 of 150 graded picks, 0 of 3 weeks)",
+    "triggered": false,
+    "version": "research-no-loss-review-v1"
+  },
   "research_rule_review": {
     "baseline_rule": "local-research-profit-120-200-dc12-v3",
     "eligible": false,
@@ -2343,7 +2381,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-08T02:45:16.551540+00:00",
+  "reviewed_at_utc": "2026-12-08T16:31:02.393650+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
