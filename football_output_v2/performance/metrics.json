@@ -899,11 +899,11 @@
         "half_wins": 0,
         "losses": 1,
         "no_loss_rate": 0.666667,
-        "pending": 0,
+        "pending": 1,
         "profit_per_unit_staked": 0.62,
         "refunds": 0,
         "settled_with_odds": 3,
-        "total": 3,
+        "total": 4,
         "win_rate": 0.666667,
         "wins": 2
       },
@@ -931,11 +931,11 @@
         "half_wins": 0,
         "losses": 2,
         "no_loss_rate": 0.0,
-        "pending": 1,
+        "pending": 0,
         "profit_per_unit_staked": -2.0,
         "refunds": 0,
         "settled_with_odds": 2,
-        "total": 3,
+        "total": 2,
         "win_rate": 0.0,
         "wins": 0
       },
@@ -2443,7 +2443,7 @@
         "win_rate": null,
         "wins": 0
       },
-      "2026-12-08T16:37:24.794905+00:00": {
+      "2026-12-08T17:12:18.964042+00:00": {
         "brier": null,
         "flat_stake_roi": null,
         "graded": 0,
@@ -3098,7 +3098,7 @@
   "prediction_1x2_multiclass_brier": 0.563576,
   "prediction_fixtures_graded": 638,
   "provider_errors": {},
-  "reviewed_at_utc": "2026-12-08T16:38:36Z",
+  "reviewed_at_utc": "2026-12-08T17:13:34Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
@@ -4711,6 +4711,22 @@
       "total": 13,
       "win_rate": null,
       "wins": 0
+    },
+    "2026-12-08T17:12:18.964042+00:00": {
+      "brier": null,
+      "flat_stake_roi": null,
+      "graded": 0,
+      "half_losses": 0,
+      "half_wins": 0,
+      "losses": 0,
+      "no_loss_rate": null,
+      "pending": 13,
+      "profit_per_unit_staked": null,
+      "refunds": 0,
+      "settled_with_odds": 0,
+      "total": 13,
+      "win_rate": null,
+      "wins": 0
     }
   },
   "run_provenance": {
@@ -5153,6 +5169,10 @@
     "2026-12-08T16:37:24.794905+00:00": {
       "first_snapshot_commit": "fa5ce6910437721e36686f0a47d8175e6ab0b14b",
       "generated_at_utc": "2026-12-08T16:37:24.794905+00:00"
+    },
+    "2026-12-08T17:12:18.964042+00:00": {
+      "first_snapshot_commit": "c3e4b1370dd55ea92349c12acb8482779c7d752b",
+      "generated_at_utc": "2026-12-08T17:12:18.964042+00:00"
     }
   },
   "shortlist": {
@@ -5179,17 +5199,17 @@
     "half_wins": 154,
     "losses": 713,
     "no_loss_rate": 0.714343,
-    "pending": 46,
+    "pending": 59,
     "profit_per_unit_staked": 40.9894,
     "refunds": 16,
     "settled_with_odds": 2496,
-    "total": 2542,
+    "total": 2555,
     "win_rate": 0.707933,
     "wins": 1767
   },
   "source": "football-data.org v4 FINISHED regulation-time scorelines; Europa: corroborated Cornerflick / Fixture Download league-phase scores",
   "status": "PARTIALLY_GRADED",
-  "tracked_prediction_runs": 110,
+  "tracked_prediction_runs": 111,
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "unique_shortlisted_fixtures": 436
 }

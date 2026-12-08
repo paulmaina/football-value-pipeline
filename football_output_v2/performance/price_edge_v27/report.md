@@ -18,13 +18,13 @@ Closing-line value (CLV) leads because it is the less noisy measure: it compares
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 2275 captured recommendations; 2229 graded; 353 distinct fixtures.
-cagey: 1679 captured recommendations; 1634 graded; 303 distinct fixtures.
+value: 2288 captured recommendations; 2229 graded; 353 distinct fixtures.
+cagey: 1692 captured recommendations; 1634 graded; 303 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 276 graded picks with mean CLV -2.04% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-08T16:38:36.270984+00:00. Frozen v27 picks: 734.
+Reviewed 2026-12-08T17:13:34.617513+00:00. Frozen v27 picks: 734.
 
 **Mean CLV vs Pinnacle close:** -2.04% ± 0.47% (n=276). **Flat-stake profit per bet:** -0.36% ± 5.16% (n=714).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -144,7 +144,7 @@ By labels:
 
 ## Market ratio (live since 7 Dec 2026): rollback check
 
-The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (2 of 2 runs replayed).
+The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (3 of 3 runs replayed).
 
 Rollback rule (Paul, 7 Dec 2026): Each weekly report replays today's previous master (master-new-fill-rule-v4, ratio off) from the same frozen inputs as every run the ratio master made (the run's recorded decision rows, its frozen predictions, cagey settings and totals-line switch), grades both lists the same way and, after at least 150 graded matches over at least 3 calendar weeks on each list, compares ratio minus previous: flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks for both), 95% interval. If either interval is entirely below zero, the report says ROLLBACK TRIGGERED at the top. Nothing switches automatically: Paul decides, and rolling back is setting market_ratio to "off".
 
@@ -175,7 +175,7 @@ Six picks drawn at random from each run's master (4 Asian handicap, 2 home win /
 
 Live rule local-research-no-loss-120-200-v1 since Phase 12 step A4; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
 
-Status: **collecting (0 of 150 graded fixtures, 0 of 3 weeks)**. Runs: {'runs': 1}.
+Status: **collecting (0 of 150 graded fixtures, 0 of 3 weeks)**. Runs: {'runs': 2}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -186,7 +186,7 @@ Status: **collecting (0 of 150 graded fixtures, 0 of 3 weeks)**. Runs: {'runs': 
 
 C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
 
-Status: **collecting (0 of 150 graded picks, 0 of 3 weeks)**. Runs: none yet.
+Status: **collecting (0 of 150 graded picks, 0 of 3 weeks)**. Runs: {'runs': 1}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -479,8 +479,8 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 | Q1 cagiest | -3.10% ± 0.88% (n=85) | +0.83% ± 9.31% (n=225) |
 | Q2 | -2.37% ± 0.63% (n=90) | +3.11% ± 8.49% (n=227) |
 | Q3 | -1.97% ± 0.67% (n=77) | +6.17% ± 8.42% (n=231) |
-| Q4 | -1.24% ± 0.70% (n=112) | -5.02% ± 8.78% (n=217) |
-| Q5 most open | -2.15% ± 1.07% (n=91) | -7.28% ± 8.04% (n=220) |
+| Q4 | -1.24% ± 0.71% (n=110) | -4.80% ± 8.81% (n=215) |
+| Q5 most open | -2.13% ± 1.05% (n=93) | -7.48% ± 8.02% (n=222) |
 | n/a | -2.03% ± 1.13% (n=62) | -1.43% ± 12.89% (n=132) |
 
 ### By balanced
@@ -549,7 +549,7 @@ Graded picks whose market fit used Pinnacle's main totals line instead of the O/
 
 ## Tagged candidates (narrow-margin hypothesis)
 
-Frozen tagged candidates: 5161 (5161 with an offered price).
+Frozen tagged candidates: 5175 (5175 with an offered price).
 1xBet edge vs fair at capture: -3.80% ± 0.21% (n=529).
 Return at the capture fair price, all tagged lines: +0.60% ± 2.61% (n=4329); plus lines only: +1.80% ± 2.03% (n=2605).
 
@@ -562,7 +562,7 @@ Return at the capture fair price, all tagged lines: +0.60% ± 2.61% (n=4329); pl
 
 Forward monitoring of cagey-correction-monitoring-v1 started 2026-11-03T13:58:25Z (first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first pre-kickoff capture at least 20 minutes before kickoff. Quintiles use the fixed training-period boundaries stored with the model.
 
-Fixtures: eligible 361, pending 39, graded 322, excluded 89.
+Fixtures: eligible 362, pending 40, graded 322, excluded 89.
 
 | excluded because | fixtures |
 |---|---:|
