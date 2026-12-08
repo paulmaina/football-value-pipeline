@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Sabah FK",
+    "home_team": "Villarreal",
+    "kickoff_utc": "2026-12-08T17:45:00+00:00",
+    "league": "UEFA Champions League",
+    "odds_event_id": "1641055087"
+  },
+  "observed_at_utc": "2026-12-08T17:39:36.275526+00:00",
+  "payload": {
+    "away_team": "Sabah FK",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-08T17:39:36Z",
+            "outcomes": [
+              {
+                "name": "Villarreal",
+                "price": 1.2066
+              },
+              {
+                "name": "Sabah FK",
+                "price": 13.0
+              },
+              {
+                "name": "Draw",
+                "price": 8.0
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-08T17:39:36Z",
+            "outcomes": [
+              {
+                "name": "Villarreal",
+                "point": -2.0,
+                "price": 1.9091
+              },
+              {
+                "name": "Sabah FK",
+                "point": 2.0,
+                "price": 2.0
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-08T17:39:36Z",
+            "outcomes": [
+              {
+                "name": "Villarreal",
+                "point": -3.0,
+                "price": 3.38
+              },
+              {
+                "name": "Villarreal",
+                "point": -2.75,
+                "price": 2.73
+              },
+              {
+                "name": "Villarreal",
+                "point": -2.5,
+                "price": 2.36
+              },
+              {
+                "name": "Villarreal",
+                "point": -2.25,
+                "price": 2.14
+              },
+              {
+                "name": "Villarreal",
+                "point": -1.75,
+                "price": 1.6993
+              },
+              {
+                "name": "Villarreal",
+                "point": -1.5,
+                "price": 1.565
+              },
+              {
+                "name": "Villarreal",
+                "point": -1.25,
+                "price": 1.4184
+              },
+              {
+                "name": "Villarreal",
+                "point": -1.0,
+                "price": 1.2755
+              },
+              {
+                "name": "Sabah FK",
+                "point": 3.0,
+                "price": 1.339
+              },
+              {
+                "name": "Sabah FK",
+                "point": 2.75,
+                "price": 1.4762
+              },
+              {
+                "name": "Sabah FK",
+                "point": 2.5,
+                "price": 1.6135
+              },
+              {
+                "name": "Sabah FK",
+                "point": 2.25,
+                "price": 1.7692
+              },
+              {
+                "name": "Sabah FK",
+                "point": 1.75,
+                "price": 2.24
+              },
+              {
+                "name": "Sabah FK",
+                "point": 1.5,
+                "price": 2.48
+              },
+              {
+                "name": "Sabah FK",
+                "point": 1.25,
+                "price": 2.96
+              },
+              {
+                "name": "Sabah FK",
+                "point": 1.0,
+                "price": 3.87
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-08T17:39:36Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 4.0,
+                "price": 1.9434
+              },
+              {
+                "name": "Under",
+                "point": 4.0,
+                "price": 1.9434
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-08T17:45:00Z",
+    "home_team": "Villarreal",
+    "id": "1641055087",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_champs_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2066,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.8206580673610123,
+      "selection": "home",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 8.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.11209399914166938,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 13.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.06724793349731828,
+      "selection": "away",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.87,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.96,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.48,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.24,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7692,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6135,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.50",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4762,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.75",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.339,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +3.00",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -3.00",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.75",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.36,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.50",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6993,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.565,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4184,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2755,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-08T17:39:36+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
