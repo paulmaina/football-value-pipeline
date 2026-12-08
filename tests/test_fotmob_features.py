@@ -602,8 +602,11 @@ class TrainingHistoryTest(unittest.TestCase):
 
 class NothingLiveReadsItTest(unittest.TestCase):
     # The weekly review (report only), offline research: research candidate C6F-xG (research_xg.py) and the harness
-    # that scores it (Phase 9 step 7), and the master Heads-up's absences (display only, step 8). Inside functions only.
-    READERS = ('performance_tracking.py', 'research_xg.py', 'evaluation_harness.py', 'master_heads_up.py')
+    # that scores it (Phase 9 step 7), the master Heads-up's absences (display only, step 8), and C6S2 (Phase 12 B8.5,
+    # 8 Dec 2026: the research shortlist's domestic no-loss probabilities, frozen in each forecast at enrich time).
+    # Inside functions only.
+    READERS = ('performance_tracking.py', 'research_xg.py', 'evaluation_harness.py', 'master_heads_up.py',
+               'research_no_loss_live.py')
 
     def test_only_the_weekly_review_offline_research_and_the_heads_up_import_it_inside_a_function(self):
         for path in REPO.glob('*.py'):

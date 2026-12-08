@@ -539,8 +539,8 @@ VALUE_RULE_RELEASES = {
 }
 
 
-# The research no-loss model (research_config.json no_loss.domestic), logged once, by the first forecast run whose
-# summary records it (research_no_loss_model).
+# The research no-loss model (research_config.json no_loss.domestic), logged once: by its release PR (SOURCE_RELEASE,
+# with the switch change) or, failing that, by the first forecast run whose summary records it (research_no_loss_model).
 NO_LOSS_MODEL_RELEASES = {
     'c6s2-v1': {
         'model': 'research no-loss model: C6S2 (Phase 12 B8)', 'decided': '2026-12-08', 'before': 'C6',
@@ -559,7 +559,8 @@ NO_LOSS_MODEL_RELEASES = {
 }
 
 
-def no_loss_model_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None) -> Optional[dict]:
+def no_loss_model_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
+                                source: str = SOURCE_FORECAST) -> Optional[dict]:
     """The release line of the research no-loss model (NO_LOSS_MODEL_RELEASES), the first time a run records it."""
     recorded = summary.get('research_no_loss_model')
     version = recorded.get('version') if isinstance(recorded, Mapping) else None
@@ -567,7 +568,7 @@ def no_loss_model_release_event(log: Sequence[Mapping], summary: Mapping, when: 
         return None
     item = NO_LOSS_MODEL_RELEASES[version]
     return event(RELEASE, item['model'], f'RELEASED ({EXCEPTION})', item['details'],
-                 key=f'release:no_loss_model {version}', source=SOURCE_FORECAST, when=when,
+                 key=f'release:no_loss_model {version}', source=source, when=when,
                  data={'decided': item['decided'], 'decision': EXCEPTION, 'no_loss_model': version,
                        'fixtures_by_group': recorded.get('fixtures_by_group'),
                        'versions': {'before': item['before'], 'after': item['after']}})

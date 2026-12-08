@@ -169,9 +169,10 @@ def decide(live: pd.DataFrame, c6: pd.DataFrame, bets: pd.DataFrame) -> dict:
     out = {'live': rrr._figures(live), 'c6_replayed': rrr._figures(c6),
            'eligible_bets': {'bets': int(len(bets)), 'weeks': int(bets.week.nunique()) if len(bets) else 0},
            'rule': (f'After at least {MIN_PICKS} graded research-shortlist picks over at least {MIN_WEEKS} kickoff weeks, '
-                    f'{ROLLBACK_TRIGGERED} when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same '
-                    'runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled '
-                    '95% interval entirely below zero. Nothing switches automatically; rolling back is setting '
+                    'a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed '
+                    'on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a '
+                    'week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is '
+                    'setting '
                     'research_config.json no_loss.domestic to "C6".'),
            'levels': levels(bets) if len(bets) else {f: {'bets': 0} for f in FAMILIES}}
     picks, weeks = out['live']['picks'], out['live']['weeks']
