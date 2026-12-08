@@ -290,8 +290,10 @@ class CommittedDeclarationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "already scored for candidate 'C9'"):
             eh.validate_declaration(self.PATH, CFG, {'sha256': 'b' * 64}, eh.forward_ledger(CFG))
         entries = json.loads(eh.forward_ledger(CFG).read_text(encoding='utf-8'))
+        # C9 first and unchanged; Phase 12 step B8.4 later scored C6-NL0 and C6S2 on the same period (8 Dec 2026).
         self.assertEqual([(e['candidate'], e['holdout_period'], e['holdout_fixtures']) for e in entries],
-                         [('C9', CFG['forward_holdout']['name'], 401)])
+                         [('C9', CFG['forward_holdout']['name'], 401), ('C6-NL0', CFG['forward_holdout']['name'], 477),
+                          ('C6S2', CFG['forward_holdout']['name'], 477)])
         self.assertNotIn('C9', {e['candidate'] for e in json.loads(eh.LEDGER.read_text(encoding='utf-8'))})
 
 

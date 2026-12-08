@@ -162,9 +162,9 @@ def pick_overlap(a: pd.DataFrame, b: pd.DataFrame) -> dict:
     return {'same_picks': len(ka & kb), 'only_model': len(ka - kb), 'only_C6': len(kb - ka)}
 
 
-def evaluate(frame: pd.DataFrame, names: tuple = MODELS) -> dict:
+def evaluate(frame: pd.DataFrame, names: tuple = MODELS, periods=('all', 'development', 'validation')) -> dict:
     out = {}
-    for period in ('all', 'development', 'validation'):
+    for period in periods:
         part = frame if period == 'all' else frame[frame.phase.eq(period)]
         lists = {m: part[part.list.eq(m)] for m in names}
         entry = {}
@@ -348,7 +348,7 @@ def replay_model(folder: Path, summary: dict, model: str, inputs: dict, freeze: 
         ps.probabilities, ps.no_loss_fields = original_probabilities, original_fields
 
 
-def live_one(root: str, sha: str, freeze: dict, blend: str = nlm.C6S) -> dict:
+def live_one(root: str, sha: str, freeze: dict, blend: str = nlm.C6S, keep_rows: bool = False) -> dict:
     """One saved run: each model's value list, the run's cagey tier and the rebuilt master (picks only)."""
     import master_shortlist
     import price_edge_cagey_shortlist as v28
@@ -396,6 +396,8 @@ def live_one(root: str, sha: str, freeze: dict, blend: str = nlm.C6S) -> dict:
                           'league': str(r.get('league')),
                           'no_loss': r.get('research_no_loss_probability')})
         out['lists'][model] = picks
+        if keep_rows:  # B8.4's grading reads the full rows (performance_tracking.frozen_rows)
+            out.setdefault('built', {})[model] = cmp.clean(selected.to_dict('records'))
         if model == 'C6':
             tier = v28.cagey_tier_list(decisions, summary.get('cagey_tier_labels_version'))
             out['cagey'] = sorted({cmp.offer_key(r) for r in cmp.clean(tier.to_dict('records'))})
@@ -470,12 +472,86 @@ def live(workers=None, blend: str = nlm.C6S) -> dict:
 
 
 # ---------------------------------------------------------------------------
+# B8.4: the practical comparison on the first forward holdout (reported only; declaration "reported_only")
+# ---------------------------------------------------------------------------
+
+HOLDOUT_MODELS = ('C6', 'C6-NL0', nlm.C6S2)
+LIVE_GRADED_BEFORE = '2026-12-02'  # forward holdout 2 starts here and is never read
+
+
+def holdout_support() -> dict:
+    """(a) step A3's support setup on the scored holdout events (Bet365 real quotes, the rest priced from M): the
+    research shortlist with C6's, C6-NL0's and C6S2's no-loss probabilities, 15 picks per kickoff day and uncapped."""
+    data = pickle.loads((nlm.HOLDOUT_OUT / 'events.pkl').read_bytes())
+    frame, fixtures, margins, blend = data['frame'], data['fixtures'], data['margins'], data['c6s2_margins']
+    lookups = {m: {} for m in HOLDOUT_MODELS}
+    for r in frame[['fixture_key', 'market', 'side', 'line', 'price', 'p_C6', 'p_C6-NL0', f'p_{nlm.C6S2}']].to_numpy():
+        key_, market, side, line, price, p6, p0, p2 = r
+        c6 = mr.scored(eh._mass(margins['C6'][key_], side, line), price, 0.)
+        scored = mr.scored(eh._mass(blend[key_], side, line), price, 0.)
+        lookups['C6'][(key_, market)] = (float(p6), c6['expected_return'], c6['profit'])
+        lookups['C6-NL0'][(key_, market)] = (float(p0), c6['expected_return'], c6['profit'])
+        lookups[nlm.C6S2][(key_, market)] = (float(p2), scored['expected_return'], scored['profit'])
+    keys = set(frame.fixture_key)
+    noms = nominations(fixtures, data['lines'], lookups, keys)
+    return {'setup': 'step A3 support on the first forward holdout (Bet365 real quotes, the rest priced from M)',
+            'fixtures': len(keys), 'capped_15_per_day': evaluate(capped(noms), HOLDOUT_MODELS, ('all',)),
+            'uncapped': evaluate(noms, HOLDOUT_MODELS, ('all',))}
+
+
+def live_graded(workers=None) -> dict:
+    """(b) the saved live runs' value lists under C6, C6-NL0 and C6S2 (rebuilt as in B8.2, frozen parameters on
+    development plus validation), graded on verified results as the weekly review grades the value list, for
+    fixtures kicking off before 2 Dec 2026 only."""
+    from concurrent.futures import ProcessPoolExecutor
+    import performance_tracking as pt
+    import research_no_loss_compare as cmp
+    blend = nlm.C6S2
+    freeze = json.loads((OUT / f"{nlm.VARIANTS[blend]['prefix']}_frozen_parameters.json").read_text(encoding='utf-8'))
+    root = REPO / 'football_output_v2'
+    archive = pt.snapshots(root)
+    shas = [meta['git_commit_sha'] for meta, _, _ in archive]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        results = list(pool.map(live_one, [str(root)] * len(shas), shas, [freeze] * len(shas), [blend] * len(shas),
+                                [True] * len(shas)))
+    built = {m: [] for m in HOLDOUT_MODELS}
+    cagey = {}
+    for (meta, _, _), r in zip(archive, results):
+        if r.get('note') != 'rebuilt':
+            continue
+        for m in HOLDOUT_MODELS:
+            built[m].append((meta, [], r['built'][m]))
+        cagey[meta['git_commit_sha']] = {tuple(k) for k in r['cagey']}
+    clock = pd.Timestamp.now(tz='UTC')
+    graded = cmp.graded_picks(root, archive, built, cagey, clock)
+    cut = pd.Timestamp(LIVE_GRADED_BEFORE, tz='UTC')
+    lists = {}
+    for m, frame in graded.items():
+        if len(frame):
+            frame = frame[pd.to_datetime(frame.kickoff_utc, utc=True) < cut].copy()
+        lists[m] = frame
+    out = {'runs': len(built['C6']), 'graded_at_utc': clock.isoformat(), 'kickoff_before': LIVE_GRADED_BEFORE,
+           'lists': {m: cmp.figures(f) for m, f in lists.items()}, 'against_C6': {}}
+    for m in HOLDOUT_MODELS[1:]:
+        if not len(lists[m]) or not len(lists['C6']):
+            continue
+        pair = {m: lists[m], 'C6': lists['C6']}
+        out['against_C6'][m] = {
+            'no_loss_rate': cmp.week_bootstrap(pair, lambda x, m=m: x[m].no_loss.mean() - x['C6'].no_loss.mean()),
+            'strict_win_rate': cmp.week_bootstrap(pair, lambda x, m=m: x[m].strict_win.mean()
+                                                  - x['C6'].strict_win.mean()),
+            'return_per_bet': cmp.week_bootstrap(pair, lambda x, m=m: x[m].unit_profit.mean()
+                                                 - x['C6'].unit_profit.mean())}
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('--stage', choices=('historical', 'live', 'report'), required=True)
+    parser.add_argument('--stage', choices=('historical', 'live', 'holdout', 'report'), required=True)
     parser.add_argument('--fixtures', type=Path)
     parser.add_argument('--workers', type=int, default=None)
     parser.add_argument('--model', choices=tuple(nlm.VARIANTS), default=nlm.C6S,
@@ -489,6 +565,11 @@ def main(argv=None) -> int:
         print(json.dumps({p: {m: {k: e[m].get(k) for k in ('picks', 'no_loss_rate', 'return_per_bet', 'average_odds')}
                               for m in models(args.model)} for p, e in result['capped_15_per_day'].items()}, indent=1))
         print(json.dumps(result['master'], indent=1))
+    elif args.stage == 'holdout':  # B8.4, after the declaration is scored: reported only
+        result = {'support': holdout_support(), 'live_graded': live_graded(args.workers)}
+        (nlm.HOLDOUT_OUT / 'practical.json').write_text(json.dumps(result, indent=1, default=str) + '\n',
+                                                       encoding='utf-8', newline='\n')
+        print(json.dumps(result['live_graded'], indent=1, default=str))
     elif args.stage == 'live':
         result = live(args.workers, args.model)
         (OUT / f'{prefix}_shortlist_live.json').write_text(json.dumps(result, indent=1, default=str) + '\n',
