@@ -35,26 +35,26 @@
     "by_competition": {
       "UCL": {
         "calibration": {
-          "domestic_used": 10,
-          "graded_matches": 19,
+          "domestic_used": 14,
+          "graded_matches": 27,
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 1.6993058977252486,
-              "home": 0.4489992924539449
+              "away": 0.6159454097316879,
+              "home": 0.3004039748986017
             },
             "CE3n": {
-              "away": 2.555851184580951,
-              "home": 1.0473213184789252
+              "away": 0.7093361096164024,
+              "home": 0.5238931832755387
             }
           }
         },
-        "ce3n_minus_ce_log_loss": -0.0996929903266747,
+        "ce3n_minus_ce_log_loss": -0.07048238624147173,
         "interval_95": [
           -0.10523148978926776,
-          0.0
+          -0.0009841791458796835
         ],
-        "matches": 19,
+        "matches": 27,
         "warning": false,
         "weeks": 2
       },
@@ -82,34 +82,34 @@
       }
     },
     "calibration": {
-      "domestic_used": 13,
-      "graded_matches": 37,
+      "domestic_used": 17,
+      "graded_matches": 45,
       "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
       "slopes": {
         "CE": {
-          "away": 1.6202953188113194,
-          "home": 0.29657209076286645
+          "away": 0.9450551488209312,
+          "home": 0.24317051827168226
         },
         "CE3n": {
-          "away": 2.0861410603740467,
-          "home": 0.4683136228054149
+          "away": 1.053567735150468,
+          "home": 0.3481467725077675
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.05285030345519257,
+    "ce3n_minus_ce_log_loss": -0.04365152978122318,
     "coverage": {
-      "matches_scored": 37
+      "matches_scored": 45
     },
     "eligible": false,
     "interval_95": [
       -0.05431836744005905,
-      0.0
+      -0.0009841791458796835
     ],
     "log_loss": {
-      "CE": 1.0903290908905916,
-      "CE3n": 1.0374787874353992
+      "CE": 1.0671167911726172,
+      "CE3n": 1.0234652613913942
     },
-    "matches": 37,
+    "matches": 45,
     "rule": "After at least 150 graded European matches across at least 3 weeks, roll back research v6 (CE3n, UCL/UEL) if CE3n's research log loss on AH all lines minus CE's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero (pooled over UCL and UEL). Rolling back is setting research_config.json live.european to \"v4\". Per competition: reported, and a warning (not a rollback) when one competition's interval is entirely above zero before the pooled trigger is eligible.",
     "triggered": false,
     "weeks": 2
