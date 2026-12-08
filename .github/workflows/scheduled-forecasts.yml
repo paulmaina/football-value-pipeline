@@ -19,16 +19,21 @@ concurrency:
 jobs:
   # FotMob automated (Paul, 3 Dec 2026): keep the 48-hour look-ahead's pre-kickoff captures fresh and the last week's
   # finished matches stored, so their captures are on main before the forecast below reads it (the Heads-up reads
-  # them, display only). Decided from what is stored first (no request when fresh); otherwise at most 150 requests and
-  # 10 minutes of collecting, then published (fotmob_automation_config.json, fotmob_refresh.py). Fail soft: it always
-  # ends green with one line in the summary, "FotMob: not refreshed (<reason>)" on an error, timeout, budget or block.
+  # them, display only). Decided from what is stored first (no request when fresh); otherwise at most 300 requests and
+  # 30 minutes of collecting (Paul, 8 Dec 2026; were 150 and 10), then published (fotmob_automation_config.json,
+  # fotmob_refresh.py). Fail soft: it always ends green with one line in the summary, "FotMob: not refreshed
+  # (<reason>)" on an error, timeout, budget or block. The log shows its progress live: the collector's plan line, one
+  # line per fixtures page or match and a closing line, then the alias seeding, export and publication, each foldable.
   # One FotMob writer at a time: it shares the fotmob-collection group with the weekly top-up and manual runs
-  # (collect-fotmob.yml). The forecast job does not need this job; it waits for it at most 15 minutes.
+  # (collect-fotmob.yml). The forecast job does not need this job; it waits for it at most 35 minutes.
+  # Timeouts: the step covers the 30 minutes of collecting, the collector's 2-minute grace for a request in flight and
+  # about 3 minutes of seeding, export and publication; nothing is published after the forecast's wait has run out
+  # (the run's start plus 34 minutes, fotmob_refresh.publish_deadline), so a longer job never holds up the forecast.
   fotmob:
     name: FotMob look-ahead refresh
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 38
     concurrency:
       group: fotmob-collection
       cancel-in-progress: false
@@ -40,7 +45,9 @@ jobs:
       RESEARCH_ALLOW_UNOFFICIAL_API: '0'
       RESEARCH_MIN_DELAY_SECONDS: '1.0'
       RESEARCH_REQUEST_JITTER_SECONDS: '1.0'
-      RESEARCH_MAX_REQUESTS: '150'
+      RESEARCH_MAX_REQUESTS: '300'
+      # Progress lines reach the log as they are written.
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v7
         with:
@@ -52,7 +59,7 @@ jobs:
           python-version: '3.14'
       - name: Refresh the FotMob look-ahead (fail soft)
         continue-on-error: true
-        timeout-minutes: 14
+        timeout-minutes: 36
         run: python fotmob_refresh.py refresh
       - name: Upload raw payloads as an artifact
         if: always()
@@ -102,12 +109,15 @@ jobs:
       - name: Install dependencies
         if: steps.credentials.outputs.ready == 'true'
         run: python -m pip install -r football_value_dev_requirements.txt
-      # Never fails and never waits longer than forecast_wait_minutes (15): the FotMob job's captures are on main by
-      # the time the step below fetches main, or the forecast goes ahead without them.
-      - name: Wait for the FotMob look-ahead refresh (at most 15 minutes)
+      # Never fails and never waits longer than forecast_wait_minutes (35; Paul, 8 Dec 2026, was 15): the FotMob job's
+      # captures are on main by the time the step below fetches main, or the forecast goes ahead without them. It
+      # prints a status line about every 30 seconds and a final line: finished, timed out or state unreadable.
+      - name: Wait for the FotMob look-ahead refresh (at most 35 minutes)
         if: steps.credentials.outputs.ready == 'true'
         continue-on-error: true
-        timeout-minutes: 16
+        timeout-minutes: 36
+        env:
+          PYTHONUNBUFFERED: '1'
         run: python fotmob_refresh.py wait
       - name: Generate, capture, grade and publish on latest main
         id: publish

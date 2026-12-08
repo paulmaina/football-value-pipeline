@@ -25,6 +25,7 @@ from . import leagues as lg
 from . import features as ft
 from . import team_aliases as ta
 from . import timing as tm
+from . import progress as pg
 from .models import FixtureCandidate, NormalizedFixtureRecord, utc_now_iso
 from .normalization import SCHEMA_VERSION as RECORD_SCHEMA
 from .normalization import DataNormalizer, compute_raw_sha256, is_record_stale, record_phase, unmet_requirements
@@ -79,6 +80,12 @@ class ResearchCollector:
         self.lookahead_hours: float = la.DEFAULT_LOOKAHEAD_HOURS
         # Wall-clock cap (``time.monotonic()`` value): no new fetch starts after it (the forecast run's FotMob step).
         self.stop_at: float | None = None
+        # Live progress lines on stderr (8 Dec 2026); off unless the CLI enables it, so the JSON on stdout is untouched.
+        self.progress = pg.Progress(requests=self._requests_made, budget=lambda: self.config.max_requests_per_run)
+
+    def _requests_made(self) -> int | None:
+        made = getattr(self.http_client, "requests_made", None)
+        return made if isinstance(made, int) else None
 
     def past_wall_clock(self) -> bool:
         return self.stop_at is not None and time.monotonic() >= self.stop_at
@@ -147,8 +154,11 @@ class ResearchCollector:
         force_refresh: bool = False,
         save_failed_records: bool = True,
         initial_failures: int = 0,
+        phase: str = "fixture",
     ) -> dict[str, Any]:
         """Collect, normalize, and store a list of FixtureCandidates with checkpoints.
+
+        ``phase`` names the batch in the progress lines (capture, finished, ...).
 
         ``initial_failures`` carries failed fixtures in a row over from an earlier batch (the backfill runs one
         league-season after another), so "3 failed in a row" counts across batches; the result's
@@ -170,26 +180,31 @@ class ResearchCollector:
         consecutive_failures = max(0, int(initial_failures or 0))
         failure_limit = max(0, int(self.config.max_consecutive_failures or 0))
         retry_candidates: list[FixtureCandidate] = []
+        total = len(candidates)
 
-        for candidate in candidates:
+        for n, candidate in enumerate(candidates, 1):
             fid = candidate.fixture_id
             if fid in seen_ids:
                 skipped.append({"fixture_id": fid, "reason": "duplicate_in_batch"})
+                self._report(phase, n, total, candidate, "skipped: duplicate in this batch", "skipped")
                 continue
             seen_ids.add(fid)
 
             if not self._candidate_league_allowed(candidate):
                 skipped.append({"fixture_id": fid, "reason": "league_not_allowed"})
+                self._report(phase, n, total, candidate, "skipped: league not allowed", "skipped")
                 continue
 
             if fid in already_done and not force_refresh:
                 skipped.append({"fixture_id": fid, "reason": "checkpoint_already_completed"})
+                self._report(phase, n, total, candidate, "already done in this checkpoint", "already")
                 continue
 
             should_skip, skip_reason = self.storage.should_skip_fixture(
                 self.provider.provider_name, fid, force_refresh=force_refresh
             )
             if should_skip:
+                self._report(phase, n, total, candidate, f"already fresh ({skip_reason or 'cached'})", "already")
                 skipped.append({"fixture_id": fid, "reason": skip_reason or "cached"})
                 checkpoint.setdefault("skipped_ids", [])
                 if fid not in checkpoint["skipped_ids"]:
@@ -200,6 +215,7 @@ class ResearchCollector:
             if self.past_wall_clock():
                 aborted_reason = WALL_CLOCK_REASON
                 logger.warning(aborted_reason)
+                self.progress.note(f"{phase}: wall-clock cap reached; {total - n + 1} of {total} not started")
                 break
             attempted += 1
             try:
@@ -210,9 +226,12 @@ class ResearchCollector:
                     # Never accepted as the match requested, never counted, never retried in this run.
                     served_other.append(self._handle_served_other_match(candidate, extracted))
                     consecutive_failures = 0  # the site answered; this is not strain
+                    self._report(phase, n, total, candidate,
+                                 f"skipped: FotMob served match {extracted.served_match_id} instead", "skipped")
                     continue
                 if not self._extracted_league_allowed(extracted):
                     skipped.append({"fixture_id": fid, "reason": "league_not_allowed"})
+                    self._report(phase, n, total, candidate, "skipped: league not allowed", "skipped")
                     continue
                 record = self._store_extracted(extracted)
                 processed_records.append(record)
@@ -222,7 +241,9 @@ class ResearchCollector:
                 if fid not in checkpoint["completed_ids"]:
                     checkpoint["completed_ids"].append(fid)
                 self.storage.save_checkpoint(checkpoint)
-                logger.info(
+                self._report(phase, n, total, candidate, *self._stored_outcome(record), record=record)
+                # The progress line above says the same, so the log line drops to debug while progress is on.
+                (logger.debug if self.progress.enabled else logger.info)(
                     "Collected fixture %s (%s) status=%s missing=%d",
                     record.fixture_id,
                     record.match_identity.get("match_name") or "unknown",
@@ -232,6 +253,9 @@ class ResearchCollector:
             except (AccessBlockedError, SessionExpiredError) as exc:
                 err_msg = str(exc)
                 logger.error("Stopping batch due to access/auth block on %s: %s", fid, err_msg)
+                self._report(phase, n, total, candidate,
+                             ("stopped: request budget reached" if self.budget_reached() else f"failed: blocked: {err_msg}"),
+                             "budget" if self.budget_reached() else "failed")
                 errors.append({"fixture_id": fid, "error": err_msg, "fatal_block": True})
                 if save_failed_records:
                     self._record_failure(candidate, err_msg, processed_records, errors[-1])
@@ -244,6 +268,7 @@ class ResearchCollector:
             except (EndpointNotAvailableError, TransientRequestError, ValueError, json.JSONDecodeError) as exc:
                 err_msg = str(exc)
                 logger.warning("Failed fixture %s: %s", fid, err_msg)
+                self._report(phase, n, total, candidate, f"failed: {err_msg}", "failed")
                 errors.append({"fixture_id": fid, "error": err_msg, "fatal_block": False})
                 if save_failed_records:
                     self._record_failure(candidate, err_msg, processed_records, errors[-1])
@@ -275,6 +300,29 @@ class ResearchCollector:
             "records": [r.to_dict() for r in processed_records],
             "_retry_candidates": retry_candidates,
         }
+
+    def _report(self, phase: str, n: int, total: int, candidate: FixtureCandidate, outcome: str, category: str,
+                record: Any = None) -> None:
+        """One progress line for one match (``progress.Progress.step``), described from the candidate or the record."""
+        if record is not None and not isinstance(record, dict):
+            record = record.to_dict()
+        record = record or {}
+        teams = record.get("teams") or {}
+        league = (record.get("league_season") or {}).get("league_key") or candidate.league_name
+        kickoff = candidate.kickoff_utc or (record.get("kickoff_and_status") or {}).get("kickoff_utc")
+        self.progress.step(phase, outcome, n=n, total=total, league=league, ref=candidate.fixture_id,
+                           home=candidate.home_team or (teams.get("home") or {}).get("name"),
+                           away=candidate.away_team or (teams.get("away") or {}).get("name"),
+                           kickoff=kickoff or "", category=category)
+
+    @staticmethod
+    def _stored_outcome(record: NormalizedFixtureRecord) -> tuple[str, str]:
+        """(outcome, category) for a stored record: a pre-kickoff capture with its lineup's status, else stored."""
+        data = record.to_dict()
+        if (data.get("field_timing") or {}).get("captured_before_kickoff"):
+            lineup = tm.lineup_status(data.get("lineups_and_formations"))
+            return f"captured, lineup {lineup or 'not out yet'}", "captured"
+        return f"stored ({data.get('collection_status') or 'unknown'})", "stored"
 
     def _record_failure(self, candidate: FixtureCandidate, err_msg: str, processed: list[NormalizedFixtureRecord],
                         error: dict[str, Any]) -> None:
@@ -432,6 +480,7 @@ class ResearchCollector:
         force_refresh: bool = False,
         initial_failures: int = 0,
         save_failed_records: bool = True,
+        phase: str = "match",
     ) -> dict[str, Any]:
         """Collect one league's matches in one season from its public fixtures page, oldest first.
 
@@ -445,6 +494,9 @@ class ResearchCollector:
         requirements = load_requirements(profile=profile)
         checkpoint, list_fetched = self.league_season_fixtures(league, season)
         listing = list(checkpoint.get("fixture_list") or [])
+        if list_fetched:
+            self.progress.step("fixtures page", f"listed {len(listing)} matches ({season})", league=league.key,
+                               category="pages")
         wanted = [m for m in listing if m.get("finished")] if finished_only else listing
         done = set(checkpoint.get("completed_ids") or [])
         pending: list[dict[str, Any]] = []
@@ -459,7 +511,8 @@ class ResearchCollector:
         candidates = [self._league_candidate(league, season, e, checkpoint.get("list_source_url")) for e in batch]
         run_id = self.league_checkpoint_id(league.key, season)
         result = self.collect_candidates(candidates, run_id=run_id, force_refresh=force_refresh,
-                                         initial_failures=initial_failures, save_failed_records=save_failed_records)
+                                         initial_failures=initial_failures, save_failed_records=save_failed_records,
+                                         phase=phase)
         result.pop("_retry_candidates", None)
         gaps = {
             r["fixture_id"]: missing
@@ -518,9 +571,11 @@ class ResearchCollector:
         upcoming: list[tuple[str, lg.FotMobLeague, str, dict[str, Any], str | None]] = []
         skipped_fresh: list[str] = []
         aborted: str | None = None
-        for key in keys:
+        self.progress.group(f"fixtures pages: {len(keys)} competitions")
+        for n, key in enumerate(keys, 1):
             if self.past_wall_clock():
                 aborted = WALL_CLOCK_REASON
+                self.progress.note("fixtures pages: wall-clock cap reached")
                 break
             league = all_leagues[key]
             try:
@@ -528,22 +583,31 @@ class ResearchCollector:
             except AccessBlockedError as exc:
                 aborted = str(exc)
                 pages[key] = {"error": aborted}
+                self.progress.step("fixtures page", f"failed: blocked: {aborted}", n=n, total=len(keys), league=key,
+                                   category="failed")
                 break
             except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
                 pages[key] = {"error": str(exc)}
+                self.progress.step("fixtures page", f"failed: {exc}", n=n, total=len(keys), league=key,
+                                   category="failed")
                 continue
             season = fetched["season"]
             self.store_league_list(league, season, fetched)
             in_window = []
+            fresh_here = 0
             for entry in fetched["matches"]:
                 kickoff = la.parse_utc(entry.get("kickoff_utc"))
                 settled = entry.get("finished") or entry.get("cancelled") or entry.get("postponed")
                 if kickoff is not None and not settled and now < kickoff <= end:
                     if str(entry["fixture_id"]) in skip_ids:
                         skipped_fresh.append(str(entry["fixture_id"]))
+                        fresh_here += 1
                     else:
                         in_window.append(entry)
             pages[key] = {"season": season, "listed": len(fetched["matches"]), "in_window": len(in_window)}
+            self.progress.step("fixtures page", f"listed {len(fetched['matches'])} ({season}): {len(in_window)} to "
+                               f"capture in the next {hours:g} h, {fresh_here} already fresh", n=n, total=len(keys),
+                               league=key, category="pages")
             upcoming.extend((e["kickoff_utc"], league, season, e, fetched.get("source_url")) for e in in_window)
         upcoming.sort(key=lambda item: (item[0], str(item[3]["fixture_id"])))
         candidates = [self._league_candidate(league, season, e, src) for _, league, season, e, src in upcoming]
@@ -556,10 +620,13 @@ class ResearchCollector:
         # A capture is always a new snapshot: start the run's checkpoint afresh and fetch even a fresh record.
         self.storage.save_checkpoint({"run_id": self.UPCOMING_RUN_ID, "completed_ids": [], "failed_ids": [],
                                       "skipped_ids": [], "created_at_utc": utc_now_iso()})
+        if deferred:
+            self.progress.note(f"capture: {len(deferred)} matches left for the next run (request budget)")
         if aborted is None and candidates:
+            self.progress.group(f"capture: {len(candidates)} matches kicking off in the next {hours:g} h")
             # A failed capture is reported, never stored as a record (it has no competition or season to file under).
             result = self.collect_candidates(candidates, run_id=self.UPCOMING_RUN_ID, force_refresh=True,
-                                             save_failed_records=False)
+                                             save_failed_records=False, phase="capture")
             result.pop("_retry_candidates", None)
         else:
             result = {"run_id": self.UPCOMING_RUN_ID, "attempted": 0, "processed_count": 0, "skipped": [],
@@ -580,6 +647,7 @@ class ResearchCollector:
             "skipped_fresh": skipped_fresh,
             "prematch_captures": prematch,
         }
+        self.progress.endgroup()
         return result
 
     # ----- weekly top-up (FotMob automated, 3 Dec 2026) ---------------------------------------------------
@@ -608,6 +676,12 @@ class ResearchCollector:
         started = self._now()
         if plan is None:
             plan = au.top_up_plan(self.storage, self.provider.provider_name, keys, started, config)
+        self.progress.start()
+        self.progress.plan(
+            f"weekly top-up of {len(keys)} competitions: {plan.get('pages', '?')} fixtures pages, "
+            f"{plan.get('missing_matches', '?')} finished matches missing, {plan.get('needed', '?')} requests needed; "
+            f"{plan.get('note') or 'budget ' + str(self.config.max_requests_per_run)}; no collecting cap (the job's "
+            "timeout only)")
         out: dict[str, Any] = {}
         records: list[dict[str, Any]] = []
         errors: list[dict[str, Any]] = []
@@ -621,17 +695,23 @@ class ResearchCollector:
             if stopped:
                 entry["not_reached"] = True
                 continue
+            self.progress.group(f"top-up {key}: fixtures page and finished matches")
             try:
                 fetched = self.provider.fetch_league_current(league)
             except AccessBlockedError as exc:
                 stopped = str(exc)
                 entry["error"] = stopped
+                self.progress.step("fixtures page", ("stopped: request budget reached" if self.budget_reached()
+                                                     else f"failed: blocked: {stopped}"), league=key, category="failed")
                 continue
             except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
                 entry["error"] = str(exc)
+                self.progress.step("fixtures page", f"failed: {exc}", league=key, category="failed")
                 continue
             current = fetched["season"]
             self.store_league_list(league, current, fetched)
+            self.progress.step("fixtures page", f"listed {len(fetched['matches'])} matches ({current}, current)",
+                               league=key, category="pages")
             entry["current_season"] = current
             seasons = set((plan.get("leagues", {}).get(key) or {}).get("seasons") or {}) | {current}
             if all(m.get("finished") or m.get("cancelled") or m.get("postponed") for m in fetched["matches"]):
@@ -640,16 +720,21 @@ class ResearchCollector:
                     self.store_league_list(league, following, self.provider.fetch_league_season(league, following))
                     seasons.add(following)
                     entry["next_season"] = {"season": following, "listed": True}
+                    self.progress.step("fixtures page", f"next season {following} listed", league=key, category="pages")
                 except AccessBlockedError as exc:
                     stopped = str(exc)
                     entry["next_season"] = {"season": following, "error": stopped}
+                    self.progress.step("fixtures page", f"next season {following}: failed: blocked: {stopped}",
+                                       league=key, category="failed")
                     continue
                 except (lg.LeagueSeasonError, EndpointNotAvailableError, TransientRequestError, ValueError) as exc:
                     entry["next_season"] = {"season": following, "listed": False, "note": str(exc)}
+                    self.progress.step("fixtures page", f"next season {following}: not listed yet", league=key,
+                                       category="pages")
             for season in sorted(seasons, key=lg.parse_season):
                 try:
                     result = self.collect_league(key, season, finished_only=True, profile=au.TOP_UP_PROFILE,
-                                                 initial_failures=failures)
+                                                 initial_failures=failures, phase=f"finished {season}")
                 except AccessBlockedError as exc:
                     stopped = str(exc)
                     entry["seasons"][season] = {"error": stopped}
@@ -669,6 +754,7 @@ class ResearchCollector:
                 if result.get("aborted_reason"):
                     stopped = result["aborted_reason"]
                     break
+        self.progress.endgroup()
         outdated = self._refresh_outdated(keys, started, config) if not stopped else {
             "found": len(self.outdated_records(keys, started, config)), "fetched": [], "refreshed": 0, "left": None,
             "note": "not reached"}
@@ -695,6 +781,10 @@ class ResearchCollector:
             "outdated_records": outdated,
         }
         self._write_top_up_report(report)
+        self.progress.close(
+            pg.stop_reason(stopped, budget_reached=budget_stop, wall_clock_reason=WALL_CLOCK_REASON),
+            "; ".join(x for x in (f"{left} matches left for the next run" if left else "",
+                                  "" if budget_stop or not stopped else str(stopped)) if x) or None)
         return {
             "top_up": report,
             "aborted_reason": None if budget_stop else stopped,
@@ -745,8 +835,10 @@ class ResearchCollector:
                       for e in batch]
         self.storage.save_checkpoint({"run_id": self.OUTDATED_RUN_ID, "completed_ids": [], "failed_ids": [],
                                       "skipped_ids": [], "created_at_utc": utc_now_iso()})
+        self.progress.group(f"top-up: {len(candidates)} stored records on an older schema, fetched again")
         result = self.collect_candidates(candidates, run_id=self.OUTDATED_RUN_ID, force_refresh=True,
-                                         save_failed_records=False)
+                                         save_failed_records=False, phase="older schema")
+        self.progress.endgroup()
         result.pop("_retry_candidates", None)
         refreshed = [r["fixture_id"] for r in result["records"] if r.get("schema_version") == RECORD_SCHEMA]
         out.update(fetched=[c.fixture_id for c in candidates], refreshed=len(refreshed),
@@ -830,8 +922,17 @@ class ResearchCollector:
         refresh: dict[str, Any] = {"plan": summary}
         result: dict[str, Any] = {"refresh": refresh, "aborted_reason": None, "errors": [], "served_other_match": [],
                                   "records": []}
+        counts = plan["counts"]
+        cap = self.progress.cap_minutes
+        self.progress.plan(
+            f"{len(plan['upcoming'])} fixtures in the next {plan['hours']:g} h, {len(summary['due'])} need a capture "
+            f"({counts.get(au.STALE, 0)} stale, {counts.get(au.MISSING, 0)} missing), {len(plan['unlisted'])} forecast "
+            f"fixtures not in the stored lists, {len(summary['finished_missing'])} finished matches missing; "
+            f"budget {self.config.max_requests_per_run} requests, collecting cap "
+            + (f"{cap:g} min" if cap is not None else "none"))
         if not plan["needed"]:
             refresh["status"] = "fresh"
+            self.progress.close(pg.DONE, "everything fresh; no request")
             return result
         aborted: str | None = None
         deferred: list[str] = []
@@ -853,10 +954,14 @@ class ResearchCollector:
             deferred += later
             self.storage.save_checkpoint({"run_id": self.FINISHED_RUN_ID, "completed_ids": [], "failed_ids": [],
                                           "skipped_ids": [], "created_at_utc": utc_now_iso()})
+            if later:
+                self.progress.note(f"finished: {len(later)} matches left for the next run (request budget)")
             if fetched:
+                self.progress.group(f"finished: {len(fetched)} matches of the last {settings['finished_days']} days")
                 finished = self.collect_candidates([self.provider.resolve_fixture(fid) for fid in fetched],
                                                    run_id=self.FINISHED_RUN_ID, force_refresh=True,
-                                                   save_failed_records=False)
+                                                   save_failed_records=False, phase="finished")
+                self.progress.endgroup()
                 finished.pop("_retry_candidates", None)
                 aborted = finished.get("aborted_reason")
                 for key in ("errors", "served_other_match", "records"):
@@ -872,6 +977,12 @@ class ResearchCollector:
         else:
             refresh["status"] = "refreshed"
         result["aborted_reason"] = aborted
+        self.progress.close(
+            pg.stop_reason(aborted, budget_reached=self.budget_reached(), deferred=bool(deferred),
+                           wall_clock_reason=WALL_CLOCK_REASON),
+            "; ".join(x for x in (f"{len(deferred)} matches left for the next run" if deferred else "",
+                                  f"{len(result['errors'])} fetches failed" if result["errors"] else "",
+                                  str(aborted) if aborted and aborted != WALL_CLOCK_REASON else "") if x) or None)
         return result
 
     def collect_fixtures(

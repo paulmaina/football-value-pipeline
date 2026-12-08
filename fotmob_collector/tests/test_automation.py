@@ -31,9 +31,12 @@ def stamp(value: datetime) -> str:
 class ConfigTests(unittest.TestCase):
     def test_the_committed_settings(self) -> None:
         top, refresh = CONFIG["top_up"], CONFIG["lookahead_refresh"]
-        self.assertEqual((top["default_budget"], top["hard_cap"]), (150, 600))
+        # Paul, 8 Dec 2026: default budget 300 (was 150), hard cap 600 unchanged.
+        self.assertEqual((top["default_budget"], top["hard_cap"]), (300, 600))
         self.assertEqual((refresh["hours"], refresh["capture_max_age_hours"], refresh["near_kickoff_hours"]), (48, 12, 3))
-        self.assertEqual((refresh["budget"], refresh["wall_clock_minutes"], refresh["finished_days"]), (150, 10, 7))
+        # Paul, 8 Dec 2026: 300 requests (was 150), 30 minutes of collecting (was 10), forecast wait 35 (was 15).
+        self.assertEqual((refresh["budget"], refresh["wall_clock_minutes"], refresh["finished_days"]), (300, 30, 7))
+        self.assertEqual(refresh["forecast_wait_minutes"], 35)
         # The collector's own look-ahead default is the same 48 hours.
         self.assertEqual(la.DEFAULT_LOOKAHEAD_HOURS, float(refresh["hours"]))
 
@@ -55,19 +58,19 @@ class ConfigTests(unittest.TestCase):
 
 class BudgetTests(unittest.TestCase):
     def test_the_default_while_the_backlog_fits(self) -> None:
-        budget = au.top_up_budget(100, CONFIG)  # margin max(10, 10) = 10 -> 110 <= 150
-        self.assertEqual((budget["budget"], budget["override"], budget["capped"], budget["margin"]), (150, False, False, 10))
-        self.assertEqual(au.top_up_budget(136, CONFIG)["budget"], 150)  # 136 + ceil(13.6) = 150: still the default
-        self.assertEqual(au.top_up_budget(137, CONFIG)["budget"], 151)  # 137 + 14 = 151: raised
+        budget = au.top_up_budget(100, CONFIG)  # margin max(10, 10) = 10 -> 110 <= 300
+        self.assertEqual((budget["budget"], budget["override"], budget["capped"], budget["margin"]), (300, False, False, 10))
+        self.assertEqual(au.top_up_budget(272, CONFIG)["budget"], 300)  # 272 + ceil(27.2) = 300: still the default
+        self.assertEqual(au.top_up_budget(273, CONFIG)["budget"], 301)  # 273 + 28 = 301: raised
 
     def test_override_is_needed_plus_margin_and_says_so(self) -> None:
-        budget = au.top_up_budget(250, CONFIG)
-        self.assertEqual((budget["needed"], budget["margin"], budget["budget"]), (250, 25, 275))
+        budget = au.top_up_budget(500, CONFIG)
+        self.assertEqual((budget["needed"], budget["margin"], budget["budget"]), (500, 50, 550))
         self.assertTrue(budget["override"])
         self.assertFalse(budget["capped"])
-        self.assertIn("raised from 150 to 275", budget["note"])
-        small = au.top_up_budget(141, CONFIG)  # 141 + 15 = 156
-        self.assertEqual((small["margin"], small["budget"], small["override"]), (15, 156, True))
+        self.assertIn("raised from 300 to 550", budget["note"])
+        small = au.top_up_budget(280, CONFIG)  # 280 + 28 = 308
+        self.assertEqual((small["margin"], small["budget"], small["override"]), (28, 308, True))
         tiny_margin = au.top_up_budget(5, CONFIG)
         self.assertEqual(tiny_margin["margin"], 10)  # never below margin_min
 
@@ -314,7 +317,7 @@ class TopUpTests(Fixtures):
         self.assertEqual(top["stored_now"], 3)
         self.assertEqual(top["left_for_next_run"], 0)
         self.assertFalse(top["budget"]["override"])
-        self.assertIn("FotMob top-up: budget 150 (default)", err)
+        self.assertIn("FotMob top-up: budget 300 (default)", err)
         report = (self.data / "reports" / "top_up_report.md").read_text(encoding="utf-8")
         self.assertIn("| EPL | 2026/2027 | 6 | 3 | 0 | 3 | 3 | 0 |", report)
         self.site.requests.clear()
@@ -327,7 +330,7 @@ class TopUpTests(Fixtures):
         collector = self.collector(self.site)
         self.store_list(collector)
         many = []
-        for n in range(200):
+        for n in range(400):
             fid = str(8300000 + n)
             when = stamp(self.now - timedelta(days=20, hours=n))
             many.append(listing_entry(fid, when, finished=True))
@@ -335,13 +338,13 @@ class TopUpTests(Fixtures):
         self.site.current[self.epl.fotmob_id] = ("2026/2027", self.entries + many)
         collector.store_league_list(self.epl, "2026/2027", collector.provider.fetch_league_current(self.epl))
         plan = au.top_up_plan(collector.storage, "fotmob", ["EPL"], self.now, CONFIG)
-        # robots.txt + one page + 203 missing finished matches = 205, plus a margin of 21.
-        self.assertEqual((plan["needed"], plan["margin"], plan["budget"], plan["override"]), (205, 21, 226, True))
+        # robots.txt + one page + 403 missing finished matches = 405, plus a margin of 41.
+        self.assertEqual((plan["needed"], plan["margin"], plan["budget"], plan["override"]), (405, 41, 446, True))
         self.site.requests.clear()
         code, result, err = self.run_cli(collector=self.collector(self.site))
         self.assertEqual(code, 0, err)
-        self.assertIn("budget raised from 150 to 226", err)
-        self.assertEqual(result["top_up"]["stored_now"], 203)
+        self.assertIn("budget raised from 300 to 446", err)
+        self.assertEqual(result["top_up"]["stored_now"], 403)
         self.assertIn("(**override**)", (self.data / "reports" / "top_up_report.md").read_text(encoding="utf-8"))
 
     def test_reaching_the_capped_budget_ends_the_run_normally_with_the_rest_counted(self) -> None:

@@ -6,7 +6,8 @@ Nothing here makes a request. Both read what the collector already stored: the l
 repository root.
 
 *Top-up budget.* The weekly top-up collects every finished match of the current season of the ten competitions
-that is not stored yet. Its budget is the configured default (150) unless the backlog needs more: then robots.txt,
+that is not stored yet. Its budget is the configured default (300 since 8 Dec 2026) unless the backlog needs more:
+then robots.txt,
 the fixture pages and the missing matches, plus a margin for retries, never above the hard cap (600). The override
 is returned (and logged by the caller) so it is never silent.
 
