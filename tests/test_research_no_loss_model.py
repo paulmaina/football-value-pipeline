@@ -365,5 +365,86 @@ class C6SShortlistTest(unittest.TestCase):
             self.assertIsNone(inspect.signature(fn).parameters['value_key'].default)
 
 
+class HoldoutScorerTest(unittest.TestCase):
+    """Phase 12 step B8.4: the forward holdout scorer (declaration c6_nl0_c6s2_forward_holdout.json), synthetic."""
+
+    @classmethod
+    def setUpClass(cls):
+        global nlm, json
+        import json
+        import research_no_loss_model as nlm
+
+    def test_outcome_follows_the_declaration(self):
+        o = nlm.holdout_outcome
+        self.assertEqual(o(True, {'C6-NL0': True, 'C6S2': True})['name'], 'both_pass')
+        self.assertEqual(o(True, {'C6-NL0': True, 'C6S2': False})['name'], 'only_c6_nl0_passes')
+        self.assertEqual(o(True, {'C6-NL0': False, 'C6S2': True})['name'], 'only_c6s2_passes')
+        self.assertEqual(o(True, {'C6-NL0': False, 'C6S2': False})['name'], 'neither_passes')
+        self.assertEqual(o(False, {'C6-NL0': True, 'C6S2': True})['name'], 'neither_passes')
+
+    def test_frozen_parameters_are_the_declared_ones(self):
+        declaration = json.loads(nlm.HOLDOUT_DECLARATION.read_text(encoding='utf-8'))
+        frozen = nlm.holdout_freeze()
+        self.assertEqual(declaration['candidates'], list(nlm.HOLDOUT_MODELS))
+        self.assertEqual(declaration['models_declared'], 2)
+        self.assertAlmostEqual(nlm.HOLDOUT_ALPHA, 0.025)
+        self.assertIn(nlm.HOLDOUT_FROZEN_SHA256, declaration['frozen_parameters']['source'])
+        for family, a in declaration['frozen_parameters']['C6-NL0']['intercepts'].items():
+            self.assertEqual(frozen['C6-NL0']['families'][family]['a'], a)
+        declared = declaration['frozen_parameters']['C6S2']
+        self.assertEqual((frozen['C6S2']['w'], frozen['C6S2']['k']), (declared['w'], declared['k']))
+        for group, families in declared['groups'].items():
+            for family, v in families.items():
+                self.assertEqual(frozen['C6S2']['groups'][group][family]['a'], v['a'])
+                self.assertEqual(frozen['C6S2']['groups'][group][family]['b'], v['b'])
+
+    def test_frozen_probabilities(self):
+        from unittest import mock
+        freeze = nlm.holdout_freeze()
+        c6 = {'a': ([-1, 0, 1], [0.3, 0.3, 0.4]), 'b': ([-1, 0, 1], [0.2, 0.3, 0.5])}
+        frame = pd.DataFrame({'fixture_key': ['a', 'a', 'b'], 'side': ['home', 'away', 'home'],
+                              'line': [-0.5, 0.5, -0.5], 'family': ['win', 'ah_plus', 'win'],
+                              'fresh_features': [False, False, True]})
+        frame['p_C6'] = [nlm.no_loss_probability(c6[k], s, l) for k, s, l in zip(frame.fixture_key, frame.side,
+                                                                                 frame.line)]
+        blended = np.zeros((3, 3))
+        blended[1, 0] = 0.6
+        blended[0, 0] = 0.4  # home by one: 0.6, draw 0.4
+        with mock.patch.object(nlm, 'blended_matrix', return_value=blended):
+            out, margins = nlm.holdout_probabilities(frame.copy(), {'a': {'fresh': False}, 'b': {'fresh': True}},
+                                                     freeze, c6)
+        self.assertEqual(margins['a'], c6['a'])
+        nl0 = freeze['C6-NL0']['families']
+        self.assertAlmostEqual(out['p_C6-NL0'][0], float(nlc.apply([frame.p_C6[0]], (nl0['win']['a'], 1.0))[0]))
+        fallback, blend = freeze['C6S2']['groups']['c6_fallback'], freeze['C6S2']['groups']['blend']
+        self.assertAlmostEqual(out['p_C6S2'][0], frame.p_C6[0], places=6)  # fallback wins: identity
+        self.assertAlmostEqual(out['p_C6S2'][1], float(nlc.apply([frame.p_C6[1]], (fallback['ah_plus']['a'],
+                                                                                    fallback['ah_plus']['b']))[0]))
+        self.assertAlmostEqual(out['p_C6S2_raw'][2], 0.6)
+        self.assertAlmostEqual(out['p_C6S2'][2], float(nlc.apply([0.6], (blend['win']['a'], 1.0))[0]))
+
+    def test_verdict_conditions(self):
+        rng = np.random.default_rng(3)
+        rows = []
+        for fam in nlc.FAMILIES:
+            p = rng.uniform(0.3, 0.8, 3000)
+            y = (rng.uniform(size=3000) < p).astype(int)
+            rows.append(pd.DataFrame({'family': fam, 'fixture_key': np.arange(3000), 'week': np.arange(3000) % 20,
+                                      'y': y, 'p_C6': nlc.apply(p, (-0.2, 1.0)), 'p_C6-NL0': p,
+                                      'p_C6S2': nlc.apply(p, (0.0, 0.6))}))
+        frame = pd.concat(rows, ignore_index=True)
+        good, flat = nlm.holdout_verdict(frame, 'C6-NL0'), nlm.holdout_verdict(frame, 'C6S2')
+        self.assertTrue(good['passes'] and good['1_no_loss_log_loss'] and good['2_levels'] and good['3_slopes'])
+        self.assertFalse(flat['3_slopes'])
+        self.assertFalse(flat['passes'])
+
+    def test_scorer_reads_no_holdout_without_the_declaration_and_count(self):
+        import inspect
+        source = inspect.getsource(nlm.run_holdout)
+        self.assertLess(source.index('holdout_count()'), source.index('forward_inputs('))
+        self.assertLess(source.index("already been scored"), source.index('forward_inputs('))
+        self.assertIn("eh.candidates = original", inspect.getsource(nlm.forward_league))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -15,6 +15,8 @@ by fixture key; prices only decide which bets are events.
 
 Step B7 (evaluation/research_no_loss_model/level_rule.md): the level-only variants C6-NL0 and C6F2xg-NL0 on the same
 events and base models, with `--level` (level_development.json, then level_validation.json once, level_report.md).
+Step B8.4 (evaluation/declarations/c6_nl0_c6s2_forward_holdout.json): `--holdout` scores C6-NL0 and C6S2 on the
+first forward holdout once (forward_holdout/, evaluation/forward_holdout_ledger.json).
 """
 from __future__ import annotations
 
@@ -1155,6 +1157,305 @@ def c6s_report(model: str = C6S) -> str:
     return '\n'.join(lines) + '\n'
 
 
+# ---------------------------------------------------------------------------
+# Step B8.4: the first forward holdout, scored once (evaluation/declarations/c6_nl0_c6s2_forward_holdout.json)
+# ---------------------------------------------------------------------------
+
+HOLDOUT_DECLARATION = REPO / 'evaluation' / 'declarations' / 'c6_nl0_c6s2_forward_holdout.json'
+HOLDOUT_PERIOD = 'eight-leagues-from-2026-10-11-v1'
+HOLDOUT_MODELS = ('C6-NL0', C6S2)
+HOLDOUT_ALPHA = 0.05 / len(HOLDOUT_MODELS)  # Bonferroni over the two models declared
+HOLDOUT_FROZEN = OUT / 'c6s2_frozen_parameters.json'
+HOLDOUT_FROZEN_SHA256 = 'e648cb2a6f00c184706ca9dadd9fe3b14f7c16a2e79afc3babba4f9d90db0e45'
+HOLDOUT_KEEP = frozenset({'C', 'C6', 'D', 'M'})  # C6 makes the forward run keep every earlier match for the fits
+HOLDOUT_OUT = OUT / 'forward_holdout'
+HOLDOUT_MINIMUM = {'fixtures': 300, 'weeks': 6}
+
+
+def holdout_freeze() -> dict:
+    """The declaration's frozen parameters: the file it names, refused if its bytes changed."""
+    raw = HOLDOUT_FROZEN.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != HOLDOUT_FROZEN_SHA256:
+        raise ValueError('c6s2_frozen_parameters.json differs from the file the declaration froze')
+    return json.loads(raw)
+
+
+def forward_config():
+    """The forward run's config (in memory): the first forward holdout is the run's holdout phase."""
+    raw = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
+    cfg = eh.forward_run_config(raw, REPO / '.football_cache', HOLDOUT_PERIOD)
+    return cfg, pd.Timestamp(cfg['end_exclusive'])
+
+
+def forward_league(league: str, cache: str, cfg: dict):
+    """One league of the forward run, holdout phase included: evaluate_league's records and research rows, and every
+    priced holdout match's fixture exactly as evaluate_league builds a master row (eh.master_inputs on the same
+    matrices, identity and period-bookmaker quote; evaluation_harness.master_league). evaluate_league refuses master
+    rows in a holdout run, so the matrices are taken from its own candidates() call, unchanged."""
+    captured = []
+    original = eh.candidates
+
+    def recording(row, *args, **kwargs):
+        out = original(row, *args, **kwargs)
+        captured.append((row, out[0], out[2]))
+        return out
+    eh.candidates = recording
+    try:
+        result = eh.evaluate_league(league, cache, cfg, True, set(HOLDOUT_KEEP))
+    finally:
+        eh.candidates = original
+    fixtures = []
+    for row, matrices, extra in captured:
+        date = row.Date
+        kept = {k: v for k, v in matrices.items() if k in HOLDOUT_KEEP}
+        quote = eh.book_prices(row, extra['market_book']) if extra.get('market_book') else None
+        if eh.phase(date, league, cfg) != 'holdout' or quote is None or not {'C', 'D', 'M'} <= set(kept):
+            continue
+        identity = {'league': league, 'date': date.date().isoformat(),
+                    'week': f'{date.isocalendar().year}-W{date.isocalendar().week:02d}',
+                    'fixture_key': '|'.join((league, date.date().isoformat(), row.HomeTeam, row.AwayTeam)),
+                    'phase': 'holdout', 'market_book': extra.get('market_book', '')}
+        fixtures.append(eh.master_inputs(identity, kept, quote, row))
+    return fixtures, result[0], result[6]
+
+
+def frozen_xg_rates(rates, feature, fit, s):
+    """C6F2xg's rates for one fixture under the frozen development fit (as the live replay applies it)."""
+    scales = {k: tuple(v) for k, v in fit['scales'].items()}
+    return [float(x) for x in rf.adjusted_rates(np.asarray(rates, float), fit, rf.vectors(feature, s, scales), s)]
+
+
+def forward_inputs(workers=None) -> dict:
+    """Everything the score needs from the forward run: holdout fixtures, C6's and C6F2xg's margins, C6S2's blend
+    inputs per holdout fixture (frozen xG coefficients), C6's AH records, coverage and the leakage checks."""
+    from concurrent.futures import ProcessPoolExecutor
+    cfg, end = forward_config()
+    cache = REPO / '.football_cache'
+    freeze = holdout_freeze()
+    fixtures, records, research = [], [], []
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        futures = [pool.submit(forward_league, league, str(cache), cfg) for league in cfg['leagues']]
+        for future in futures:
+            f, r, x = future.result()
+            fixtures += f; records += r; research += x
+    research, low, windows = eh.c6_walk_forward(research, cfg, end)
+    base = fpc.locked_european(eh.fotmob_feature_builder(cfg, cache, end, True), cfg)
+    recorder = fpc.Recorder(ff.FotmobFeaturesV2(base))
+    values = rf.research_values(research, recorder, base.store)
+    s = rf.spec(['xg'])
+    features = rf.candidate_features(values, s)
+    adjusted, fits = rf.walk_forward(research, features, s, eh.fold_windows(cfg, end), pd.Timestamp(cfg[rf.FIT_END]),
+                                     rf.PRIOR_SD)
+    fit = freeze['C6F2xg_fit']
+    xg_rates = [frozen_xg_rates(r['goal_rates'], features[i], fit, s) if features[i] is not None
+                else [float(v) for v in r['goal_rates']] for i, r in enumerate(research)]
+    r6, _, _, _ = eh.low_score_sharpen_candidate(research, cfg, end, fpc.KEEP)
+    _, _, xg_margins, coverage = fpc.candidate_rows(research, low, windows, xg_rates, features, XG)
+    c6_margins = fpc.c6_margins(research, low, windows)
+    rows = {}
+    for window in windows:
+        for i in window['scored']:
+            r = research[i]
+            if r['identity']['phase'] != 'holdout':
+                continue
+            rows[r['identity']['fixture_key']] = {
+                'identity': r['identity'], 'rates': [float(x) for x in r['goal_rates']], 'xg_rates': xg_rates[i],
+                'low': low[i], 'slope': window['slope'], 'goals': (int(r['home_goals']), int(r['away_goals'])),
+                'fresh': features[i] is not None}
+    keys = ('alpha_npxg_for', 'alpha_npxg_against', 'alpha_finishing', 'alpha_goalkeeping', 'gamma_npxg_for',
+            'gamma_npxg_against', 'gamma_finishing', 'gamma_goalkeeping')
+    start = pd.Timestamp(cfg[eh.FORWARD_RUN]['start'])
+    holdout_fits = [x for x in fits if pd.Timestamp(x['origin']) >= start]
+    stop = pd.Timestamp(cfg['forward_holdout_2']['start']) if 'forward_holdout_2' in cfg else end
+    store = base.store
+    leakage = {
+        'feature_matches_not_finished_before_cutoff': recorder.late,
+        'fixtures_on_or_after_forward_holdout_2': sum(pd.Timestamp(f['date']) >= stop for f in fixtures),
+        'research_rows_on_or_after_run_end': sum(pd.Timestamp(r['date']) >= end for r in research),
+        'stored_matches_on_or_after_run_end': sum(m.kickoff >= pd.Timestamp(end, tz='UTC') for m in store.matches),
+        'stored_european_holdout_matches_read': sum(fpc.in_european_holdout(m, cfg) for m in store.matches),
+        'xg_fits_reading_rows_on_or_after_fit_end': sum(x['fit_rows_last_date'] is not None
+                                                        and x['fit_rows_last_date'] >= cfg[rf.FIT_END] for x in fits),
+        'holdout_xg_folds_not_equal_to_frozen_fit': sum(any(abs(float(x[k]) - float(fit[k])) > 1e-9 for k in keys)
+                                                        for x in holdout_fits),
+    }
+    return {'cfg': cfg, 'end': end, 'fixtures': fixtures, 'margins': {'C6': c6_margins, XG: xg_margins},
+            'rows': rows, 'records': [*records, *r6], 'coverage': dict(coverage), 'leakage': leakage,
+            'holdout_xg_folds': len(holdout_fits), 'freeze': freeze}
+
+
+def holdout_events(fixtures, margins, fresh, lines) -> pd.DataFrame:
+    """events() on the holdout fixtures: every bet priced in (1.20, 2.00] on each holdout fixture C6 and C6F2xg
+    forecast, each base model's no-loss chance and the outcome."""
+    from ah_close_backtest import settle
+    rows = []
+    for f in fixtures:
+        key = f['fixture_key']
+        if f['phase'] != 'holdout' or key not in margins['C6'] or key not in margins[XG]:
+            continue
+        for o in sup.ladder_offers(f, lines):
+            if not sup.LOW < o['price'] <= sup.HIGH:
+                continue
+            won, lost = settle(f['margin'] if o['side'] == 'home' else -f['margin'], o['line'])
+            rows.append({'fixture_key': key, 'league': f['league'], 'week': str(f['week']),
+                         'kickoff': pd.Timestamp(f['date']), 'phase': 'holdout',
+                         'market': o['market'], 'side': o['side'], 'line': o['line'], 'price': o['price'],
+                         'price_kind': o['kind'], 'family': nlc.family(o['market'], o['line']),
+                         'y': int(won * (o['price'] - 1) - lost >= -1e-12), 'fresh_features': bool(fresh.get(key)),
+                         'p_C6': no_loss_probability(margins['C6'][key], o['side'], o['line'])})
+    if not rows:
+        raise ValueError('no holdout event')
+    return pd.DataFrame(rows).sort_values(['kickoff', 'fixture_key', 'market']).reset_index(drop=True)
+
+
+def holdout_probabilities(frame: pd.DataFrame, rows: dict, freeze: dict, c6_margins: dict) -> tuple:
+    """C6-NL0's and C6S2's frozen no-loss probabilities on the holdout events, and C6S2's margins per fixture (C6's
+    for a fallback fixture)."""
+    nl0 = freeze['C6-NL0']['families']
+    frame['p_C6-NL0'] = [float(nlc.apply([p], (nl0[f]['a'], 1.0))[0]) for p, f in zip(frame.p_C6, frame.family)]
+    w = float(freeze[C6S2]['w'])
+    margins = {k: margins_of(blended_matrix(rows[k], w)) if rows[k]['fresh'] else c6_margins[k]
+               for k in sorted(set(frame.fixture_key))}
+    raw = np.array([no_loss_probability(margins[k], s, l) if rows[k]['fresh'] else p
+                    for k, s, l, p in zip(frame.fixture_key, frame.side, frame.line, frame.p_C6)], float)
+    frame[f'p_{C6S2}_raw'] = raw
+    frame[f'p_{C6S2}'] = nlc.apply_c6s(raw, frame.family.to_numpy(), frame.fresh_features.to_numpy(bool),
+                                       freeze[C6S2]['groups'])
+    return frame, margins
+
+
+def holdout_ah(inputs: dict, w: float) -> pd.DataFrame:
+    """AH all lines fixture scores on the holdout: C6 (the harness's) and C6S2's blended grid at the frozen w."""
+    import research_backtest as rb
+    recs = []
+    for k, r in sorted(inputs['rows'].items()):
+        recs.extend(rb.score_fixture(r['identity'], {C6S2: blended_matrix(r, w)}, *r['goals']))
+    scores = eh.fixture_scores([*inputs['records'], *recs])
+    return scores.loc[scores.group.eq('AH all') & scores.candidate.isin(['C6', C6S2])
+                      & scores.fixture_key.isin(set(inputs['rows']))]
+
+
+def holdout_verdict(frame: pd.DataFrame, model: str) -> dict:
+    """The declaration's three conditions for one model (the sample minimum is judged once for both)."""
+    log = gain(frame, model, 'log_loss', HOLDOUT_ALPHA)
+    check = c6s_check(frame, model)
+    one = log['mean_gain'] is not None and log['mean_gain'] >= 0
+    two = all(f.get('level_passes', False) for f in check['families'].values())
+    three = all(f.get('slope_passes', False) for f in check['families'].values())
+    return {'no_loss_log_loss': log, 'brier': gain(frame, model, 'brier', HOLDOUT_ALPHA),
+            'families': check['families'], '1_no_loss_log_loss': bool(one), '2_levels': bool(two),
+            '3_slopes': bool(three), 'passes': bool(one and two and three)}
+
+
+def holdout_outcome(sample_met: bool, passes: dict) -> dict:
+    """The declaration's outcomes, read in order."""
+    nl0, s2 = passes['C6-NL0'], passes[C6S2]
+    if not sample_met or not (nl0 or s2):
+        return {'name': 'neither_passes', 'decision': 'C6 stays. Nothing live changes; the report is saved.'}
+    if nl0 and s2:
+        return {'name': 'both_pass', 'decision': 'C6S2 is preferred.'}
+    if nl0:
+        return {'name': 'only_c6_nl0_passes', 'decision': 'C6-NL0.'}
+    return {'name': 'only_c6s2_passes', 'decision': 'C6S2.'}
+
+
+def holdout_count() -> dict:
+    """scripts/forward_holdout_count.py on the first forward holdout: dates, teams and Bet365 prices only."""
+    sys.path.insert(0, str(REPO / 'scripts'))
+    import forward_holdout_count as fhc
+    raw = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
+    return fhc.count(raw, REPO / '.football_cache')
+
+
+def holdout_setup(cfg) -> dict:
+    """The frozen setup: the harness's fingerprint (code, config, data) plus this scorer's files."""
+    setup = eh.setup_fingerprint(cfg, REPO / '.football_cache')
+    extra = ['scripts/research_no_loss_model.py', 'scripts/research_no_loss_support.py',
+             'scripts/research_no_loss_c6s_shortlist.py', 'scripts/fotmob_phase10_candidates.py',
+             'research_no_loss_calibration.py', 'research_fotmob_v2.py', 'fotmob_features.py',
+             'fotmob_features_v2_config.json', 'evaluation/research_no_loss_model/c6s2_frozen_parameters.json']
+    parts = {**setup['parts'], **{name: eh.file_sha256(REPO / name) for name in extra}}
+    return {'sha256': hashlib.sha256(json.dumps({'parts': parts, 'config': {k: v for k, v in cfg.items()}},
+                                                sort_keys=True, default=str).encode()).hexdigest(), 'parts': parts}
+
+
+def run_holdout(workers=None) -> dict:
+    """Score the declaration once: refused if either model is already in the forward ledger or the count is short."""
+    import subprocess
+    from datetime import datetime, timezone
+    declaration_bytes = HOLDOUT_DECLARATION.read_bytes()
+    declaration = json.loads(declaration_bytes)
+    if declaration['candidates'] != list(HOLDOUT_MODELS) or declaration['holdout_period'] != HOLDOUT_PERIOD:
+        raise ValueError('the declaration does not name C6-NL0 and C6S2 on the first forward holdout')
+    raw_cfg = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
+    ledger_path = eh.forward_ledger(raw_cfg, HOLDOUT_PERIOD)
+    ledger = json.loads(ledger_path.read_text(encoding='utf-8')) if ledger_path.exists() else []
+    if any(e['candidate'] in HOLDOUT_MODELS for e in ledger):
+        raise ValueError('C6-NL0 or C6S2 has already been scored on the first forward holdout')
+    freeze = holdout_freeze()
+    count = holdout_count()
+    HOLDOUT_OUT.mkdir(parents=True, exist_ok=True)
+    (HOLDOUT_OUT / 'count.json').write_text(json.dumps(count, indent=1, default=str) + '\n', encoding='utf-8',
+                                            newline='\n')
+    if count['priced_fixtures'] < HOLDOUT_MINIMUM['fixtures'] or count['weeks'] < HOLDOUT_MINIMUM['weeks']:
+        print(json.dumps(count, indent=1, default=str))
+        raise SystemExit('the count is short of 300 fixtures over 6 weeks: nothing scored')
+    inputs = forward_inputs(workers)
+    if any(inputs['leakage'][k] for k in inputs['leakage'] if k != 'holdout_xg_folds_not_equal_to_frozen_fit'):
+        raise ValueError(f"leakage check failed: {inputs['leakage']}")
+    cfg = inputs['cfg']
+    lines = cfg['calibration_tolerance_rules']['rules']['cagey-events-v1']['lines']
+    fresh = {k: r['fresh'] for k, r in inputs['rows'].items()}
+    frame = holdout_events(inputs['fixtures'], inputs['margins'], fresh, lines)
+    frame, c6s2_margins = holdout_probabilities(frame, inputs['rows'], freeze, inputs['margins']['C6'])
+    fixtures = frame.drop_duplicates('fixture_key')
+    weeks = int(frame.week.nunique())
+    sample_met = len(fixtures) >= HOLDOUT_MINIMUM['fixtures'] and weeks >= HOLDOUT_MINIMUM['weeks']
+    models = {m: holdout_verdict(frame, m) for m in HOLDOUT_MODELS}
+    outcome = holdout_outcome(sample_met, {m: v['passes'] and sample_met for m, v in models.items()})
+    ah = holdout_ah(inputs, float(freeze[C6S2]['w']))
+    ah = ah.loc[ah.fixture_key.isin(set(frame.fixture_key))]
+    ah_gain = {'paired_95': eh.paired(ah, 'C6', C6S2),
+               'bonferroni': fpc.bonferroni_interval(ah, 'C6', C6S2, HOLDOUT_ALPHA)} if len(ah) else None
+    by_league = {league: {m: gain(g, m, 'log_loss', HOLDOUT_ALPHA) for m in HOLDOUT_MODELS}
+                 for league, g in frame.groupby('league')}
+    commit = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=REPO, capture_output=True, text=True).stdout.strip()
+    setup = holdout_setup(cfg)
+    declaration_sha = hashlib.sha256(declaration_bytes).hexdigest()
+    result = {
+        'declaration': str(HOLDOUT_DECLARATION.relative_to(REPO)).replace('\\', '/'),
+        'declaration_sha256': declaration_sha, 'setup_sha256': setup['sha256'], 'source_commit': commit,
+        'holdout_period': HOLDOUT_PERIOD, 'run_end_exclusive': inputs['end'].date().isoformat(),
+        'count': count, 'events': int(len(frame)), 'fixtures': int(len(fixtures)), 'weeks': weeks,
+        'sample_minimum_met': bool(sample_met),
+        'events_by_family': {k: int(v) for k, v in frame.family.value_counts().sort_index().items()},
+        'c6s2_groups': {'blend_fixtures': int(fixtures.fresh_features.sum()),
+                        'c6_fallback_fixtures': int((~fixtures.fresh_features).sum()),
+                        'blend_events': int(frame.fresh_features.sum())},
+        'priced_from_m_share': float(frame.price_kind.eq(sup.FROM_M).mean()) if len(frame) else None,
+        'models': models, 'c6_families': c6s_check(frame, 'C6')['families'],
+        'outcome': outcome, 'ah_all': {'C6S2_minus': ah_gain, 'C6-NL0': 'C6-NL0 prices on C6 grid: same as C6'},
+        'by_league': by_league, 'leakage': inputs['leakage'], 'holdout_xg_folds': inputs['holdout_xg_folds'],
+        'coverage': inputs['coverage'], 'scored_at_utc': datetime.now(timezone.utc).isoformat()}
+    (HOLDOUT_OUT / 'holdout.json').write_text(json.dumps(result, indent=1, default=str) + '\n', encoding='utf-8',
+                                              newline='\n')
+    with open(HOLDOUT_OUT / 'events.pkl', 'wb') as handle:  # the practical comparison reads the scored events
+        pickle.dump({'frame': frame, 'fixtures': inputs['fixtures'], 'margins': inputs['margins'],
+                     'c6s2_margins': c6s2_margins, 'lines': lines}, handle)
+    for model in HOLDOUT_MODELS:
+        ledger.append({'candidate': model, 'baseline': 'C6', 'declaration_sha256': declaration_sha,
+                       'setup_sha256': setup['sha256'], 'source_commit': commit, 'holdout_fixtures': int(len(fixtures)),
+                       'passes_holdout_gate': bool(models[model]['passes'] and sample_met),
+                       'holdout_period': HOLDOUT_PERIOD, 'scored_at_utc': result['scored_at_utc']})
+    ledger_path.write_text(json.dumps(ledger, indent=2) + '\n', encoding='utf-8', newline='\n')
+    print(json.dumps({k: result[k] for k in ('fixtures', 'events', 'weeks', 'sample_minimum_met', 'outcome')},
+                     indent=1, default=str))
+    for m in HOLDOUT_MODELS:
+        v = models[m]
+        print(m, v['no_loss_log_loss'].get('mean_gain'), v['1_no_loss_log_loss'], v['2_levels'], v['3_slopes'])
+    return result
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--fixtures', type=Path)
@@ -1165,7 +1466,12 @@ def main(argv=None) -> int:
     parser.add_argument('--c6s', action='store_true', help='step B8: C6S and C6-NL0 against C6 (c6s_rule.md)')
     parser.add_argument('--c6s2', action='store_true', help='step B8: C6S2 (level-only wins) for the record')
     parser.add_argument('--live-parity', action='store_true', help='(re)measure live staleness into validation.json')
+    parser.add_argument('--holdout', action='store_true',
+                        help='step B8.4: score the declaration once (c6_nl0_c6s2_forward_holdout.json)')
     args = parser.parse_args(argv)
+    if args.holdout:
+        run_holdout(args.workers)
+        return 0
     if args.live_parity:
         path = OUT / 'validation.json'
         data = json.loads(path.read_text(encoding='utf-8'))
