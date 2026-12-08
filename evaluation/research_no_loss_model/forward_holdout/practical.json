@@ -1,0 +1,991 @@
+{
+ "support": {
+  "setup": "step A3 support on the first forward holdout (Bet365 real quotes, the rest priced from M)",
+  "fixtures": 477,
+  "capped_15_per_day": {
+   "all": {
+    "C6": {
+     "picks": 378,
+     "fixtures": 269,
+     "weeks": 8,
+     "no_loss_rate": 0.7407407407407407,
+     "strict_win_rate": 0.6164021164021164,
+     "loss_rate": 0.25925925925925924,
+     "return_per_bet": -0.03526397585507171,
+     "average_odds": 1.3764401958337422,
+     "max_drawdown_units": 24.384023797941282,
+     "priced_from_m": 0.8968253968253969,
+     "also_nominated_by_cagey_tier": 0.5582010582010583,
+     "market_mix": {
+      "AH plus": {
+       "picks": 209,
+       "share": 0.5529100529100529
+      },
+      "AH 0 and minus": {
+       "picks": 60,
+       "share": 0.15873015873015872
+      },
+      "wins": {
+       "picks": 38,
+       "share": 0.10052910052910052
+      },
+      "1X/X2": {
+       "picks": 71,
+       "share": 0.18783068783068782
+      }
+     },
+     "no_loss_rate_interval": {
+      "estimate": 0.7407407407407407,
+      "low": 0.6784565916398714,
+      "high": 0.8018910365232575,
+      "weeks": 8
+     },
+     "strict_win_interval": {
+      "estimate": 0.6164021164021164,
+      "low": 0.5512784090909091,
+      "high": 0.6927899686520376,
+      "weeks": 8
+     },
+     "return_interval": {
+      "estimate": -0.0352639758550717,
+      "low": -0.13256337379895736,
+      "high": 0.0646978348126274,
+      "weeks": 8
+     },
+     "by_family": {
+      "AH plus": {
+       "picks": 209,
+       "fixtures": 209,
+       "weeks": 8,
+       "no_loss_rate": 0.7559808612440191,
+       "strict_win_rate": 0.569377990430622,
+       "loss_rate": 0.24401913875598086,
+       "return_per_bet": -0.06957427437299958,
+       "average_odds": 1.329531227630435,
+       "max_drawdown_units": 15.427960156302582,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6794258373205742
+      },
+      "AH 0 and minus": {
+       "picks": 60,
+       "fixtures": 60,
+       "weeks": 8,
+       "no_loss_rate": 0.7333333333333333,
+       "strict_win_rate": 0.6,
+       "loss_rate": 0.26666666666666666,
+       "return_per_bet": -0.05037350721420776,
+       "average_odds": 1.3774504041176774,
+       "max_drawdown_units": 5.179996935351468,
+       "priced_from_m": 0.9833333333333333,
+       "also_nominated_by_cagey_tier": 0.7666666666666667
+      },
+      "1X/X2": {
+       "picks": 71,
+       "fixtures": 71,
+       "weeks": 7,
+       "no_loss_rate": 0.7464788732394366,
+       "strict_win_rate": 0.7464788732394366,
+       "loss_rate": 0.2535211267605634,
+       "return_per_bet": 0.029347195825243245,
+       "average_odds": 1.4038780732863816,
+       "max_drawdown_units": 4.8014252862057,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.23943661971830985
+      },
+      "wins": {
+       "picks": 38,
+       "fixtures": 38,
+       "weeks": 7,
+       "no_loss_rate": 0.6578947368421053,
+       "strict_win_rate": 0.6578947368421053,
+       "loss_rate": 0.34210526315789475,
+       "return_per_bet": 0.05657894736842108,
+       "average_odds": 1.5815789473684212,
+       "max_drawdown_units": 4.24,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.15789473684210525
+      }
+     },
+     "by_price_kind": {
+      "priced from M": {
+       "picks": 339,
+       "fixtures": 269,
+       "weeks": 8,
+       "no_loss_rate": 0.7522123893805309,
+       "strict_win_rate": 0.6135693215339233,
+       "loss_rate": 0.24778761061946902,
+       "return_per_bet": -0.042713223814799715,
+       "average_odds": 1.3519008673308395,
+       "max_drawdown_units": 19.410218530194115,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6047197640117994
+      },
+      "real quote": {
+       "picks": 39,
+       "fixtures": 39,
+       "weeks": 7,
+       "no_loss_rate": 0.6410256410256411,
+       "strict_win_rate": 0.6410256410256411,
+       "loss_rate": 0.358974358974359,
+       "return_per_bet": 0.029487179487179514,
+       "average_odds": 1.5897435897435899,
+       "max_drawdown_units": 5.24,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.15384615384615385
+      }
+     }
+    },
+    "C6-NL0": {
+     "picks": 378,
+     "fixtures": 268,
+     "weeks": 8,
+     "no_loss_rate": 0.753968253968254,
+     "strict_win_rate": 0.6164021164021164,
+     "loss_rate": 0.24603174603174602,
+     "return_per_bet": -0.02193837332860754,
+     "average_odds": 1.377901656052161,
+     "max_drawdown_units": 20.868398759120012,
+     "priced_from_m": 0.8941798941798942,
+     "also_nominated_by_cagey_tier": 0.5793650793650794,
+     "market_mix": {
+      "AH plus": {
+       "picks": 181,
+       "share": 0.47883597883597884
+      },
+      "AH 0 and minus": {
+       "picks": 87,
+       "share": 0.23015873015873015
+      },
+      "wins": {
+       "picks": 39,
+       "share": 0.10317460317460317
+      },
+      "1X/X2": {
+       "picks": 71,
+       "share": 0.18783068783068782
+      }
+     },
+     "no_loss_rate_interval": {
+      "estimate": 0.753968253968254,
+      "low": 0.6951653650711315,
+      "high": 0.8122180888165543,
+      "weeks": 8
+     },
+     "strict_win_interval": {
+      "estimate": 0.6164021164021164,
+      "low": 0.5526984126984127,
+      "high": 0.6935927098912055,
+      "weeks": 8
+     },
+     "return_interval": {
+      "estimate": -0.02193837332860754,
+      "low": -0.11426958145896511,
+      "high": 0.07427369312766602,
+      "weeks": 8
+     },
+     "by_family": {
+      "AH plus": {
+       "picks": 181,
+       "fixtures": 181,
+       "weeks": 8,
+       "no_loss_rate": 0.7734806629834254,
+       "strict_win_rate": 0.574585635359116,
+       "loss_rate": 0.2265193370165746,
+       "return_per_bet": -0.05307059133278823,
+       "average_odds": 1.3230600229170437,
+       "max_drawdown_units": 12.179039347003945,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.7071823204419889
+      },
+      "AH 0 and minus": {
+       "picks": 87,
+       "fixtures": 87,
+       "weeks": 8,
+       "no_loss_rate": 0.7701149425287356,
+       "strict_win_rate": 0.5862068965517241,
+       "loss_rate": 0.22988505747126436,
+       "return_per_bet": -0.022075620581278765,
+       "average_odds": 1.377172826881683,
+       "max_drawdown_units": 5.6061042923726205,
+       "priced_from_m": 0.9885057471264368,
+       "also_nominated_by_cagey_tier": 0.7586206896551724
+      },
+      "1X/X2": {
+       "picks": 71,
+       "fixtures": 71,
+       "weeks": 7,
+       "no_loss_rate": 0.7464788732394366,
+       "strict_win_rate": 0.7464788732394366,
+       "loss_rate": 0.2535211267605634,
+       "return_per_bet": 0.029347195825243252,
+       "average_odds": 1.4008299422679664,
+       "max_drawdown_units": 4.8014252862057,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.2535211267605634
+      },
+      "wins": {
+       "picks": 39,
+       "fixtures": 39,
+       "weeks": 7,
+       "no_loss_rate": 0.6410256410256411,
+       "strict_win_rate": 0.6410256410256411,
+       "loss_rate": 0.358974358974359,
+       "return_per_bet": 0.029487179487179514,
+       "average_odds": 1.5923076923076924,
+       "max_drawdown_units": 5.24,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.1794871794871795
+      }
+     },
+     "by_price_kind": {
+      "priced from M": {
+       "picks": 338,
+       "fixtures": 267,
+       "weeks": 8,
+       "no_loss_rate": 0.7692307692307693,
+       "strict_win_rate": 0.6153846153846154,
+       "loss_rate": 0.23076923076923078,
+       "return_per_bet": -0.02497841750950785,
+       "average_odds": 1.3516178283660263,
+       "max_drawdown_units": 14.894593491372845,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6272189349112426
+      },
+      "real quote": {
+       "picks": 40,
+       "fixtures": 40,
+       "weeks": 7,
+       "no_loss_rate": 0.625,
+       "strict_win_rate": 0.625,
+       "loss_rate": 0.375,
+       "return_per_bet": 0.00375000000000002,
+       "average_odds": 1.6,
+       "max_drawdown_units": 6.24,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.175
+      }
+     }
+    },
+    "C6S2": {
+     "picks": 378,
+     "fixtures": 258,
+     "weeks": 8,
+     "no_loss_rate": 0.7486772486772487,
+     "strict_win_rate": 0.6296296296296297,
+     "loss_rate": 0.25132275132275134,
+     "return_per_bet": -0.024914087186898883,
+     "average_odds": 1.3686428246123816,
+     "max_drawdown_units": 18.56623717155092,
+     "priced_from_m": 0.8915343915343915,
+     "also_nominated_by_cagey_tier": 0.5687830687830688,
+     "market_mix": {
+      "AH plus": {
+       "picks": 176,
+       "share": 0.4656084656084656
+      },
+      "AH 0 and minus": {
+       "picks": 76,
+       "share": 0.20105820105820105
+      },
+      "wins": {
+       "picks": 41,
+       "share": 0.10846560846560846
+      },
+      "1X/X2": {
+       "picks": 85,
+       "share": 0.22486772486772486
+      }
+     },
+     "no_loss_rate_interval": {
+      "estimate": 0.7486772486772487,
+      "low": 0.7065166882172297,
+      "high": 0.7843760146103896,
+      "weeks": 8
+     },
+     "strict_win_interval": {
+      "estimate": 0.6296296296296297,
+      "low": 0.5878743010975357,
+      "high": 0.6756772078200649,
+      "weeks": 8
+     },
+     "return_interval": {
+      "estimate": -0.02491408718689888,
+      "low": -0.09192156835298808,
+      "high": 0.035307071997939386,
+      "weeks": 8
+     },
+     "by_family": {
+      "AH plus": {
+       "picks": 176,
+       "fixtures": 176,
+       "weeks": 8,
+       "no_loss_rate": 0.7670454545454546,
+       "strict_win_rate": 0.5852272727272727,
+       "loss_rate": 0.23295454545454544,
+       "return_per_bet": -0.05898880105430741,
+       "average_odds": 1.32233436914667,
+       "max_drawdown_units": 11.268965797903778,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6761363636363636
+      },
+      "AH 0 and minus": {
+       "picks": 76,
+       "fixtures": 76,
+       "weeks": 8,
+       "no_loss_rate": 0.7368421052631579,
+       "strict_win_rate": 0.5657894736842105,
+       "loss_rate": 0.2631578947368421,
+       "return_per_bet": -0.06229589799838426,
+       "average_odds": 1.3637904385729047,
+       "max_drawdown_units": 6.766483270151257,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.7894736842105263
+      },
+      "1X/X2": {
+       "picks": 85,
+       "fixtures": 85,
+       "weeks": 8,
+       "no_loss_rate": 0.7647058823529411,
+       "strict_win_rate": 0.7647058823529411,
+       "loss_rate": 0.23529411764705882,
+       "return_per_bet": 0.04563520325632393,
+       "average_odds": 1.3758595929661848,
+       "max_drawdown_units": 4.323254461208121,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.32941176470588235
+      },
+      "wins": {
+       "picks": 41,
+       "fixtures": 41,
+       "weeks": 7,
+       "no_loss_rate": 0.6585365853658537,
+       "strict_win_rate": 0.6585365853658537,
+       "loss_rate": 0.34146341463414637,
+       "return_per_bet": 0.04439024390243903,
+       "average_odds": 1.5614634146341466,
+       "max_drawdown_units": 4.79,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.1951219512195122
+      }
+     },
+     "by_price_kind": {
+      "priced from M": {
+       "picks": 337,
+       "fixtures": 255,
+       "weeks": 8,
+       "no_loss_rate": 0.7596439169139466,
+       "strict_win_rate": 0.6261127596439169,
+       "loss_rate": 0.2403560830860534,
+       "return_per_bet": -0.033345771384711495,
+       "average_odds": 1.3451839397729386,
+       "max_drawdown_units": 14.534483041037623,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6142433234421365
+      },
+      "real quote": {
+       "picks": 41,
+       "fixtures": 41,
+       "weeks": 7,
+       "no_loss_rate": 0.6585365853658537,
+       "strict_win_rate": 0.6585365853658537,
+       "loss_rate": 0.34146341463414637,
+       "return_per_bet": 0.04439024390243903,
+       "average_odds": 1.5614634146341466,
+       "max_drawdown_units": 4.79,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.1951219512195122
+      }
+     }
+    },
+    "C6-NL0_minus_C6": {
+     "no_loss_rate": {
+      "estimate": 0.013227513227513255,
+      "low": 0.0,
+      "high": 0.029126213592232997,
+      "weeks": 8
+     },
+     "strict_win_rate": {
+      "estimate": 0.0,
+      "low": -0.01545282310370732,
+      "high": 0.015060240963855387,
+      "weeks": 8
+     },
+     "return_per_bet": {
+      "estimate": 0.013325602526464156,
+      "low": -0.004546620634987188,
+      "high": 0.03342233261601167,
+      "weeks": 8
+     },
+     "picks": {
+      "same_picks": 349,
+      "only_model": 29,
+      "only_C6": 29
+     }
+    },
+    "C6S2_minus_C6": {
+     "no_loss_rate": {
+      "estimate": 0.00793650793650802,
+      "low": -0.02467146240421802,
+      "high": 0.03149606299212593,
+      "weeks": 8
+     },
+     "strict_win_rate": {
+      "estimate": 0.013227513227513255,
+      "low": -0.021326546988559597,
+      "high": 0.04567372311827962,
+      "weeks": 8
+     },
+     "return_per_bet": {
+      "estimate": 0.010349888668172817,
+      "low": -0.03577183211347974,
+      "high": 0.04672313261022809,
+      "weeks": 8
+     },
+     "picks": {
+      "same_picks": 294,
+      "only_model": 84,
+      "only_C6": 84
+     }
+    }
+   }
+  },
+  "uncapped": {
+   "all": {
+    "C6": {
+     "picks": 1051,
+     "fixtures": 477,
+     "weeks": 8,
+     "no_loss_rate": 0.7136060894386299,
+     "strict_win_rate": 0.6355851569933397,
+     "loss_rate": 0.28639391056137015,
+     "return_per_bet": -0.015721795969454215,
+     "average_odds": 1.4492259345266136,
+     "max_drawdown_units": 39.76290585673904,
+     "priced_from_m": 0.7383444338725024,
+     "also_nominated_by_cagey_tier": 0.40913415794481445,
+     "market_mix": {
+      "AH plus": {
+       "picks": 351,
+       "share": 0.3339676498572788
+      },
+      "AH 0 and minus": {
+       "picks": 126,
+       "share": 0.11988582302568981
+      },
+      "wins": {
+       "picks": 272,
+       "share": 0.2588011417697431
+      },
+      "1X/X2": {
+       "picks": 302,
+       "share": 0.2873453853472883
+      }
+     },
+     "no_loss_rate_interval": {
+      "estimate": 0.7136060894386299,
+      "low": 0.6679837572006844,
+      "high": 0.7620085046175612,
+      "weeks": 8
+     },
+     "strict_win_interval": {
+      "estimate": 0.6355851569933397,
+      "low": 0.5959103079624957,
+      "high": 0.6780228674203495,
+      "weeks": 8
+     },
+     "return_interval": {
+      "estimate": -0.01572179596945421,
+      "low": -0.07841702158241175,
+      "high": 0.05124571473770067,
+      "weeks": 8
+     },
+     "by_family": {
+      "AH plus": {
+       "picks": 351,
+       "fixtures": 351,
+       "weeks": 8,
+       "no_loss_rate": 0.7663817663817664,
+       "strict_win_rate": 0.5868945868945868,
+       "loss_rate": 0.2336182336182336,
+       "return_per_bet": -0.032306695407107705,
+       "average_odds": 1.3672503993265508,
+       "max_drawdown_units": 14.697763814117927,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.584045584045584
+      },
+      "AH 0 and minus": {
+       "picks": 126,
+       "fixtures": 126,
+       "weeks": 8,
+       "no_loss_rate": 0.746031746031746,
+       "strict_win_rate": 0.5952380952380952,
+       "loss_rate": 0.25396825396825395,
+       "return_per_bet": -0.012656848802843408,
+       "average_odds": 1.4244043012953347,
+       "max_drawdown_units": 10.55637356910264,
+       "priced_from_m": 0.9761904761904762,
+       "also_nominated_by_cagey_tier": 0.6587301587301587
+      },
+      "1X/X2": {
+       "picks": 302,
+       "fixtures": 302,
+       "weeks": 8,
+       "no_loss_rate": 0.7019867549668874,
+       "strict_win_rate": 0.7019867549668874,
+       "loss_rate": 0.2980132450331126,
+       "return_per_bet": -0.03708342558557383,
+       "average_odds": 1.3918762419226474,
+       "max_drawdown_units": 16.224321495089782,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.271523178807947
+      },
+      "wins": {
+       "picks": 272,
+       "fixtures": 272,
+       "weeks": 8,
+       "no_loss_rate": 0.6433823529411765,
+       "strict_win_rate": 0.6433823529411765,
+       "loss_rate": 0.35661764705882354,
+       "return_per_bet": 0.02797794117647059,
+       "average_odds": 1.630183823529412,
+       "max_drawdown_units": 12.42,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.22058823529411764
+      }
+     },
+     "by_price_kind": {
+      "priced from M": {
+       "picks": 776,
+       "fixtures": 477,
+       "weeks": 8,
+       "no_loss_rate": 0.7396907216494846,
+       "strict_win_rate": 0.634020618556701,
+       "loss_rate": 0.2603092783505155,
+       "return_per_bet": -0.02955361799471182,
+       "average_odds": 1.3842737850354008,
+       "max_drawdown_units": 34.13832622289864,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.47680412371134023
+      },
+      "real quote": {
+       "picks": 275,
+       "fixtures": 275,
+       "weeks": 8,
+       "no_loss_rate": 0.64,
+       "strict_win_rate": 0.64,
+       "loss_rate": 0.36,
+       "return_per_bet": 0.02330909090909091,
+       "average_odds": 1.6325090909090911,
+       "max_drawdown_units": 13.620000000000001,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.21818181818181817
+      }
+     }
+    },
+    "C6-NL0": {
+     "picks": 1051,
+     "fixtures": 477,
+     "weeks": 8,
+     "no_loss_rate": 0.7078972407231209,
+     "strict_win_rate": 0.6165556612749762,
+     "loss_rate": 0.2921027592768792,
+     "return_per_bet": -0.027641579173594572,
+     "average_odds": 1.451984164172019,
+     "max_drawdown_units": 45.60390029554087,
+     "priced_from_m": 0.7383444338725024,
+     "also_nominated_by_cagey_tier": 0.4234062797335871,
+     "market_mix": {
+      "AH plus": {
+       "picks": 291,
+       "share": 0.2768791627021884
+      },
+      "AH 0 and minus": {
+       "picks": 186,
+       "share": 0.17697431018078022
+      },
+      "wins": {
+       "picks": 272,
+       "share": 0.2588011417697431
+      },
+      "1X/X2": {
+       "picks": 302,
+       "share": 0.2873453853472883
+      }
+     },
+     "no_loss_rate_interval": {
+      "estimate": 0.7078972407231209,
+      "low": 0.6621774723073605,
+      "high": 0.7557260965335759,
+      "weeks": 8
+     },
+     "strict_win_interval": {
+      "estimate": 0.6165556612749762,
+      "low": 0.5701196065726611,
+      "high": 0.666682242990654,
+      "weeks": 8
+     },
+     "return_interval": {
+      "estimate": -0.027641579173594576,
+      "low": -0.09182614323823096,
+      "high": 0.04075331312882789,
+      "weeks": 8
+     },
+     "by_family": {
+      "AH plus": {
+       "picks": 291,
+       "fixtures": 291,
+       "weeks": 8,
+       "no_loss_rate": 0.7525773195876289,
+       "strict_win_rate": 0.5463917525773195,
+       "loss_rate": 0.24742268041237114,
+       "return_per_bet": -0.06391582775006387,
+       "average_odds": 1.360476195575302,
+       "max_drawdown_units": 21.295640738059994,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6426116838487973
+      },
+      "AH 0 and minus": {
+       "picks": 186,
+       "fixtures": 186,
+       "weeks": 8,
+       "no_loss_rate": 0.7419354838709677,
+       "strict_win_rate": 0.5483870967741935,
+       "loss_rate": 0.25806451612903225,
+       "return_per_bet": -0.03689569521148397,
+       "average_odds": 1.432151390170643,
+       "max_drawdown_units": 13.937293290267004,
+       "priced_from_m": 0.9838709677419355,
+       "also_nominated_by_cagey_tier": 0.6236559139784946
+      },
+      "1X/X2": {
+       "picks": 302,
+       "fixtures": 302,
+       "weeks": 8,
+       "no_loss_rate": 0.7019867549668874,
+       "strict_win_rate": 0.7019867549668874,
+       "loss_rate": 0.2980132450331126,
+       "return_per_bet": -0.03708342558557383,
+       "average_odds": 1.3918762419226474,
+       "max_drawdown_units": 16.224321495089782,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.271523178807947
+      },
+      "wins": {
+       "picks": 272,
+       "fixtures": 272,
+       "weeks": 8,
+       "no_loss_rate": 0.6433823529411765,
+       "strict_win_rate": 0.6433823529411765,
+       "loss_rate": 0.35661764705882354,
+       "return_per_bet": 0.02797794117647059,
+       "average_odds": 1.630183823529412,
+       "max_drawdown_units": 12.42,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.22058823529411764
+      }
+     },
+     "by_price_kind": {
+      "priced from M": {
+       "picks": 776,
+       "fixtures": 477,
+       "weeks": 8,
+       "no_loss_rate": 0.7319587628865979,
+       "strict_win_rate": 0.6082474226804123,
+       "loss_rate": 0.26804123711340205,
+       "return_per_bet": -0.045697551174546255,
+       "average_odds": 1.3880094800834948,
+       "max_drawdown_units": 45.03862771784513,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.4961340206185567
+      },
+      "real quote": {
+       "picks": 275,
+       "fixtures": 275,
+       "weeks": 8,
+       "no_loss_rate": 0.64,
+       "strict_win_rate": 0.64,
+       "loss_rate": 0.36,
+       "return_per_bet": 0.02330909090909091,
+       "average_odds": 1.6325090909090911,
+       "max_drawdown_units": 13.620000000000001,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.21818181818181817
+      }
+     }
+    },
+    "C6S2": {
+     "picks": 1051,
+     "fixtures": 477,
+     "weeks": 8,
+     "no_loss_rate": 0.7117031398667936,
+     "strict_win_rate": 0.6260704091341579,
+     "loss_rate": 0.2882968601332065,
+     "return_per_bet": -0.020848114075064598,
+     "average_odds": 1.4480385693349824,
+     "max_drawdown_units": 35.86668645446782,
+     "priced_from_m": 0.7392959086584205,
+     "also_nominated_by_cagey_tier": 0.4234062797335871,
+     "market_mix": {
+      "AH plus": {
+       "picks": 305,
+       "share": 0.29019980970504283
+      },
+      "AH 0 and minus": {
+       "picks": 172,
+       "share": 0.1636536631779258
+      },
+      "wins": {
+       "picks": 272,
+       "share": 0.2588011417697431
+      },
+      "1X/X2": {
+       "picks": 302,
+       "share": 0.2873453853472883
+      }
+     },
+     "no_loss_rate_interval": {
+      "estimate": 0.7117031398667936,
+      "low": 0.672410357044684,
+      "high": 0.7503603950311493,
+      "weeks": 8
+     },
+     "strict_win_interval": {
+      "estimate": 0.6260704091341579,
+      "low": 0.5914085914085914,
+      "high": 0.6630963972736125,
+      "weeks": 8
+     },
+     "return_interval": {
+      "estimate": -0.020848114075064594,
+      "low": -0.07447834565106853,
+      "high": 0.034364336447684996,
+      "weeks": 8
+     },
+     "by_family": {
+      "AH plus": {
+       "picks": 305,
+       "fixtures": 305,
+       "weeks": 8,
+       "no_loss_rate": 0.7377049180327869,
+       "strict_win_rate": 0.5639344262295082,
+       "loss_rate": 0.26229508196721313,
+       "return_per_bet": -0.07266968694730933,
+       "average_odds": 1.3631001768113609,
+       "max_drawdown_units": 23.355728828215337,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.6196721311475409
+      },
+      "AH 0 and minus": {
+       "picks": 172,
+       "fixtures": 172,
+       "weeks": 8,
+       "no_loss_rate": 0.7674418604651163,
+       "strict_win_rate": 0.5523255813953488,
+       "loss_rate": 0.23255813953488372,
+       "return_per_bet": -0.008365457460664298,
+       "average_odds": 1.421056448863081,
+       "max_drawdown_units": 9.0991860882859,
+       "priced_from_m": 0.9883720930232558,
+       "also_nominated_by_cagey_tier": 0.6627906976744186
+      },
+      "1X/X2": {
+       "picks": 302,
+       "fixtures": 302,
+       "weeks": 8,
+       "no_loss_rate": 0.7152317880794702,
+       "strict_win_rate": 0.7152317880794702,
+       "loss_rate": 0.2847682119205298,
+       "return_per_bet": -0.01959686983685196,
+       "average_odds": 1.385136666354806,
+       "max_drawdown_units": 12.337515975591653,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.271523178807947
+      },
+      "wins": {
+       "picks": 272,
+       "fixtures": 272,
+       "weeks": 8,
+       "no_loss_rate": 0.6433823529411765,
+       "strict_win_rate": 0.6433823529411765,
+       "loss_rate": 0.35661764705882354,
+       "return_per_bet": 0.02797794117647059,
+       "average_odds": 1.630183823529412,
+       "max_drawdown_units": 12.42,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.22058823529411764
+      }
+     },
+     "by_price_kind": {
+      "priced from M": {
+       "picks": 777,
+       "fixtures": 477,
+       "weeks": 8,
+       "no_loss_rate": 0.7348777348777349,
+       "strict_win_rate": 0.6190476190476191,
+       "loss_rate": 0.2651222651222651,
+       "return_per_bet": -0.04018194066009381,
+       "average_odds": 1.3832413595509219,
+       "max_drawdown_units": 38.744975444693424,
+       "priced_from_m": 1.0,
+       "also_nominated_by_cagey_tier": 0.4954954954954955
+      },
+      "real quote": {
+       "picks": 274,
+       "fixtures": 274,
+       "weeks": 8,
+       "no_loss_rate": 0.6459854014598541,
+       "strict_win_rate": 0.6459854014598541,
+       "loss_rate": 0.354014598540146,
+       "return_per_bet": 0.03397810218978103,
+       "average_odds": 1.6317883211678832,
+       "max_drawdown_units": 12.42,
+       "priced_from_m": 0.0,
+       "also_nominated_by_cagey_tier": 0.21897810218978103
+      }
+     }
+    },
+    "C6-NL0_minus_C6": {
+     "no_loss_rate": {
+      "estimate": -0.0057088487155090295,
+      "low": -0.013131707377804419,
+      "high": 0.004348205478412601,
+      "weeks": 8
+     },
+     "strict_win_rate": {
+      "estimate": -0.019029495718363543,
+      "low": -0.03704036770583528,
+      "high": -0.0024885643035268833,
+      "weeks": 8
+     },
+     "return_per_bet": {
+      "estimate": -0.011919783204140364,
+      "low": -0.025433914967920194,
+      "high": 0.004597000961919125,
+      "weeks": 8
+     },
+     "picks": {
+      "same_picks": 990,
+      "only_model": 61,
+      "only_C6": 61
+     }
+    },
+    "C6S2_minus_C6": {
+     "no_loss_rate": {
+      "estimate": -0.0019029495718363432,
+      "low": -0.02052571377867718,
+      "high": 0.01977163149401528,
+      "weeks": 8
+     },
+     "strict_win_rate": {
+      "estimate": -0.009514747859181827,
+      "low": -0.03228960434176373,
+      "high": 0.012884683331643847,
+      "weeks": 8
+     },
+     "return_per_bet": {
+      "estimate": -0.005126318105610383,
+      "low": -0.0325190736702145,
+      "high": 0.025849398381081405,
+      "weeks": 8
+     },
+     "picks": {
+      "same_picks": 916,
+      "only_model": 135,
+      "only_C6": 135
+     }
+    }
+   }
+  }
+ },
+ "live_graded": {
+  "runs": 46,
+  "graded_at_utc": "2026-12-08T10:32:20.038725+00:00",
+  "kickoff_before": "2026-12-02",
+  "lists": {
+   "C6": {
+    "picks": 266,
+    "fixtures": 163,
+    "weeks": 3,
+    "no_loss_rate": 0.6578947368421053,
+    "strict_win_rate": 0.5864661654135338,
+    "loss_rate": 0.34210526315789475,
+    "return_per_bet": -0.02529417293233083,
+    "average_odds": 1.5791932330827065,
+    "max_drawdown_units": 15.42265,
+    "predicted_no_loss_mean": 0.6760032645028332,
+    "clv_mean": -0.022869221767959226,
+    "also_nominated_by_cagey_tier": 0.4473684210526316
+   },
+   "C6-NL0": {
+    "picks": 266,
+    "fixtures": 163,
+    "weeks": 3,
+    "no_loss_rate": 0.6390977443609023,
+    "strict_win_rate": 0.5601503759398496,
+    "loss_rate": 0.3609022556390977,
+    "return_per_bet": -0.05192236842105263,
+    "average_odds": 1.5841699248120302,
+    "max_drawdown_units": 18.125849999999996,
+    "predicted_no_loss_mean": 0.6752034650054384,
+    "clv_mean": -0.023302657272764794,
+    "also_nominated_by_cagey_tier": 0.48120300751879697
+   },
+   "C6S2": {
+    "picks": 266,
+    "fixtures": 163,
+    "weeks": 3,
+    "no_loss_rate": 0.6390977443609023,
+    "strict_win_rate": 0.5601503759398496,
+    "loss_rate": 0.3609022556390977,
+    "return_per_bet": -0.05141184210526316,
+    "average_odds": 1.5846804511278194,
+    "max_drawdown_units": 17.990049999999997,
+    "predicted_no_loss_mean": 0.6752034650054384,
+    "clv_mean": -0.023019976268866985,
+    "also_nominated_by_cagey_tier": 0.4849624060150376
+   }
+  },
+  "against_C6": {
+   "C6-NL0": {
+    "no_loss_rate": {
+     "estimate": -0.018796992481203034,
+     "low": -0.027027027027026973,
+     "high": 0.0,
+     "weeks": 3
+    },
+    "strict_win_rate": {
+     "estimate": -0.02631578947368418,
+     "low": -0.04054054054054057,
+     "high": 0.0,
+     "weeks": 3
+    },
+    "return_per_bet": {
+     "estimate": -0.026628195488721796,
+     "low": -0.034750675675675684,
+     "high": 0.0,
+     "weeks": 3
+    }
+   },
+   "C6S2": {
+    "no_loss_rate": {
+     "estimate": -0.018796992481203034,
+     "low": -0.027027027027026973,
+     "high": 0.0,
+     "weeks": 3
+    },
+    "strict_win_rate": {
+     "estimate": -0.02631578947368418,
+     "low": -0.04054054054054057,
+     "high": 0.0,
+     "weeks": 3
+    },
+    "return_per_bet": {
+     "estimate": -0.026117669172932328,
+     "low": -0.03383310810810811,
+     "high": 0.0,
+     "weeks": 3
+    }
+   }
+  }
+ }
+}

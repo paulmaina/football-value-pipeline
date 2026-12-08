@@ -1456,6 +1456,117 @@ def run_holdout(workers=None) -> dict:
     return result
 
 
+HOLDOUT_READING = (  # written after the score was read (record only)
+    'Both models pass condition 1 (C6S2 clear of zero even at 97.5%) and condition 3, and both fail condition 2: on '
+    'these matches C6 itself is 3.5 points high on AH plus lines and 9.2 low on wins (on development it was 0.3 low '
+    'and 4.8 low), so intercepts fixed on development plus validation move AH 0 and minus lines and wins most of the '
+    'way but leave AH plus lines and 1X/X2 about 3.7 points high and wins about 5 points low. The win family has 272 '
+    'events, so its level carries a standard error of about 3 points.')
+
+
+def holdout_report() -> str:
+    """forward_holdout/report.md from holdout.json (the score) and practical.json (reported only)."""
+    h = json.loads((HOLDOUT_OUT / 'holdout.json').read_text(encoding='utf-8'))
+    practical_path = HOLDOUT_OUT / 'practical.json'
+    p = json.loads(practical_path.read_text(encoding='utf-8')) if practical_path.exists() else None
+    c = h['count']
+    lines = ['# Phase 12 step B8.4: C6-NL0 and C6S2 on the first forward holdout, scored once', '',
+             f"Declaration `{h['declaration']}` (sha256 {h['declaration_sha256'][:16]}), committed and pushed before any "
+             f"holdout row was read; scored once on {h['scored_at_utc'][:16]} UTC from commit {h['source_commit'][:9]} "
+             f"(setup {h['setup_sha256'][:16]}); recorded in evaluation/forward_holdout_ledger.json. Period "
+             f"{c['start']} to {c['last_match_date']} (Bet365), run end {h['run_end_exclusive']}; forward holdout 2 and "
+             'the European holdout not read. Gains are C6 minus model (positive = model better); intervals at 97.5% '
+             '(Bonferroni over the two models), whole weeks resampled.', '',
+             f"**Outcome: {h['outcome']['name'].replace('_', ' ')}. {h['outcome']['decision']}**", '',
+             HOLDOUT_READING, '',
+             f"Sample: {h['fixtures']} fixtures, {h['events']} events, {h['weeks']} weeks (count before scoring: "
+             f"{c['priced_fixtures']} priced fixtures, {c['weeks']} weeks; minimum 300 and 6: "
+             f"{'met' if h['sample_minimum_met'] else 'not met'}). Events by family: "
+             + ', '.join(f'{k} {v}' for k, v in h['events_by_family'].items())
+             + f". C6S2 on the blend: {h['c6s2_groups']['blend_fixtures']} fixtures, C6 fallback "
+             f"{h['c6s2_groups']['c6_fallback_fixtures']}. Priced from M: {100 * h['priced_from_m_share']:.0f}% of events.",
+             '', '## The three conditions', '',
+             '| Model | (1) No-loss log loss gain (97.5%) | (1) | (2) Levels within 2 points | (3) Slopes | Passes |',
+             '| --- | --- | --- | --- | --- | --- |']
+    for m, v in h['models'].items():
+        log = v['no_loss_log_loss']
+        lo, hi = log['interval_bonferroni']
+        yes = {True: 'pass', False: 'fail'}
+        lines.append(f"| {m} | {log['mean_gain']:+.5f} ({lo:+.5f} to {hi:+.5f}) | {yes[v['1_no_loss_log_loss']]} | "
+                     f"{yes[v['2_levels']]} | {yes[v['3_slopes']]} | {'yes' if v['passes'] else 'no'} |")
+    lines += ['', 'Per line family: level (mean forecast minus observed, points) and slope (C6\'s slope on the same '
+              'events); a failing cell is marked:', '', '| Model | ' + ' | '.join(nlc.FAMILIES) + ' |',
+              '| --- |' + ' --- |' * len(nlc.FAMILIES)]
+    c6 = h['c6_families']
+    lines.append('| C6 | ' + ' | '.join(f"{100 * c6[f]['level_gap']:+.1f}; {c6[f]['slope']:.3f}" for f in nlc.FAMILIES)
+                 + ' |')
+    for m, v in h['models'].items():
+        cells = []
+        for f in nlc.FAMILIES:
+            x = v['families'][f]
+            cells.append(f"{100 * x['level_gap']:+.1f}{'' if x['level_passes'] else ' (fails)'}; {x['slope']:.3f}"
+                         f"{'' if x['slope_passes'] else ' (fails)'} ({x['base_slope']:.3f})")
+        lines.append(f'| {m} | ' + ' | '.join(cells) + ' |')
+    lines += ['', 'Observed no-loss rates: ' + ', '.join(f"{f} {c6[f]['observed_rate']:.3f} ({c6[f]['events']} events)"
+                                                        for f in nlc.FAMILIES) + '.', '', '## Reported only', '']
+    for m, v in h['models'].items():
+        b = v['brier']
+        lines.append(f"- {m} no-loss Brier gain: {b['mean_gain']:+.5f} ({b['interval_bonferroni'][0]:+.5f} to "
+                     f"{b['interval_bonferroni'][1]:+.5f}).")
+    ah = (h['ah_all'] or {}).get('C6S2_minus') or {}
+    if ah:
+        pr = ah['paired_95']
+        lines.append(f"- AH all lines, C6 minus C6S2: {pr['mean_gain']:+.5f} (95% {pr['interval_95'][0]:+.5f} to "
+                     f"{pr['interval_95'][1]:+.5f}; 97.5% {ah['bonferroni'][0]:+.5f} to {ah['bonferroni'][1]:+.5f}), "
+                     f"{pr['fixtures']} fixtures. C6-NL0 prices on C6's grid, so its AH all lines are C6's.")
+    lines += ['', '| League | C6-NL0 gain (97.5%) | C6S2 gain (97.5%) |', '| --- | --- | --- |']
+    for league, v in h['by_league'].items():
+        lines.append(f'| {league} | ' + ' | '.join(
+            f"{v[m]['mean_gain']:+.5f}" + (f" ({v[m]['interval_bonferroni'][0]:+.5f} to {v[m]['interval_bonferroni'][1]:+.5f})"
+                                           if 'interval_bonferroni' in v[m] else '') for m in HOLDOUT_MODELS) + ' |')
+    if p is not None:
+        e = p['support']['capped_15_per_day']['all']
+        lines += ['', '## Practical comparison (reported only)', '',
+                  f"(a) Step A3's support setup on the {p['support']['fixtures']} holdout fixtures (Bet365 real quotes, "
+                  'the rest priced from M), the no-loss rule with each model\'s probabilities, 15 picks per kickoff day; '
+                  'differences against C6, whole weeks resampled (95%). Points and percent per bet.', '',
+                  '| List | Picks | No-loss rate | Strict win rate | Return per bet | Average odds | AH plus / AH 0 and minus / '
+                  'wins / 1X-X2 | Also cagey tier |', '| --- | --- | --- | --- | --- | --- | --- | --- |']
+        for m in ('C6', 'C6-NL0', C6S2):
+            f = e[m]
+            mixes = ' / '.join(f"{100 * (v['share'] or 0):.0f}%" for v in f['market_mix'].values())
+            lines.append(f"| {m} | {f['picks']} | {_ci(f['no_loss_rate_interval'], False)} | "
+                         f"{_ci(f['strict_win_interval'], False)} | {_ci(f['return_interval'])} | {f['average_odds']:.3f} | "
+                         f"{mixes} | {100 * f['also_nominated_by_cagey_tier']:.0f}% |")
+        for m in ('C6-NL0', C6S2):
+            d = e[f'{m}_minus_C6']
+            lines.append(f"| {m} minus C6 | changed {d['picks']['only_model']} | {_ci(d['no_loss_rate'])} | "
+                         f"{_ci(d['strict_win_rate'])} | {_ci(d['return_per_bet'])} | | | |")
+        lg = p['live_graded']
+        lines += ['', f"(b) The saved live runs ({lg['runs']}) rebuilt under each model (B8.2), graded on verified results "
+                  f"for fixtures kicking off before {lg['kickoff_before']} only (graded {lg['graded_at_utc'][:16]} UTC):", '',
+                  '| List | Picks | No-loss rate | Strict win rate | Return per bet | Average odds |',
+                  '| --- | --- | --- | --- | --- | --- |']
+        for m, f in lg['lists'].items():
+            if not f.get('picks'):
+                lines.append(f'| {m} | 0 | | | | |')
+                continue
+            lines.append(f"| {m} | {f['picks']} | {100 * f['no_loss_rate']:.1f} | {100 * f['strict_win_rate']:.1f} | "
+                         f"{100 * f['return_per_bet']:+.1f} | {f['average_odds']:.3f} |")
+        lines += ['', f"{lg['lists']['C6'].get('weeks', 0)} kickoff weeks only, and most of these runs predate the FotMob "
+                  'store, so C6S2 mostly falls back to the grid of C6 there; too few weeks for a reliable interval.', '']
+        for m, d in lg['against_C6'].items():
+            parts = []
+            for k, label in (('no_loss_rate', 'no-loss'), ('strict_win_rate', 'strict win'), ('return_per_bet', 'return')):
+                x = d[k]
+                rng = (f" ({100 * x['low']:+.1f} to {100 * x['high']:+.1f})" if x['low'] is not None else '')
+                parts.append(f"{label} {100 * x['estimate']:+.1f}{rng}")
+            lines.append(f'- {m} minus C6: ' + '; '.join(parts) + '.')
+    lines += ['', '## Leakage checks (all zero)', '']
+    lines += [f'- {k}: {v}' for k, v in h['leakage'].items()]
+    return '\n'.join(lines) + '\n'
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--fixtures', type=Path)
@@ -1469,6 +1580,12 @@ def main(argv=None) -> int:
     parser.add_argument('--holdout', action='store_true',
                         help='step B8.4: score the declaration once (c6_nl0_c6s2_forward_holdout.json)')
     args = parser.parse_args(argv)
+    if args.holdout and args.report:
+        text = holdout_report()
+        (HOLDOUT_OUT / 'report.md').write_text(text, encoding='utf-8', newline=chr(10))
+        sys.stdout.reconfigure(encoding='utf-8')
+        print(text)
+        return 0
     if args.holdout:
         run_holdout(args.workers)
         return 0
