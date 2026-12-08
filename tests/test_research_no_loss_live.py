@@ -425,6 +425,17 @@ class ActivityTest(unittest.TestCase):
         self.assertIsNone(ma.no_loss_model_release_event([first], summary, NOW))
         self.assertIsNone(ma.no_loss_model_release_event([], {}, NOW))
 
+    def test_the_release_pr_logged_the_switch_and_the_release(self):
+        import model_activity as ma
+        log = ma.read(REPO / ma.LOG)
+        release = ma.last(log, f'release:no_loss_model {nll.VERSION}')
+        self.assertEqual(release['source'], ma.SOURCE_RELEASE)
+        state = ma.switch_state(REPO / 'master_shortlist_config.json', REPO / 'research_config.json',
+                                REPO / 'cagey_correction_config.json')
+        self.assertIsNone(ma.switch_event(ma.last(log, 'switches')['data']['state_after'], state))
+        summary = {'research_no_loss_model': {'version': nll.VERSION}}
+        self.assertIsNone(ma.no_loss_model_release_event(log, summary, NOW))  # the first live run logs no second line
+
 
 if __name__ == '__main__':
     unittest.main()
