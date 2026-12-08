@@ -149,10 +149,15 @@ def _dc12_mass(grid) -> np.ndarray:
     return np.array([p, 0., 0., 0., 1 - p])
 
 
-def ladder_fixture(fixture: Mapping, rcfg: Mapping, rule: Mapping, research: str = RESEARCH) -> List[dict]:
+def ladder_fixture(fixture: Mapping, rcfg: Mapping, rule: Mapping, research: str = RESEARCH,
+                   value_key=None) -> List[dict]:
     """evaluation_harness.master_fixture on the ladder offers: the value list and the cagey tier nominate per market
     group within (1.20, 2.00]; every nominated, executable offer (not Double Chance 12) is classified by today's
-    master rule (fill_current)."""
+    master rule (fill_current).
+
+    `value_key(fixture, offer)`: the value list's ranking key within a group (smaller first; None: not nominated).
+    Default: v3's (profit chance, expected return, odds on the research view), as before (Phase 12 step B8 passes
+    each research model's no-loss ranking)."""
     import cagey_sharpen as cs
     import master_rule_v1
     from ah_close_backtest import settle
@@ -179,8 +184,9 @@ def ladder_fixture(fixture: Mapping, rcfg: Mapping, rule: Mapping, research: str
                        'return': float(won * (o['price'] - 1) - lost)})
     value, cagey_list = {}, {}
     for o in offers:
-        if o['r'] is not None:
-            key = (-o['r']['profit'], -o['r']['expected_return'], -o['price'])
+        key = (value_key(fixture, o) if value_key is not None else
+               (-o['r']['profit'], -o['r']['expected_return'], -o['price']) if o['r'] is not None else None)
+        if key is not None:
             group = value_group(o)
             if group not in value or key < value[group][0]:
                 value[group] = (key, o)
@@ -228,7 +234,7 @@ def pool_of(fixture: Mapping) -> str:
     return str(pd.Timestamp(fixture['date']).date()) if METHOD['pool'] == 'day' else str(fixture['week'])
 
 
-def ladder_frame(fixtures: List[Mapping], rule: Mapping) -> pd.DataFrame:
+def ladder_frame(fixtures: List[Mapping], rule: Mapping, value_key=None) -> pd.DataFrame:
     """Every nominated offer, both masters' selections per pool (today's in new_master_*). The harness's gameweek
     stays in `week`, the unit the intervals resample; `pool` is the unit each master's 15 are chosen in."""
     rcfg = mr.load_config()
@@ -236,7 +242,7 @@ def ladder_frame(fixtures: List[Mapping], rule: Mapping) -> pd.DataFrame:
         raise ValueError('The ladder backtest reached a period outside development, validation, retrospective')
     pools: Dict[tuple, List[dict]] = {}
     for f in fixtures:
-        rows = ladder_fixture(f, rcfg, rule)
+        rows = ladder_fixture(f, rcfg, rule, value_key=value_key)
         for row in rows:
             row['pool'] = pool_of(f)
         pools.setdefault((f['phase'], pool_of(f)), []).extend(rows)

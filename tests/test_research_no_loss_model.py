@@ -208,5 +208,151 @@ class LevelStepTest(unittest.TestCase):
         self.assertNotIn('price', source)
 
 
+def mixed(n=6000, start='2023-08-01', seed=3, slope=0.6, shift=0.3):
+    """Every family, fresh and stale, true probability sigmoid(shift + slope logit q)."""
+    rng = np.random.default_rng(seed)
+    q = rng.uniform(0.35, 0.85, n)
+    y = (rng.uniform(size=n) < nlc.apply(q, (shift, slope))).astype(int)
+    return pd.DataFrame({'kickoff': pd.date_range(start, periods=n, freq='2h'),
+                         'family': np.array(nlc.FAMILIES)[rng.integers(0, 4, n)], 'y': y,
+                         'fresh': rng.uniform(size=n) < 0.7, 'q': q})
+
+
+class C6SStepTest(unittest.TestCase):
+    """Phase 12 step B8 (c6s_rule.md): the shrunk, bounded step and the blend weight."""
+
+    def test_shrinkage_and_bounds(self):
+        self.assertEqual(nlc.shrunk_slope(0.5, 0.0), 1.0)
+        self.assertEqual(nlc.shrunk_slope(None, 1.0), 1.0)
+        self.assertAlmostEqual(nlc.shrunk_slope(0.9, 0.5), 0.95)
+        self.assertEqual(nlc.shrunk_slope(0.5, 1.0), 0.85)
+        self.assertEqual(nlc.shrunk_slope(2.6, 1.0), 1.25)
+        self.assertEqual(nlc.GRID[0], 0.0)
+        self.assertEqual(nlc.GRID[-1], 1.0)
+        self.assertEqual(len(nlc.GRID), 21)
+
+    def test_win_family_takes_the_dc_slope_and_keeps_its_own_intercept(self):
+        frame = mixed().rename(columns={'q': 'p'})
+        slopes = nlc.fitted_slopes(frame)
+        self.assertEqual(slopes['win'], slopes['dc'])
+        fits = nlc.shrunk_families(frame, 0.5, slopes)
+        self.assertEqual(fits['win']['b'], fits['dc']['b'])
+        win = frame.loc[frame.family.eq('win')]
+        self.assertAlmostEqual(fits['win']['a'], nlc.fit_intercept(win.p, win.y, fits['dc']['b']), places=12)
+
+    def test_k_zero_is_a_level_step_and_identity_below_the_minimum(self):
+        frame = mixed().rename(columns={'q': 'p'})
+        zero = nlc.shrunk_families(frame, 0.0)
+        level = nlc.fit_families(frame, level_only=True)
+        for name in nlc.FAMILIES:
+            self.assertEqual(zero[name]['b'], 1.0)
+            self.assertAlmostEqual(zero[name]['a'], level[name]['a'], places=12)
+        small = nlc.shrunk_families(frame.iloc[:400], 1.0)
+        self.assertTrue(all(v['identity'] and v['a'] == 0.0 and v['b'] == 1.0 for v in small.values()))
+
+    def test_level_fit_is_unchanged_by_the_refactor(self):
+        frame = synthetic(5000, 0.4, 1.0)
+        a, b = nlc.fit_level(frame.p, frame.y)
+        self.assertEqual(b, 1.0)
+        self.assertEqual(a, nlc.fit_intercept(frame.p, frame.y, 1.0))
+
+    def walk(self, frame, fit_end='2024-06-01', **kw):
+        origins = pd.date_range('2023-08-01', '2025-01-01', freq='14D')
+        p_by_w = {w: np.where(frame.fresh, np.clip(frame.q + (w - 0.5) * 0.3, 0.02, 0.98), frame.q)
+                  for w in nlc.GRID}
+        return nlc.c6s_walk_forward(frame, p_by_w, origins, pd.Timestamp(fit_end), **kw)
+
+    def test_w_is_the_raw_log_loss_minimum_and_zero_below_the_minimum(self):
+        rng = np.random.default_rng(5)
+        frame = mixed()
+        frame['y'] = (rng.uniform(size=len(frame)) < frame.q).astype(int)  # the w = 0.5 column is the truth
+        _, records, frozen = self.walk(frame)
+        self.assertAlmostEqual(frozen['w'], 0.5, delta=0.051)
+        self.assertEqual(records[0]['w'], 0.0)  # no fresh event before the first origin
+        self.assertEqual(records[0]['k'], 0.0)
+
+    def test_groups_are_fitted_separately(self):
+        frame = mixed()
+        frame.loc[~frame.fresh, 'y'] = 1 - frame.loc[~frame.fresh, 'y']  # the fallback group is inverted
+        _, _, frozen = self.walk(frame)
+        blend, fallback = frozen['groups']['blend'], frozen['groups']['c6_fallback']
+        self.assertTrue(all(blend[f]['b_hat'] is None or blend[f]['b_hat'] > 0 for f in nlc.FAMILIES))
+        self.assertTrue(all(fallback[f]['b_hat'] is None or fallback[f]['b_hat'] < 0 for f in nlc.FAMILIES))
+
+    def test_outcomes_after_the_fit_end_never_count(self):
+        frame = mixed()
+        out, _, frozen = self.walk(frame)
+        late = frame.kickoff >= pd.Timestamp('2024-06-01')
+        flipped = frame.assign(y=np.where(late, 1 - frame.y, frame.y))
+        out2, _, frozen2 = self.walk(flipped)
+        np.testing.assert_array_equal(out, out2)
+        self.assertEqual(frozen, frozen2)
+
+    def test_future_outcomes_do_not_change_earlier_forecasts(self):
+        frame = mixed()
+        out, _, _ = self.walk(frame)
+        cut = pd.Timestamp('2024-01-01')
+        later = frame.kickoff >= cut + pd.Timedelta(days=14)
+        out2, _, _ = self.walk(frame.assign(y=np.where(later, 1 - frame.y, frame.y)))
+        np.testing.assert_array_equal(out[(frame.kickoff < cut).to_numpy()], out2[(frame.kickoff < cut).to_numpy()])
+
+    def test_events_before_the_first_origin_are_refused(self):
+        frame = mixed(start='2023-07-01')
+        with self.assertRaises(ValueError):
+            self.walk(frame)
+
+    def test_c6s_inputs_carry_no_price(self):
+        import inspect
+        import research_no_loss_model as nlm
+        for fn in (nlm.calibrate_c6s, nlm.c6s_freeze, nlm.blended_matrix, nlc.c6s_walk_forward, nlc.shrunk_families,
+                   nlc.choose_w):
+            self.assertNotIn('price', inspect.getsource(fn))
+        self.assertIn("[['kickoff', 'family', 'y']]", inspect.getsource(nlm.calibrate_c6s))
+
+    def test_c6s_check_allows_five_hundredths_of_slope(self):
+        import research_no_loss_model as nlm
+        rng = np.random.default_rng(7)
+        rows = []
+        for fam in nlc.FAMILIES:
+            p = rng.uniform(0.4, 0.8, 4000)
+            y = (rng.uniform(size=4000) < nlc.apply(p, (0.0, 1.0))).astype(int)
+            rows.append(pd.DataFrame({'family': fam, 'fixture_key': np.arange(4000), 'y': y, 'p_C6': p,
+                                      'p_near': nlc.apply(p, (0.0, 0.97)), 'p_flat': nlc.apply(p, (0.0, 0.6)),
+                                      'p_low': nlc.apply(p, (-0.3, 1.0))}))
+        frame = pd.concat(rows, ignore_index=True)
+        self.assertTrue(nlm.c6s_check(frame, 'near')['passes'])
+        self.assertFalse(nlm.c6s_check(frame, 'flat')['passes'])
+        self.assertFalse(nlm.c6s_check(frame, 'low')['passes'])
+
+
+class C6SShortlistTest(unittest.TestCase):
+    """Phase 12 step B8.2: the practical comparison's calibration and the ladder master's value nominations."""
+
+    def test_calibrated_uses_each_model_frozen_parameters(self):
+        import research_no_loss_c6s_shortlist as cs
+        freeze = {'C6-NL0': {'families': {'win': {'a': 0.2}}},
+                  'C6S': {'groups': {'blend': {'win': {'a': 0.1, 'b': 0.85}},
+                                     'c6_fallback': {'win': {'a': 0.0, 'b': 1.0}}}}}
+        self.assertAlmostEqual(cs.calibrated('C6-NL0', 0.6, 'win', True, freeze), float(nlc.apply([0.6], (0.2, 1.0))[0]))
+        self.assertAlmostEqual(cs.calibrated('C6S', 0.6, 'win', True, freeze), float(nlc.apply([0.6], (0.1, 0.85))[0]))
+        self.assertAlmostEqual(cs.calibrated('C6S', 0.6, 'win', False, freeze), 0.6)
+
+    def test_master_keeps_the_c6_research_view(self):
+        import inspect
+        import research_no_loss_c6s_shortlist as cs
+        source = inspect.getsource(cs.live_one)
+        self.assertIn("c6_decisions.assign(decision=decisions['decision'].to_numpy())", source)
+        self.assertNotIn('verified_results', inspect.getsource(cs))
+
+    def test_ladder_value_key_default_is_the_profit_ranking(self):
+        import inspect
+        import master_ratio_ladder_backtest as mrbl
+        source = inspect.getsource(mrbl.ladder_fixture)
+        self.assertIn("(-o['r']['profit'], -o['r']['expected_return'], -o['price']) if o['r'] is not None else None",
+                      source)
+        for fn in (mrbl.ladder_fixture, mrbl.ladder_frame):
+            self.assertIsNone(inspect.signature(fn).parameters['value_key'].default)
+
+
 if __name__ == '__main__':
     unittest.main()
