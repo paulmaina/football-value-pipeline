@@ -1060,7 +1060,8 @@ def cagey_tier_list(decisions: pd.DataFrame, labels: Optional[str] = TIER_LABELS
     picks = _tier_rank(decisions.loc[decisions.cagey_tier_decision == 'SHORTLISTED'])
     # The no-loss research rule's own columns stay on the value list, so the cagey file keeps its columns.
     from profit_shortlist import NO_LOSS_COLUMNS
-    picks = picks.drop(columns=[c for c in NO_LOSS_COLUMNS if c in picks])
+    from research_no_loss_live import NO_LOSS_MODEL_COLUMNS
+    picks = picks.drop(columns=[c for c in [*NO_LOSS_COLUMNS, *NO_LOSS_MODEL_COLUMNS] if c in picks])
     columns = tier_output_columns(rule)
     result = picks.reindex(columns=list(dict.fromkeys([*columns, *picks.columns]))).reset_index(drop=True)
     if labels is not None:
@@ -1069,6 +1070,21 @@ def cagey_tier_list(decisions: pd.DataFrame, labels: Optional[str] = TIER_LABELS
         from shortlist_schema import harmonize
         result = harmonize(result, 'cagey')
     return result
+
+
+def no_loss_model_summary(decisions: pd.DataFrame) -> dict:
+    """The run summary's record of C6S2 (Phase 12 B8): its version and fixtures per group (blend, C6 fallback,
+    unavailable). Written only when a forecast carried the block."""
+    from performance_tracking import fixture_key
+    from research_no_loss_live import CALIBRATION_VERSION, PARAMETERS_SHA256, VERSION
+    rows = decisions.loc[decisions['research_no_loss_group'].notna()]
+    groups = {}
+    for key, group in zip(rows.apply(fixture_key, axis=1) if len(rows) else [], rows['research_no_loss_group']):
+        groups.setdefault(key, str(group))
+    counts = pd.Series(list(groups.values()), dtype=object).value_counts()
+    return {'version': VERSION, 'calibration_version': CALIBRATION_VERSION, 'parameters_sha256': PARAMETERS_SHA256,
+            'fixtures_by_group': {str(k): int(v) for k, v in sorted(counts.items())},
+            'offers_priced_by_c6s2': int(decisions['research_no_loss_model'].eq(VERSION).sum())}
 
 
 def build_shortlist(predictions: pd.DataFrame, as_of, market_reliability=None, execution_policy=None, *,
@@ -1172,8 +1188,14 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
                    for item in decisions.to_dict('records')]
         for item in records:
             apply_market_exclusions(item, settings)
-        decisions = pd.DataFrame(records, columns=list(dict.fromkeys([*decisions.columns, *PROFIT_COLUMNS])))
+        from research_no_loss_live import NO_LOSS_MODEL_COLUMNS
+        # C6S2's columns only when a forecast carried its block, so runs before the release replay byte for byte.
+        model_columns = NO_LOSS_MODEL_COLUMNS if any(NO_LOSS_MODEL_COLUMNS[0] in r for r in records) else []
+        decisions = pd.DataFrame(records, columns=list(dict.fromkeys([*decisions.columns, *PROFIT_COLUMNS,
+                                                                      *model_columns])))
         selected, decisions = select(decisions, value_rule(settings))
+        if model_columns:
+            summary['research_no_loss_model'] = no_loss_model_summary(decisions)
     for frame in (selected, decisions):
         if 'selection_policy_version' in frame:
             frame['selection_policy_version'] = POLICY

@@ -355,6 +355,9 @@ def switch_state(master_config: Path | str, research_config: Path | str,
              'research_config_version': research.get('version')}
     if 'market_ratio' in master:  # the market ratio's switch (since 7 Dec 2026; live "on", rolled back "off")
         state['master_market_ratio'] = master['market_ratio']
+    no_loss = research.get('no_loss')
+    if isinstance(no_loss, dict):  # the research no-loss model's switch (since 8 Dec 2026; "C6S2", rolled back "C6")
+        state['research_no_loss_domestic'] = no_loss.get('domestic')
     if cagey_config is not None and Path(cagey_config).exists():
         data = load(cagey_config)
         cagey = data.get('cagey_correction_live')
@@ -375,6 +378,7 @@ SWITCH_NAMES = {
     'master_config_version': 'master_shortlist_config.json version',
     'master_market_ratio': 'master_shortlist_config.json market_ratio (10 Asian handicap / 5 other picks)',
     'research_config_version': 'research_config.json version',
+    'research_no_loss_domestic': 'research_config.json no_loss.domestic (domestic research no-loss model)',
     'cagey_domestic': 'cagey_correction_config.json cagey_correction_live.domestic (domestic cagey correction)',
     'cagey_european': 'cagey_correction_config.json cagey_correction_live.european (UCL/UEL cagey correction)',
     'cagey_totals_line_fallback': 'cagey_correction_config.json totals_line_fallback (cagey fit on the main totals '
@@ -535,6 +539,41 @@ VALUE_RULE_RELEASES = {
 }
 
 
+# The research no-loss model (research_config.json no_loss.domestic), logged once: by its release PR (SOURCE_RELEASE,
+# with the switch change) or, failing that, by the first forecast run whose summary records it (research_no_loss_model).
+NO_LOSS_MODEL_RELEASES = {
+    'c6s2-v1': {
+        'model': 'research no-loss model: C6S2 (Phase 12 B8)', 'decided': '2026-12-08', 'before': 'C6',
+        'after': 'c6s2-v1',
+        'details': ("The research shortlist's no-loss probabilities in the domestic leagues come from C6S2 (C6 and "
+                    "C6F2xg goal rates blended, w 0.8, on the C6 grid, calibrated per line family; frozen parameters "
+                    "evaluation/research_no_loss_model/c6s2_frozen_parameters.json); fixtures without fresh FotMob "
+                    "features use the C6 distribution with the C6S2 fallback calibration, flagged c6_fallback; UCL and "
+                    "UEL stay on CE3n; research_p_* (so the master) and the cagey tier are unchanged. Paul's exception "
+                    "of 8 Dec 2026 (docs/plan.md Phase 12 B8): neither declared model met the absolute level check on "
+                    "the first forward holdout, but C6S2 was more accurate than live C6 there. Rollback rule "
+                    "(research_no_loss_review): after 150 graded research-shortlist picks over 3 weeks, the shortlist "
+                    "no-loss rate (C6S2 minus C6 replayed on the same runs) or the no-loss log loss on graded eligible "
+                    "bets with a week-resampled 95% interval entirely below zero; rolling back is setting "
+                    'research_config.json no_loss.domestic to "C6". Takes effect with the merge of its PR.')},
+}
+
+
+def no_loss_model_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
+                                source: str = SOURCE_FORECAST) -> Optional[dict]:
+    """The release line of the research no-loss model (NO_LOSS_MODEL_RELEASES), the first time a run records it."""
+    recorded = summary.get('research_no_loss_model')
+    version = recorded.get('version') if isinstance(recorded, Mapping) else None
+    if version not in NO_LOSS_MODEL_RELEASES or last(log, f'release:no_loss_model {version}') is not None:
+        return None
+    item = NO_LOSS_MODEL_RELEASES[version]
+    return event(RELEASE, item['model'], f'RELEASED ({EXCEPTION})', item['details'],
+                 key=f'release:no_loss_model {version}', source=source, when=when,
+                 data={'decided': item['decided'], 'decision': EXCEPTION, 'no_loss_model': version,
+                       'fixtures_by_group': recorded.get('fixtures_by_group'),
+                       'versions': {'before': item['before'], 'after': item['after']}})
+
+
 def value_rule_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None) -> Optional[dict]:
     """The release line of a research shortlist rule (VALUE_RULE_RELEASES), the first time a run records it."""
     rule = summary.get('value_rule')
@@ -569,6 +608,8 @@ def switch_settings_text(state: Mapping) -> str:
         text += f', totals-line fallback {"on" if state["cagey_totals_line_fallback"] else "off"}'
     if state.get('master_market_ratio') == 'on':
         text += ', master market ratio on'
+    if 'research_no_loss_domestic' in state:
+        text += f', domestic research no-loss model "{state["research_no_loss_domestic"]}"'
     return text
 
 
@@ -853,6 +894,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     value_release = value_rule_release_event(log, summary, when)
     if value_release is not None:
         events.append(value_release)
+    no_loss_release = no_loss_model_release_event(log, summary, when)
+    if no_loss_release is not None:
+        events.append(no_loss_release)
     events += stale_events(log, rows, when)
     events += master_events(summary, when)
     ucl = ucl_event(log, summary.get('ce3n_ucl_live_check'), when)

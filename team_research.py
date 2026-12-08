@@ -844,6 +844,10 @@ def enrich(predictions, cache, fetch=False, client=None, clock=None):
     if client is None:
         client = FreeSources(cache, online=fetch, clock=clock)
     rows = []
+    # C6S2's frozen block on domestic v5 forecasts (research_no_loss_live; Phase 12 B8, 8 Dec 2026): read only by the
+    # research shortlist's no-loss columns, never by this context's probabilities. None under the C6 switch.
+    from research_no_loss_live import BLOCK as NO_LOSS_BLOCK, Recorder as NoLossRecorder
+    no_loss_recorder = NoLossRecorder()
     for row in out.astype(object).where(out.notna(), None).to_dict('records'):
         try:
             evidence = collect_fixture(row, client)
@@ -862,6 +866,9 @@ def enrich(predictions, cache, fetch=False, client=None, clock=None):
         context['evidence']['quality_review'] = quality
         context['evidence_quality_version'] = quality['version']
         context['warnings'] = list(dict.fromkeys([*context['warnings'], *quality['warnings']]))
+        no_loss_block = no_loss_recorder(row, context, clock)
+        if no_loss_block is not None:
+            context[NO_LOSS_BLOCK] = no_loss_block
         row.update(outcome_columns(context, 'research_p_'))
         if 'shadow_v4' in context:  # rollback comparison: v4 on the same inputs, never read by the shortlists
             row.update(outcome_columns(context['shadow_v4'], SHADOW_PREFIX))

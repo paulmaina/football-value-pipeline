@@ -41,6 +41,7 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+import research_no_loss_review
 import research_rule_review
 
 from price_edge_shortlist import POLICY, TAGS
@@ -1609,6 +1610,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
             'ratio_by_group': ratio_by_group(ratio)} if ratio_on else {}),
         # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
+        # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
+        'research_no_loss_review': research_no_loss_review.review(root, archive, observations, records, clock),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1916,6 +1919,9 @@ def report(summary: dict) -> str:
         lines += [f"> **{ROLLBACK_TRIGGERED}** (master market ratio): {ratio_back['message']}", '']
     if strong_back.get('triggered'):  # the strong release's rollback rule, likewise
         lines += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
+    no_loss_review = summary.get('research_no_loss_review') or {}
+    if no_loss_review.get('triggered'):  # C6S2's rollback rule (8 Dec 2026): at the top, never acted on automatically
+        lines += [f"> **{ROLLBACK_TRIGGERED}** (research no-loss model C6S2): {no_loss_review['message']}", '']
     rule_review = summary.get('research_rule_review') or {}
     if rule_review.get('switch_back'):  # the no-loss rule's review: at the top, never acted on automatically
         lines += [f"> **{research_rule_review.SWITCH_BACK}** (research shortlist): {rule_review['message']}", '']
@@ -1963,6 +1969,7 @@ def report(summary: dict) -> str:
     lines += ratio_report(summary)
     lines += lucky_report(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))
+    lines += research_no_loss_review.markdown(summary.get('research_no_loss_review'))
     import master_heads_up
     lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))
     released = summary.get('live_master_list', 'old') == 'new'
