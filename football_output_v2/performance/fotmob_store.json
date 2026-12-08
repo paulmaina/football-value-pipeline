@@ -1,43 +1,43 @@
 {
   "fixtures": 104,
   "history_failures": {},
-  "reviewed_at_utc": "2026-12-07T21:02:46Z",
+  "reviewed_at_utc": "2026-12-08T01:12:32Z",
   "store": {
     "export_dir": ".football_cache/fotmob",
-    "lines": 10278,
+    "lines": 10363,
     "matches_by_league_season": {
       "Bundesliga 2023/2024": 306,
       "Bundesliga 2024/2025": 306,
       "Bundesliga 2025/2026": 306,
-      "Bundesliga 2026/2027": 99,
+      "Bundesliga 2026/2027": 108,
       "EPL 2023/2024": 380,
       "EPL 2024/2025": 380,
       "EPL 2025/2026": 380,
-      "EPL 2026/2027": 121,
+      "EPL 2026/2027": 140,
       "Eredivisie 2023/2024": 309,
       "Eredivisie 2024/2025": 309,
       "Eredivisie 2025/2026": 309,
-      "Eredivisie 2026/2027": 126,
+      "Eredivisie 2026/2027": 134,
       "LaLiga 2023/2024": 380,
       "LaLiga 2024/2025": 380,
       "LaLiga 2025/2026": 380,
-      "LaLiga 2026/2027": 139,
+      "LaLiga 2026/2027": 151,
       "Ligue1 2023/2024": 306,
       "Ligue1 2024/2025": 306,
       "Ligue1 2025/2026": 306,
-      "Ligue1 2026/2027": 108,
+      "Ligue1 2026/2027": 117,
       "PrimeiraLiga 2023/2024": 306,
       "PrimeiraLiga 2024/2025": 306,
       "PrimeiraLiga 2025/2026": 306,
-      "PrimeiraLiga 2026/2027": 107,
+      "PrimeiraLiga 2026/2027": 116,
       "SerieA 2023/2024": 380,
       "SerieA 2024/2025": 380,
       "SerieA 2025/2026": 380,
-      "SerieA 2026/2027": 130,
+      "SerieA 2026/2027": 140,
       "SuperLig 2023/2024": 380,
       "SuperLig 2024/2025": 342,
       "SuperLig 2025/2026": 306,
-      "SuperLig 2026/2027": 117,
+      "SuperLig 2026/2027": 126,
       "UCL 2023/2024": 125,
       "UCL 2024/2025": 189,
       "UCL 2025/2026": 189,
@@ -47,7 +47,7 @@
       "UEL 2025/2026": 189,
       "UEL 2026/2027": 90
     },
-    "matches_read": 10278,
+    "matches_read": 10363,
     "skipped": {},
     "unresolved_team_sides": {}
   },
@@ -57,8 +57,7 @@
       "teams": 18
     },
     "EPL": {
-      "fresh": 22,
-      "stale": 18,
+      "fresh": 40,
       "teams": 40
     },
     "Eredivisie": {
@@ -66,8 +65,7 @@
       "teams": 18
     },
     "LaLiga": {
-      "fresh": 20,
-      "stale": 4,
+      "fresh": 24,
       "teams": 24
     },
     "Ligue1": {
