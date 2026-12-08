@@ -1,0 +1,6877 @@
+{
+ "version": "european-no-loss-calibration-v1",
+ "rule": "evaluation/research_no_loss_model/european_rule.md",
+ "rule_commit": "f65e7a882dff59e5688fb24102dd3a492c69d460",
+ "periods": {
+  "development": [
+   "2023-08-01",
+   "2024-07-01"
+  ],
+  "validation": [
+   "2024-07-01",
+   "2025-01-21"
+  ]
+ },
+ "meta": {
+  "coverage": {
+   "UCL:warm_up": 250,
+   "UCL:development:CE:scored": 822,
+   "UCL:development:team without earlier UCL match": 37,
+   "UCL:development:no forecast: Invalid Dixon-Coles low-score correction": 10,
+   "UCL:validation:team without earlier UCL match": 7,
+   "UCL:validation:CE:scored": 101,
+   "UCL:locked_holdout": 288,
+   "UCL:retrospective:CE:scored": 46,
+   "UCL:retrospective:team without earlier UCL match": 7,
+   "UCL:retrospective:no forecast: Invalid Dixon-Coles low-score correction": 1,
+   "UEL:warm_up": 252,
+   "UEL:development:CE:scored": 332,
+   "UEL:development:team without earlier UEL match": 41,
+   "UEL:validation:team without earlier UEL match": 15,
+   "UEL:validation:CE:scored": 93,
+   "UEL:retrospective:CE:scored": 317,
+   "UEL:retrospective:team without earlier UEL match": 25
+  },
+  "fotmob_xg_rows_per_league": {
+   "EPL": 1240,
+   "LaLiga": 1259,
+   "Bundesliga": 999,
+   "SerieA": 1250,
+   "Ligue1": 1008,
+   "Eredivisie": 812,
+   "PrimeiraLiga": 796,
+   "SuperLig": 915
+  },
+  "xg_sides_in_scored_rows": {
+   "goals_form": 1367,
+   "fotmob_xg_form": 560
+  },
+  "factor_fits_last": {
+   "CE3n": {
+    "status": "fitted",
+    "matches": 787,
+    "s": {
+     "EPL": 0.2381331030493046,
+     "LaLiga": 0.08353132199665407,
+     "Bundesliga": 0.0864715530994982,
+     "SerieA": 0.13137060334968792,
+     "Ligue1": -0.03474591600964587,
+     "Eredivisie": -0.1688649278147098,
+     "PrimeiraLiga": -0.13082730558897626,
+     "SuperLig": -0.20506843208181286
+    },
+    "c": {
+     "UCL": 0.14556992222355747,
+     "UEL": 0.008321030994877085
+    },
+    "h": {
+     "UCL": 0.2331021708839189,
+     "UEL": 0.4375276380836919
+    }
+   },
+   "CE3n-xg": {
+    "status": "fitted",
+    "matches": 787,
+    "s": {
+     "EPL": 0.23700240380672483,
+     "LaLiga": 0.08333639561114123,
+     "Bundesliga": 0.07185736656701947,
+     "SerieA": 0.1315540709690704,
+     "Ligue1": -0.0414230224609713,
+     "Eredivisie": -0.16313739008260755,
+     "PrimeiraLiga": -0.12087628702327982,
+     "SuperLig": -0.19831353738709714
+    },
+    "c": {
+     "UCL": 0.1539681455511593,
+     "UEL": 0.029094726982550428
+    },
+    "h": {
+     "UCL": 0.23736952382650794,
+     "UEL": 0.424665960614449
+    }
+   }
+  },
+  "factor_rows_on_or_after_2025_01_21": 0,
+  "research_rows_on_or_after_2025_01_21": 0
+ },
+ "fixtures_forecast": 1348,
+ "fixtures_with_fotmob": 442,
+ "fit_events": {
+  "CE3n-NL": {
+   "origin": "2024-12-02",
+   "b": 0.8611636572947253,
+   "events": 9065,
+   "identity": false,
+   "frozen": true
+  },
+  "CE3n-xg-NL": {
+   "origin": "2024-12-02",
+   "b": 0.8562185664891891,
+   "events": 9065,
+   "identity": false,
+   "frozen": true
+  }
+ },
+ "fits": {
+  "CE3n-NL": [
+   {
+    "origin": "2017-09-04",
+    "b": 1.0,
+    "events": 0,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-09-18",
+    "b": 1.0,
+    "events": 79,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-10-16",
+    "b": 1.0,
+    "events": 193,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-10-30",
+    "b": 1.0,
+    "events": 289,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-11-13",
+    "b": 1.0,
+    "events": 398,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-11-27",
+    "b": 0.3137419206715619,
+    "events": 505,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-02-05",
+    "b": 0.351454203645876,
+    "events": 615,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-02-19",
+    "b": 0.38476768283020535,
+    "events": 657,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-03-05",
+    "b": 0.4597480503567821,
+    "events": 695,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-04-02",
+    "b": 0.43130633417589587,
+    "events": 752,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-04-16",
+    "b": 0.43379012690706636,
+    "events": 818,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-04-30",
+    "b": 0.43316735117037275,
+    "events": 830,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-05-14",
+    "b": 0.4113890493419233,
+    "events": 849,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-09-17",
+    "b": 0.4069425572609307,
+    "events": 860,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-10-01",
+    "b": 0.4679106895706778,
+    "events": 911,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-10-15",
+    "b": 0.5263328320894013,
+    "events": 1011,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-10-29",
+    "b": 0.5904373275500661,
+    "events": 1106,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-11-26",
+    "b": 0.6061504945526259,
+    "events": 1212,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-12-10",
+    "b": 0.5874688521874452,
+    "events": 1324,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-02-04",
+    "b": 0.6104489191464029,
+    "events": 1442,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-02-18",
+    "b": 0.6210895215450594,
+    "events": 1483,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-03-04",
+    "b": 0.6403729301267261,
+    "events": 1522,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-04-01",
+    "b": 0.6073709649621555,
+    "events": 1591,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-04-15",
+    "b": 0.6218600644390538,
+    "events": 1626,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-04-29",
+    "b": 0.6332871922838819,
+    "events": 1665,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-05-27",
+    "b": 0.6251392239933009,
+    "events": 1706,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-09-16",
+    "b": 0.6227936750619705,
+    "events": 1717,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-09-30",
+    "b": 0.6407144182077976,
+    "events": 1814,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-10-14",
+    "b": 0.6025266337356299,
+    "events": 1912,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-10-28",
+    "b": 0.6196977008354905,
+    "events": 2019,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-11-25",
+    "b": 0.6372447735194504,
+    "events": 2121,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-12-09",
+    "b": 0.6642328543529882,
+    "events": 2254,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-02-17",
+    "b": 0.6779399338025937,
+    "events": 2375,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-03-02",
+    "b": 0.6649271814549516,
+    "events": 2455,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-08-03",
+    "b": 0.6753926271459805,
+    "events": 2491,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-08-17",
+    "b": 0.6773812445253523,
+    "events": 2560,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-10-12",
+    "b": 0.6833906705943414,
+    "events": 2591,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-10-26",
+    "b": 0.6710940019242435,
+    "events": 2667,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-11-23",
+    "b": 0.705870026853319,
+    "events": 2896,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-12-07",
+    "b": 0.7135661469166621,
+    "events": 3115,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-02-15",
+    "b": 0.6973933904816617,
+    "events": 3228,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-03-01",
+    "b": 0.685395258048032,
+    "events": 3307,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-03-15",
+    "b": 0.6965927074649709,
+    "events": 3343,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-03-29",
+    "b": 0.7061666243099202,
+    "events": 3376,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-04-12",
+    "b": 0.7047233831983379,
+    "events": 3416,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-04-26",
+    "b": 0.708571779259076,
+    "events": 3456,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-05-24",
+    "b": 0.7193927049061649,
+    "events": 3500,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-09-13",
+    "b": 0.7108725772710004,
+    "events": 3510,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-09-27",
+    "b": 0.727610916023801,
+    "events": 3615,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-10-11",
+    "b": 0.7343729811284136,
+    "events": 3748,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-10-25",
+    "b": 0.7518124629807162,
+    "events": 3876,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-11-22",
+    "b": 0.76891421453559,
+    "events": 4105,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-12-06",
+    "b": 0.781111532941875,
+    "events": 4357,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-02-14",
+    "b": 0.7683966997406732,
+    "events": 4611,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-02-28",
+    "b": 0.7785040495538932,
+    "events": 4681,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-03-14",
+    "b": 0.7630547965483321,
+    "events": 4770,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-03-28",
+    "b": 0.7559861093706159,
+    "events": 4867,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-04-11",
+    "b": 0.7599915351836009,
+    "events": 4943,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-04-25",
+    "b": 0.7531120371002284,
+    "events": 5014,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-05-09",
+    "b": 0.7502003295273348,
+    "events": 5090,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-05-23",
+    "b": 0.7527915699601337,
+    "events": 5100,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-08-29",
+    "b": 0.7487806529902522,
+    "events": 5111,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-09-12",
+    "b": 0.7406594914148821,
+    "events": 5264,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-09-26",
+    "b": 0.7128808402962751,
+    "events": 5490,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-10-10",
+    "b": 0.7145725382107169,
+    "events": 5723,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-10-24",
+    "b": 0.7280824827362805,
+    "events": 5954,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-02-13",
+    "b": 0.7557327431079084,
+    "events": 6450,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-02-27",
+    "b": 0.7629155164979268,
+    "events": 6637,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-03-13",
+    "b": 0.7754285406015351,
+    "events": 6747,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-04-10",
+    "b": 0.782521422752176,
+    "events": 6863,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-05-08",
+    "b": 0.7849214331100168,
+    "events": 7017,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-05-22",
+    "b": 0.79412491090334,
+    "events": 7093,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-06-05",
+    "b": 0.79492261909059,
+    "events": 7099,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-09-11",
+    "b": 0.7959529565884118,
+    "events": 7105,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-09-25",
+    "b": 0.807527004648794,
+    "events": 7222,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-10-23",
+    "b": 0.8212656446723847,
+    "events": 7450,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-11-06",
+    "b": 0.8350869465696165,
+    "events": 7680,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-11-20",
+    "b": 0.8376406255089016,
+    "events": 7907,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-12-04",
+    "b": 0.8483788707521223,
+    "events": 8148,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-02-12",
+    "b": 0.8447918162933562,
+    "events": 8404,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-02-26",
+    "b": 0.8537920794165869,
+    "events": 8607,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-03-11",
+    "b": 0.8584962836816816,
+    "events": 8714,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-04-08",
+    "b": 0.8611381351075094,
+    "events": 8817,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-04-22",
+    "b": 0.858569753391345,
+    "events": 8969,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-05-06",
+    "b": 0.8617155449604279,
+    "events": 9010,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-05-20",
+    "b": 0.8625784410278309,
+    "events": 9045,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-09-09",
+    "b": 0.8611636572947253,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-09-23",
+    "b": 0.8611636572947253,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-10-21",
+    "b": 0.8611636572947253,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-11-04",
+    "b": 0.8611636572947253,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-11-18",
+    "b": 0.8611636572947253,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-12-02",
+    "b": 0.8611636572947253,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   }
+  ],
+  "CE3n-xg-NL": [
+   {
+    "origin": "2017-09-04",
+    "b": 1.0,
+    "events": 0,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-09-18",
+    "b": 1.0,
+    "events": 79,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-10-16",
+    "b": 1.0,
+    "events": 193,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-10-30",
+    "b": 1.0,
+    "events": 289,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-11-13",
+    "b": 1.0,
+    "events": 398,
+    "identity": true,
+    "frozen": false
+   },
+   {
+    "origin": "2017-11-27",
+    "b": 0.3137419206715619,
+    "events": 505,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-02-05",
+    "b": 0.351454203645876,
+    "events": 615,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-02-19",
+    "b": 0.38476768283020535,
+    "events": 657,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-03-05",
+    "b": 0.4597480503567821,
+    "events": 695,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-04-02",
+    "b": 0.43130633417589587,
+    "events": 752,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-04-16",
+    "b": 0.43379012690706636,
+    "events": 818,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-04-30",
+    "b": 0.43316735117037275,
+    "events": 830,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-05-14",
+    "b": 0.4113890493419233,
+    "events": 849,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-09-17",
+    "b": 0.4069425572609307,
+    "events": 860,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-10-01",
+    "b": 0.4679106895706778,
+    "events": 911,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-10-15",
+    "b": 0.5263328320894013,
+    "events": 1011,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-10-29",
+    "b": 0.5904373275500661,
+    "events": 1106,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-11-26",
+    "b": 0.6061504945526259,
+    "events": 1212,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2018-12-10",
+    "b": 0.5874688521874452,
+    "events": 1324,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-02-04",
+    "b": 0.6104489191464029,
+    "events": 1442,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-02-18",
+    "b": 0.6210895215450594,
+    "events": 1483,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-03-04",
+    "b": 0.6403729301267261,
+    "events": 1522,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-04-01",
+    "b": 0.6073709649621555,
+    "events": 1591,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-04-15",
+    "b": 0.6218600644390538,
+    "events": 1626,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-04-29",
+    "b": 0.6332871922838819,
+    "events": 1665,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-05-27",
+    "b": 0.6251392239933009,
+    "events": 1706,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-09-16",
+    "b": 0.6227936750619705,
+    "events": 1717,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-09-30",
+    "b": 0.6407144182077976,
+    "events": 1814,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-10-14",
+    "b": 0.6025266337356299,
+    "events": 1912,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-10-28",
+    "b": 0.6196977008354905,
+    "events": 2019,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-11-25",
+    "b": 0.6372447735194504,
+    "events": 2121,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2019-12-09",
+    "b": 0.6642328543529882,
+    "events": 2254,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-02-17",
+    "b": 0.6779399338025937,
+    "events": 2375,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-03-02",
+    "b": 0.6649271814549516,
+    "events": 2455,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-08-03",
+    "b": 0.6753926271459805,
+    "events": 2491,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-08-17",
+    "b": 0.6773812445253523,
+    "events": 2560,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-10-12",
+    "b": 0.6833906705943414,
+    "events": 2591,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-10-26",
+    "b": 0.6710940019242435,
+    "events": 2667,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-11-23",
+    "b": 0.705870026853319,
+    "events": 2896,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2020-12-07",
+    "b": 0.7135661469166621,
+    "events": 3115,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-02-15",
+    "b": 0.6973933904816617,
+    "events": 3228,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-03-01",
+    "b": 0.685395258048032,
+    "events": 3307,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-03-15",
+    "b": 0.6965927074649709,
+    "events": 3343,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-03-29",
+    "b": 0.7061666243099202,
+    "events": 3376,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-04-12",
+    "b": 0.7047233831983379,
+    "events": 3416,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-04-26",
+    "b": 0.708571779259076,
+    "events": 3456,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-05-24",
+    "b": 0.7193927049061649,
+    "events": 3500,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-09-13",
+    "b": 0.7108725772710004,
+    "events": 3510,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-09-27",
+    "b": 0.727610916023801,
+    "events": 3615,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-10-11",
+    "b": 0.7343729811284136,
+    "events": 3748,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-10-25",
+    "b": 0.7518124629807162,
+    "events": 3876,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-11-22",
+    "b": 0.76891421453559,
+    "events": 4105,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2021-12-06",
+    "b": 0.781111532941875,
+    "events": 4357,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-02-14",
+    "b": 0.7683966997406732,
+    "events": 4611,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-02-28",
+    "b": 0.7785040495538932,
+    "events": 4681,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-03-14",
+    "b": 0.7630547965483321,
+    "events": 4770,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-03-28",
+    "b": 0.7559861093706159,
+    "events": 4867,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-04-11",
+    "b": 0.7599915351836009,
+    "events": 4943,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-04-25",
+    "b": 0.7531120371002284,
+    "events": 5014,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-05-09",
+    "b": 0.7502003295273348,
+    "events": 5090,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-05-23",
+    "b": 0.7527915699601337,
+    "events": 5100,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-08-29",
+    "b": 0.7487806529902522,
+    "events": 5111,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-09-12",
+    "b": 0.7406594914148821,
+    "events": 5264,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-09-26",
+    "b": 0.7128808402962751,
+    "events": 5490,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-10-10",
+    "b": 0.7145725382107169,
+    "events": 5723,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2022-10-24",
+    "b": 0.7280824827362805,
+    "events": 5954,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-02-13",
+    "b": 0.7557327431079084,
+    "events": 6450,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-02-27",
+    "b": 0.7629155164979268,
+    "events": 6637,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-03-13",
+    "b": 0.7754285406015351,
+    "events": 6747,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-04-10",
+    "b": 0.782521422752176,
+    "events": 6863,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-05-08",
+    "b": 0.7849214331100168,
+    "events": 7017,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-05-22",
+    "b": 0.79412491090334,
+    "events": 7093,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-06-05",
+    "b": 0.79492261909059,
+    "events": 7099,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-09-11",
+    "b": 0.7959529565884118,
+    "events": 7105,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-09-25",
+    "b": 0.807527004648794,
+    "events": 7222,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-10-23",
+    "b": 0.82031196575592,
+    "events": 7450,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-11-06",
+    "b": 0.8332536173935284,
+    "events": 7680,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-11-20",
+    "b": 0.8365013764050988,
+    "events": 7907,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2023-12-04",
+    "b": 0.8477211009914396,
+    "events": 8148,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-02-12",
+    "b": 0.8425762338928303,
+    "events": 8404,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-02-26",
+    "b": 0.8493123663347762,
+    "events": 8607,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-03-11",
+    "b": 0.853348177352359,
+    "events": 8714,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-04-08",
+    "b": 0.8564860031196638,
+    "events": 8817,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-04-22",
+    "b": 0.8541559155275309,
+    "events": 8969,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-05-06",
+    "b": 0.8578120588681445,
+    "events": 9010,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-05-20",
+    "b": 0.8580878047795474,
+    "events": 9045,
+    "identity": false,
+    "frozen": false
+   },
+   {
+    "origin": "2024-09-09",
+    "b": 0.8562185664891891,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-09-23",
+    "b": 0.8562185664891891,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-10-21",
+    "b": 0.8562185664891891,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-11-04",
+    "b": 0.8562185664891891,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-11-18",
+    "b": 0.8562185664891891,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   },
+   {
+    "origin": "2024-12-02",
+    "b": 0.8562185664891891,
+    "events": 9065,
+    "identity": false,
+    "frozen": true
+   }
+  ]
+ },
+ "combined": {
+  "events": 3505,
+  "fixtures": 426,
+  "weeks": 24,
+  "log_loss": {
+   "CE3n": 0.5993688589144797,
+   "CE3n-xg": 0.601984324201994,
+   "CE3n-NL": 0.6028810611346508,
+   "CE3n-xg-NL": 0.6052852878191695
+  },
+  "brier": {
+   "CE3n": 0.20631665588184833,
+   "CE3n-xg": 0.2072738458399666,
+   "CE3n-NL": 0.20754037561527594,
+   "CE3n-xg-NL": 0.20848563869180253
+  },
+  "levels": {
+   "ah_plus": {
+    "events": 1611,
+    "observed": 0.6610800744878957,
+    "CE3n": 0.6797037965550161,
+    "CE3n-xg": 0.68088675560509,
+    "CE3n-NL": 0.6569602927773996,
+    "CE3n-xg-NL": 0.6573824834562041
+   },
+   "ah_zero_minus": {
+    "events": 1194,
+    "observed": 0.6599664991624791,
+    "CE3n": 0.6360302067098283,
+    "CE3n-xg": 0.6365219552047945,
+    "CE3n-NL": 0.6180223732659994,
+    "CE3n-xg-NL": 0.6180580612544002
+   },
+   "dc": {
+    "events": 455,
+    "observed": 0.6483516483516484,
+    "CE3n": 0.6616016772511599,
+    "CE3n-xg": 0.6623294696369554,
+    "CE3n-NL": 0.6403494332897736,
+    "CE3n-xg-NL": 0.6404174846950932
+   },
+   "win": {
+    "events": 245,
+    "observed": 0.636734693877551,
+    "CE3n": 0.6005925724783018,
+    "CE3n-xg": 0.6007447089626146,
+    "CE3n-NL": 0.5866542771085169,
+    "CE3n-xg-NL": 0.5865469669273368
+   }
+  },
+  "base_calibration": {
+   "families": {
+    "ah_plus": {
+     "events": 1611,
+     "fixtures": 312,
+     "mean_forecast": 0.6797037965550161,
+     "base_mean_forecast": 0.6797037965550161,
+     "observed_rate": 0.6610800744878957,
+     "slope": 1.4430488732344235,
+     "base_slope": 1.4430488732344235,
+     "judged": true,
+     "slope_passes": false,
+     "bands": [
+      {
+       "band_lower": 0.2,
+       "n": 6,
+       "mean_forecast": 0.25783856787869047,
+       "observed_rate": 0.0,
+       "z": 1.443777849362862,
+       "bar": 2.5758293035489004,
+       "fails": false
+      },
+      {
+       "band_lower": 0.3,
+       "n": 14,
+       "mean_forecast": 0.36873102478288916,
+       "observed_rate": 0.21428571428571427,
+       "z": 1.1977789623453337,
+       "bar": 2.5758293035489004,
+       "fails": false
+      },
+      {
+       "band_lower": 0.4,
+       "n": 97,
+       "mean_forecast": 0.4679833590329641,
+       "observed_rate": 0.3711340206185567,
+       "z": 1.9116338491182439,
+       "bar": 2.5758293035489004,
+       "fails": false
+      },
+      {
+       "band_lower": 0.5,
+       "n": 288,
+       "mean_forecast": 0.5568113065635093,
+       "observed_rate": 0.4548611111111111,
+       "z": 3.4828594405100826,
+       "bar": 2.5758293035489004,
+       "fails": true
+      },
+      {
+       "band_lower": 0.6,
+       "n": 478,
+       "mean_forecast": 0.6541035210657477,
+       "observed_rate": 0.6569037656903766,
+       "z": 0.1287103900729826,
+       "bar": 2.5758293035489004,
+       "fails": false
+      },
+      {
+       "band_lower": 0.7,
+       "n": 481,
+       "mean_forecast": 0.7531905938790302,
+       "observed_rate": 0.7525987525987526,
+       "z": 0.030105406401395564,
+       "bar": 2.5758293035489004,
+       "fails": false
+      },
+      {
+       "band_lower": 0.8,
+       "n": 230,
+       "mean_forecast": 0.8346149396933907,
+       "observed_rate": 0.8826086956521739,
+       "z": 1.9591037760754895,
+       "bar": 2.5758293035489004,
+       "fails": false
+      },
+      {
+       "band_lower": 0.9,
+       "n": 17,
+       "mean_forecast": 0.9194066779229094,
+       "observed_rate": 0.9411764705882353,
+       "z": 0.32974285791533875,
+       "bar": 2.5758293035489004,
+       "fails": false
+      }
+     ],
+     "failing_bands": [
+      {
+       "band_lower": 0.5,
+       "n": 288,
+       "mean_forecast": 0.5568113065635093,
+       "observed_rate": 0.4548611111111111,
+       "z": 3.4828594405100826,
+       "bar": 2.5758293035489004,
+       "fails": true
+      }
+     ],
+     "passes": false
+    },
+    "ah_zero_minus": {
+     "events": 1194,
+     "fixtures": 426,
+     "mean_forecast": 0.6360302067098283,
+     "base_mean_forecast": 0.6360302067098283,
+     "observed_rate": 0.6599664991624791,
+     "slope": 0.9028801353944926,
+     "base_slope": 0.9028801353944926,
+     "judged": true,
+     "slope_passes": true,
+     "bands": [
+      {
+       "band_lower": 0.1,
+       "n": 1,
+       "mean_forecast": 0.16221742491955085,
+       "observed_rate": 0.0,
+       "z": 0.44003081401098987,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.2,
+       "n": 14,
+       "mean_forecast": 0.26715628684895554,
+       "observed_rate": 0.21428571428571427,
+       "z": 0.4470845363750758,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.3,
+       "n": 57,
+       "mean_forecast": 0.3642262733148713,
+       "observed_rate": 0.43859649122807015,
+       "z": 1.1668084305121382,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.4,
+       "n": 93,
+       "mean_forecast": 0.46195178571961126,
+       "observed_rate": 0.5376344086021505,
+       "z": 1.463958368786833,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.5,
+       "n": 285,
+       "mean_forecast": 0.5558620268062866,
+       "observed_rate": 0.5894736842105263,
+       "z": 1.1420099866508229,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.6,
+       "n": 334,
+       "mean_forecast": 0.6498751249795024,
+       "observed_rate": 0.6796407185628742,
+       "z": 1.1404108502113022,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.7,
+       "n": 302,
+       "mean_forecast": 0.7502840679877917,
+       "observed_rate": 0.7450331125827815,
+       "z": 0.21081708960682355,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.8,
+       "n": 106,
+       "mean_forecast": 0.8293589784390715,
+       "observed_rate": 0.8301886792452831,
+       "z": 0.022707088271194175,
+       "bar": 2.638257273476751,
+       "fails": false
+      },
+      {
+       "band_lower": 0.9,
+       "n": 2,
+       "mean_forecast": 0.9092190450292296,
+       "observed_rate": 1.0,
+       "z": 0.4468668199027538,
+       "bar": 2.638257273476751,
+       "fails": false
+      }
+     ],
+     "failing_bands": [],
+     "passes": true
+    },
+    "win": {
+     "events": 245,
+     "fixtures": 245,
+     "mean_forecast": 0.6005925724783018,
+     "base_mean_forecast": 0.6005925724783018,
+     "observed_rate": 0.636734693877551,
+     "slope": 0.7111127886711696,
+     "base_slope": 0.7111127886711696,
+     "judged": true,
+     "slope_passes": false,
+     "bands": [
+      {
+       "band_lower": 0.2,
+       "n": 4,
+       "mean_forecast": 0.2680764261339591,
+       "observed_rate": 0.25,
+       "z": 0.0816169547163564,
+       "bar": 2.3939797998185104,
+       "fails": false
+      },
+      {
+       "band_lower": 0.3,
+       "n": 17,
+       "mean_forecast": 0.3668034373158773,
+       "observed_rate": 0.5294117647058824,
+       "z": 1.3911734175725616,
+       "bar": 2.3939797998185104,
+       "fails": false
+      },
+      {
+       "band_lower": 0.4,
+       "n": 15,
+       "mean_forecast": 0.45745444457986456,
+       "observed_rate": 0.5333333333333333,
+       "z": 0.5898947904121462,
+       "bar": 2.3939797998185104,
+       "fails": false
+      },
+      {
+       "band_lower": 0.5,
+       "n": 88,
+       "mean_forecast": 0.5520555506835356,
+       "observed_rate": 0.5909090909090909,
+       "z": 0.7329400653379611,
+       "bar": 2.3939797998185104,
+       "fails": false
+      },
+      {
+       "band_lower": 0.6,
+       "n": 65,
+       "mean_forecast": 0.6448516085446977,
+       "observed_rate": 0.6923076923076923,
+       "z": 0.7994913226986817,
+       "bar": 2.3939797998185104,
+       "fails": false
+      },
+      {
+       "band_lower": 0.7,
+       "n": 47,
+       "mean_forecast": 0.7479161159773018,
+       "observed_rate": 0.7446808510638298,
+       "z": 0.05108104698800974,
+       "bar": 2.3939797998185104,
+       "fails": false
+      },
+      {
+       "band_lower": 0.8,
+       "n": 9,
+       "mean_forecast": 0.8141221092322783,
+       "observed_rate": 0.6666666666666666,
+       "z": 1.1371648294863654,
+       "bar": 2.3939797998185104,
+       "fails": false
+      }
+     ],
+     "failing_bands": [],
+     "passes": false
+    },
+    "dc": {
+     "events": 455,
+     "fixtures": 288,
+     "mean_forecast": 0.6616016772511599,
+     "base_mean_forecast": 0.6616016772511599,
+     "observed_rate": 0.6483516483516484,
+     "slope": 1.654777783925928,
+     "base_slope": 1.654777783925928,
+     "judged": true,
+     "slope_passes": false,
+     "bands": [
+      {
+       "band_lower": 0.2,
+       "n": 2,
+       "mean_forecast": 0.2533612268887815,
+       "observed_rate": 0.0,
+       "z": 0.823815207969629,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.3,
+       "n": 5,
+       "mean_forecast": 0.3714358729486119,
+       "observed_rate": 0.2,
+       "z": 0.7933594276869795,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.4,
+       "n": 23,
+       "mean_forecast": 0.46524254189340164,
+       "observed_rate": 0.30434782608695654,
+       "z": 1.5469902051003266,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.5,
+       "n": 108,
+       "mean_forecast": 0.554845412681808,
+       "observed_rate": 0.46296296296296297,
+       "z": 1.9213346582035142,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.6,
+       "n": 140,
+       "mean_forecast": 0.6532592972583572,
+       "observed_rate": 0.6714285714285714,
+       "z": 0.4517065457195843,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.7,
+       "n": 134,
+       "mean_forecast": 0.7545855602848791,
+       "observed_rate": 0.7761194029850746,
+       "z": 0.5792547906310691,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.8,
+       "n": 42,
+       "mean_forecast": 0.8230773893688433,
+       "observed_rate": 0.9047619047619048,
+       "z": 1.3872424721745928,
+       "bar": 2.497705474412374,
+       "fails": false
+      },
+      {
+       "band_lower": 0.9,
+       "n": 1,
+       "mean_forecast": 0.9009612497384265,
+       "observed_rate": 1.0,
+       "z": 0.33155037200678694,
+       "bar": 2.497705474412374,
+       "fails": false
+      }
+     ],
+     "failing_bands": [],
+     "passes": false
+    }
+   },
+   "passes": false
+  },
+  "candidates": {
+   "CE3n-xg": {
+    "no_loss_log_loss": {
+     "events": 3505,
+     "weeks": 24,
+     "mean_gain": -0.0026154652875142385,
+     "interval_95": [
+      -0.005931422397584885,
+      0.00037043734425858506
+     ],
+     "interval_bonferroni": [
+      -0.006482054377113943,
+      0.0009396601597520509
+     ]
+    },
+    "no_loss_brier": {
+     "events": 3505,
+     "weeks": 24,
+     "mean_gain": -0.0009571899581182643,
+     "interval_95": [
+      -0.002437549075475791,
+      0.0004152065525214062
+     ],
+     "interval_bonferroni": [
+      -0.0027080474562988298,
+      0.0006956072350365355
+     ]
+    },
+    "calibration": {
+     "families": {
+      "ah_plus": {
+       "events": 1611,
+       "fixtures": 312,
+       "mean_forecast": 0.68088675560509,
+       "base_mean_forecast": 0.6797037965550161,
+       "observed_rate": 0.6610800744878957,
+       "slope": 1.4194167037143233,
+       "base_slope": 1.4430488732344235,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 5,
+         "mean_forecast": 0.2506883430007186,
+         "observed_rate": 0.0,
+         "z": 1.2933641760441028,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 12,
+         "mean_forecast": 0.367650842458573,
+         "observed_rate": 0.08333333333333333,
+         "z": 2.042668886216474,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 85,
+         "mean_forecast": 0.4687107794704589,
+         "observed_rate": 0.35294117647058826,
+         "z": 2.1388781003354476,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 290,
+         "mean_forecast": 0.5573512960401565,
+         "observed_rate": 0.4517241379310345,
+         "z": 3.62143327788256,
+         "bar": 2.5758293035489004,
+         "fails": true
+        },
+        {
+         "band_lower": 0.6,
+         "n": 479,
+         "mean_forecast": 0.6522861775534653,
+         "observed_rate": 0.6722338204592901,
+         "z": 0.9167043165480778,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 494,
+         "mean_forecast": 0.7511473118357548,
+         "observed_rate": 0.7469635627530364,
+         "z": 0.2150776970963768,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 233,
+         "mean_forecast": 0.8336947701849557,
+         "observed_rate": 0.8583690987124464,
+         "z": 1.0115021528401915,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.9,
+         "n": 13,
+         "mean_forecast": 0.9237143692762881,
+         "observed_rate": 0.9230769230769231,
+         "z": 0.00865814773203618,
+         "bar": 2.5758293035489004,
+         "fails": false
+        }
+       ],
+       "failing_bands": [
+        {
+         "band_lower": 0.5,
+         "n": 290,
+         "mean_forecast": 0.5573512960401565,
+         "observed_rate": 0.4517241379310345,
+         "z": 3.62143327788256,
+         "bar": 2.5758293035489004,
+         "fails": true
+        }
+       ],
+       "passes": false
+      },
+      "ah_zero_minus": {
+       "events": 1194,
+       "fixtures": 426,
+       "mean_forecast": 0.6365219552047945,
+       "base_mean_forecast": 0.6360302067098283,
+       "observed_rate": 0.6599664991624791,
+       "slope": 0.9029549055804315,
+       "base_slope": 0.9028801353944926,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.1,
+         "n": 1,
+         "mean_forecast": 0.16210789158013886,
+         "observed_rate": 0.0,
+         "z": 0.43985347620080073,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.2,
+         "n": 12,
+         "mean_forecast": 0.26611171709818177,
+         "observed_rate": 0.25,
+         "z": 0.12629480160992695,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 43,
+         "mean_forecast": 0.36255936058731153,
+         "observed_rate": 0.46511627906976744,
+         "z": 1.3989099391190283,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 103,
+         "mean_forecast": 0.4584985916892203,
+         "observed_rate": 0.5048543689320388,
+         "z": 0.9441775749722315,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 294,
+         "mean_forecast": 0.5548512344576587,
+         "observed_rate": 0.5782312925170068,
+         "z": 0.8066374579245131,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 337,
+         "mean_forecast": 0.6494108339021493,
+         "observed_rate": 0.7002967359050445,
+         "z": 1.9577328004440977,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 298,
+         "mean_forecast": 0.7513176404786622,
+         "observed_rate": 0.7416107382550335,
+         "z": 0.3876631358167899,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 105,
+         "mean_forecast": 0.8288852616631026,
+         "observed_rate": 0.8095238095238095,
+         "z": 0.5267950178342855,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.9,
+         "n": 1,
+         "mean_forecast": 0.9330352756791395,
+         "observed_rate": 1.0,
+         "z": 0.2679008002081685,
+         "bar": 2.638257273476751,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": true
+      },
+      "win": {
+       "events": 245,
+       "fixtures": 245,
+       "mean_forecast": 0.6007447089626146,
+       "base_mean_forecast": 0.6005925724783018,
+       "observed_rate": 0.636734693877551,
+       "slope": 0.7378873438729502,
+       "base_slope": 0.7111127886711696,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 3,
+         "mean_forecast": 0.27172456899126707,
+         "observed_rate": 0.3333333333333333,
+         "z": 0.23987823355832347,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 13,
+         "mean_forecast": 0.36493769555833333,
+         "observed_rate": 0.5384615384615384,
+         "z": 1.2996107741515017,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 20,
+         "mean_forecast": 0.4538750115553456,
+         "observed_rate": 0.5,
+         "z": 0.4143211538117295,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 90,
+         "mean_forecast": 0.5512272020240887,
+         "observed_rate": 0.5888888888888889,
+         "z": 0.7183604933370775,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 65,
+         "mean_forecast": 0.6435884095865159,
+         "observed_rate": 0.7076923076923077,
+         "z": 1.0790985307731769,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 45,
+         "mean_forecast": 0.7505510206026552,
+         "observed_rate": 0.7333333333333333,
+         "z": 0.2669316657252783,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 9,
+         "mean_forecast": 0.8141221092322783,
+         "observed_rate": 0.6666666666666666,
+         "z": 1.1371648294863654,
+         "bar": 2.3939797998185104,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": true
+      },
+      "dc": {
+       "events": 455,
+       "fixtures": 288,
+       "mean_forecast": 0.6623294696369554,
+       "base_mean_forecast": 0.6616016772511599,
+       "observed_rate": 0.6483516483516484,
+       "slope": 1.6248022181718562,
+       "base_slope": 1.654777783925928,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 2,
+         "mean_forecast": 0.24568098203511055,
+         "observed_rate": 0.0,
+         "z": 0.8070923648399092,
+         "bar": 2.497705474412374,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 4,
+         "mean_forecast": 0.3704028532725647,
+         "observed_rate": 0.0,
+         "z": 1.5340368133586233,
+         "bar": 2.497705474412374,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 19,
+         "mean_forecast": 0.46680398365556836,
+         "observed_rate": 0.3157894736842105,
+         "z": 1.3194251358674487,
+         "bar": 2.497705474412374,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 109,
+         "mean_forecast": 0.5548562703768393,
+         "observed_rate": 0.45871559633027525,
+         "z": 2.019668222681517,
+         "bar": 2.497705474412374,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 143,
+         "mean_forecast": 0.6517884417787504,
+         "observed_rate": 0.6783216783216783,
+         "z": 0.6660139546032083,
+         "bar": 2.497705474412374,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 135,
+         "mean_forecast": 0.7519212144806446,
+         "observed_rate": 0.7777777777777778,
+         "z": 0.6955954013241511,
+         "bar": 2.497705474412374,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 43,
+         "mean_forecast": 0.8214701166947567,
+         "observed_rate": 0.8604651162790697,
+         "z": 0.6677160300635419,
+         "bar": 2.497705474412374,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": true
+      }
+     },
+     "passes": false
+    },
+    "competitions": {
+     "UCL": {
+      "log_loss": {
+       "events": 1712,
+       "weeks": 21,
+       "mean_gain": -0.005966843808120789,
+       "interval_95": [
+        -0.011962349541488398,
+        -0.000510315195112234
+       ],
+       "interval_bonferroni": [
+        -0.011962349541488398,
+        -0.000510315195112234
+       ]
+      },
+      "levels": {
+       "ah_plus": {
+        "events": 777,
+        "observed": 0.6525096525096525,
+        "CE3n": 0.6766799607906546,
+        "CE3n-xg": 0.6780600957760059
+       },
+       "ah_zero_minus": {
+        "events": 592,
+        "observed": 0.6672297297297297,
+        "CE3n": 0.617373510416767,
+        "CE3n-xg": 0.617615505717511
+       },
+       "dc": {
+        "events": 225,
+        "observed": 0.6444444444444445,
+        "CE3n": 0.6584459985929748,
+        "CE3n-xg": 0.6590101707260724
+       },
+       "win": {
+        "events": 118,
+        "observed": 0.652542372881356,
+        "CE3n": 0.5735821317647346,
+        "CE3n-xg": 0.5732031989512287
+       }
+      }
+     },
+     "UEL": {
+      "log_loss": {
+       "events": 1793,
+       "weeks": 22,
+       "mean_gain": 0.0005845124187202369,
+       "interval_95": [
+        -0.00301162148653592,
+        0.003938140621498141
+       ],
+       "interval_bonferroni": [
+        -0.00301162148653592,
+        0.003938140621498141
+       ]
+      },
+      "levels": {
+       "ah_plus": {
+        "events": 834,
+        "observed": 0.6690647482014388,
+        "CE3n": 0.6825209672851227,
+        "CE3n-xg": 0.6835202264530498
+       },
+       "ah_zero_minus": {
+        "events": 602,
+        "observed": 0.6528239202657807,
+        "CE3n": 0.654376991104334,
+        "CE3n-xg": 0.6551143440693658
+       },
+       "dc": {
+        "events": 230,
+        "observed": 0.6521739130434783,
+        "CE3n": 0.6646887541993843,
+        "CE3n-xg": 0.6655766098758625
+       },
+       "win": {
+        "events": 127,
+        "observed": 0.6220472440944882,
+        "CE3n": 0.6256888874720099,
+        "CE3n-xg": 0.6263344584220125
+       }
+      }
+     }
+    }
+   },
+   "CE3n-NL": {
+    "no_loss_log_loss": {
+     "events": 3505,
+     "weeks": 24,
+     "mean_gain": -0.0035122022201709096,
+     "interval_95": [
+      -0.006516681351562589,
+      -0.0007990521467195867
+     ],
+     "interval_bonferroni": [
+      -0.007256650623207903,
+      -0.00012765741783075569
+     ]
+    },
+    "no_loss_brier": {
+     "events": 3505,
+     "weeks": 24,
+     "mean_gain": -0.0012237197334276368,
+     "interval_95": [
+      -0.002348397010046477,
+      -0.00020894095262834496
+     ],
+     "interval_bonferroni": [
+      -0.0026621830409621714,
+      5.347082136848951e-05
+     ]
+    },
+    "calibration": {
+     "families": {
+      "ah_plus": {
+       "events": 1611,
+       "fixtures": 312,
+       "mean_forecast": 0.6569602927773996,
+       "base_mean_forecast": 0.6797037965550161,
+       "observed_rate": 0.6610800744878957,
+       "slope": 1.6881447591408876,
+       "base_slope": 1.4430488732344235,
+       "judged": true,
+       "slope_passes": false,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 5,
+         "mean_forecast": 0.2852353488716169,
+         "observed_rate": 0.0,
+         "z": 1.4125542693764164,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 10,
+         "mean_forecast": 0.3685987477521242,
+         "observed_rate": 0.3,
+         "z": 0.44966236539935445,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 102,
+         "mean_forecast": 0.46981285640034426,
+         "observed_rate": 0.35294117647058826,
+         "z": 2.3650064409446636,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 351,
+         "mean_forecast": 0.5561017640462038,
+         "observed_rate": 0.5014245014245015,
+         "z": 2.0617759817386636,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 556,
+         "mean_forecast": 0.6506180489706408,
+         "observed_rate": 0.6654676258992805,
+         "z": 0.7344093375747573,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 480,
+         "mean_forecast": 0.7483246225926579,
+         "observed_rate": 0.8,
+         "z": 2.608788635452514,
+         "bar": 2.5758293035489004,
+         "fails": true
+        },
+        {
+         "band_lower": 0.8,
+         "n": 102,
+         "mean_forecast": 0.8296605922525098,
+         "observed_rate": 0.8921568627450981,
+         "z": 1.6789833509478689,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.9,
+         "n": 5,
+         "mean_forecast": 0.9146804855101269,
+         "observed_rate": 1.0,
+         "z": 0.6829273143137572,
+         "bar": 2.5758293035489004,
+         "fails": false
+        }
+       ],
+       "failing_bands": [
+        {
+         "band_lower": 0.7,
+         "n": 480,
+         "mean_forecast": 0.7483246225926579,
+         "observed_rate": 0.8,
+         "z": 2.608788635452514,
+         "bar": 2.5758293035489004,
+         "fails": true
+        }
+       ],
+       "passes": false
+      },
+      "ah_zero_minus": {
+       "events": 1194,
+       "fixtures": 426,
+       "mean_forecast": 0.6180223732659994,
+       "base_mean_forecast": 0.6360302067098283,
+       "observed_rate": 0.6599664991624791,
+       "slope": 1.0611387916956714,
+       "base_slope": 0.9028801353944926,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 6,
+         "mean_forecast": 0.261621556669133,
+         "observed_rate": 0.16666666666666666,
+         "z": 0.5291961706809396,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 44,
+         "mean_forecast": 0.35664710385445686,
+         "observed_rate": 0.4772727272727273,
+         "z": 1.6704055646996105,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 115,
+         "mean_forecast": 0.45628649051167186,
+         "observed_rate": 0.48695652173913045,
+         "z": 0.6603273278943524,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 335,
+         "mean_forecast": 0.5539162492448275,
+         "observed_rate": 0.6059701492537314,
+         "z": 1.9166615139800094,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 383,
+         "mean_forecast": 0.648221920056764,
+         "observed_rate": 0.6501305483028721,
+         "z": 0.07822120287748051,
+         "bar": 2.638257273476751,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 275,
+         "mean_forecast": 0.7448040832005687,
+         "observed_rate": 0.8254545454545454,
+         "z": 3.0677172100259895,
+         "bar": 2.638257273476751,
+         "fails": true
+        },
+        {
+         "band_lower": 0.8,
+         "n": 36,
+         "mean_forecast": 0.8203195445065566,
+         "observed_rate": 0.8611111111111112,
+         "z": 0.6374992611130386,
+         "bar": 2.638257273476751,
+         "fails": false
+        }
+       ],
+       "failing_bands": [
+        {
+         "band_lower": 0.7,
+         "n": 275,
+         "mean_forecast": 0.7448040832005687,
+         "observed_rate": 0.8254545454545454,
+         "z": 3.0677172100259895,
+         "bar": 2.638257273476751,
+         "fails": true
+        }
+       ],
+       "passes": false
+      },
+      "win": {
+       "events": 245,
+       "fixtures": 245,
+       "mean_forecast": 0.5866542771085169,
+       "base_mean_forecast": 0.6005925724783018,
+       "observed_rate": 0.636734693877551,
+       "slope": 0.8391221855523286,
+       "base_slope": 0.7111127886711696,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 1,
+         "mean_forecast": 0.25994710612370886,
+         "observed_rate": 0.0,
+         "z": 0.5926675004399945,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 13,
+         "mean_forecast": 0.3565848889487691,
+         "observed_rate": 0.6153846153846154,
+         "z": 1.9480872024409808,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 22,
+         "mean_forecast": 0.44599266931683507,
+         "observed_rate": 0.45454545454545453,
+         "z": 0.08070441448030581,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 101,
+         "mean_forecast": 0.5501841520608576,
+         "observed_rate": 0.6039603960396039,
+         "z": 1.0863749374267513,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 69,
+         "mean_forecast": 0.6453873580046067,
+         "observed_rate": 0.6521739130434783,
+         "z": 0.11783833209226795,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 39,
+         "mean_forecast": 0.7416046524024129,
+         "observed_rate": 0.8205128205128205,
+         "z": 1.1257078558722253,
+         "bar": 2.3939797998185104,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": true
+      },
+      "dc": {
+       "events": 455,
+       "fixtures": 288,
+       "mean_forecast": 0.6403494332897736,
+       "base_mean_forecast": 0.6616016772511599,
+       "observed_rate": 0.6483516483516484,
+       "slope": 1.9347613218646973,
+       "base_slope": 1.654777783925928,
+       "judged": true,
+       "slope_passes": false,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 2,
+         "mean_forecast": 0.2871110599780305,
+         "observed_rate": 0.0,
+         "z": 0.8974887648663686,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 3,
+         "mean_forecast": 0.37563174223177903,
+         "observed_rate": 0.3333333333333333,
+         "z": 0.1512805547266856,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 25,
+         "mean_forecast": 0.46565736710644645,
+         "observed_rate": 0.28,
+         "z": 1.8609685744535878,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 128,
+         "mean_forecast": 0.5536448697594998,
+         "observed_rate": 0.5,
+         "z": 1.220892075075977,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 157,
+         "mean_forecast": 0.6496916758064254,
+         "observed_rate": 0.6878980891719745,
+         "z": 1.0034765232816825,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 134,
+         "mean_forecast": 0.7475124158401519,
+         "observed_rate": 0.8134328358208955,
+         "z": 1.7564797450288596,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 6,
+         "mean_forecast": 0.8302734115215525,
+         "observed_rate": 1.0,
+         "z": 1.1074904780936947,
+         "bar": 2.3939797998185104,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": false
+      }
+     },
+     "passes": false
+    },
+    "competitions": {
+     "UCL": {
+      "log_loss": {
+       "events": 1712,
+       "weeks": 21,
+       "mean_gain": -0.0038614218063823024,
+       "interval_95": [
+        -0.008843712776178686,
+        0.0006222350299518091
+       ],
+       "interval_bonferroni": [
+        -0.008843712776178686,
+        0.0006222350299518091
+       ]
+      },
+      "levels": {
+       "ah_plus": {
+        "events": 777,
+        "observed": 0.6525096525096525,
+        "CE3n": 0.6766799607906546,
+        "CE3n-NL": 0.6540947907055751
+       },
+       "ah_zero_minus": {
+        "events": 592,
+        "observed": 0.6672297297297297,
+        "CE3n": 0.617373510416767,
+        "CE3n-NL": 0.6019630398064769
+       },
+       "dc": {
+        "events": 225,
+        "observed": 0.6444444444444445,
+        "CE3n": 0.6584459985929748,
+        "CE3n-NL": 0.6375507882513989
+       },
+       "win": {
+        "events": 118,
+        "observed": 0.652542372881356,
+        "CE3n": 0.5735821317647346,
+        "CE3n-NL": 0.5634414402100888
+       }
+      }
+     },
+     "UEL": {
+      "log_loss": {
+       "events": 1793,
+       "weeks": 22,
+       "mean_gain": -0.003178758867357799,
+       "interval_95": [
+        -0.0072167278795544475,
+        0.0011503044127629536
+       ],
+       "interval_bonferroni": [
+        -0.0072167278795544475,
+        0.0011503044127629536
+       ]
+      },
+      "levels": {
+       "ah_plus": {
+        "events": 834,
+        "observed": 0.6690647482014388,
+        "CE3n": 0.6825209672851227,
+        "CE3n-NL": 0.6596299511824447
+       },
+       "ah_zero_minus": {
+        "events": 602,
+        "observed": 0.6528239202657807,
+        "CE3n": 0.654376991104334,
+        "CE3n-NL": 0.6338149403889851
+       },
+       "dc": {
+        "events": 230,
+        "observed": 0.6521739130434783,
+        "CE3n": 0.6646887541993843,
+        "CE3n-NL": 0.6430872382186186
+       },
+       "win": {
+        "events": 127,
+        "observed": 0.6220472440944882,
+        "CE3n": 0.6256888874720099,
+        "CE3n-NL": 0.6082221098172929
+       }
+      }
+     }
+    }
+   },
+   "CE3n-xg-NL": {
+    "no_loss_log_loss": {
+     "events": 3505,
+     "weeks": 24,
+     "mean_gain": -0.005916428904689641,
+     "interval_95": [
+      -0.010182454078387755,
+      -0.002344705158524045
+     ],
+     "interval_bonferroni": [
+      -0.011130416826932303,
+      -0.0016173828593255349
+     ]
+    },
+    "no_loss_brier": {
+     "events": 3505,
+     "weeks": 24,
+     "mean_gain": -0.002168982809954198,
+     "interval_95": [
+      -0.003992620735569757,
+      -0.0006090021335244084
+     ],
+     "interval_bonferroni": [
+      -0.004386711294697138,
+      -0.0002994531609056947
+     ]
+    },
+    "calibration": {
+     "families": {
+      "ah_plus": {
+       "events": 1611,
+       "fixtures": 312,
+       "mean_forecast": 0.6573824834562041,
+       "base_mean_forecast": 0.6797037965550161,
+       "observed_rate": 0.6610800744878957,
+       "slope": 1.6688724131379886,
+       "base_slope": 1.4430488732344235,
+       "judged": true,
+       "slope_passes": false,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 5,
+         "mean_forecast": 0.2846823060620248,
+         "observed_rate": 0.0,
+         "z": 1.4106385752137292,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 9,
+         "mean_forecast": 0.38070755618099217,
+         "observed_rate": 0.0,
+         "z": 2.3521721984272097,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 88,
+         "mean_forecast": 0.47132992391462347,
+         "observed_rate": 0.3522727272727273,
+         "z": 2.2373921872345006,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 354,
+         "mean_forecast": 0.556299635715478,
+         "observed_rate": 0.5,
+         "z": 2.132101792951535,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 569,
+         "mean_forecast": 0.6494009923732212,
+         "observed_rate": 0.6766256590509666,
+         "z": 1.3609961266014974,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 488,
+         "mean_forecast": 0.7475280292066622,
+         "observed_rate": 0.7889344262295082,
+         "z": 2.105508636462866,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 95,
+         "mean_forecast": 0.8285558462094831,
+         "observed_rate": 0.8842105263157894,
+         "z": 1.439266643590265,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.9,
+         "n": 3,
+         "mean_forecast": 0.9235495537082677,
+         "observed_rate": 1.0,
+         "z": 0.49833402242446895,
+         "bar": 2.5758293035489004,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": false
+      },
+      "ah_zero_minus": {
+       "events": 1194,
+       "fixtures": 426,
+       "mean_forecast": 0.6180580612544002,
+       "base_mean_forecast": 0.6360302067098283,
+       "observed_rate": 0.6599664991624791,
+       "slope": 1.065304355876035,
+       "base_slope": 0.9028801353944926,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 8,
+         "mean_forecast": 0.27332386734895486,
+         "observed_rate": 0.125,
+         "z": 0.9413406373896993,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 28,
+         "mean_forecast": 0.3549657906160129,
+         "observed_rate": 0.35714285714285715,
+         "z": 0.024074988693025823,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 123,
+         "mean_forecast": 0.4551977582889858,
+         "observed_rate": 0.5203252032520326,
+         "z": 1.4504310756860948,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 358,
+         "mean_forecast": 0.5544493822991425,
+         "observed_rate": 0.6005586592178771,
+         "z": 1.7552959387310232,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 364,
+         "mean_forecast": 0.6484590667404176,
+         "observed_rate": 0.6813186813186813,
+         "z": 1.3130580386720125,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 279,
+         "mean_forecast": 0.7437180410765882,
+         "observed_rate": 0.7956989247311828,
+         "z": 1.9887609501173849,
+         "bar": 2.5758293035489004,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 34,
+         "mean_forecast": 0.8181486816233963,
+         "observed_rate": 0.8235294117647058,
+         "z": 0.08134040409316548,
+         "bar": 2.5758293035489004,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": true
+      },
+      "win": {
+       "events": 245,
+       "fixtures": 245,
+       "mean_forecast": 0.5865469669273368,
+       "base_mean_forecast": 0.6005925724783018,
+       "observed_rate": 0.636734693877551,
+       "slope": 0.8742648939874242,
+       "base_slope": 0.7111127886711696,
+       "judged": true,
+       "slope_passes": true,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 1,
+         "mean_forecast": 0.281063405090661,
+         "observed_rate": 0.0,
+         "z": 0.6252545438627716,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 8,
+         "mean_forecast": 0.3490471299518745,
+         "observed_rate": 0.5,
+         "z": 0.8957144064761056,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 27,
+         "mean_forecast": 0.44640712207230776,
+         "observed_rate": 0.5185185185185185,
+         "z": 0.7537459357003973,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 107,
+         "mean_forecast": 0.5510127773615648,
+         "observed_rate": 0.5981308411214953,
+         "z": 0.9798994152577138,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 62,
+         "mean_forecast": 0.6451227885505711,
+         "observed_rate": 0.6935483870967742,
+         "z": 0.7969124182906883,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 40,
+         "mean_forecast": 0.7405398522179178,
+         "observed_rate": 0.775,
+         "z": 0.4972073993966036,
+         "bar": 2.3939797998185104,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": true
+      },
+      "dc": {
+       "events": 455,
+       "fixtures": 288,
+       "mean_forecast": 0.6404174846950932,
+       "base_mean_forecast": 0.6616016772511599,
+       "observed_rate": 0.6483516483516484,
+       "slope": 1.9096984685241596,
+       "base_slope": 1.654777783925928,
+       "judged": true,
+       "slope_passes": false,
+       "bands": [
+        {
+         "band_lower": 0.2,
+         "n": 2,
+         "mean_forecast": 0.2809159165810858,
+         "observed_rate": 0.0,
+         "z": 0.88392075857516,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.3,
+         "n": 3,
+         "mean_forecast": 0.3834639299675638,
+         "observed_rate": 0.0,
+         "z": 1.3659778021757099,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.4,
+         "n": 20,
+         "mean_forecast": 0.46872832192356756,
+         "observed_rate": 0.3,
+         "z": 1.5121123312883291,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.5,
+         "n": 129,
+         "mean_forecast": 0.553374209344414,
+         "observed_rate": 0.5038759689922481,
+         "z": 1.130845460654433,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.6,
+         "n": 164,
+         "mean_forecast": 0.648271200878288,
+         "observed_rate": 0.6890243902439024,
+         "z": 1.0929522728423968,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.7,
+         "n": 132,
+         "mean_forecast": 0.7463760570665396,
+         "observed_rate": 0.8106060606060606,
+         "z": 1.6960979800395568,
+         "bar": 2.3939797998185104,
+         "fails": false
+        },
+        {
+         "band_lower": 0.8,
+         "n": 5,
+         "mean_forecast": 0.815955198495861,
+         "observed_rate": 0.8,
+         "z": 0.09206451707290608,
+         "bar": 2.3939797998185104,
+         "fails": false
+        }
+       ],
+       "failing_bands": [],
+       "passes": false
+      }
+     },
+     "passes": false
+    },
+    "competitions": {
+     "UCL": {
+      "log_loss": {
+       "events": 1712,
+       "weeks": 21,
+       "mean_gain": -0.009264178766401295,
+       "interval_95": [
+        -0.016421700732993847,
+        -0.002280401010726267
+       ],
+       "interval_bonferroni": [
+        -0.016421700732993847,
+        -0.002280401010726267
+       ]
+      },
+      "levels": {
+       "ah_plus": {
+        "events": 777,
+        "observed": 0.6525096525096525,
+        "CE3n": 0.6766799607906546,
+        "CE3n-xg-NL": 0.6546244533861042
+       },
+       "ah_zero_minus": {
+        "events": 592,
+        "observed": 0.6672297297297297,
+        "CE3n": 0.617373510416767,
+        "CE3n-xg-NL": 0.6017797237932837
+       },
+       "dc": {
+        "events": 225,
+        "observed": 0.6444444444444445,
+        "CE3n": 0.6584459985929748,
+        "CE3n-xg-NL": 0.6374284496081479
+       },
+       "win": {
+        "events": 118,
+        "observed": 0.652542372881356,
+        "CE3n": 0.5735821317647346,
+        "CE3n-xg-NL": 0.5629395844471586
+       }
+      }
+     },
+     "UEL": {
+      "log_loss": {
+       "events": 1793,
+       "weeks": 22,
+       "mean_gain": -0.0027199159302053427,
+       "interval_95": [
+        -0.00684336828658678,
+        0.001111845427801803
+       ],
+       "interval_bonferroni": [
+        -0.00684336828658678,
+        0.001111845427801803
+       ]
+      },
+      "levels": {
+       "ah_plus": {
+        "events": 834,
+        "observed": 0.6690647482014388,
+        "CE3n": 0.6825209672851227,
+        "CE3n-xg-NL": 0.6599520150682756
+       },
+       "ah_zero_minus": {
+        "events": 602,
+        "observed": 0.6528239202657807,
+        "CE3n": 0.654376991104334,
+        "CE3n-xg-NL": 0.634065994438754
+       },
+       "dc": {
+        "events": 230,
+        "observed": 0.6521739130434783,
+        "CE3n": 0.6646887541993843,
+        "CE3n-xg-NL": 0.6433415407584092
+       },
+       "win": {
+        "events": 127,
+        "observed": 0.6220472440944882,
+        "CE3n": 0.6256888874720099,
+        "CE3n-xg-NL": 0.6084813852947464
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "by_period": {
+  "development": {
+   "events": 1960,
+   "fixtures": 238,
+   "weeks": 17,
+   "log_loss": {
+    "CE3n": 0.5927241717089098,
+    "CE3n-xg": 0.5968836189704211,
+    "CE3n-NL": 0.5978623984165289,
+    "CE3n-xg-NL": 0.6015237580658193
+   },
+   "brier": {
+    "CE3n": 0.20312956861340586,
+    "CE3n-xg": 0.20469457318251905,
+    "CE3n-NL": 0.20503248387260387,
+    "CE3n-xg-NL": 0.2065079100331233
+   },
+   "levels": {
+    "ah_plus": {
+     "events": 894,
+     "observed": 0.668903803131991,
+     "CE3n": 0.6786608767745893,
+     "CE3n-xg": 0.6799720330378661,
+     "CE3n-NL": 0.6543863326666862,
+     "CE3n-xg-NL": 0.6551206955101103
+    },
+    "ah_zero_minus": {
+     "events": 674,
+     "observed": 0.6602373887240356,
+     "CE3n": 0.6376230729824818,
+     "CE3n-xg": 0.6377393450736848,
+     "CE3n-NL": 0.6180279063287868,
+     "CE3n-xg-NL": 0.617919787549
+    },
+    "dc": {
+     "events": 253,
+     "observed": 0.6640316205533597,
+     "CE3n": 0.6617449824713065,
+     "CE3n-xg": 0.6618196444593117,
+     "CE3n-NL": 0.6389368019130296,
+     "CE3n-xg-NL": 0.6386064177500994
+    },
+    "win": {
+     "events": 139,
+     "observed": 0.6330935251798561,
+     "CE3n": 0.6008542535711506,
+     "CE3n-xg": 0.5995461404202265,
+     "CE3n-NL": 0.5857092113151755,
+     "CE3n-xg-NL": 0.5845106313388834
+    }
+   },
+   "base_calibration": {
+    "families": {
+     "ah_plus": {
+      "events": 894,
+      "fixtures": 175,
+      "mean_forecast": 0.6786608767745893,
+      "base_mean_forecast": 0.6786608767745893,
+      "observed_rate": 0.668903803131991,
+      "slope": 1.5313651096054535,
+      "base_slope": 1.5313651096054535,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 3,
+        "mean_forecast": 0.26777279124379955,
+        "observed_rate": 0.0,
+        "z": 1.047420136317674,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 8,
+        "mean_forecast": 0.3663477161055322,
+        "observed_rate": 0.25,
+        "z": 0.6830155788302048,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 55,
+        "mean_forecast": 0.4689016150622168,
+        "observed_rate": 0.4,
+        "z": 1.0239585861444631,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 166,
+        "mean_forecast": 0.5540314202461072,
+        "observed_rate": 0.42771084337349397,
+        "z": 3.274227228238201,
+        "bar": 2.5758293035489004,
+        "fails": true
+       },
+       {
+        "band_lower": 0.6,
+        "n": 256,
+        "mean_forecast": 0.6561159953828651,
+        "observed_rate": 0.66796875,
+        "z": 0.39924820807016237,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 279,
+        "mean_forecast": 0.7542137885803442,
+        "observed_rate": 0.7813620071684588,
+        "z": 1.0532159980924536,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 121,
+        "mean_forecast": 0.8374219278236867,
+        "observed_rate": 0.9008264462809917,
+        "z": 1.890208642894515,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.9,
+        "n": 6,
+        "mean_forecast": 0.9184206743393014,
+        "observed_rate": 0.8333333333333334,
+        "z": 0.7614294953853027,
+        "bar": 2.5758293035489004,
+        "fails": false
+       }
+      ],
+      "failing_bands": [
+       {
+        "band_lower": 0.5,
+        "n": 166,
+        "mean_forecast": 0.5540314202461072,
+        "observed_rate": 0.42771084337349397,
+        "z": 3.274227228238201,
+        "bar": 2.5758293035489004,
+        "fails": true
+       }
+      ],
+      "passes": false
+     },
+     "ah_zero_minus": {
+      "events": 674,
+      "fixtures": 238,
+      "mean_forecast": 0.6376230729824818,
+      "base_mean_forecast": 0.6376230729824818,
+      "observed_rate": 0.6602373887240356,
+      "slope": 0.9097060546745689,
+      "base_slope": 0.9097060546745689,
+      "judged": true,
+      "slope_passes": true,
+      "bands": [
+       {
+        "band_lower": 0.1,
+        "n": 1,
+        "mean_forecast": 0.16221742491955085,
+        "observed_rate": 0.0,
+        "z": 0.44003081401098987,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.2,
+        "n": 5,
+        "mean_forecast": 0.2593666059817502,
+        "observed_rate": 0.0,
+        "z": 1.3232453811699751,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 29,
+        "mean_forecast": 0.3676892848049421,
+        "observed_rate": 0.3793103448275862,
+        "z": 0.12978932853247585,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 54,
+        "mean_forecast": 0.4622362838916156,
+        "observed_rate": 0.5925925925925926,
+        "z": 1.9213264845009328,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 162,
+        "mean_forecast": 0.5531625328984908,
+        "observed_rate": 0.5864197530864198,
+        "z": 0.8514169348201364,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 200,
+        "mean_forecast": 0.6505611112287231,
+        "observed_rate": 0.68,
+        "z": 0.8731859585075892,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 159,
+        "mean_forecast": 0.7527430174195753,
+        "observed_rate": 0.7610062893081762,
+        "z": 0.24151991910674525,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 63,
+        "mean_forecast": 0.8309044914371626,
+        "observed_rate": 0.7777777777777778,
+        "z": 1.1249718032864733,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.9,
+        "n": 1,
+        "mean_forecast": 0.9174768403200326,
+        "observed_rate": 1.0,
+        "z": 0.2999096009035028,
+        "bar": 2.5758293035489004,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": true
+     },
+     "win": {
+      "events": 139,
+      "fixtures": 139,
+      "mean_forecast": 0.6008542535711506,
+      "base_mean_forecast": 0.6008542535711506,
+      "observed_rate": 0.6330935251798561,
+      "slope": 0.7214895421944276,
+      "base_slope": 0.7214895421944276,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 2,
+        "mean_forecast": 0.2520909514096462,
+        "observed_rate": 0.0,
+        "z": 0.821049295354267,
+        "bar": 2.241402727604947,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 9,
+        "mean_forecast": 0.3712981649254511,
+        "observed_rate": 0.4444444444444444,
+        "z": 0.45418180357616955,
+        "bar": 2.241402727604947,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 8,
+        "mean_forecast": 0.46064585152885773,
+        "observed_rate": 0.625,
+        "z": 0.9326207420114814,
+        "bar": 2.241402727604947,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 50,
+        "mean_forecast": 0.5483029212710733,
+        "observed_rate": 0.6,
+        "z": 0.7345427630358393,
+        "bar": 2.241402727604947,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 41,
+        "mean_forecast": 0.6454438107608096,
+        "observed_rate": 0.7073170731707317,
+        "z": 0.828177044199133,
+        "bar": 2.241402727604947,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 23,
+        "mean_forecast": 0.7487992333468811,
+        "observed_rate": 0.7391304347826086,
+        "z": 0.10691613596753893,
+        "bar": 2.241402727604947,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 6,
+        "mean_forecast": 0.8144973958809346,
+        "observed_rate": 0.5,
+        "z": 1.9818593207352797,
+        "bar": 2.241402727604947,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": false
+     },
+     "dc": {
+      "events": 253,
+      "fixtures": 162,
+      "mean_forecast": 0.6617449824713065,
+      "base_mean_forecast": 0.6617449824713065,
+      "observed_rate": 0.6640316205533597,
+      "slope": 1.878918508841468,
+      "base_slope": 1.878918508841468,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 1,
+        "mean_forecast": 0.2588181092639815,
+        "observed_rate": 0.0,
+        "z": 0.5909284920109671,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 3,
+        "mean_forecast": 0.37253828419142193,
+        "observed_rate": 0.3333333333333333,
+        "z": 0.14045023487494715,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 12,
+        "mean_forecast": 0.46731943887435107,
+        "observed_rate": 0.3333333333333333,
+        "z": 0.9302721929189318,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 63,
+        "mean_forecast": 0.5529035333169801,
+        "observed_rate": 0.4444444444444444,
+        "z": 1.731453868217389,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 76,
+        "mean_forecast": 0.6559284142942442,
+        "observed_rate": 0.6710526315789473,
+        "z": 0.27754095443855287,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 77,
+        "mean_forecast": 0.7582583549895789,
+        "observed_rate": 0.8311688311688312,
+        "z": 1.4943452880312222,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 21,
+        "mean_forecast": 0.8270399484466764,
+        "observed_rate": 0.9523809523809523,
+        "z": 1.5186813839282383,
+        "bar": 2.3939797998185104,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": false
+     }
+    },
+    "passes": false
+   },
+   "candidates": {
+    "CE3n-xg": {
+     "no_loss_log_loss": {
+      "events": 1960,
+      "weeks": 17,
+      "mean_gain": -0.004159447261511261,
+      "interval_95": [
+       -0.008451117299774573,
+       -0.0002150176745628989
+      ],
+      "interval_bonferroni": [
+       -0.00945570791846297,
+       0.0005453272010068696
+      ]
+     },
+     "no_loss_brier": {
+      "events": 1960,
+      "weeks": 17,
+      "mean_gain": -0.0015650045691131403,
+      "interval_95": [
+       -0.0035064912589697224,
+       0.00028323440462578854
+      ],
+      "interval_bonferroni": [
+       -0.004017512751793619,
+       0.000682235743755957
+      ]
+     },
+     "calibration": {
+      "families": {
+       "ah_plus": {
+        "events": 894,
+        "fixtures": 175,
+        "mean_forecast": 0.6799720330378661,
+        "base_mean_forecast": 0.6786608767745893,
+        "observed_rate": 0.668903803131991,
+        "slope": 1.468068074982724,
+        "base_slope": 1.5313651096054535,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 2,
+          "mean_forecast": 0.22064417720707014,
+          "observed_rate": 0.0,
+          "z": 0.7524771924923493,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 6,
+          "mean_forecast": 0.3638333206855853,
+          "observed_rate": 0.0,
+          "z": 1.8524282744530236,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 49,
+          "mean_forecast": 0.4672698769034476,
+          "observed_rate": 0.3877551020408163,
+          "z": 1.1155996107171238,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 168,
+          "mean_forecast": 0.5543331139110416,
+          "observed_rate": 0.44047619047619047,
+          "z": 2.96909087875252,
+          "bar": 2.5758293035489004,
+          "fails": true
+         },
+         {
+          "band_lower": 0.6,
+          "n": 259,
+          "mean_forecast": 0.6547990398789889,
+          "observed_rate": 0.6795366795366795,
+          "z": 0.8373714056751497,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 279,
+          "mean_forecast": 0.752628520148022,
+          "observed_rate": 0.7777777777777778,
+          "z": 0.9735586552517849,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 125,
+          "mean_forecast": 0.8332444321275305,
+          "observed_rate": 0.856,
+          "z": 0.6825214463704468,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 6,
+          "mean_forecast": 0.9191099476838566,
+          "observed_rate": 0.8333333333333334,
+          "z": 0.7705720177409114,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [
+         {
+          "band_lower": 0.5,
+          "n": 168,
+          "mean_forecast": 0.5543331139110416,
+          "observed_rate": 0.44047619047619047,
+          "z": 2.96909087875252,
+          "bar": 2.5758293035489004,
+          "fails": true
+         }
+        ],
+        "passes": false
+       },
+       "ah_zero_minus": {
+        "events": 674,
+        "fixtures": 238,
+        "mean_forecast": 0.6377393450736848,
+        "base_mean_forecast": 0.6376230729824818,
+        "observed_rate": 0.6602373887240356,
+        "slope": 0.8880776035539985,
+        "base_slope": 0.9097060546745689,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.1,
+          "n": 1,
+          "mean_forecast": 0.16210789158013886,
+          "observed_rate": 0.0,
+          "z": 0.43985347620080073,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.2,
+          "n": 3,
+          "mean_forecast": 0.2804103254610814,
+          "observed_rate": 0.0,
+          "z": 1.0812227288293268,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 24,
+          "mean_forecast": 0.3600380765760692,
+          "observed_rate": 0.375,
+          "z": 0.1527009590052532,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 56,
+          "mean_forecast": 0.45476498901371,
+          "observed_rate": 0.5178571428571429,
+          "z": 0.9481651492723157,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 170,
+          "mean_forecast": 0.5522608668239545,
+          "observed_rate": 0.5647058823529412,
+          "z": 0.32631365019806546,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 199,
+          "mean_forecast": 0.6500731007534162,
+          "observed_rate": 0.7236180904522613,
+          "z": 2.175253457094326,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 157,
+          "mean_forecast": 0.7537536961361894,
+          "observed_rate": 0.7579617834394905,
+          "z": 0.12238691281157421,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 63,
+          "mean_forecast": 0.8286343890483138,
+          "observed_rate": 0.746031746031746,
+          "z": 1.7398864463813348,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 1,
+          "mean_forecast": 0.9330352756791395,
+          "observed_rate": 1.0,
+          "z": 0.2679008002081685,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       },
+       "win": {
+        "events": 139,
+        "fixtures": 139,
+        "mean_forecast": 0.5995461404202265,
+        "base_mean_forecast": 0.6008542535711506,
+        "observed_rate": 0.6330935251798561,
+        "slope": 0.7258714643488088,
+        "base_slope": 0.7214895421944276,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.27198252474876594,
+          "observed_rate": 0.0,
+          "z": 0.6112228736314617,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 8,
+          "mean_forecast": 0.36205072448863695,
+          "observed_rate": 0.375,
+          "z": 0.07621012603963018,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 10,
+          "mean_forecast": 0.44564483836770463,
+          "observed_rate": 0.5,
+          "z": 0.345821749338243,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 52,
+          "mean_forecast": 0.5474895528360999,
+          "observed_rate": 0.5961538461538461,
+          "z": 0.7050336889750237,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 40,
+          "mean_forecast": 0.6452148214778473,
+          "observed_rate": 0.75,
+          "z": 1.3851440839815543,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 22,
+          "mean_forecast": 0.75213831055454,
+          "observed_rate": 0.7272727272727273,
+          "z": 0.2701198087813292,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 6,
+          "mean_forecast": 0.8144973958809346,
+          "observed_rate": 0.5,
+          "z": 1.9818593207352797,
+          "bar": 2.241402727604947,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "dc": {
+        "events": 253,
+        "fixtures": 162,
+        "mean_forecast": 0.6618196444593117,
+        "base_mean_forecast": 0.6617449824713065,
+        "observed_rate": 0.6640316205533597,
+        "slope": 1.7925805640424366,
+        "base_slope": 1.878918508841468,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.22064417720707014,
+          "observed_rate": 0.0,
+          "z": 0.5320817254995552,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 2,
+          "mean_forecast": 0.37328865329692096,
+          "observed_rate": 0.0,
+          "z": 1.0914494176726857,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 10,
+          "mean_forecast": 0.46384969819541,
+          "observed_rate": 0.4,
+          "z": 0.404880566732533,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 64,
+          "mean_forecast": 0.5518782664069097,
+          "observed_rate": 0.453125,
+          "z": 1.5886265156327122,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 77,
+          "mean_forecast": 0.653890803706067,
+          "observed_rate": 0.6753246753246753,
+          "z": 0.3953546066256641,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 76,
+          "mean_forecast": 0.7544821527665144,
+          "observed_rate": 0.8289473684210527,
+          "z": 1.5083225657320212,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 23,
+          "mean_forecast": 0.8184437842081047,
+          "observed_rate": 0.8695652173913043,
+          "z": 0.6360144024766535,
+          "bar": 2.3939797998185104,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       }
+      },
+      "passes": false
+     },
+     "competitions": {
+      "UCL": {
+       "log_loss": {
+        "events": 949,
+        "weeks": 15,
+        "mean_gain": -0.006887889180152466,
+        "interval_95": [
+         -0.01650883343857157,
+         0.0021588881635809043
+        ],
+        "interval_bonferroni": [
+         -0.01650883343857157,
+         0.0021588881635809043
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 440,
+         "observed": 0.7,
+         "CE3n": 0.6762527771983751,
+         "CE3n-xg": 0.6772438886222817
+        },
+        "ah_zero_minus": {
+         "events": 320,
+         "observed": 0.678125,
+         "CE3n": 0.6175889241375259,
+         "CE3n-xg": 0.6180802137726464
+        },
+        "dc": {
+         "events": 128,
+         "observed": 0.6953125,
+         "CE3n": 0.6552276992208349,
+         "CE3n-xg": 0.654390195667844
+        },
+        "win": {
+         "events": 61,
+         "observed": 0.6721311475409836,
+         "CE3n": 0.5745889987811311,
+         "CE3n-xg": 0.5720438531855226
+        }
+       }
+      },
+      "UEL": {
+       "log_loss": {
+        "events": 1011,
+        "weeks": 16,
+        "mean_gain": -0.0015983281905018595,
+        "interval_95": [
+         -0.005916921994702498,
+         0.0023120117287339123
+        ],
+        "interval_bonferroni": [
+         -0.005916921994702498,
+         0.0023120117287339123
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 454,
+         "observed": 0.6387665198237885,
+         "CE3n": 0.6809947177735632,
+         "CE3n-xg": 0.682616049652089
+        },
+        "ah_zero_minus": {
+         "events": 354,
+         "observed": 0.6440677966101694,
+         "CE3n": 0.6557330380400692,
+         "CE3n-xg": 0.6555103112215163
+        },
+        "dc": {
+         "events": 125,
+         "observed": 0.632,
+         "CE3n": 0.6684186805197893,
+         "CE3n-xg": 0.6694274000217748
+        },
+        "win": {
+         "events": 78,
+         "observed": 0.6025641025641025,
+         "CE3n": 0.6213950297530888,
+         "CE3n-xg": 0.621054339411469
+        }
+       }
+      }
+     }
+    },
+    "CE3n-NL": {
+     "no_loss_log_loss": {
+      "events": 1960,
+      "weeks": 17,
+      "mean_gain": -0.00513822670761906,
+      "interval_95": [
+       -0.008776671149020393,
+       -0.0011064864429816191
+      ],
+      "interval_bonferroni": [
+       -0.009711819110697502,
+       -0.0004004393818050449
+      ]
+     },
+     "no_loss_brier": {
+      "events": 1960,
+      "weeks": 17,
+      "mean_gain": -0.0019029152591979754,
+      "interval_95": [
+       -0.0032779501616482724,
+       -0.00046672571442479203
+      ],
+      "interval_bonferroni": [
+       -0.0035936979376205696,
+       -0.0001841028797926629
+      ]
+     },
+     "calibration": {
+      "families": {
+       "ah_plus": {
+        "events": 894,
+        "fixtures": 175,
+        "mean_forecast": 0.6543863326666862,
+        "base_mean_forecast": 0.6786608767745893,
+        "observed_rate": 0.668903803131991,
+        "slope": 1.8114137087246824,
+        "base_slope": 1.5313651096054535,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 2,
+          "mean_forecast": 0.2964896155100986,
+          "observed_rate": 0.0,
+          "z": 0.9180883681366339,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 7,
+          "mean_forecast": 0.36990725158677856,
+          "observed_rate": 0.2857142857142857,
+          "z": 0.4613984862789035,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 57,
+          "mean_forecast": 0.47170118696779695,
+          "observed_rate": 0.38596491228070173,
+          "z": 1.2966678261565572,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 201,
+          "mean_forecast": 0.5534689831326107,
+          "observed_rate": 0.48258706467661694,
+          "z": 2.0214408262833365,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 305,
+          "mean_forecast": 0.6515148404777249,
+          "observed_rate": 0.6885245901639344,
+          "z": 1.3564749155865845,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 268,
+          "mean_forecast": 0.7466073578891006,
+          "observed_rate": 0.8171641791044776,
+          "z": 2.6556037339254392,
+          "bar": 2.5758293035489004,
+          "fails": true
+         },
+         {
+          "band_lower": 0.8,
+          "n": 53,
+          "mean_forecast": 0.8301373739092808,
+          "observed_rate": 0.8867924528301887,
+          "z": 1.0983806748672502,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 1,
+          "mean_forecast": 0.904739067893654,
+          "observed_rate": 1.0,
+          "z": 0.32448583369538936,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [
+         {
+          "band_lower": 0.7,
+          "n": 268,
+          "mean_forecast": 0.7466073578891006,
+          "observed_rate": 0.8171641791044776,
+          "z": 2.6556037339254392,
+          "bar": 2.5758293035489004,
+          "fails": true
+         }
+        ],
+        "passes": false
+       },
+       "ah_zero_minus": {
+        "events": 674,
+        "fixtures": 238,
+        "mean_forecast": 0.6180279063287868,
+        "base_mean_forecast": 0.6376230729824818,
+        "observed_rate": 0.6602373887240356,
+        "slope": 1.080209645017834,
+        "base_slope": 0.9097060546745689,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 3,
+          "mean_forecast": 0.24201033244657635,
+          "observed_rate": 0.0,
+          "z": 0.9786917753925061,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 19,
+          "mean_forecast": 0.3640648341950975,
+          "observed_rate": 0.2631578947368421,
+          "z": 0.9141175525899424,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 67,
+          "mean_forecast": 0.456383685031884,
+          "observed_rate": 0.5671641791044776,
+          "z": 1.82049463161734,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 199,
+          "mean_forecast": 0.5528045881986159,
+          "observed_rate": 0.6080402010050251,
+          "z": 1.5671523772130735,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 218,
+          "mean_forecast": 0.6484154857014356,
+          "observed_rate": 0.6467889908256881,
+          "z": 0.050296687994777496,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 146,
+          "mean_forecast": 0.7460047680820168,
+          "observed_rate": 0.8356164383561644,
+          "z": 2.4874675075125756,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 22,
+          "mean_forecast": 0.8204751839548886,
+          "observed_rate": 0.8181818181818182,
+          "z": 0.028027844343614612,
+          "bar": 2.497705474412374,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "win": {
+        "events": 139,
+        "fixtures": 139,
+        "mean_forecast": 0.5857092113151755,
+        "base_mean_forecast": 0.6008542535711506,
+        "observed_rate": 0.6330935251798561,
+        "slope": 0.8627621476817157,
+        "base_slope": 0.7214895421944276,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.25994710612370886,
+          "observed_rate": 0.0,
+          "z": 0.5926675004399945,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 6,
+          "mean_forecast": 0.3671929109796997,
+          "observed_rate": 0.3333333333333333,
+          "z": 0.17205779377842395,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 12,
+          "mean_forecast": 0.4467985824825744,
+          "observed_rate": 0.5833333333333334,
+          "z": 0.9513411660083279,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 60,
+          "mean_forecast": 0.5484802238420193,
+          "observed_rate": 0.6166666666666667,
+          "z": 1.06134061710455,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 41,
+          "mean_forecast": 0.6463114027839241,
+          "observed_rate": 0.6585365853658537,
+          "z": 0.16372531851162028,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 19,
+          "mean_forecast": 0.746384835071291,
+          "observed_rate": 0.7894736842105263,
+          "z": 0.43169068976818314,
+          "bar": 2.241402727604947,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "dc": {
+        "events": 253,
+        "fixtures": 162,
+        "mean_forecast": 0.6389368019130296,
+        "base_mean_forecast": 0.6617449824713065,
+        "observed_rate": 0.6640316205533597,
+        "slope": 2.2279032486408465,
+        "base_slope": 1.878918508841468,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.2964896155100986,
+          "observed_rate": 0.0,
+          "z": 0.6491865108379052,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 2,
+          "mean_forecast": 0.38255247961738453,
+          "observed_rate": 0.5,
+          "z": 0.3417537698195623,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 13,
+          "mean_forecast": 0.46771663569705324,
+          "observed_rate": 0.3076923076923077,
+          "z": 1.1563647199789244,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 74,
+          "mean_forecast": 0.5514456803695295,
+          "observed_rate": 0.4864864864864865,
+          "z": 1.123563430629596,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 85,
+          "mean_forecast": 0.6500581761626957,
+          "observed_rate": 0.7058823529411765,
+          "z": 1.079090209522676,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 73,
+          "mean_forecast": 0.7443230817241073,
+          "observed_rate": 0.8493150684931506,
+          "z": 2.056321797224856,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 5,
+          "mean_forecast": 0.8223179516311545,
+          "observed_rate": 1.0,
+          "z": 1.0394100045051502,
+          "bar": 2.3939797998185104,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       }
+      },
+      "passes": false
+     },
+     "competitions": {
+      "UCL": {
+       "log_loss": {
+        "events": 949,
+        "weeks": 15,
+        "mean_gain": -0.007476632853204504,
+        "interval_95": [
+         -0.013523189119014673,
+         -0.0014010426799341798
+        ],
+        "interval_bonferroni": [
+         -0.013523189119014673,
+         -0.0014010426799341798
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 440,
+         "observed": 0.7,
+         "CE3n": 0.6762527771983751,
+         "CE3n-NL": 0.6519134426598232
+        },
+        "ah_zero_minus": {
+         "events": 320,
+         "observed": 0.678125,
+         "CE3n": 0.6175889241375259,
+         "CE3n-NL": 0.6008503863190646
+        },
+        "dc": {
+         "events": 128,
+         "observed": 0.6953125,
+         "CE3n": 0.6552276992208349,
+         "CE3n-NL": 0.6329872742341582
+        },
+        "win": {
+         "events": 61,
+         "observed": 0.6721311475409836,
+         "CE3n": 0.5745889987811311,
+         "CE3n-NL": 0.5633368728935712
+        }
+       }
+      },
+      "UEL": {
+       "log_loss": {
+        "events": 1011,
+        "weeks": 16,
+        "mean_gain": -0.0029432243019211486,
+        "interval_95": [
+         -0.008632295446574503,
+         0.0029026044420744418
+        ],
+        "interval_bonferroni": [
+         -0.008632295446574503,
+         0.0029026044420744418
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 454,
+         "observed": 0.6387665198237885,
+         "CE3n": 0.6809947177735632,
+         "CE3n-NL": 0.6567829661535135
+        },
+        "ah_zero_minus": {
+         "events": 354,
+         "observed": 0.6440677966101694,
+         "CE3n": 0.6557330380400692,
+         "CE3n-NL": 0.6335556080324907
+        },
+        "dc": {
+         "events": 125,
+         "observed": 0.632,
+         "CE3n": 0.6684186805197893,
+         "CE3n-NL": 0.6450291182561936
+        },
+        "win": {
+         "events": 78,
+         "observed": 0.6025641025641025,
+         "CE3n": 0.6213950297530888,
+         "CE3n-NL": 0.6032055272602762
+        }
+       }
+      }
+     }
+    },
+    "CE3n-xg-NL": {
+     "no_loss_log_loss": {
+      "events": 1960,
+      "weeks": 17,
+      "mean_gain": -0.008799586356909302,
+      "interval_95": [
+       -0.013972948940007434,
+       -0.003561479529564738
+      ],
+      "interval_bonferroni": [
+       -0.015100449903493249,
+       -0.0025470380580888304
+      ]
+     },
+     "no_loss_brier": {
+      "events": 1960,
+      "weeks": 17,
+      "mean_gain": -0.0033783414197174145,
+      "interval_95": [
+       -0.005584431754633375,
+       -0.0012211404514125789
+      ],
+      "interval_bonferroni": [
+       -0.006065763116920974,
+       -0.000699433676384072
+      ]
+     },
+     "calibration": {
+      "families": {
+       "ah_plus": {
+        "events": 894,
+        "fixtures": 175,
+        "mean_forecast": 0.6551206955101103,
+        "base_mean_forecast": 0.6786608767745893,
+        "observed_rate": 0.668903803131991,
+        "slope": 1.741818416784572,
+        "base_slope": 1.5313651096054535,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 2,
+          "mean_forecast": 0.2620839691763905,
+          "observed_rate": 0.0,
+          "z": 0.8428140248829237,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 4,
+          "mean_forecast": 0.37417803440471226,
+          "observed_rate": 0.0,
+          "z": 1.5464779750275714,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 51,
+          "mean_forecast": 0.47011544492322777,
+          "observed_rate": 0.37254901960784315,
+          "z": 1.3960230568306182,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 203,
+          "mean_forecast": 0.5534053515775704,
+          "observed_rate": 0.4876847290640394,
+          "z": 1.8835244096950006,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 312,
+          "mean_forecast": 0.6503113524883576,
+          "observed_rate": 0.6987179487179487,
+          "z": 1.7930004902417211,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 271,
+          "mean_forecast": 0.7461829611046698,
+          "observed_rate": 0.8007380073800738,
+          "z": 2.0636522884938078,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 50,
+          "mean_forecast": 0.8263488165542168,
+          "observed_rate": 0.88,
+          "z": 1.0014833418788445,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 1,
+          "mean_forecast": 0.9096823852917166,
+          "observed_rate": 1.0,
+          "z": 0.3150948732314661,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       },
+       "ah_zero_minus": {
+        "events": 674,
+        "fixtures": 238,
+        "mean_forecast": 0.617919787549,
+        "base_mean_forecast": 0.6376230729824818,
+        "observed_rate": 0.6602373887240356,
+        "slope": 1.0559091526753572,
+        "base_slope": 0.9097060546745689,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.20628483184839858,
+          "observed_rate": 0.0,
+          "z": 0.5098017333547975,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 16,
+          "mean_forecast": 0.3541357518899746,
+          "observed_rate": 0.1875,
+          "z": 1.393710807304777,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 67,
+          "mean_forecast": 0.4524817449580929,
+          "observed_rate": 0.5223880597014925,
+          "z": 1.1496191146319574,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 211,
+          "mean_forecast": 0.5527246945970595,
+          "observed_rate": 0.6113744075829384,
+          "z": 1.7134254927103145,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 205,
+          "mean_forecast": 0.6471121852492446,
+          "observed_rate": 0.6926829268292682,
+          "z": 1.3653843052628758,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 154,
+          "mean_forecast": 0.7442164626515877,
+          "observed_rate": 0.7792207792207793,
+          "z": 0.9956255482972136,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 20,
+          "mean_forecast": 0.8198479624663296,
+          "observed_rate": 0.8,
+          "z": 0.2309642049763849,
+          "bar": 2.497705474412374,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "win": {
+        "events": 139,
+        "fixtures": 139,
+        "mean_forecast": 0.5845106313388834,
+        "base_mean_forecast": 0.6008542535711506,
+        "observed_rate": 0.6330935251798561,
+        "slope": 0.8695785336795527,
+        "base_slope": 0.7214895421944276,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.3,
+          "n": 5,
+          "mean_forecast": 0.35133339876851466,
+          "observed_rate": 0.2,
+          "z": 0.7088417692065196,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 14,
+          "mean_forecast": 0.4397378161902127,
+          "observed_rate": 0.5,
+          "z": 0.45427236830795725,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 62,
+          "mean_forecast": 0.5478144853889009,
+          "observed_rate": 0.6290322580645161,
+          "z": 1.284907431877706,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 37,
+          "mean_forecast": 0.6426768273067882,
+          "observed_rate": 0.7027027027027027,
+          "z": 0.761925402523705,
+          "bar": 2.241402727604947,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 21,
+          "mean_forecast": 0.7424019348160102,
+          "observed_rate": 0.7142857142857143,
+          "z": 0.2946291701536036,
+          "bar": 2.241402727604947,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "dc": {
+        "events": 253,
+        "fixtures": 162,
+        "mean_forecast": 0.6386064177500994,
+        "base_mean_forecast": 0.6617449824713065,
+        "observed_rate": 0.6640316205533597,
+        "slope": 2.1326092139283093,
+        "base_slope": 1.878918508841468,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.2620839691763905,
+          "observed_rate": 0.0,
+          "z": 0.5959595122738429,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 1,
+          "mean_forecast": 0.37870913842273674,
+          "observed_rate": 0.0,
+          "z": 0.7807381650433748,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 11,
+          "mean_forecast": 0.4641176138941352,
+          "observed_rate": 0.36363636363636365,
+          "z": 0.6682402119805839,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 75,
+          "mean_forecast": 0.5504222643750503,
+          "observed_rate": 0.49333333333333335,
+          "z": 0.9938758748437354,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 89,
+          "mean_forecast": 0.6487599365167721,
+          "observed_rate": 0.7078651685393258,
+          "z": 1.1680915844321524,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 73,
+          "mean_forecast": 0.744868236718778,
+          "observed_rate": 0.8356164383561644,
+          "z": 1.7785966277910836,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 3,
+          "mean_forecast": 0.8082171239160804,
+          "observed_rate": 1.0,
+          "z": 0.843726164617991,
+          "bar": 2.3939797998185104,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       }
+      },
+      "passes": false
+     },
+     "competitions": {
+      "UCL": {
+       "log_loss": {
+        "events": 949,
+        "weeks": 15,
+        "mean_gain": -0.013601712850172105,
+        "interval_95": [
+         -0.02455089365310092,
+         -0.003530919054576594
+        ],
+        "interval_bonferroni": [
+         -0.02455089365310092,
+         -0.003530919054576594
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 440,
+         "observed": 0.7,
+         "CE3n": 0.6762527771983751,
+         "CE3n-xg-NL": 0.6523140183136499
+        },
+        "ah_zero_minus": {
+         "events": 320,
+         "observed": 0.678125,
+         "CE3n": 0.6175889241375259,
+         "CE3n-xg-NL": 0.6010616074920594
+        },
+        "dc": {
+         "events": 128,
+         "observed": 0.6953125,
+         "CE3n": 0.6552276992208349,
+         "CE3n-xg-NL": 0.6318665968015352
+        },
+        "win": {
+         "events": 61,
+         "observed": 0.6721311475409836,
+         "CE3n": 0.5745889987811311,
+         "CE3n-xg-NL": 0.561131197149002
+        }
+       }
+      },
+      "UEL": {
+       "log_loss": {
+        "events": 1011,
+        "weeks": 16,
+        "mean_gain": -0.004291952289543921,
+        "interval_95": [
+         -0.010216099945232086,
+         0.0010204119241845968
+        ],
+        "interval_bonferroni": [
+         -0.010216099945232086,
+         0.0010204119241845968
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 454,
+         "observed": 0.6387665198237885,
+         "CE3n": 0.6809947177735632,
+         "CE3n-xg-NL": 0.6578408231894997
+        },
+        "ah_zero_minus": {
+         "events": 354,
+         "observed": 0.6440677966101694,
+         "CE3n": 0.6557330380400692,
+         "CE3n-xg-NL": 0.6331588203688334
+        },
+        "dc": {
+         "events": 125,
+         "observed": 0.632,
+         "CE3n": 0.6684186805197893,
+         "CE3n-xg-NL": 0.6455079944014291
+        },
+        "win": {
+         "events": 78,
+         "observed": 0.6025641025641025,
+         "CE3n": 0.6213950297530888,
+         "CE3n-xg-NL": 0.6027945478207137
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "validation": {
+   "events": 1545,
+   "fixtures": 188,
+   "weeks": 7,
+   "log_loss": {
+    "CE3n": 0.6077983650134554,
+    "CE3n-xg": 0.6084551217773229,
+    "CE3n-NL": 0.6092477788870901,
+    "CE3n-xg-NL": 0.6100571961146818
+   },
+   "brier": {
+    "CE3n": 0.21035982160750993,
+    "CE3n-xg": 0.2105459328358224,
+    "CE3n-NL": 0.2107219081820315,
+    "CE3n-xg-NL": 0.21099460190928554
+   },
+   "levels": {
+    "ah_plus": {
+     "events": 717,
+     "observed": 0.6513249651324965,
+     "CE3n": 0.6810041735197326,
+     "CE3n-xg": 0.6820272883458128,
+     "CE3n-NL": 0.6601696656351091,
+     "CE3n-xg-NL": 0.6602026207279025
+    },
+    "ah_zero_minus": {
+     "events": 520,
+     "observed": 0.6596153846153846,
+     "CE3n": 0.63396560696412,
+     "CE3n-xg": 0.6349440306439635,
+     "CE3n-NL": 0.6180152015653868,
+     "CE3n-xg-NL": 0.6182372852494766
+    },
+    "dc": {
+     "events": 202,
+     "observed": 0.6287128712871287,
+     "CE3n": 0.6614221910100851,
+     "CE3n-xg": 0.6629680130525185,
+     "CE3n-NL": 0.6421187191230224,
+     "CE3n-xg-NL": 0.642685801215308
+    },
+    "win": {
+     "events": 106,
+     "observed": 0.6415094339622641,
+     "CE3n": 0.6002494246301315,
+     "CE3n-xg": 0.6023164167681988,
+     "CE3n-NL": 0.5878935614978988,
+     "CE3n-xg-NL": 0.5892172560480445
+    }
+   },
+   "base_calibration": {
+    "families": {
+     "ah_plus": {
+      "events": 717,
+      "fixtures": 137,
+      "mean_forecast": 0.6810041735197326,
+      "base_mean_forecast": 0.6810041735197326,
+      "observed_rate": 0.6513249651324965,
+      "slope": 1.3404661334086132,
+      "base_slope": 1.3404661334086132,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 3,
+        "mean_forecast": 0.24790434451358145,
+        "observed_rate": 0.0,
+        "z": 0.9944115416145303,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 6,
+        "mean_forecast": 0.3719087696860317,
+        "observed_rate": 0.16666666666666666,
+        "z": 1.0401895987240852,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 42,
+        "mean_forecast": 0.46678088089941916,
+        "observed_rate": 0.3333333333333333,
+        "z": 1.7335080229148347,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 122,
+        "mean_forecast": 0.5605937748314503,
+        "observed_rate": 0.4918032786885246,
+        "z": 1.5309151434524937,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 222,
+        "mean_forecast": 0.6517828299613239,
+        "observed_rate": 0.6441441441441441,
+        "z": 0.2389013402913336,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 202,
+        "mean_forecast": 0.7517773695143439,
+        "observed_rate": 0.7128712871287128,
+        "z": 1.2800527763937064,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 109,
+        "mean_forecast": 0.8314989253469154,
+        "observed_rate": 0.8623853211009175,
+        "z": 0.8614861449132556,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.9,
+        "n": 11,
+        "mean_forecast": 0.9199444980594229,
+        "observed_rate": 1.0,
+        "z": 0.9783880099628237,
+        "bar": 2.5758293035489004,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": false
+     },
+     "ah_zero_minus": {
+      "events": 520,
+      "fixtures": 188,
+      "mean_forecast": 0.63396560696412,
+      "base_mean_forecast": 0.63396560696412,
+      "observed_rate": 0.6596153846153846,
+      "slope": 0.8948976645755127,
+      "base_slope": 0.8948976645755127,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 9,
+        "mean_forecast": 0.27148388733073625,
+        "observed_rate": 0.3333333333333333,
+        "z": 0.4172203262010609,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 28,
+        "mean_forecast": 0.3606395828430122,
+        "observed_rate": 0.5,
+        "z": 1.535708841212581,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 39,
+        "mean_forecast": 0.4615578651737589,
+        "observed_rate": 0.46153846153846156,
+        "z": 0.00024307081100005483,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 123,
+        "mean_forecast": 0.5594174578067984,
+        "observed_rate": 0.5934959349593496,
+        "z": 0.7612916830341122,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 134,
+        "mean_forecast": 0.6488512649060388,
+        "observed_rate": 0.6791044776119403,
+        "z": 0.7336784586645202,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 143,
+        "mean_forecast": 0.7475499913468576,
+        "observed_rate": 0.7272727272727273,
+        "z": 0.5581739453457284,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 43,
+        "mean_forecast": 0.8270946221860547,
+        "observed_rate": 0.9069767441860465,
+        "z": 1.3851664745527872,
+        "bar": 2.5758293035489004,
+        "fails": false
+       },
+       {
+        "band_lower": 0.9,
+        "n": 1,
+        "mean_forecast": 0.9009612497384265,
+        "observed_rate": 1.0,
+        "z": 0.33155037200678694,
+        "bar": 2.5758293035489004,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": false
+     },
+     "win": {
+      "events": 106,
+      "fixtures": 106,
+      "mean_forecast": 0.6002494246301315,
+      "base_mean_forecast": 0.6002494246301315,
+      "observed_rate": 0.6415094339622641,
+      "slope": 0.6990559584712099,
+      "base_slope": 0.6990559584712099,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 2,
+        "mean_forecast": 0.2840619008582719,
+        "observed_rate": 0.5,
+        "z": 0.6771736338824332,
+        "bar": 1.959963984540054,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 8,
+        "mean_forecast": 0.36174686875510675,
+        "observed_rate": 0.625,
+        "z": 1.549600228362347,
+        "bar": 1.959963984540054,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 7,
+        "mean_forecast": 0.45380712235244386,
+        "observed_rate": 0.42857142857142855,
+        "z": 0.1341082819111512,
+        "bar": 1.959963984540054,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 38,
+        "mean_forecast": 0.5569932209630917,
+        "observed_rate": 0.5789473684210527,
+        "z": 0.27244461885911486,
+        "bar": 1.959963984540054,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 24,
+        "mean_forecast": 0.6438399297588396,
+        "observed_rate": 0.6666666666666666,
+        "z": 0.23352742273913724,
+        "bar": 1.959963984540054,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 24,
+        "mean_forecast": 0.7470697951647883,
+        "observed_rate": 0.75,
+        "z": 0.033023466895336494,
+        "bar": 1.959963984540054,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 3,
+        "mean_forecast": 0.8133715359349658,
+        "observed_rate": 1.0,
+        "z": 0.8296694201802026,
+        "bar": 1.959963984540054,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": false
+     },
+     "dc": {
+      "events": 202,
+      "fixtures": 126,
+      "mean_forecast": 0.6614221910100851,
+      "base_mean_forecast": 0.6614221910100851,
+      "observed_rate": 0.6287128712871287,
+      "slope": 1.4065358316880707,
+      "base_slope": 1.4065358316880707,
+      "judged": true,
+      "slope_passes": false,
+      "bands": [
+       {
+        "band_lower": 0.2,
+        "n": 1,
+        "mean_forecast": 0.24790434451358145,
+        "observed_rate": 0.0,
+        "z": 0.5741237712364198,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.3,
+        "n": 2,
+        "mean_forecast": 0.3697822560843969,
+        "observed_rate": 0.0,
+        "z": 1.0832849720380373,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.4,
+        "n": 11,
+        "mean_forecast": 0.46297683609600215,
+        "observed_rate": 0.2727272727272727,
+        "z": 1.2654467375210745,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.5,
+        "n": 45,
+        "mean_forecast": 0.557564043792567,
+        "observed_rate": 0.4888888888888889,
+        "z": 0.9275414315183822,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.6,
+        "n": 64,
+        "mean_forecast": 0.6500897207782413,
+        "observed_rate": 0.671875,
+        "z": 0.3654164698357414,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.7,
+        "n": 57,
+        "mean_forecast": 0.7496240656837933,
+        "observed_rate": 0.7017543859649122,
+        "z": 0.8342186558375853,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.8,
+        "n": 21,
+        "mean_forecast": 0.8191148302910101,
+        "observed_rate": 0.8571428571428571,
+        "z": 0.4527303024033027,
+        "bar": 2.3939797998185104,
+        "fails": false
+       },
+       {
+        "band_lower": 0.9,
+        "n": 1,
+        "mean_forecast": 0.9009612497384265,
+        "observed_rate": 1.0,
+        "z": 0.33155037200678694,
+        "bar": 2.3939797998185104,
+        "fails": false
+       }
+      ],
+      "failing_bands": [],
+      "passes": false
+     }
+    },
+    "passes": false
+   },
+   "candidates": {
+    "CE3n-xg": {
+     "no_loss_log_loss": {
+      "events": 1545,
+      "weeks": 7,
+      "mean_gain": -0.0006567567638675317,
+      "interval_95": [
+       -0.005181575656764542,
+       0.0038469538431514885
+      ],
+      "interval_bonferroni": [
+       -0.006107062694901229,
+       0.004765777177783219
+      ]
+     },
+     "no_loss_brier": {
+      "events": 1545,
+      "weeks": 7,
+      "mean_gain": -0.0001861112283124672,
+      "interval_95": [
+       -0.0022048915493589312,
+       0.001842997697460824
+      ],
+      "interval_bonferroni": [
+       -0.002574562242213775,
+       0.0022678588918134124
+      ]
+     },
+     "calibration": {
+      "families": {
+       "ah_plus": {
+        "events": 717,
+        "fixtures": 137,
+        "mean_forecast": 0.6820272883458128,
+        "base_mean_forecast": 0.6810041735197326,
+        "observed_rate": 0.6513249651324965,
+        "slope": 1.3629506649230116,
+        "base_slope": 1.3404661334086132,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 3,
+          "mean_forecast": 0.27071778686315096,
+          "observed_rate": 0.0,
+          "z": 1.0552885162453847,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 6,
+          "mean_forecast": 0.37146836423156077,
+          "observed_rate": 0.16666666666666666,
+          "z": 1.0382087617440967,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 36,
+          "mean_forecast": 0.4706720079644467,
+          "observed_rate": 0.3055555555555556,
+          "z": 1.9848147726973324,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 122,
+          "mean_forecast": 0.5615074812671347,
+          "observed_rate": 0.4672131147540984,
+          "z": 2.09897272391339,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 220,
+          "mean_forecast": 0.6493278532702355,
+          "observed_rate": 0.6636363636363637,
+          "z": 0.44475732613205143,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 215,
+          "mean_forecast": 0.7492251857003014,
+          "observed_rate": 0.7069767441860465,
+          "z": 1.4291630531605921,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 108,
+          "mean_forecast": 0.8342159947884569,
+          "observed_rate": 0.8611111111111112,
+          "z": 0.7515791691379414,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 7,
+          "mean_forecast": 0.9276610163555151,
+          "observed_rate": 1.0,
+          "z": 0.7388232744644369,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       },
+       "ah_zero_minus": {
+        "events": 520,
+        "fixtures": 188,
+        "mean_forecast": 0.6349440306439635,
+        "base_mean_forecast": 0.63396560696412,
+        "observed_rate": 0.6596153846153846,
+        "slope": 0.9217701360516749,
+        "base_slope": 0.8948976645755127,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 9,
+          "mean_forecast": 0.2613455143105486,
+          "observed_rate": 0.3333333333333333,
+          "z": 0.4915323159600736,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 19,
+          "mean_forecast": 0.3657441403909858,
+          "observed_rate": 0.5789473684210527,
+          "z": 1.929521596233091,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 47,
+          "mean_forecast": 0.46294713955791333,
+          "observed_rate": 0.48936170212765956,
+          "z": 0.3631768291152397,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 124,
+          "mean_forecast": 0.558402544923221,
+          "observed_rate": 0.5967741935483871,
+          "z": 0.8604672117092875,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 138,
+          "mean_forecast": 0.6484558259064819,
+          "observed_rate": 0.6666666666666666,
+          "z": 0.44806331663616095,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 141,
+          "mean_forecast": 0.7486051529734725,
+          "observed_rate": 0.723404255319149,
+          "z": 0.6897964819415061,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 42,
+          "mean_forecast": 0.8292615705852862,
+          "observed_rate": 0.9047619047619048,
+          "z": 1.300355527465913,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "win": {
+        "events": 106,
+        "fixtures": 106,
+        "mean_forecast": 0.6023164167681988,
+        "base_mean_forecast": 0.6002494246301315,
+        "observed_rate": 0.6415094339622641,
+        "slope": 0.7525082989788929,
+        "base_slope": 0.6990559584712099,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 2,
+          "mean_forecast": 0.2715955911125176,
+          "observed_rate": 0.5,
+          "z": 0.726226078043813,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 5,
+          "mean_forecast": 0.36955684926984766,
+          "observed_rate": 0.8,
+          "z": 1.9940553566413748,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 10,
+          "mean_forecast": 0.4621051847429866,
+          "observed_rate": 0.5,
+          "z": 0.24035916933289678,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 38,
+          "mean_forecast": 0.556341879860284,
+          "observed_rate": 0.5789473684210527,
+          "z": 0.2804856207369404,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 25,
+          "mean_forecast": 0.6409861505603855,
+          "observed_rate": 0.64,
+          "z": 0.01027858439116826,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 23,
+          "mean_forecast": 0.749032743257374,
+          "observed_rate": 0.7391304347826086,
+          "z": 0.10953210550193809,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 3,
+          "mean_forecast": 0.8133715359349658,
+          "observed_rate": 1.0,
+          "z": 0.8296694201802026,
+          "bar": 1.959963984540054,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "dc": {
+        "events": 202,
+        "fixtures": 126,
+        "mean_forecast": 0.6629680130525185,
+        "base_mean_forecast": 0.6614221910100851,
+        "observed_rate": 0.6287128712871287,
+        "slope": 1.4367886725478185,
+        "base_slope": 1.4065358316880707,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.27071778686315096,
+          "observed_rate": 0.0,
+          "z": 0.6092711089269937,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 2,
+          "mean_forecast": 0.36751705324820844,
+          "observed_rate": 0.0,
+          "z": 1.0780262485297845,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 9,
+          "mean_forecast": 0.4700865230557445,
+          "observed_rate": 0.2222222222222222,
+          "z": 1.4898544866924437,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 45,
+          "mean_forecast": 0.5590916538007392,
+          "observed_rate": 0.4666666666666667,
+          "z": 1.2487629102341031,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 66,
+          "mean_forecast": 0.6493356861968809,
+          "observed_rate": 0.6818181818181818,
+          "z": 0.5530201237423722,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 59,
+          "mean_forecast": 0.7486223787225752,
+          "observed_rate": 0.711864406779661,
+          "z": 0.6508528919376811,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 20,
+          "mean_forecast": 0.8249503990544064,
+          "observed_rate": 0.85,
+          "z": 0.29479582494772766,
+          "bar": 2.3939797998185104,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       }
+      },
+      "passes": false
+     },
+     "competitions": {
+      "UCL": {
+       "log_loss": {
+        "events": 763,
+        "weeks": 6,
+        "mean_gain": -0.0048212709928415485,
+        "interval_95": [
+         -0.010824107819354736,
+         0.00021917336276152738
+        ],
+        "interval_bonferroni": [
+         -0.010824107819354736,
+         0.00021917336276152738
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 337,
+         "observed": 0.5905044510385756,
+         "CE3n": 0.6772377079141059,
+         "CE3n-xg": 0.6791257668372486
+        },
+        "ah_zero_minus": {
+         "events": 272,
+         "observed": 0.6544117647058824,
+         "CE3n": 0.6171200825099921,
+         "CE3n-xg": 0.6170687903585282
+        },
+        "dc": {
+         "events": 97,
+         "observed": 0.5773195876288659,
+         "CE3n": 0.6626928266304379,
+         "CE3n-xg": 0.6651066326585799
+        },
+        "win": {
+         "events": 57,
+         "observed": 0.631578947368421,
+         "CE3n": 0.5725046074138537,
+         "CE3n-xg": 0.5744439023145277
+        }
+       }
+      },
+      "UEL": {
+       "log_loss": {
+        "events": 782,
+        "weeks": 6,
+        "mean_gain": 0.0034065736155534073,
+        "interval_95": [
+         -0.000778293740915662,
+         0.008106703884837776
+        ],
+        "interval_bonferroni": [
+         -0.000778293740915662,
+         0.008106703884837776
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 380,
+         "observed": 0.7052631578947368,
+         "CE3n": 0.684344433806828,
+         "CE3n-xg": 0.6846004797889343
+        },
+        "ah_zero_minus": {
+         "events": 248,
+         "observed": 0.6653225806451613,
+         "CE3n": 0.6524413434621957,
+         "CE3n-xg": 0.6545491328925057
+        },
+        "dc": {
+         "events": 105,
+         "observed": 0.6761904761904762,
+         "CE3n": 0.6602483657227116,
+         "CE3n-xg": 0.6609923358926332
+        },
+        "win": {
+         "events": 49,
+         "observed": 0.6530612244897959,
+         "CE3n": 0.6325240079225366,
+         "CE3n-xg": 0.6347395458265508
+        }
+       }
+      }
+     }
+    },
+    "CE3n-NL": {
+     "no_loss_log_loss": {
+      "events": 1545,
+      "weeks": 7,
+      "mean_gain": -0.0014494138736347458,
+      "interval_95": [
+       -0.005360032790777784,
+       0.0021235691273434254
+      ],
+      "interval_bonferroni": [
+       -0.006609512821411917,
+       0.00291985236481678
+      ]
+     },
+     "no_loss_brier": {
+      "events": 1545,
+      "weeks": 7,
+      "mean_gain": -0.0003620865745215766,
+      "interval_95": [
+       -0.001834992386208265,
+       0.0009721761863649
+      ],
+      "interval_bonferroni": [
+       -0.002302058255354577,
+       0.001282897494413702
+      ]
+     },
+     "calibration": {
+      "families": {
+       "ah_plus": {
+        "events": 717,
+        "fixtures": 137,
+        "mean_forecast": 0.6601696656351091,
+        "base_mean_forecast": 0.6810041735197326,
+        "observed_rate": 0.6513249651324965,
+        "slope": 1.5565753653349683,
+        "base_slope": 1.3404661334086132,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 3,
+          "mean_forecast": 0.27773250444596237,
+          "observed_rate": 0.0,
+          "z": 1.0740511075072587,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 3,
+          "mean_forecast": 0.36554557213793076,
+          "observed_rate": 0.3333333333333333,
+          "z": 0.11585387310873696,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 45,
+          "mean_forecast": 0.4674209710149038,
+          "observed_rate": 0.3111111111111111,
+          "z": 2.101582790036538,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 150,
+          "mean_forecast": 0.5596296904704186,
+          "observed_rate": 0.5266666666666666,
+          "z": 0.813229800241784,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 251,
+          "mean_forecast": 0.6495283222389252,
+          "observed_rate": 0.6374501992031872,
+          "z": 0.4010613393125746,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 212,
+          "mean_forecast": 0.7504955043877208,
+          "observed_rate": 0.7783018867924528,
+          "z": 0.9356193312406612,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 49,
+          "mean_forecast": 0.829144889644166,
+          "observed_rate": 0.8979591836734694,
+          "z": 1.279815889931305,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 4,
+          "mean_forecast": 0.917165839914245,
+          "observed_rate": 1.0,
+          "z": 0.6010502701436965,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       },
+       "ah_zero_minus": {
+        "events": 520,
+        "fixtures": 188,
+        "mean_forecast": 0.6180152015653868,
+        "base_mean_forecast": 0.63396560696412,
+        "observed_rate": 0.6596153846153846,
+        "slope": 1.03917258515282,
+        "base_slope": 0.8948976645755127,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 3,
+          "mean_forecast": 0.2812327808916896,
+          "observed_rate": 0.3333333333333333,
+          "z": 0.20071316257983515,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 25,
+          "mean_forecast": 0.35100962879557007,
+          "observed_rate": 0.64,
+          "z": 3.027434358511814,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 48,
+          "mean_forecast": 0.45615082316054245,
+          "observed_rate": 0.375,
+          "z": 1.1288080007732437,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 136,
+          "mean_forecast": 0.55554287092274,
+          "observed_rate": 0.6029411764705882,
+          "z": 1.1123937566562667,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 165,
+          "mean_forecast": 0.6479661787807736,
+          "observed_rate": 0.6545454545454545,
+          "z": 0.1769504608476674,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 129,
+          "mean_forecast": 0.7434451685285425,
+          "observed_rate": 0.813953488372093,
+          "z": 1.8336677654570364,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 14,
+          "mean_forecast": 0.8200749682306064,
+          "observed_rate": 0.9285714285714286,
+          "z": 1.0568345812659397,
+          "bar": 2.497705474412374,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "win": {
+        "events": 106,
+        "fixtures": 106,
+        "mean_forecast": 0.5878935614978988,
+        "base_mean_forecast": 0.6002494246301315,
+        "observed_rate": 0.6415094339622641,
+        "slope": 0.8117573849627702,
+        "base_slope": 0.6990559584712099,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.3,
+          "n": 7,
+          "mean_forecast": 0.3474922986365429,
+          "observed_rate": 0.8571428571428571,
+          "z": 2.831757840086244,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 10,
+          "mean_forecast": 0.4450255735179479,
+          "observed_rate": 0.3,
+          "z": 0.9228170751452084,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 41,
+          "mean_forecast": 0.5526777055518404,
+          "observed_rate": 0.5853658536585366,
+          "z": 0.42095531808788633,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 28,
+          "mean_forecast": 0.644034292434892,
+          "observed_rate": 0.6428571428571429,
+          "z": 0.013009244910706604,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 20,
+          "mean_forecast": 0.7370634788669783,
+          "observed_rate": 0.85,
+          "z": 1.1472854898587987,
+          "bar": 1.959963984540054,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "dc": {
+        "events": 202,
+        "fixtures": 126,
+        "mean_forecast": 0.6421187191230224,
+        "base_mean_forecast": 0.6614221910100851,
+        "observed_rate": 0.6287128712871287,
+        "slope": 1.6332967836659755,
+        "base_slope": 1.4065358316880707,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.27773250444596237,
+          "observed_rate": 0.0,
+          "z": 0.6201036960427315,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 1,
+          "mean_forecast": 0.3617902674605681,
+          "observed_rate": 0.0,
+          "z": 0.7529163504588929,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 12,
+          "mean_forecast": 0.46342649279995585,
+          "observed_rate": 0.25,
+          "z": 1.4826338422306193,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 54,
+          "mean_forecast": 0.5566585737383479,
+          "observed_rate": 0.5185185185185185,
+          "z": 0.5641759762618709,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 72,
+          "mean_forecast": 0.6492590017747175,
+          "observed_rate": 0.6666666666666666,
+          "z": 0.30953125544848376,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 61,
+          "mean_forecast": 0.7513291599462381,
+          "observed_rate": 0.7704918032786885,
+          "z": 0.34625239076552905,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 1,
+          "mean_forecast": 0.8700507109735436,
+          "observed_rate": 1.0,
+          "z": 0.38646900653714217,
+          "bar": 2.3939797998185104,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       }
+      },
+      "passes": false
+     },
+     "competitions": {
+      "UCL": {
+       "log_loss": {
+        "events": 763,
+        "weeks": 6,
+        "mean_gain": 0.0006350857734791233,
+        "interval_95": [
+         -0.005567324721431792,
+         0.005609135181979806
+        ],
+        "interval_bonferroni": [
+         -0.005567324721431792,
+         0.005609135181979806
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 337,
+         "observed": 0.5905044510385756,
+         "CE3n": 0.6772377079141059,
+         "CE3n-NL": 0.6569428415664973
+        },
+        "ah_zero_minus": {
+         "events": 272,
+         "observed": 0.6544117647058824,
+         "CE3n": 0.6171200825099921,
+         "CE3n-NL": 0.603272043909315
+        },
+        "dc": {
+         "events": 97,
+         "observed": 0.5773195876288659,
+         "CE3n": 0.6626928266304379,
+         "CE3n-NL": 0.6435727448927059
+        },
+        "win": {
+         "events": 57,
+         "observed": 0.631578947368421,
+         "CE3n": 0.5725046074138537,
+         "CE3n-NL": 0.5635533455839059
+        }
+       }
+      },
+      "UEL": {
+       "log_loss": {
+        "events": 782,
+        "weeks": 6,
+        "mean_gain": -0.003483267109885235,
+        "interval_95": [
+         -0.008913834886599276,
+         0.0022926200962697335
+        ],
+        "interval_bonferroni": [
+         -0.008913834886599276,
+         0.0022926200962697335
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 380,
+         "observed": 0.7052631578947368,
+         "CE3n": 0.684344433806828,
+         "CE3n-NL": 0.6630313490854307
+        },
+        "ah_zero_minus": {
+         "events": 248,
+         "observed": 0.6653225806451613,
+         "CE3n": 0.6524413434621957,
+         "CE3n-NL": 0.6341851164139813
+        },
+        "dc": {
+         "events": 105,
+         "observed": 0.6761904761904762,
+         "CE3n": 0.6602483657227116,
+         "CE3n-NL": 0.6407754762691242
+        },
+        "win": {
+         "events": 49,
+         "observed": 0.6530612244897959,
+         "CE3n": 0.6325240079225366,
+         "CE3n-NL": 0.6162076902141762
+        }
+       }
+      }
+     }
+    },
+    "CE3n-xg-NL": {
+     "no_loss_log_loss": {
+      "events": 1545,
+      "weeks": 7,
+      "mean_gain": -0.002258831101226513,
+      "interval_95": [
+       -0.007306369920139619,
+       0.0017449146283874128
+      ],
+      "interval_bonferroni": [
+       -0.008679699277805328,
+       0.0029540498742150756
+      ]
+     },
+     "no_loss_brier": {
+      "events": 1545,
+      "weeks": 7,
+      "mean_gain": -0.0006347803017756198,
+      "interval_95": [
+       -0.0028748426841644307,
+       0.0011163204989260095
+      ],
+      "interval_bonferroni": [
+       -0.0032800105476169517,
+       0.0016332867265248065
+      ]
+     },
+     "calibration": {
+      "families": {
+       "ah_plus": {
+        "events": 717,
+        "fixtures": 137,
+        "mean_forecast": 0.6602026207279025,
+        "base_mean_forecast": 0.6810041735197326,
+        "observed_rate": 0.6513249651324965,
+        "slope": 1.5918256390825558,
+        "base_slope": 1.3404661334086132,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 3,
+          "mean_forecast": 0.29974786398578107,
+          "observed_rate": 0.0,
+          "z": 1.1332127565728392,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 5,
+          "mean_forecast": 0.385931173602016,
+          "observed_rate": 0.0,
+          "z": 1.7726843349134143,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 37,
+          "mean_forecast": 0.47300393549735814,
+          "observed_rate": 0.32432432432432434,
+          "z": 1.8114077253357286,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 151,
+          "mean_forecast": 0.5601906269737248,
+          "observed_rate": 0.5165562913907285,
+          "z": 1.080231112927293,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 257,
+          "mean_forecast": 0.6482958081089311,
+          "observed_rate": 0.6498054474708171,
+          "z": 0.050683242753220614,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 217,
+          "mean_forecast": 0.7492078147165232,
+          "observed_rate": 0.7741935483870968,
+          "z": 0.8491097429380219,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 45,
+          "mean_forecast": 0.8310081013820015,
+          "observed_rate": 0.8888888888888888,
+          "z": 1.0361082141840312,
+          "bar": 2.5758293035489004,
+          "fails": false
+         },
+         {
+          "band_lower": 0.9,
+          "n": 2,
+          "mean_forecast": 0.9304831379165434,
+          "observed_rate": 1.0,
+          "z": 0.3865501305866753,
+          "bar": 2.5758293035489004,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       },
+       "ah_zero_minus": {
+        "events": 520,
+        "fixtures": 188,
+        "mean_forecast": 0.6182372852494766,
+        "base_mean_forecast": 0.63396560696412,
+        "observed_rate": 0.6596153846153846,
+        "slope": 1.076559388348619,
+        "base_slope": 0.8948976645755127,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 7,
+          "mean_forecast": 0.28290087242046297,
+          "observed_rate": 0.14285714285714285,
+          "z": 0.82263265980368,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 12,
+          "mean_forecast": 0.3560725089173973,
+          "observed_rate": 0.5833333333333334,
+          "z": 1.6440972205081754,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 56,
+          "mean_forecast": 0.4584472742384468,
+          "observed_rate": 0.5178571428571429,
+          "z": 0.8922520099814558,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 147,
+          "mean_forecast": 0.5569249544429486,
+          "observed_rate": 0.5850340136054422,
+          "z": 0.6860693102166281,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 159,
+          "mean_forecast": 0.6501956120592255,
+          "observed_rate": 0.6666666666666666,
+          "z": 0.4354971583792432,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 125,
+          "mean_forecast": 0.7431039856961887,
+          "observed_rate": 0.816,
+          "z": 1.8653284377321102,
+          "bar": 2.497705474412374,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 14,
+          "mean_forecast": 0.815721137562063,
+          "observed_rate": 0.8571428571428571,
+          "z": 0.3997454439501347,
+          "bar": 2.497705474412374,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "win": {
+        "events": 106,
+        "fixtures": 106,
+        "mean_forecast": 0.5892172560480445,
+        "base_mean_forecast": 0.6002494246301315,
+        "observed_rate": 0.6415094339622641,
+        "slope": 0.8788740812064106,
+        "base_slope": 0.6990559584712099,
+        "judged": true,
+        "slope_passes": true,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.281063405090661,
+          "observed_rate": 0.0,
+          "z": 0.6252545438627716,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 3,
+          "mean_forecast": 0.34523668192414064,
+          "observed_rate": 1.0,
+          "z": 2.385307264425712,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 13,
+          "mean_forecast": 0.4535894514837947,
+          "observed_rate": 0.5384615384615384,
+          "z": 0.6146749960320221,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 45,
+          "mean_forecast": 0.5554193129683461,
+          "observed_rate": 0.5555555555555556,
+          "z": 0.0018392186168443459,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 25,
+          "mean_forecast": 0.6487428111913696,
+          "observed_rate": 0.68,
+          "z": 0.32739423714991805,
+          "bar": 1.959963984540054,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 19,
+          "mean_forecast": 0.7384817609252893,
+          "observed_rate": 0.8421052631578947,
+          "z": 1.0278131939993378,
+          "bar": 1.959963984540054,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": true
+       },
+       "dc": {
+        "events": 202,
+        "fixtures": 126,
+        "mean_forecast": 0.642685801215308,
+        "base_mean_forecast": 0.6614221910100851,
+        "observed_rate": 0.6287128712871287,
+        "slope": 1.6780629792902408,
+        "base_slope": 1.4065358316880707,
+        "judged": true,
+        "slope_passes": false,
+        "bands": [
+         {
+          "band_lower": 0.2,
+          "n": 1,
+          "mean_forecast": 0.29974786398578107,
+          "observed_rate": 0.0,
+          "z": 0.6542606900564466,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.3,
+          "n": 2,
+          "mean_forecast": 0.3858413257399773,
+          "observed_rate": 0.0,
+          "z": 1.1209314990297459,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.4,
+          "n": 9,
+          "mean_forecast": 0.4743636317373184,
+          "observed_rate": 0.2222222222222222,
+          "z": 1.5148409452275347,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.5,
+          "n": 54,
+          "mean_forecast": 0.5574741329129745,
+          "observed_rate": 0.5185185185185185,
+          "z": 0.5763486058765493,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.6,
+          "n": 75,
+          "mean_forecast": 0.6476912345872868,
+          "observed_rate": 0.6666666666666666,
+          "z": 0.34401435993100676,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.7,
+          "n": 59,
+          "mean_forecast": 0.7482416652934313,
+          "observed_rate": 0.7796610169491526,
+          "z": 0.5560455280349621,
+          "bar": 2.3939797998185104,
+          "fails": false
+         },
+         {
+          "band_lower": 0.8,
+          "n": 2,
+          "mean_forecast": 0.8275623103655319,
+          "observed_rate": 0.5,
+          "z": 1.2262879875939061,
+          "bar": 2.3939797998185104,
+          "fails": false
+         }
+        ],
+        "failing_bands": [],
+        "passes": false
+       }
+      },
+      "passes": false
+     },
+     "competitions": {
+      "UCL": {
+       "log_loss": {
+        "events": 763,
+        "weeks": 6,
+        "mean_gain": -0.00386926415893275,
+        "interval_95": [
+         -0.012346202717097098,
+         0.0037304010623035923
+        ],
+        "interval_bonferroni": [
+         -0.012346202717097098,
+         0.0037304010623035923
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 337,
+         "observed": 0.5905044510385756,
+         "CE3n": 0.6772377079141059,
+         "CE3n-xg-NL": 0.6576410451720983
+        },
+        "ah_zero_minus": {
+         "events": 272,
+         "observed": 0.6544117647058824,
+         "CE3n": 0.6171200825099921,
+         "CE3n-xg-NL": 0.6026245665006065
+        },
+        "dc": {
+         "events": 97,
+         "observed": 0.5773195876288659,
+         "CE3n": 0.6626928266304379,
+         "CE3n-xg-NL": 0.6447678017653273
+        },
+        "win": {
+         "events": 57,
+         "observed": 0.631578947368421,
+         "CE3n": 0.5725046074138537,
+         "CE3n-xg-NL": 0.564874876117116
+        }
+       }
+      },
+      "UEL": {
+       "log_loss": {
+        "events": 782,
+        "weeks": 6,
+        "mean_gain": -0.0006875262124415287,
+        "interval_95": [
+         -0.0068421571845835305,
+         0.004730348838224729
+        ],
+        "interval_bonferroni": [
+         -0.0068421571845835305,
+         0.004730348838224729
+        ]
+       },
+       "levels": {
+        "ah_plus": {
+         "events": 380,
+         "observed": 0.7052631578947368,
+         "CE3n": 0.684344433806828,
+         "CE3n-xg-NL": 0.6624743337866026
+        },
+        "ah_zero_minus": {
+         "events": 248,
+         "observed": 0.6653225806451613,
+         "CE3n": 0.6524413434621957,
+         "CE3n-xg-NL": 0.6353609122643664
+        },
+        "dc": {
+         "events": 105,
+         "observed": 0.6761904761904762,
+         "CE3n": 0.6602483657227116,
+         "CE3n-xg-NL": 0.6407624292786238
+        },
+        "win": {
+         "events": 49,
+         "observed": 0.6530612244897959,
+         "CE3n": 0.6325240079225366,
+         "CE3n-xg-NL": 0.6175339020901454
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "ah_all_combined": {
+  "CE3n-xg": {
+   "fixtures": 426,
+   "weeks": 24,
+   "mean_gain": -0.0019505510480676749,
+   "interval_95": [
+    -0.004590424599314213,
+    0.0005046334083415307
+   ],
+   "clear_of_zero": false
+  },
+  "CE3n-NL": "equal to CE3n",
+  "CE3n-xg-NL": "equal to CE3n-xg"
+ },
+ "diagnostics": {
+  "fixtures": 192,
+  "skipped": {
+   "no domestic identity": 234
+  },
+  "features": {
+   "rest:days_since_last_match": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.08665890535089657,
+    "interval_95": [
+     -0.19090255776554824,
+     0.028839498887787224
+    ]
+   },
+   "rest:matches_last_7_days": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.031098526218232843,
+    "interval_95": [
+     -0.2417370423543603,
+     0.1746115558700903
+    ]
+   },
+   "rest:matches_last_14_days": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.006150463018016282,
+    "interval_95": [
+     -0.1859622752893777,
+     0.17500405342460795
+    ]
+   },
+   "rest:travel_100km": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": 0.13474337602683037,
+    "interval_95": [
+     -0.01900621065696858,
+     0.2884343965489273
+    ]
+   },
+   "rest:european_away_trip": {
+    "fixtures": 172,
+    "missing_or_stale": 20
+   },
+   "team:possession": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.010490964864137028,
+    "interval_95": [
+     -0.1463712206746171,
+     0.1322218738339982
+    ]
+   },
+   "team:pass_accuracy_pct": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": 0.029728522971371532,
+    "interval_95": [
+     -0.0928872256081203,
+     0.1514531002723707
+    ]
+   },
+   "team:passes_final_third": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.03263770201338297,
+    "interval_95": [
+     -0.16351420238595538,
+     0.09353971871926331
+    ]
+   },
+   "team:duels_won_share": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.002311990330600226,
+    "interval_95": [
+     -0.1288634058022264,
+     0.11884344124987505
+    ]
+   },
+   "team:tackles": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": 0.01882412812176903,
+    "interval_95": [
+     -0.10258885870696188,
+     0.1337629037808248
+    ]
+   },
+   "team:interceptions": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.011047534224968205,
+    "interval_95": [
+     -0.13914996860151516,
+     0.12887194425083362
+    ]
+   },
+   "team:clearances": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.037145729828005514,
+    "interval_95": [
+     -0.1738798723236014,
+     0.09891324712480187
+    ]
+   },
+   "team:xg_diff_first_half": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.04819346564036798,
+    "interval_95": [
+     -0.17751066945597108,
+     0.09561607307612043
+    ]
+   },
+   "team:xg_diff_second_half": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": 0.010972948738568243,
+    "interval_95": [
+     -0.15155914819220384,
+     0.17423112779414596
+    ]
+   },
+   "team:late_swing": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.08072227762595048,
+    "interval_95": [
+     -0.25600856761759955,
+     0.0937848768377236
+    ]
+   },
+   "shots:inside_box_share_for": {
+    "fixtures": 132,
+    "missing_or_stale": 60,
+    "correlation": 0.03340109375126975,
+    "interval_95": [
+     -0.12353233787814662,
+     0.2251446377649197
+    ]
+   },
+   "shots:inside_box_share_against": {
+    "fixtures": 132,
+    "missing_or_stale": 60,
+    "correlation": -0.04911699057203588,
+    "interval_95": [
+     -0.26933407558729183,
+     0.15197316215389509
+    ]
+   },
+   "shots:xg_per_shot_for": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": 0.02948422576743335,
+    "interval_95": [
+     -0.11080637899961476,
+     0.1674164623833079
+    ]
+   },
+   "shots:xg_per_shot_against": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.01153633791875352,
+    "interval_95": [
+     -0.16858686836518086,
+     0.13197881121715807
+    ]
+   },
+   "shots:set_piece_xg_share_for": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.0014811634101792182,
+    "interval_95": [
+     -0.14311600451058407,
+     0.13853852852868528
+    ]
+   },
+   "shots:set_piece_xg_share_against": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.047634795688367516,
+    "interval_95": [
+     -0.16502471154042445,
+     0.08465930416367758
+    ]
+   },
+   "shots:header_share_for": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.007243009765207034,
+    "interval_95": [
+     -0.09770930677269413,
+     0.08198635412804998
+    ]
+   },
+   "shots:header_share_against": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": 0.039474220990758334,
+    "interval_95": [
+     -0.07862051927295881,
+     0.1606698689309294
+    ]
+   },
+   "shots:fast_break_share_for": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.014515669080093377,
+    "interval_95": [
+     -0.17138376467969132,
+     0.14147621584829112
+    ]
+   },
+   "shots:fast_break_share_against": {
+    "fixtures": 172,
+    "missing_or_stale": 20,
+    "correlation": -0.011884886289653993,
+    "interval_95": [
+     -0.20986579757027005,
+     0.16918476581935288
+    ]
+   }
+  }
+ },
+ "leakage_checks": {
+  "events_or_fit_rows_on_or_after_2025_01_21": 0,
+  "european_holdout_rows": 0,
+  "factor_rows_on_or_after_2025_01_21": 0,
+  "calibration_fit_events_on_or_after_2024_07_01": 0,
+  "odds_or_market_inputs_read": 0
+ },
+ "choice": {
+  "candidates": {
+   "CE3n-xg": {
+    "combined_gain": -0.0026154652875142385,
+    "period_gains": {
+     "development": -0.004159447261511261,
+     "validation": -0.0006567567638675317
+    },
+    "1_combined_positive": false,
+    "2_no_period_below_floor": false,
+    "3_calibration_combined": false,
+    "qualifies": false
+   },
+   "CE3n-NL": {
+    "combined_gain": -0.0035122022201709096,
+    "period_gains": {
+     "development": -0.00513822670761906,
+     "validation": -0.0014494138736347458
+    },
+    "1_combined_positive": false,
+    "2_no_period_below_floor": false,
+    "3_calibration_combined": false,
+    "qualifies": false
+   },
+   "CE3n-xg-NL": {
+    "combined_gain": -0.005916428904689641,
+    "period_gains": {
+     "development": -0.008799586356909302,
+     "validation": -0.002258831101226513
+    },
+    "1_combined_positive": false,
+    "2_no_period_below_floor": false,
+    "3_calibration_combined": false,
+    "qualifies": false
+   }
+  },
+  "qualified": [],
+  "chosen": null,
+  "outcome": "CE3n stays"
+ }
+}
