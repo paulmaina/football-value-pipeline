@@ -81,7 +81,7 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 self.assertTrue({'Home win','Away win','Double Chance 1X','Double Chance X2'}.issubset(summary['eligible_markets']))
                 for excluded in ('Draw', 'Double Chance 12', 'Over 1.5'):
                     self.assertNotIn(excluded,summary['eligible_markets'])
-                self.assertEqual(summary.get('value_rule'), 'local-research-profit-120-200-dc12-v3')  # floor 1.20, 24 Nov 2026
+                self.assertEqual(summary.get('value_rule'), 'local-research-no-loss-120-200-v1')  # Phase 12 A4, 8 Dec 2026
                 # The pipeline writes the master shortlist beside the other lists and records it in the summary.
                 # Since 28 Nov 2026 (live "previous") the live master_shortlist.csv is the previous master (rule
                 # master-new-fill-rule-v4; every nominated offer, its picks SHORTLISTED, one per match, at most 15),

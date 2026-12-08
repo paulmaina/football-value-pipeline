@@ -41,6 +41,8 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+import research_rule_review
+
 from price_edge_shortlist import POLICY, TAGS
 from price_edge_cagey_shortlist import (POLICY as CAGEY_POLICY, MONITOR_FILE, MONITOR_LINES, MONITOR_VERSION,
                                         BOOK_COLUMNS, usable_quote)
@@ -1605,6 +1607,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # The market ratio's rollback rule (since 7 Dec 2026): ratio master minus the previous master replayed.
         **({'ratio_rollback': ratio_rollback(ratio, ratio_baseline, ratio_runs, 'on'),
             'ratio_by_group': ratio_by_group(ratio)} if ratio_on else {}),
+        # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
+        'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1912,6 +1916,9 @@ def report(summary: dict) -> str:
         lines += [f"> **{ROLLBACK_TRIGGERED}** (master market ratio): {ratio_back['message']}", '']
     if strong_back.get('triggered'):  # the strong release's rollback rule, likewise
         lines += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
+    rule_review = summary.get('research_rule_review') or {}
+    if rule_review.get('switch_back'):  # the no-loss rule's review: at the top, never acted on automatically
+        lines += [f"> **{research_rule_review.SWITCH_BACK}** (research shortlist): {rule_review['message']}", '']
     fallback = summary.get('totals_line_fallback_review') or {}
     if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
         lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
@@ -1955,6 +1962,7 @@ def report(summary: dict) -> str:
     lines += previous_master_report(summary)
     lines += ratio_report(summary)
     lines += lucky_report(summary)
+    lines += research_rule_review.markdown(summary.get('research_rule_review'))
     import master_heads_up
     lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))
     released = summary.get('live_master_list', 'old') == 'new'
