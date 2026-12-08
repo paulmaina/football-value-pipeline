@@ -1,6 +1,6 @@
 {
   "league": "La Liga",
-  "training_matches": 2050,
+  "training_matches": 2051,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "be848b07e39fa88972f7c8747a3275abac788a088a568c6842d5708ddfbc7d06",
-  "training_as_of_utc": "2026-12-08T01:19:35.683824+00:00",
+  "training_sha256": "a037faaf8442af507f86c2828202881772d153d8a007f3d9159f10404ff014aa",
+  "training_as_of_utc": "2026-12-08T16:35:56.752995+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 150,
-    "bbs_added_results": 9,
+    "bbs_confirmed_rows": 151,
+    "bbs_added_results": 0,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -54,31 +54,31 @@
       ],
       "max_goal_rate_ratio": 1.25
     },
-    "shot_matches": 2041,
+    "shot_matches": 2051,
     "tune_start_date": "2025-12-09",
     "audit_start_date": "2026-06-09",
     "training_shot_matches": 1672,
     "tuning_matches": 228,
-    "audit_matches": 133,
-    "audit_matchdays": 58,
+    "audit_matches": 143,
+    "audit_matchdays": 62,
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7926029916007861,
-    "audit_candidate_poisson_score": 0.7979709433470923,
-    "audit_gain": -0.005367951746306221,
-    "audit_gain_lower95": -0.015759626686500102,
+    "audit_baseline_poisson_score": 0.7763401821893328,
+    "audit_candidate_poisson_score": 0.7813612170078512,
+    "audit_gain": -0.005021034818518455,
+    "audit_gain_lower95": -0.015208715530056005,
     "audit_baseline_briers": [
-      0.5605592024193569,
-      0.18077185026188855,
-      0.2004743698933385,
-      0.24708070773088234
+      0.5589616442217639,
+      0.17317443325976528,
+      0.20543626255179492,
+      0.24507340706944436
     ],
     "audit_candidate_briers": [
-      0.5683500108386188,
-      0.17997444521070588,
-      0.20310790495777825,
-      0.24415831338635757
+      0.5667925183935948,
+      0.17202753057497577,
+      0.20807101291607696,
+      0.24192740507820465
     ],
     "audit_brier_order": [
       "1x2",
@@ -92,12 +92,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-06",
+  "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1883.9924734454182,
-  "base": 0.11382882137955685,
-  "home_adv": 0.25479099586702875,
-  "rho": -0.029530371814995602,
+  "objective": 1887.1332718832657,
+  "base": 0.11653517620817984,
+  "home_adv": 0.25788647951638394,
+  "rho": -0.029855797357073575,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -106,16 +106,16 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 29,
-    "matches": 2050,
+    "matches": 2051,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-06"
+    "last_match_date": "2026-12-07"
   },
   "training_data_health": {
-    "training_end": "2026-12-06",
-    "days_since_latest_result": 2,
+    "training_end": "2026-12-07",
+    "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
