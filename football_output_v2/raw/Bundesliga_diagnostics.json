@@ -10,8 +10,8 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "88db3703ff074b6049be7a4882bea3edb3b093d34c4c83b26ba0d5af391ba7b5",
-  "training_as_of_utc": "2026-12-07T17:32:19.805654+00:00",
+  "training_sha256": "cc14d36eac49a31c1f8341106839d580f23c68a06dfc4a3844e3d4089d847031",
+  "training_as_of_utc": "2026-12-08T01:19:39.797892+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 108,
     "bbs_added_results": 9,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-07",
+    "cutoff_date": "2026-12-08",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1628,
-    "tune_start_date": "2025-12-08",
-    "audit_start_date": "2026-06-08",
+    "tune_start_date": "2025-12-09",
+    "audit_start_date": "2026-06-09",
     "training_shot_matches": 1340,
     "tuning_matches": 189,
     "audit_matches": 91,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7146187422401233,
-    "audit_candidate_poisson_score": 0.700249811089687,
-    "audit_gain": 0.01436893115043636,
-    "audit_gain_lower95": -0.006522613092624649,
+    "audit_baseline_poisson_score": 0.7145866092679931,
+    "audit_candidate_poisson_score": 0.7002271244129352,
+    "audit_gain": 0.014359484855057891,
+    "audit_gain_lower95": -0.00653034067783454,
     "audit_baseline_briers": [
-      0.5918967041280226,
-      0.15684000335194662,
-      0.2785291199859946,
-      0.23858228370227663
+      0.5918774524474407,
+      0.1568323905871565,
+      0.2785098262563668,
+      0.2385897262073632
     ],
     "audit_candidate_briers": [
-      0.5885700207954315,
-      0.15494496770114108,
-      0.2721214781953909,
-      0.2394903506304676
+      0.5885540240906135,
+      0.15494008256590797,
+      0.2721070369107728,
+      0.23949600436967058
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1632.015094087429,
-  "base": 0.2419007902062911,
-  "home_adv": 0.2396750153863531,
-  "rho": -0.07525367404392329,
+  "objective": 1631.2505910920584,
+  "base": 0.2418987827096799,
+  "home_adv": 0.2396567326462966,
+  "rho": -0.07523274918761567,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,19 +114,52 @@
   },
   "training_data_health": {
     "training_end": "2026-12-06",
-    "days_since_latest_result": 1,
+    "days_since_latest_result": 2,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [],
+  "fixture_sources": [
+    "football-data.org"
+  ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 1,
+  "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
+  "over_1_5_in_window_quote_fixtures": 0,
+  "additional_odds_coverage_mode": "all",
+  "additional_odds_coverage": [
+    {
+      "fixture_id": "fdorg:565888",
+      "event_id": null,
+      "home_team": "Hamburger SV",
+      "away_team": "FC Schalke 04",
+      "kickoff_utc": "2026-12-11T19:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    }
+  ],
+  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_unrequested_linked_fixtures": 0,
+  "additional_event_odds_hard_cap_applies": false,
+  "additional_event_odds_calls_this_league": 0,
+  "totals_anchor_fixtures": {
+    "NOT_ANCHORED_NO_PINNACLE": 1
+  },
+  "shot_features_applied_fixtures": 0,
+  "goal_rate_features_used": {
+    "none": 1
+  },
+  "legacy_comparison_status": {
+    "None": 1
+  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

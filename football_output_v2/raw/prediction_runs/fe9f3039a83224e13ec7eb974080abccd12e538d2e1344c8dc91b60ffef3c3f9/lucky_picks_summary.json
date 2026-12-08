@@ -1,0 +1,100 @@
+{
+  "version": "lucky-picks-v1",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-08T01:20:38.546523+00:00",
+  "master_version": "master-market-ratio-v1-live-v19",
+  "seed": "348df3a0fe342e3f192b74a610124cd207b745e859055e8ed681568a2b622bff",
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 9,
+  "master_picks_by_group": {
+    "asian_handicap": 9,
+    "other": 0
+  },
+  "drawn": 6,
+  "filled_from_other_group": 2,
+  "weights": "equal",
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-08T20:00:00+00:00",
+      "league": "UEFA Champions League",
+      "home_team": "Napoli",
+      "away_team": "Club Brugge",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.4098
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 6.0,
+      "kickoff_utc": "2026-12-08T20:00:00+00:00",
+      "league": "UEFA Champions League",
+      "home_team": "Aston Villa",
+      "away_team": "Paris Saint-Germain",
+      "market": "Asian Handicap Home +1.25",
+      "offered_decimal_odds": 1.4274
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 8.0,
+      "kickoff_utc": "2026-12-08T20:00:00+00:00",
+      "league": "UEFA Champions League",
+      "home_team": "Manchester United",
+      "away_team": "RB Leipzig",
+      "market": "Asian Handicap Away +1.25",
+      "offered_decimal_odds": 1.4274
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-08T17:45:00+00:00",
+      "league": "UEFA Champions League",
+      "home_team": "Villarreal",
+      "away_team": "Sabah FK",
+      "market": "Asian Handicap Away +3.25",
+      "offered_decimal_odds": 1.369
+    },
+    {
+      "draw_order": 5,
+      "group": "asian_handicap",
+      "place": "other",
+      "filled_from_other_group": true,
+      "master_rank": 3.0,
+      "kickoff_utc": "2026-12-08T20:00:00+00:00",
+      "league": "UEFA Champions League",
+      "home_team": "AS Roma",
+      "away_team": "Sporting CP",
+      "market": "Asian Handicap Away +2.25",
+      "offered_decimal_odds": 1.3003
+    },
+    {
+      "draw_order": 6,
+      "group": "asian_handicap",
+      "place": "other",
+      "filled_from_other_group": true,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-08T20:00:00+00:00",
+      "league": "UEFA Champions League",
+      "home_team": "Bayern Munich",
+      "away_team": "Slavia Prague",
+      "market": "Asian Handicap Home -1.75",
+      "offered_decimal_odds": 1.4348
+    }
+  ]
+}

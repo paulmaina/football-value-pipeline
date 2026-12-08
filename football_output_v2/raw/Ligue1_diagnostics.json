@@ -10,8 +10,8 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "e5849663a202f7537bd2e9884c392ffff738251bfb282925f6472b6645c63419",
-  "training_as_of_utc": "2026-12-07T17:32:25.882164+00:00",
+  "training_sha256": "2c4dd772e2a9ac98b02e18118dc31fb8d8a79764cee476352721cb16b2b63fcc",
+  "training_as_of_utc": "2026-12-08T01:19:47.283463+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 117,
     "bbs_added_results": 9,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-07",
+    "cutoff_date": "2026-12-08",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1786,
-    "tune_start_date": "2025-12-08",
-    "audit_start_date": "2026-06-08",
+    "tune_start_date": "2025-12-09",
+    "audit_start_date": "2026-06-09",
     "training_shot_matches": 1507,
     "tuning_matches": 171,
     "audit_matches": 103,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8393027443701302,
-    "audit_candidate_poisson_score": 0.8348945105245461,
-    "audit_gain": 0.004408233845584086,
-    "audit_gain_lower95": -0.001706773408416404,
+    "audit_baseline_poisson_score": 0.8392688990301672,
+    "audit_candidate_poisson_score": 0.8348198628615212,
+    "audit_gain": 0.004449036168646003,
+    "audit_gain_lower95": -0.0016872660006568194,
     "audit_baseline_briers": [
-      0.5761934068017877,
-      0.16067105525225112,
-      0.23238322634449038,
-      0.2417136447250443
+      0.5761730902377408,
+      0.1606430869283805,
+      0.2324042216614265,
+      0.2417112885568125
     ],
     "audit_candidate_briers": [
-      0.5760586982952335,
-      0.15958473718959867,
-      0.2297574796895349,
-      0.24014758970980635
+      0.5760486633478971,
+      0.15957690074423042,
+      0.22975043411393076,
+      0.24010532332575532
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1626.5618941256364,
-  "base": 0.20463749795058667,
-  "home_adv": 0.18422888331833967,
-  "rho": -0.03901940690737768,
+  "objective": 1625.7998741131096,
+  "base": 0.20468620867377918,
+  "home_adv": 0.1842356110997891,
+  "rho": -0.03904112385980523,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,19 +114,52 @@
   },
   "training_data_health": {
     "training_end": "2026-12-06",
-    "days_since_latest_result": 1,
+    "days_since_latest_result": 2,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [],
+  "fixture_sources": [
+    "football-data.org"
+  ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 2,
+  "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
+  "over_1_5_in_window_quote_fixtures": 0,
+  "additional_odds_coverage_mode": "all",
+  "additional_odds_coverage": [
+    {
+      "fixture_id": "fdorg:559602",
+      "event_id": null,
+      "home_team": "AJ Auxerre",
+      "away_team": "Toulouse FC",
+      "kickoff_utc": "2026-12-11T19:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    }
+  ],
+  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_unrequested_linked_fixtures": 0,
+  "additional_event_odds_hard_cap_applies": false,
+  "additional_event_odds_calls_this_league": 0,
+  "totals_anchor_fixtures": {
+    "NOT_ANCHORED_NO_PINNACLE": 1
+  },
+  "shot_features_applied_fixtures": 0,
+  "goal_rate_features_used": {
+    "none": 1
+  },
+  "legacy_comparison_status": {
+    "None": 1
+  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
