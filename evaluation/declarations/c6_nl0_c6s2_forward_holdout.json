@@ -1,0 +1,79 @@
+{
+  "candidates": ["C6-NL0", "C6S2"],
+  "baseline": "C6",
+  "holdout_period": "eight-leagues-from-2026-10-11-v1",
+  "holdout": "First forward holdout (evaluation_harness_config.json forward_holdout): every match of the eight domestic leagues (EPL, LaLiga, Bundesliga, Serie A, Ligue 1, Eredivisie, Primeira Liga, Super Lig) played from 11 Oct 2026 to the period's end, evaluation_harness.forward_end: the day after the last match of these leagues in the cached football-data.co.uk files when the run starts, and never later than 2 Dec 2026, the start of forward holdout 2 (so matches up to 1 Dec 2026 at most), with valid Bet365 pre-match prices. The run's config is evaluation_harness.forward_run_config for this period (the forward period is the run's holdout phase; the spent 16 Jan - 10 Oct holdout is retrospective, training and fits only). Recorded in evaluation/forward_holdout_ledger.json, one entry per model, never in evaluation/holdout_ledger.json. Forward holdout 2 and the European holdout are not read.",
+  "primary_metric": "no-loss log loss",
+  "event_set": "Fixed before scoring, as B2's and B8's events (evaluation/research_no_loss_model/domestic_rule.md, c6s_rule.md) on Bet365 prices. The holdout fixtures are built as evaluation_harness.master_league builds a match (evaluate_league's master rows, keep = MASTER_CANDIDATES), in the forward run with the holdout phase included; only fixtures of the holdout phase are scored. Every such fixture that C6 and C6F2xg forecast and with valid Bet365 home/draw/away and main Asian handicap prices gets step A3's support offers (scripts/research_no_loss_support.ladder_offers, Phase 11 step 2b's live-like ladder, rule cagey-events-v1's lines): home win and away win at Bet365's price and the main AH line, both sides, at Bet365's price (real quotes); every other AH line within one goal of the main line, quarters, both sides, and Double Chance 1X and X2, priced from M (Bet365 with its margin removed) divided by 1 + live Pinnacle's margin at that distance from the main line (research_no_loss_support.LIVE_MARGINS). An event is every such offer priced in (1.20, 2.00]; its outcome is 1 when the bet's net settlement is not negative (a push counts), from the final score. Prices only decide which bets are events; no price enters any model.",
+  "baseline_definition": "C6, the live domestic research model's harness form (research v5): C's goal rates on C6's grid, both walk-forward per 14-day fold window on every result before the fold origin (evaluation_harness.c6_walk_forward), as in the harness's forward runs. Its no-loss probability is the score grid's chance that the bet's net settlement is not negative.",
+  "candidate_definitions": {
+    "C6-NL0": "Exactly as in Phase 12 steps B7 and B8 (research_no_loss_calibration.py, no-loss-calibration-level-v1): C6's no-loss probability p moved by one intercept per line family, p' = sigmoid(a_f + logit p), p clipped to [1e-6, 1 - 1e-6], slope fixed at 1. Families from the bet's identity: ah_plus (AH lines above 0), ah_zero_minus (AH 0 and minus lines), win (home and away win), dc (1X and X2). Intercepts frozen below. Reads no odds.",
+    "C6S2": "C6S (evaluation/research_no_loss_model/c6s_rule.md, c6s-v1) unchanged except the win family, which is level-only (c6s2-v1, calibration no-loss-calibration-shrunk-win-level-v1; Paul, 8 Dec 2026, a deliberate post-hoc fix). (1) Goal rates blended per side, (1 - w) C6 + w C6F2xg, with w = 0.80 frozen, where both teams have fresh FotMob features at the match day (C6F2xg's rates: C's rates adjusted by the xG family, research_fotmob_v2, coefficients frozen at their development fit, below); C6's rates otherwise (the C6 fallback). The blended rates are priced on C6's grid of the fixture's fold window (C6's own (rho, delta) and slope, walk-forward as for C6). FotMob features come from the compact export through evaluation_harness.fotmob_feature_builder for the forward run (store matches before the run end only; the scoring run keeps the holdout phase, as a forward run's candidates read their own period's earlier results), without any stored match of the European holdout (scripts/fotmob_phase10_candidates.locked_european), from matches finished before the match day. (2) No-loss calibration per line family and group (blend or C6 fallback), logit p' = a + b logit p, with the frozen a and b below: on ah_plus, ah_zero_minus and dc b is the shrunk slope (1 + k(b_fit - 1), k = 1, bounded to [0.85, 1.25]; every one at 0.85), on win b = 1 with its own intercept; the fallback group's win family is the identity (under 500 events). Reads no odds."
+  },
+  "frozen_parameters": {
+    "source": "evaluation/research_no_loss_model/c6s2_frozen_parameters.json (sha256 e648cb2a6f00c184706ca9dadd9fe3b14f7c16a2e79afc3babba4f9d90db0e45), fitted on development plus validation: every B2 event of a fixture before 16 Jan 2026, 72,478 events; written before any holdout row is read and never refitted on the holdout. The scorer reads that file and refuses to score if its sha256 differs.",
+    "C6-NL0": {
+      "version": "no-loss-calibration-level-v1",
+      "intercepts": {"ah_plus": 0.013378365641700515, "ah_zero_minus": 0.19881329041533935, "win": 0.19797797816554483, "dc": 0.09931560204772891},
+      "slope": 1.0,
+      "events": {"ah_plus": 41587, "ah_zero_minus": 19699, "win": 3482, "dc": 7710}
+    },
+    "C6S2": {
+      "version": "c6s2-v1",
+      "calibration_version": "no-loss-calibration-shrunk-win-level-v1",
+      "w": 0.8,
+      "k": 1.0,
+      "groups": {
+        "blend": {
+          "ah_plus": {"a": 0.1582504482958998, "b": 0.85},
+          "ah_zero_minus": {"a": 0.17050370616129112, "b": 0.85},
+          "win": {"a": 0.09558264878538617, "b": 1.0},
+          "dc": {"a": 0.17272209122800544, "b": 0.85}
+        },
+        "c6_fallback": {
+          "ah_plus": {"a": 0.11906287128163592, "b": 0.85},
+          "ah_zero_minus": {"a": 0.2788280601978687, "b": 0.85},
+          "win": {"a": 0.0, "b": 1.0, "identity": true},
+          "dc": {"a": 0.24031027585335205, "b": 0.85}
+        }
+      },
+      "C6F2xg_fit": "the file's C6F2xg_fit: the development fit (rows before 1 Jul 2025, 4,717 matches; coefficients and feature scales), the coefficients research_fotmob_v2.walk_forward uses for every fold from 1 Jul 2025. The scorer applies exactly these coefficients and scales to every holdout fixture with fresh features (research_fotmob_v2.adjusted_rates, as the live replay does) and reports how many holdout folds of the forward run's own walk-forward differ from them (expected 0)."
+    }
+  },
+  "models_declared": 2,
+  "bonferroni": "Over the two models declared: intervals at 97.5% (alpha 0.025 per model). Pass condition 1 is a point estimate, so the intervals are reported, not deciding.",
+  "sample_minimum": {"fixtures": 300, "weeks": 6, "source": "benchmark_promotion_rules.json, promotion_review_gates (the domestic release gate); counted on the event set's fixtures"},
+  "measures": "For each model, on the holdout events that C6 and the model both forecast: (1) C6 minus model on mean no-loss log loss per event (positive = model better), whole calendar weeks resampled (2,000 samples, seed 136), 97.5% interval; (2) per line family, the model's level: mean forecast minus observed no-loss rate; (3) per line family, the slope b of the logistic fit of the outcome on logit p (B2's slope, research_no_loss_calibration.fit) for the model and for C6 on the same events (scripts/research_no_loss_model.c6s_check).",
+  "pass_conditions": {
+    "1_no_loss_log_loss": "C6 minus model on no-loss log loss is not negative (point estimate; exactly zero passes).",
+    "2_levels": "Every family's level is within 2 points of observed: |mean forecast - observed rate| <= 0.02.",
+    "3_slopes": "No family's slope is more than 0.05 further from 1 than C6's: |b - 1| <= |b_C6 - 1| + 0.05. A family without events, or whose slope cannot be fitted, fails.",
+    "sample_minimum": "At least 300 fixtures over at least 6 calendar weeks in the event set."
+  },
+  "outcomes": {
+    "both_pass": {
+      "conditions": "The sample minimum is met and C6-NL0 and C6S2 each meet conditions 1, 2 and 3.",
+      "decision": "C6S2 is preferred."
+    },
+    "only_c6_nl0_passes": {
+      "conditions": "The sample minimum is met, C6-NL0 meets conditions 1, 2 and 3 and C6S2 does not.",
+      "decision": "C6-NL0."
+    },
+    "only_c6s2_passes": {
+      "conditions": "The sample minimum is met, C6S2 meets conditions 1, 2 and 3 and C6-NL0 does not.",
+      "decision": "C6S2."
+    },
+    "neither_passes": {
+      "conditions": "Neither model meets every condition, or the sample minimum is not met.",
+      "decision": "C6 stays. Nothing live changes; the report is saved."
+    },
+    "release": "A pass changes nothing live by itself: whether anything goes live is Paul's decision. A release would replace C6's no-loss probabilities in the research shortlist only (rule local-research-no-loss-120-200-v1 unchanged), with the existing research rollback form; the cagey tier and the master rules are unchanged."
+  },
+  "reported_only": "No-loss Brier score (C6 minus model, 97.5%); AH all lines (C6-NL0's grid is C6's, so the same as C6's; C6S2's blended grid against C6's); per league; sample size (fixtures, events and weeks, by group for C6S2); levels and slopes per family for C6; the practical shortlist comparison on the holdout period, as in c6s_rule.md: (a) step A3's support setup on the holdout matches (Bet365 real quotes, the rest priced from M), the research shortlist with C6's, C6-NL0's and C6S2's no-loss probabilities, 15 picks per kickoff day: actual no-loss rate, strict win rate, return per bet, average odds, market mix, overlap with the cagey tier; (b) the saved live runs' value lists rebuilt in B8.2 (c6s_shortlist_live.json for C6 and C6-NL0, c6s2_shortlist_live.json for C6S2), graded on verified results for fixtures kicking off before 2 Dec 2026 only.",
+  "scoring_condition": "Scored once, after this file is committed and pushed (Paul approved scoring on 8 Dec 2026, with this declaration pushed before any holdout row is read), and only when scripts/forward_holdout_count.py (dates, teams and Bet365 prices only, no result column) shows at least 300 priced fixtures over at least 6 calendar weeks; otherwise nothing is scored and the count is reported. The scorer (scripts/research_no_loss_model.py --holdout, added after this file is pushed) implements exactly this file and records each model's score in evaluation/forward_holdout_ledger.json with this file's sha256. It may be checked on development or validation fixtures before the holdout run; it reads the holdout once.",
+  "known_before_scoring": "B7 and B8 on development and validation (evaluation/research_no_loss_model/level_report.md, c6s_report.md, c6s2_report.md). C6 minus C6-NL0 on no-loss log loss: development +0.00101 (95% +0.00002 to +0.00188), validation +0.00164 (+0.00025 to +0.00293). C6S2: development +0.0054 (+0.0034 to +0.0074), validation +0.0040 (+0.0002 to +0.0077); validation win level +1.2 points, slope 1.001 against C6's 1.036. C6S2 is a post-hoc fix of C6S, made after C6S's validation win slope (1.174) was read, so development and validation are not evidence for it. C6's levels 3.5 to 4.9 points low on AH 0 and minus lines and on wins. C9's score on this period (24 Nov 2026, 401 fixtures) reported C6's AH all lines and 1X2 calibration on these matches against C9; no no-loss figure of C6, C6-NL0, C6S or C6S2 on any match of the period has been computed. B8.2's live comparison rebuilt the saved live runs' value lists under C6, C6-NL0, C6S and C6S2 but read no outcome. The weekly reports grade the live value list (C6's probabilities under v3, and under the no-loss rule from 8 Dec 2026); they were not used to design C6-NL0, C6S2 or this test.",
+  "setup": "Paul, 8 Dec 2026 (docs/plan.md Phase 12 step B8; Decisions, \"C6S combined research model (8 Dec 2026)\" and \"C6S2 level-only wins (8 Dec 2026)\"): C6S and C6-NL0 compared with C6 under evaluation/research_no_loss_model/c6s_rule.md; C6-NL0 eligible, C6S not (validation win slope). Before scoring, Paul replaced C6S with C6S2 and asked for one declaration with C6-NL0 and C6S2, frozen on development plus validation, Bonferroni over 2, the same three holdout checks for each, C6S2 preferred if both pass. It replaces the unmerged C6-NL0-only draft (branch phase12-b8-c6nl0-declaration), which was never scored. The first forward holdout ledger holds C9 only.",
+  "declared_by": "Paul (decision, 8 Dec 2026), written by Claude Code",
+  "declared_at": "2026-12-08",
+  "notes": "Scored once; no rerun and no change to the setup after it. Then STOP with the result (B8.4); Paul decides whether anything goes live."
+}
