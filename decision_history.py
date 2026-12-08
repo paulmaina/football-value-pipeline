@@ -95,6 +95,29 @@ def write(frame, folder, run_stamp: str) -> Path:
     return path
 
 
+def recorded_for_run(history, manifest=None, generated_utc=None) -> Path | None:
+    """A run's own decision rows in ``history`` (raw/shortlist_history), or None.
+
+    The file the run's manifest (``run_manifest.json``) records, in either form; failing that, the first file stamped
+    at or after the run's generation clock and within 30 minutes of it (as the pipeline writes it right after its
+    lists and master; ``scripts/previous_master_replay.recorded_decisions``)."""
+    import pandas as pd
+    kept = {logical_name(path): path for path in files(history)}
+    if manifest is not None and Path(manifest).exists():
+        for name in json.loads(Path(manifest).read_bytes()).get('sha256', {}):
+            if name.startswith(FOLDER + '/') and logical_name(name) in kept:
+                return kept[logical_name(name)]
+    if generated_utc is None:
+        return None
+    generated = pd.Timestamp(generated_utc)
+    generated = generated.tz_localize('UTC') if generated.tzinfo is None else generated.tz_convert('UTC')
+    for name in sorted(kept):
+        when = pd.to_datetime(stamp(name), format='%Y%m%dT%H%M%S%fZ', utc=True)
+        if generated <= when <= generated + pd.Timedelta(minutes=30):
+            return kept[name]
+    return None
+
+
 def manifest_entries(root) -> list[tuple[Path, str, str]]:
     """(manifest, recorded name, recorded sha256) for every decision file a run manifest under ``root``
     (football_output_v2) records: each archived snapshot and each run bundle."""

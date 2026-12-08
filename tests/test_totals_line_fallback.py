@@ -504,7 +504,7 @@ class SwitchStateTests(unittest.TestCase):
         state = ma.switch_state(root / 'master_shortlist_config.json', root / 'research_config.json',
                                 root / 'cagey_correction_config.json')
         self.assertIs(state['cagey_totals_line_fallback'], True)
-        self.assertTrue(ma.switch_settings_text(state).endswith('totals-line fallback on'))
+        self.assertIn('totals-line fallback on', ma.switch_settings_text(state))  # the market ratio follows it (7 Dec 2026)
         # The release PR logged the switch, so a forecast run finds nothing changed.
         log = ma.read(root / ma.LOG)
         self.assertIsNone(ma.switch_event(ma.last(log, 'switches')['data']['state_after'], state))
