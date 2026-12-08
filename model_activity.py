@@ -363,6 +363,8 @@ def switch_state(master_config: Path | str, research_config: Path | str,
         state.update(cagey_domestic=cagey.get('domestic', 'D'), cagey_european=cagey.get('european', 'D'))
         if 'totals_line_fallback' in data:  # since 30 Nov 2026 (docs/plan.md Phase 3c)
             state['cagey_totals_line_fallback'] = data['totals_line_fallback']
+        if 'value_rule' in data:  # the research shortlist's rule (logged since Phase 12 step A4, 8 Dec 2026)
+            state['research_value_rule'] = data['value_rule']
     return state
 
 
@@ -514,6 +516,35 @@ def rule_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = Non
                  data={'decided': '2026-11-24', 'decision': EXCEPTION, 'rule': rule,
                        'versions': {'before': item['before'], 'after': item['after']},
                        'value_rule': summary.get('value_rule'), 'cagey_tier_rule': summary.get('cagey_tier_rule')})
+
+
+# Research (value) shortlist rules released by their live switch (cagey_correction_config.json value_rule), logged
+# once, by the first forecast run whose summary records the rule.
+VALUE_RULE_RELEASES = {
+    'local-research-no-loss-120-200-v1': {
+        'model': 'research shortlist: no-loss first (Phase 12 A4)', 'decided': '2026-12-07',
+        'before': 'local-research-profit-120-200-dc12-v3', 'after': 'local-research-no-loss-120-200-v1',
+        'details': ("The research (value) shortlist ranks by the research model's no-loss probability (P(net >= 0), a "
+                    "push counts), then expected return, then positive-return probability, then odds, then kickoff; "
+                    "home win, away win, 1X, X2 and Asian handicap only (no Over 1.5, no Double Chance 12); "
+                    "eligibility as v3; no thresholds, no EV gate, no filling. Paul's decision of 7 Dec 2026 (docs/plan.md "
+                    "Phase 12, a direct release without the release gate or a shadow list). The weekly price-edge "
+                    "report compares it with v3 replayed on the same runs (research_rule_review; 150 graded fixtures "
+                    "over 3 weeks; nothing switches automatically). Rolling back is setting cagey_correction_config.json "
+                    "value_rule to local-research-profit-120-200-dc12-v3. Takes effect with the merge of its PR.")},
+}
+
+
+def value_rule_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None) -> Optional[dict]:
+    """The release line of a research shortlist rule (VALUE_RULE_RELEASES), the first time a run records it."""
+    rule = summary.get('value_rule')
+    if rule not in VALUE_RULE_RELEASES or last(log, f'release:value_rule {rule}') is not None:
+        return None
+    item = VALUE_RULE_RELEASES[rule]
+    return event(RELEASE, item['model'], f'RELEASED ({EXCEPTION})', item['details'], key=f'release:value_rule {rule}',
+                 source=SOURCE_FORECAST, when=when,
+                 data={'decided': item['decided'], 'decision': EXCEPTION, 'value_rule': rule,
+                       'versions': {'before': item['before'], 'after': item['after']}})
 
 
 def master_release_event(log: Sequence[Mapping], state: Mapping, when: Any = None,
@@ -819,6 +850,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     rule_release = rule_release_event(log, summary, when)
     if rule_release is not None:
         events.append(rule_release)
+    value_release = value_rule_release_event(log, summary, when)
+    if value_release is not None:
+        events.append(value_release)
     events += stale_events(log, rows, when)
     events += master_events(summary, when)
     ucl = ucl_event(log, summary.get('ce3n_ucl_live_check'), when)
