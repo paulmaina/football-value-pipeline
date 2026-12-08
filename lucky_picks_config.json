@@ -13,7 +13,11 @@
   "seed": "sha256 of \"lucky-picks-v1|<the run's generation clock, canonical UTC>|<the master's version>\": the same run always draws the same six, a different run draws again.",
   "draw": "Each pick's key is sha256(seed, its kickoff, league, teams and market) read as u in (0, 1), raised to 1 / weight (weighted sampling without replacement). Highest keys first: the group draws (Asian handicap places, then the other group's), then the places filled from the other group. Draw order is that sequence.",
   "weights": {
-    "rule": "Equal weights by default. A Heads-up fact becomes a weight only if it passes Phase 10 step 6's reliability test and Paul approves it as a weight; it is then listed in by_fact as {\"<text the Heads-up cell contains>\": <weight > 0>}.",
-    "by_fact": {}
+    "decided": "Paul, 8 Dec 2026 (docs/plan.md, Phase 10 step 6 decision): xi_value and referee, the two Heads-up facts reliable on the master (evaluation/fotmob_phase10/reliability/), approved as Lucky_Picks weights in their 'favours the pick' direction. Display only: the master is unchanged.",
+    "rule": "Runs generated from from_utc: a master pick weighs 1 plus per_fact for each fact in facts_for that its recorded heads_up_for lists (2 if either favours it, 3 if both), otherwise 1; still drawn only from the run's master, 4 Asian handicap and 2 others, with the same seed. Earlier runs keep equal weights (lucky-picks-v1) and replay unchanged.",
+    "version": "lucky-picks-v2",
+    "from_utc": "2026-12-09T00:00:00Z",
+    "facts_for": ["xi_value", "referee"],
+    "per_fact": 1
   }
 }

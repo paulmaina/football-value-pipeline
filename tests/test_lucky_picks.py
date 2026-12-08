@@ -113,18 +113,82 @@ class SplitTest(unittest.TestCase):
 
 
 class WeightTest(unittest.TestCase):
-    def test_weights_are_empty_until_paul_approves_one(self):
+    """Paul, 8 Dec 2026 (Phase 10 step 6 decision): xi_value and referee, in their 'favours the pick' direction, weigh
+    a pick 2 if either favours it and 3 if both, from runs generated at weights.from_utc; earlier runs stay equal."""
+    AFTER = '2026-12-10T05:45:00Z'
+
+    def test_config_approves_xi_value_and_referee(self):
         config = lp.load_config()
-        self.assertEqual(config['weights']['by_fact'], {})
+        self.assertEqual(config['weights']['facts_for'], ['xi_value', 'referee'])
+        self.assertEqual(config['weights']['per_fact'], 1)
+        self.assertEqual(config['weights']['version'], 'lucky-picks-v2')
+        self.assertEqual(config['weights']['from_utc'], '2026-12-09T00:00:00Z')
+        self.assertIn('Paul, 8 Dec 2026', config['weights']['decided'])
         self.assertEqual(config['picks'], {'asian_handicap': 4, 'other': 2})
         self.assertIn('Paul, 7 Dec 2026', config['decided'])
 
-    def test_an_approved_weight_changes_the_odds_of_a_draw(self):
-        m = master(8, 0).assign(heads_up=['RED FLAG: x'] + ['No flags'] * 7)
-        config = {**lp.load_config(), 'weights': {'by_fact': {'RED FLAG': 0.05}}}
-        hits = sum('Home 0' in set(lp.draw(m, f'2026-10-{1 + d % 28:02d}T{d % 24:02d}:00:00Z', config).home_team)
-                   for d in range(200))
-        self.assertLess(hits, 200 * 6 / 8 * 0.5)
+    def test_weight_is_one_plus_each_approved_fact_for_the_pick(self):
+        config = lp.load_config()
+        cases = {'travel; xi_value': 2, 'xi_value; referee': 3, 'referee': 2, 'research; referee; xi_value': 3,
+                 'squad_gap; xg_form': 1, None: 1, float('nan'): 1, '': 1}
+        for value, expected in cases.items():
+            self.assertEqual(lp.weight({'heads_up_for': value}, config), expected, value)
+        # A fact against the pick never counts, nor does the Heads-up text alone.
+        self.assertEqual(lp.weight({'heads_up_against': 'xi_value; referee',
+                                    'heads_up': 'RED FLAG · − X XI weakened (0.70 of usual value)'}, config), 1)
+
+    def test_runs_before_from_utc_replay_with_equal_weights(self):
+        config = lp.load_config()
+        equal = {**config, 'weights': {}}
+        m = master(10, 5).assign(heads_up_for=['xi_value; referee', 'referee'] * 7 + ['xi_value'])
+        for clock in (CLOCK, '2026-12-08T05:45:00Z', '2026-12-08T23:59:59.999Z'):
+            out = lp.draw(m, clock, config)
+            self.assertEqual(drawn(out), drawn(lp.draw(m, clock, equal)))
+            self.assertTrue(out.lucky_version.eq('lucky-picks-v1').all())
+            self.assertEqual(lp.summary(out, m, clock, config)['weights'], 'equal')
+        self.assertTrue(lp.weighted('2026-12-09T00:00:00+00:00', config))
+        self.assertFalse(lp.weighted(None, config))
+
+    def test_a_weighted_run_keeps_the_seed_and_records_v2(self):
+        config = lp.load_config()
+        m = master(10, 5).assign(heads_up_for=['xi_value'] + [None] * 14)
+        out = lp.draw(m, self.AFTER, config)
+        self.assertTrue(out.lucky_version.eq('lucky-picks-v2').all())
+        self.assertTrue(out.lucky_seed.eq(lp.seed(self.AFTER, VERSION)).all())
+        self.assertEqual(list(out.lucky_group), ['asian_handicap'] * 4 + ['other'] * 2)
+        info = lp.summary(out, m, self.AFTER, config)
+        self.assertEqual(info['version'], 'lucky-picks-v2')
+        self.assertEqual(info['weights'], {'facts_for': ['xi_value', 'referee'], 'per_fact': 1})
+        weights = {p['home_team']: (p['weight'], p['facts_for']) for p in info['picks']}
+        self.assertTrue(all(w == ((2.0, ['xi_value']) if team == 'Home 0' else (1.0, []))
+                            for team, w in weights.items()))
+        # Without any approved fact for a pick, the weighted draw is the equal draw of the same run.
+        plain = master(10, 5)
+        self.assertEqual(drawn(lp.draw(plain, self.AFTER, config)), drawn(lp.draw(plain, self.AFTER, {**config, 'weights': {}})))
+
+    def test_favoured_picks_are_drawn_more_often(self):
+        config = lp.load_config()
+        m = master(8, 0).assign(heads_up_for=['xi_value; referee', 'referee'] + ['travel'] * 6)
+        counts = {f'Home {i}': 0 for i in range(8)}
+        runs = 600
+        for d in range(runs):
+            for team in lp.draw(m, pd.Timestamp(self.AFTER) + pd.Timedelta(hours=d), config).home_team:
+                counts[team] += 1
+        plain = [counts[f'Home {i}'] for i in range(2, 8)]
+        self.assertGreater(counts['Home 0'], counts['Home 1'])
+        self.assertGreater(counts['Home 1'], max(plain))
+        self.assertGreater(counts['Home 0'], 0.9 * runs)
+
+    def test_only_heads_up_facts_with_a_version_and_positive_weight(self):
+        config = lp.load_config()
+        with tempfile.TemporaryDirectory() as tmp:
+            for weights, message in ((dict(config['weights'], facts_for=['xi_value', 'not_a_fact']), 'Unknown'),
+                                     (dict(config['weights'], per_fact=0), 'positive'),
+                                     (dict(config['weights'], version='lucky-picks-v1'), 'own version')):
+                path = Path(tmp) / 'c.json'
+                path.write_text(json.dumps({**config, 'weights': weights}), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, message):
+                    lp.load_config(path)
 
 
 class WriteTest(unittest.TestCase):

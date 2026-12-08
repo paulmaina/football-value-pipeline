@@ -480,9 +480,15 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     s = book.sheet(LUCKY_TAB, xb.NAVY)
     config = lucky_picks.load_config()
     wanted = config['picks']
+    lucky = files.lucky
+    versions = set() if lucky is None or 'lucky_version' not in lucky.columns else set(lucky.lucky_version.dropna())
+    how = ('drawn at random with equal weights' if lucky_picks.VERSION in versions or not versions else
+           "drawn at random, each weighted 1 plus 1 for each of two Heads-up facts for it (the opponent's XI "
+           "weakened against its usual value; the referee's results leaning to the backed side), 2 for one, 3 for "
+           'both')
     s.title("Lucky_Picks: six picks drawn at random from this run's master shortlist",
             f"Run {run}. Display only: {wanted['asian_handicap']} of the master's Asian handicap picks and "
-            f'{wanted["other"]} of its home win, away win, 1X and X2 picks, drawn at random with equal weights; a '
+            f'{wanted["other"]} of its home win, away win, 1X and X2 picks, {how}; a '
             'short group is filled from the other group, and a master with fewer than six picks gives them all. The '
             'draw is seeded from the run, so this run always shows the same six. The master is unchanged. Times in '
             'UTC. Re-check every price at Pinnacle before betting. Full columns: raw/lucky_picks.csv.', span=12)
