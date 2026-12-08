@@ -162,7 +162,7 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
 
 
 def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False, ratio: bool = False,
-                 fotmob: bool = False) -> List[str]:
+                 fotmob: bool = False, view: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
     decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
@@ -170,11 +170,12 @@ def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = Fal
     `absences`: those inputs include FotMob absences (since 3 Dec 2026): master_heads_up.ABSENCE_COLUMNS after them.
     `ratio`: the run used the market ratio (master_reconciliation.RATIO_COLUMNS after the rule's columns). `fotmob`:
     the heads-up inputs include the FotMob facts (Phase 10 step 5, since 7 Dec 2026): master_heads_up.FOTMOB_COLUMNS
-    last."""
+    last. `view`: the decision rows were priced through the research view (C6S2 everywhere, 9 Dec 2026):
+    master_reconciliation.VIEW_COLUMNS after the rule's (and the ratio's) columns."""
     import master_reconciliation as mr
     import master_inspection
     import master_heads_up
-    return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit, ratio)] + list(master_inspection.COLUMNS)
+    return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit, ratio, view)] + list(master_inspection.COLUMNS)
             + (list(master_heads_up.COLUMNS) if heads_up else [])
             + (list(master_heads_up.ABSENCE_COLUMNS) if heads_up and absences else [])
             + (list(master_heads_up.FOTMOB_COLUMNS) if heads_up and fotmob else []))
@@ -591,7 +592,8 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
                           all(c in expected.columns for c in master_heads_up.COLUMNS),
                           all(c in expected.columns for c in master_heads_up.ABSENCE_COLUMNS),
                           all(c in expected.columns for c in mr.RATIO_COLUMNS),
-                          all(c in expected.columns for c in master_heads_up.FOTMOB_COLUMNS))
+                          all(c in expected.columns for c in master_heads_up.FOTMOB_COLUMNS),
+                          all(c in expected.columns for c in mr.VIEW_COLUMNS))
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))

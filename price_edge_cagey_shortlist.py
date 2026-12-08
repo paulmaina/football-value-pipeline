@@ -1087,6 +1087,22 @@ def no_loss_model_summary(decisions: pd.DataFrame) -> dict:
             'offers_priced_by_c6s2': int(decisions['research_no_loss_model'].eq(VERSION).sum())}
 
 
+def research_view_summary(decisions: pd.DataFrame) -> dict:
+    """The run summary's record of the research view (C6S2 everywhere, 9 Dec 2026): the view, and fixtures and
+    offers per research_model (C6S2, C6 fallback). Written only when a forecast was frozen under the view; a replay
+    reads the view from each forecast's own block, which is what this records."""
+    from performance_tracking import fixture_key
+    from research_no_loss_live import VIEW_LIVE
+    rows = decisions.loc[decisions['research_model'].notna()]
+    fixtures = {}
+    for key, model in zip(rows.apply(fixture_key, axis=1) if len(rows) else [], rows['research_model']):
+        fixtures.setdefault(key, set()).add(str(model))
+    by_fixture = pd.Series([' + '.join(sorted(v)) for v in fixtures.values()], dtype=object).value_counts()
+    by_offer = rows['research_model'].astype(str).value_counts()
+    return {'view': VIEW_LIVE, 'fixtures_by_model': {str(k): int(v) for k, v in sorted(by_fixture.items())},
+            'offers_by_model': {str(k): int(v) for k, v in sorted(by_offer.items())}}
+
+
 def build_shortlist(predictions: pd.DataFrame, as_of, market_reliability=None, execution_policy=None, *,
                     settings: Optional[Mapping] = None, model: Optional[Mapping] = None,
                     monitor: Optional[list] = None):
@@ -1188,14 +1204,18 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
                    for item in decisions.to_dict('records')]
         for item in records:
             apply_market_exclusions(item, settings)
-        from research_no_loss_live import NO_LOSS_MODEL_COLUMNS
+        from research_no_loss_live import NO_LOSS_MODEL_COLUMNS, OFFER_VIEW_COLUMNS
         # C6S2's columns only when a forecast carried its block, so runs before the release replay byte for byte.
         model_columns = NO_LOSS_MODEL_COLUMNS if any(NO_LOSS_MODEL_COLUMNS[0] in r for r in records) else []
+        # The research view's columns (C6S2 everywhere, 9 Dec 2026) only when a forecast was frozen under it.
+        view_columns = OFFER_VIEW_COLUMNS if any(OFFER_VIEW_COLUMNS[0] in r for r in records) else []
         decisions = pd.DataFrame(records, columns=list(dict.fromkeys([*decisions.columns, *PROFIT_COLUMNS,
-                                                                      *model_columns])))
+                                                                      *model_columns, *view_columns])))
         selected, decisions = select(decisions, value_rule(settings))
         if model_columns:
             summary['research_no_loss_model'] = no_loss_model_summary(decisions)
+        if view_columns:
+            summary['research_view'] = research_view_summary(decisions)
     for frame in (selected, decisions):
         if 'selection_policy_version' in frame:
             frame['selection_policy_version'] = POLICY

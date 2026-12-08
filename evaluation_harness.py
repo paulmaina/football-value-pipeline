@@ -232,6 +232,19 @@ WALK_FORWARD_CANDIDATES = frozenset({'C2', 'C5', 'C6', *RATE_CALIBRATION_CANDIDA
 FORWARD_RUN = 'scoring_period'  # in memory only: set by forward_run_config for a forward holdout run
 FORWARD_HOLDOUTS = ('forward_holdout', 'forward_holdout_2')  # config keys of the forward periods, oldest first
 RESEARCH_BASELINES = ('C0', 'DC')  # diagnostics: scored wherever C is; never live and never a declared candidate
+# Live comparison baselines (C6S2 everywhere, Paul, 9 Dec 2026; docs/plan.md, Decisions): the live domestic research
+# model, frozen, reported beside the declared baseline (which stays C6, here and on every holdout) for future research
+# candidates, the planned combined research model included. Never declared (validate_declaration refuses it as
+# candidate or baseline); its figures come from the frozen live parameters (research_no_loss_live.parameters(),
+# the file the release names) through scripts/research_no_loss_model.comparison_c6s2 (no-loss on the research bet
+# menu) and comparison_c6s2_ah (AH lines on C6S2's blended grid), on development and validation rows only.
+COMPARISON_BASELINES = {
+    'C6S2': "live comparison baseline: C6's and C6F2xg's goal rates blended (w 0.8) on C6's grid where both sides have "
+            'fresh FotMob features, else C6, no-loss calibrated per line family (c6s2-v1, '
+            'no-loss-calibration-shrunk-win-level-v1; frozen parameters '
+            'evaluation/research_no_loss_model/c6s2_frozen_parameters.json); the live domestic research model since '
+            '9 Dec 2026 (research_no_loss_live; uses no odds)',
+}
 QUOTE_REFERENCES = ('QPROP', 'QPOW')  # diagnostics: 1X2 forecasts only (no score grid), Pinnacle periods only
 GAP_CANDIDATES = ('MP', 'MB')  # Pinnacle and Bet365 market fits on the same matches
 BOOKS = {
@@ -1699,6 +1712,9 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
     missing = [k for k in DECLARATION_FIELDS if data.get(k) in (None, '', [])]
     if missing:
         raise ValueError('Declaration missing ' + ', '.join(missing))
+    if data['candidate'] in COMPARISON_BASELINES or data['baseline'] in COMPARISON_BASELINES:
+        raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline, never declared: '
+                         'the harness and holdout baselines stay C6')
     if data['candidate'] not in registry or data['baseline'] not in registry or data['candidate'] == data['baseline']:
         raise ValueError('Candidate and baseline must be two different candidates registered in the harness')
     # Diagnostic references are yardsticks, not candidates: a research baseline (C0, DC) may be the declared

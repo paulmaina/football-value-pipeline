@@ -358,6 +358,8 @@ def switch_state(master_config: Path | str, research_config: Path | str,
     no_loss = research.get('no_loss')
     if isinstance(no_loss, dict):  # the research no-loss model's switch (since 8 Dec 2026; "C6S2", rolled back "C6")
         state['research_no_loss_domestic'] = no_loss.get('domestic')
+    if 'research_view' in research:  # the research view (C6S2 everywhere, since 9 Dec 2026; rolled back "C6")
+        state['research_view'] = research['research_view']
     if cagey_config is not None and Path(cagey_config).exists():
         data = load(cagey_config)
         cagey = data.get('cagey_correction_live')
@@ -379,6 +381,7 @@ SWITCH_NAMES = {
     'master_market_ratio': 'master_shortlist_config.json market_ratio (10 Asian handicap / 5 other picks)',
     'research_config_version': 'research_config.json version',
     'research_no_loss_domestic': 'research_config.json no_loss.domestic (domestic research no-loss model)',
+    'research_view': 'research_config.json research_view (the domestic research model every reader uses)',
     'cagey_domestic': 'cagey_correction_config.json cagey_correction_live.domestic (domestic cagey correction)',
     'cagey_european': 'cagey_correction_config.json cagey_correction_live.european (UCL/UEL cagey correction)',
     'cagey_totals_line_fallback': 'cagey_correction_config.json totals_line_fallback (cagey fit on the main totals '
@@ -559,6 +562,44 @@ NO_LOSS_MODEL_RELEASES = {
 }
 
 
+# The research view (research_config.json research_view; C6S2 everywhere), logged once: by its release PR
+# (SOURCE_RELEASE, with the switch change) or, failing that, by the first forecast run whose summary records it
+# (research_view).
+RESEARCH_VIEW_RELEASES = {
+    'C6S2': {
+        'model': 'research view: C6S2 everywhere (domestic)', 'decided': '2026-12-09', 'before': 'C6',
+        'after': 'C6S2',
+        'details': ("Every reader of the domestic research probabilities reads C6S2: research_p_* (home/draw/away "
+                    "and Over 1.5 on each forecast, the five settlement probabilities on each offer) come from C6S2's "
+                    "blended grid (the C6S2 block's blended goal rates on the forecast's C6 grid), and the research "
+                    "no-loss probability shown or compared (master p_r, Research gap, labels, inspection flag, the "
+                    "Heads-up research-gap fact, readable views) is C6S2's calibrated one for the line family; "
+                    "c6_fallback and unavailable blocks give C6 exactly, flagged (research_model 'C6 fallback'); C6's "
+                    "values stay beside them in c6_* columns in raw files. UCL and UEL stay on CE3n; the harness and "
+                    "holdout baselines stay C6. Paul's exception of 9 Dec 2026 (docs/plan.md, Decisions, 'C6S2 "
+                    "everywhere'): research has no say in master inclusion or ranking, so no pick or rank changes; "
+                    "advisory value-list stakes do. Reported weekly beside C6 replayed (research_no_loss_review: master "
+                    "labels and gaps, advisory stakes; report only). Rolling back is setting research_config.json "
+                    'research_view to "C6" (outputs then byte-identical to before). Takes effect with the merge of its '
+                    'PR.')},
+}
+
+
+def research_view_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
+                                source: str = SOURCE_FORECAST) -> Optional[dict]:
+    """The release line of the research view (RESEARCH_VIEW_RELEASES), the first time a run records it."""
+    recorded = summary.get('research_view')
+    view = recorded.get('view') if isinstance(recorded, Mapping) else None
+    if view not in RESEARCH_VIEW_RELEASES or last(log, f'release:research_view {view}') is not None:
+        return None
+    item = RESEARCH_VIEW_RELEASES[view]
+    return event(RELEASE, item['model'], f'RELEASED ({EXCEPTION})', item['details'],
+                 key=f'release:research_view {view}', source=source, when=when,
+                 data={'decided': item['decided'], 'decision': EXCEPTION, 'research_view': view,
+                       'fixtures_by_model': recorded.get('fixtures_by_model'),
+                       'versions': {'before': item['before'], 'after': item['after']}})
+
+
 def no_loss_model_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
                                 source: str = SOURCE_FORECAST) -> Optional[dict]:
     """The release line of the research no-loss model (NO_LOSS_MODEL_RELEASES), the first time a run records it."""
@@ -610,6 +651,8 @@ def switch_settings_text(state: Mapping) -> str:
         text += ', master market ratio on'
     if 'research_no_loss_domestic' in state:
         text += f', domestic research no-loss model "{state["research_no_loss_domestic"]}"'
+    if 'research_view' in state:
+        text += f', research view "{state["research_view"]}"'
     return text
 
 
@@ -897,6 +940,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     no_loss_release = no_loss_model_release_event(log, summary, when)
     if no_loss_release is not None:
         events.append(no_loss_release)
+    view_release = research_view_release_event(log, summary, when)
+    if view_release is not None:
+        events.append(view_release)
     events += stale_events(log, rows, when)
     events += master_events(summary, when)
     ucl = ucl_event(log, summary.get('ce3n_ucl_live_check'), when)
