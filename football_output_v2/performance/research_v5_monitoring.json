@@ -8,7 +8,7 @@
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0029381330920203127,
+    "d_pow2_minus_d_log_loss": 0.002938133086365071,
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 238,
@@ -19,12 +19,12 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.004860931392270687,
-      0.0067748705395058225
+      -0.004860931357785804,
+      0.006774870503849506
     ],
     "log_loss": {
-      "D": 0.908107105716057,
-      "D_pow2": 0.9110452388080774
+      "D": 0.9081071057232675,
+      "D_pow2": 0.9110452388096326
     },
     "matches": 168,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
@@ -36,24 +36,27 @@
       "UCL": {
         "calibration": {
           "domestic_used": 10,
-          "graded_matches": 18,
+          "graded_matches": 19,
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 1.6405467415655872,
-              "home": 0.4586251025572366
+              "away": 1.6993058977252486,
+              "home": 0.4489992924539449
             },
             "CE3n": {
-              "away": 2.459023353953612,
-              "home": 1.0831530051127476
+              "away": 2.555851184580951,
+              "home": 1.0473213184789252
             }
           }
         },
-        "ce3n_minus_ce_log_loss": -0.10523148978926773,
-        "interval_95": null,
-        "matches": 18,
+        "ce3n_minus_ce_log_loss": -0.0996929903266747,
+        "interval_95": [
+          -0.10523148978926776,
+          0.0
+        ],
+        "matches": 19,
         "warning": false,
-        "weeks": 1
+        "weeks": 2
       },
       "UEL": {
         "calibration": {
@@ -63,11 +66,11 @@
           "slopes": {
             "CE": {
               "away": 1.5309570685011784,
-              "home": 0.17845457276154192
+              "home": 0.17845457276154203
             },
             "CE3n": {
               "away": 1.6809838956264394,
-              "home": 0.17743304916215702
+              "home": 0.1774330491621571
             }
           }
         },
@@ -80,33 +83,36 @@
     },
     "calibration": {
       "domestic_used": 13,
-      "graded_matches": 36,
+      "graded_matches": 37,
       "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
       "slopes": {
         "CE": {
-          "away": 1.5844845244681698,
-          "home": 0.30169135388628693
+          "away": 1.6202953188113194,
+          "home": 0.29657209076286645
         },
         "CE3n": {
-          "away": 2.0376469547716742,
-          "home": 0.47510915517431845
+          "away": 2.0861410603740467,
+          "home": 0.4683136228054149
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.05431836744005904,
+    "ce3n_minus_ce_log_loss": -0.05285030345519257,
     "coverage": {
-      "matches_scored": 36
+      "matches_scored": 37
     },
     "eligible": false,
-    "interval_95": null,
+    "interval_95": [
+      -0.05431836744005905,
+      0.0
+    ],
     "log_loss": {
-      "CE": 1.093196750848277,
-      "CE3n": 1.038878383408218
+      "CE": 1.0903290908905916,
+      "CE3n": 1.0374787874353992
     },
-    "matches": 36,
+    "matches": 37,
     "rule": "After at least 150 graded European matches across at least 3 weeks, roll back research v6 (CE3n, UCL/UEL) if CE3n's research log loss on AH all lines minus CE's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero (pooled over UCL and UEL). Rolling back is setting research_config.json live.european to \"v4\". Per competition: reported, and a warning (not a rollback) when one competition's interval is entirely above zero before the pooled trigger is eligible.",
     "triggered": false,
-    "weeks": 1
+    "weeks": 2
   },
   "home_favourites": {
     "all": {
@@ -604,8 +610,8 @@
     },
     "eligible": true,
     "interval_95": [
-      -0.004480362081819958,
-      0.0034602512301630936
+      -0.004480362081819977,
+      0.0034602512301630988
     ],
     "log_loss": {
       "v4": 0.9375016861690979,
@@ -614,7 +620,7 @@
     "matches": 221,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": -7.086308523003463e-05,
+    "v5_minus_v4_log_loss": -7.086308523004042e-05,
     "weeks": 4
   },
   "ucl_live_check": {
