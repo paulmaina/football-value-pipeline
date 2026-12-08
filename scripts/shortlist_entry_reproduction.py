@@ -46,11 +46,16 @@ def rebuild(directory, generated):
     import narrow_margin as nm
     import price_edge_cagey_shortlist as v28
     from quote_policy import load_policy
+    import shortlist_window
     predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
+    # The audit expresses the research profit rule (v3), kept for replay since the no-loss rule went live
+    # (Phase 12 A4); the live config's other settings and the live look-ahead window stay.
+    settings = {**v28.load_settings(), 'value_rule': v28.VALUE_RULE_LOCAL_RESEARCH_120,
+                'shortlist_lookahead_hours': shortlist_window.DEFAULT_HOURS}
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
         _, decisions, _ = v28.build_shortlist(predictions, pd.Timestamp(generated), execution_policy=load_policy(),
-                                              model=nm.production_model())
+                                              settings=settings, model=nm.production_model())
     return decisions
 
 
