@@ -1,0 +1,114 @@
+{
+ "runs": 46,
+ "notes": {
+  "not a v28 local-research run": 71,
+  "before research v5": 11,
+  "rebuilt": 46
+ },
+ "inputs": {
+  "c6_grid_reproduced_1e-9": 1694,
+  "c6_fallback": 1399,
+  "blend": 295
+ },
+ "c6_identity_on_no_loss_runs": {
+  "checked": 0,
+  "same": 0
+ },
+ "first_run": "2026-11-18T21:46:12.965167+00:00",
+ "last_run": "2026-12-08T01:20:38.546523+00:00",
+ "outcomes": "not read: every fixture lies inside a locked forward holdout (c6s_rule.md); graded only in B8.4, for fixtures before 2 Dec 2026",
+ "lists": {
+  "C6": {
+   "picks_all_runs": 1126,
+   "distinct_offers": 487,
+   "average_odds": 1.5785473357015987,
+   "market_mix": {
+    "AH plus": {
+     "picks": 512,
+     "share": 0.4547069271758437
+    },
+    "AH 0 and minus": {
+     "picks": 197,
+     "share": 0.17495559502664298
+    },
+    "wins": {
+     "picks": 406,
+     "share": 0.3605683836589698
+    },
+    "1X/X2": {
+     "picks": 11,
+     "share": 0.009769094138543518
+    }
+   },
+   "in_cagey_tier": 0.43872113676731794
+  },
+  "C6-NL0": {
+   "picks_all_runs": 1126,
+   "distinct_offers": 476,
+   "average_odds": 1.5821760213143872,
+   "market_mix": {
+    "AH plus": {
+     "picks": 443,
+     "share": 0.39342806394316165
+    },
+    "AH 0 and minus": {
+     "picks": 266,
+     "share": 0.23623445825932504
+    },
+    "wins": {
+     "picks": 406,
+     "share": 0.3605683836589698
+    },
+    "1X/X2": {
+     "picks": 11,
+     "share": 0.009769094138543518
+    }
+   },
+   "in_cagey_tier": 0.46625222024866786,
+   "against_C6": {
+    "added": 71,
+    "removed": 71,
+    "runs_changed": 20,
+    "master_added": 5,
+    "master_removed": 5,
+    "master_runs_changed": 5,
+    "master_runs_rebuilt": 46,
+    "master_picks_C6": 454
+   }
+  },
+  "C6S2": {
+   "picks_all_runs": 1126,
+   "distinct_offers": 475,
+   "average_odds": 1.5813365008880993,
+   "market_mix": {
+    "AH plus": {
+     "picks": 445,
+     "share": 0.39520426287744226
+    },
+    "AH 0 and minus": {
+     "picks": 264,
+     "share": 0.2344582593250444
+    },
+    "wins": {
+     "picks": 406,
+     "share": 0.3605683836589698
+    },
+    "1X/X2": {
+     "picks": 11,
+     "share": 0.009769094138543518
+    }
+   },
+   "in_cagey_tier": 0.47424511545293074,
+   "against_C6": {
+    "added": 88,
+    "removed": 88,
+    "runs_changed": 21,
+    "master_added": 3,
+    "master_removed": 3,
+    "master_runs_changed": 3,
+    "master_runs_rebuilt": 46,
+    "master_picks_C6": 454
+   }
+  }
+ }
+}

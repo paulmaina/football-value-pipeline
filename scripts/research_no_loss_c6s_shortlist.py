@@ -1,4 +1,4 @@
-"""Phase 12 step B8.2: the research shortlist replayed with C6-NL0's and C6S's no-loss probabilities against C6's.
+"""Phase 12 step B8.2: the research shortlist replayed with C6-NL0's and C6S's (or C6S2's) no-loss probabilities against C6's.
 
 Report only; nothing live reads it. Rule: evaluation/research_no_loss_model/c6s_rule.md ("Practical comparison"),
 committed before any figure. The value rule is local-research-no-loss-120-200-v1, unchanged: one pick per match and
@@ -9,7 +9,8 @@ then expected return, positive-return probability and odds. Only the research no
 - C6-NL0: C6's distribution (expected return and positive-return chance are C6's), its no-loss probability
   calibrated by B7's level step;
 - C6S: its blended distribution (expected return and positive-return chance from it), its no-loss probability
-  calibrated by c6s-v1.
+  calibrated by c6s-v1. With --model C6S2 the blended model is C6S2 (c6s2-v1: the same, wins level-only), written
+  to c6s2_shortlist_*.json.
 
 Two setups:
 
@@ -22,7 +23,7 @@ Two setups:
 2. live (saved live runs, Pinnacle's full ladder): picks only (see research_no_loss_c6s_live in this script).
 
     python scripts/research_no_loss_c6s_shortlist.py --stage historical --fixtures FIXTURES.pkl
-    python scripts/research_no_loss_c6s_shortlist.py --stage live
+    python scripts/research_no_loss_c6s_shortlist.py --stage live [--model C6S2]
     python scripts/research_no_loss_c6s_shortlist.py --stage report
 """
 from __future__ import annotations
@@ -49,6 +50,13 @@ import research_no_loss_support as sup  # noqa: E402
 
 OUT = nlm.OUT
 MODELS = ('C6', 'C6-NL0', 'C6S')
+
+
+def models(blend: str = nlm.C6S) -> tuple:
+    """C6, C6-NL0 and the blended model (C6S or C6S2)."""
+    if blend not in nlm.VARIANTS:
+        raise ValueError(f'unknown blended model {blend}')
+    return ('C6', 'C6-NL0', blend)
 FAMILY_LABELS = {'ah_plus': 'AH plus', 'ah_zero_minus': 'AH 0 and minus', 'dc': '1X/X2', 'win': 'wins'}
 
 
@@ -56,9 +64,9 @@ FAMILY_LABELS = {'ah_plus': 'AH plus', 'ah_zero_minus': 'AH 0 and minus', 'dc': 
 # Historical setup
 # ---------------------------------------------------------------------------
 
-def scored_frame(fixtures_path: Path, workers=None):
+def scored_frame(fixtures_path: Path, workers=None, blend: str = nlm.C6S):
     """B8's event frame (both periods, every model's no-loss p as scored), the inputs and the C6S window records."""
-    if not (OUT / 'c6s_validation.json').exists():
+    if not (OUT / f"{nlm.VARIANTS[blend]['prefix']}_validation.json").exists():
         raise ValueError('the practical comparison reads outcomes: score development and validation first')
     margins, ah, fresh, coverage, leakage, last_fit, cfg, end = nlm.cached_base(workers)
     inputs = nlm.cached_c6s_inputs(workers)
@@ -67,23 +75,23 @@ def scored_frame(fixtures_path: Path, workers=None):
         raise ValueError('holdout rows reached the comparison')
     lines = cfg['calibration_tolerance_rules']['rules']['cagey-events-v1']['lines']
     frame = nlm.events(fixtures, margins, fresh, lines)
-    frame, fits, _, _ = nlm.calibrate_c6s(frame, inputs['rows'], cfg, end)
-    return frame, fixtures, margins, inputs, fits[nlm.C6S], cfg, lines
+    frame, fits, _, _ = nlm.calibrate_c6s(frame, inputs['rows'], cfg, end, model=blend)
+    return frame, fixtures, margins, inputs, fits[blend], cfg, lines
 
 
-def model_lookups(frame: pd.DataFrame, margins: dict, inputs: dict, records: list) -> dict:
+def model_lookups(frame: pd.DataFrame, margins: dict, inputs: dict, records: list, blend: str = nlm.C6S) -> dict:
     """{model: {(fixture_key, market): (no-loss p, expected return, positive-return p)}} for every event."""
     keys = sorted(set(frame.fixture_key))
     ws = dict(zip(keys, nlm.window_w([inputs['rows'][k]['identity']['date'] for k in keys], records)))
     c6s_margins = {k: nlm.margins_of(nlm.blended_matrix(inputs['rows'][k], ws[k])) for k in keys}
-    out = {m: {} for m in MODELS}
-    for r in frame[['fixture_key', 'market', 'side', 'line', 'price', 'p_C6', 'p_C6-NL0', 'p_C6S']].to_numpy():
+    out = {m: {} for m in models(blend)}
+    for r in frame[['fixture_key', 'market', 'side', 'line', 'price', 'p_C6', 'p_C6-NL0', f'p_{blend}']].to_numpy():
         key_, market, side, line, price, p6, p0, ps = r
         c6 = mr.scored(eh._mass(margins['C6'][key_], side, line), price, 0.)
-        blend = mr.scored(eh._mass(c6s_margins[key_], side, line), price, 0.)
+        scored = mr.scored(eh._mass(c6s_margins[key_], side, line), price, 0.)
         out['C6'][(key_, market)] = (float(p6), c6['expected_return'], c6['profit'])
         out['C6-NL0'][(key_, market)] = (float(p0), c6['expected_return'], c6['profit'])
-        out['C6S'][(key_, market)] = (float(ps), blend['expected_return'], blend['profit'])
+        out[blend][(key_, market)] = (float(ps), scored['expected_return'], scored['profit'])
     return out
 
 
@@ -112,7 +120,7 @@ def nominations(fixtures: list, lines, lookups: dict, keys: set) -> pd.DataFrame
             if group not in cagey_pick or key < cagey_pick[group][0]:
                 cagey_pick[group] = (key, o['market'])
         cagey_markets = {m for _, m in cagey_pick.values()}
-        for model in MODELS:
+        for model in lookups:
             best = {}
             for o in offers:
                 no_loss, expected, profit = lookups[model][(f['fixture_key'], o['market'])]
@@ -154,11 +162,11 @@ def pick_overlap(a: pd.DataFrame, b: pd.DataFrame) -> dict:
     return {'same_picks': len(ka & kb), 'only_model': len(ka - kb), 'only_C6': len(kb - ka)}
 
 
-def evaluate(frame: pd.DataFrame) -> dict:
+def evaluate(frame: pd.DataFrame, names: tuple = MODELS) -> dict:
     out = {}
     for period in ('all', 'development', 'validation'):
         part = frame if period == 'all' else frame[frame.phase.eq(period)]
-        lists = {m: part[part.list.eq(m)] for m in MODELS}
+        lists = {m: part[part.list.eq(m)] for m in names}
         entry = {}
         for m, p in lists.items():
             entry[m] = {**sup.figures(p), 'market_mix': mix(p),
@@ -167,7 +175,7 @@ def evaluate(frame: pd.DataFrame) -> dict:
                         'return_interval': sup.boot({m: p}, lambda s, m=m: sup.mean('return')(s[m])),
                         'by_family': {FAMILY_LABELS[k]: sup.figures(g) for k, g in p.groupby('family')},
                         'by_price_kind': {k: sup.figures(g) for k, g in p.groupby('price_kind')}}
-        for m in MODELS[1:]:
+        for m in names[1:]:
             pair = {m: lists[m], 'C6': lists['C6']}
             entry[f'{m}_minus_C6'] = {
                 'no_loss_rate': sup.boot(pair, lambda s, m=m: sup.mean('no_loss')(s[m]) - sup.mean('no_loss')(s['C6'])),
@@ -188,7 +196,7 @@ def master_changes(fixtures: list, lookups: dict, keys: set, cfg) -> dict:
     rule, ratio_rule = mrbl.events_rule(cfg), mrb.rule()
     chosen = [f for f in fixtures if f['fixture_key'] in keys]
     picks = {}
-    for model in MODELS:
+    for model in lookups:
         def key(fixture, offer, model=model):
             values = lookups[model].get((fixture['fixture_key'], offer['market']))
             if values is None or offer['market'] == 'Double Chance 12':
@@ -203,7 +211,7 @@ def master_changes(fixtures: list, lookups: dict, keys: set, cfg) -> dict:
         base = picks['C6'] if period == 'all' else picks['C6'][picks['C6'].phase.eq(period)]
         kb = set(zip(base.pool, base.fixture_key, base.market))
         entry = {'C6_picks': len(kb), 'pools': int(base.pool.nunique())}
-        for model in MODELS[1:]:
+        for model in list(lookups)[1:]:
             p = picks[model] if period == 'all' else picks[model][picks[model].phase.eq(period)]
             ka = set(zip(p.pool, p.fixture_key, p.market))
             changed_pools = {x[0] for x in ka ^ kb}
@@ -213,13 +221,14 @@ def master_changes(fixtures: list, lookups: dict, keys: set, cfg) -> dict:
     return out
 
 
-def historical(fixtures_path: Path, workers=None) -> dict:
-    frame, fixtures, margins, inputs, records, cfg, lines = scored_frame(fixtures_path, workers)
-    lookups = model_lookups(frame, margins, inputs, records)
+def historical(fixtures_path: Path, workers=None, blend: str = nlm.C6S) -> dict:
+    frame, fixtures, margins, inputs, records, cfg, lines = scored_frame(fixtures_path, workers, blend)
+    lookups = model_lookups(frame, margins, inputs, records, blend)
     keys = set(frame.fixture_key)
     noms = nominations(fixtures, lines, lookups, keys)
     out = {'setup': 'step A3 support (historical, priced from M where not quoted); development and validation',
-           'fixtures': len(keys), 'capped_15_per_day': evaluate(capped(noms)), 'uncapped': evaluate(noms),
+           'fixtures': len(keys), 'capped_15_per_day': evaluate(capped(noms), models(blend)),
+           'uncapped': evaluate(noms, models(blend)),
            'master': master_changes(fixtures, lookups, keys, cfg)}
     return out
 
@@ -231,8 +240,8 @@ def historical(fixtures_path: Path, workers=None) -> dict:
 LIVE_START = '2026-11-14'  # research v5 (C6) prices domestic leagues from this run on
 
 
-def live_inputs(predictions: pd.DataFrame, clock: pd.Timestamp, freeze: dict) -> dict:
-    """Per domestic v5 forecast row (league, home, away, kickoff): C6S's margin distribution at the run, its group,
+def live_inputs(predictions: pd.DataFrame, clock: pd.Timestamp, freeze: dict, blend: str = nlm.C6S) -> dict:
+    """Per domestic v5 forecast row (league, home, away, kickoff): the blended model's margin distribution at the run, its group,
     and whether C6's own grid reproduces the frozen one. FotMob as collected before the run's clock (B2's live parity),
     the run day's training histories, C6F2xg's development-frozen coefficients, w frozen on development plus
     validation; the cutoff is the start of the match day (as in the harness), never after the clock."""
@@ -262,7 +271,7 @@ def live_inputs(predictions: pd.DataFrame, clock: pd.Timestamp, freeze: dict) ->
     s = rf.spec(['xg'])
     fit = freeze['C6F2xg_fit']
     scales = {k: tuple(v) for k, v in fit['scales'].items()}
-    w = float(freeze['C6S']['w'])
+    w = float(freeze[blend]['w'])
     out, checks = {}, Counter()
     for p, key, evidence in rows:
         home = p.get('model_home_team') or p['home_team']
@@ -303,7 +312,7 @@ def calibrated(model: str, p: float, family: str, fresh: bool, freeze: dict) -> 
     if model == 'C6-NL0':
         return float(nlc.apply([p], (freeze['C6-NL0']['families'][family]['a'], 1.0))[0])
     group = 'blend' if fresh else 'c6_fallback'
-    params = freeze['C6S']['groups'][group][family]
+    params = freeze[model]['groups'][group][family]
     return float(nlc.apply([p], (params['a'], params['b']))[0])
 
 
@@ -319,7 +328,7 @@ def replay_model(folder: Path, summary: dict, model: str, inputs: dict, freeze: 
 
     def probabilities(row, item, evidence):
         info = inputs['rows'].get(ident(row))
-        if model == 'C6S' and info is not None:
+        if model in nlm.VARIANTS and info is not None:
             evidence = {**evidence, 'margin_distribution': info['c6s_margins']}
         return original_probabilities(row, item, evidence)
 
@@ -339,7 +348,7 @@ def replay_model(folder: Path, summary: dict, model: str, inputs: dict, freeze: 
         ps.probabilities, ps.no_loss_fields = original_probabilities, original_fields
 
 
-def live_one(root: str, sha: str, freeze: dict) -> dict:
+def live_one(root: str, sha: str, freeze: dict, blend: str = nlm.C6S) -> dict:
     """One saved run: each model's value list, the run's cagey tier and the rebuilt master (picks only)."""
     import master_shortlist
     import price_edge_cagey_shortlist as v28
@@ -358,11 +367,11 @@ def live_one(root: str, sha: str, freeze: dict) -> dict:
     if clock < pd.Timestamp(LIVE_START, tz='UTC'):
         return {'note': 'before research v5'}
     predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
-    inputs = live_inputs(predictions, clock, freeze)
+    inputs = live_inputs(predictions, clock, freeze, blend)
     out = {'note': 'rebuilt', 'generated_at_utc': summary['generated_at_utc'], 'checks': inputs['checks'],
            'lists': {}, 'master': {}}
     c6_decisions = None
-    for model in MODELS:
+    for model in models(blend):
         preds, (selected, decisions, _) = replay_model(folder, summary, model, inputs, freeze)
         if model == 'C6':
             c6_decisions = decisions
@@ -407,15 +416,15 @@ def live_one(root: str, sha: str, freeze: dict) -> dict:
     return out
 
 
-def live(workers=None) -> dict:
+def live(workers=None, blend: str = nlm.C6S) -> dict:
     """Every saved run since research v5, picks only: no outcome is read (the fixtures are holdout matches)."""
     from concurrent.futures import ProcessPoolExecutor
     import performance_tracking as pt
-    freeze = json.loads((OUT / 'c6s_frozen_parameters.json').read_text(encoding='utf-8'))
+    freeze = json.loads((OUT / f"{nlm.VARIANTS[blend]['prefix']}_frozen_parameters.json").read_text(encoding='utf-8'))
     root = REPO / 'football_output_v2'
     shas = [meta['git_commit_sha'] for meta, _, _ in pt.snapshots(root)]
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(live_one, [str(root)] * len(shas), shas, [freeze] * len(shas)))
+        results = list(pool.map(live_one, [str(root)] * len(shas), shas, [freeze] * len(shas), [blend] * len(shas)))
     runs = [r for r in results if r.get('note') == 'rebuilt']
     notes = Counter(r['note'] for r in results)
     checks = Counter()
@@ -423,7 +432,7 @@ def live(workers=None) -> dict:
         checks.update(r['checks'])
     picks = {m: pd.DataFrame([{**p, 'run': r['generated_at_utc'],
                                'in_cagey_tier': (p['fixture_key'], p['market']) in {tuple(k) for k in r['cagey']}}
-                              for r in runs for p in r['lists'][m]]) for m in MODELS}
+                              for r in runs for p in r['lists'][m]]) for m in models(blend)}
     out = {'runs': len(runs), 'notes': dict(notes), 'inputs': dict(checks),
            'c6_identity_on_no_loss_runs': {'checked': sum('identity' in r for r in runs),
                                            'same': sum(bool(r.get('identity')) for r in runs)},
@@ -431,7 +440,7 @@ def live(workers=None) -> dict:
            'last_run': max((r['generated_at_utc'] for r in runs), default=None),
            'outcomes': 'not read: every fixture lies inside a locked forward holdout (c6s_rule.md); graded only in '
                        'B8.4, for fixtures before 2 Dec 2026', 'lists': {}}
-    for m in MODELS:
+    for m in models(blend):
         p = picks[m]
         fixtures = p.drop_duplicates(['fixture_key', 'market']) if len(p) else p
         out['lists'][m] = {'picks_all_runs': int(len(p)), 'distinct_offers': int(len(fixtures)),
@@ -469,17 +478,20 @@ def main(argv=None) -> int:
     parser.add_argument('--stage', choices=('historical', 'live', 'report'), required=True)
     parser.add_argument('--fixtures', type=Path)
     parser.add_argument('--workers', type=int, default=None)
+    parser.add_argument('--model', choices=tuple(nlm.VARIANTS), default=nlm.C6S,
+                        help='the blended model compared with C6 and C6-NL0 (default C6S)')
     args = parser.parse_args(argv)
+    prefix = nlm.VARIANTS[args.model]['prefix']
     if args.stage == 'historical':
-        result = historical(args.fixtures, args.workers)
-        (OUT / 'c6s_shortlist_historical.json').write_text(json.dumps(result, indent=1, default=str) + '\n',
+        result = historical(args.fixtures, args.workers, args.model)
+        (OUT / f'{prefix}_shortlist_historical.json').write_text(json.dumps(result, indent=1, default=str) + '\n',
                                                            encoding='utf-8', newline='\n')
         print(json.dumps({p: {m: {k: e[m].get(k) for k in ('picks', 'no_loss_rate', 'return_per_bet', 'average_odds')}
-                              for m in MODELS} for p, e in result['capped_15_per_day'].items()}, indent=1))
+                              for m in models(args.model)} for p, e in result['capped_15_per_day'].items()}, indent=1))
         print(json.dumps(result['master'], indent=1))
     elif args.stage == 'live':
-        result = live(args.workers)
-        (OUT / 'c6s_shortlist_live.json').write_text(json.dumps(result, indent=1, default=str) + '\n',
+        result = live(args.workers, args.model)
+        (OUT / f'{prefix}_shortlist_live.json').write_text(json.dumps(result, indent=1, default=str) + '\n',
                                                      encoding='utf-8', newline='\n')
         print(json.dumps(result, indent=1, default=str))
     return 0
