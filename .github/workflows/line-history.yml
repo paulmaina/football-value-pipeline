@@ -1,0 +1,50 @@
+name: Line history
+
+# Pinnacle price history (line_history.py; docs/odds-providers.md, "Line history"): recording and reporting only.
+# Starts every hour; the plan step decides, before any dependency is installed, whether the start records: only in the
+# 8 hours before a day's first kickoff (UTC day; line_history_config.json hours_before_first_kickoff), from the fixtures
+# the recorder tracks and the latest forecast run. Each recording run makes one kit board request (pinnapi, then
+# pinnodds; never The Odds API) and one pinnodds /api/drops request, and is skipped before any request when today's
+# projected kit requests would pass the cap (150, shared with the forecast and closing runs through the usage log).
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: line-history
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # Shallow: publishing needs only main's tip (fetch, worktree, push), never older history.
+          fetch-depth: 1
+      - name: Decide whether this start records, without installing dependencies
+        id: plan
+        run: python line_history.py plan --event "${{ github.event_name }}"
+      - uses: actions/setup-python@v7
+        if: steps.plan.outputs.ready == 'true'
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: football_value_requirements.txt
+      - name: Install runtime dependencies
+        if: steps.plan.outputs.ready == 'true'
+        run: python -m pip install -r football_value_requirements.txt
+      - name: Record one snapshot and publish it
+        if: steps.plan.outputs.ready == 'true'
+        env:
+          # An absent secret is an empty key, and that provider is skipped.
+          PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
+          PINNODDS_API_KEY: ${{ secrets.PINNODDS_API_KEY }}
+        run: python -u line_history.py record --publish

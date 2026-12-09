@@ -10,8 +10,9 @@ record()   at the live forecast run, before the master is built: the facts that 
            fixture list per team; data/feature_cache, which research_rest.py reads, is git-ignored and never on a
            runner), and the league table from the run's own training history (combined_training_history, BBS fresh
            results included). Per nominated offer: Pinnacle's margin-free share for the bet at selection (the run's
-           forecast row) and at the earliest archived snapshot that quotes it (football_output_v2/performance/
-           snapshots, generated and captured before the run's clock). Per fixture, both teams' pre-kickoff absences
+           forecast row) and at its opening: the opening price the line history recorded before the run's clock
+           (football_output_v2/line_history, line_history.py; since 9 Dec 2026), else the earliest archived snapshot
+           that quotes it (football_output_v2/performance/snapshots, generated and captured before the run's clock). Per fixture, both teams' pre-kickoff absences
            (since 3 Dec 2026, docs/plan.md Phase 9 step 8): FotMob's prematch captures on disk at record time
            (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl) taken before the run's clock, of the fixture itself
            (kickoff within the configured hours), read through fotmob_features.FotmobFeatures.absences with team
@@ -477,6 +478,22 @@ def fair_share(forecast: Optional[Mapping], market, side, line) -> Optional[floa
     return share
 
 
+LINE_HISTORY_DIR = Path(__file__).with_name('football_output_v2') / 'line_history'
+LINE_HISTORY_SOURCE = 'line history'
+
+
+def recorded_openings(keys, clock, directory: Optional[Path] = None, days: int = 30) -> Dict[str, dict]:
+    """fixture key -> the line history's opening prices recorded before the run's clock, as a forecast row's quotes
+    (line_history.openings). Never raises: no history, or a history that cannot be read, is an empty answer, and price
+    movement then comes from archived forecast snapshots as before."""
+    try:
+        import line_history
+        stamp = _utc(clock)
+        return line_history.openings(Path(directory or LINE_HISTORY_DIR), keys, stamp.to_pydatetime(), days=days)
+    except Exception:  # noqa: BLE001 - display only; the fallback covers it
+        return {}
+
+
 def offer_key(row: Mapping) -> str:
     from performance_tracking import fixture_key
     line = _number(row.get('handicap_line'))
@@ -939,14 +956,16 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
            histories: Optional[Mapping[str, pd.DataFrame]] = None, *, online: bool = False,
            client=None, snapshots: Optional[Path] = None, config: Optional[Mapping] = None,
            prematch_dir: Optional[Path] = None, aliases_path: Optional[Path] = None,
-           records_dir: Optional[Path] = None) -> dict:
+           records_dir: Optional[Path] = None, line_history_dir: Optional[Path] = None) -> dict:
     """Freeze this run's heads-up inputs in run_summary[SUMMARY_KEY] (and return them). Only the live forecast run
     calls this; replays read what it froze. `histories` maps league name to the run's training history.
     `prematch_dir` (default fotmob_features.EXPORT_DIR) holds the FotMob prematch captures read for absences,
     `aliases_path` (default fotmob_features.ALIASES_PATH) the alias file that maps team names. With a `fotmob_facts`
     section in the config (Phase 10 step 5), the FotMob facts are frozen too: features from the compact export in the
     same folder as the prematch captures, the referee and weather from the fixture's pre-kickoff record in
-    `records_dir` (default RECORDS_DIR)."""
+    `records_dir` (default RECORDS_DIR). Price movement prefers the opening price the line history recorded before
+    the clock (`line_history_dir`, default LINE_HISTORY_DIR; line_history.openings) and falls back to the earliest
+    archived forecast snapshot that quotes the bet."""
     import master_reconciliation as mr
     import weak_links
     from master_selection import identity
@@ -971,6 +990,7 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
         first.setdefault(fixture_key(row), row)
     earlier = weak_links.earlier_forecasts(set(first), clock, snapshots,
                                            int(config['price_movement']['lookback_days']))
+    opened = recorded_openings(set(first), clock, line_history_dir, int(config['price_movement']['lookback_days']))
     fixtures = {}
     for key, row in first.items():
         forecast = by_fixture.get(identity(row))
@@ -1023,21 +1043,32 @@ def record(decisions: pd.DataFrame, predictions: Optional[pd.DataFrame], run_sum
             continue
         forecast = by_fixture.get(identity(row))
         now = fair_share(forecast, row.get('market'), row.get('handicap_side'), row.get('handicap_line'))
-        then, when = None, None
-        for generated, old in earlier.get(fixture_key(row), []):
-            share = fair_share(old, row.get('market'), row.get('handicap_side'), row.get('handicap_line'))
+        then, when, source = None, None, None
+        opening = opened.get(fixture_key(row))
+        if opening is not None:
+            share = fair_share(opening, row.get('market'), row.get('handicap_side'), row.get('handicap_line'))
             if share is not None:
-                then, when = share, generated
-                break
+                then, when, source = share, opening['opened_at_utc'], LINE_HISTORY_SOURCE
+        if then is None:
+            for generated, old in earlier.get(fixture_key(row), []):
+                share = fair_share(old, row.get('market'), row.get('handicap_side'), row.get('handicap_line'))
+                if share is not None:
+                    then, when = share, generated
+                    break
         offers[key] = {'selection_fair': now, 'earliest_fair': then, 'earliest_generated_utc': _iso(_utc(when)),
                        'reason': None if now is not None and then is not None else
                        'no Pinnacle quote for the bet in this run' if now is None else 'no earlier quote'}
+        if source is not None:  # only when the line history gave it, so earlier runs' inputs keep their shape
+            offers[key]['earliest_source'] = source
     inputs = {'version': VERSION, 'config': config, 'config_sha256': _config_digest(config),
               'clock': clock.isoformat(),
               'sources': {
                   'rest_and_congestion': 'research evidence (ESPN results with competition) and ESPN fixture lists',
                   'table': 'the run\'s training history (combined_training_history, BBS fresh results included)',
-                  'price_movement': 'archived forecast snapshots generated and captured before the run (Pinnacle)',
+                  'price_movement': 'archived forecast snapshots generated and captured before the run (Pinnacle)'
+                  if not any(o.get('earliest_source') for o in offers.values()) else
+                  'the line history\'s opening price recorded before the run, else archived forecast snapshots '
+                  'generated and captured before the run (Pinnacle)',
                   'absences': config['absences']['source']},
               'fixture_fetch': fetch, 'absences': absences_source, 'fixtures': fixtures, 'offers': offers}
     if fotmob_source is not None:

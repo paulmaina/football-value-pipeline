@@ -998,7 +998,8 @@ def headline_lines(view: dict, title: str) -> list[str]:
 def report(root: Path, selections: list[dict], all_predictions: list[dict],
            failures: dict, reviewed_at: str | None = None, *,
            selection_history: list[dict] | None = None, research_check: dict | None = None,
-           clv: list | None = None, fotmob_store: dict | None = None) -> dict:
+           clv: list | None = None, fotmob_store: dict | None = None,
+           price_history: dict | None = None) -> dict:
     output = root / "performance"
     output.mkdir(parents=True, exist_ok=True)
     write_csv(output / "shortlist_grades.csv", selections, SHORTLIST_COLUMNS)
@@ -1092,6 +1093,8 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         write_json(output / "research_v5_monitoring.json", research_check)
     if fotmob_store is not None:
         write_json(output / "fotmob_store.json", fotmob_store)
+    if price_history is not None:
+        write_json(output / "price_history.json", price_history)
 
     intro = [*banner,
         "# Forward-only football performance dashboard",
@@ -1190,6 +1193,9 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
             if fotmob_store is not None:  # FotMob store coverage (report only; plan Phase 9 step 6)
                 from fotmob_features import report_lines as fotmob_lines
                 lines += fotmob_lines(fotmob_store)
+            if price_history is not None:  # Pinnacle price history (line_history.py; report only)
+                from line_history import report_lines as price_history_lines
+                lines += price_history_lines(price_history)
         lines += provider_lines(usage_records, week)  # odds provider switch on only; else nothing
         (weeks_dir / f"{week}.md").write_text("\n".join(lines), encoding="utf-8")
     from performance_excel import write_workbook
@@ -1252,9 +1258,18 @@ def review(*, root: Path = ROOT, token: str = "",
     except Exception as exc:
         warnings.warn(f'FotMob store view failed ({type(exc).__name__}); production report complete')
         fotmob_store = {'unavailable': f'{type(exc).__name__}: {exc}'}
+    price_history = None
+    if (root / 'line_history').exists():  # Pinnacle price history (line_history.py): report only
+        try:
+            from line_history import review as review_line_history
+            price_history = review_line_history(root / 'line_history', clock, snapshots=root / 'performance/snapshots',
+                                                output=root / 'performance' / 'price_history.csv')
+        except Exception as exc:
+            warnings.warn(f'Price history view failed ({type(exc).__name__}); production report complete')
+            price_history = {'unavailable': f'{type(exc).__name__}: {exc}'}
     result = report(root, selections_graded, predictions_graded, errors, reviewed_at=iso(clock),
                     selection_history=history_graded, research_check=research_check, clv=clv,
-                    fotmob_store=fotmob_store)
+                    fotmob_store=fotmob_store, price_history=price_history)
     try:
         from closing_odds import review as review_closing
         review_closing(root, archived, clock)

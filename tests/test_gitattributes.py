@@ -82,7 +82,8 @@ class GeneratedPathsCoveredTest(unittest.TestCase):
                    closing.DATA, closing.DATA/'observations', out/'raw', out/'raw/prediction_runs/0123',
                    out/'raw/shortlist_history', out/'readable', out/'performance', out/'performance/weekly',
                    out/'performance/clv_report', out/'performance/price_edge_v27', out/'performance/result_sources/T1',
-                   publish_performance.SNAPSHOTS/'0123456789abcdef', out/'odds_api_usage', Path('.football_cache'),
+                   publish_performance.SNAPSHOTS/'0123456789abcdef', out/'odds_api_usage', out/'line_history',
+                   out/'line_history/2026-12', out/'line_history/drops/2026-12', Path('.football_cache'),
                    Path('.football_cache/europa/sources'), Path('.football_cache/understat'),
                    Path('evaluation'), Path('evaluation/declarations'), Path('evaluation/new_study')]
         files = [api_football.STATUS, api_football.CHECKPOINT, bbs.CHECKPOINT, fotmob.INDEX, fotmob.ALIASES,

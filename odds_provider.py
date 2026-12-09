@@ -580,6 +580,7 @@ class KitProvider:
         import requests
         self.name, self.spec = name, dict(spec)
         self.session = session or requests.Session()
+        self.last_data_status: Optional[str] = None
 
     def key(self) -> str:
         return os.getenv(str(self.spec['key_env']), '').strip()
@@ -618,6 +619,9 @@ class KitProvider:
             raise ProviderFailure(ERROR, 'invalid JSON') from None
         if not isinstance(payload, dict) or not isinstance(payload.get('events'), list):
             raise ProviderFailure(ERROR, 'unexpected response shape')
+        # The board-level freshness header (fresh, stale: board withheld, unknown: cold start); only the line
+        # history (line_history.py) records it.
+        self.last_data_status = str(response.headers.get('X-Data-Status', '') or '').strip()[:16] or None
         return payload
 
 
@@ -912,6 +916,45 @@ class OddsProviderRouter:
             self._served(name, request, reasons)
             return result
         raise RuntimeError('unreachable: The Odds API is always the last provider')
+
+    def kit_board(self) -> Tuple[str, Any, Optional[str], datetime]:
+        """One raw kit board from the first kit provider that can give it, never The Odds API: (provider, payload,
+        X-Data-Status, fetch time). The same daily counts, Retry-After blocks and switches as fetch(); a board with no
+        event in a configured league is empty and passes to the next kit provider. Raises ProviderFailure (reason
+        EMPTY when a provider answered but none held a configured league, else the last failure) when every kit
+        provider failed. Used by the line history (line_history.py), which needs each line's limit and version."""
+        request = ProviderRequest('board', '*', '')
+        reasons: List[Tuple[str, str]] = []
+        for name in self.order:
+            if name == THE_ODDS_API:
+                continue
+            why = self._available(name)
+            if why is not None:
+                self._fail(name, why)
+                reasons.append((name, why))
+                continue
+            self._count(name)
+            provider = self.kit[name]
+            provider.last_data_status = None
+            try:
+                payload = provider.board(self.clock())
+            except ProviderFailure as failure:
+                if failure.http_status == 429:
+                    self._block(name, failure)
+                self._fail(name, failure.reason)
+                reasons.append((name, failure.reason))
+                continue
+            fetched = self.clock()
+            if not any(league_of(e, self.leagues) for e in kit_events(payload)):
+                self._fail(name, EMPTY)
+                reasons.append((name, EMPTY))
+                continue
+            self._served(name, request, reasons)
+            return name, payload, getattr(provider, 'last_data_status', None), fetched
+        self._note(None, request, reasons)
+        last = reasons[-1][1] if reasons else NOT_CONFIGURED
+        raise ProviderFailure(EMPTY if any(r == EMPTY for _, r in reasons) else last,
+                              ', '.join(f'{n}: {r}' for n, r in reasons))
 
     def _block(self, name: str, failure: ProviderFailure) -> None:
         """Honour a 429: no request to this provider until Retry-After has passed (UTC midnight for a daily cap)."""
