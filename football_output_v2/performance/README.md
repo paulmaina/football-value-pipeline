@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 49 | 1720 | 0 | 246 | 0 | 0 |
+| 50 | 1743 | 0 | 259 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -170,6 +170,7 @@ Whole-fixture 1X2 multiclass Brier (n=647): 0.5667
 | 2026-12-08T01:20:38.546523+00:00 | 2 | 1-1 | 50.0% | -0.5% |
 | 2026-12-08T17:12:18.964042+00:00 | 13 | 9-3 | 69.2% | +10.2% |
 | 2026-12-09T08:49:18.599687+00:00 | 0 | 0-0 | — | — |
+| 2026-12-09T17:06:24.394380+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -368,7 +369,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-08 | 602 | 1 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-11-26 | 750 | 13 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 13, "exchange_quotes": 0, "missing_quote_age": 13, "quote_age_over_24h": 0, "costs_recorded": 13, "bookmakers": {"Pinnacle": 13}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 13, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 12, "exchange_quotes": 0, "missing_quote_age": 12, "quote_age_over_24h": 0, "costs_recorded": 12, "bookmakers": {"Pinnacle": 12}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 12, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
