@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-08T17:12:18.964042+00:00",
+  "generated_at_utc": "2026-12-09T08:49:18.599687+00:00",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28",
   "selection_objective": "TEAM_RESEARCH_NO_LOSS_PROBABILITY",
   "status": "QUALIFIED",
-  "n_fixtures": 43,
-  "n_markets_evaluated": 435,
+  "n_fixtures": 40,
+  "n_markets_evaluated": 418,
   "n_shortlisted": 13,
   "n_strict_qualified": 13,
   "n_provisional_watchlist": 0,
   "n_total_candidates": 13,
   "target_distinct_matches": null,
   "shortfall": null,
-  "usable_distinct_fixtures": 43,
+  "usable_distinct_fixtures": 40,
   "shortlist_lookahead_hours": 24,
   "selected_matches_within_48_hours": false,
-  "shortlist_window_start_utc": "2026-12-08T17:12:18.964042+00:00",
-  "shortlist_window_end_utc": "2026-12-09T17:12:18.964042+00:00",
+  "shortlist_window_start_utc": "2026-12-09T08:49:18.599687+00:00",
+  "shortlist_window_end_utc": "2026-12-10T08:49:18.599687+00:00",
   "eligible_markets": [
     "Home win",
     "Away win",
@@ -70,9 +70,7 @@
     "Asian Handicap Away +2.25",
     "Asian Handicap Away +2.50",
     "Asian Handicap Away +2.75",
-    "Asian Handicap Away +3.00",
-    "Asian Handicap Away +3.25",
-    "Asian Handicap Home -3.25"
+    "Asian Handicap Away +3.00"
   ],
   "quote_execution_policy": {
     "asian_handicap_risk_tolerance": 0,
@@ -110,23 +108,22 @@
     "use": "tracking only; never changes a decision"
   },
   "tagged_candidates": {
-    "balanced": 267,
+    "balanced": 268,
     "low_total": 0,
-    "high_draw": 56,
-    "even_odds": 84
+    "high_draw": 84,
+    "even_odds": 98
   },
   "tagged_fixtures": 15,
   "rejection_counts": {
-    "kickoff outside 20-minute to 24-hour window": 222,
-    "no offered quote at an allowed bookmaker": 143,
-    "offered quote stale or unavailable": 143,
-    "offered odds above 2.00": 140,
+    "kickoff outside 20-minute to 24-hour window": 196,
+    "no offered quote at an allowed bookmaker": 142,
+    "offered quote stale or unavailable": 142,
+    "offered odds above 2.00": 133,
     "Europa team has fewer than six verified prior appearances": 50,
-    "offered odds must be greater than 1.20": 4
+    "offered odds must be greater than 1.20": 2
   },
   "reference_type_counts": {
-    "a": 12,
-    "b": 1
+    "a": 13
   },
   "selection_method": "Highest research no-loss probability per fixture and market group; expected return, positive-return probability, higher odds and earlier kickoff break ties; no cap, no minimum no-loss chance, no expected-value gate, no filling; configured excluded markets are rejected before selection",
   "ranking_metric": "research no-loss probability (P(net return >= 0); a push counts) descending",
@@ -155,9 +152,18 @@
     "calibration_version": "no-loss-calibration-shrunk-win-level-v1",
     "parameters_sha256": "e648cb2a6f00c184706ca9dadd9fe3b14f7c16a2e79afc3babba4f9d90db0e45",
     "fixtures_by_group": {
-      "blend": 1
+      "blend": 6
     },
-    "offers_priced_by_c6s2": 4
+    "offers_priced_by_c6s2": 24
+  },
+  "research_view": {
+    "view": "C6S2",
+    "fixtures_by_model": {
+      "C6S2": 6
+    },
+    "offers_by_model": {
+      "C6S2": 74
+    }
   },
   "cagey_tier_rule": "no-loss-market-reference-120-200-v6",
   "value_rule": "local-research-no-loss-120-200-v1",
@@ -205,8 +211,8 @@
   "cagey_tier_labels_version": "cagey-own-probabilities-v1",
   "totals_line_fallback": true,
   "totals_line_fallback_fixtures": {
-    "fitted_on_2_5": 8,
-    "fitted_on_main_line": 29,
+    "fitted_on_2_5": 15,
+    "fitted_on_main_line": 18,
     "no_totals_line": 0
   },
   "price_edge_execution_version": 2,
@@ -393,7 +399,7 @@
       }
     },
     "config_sha256": "d905928288c671b41bd669665359a5171649a2346db46b0c1a5fb400d214ce12",
-    "clock": "2026-12-08T17:12:18.964042+00:00",
+    "clock": "2026-12-09T08:49:18.599687+00:00",
     "sources": {
       "rest_and_congestion": "research evidence (ESPN results with competition) and ESPN fixture lists",
       "table": "the run's training history (combined_training_history, BBS fresh results included)",
@@ -402,11 +408,11 @@
       "fotmob_facts": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock"
     },
     "fixture_fetch": {
-      "requests": 16,
-      "fetched": 16,
+      "requests": 12,
+      "fetched": 12,
       "failed": 0,
       "skipped": 0,
-      "not_fetched": 2,
+      "not_fetched": 6,
       "timeout_seconds": 4,
       "retries": 0
     },
@@ -417,15 +423,167 @@
       "prematch_files": [
         "2026-12.jsonl"
       ],
-      "captures_on_disk": 38,
-      "captures_before_clock": 38
+      "captures_on_disk": 66,
+      "captures_before_clock": 66
     },
     "fixtures": {
-      "UEFA Champions League|viking fk|feyenoord|2026-12-08": {
+      "UEFA Champions League|real betis|como|2026-12-09": {
         "league": "UEFA Champions League",
-        "home_team": "Viking FK",
-        "away_team": "Feyenoord",
-        "kickoff_utc": "2026-12-08T17:45Z",
+        "home_team": "Real Betis",
+        "away_team": "Como",
+        "kickoff_utc": "2026-12-09T17:45Z",
+        "home": {
+          "rest_days": 2,
+          "last_match_utc": "2026-12-06T20:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/244/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.535435+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 21
+        },
+        "away": {
+          "rest_days": 4,
+          "last_match_utc": "2026-12-05T14:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2572/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.635155+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 20
+        },
+        "absences": {
+          "league_key": "UCL",
+          "home": {
+            "team": "Real Betis Balompi\u00e9",
+            "fotmob_team_ids": [
+              "8603"
+            ],
+            "status": "captured",
+            "match_id": "6106301",
+            "captured_at_utc": "2026-12-09T08:45:05Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "427438",
+                "name": "H\u00e9ctor Beller\u00edn",
+                "reason": "injury",
+                "expected_return": "About 1-2 weeks"
+              },
+              {
+                "player_id": "604126",
+                "name": "Giovani Lo Celso",
+                "reason": "injury",
+                "expected_return": "Early February 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "away": {
+            "team": "Como 1907",
+            "fotmob_team_ids": [
+              "10171"
+            ],
+            "status": "captured",
+            "match_id": "6106301",
+            "captured_at_utc": "2026-12-09T08:45:05Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "1988949",
+                "name": "Riccardo Cassano",
+                "reason": "internationalDuty",
+                "expected_return": "Mid December 2026"
+              },
+              {
+                "player_id": "1624039",
+                "name": "Jes\u00fas Rodr\u00edguez",
+                "reason": "injury",
+                "expected_return": "Mid December 2026"
+              },
+              {
+                "player_id": "638090",
+                "name": "Luis Milla",
+                "reason": "injury",
+                "expected_return": "Mid December 2026"
+              },
+              {
+                "player_id": "747926",
+                "name": "Moise Kean",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "UCL",
+          "home": {
+            "team": "Real Betis Balompi\u00e9",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 166644018.0,
+            "xi_value_vs_usual": 1.018498,
+            "travel_km": 394.9,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.369044,
+            "late_swing": 0.8,
+            "dominance": -0.117445
+          },
+          "away": {
+            "team": "Como 1907",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 360756334.0,
+            "xi_value_vs_usual": 1.165733,
+            "travel_km": 1561.2,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.008689,
+            "late_swing": 0.4,
+            "dominance": -0.167348
+          },
+          "match": {
+            "squad_log_value_ratio": -0.772343,
+            "match_id": "6106301",
+            "referee": "Fran\u00e7ois Letexier",
+            "referee_reason": null,
+            "referee_home_win_share": 0.522591,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 80,
+            "weather": {
+              "temperature": 14.0,
+              "precipitation": 0.0,
+              "snow": 0.0,
+              "wind_speed": 1.0,
+              "description": "Clear",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "UEFA Champions League|sk slovan bratislava|shakhtar|2026-12-09": {
+        "league": "UEFA Champions League",
+        "home_team": "\u0160K Slovan Bratislava",
+        "away_team": "Shakhtar Donetsk",
+        "kickoff_utc": "2026-12-09T17:45Z",
         "home": {
           "rest_days": null,
           "last_match_utc": null,
@@ -438,384 +596,195 @@
           "past_matches_known": 0
         },
         "away": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T15:30Z",
+          "rest_days": null,
+          "last_match_utc": null,
           "nearby": [],
-          "rest_reason": null,
+          "rest_reason": "no earlier competitive match found",
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/142/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.323308+00:00",
-            "status": "available"
+            "status": "not fetched",
+            "reason": "ESPN team not identified in the research evidence"
           },
-          "past_matches_known": 20
+          "past_matches_known": 0
         },
         "absences": {
           "league_key": "UCL",
           "home": {
-            "team": "Viking FK",
+            "team": "\u0160K Slovan Bratislava",
             "fotmob_team_ids": [
-              "8478"
+              "6019"
             ],
             "status": "captured",
-            "match_id": "6106419",
-            "captured_at_utc": "2026-12-08T16:33:27Z",
+            "match_id": "6106395",
+            "captured_at_utc": "2026-12-09T08:45:09Z",
             "side": "home",
             "injured": [
               {
-                "player_id": "633595",
-                "name": "Martin Roseth",
+                "player_id": "1614857",
+                "name": "Alasana Yirajang",
                 "reason": "injury",
-                "expected_return": "Early December 2026"
+                "expected_return": "Mid January 2027"
               },
               {
-                "player_id": "538580",
-                "name": "Sondre Bj\u00f8rshol",
+                "player_id": "949092",
+                "name": "Alen Mustafi\u0107",
                 "reason": "injury",
-                "expected_return": "Early December 2026"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "694964",
-                "name": "Nicholas D'Agostino",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "confirmed",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "Feyenoord Rotterdam",
-            "fotmob_team_ids": [
-              "10235"
-            ],
-            "status": "captured",
-            "match_id": "6106419",
-            "captured_at_utc": "2026-12-08T16:33:27Z",
-            "side": "away",
-            "injured": [
-              {
-                "player_id": "1576876",
-                "name": "Anis Hadj Moussa",
-                "reason": "injury",
-                "expected_return": "Mid December 2026"
+                "expected_return": "Mid January 2027"
               },
               {
-                "player_id": "1352964",
-                "name": "Thomas Beelen",
+                "player_id": "338136",
+                "name": "Andra\u017e \u0160porar",
                 "reason": "injury",
-                "expected_return": "Day to day"
-              },
-              {
-                "player_id": "680011",
-                "name": "Bart Nieuwkoop",
-                "reason": "injury",
-                "expected_return": "Day to day"
-              },
-              {
-                "player_id": "611831",
-                "name": "Jeremiah St. Juste",
-                "reason": "injury",
-                "expected_return": "Day to day"
-              },
-              {
-                "player_id": "1316930",
-                "name": "Jordan Bos",
-                "reason": "injury",
-                "expected_return": "Day to day"
-              },
-              {
-                "player_id": "2088463",
-                "name": "Tijme Wessels",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
+                "expected_return": "Mid January 2027"
               }
             ],
             "suspended": [],
             "doubtful": [],
-            "lineup": "confirmed",
-            "captures_before_cutoff": 2
-          },
-          "status": "captured"
-        },
-        "fotmob": {
-          "league_key": "UCL",
-          "home": {
-            "team": "Viking FK",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 36109484.0,
-            "xi_value_vs_usual": 1.193586,
-            "travel_km": 2156.8,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": -0.049456,
-            "late_swing": 1.0,
-            "dominance": 0.014207
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
           },
           "away": {
-            "team": "Feyenoord Rotterdam",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 180056080.0,
-            "xi_value_vs_usual": 1.017588,
-            "travel_km": 820.8,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": 0.13655,
-            "late_swing": 0.375,
-            "dominance": 0.186676
-          },
-          "match": {
-            "squad_log_value_ratio": -1.606713,
-            "match_id": "6106419",
-            "referee": "Andrea Colombo",
-            "referee_reason": null,
-            "referee_home_win_share": 0.379427,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 56,
-            "weather": {
-              "temperature": 2.0,
-              "precipitation": 1.75,
-              "snow": 0.0,
-              "wind_speed": 4.0,
-              "description": "Rain",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
-              "api_used": "forecast"
-            }
-          },
-          "status": "computed"
-        }
-      },
-      "UEFA Champions League|villarreal|sabah fk|2026-12-08": {
-        "league": "UEFA Champions League",
-        "home_team": "Villarreal",
-        "away_team": "Sabah FK",
-        "kickoff_utc": "2026-12-08T17:45Z",
-        "home": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T17:30Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/102/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.388110+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 22
-        },
-        "away": {
-          "rest_days": 13,
-          "last_match_utc": "2026-11-25T17:45Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/21922/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.434922+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 12
-        },
-        "absences": {
-          "league_key": "UCL",
-          "home": {
-            "team": "Villarreal CF",
+            "team": "FK Shakhtar Donetsk",
             "fotmob_team_ids": [
-              "10205"
+              "9728"
             ],
             "status": "captured",
-            "match_id": "6106329",
-            "captured_at_utc": "2026-12-08T16:33:24Z",
-            "side": "home",
+            "match_id": "6106395",
+            "captured_at_utc": "2026-12-09T08:45:09Z",
+            "side": "away",
             "injured": [
               {
-                "player_id": "1343750",
-                "name": "Renato Veiga",
+                "player_id": "1460572",
+                "name": "Gleiker Mendoza",
                 "reason": "injury",
-                "expected_return": "Mid December 2026"
+                "expected_return": "Late January 2027"
               },
               {
-                "player_id": "1695966",
-                "name": "Alassane Diatta",
-                "reason": "injury",
-                "expected_return": "Mid December 2026"
-              },
-              {
-                "player_id": "1216798",
-                "name": "Nathan Saliba",
+                "player_id": "844186",
+                "name": "Pedrinho",
                 "reason": "injury",
                 "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1389450",
+                "name": "Eguinaldo",
+                "reason": "injury",
+                "expected_return": "Mid January 2027"
+              },
+              {
+                "player_id": "1483508",
+                "name": "Kau\u00e3 Elias",
+                "reason": "injury",
+                "expected_return": "Late January 2027"
               }
             ],
             "suspended": [],
             "doubtful": [],
-            "lineup": "confirmed",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "Sabah FK",
-            "fotmob_team_ids": [
-              "951893"
-            ],
-            "status": "captured",
-            "match_id": "6106329",
-            "captured_at_utc": "2026-12-08T16:33:24Z",
-            "side": "away",
-            "injured": [],
-            "suspended": [
-              {
-                "player_id": "1337091",
-                "name": "Aden McCarthy",
-                "reason": "suspension",
-                "expected_return": "Early December 2026"
-              }
-            ],
-            "doubtful": [],
-            "lineup": "confirmed",
-            "captures_before_cutoff": 2
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
           },
           "status": "captured"
         },
         "fotmob": {
           "league_key": "UCL",
           "home": {
-            "team": "Villarreal CF",
+            "team": "\u0160K Slovan Bratislava",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 256196585.0,
-            "xi_value_vs_usual": 1.203287,
+            "xi_value": 12562546.0,
+            "xi_value_vs_usual": 0.893491,
             "travel_km": 0.0,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.152617,
-            "late_swing": 0.25,
-            "dominance": 0.093982
+            "xpts_minus_points": 0.187108,
+            "late_swing": 0.75,
+            "dominance": 0.144589
           },
           "away": {
-            "team": "Sabah FK",
+            "team": "FK Shakhtar Donetsk",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 8048408.0,
-            "xi_value_vs_usual": 1.034056,
-            "travel_km": 4191.1,
+            "xi_value": 104166659.0,
+            "xi_value_vs_usual": 0.967167,
+            "travel_km": 1293.1,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": -0.164311,
-            "late_swing": -0.2,
-            "dominance": 0.072975
+            "xpts_minus_points": 0.136717,
+            "late_swing": -0.625,
+            "dominance": 0.097638
           },
           "match": {
-            "squad_log_value_ratio": 3.460471,
-            "match_id": "6106329",
-            "referee": "Irfan Peljto",
+            "squad_log_value_ratio": -2.115272,
+            "match_id": "6106395",
+            "referee": "Tobias Stieler",
             "referee_reason": null,
-            "referee_home_win_share": 0.442416,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 24,
+            "referee_home_win_share": 0.475415,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 70,
             "weather": {
-              "temperature": 12.0,
-              "precipitation": 0.0,
+              "temperature": 2.0,
+              "precipitation": 0.66,
               "snow": 0.0,
-              "wind_speed": 0.0,
-              "description": "Clear",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
+              "wind_speed": 4.0,
+              "description": "Snow",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
               "api_used": "forecast"
             }
           },
           "status": "computed"
         }
       },
-      "UEFA Champions League|aek athens|galatasaray|2026-12-08": {
+      "UEFA Champions League|arsenal|real madrid|2026-12-09": {
         "league": "UEFA Champions League",
-        "home_team": "AEK Athens",
-        "away_team": "Galatasaray",
-        "kickoff_utc": "2026-12-08T20:00Z",
+        "home_team": "Arsenal",
+        "away_team": "Real Madrid",
+        "kickoff_utc": "2026-12-09T20:00Z",
         "home": {
-          "rest_days": 9,
-          "last_match_utc": "2026-11-29T19:00Z",
+          "rest_days": 3,
+          "last_match_utc": "2026-12-06T16:30Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/887/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.510119+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/359/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.733307+00:00",
             "status": "available"
           },
-          "past_matches_known": 18
+          "past_matches_known": 21
         },
         "away": {
-          "rest_days": 4,
-          "last_match_utc": "2026-12-04T17:00Z",
+          "rest_days": 3,
+          "last_match_utc": "2026-12-06T15:15Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/432/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.567289+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/86/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.773511+00:00",
             "status": "available"
           },
-          "past_matches_known": 19
+          "past_matches_known": 21
         },
         "absences": {
           "league_key": "UCL",
           "home": {
-            "team": "PAE AEK",
+            "team": "Arsenal FC",
             "fotmob_team_ids": [
-              "8563"
+              "9825"
             ],
             "status": "captured",
-            "match_id": "6106403",
-            "captured_at_utc": "2026-12-08T16:33:46Z",
+            "match_id": "6106258",
+            "captured_at_utc": "2026-12-09T08:45:17Z",
             "side": "home",
             "injured": [
               {
-                "player_id": "839750",
-                "name": "Kervin Arriaga",
+                "player_id": "1031325",
+                "name": "Mart\u00edn Zubimendi",
                 "reason": "injury",
-                "expected_return": "Early February 2027"
+                "expected_return": "Back in training"
               },
               {
-                "player_id": "655636",
-                "name": "Oleksandr Zubkov",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "796504",
-                "name": "Barnab\u00e1s Varga",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "Galatasaray SK",
-            "fotmob_team_ids": [
-              "8637"
-            ],
-            "status": "captured",
-            "match_id": "6106403",
-            "captured_at_utc": "2026-12-08T16:33:46Z",
-            "side": "away",
-            "injured": [
-              {
-                "player_id": "848844",
-                "name": "Rafael Le\u00e3o",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              },
-              {
-                "player_id": "687681",
-                "name": "Victor Osimhen",
+                "player_id": "961995",
+                "name": "Bukayo Saka",
                 "reason": "injury",
                 "expected_return": "Back in training"
               }
@@ -823,117 +792,27 @@
             "suspended": [],
             "doubtful": [],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "status": "captured"
-        },
-        "fotmob": {
-          "league_key": "UCL",
-          "home": {
-            "team": "PAE AEK",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 32017807.0,
-            "xi_value_vs_usual": 0.987885,
-            "travel_km": 1486.3,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": 0.146456,
-            "late_swing": -1.0,
-            "dominance": 0.135526
+            "captures_before_cutoff": 3
           },
           "away": {
-            "team": "Galatasaray SK",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 154627333.0,
-            "xi_value_vs_usual": 0.788226,
-            "travel_km": 564.4,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": -0.573192,
-            "late_swing": -1.0,
-            "dominance": -0.10004
-          },
-          "match": {
-            "squad_log_value_ratio": -1.574726,
-            "match_id": "6106403",
-            "referee": "Sandro Sch\u00e4rer",
-            "referee_reason": null,
-            "referee_home_win_share": 0.465791,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 18,
-            "weather": {
-              "temperature": 4.0,
-              "precipitation": 0.0,
-              "snow": 0.0,
-              "wind_speed": 1.0,
-              "description": "Clear",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
-              "api_used": "forecast"
-            }
-          },
-          "status": "computed"
-        }
-      },
-      "UEFA Champions League|as roma|sporting cp|2026-12-08": {
-        "league": "UEFA Champions League",
-        "home_team": "AS Roma",
-        "away_team": "Sporting CP",
-        "kickoff_utc": "2026-12-08T20:00Z",
-        "home": {
-          "rest_days": 4,
-          "last_match_utc": "2026-12-04T19:45Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/104/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.700268+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 19
-        },
-        "away": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-04T20:15Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2250/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.749207+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 19
-        },
-        "absences": {
-          "league_key": "UCL",
-          "home": {
-            "team": "AS Roma",
+            "team": "Real Madrid CF",
             "fotmob_team_ids": [
-              "8686"
+              "8633"
             ],
             "status": "captured",
-            "match_id": "6106275",
-            "captured_at_utc": "2026-12-08T16:33:35Z",
-            "side": "home",
+            "match_id": "6106258",
+            "captured_at_utc": "2026-12-09T08:45:17Z",
+            "side": "away",
             "injured": [
               {
-                "player_id": "1180321",
-                "name": "Devyne Rensch",
+                "player_id": "1580528",
+                "name": "Ra\u00fal Asencio",
                 "reason": "injury",
-                "expected_return": "Mid December 2026"
+                "expected_return": "Back in training"
               },
               {
-                "player_id": "540307",
-                "name": "Lorenzo Pellegrini",
-                "reason": "injury",
-                "expected_return": "Mid December 2026"
-              },
-              {
-                "player_id": "1320176",
-                "name": "Wesley",
+                "player_id": "895362",
+                "name": "Rodrygo",
                 "reason": "injury",
                 "expected_return": "Early January 2027"
               }
@@ -941,114 +820,86 @@
             "suspended": [],
             "doubtful": [],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "Sporting Clube de Portugal",
-            "fotmob_team_ids": [
-              "9768"
-            ],
-            "status": "captured",
-            "match_id": "6106275",
-            "captured_at_utc": "2026-12-08T16:33:35Z",
-            "side": "away",
-            "injured": [
-              {
-                "player_id": "554283",
-                "name": "Nuno Santos",
-                "reason": "injury",
-                "expected_return": "Day to day"
-              },
-              {
-                "player_id": "899701",
-                "name": "Fotis Ioannidis",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
+            "captures_before_cutoff": 3
           },
           "status": "captured"
         },
         "fotmob": {
           "league_key": "UCL",
           "home": {
-            "team": "AS Roma",
+            "team": "Arsenal FC",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 316676119.0,
-            "xi_value_vs_usual": 1.171779,
-            "travel_km": 299.2,
+            "xi_value": 708922689.0,
+            "xi_value_vs_usual": 1.055611,
+            "travel_km": 6.2,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.268733,
-            "late_swing": -1.6,
-            "dominance": 0.112647
+            "xpts_minus_points": -0.276758,
+            "late_swing": -0.75,
+            "dominance": -0.098832
           },
           "away": {
-            "team": "Sporting Clube de Portugal",
+            "team": "Real Madrid CF",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 268653879.0,
-            "xi_value_vs_usual": 1.047095,
-            "travel_km": 1860.3,
+            "xi_value": 925166752.0,
+            "xi_value_vs_usual": 1.194969,
+            "travel_km": 946.2,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.03265,
-            "late_swing": 0.0,
-            "dominance": -0.058609
+            "xpts_minus_points": -0.107967,
+            "late_swing": 0.625,
+            "dominance": -0.124988
           },
           "match": {
-            "squad_log_value_ratio": 0.164456,
-            "match_id": "6106275",
-            "referee": "Istv\u00e1n Kov\u00e1cs",
+            "squad_log_value_ratio": -0.266228,
+            "match_id": "6106258",
+            "referee": "Sven Jablonski",
             "referee_reason": null,
-            "referee_home_win_share": 0.420715,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 21,
+            "referee_home_win_share": 0.46711,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 65,
             "weather": {
-              "temperature": 5.0,
+              "temperature": 12.0,
               "precipitation": 0.0,
               "snow": 0.0,
-              "wind_speed": 2.0,
-              "description": "Mostly Cloudy",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
+              "wind_speed": 4.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
               "api_used": "forecast"
             }
           },
           "status": "computed"
         }
       },
-      "UEFA Champions League|aston villa|paris sg|2026-12-08": {
+      "UEFA Champions League|borussia dortmund|inter|2026-12-09": {
         "league": "UEFA Champions League",
-        "home_team": "Aston Villa",
-        "away_team": "Paris Saint-Germain",
-        "kickoff_utc": "2026-12-08T20:00Z",
+        "home_team": "Borussia Dortmund",
+        "away_team": "Inter Milan",
+        "kickoff_utc": "2026-12-09T20:00Z",
         "home": {
           "rest_days": 3,
-          "last_match_utc": "2026-12-05T15:00Z",
+          "last_match_utc": "2026-12-06T14:30Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.798174+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/124/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.805717+00:00",
             "status": "available"
           },
-          "past_matches_known": 22
+          "past_matches_known": 21
         },
         "away": {
           "rest_days": 4,
-          "last_match_utc": "2026-12-04T19:45Z",
+          "last_match_utc": "2026-12-05T17:00Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/160/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.856865+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/110/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.841720+00:00",
             "status": "available"
           },
           "past_matches_known": 20
@@ -1056,309 +907,168 @@
         "absences": {
           "league_key": "UCL",
           "home": {
-            "team": "Aston Villa FC",
+            "team": "Borussia Dortmund",
             "fotmob_team_ids": [
-              "10252"
+              "9789"
             ],
             "status": "captured",
-            "match_id": "6106282",
-            "captured_at_utc": "2026-12-08T16:33:38Z",
+            "match_id": "6106270",
+            "captured_at_utc": "2026-12-09T08:45:19Z",
             "side": "home",
             "injured": [
               {
-                "player_id": "1051097",
-                "name": "Matteo Ruggeri",
+                "player_id": "1536436",
+                "name": "Konstantinos Karetsas",
                 "reason": "injury",
-                "expected_return": "Mid December 2026"
+                "expected_return": "About 1-2 weeks"
               },
               {
-                "player_id": "1185748",
-                "name": "Amadou Onana",
+                "player_id": "1636870",
+                "name": "Justin Lerma",
                 "reason": "injury",
-                "expected_return": "Mid April 2027"
+                "expected_return": "Late December 2026"
+              },
+              {
+                "player_id": "1215014",
+                "name": "Giannis Konstantelias",
+                "reason": "injury",
+                "expected_return": "Late May 2027"
+              },
+              {
+                "player_id": "307021",
+                "name": "Emre Can",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1845173",
+                "name": "Luca Reggiani",
+                "reason": "injury",
+                "expected_return": "Early March 2027"
+              },
+              {
+                "player_id": "1761151",
+                "name": "Samuele In\u00e1cio",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
               }
             ],
             "suspended": [],
             "doubtful": [
               {
-                "player_id": "419664",
-                "name": "Tyrone Mings",
+                "player_id": "1047667",
+                "name": "Maximilian Beier",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "664970",
+                "name": "Waldemar Anton",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "1209228",
+                "name": "Daniel Svensson",
                 "reason": "injury",
                 "expected_return": "Doubtful"
               }
             ],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
+            "captures_before_cutoff": 3
           },
           "away": {
-            "team": "Paris Saint-Germain FC",
+            "team": "FC Internazionale Milano",
             "fotmob_team_ids": [
-              "9847"
+              "8636"
             ],
             "status": "captured",
-            "match_id": "6106282",
-            "captured_at_utc": "2026-12-08T16:33:38Z",
+            "match_id": "6106270",
+            "captured_at_utc": "2026-12-09T08:45:19Z",
             "side": "away",
             "injured": [
               {
-                "player_id": "605654",
-                "name": "Fabi\u00e1n Ruiz",
+                "player_id": "805451",
+                "name": "Alessandro Bastoni",
                 "reason": "injury",
-                "expected_return": "About a week"
+                "expected_return": "Mid December 2026"
               },
               {
-                "player_id": "1339208",
-                "name": "D\u00e9sir\u00e9 Dou\u00e9",
+                "player_id": "940829",
+                "name": "Carlos Augusto",
                 "reason": "injury",
-                "expected_return": "Out for season"
+                "expected_return": "About 1-2 weeks"
               },
               {
-                "player_id": "900433",
-                "name": "Khvicha Kvaratskhelia",
+                "player_id": "304733",
+                "name": "Hakan \u00c7alhano\u011flu",
                 "reason": "injury",
-                "expected_return": "Out for season"
+                "expected_return": "Late December 2026"
               }
             ],
             "suspended": [],
             "doubtful": [],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
+            "captures_before_cutoff": 3
           },
           "status": "captured"
         },
         "fotmob": {
           "league_key": "UCL",
           "home": {
-            "team": "Aston Villa FC",
+            "team": "Borussia Dortmund",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 392444752.0,
-            "xi_value_vs_usual": 1.074796,
-            "travel_km": 0.0,
+            "xi_value": 409607436.0,
+            "xi_value_vs_usual": 1.10714,
+            "travel_km": 27.5,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": -0.026092,
-            "late_swing": -0.375,
-            "dominance": -0.085523
+            "xpts_minus_points": 0.032325,
+            "late_swing": 0.125,
+            "dominance": 0.015545
           },
           "away": {
-            "team": "Paris Saint-Germain FC",
+            "team": "FC Internazionale Milano",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 715722385.0,
-            "xi_value_vs_usual": 1.132092,
-            "travel_km": 1022.4,
+            "xi_value": 386371657.0,
+            "xi_value_vs_usual": 1.037185,
+            "travel_km": 1183.6,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": -0.3981,
-            "late_swing": -1.0,
-            "dominance": -0.147717
+            "xpts_minus_points": 0.031158,
+            "late_swing": 0.375,
+            "dominance": 0.03793
           },
           "match": {
-            "squad_log_value_ratio": -0.600897,
-            "match_id": "6106282",
-            "referee": "Alejandro Jos\u00e9 Hern\u00e1ndez Hern\u00e1ndez",
+            "squad_log_value_ratio": 0.058399,
+            "match_id": "6106270",
+            "referee": "Michael Oliver",
             "referee_reason": null,
-            "referee_home_win_share": 0.464788,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 74,
-            "weather": {
-              "temperature": 10.0,
-              "precipitation": 0.0,
-              "snow": 0.0,
-              "wind_speed": 3.0,
-              "description": "Cloudy",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
-              "api_used": "forecast"
-            }
-          },
-          "status": "computed"
-        }
-      },
-      "UEFA Champions League|barcelona|man city|2026-12-08": {
-        "league": "UEFA Champions League",
-        "home_team": "Barcelona",
-        "away_team": "Manchester City",
-        "kickoff_utc": "2026-12-08T20:00Z",
-        "home": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T20:00Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/83/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.919412+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 21
-        },
-        "away": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T20:00Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/382/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:31.978354+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 21
-        },
-        "absences": {
-          "league_key": "UCL",
-          "home": {
-            "team": "FC Barcelona",
-            "fotmob_team_ids": [
-              "8634"
-            ],
-            "status": "captured",
-            "match_id": "6106262",
-            "captured_at_utc": "2026-12-08T16:33:32Z",
-            "side": "home",
-            "injured": [
-              {
-                "player_id": "1901980",
-                "name": "Jordi Pesquer",
-                "reason": "internationalDuty",
-                "expected_return": "Mid December 2026"
-              },
-              {
-                "player_id": "1815149",
-                "name": "Xavi Espart",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              },
-              {
-                "player_id": "638622",
-                "name": "Frenkie de Jong",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              },
-              {
-                "player_id": "1083323",
-                "name": "Pedri",
-                "reason": "injury",
-                "expected_return": "About 1-2 weeks"
-              },
-              {
-                "player_id": "1708842",
-                "name": "Hamza Abdelkarim",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              },
-              {
-                "player_id": "1467236",
-                "name": "Lamine Yamal",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              },
-              {
-                "player_id": "1315475",
-                "name": "Roony Bardghji",
-                "reason": "injury",
-                "expected_return": "Late February 2027"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "449232",
-                "name": "Andreas Christensen",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "Manchester City FC",
-            "fotmob_team_ids": [
-              "8456"
-            ],
-            "status": "captured",
-            "match_id": "6106262",
-            "captured_at_utc": "2026-12-08T16:33:32Z",
-            "side": "away",
-            "injured": [],
-            "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "1104053",
-                "name": "Rayan Cherki",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              },
-              {
-                "player_id": "239219",
-                "name": "Mateo Kova\u010di\u0107",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "status": "captured"
-        },
-        "fotmob": {
-          "league_key": "UCL",
-          "home": {
-            "team": "FC Barcelona",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 682014459.0,
-            "xi_value_vs_usual": 0.887314,
-            "travel_km": 0.0,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": -0.042692,
-            "late_swing": 0.875,
-            "dominance": -0.041481
-          },
-          "away": {
-            "team": "Manchester City FC",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 956669123.0,
-            "xi_value_vs_usual": 1.033031,
-            "travel_km": 1139.1,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": 0.149667,
-            "late_swing": 0.625,
-            "dominance": 0.089389
-          },
-          "match": {
-            "squad_log_value_ratio": -0.338407,
-            "match_id": "6106262",
-            "referee": "Cl\u00e9ment Turpin",
-            "referee_reason": null,
-            "referee_home_win_share": 0.424371,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 82,
+            "referee_home_win_share": 0.383072,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 118,
             "weather": {
               "temperature": 8.0,
               "precipitation": 0.0,
               "snow": 0.0,
-              "wind_speed": 4.0,
-              "description": "Partly Cloudy",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
+              "wind_speed": 5.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
               "api_used": "forecast"
             }
           },
           "status": "computed"
         }
       },
-      "UEFA Champions League|bayern munich|slavia prague|2026-12-08": {
+      "UEFA Champions League|lask|fenerbahce|2026-12-09": {
         "league": "UEFA Champions League",
-        "home_team": "Bayern Munich",
-        "away_team": "Slavia Prague",
-        "kickoff_utc": "2026-12-08T20:00Z",
+        "home_team": "LASK",
+        "away_team": "Fenerbahce",
+        "kickoff_utc": "2026-12-09T20:00Z",
         "home": {
           "rest_days": null,
           "last_match_utc": null,
@@ -1371,397 +1081,160 @@
           "past_matches_known": 0
         },
         "away": {
-          "rest_days": 13,
-          "last_match_utc": "2026-11-25T17:45Z",
+          "rest_days": null,
+          "last_match_utc": null,
           "nearby": [],
-          "rest_reason": null,
+          "rest_reason": "no earlier competitive match found",
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/494/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:32.030020+00:00",
-            "status": "available"
+            "status": "not fetched",
+            "reason": "ESPN team not identified in the research evidence"
           },
-          "past_matches_known": 5
+          "past_matches_known": 0
         },
         "absences": {
           "league_key": "UCL",
           "home": {
-            "team": "FC Bayern M\u00fcnchen",
+            "team": "LASK Linz",
             "fotmob_team_ids": [
-              "9823"
+              "9977"
             ],
             "status": "captured",
-            "match_id": "6106241",
-            "captured_at_utc": "2026-12-08T16:33:30Z",
+            "match_id": "6106407",
+            "captured_at_utc": "2026-12-09T08:45:27Z",
             "side": "home",
             "injured": [
               {
-                "player_id": "27299",
-                "name": "Manuel Neuer",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              },
-              {
-                "player_id": "526827",
-                "name": "Konrad Laimer",
-                "reason": "injury",
-                "expected_return": "Early March 2027"
-              },
-              {
-                "player_id": "1180288",
-                "name": "Ismael Saibari",
-                "reason": "injury",
-                "expected_return": "Early February 2027"
-              },
-              {
-                "player_id": "1156141",
-                "name": "Jamal Musiala",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              },
-              {
-                "player_id": "385437",
-                "name": "Serge Gnabry",
+                "player_id": "688449",
+                "name": "Andr\u00e9s Andrade",
                 "reason": "injury",
                 "expected_return": "About a week"
               },
               {
-                "player_id": "194165",
-                "name": "Harry Kane",
+                "player_id": "1667728",
+                "name": "Ramiz Harakat\u00e9",
                 "reason": "injury",
-                "expected_return": "Early March 2027"
+                "expected_return": "Early December 2026"
               }
             ],
             "suspended": [],
             "doubtful": [
               {
-                "player_id": "658554",
-                "name": "Dayot Upamecano",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              },
-              {
-                "player_id": "1285872",
-                "name": "Jonas Urbig",
+                "player_id": "1156883",
+                "name": "Lukas Jungwirth",
                 "reason": "injury",
                 "expected_return": "Doubtful"
               }
             ],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
+            "captures_before_cutoff": 3
           },
           "away": {
-            "team": "SK Slavia Praha",
+            "team": "Fenerbah\u00e7e SK",
             "fotmob_team_ids": [
-              "7787"
+              "8695"
             ],
             "status": "captured",
-            "match_id": "6106241",
-            "captured_at_utc": "2026-12-08T16:33:30Z",
+            "match_id": "6106407",
+            "captured_at_utc": "2026-12-09T08:45:27Z",
             "side": "away",
             "injured": [
               {
-                "player_id": "791682",
-                "name": "Luk\u00e1s Provod",
+                "player_id": "498033",
+                "name": "Marco Asensio",
                 "reason": "injury",
-                "expected_return": "Mid December 2026"
-              },
-              {
-                "player_id": "928122",
-                "name": "Igoh Ogbu",
-                "reason": "injury",
-                "expected_return": "Early December 2026"
-              },
-              {
-                "player_id": "1288146",
-                "name": "Step\u00e1n Chaloupek",
-                "reason": "injury",
-                "expected_return": "Mid January 2027"
-              },
-              {
-                "player_id": "1509423",
-                "name": "David Moses",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              },
-              {
-                "player_id": "1893761",
-                "name": "Adonija Ouanda",
-                "reason": "injury",
-                "expected_return": "Early December 2026"
-              },
-              {
-                "player_id": "1270718",
-                "name": "Danijel \u0160turm",
-                "reason": "injury",
-                "expected_return": "Early December 2026"
+                "expected_return": "Early January 2027"
               }
             ],
             "suspended": [],
-            "doubtful": [],
+            "doubtful": [
+              {
+                "player_id": "1537000",
+                "name": "Amara Diouf",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              }
+            ],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
+            "captures_before_cutoff": 3
           },
           "status": "captured"
         },
         "fotmob": {
           "league_key": "UCL",
           "home": {
-            "team": "FC Bayern M\u00fcnchen",
+            "team": "LASK Linz",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 653696730.0,
-            "xi_value_vs_usual": 1.171337,
-            "travel_km": 0.0,
+            "xi_value": 27356807.0,
+            "xi_value_vs_usual": 0.991606,
+            "travel_km": 2110.8,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.265583,
-            "late_swing": 1.75,
-            "dominance": 0.085915
+            "xpts_minus_points": -0.106567,
+            "late_swing": 0.4,
+            "dominance": -0.006283
           },
           "away": {
-            "team": "SK Slavia Praha",
+            "team": "Fenerbah\u00e7e SK",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 51989842.0,
-            "xi_value_vs_usual": 1.016627,
-            "travel_km": 291.7,
+            "xi_value": 136221366.0,
+            "xi_value_vs_usual": 1.100574,
+            "travel_km": 1394.4,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.847233,
-            "late_swing": -0.625,
-            "dominance": 0.302848
+            "xpts_minus_points": -0.049222,
+            "late_swing": 0.4,
+            "dominance": 0.008461
           },
           "match": {
-            "squad_log_value_ratio": 2.531595,
-            "match_id": "6106241",
-            "referee": "Goga Kikacheishvili",
+            "squad_log_value_ratio": -1.605316,
+            "match_id": "6106407",
+            "referee": "Jo\u00e3o Pinheiro",
             "referee_reason": null,
-            "referee_home_win_share": 0.402811,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 5,
+            "referee_home_win_share": 0.580696,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 9,
             "weather": {
-              "temperature": 1.0,
-              "precipitation": 0.32,
-              "snow": 0.3,
-              "wind_speed": 3.0,
+              "temperature": 2.0,
+              "precipitation": 0.68,
+              "snow": 0.0,
+              "wind_speed": 6.0,
               "description": "Snow",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
               "api_used": "forecast"
             }
           },
           "status": "computed"
         }
       },
-      "UEFA Champions League|man united|rb leipzig|2026-12-08": {
+      "UEFA Champions League|liverpool|porto|2026-12-09": {
         "league": "UEFA Champions League",
-        "home_team": "Manchester United",
-        "away_team": "RB Leipzig",
-        "kickoff_utc": "2026-12-08T20:00Z",
+        "home_team": "Liverpool",
+        "away_team": "Porto",
+        "kickoff_utc": "2026-12-09T20:00Z",
         "home": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T16:35Z",
+          "rest_days": 4,
+          "last_match_utc": "2026-12-05T12:30Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:32.074398+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/364/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.870194+00:00",
             "status": "available"
           },
           "past_matches_known": 20
         },
         "away": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T14:30Z",
+          "rest_days": 4,
+          "last_match_utc": "2026-12-05T18:00Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/11420/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:32.120775+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 19
-        },
-        "absences": {
-          "league_key": "UCL",
-          "home": {
-            "team": "Manchester United FC",
-            "fotmob_team_ids": [
-              "10260"
-            ],
-            "status": "captured",
-            "match_id": "6106292",
-            "captured_at_utc": "2026-12-08T16:33:41Z",
-            "side": "home",
-            "injured": [
-              {
-                "player_id": "847983",
-                "name": "Lisandro Mart\u00ednez",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              },
-              {
-                "player_id": "1358581",
-                "name": "Leny Yoro",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              },
-              {
-                "player_id": "1352713",
-                "name": "Carlos Baleba",
-                "reason": "injury",
-                "expected_return": "Mid January 2027"
-              },
-              {
-                "player_id": "1035614",
-                "name": "Manuel Ugarte",
-                "reason": "injury",
-                "expected_return": "Early April 2027"
-              },
-              {
-                "player_id": "1073977",
-                "name": "Benjamin \u0160e\u0161ko",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "1292810",
-                "name": "Kobbie Mainoo",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              },
-              {
-                "player_id": "255610",
-                "name": "Harry Maguire",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "RB Leipzig",
-            "fotmob_team_ids": [
-              "178475"
-            ],
-            "status": "captured",
-            "match_id": "6106292",
-            "captured_at_utc": "2026-12-08T16:33:41Z",
-            "side": "away",
-            "injured": [
-              {
-                "player_id": "1250443",
-                "name": "Maxime Est\u00e8ve",
-                "reason": "injury",
-                "expected_return": "About 1-2 weeks"
-              },
-              {
-                "player_id": "1486541",
-                "name": "Assan Ou\u00e9draogo",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              },
-              {
-                "player_id": "1024672",
-                "name": "Nicolas Seiwald",
-                "reason": "injury",
-                "expected_return": "Late December 2026"
-              },
-              {
-                "player_id": "1412137",
-                "name": "Marc Guiu",
-                "reason": "injury",
-                "expected_return": "Early January 2027"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "status": "captured"
-        },
-        "fotmob": {
-          "league_key": "UCL",
-          "home": {
-            "team": "Manchester United FC",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 483719071.0,
-            "xi_value_vs_usual": 0.991223,
-            "travel_km": 0.0,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": 0.2202,
-            "late_swing": 0.0,
-            "dominance": 0.124281
-          },
-          "away": {
-            "team": "RB Leipzig",
-            "stale": false,
-            "stale_reason": null,
-            "missing_matches": 0,
-            "xi_value": 281813447.0,
-            "xi_value_vs_usual": 1.058175,
-            "travel_km": 1018.7,
-            "european_away": false,
-            "european_trip_days": 4,
-            "xpts_minus_points": 0.090592,
-            "late_swing": -0.125,
-            "dominance": 0.089579
-          },
-          "match": {
-            "squad_log_value_ratio": 0.540259,
-            "match_id": "6106292",
-            "referee": "Davide Massa",
-            "referee_reason": null,
-            "referee_home_win_share": 0.333787,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 83,
-            "weather": {
-              "temperature": 11.0,
-              "precipitation": 0.0,
-              "snow": 0.0,
-              "wind_speed": 3.0,
-              "description": "Light Rain",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
-              "api_used": "forecast"
-            }
-          },
-          "status": "computed"
-        }
-      },
-      "UEFA Champions League|napoli|brugge|2026-12-08": {
-        "league": "UEFA Champions League",
-        "home_team": "Napoli",
-        "away_team": "Club Brugge",
-        "kickoff_utc": "2026-12-08T20:00Z",
-        "home": {
-          "rest_days": 3,
-          "last_match_utc": "2026-12-05T19:45Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/114/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:32.170661+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 19
-        },
-        "away": {
-          "rest_days": 9,
-          "last_match_utc": "2026-11-29T17:30Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/570/schedule?fixture=true",
-            "observed_at_utc": "2026-12-08T17:12:32.219929+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/437/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.935801+00:00",
             "status": "available"
           },
           "past_matches_known": 18
@@ -1769,121 +1242,605 @@
         "absences": {
           "league_key": "UCL",
           "home": {
-            "team": "SSC Napoli",
+            "team": "Liverpool FC",
             "fotmob_team_ids": [
-              "9875"
+              "8650"
             ],
             "status": "captured",
-            "match_id": "6106319",
-            "captured_at_utc": "2026-12-08T16:33:44Z",
+            "match_id": "6106247",
+            "captured_at_utc": "2026-12-09T08:45:14Z",
             "side": "home",
             "injured": [
               {
-                "player_id": "577912",
-                "name": "Alex Meret",
+                "player_id": "1113690",
+                "name": "Conor Bradley",
                 "reason": "injury",
-                "expected_return": "Early January 2027"
+                "expected_return": "Back in training"
               },
               {
-                "player_id": "1320863",
-                "name": "Antonio Vergara",
+                "player_id": "1609209",
+                "name": "Giovanni Leoni",
                 "reason": "injury",
                 "expected_return": "Mid December 2026"
               },
               {
-                "player_id": "308517",
-                "name": "Stanislav Lobotka",
+                "player_id": "956683",
+                "name": "Ryan Gravenberch",
                 "reason": "injury",
-                "expected_return": "Late December 2026"
-              }
-            ],
-            "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "823018",
-                "name": "Alessandro Buongiorno",
-                "reason": "injury",
-                "expected_return": "Doubtful"
+                "expected_return": "Mid December 2026"
               },
               {
-                "player_id": "1355552",
-                "name": "Alisson Santos",
+                "player_id": "1197030",
+                "name": "Hugo Ekitik\u00e9",
                 "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "predicted",
-            "captures_before_cutoff": 2
-          },
-          "away": {
-            "team": "Club Brugge KV",
-            "fotmob_team_ids": [
-              "8342"
-            ],
-            "status": "captured",
-            "match_id": "6106319",
-            "captured_at_utc": "2026-12-08T16:33:44Z",
-            "side": "away",
-            "injured": [
-              {
-                "player_id": "1354085",
-                "name": "Joel Ord\u00f3\u00f1ez",
-                "reason": "injury",
-                "expected_return": "Day to day"
+                "expected_return": "Mid February 2027"
               }
             ],
             "suspended": [],
             "doubtful": [],
             "lineup": "predicted",
-            "captures_before_cutoff": 2
+            "captures_before_cutoff": 3
+          },
+          "away": {
+            "team": "FC Porto",
+            "fotmob_team_ids": [
+              "9773"
+            ],
+            "status": "captured",
+            "match_id": "6106247",
+            "captured_at_utc": "2026-12-09T08:45:14Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "165823",
+                "name": "Chris Smalling",
+                "reason": "injury",
+                "expected_return": "Day to day"
+              },
+              {
+                "player_id": "1285532",
+                "name": "Vasco Sousa",
+                "reason": "injury",
+                "expected_return": "Day to day"
+              },
+              {
+                "player_id": "954092",
+                "name": "Santiago Gim\u00e9nez",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
           },
           "status": "captured"
         },
         "fotmob": {
           "league_key": "UCL",
           "home": {
-            "team": "SSC Napoli",
+            "team": "Liverpool FC",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 208312607.0,
-            "xi_value_vs_usual": 1.048937,
+            "xi_value": 672547957.0,
+            "xi_value_vs_usual": 1.071092,
+            "travel_km": 286.7,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.04285,
+            "late_swing": -0.125,
+            "dominance": -0.01253
+          },
+          "away": {
+            "team": "FC Porto",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 295956120.0,
+            "xi_value_vs_usual": 1.013742,
+            "travel_km": 2458.2,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.079392,
+            "late_swing": 0.0,
+            "dominance": -0.092411
+          },
+          "match": {
+            "squad_log_value_ratio": 0.820862,
+            "match_id": "6106247",
+            "referee": "Serdar G\u00f6z\u00fcb\u00fcy\u00fck",
+            "referee_reason": null,
+            "referee_home_win_share": 0.512884,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 109,
+            "weather": {
+              "temperature": 11.0,
+              "precipitation": 0.0,
+              "snow": 0.0,
+              "wind_speed": 6.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "UEFA Champions League|psv|ath madrid|2026-12-09": {
+        "league": "UEFA Champions League",
+        "home_team": "PSV",
+        "away_team": "Atletico Madrid",
+        "kickoff_utc": "2026-12-09T20:00Z",
+        "home": {
+          "rest_days": 4,
+          "last_match_utc": "2026-12-05T19:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/148/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.964681+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 21
+        },
+        "away": {
+          "rest_days": 3,
+          "last_match_utc": "2026-12-06T20:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/1068/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:27.994297+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 21
+        },
+        "absences": {
+          "league_key": "UCL",
+          "home": {
+            "team": "PSV",
+            "fotmob_team_ids": [
+              "8640"
+            ],
+            "status": "captured",
+            "match_id": "6106302",
+            "captured_at_utc": "2026-12-09T08:45:22Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "1237425",
+                "name": "Adamo Nagalo",
+                "reason": "injury",
+                "expected_return": "Out for season"
+              },
+              {
+                "player_id": "294859",
+                "name": "Alassane Pl\u00e9a",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "772104",
+                "name": "Jerdy Schouten",
+                "reason": "injury",
+                "expected_return": "Day to day"
+              },
+              {
+                "player_id": "873556",
+                "name": "Mauro J\u00fanior",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1393117",
+                "name": "Sami Ouaissa",
+                "reason": "injury",
+                "expected_return": "Day to day"
+              },
+              {
+                "player_id": "1035643",
+                "name": "Sven Mijnans",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "away": {
+            "team": "Club Atl\u00e9tico de Madrid",
+            "fotmob_team_ids": [
+              "9906"
+            ],
+            "status": "captured",
+            "match_id": "6106302",
+            "captured_at_utc": "2026-12-09T08:45:22Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "1842329",
+                "name": "Jorge Dom\u00ednguez",
+                "reason": "internationalDuty",
+                "expected_return": "Mid December 2026"
+              },
+              {
+                "player_id": "690516",
+                "name": "Ademola Lookman",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "440330",
+                "name": "Alexander S\u00f8rloth",
+                "reason": "injury",
+                "expected_return": "Late December 2026"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "UCL",
+          "home": {
+            "team": "PSV",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 155786993.0,
+            "xi_value_vs_usual": 0.979656,
+            "travel_km": 139.4,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.349067,
+            "late_swing": -0.5,
+            "dominance": 0.219189
+          },
+          "away": {
+            "team": "Club Atl\u00e9tico de Madrid",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 417189831.0,
+            "xi_value_vs_usual": 0.960604,
+            "travel_km": 1407.9,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.228225,
+            "late_swing": 0.125,
+            "dominance": 0.057679
+          },
+          "match": {
+            "squad_log_value_ratio": -0.985052,
+            "match_id": "6106302",
+            "referee": "Halil Umut Meler",
+            "referee_reason": null,
+            "referee_home_win_share": 0.417948,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 81,
+            "weather": {
+              "temperature": 9.0,
+              "precipitation": 0.0,
+              "snow": 0.0,
+              "wind_speed": 4.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "UEFA Champions League|rc lens|bodo glimt|2026-12-09": {
+        "league": "UEFA Champions League",
+        "home_team": "RC Lens",
+        "away_team": "Bod\u00f8/Glimt",
+        "kickoff_utc": "2026-12-09T20:00Z",
+        "home": {
+          "rest_days": null,
+          "last_match_utc": null,
+          "nearby": [],
+          "rest_reason": "no earlier competitive match found",
+          "upcoming_source": {
+            "status": "not fetched",
+            "reason": "ESPN team not identified in the research evidence"
+          },
+          "past_matches_known": 0
+        },
+        "away": {
+          "rest_days": null,
+          "last_match_utc": null,
+          "nearby": [],
+          "rest_reason": "no earlier competitive match found",
+          "upcoming_source": {
+            "status": "not fetched",
+            "reason": "ESPN team not identified in the research evidence"
+          },
+          "past_matches_known": 0
+        },
+        "absences": {
+          "league_key": "UCL",
+          "home": {
+            "team": "Racing Club de Lens",
+            "fotmob_team_ids": [
+              "8588"
+            ],
+            "status": "captured",
+            "match_id": "6106415",
+            "captured_at_utc": "2026-12-09T08:45:29Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "1053713",
+                "name": "Maik Nawrocki",
+                "reason": "injury",
+                "expected_return": "Mid May 2027"
+              },
+              {
+                "player_id": "637746",
+                "name": "Odsonne \u00c9douard",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "away": {
+            "team": "FK Bod\u00f8/Glimt",
+            "fotmob_team_ids": [
+              "8402"
+            ],
+            "status": "captured",
+            "match_id": "6106415",
+            "captured_at_utc": "2026-12-09T08:45:29Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "632870",
+                "name": "H\u00e5kon Evjen",
+                "reason": "injury",
+                "expected_return": "Early December 2026"
+              },
+              {
+                "player_id": "954167",
+                "name": "August Mikkelsen",
+                "reason": "injury",
+                "expected_return": "Early December 2026"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "UCL",
+          "home": {
+            "team": "Racing Club de Lens",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 141662793.8,
+            "xi_value_vs_usual": 1.045729,
             "travel_km": 0.0,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.040875,
-            "late_swing": -1.25,
-            "dominance": 0.134359
+            "xpts_minus_points": 0.117275,
+            "late_swing": 0.75,
+            "dominance": 0.21004
           },
           "away": {
-            "team": "Club Brugge KV",
+            "team": "FK Bod\u00f8/Glimt",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 156268820.0,
-            "xi_value_vs_usual": 1.009771,
-            "travel_km": 1429.1,
+            "xi_value": 54273366.0,
+            "xi_value_vs_usual": 1.055223,
+            "travel_km": 1979.9,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": -0.277542,
-            "late_swing": 0.375,
-            "dominance": -0.05973
+            "xpts_minus_points": -0.108792,
+            "late_swing": -0.375,
+            "dominance": -0.05106
           },
           "match": {
-            "squad_log_value_ratio": 0.287462,
-            "match_id": "6106319",
-            "referee": "Felix Zwayer",
+            "squad_log_value_ratio": 0.959416,
+            "match_id": "6106415",
+            "referee": "Danny Makkelie",
             "referee_reason": null,
-            "referee_home_win_share": 0.424371,
-            "referee_competition_rate": 0.504216,
-            "referee_matches": 82,
+            "referee_home_win_share": 0.61014,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 13,
             "weather": {
-              "temperature": 8.0,
+              "temperature": 10.0,
               "precipitation": 0.0,
               "snow": 0.0,
-              "wind_speed": 1.0,
-              "description": "Partly Cloudy",
-              "last_updated_utc": "2026-12-08T16:00:13Z",
+              "wind_speed": 5.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "UEFA Champions League|vfb stuttgart|lille|2026-12-09": {
+        "league": "UEFA Champions League",
+        "home_team": "VfB Stuttgart",
+        "away_team": "Lille",
+        "kickoff_utc": "2026-12-09T20:00Z",
+        "home": {
+          "rest_days": 3,
+          "last_match_utc": "2026-12-06T16:30Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/134/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:28.023421+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 20
+        },
+        "away": {
+          "rest_days": 4,
+          "last_match_utc": "2026-12-05T16:15Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/166/schedule?fixture=true",
+            "observed_at_utc": "2026-12-09T08:49:28.052058+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 18
+        },
+        "absences": {
+          "league_key": "UCL",
+          "home": {
+            "team": "VfB Stuttgart",
+            "fotmob_team_ids": [
+              "10269"
+            ],
+            "status": "captured",
+            "match_id": "6106399",
+            "captured_at_utc": "2026-12-09T08:45:25Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "1434478",
+                "name": "Justin Diehl",
+                "reason": "injury",
+                "expected_return": "Early December 2026"
+              },
+              {
+                "player_id": "867080",
+                "name": "Jeff Chabot",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1793638",
+                "name": "Yanik Spalt",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [
+              {
+                "player_id": "1125187",
+                "name": "Ramon Hendriks",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "614384",
+                "name": "Maximilian Mittelst\u00e4dt",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "1487877",
+                "name": "Finn Jeltsch",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              }
+            ],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "away": {
+            "team": "Lille OSC",
+            "fotmob_team_ids": [
+              "8639"
+            ],
+            "status": "captured",
+            "match_id": "6106399",
+            "captured_at_utc": "2026-12-09T08:45:25Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "1421275",
+                "name": "Hamza Igamane",
+                "reason": "injury",
+                "expected_return": "Early December 2026"
+              },
+              {
+                "player_id": "1070617",
+                "name": "Tanguy Nianzou",
+                "reason": "injury",
+                "expected_return": "About 1-2 weeks"
+              },
+              {
+                "player_id": "1397857",
+                "name": "Tiago Santos",
+                "reason": "injury",
+                "expected_return": "Late June 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 3
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "UCL",
+          "home": {
+            "team": "VfB Stuttgart",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 210840023.0,
+            "xi_value_vs_usual": 0.996355,
+            "travel_km": 164.5,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.193275,
+            "late_swing": 0.25,
+            "dominance": 0.066686
+          },
+          "away": {
+            "team": "Lille OSC",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 146725567.0,
+            "xi_value_vs_usual": 1.035233,
+            "travel_km": 483.0,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.1922,
+            "late_swing": -0.375,
+            "dominance": 0.028307
+          },
+          "match": {
+            "squad_log_value_ratio": 0.362536,
+            "match_id": "6106399",
+            "referee": "Donatas Rum\u0161as",
+            "referee_reason": null,
+            "referee_home_win_share": 0.501384,
+            "referee_competition_rate": 0.503322,
+            "referee_matches": 14,
+            "weather": {
+              "temperature": 5.0,
+              "precipitation": 0.4,
+              "snow": 0.0,
+              "wind_speed": 5.0,
+              "description": "Light Rain",
+              "last_updated_utc": "2026-12-09T08:00:18Z",
               "api_used": "forecast"
             }
           },
@@ -1892,124 +1849,112 @@
       }
     },
     "offers": {
-      "UEFA Champions League|viking fk|feyenoord|2026-12-08|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.698850332142972,
-        "earliest_fair": 0.7195855007801473,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
+      "UEFA Champions League|real betis|como|2026-12-09|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.793919325358024,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|sk slovan bratislava|shakhtar|2026-12-09|Asian Handicap Away +0.00|away|0.0000": {
+        "selection_fair": 0.7690985886653688,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|sk slovan bratislava|shakhtar|2026-12-09|Away win|away|-0.5000": {
+        "selection_fair": 0.584852713606609,
+        "earliest_fair": 0.5983966102853199,
+        "earliest_generated_utc": "2026-12-07T17:32Z",
         "reason": null
       },
-      "UEFA Champions League|viking fk|feyenoord|2026-12-08|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.5908911783511708,
-        "earliest_fair": 0.49518606077770966,
-        "earliest_generated_utc": "2026-12-06T10:43Z",
+      "UEFA Champions League|arsenal|real madrid|2026-12-09|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.7385801421951861,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|arsenal|real madrid|2026-12-09|Asian Handicap Home +0.00|home|0.0000": {
+        "selection_fair": 0.5675075958230724,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|borussia dortmund|inter|2026-12-09|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.8031210480494249,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|borussia dortmund|inter|2026-12-09|Asian Handicap Home +1.00|home|1.0000": {
+        "selection_fair": 0.751141400398778,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|lask|fenerbahce|2026-12-09|Asian Handicap Home +1.00|home|1.0000": {
+        "selection_fair": 0.7259399535530701,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|liverpool|porto|2026-12-09|Asian Handicap Away +2.00|away|2.0000": {
+        "selection_fair": 0.7409817810543389,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|liverpool|porto|2026-12-09|Home win|home|-0.5000": {
+        "selection_fair": 0.6546896254657918,
+        "earliest_fair": 0.6560366247901631,
+        "earliest_generated_utc": "2026-12-07T17:32Z",
         "reason": null
       },
-      "UEFA Champions League|villarreal|sabah fk|2026-12-08|Asian Handicap Away +3.00|away|3.0000": {
-        "selection_fair": 0.7205978907417535,
-        "earliest_fair": 0.6745579954936265,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
+      "UEFA Champions League|psv|ath madrid|2026-12-09|Asian Handicap Away +0.00|away|0.0000": {
+        "selection_fair": 0.6789449309240988,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|psv|ath madrid|2026-12-09|Asian Handicap Home +1.00|home|1.0000": {
+        "selection_fair": 0.6202173229855069,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|psv|ath madrid|2026-12-09|Away win|away|-0.5000": {
+        "selection_fair": 0.5179385995550313,
+        "earliest_fair": 0.47971451953852584,
+        "earliest_generated_utc": "2026-12-07T17:32Z",
         "reason": null
       },
-      "UEFA Champions League|villarreal|sabah fk|2026-12-08|Home win|home|-0.5000": {
-        "selection_fair": 0.8206580673610123,
-        "earliest_fair": 0.832763996019263,
-        "earliest_generated_utc": "2026-12-06T10:43Z",
+      "UEFA Champions League|rc lens|bodo glimt|2026-12-09|Asian Handicap Home +1.00|home|1.0000": {
+        "selection_fair": 0.7811098939180522,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|rc lens|bodo glimt|2026-12-09|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.7680208326344597,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
+      },
+      "UEFA Champions League|vfb stuttgart|lille|2026-12-09|Asian Handicap Home +0.50|home|0.5000": {
+        "selection_fair": 0.7428090248907029,
+        "earliest_fair": 0.7636922967881149,
+        "earliest_generated_utc": "2026-12-07T17:32Z",
         "reason": null
       },
-      "UEFA Champions League|aek athens|galatasaray|2026-12-08|Asian Handicap Home +1.00|home|1.0000": {
-        "selection_fair": 0.8181734480610254,
-        "earliest_fair": 0.7843833444673066,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
+      "UEFA Champions League|vfb stuttgart|lille|2026-12-09|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.6544601389020471,
+        "earliest_fair": null,
+        "earliest_generated_utc": null,
+        "reason": "no earlier quote"
       },
-      "UEFA Champions League|aek athens|galatasaray|2026-12-08|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.7715864075705318,
-        "earliest_fair": 0.7973922699990588,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|as roma|sporting cp|2026-12-08|Asian Handicap Away +2.00|away|2.0000": {
-        "selection_fair": 0.742140548659421,
-        "earliest_fair": 0.7209632601324367,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|as roma|sporting cp|2026-12-08|Home win|home|-0.5000": {
-        "selection_fair": 0.6310350113648949,
-        "earliest_fair": 0.6444017721331738,
-        "earliest_generated_utc": "2026-12-06T10:43Z",
-        "reason": null
-      },
-      "UEFA Champions League|aston villa|paris sg|2026-12-08|Asian Handicap Away +0.00|away|0.0000": {
-        "selection_fair": 0.6567131079112197,
-        "earliest_fair": 0.6688948600723725,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|aston villa|paris sg|2026-12-08|Asian Handicap Home +1.00|home|1.0000": {
-        "selection_fair": 0.6499467868641057,
-        "earliest_fair": 0.6345970093757555,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|aston villa|paris sg|2026-12-08|Away win|away|-0.5000": {
-        "selection_fair": 0.4915405528829158,
-        "earliest_fair": 0.5179385995550313,
-        "earliest_generated_utc": "2026-12-06T10:43Z",
-        "reason": null
-      },
-      "UEFA Champions League|barcelona|man city|2026-12-08|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.6631946219664636,
-        "earliest_fair": 0.6424624145883808,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|barcelona|man city|2026-12-08|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.6149372199436299,
-        "earliest_fair": 0.6316726706253969,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|bayern munich|slavia prague|2026-12-08|Asian Handicap Away +3.00|away|3.0000": {
-        "selection_fair": 0.6990039301992329,
-        "earliest_fair": 0.6352753518747725,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|bayern munich|slavia prague|2026-12-08|Asian Handicap Home -1.50|home|-1.5000": {
-        "selection_fair": 0.6584459362178678,
-        "earliest_fair": 0.7095974312402504,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|man united|rb leipzig|2026-12-08|Asian Handicap Home +0.50|home|0.5000": {
-        "selection_fair": 0.7148036827702251,
-        "earliest_fair": 0.7021121232325367,
-        "earliest_generated_utc": "2026-12-06T10:43Z",
-        "reason": null
-      },
-      "UEFA Champions League|man united|rb leipzig|2026-12-08|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.6561565159251463,
-        "earliest_fair": 0.6386711100713374,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|napoli|brugge|2026-12-08|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.6662672655373373,
-        "earliest_fair": 0.6933523056122622,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|napoli|brugge|2026-12-08|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.6208712973437361,
-        "earliest_fair": 0.6000797709312945,
-        "earliest_generated_utc": "2026-12-08T01:20Z",
-        "reason": null
-      },
-      "UEFA Champions League|napoli|brugge|2026-12-08|Home win|home|-0.5000": {
-        "selection_fair": 0.5095565776193748,
-        "earliest_fair": 0.5470571905062974,
-        "earliest_generated_utc": "2026-12-06T10:43Z",
+      "UEFA Champions League|vfb stuttgart|lille|2026-12-09|Home win|home|-0.5000": {
+        "selection_fair": 0.4879647452727985,
+        "earliest_fair": 0.5366798386910475,
+        "earliest_generated_utc": "2026-12-07T17:32Z",
         "reason": null
       }
     },
@@ -2017,7 +1962,7 @@
       "version": "master-heads-up-fotmob-v1",
       "source": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock",
       "status": "read",
-      "export_matches": 10363,
+      "export_matches": 10372,
       "features_version": "fotmob-features-v2-2",
       "families": [
         "squad",
@@ -2026,14 +1971,14 @@
         "dominance",
         "context"
       ],
-      "cutoff_utc": "2026-12-08T17:12:18.964042+00:00",
+      "cutoff_utc": "2026-12-09T08:49:18.599687+00:00",
       "history_failures": {}
     }
   },
   "master_shortlist": {
     "version": "master-market-ratio-v1-live-v19",
     "status": "live master: the previous master (master-new-fill-rule-v4) with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks)",
-    "generated_at_utc": "2026-12-08T17:12:18.964042+00:00",
+    "generated_at_utc": "2026-12-09T08:49:18.599687+00:00",
     "config_sha256": "2bb4675405bdc2164b2f37894463dacc32643c7fc0f85c51f5fb319912ee4162",
     "target_fixtures": 15,
     "ranked_fixtures": 9,
@@ -2056,46 +2001,46 @@
       "fixtures_losing_every_eligible_offer": 0
     },
     "picks_by_tier": {
-      "safe": 3,
-      "fill": 6,
+      "safe": 7,
+      "fill": 2,
       "risky fill": 0
     },
     "fill_candidates": {
-      "step_1": 3,
-      "step_2": 9,
+      "step_1": 7,
+      "step_2": 5,
       "step_3": 1
     },
     "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
-    "nominated_offers": 20,
+    "nominated_offers": 18,
     "not_executable_offers": 0,
-    "offers": 20,
+    "offers": 18,
     "matches_with_a_pick_or_candidate": 9,
     "matches": 9,
     "offers_by_group": {
-      "included": 4,
-      "left_out": 16
+      "included": 9,
+      "left_out": 9
     },
     "gap_checks": {
-      "agree": 2,
-      "research_too_optimistic": 8,
-      "research_more_pessimistic": 10,
+      "agree": 6,
+      "research_too_optimistic": 7,
+      "research_more_pessimistic": 5,
       "no_research_check": 0,
       "one_view_missing": 0,
       "no_view": 0
     },
     "left_out_by_reason": {
       "risky": 1,
-      "in between (not safe)": 15,
+      "in between (not safe)": 8,
       "one view missing: no Pinnacle reference": 0,
       "no view": 0
     },
     "labels_offers": {
       "both agree": 0,
-      "research too optimistic": 8,
+      "research too optimistic": 7,
       "research strongly disagrees": 0,
       "one view missing": 0,
       "no research check": 0,
-      "unvalidated view": 20,
+      "unvalidated view": 18,
       "risky fill": 0
     },
     "labels_ranked": {
@@ -2110,11 +2055,11 @@
     "decisions": {
       "SHORTLISTED": 9,
       "BEYOND_TARGET": 0,
-      "NOT_SELECTED": 5,
-      "LEFT_OUT": 6,
+      "NOT_SELECTED": 6,
+      "LEFT_OUT": 3,
       "NOT_EXECUTABLE": 0
     },
-    "european_offers": 20,
+    "european_offers": 18,
     "european_ranked": 9,
     "for_inspection": {
       "rule": "research strongly disagrees: g <= -8.0 points and cagey no-loss >= 0.85; the bet keeps its place (the flag never removes or reorders a bet)",
@@ -2125,173 +2070,173 @@
       {
         "new_master_rank": 1.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "AEK Athens",
-        "away_team": "Galatasaray",
-        "market_to_bet": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.2066,
-        "cagey_no_loss_probability": 0.8390895477941759,
-        "ranking_no_loss_probability": 0.8390895477941759,
-        "ranking_profit_probability": 0.6625366751732774,
+        "home_team": "Borussia Dortmund",
+        "away_team": "Inter Milan",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.2257,
+        "cagey_no_loss_probability": 0.8191331284923363,
+        "ranking_no_loss_probability": 0.8191331284923363,
+        "ranking_profit_probability": 0.6533669771060437,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7707530815994991,
-        "gap_points": -6.8336466194676815,
-        "research_expected_return": -0.11445370134028136,
+        "research_no_loss_probability": 0.7917858758235459,
+        "gap_points": -2.7347252668790456,
+        "research_expected_return": -0.07391366852168973,
         "market_price": "below fair",
         "new_master_labels": "unvalidated view"
       },
       {
         "new_master_rank": 2.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-12-08T17:45:00+00:00",
+        "kickoff_utc": "2026-12-09T17:45:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "Villarreal",
-        "away_team": "Sabah FK",
-        "market_to_bet": "Home win",
-        "offered_decimal_odds": 1.2066,
-        "cagey_no_loss_probability": 0.8046460050095982,
-        "ranking_no_loss_probability": 0.8046460050095982,
-        "ranking_profit_probability": 0.8046460050095982,
+        "home_team": "Real Betis",
+        "away_team": "Como",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.2392,
+        "cagey_no_loss_probability": 0.8135965036741205,
+        "ranking_no_loss_probability": 0.8135965036741205,
+        "ranking_profit_probability": 0.64011422176457,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.5591109942376348,
-        "gap_points": -24.553501077196337,
-        "research_expected_return": -0.32537667435287004,
+        "research_no_loss_probability": 0.853374093115701,
+        "gap_points": 3.9777589441580496,
+        "research_expected_return": 0.012849763687647509,
         "market_price": "below fair",
         "new_master_labels": "unvalidated view"
       },
       {
         "new_master_rank": 3.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "kickoff_utc": "2026-12-09T17:45:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "AS Roma",
-        "away_team": "Sporting CP",
-        "market_to_bet": "Asian Handicap Away +2.00",
-        "offered_decimal_odds": 1.3215,
-        "cagey_no_loss_probability": 0.761777253527637,
-        "ranking_no_loss_probability": 0.761777253527637,
-        "ranking_profit_probability": 0.5907929870427715,
+        "home_team": "\u0160K Slovan Bratislava",
+        "away_team": "Shakhtar Donetsk",
+        "market_to_bet": "Asian Handicap Away +0.00",
+        "offered_decimal_odds": 1.2778,
+        "cagey_no_loss_probability": 0.8124952360657359,
+        "ranking_no_loss_probability": 0.8124952360657359,
+        "ranking_profit_probability": 0.565746345726954,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7669928851637352,
-        "gap_points": 0.5215631636098172,
-        "research_expected_return": -0.04635778513495831,
+        "research_no_loss_probability": 0.8378357478869153,
+        "gap_points": 2.5340511821179357,
+        "research_expected_return": 0.004145858451176071,
         "market_price": "below fair",
         "new_master_labels": "unvalidated view"
       },
       {
         "new_master_rank": 4.0,
-        "new_master_tier": "fill",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "Manchester United",
-        "away_team": "RB Leipzig",
-        "market_to_bet": "Asian Handicap Home +0.50",
-        "offered_decimal_odds": 1.3731,
-        "cagey_no_loss_probability": 0.705479117776111,
-        "ranking_no_loss_probability": 0.705479117776111,
-        "ranking_profit_probability": 0.705479117776111,
+        "home_team": "RC Lens",
+        "away_team": "Bod\u00f8/Glimt",
+        "market_to_bet": "Asian Handicap Home +1.00",
+        "offered_decimal_odds": 1.2584,
+        "cagey_no_loss_probability": 0.801164829134045,
+        "ranking_no_loss_probability": 0.801164829134045,
+        "ranking_profit_probability": 0.6291670163066277,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.5996323485764278,
-        "gap_points": -10.584676919968327,
-        "research_expected_return": -0.1766448221697071,
+        "research_no_loss_probability": 0.5695570194435174,
+        "gap_points": -23.16078096905275,
+        "research_expected_return": -0.3360661991142511,
         "market_price": "below fair",
         "new_master_labels": "unvalidated view"
       },
       {
         "new_master_rank": 5.0,
-        "new_master_tier": "fill",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "Bayern Munich",
-        "away_team": "Slavia Prague",
-        "market_to_bet": "Asian Handicap Home -1.50",
-        "offered_decimal_odds": 1.4695,
-        "cagey_no_loss_probability": 0.6494122842090753,
-        "ranking_no_loss_probability": 0.6494122842090753,
-        "ranking_profit_probability": 0.6494122842090753,
+        "home_team": "Arsenal",
+        "away_team": "Real Madrid",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3279,
+        "cagey_no_loss_probability": 0.7964148084966396,
+        "ranking_no_loss_probability": 0.7964148084966396,
+        "ranking_profit_probability": 0.5817832778042658,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8341665685789,
-        "gap_points": 18.475428436982476,
-        "research_expected_return": 0.22580777252669357,
+        "research_no_loss_probability": 0.6839504180770644,
+        "gap_points": -11.246439041957522,
+        "research_expected_return": -0.16905882147656198,
+        "market_price": "fair",
+        "new_master_labels": "unvalidated view"
+      },
+      {
+        "new_master_rank": 6.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
+        "league": "UEFA Champions League",
+        "home_team": "Liverpool",
+        "away_team": "Porto",
+        "market_to_bet": "Asian Handicap Away +2.00",
+        "offered_decimal_odds": 1.3205,
+        "cagey_no_loss_probability": 0.7845430268330044,
+        "ranking_no_loss_probability": 0.7845430268330044,
+        "ranking_profit_probability": 0.6042964117455041,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.8479154618924276,
+        "gap_points": 6.337243505942325,
+        "research_expected_return": 0.06395422243670126,
         "market_price": "below fair",
         "new_master_labels": "research too optimistic; unvalidated view"
       },
       {
-        "new_master_rank": 6.0,
-        "new_master_tier": "fill",
-        "kickoff_utc": "2026-12-08T17:45:00+00:00",
-        "league": "UEFA Champions League",
-        "home_team": "Viking FK",
-        "away_team": "Feyenoord",
-        "market_to_bet": "Asian Handicap Away +1.00",
-        "offered_decimal_odds": 1.4032,
-        "cagey_no_loss_probability": 0.732793547668132,
-        "ranking_no_loss_probability": 0.732793547668132,
-        "ranking_profit_probability": 0.5519313840760193,
-        "probability_source": "cagey",
-        "research_no_loss_probability": 0.6378220143265716,
-        "gap_points": -9.497153334156039,
-        "research_expected_return": -0.18619939034884248,
-        "market_price": "below fair",
-        "new_master_labels": "unvalidated view"
-      },
-      {
         "new_master_rank": 7.0,
-        "new_master_tier": "fill",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "Barcelona",
-        "away_team": "Manchester City",
-        "market_to_bet": "Asian Handicap Away +1.00",
-        "offered_decimal_odds": 1.4808,
-        "cagey_no_loss_probability": 0.7091355294068484,
-        "ranking_no_loss_probability": 0.7091355294068484,
-        "ranking_profit_probability": 0.5216534945429486,
+        "home_team": "LASK",
+        "away_team": "Fenerbahce",
+        "market_to_bet": "Asian Handicap Home +1.00",
+        "offered_decimal_odds": 1.3497,
+        "cagey_no_loss_probability": 0.7607927127762226,
+        "ranking_no_loss_probability": 0.7607927127762226,
+        "ranking_profit_probability": 0.574278340624465,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.6497582229276717,
-        "gap_points": -5.937730647917672,
-        "research_expected_return": -0.13348400256824253,
+        "research_no_loss_probability": 0.8836091832939184,
+        "gap_points": 12.281647051769573,
+        "research_expected_return": 0.14769078491971144,
         "market_price": "below fair",
-        "new_master_labels": "unvalidated view"
+        "new_master_labels": "research too optimistic; unvalidated view"
       },
       {
         "new_master_rank": 8.0,
         "new_master_tier": "fill",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "Napoli",
-        "away_team": "Club Brugge",
-        "market_to_bet": "Home win",
-        "offered_decimal_odds": 1.9091,
-        "cagey_no_loss_probability": 0.5181122832035046,
-        "ranking_no_loss_probability": 0.5181122832035046,
-        "ranking_profit_probability": 0.5181122832035046,
+        "home_team": "VfB Stuttgart",
+        "away_team": "Lille",
+        "market_to_bet": "Asian Handicap Home +0.50",
+        "offered_decimal_odds": 1.3205,
+        "cagey_no_loss_probability": 0.7334558629366812,
+        "ranking_no_loss_probability": 0.7334558629366812,
+        "ranking_profit_probability": 0.7334558629366812,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.3262415104082713,
-        "gap_points": -19.187077279523322,
-        "research_expected_return": -0.3771723324795692,
-        "market_price": "fair",
+        "research_no_loss_probability": 0.7267100083371274,
+        "gap_points": -0.6745854599553791,
+        "research_expected_return": -0.04037943399082322,
+        "market_price": "below fair",
         "new_master_labels": "unvalidated view"
       },
       {
         "new_master_rank": 9.0,
         "new_master_tier": "fill",
-        "kickoff_utc": "2026-12-08T20:00:00+00:00",
+        "kickoff_utc": "2026-12-09T20:00:00+00:00",
         "league": "UEFA Champions League",
-        "home_team": "Aston Villa",
-        "away_team": "Paris Saint-Germain",
-        "market_to_bet": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.5102,
-        "cagey_no_loss_probability": 0.710001074175787,
-        "ranking_no_loss_probability": 0.710001074175787,
-        "ranking_profit_probability": 0.5072919228442887,
+        "home_team": "PSV",
+        "away_team": "Atletico Madrid",
+        "market_to_bet": "Away win",
+        "offered_decimal_odds": 1.885,
+        "cagey_no_loss_probability": 0.5171418052754735,
+        "ranking_no_loss_probability": 0.5171418052754735,
+        "ranking_profit_probability": 0.5171418052754735,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8193810431394655,
-        "gap_points": 10.937996896367853,
-        "research_expected_return": 0.14084777658130837,
-        "market_price": "below fair",
-        "new_master_labels": "research too optimistic; unvalidated view"
+        "research_no_loss_probability": 0.4080465262826298,
+        "gap_points": -10.909527899284372,
+        "research_expected_return": -0.23083229795724292,
+        "market_price": "fair",
+        "new_master_labels": "unvalidated view"
       }
     ],
     "note": "Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and old_master_same_offer are always empty.",
@@ -2313,19 +2258,19 @@
         "asian_handicap": {
           "name": "Asian handicap",
           "slots": 10,
-          "filled": 7,
-          "filled_by_own_group": 7,
+          "filled": 8,
+          "filled_by_own_group": 8,
           "filled_across_groups": 0,
-          "empty": 3,
+          "empty": 2,
           "empty_reason": "no unused match left with an eligible offer in either group"
         },
         "other": {
           "name": "home win, away win, 1X and X2",
           "slots": 5,
-          "filled": 2,
-          "filled_by_own_group": 2,
+          "filled": 1,
+          "filled_by_own_group": 1,
           "filled_across_groups": 0,
-          "empty": 3,
+          "empty": 4,
           "empty_reason": "no unused match left with an eligible offer in either group"
         }
       },
@@ -2340,34 +2285,34 @@
       "version": "master-heads-up-v1",
       "picks": 9,
       "by_verdict": {
-        "RED FLAG": 0,
+        "RED FLAG": 3,
         "GREEN": 1,
-        "MIXED": 8,
+        "MIXED": 5,
         "No flags": 0
       },
       "against": {
         "congestion": 0,
-        "rest": 2,
-        "price": 3,
+        "rest": 0,
+        "price": 1,
         "stakes": 0,
-        "research": 4,
+        "research": 3,
         "absences": 1
       },
       "for": {
         "congestion": 0,
-        "rest": 0,
-        "price": 3,
+        "rest": 1,
+        "price": 1,
         "stakes": 0,
-        "research": 2,
-        "absences": 1
+        "research": 1,
+        "absences": 2
       },
       "note": "An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.",
       "absences": {
         "version": "master-heads-up-absences-v1",
         "by_direction": {
           "against": 1,
-          "for": 1,
-          "none": 7,
+          "for": 2,
+          "none": 6,
           "not captured": 0,
           "not mapped": 0,
           "unavailable": 0,
@@ -2379,20 +2324,20 @@
         "against": {
           "xi_value": 0,
           "squad_gap": 0,
-          "travel": 3,
+          "travel": 6,
           "xg_form": 1,
-          "second_half": 3,
-          "referee": 2,
-          "dominance": 1
+          "second_half": 2,
+          "referee": 0,
+          "dominance": 2
         },
         "for": {
-          "xi_value": 2,
-          "squad_gap": 2,
-          "travel": 4,
-          "xg_form": 2,
-          "second_half": 3,
-          "referee": 2,
-          "dominance": 2
+          "xi_value": 0,
+          "squad_gap": 0,
+          "travel": 1,
+          "xg_form": 1,
+          "second_half": 2,
+          "referee": 3,
+          "dominance": 1
         },
         "by_status": {
           "computed": 9,
@@ -2406,9 +2351,9 @@
   },
   "ce3n_ucl_live_check": {
     "version": "ce3n-ucl-live-check-v1",
-    "ucl_fixtures": 18,
+    "ucl_fixtures": 9,
     "status": "passed",
-    "ucl_forecasts_with_research": 18,
+    "ucl_forecasts_with_research": 9,
     "checks": {
       "competition": true,
       "mapping": true,
@@ -2418,10 +2363,10 @@
       "unvalidated_view": true
     },
     "unvalidated_view": {
-      "offers": 20,
+      "offers": 18,
       "not_flagged": 0
     },
-    "domestic_used": 10,
+    "domestic_used": 6,
     "problems": []
   },
   "correction_monitoring_version": "cagey-correction-monitoring-v1",
@@ -2469,48 +2414,48 @@
       "pinnapi": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-12-08": 1
+          "2026-12-09": 1
         },
         "served": {
           "event_odds": 9,
-          "events": 3,
-          "odds": 3
+          "events": 8,
+          "odds": 8
         },
         "failures": {
-          "empty": 12
+          "empty": 4
         },
         "daily_allowance": 100,
-        "requests_today": 4,
+        "requests_today": 1,
         "blocked_until_utc": null
       },
       "pinnodds": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-12-08": 1
+          "2026-12-09": 1
         },
         "served": {},
         "failures": {
-          "empty": 12
+          "empty": 4
         },
         "daily_allowance": 100,
-        "requests_today": 4,
+        "requests_today": 1,
         "blocked_until_utc": null
       },
       "the-odds-api": {
-        "requests": 12,
+        "requests": 4,
         "requests_by_utc_day": {
-          "2026-12-08": 12
+          "2026-12-09": 4
         },
         "served": {
-          "events": 7,
-          "odds": 5
+          "events": 2,
+          "odds": 2
         },
         "failures": {}
       }
     },
     "switches": [
       {
-        "at_utc": "2026-12-08T17:10:56Z",
+        "at_utc": "2026-12-09T08:48:16Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -2522,15 +2467,15 @@
         "run_start": true
       },
       {
-        "at_utc": "2026-12-08T17:11:22Z",
+        "at_utc": "2026-12-09T08:48:21Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
         "request": "events",
-        "league": "UCL"
+        "league": "LaLiga"
       },
       {
-        "at_utc": "2026-12-08T17:11:29Z",
+        "at_utc": "2026-12-09T08:48:39Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -2541,16 +2486,16 @@
         "league": "Eredivisie"
       },
       {
-        "at_utc": "2026-12-08T17:11:36Z",
+        "at_utc": "2026-12-09T08:48:42Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
         "request": "events",
-        "league": "SuperLig"
+        "league": "PrimeiraLiga"
       }
     ],
     "first_served": {
-      "at_utc": "2026-12-08T17:10:56Z",
+      "at_utc": "2026-12-09T08:48:16Z",
       "provider": "the-odds-api",
       "reasons": {
         "pinnapi": "empty",
@@ -2568,10 +2513,10 @@
     "busy_day_projection_before": 114.0,
     "requests": 0,
     "leagues": {
-      "UCL": {
-        "extra_fixtures": 9,
+      "UEL": {
+        "extra_fixtures": 18,
         "allowed": false,
-        "reason": "skipped: projected 123 would exceed 80 a day"
+        "reason": "skipped: projected 132 would exceed 80 a day"
       }
     }
   }

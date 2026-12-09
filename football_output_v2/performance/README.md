@@ -20,7 +20,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | per pick | 350 | -1.9% | -2.4% to -1.5% | 29% | 812 | +0.2% | -4.4% to +4.8% |
 | per fixture (a match's picks averaged) | 221 | -1.9% | -2.5% to -1.3% | 23% | 433 | +0.9% | -4.1% to +5.9% |
 
-817 picks on 436 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
+830 picks on 445 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Research v5 (C6) rollback check
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 48 | 1707 | 0 | 238 | 0 | 0 |
+| 49 | 1720 | 0 | 246 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -85,7 +85,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 |---|---:|---:|---:|---:|
 | All selections | 812 | 562-244 | 69.2% | +0.2% |
 
-Unsettled / unverified entries: **5**.
+Unsettled / unverified entries: **18**.
 Whole-fixture 1X2 multiclass Brier (n=647): 0.5667
 
 ## First-prediction reference — historical comparison
@@ -169,6 +169,7 @@ Whole-fixture 1X2 multiclass Brier (n=647): 0.5667
 | 2026-12-07T17:32:58.826617+00:00 | 6 | 4-2 | 66.7% | +4.7% |
 | 2026-12-08T01:20:38.546523+00:00 | 2 | 1-1 | 50.0% | -0.5% |
 | 2026-12-08T17:12:18.964042+00:00 | 13 | 9-3 | 69.2% | +10.2% |
+| 2026-12-09T08:49:18.599687+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -356,18 +357,18 @@ A missing, ambiguous or unverified result is **never called a win**.
 
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
-| Bundesliga | 2026-12-06 | 1640 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| EPL | 2026-12-06 | 2040 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Eredivisie | 2026-12-06 | 1664 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-07 | 2051 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Ligue1 | 2026-12-06 | 1797 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| PrimeiraLiga | 2026-12-07 | 1646 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SerieA | 2026-12-07 | 2040 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SuperLig | 2026-12-07 | 1876 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| UCL | 2026-11-25 | 593 | 13 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
-| UEL | 2026-11-26 | 750 | 12 | VERIFIED_WITHIN_24_HOURS |
+| Bundesliga | 2026-12-06 | 1640 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| EPL | 2026-12-06 | 2040 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Eredivisie | 2026-12-06 | 1664 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-07 | 2051 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Ligue1 | 2026-12-06 | 1797 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| PrimeiraLiga | 2026-12-07 | 1646 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SerieA | 2026-12-07 | 2040 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SuperLig | 2026-12-07 | 1876 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| UCL | 2026-12-08 | 602 | 1 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
+| UEL | 2026-11-26 | 750 | 13 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 13, "exchange_quotes": 0, "missing_quote_age": 13, "quote_age_over_24h": 0, "costs_recorded": 13, "bookmakers": {"Pinnacle": 13}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 13, "upcoming_kickoff_count": 0, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 13, "exchange_quotes": 0, "missing_quote_age": 13, "quote_age_over_24h": 0, "costs_recorded": 13, "bookmakers": {"Pinnacle": 13}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 13, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
