@@ -44,6 +44,8 @@ import pandas as pd
 import research_no_loss_review
 import research_rule_review
 
+from closing_odds import COVERAGE_ALARM, close_coverage
+
 from price_edge_shortlist import POLICY, TAGS
 from price_edge_cagey_shortlist import (POLICY as CAGEY_POLICY, MONITOR_FILE, MONITOR_LINES, MONITOR_VERSION,
                                         BOOK_COLUMNS, usable_quote)
@@ -1612,6 +1614,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
         # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
         'research_no_loss_review': research_no_loss_review.review(root, archive, observations, records, clock),
+        # Closing coverage (9 Dec 2026; reporting only): graded master and cagey picks of the last 7 days with a
+        # Pinnacle close, CLOSING COVERAGE LOW under 80%.
+        'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
+                                            'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1928,6 +1934,10 @@ def report(summary: dict) -> str:
     fallback = summary.get('totals_line_fallback_review') or {}
     if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
         lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
+    coverage = summary.get('closing_coverage') or {}
+    if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
+        lines += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "
+                  "`closing_odds/coverage_log.jsonl`.", '']
     for message in (summary.get('master_release_incidents') or {}).get('messages', []):  # release incidents next
         head, _, rest = message.partition(' in ')
         lines += [f"> **{head}** (master shortlist) in {rest}", '']
@@ -1938,6 +1948,10 @@ def report(summary: dict) -> str:
                   "the power method). The STOP REVIEW rule and the tables below use this report's own CLV, with "
                   'the same margin removal, priced from the latest near-kickoff observation after each pick was '
                   'captured, so the two can still differ slightly.', '']
+    if coverage:  # every week: the closes the CLV figures stand on
+        lines += [f"Closing coverage: {coverage['message']}"
+                  + ''.join(f" {name}: {part['with_close']} of {part['graded']}."
+                            for name, part in coverage['lists'].items() if part['graded']), '']
     if 'recommendation_history' in summary:
         info=summary['recommendation_history']
         lines += ['## Recommendation history and placed bets', '', info['note'], '',

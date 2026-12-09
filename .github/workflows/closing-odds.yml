@@ -7,14 +7,26 @@ on:
       - 'github_closing_odds.py'
       - '.github/workflows/closing-odds.yml'
   schedule:
-    # Start early: a delayed check stays warm for upcoming kickoff groups.
+    # Backup starts only. GitHub started 2 to 6 of these 65 a day from 28 Nov to 9 Dec 2026, hours late at times,
+    # so a run stands by while any fixture kicks off within 24 hours and starts the next run itself (below).
     # Serialized sessions keep the existing collector from overlapping.
     - cron: '52 5-21 * * *'
     - cron: '7,22,37 6-21 * * *'
   workflow_dispatch:
+    inputs:
+      relay_of:
+        description: 'Set by the workflow: the run whose standby session this run continues.'
+        required: false
+        default: ''
+      retry_of:
+        description: 'Set by the workflow: the failed run this run retries. A retry is never retried again.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+  # Only to start the next closing-odds run (relay) or the one retry; GITHUB_TOKEN dispatches do start runs.
+  actions: write
 
 concurrency:
   group: closing-odds-main
@@ -42,7 +54,7 @@ jobs:
           THE_ODDS_API_KEY: ${{ secrets.THE_ODDS_API_KEY }}
           THE_ODDS_API_KEY_FALLBACK_1: ${{ secrets.THE_ODDS_API_KEY_FALLBACK_1 }}
           THE_ODDS_API_KEY_FALLBACK_2: ${{ secrets.THE_ODDS_API_KEY_FALLBACK_2 }}
-        run: python github_closing_odds.py plan --standby-hours 5
+        run: python github_closing_odds.py plan --standby-hours 5 --lookahead-hours 24
       - uses: actions/setup-python@v7
         if: steps.plan.outputs.ready == 'true'
         with:
@@ -64,7 +76,7 @@ jobs:
           PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
           PINNODDS_API_KEY: ${{ secrets.PINNODDS_API_KEY }}
           RESERVATION_ID: actions-${{ github.run_id }}-${{ github.run_attempt }}
-        run: python -u github_closing_odds.py standby --standby-hours 5 --reservation-id "$RESERVATION_ID"
+        run: python -u github_closing_odds.py standby --standby-hours 5 --lookahead-hours 24 --reservation-id "$RESERVATION_ID"
       - name: Retain quote evidence and quota checkpoint for recovery
         if: always() && steps.collect.outcome != 'skipped' && steps.plan.outputs.ready == 'true'
         uses: actions/upload-artifact@v7
@@ -88,5 +100,18 @@ jobs:
           PYTHON
       - name: Explain scheduled timing
         if: always()
-        run: echo 'Quotes are accepted only inside the existing 6-minute pre-kickoff window, with market age <=120 seconds. GitHub queue delays can cause a missed window; missing quotes stay missing. No bets are placed.' >> "$GITHUB_STEP_SUMMARY"
+        run: echo 'Quotes are accepted only inside the existing 6-minute pre-kickoff window, with market age <=120 seconds. A run stands by for 5 hours while a fixture kicks off within 24 hours, then starts the next run; missing quotes stay missing. No bets are placed.' >> "$GITHUB_STEP_SUMMARY"
+      # The relay: a session that reached its 5-hour end with a fixture still due within 24 hours starts the next run.
+      - name: Start the next standby run
+        if: always() && steps.collect.outputs.relay == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run closing-odds.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay_of="$GITHUB_RUN_ID"
+      # One retry for a failed run (collector or publication failure, a push conflict lost three times, a provider
+      # alert). The retry reserves under new IDs, so no request is replayed; a failed retry is not retried again.
+      - name: Retry a failed run once
+        if: failure() && steps.collect.outputs.relay != 'true' && !inputs.retry_of
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run closing-odds.yml --repo "$GITHUB_REPOSITORY" --ref main -f retry_of="$GITHUB_RUN_ID"
 
