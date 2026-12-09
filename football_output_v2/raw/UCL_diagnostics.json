@@ -9,7 +9,7 @@
     "2026"
   ],
   "training_sha256": "eb6fc3f120b56b9c7c667adb1af29fb3b9ab97ed94189101542d1fbe7722bacb",
-  "training_as_of_utc": "2026-12-09T17:05:16.706253+00:00",
+  "training_as_of_utc": "2026-12-09T19:28:35.118975+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 90,
     "bbs_added_results": 0,
@@ -56,9 +56,9 @@
   },
   "training_end": "2026-12-08",
   "fit_success": true,
-  "objective": 906.7543707325569,
-  "base": 0.21792503857778872,
-  "home_adv": 0.2679120464925589,
+  "objective": 906.6242804307543,
+  "base": 0.217905976753242,
+  "home_adv": 0.26789840775572565,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -79,16 +79,16 @@
     "completed_matches": 99,
     "latest_completed_utc": "2026-12-08T20:00:00+00:00",
     "latest_completed_date": "2026-12-08",
-    "next_fixture_utc": "2026-12-09T17:45:00+00:00",
+    "next_fixture_utc": "2026-12-09T20:00:00+00:00",
     "overdue_unfinished_match_ids": [],
     "source_schedule_matches": 144,
     "provider": "football-data.org",
     "season_start": 2026,
-    "checked_at_utc": "2026-12-09T17:05:16.706253+00:00",
+    "checked_at_utc": "2026-12-09T19:28:35.118975+00:00",
     "download_status": "VERIFIED_LIVE",
     "added_matches": 0,
     "corrected_scores": 0,
-    "sha256": "d5b5fc5e7b9f5a186e78d683bd72ed23eebd4ef2e4043989ba12ae185a6504a7",
+    "sha256": "660ac4f5b4c3c1cfe33d5db25709c9247116acf3f693d2a2c673f033d86a927a",
     "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
     "note": "Provider schedule comparison is not independent proof of complete coverage.",
     "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
@@ -105,7 +105,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 9,
+  "live_odds_matched": 7,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -114,44 +114,6 @@
   "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641135999",
-      "event_id": "1641135999",
-      "home_team": "Real Betis",
-      "away_team": "Como",
-      "kickoff_utc": "2026-12-09T17:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641124073",
-      "event_id": "1641124073",
-      "home_team": "\u0160K Slovan Bratislava",
-      "away_team": "Shakhtar Donetsk",
-      "kickoff_utc": "2026-12-09T17:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1641136065",
       "event_id": "1641136065",
@@ -286,20 +248,19 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 9,
+  "additional_odds_in_window_linked_fixtures": 7,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 9,
+  "additional_event_odds_calls_this_league": 7,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 8,
-    "ANCHORED_MAIN": 1
+    "ANCHORED_ALTERNATE": 7
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 9
+    "none": 7
   },
   "legacy_comparison_status": {
-    "None": 9
+    "None": 7
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

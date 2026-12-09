@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "a037faaf8442af507f86c2828202881772d153d8a007f3d9159f10404ff014aa",
-  "training_as_of_utc": "2026-12-09T17:05:00.787609+00:00",
+  "training_as_of_utc": "2026-12-09T19:28:23.517925+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 151,
     "bbs_added_results": 0,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1884.3556332919607,
-  "base": 0.11655632587396014,
-  "home_adv": 0.2578783068339072,
-  "rho": -0.02988551231770786,
+  "objective": 1884.0847537281265,
+  "base": 0.11653594610025383,
+  "home_adv": 0.2578851566773647,
+  "rho": -0.02990413362116356,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,7 +125,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -172,6 +172,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641364780",
+      "event_id": "1641364780",
+      "home_team": "Malaga",
+      "away_team": "Barcelona",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -180,14 +193,14 @@
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
     "ANCHORED_MAIN": 2,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

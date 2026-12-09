@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "b14f0247433e99e3518a53a4125c1e4ddc4d5e77f38a289489cf108c5123f07b",
-  "training_as_of_utc": "2026-12-09T17:04:55.246462+00:00",
+  "training_as_of_utc": "2026-12-09T19:28:18.968625+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 140,
     "bbs_added_results": 0,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1928.6641508467108,
-  "base": 0.21009306316584678,
-  "home_adv": 0.19005777842141444,
-  "rho": -0.07209696190847689,
+  "objective": 1928.386865466113,
+  "base": 0.2101252012162112,
+  "home_adv": 0.19007535617949506,
+  "rho": -0.07207968786076223,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,7 +125,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -172,6 +172,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641401949",
+      "event_id": "1641401949",
+      "home_team": "Manchester City",
+      "away_team": "Chelsea",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -179,14 +192,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
