@@ -223,6 +223,71 @@ Final results (run 3):
    switch on; the config still records both keys' plans as `free` (100 requests a day each), so failing over from
    pinnapi to pinnodds on the daily cap is the case the terms check describes.
 
+## Closing collector: starts, failures and coverage (9 Dec 2026)
+
+The closing collector (`closing-odds.yml`, `github_closing_odds.py`, `closing_odds.py`) uses the same providers in
+the same order: pinnapi, then pinnodds, with The Odds API last. Only 27 of the 67 master picks kicking off from
+30 Nov to 6 Dec 2026 had a closing quote. Run history from 28 Nov to 9 Dec found three causes:
+
+| Day | Expected scheduled runs | Started | Succeeded | Requests | Master picks with a close |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 28 Nov | 65 | 5 | 5 | 25 | 15/20 |
+| 29 Nov | 65 | 4 | 4 | 15 | 14/21 |
+| 30 Nov | 65 | 2 | 2 | 6 | 6/6 |
+| 1 Dec | 65 | 2 | 2 | 0 | 0/0 |
+| 2 Dec | 65 | 2 | 2 | 0 | 0/10 |
+| 3 Dec | 65 | 2 | 2 | 0 | 0/1 |
+| 4 Dec | 65 | 6 | 6 | 6 | 6/6 |
+| 5 Dec | 65 | 4 | 4 | 43 | 12/21 |
+| 6 Dec | 65 | 4 | 2 | 6 | 3/23 |
+| 7 Dec | 65 | 2 | 2 | 3 | 3/3 |
+| 8 Dec | 65 | 4 | 4 | 10 | 9/9 |
+
+1. **GitHub started almost none of the scheduled runs.** It started 2 to 6 of the 65 a day, some of them hours late
+   (00:05, 02:55 and 04:04 UTC, outside the cron's hours). Other scheduled workflows in the repository lost runs
+   too (training refresh 22 of 72, API-Football 18 of 36). There were no cancellations or concurrency skips: the
+   runs were never created. A run only stood by when a kickoff was within 5 hours of its start. So on 2 and 3 Dec
+   the only runs, at 06:00 to 09:00, ended at once, and every weekend kickoff before the first afternoon run was
+   missed. Nearly every missing close is a kickoff with no session running; within sessions almost every pick was
+   captured.
+2. **A 404 for one fixture ended the session.** On 6 Dec The Odds API (the last fallback) answered 404 for one
+   archived event it no longer listed. The collector treated that as a provider outage, exited with an error and
+   ended the 14:43 session at 15:40. The next run died on the same event at 15:43, and no run started again until
+   22:05.
+3. **Failed requests did not count towards the per-fixture cap.** On 5 Dec one fixture's responses failed the
+   identity check (kickoff or teams different from the frozen forecast) on every 45-second poll. It spent 8 of its
+   group's 12 reserved requests.
+
+The daily cap of 100 never bound: the busiest day used 43, and no reservation was refused. `DAILY_CAP` stays 100.
+
+The fixes:
+
+- **Stand by, then relay.** The plan step and the standby now look 24 hours ahead (`LOOKAHEAD_HOURS`). A run stands
+  by for its 5 hours while any fixture kicks off within 24 hours. When the session reaches its end with a fixture
+  still due within 24 hours, the workflow starts the next run itself (`gh workflow run`, input `relay_of`; a
+  `GITHUB_TOKEN` dispatch does start a run, hence `actions: write`). The cron stays as a backup starter. The
+  concurrency group still serialises sessions.
+- **Retry once.** A failed run, including a push conflict lost three times, starts one retry (input `retry_of`).
+  The retry reserves under new IDs, so no request is replayed. A failed retry is not retried again.
+- **Fixture-level failures.** A 404 on the last attempt is `EVENT_NOT_FOUND`: logged against the fixture, no outage
+  recorded, and the session goes on (`closing_odds.event_not_found`). Credits exhausted, rate limited and any other
+  HTTP error still stop the session and raise the alert. Failed requests for a fixture (not found, a mismatched
+  response, a network error) now count towards its two-request cap, in `closing_odds/failed_requests.json`, which
+  keeps 3 days and is published with the evidence.
+- **Budget day.** A budget file from an earlier day already resets to a full day, which is why
+  `request_budget.json` still said 30 Nov on 2 Dec: nothing reserved that day. A test now holds that. A collector
+  still running past UTC midnight stops cleanly (`RESERVATION_DAY_ENDED`, no request) instead of failing, and the
+  standby reserves again on the new day.
+- **Coverage per run.** Every session logs the picks due in it (kickoff inside the session) against those with a
+  Pinnacle quote before kickoff and those with every required quote. The record lists the missing fixtures and
+  goes to the job summary, the recovery artifact and, when a pick was due or a group collected,
+  `closing_odds/coverage_log.jsonl` on main.
+- **Weekly alarm.** The price-edge report (top line) and `pipeline_health.json` (`closing_coverage`) show **CLOSING
+  COVERAGE LOW** when under 80% of the graded master and cagey picks that kicked off in the last 7 days have a
+  Pinnacle close (`closing_odds.close_coverage`). Reporting only.
+
+Missing past closes stay missing; none were backfilled or estimated.
+
 ## Files
 
 - `odds_provider.py`: adapter, router, summaries, weekly section and price check.

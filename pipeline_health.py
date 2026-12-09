@@ -151,6 +151,17 @@ def write_generation_metadata(raw, summary):
     write_json(raw/'pipeline_run_metadata.json', data)
 
 
+def closing_coverage(root, clock):
+    """CLOSING COVERAGE LOW (9 Dec 2026): the graded master and cagey picks written by this review's price-edge step,
+    read back from their files, through the weekly report's own definition (closing_odds.close_coverage)."""
+    from closing_odds import close_coverage
+    from performance_tracking import read_csv
+    from price_edge_tracking import GRADED_FILES, OUTPUT_DIR
+    folder = root/OUTPUT_DIR
+    return close_coverage({'master': read_csv(folder/GRADED_FILES['new']),
+                           'cagey tier': read_csv(folder/'cagey_tier_picks.csv')}, clock)
+
+
 def write_report(root, metrics, clock):
     """Keep one reviewed observation per UTC day; never reinterpret old snapshots."""
     from performance_tracking import write_json, snapshots
@@ -180,6 +191,7 @@ def write_report(root, metrics, clock):
     data['experiment_capture_counts'] = dict(capture_counts)
     data['experimental_reports'] = {name:read(output/name/'summary.json', {}) for name in LIVE_EXPERIMENTS}
     data['closing_odds']=read(output/'closing_odds/summary.json',{})
+    data['closing_coverage'] = closing_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     # Full experiment summaries stay in pipeline_health.json; repeating them daily dominated the history size.
     observation = {k:v for k,v in data.items() if k not in ('snapshot_capture_history', 'experimental_reports')}
@@ -198,6 +210,8 @@ def write_report(root, metrics, clock):
         'Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.', '',
         'No forward model trials are generated or captured. The retired trials, their code and their reports were '
         'removed on 25 Nov 2026; they are in git history.']
+    coverage = data['closing_coverage']
+    lines += ['', (f"**{coverage['status']}**: " if coverage['low'] else 'Closing coverage: ')+coverage['message']]
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
         'Daily observations: [health_history.json](health_history.json). Frozen forecast health: [pipeline_health.json](pipeline_health.json).', '',

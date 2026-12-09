@@ -14,6 +14,7 @@ PREVIOUS_VERSION='local-closing-quotes-v3'
 OLDER_VERSION='local-closing-quotes-v2'
 LEGACY_VERSION='local-closing-quotes-v1'
 PRE_KICKOFF_WINDOW_SECONDS=6*60
+RESERVATION_DAY_ENDED='RESERVATION_DAY_ENDED'
 LABELS={'home':'Home win','away':'Away win','over_1_5':'Over 1.5','under_3_5':'Under 3.5','btts_yes':'Both Teams to Score - Yes','home_draw':'Double Chance 1X','draw_away':'Double Chance X2','home_away':'Double Chance 12'}
 
 
@@ -190,10 +191,54 @@ def same_fixture_observations(source, observations):
 # 1.5 line absent from alternate totals) or never requested (1xBet when the
 # request was Pinnacle-only), so further requests only spent credits.
 MAX_REQUESTS_PER_FIXTURE = 2
+# Failed requests count towards the same cap (9 Dec 2026). Before, only stored observations counted, so a fixture
+# whose every answer failed (an event the provider no longer lists, or a response whose kickoff or teams differ from
+# the frozen forecast) was requested again on every 45-second poll: on 5 Dec 2026 one such fixture spent 8 of its
+# group's 12 reserved requests. Kept in closing_odds/failed_requests.json, keyed by event and kickoff.
+FAILED_REQUESTS = 'closing_odds/failed_requests.json'
+FAILED_REQUESTS_KEEP_DAYS = 3
 
 
-def retries_exhausted(source, observations):
-    return len(same_fixture_observations(source, observations)) >= MAX_REQUESTS_PER_FIXTURE
+def failure_key(source):
+    from performance_tracking import utc
+    kick = utc(source.get('kickoff_utc'))
+    return f"{source.get('odds_event_id', '')}|{kick.isoformat() if kick else ''}"
+
+
+def load_failures(root):
+    from performance_tracking import load_json
+    data = load_json(Path(root)/FAILED_REQUESTS, {})
+    if not isinstance(data, dict):
+        return {}
+    return {str(k): v for k, v in data.items() if isinstance(v, int) and not isinstance(v, bool) and v > 0}
+
+
+def merge_failures(*maps, clock=None):
+    """Per-key maximum (sessions are serialised, so a later file only ever adds), dropping old kickoffs."""
+    from performance_tracking import utc
+    merged = {}
+    for counts in maps:
+        for key, value in counts.items():
+            merged[key] = max(merged.get(key, 0), value)
+    if clock is not None:
+        floor = clock-timedelta(days=FAILED_REQUESTS_KEEP_DAYS)
+        merged = {k: v for k, v in merged.items() if (kick := utc(k.rpartition('|')[2])) is None or kick >= floor}
+    return dict(sorted(merged.items()))
+
+
+def retries_exhausted(source, observations, failures=None):
+    return (len(same_fixture_observations(source, observations))
+            + (failures or {}).get(failure_key(source), 0)) >= MAX_REQUESTS_PER_FIXTURE
+
+
+def event_not_found(exc):
+    """The provider answered that it has no such event (HTTP 404 on the last attempt): one fixture's problem, not an
+    outage. On 6 Dec 2026 one archived event the Odds API no longer listed ended two standby sessions."""
+    from odds_provider_health import OddsProviderError
+    if not isinstance(exc, OddsProviderError) or exc.category != 'HTTP_ERROR':
+        return False
+    statuses = [a.get('http_status') for a in exc.attempts or [] if isinstance(a, dict) and 'http_status' in a]
+    return bool(statuses) and statuses[-1] == 404
 
 
 def required_quotes(source, selected, observations):
@@ -234,11 +279,20 @@ def collect_once(root,api,clock=None,limit=100,fetcher=None,reservation_id=None)
     reservation = None
     if reservation_id is not None:
         reservation = budget.get('reservations', {}).get(reservation_id)
-        if (budget.get('date') != start.date().isoformat() or not reservation
-                or reservation.get('status') != 'reserved'):
+        if not reservation or reservation.get('status') != 'reserved':
             raise ValueError('Missing or expired committed request reservation')
+        if budget.get('date') != start.date().isoformat():
+            # A reservation belongs to the UTC day it was made on, as does the provider's daily allowance. A session
+            # still running at UTC midnight stops cleanly (no request) instead of failing; the standby then reserves
+            # on the new day, from a budget that starts again at 0.
+            status = {'checked_at_utc':start.isoformat(),'requests':0,'written':0,'errors':[],'request_limit':limit,
+                      'daily_requests':0,'daily_request_cap':100,'eligible_fixtures':0,'already_complete_fixtures':0,
+                      'reason':RESERVATION_DAY_ENDED,'coverage_checks':[],'reservation_id':reservation_id,
+                      'reservation_used':reservation['used'],'reservation_allowance':reservation['allowance']}
+            write_json(root/'closing_odds/collector_status.json',status);return status
         cap = min(limit, max(0, reservation['allowance']-reservation['used']))
     observations,_=load_observations(root,start)
+    failures=load_failures(root)
     from prediction_runs import resolve_raw
     raw=resolve_raw(root/'raw')
     predictions=read_csv(raw/'all_leagues_predictions.csv')
@@ -252,7 +306,7 @@ def collect_once(root,api,clock=None,limit=100,fetcher=None,reservation_id=None)
         if not event or not kick or not 0<(kick-start).total_seconds()<=PRE_KICKOFF_WINDOW_SECONDS:continue
         eligible+=1
         if not required_quotes(source,selected,observations):complete+=1;continue
-        if retries_exhausted(source,observations):capped+=1;continue
+        if retries_exhausted(source,observations,failures):capped+=1;continue
         if low and not selected:skipped_low+=1;continue  # Fixtures without a pick are optional.
         if count>=cap:continue
         markets={'h2h','totals'}
@@ -284,10 +338,19 @@ def collect_once(root,api,clock=None,limit=100,fetcher=None,reservation_id=None)
                 'missing_required_quotes':[{'bookmaker':b,'selection':s} for b,s in sorted(missing)]})
         except Exception as exc:
             from odds_provider_health import checkpoint, OddsProviderError
-            state = checkpoint(root, clock or now_utc(), exc)
-            errors.append({'event_id':event, **state['last_failure']})
-            if isinstance(exc, OddsProviderError):
-                break  # Stop this session; never spin on exhausted/throttled keys.
+            failed_at = clock or now_utc()
+            if event_not_found(exc):
+                checkpoint(root, failed_at)  # The provider answered: no outage is recorded and the session goes on.
+                errors.append({'event_id':event,'at_utc':failed_at.isoformat(),'category':'EVENT_NOT_FOUND',
+                               'error':type(exc).__name__,'attempts':exc.attempts})
+            else:
+                state = checkpoint(root, failed_at, exc)
+                errors.append({'event_id':event, **state['last_failure']})
+                if isinstance(exc, OddsProviderError):
+                    break  # Stop this session; never spin on exhausted/throttled keys (not the fixture's fault).
+            # The fixture's own failure (event not listed, mismatched response, network): it counts towards the cap.
+            key=failure_key(source);failures[key]=failures.get(key,0)+1
+            write_json(root/FAILED_REQUESTS,merge_failures(failures,clock=start))
     reason=('NO_FIXTURES_IN_PRE_KICKOFF_WINDOW' if not eligible else
             'ALL_REQUIRED_QUOTES_ALREADY_COLLECTED' if complete==eligible else
             'DAILY_REQUEST_CAP_REACHED' if used>=100 and reservation is None else
@@ -431,12 +494,76 @@ def pending_window(root, deadline, clock):
     from prediction_runs import resolve_raw
     raw = resolve_raw(root/'raw')
     low = low_credits(root)
+    failures = load_failures(root)
     return any((kick := utc(source.get('kickoff_utc'))) and clock < kick <= deadline
                and required_quotes(source,selected,observations)
-               and not retries_exhausted(source,observations) and not (low and not selected)
+               and not retries_exhausted(source,observations,failures) and not (low and not selected)
                for source,selected in collection_targets(root,
                    read_csv(raw/'all_leagues_predictions.csv'),
                    read_csv(raw/'conservative_bet_shortlist.csv')))
+
+
+def session_coverage(root, start, end):
+    """One collector session's coverage (9 Dec 2026): picks due in the session (kickoff after its start, at or before
+    its end) against the Pinnacle quotes captured for them before kickoff. Counted per fixture: a fixture is a pick
+    when any list holds a selection on it. Reporting only."""
+    from performance_tracking import read_csv, utc
+    from prediction_runs import resolve_raw
+    observations, _ = load_observations(root, end)
+    raw = resolve_raw(root/'raw')
+    due = [(source, selected) for source, selected in collection_targets(root,
+               read_csv(raw/'all_leagues_predictions.csv'), read_csv(raw/'conservative_bet_shortlist.csv'))
+           if selected and (kick := utc(source.get('kickoff_utc'))) and start < kick <= end]
+    quoted, complete, missing = 0, 0, []
+    for source, selected in due:
+        pinnacle = any(q.get('bookmaker') == 'pinnacle' for obs in same_fixture_observations(source, observations)
+                       for q in obs['quotes'])
+        quoted += pinnacle
+        complete += not required_quotes(source, selected, observations)
+        if not pinnacle:
+            missing.append({k: source.get(k) for k in ('league', 'home_team', 'away_team', 'kickoff_utc',
+                                                         'odds_event_id')})
+    return {'window_start_utc': start.isoformat(), 'window_end_utc': end.isoformat(), 'picks_due': len(due),
+            'picks_with_pinnacle_quote': quoted, 'picks_complete': complete,
+            'missing': sorted(missing, key=lambda m: (str(m['kickoff_utc']), str(m['home_team'])))}
+
+
+COVERAGE_ALARM = 'CLOSING COVERAGE LOW'
+COVERAGE_FLOOR = 0.80
+COVERAGE_DAYS = 7
+GRADED_STATUSES = ('WON', 'HALF_WON', 'REFUNDED', 'HALF_LOST', 'LOST')
+
+
+def close_coverage(lists, clock, days=COVERAGE_DAYS):
+    """The weekly closing-coverage alarm (9 Dec 2026): of the graded picks of the lists given (master and cagey tier)
+    kicking off in the `days` days to `clock`, the share with a Pinnacle close (`pinnacle_close_win_share`, as the
+    price-edge review grades them). CLOSING COVERAGE LOW under 80%. A pick repeated across runs counts once per list;
+    the two lists' counts are added. Reporting only: missing closes stay missing, never backfilled or estimated."""
+    from performance_tracking import utc
+    def present(value):
+        return value not in (None, '') and not (isinstance(value, float) and math.isnan(value))
+    result = {'window_days': days, 'floor': COVERAGE_FLOOR, 'window_end_utc': clock.isoformat(), 'lists': {}}
+    total = closed = 0
+    for name, rows in lists.items():
+        seen = {}
+        for row in rows:
+            kick = utc(row.get('kickoff_utc'))
+            if kick is None or not clock-timedelta(days=days) < kick <= clock or row.get('result_status') not in GRADED_STATUSES:
+                continue
+            key = (kick, row.get('home_team'), row.get('away_team'), row.get('market'))
+            seen[key] = seen.get(key, False) or present(row.get('pinnacle_close_win_share'))
+        n, c = len(seen), sum(seen.values())
+        result['lists'][name] = {'graded': n, 'with_close': c, 'share': c/n if n else None}
+        total += n; closed += c
+    share = closed/total if total else None
+    low = share is not None and share < COVERAGE_FLOOR
+    result.update(graded=total, with_close=closed, share=share, low=low,
+                  status=COVERAGE_ALARM if low else 'OK' if total else 'NO_GRADED_PICKS',
+                  message=(f"{closed} of {total} graded master and cagey picks kicking off in the {days} days to "
+                           f"{clock.date().isoformat()} have a Pinnacle close ({share:.0%}; floor "
+                           f"{COVERAGE_FLOOR:.0%})." if total else
+                           f"No graded master or cagey pick kicked off in the {days} days to {clock.date().isoformat()}."))
+    return result
 
 
 def main(argv=None):
@@ -470,7 +597,8 @@ def main(argv=None):
                    for error in result.get('errors', [])) and (message := alert_summary(args.root)):
                 print('::error::'+message, flush=True)
                 return 1
-            if not args.watch or remaining<=0 or time.monotonic()>=deadline:break
+            if (not args.watch or remaining<=0 or time.monotonic()>=deadline
+                    or result['reason']==RESERVATION_DAY_ENDED):break
             if args.stop_when_idle:
                 from performance_tracking import now_utc
                 clock = now_utc()

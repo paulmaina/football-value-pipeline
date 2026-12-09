@@ -92,7 +92,8 @@ class ActionsClosingTests(OfflineQuotePolicyTestCase):
                 result=g.standby(source,'capped',clock=lambda:clock,sleep=lambda _:None)
                 self.assertEqual(result['reason'],'DAILY_REQUEST_CAP_REACHED')
                 collector.assert_not_called()
-            with self.assertRaises(ValueError):g.plan(source,clock,horizon_hours=6)
+            with self.assertRaises(ValueError):g.plan(source,clock,horizon_hours=25)
+            self.assertEqual(g.plan(source,clock,horizon_hours=24)["reason"],"DAILY_REQUEST_CAP_REACHED")
             with self.assertRaises(ValueError):g.standby(source,'bad/id')
             with patch.object(g,'standby') as standby:
                 self.assertEqual(g.main(['standby','--reservation-id','session','--standby-hours','2']),0)
@@ -158,8 +159,11 @@ class ActionsClosingTests(OfflineQuotePolicyTestCase):
             c.collect_once(root,None,clock,fetcher=lambda *args:payload(row,clock),reservation_id='id')
             self.assertEqual(g.read(base/g.BUDGET)['reservations']['id']['used'],2)
             self.assertEqual(c.collect_once(root,None,clock,reservation_id='id')['requests'],0)
-            for key,when in [('missing',clock),('id',clock+timedelta(days=1))]:
-                with self.assertRaises(ValueError):c.collect_once(root,None,when,reservation_id=key)
+            with self.assertRaises(ValueError):c.collect_once(root,None,clock,reservation_id='missing')
+            # Past UTC midnight the reservation stops cleanly with no request; the standby reserves on the new day.
+            ended=c.collect_once(root,None,clock+timedelta(days=1),fetcher=lambda *a:self.fail('no request'),
+                                 reservation_id='id')
+            self.assertEqual((ended['reason'],ended['requests']),(c.RESERVATION_DAY_ENDED,0))
             state['reservations']['id']['status']='complete';g.write(base/g.BUDGET,state)
             with self.assertRaises(ValueError):c.collect_once(root,None,clock,reservation_id='id')
 
@@ -248,12 +252,25 @@ class ActionsClosingTests(OfflineQuotePolicyTestCase):
         path=Path(__file__).resolve().parents[1]/'.github/workflows/closing-odds.yml'
         workflow=yaml.safe_load(path.read_text())
         self.assertFalse(workflow['concurrency']['cancel-in-progress'])
-        self.assertEqual(workflow['permissions'],{'contents':'write'})
+        self.assertEqual(workflow['permissions'],{'contents':'write','actions':'write'})
         self.assertEqual(workflow['jobs']['collect']['if'],"github.ref == 'refs/heads/main'")
         job=workflow['jobs']['collect']
         self.assertEqual(job['timeout-minutes'],360)
-        self.assertIn('--standby-hours 5',job['steps'][1]['run'])
-        self.assertIn(' standby ',next(s['run'] for s in job['steps'] if s.get('id')=='collect'))
+        self.assertIn('--standby-hours 5 --lookahead-hours 24',job['steps'][1]['run'])
+        collect=next(s['run'] for s in job['steps'] if s.get('id')=='collect')
+        self.assertIn(' standby ',collect);self.assertIn('--lookahead-hours 24',collect)
+        # The relay starts the next run after a completed session; a failed run is retried once, never a retry.
+        steps={s.get('name'):s for s in job['steps']}
+        relay=steps['Start the next standby run'];retry=steps['Retry a failed run once']
+        self.assertEqual(relay['if'],"always() && steps.collect.outputs.relay == 'true'")
+        self.assertIn('-f relay_of=',relay['run'])
+        self.assertEqual(retry['if'],"failure() && steps.collect.outputs.relay != 'true' && !inputs.retry_of")
+        self.assertIn('-f retry_of=',retry['run'])
+        for step in (relay,retry):
+            self.assertIn('gh workflow run closing-odds.yml',step['run']);self.assertIn('--ref main',step['run'])
+            self.assertEqual(step['env'],{'GH_TOKEN':'${{ github.token }}'})
+        inputs=workflow[True]['workflow_dispatch']['inputs']  # yaml reads the key "on" as True
+        self.assertEqual(set(inputs),{'relay_of','retry_of'})
 
     def test_environment_watch_exits_idle_and_carries_reservation(self):
         class API:
