@@ -1,9 +1,9 @@
 {
   "version": "lucky-picks-v2",
   "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
-  "generated_at_utc": "2026-12-09T08:49:18.599687+00:00",
+  "generated_at_utc": "2026-12-09T17:06:24.394380+00:00",
   "master_version": "master-market-ratio-v1-live-v19",
-  "seed": "deeb673d18b41b2456e2556cf5151dea6d4b9847f673b84f8446488d45841c4e",
+  "seed": "37987f042a1dac6755c14c12a488986a8c5f45c877e0ea72a00a100d963b647e",
   "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
   "picks_wanted": {
     "asian_handicap": 4,
@@ -11,11 +11,11 @@
   },
   "master_picks": 9,
   "master_picks_by_group": {
-    "asian_handicap": 8,
-    "other": 1
+    "asian_handicap": 9,
+    "other": 0
   },
   "drawn": 6,
-  "filled_from_other_group": 1,
+  "filled_from_other_group": 2,
   "weights": {
     "facts_for": [
       "xi_value",
@@ -29,17 +29,15 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 4.0,
-      "kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-09T17:45:00+00:00",
       "league": "UEFA Champions League",
-      "home_team": "RC Lens",
-      "away_team": "Bod\u00f8/Glimt",
-      "market": "Asian Handicap Home +1.00",
-      "offered_decimal_odds": 1.2584,
-      "weight": 2.0,
-      "facts_for": [
-        "referee"
-      ]
+      "home_team": "Real Betis",
+      "away_team": "Como",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2262,
+      "weight": 1.0,
+      "facts_for": []
     },
     {
       "draw_order": 2,
@@ -49,25 +47,27 @@
       "master_rank": 7.0,
       "kickoff_utc": "2026-12-09T20:00:00+00:00",
       "league": "UEFA Champions League",
-      "home_team": "LASK",
-      "away_team": "Fenerbahce",
-      "market": "Asian Handicap Home +1.00",
-      "offered_decimal_odds": 1.3497,
-      "weight": 1.0,
-      "facts_for": []
+      "home_team": "PSV",
+      "away_team": "Atletico Madrid",
+      "market": "Asian Handicap Away +0.00",
+      "offered_decimal_odds": 1.3663,
+      "weight": 2.0,
+      "facts_for": [
+        "referee"
+      ]
     },
     {
       "draw_order": 3,
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 3.0,
-      "kickoff_utc": "2026-12-09T17:45:00+00:00",
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-09T20:00:00+00:00",
       "league": "UEFA Champions League",
-      "home_team": "\u0160K Slovan Bratislava",
-      "away_team": "Shakhtar Donetsk",
-      "market": "Asian Handicap Away +0.00",
-      "offered_decimal_odds": 1.2778,
+      "home_team": "Liverpool",
+      "away_team": "Porto",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2674,
       "weight": 1.0,
       "facts_for": []
     },
@@ -76,13 +76,13 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 1.0,
+      "master_rank": 5.0,
       "kickoff_utc": "2026-12-09T20:00:00+00:00",
       "league": "UEFA Champions League",
-      "home_team": "Borussia Dortmund",
-      "away_team": "Inter Milan",
-      "market": "Asian Handicap Away +1.00",
-      "offered_decimal_odds": 1.2257,
+      "home_team": "RC Lens",
+      "away_team": "Bod\u00f8/Glimt",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2415,
       "weight": 2.0,
       "facts_for": [
         "referee"
@@ -90,16 +90,16 @@
     },
     {
       "draw_order": 5,
-      "group": "other",
+      "group": "asian_handicap",
       "place": "other",
-      "filled_from_other_group": false,
-      "master_rank": 9.0,
+      "filled_from_other_group": true,
+      "master_rank": 3.0,
       "kickoff_utc": "2026-12-09T20:00:00+00:00",
       "league": "UEFA Champions League",
-      "home_team": "PSV",
-      "away_team": "Atletico Madrid",
-      "market": "Away win",
-      "offered_decimal_odds": 1.885,
+      "home_team": "Borussia Dortmund",
+      "away_team": "Inter Milan",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2262,
       "weight": 2.0,
       "facts_for": [
         "referee"
@@ -110,13 +110,13 @@
       "group": "asian_handicap",
       "place": "other",
       "filled_from_other_group": true,
-      "master_rank": 8.0,
+      "master_rank": 6.0,
       "kickoff_utc": "2026-12-09T20:00:00+00:00",
       "league": "UEFA Champions League",
-      "home_team": "VfB Stuttgart",
-      "away_team": "Lille",
-      "market": "Asian Handicap Home +0.50",
-      "offered_decimal_odds": 1.3205,
+      "home_team": "Arsenal",
+      "away_team": "Real Madrid",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.3497,
       "weight": 1.0,
       "facts_for": []
     }

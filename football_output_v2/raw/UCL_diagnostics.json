@@ -9,7 +9,7 @@
     "2026"
   ],
   "training_sha256": "eb6fc3f120b56b9c7c667adb1af29fb3b9ab97ed94189101542d1fbe7722bacb",
-  "training_as_of_utc": "2026-12-09T08:48:32.525023+00:00",
+  "training_as_of_utc": "2026-12-09T17:05:16.706253+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 90,
     "bbs_added_results": 0,
@@ -56,9 +56,9 @@
   },
   "training_end": "2026-12-08",
   "fit_success": true,
-  "objective": 907.2054338145992,
-  "base": 0.21794587031313148,
-  "home_adv": 0.2679419009346348,
+  "objective": 906.7543707325569,
+  "base": 0.21792503857778872,
+  "home_adv": 0.2679120464925589,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -84,11 +84,11 @@
     "source_schedule_matches": 144,
     "provider": "football-data.org",
     "season_start": 2026,
-    "checked_at_utc": "2026-12-09T08:48:32.525023+00:00",
+    "checked_at_utc": "2026-12-09T17:05:16.706253+00:00",
     "download_status": "VERIFIED_LIVE",
     "added_matches": 0,
     "corrected_scores": 0,
-    "sha256": "437cebc95ac46c4696b7efe9b632405b745493d8fe858b16245ecc5734a23843",
+    "sha256": "d5b5fc5e7b9f5a186e78d683bd72ed23eebd4ef2e4043989ba12ae185a6504a7",
     "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
     "note": "Provider schedule comparison is not independent proof of complete coverage.",
     "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
@@ -291,7 +291,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 9,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 9
+    "ANCHORED_ALTERNATE": 8,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
