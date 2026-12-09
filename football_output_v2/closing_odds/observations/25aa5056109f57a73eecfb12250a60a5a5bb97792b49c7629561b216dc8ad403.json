@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Bod\u00f8/Glimt",
+    "home_team": "RC Lens",
+    "kickoff_utc": "2026-12-09T20:00:00+00:00",
+    "league": "UEFA Champions League",
+    "odds_event_id": "1641136612"
+  },
+  "observed_at_utc": "2026-12-09T19:54:16.249885+00:00",
+  "payload": {
+    "away_team": "Bod\u00f8/Glimt",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-09T19:54:15Z",
+            "outcomes": [
+              {
+                "name": "RC Lens",
+                "price": 2.39
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "price": 2.88
+              },
+              {
+                "name": "Draw",
+                "price": 3.8
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-09T19:54:15Z",
+            "outcomes": [
+              {
+                "name": "RC Lens",
+                "point": -0.25,
+                "price": 2.08
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": 0.25,
+                "price": 1.8264
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-09T19:54:15Z",
+            "outcomes": [
+              {
+                "name": "RC Lens",
+                "point": -1.0,
+                "price": 3.54
+              },
+              {
+                "name": "RC Lens",
+                "point": -0.75,
+                "price": 2.78
+              },
+              {
+                "name": "RC Lens",
+                "point": -0.5,
+                "price": 2.38
+              },
+              {
+                "name": "RC Lens",
+                "point": 0.0,
+                "price": 1.7937
+              },
+              {
+                "name": "RC Lens",
+                "point": 0.25,
+                "price": 1.5848
+              },
+              {
+                "name": "RC Lens",
+                "point": 0.5,
+                "price": 1.4695
+              },
+              {
+                "name": "RC Lens",
+                "point": 0.75,
+                "price": 1.339
+              },
+              {
+                "name": "RC Lens",
+                "point": 1.0,
+                "price": 1.2165
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": 1.0,
+                "price": 1.3311
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": 0.75,
+                "price": 1.4831
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": 0.5,
+                "price": 1.641
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": 0.0,
+                "price": 2.17
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": -0.25,
+                "price": 2.51
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": -0.5,
+                "price": 2.87
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": -0.75,
+                "price": 3.49
+              },
+              {
+                "name": "Bod\u00f8/Glimt",
+                "point": -1.0,
+                "price": 4.75
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-09T19:54:15Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.25,
+                "price": 1.9434
+              },
+              {
+                "name": "Under",
+                "point": 3.25,
+                "price": 1.9615
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-09T20:00:00Z",
+    "home_team": "RC Lens",
+    "id": "1641136612",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_champs_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.39,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.4086924006613044,
+      "selection": "home",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.8,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.25385131483927736,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.88,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3374562844994182,
+      "selection": "away",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8264,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.75,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.49,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.87,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.51,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.17,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.641,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4831,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3311,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.54,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.78,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7937,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5848,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4695,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.339,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2165,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-09T19:54:15+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
