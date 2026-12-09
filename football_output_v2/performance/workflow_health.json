@@ -33,7 +33,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 665,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-09T08:50:09.903260+00:00",
+      "reviewed_at_utc": "2026-12-09T12:03:56.795636+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -67,7 +67,7 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 0.0142509925,
+      "age_hours": 3.243943319166667,
       "generated_at_utc": "2026-12-09T08:49:18.599687+00:00",
       "status": "WITHIN_24_HOURS",
       "upcoming_fixture_count": 40
@@ -86,7 +86,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 13
     },
-    "reviewed_at_utc": "2026-12-09T08:50:09.903260+00:00",
+    "reviewed_at_utc": "2026-12-09T12:03:56.795636+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.20738,
@@ -71185,7 +71185,7 @@
           "completed_matches": 99,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 0.02704951027777778,
+          "download_age_hours": 3.2567418369444447,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-12-08",
           "latest_completed_utc": "2026-12-08T20:00:00+00:00",
@@ -71243,7 +71243,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-09T08:50:09.903260+00:00"
+          "verified_at_utc": "2026-12-09T12:03:56.795636+00:00"
         },
         "days_since_latest_result": 13,
         "diagnostics_sha256": "358956f2a37a162912f190fdb4a897ac68c2fc5f42e6b5efc2b353e0be9ff50e",
@@ -71406,7 +71406,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-09T08:50:09Z",
+  "reviewed_at_utc": "2026-12-09T12:03:56Z",
   "snapshots": 131,
   "shortlist": {
     "brier": 0.201584,
