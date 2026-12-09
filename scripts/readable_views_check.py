@@ -65,6 +65,15 @@ def _no_loss(record, prefix) -> Optional[float]:
     return None if mass is None else mr.no_loss(mass)
 
 
+def _research_no_loss(record) -> Optional[float]:
+    """The research no-loss the readable views show for a decision row: C6S2's calibrated one for a row read through
+    the research view (C6S2 everywhere, 9 Dec 2026: research_no_loss_live.view_no_loss, as master_reconciliation.
+    offer_row and readable_views use it), else the raw no-loss of research_p_*."""
+    from research_no_loss_live import view_no_loss
+    viewed = view_no_loss(record)
+    return viewed if viewed is not None else _no_loss(record, 'research_p_')
+
+
 def _labels(text) -> set:
     return {t.strip() for t in str(_value(text) or '').split(';') if t.strip()} - {'risky fill'}
 
@@ -108,7 +117,9 @@ def check_bundle(raw: Path, formatted: Optional[Path] = None) -> Dict[str, objec
         research = mr.research_view(record)[0]
         cagey = mr.cagey_view(record)[0]
         for name, mass in (('research_no_loss_probability', research), ('cagey_no_loss_probability', cagey)):
-            if not _same(mine[name], None if mass is None else mr.no_loss(mass)):
+            expected = None if mass is None else (_research_no_loss(record) if name.startswith('research')
+                                                  else mr.no_loss(mass))
+            if not _same(mine[name], expected):
                 problems.append(f'{label}: {name} {mine[name]} vs decision row')
         info = infos.get(fixture_key(record), (None, None))[1]
         cagey_view = (info or {}).get('cagey', {})
@@ -129,7 +140,7 @@ def check_bundle(raw: Path, formatted: Optional[Path] = None) -> Dict[str, objec
             continue
         for view, prefix, tol, counter in (('research', 'research_p_', EXACT, 'ah_lines_research'),
                                            ('cagey', 'cagey_p_', GRID, 'ah_lines_cagey')):
-            expected = _no_loss(record, prefix)
+            expected = _research_no_loss(record) if view == 'research' else _no_loss(record, prefix)
             if expected is None and line[view] is None:
                 continue
             counts[counter] += 1
