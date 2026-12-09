@@ -10,7 +10,7 @@
     "2026"
   ],
   "training_sha256": "641a027f21ddeda2bb173c27e539b710abee3e41e31d0f2112b1d3032f7abd4e",
-  "training_as_of_utc": "2026-12-08T17:11:25.295635+00:00",
+  "training_as_of_utc": "2026-12-09T08:48:35.711133+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -22,7 +22,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "NO_SHOT_DATA",
-    "cutoff_date": "2026-12-08",
+    "cutoff_date": "2026-12-09",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -46,9 +46,9 @@
   },
   "training_end": "2026-11-26",
   "fit_success": true,
-  "objective": 857.634841637289,
-  "base": 0.1385959351501462,
-  "home_adv": 0.22233352686682178,
+  "objective": 856.8318505175291,
+  "base": 0.13860190554070473,
+  "home_adv": 0.22232335297269565,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -67,7 +67,7 @@
   },
   "training_data_health": {
     "training_end": "2026-11-26",
-    "verified_at_utc": "2026-12-08T15:32:44.599060+00:00",
+    "verified_at_utc": "2026-12-09T01:53:11.832608+00:00",
     "official_source_health": {
       "2025": {
         "status": "REVIEWED_HISTORICAL_FACTS",

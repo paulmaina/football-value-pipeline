@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "b14f0247433e99e3518a53a4125c1e4ddc4d5e77f38a289489cf108c5123f07b",
-  "training_as_of_utc": "2026-12-08T17:10:49.141648+00:00",
+  "training_as_of_utc": "2026-12-09T08:48:11.959556+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 140,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-08",
+    "cutoff_date": "2026-12-09",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2039,
-    "tune_start_date": "2025-12-09",
-    "audit_start_date": "2026-06-09",
+    "tune_start_date": "2025-12-10",
+    "audit_start_date": "2026-06-10",
     "training_shot_matches": 1669,
     "tuning_matches": 230,
     "audit_matches": 131,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9221808568194638,
-    "audit_candidate_poisson_score": 0.9146783924549374,
-    "audit_gain": 0.0075024643645263955,
-    "audit_gain_lower95": -0.0011762351212543972,
+    "audit_baseline_poisson_score": 0.9221443260422298,
+    "audit_candidate_poisson_score": 0.9146630737602782,
+    "audit_gain": 0.0074812522819516225,
+    "audit_gain_lower95": -0.0012044021526260757,
     "audit_baseline_briers": [
-      0.622376872156293,
-      0.15746770682817848,
-      0.2258332754680627,
-      0.26377993548559203
+      0.6224441750544036,
+      0.15744625220803082,
+      0.22581158731379813,
+      0.2637776480872646
     ],
     "audit_candidate_briers": [
-      0.6242014527641258,
-      0.15606622925239577,
-      0.22300960108923332,
-      0.2595664510710513
+      0.6242601973178257,
+      0.1560510648893871,
+      0.222996854660085,
+      0.25956439760442546
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1931.4393498857826,
-  "base": 0.21014159686402256,
-  "home_adv": 0.19007361855651703,
-  "rho": -0.0720664661820083,
+  "objective": 1929.624930049902,
+  "base": 0.21004281122326146,
+  "home_adv": 0.19009451864735985,
+  "rho": -0.07206938703082426,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -115,12 +115,14 @@
   },
   "training_data_health": {
     "training_end": "2026-12-06",
-    "days_since_latest_result": 2,
+    "days_since_latest_result": 3,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [],
+  "fixture_sources": [
+    "football-data.org"
+  ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
@@ -129,5 +131,75 @@
   "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
+  "over_1_5_in_window_quote_fixtures": 0,
+  "additional_odds_coverage_mode": "all",
+  "additional_odds_coverage": [
+    {
+      "fixture_id": "fdorg:560691",
+      "event_id": null,
+      "home_team": "Fulham FC",
+      "away_team": "Brentford FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:560686",
+      "event_id": null,
+      "home_team": "Ipswich Town FC",
+      "away_team": "Newcastle United FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:560690",
+      "event_id": null,
+      "home_team": "Liverpool FC",
+      "away_team": "Leeds United FC",
+      "kickoff_utc": "2026-12-12T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:560689",
+      "event_id": null,
+      "home_team": "Manchester City FC",
+      "away_team": "Chelsea FC",
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    }
+  ],
+  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_unrequested_linked_fixtures": 0,
+  "additional_event_odds_hard_cap_applies": false,
+  "additional_event_odds_calls_this_league": 0,
+  "totals_anchor_fixtures": {
+    "NOT_ANCHORED_NO_PINNACLE": 4
+  },
+  "shot_features_applied_fixtures": 0,
+  "goal_rate_features_used": {
+    "none": 4
+  },
+  "legacy_comparison_status": {
+    "None": 4
+  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
