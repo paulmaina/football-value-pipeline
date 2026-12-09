@@ -288,9 +288,74 @@ The fixes:
 
 Missing past closes stay missing; none were backfilled or estimated.
 
+## Line history (9 Dec 2026)
+
+A Pinnacle price recorder (`line_history.py`, `.github/workflows/line-history.yml`, `line_history_config.json`).
+Recording and reporting only: nothing that decides a forecast, list, rank, label or grade reads it. Its readers are
+the weekly report's "Price history" section and the master Heads-up's price movement (display only).
+
+**One run.** One kit board request through the router (`OddsProviderRouter.kit_board`: pinnapi, then pinnodds; never
+The Odds API), with the same daily counts, Retry-After blocks, empty-answer rule and switches as every other routed
+request. A board with no event in a configured league counts as empty and passes to pinnodds. Fixtures in the ten
+configured leagues (domestic, UCL, UEL) kicking off within 7 days are kept. Then one request to pinnodds
+`/api/drops` (`mode=prematch`, `sport_id=1`, `min_drop_pct=2`, `max_age_sec=10800`, header `x-api-key`), counted
+against pinnodds like a kit request. A failed drops request is logged and never fails the run.
+
+**Rows.** One row per line: 1X2, every Asian handicap line (the home handicap) and every goal line, with the fixture
+key (`performance_tracking.fixture_key`'s formula, so rows join forecasts, picks and grades), kickoff, prices, max
+limit, version stamp, main flag (the adapter's rule: provider flag, else the most balanced pair), fetch time, provider
+and the board's `X-Data-Status` header (`fresh`, `stale`: board withheld, `unknown`: cold start).
+
+- **Unchanged rows are skipped:** the same prices, limit and main flag as the line's last recorded row. The version
+  stamp is recorded but not compared. The full board ignores `line_meta`, so lines carry no version of their own,
+  only the event's change stamp `last`, which moves whenever any of the event's lines moves; comparing it would
+  re-record every line of the event. A line's own `version` is used whenever the board gives one.
+- **Withdrawn:** a line that leaves the board while its fixture is still on it is recorded once, with no prices.
+- **Opening price:** the first snapshot that sees a fixture is its recorded opening price; a line first offered
+  later opens at its own first snapshot. pinnodds has no opener field, and drops' `from` is the previous price in
+  the drop window, not the open.
+- **Storage** (`football_output_v2/line_history/`, deterministic gzip, LF, `-text` under the existing
+  `football_output_v2/**` rule): `<YYYY-MM>/lines_<stamp>.csv.gz` per snapshot that changed something,
+  `drops/<YYYY-MM>/drops_<stamp>.csv.gz` with new drops only (de-duplicated against the last two days), and
+  `tracked.json` (the fixtures within the look-ahead, with kickoffs; no clock, so an unchanged board leaves it
+  byte-identical). De-duplication rebuilds the last recorded row per line from the last 8 days' files, so no state
+  file is rewritten every run.
+
+**Schedule** (Paul, 9 Dec 2026). The cron starts every hour. The plan step (`line_history.py plan`, standard library
+only, before Python or any dependency is set up) records only in the 8 hours before a day's first kickoff (UTC day;
+`hours_before_first_kickoff`), from the fixtures the recorder tracks (`tracked.json`) and the latest forecast run's
+kickoffs (so a fixture not yet seen still opens a window). Once a day's first game has kicked off, its later games
+open no window; a day without fixtures has no runs. A manual start always records. So a fixture's recorded opening
+price is its price in the first window after it reached Pinnacle's board within the 7-day look-ahead, not Pinnacle's
+true open. GitHub dropped most scheduled closing runs from 28 Nov to 9 Dec 2026 (above), so expect gaps: the history
+records what the runs that start see, and a missed snapshot is never filled in.
+
+**Budget.** The daily counter is the usage log, shared with the forecast and closing runs: every line-history run
+that makes a request appends a record (workflow `line-history`) with its `odds_provider` block, as they do, so the
+routers of all three seed each other's kit requests. Before any request, a run adds the kit requests already made
+today by every workflow, its own two, and the forecast runs still scheduled today at their median routed requests;
+when that would pass `daily_request_cap` (150) it is skipped with no request. Closing sessions are not reserved for:
+they are counted once they have run. A match day costs at most 16 requests (8 hourly runs, two each), plus any
+manual run.
+
+**Derived table** (`line_history.derive`, report only): per fixture and selection, the opening price, the price at
+the forecast freeze (the latest archived forecast run, `performance/snapshots`, generated and captured before
+kickoff), the latest price, the move since opening and in the last 6 hours in margin-free probability points (power
+method), main-line step shifts (Asian handicap and goal line) and the count of period-0 drops on that selection. Only
+rows fetched before the clock are read. The weekly review writes it to `performance/price_history.csv` (last five
+weeks), its summary to `performance/price_history.json`, and the latest week's file gains a "Price history" section
+(fixtures recorded, main-line shifts, drops, the largest moves since opening).
+
+**Heads-up.** The master Heads-up's price movement (`master_heads_up.record`) now reads the opening price the line
+history recorded before the run's clock (`line_history.openings`, through the same `fair_share` as before) and falls
+back to the earliest archived forecast snapshot when the history holds no quote for the bet. An offer that used the
+history carries `earliest_source` "line history" in the frozen inputs; earlier runs keep their inputs and replay byte
+for byte. Display only, as before.
+
 ## Files
 
-- `odds_provider.py`: adapter, router, summaries, weekly section and price check.
+- `odds_provider.py`: adapter, router (`kit_board` for the line history), summaries, weekly section and price check.
+- `line_history.py`, `line_history_config.json`, `.github/workflows/line-history.yml`: the line history.
 - `odds_provider_config.json`: the switch, the order, the keys, allowances, league mapping and tolerance.
 - `odds_provider_team_aliases.json`: reviewed team-name aliases.
 - `scripts/odds_provider_compare.py`: the cross-provider price check.

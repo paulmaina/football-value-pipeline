@@ -1,0 +1,17 @@
+{
+  "schema": "line-history-config-v1",
+  "enabled": true,
+  "note": "Pinnacle price history (line_history.py, .github/workflows/line-history.yml): recording and reporting only; nothing that decides a forecast, list, rank or grade reads it. One kit board request a run through the odds-provider router (pinnapi, then pinnodds; never The Odds API) and one pinnodds /api/drops request. A run is skipped before any request when today's projected kit requests (every workflow so far today from the shared usage log, this run, and the forecast runs still scheduled today) would pass daily_request_cap. Switching off is setting enabled to false. See docs/odds-providers.md, 'Line history'.",
+  "leagues": ["EPL", "LaLiga", "Bundesliga", "SerieA", "Ligue1", "Eredivisie", "PrimeiraLiga", "SuperLig", "UCL", "UEL"],
+  "lookahead_days": 7,
+  "hours_before_first_kickoff": 8,
+  "daily_request_cap": 150,
+  "drops": {
+    "enabled": true,
+    "provider": "pinnodds",
+    "path": "/api/drops",
+    "params": {"mode": "prematch", "sport_id": 1, "min_drop_pct": 2, "max_age_sec": 10800}
+  },
+  "derived": {"recent_hours": 6},
+  "rebuild_days": 8
+}
