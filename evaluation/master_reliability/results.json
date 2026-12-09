@@ -1,0 +1,3204 @@
+{
+ "rule": "evaluation/master_reliability/rule.md",
+ "source_commit": "a5a9a7e09cddf07cb3f10a147d0b4940c04d703a",
+ "build_commit": "a5a9a7e09cddf07cb3f10a147d0b4940c04d703a",
+ "run_end": "2026-12-02",
+ "master": {
+  "rule": "master-new-fill-rule-v4",
+  "ratio": "master-market-ratio-v1",
+  "target": 15
+ },
+ "views": {
+  "cagey": "D_pow2, D where its power fit fails",
+  "value_list": "local-research-no-loss-120-200-v1 ranked by live C6S2 calibrated no-loss (blend group; C6 with the fallback group without fresh features)",
+  "c6s2_parameters_sha256": "e648cb2a6f00c184706ca9dadd9fe3b14f7c16a2e79afc3babba4f9d90db0e45"
+ },
+ "pricing": "method (a): real home/away win and main AH quotes; AH main +/-1 goal and 1X/X2 from M at live Pinnacle margins {\"0.25\": 0.0312, \"0.50\": 0.0344, \"0.75\": 0.0382, \"1.00\": 0.0378}",
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 136,
+  "unit": "whole kickoff weeks (harness gameweeks)"
+ },
+ "fixtures": {
+  "development": 6875,
+  "validation": 1305,
+  "retrospective": 1578
+ },
+ "cagey_fixtures_falling_back_to_D": 1,
+ "c6s2_build_checks": {
+  "c6_grid_reproduced": 9758,
+  "c6_fallback": 2390,
+  "blend": 7368
+ },
+ "leakage": {
+  "holdout_fixtures_built": 0,
+  "fixtures_on_or_after_2026_12_02": 0,
+  "research_rows_on_or_after_run_end": 0,
+  "feature_matches_not_finished_before_cutoff": 0,
+  "stored_domestic_holdout_matches": 0,
+  "stored_european_holdout_matches": 0,
+  "stored_matches_on_or_after_run_end": 0,
+  "frozen_parameters_not_released_file": 0,
+  "events_before_c6s2_fit_end": 0,
+  "fit_rows_on_or_after_test_start": 0,
+  "fit_and_test_rows_shared": 0
+ },
+ "selection_identity_check": {
+  "pools": 784,
+  "rows_differing": 0
+ },
+ "part_ab": {
+  "periods": {
+   "development": {
+    "days": 537,
+    "weeks": 106,
+    "B0": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8168951791242813,
+      "low": 0.805519314314758,
+      "high": 0.8280451763348091
+     },
+     "return_per_bet": {
+      "value": -0.007914887557530552,
+      "low": -0.02259092163848989,
+      "high": 0.005775555152973418
+     },
+     "win_rate": {
+      "value": 0.6326846528084918,
+      "low": 0.6181410459151425,
+      "high": 0.647181219836187
+     },
+     "mean_odds": 1.2814530516863483,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9433878814683768,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8168951791242813,
+       "predicted": 0.8048441719315814,
+       "observed_minus_predicted": 0.012051007192699914
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 313,
+        "observed": 0.7476038338658147,
+        "predicted": 0.7141420566338669,
+        "observed_minus_predicted": 0.033461777231947876
+       },
+       "safe": {
+        "picks": 4209,
+        "observed": 0.822047992397244,
+        "predicted": 0.811589185494942,
+        "observed_minus_predicted": 0.010458806902302054
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2119,
+        "observed": 0.8220858895705522,
+        "predicted": 0.8154969710419504,
+        "observed_minus_predicted": 0.006588918528601773
+       },
+       "ah_zero_minus": {
+        "picks": 1377,
+        "observed": 0.8351488743645606,
+        "predicted": 0.8130470294954402,
+        "observed_minus_predicted": 0.02210184486912048
+       },
+       "dc": {
+        "picks": 770,
+        "observed": 0.7922077922077922,
+        "predicted": 0.7758650422152962,
+        "observed_minus_predicted": 0.016342749992496075
+       },
+       "win": {
+        "picks": 256,
+        "observed": 0.75,
+        "predicted": 0.7597086785770277,
+        "observed_minus_predicted": -0.00970867857702773
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 348,
+       "observed": 0.7442528735632183,
+       "predicted": 0.764532318465167,
+       "observed_minus_predicted": -0.020279444901948662
+      },
+      "cagey only": {
+       "picks": 1082,
+       "observed": 0.8280961182994455,
+       "predicted": 0.8040845910099396,
+       "observed_minus_predicted": 0.02401152728950595
+      },
+      "both": {
+       "picks": 3092,
+       "observed": 0.8211513583441138,
+       "predicted": 0.8096470152574315,
+       "observed_minus_predicted": 0.011504343086682245
+      }
+     },
+     "tiers": {
+      "safe": 4209,
+      "fill": 313,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 2119,
+      "ah_zero_minus": 1377,
+      "win": 256,
+      "dc": 770
+     },
+     "cagey_fallback_to_D": 0.0
+    },
+    "A1": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8173374613003096,
+      "low": 0.8061591913907513,
+      "high": 0.828262527123684
+     },
+     "return_per_bet": {
+      "value": -0.00873189296511108,
+      "low": -0.022819544430375618,
+      "high": 0.005554383409472744
+     },
+     "win_rate": {
+      "value": 0.6220698805838125,
+      "low": 0.6081644380059958,
+      "high": 0.6360776363834538
+     },
+     "mean_odds": 1.2879048692083477,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9471472799646175,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8173374613003096,
+       "predicted": 0.8053449805300857,
+       "observed_minus_predicted": 0.011992480770223857
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 313,
+        "observed": 0.7539936102236422,
+        "predicted": 0.7213773808589038,
+        "observed_minus_predicted": 0.0326162293647384
+       },
+       "safe": {
+        "picks": 4209,
+        "observed": 0.822047992397244,
+        "predicted": 0.811589185494942,
+        "observed_minus_predicted": 0.010458806902302054
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2127,
+        "observed": 0.8199341795956746,
+        "predicted": 0.8160994673025278,
+        "observed_minus_predicted": 0.0038347122931468025
+       },
+       "ah_zero_minus": {
+        "picks": 1442,
+        "observed": 0.834257975034674,
+        "predicted": 0.808489873353228,
+        "observed_minus_predicted": 0.025768101681446054
+       },
+       "dc": {
+        "picks": 751,
+        "observed": 0.7909454061251664,
+        "predicted": 0.7778035732419905,
+        "observed_minus_predicted": 0.013141832883175941
+       },
+       "win": {
+        "picks": 202,
+        "observed": 0.7673267326732673,
+        "predicted": 0.772047297645948,
+        "observed_minus_predicted": -0.004720564972680696
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 352,
+       "observed": 0.7443181818181818,
+       "predicted": 0.7635990749265155,
+       "observed_minus_predicted": -0.019280893108333697
+      },
+      "cagey only": {
+       "picks": 1061,
+       "observed": 0.825636192271442,
+       "predicted": 0.8069760339831429,
+       "observed_minus_predicted": 0.018660158288299145
+      },
+      "both": {
+       "picks": 3109,
+       "observed": 0.8227725956899324,
+       "predicted": 0.809514813614281,
+       "observed_minus_predicted": 0.013257782075651425
+      }
+     },
+     "tiers": {
+      "safe": 4209,
+      "fill": 313,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 2127,
+      "ah_zero_minus": 1442,
+      "win": 202,
+      "dc": 751
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0004422821760282636,
+       "low": -0.001992716675577158,
+       "high": 0.002767576807638569
+      },
+      "return_per_bet": {
+       "value": -0.0008170054075805275,
+       "low": -0.00434394801003826,
+       "high": 0.002581504723581379
+      },
+      "win_rate": {
+       "value": -0.010614772224679325,
+       "low": -0.014444427956221199,
+       "high": -0.0071956551310378356
+      }
+     },
+     "picks_changed": {
+      "added": 166,
+      "removed": 166
+     }
+    },
+    "A2": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8173374613003096,
+      "low": 0.8061591913907513,
+      "high": 0.828262527123684
+     },
+     "return_per_bet": {
+      "value": -0.00873189296511108,
+      "low": -0.022819544430375618,
+      "high": 0.005554383409472744
+     },
+     "win_rate": {
+      "value": 0.6220698805838125,
+      "low": 0.6081644380059958,
+      "high": 0.6360776363834538
+     },
+     "mean_odds": 1.2879048692083477,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9471472799646175,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8173374613003096,
+       "predicted": 0.8053449805300857,
+       "observed_minus_predicted": 0.011992480770223857
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 309,
+        "observed": 0.7605177993527508,
+        "predicted": 0.7237942895870686,
+        "observed_minus_predicted": 0.03672350976568217
+       },
+       "risky fill": {
+        "picks": 4,
+        "observed": 0.25,
+        "predicted": 0.5346711816081658,
+        "observed_minus_predicted": -0.28467118160816585
+       },
+       "safe": {
+        "picks": 4209,
+        "observed": 0.822047992397244,
+        "predicted": 0.811589185494942,
+        "observed_minus_predicted": 0.010458806902302054
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2127,
+        "observed": 0.8199341795956746,
+        "predicted": 0.8160994673025278,
+        "observed_minus_predicted": 0.0038347122931468025
+       },
+       "ah_zero_minus": {
+        "picks": 1442,
+        "observed": 0.834257975034674,
+        "predicted": 0.808489873353228,
+        "observed_minus_predicted": 0.025768101681446054
+       },
+       "dc": {
+        "picks": 751,
+        "observed": 0.7909454061251664,
+        "predicted": 0.7778035732419905,
+        "observed_minus_predicted": 0.013141832883175941
+       },
+       "win": {
+        "picks": 202,
+        "observed": 0.7673267326732673,
+        "predicted": 0.772047297645948,
+        "observed_minus_predicted": -0.004720564972680696
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 352,
+       "observed": 0.7443181818181818,
+       "predicted": 0.7635990749265155,
+       "observed_minus_predicted": -0.019280893108333697
+      },
+      "cagey only": {
+       "picks": 1061,
+       "observed": 0.825636192271442,
+       "predicted": 0.8069760339831429,
+       "observed_minus_predicted": 0.018660158288299145
+      },
+      "both": {
+       "picks": 3109,
+       "observed": 0.8227725956899324,
+       "predicted": 0.809514813614281,
+       "observed_minus_predicted": 0.013257782075651425
+      }
+     },
+     "tiers": {
+      "safe": 4209,
+      "fill": 309,
+      "risky fill": 4
+     },
+     "by_family_picks": {
+      "ah_plus": 2127,
+      "ah_zero_minus": 1442,
+      "win": 202,
+      "dc": 751
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0004422821760282636,
+       "low": -0.001992716675577158,
+       "high": 0.002767576807638569
+      },
+      "return_per_bet": {
+       "value": -0.0008170054075805275,
+       "low": -0.00434394801003826,
+       "high": 0.002581504723581379
+      },
+      "win_rate": {
+       "value": -0.010614772224679325,
+       "low": -0.014444427956221199,
+       "high": -0.0071956551310378356
+      }
+     },
+     "picks_changed": {
+      "added": 166,
+      "removed": 166
+     }
+    },
+    "B2": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8171163202122954,
+      "low": 0.8058870712203553,
+      "high": 0.82804516323411
+     },
+     "return_per_bet": {
+      "value": -0.008922153921588155,
+      "low": -0.022742260358519326,
+      "high": 0.004844359299426589
+     },
+     "win_rate": {
+      "value": 0.631578947368421,
+      "low": 0.617311367594189,
+      "high": 0.6455624487046814
+     },
+     "mean_odds": 1.282758435597106,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9559929234851835,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8171163202122954,
+       "predicted": 0.8054648585543471,
+       "observed_minus_predicted": 0.011651461657948281
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 309,
+        "observed": 0.7508090614886731,
+        "predicted": 0.7223087449093334,
+        "observed_minus_predicted": 0.028500316579339713
+       },
+       "safe": {
+        "picks": 4213,
+        "observed": 0.8219795869926418,
+        "predicted": 0.8115638946607581,
+        "observed_minus_predicted": 0.010415692331883775
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2172,
+        "observed": 0.8195211786372008,
+        "predicted": 0.8135571477683146,
+        "observed_minus_predicted": 0.005964030868886194
+       },
+       "ah_zero_minus": {
+        "picks": 1395,
+        "observed": 0.8344086021505376,
+        "predicted": 0.8120936599233641,
+        "observed_minus_predicted": 0.02231494222717345
+       },
+       "dc": {
+        "picks": 756,
+        "observed": 0.7923280423280423,
+        "predicted": 0.7784105410492519,
+        "observed_minus_predicted": 0.013917501278790434
+       },
+       "win": {
+        "picks": 199,
+        "observed": 0.7638190954773869,
+        "predicted": 0.7734519638374397,
+        "observed_minus_predicted": -0.009632868360052838
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 332,
+       "observed": 0.7620481927710844,
+       "predicted": 0.7634445507487768,
+       "observed_minus_predicted": -0.0013963579776924417
+      },
+      "cagey only": {
+       "picks": 582,
+       "observed": 0.8264604810996563,
+       "predicted": 0.7917496615204693,
+       "observed_minus_predicted": 0.03471081957918698
+      },
+      "both": {
+       "picks": 3608,
+       "observed": 0.8206762749445676,
+       "predicted": 0.8115438460446925,
+       "observed_minus_predicted": 0.009132428899875089
+      }
+     },
+     "tiers": {
+      "safe": 4213,
+      "fill": 309,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 2172,
+      "ah_zero_minus": 1395,
+      "win": 199,
+      "dc": 756
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.00022114108801407628,
+       "low": -0.0023175841539459646,
+       "high": 0.0027256785806717932
+      },
+      "return_per_bet": {
+       "value": -0.0010072663640576032,
+       "low": -0.0045277785504788965,
+       "high": 0.0023589044364017587
+      },
+      "win_rate": {
+       "value": -0.0011057054400708255,
+       "low": -0.003932836067375286,
+       "high": 0.0015479471037907267
+      }
+     },
+     "picks_changed": {
+      "added": 215,
+      "removed": 215
+     },
+     "extra_picks": {
+      "picks": 215,
+      "by_place": {
+       "value place 2, cagey place 2": 95,
+       "cagey place 2": 95,
+       "value place 2": 25
+      },
+      "observed_minus_predicted": {
+       "picks": 215,
+       "observed": 0.786046511627907,
+       "predicted": 0.7349009151490038,
+       "observed_minus_predicted": 0.051145596478903155
+      }
+     }
+    },
+    "B3": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8171163202122954,
+      "low": 0.8058870712203553,
+      "high": 0.82804516323411
+     },
+     "return_per_bet": {
+      "value": -0.009089412766672125,
+      "low": -0.022936199892846957,
+      "high": 0.004810731866234732
+     },
+     "win_rate": {
+      "value": 0.631578947368421,
+      "low": 0.617311367594189,
+      "high": 0.6455624487046814
+     },
+     "mean_odds": 1.283204390158695,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9559929234851835,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8171163202122954,
+       "predicted": 0.8054648585543471,
+       "observed_minus_predicted": 0.011651461657948281
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 309,
+        "observed": 0.7508090614886731,
+        "predicted": 0.7223087449093334,
+        "observed_minus_predicted": 0.028500316579339713
+       },
+       "safe": {
+        "picks": 4213,
+        "observed": 0.8219795869926418,
+        "predicted": 0.8115638946607581,
+        "observed_minus_predicted": 0.010415692331883775
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2175,
+        "observed": 0.8193103448275862,
+        "predicted": 0.8133751439318379,
+        "observed_minus_predicted": 0.005935200895748394
+       },
+       "ah_zero_minus": {
+        "picks": 1395,
+        "observed": 0.8344086021505376,
+        "predicted": 0.8120936599233641,
+        "observed_minus_predicted": 0.02231494222717345
+       },
+       "dc": {
+        "picks": 753,
+        "observed": 0.7928286852589641,
+        "predicted": 0.7787962230202747,
+        "observed_minus_predicted": 0.01403246223868937
+       },
+       "win": {
+        "picks": 199,
+        "observed": 0.7638190954773869,
+        "predicted": 0.7734519638374397,
+        "observed_minus_predicted": -0.009632868360052838
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 324,
+       "observed": 0.7530864197530864,
+       "predicted": 0.7648544791601062,
+       "observed_minus_predicted": -0.011768059407019749
+      },
+      "cagey only": {
+       "picks": 544,
+       "observed": 0.8235294117647058,
+       "predicted": 0.7923218586466179,
+       "observed_minus_predicted": 0.031207553118087983
+      },
+      "both": {
+       "picks": 3654,
+       "observed": 0.8218390804597702,
+       "predicted": 0.8110224816724475,
+       "observed_minus_predicted": 0.010816598787322662
+      }
+     },
+     "tiers": {
+      "safe": 4213,
+      "fill": 309,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 2175,
+      "ah_zero_minus": 1395,
+      "win": 199,
+      "dc": 753
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.00022114108801407628,
+       "low": -0.0023175841539459646,
+       "high": 0.0027256785806717932
+      },
+      "return_per_bet": {
+       "value": -0.001174525209141573,
+       "low": -0.004816762689194053,
+       "high": 0.0022285950308348224
+      },
+      "win_rate": {
+       "value": -0.0011057054400708255,
+       "low": -0.003932836067375286,
+       "high": 0.0015479471037907267
+      }
+     },
+     "picks_changed": {
+      "added": 224,
+      "removed": 224
+     },
+     "extra_picks": {
+      "picks": 224,
+      "by_place": {
+       "value place 2, cagey place 2": 95,
+       "cagey place 2": 80,
+       "value place 3": 2,
+       "value place 2": 15,
+       "value place 3, cagey place 2": 11,
+       "value place 2, cagey place 3": 10,
+       "cagey place 3": 11
+      },
+      "observed_minus_predicted": {
+       "picks": 224,
+       "observed": 0.7767857142857143,
+       "predicted": 0.733236200008047,
+       "observed_minus_predicted": 0.04354951427766729
+      }
+     }
+    },
+    "A1B2": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8175586023883238,
+      "low": 0.806383120586503,
+      "high": 0.8285273632078268
+     },
+     "return_per_bet": {
+      "value": -0.008522551658749374,
+      "low": -0.02267018636161278,
+      "high": 0.005630698556442148
+     },
+     "win_rate": {
+      "value": 0.6207430340557275,
+      "low": 0.6066880356349919,
+      "high": 0.6348827064617648
+     },
+     "mean_odds": 1.2884128283144738,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9473684210526315,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8175586023883238,
+       "predicted": 0.805554372281902,
+       "observed_minus_predicted": 0.01200423010642182
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 309,
+        "observed": 0.7572815533980582,
+        "predicted": 0.7236187160290831,
+        "observed_minus_predicted": 0.03366283736897513
+       },
+       "safe": {
+        "picks": 4213,
+        "observed": 0.8219795869926418,
+        "predicted": 0.8115638946607581,
+        "observed_minus_predicted": 0.010415692331883775
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2125,
+        "observed": 0.8202352941176471,
+        "predicted": 0.8161910423615826,
+        "observed_minus_predicted": 0.0040442517560644875
+       },
+       "ah_zero_minus": {
+        "picks": 1445,
+        "observed": 0.8339100346020761,
+        "predicted": 0.8082771001401248,
+        "observed_minus_predicted": 0.025632934461951362
+       },
+       "dc": {
+        "picks": 753,
+        "observed": 0.7928286852589641,
+        "predicted": 0.7787962230202747,
+        "observed_minus_predicted": 0.01403246223868937
+       },
+       "win": {
+        "picks": 199,
+        "observed": 0.7638190954773869,
+        "predicted": 0.7734519638374397,
+        "observed_minus_predicted": -0.009632868360052838
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 324,
+       "observed": 0.7561728395061729,
+       "predicted": 0.7651863069437461,
+       "observed_minus_predicted": -0.009013467437573253
+      },
+      "cagey only": {
+       "picks": 568,
+       "observed": 0.8274647887323944,
+       "predicted": 0.7940584405355239,
+       "observed_minus_predicted": 0.033406348196870495
+      },
+      "both": {
+       "picks": 3630,
+       "observed": 0.8214876033057851,
+       "predicted": 0.8109562847892036,
+       "observed_minus_predicted": 0.010531318516581512
+      }
+     },
+     "tiers": {
+      "safe": 4213,
+      "fill": 309,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 2125,
+      "ah_zero_minus": 1445,
+      "win": 199,
+      "dc": 753
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0006634232640424509,
+       "low": -0.0018744533841531434,
+       "high": 0.0032155030695288156
+      },
+      "return_per_bet": {
+       "value": -0.0006076641012188223,
+       "low": -0.00433669215869362,
+       "high": 0.0030419912887952706
+      },
+      "win_rate": {
+       "value": -0.011941618752764338,
+       "low": -0.01584296398277833,
+       "high": -0.008173942419245158
+      }
+     },
+     "picks_changed": {
+      "added": 226,
+      "removed": 226
+     },
+     "extra_picks": {
+      "picks": 60,
+      "by_place": {
+       "cagey place 2": 25,
+       "value place 2": 16,
+       "value place 2, cagey place 2": 19
+      },
+      "observed_minus_predicted": {
+       "picks": 60,
+       "observed": 0.7833333333333333,
+       "predicted": 0.7680677183822872,
+       "observed_minus_predicted": 0.01526561495104617
+      }
+     }
+    },
+    "A1B3": {
+     "picks": 4522,
+     "days": 537,
+     "weeks": 106,
+     "no_loss_rate": {
+      "value": 0.8175586023883238,
+      "low": 0.806383120586503,
+      "high": 0.8285273632078268
+     },
+     "return_per_bet": {
+      "value": -0.008581324263144625,
+      "low": -0.022690456653559173,
+      "high": 0.005569843719169943
+     },
+     "win_rate": {
+      "value": 0.6203007518796992,
+      "low": 0.6061674727041193,
+      "high": 0.6344780204295338
+     },
+     "mean_odds": 1.2885813369902632,
+     "days_all_15": 186,
+     "share_days_all_15": 0.3463687150837989,
+     "priced_from_m": 0.9469261388766033,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 4522,
+       "observed": 0.8175586023883238,
+       "predicted": 0.805554372281902,
+       "observed_minus_predicted": 0.01200423010642182
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 309,
+        "observed": 0.7572815533980582,
+        "predicted": 0.7236187160290831,
+        "observed_minus_predicted": 0.03366283736897513
+       },
+       "safe": {
+        "picks": 4213,
+        "observed": 0.8219795869926418,
+        "predicted": 0.8115638946607581,
+        "observed_minus_predicted": 0.010415692331883775
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 2124,
+        "observed": 0.82015065913371,
+        "predicted": 0.8162584192818195,
+        "observed_minus_predicted": 0.0038922398518904666
+       },
+       "ah_zero_minus": {
+        "picks": 1446,
+        "observed": 0.8340248962655602,
+        "predicted": 0.808183604540981,
+        "observed_minus_predicted": 0.025841291724579163
+       },
+       "dc": {
+        "picks": 753,
+        "observed": 0.7928286852589641,
+        "predicted": 0.7787962230202747,
+        "observed_minus_predicted": 0.01403246223868937
+       },
+       "win": {
+        "picks": 199,
+        "observed": 0.7638190954773869,
+        "predicted": 0.7734519638374397,
+        "observed_minus_predicted": -0.009632868360052838
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 321,
+       "observed": 0.7570093457943925,
+       "predicted": 0.7657536748474232,
+       "observed_minus_predicted": -0.008744329053030686
+      },
+      "cagey only": {
+       "picks": 539,
+       "observed": 0.8274582560296846,
+       "predicted": 0.7936408474042054,
+       "observed_minus_predicted": 0.03381740862547922
+      },
+      "both": {
+       "picks": 3662,
+       "observed": 0.821409066084107,
+       "predicted": 0.8107967026438752,
+       "observed_minus_predicted": 0.010612363440231865
+      }
+     },
+     "tiers": {
+      "safe": 4213,
+      "fill": 309,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 2124,
+      "ah_zero_minus": 1446,
+      "win": 199,
+      "dc": 753
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0006634232640424509,
+       "low": -0.0018744533841531434,
+       "high": 0.0032155030695288156
+      },
+      "return_per_bet": {
+       "value": -0.0006664367056140735,
+       "low": -0.004350472899283855,
+       "high": 0.002978806496577406
+      },
+      "win_rate": {
+       "value": -0.012383900928792602,
+       "low": -0.01632113745869896,
+       "high": -0.008639554625572008
+      }
+     },
+     "picks_changed": {
+      "added": 227,
+      "removed": 227
+     },
+     "extra_picks": {
+      "picks": 61,
+      "by_place": {
+       "cagey place 2": 23,
+       "value place 2": 14,
+       "value place 2, cagey place 2": 18,
+       "cagey place 3": 3,
+       "value place 2, cagey place 3": 2,
+       "value place 3, cagey place 3": 1
+      },
+      "observed_minus_predicted": {
+       "picks": 61,
+       "observed": 0.7704918032786885,
+       "predicted": 0.7676391763612929,
+       "observed_minus_predicted": 0.0028526269173956287
+      }
+     }
+    }
+   },
+   "validation": {
+    "days": 100,
+    "weeks": 22,
+    "B0": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7786660734149055,
+      "high": 0.8291129679785245
+     },
+     "return_per_bet": {
+      "value": -0.02441796578711245,
+      "low": -0.05712320485903086,
+      "high": 0.00695395191457518
+     },
+     "win_rate": {
+      "value": 0.6297169811320755,
+      "low": 0.602484088643509,
+      "high": 0.6556328096625376
+     },
+     "mean_odds": 1.2764878926963017,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9504716981132075,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.808460864025421,
+       "observed_minus_predicted": -0.004215581006553171
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7133639756553639,
+        "observed_minus_predicted": -0.002252864544252775
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 427,
+        "observed": 0.7915690866510539,
+        "predicted": 0.8201961525932349,
+        "observed_minus_predicted": -0.028627065942181007
+       },
+       "ah_zero_minus": {
+        "picks": 224,
+        "observed": 0.84375,
+        "predicted": 0.8149491621244758,
+        "observed_minus_predicted": 0.028800837875524232
+       },
+       "dc": {
+        "picks": 155,
+        "observed": 0.7806451612903226,
+        "predicted": 0.7773797738468453,
+        "observed_minus_predicted": 0.0032653874434772634
+       },
+       "win": {
+        "picks": 42,
+        "observed": 0.8095238095238095,
+        "predicted": 0.7692518636690987,
+        "observed_minus_predicted": 0.04027194585471083
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 80,
+       "observed": 0.75,
+       "predicted": 0.7681426125952424,
+       "observed_minus_predicted": -0.018142612595242413
+      },
+      "cagey only": {
+       "picks": 173,
+       "observed": 0.8092485549132948,
+       "predicted": 0.8040952035238722,
+       "observed_minus_predicted": 0.0051533513894226335
+      },
+      "both": {
+       "picks": 595,
+       "observed": 0.8100840336134454,
+       "predicted": 0.8151511486996769,
+       "observed_minus_predicted": -0.005067115086231477
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 427,
+      "ah_zero_minus": 224,
+      "win": 42,
+      "dc": 155
+     },
+     "cagey_fallback_to_D": 0.0
+    },
+    "A1": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7779137041684093,
+      "high": 0.8302330952253075
+     },
+     "return_per_bet": {
+      "value": -0.02386645948234361,
+      "low": -0.056994851709416025,
+      "high": 0.00765543248406969
+     },
+     "win_rate": {
+      "value": 0.6238207547169812,
+      "low": 0.5976997971602435,
+      "high": 0.6494175632248148
+     },
+     "mean_odds": 1.2822000514603271,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9469339622641509,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.8085739680605053,
+       "observed_minus_predicted": -0.0043286850416374145
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7154953583609509,
+        "observed_minus_predicted": -0.004384247249839768
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 423,
+        "observed": 0.7919621749408984,
+        "predicted": 0.8216928845477847,
+        "observed_minus_predicted": -0.029730709606886285
+       },
+       "ah_zero_minus": {
+        "picks": 235,
+        "observed": 0.8382978723404255,
+        "predicted": 0.8095395765893667,
+        "observed_minus_predicted": 0.028758295751058816
+       },
+       "dc": {
+        "picks": 151,
+        "observed": 0.7814569536423841,
+        "predicted": 0.7794098252985366,
+        "observed_minus_predicted": 0.0020471283438474597
+       },
+       "win": {
+        "picks": 39,
+        "observed": 0.8205128205128205,
+        "predicted": 0.7733833495644965,
+        "observed_minus_predicted": 0.04712947094832398
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 84,
+       "observed": 0.7619047619047619,
+       "predicted": 0.7649371829108467,
+       "observed_minus_predicted": -0.0030324210060848067
+      },
+      "cagey only": {
+       "picks": 168,
+       "observed": 0.7916666666666666,
+       "predicted": 0.8069048598516376,
+       "observed_minus_predicted": -0.015238193184970994
+      },
+      "both": {
+       "picks": 596,
+       "observed": 0.8137583892617449,
+       "predicted": 0.8151946058653056,
+       "observed_minus_predicted": -0.001436216603560636
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 423,
+      "ah_zero_minus": 235,
+      "win": 39,
+      "dc": 151
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0,
+       "low": -0.003580059195387461,
+       "high": 0.0033151006773002884
+      },
+      "return_per_bet": {
+       "value": 0.0005515063047688423,
+       "low": -0.005504571052580808,
+       "high": 0.0065429408722906465
+      },
+      "win_rate": {
+       "value": -0.005896226415094352,
+       "low": -0.012780576718276454,
+       "high": 0.0
+      }
+     },
+     "picks_changed": {
+      "added": 22,
+      "removed": 22
+     }
+    },
+    "A2": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7779137041684093,
+      "high": 0.8302330952253075
+     },
+     "return_per_bet": {
+      "value": -0.02386645948234361,
+      "low": -0.056994851709416025,
+      "high": 0.00765543248406969
+     },
+     "win_rate": {
+      "value": 0.6238207547169812,
+      "low": 0.5976997971602435,
+      "high": 0.6494175632248148
+     },
+     "mean_odds": 1.2822000514603271,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9469339622641509,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.8085739680605053,
+       "observed_minus_predicted": -0.0043286850416374145
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7154953583609509,
+        "observed_minus_predicted": -0.004384247249839768
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 423,
+        "observed": 0.7919621749408984,
+        "predicted": 0.8216928845477847,
+        "observed_minus_predicted": -0.029730709606886285
+       },
+       "ah_zero_minus": {
+        "picks": 235,
+        "observed": 0.8382978723404255,
+        "predicted": 0.8095395765893667,
+        "observed_minus_predicted": 0.028758295751058816
+       },
+       "dc": {
+        "picks": 151,
+        "observed": 0.7814569536423841,
+        "predicted": 0.7794098252985366,
+        "observed_minus_predicted": 0.0020471283438474597
+       },
+       "win": {
+        "picks": 39,
+        "observed": 0.8205128205128205,
+        "predicted": 0.7733833495644965,
+        "observed_minus_predicted": 0.04712947094832398
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 84,
+       "observed": 0.7619047619047619,
+       "predicted": 0.7649371829108467,
+       "observed_minus_predicted": -0.0030324210060848067
+      },
+      "cagey only": {
+       "picks": 168,
+       "observed": 0.7916666666666666,
+       "predicted": 0.8069048598516376,
+       "observed_minus_predicted": -0.015238193184970994
+      },
+      "both": {
+       "picks": 596,
+       "observed": 0.8137583892617449,
+       "predicted": 0.8151946058653056,
+       "observed_minus_predicted": -0.001436216603560636
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 423,
+      "ah_zero_minus": 235,
+      "win": 39,
+      "dc": 151
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0,
+       "low": -0.003580059195387461,
+       "high": 0.0033151006773002884
+      },
+      "return_per_bet": {
+       "value": 0.0005515063047688423,
+       "low": -0.005504571052580808,
+       "high": 0.0065429408722906465
+      },
+      "win_rate": {
+       "value": -0.005896226415094352,
+       "low": -0.012780576718276454,
+       "high": 0.0
+      }
+     },
+     "picks_changed": {
+      "added": 22,
+      "removed": 22
+     }
+    },
+    "B2": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7783852151334775,
+      "high": 0.8288993058144254
+     },
+     "return_per_bet": {
+      "value": -0.025102653728845698,
+      "low": -0.058605947371455004,
+      "high": 0.005735196517544987
+     },
+     "win_rate": {
+      "value": 0.6273584905660378,
+      "low": 0.5989205570026046,
+      "high": 0.654507982080605
+     },
+     "mean_odds": 1.2788816660877607,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9540094339622641,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.8085484759303633,
+       "observed_minus_predicted": -0.00430319291149539
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7150149733307205,
+        "observed_minus_predicted": -0.0039038622196093664
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 432,
+        "observed": 0.7893518518518519,
+        "predicted": 0.818977928218647,
+        "observed_minus_predicted": -0.02962607636679515
+       },
+       "ah_zero_minus": {
+        "picks": 226,
+        "observed": 0.8451327433628318,
+        "predicted": 0.8139777715499795,
+        "observed_minus_predicted": 0.031154971812852317
+       },
+       "dc": {
+        "picks": 151,
+        "observed": 0.7814569536423841,
+        "predicted": 0.7796669906965682,
+        "observed_minus_predicted": 0.0017899629458159039
+       },
+       "win": {
+        "picks": 39,
+        "observed": 0.8205128205128205,
+        "predicted": 0.7733833495644965,
+        "observed_minus_predicted": 0.04712947094832398
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 77,
+       "observed": 0.7792207792207793,
+       "predicted": 0.7637762345545671,
+       "observed_minus_predicted": 0.015444544666212146
+      },
+      "cagey only": {
+       "picks": 101,
+       "observed": 0.7920792079207921,
+       "predicted": 0.7945710882112192,
+       "observed_minus_predicted": -0.0024918802904271287
+      },
+      "both": {
+       "picks": 670,
+       "observed": 0.808955223880597,
+       "predicted": 0.8158009815207661,
+       "observed_minus_predicted": -0.006845757640169037
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 432,
+      "ah_zero_minus": 226,
+      "win": 39,
+      "dc": 151
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0,
+       "low": -0.004779258686927301,
+       "high": 0.0046298981696313675
+      },
+      "return_per_bet": {
+       "value": -0.0006846879417332467,
+       "low": -0.007720391026965461,
+       "high": 0.006292853878510059
+      },
+      "win_rate": {
+       "value": -0.002358490566037763,
+       "low": -0.007937185112953002,
+       "high": 0.0028335184720679196
+      }
+     },
+     "picks_changed": {
+      "added": 29,
+      "removed": 29
+     },
+     "extra_picks": {
+      "picks": 29,
+      "by_place": {
+       "value place 2, cagey place 2": 8,
+       "cagey place 2": 14,
+       "value place 2": 7
+      },
+      "observed_minus_predicted": {
+       "picks": 29,
+       "observed": 0.7931034482758621,
+       "predicted": 0.7230373797942006,
+       "observed_minus_predicted": 0.07006606848166153
+      }
+     }
+    },
+    "B3": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7783852151334775,
+      "high": 0.8288993058144254
+     },
+     "return_per_bet": {
+      "value": -0.024944382579992132,
+      "low": -0.058412222043814896,
+      "high": 0.005756162547987625
+     },
+     "win_rate": {
+      "value": 0.6273584905660378,
+      "low": 0.5989205570026046,
+      "high": 0.654507982080605
+     },
+     "mean_odds": 1.2790399372366141,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9540094339622641,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.8085484759303633,
+       "observed_minus_predicted": -0.00430319291149539
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7150149733307205,
+        "observed_minus_predicted": -0.0039038622196093664
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 432,
+        "observed": 0.7893518518518519,
+        "predicted": 0.818977928218647,
+        "observed_minus_predicted": -0.02962607636679515
+       },
+       "ah_zero_minus": {
+        "picks": 226,
+        "observed": 0.8451327433628318,
+        "predicted": 0.8139777715499795,
+        "observed_minus_predicted": 0.031154971812852317
+       },
+       "dc": {
+        "picks": 151,
+        "observed": 0.7814569536423841,
+        "predicted": 0.7796669906965682,
+        "observed_minus_predicted": 0.0017899629458159039
+       },
+       "win": {
+        "picks": 39,
+        "observed": 0.8205128205128205,
+        "predicted": 0.7733833495644965,
+        "observed_minus_predicted": 0.04712947094832398
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 73,
+       "observed": 0.7671232876712328,
+       "predicted": 0.7667238023052725,
+       "observed_minus_predicted": 0.00039948536596035034
+      },
+      "cagey only": {
+       "picks": 101,
+       "observed": 0.7920792079207921,
+       "predicted": 0.7945710882112192,
+       "observed_minus_predicted": -0.0024918802904271287
+      },
+      "both": {
+       "picks": 674,
+       "observed": 0.8100890207715133,
+       "predicted": 0.8151729823610238,
+       "observed_minus_predicted": -0.005083961589510411
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 432,
+      "ah_zero_minus": 226,
+      "win": 39,
+      "dc": 151
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0,
+       "low": -0.004779258686927301,
+       "high": 0.0046298981696313675
+      },
+      "return_per_bet": {
+       "value": -0.0005264167928796804,
+       "low": -0.007542142795373631,
+       "high": 0.0063973909847297545
+      },
+      "win_rate": {
+       "value": -0.002358490566037763,
+       "low": -0.007937185112953002,
+       "high": 0.0028335184720679196
+      }
+     },
+     "picks_changed": {
+      "added": 30,
+      "removed": 30
+     },
+     "extra_picks": {
+      "picks": 30,
+      "by_place": {
+       "value place 2, cagey place 2": 8,
+       "cagey place 3": 1,
+       "cagey place 2": 14,
+       "value place 2, cagey place 3": 4,
+       "value place 2": 3
+      },
+      "observed_minus_predicted": {
+       "picks": 30,
+       "observed": 0.8,
+       "predicted": 0.7223919181627986,
+       "observed_minus_predicted": 0.07760808183720147
+      }
+     }
+    },
+    "A1B2": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7783852151334775,
+      "high": 0.8288993058144254
+     },
+     "return_per_bet": {
+      "value": -0.02393770203253221,
+      "low": -0.05657771541888531,
+      "high": 0.006201079256381568
+     },
+     "win_rate": {
+      "value": 0.6214622641509434,
+      "low": 0.5940882629323188,
+      "high": 0.6483148755443255
+     },
+     "mean_odds": 1.2830857130266569,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9469339622641509,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.8086197604839755,
+       "observed_minus_predicted": -0.004374477465107662
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7163582911410128,
+        "observed_minus_predicted": -0.005247180029901655
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 422,
+        "observed": 0.7914691943127962,
+        "predicted": 0.8219725512627032,
+        "observed_minus_predicted": -0.030503356949907023
+       },
+       "ah_zero_minus": {
+        "picks": 236,
+        "observed": 0.8389830508474576,
+        "predicted": 0.8090909916498021,
+        "observed_minus_predicted": 0.029892059197655474
+       },
+       "dc": {
+        "picks": 151,
+        "observed": 0.7814569536423841,
+        "predicted": 0.7796669906965682,
+        "observed_minus_predicted": 0.0017899629458159039
+       },
+       "win": {
+        "picks": 39,
+        "observed": 0.8205128205128205,
+        "predicted": 0.7733833495644965,
+        "observed_minus_predicted": 0.04712947094832398
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 75,
+       "observed": 0.76,
+       "predicted": 0.7638104348313466,
+       "observed_minus_predicted": -0.0038104348313465763
+      },
+      "cagey only": {
+       "picks": 100,
+       "observed": 0.79,
+       "predicted": 0.7956348746173405,
+       "observed_minus_predicted": -0.0056348746173404685
+      },
+      "both": {
+       "picks": 673,
+       "observed": 0.8112927191679049,
+       "predicted": 0.8155427738726986,
+       "observed_minus_predicted": -0.004250054704793671
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 422,
+      "ah_zero_minus": 236,
+      "win": 39,
+      "dc": 151
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0,
+       "low": -0.004779258686927301,
+       "high": 0.0046298981696313675
+      },
+      "return_per_bet": {
+       "value": 0.0004802637545802402,
+       "low": -0.007636965776703009,
+       "high": 0.008305158773702179
+      },
+      "win_rate": {
+       "value": -0.008254716981132115,
+       "low": -0.01713141724528248,
+       "high": 0.0
+      }
+     },
+     "picks_changed": {
+      "added": 31,
+      "removed": 31
+     },
+     "extra_picks": {
+      "picks": 9,
+      "by_place": {
+       "cagey place 2": 5,
+       "value place 2, cagey place 2": 1,
+       "value place 2": 3
+      },
+      "observed_minus_predicted": {
+       "picks": 9,
+       "observed": 0.8888888888888888,
+       "predicted": 0.7380323291993578,
+       "observed_minus_predicted": 0.15085655968953104
+      }
+     }
+    },
+    "A1B3": {
+     "picks": 848,
+     "days": 100,
+     "weeks": 22,
+     "no_loss_rate": {
+      "value": 0.8042452830188679,
+      "low": 0.7783852151334775,
+      "high": 0.8288993058144254
+     },
+     "return_per_bet": {
+      "value": -0.024297614767354956,
+      "low": -0.05660612375155098,
+      "high": 0.006048862883247399
+     },
+     "win_rate": {
+      "value": 0.6202830188679245,
+      "low": 0.593177733335854,
+      "high": 0.6469851997281583
+     },
+     "mean_odds": 1.2834154158588982,
+     "days_all_15": 36,
+     "share_days_all_15": 0.36,
+     "priced_from_m": 0.9457547169811321,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 848,
+       "observed": 0.8042452830188679,
+       "predicted": 0.8086197604839755,
+       "observed_minus_predicted": -0.004374477465107662
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 45,
+        "observed": 0.7111111111111111,
+        "predicted": 0.7163582911410128,
+        "observed_minus_predicted": -0.005247180029901655
+       },
+       "safe": {
+        "picks": 803,
+        "observed": 0.8094645080946451,
+        "predicted": 0.8137900794384378,
+        "observed_minus_predicted": -0.0043255713437927445
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 421,
+        "observed": 0.7909738717339667,
+        "predicted": 0.8223346348362444,
+        "observed_minus_predicted": -0.031360763102277645
+       },
+       "ah_zero_minus": {
+        "picks": 237,
+        "observed": 0.8396624472573839,
+        "predicted": 0.8085021493508658,
+        "observed_minus_predicted": 0.031160297906518086
+       },
+       "dc": {
+        "picks": 151,
+        "observed": 0.7814569536423841,
+        "predicted": 0.7796669906965682,
+        "observed_minus_predicted": 0.0017899629458159039
+       },
+       "win": {
+        "picks": 39,
+        "observed": 0.8205128205128205,
+        "predicted": 0.7733833495644965,
+        "observed_minus_predicted": 0.04712947094832398
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 73,
+       "observed": 0.7671232876712328,
+       "predicted": 0.7667238023052725,
+       "observed_minus_predicted": 0.00039948536596035034
+      },
+      "cagey only": {
+       "picks": 100,
+       "observed": 0.79,
+       "predicted": 0.7956348746173405,
+       "observed_minus_predicted": -0.0056348746173404685
+      },
+      "both": {
+       "picks": 675,
+       "observed": 0.8103703703703704,
+       "predicted": 0.8150744175709513,
+       "observed_minus_predicted": -0.00470404720058093
+      }
+     },
+     "tiers": {
+      "safe": 803,
+      "fill": 45,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 421,
+      "ah_zero_minus": 237,
+      "win": 39,
+      "dc": 151
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0,
+       "low": -0.004779258686927301,
+       "high": 0.0046298981696313675
+      },
+      "return_per_bet": {
+       "value": 0.00012035101975749543,
+       "low": -0.007977947687979122,
+       "high": 0.00821661887700147
+      },
+      "win_rate": {
+       "value": -0.009433962264151052,
+       "low": -0.018059200877427975,
+       "high": 0.0
+      }
+     },
+     "picks_changed": {
+      "added": 31,
+      "removed": 31
+     },
+     "extra_picks": {
+      "picks": 9,
+      "by_place": {
+       "cagey place 2": 4,
+       "cagey place 3": 1,
+       "value place 2, cagey place 2": 1,
+       "value place 2": 3
+      },
+      "observed_minus_predicted": {
+       "picks": 9,
+       "observed": 0.8888888888888888,
+       "predicted": 0.7380323291993578,
+       "observed_minus_predicted": 0.15085655968953104
+      }
+     }
+    }
+   },
+   "retrospective": {
+    "days": 147,
+    "weeks": 32,
+    "B0": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.791907514450867,
+      "low": 0.7636421226079813,
+      "high": 0.8199475139244929
+     },
+     "return_per_bet": {
+      "value": -0.031445047528843806,
+      "low": -0.06623348722599771,
+      "high": 0.003064296865953873
+     },
+     "win_rate": {
+      "value": 0.6176713459950454,
+      "low": 0.5917504591368228,
+      "high": 0.6470588235294118
+     },
+     "mean_odds": 1.2913847844472315,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9529314616019818,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.791907514450867,
+       "predicted": 0.7980273066396445,
+       "observed_minus_predicted": -0.006119792188777451
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 136,
+        "observed": 0.6764705882352942,
+        "predicted": 0.7144948636863793,
+        "observed_minus_predicted": -0.03802427545108511
+       },
+       "safe": {
+        "picks": 1075,
+        "observed": 0.8065116279069767,
+        "predicted": 0.8085951319807088,
+        "observed_minus_predicted": -0.0020835040737320343
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 532,
+        "observed": 0.8270676691729323,
+        "predicted": 0.8119317689016667,
+        "observed_minus_predicted": 0.015135900271265545
+       },
+       "ah_zero_minus": {
+        "picks": 386,
+        "observed": 0.7927461139896373,
+        "predicted": 0.8087606343998756,
+        "observed_minus_predicted": -0.01601452041023821
+       },
+       "dc": {
+        "picks": 236,
+        "observed": 0.7203389830508474,
+        "predicted": 0.7615651625537462,
+        "observed_minus_predicted": -0.04122617950289875
+       },
+       "win": {
+        "picks": 57,
+        "observed": 0.7543859649122807,
+        "predicted": 0.7465330534015218,
+        "observed_minus_predicted": 0.007852911510758953
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 152,
+       "observed": 0.7171052631578947,
+       "predicted": 0.7487650745661135,
+       "observed_minus_predicted": -0.03165981140821883
+      },
+      "cagey only": {
+       "picks": 319,
+       "observed": 0.8244514106583072,
+       "predicted": 0.7984511370755021,
+       "observed_minus_predicted": 0.0260002735828051
+      },
+      "both": {
+       "picks": 740,
+       "observed": 0.7932432432432432,
+       "predicted": 0.8079633301073986,
+       "observed_minus_predicted": -0.01472008686415538
+      }
+     },
+     "tiers": {
+      "safe": 1075,
+      "fill": 136,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 532,
+      "ah_zero_minus": 386,
+      "win": 57,
+      "dc": 236
+     },
+     "cagey_fallback_to_D": 0.0
+    },
+    "A1": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.7935590421139554,
+      "low": 0.764652691328694,
+      "high": 0.8216730187411913
+     },
+     "return_per_bet": {
+      "value": -0.028520874363419404,
+      "low": -0.06407031766411694,
+      "high": 0.008031239492722386
+     },
+     "win_rate": {
+      "value": 0.6127167630057804,
+      "low": 0.5838930309750442,
+      "high": 0.6454974691631038
+     },
+     "mean_odds": 1.2969712149676058,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9479768786127167,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.7935590421139554,
+       "predicted": 0.7984024997578485,
+       "observed_minus_predicted": -0.0048434576438930455
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 136,
+        "observed": 0.6911764705882353,
+        "predicted": 0.7178357377021511,
+        "observed_minus_predicted": -0.026659267113915863
+       },
+       "safe": {
+        "picks": 1075,
+        "observed": 0.8065116279069767,
+        "predicted": 0.8085951319807088,
+        "observed_minus_predicted": -0.0020835040737320343
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 526,
+        "observed": 0.8326996197718631,
+        "predicted": 0.8134529925547073,
+        "observed_minus_predicted": 0.019246627217155865
+       },
+       "ah_zero_minus": {
+        "picks": 401,
+        "observed": 0.7930174563591023,
+        "predicted": 0.8058657007689751,
+        "observed_minus_predicted": -0.012848244409872867
+       },
+       "dc": {
+        "picks": 226,
+        "observed": 0.7123893805309734,
+        "predicted": 0.7635793873690699,
+        "observed_minus_predicted": -0.05119000683809649
+       },
+       "win": {
+        "picks": 58,
+        "observed": 0.7586206896551724,
+        "predicted": 0.7460011305036143,
+        "observed_minus_predicted": 0.012619559151558102
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 157,
+       "observed": 0.7133757961783439,
+       "predicted": 0.7451801651215427,
+       "observed_minus_predicted": -0.031804368943198824
+      },
+      "cagey only": {
+       "picks": 300,
+       "observed": 0.8433333333333334,
+       "predicted": 0.8053206280946561,
+       "observed_minus_predicted": 0.03801270523867728
+      },
+      "both": {
+       "picks": 754,
+       "observed": 0.7904509283819628,
+       "predicted": 0.8067320329632299,
+       "observed_minus_predicted": -0.01628110458126708
+      }
+     },
+     "tiers": {
+      "safe": 1075,
+      "fill": 136,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 526,
+      "ah_zero_minus": 401,
+      "win": 58,
+      "dc": 226
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0016515276630884035,
+       "low": -0.002525358986151527,
+       "high": 0.006504197344658635
+      },
+      "return_per_bet": {
+       "value": 0.002924173165424402,
+       "low": -0.004315115008380585,
+       "high": 0.010610716999360385
+      },
+      "win_rate": {
+       "value": -0.004954582989264988,
+       "low": -0.010526778281380106,
+       "high": 0.000744544977081682
+      }
+     },
+     "picks_changed": {
+      "added": 44,
+      "removed": 44
+     }
+    },
+    "A2": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.7935590421139554,
+      "low": 0.764652691328694,
+      "high": 0.8216730187411913
+     },
+     "return_per_bet": {
+      "value": -0.02885161800104487,
+      "low": -0.06469045230576306,
+      "high": 0.007716460356055861
+     },
+     "win_rate": {
+      "value": 0.6127167630057804,
+      "low": 0.5838930309750442,
+      "high": 0.6454974691631038
+     },
+     "mean_odds": 1.2966404713299804,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9479768786127167,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.7935590421139554,
+       "predicted": 0.7984024997578485,
+       "observed_minus_predicted": -0.0048434576438930455
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 134,
+        "observed": 0.6865671641791045,
+        "predicted": 0.7199957466129463,
+        "observed_minus_predicted": -0.033428582433841836
+       },
+       "risky fill": {
+        "picks": 2,
+        "observed": 1.0,
+        "predicted": 0.5731151406788657,
+        "observed_minus_predicted": 0.4268848593211343
+       },
+       "safe": {
+        "picks": 1075,
+        "observed": 0.8065116279069767,
+        "predicted": 0.8085951319807088,
+        "observed_minus_predicted": -0.0020835040737320343
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 526,
+        "observed": 0.8326996197718631,
+        "predicted": 0.8134529925547073,
+        "observed_minus_predicted": 0.019246627217155865
+       },
+       "ah_zero_minus": {
+        "picks": 401,
+        "observed": 0.7930174563591023,
+        "predicted": 0.8058657007689751,
+        "observed_minus_predicted": -0.012848244409872867
+       },
+       "dc": {
+        "picks": 226,
+        "observed": 0.7123893805309734,
+        "predicted": 0.7635793873690699,
+        "observed_minus_predicted": -0.05119000683809649
+       },
+       "win": {
+        "picks": 58,
+        "observed": 0.7586206896551724,
+        "predicted": 0.7460011305036143,
+        "observed_minus_predicted": 0.012619559151558102
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 156,
+       "observed": 0.7115384615384616,
+       "predicted": 0.7461116222217016,
+       "observed_minus_predicted": -0.03457316068324001
+      },
+      "cagey only": {
+       "picks": 301,
+       "observed": 0.8438538205980066,
+       "predicted": 0.8046380773617728,
+       "observed_minus_predicted": 0.03921574323623378
+      },
+      "both": {
+       "picks": 754,
+       "observed": 0.7904509283819628,
+       "predicted": 0.8067320329632299,
+       "observed_minus_predicted": -0.01628110458126708
+      }
+     },
+     "tiers": {
+      "safe": 1075,
+      "fill": 134,
+      "risky fill": 2
+     },
+     "by_family_picks": {
+      "ah_plus": 526,
+      "ah_zero_minus": 401,
+      "win": 58,
+      "dc": 226
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0016515276630884035,
+       "low": -0.002525358986151527,
+       "high": 0.006504197344658635
+      },
+      "return_per_bet": {
+       "value": 0.0025934295277989343,
+       "low": -0.004632970821925334,
+       "high": 0.01025178548608565
+      },
+      "win_rate": {
+       "value": -0.004954582989264988,
+       "low": -0.010526778281380106,
+       "high": 0.000744544977081682
+      }
+     },
+     "picks_changed": {
+      "added": 43,
+      "removed": 43
+     }
+    },
+    "B2": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.7943848059454995,
+      "low": 0.7656485118534437,
+      "high": 0.822417838122258
+     },
+     "return_per_bet": {
+      "value": -0.028398300268937894,
+      "low": -0.06379364986516205,
+      "high": 0.007106214165456002
+     },
+     "win_rate": {
+      "value": 0.6184971098265896,
+      "low": 0.5886929116361751,
+      "high": 0.650243016125369
+     },
+     "mean_odds": 1.293168259756587,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9521056977704376,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.7943848059454995,
+       "predicted": 0.7984295523592011,
+       "observed_minus_predicted": -0.004044746413701561
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 134,
+        "observed": 0.7014925373134329,
+        "predicted": 0.7172011284025613,
+        "observed_minus_predicted": -0.015708591089128476
+       },
+       "safe": {
+        "picks": 1077,
+        "observed": 0.8059424326833797,
+        "predicted": 0.8085359672247441,
+        "observed_minus_predicted": -0.0025935345413643507
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 544,
+        "observed": 0.8327205882352942,
+        "predicted": 0.8099912478770155,
+        "observed_minus_predicted": 0.02272934035827867
+       },
+       "ah_zero_minus": {
+        "picks": 383,
+        "observed": 0.793733681462141,
+        "predicted": 0.8096935396150564,
+        "observed_minus_predicted": -0.01595985815291545
+       },
+       "dc": {
+        "picks": 227,
+        "observed": 0.7136563876651982,
+        "predicted": 0.7646584371545205,
+        "observed_minus_predicted": -0.0510020494893223
+       },
+       "win": {
+        "picks": 57,
+        "observed": 0.7543859649122807,
+        "predicted": 0.7468922483377796,
+        "observed_minus_predicted": 0.0074937165745011525
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 154,
+       "observed": 0.7207792207792207,
+       "predicted": 0.7447376469379695,
+       "observed_minus_predicted": -0.02395842615874877
+      },
+      "cagey only": {
+       "picks": 189,
+       "observed": 0.8412698412698413,
+       "predicted": 0.7927160217325826,
+       "observed_minus_predicted": 0.04855381953725868
+      },
+      "both": {
+       "picks": 868,
+       "observed": 0.7972350230414746,
+       "predicted": 0.8091996107961834,
+       "observed_minus_predicted": -0.011964587754708766
+      }
+     },
+     "tiers": {
+      "safe": 1077,
+      "fill": 134,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 544,
+      "ah_zero_minus": 383,
+      "win": 57,
+      "dc": 227
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.002477291494632494,
+       "low": -0.0032310830700675447,
+       "high": 0.008149959250203787
+      },
+      "return_per_bet": {
+       "value": 0.0030467472599059117,
+       "low": -0.004693809574358931,
+       "high": 0.010761661721219878
+      },
+      "win_rate": {
+       "value": 0.0008257638315442017,
+       "low": -0.00505146888734678,
+       "high": 0.007058962046357023
+      }
+     },
+     "picks_changed": {
+      "added": 77,
+      "removed": 77
+     },
+     "extra_picks": {
+      "picks": 76,
+      "by_place": {
+       "cagey place 2": 31,
+       "value place 2": 18,
+       "value place 2, cagey place 2": 27
+      },
+      "observed_minus_predicted": {
+       "picks": 76,
+       "observed": 0.7763157894736842,
+       "predicted": 0.7349148654850207,
+       "observed_minus_predicted": 0.04140092398866346
+      }
+     }
+    },
+    "B3": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.7935590421139554,
+      "low": 0.7652444076222039,
+      "high": 0.8212381423578737
+     },
+     "return_per_bet": {
+      "value": -0.02993450369625694,
+      "low": -0.0652131074824284,
+      "high": 0.0058714975953223225
+     },
+     "win_rate": {
+      "value": 0.6176713459950454,
+      "low": 0.5878424991368981,
+      "high": 0.6495802283177422
+     },
+     "mean_odds": 1.2931782431245233,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9529314616019818,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.7935590421139554,
+       "predicted": 0.7985745135055872,
+       "observed_minus_predicted": -0.005015471391631721
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 134,
+        "observed": 0.6940298507462687,
+        "predicted": 0.7185111877180345,
+        "observed_minus_predicted": -0.0244813369717658
+       },
+       "safe": {
+        "picks": 1077,
+        "observed": 0.8059424326833797,
+        "predicted": 0.8085359672247441,
+        "observed_minus_predicted": -0.0025935345413643507
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 543,
+        "observed": 0.8324125230202578,
+        "predicted": 0.8105414643855686,
+        "observed_minus_predicted": 0.02187105863468919
+       },
+       "ah_zero_minus": {
+        "picks": 384,
+        "observed": 0.7916666666666666,
+        "predicted": 0.8093734304806578,
+        "observed_minus_predicted": -0.017706763813991167
+       },
+       "dc": {
+        "picks": 227,
+        "observed": 0.7136563876651982,
+        "predicted": 0.7646584371545205,
+        "observed_minus_predicted": -0.0510020494893223
+       },
+       "win": {
+        "picks": 57,
+        "observed": 0.7543859649122807,
+        "predicted": 0.7468922483377796,
+        "observed_minus_predicted": 0.0074937165745011525
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 150,
+       "observed": 0.72,
+       "predicted": 0.7484784568335047,
+       "observed_minus_predicted": -0.028478456833504695
+      },
+      "cagey only": {
+       "picks": 182,
+       "observed": 0.8351648351648352,
+       "predicted": 0.7924260498922637,
+       "observed_minus_predicted": 0.04273878527257147
+      },
+      "both": {
+       "picks": 879,
+       "observed": 0.7974971558589306,
+       "predicted": 0.8083963893627398,
+       "observed_minus_predicted": -0.01089923350380928
+      }
+     },
+     "tiers": {
+      "safe": 1077,
+      "fill": 134,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 543,
+      "ah_zero_minus": 384,
+      "win": 57,
+      "dc": 227
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0016515276630884035,
+       "low": -0.003877108983128141,
+       "high": 0.007194244604316502
+      },
+      "return_per_bet": {
+       "value": 0.0015105438325868671,
+       "low": -0.006310043974450184,
+       "high": 0.009164416519591078
+      },
+      "win_rate": {
+       "value": 0.0,
+       "low": -0.005859665023651944,
+       "high": 0.006144985414764314
+      }
+     },
+     "picks_changed": {
+      "added": 77,
+      "removed": 77
+     },
+     "extra_picks": {
+      "picks": 76,
+      "by_place": {
+       "cagey place 2": 27,
+       "value place 2": 14,
+       "value place 2, cagey place 2": 26,
+       "cagey place 3": 3,
+       "value place 2, cagey place 3": 3,
+       "value place 3, cagey place 2": 2,
+       "value place 3, cagey place 3": 1
+      },
+      "observed_minus_predicted": {
+       "picks": 76,
+       "observed": 0.7631578947368421,
+       "predicted": 0.7372247069096707,
+       "observed_minus_predicted": 0.025933187827171467
+      }
+     }
+    },
+    "A1B2": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.7935590421139554,
+      "low": 0.7641562910565286,
+      "high": 0.8224167732750736
+     },
+     "return_per_bet": {
+      "value": -0.028534709937832345,
+      "low": -0.0646984692510748,
+      "high": 0.0075142352735357455
+     },
+     "win_rate": {
+      "value": 0.611065235342692,
+      "low": 0.5811034720356391,
+      "high": 0.6438248494130463
+     },
+     "mean_odds": 1.2978978524160407,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9471511147811725,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.7935590421139554,
+       "predicted": 0.7986612250053381,
+       "observed_minus_predicted": -0.005102182891382645
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 134,
+        "observed": 0.6940298507462687,
+        "predicted": 0.7192948267195168,
+        "observed_minus_predicted": -0.02526497597324817
+       },
+       "safe": {
+        "picks": 1077,
+        "observed": 0.8059424326833797,
+        "predicted": 0.8085359672247441,
+        "observed_minus_predicted": -0.0025935345413643507
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 524,
+        "observed": 0.833969465648855,
+        "predicted": 0.8140039240995067,
+        "observed_minus_predicted": 0.019965541549348265
+       },
+       "ah_zero_minus": {
+        "picks": 403,
+        "observed": 0.7915632754342432,
+        "predicted": 0.8051870071066836,
+        "observed_minus_predicted": -0.013623731672440353
+       },
+       "dc": {
+        "picks": 227,
+        "observed": 0.7136563876651982,
+        "predicted": 0.7646584371545205,
+        "observed_minus_predicted": -0.0510020494893223
+       },
+       "win": {
+        "picks": 57,
+        "observed": 0.7543859649122807,
+        "predicted": 0.7468922483377796,
+        "observed_minus_predicted": 0.0074937165745011525
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 152,
+       "observed": 0.7171052631578947,
+       "predicted": 0.7473910391109092,
+       "observed_minus_predicted": -0.030285775953014515
+      },
+      "cagey only": {
+       "picks": 187,
+       "observed": 0.8449197860962567,
+       "predicted": 0.793864559370067,
+       "observed_minus_predicted": 0.051055226726189784
+      },
+      "both": {
+       "picks": 872,
+       "observed": 0.7958715596330275,
+       "predicted": 0.8086268726311971,
+       "observed_minus_predicted": -0.012755312998169677
+      }
+     },
+     "tiers": {
+      "safe": 1077,
+      "fill": 134,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 524,
+      "ah_zero_minus": 403,
+      "win": 57,
+      "dc": 227
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.0016515276630884035,
+       "low": -0.0035373230570823868,
+       "high": 0.007336926968577646
+      },
+      "return_per_bet": {
+       "value": 0.002910337591011461,
+       "low": -0.0047739530371179685,
+       "high": 0.01113505473649904
+      },
+      "win_rate": {
+       "value": -0.006606110652353392,
+       "low": -0.013302539354919384,
+       "high": 0.0
+      }
+     },
+     "picks_changed": {
+      "added": 77,
+      "removed": 77
+     },
+     "extra_picks": {
+      "picks": 33,
+      "by_place": {
+       "value place 2": 13,
+       "cagey place 2": 16,
+       "value place 2, cagey place 2": 4
+      },
+      "observed_minus_predicted": {
+       "picks": 33,
+       "observed": 0.7878787878787878,
+       "predicted": 0.7522958415998722,
+       "observed_minus_predicted": 0.03558294627891567
+      }
+     }
+    },
+    "A1B3": {
+     "picks": 1211,
+     "days": 147,
+     "weeks": 32,
+     "no_loss_rate": {
+      "value": 0.7943848059454995,
+      "low": 0.765284541571912,
+      "high": 0.8229085722539178
+     },
+     "return_per_bet": {
+      "value": -0.027458814084556773,
+      "low": -0.06365956174798153,
+      "high": 0.008423344224572261
+     },
+     "win_rate": {
+      "value": 0.6102394715111478,
+      "low": 0.5795951602742602,
+      "high": 0.6429782765467248
+     },
+     "mean_odds": 1.298360579375717,
+     "days_all_15": 55,
+     "share_days_all_15": 0.3741496598639456,
+     "priced_from_m": 0.9454995871180842,
+     "observed_minus_predicted": {
+      "overall": {
+       "picks": 1211,
+       "observed": 0.7943848059454995,
+       "predicted": 0.7986612250053381,
+       "observed_minus_predicted": -0.004276419059838554
+      },
+      "by_tier": {
+       "fill": {
+        "picks": 134,
+        "observed": 0.7014925373134329,
+        "predicted": 0.7192948267195168,
+        "observed_minus_predicted": -0.01780228940608397
+       },
+       "safe": {
+        "picks": 1077,
+        "observed": 0.8059424326833797,
+        "predicted": 0.8085359672247441,
+        "observed_minus_predicted": -0.0025935345413643507
+       }
+      },
+      "by_family": {
+       "ah_plus": {
+        "picks": 523,
+        "observed": 0.8336520076481836,
+        "predicted": 0.8142690560027027,
+        "observed_minus_predicted": 0.019382951645480873
+       },
+       "ah_zero_minus": {
+        "picks": 404,
+        "observed": 0.7945544554455446,
+        "predicted": 0.8048656034720829,
+        "observed_minus_predicted": -0.01031114802653832
+       },
+       "dc": {
+        "picks": 227,
+        "observed": 0.7136563876651982,
+        "predicted": 0.7646584371545205,
+        "observed_minus_predicted": -0.0510020494893223
+       },
+       "win": {
+        "picks": 57,
+        "observed": 0.7543859649122807,
+        "predicted": 0.7468922483377796,
+        "observed_minus_predicted": 0.0074937165745011525
+       }
+      }
+     },
+     "contribution": {
+      "value only": {
+       "picks": 150,
+       "observed": 0.72,
+       "predicted": 0.7484784568335047,
+       "observed_minus_predicted": -0.028478456833504695
+      },
+      "cagey only": {
+       "picks": 181,
+       "observed": 0.8397790055248618,
+       "predicted": 0.7934233554541421,
+       "observed_minus_predicted": 0.046355650070719734
+      },
+      "both": {
+       "picks": 880,
+       "observed": 0.7977272727272727,
+       "predicted": 0.8082924404764081,
+       "observed_minus_predicted": -0.010565167749135407
+      }
+     },
+     "tiers": {
+      "safe": 1077,
+      "fill": 134,
+      "risky fill": 0
+     },
+     "by_family_picks": {
+      "ah_plus": 523,
+      "ah_zero_minus": 404,
+      "win": 57,
+      "dc": 227
+     },
+     "cagey_fallback_to_D": 0.0,
+     "minus_B0": {
+      "no_loss_rate": {
+       "value": 0.002477291494632494,
+       "low": -0.0032739976125272545,
+       "high": 0.008130246680823237
+      },
+      "return_per_bet": {
+       "value": 0.003986233444287033,
+       "low": -0.003971172626888906,
+       "high": 0.012381171159234101
+      },
+      "win_rate": {
+       "value": -0.007431874483897594,
+       "low": -0.014241469615420633,
+       "high": -0.0008250485262693592
+      }
+     },
+     "picks_changed": {
+      "added": 77,
+      "removed": 77
+     },
+     "extra_picks": {
+      "picks": 34,
+      "by_place": {
+       "value place 2": 13,
+       "cagey place 2": 12,
+       "cagey place 3": 4,
+       "value place 2, cagey place 2": 4,
+       "value place 3, cagey place 2": 1
+      },
+      "observed_minus_predicted": {
+       "picks": 34,
+       "observed": 0.7941176470588235,
+       "predicted": 0.7494688355145329,
+       "observed_minus_predicted": 0.04464881154429057
+      }
+     }
+    }
+   }
+  },
+  "verdicts": {
+   "A1": {
+    "checks": {
+     "1_development_no_loss_gain_interval_above_zero": false,
+     "2_validation_no_loss_gain_above_zero": false,
+     "3_return_difference_not_below_minus_0.5_points": true,
+     "4_mean_odds_at_least_1.25": true,
+     "5_all_15_share_within_5_points_of_B0": true
+    },
+    "qualifies": false
+   },
+   "A2": {
+    "checks": {
+     "1_development_no_loss_gain_interval_above_zero": false,
+     "2_validation_no_loss_gain_above_zero": false,
+     "3_return_difference_not_below_minus_0.5_points": true,
+     "4_mean_odds_at_least_1.25": true,
+     "5_all_15_share_within_5_points_of_B0": true
+    },
+    "qualifies": false
+   },
+   "B2": {
+    "checks": {
+     "1_development_no_loss_gain_interval_above_zero": false,
+     "2_validation_no_loss_gain_above_zero": false,
+     "3_return_difference_not_below_minus_0.5_points": true,
+     "4_mean_odds_at_least_1.25": true,
+     "5_all_15_share_within_5_points_of_B0": true
+    },
+    "qualifies": false
+   },
+   "B3": {
+    "checks": {
+     "1_development_no_loss_gain_interval_above_zero": false,
+     "2_validation_no_loss_gain_above_zero": false,
+     "3_return_difference_not_below_minus_0.5_points": true,
+     "4_mean_odds_at_least_1.25": true,
+     "5_all_15_share_within_5_points_of_B0": true
+    },
+    "qualifies": false
+   },
+   "A1B2": {
+    "checks": {
+     "1_development_no_loss_gain_interval_above_zero": false,
+     "2_validation_no_loss_gain_above_zero": false,
+     "3_return_difference_not_below_minus_0.5_points": true,
+     "4_mean_odds_at_least_1.25": true,
+     "5_all_15_share_within_5_points_of_B0": true
+    },
+    "qualifies": false
+   },
+   "A1B3": {
+    "checks": {
+     "1_development_no_loss_gain_interval_above_zero": false,
+     "2_validation_no_loss_gain_above_zero": false,
+     "3_return_difference_not_below_minus_0.5_points": true,
+     "4_mean_odds_at_least_1.25": true,
+     "5_all_15_share_within_5_points_of_B0": true
+    },
+    "qualifies": false
+   }
+  },
+  "chosen": null
+ },
+ "part_r": {
+  "leakage": {
+   "events_before_c6s2_fit_end": 0,
+   "fit_rows_on_or_after_test_start": 0,
+   "fit_and_test_rows_shared": 0
+  },
+  "r0": {
+   "fit_events": 2910,
+   "fit_fixtures": 845,
+   "fit_weeks": 18,
+   "test_events": 855,
+   "test_fixtures": 255,
+   "test_weeks": 7,
+   "c": {
+    "value": -0.16519990934099754,
+    "low": -0.6868672427919514,
+    "high": 0.25306678320858034
+   },
+   "coefficients": {
+    "ah_plus": {
+     "a": 0.24455547542478456,
+     "b": 1.0023960299608068
+    },
+    "ah_zero_minus": {
+     "a": -0.013273934234102988,
+     "b": 1.0524610838666786
+    },
+    "win": {
+     "a": -0.012618780200481506,
+     "b": 1.032339817729542
+    },
+    "dc": {
+     "a": 0.4930167890338169,
+     "b": 0.6789889596369493
+    }
+   },
+   "c_by_family": {
+    "ah_plus": {
+     "value": -0.30398314817433353,
+     "low": -0.7840501093894635,
+     "high": 0.09478960446006666,
+     "fit_events": 998
+    },
+    "ah_zero_minus": {
+     "value": 0.10435706661230786,
+     "low": -0.4916422814797362,
+     "high": 0.5881876843358229,
+     "fit_events": 852
+    },
+    "win": {
+     "value": -0.07971934984604687,
+     "low": -0.8095979834108022,
+     "high": 0.6332895021093827,
+     "fit_events": 480
+    },
+    "dc": {
+     "value": -0.5378571646165368,
+     "low": -1.212139373737942,
+     "high": 0.2737758471952131,
+     "fit_events": 580
+    }
+   },
+   "recalibration_c0": {
+    "ah_plus": {
+     "a": 0.20309145821056418,
+     "b": 0.8694551490695855
+    },
+    "ah_zero_minus": {
+     "a": -0.03803752947489636,
+     "b": 0.907751248610162
+    },
+    "win": {
+     "a": -0.023152678387884942,
+     "b": 0.8831831831786237
+    },
+    "dc": {
+     "a": 0.40534037226515673,
+     "b": 0.5872041861777251
+    }
+   },
+   "test_log_loss": {
+    "cagey": 0.5662055413929022,
+    "stacked": 0.5705181596062874,
+    "recalibrated": 0.5651433365852329
+   },
+   "test_gain_stacked_over_cagey": {
+    "value": -0.004312618213385092,
+    "low": -0.010648249154733672,
+    "high": 0.0013851985492825821,
+    "events": 855,
+    "weeks": 7
+   },
+   "test_gain_recalibrated_over_cagey": {
+    "value": 0.0010622048076694862,
+    "low": -0.003602076919836365,
+    "high": 0.0060449756010366035,
+    "events": 855,
+    "weeks": 7
+   },
+   "test_gain_stacked_over_recalibrated": {
+    "value": -0.00537482302105458,
+    "low": -0.01044743074628808,
+    "high": -0.0003806884346544647,
+    "events": 855,
+    "weeks": 7
+   },
+   "test_levels_by_family": {
+    "ah_plus": {
+     "events": 325,
+     "observed": 0.7907692307692308,
+     "cagey": 0.7581888377077635,
+     "c6s2": 0.770326903714851,
+     "stacked": 0.7642903762208738
+    },
+    "ah_zero_minus": {
+     "events": 227,
+     "observed": 0.6960352422907489,
+     "cagey": 0.7038820396538311,
+     "c6s2": 0.6859310702644364,
+     "stacked": 0.684054855300074
+    },
+    "dc": {
+     "events": 169,
+     "observed": 0.727810650887574,
+     "cagey": 0.7012499743542077,
+     "c6s2": 0.7348691212061317,
+     "stacked": 0.7108980799770965
+    },
+    "win": {
+     "events": 134,
+     "observed": 0.5970149253731343,
+     "cagey": 0.5988865433348838,
+     "c6s2": 0.5703195814634042,
+     "stacked": 0.5895239472575695
+    }
+   },
+   "passes": false
+  },
+  "disagreement_test_events": {
+   "C6S2 higher by 5+": {
+    "events": 221,
+    "share": 0.2584795321637427,
+    "observed": 0.755656108597285,
+    "cagey": 0.6682394479245978,
+    "c6s2": 0.7712873081640618
+   },
+   "cagey higher by 5+": {
+    "events": 166,
+    "share": 0.19415204678362574,
+    "observed": 0.7228915662650602,
+    "cagey": 0.7171041507276052,
+    "c6s2": 0.5907473872122285
+   },
+   "within 5": {
+    "events": 468,
+    "share": 0.5473684210526316,
+    "observed": 0.7072649572649573,
+    "cagey": 0.72272314255782,
+    "c6s2": 0.7225635484525609
+   }
+  },
+  "disagreement_fit_events": {
+   "C6S2 higher by 5+": {
+    "events": 665,
+    "share": 0.22852233676975944,
+    "observed": 0.6481203007518797,
+    "cagey": 0.6606526760466309,
+    "c6s2": 0.7466699332896543
+   },
+   "cagey higher by 5+": {
+    "events": 477,
+    "share": 0.16391752577319588,
+    "observed": 0.7295597484276729,
+    "cagey": 0.7171595679439471,
+    "c6s2": 0.6314886384701999
+   },
+   "within 5": {
+    "events": 1768,
+    "share": 0.6075601374570446,
+    "observed": 0.7149321266968326,
+    "cagey": 0.7213908040871404,
+    "c6s2": 0.7234903692123577
+   }
+  },
+  "fixtures_in_window": {
+   "fit": {
+    "all": 845,
+    "blend": 845
+   },
+   "test": {
+    "all": 264,
+    "blend": 255
+   }
+  },
+  "forward_holdout_1": {
+   "note": "diagnostic only (already read for C6S2 in B8.4); R0 frozen on the fit window; eight leagues",
+   "events": 1084,
+   "fixtures": 314,
+   "gain_stacked_over_cagey": {
+    "value": -0.001106404034152335,
+    "low": -0.005439848531544243,
+    "high": 0.003369602187062406,
+    "events": 1084,
+    "weeks": 8
+   },
+   "gain_stacked_over_recalibrated": {
+    "value": 0.0013453516832728032,
+    "low": -0.0002751328733849685,
+    "high": 0.0033205676461462537,
+    "events": 1084,
+    "weeks": 8
+   },
+   "disagreement": {
+    "C6S2 higher by 5+": {
+     "events": 263,
+     "share": 0.24261992619926198,
+     "observed": 0.6577946768060836,
+     "cagey": 0.6773317302018198,
+     "c6s2": 0.7660763966764067
+    },
+    "cagey higher by 5+": {
+     "events": 198,
+     "share": 0.18265682656826568,
+     "observed": 0.7878787878787878,
+     "cagey": 0.7135323426838682,
+     "c6s2": 0.6227431209910883
+    },
+    "within 5": {
+     "events": 623,
+     "share": 0.5747232472324724,
+     "observed": 0.7142857142857143,
+     "cagey": 0.7162423061581326,
+     "c6s2": 0.7160158468346306
+    }
+   }
+  },
+  "chosen": null,
+  "test_masters": "not run: R0 failed (rule.md)"
+ },
+ "live_calibration": {
+  "picks": 138,
+  "kickoff_first": "2026-11-20T19:45:00+00:00",
+  "kickoff_last": "2026-11-30T20:15:00+00:00",
+  "overall": {
+   "picks": 138,
+   "observed": 0.7536231884057971,
+   "predicted": 0.7485131634488879,
+   "observed_minus_predicted": 0.005110024956909265
+  },
+  "by_tier": {
+   "fill": {
+    "picks": 46,
+    "observed": 0.6739130434782609,
+    "predicted": 0.6489536744184654,
+    "observed_minus_predicted": 0.024959369059795455
+   },
+   "safe": {
+    "picks": 92,
+    "observed": 0.7934782608695652,
+    "predicted": 0.7982929079640992,
+    "observed_minus_predicted": -0.0048146470945340525
+   }
+  },
+  "by_family": {
+   "ah_plus": {
+    "picks": 60,
+    "observed": 0.8,
+    "predicted": 0.7770698443726144,
+    "observed_minus_predicted": 0.02293015562738565
+   },
+   "ah_zero_minus": {
+    "picks": 40,
+    "observed": 0.75,
+    "predicted": 0.7675230498485871,
+    "observed_minus_predicted": -0.017523049848587102
+   },
+   "win": {
+    "picks": 38,
+    "observed": 0.6842105263157895,
+    "predicted": 0.6834132605170048,
+    "observed_minus_predicted": 0.0007972657987846965
+   }
+  },
+  "by_band": {
+   "0.5-0.6": {
+    "picks": 11,
+    "observed": 0.7272727272727273,
+    "predicted": 0.5493788241515096,
+    "observed_minus_predicted": 0.17789390312121767
+   },
+   "0.6-0.7": {
+    "picks": 21,
+    "observed": 0.5238095238095238,
+    "predicted": 0.6453310512640373,
+    "observed_minus_predicted": -0.1215215274545135
+   },
+   "0.7-0.8": {
+    "picks": 57,
+    "observed": 0.8070175438596491,
+    "predicted": 0.764872174577527,
+    "observed_minus_predicted": 0.04214536928212209
+   },
+   "0.8-0.9": {
+    "picks": 49,
+    "observed": 0.7959183673469388,
+    "predicted": 0.818407825771757,
+    "observed_minus_predicted": -0.0224894584248182
+   }
+  },
+  "flags": []
+ },
+ "live_rebuild": {
+  "qualifying": [],
+  "selection_only_qualifying": [],
+  "rebuilt": null,
+  "note": "no qualifying candidate: nothing rebuilt"
+ }
+}
