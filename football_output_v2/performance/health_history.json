@@ -52884,26 +52884,26 @@
     "2026-12-09": {
       "closing_coverage": {
         "floor": 0.8,
-        "graded": 202,
+        "graded": 210,
         "lists": {
           "cagey tier": {
-            "graded": 135,
-            "share": 0.5111111111111111,
-            "with_close": 69
+            "graded": 139,
+            "share": 0.5827338129496403,
+            "with_close": 81
           },
           "master": {
-            "graded": 67,
-            "share": 0.4925373134328358,
-            "with_close": 33
+            "graded": 71,
+            "share": 0.5915492957746479,
+            "with_close": 42
           }
         },
         "low": true,
-        "message": "102 of 202 graded master and cagey picks kicking off in the 7 days to 2026-12-09 have a Pinnacle close (50%; floor 80%).",
-        "share": 0.504950495049505,
+        "message": "123 of 210 graded master and cagey picks kicking off in the 7 days to 2026-12-09 have a Pinnacle close (59%; floor 80%).",
+        "share": 0.5857142857142857,
         "status": "CLOSING COVERAGE LOW",
         "window_days": 7,
-        "window_end_utc": "2026-12-09T19:30:34.662467+00:00",
-        "with_close": 102
+        "window_end_utc": "2026-12-09T22:42:00.303491+00:00",
+        "with_close": 123
       },
       "closing_odds": {
         "automatic_production_change": false,
@@ -52912,32 +52912,32 @@
             "covered_selections": 37,
             "mean_fair_close_ev": -0.019197941154740654,
             "mean_same_book_offered_price_clv": 0.019371207678824987,
-            "missing_selections": 783,
-            "pending_selections": 17,
+            "missing_selections": 793,
+            "pending_selections": 7,
             "positive_fair_close_ev": 11
           },
           "bet365": {
             "covered_selections": 0,
             "mean_fair_close_ev": null,
             "mean_same_book_offered_price_clv": null,
-            "missing_selections": 820,
-            "pending_selections": 17,
+            "missing_selections": 830,
+            "pending_selections": 7,
             "positive_fair_close_ev": 0
           },
           "pinnacle": {
-            "covered_selections": 353,
-            "mean_fair_close_ev": -0.018399712452162337,
-            "mean_same_book_offered_price_clv": -0.0017066458141428592,
+            "covered_selections": 363,
+            "mean_fair_close_ev": -0.018241405581898348,
+            "mean_same_book_offered_price_clv": -0.001828058742916372,
             "missing_selections": 467,
-            "pending_selections": 17,
+            "pending_selections": 7,
             "positive_fair_close_ev": 52
           }
         },
         "frozen_selections": 837,
         "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
-        "observations": 667,
+        "observations": 676,
         "rejected_files": [],
-        "reviewed_at_utc": "2026-12-09T19:30:34.662467+00:00",
+        "reviewed_at_utc": "2026-12-09T22:42:00.303491+00:00",
         "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
         "version": "local-closing-quotes-v4"
       },
@@ -52954,9 +52954,9 @@
       },
       "evidence": {
         "assessment": "Forward evidence collection; improvements are not assumed from software or data changes.",
-        "graded_selections": 812,
+        "graded_selections": 825,
         "model_improvement_established": false,
-        "prediction_fixtures_graded": 647
+        "prediction_fixtures_graded": 656
       },
       "execution_policy": {
         "account_availability": "USER_ALLOWLIST",
@@ -52970,10 +52970,10 @@
       },
       "experiment_capture_counts": {},
       "forecast_freshness": {
-        "age_hours": 0.01687402,
+        "age_hours": 3.2073298599999998,
         "generated_at_utc": "2026-12-09T19:29:33.915995+00:00",
         "status": "WITHIN_24_HOURS",
-        "upcoming_fixture_count": 53
+        "upcoming_fixture_count": 46
       },
       "quote_audit": {
         "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS",
@@ -52983,29 +52983,29 @@
         "costs_recorded": 16,
         "exchange_quotes": 0,
         "missing_quote_age": 16,
-        "past_kickoff_count": 0,
+        "past_kickoff_count": 9,
         "quote_age_over_24h": 0,
         "selected_quotes": 16,
         "unknown_kickoff_count": 0,
-        "upcoming_kickoff_count": 16
+        "upcoming_kickoff_count": 7
       },
-      "reviewed_at_utc": "2026-12-09T19:30:34.662467+00:00",
+      "reviewed_at_utc": "2026-12-09T22:42:00.303491+00:00",
       "selection_policy_groups": {
         "48h-ah-price-edge-cagey-v28": {
-          "brier": 0.20738,
-          "flat_stake_roi": -0.001755,
-          "graded": 729,
+          "brier": 0.208921,
+          "flat_stake_roi": -0.007768,
+          "graded": 742,
           "half_losses": 2,
           "half_wins": 48,
-          "losses": 225,
-          "no_loss_rate": 0.691358,
-          "pending": 25,
-          "profit_per_unit_staked": -1.2791,
+          "losses": 232,
+          "no_loss_rate": 0.687332,
+          "pending": 12,
+          "profit_per_unit_staked": -5.7635,
           "refunds": 3,
-          "settled_with_odds": 729,
+          "settled_with_odds": 742,
           "total": 754,
-          "win_rate": 0.687243,
-          "wins": 501
+          "win_rate": 0.683288,
+          "wins": 507
         },
         "48h-top-ten-probability-ev-no-under35-v14": {
           "brier": 0.164736,
@@ -53177,20 +53177,20 @@
         }
       },
       "shortlist_performance": {
-        "brier": 0.201584,
-        "flat_stake_roi": 0.001768,
-        "graded": 812,
+        "brier": 0.20306,
+        "flat_stake_roi": -0.003695,
+        "graded": 825,
         "half_losses": 2,
         "half_wins": 50,
-        "losses": 244,
-        "no_loss_rate": 0.699507,
-        "pending": 25,
-        "profit_per_unit_staked": 1.4359,
+        "losses": 251,
+        "no_loss_rate": 0.695758,
+        "pending": 12,
+        "profit_per_unit_staked": -3.0485,
         "refunds": 6,
-        "settled_with_odds": 812,
+        "settled_with_odds": 825,
         "total": 837,
-        "win_rate": 0.692118,
-        "wins": 562
+        "win_rate": 0.688485,
+        "wins": 568
       },
       "training": {
         "Bundesliga": {
@@ -53388,7 +53388,7 @@
             "completed_matches": 99,
             "corrected_scores": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-            "download_age_hours": 0.033206525555555554,
+            "download_age_hours": 3.223662365555555,
             "download_status": "VERIFIED_LIVE",
             "latest_completed_date": "2026-12-08",
             "latest_completed_utc": "2026-12-08T20:00:00+00:00",
@@ -53446,7 +53446,7 @@
               }
             },
             "status": "VERIFIED_WITHIN_24_HOURS",
-            "verified_at_utc": "2026-12-09T19:30:34.662467+00:00"
+            "verified_at_utc": "2026-12-09T22:42:00.303491+00:00"
           },
           "days_since_latest_result": 13,
           "diagnostics_sha256": "153fced9a7b81c3b6925c9a755231417736c7f380591b0cbfc73d710cae369fa",
@@ -53592,20 +53592,20 @@
           "wins": 93
         },
         "2026-W50": {
-          "brier": 0.256875,
-          "flat_stake_roi": 0.075681,
-          "graded": 21,
+          "brier": 0.271564,
+          "flat_stake_roi": -0.08515,
+          "graded": 34,
           "half_losses": 0,
           "half_wins": 0,
-          "losses": 6,
-          "no_loss_rate": 0.714286,
-          "pending": 20,
-          "profit_per_unit_staked": 1.5893,
+          "losses": 13,
+          "no_loss_rate": 0.617647,
+          "pending": 7,
+          "profit_per_unit_staked": -2.8951,
           "refunds": 1,
-          "settled_with_odds": 21,
+          "settled_with_odds": 34,
           "total": 41,
-          "win_rate": 0.666667,
-          "wins": 14
+          "win_rate": 0.588235,
+          "wins": 20
         }
       }
     }

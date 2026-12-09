@@ -1,7 +1,7 @@
 {
-  "fixtures": 146,
+  "fixtures": 141,
   "history_failures": {},
-  "reviewed_at_utc": "2026-12-09T19:30:34Z",
+  "reviewed_at_utc": "2026-12-09T22:42:00Z",
   "store": {
     "export_dir": ".football_cache/fotmob",
     "lines": 10372,
@@ -57,16 +57,17 @@
       "teams": 30
     },
     "EPL": {
-      "fresh": 38,
-      "teams": 38
+      "fresh": 30,
+      "teams": 30
     },
     "Eredivisie": {
       "fresh": 24,
       "teams": 24
     },
     "LaLiga": {
-      "fresh": 32,
-      "teams": 32
+      "fresh": 29,
+      "stale": 1,
+      "teams": 30
     },
     "Ligue1": {
       "fresh": 22,
