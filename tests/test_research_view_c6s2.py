@@ -399,14 +399,66 @@ class HarnessTest(unittest.TestCase):
 # Archived runs
 # ---------------------------------------------------------------------------
 
-def archived_runs(n=10):
+VIEW_RELEASE_KEY = 'release:research_view C6S2'
+
+
+def view_release_utc() -> pd.Timestamp:
+    """When C6S2 everywhere was released: its Release line in the model activity log."""
+    for line in (OUTPUT / 'model_activity' / 'activity_log.jsonl').read_text(encoding='utf-8').splitlines():
+        record = json.loads(line) if line.strip() else {}
+        if record.get('event') == 'Release' and record.get('key') == VIEW_RELEASE_KEY:
+            return pd.Timestamp(record['recorded_at_utc'])
+    raise AssertionError(f'no {VIEW_RELEASE_KEY!r} line in the model activity log')
+
+
+def recorded_view(summary: dict):
+    """The research view a run's summary records ('C6S2'), or None for a run made without it."""
+    view = summary.get('research_view')
+    return view.get('view') if isinstance(view, dict) else view
+
+
+def _runs():
     runs = []
     for folder in (OUTPUT / 'performance' / 'snapshots').iterdir():
         summary = folder / 'selection_summary.json'
         if summary.exists() and (folder / 'predictions.csv').exists():
             data = json.loads(summary.read_text(encoding='utf-8'))
             runs.append((data['generated_at_utc'], folder, data))
-    return [(folder, data) for _, folder, data in sorted(runs, key=lambda r: r[0])[-n:]]
+    return sorted(runs, key=lambda r: r[0])
+
+
+def archived_runs(n=10):
+    """The last n runs generated before the C6S2-everywhere release (summary without "research_view"): the runs these
+    tests were written for, however many runs arrive later."""
+    release = view_release_utc()
+    before = [(folder, data) for stamp, folder, data in _runs()
+              if 'research_view' not in data and pd.Timestamp(stamp) < release]
+    return before[-n:]
+
+
+def view_runs():
+    """Every archived run whose summary records the research view "C6S2"."""
+    return [(folder, data) for _, folder, data in _runs() if recorded_view(data) == nll.VIEW_LIVE]
+
+
+def same_table(stored: pd.DataFrame, replayed: pd.DataFrame) -> list:
+    """Columns that differ: same rows, order and columns; text exactly, numbers to 1e-9 (the stored files were written
+    on Linux CI; another platform's floating point differs in the last bits)."""
+    if list(stored.columns) != list(replayed.columns) or len(stored) != len(replayed):
+        return ['shape or columns']
+    out = []
+    for column in stored.columns:
+        a = pd.to_numeric(stored[column], errors='coerce')
+        b = pd.to_numeric(replayed[column].replace('', None), errors='coerce')
+        if a.notna().any() or b.notna().any():
+            a, b = a.astype(float).to_numpy(), b.astype(float).to_numpy()
+            if not (np.array_equal(np.isnan(a), np.isnan(b))
+                    and np.allclose(np.nan_to_num(a), np.nan_to_num(b), rtol=1e-9, atol=1e-9)):
+                out.append(column)
+        elif not stored[column].fillna('').astype(str).reset_index(drop=True).equals(
+                replayed[column].fillna('').astype(str).replace('nan', '').reset_index(drop=True)):
+            out.append(column)
+    return out
 
 
 def arms(predictions: pd.DataFrame):
@@ -530,6 +582,62 @@ class ArchivedRunsTest(OfflineQuotePolicyTestCase):
                 self.assertTrue(master_b.c6_gap_points[~viewed_rows].isna().all())
         self.assertGreater(research_moved, 0)  # the view did take effect
         self.assertGreater(gap_moved, 0)
+
+
+class ViewRunsTest(OfflineQuotePolicyTestCase):
+    """Runs made under C6S2 everywhere replay under their recorded view: the frozen markers decide, whatever the switch
+    says (tests hold it at C6)."""
+
+    def test_archived_runs_stop_before_the_release(self):
+        runs = archived_runs()
+        self.assertEqual(len(runs), 10)
+        release = view_release_utc()
+        self.assertTrue(all('research_view' not in s and pd.Timestamp(s['generated_at_utc']) < release
+                            for _, s in runs))
+
+    def test_view_runs_replay_their_stored_master_and_value_list(self):
+        import decision_history
+        import master_heads_up
+        import master_shortlist as ms
+        import narrow_margin
+        import performance_tracking as pt
+        import price_edge_cagey_shortlist as v28
+        from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
+        runs = view_runs()
+        if not runs:
+            self.skipTest('no archived run made under the research view')
+        self.assertEqual(nll.view_configured(), nll.VIEW_ROLLBACK)  # replays follow the frozen markers
+        for folder, summary in runs:
+            name = folder.name
+            path = decision_history.recorded_for_run(OUTPUT / 'raw' / decision_history.FOLDER,
+                                                     folder / 'run_manifest.json', summary.get('generated_at_utc'))
+            self.assertIsNotNone(path, name)
+            decisions = pd.read_csv(io.BytesIO(decision_history.read_bytes(path)), low_memory=False)
+            predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
+            with warnings.catch_warnings(), totals_fallback_scope(recorded_totals_fallback(summary)):
+                warnings.simplefilter('ignore')
+                frame, _ = ms.previous_live(decisions, summary.get('generated_at_utc'), predictions,
+                                            summary.get('cagey_model_version'), ms.cagey_settings(summary),
+                                            master_heads_up.recorded(summary),
+                                            ms.recorded_ratio(summary.get('master_shortlist')))
+                settings = {**{k: summary.get(k) for k in v28.REPLAY_SETTINGS},
+                            'price_edge_execution_version': summary.get('price_edge_execution_version', 1),
+                            'shortlist_lookahead_hours': summary['shortlist_lookahead_hours'],
+                            'value_rule': summary['value_rule']}
+                model = (narrow_margin.load(summary['cagey_model_version']) if summary.get('cagey_model_version')
+                         else None)
+                selected, rebuilt, run = v28.build_shortlist(predictions, pt.utc(summary['generated_at_utc']), None,
+                                                             summary.get('quote_execution_policy'), settings=settings,
+                                                             model=model)
+            stored = pd.read_csv(folder / 'master_shortlist.csv', low_memory=False)
+            self.assertTrue(ms.matches_new(stored, frame), name)
+            self.assertTrue(set(mr.VIEW_COLUMNS) <= set(frame.columns), name)
+            self.assertTrue(set(mr.VIEW_COLUMNS) <= set(stored.columns), name)
+            value = pd.read_csv(folder / 'shortlist.csv', low_memory=False)
+            self.assertEqual(same_table(value, selected), [], name)
+            self.assertTrue(set(nll.OFFER_VIEW_COLUMNS) <= set(rebuilt.columns), name)
+            self.assertTrue(set(nll.OFFER_VIEW_COLUMNS) <= set(decisions.columns), name)
+            self.assertEqual(run.get('research_view'), summary['research_view'], name)
 
 
 if __name__ == '__main__':
