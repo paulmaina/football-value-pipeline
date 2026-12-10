@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Juventus",
+    "home_team": "Hapoel Be'er Sheva",
+    "kickoff_utc": "2026-12-10T17:45:00+00:00",
+    "league": "UEFA Europa League",
+    "odds_event_id": "1641196364"
+  },
+  "observed_at_utc": "2026-12-10T17:39:30.323747+00:00",
+  "payload": {
+    "away_team": "Juventus",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Hapoel Be'er Sheva",
+                "price": 11.01
+              },
+              {
+                "name": "Juventus",
+                "price": 1.2597
+              },
+              {
+                "name": "Draw",
+                "price": 6.41
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 1.75,
+                "price": 1.9091
+              },
+              {
+                "name": "Juventus",
+                "point": -1.75,
+                "price": 1.9709
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 0.75,
+                "price": 3.69
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 1.0,
+                "price": 3.24
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 1.25,
+                "price": 2.5
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 1.5,
+                "price": 2.14
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 2.0,
+                "price": 1.6536
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 2.25,
+                "price": 1.5051
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 2.5,
+                "price": 1.4149
+              },
+              {
+                "name": "Hapoel Be'er Sheva",
+                "point": 2.75,
+                "price": 1.304
+              },
+              {
+                "name": "Juventus",
+                "point": -0.75,
+                "price": 1.2899
+              },
+              {
+                "name": "Juventus",
+                "point": -1.0,
+                "price": 1.3534
+              },
+              {
+                "name": "Juventus",
+                "point": -1.25,
+                "price": 1.5435
+              },
+              {
+                "name": "Juventus",
+                "point": -1.5,
+                "price": 1.7519
+              },
+              {
+                "name": "Juventus",
+                "point": -2.0,
+                "price": 2.3
+              },
+              {
+                "name": "Juventus",
+                "point": -2.25,
+                "price": 2.61
+              },
+              {
+                "name": "Juventus",
+                "point": -2.5,
+                "price": 2.93
+              },
+              {
+                "name": "Juventus",
+                "point": -2.75,
+                "price": 3.58
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8929
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 1.9804
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-10T17:45:00Z",
+    "home_team": "Hapoel Be'er Sheva",
+    "id": "1641196364",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_europa_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 11.01,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.07831522628659866,
+      "selection": "home",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 6.41,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.13908827550949077,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2597,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.7825964982039106,
+      "selection": "away",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9709,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.93,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.61,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7519,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3534,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2899,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.69,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.24,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6536,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5051,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4149,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.304,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

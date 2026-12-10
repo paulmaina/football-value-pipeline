@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Celtic",
+    "home_team": "Omonoia FC",
+    "kickoff_utc": "2026-12-10T17:45:00+00:00",
+    "league": "UEFA Europa League",
+    "odds_event_id": "1641197428"
+  },
+  "observed_at_utc": "2026-12-10T17:39:30.630739+00:00",
+  "payload": {
+    "away_team": "Celtic",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Omonoia FC",
+                "price": 3.1
+              },
+              {
+                "name": "Celtic",
+                "price": 2.26
+              },
+              {
+                "name": "Draw",
+                "price": 3.76
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Omonoia FC",
+                "point": 0.25,
+                "price": 1.9259
+              },
+              {
+                "name": "Celtic",
+                "point": -0.25,
+                "price": 1.9804
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Omonoia FC",
+                "point": -0.75,
+                "price": 3.79
+              },
+              {
+                "name": "Omonoia FC",
+                "point": -0.5,
+                "price": 3.06
+              },
+              {
+                "name": "Omonoia FC",
+                "point": -0.25,
+                "price": 2.69
+              },
+              {
+                "name": "Omonoia FC",
+                "point": 0.0,
+                "price": 2.29
+              },
+              {
+                "name": "Omonoia FC",
+                "point": 0.5,
+                "price": 1.6993
+              },
+              {
+                "name": "Omonoia FC",
+                "point": 0.75,
+                "price": 1.5263
+              },
+              {
+                "name": "Omonoia FC",
+                "point": 1.0,
+                "price": 1.3521
+              },
+              {
+                "name": "Omonoia FC",
+                "point": 1.25,
+                "price": 1.2941
+              },
+              {
+                "name": "Celtic",
+                "point": 0.75,
+                "price": 1.2915
+              },
+              {
+                "name": "Celtic",
+                "point": 0.5,
+                "price": 1.4065
+              },
+              {
+                "name": "Celtic",
+                "point": 0.25,
+                "price": 1.5102
+              },
+              {
+                "name": "Celtic",
+                "point": 0.0,
+                "price": 1.6711
+              },
+              {
+                "name": "Celtic",
+                "point": -0.5,
+                "price": 2.25
+              },
+              {
+                "name": "Celtic",
+                "point": -0.75,
+                "price": 2.64
+              },
+              {
+                "name": "Celtic",
+                "point": -1.0,
+                "price": 3.35
+              },
+              {
+                "name": "Celtic",
+                "point": -1.25,
+                "price": 3.76
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.9009
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 1.9804
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-10T17:45:00Z",
+    "home_team": "Omonoia FC",
+    "id": "1641197428",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_europa_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.1,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3120863260596689,
+      "selection": "home",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.76,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.25585751043530497,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.26,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.4320561635050261,
+      "selection": "away",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9804,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9259,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.76,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.35,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.64,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6711,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5102,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4065,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2915,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.79,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.69,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.29,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6993,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5263,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3521,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2941,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

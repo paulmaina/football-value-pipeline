@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Crystal Palace",
+    "home_team": "Jagiellonia Bia\u0142ystok",
+    "kickoff_utc": "2026-12-10T17:45:00+00:00",
+    "league": "UEFA Europa League",
+    "odds_event_id": "1641211094"
+  },
+  "observed_at_utc": "2026-12-10T17:39:30.405124+00:00",
+  "payload": {
+    "away_team": "Crystal Palace",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "price": 4.06
+              },
+              {
+                "name": "Crystal Palace",
+                "price": 1.9091
+              },
+              {
+                "name": "Draw",
+                "price": 3.82
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 0.5,
+                "price": 1.9901
+              },
+              {
+                "name": "Crystal Palace",
+                "point": -0.5,
+                "price": 1.9091
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": -0.5,
+                "price": 3.97
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": -0.25,
+                "price": 3.49
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 0.0,
+                "price": 3.0
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 0.25,
+                "price": 2.33
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 0.75,
+                "price": 1.7463
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 1.0,
+                "price": 1.5102
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 1.25,
+                "price": 1.4065
+              },
+              {
+                "name": "Jagiellonia Bia\u0142ystok",
+                "point": 1.5,
+                "price": 1.3378
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 0.5,
+                "price": 1.2653
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 0.25,
+                "price": 1.3226
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 0.0,
+                "price": 1.4082
+              },
+              {
+                "name": "Crystal Palace",
+                "point": -0.25,
+                "price": 1.6536
+              },
+              {
+                "name": "Crystal Palace",
+                "point": -0.75,
+                "price": 2.16
+              },
+              {
+                "name": "Crystal Palace",
+                "point": -1.0,
+                "price": 2.63
+              },
+              {
+                "name": "Crystal Palace",
+                "point": -1.25,
+                "price": 3.01
+              },
+              {
+                "name": "Crystal Palace",
+                "point": -1.5,
+                "price": 3.39
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.9615
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.9259
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-10T17:45:00Z",
+    "home_team": "Jagiellonia Bia\u0142ystok",
+    "id": "1641211094",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_europa_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.06,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.235712094913024,
+      "selection": "home",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.82,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2510006158357375,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5132872892512386,
+      "selection": "away",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9901,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.39,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.63,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.16,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6536,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4082,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3226,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2653,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.97,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.49,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7463,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5102,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4065,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3378,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

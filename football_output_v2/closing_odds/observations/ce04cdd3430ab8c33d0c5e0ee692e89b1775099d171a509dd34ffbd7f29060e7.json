@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "NEC Nijmegen",
+    "home_team": "Ararat-Armenia",
+    "kickoff_utc": "2026-12-10T17:45:00+00:00",
+    "league": "UEFA Europa League",
+    "odds_event_id": "1641197416"
+  },
+  "observed_at_utc": "2026-12-10T17:39:30.166233+00:00",
+  "payload": {
+    "away_team": "NEC Nijmegen",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Ararat-Armenia",
+                "price": 6.11
+              },
+              {
+                "name": "NEC Nijmegen",
+                "price": 1.5051
+              },
+              {
+                "name": "Draw",
+                "price": 4.85
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Ararat-Armenia",
+                "point": 1.0,
+                "price": 2.1
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.0,
+                "price": 1.8197
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Ararat-Armenia",
+                "point": 0.0,
+                "price": 4.82
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 0.25,
+                "price": 3.37
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 0.5,
+                "price": 2.71
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 0.75,
+                "price": 2.41
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 1.25,
+                "price": 1.7937
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 1.5,
+                "price": 1.6135
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 1.75,
+                "price": 1.4608
+              },
+              {
+                "name": "Ararat-Armenia",
+                "point": 2.0,
+                "price": 1.3115
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": 0.0,
+                "price": 1.2004
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -0.25,
+                "price": 1.339
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -0.5,
+                "price": 1.4808
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -0.75,
+                "price": 1.6135
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.25,
+                "price": 2.1
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.5,
+                "price": 2.36
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.75,
+                "price": 2.78
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -2.0,
+                "price": 3.57
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-10T17:39:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8547
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 2.04
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-10T17:45:00Z",
+    "home_team": "Ararat-Armenia",
+    "id": "1641197416",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_europa_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 6.11,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.15242049052455198,
+      "selection": "home",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.85,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.19377050012809507,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5051,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.653809009347353,
+      "selection": "away",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8197,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.78,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.36,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6135,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4808,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.339,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2004,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.37,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.71,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7937,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6135,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4608,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3115,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.00",
+      "updated_at_utc": "2026-12-10T17:39:30+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
