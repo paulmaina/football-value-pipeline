@@ -1,0 +1,118 @@
+{
+  "version": "lucky-picks-v2",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-10T13:49:14.560540+00:00",
+  "master_version": "master-market-ratio-v1-live-v19",
+  "seed": "ddb63569765801913d8cf24b62d38c7c09a8e538eefb041ddf99ec9da59a2203",
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 15,
+  "master_picks_by_group": {
+    "asian_handicap": 10,
+    "other": 5
+  },
+  "drawn": 6,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Anderlecht",
+      "away_team": "TSG Hoffenheim",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2558,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 8.0,
+      "kickoff_utc": "2026-12-10T20:00:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "AC Milan",
+      "away_team": "Sunderland",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.3984,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Jagiellonia Bia\u0142ystok",
+      "away_team": "Crystal Palace",
+      "market": "Asian Handicap Away +0.00",
+      "offered_decimal_odds": 1.3077,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-10T20:00:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Lyon",
+      "away_team": "Union Saint-Gilloise",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2941,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 5,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 15.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Ararat-Armenia",
+      "away_team": "NEC Nijmegen",
+      "market": "Away win",
+      "offered_decimal_odds": 1.4739,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 6,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 14.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "AZ Alkmaar",
+      "away_team": "SK Sturm Graz",
+      "market": "Home win",
+      "offered_decimal_odds": 1.4329,
+      "weight": 1.0,
+      "facts_for": []
+    }
+  ]
+}

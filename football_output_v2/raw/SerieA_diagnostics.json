@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4307b5dc9841cca5b3a0a992f9bf0029b9544af5e9d29af9fda3b7e11d099f9c",
-  "training_as_of_utc": "2026-12-10T07:53:40.533552+00:00",
+  "training_as_of_utc": "2026-12-10T13:47:34.818840+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 140,
     "bbs_added_results": 0,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7878074874837016,
-    "audit_candidate_poisson_score": 0.7900621380811159,
-    "audit_gain": -0.002254650597414365,
-    "audit_gain_lower95": -0.00796202124008355,
+    "audit_baseline_poisson_score": 0.7878073145629616,
+    "audit_candidate_poisson_score": 0.7900620145255177,
+    "audit_gain": -0.002254699962556117,
+    "audit_gain_lower95": -0.007962105648557673,
     "audit_baseline_briers": [
-      0.5311092891106687,
-      0.15635791788536058,
-      0.21060828152179928,
-      0.24248784621063793
+      0.5311091509255369,
+      0.15635795719834517,
+      0.2106082887264518,
+      0.2424878143541688
     ],
     "audit_candidate_briers": [
-      0.5375651667875733,
-      0.15398342962711972,
-      0.21128461517974587,
-      0.24361711626052227
+      0.5375650449398148,
+      0.15398346466648535,
+      0.2112846185171693,
+      0.24361709627189285
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1849.4887505586728,
-  "base": 0.13653321752561565,
-  "home_adv": 0.14116472878670086,
-  "rho": -0.008965283084822511,
+  "objective": 1848.8325918857502,
+  "base": 0.13653319804978126,
+  "home_adv": 0.14116473417340042,
+  "rho": -0.008965510866612075,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,7 +125,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 4,
+  "live_odds_matched": 5,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -185,6 +185,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641395991",
+      "event_id": "1641395991",
+      "home_team": "Lazio",
+      "away_team": "AS Roma",
+      "kickoff_utc": "2026-12-13T11:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -192,15 +205,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2,
-    "ANCHORED_MAIN": 2
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 4
+    "none": 5
   },
   "legacy_comparison_status": {
-    "None": 4
+    "None": 5
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
