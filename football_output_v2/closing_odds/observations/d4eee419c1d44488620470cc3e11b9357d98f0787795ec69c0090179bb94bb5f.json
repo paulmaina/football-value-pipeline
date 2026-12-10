@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Union Saint-Gilloise",
+    "home_team": "Lyon",
+    "kickoff_utc": "2026-12-10T20:00:00+00:00",
+    "league": "UEFA Europa League",
+    "odds_event_id": "1641207303"
+  },
+  "observed_at_utc": "2026-12-10T19:54:28.242935+00:00",
+  "payload": {
+    "away_team": "Union Saint-Gilloise",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Lyon",
+                "price": 2.46
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "price": 2.89
+              },
+              {
+                "name": "Draw",
+                "price": 3.6
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Lyon",
+                "point": 0.0,
+                "price": 1.8065
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": 0.0,
+                "price": 2.12
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Lyon",
+                "point": -1.0,
+                "price": 3.92
+              },
+              {
+                "name": "Lyon",
+                "point": -0.75,
+                "price": 2.93
+              },
+              {
+                "name": "Lyon",
+                "point": -0.5,
+                "price": 2.44
+              },
+              {
+                "name": "Lyon",
+                "point": -0.25,
+                "price": 2.12
+              },
+              {
+                "name": "Lyon",
+                "point": 0.25,
+                "price": 1.5814
+              },
+              {
+                "name": "Lyon",
+                "point": 0.5,
+                "price": 1.4608
+              },
+              {
+                "name": "Lyon",
+                "point": 0.75,
+                "price": 1.3226
+              },
+              {
+                "name": "Lyon",
+                "point": 1.0,
+                "price": 1.1927
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": 1.0,
+                "price": 1.2778
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": 0.75,
+                "price": 1.4348
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": 0.5,
+                "price": 1.6024
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": 0.25,
+                "price": 1.7813
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": -0.25,
+                "price": 2.49
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": -0.5,
+                "price": 2.86
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": -0.75,
+                "price": 3.55
+              },
+              {
+                "name": "Union Saint-Gilloise",
+                "point": -1.0,
+                "price": 5.05
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 2.0
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.8929
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-10T20:00:00Z",
+    "home_team": "Lyon",
+    "id": "1641207303",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_europa_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.46,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3962959162567655,
+      "selection": "home",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.6,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.26790448928513055,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.89,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.33579959445810376,
+      "selection": "away",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.12,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8065,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.05,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.55,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.86,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.49,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7813,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6024,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4348,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2778,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.92,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.93,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.12,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5814,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4608,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3226,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.1927,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

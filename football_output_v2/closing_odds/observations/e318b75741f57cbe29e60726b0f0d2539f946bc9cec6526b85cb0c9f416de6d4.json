@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Ferencv\u00e1ros TC",
+    "home_team": "Lech Poznan",
+    "kickoff_utc": "2026-12-10T20:00:00+00:00",
+    "league": "UEFA Europa League",
+    "odds_event_id": "1641207286"
+  },
+  "observed_at_utc": "2026-12-10T19:54:28.165301+00:00",
+  "payload": {
+    "away_team": "Ferencv\u00e1ros TC",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Lech Poznan",
+                "price": 2.68
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "price": 2.61
+              },
+              {
+                "name": "Draw",
+                "price": 3.65
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Lech Poznan",
+                "point": 0.0,
+                "price": 1.9804
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": 0.0,
+                "price": 1.9259
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Lech Poznan",
+                "point": -1.0,
+                "price": 4.31
+              },
+              {
+                "name": "Lech Poznan",
+                "point": -0.75,
+                "price": 3.21
+              },
+              {
+                "name": "Lech Poznan",
+                "point": -0.5,
+                "price": 2.66
+              },
+              {
+                "name": "Lech Poznan",
+                "point": -0.25,
+                "price": 2.31
+              },
+              {
+                "name": "Lech Poznan",
+                "point": 0.25,
+                "price": 1.6993
+              },
+              {
+                "name": "Lech Poznan",
+                "point": 0.5,
+                "price": 1.5435
+              },
+              {
+                "name": "Lech Poznan",
+                "point": 0.75,
+                "price": 1.3906
+              },
+              {
+                "name": "Lech Poznan",
+                "point": 1.0,
+                "price": 1.2457
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": 1.0,
+                "price": 1.2415
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": 0.75,
+                "price": 1.3759
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": 0.5,
+                "price": 1.5181
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": 0.25,
+                "price": 1.6623
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": -0.25,
+                "price": 2.25
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": -0.5,
+                "price": 2.59
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": -0.75,
+                "price": 3.13
+              },
+              {
+                "name": "Ferencv\u00e1ros TC",
+                "point": -1.0,
+                "price": 4.26
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-10T19:54:26Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.8333
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 2.07
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-10T20:00:00Z",
+    "home_team": "Lech Poznan",
+    "id": "1641207286",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_uefa_europa_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.68,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.36291443345631497,
+      "selection": "home",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.65,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2641598502632363,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.61,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3729257162804488,
+      "selection": "away",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9259,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9804,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.26,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.13,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.59,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6623,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5181,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3759,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2415,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.31,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.66,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.31,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6993,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3906,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2457,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-10T19:54:26+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
