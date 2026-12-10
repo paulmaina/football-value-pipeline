@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "7ed072422965803a8a3380c2a80166655c9d5175fe936f911845d7bf8ba68495",
-  "training_as_of_utc": "2026-12-09T19:28:41.119150+00:00",
+  "training_as_of_utc": "2026-12-10T07:53:59.837496+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-09",
+    "cutoff_date": "2026-12-10",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,8 +44,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1646,
-    "tune_start_date": "2025-12-10",
-    "audit_start_date": "2026-06-10",
+    "tune_start_date": "2025-12-11",
+    "audit_start_date": "2026-06-11",
     "training_shot_matches": 1341,
     "tuning_matches": 189,
     "audit_matches": 112,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8674982516043898,
-    "audit_candidate_poisson_score": 0.8595259234347407,
-    "audit_gain": 0.007972328169649101,
-    "audit_gain_lower95": 0.00011700785447505664,
+    "audit_baseline_poisson_score": 0.8674961340515581,
+    "audit_candidate_poisson_score": 0.8595248185717672,
+    "audit_gain": 0.007971315479790908,
+    "audit_gain_lower95": 0.00011427964076415983,
     "audit_baseline_briers": [
-      0.5415752709271171,
-      0.19451587755978847,
-      0.22986384104269766,
-      0.25590031136523783
+      0.5415724522827163,
+      0.19451430310091883,
+      0.22985969221430705,
+      0.2558982640580571
     ],
     "audit_candidate_briers": [
-      0.5418852743470035,
-      0.19382414827536917,
-      0.22698966572067894,
-      0.2538789295305276
+      0.5418839976781599,
+      0.1938230942664822,
+      0.22698661027917538,
+      0.2538774824101722
     ],
     "audit_brier_order": [
       "1x2",
@@ -82,9 +82,9 @@
   },
   "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1471.6659966236684,
-  "base": 0.0937095972684473,
-  "home_adv": 0.17672111877968152,
+  "objective": 1470.5667064439942,
+  "base": 0.09373968553801892,
+  "home_adv": 0.17671517891186003,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -103,7 +103,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-07",
-    "days_since_latest_result": 2,
+    "days_since_latest_result": 3,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -115,8 +115,19 @@
   "odds_regions": "eu",
   "live_odds_matched": 3,
   "excluded_started_fixtures": [],
-  "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 16,
+  "excluded_unresolved_team_fixtures": [
+    {
+      "home_team": "Gil Vicente",
+      "away_team": "Sporting CP",
+      "kickoff_utc": "2026-12-12T20:30:00+00:00",
+      "unresolved": [
+        "away"
+      ],
+      "home_best_score": 100.0,
+      "away_best_score": 72.0
+    }
+  ],
+  "additional_event_odds_calls_used_before_this_league": 18,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,

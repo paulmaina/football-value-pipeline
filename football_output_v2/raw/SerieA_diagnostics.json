@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4307b5dc9841cca5b3a0a992f9bf0029b9544af5e9d29af9fda3b7e11d099f9c",
-  "training_as_of_utc": "2026-12-09T19:28:29.794424+00:00",
+  "training_as_of_utc": "2026-12-10T07:53:40.533552+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 140,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-09",
+    "cutoff_date": "2026-12-10",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2039,
-    "tune_start_date": "2025-12-10",
-    "audit_start_date": "2026-06-10",
+    "tune_start_date": "2025-12-11",
+    "audit_start_date": "2026-06-11",
     "training_shot_matches": 1660,
     "tuning_matches": 240,
     "audit_matches": 139,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.785779096717074,
-    "audit_candidate_poisson_score": 0.7886740571040682,
-    "audit_gain": -0.0028949603869942164,
-    "audit_gain_lower95": -0.008759714411551265,
+    "audit_baseline_poisson_score": 0.7878074874837016,
+    "audit_candidate_poisson_score": 0.7900621380811159,
+    "audit_gain": -0.002254650597414365,
+    "audit_gain_lower95": -0.00796202124008355,
     "audit_baseline_briers": [
-      0.5307087075773788,
-      0.15628648854236996,
-      0.20968065534858368,
-      0.24213814182879104
+      0.5311092891106687,
+      0.15635791788536058,
+      0.21060828152179928,
+      0.24248784621063793
     ],
     "audit_candidate_briers": [
-      0.5372789453528124,
-      0.15398008636998883,
-      0.21062031497431516,
-      0.24337248114366994
+      0.5375651667875733,
+      0.15398342962711972,
+      0.21128461517974587,
+      0.24361711626052227
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1850.8711145668346,
-  "base": 0.13653324829007082,
-  "home_adv": 0.14116473346968383,
-  "rho": -0.008964801057429417,
+  "objective": 1849.4887505586728,
+  "base": 0.13653321752561565,
+  "home_adv": 0.14116472878670086,
+  "rho": -0.008965283084822511,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -115,7 +115,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-07",
-    "days_since_latest_result": 2,
+    "days_since_latest_result": 3,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -125,7 +125,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -172,6 +172,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641396081",
+      "event_id": "1641396081",
+      "home_team": "Como",
+      "away_team": "Bologna",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -179,15 +192,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2,
     "ANCHORED_MAIN": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 3
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 3
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
