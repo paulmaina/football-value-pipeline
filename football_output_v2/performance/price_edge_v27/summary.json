@@ -78,16 +78,16 @@
         "standard_error": 0.003242988540016405
       },
       "Q4": {
-        "mean": -0.012449359493287076,
-        "n": 133,
-        "positive_share": 0.3383458646616541,
-        "standard_error": 0.003386352541996994
+        "mean": -0.012280883244920963,
+        "n": 136,
+        "positive_share": 0.34558823529411764,
+        "standard_error": 0.00331874656517039
       },
       "Q5 most open": {
-        "mean": -0.020448764274775273,
-        "n": 104,
-        "positive_share": 0.34615384615384615,
-        "standard_error": 0.0050495261574649624
+        "mean": -0.02091322946410453,
+        "n": 101,
+        "positive_share": 0.33663366336633666,
+        "standard_error": 0.005186141270146315
       },
       "n/a": {
         "mean": -0.020268873088852914,
@@ -272,34 +272,34 @@
     },
     "corrected_cagey_quintile": {
       "Q1 cagiest": {
-        "mean": 0.006728879310344826,
-        "n": 232,
-        "positive_share": 0.6379310344827587,
-        "standard_error": 0.0466287547090933
+        "mean": 0.00222217391304347,
+        "n": 230,
+        "positive_share": 0.6347826086956522,
+        "standard_error": 0.04690512498942571
       },
       "Q2": {
-        "mean": 0.025579497907949802,
-        "n": 239,
-        "positive_share": 0.698744769874477,
-        "standard_error": 0.04227607759621261
+        "mean": 0.029724066390041496,
+        "n": 241,
+        "positive_share": 0.7012448132780082,
+        "standard_error": 0.04204720936471135
       },
       "Q3": {
-        "mean": 0.04264282608695653,
-        "n": 230,
-        "positive_share": 0.6869565217391305,
-        "standard_error": 0.04375709216662752
+        "mean": 0.043800216450216437,
+        "n": 231,
+        "positive_share": 0.6883116883116883,
+        "standard_error": 0.0435826264048616
       },
       "Q4": {
-        "mean": -0.031467364016736395,
-        "n": 239,
-        "positive_share": 0.6485355648535565,
-        "standard_error": 0.042611791379946994
+        "mean": -0.037564049586776865,
+        "n": 242,
+        "positive_share": 0.6446280991735537,
+        "standard_error": 0.04250383117180849
       },
       "Q5 most open": {
-        "mean": -0.07913712446351932,
-        "n": 233,
-        "positive_share": 0.6652360515021459,
-        "standard_error": 0.04001631036239457
+        "mean": -0.07501812227074235,
+        "n": 229,
+        "positive_share": 0.6681222707423581,
+        "standard_error": 0.04021767940130745
       },
       "n/a": {
         "mean": -0.01427613636363638,
@@ -444,7 +444,7 @@
     }
   },
   "cagey_tier_active_rule": "no-loss-market-reference-120-200-v6",
-  "cagey_tier_picks": 582,
+  "cagey_tier_picks": 596,
   "cagey_tier_review": false,
   "cagey_tier_review_rule": ">= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false",
   "cagey_tier_roi": {
@@ -531,11 +531,11 @@
       }
     },
     "low": true,
-    "message": "123 of 210 graded master and cagey picks kicking off in the 7 days to 2026-12-09 have a Pinnacle close (59%; floor 80%).",
+    "message": "123 of 210 graded master and cagey picks kicking off in the 7 days to 2026-12-10 have a Pinnacle close (59%; floor 80%).",
     "share": 0.5857142857142857,
     "status": "CLOSING COVERAGE LOW",
     "window_days": 7,
-    "window_end_utc": "2026-12-09T22:42:00.303491+00:00",
+    "window_end_utc": "2026-12-10T07:56:19.281643+00:00",
     "with_close": 123
   },
   "clv": {
@@ -581,16 +581,16 @@
         "standard_error": 0.006207947023989831
       },
       "Q2": {
-        "mean": -0.02210447113923695,
-        "n": 33,
-        "positive_share": 0.24242424242424243,
-        "standard_error": 0.004928125797261246
+        "mean": -0.02222508812849309,
+        "n": 34,
+        "positive_share": 0.23529411764705882,
+        "standard_error": 0.004782505531903946
       },
       "Q3": {
-        "mean": -0.021884223721982433,
-        "n": 61,
-        "positive_share": 0.19672131147540983,
-        "standard_error": 0.003988065950108383
+        "mean": -0.021812203304449714,
+        "n": 60,
+        "positive_share": 0.2,
+        "standard_error": 0.004054435670974612
       },
       "Q4": {
         "mean": -0.013117223045903684,
@@ -906,10 +906,10 @@
       }
     },
     "fixtures": {
-      "eligible": 389,
+      "eligible": 396,
       "excluded": 86,
       "graded": 340,
-      "pending": 49
+      "pending": 56
     },
     "log_loss": {
       "2plus": {
@@ -946,11 +946,11 @@
     "positive_share": null,
     "standard_error": null
   },
-  "frozen_picks": 754,
+  "frozen_picks": 759,
   "headline": {
     "cagey tier": {
       "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-      "fixtures_with_picks": 321,
+      "fixtures_with_picks": 330,
       "per_fixture": {
         "clv": {
           "independent_fixtures": 161,
@@ -991,11 +991,11 @@
           "t_stat": -0.274962390904806
         }
       },
-      "picks": 582
+      "picks": 596
     },
     "master (live)": {
       "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-      "fixtures_with_picks": 229,
+      "fixtures_with_picks": 235,
       "per_fixture": {
         "clv": {
           "independent_fixtures": 140,
@@ -1036,11 +1036,11 @@
           "t_stat": 0.8717358688329337
         }
       },
-      "picks": 229
+      "picks": 235
     },
     "value shortlist": {
       "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-      "fixtures_with_picks": 367,
+      "fixtures_with_picks": 370,
       "per_fixture": {
         "clv": {
           "independent_fixtures": 174,
@@ -1081,7 +1081,7 @@
           "t_stat": -0.3143165182999229
         }
       },
-      "picks": 754
+      "picks": 759
     }
   },
   "live_master_list": "previous",
@@ -1095,7 +1095,7 @@
           "standard_error": 0.006041404824650655
         },
         "no_loss_rate": 0.7777777777777778,
-        "picks": 11,
+        "picks": 14,
         "profit": {
           "mean": -0.06278888888888891,
           "n": 9,
@@ -1113,7 +1113,7 @@
           "standard_error": null
         },
         "no_loss_rate": null,
-        "picks": 2,
+        "picks": 4,
         "profit": {
           "mean": null,
           "n": 0,
@@ -1133,7 +1133,7 @@
         "standard_error": 0.006041404824650655
       },
       "no_loss_rate": 0.7777777777777778,
-      "picks": 13,
+      "picks": 18,
       "profit": {
         "mean": -0.06278888888888891,
         "n": 9,
@@ -1151,7 +1151,7 @@
         "standard_error": 0.00485348156110996
       },
       "no_loss_rate": 0.7777777777777778,
-      "picks": 18,
+      "picks": 24,
       "profit": {
         "mean": -0.009377777777777782,
         "n": 9,
@@ -2254,7 +2254,7 @@
       "standard_error": 0.03729241113321864
     }
   },
-  "new_master_picks": 229,
+  "new_master_picks": 235,
   "note": "CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, as clv_report). Near-kickoff feed quotes, not verified official closes or executed bets. Tagged candidates are tracked for the narrow-margin hypothesis only; they never change a decision.",
   "policy": "48h-ah-price-edge-pinnacle-ref-v27",
   "profit": {
@@ -2272,7 +2272,7 @@
         "standard_error": 0.006117780497092898
       },
       "no_loss_rate": 0.8125,
-      "picks": 22,
+      "picks": 26,
       "profit": {
         "mean": 0.020437499999999983,
         "n": 16,
@@ -2290,7 +2290,7 @@
         "standard_error": 0.04297387713358708
       },
       "no_loss_rate": 1.0,
-      "picks": 5,
+      "picks": 7,
       "profit": {
         "mean": 0.55785,
         "n": 2,
@@ -2325,28 +2325,28 @@
     "runs": {
       "missing_inputs": 0,
       "missing_snapshots": [],
-      "ratio_runs": 6,
-      "replayed": 6
+      "ratio_runs": 7,
+      "replayed": 7
     },
     "status": "WAITING",
     "triggered": false
   },
   "recommendation_history": {
     "cagey": {
-      "distinct_fixtures": 321,
+      "distinct_fixtures": 330,
       "graded": 1708,
       "no_loss_share": 0.7646370023419203,
       "positive_return_share": 0.664519906323185,
-      "recommendations": 1741,
+      "recommendations": 1770,
       "simulated_mean_unit_return": 0.017349590163934434
     },
     "note": "Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.",
     "value": {
-      "distinct_fixtures": 367,
+      "distinct_fixtures": 370,
       "graded": 2303,
       "no_loss_share": 0.7003907946157186,
       "positive_return_share": 0.6951801997394702,
-      "recommendations": 2329,
+      "recommendations": 2341,
       "simulated_mean_unit_return": 0.006227290490664359
     }
   },
@@ -2396,51 +2396,51 @@
         "c6": {
           "both_agree": 0,
           "gap_check": {
-            "agree": 10,
+            "agree": 14,
             "no_research_check": 0,
             "no_view": 0,
             "one_view_missing": 0,
-            "research_more_pessimistic": 12,
-            "research_too_optimistic": 11
+            "research_more_pessimistic": 15,
+            "research_too_optimistic": 19
           },
-          "gap_points_n": 33,
-          "gap_points_sum": -65.50425307824605,
+          "gap_points_n": 48,
+          "gap_points_sum": -8.671739717351706,
           "inspection_flag": 0,
-          "mean_gap_points": -1.9849773660074561
+          "mean_gap_points": -0.18066124411149387
         },
         "c6s2": {
           "both_agree": 0,
           "gap_check": {
-            "agree": 10,
+            "agree": 14,
             "no_research_check": 0,
             "no_view": 0,
             "one_view_missing": 0,
-            "research_more_pessimistic": 12,
-            "research_too_optimistic": 11
+            "research_more_pessimistic": 15,
+            "research_too_optimistic": 19
           },
-          "gap_points_n": 33,
-          "gap_points_sum": -65.50425307824605,
+          "gap_points_n": 48,
+          "gap_points_sum": -8.671739717351706,
           "inspection_flag": 0,
-          "mean_gap_points": -1.9849773660074561
+          "mean_gap_points": -0.18066124411149387
         },
         "gap_check_changed": 0,
-        "picks": 33,
+        "picks": 48,
         "priced_by_c6s2": 0
       },
-      "runs": 3,
+      "runs": 4,
       "stakes": {
         "abs_difference_units": 0.0,
-        "picks": 41,
+        "picks": 53,
         "picks_with_different_stake": 0,
-        "staked_c6": 29,
-        "staked_c6s2": 29,
-        "units_c6": 30.0,
-        "units_c6s2": 30.0
+        "staked_c6": 35,
+        "staked_c6s2": 35,
+        "units_c6": 40.0,
+        "units_c6s2": 40.0
       }
     },
     "rule": "After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to \"C6\".",
     "runs": {
-      "runs": 4
+      "runs": 5
     },
     "shortlist_no_loss_rate_c6s2_minus_c6": {
       "estimate": 0.0,
@@ -2489,7 +2489,7 @@
     "message": null,
     "rule": "After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.",
     "runs": {
-      "runs": 5
+      "runs": 6
     },
     "status": "collecting (18 of 150 graded fixtures, 1 of 3 weeks)",
     "switch_back": false,
@@ -2504,7 +2504,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-09T22:42:00.303491+00:00",
+  "reviewed_at_utc": "2026-12-10T07:56:19.281643+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
@@ -2540,7 +2540,7 @@
       "positive_share": 0.054820415879017016,
       "standard_error": 0.0010473047909545074
     },
-    "frozen": 5513,
+    "frozen": 5614,
     "return_at_capture_fair": {
       "mean": 0.005353493758088793,
       "n": 4622,
@@ -2553,7 +2553,7 @@
       "positive_share": 0.7531305903398927,
       "standard_error": 0.009928382535560502
     },
-    "with_offered_price": 5513
+    "with_offered_price": 5614
   },
   "totals_line_fallback_review": {
     "by_list": {
