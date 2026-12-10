@@ -1,10 +1,10 @@
 # Candidate closing-line value
 
-Generated 2026-12-10T17:15:18.638959+00:00; 5667 priced candidates on 379 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
+Generated 2026-12-10T21:26:18.184596+00:00; 5997 priced candidates on 396 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
 
-**Overall:** mean -3.6%, 25% positive, t = -42.65 (n = 5667).
+**Overall:** mean -3.6%, 25% positive, t = -44.95 (n = 5997).
 
-**Shortlisted picks:** mean -2.0%, n = 370.
+**Shortlisted picks:** mean -2.0%, n = 382.
 
 **Does the market move towards the model?** correlation -0.08, sign agreement 62% (independent fixtures = 173; descriptive only).
 
@@ -27,12 +27,12 @@ Generated 2026-12-10T17:15:18.638959+00:00; 5667 priced candidates on 379 fixtur
 | Goal totals | Pinnacle | 12 | 12 | -3.2% | 17% | -3.11 | -1.3% (12) |
 | Double chance | Pinnacle | 447 | 166 | -3.3% | 13% | -20.62 | -0.3% (103) |
 | 1X2 | Matchbook | 14 | 14 | -3.3% | 29% | -1.20 | — (0) |
-| Asian handicap | Pinnacle | 3540 | 218 | -3.7% | 25% | -74.99 | +0.1% (3540) |
 | Goal totals | 1xBet | 7 | 7 | -3.7% | 14% | -2.77 | +0.5% (4) |
+| Asian handicap | Pinnacle | 3836 | 235 | -3.7% | 24% | -78.10 | +0.1% (3836) |
 | 1X2 | Unibet (SE) | 17 | 15 | -3.7% | 53% | -1.82 | — (0) |
 | Double chance | 1xBet | 255 | 97 | -3.7% | 16% | -20.22 | +2.6% (60) |
 | Goal totals | Codere (IT) | 1 | 1 | -3.9% | 0% | — | — (0) |
-| 1X2 | Pinnacle | 732 | 336 | -4.1% | 27% | -19.12 | -0.3% (732) |
+| 1X2 | Pinnacle | 766 | 353 | -4.1% | 26% | -19.28 | -0.3% (766) |
 | Asian handicap | 1xBet | 194 | 43 | -5.0% | 26% | -12.17 | — (0) |
 | 1X2 | BetOnline.ag | 6 | 6 | -7.3% | 33% | -1.64 | — (0) |
 | BTTS | Pinnacle | 2 | 2 | -9.2% | 50% | -0.92 | -5.4% (2) |
@@ -44,16 +44,16 @@ Generated 2026-12-10T17:15:18.638959+00:00; 5667 priced candidates on 379 fixtur
 | hours_bucket | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
 | 48h+ | 346 | 107 | -2.1% | 41% | -2.91 | +2.1% (191) |
-| 6-24h | 1030 | 99 | -3.6% | 24% | -21.31 | +0.2% (736) |
-| <6h | 4203 | 328 | -3.7% | 25% | -52.56 | +0.1% (3736) |
+| 6-24h | 1032 | 100 | -3.6% | 24% | -21.34 | +0.3% (738) |
+| <6h | 4531 | 345 | -3.7% | 24% | -55.37 | +0.1% (4064) |
 | 24-48h | 88 | 34 | -4.3% | 26% | -2.71 | -3.3% (30) |
 
 ## Shortlisted vs not selected
 
 | decision_group | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
-| shortlisted | 370 | 226 | -2.0% | 25% | -9.20 | -0.0% (336) |
-| not selected | 5297 | 379 | -3.7% | 25% | -40.32 | +0.2% (4357) |
+| shortlisted | 382 | 234 | -2.0% | 25% | -9.43 | -0.0% (348) |
+| not selected | 5615 | 396 | -3.7% | 25% | -42.61 | +0.2% (4675) |
 
 ## By league
 
@@ -64,10 +64,10 @@ Generated 2026-12-10T17:15:18.638959+00:00; 5667 priced candidates on 379 fixtur
 | Ligue 1 | 478 | 34 | -3.3% | 28% | -12.61 | +0.3% (412) |
 | La Liga | 688 | 42 | -3.6% | 29% | -20.27 | +0.0% (567) |
 | Bundesliga | 513 | 38 | -3.6% | 22% | -11.76 | +0.2% (398) |
-| UEFA Europa League | 466 | 37 | -3.7% | 30% | -12.87 | +0.6% (404) |
 | Super Lig | 274 | 16 | -3.8% | 27% | -17.05 | +0.1% (254) |
 | UEFA Champions League | 1120 | 70 | -3.8% | 25% | -15.98 | +0.1% (866) |
 | Eredivisie | 322 | 23 | -3.9% | 27% | -26.15 | +0.1% (297) |
+| UEFA Europa League | 796 | 54 | -3.9% | 24% | -20.48 | +0.4% (734) |
 | Primeira Liga | 331 | 22 | -4.1% | 20% | -22.99 | +0.0% (331) |
 
 Near-kickoff feed quotes are not guaranteed official closing prices. Candidate rows within one fixture are dependent; standard errors are clustered by fixture. Market-movement figures use one averaged row per fixture and remain descriptive.

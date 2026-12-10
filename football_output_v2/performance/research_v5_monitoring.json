@@ -11,11 +11,11 @@
     "d_pow2_minus_d_log_loss": 0.002938133086365071,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 292,
-      "domestic_records": 1907,
+      "domestic_fixtures": 301,
+      "domestic_records": 1974,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 54
+      "runs": 55
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -117,9 +117,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.5625,
-      "fixtures": 33,
+      "fixtures": 34,
       "graded": 32,
-      "picks": 48,
+      "picks": 49,
       "v4_predicted_home_win": 0.5786955291173194,
       "v5_predicted_home_win": 0.5885299393451382
     },
@@ -134,9 +134,9 @@
       },
       "Primeira Liga": {
         "actual_home_win": 0.5,
-        "fixtures": 6,
+        "fixtures": 7,
         "graded": 6,
-        "picks": 10,
+        "picks": 11,
         "v4_predicted_home_win": 0.523933908895147,
         "v5_predicted_home_win": 0.5324335999191935
       },
@@ -309,6 +309,19 @@
         "picks": 1,
         "v4_p_home": 0.49230144327306224,
         "v5_p_home": 0.4993376689313786
+      },
+      {
+        "fixture": "Academico de Viseu v Arouca",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-11T20:15:00+00:00",
+        "league": "Primeira Liga",
+        "markets": [
+          "Asian Handicap Home +1.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.47836218088248994,
+        "v5_p_home": 0.43806162932253523
       },
       {
         "fixture": "Alverca v Moreirense",
