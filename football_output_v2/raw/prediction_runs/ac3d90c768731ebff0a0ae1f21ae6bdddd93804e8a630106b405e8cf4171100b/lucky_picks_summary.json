@@ -1,0 +1,118 @@
+{
+  "version": "lucky-picks-v2",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-10T17:13:26.005761+00:00",
+  "master_version": "master-market-ratio-v1-live-v19",
+  "seed": "171a0a76840f8277b86163c1f0aa3e6eb027ed9f1debe0e1407388b47b609822",
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 15,
+  "master_picks_by_group": {
+    "asian_handicap": 10,
+    "other": 5
+  },
+  "drawn": 6,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 9.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "NK Celje",
+      "away_team": "Olympiakos Piraeus",
+      "market": "Asian Handicap Home +2.00",
+      "offered_decimal_odds": 1.3584,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-10T20:00:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Lyon",
+      "away_team": "Union Saint-Gilloise",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2865,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-11T17:00:00+00:00",
+      "league": "Super Lig",
+      "home_team": "\u00c7orum FK",
+      "away_team": "Amed SK",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2217,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 1.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Marseille",
+      "away_team": "Celta Vigo",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2123,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 5,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 14.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "AZ Alkmaar",
+      "away_team": "SK Sturm Graz",
+      "market": "Home win",
+      "offered_decimal_odds": 1.495,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 6,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 11.0,
+      "kickoff_utc": "2026-12-10T17:45:00+00:00",
+      "league": "UEFA Europa League",
+      "home_team": "Hapoel Be'er Sheva",
+      "away_team": "Juventus",
+      "market": "Away win",
+      "offered_decimal_odds": 1.2558,
+      "weight": 1.0,
+      "facts_for": []
+    }
+  ]
+}
