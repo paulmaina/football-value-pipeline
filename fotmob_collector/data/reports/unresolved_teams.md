@@ -2,7 +2,7 @@
 
 FotMob integration step 4 (part B). A FotMob team is added to `fotmob_collector/fotmob_team_aliases.json` only on an exact match of the pipeline's `canonical_team_key`; every other team is listed here, with a few candidate pipeline names (same competition and seasons, not yet taken) to choose from. Nothing is guessed: until a team is added by review (`"source": "reviewed"`), the compact export leaves its pipeline name null.
 
-Built from 10410 stored records. Domestic names: football-data.co.uk (`.football_cache/<yyyy>_<div>.csv`); UCL/UEL: the names `european_results.py` reads. Seasons from 2023/2024 on.
+Built from 10424 stored records. Domestic names: football-data.co.uk (`.football_cache/<yyyy>_<div>.csv`); UCL/UEL: the names `european_results.py` reads. Seasons from 2023/2024 on.
 
 | League | In the alias file | Unresolved |
 |---|---:|---:|
