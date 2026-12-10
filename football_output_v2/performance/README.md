@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 52 | 1806 | 0 | 269 | 0 | 0 |
+| 53 | 1849 | 0 | 277 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -86,7 +86,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 | All selections | 825 | 568-251 | 68.8% | -0.4% |
 
 Unsettled / unverified entries: **17**.
-Whole-fixture 1X2 multiclass Brier (n=656): 0.5697
+Whole-fixture 1X2 multiclass Brier (n=657): 0.5698
 
 ## First-prediction reference — historical comparison
 
@@ -172,7 +172,7 @@ Whole-fixture 1X2 multiclass Brier (n=656): 0.5697
 | 2026-12-09T08:49:18.599687+00:00 | 1 | 0-1 | 0.0% | -100.0% |
 | 2026-12-09T17:06:24.394380+00:00 | 3 | 2-1 | 66.7% | -5.3% |
 | 2026-12-09T19:29:33.915995+00:00 | 9 | 4-5 | 44.4% | -36.9% |
-| 2026-12-10T07:54:53.827383+00:00 | 0 | 0-0 | — | — |
+| 2026-12-10T13:49:14.560540+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -363,7 +363,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | Bundesliga | 2026-12-06 | 1640 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | EPL | 2026-12-06 | 2040 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Eredivisie | 2026-12-06 | 1664 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-09 | 2052 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-07 | 2052 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Ligue1 | 2026-12-06 | 1797 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | PrimeiraLiga | 2026-12-07 | 1646 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SerieA | 2026-12-07 | 2040 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |

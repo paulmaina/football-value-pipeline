@@ -1,12 +1,12 @@
 {
   "version": "candidate-clv-v2-validated-fixture-clustered",
-  "generated_at_utc": "2026-12-10T07:56:19.281643+00:00",
+  "generated_at_utc": "2026-12-10T13:51:01.253619+00:00",
   "status": "OK",
   "candidates": 5667,
   "fixtures": 379,
   "uncertainty_method": "fixture-cluster-robust",
   "rejected_observation_files": [],
-  "entry_files": 154,
+  "entry_files": 155,
   "overall_pinnacle_fair": {
     "n": 5667,
     "independent_fixtures": 379,
@@ -28,10 +28,10 @@
   "shortlisted_pinnacle_fair": {
     "n": 370,
     "independent_fixtures": 226,
-    "mean": -0.020433751041098118,
+    "mean": -0.020433751041098114,
     "median": -0.018253866095068072,
     "positive_share": 0.25405405405405407,
-    "standard_error": 0.0022203379778467465,
+    "standard_error": 0.002220337977846746,
     "t_stat": -9.202991276541823
   },
   "market_move_towards_model": {
