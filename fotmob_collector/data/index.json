@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-10T07:51:51Z",
+  "updated_at_utc": "2026-12-10T13:45:42Z",
   "fixtures": {
     "fotmob:5781773": {
       "provider": "fotmob",
@@ -197566,6 +197566,63 @@
       "raw_sha256": "a3431949bea5a5b769c476e681e11c0c8b0b39a90b5e27d2c5c851f246711e7c",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2026-2027/5887699.json.gz",
       "missing_count": 4,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5904838": {
+      "provider": "fotmob",
+      "fixture_id": "5904838",
+      "match_name": "Erzurumspor FK-vs-Kasımpaşa_Sat, Dec 12, 2026, 10:30 UTC",
+      "league_id": "71",
+      "league_name": "Süper Lig",
+      "league_key": "SuperLig",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T10:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5904838",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-10T13:45:34Z",
+      "updated_at_utc": "2026-12-10T13:45:37Z",
+      "raw_path": "data/raw/fotmob/5904838.json",
+      "raw_sha256": "04b1df213784d357ff346c183b50fd1c283298aecaf8a9984cd6a76452d6df92",
+      "normalized_path": "data/normalized/fotmob/SuperLig/2026-2027/5904838.json.gz",
+      "missing_count": 5,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5868166": {
+      "provider": "fotmob",
+      "fixture_id": "5868166",
+      "match_name": "Levante-vs-Deportivo Alavés_Sat, Dec 12, 2026, 13:00 UTC",
+      "league_id": "87",
+      "league_name": "LaLiga",
+      "league_key": "LaLiga",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T13:00:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5868166",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-10T13:45:37Z",
+      "updated_at_utc": "2026-12-10T13:45:40Z",
+      "raw_path": "data/raw/fotmob/5868166.json",
+      "raw_sha256": "53f468c291dbe7a3789c5889b837c0924bc3f53c155ec29710c0bc0e1915caeb",
+      "normalized_path": "data/normalized/fotmob/LaLiga/2026-2027/5868166.json.gz",
+      "missing_count": 4,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5904832": {
+      "provider": "fotmob",
+      "fixture_id": "5904832",
+      "match_name": "Alanyaspor-vs-Samsunspor_Sat, Dec 12, 2026, 13:00 UTC",
+      "league_id": "71",
+      "league_name": "Süper Lig",
+      "league_key": "SuperLig",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-12T13:00:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5904832",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-10T13:45:40Z",
+      "updated_at_utc": "2026-12-10T13:45:42Z",
+      "raw_path": "data/raw/fotmob/5904832.json",
+      "raw_sha256": "d0a4bbbf0f5c7f0c5dda92d111cc6c5a459bc7636de6d28b89a674629f1f5b0d",
+      "normalized_path": "data/normalized/fotmob/SuperLig/2026-2027/5904832.json.gz",
+      "missing_count": 5,
       "schema_version": "1.2.0"
     }
   }
