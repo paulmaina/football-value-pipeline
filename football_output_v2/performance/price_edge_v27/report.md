@@ -22,13 +22,13 @@ Closing coverage: 123 of 207 graded master and cagey picks kicking off in the 7 
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 2374 captured recommendations; 2303 graded; 376 distinct fixtures.
-cagey: 1837 captured recommendations; 1708 graded; 336 distinct fixtures.
+value: 2382 captured recommendations; 2303 graded; 376 distinct fixtures.
+cagey: 1845 captured recommendations; 1708 graded; 336 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 316 graded picks with mean CLV -2.00% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-11T00:31:57.711341+00:00. Frozen v27 picks: 767.
+Reviewed 2026-12-11T08:15:51.932651+00:00. Frozen v27 picks: 767.
 
 **Mean CLV vs Pinnacle close:** -2.00% ± 0.43% (n=316). **Flat-stake profit per bet:** -0.78% ± 5.07% (n=742).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -106,8 +106,8 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 
 | group | mean CLV (n) |
 |---|---|
-| Q1 cagiest | -2.89% ± 1.20% (n=48) |
-| Q2 | -2.18% ± 0.89% (n=36) |
+| Q1 cagiest | -2.85% ± 1.17% (n=49) |
+| Q2 | -2.21% ± 0.91% (n=35) |
 | Q3 | -2.19% ± 0.80% (n=62) |
 | Q4 | -1.33% ± 1.06% (n=55) |
 | Q5 most open | -1.53% ± 1.13% (n=53) |
@@ -148,7 +148,7 @@ By labels:
 
 ## Market ratio (live since 7 Dec 2026): rollback check
 
-The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (10 of 10 runs replayed).
+The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (11 of 11 runs replayed).
 
 Rollback rule (Paul, 7 Dec 2026): Each weekly report replays today's previous master (master-new-fill-rule-v4, ratio off) from the same frozen inputs as every run the ratio master made (the run's recorded decision rows, its frozen predictions, cagey settings and totals-line switch), grades both lists the same way and, after at least 150 graded matches over at least 3 calendar weeks on each list, compares ratio minus previous: flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks for both), 95% interval. If either interval is entirely below zero, the report says ROLLBACK TRIGGERED at the top. Nothing switches automatically: Paul decides, and rolling back is setting market_ratio to "off".
 
@@ -179,7 +179,7 @@ Six picks drawn at random from each run's master (4 Asian handicap, 2 home win /
 
 Live rule local-research-no-loss-120-200-v1 since Phase 12 step A4; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
 
-Status: **collecting (18 of 150 graded fixtures, 1 of 3 weeks)**. Runs: {'runs': 9}.
+Status: **collecting (18 of 150 graded fixtures, 1 of 3 weeks)**. Runs: {'runs': 10}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -192,7 +192,7 @@ Live minus v3, points (week-resampled 95%): no-loss rate +0.0; strict win rate -
 
 C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
 
-Status: **collecting (26 of 150 graded picks, 1 of 3 weeks)**. Runs: {'runs': 8}.
+Status: **collecting (26 of 150 graded picks, 1 of 3 weeks)**. Runs: {'runs': 9}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -213,16 +213,16 @@ Level by line family (forecast minus observed no-loss rate, points; report only)
 
 ### Research view: C6S2 everywhere against C6 replayed (report only)
 
-Runs recorded under the research view: 7. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
+Runs recorded under the research view: 8. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
 
-Master picks: 84 (7 priced by C6S2; gap check changed on 2).
+Master picks: 90 (13 priced by C6S2; gap check changed on 3).
 
 | research view | agree | research too optimistic | research more pessimistic | no research check | both agree | inspection flag | mean gap (points) |
 |---|---|---|---|---|---|---|---|
-| C6S2 (live) | 25 | 37 | 22 | 0 | 1 | 0 | +1.2 |
-| C6 (replayed) | 23 | 38 | 23 | 0 | 0 | 0 | +1.2 |
+| C6S2 (live) | 27 | 37 | 26 | 0 | 2 | 0 | +0.6 |
+| C6 (replayed) | 24 | 39 | 27 | 0 | 0 | 0 | +0.6 |
 
-Value-list advisory stakes on 86 picks: C6S2 70.00 units (52 staked), C6 replayed 70.00 units (53 staked); 5 picks staked differently, 0.91 units of absolute difference.
+Value-list advisory stakes on 94 picks: C6S2 80.00 units (57 staked), C6 replayed 80.00 units (58 staked); 10 picks staked differently, 2.93 units of absolute difference.
 
 ## Heads-up vs losses
 
@@ -495,8 +495,8 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| Q1 cagiest | -2.93% ± 0.84% (n=91) | +0.51% ± 9.37% (n=223) |
-| Q2 | -2.29% ± 0.55% (n=105) | +4.20% ± 8.19% (n=239) |
+| Q1 cagiest | -2.91% ± 0.82% (n=93) | +0.83% ± 9.31% (n=225) |
+| Q2 | -2.29% ± 0.56% (n=103) | +3.92% ± 8.23% (n=237) |
 | Q3 | -1.89% ± 0.58% (n=90) | +2.75% ± 8.42% (n=241) |
 | Q4 | -1.31% ± 0.64% (n=144) | -3.47% ± 8.45% (n=236) |
 | Q5 most open | -2.34% ± 0.95% (n=118) | -7.73% ± 7.82% (n=234) |
