@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2fadb33ad79a8f847f13278402f873d5f9199979065d12b74a0484b0757f1085",
-  "training_as_of_utc": "2026-12-11T08:13:13.202206+00:00",
+  "training_as_of_utc": "2026-12-11T18:29:04.804396+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 117,
     "bbs_added_results": 0,
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1618.1021219248612,
-  "base": 0.2047246227941575,
-  "home_adv": 0.18422478463871228,
-  "rho": -0.038987235150121695,
+  "objective": 1617.1032642350242,
+  "base": 0.20471194519562222,
+  "home_adv": 0.18423752299187304,
+  "rho": -0.03900703634988272,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -127,7 +127,7 @@
   "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 3,
+  "additional_event_odds_calls_used_before_this_league": 17,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -158,10 +158,16 @@
       "home_team": "Paris Saint-Germain",
       "away_team": "Paris FC",
       "kickoff_utc": "2026-12-12T16:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -257,13 +263,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 7,
+    "ANCHORED_ALTERNATE": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 6,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,

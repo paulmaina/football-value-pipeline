@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4cbdf194f3110ff7be777d5e07f2488230a4ca6cd4d97dd3c1023e915544cbdf",
-  "training_as_of_utc": "2026-12-11T08:13:30.311599+00:00",
+  "training_as_of_utc": "2026-12-11T18:29:18.270490+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1692.2799767250935,
-  "base": 0.14274392460068025,
-  "home_adv": 0.23038845668677574,
-  "rho": -0.08747780838560758,
+  "objective": 1691.2354578259674,
+  "base": 0.14269958489896253,
+  "home_adv": 0.23043091979486313,
+  "rho": -0.08746949254639555,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -117,18 +117,18 @@
   "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 5,
+  "additional_event_odds_calls_used_before_this_league": 24,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
+  "over_1_5_in_window_quote_fixtures": 3,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "1641413656",
-      "event_id": "1641413656",
-      "home_team": "\u00c7orum FK",
-      "away_team": "Amed SK",
-      "kickoff_utc": "2026-12-11T17:00:00+00:00",
+      "fixture_id": "1641427449",
+      "event_id": "1641427449",
+      "home_team": "Erzurum BB",
+      "away_team": "Kasimpasa SK",
+      "kickoff_utc": "2026-12-12T10:30:00+00:00",
       "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -143,30 +143,23 @@
       "over_1_5_bookmakers": 1
     },
     {
-      "fixture_id": "1641427449",
-      "event_id": "1641427449",
-      "home_team": "Erzurum BB",
-      "away_team": "Kasimpasa SK",
-      "kickoff_utc": "2026-12-12T10:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
       "fixture_id": "1641423825",
       "event_id": "1641423825",
       "home_team": "Alanyaspor",
       "away_team": "Samsunspor",
       "kickoff_utc": "2026-12-12T13:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1641423813",
@@ -174,12 +167,18 @@
       "home_team": "Eyupspor",
       "away_team": "Galatasaray",
       "kickoff_utc": "2026-12-12T16:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1641423826",
@@ -232,14 +231,28 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641413655",
+      "event_id": "1641413655",
+      "home_team": "Gazi\u015fehir Gaziantep",
+      "away_team": "Besiktas",
+      "kickoff_utc": "2026-12-14T17:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 3,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 3,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 5,
+    "ANCHORED_ALTERNATE": 2,
+    "ANCHORED_MAIN": 3,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3
   },
   "shot_features_applied_fixtures": 0,
