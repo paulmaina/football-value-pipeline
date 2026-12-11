@@ -1,6 +1,6 @@
 # v27/v28 price-edge tracking
 
-> **CLOSING COVERAGE LOW**: 123 of 207 graded master and cagey picks kicking off in the 7 days to 2026-12-10 have a Pinnacle close (59%; floor 80%). The collector's per-session coverage is in `closing_odds/coverage_log.jsonl`.
+> **CLOSING COVERAGE LOW**: 123 of 207 graded master and cagey picks kicking off in the 7 days to 2026-12-11 have a Pinnacle close (59%; floor 80%). The collector's per-session coverage is in `closing_odds/coverage_log.jsonl`.
 
 ## Headline: closing-line value first, returns second
 
@@ -15,7 +15,7 @@
 
 Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices. The headline CLV is clv_report's (the Pinnacle close with the margin removed by the power method). The STOP REVIEW rule and the tables below use this report's own CLV, with the same margin removal, priced from the latest near-kickoff observation after each pick was captured, so the two can still differ slightly.
 
-Closing coverage: 123 of 207 graded master and cagey picks kicking off in the 7 days to 2026-12-10 have a Pinnacle close (59%; floor 80%). master: 42 of 70. cagey tier: 81 of 137.
+Closing coverage: 123 of 207 graded master and cagey picks kicking off in the 7 days to 2026-12-11 have a Pinnacle close (59%; floor 80%). master: 42 of 70. cagey tier: 81 of 137.
 
 ## Recommendation history and placed bets
 
@@ -28,7 +28,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 316 graded picks with mean CLV -2.00% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-10T21:26:18.184596+00:00. Frozen v27 picks: 767.
+Reviewed 2026-12-11T00:31:57.711341+00:00. Frozen v27 picks: 767.
 
 **Mean CLV vs Pinnacle close:** -2.00% ± 0.43% (n=316). **Flat-stake profit per bet:** -0.78% ± 5.07% (n=742).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
