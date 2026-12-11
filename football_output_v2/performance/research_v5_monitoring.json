@@ -11,11 +11,11 @@
     "d_pow2_minus_d_log_loss": 0.002938133086365071,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 301,
-      "domestic_records": 2041,
+      "domestic_fixtures": 303,
+      "domestic_records": 2109,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 56
+      "runs": 57
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -60,56 +60,59 @@
       },
       "UEL": {
         "calibration": {
-          "domestic_used": 3,
-          "graded_matches": 18,
+          "domestic_used": 6,
+          "graded_matches": 36,
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 1.5309570685011784,
-              "home": 0.17845457276154203
+              "away": 0.9695708000486681,
+              "home": 0.5034280305656954
             },
             "CE3n": {
-              "away": 1.6809838956264394,
-              "home": 0.1774330491621571
+              "away": 0.9860707779092723,
+              "home": 0.4900231910284007
             }
           }
         },
-        "ce3n_minus_ce_log_loss": -0.0034052450908503406,
-        "interval_95": null,
-        "matches": 18,
+        "ce3n_minus_ce_log_loss": 0.0034416459943186362,
+        "interval_95": [
+          -0.0034052450908503406,
+          0.010288537079487613
+        ],
+        "matches": 36,
         "warning": false,
-        "weeks": 1
+        "weeks": 2
       }
     },
     "calibration": {
-      "domestic_used": 23,
-      "graded_matches": 54,
+      "domestic_used": 26,
+      "graded_matches": 72,
       "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
       "slopes": {
         "CE": {
-          "away": 0.7814917064309678,
-          "home": 0.23731680983906692
+          "away": 0.7352393918160667,
+          "home": 0.40414912483117155
         },
         "CE3n": {
-          "away": 0.8097623380516438,
-          "home": 0.315766303115227
+          "away": 0.7539527511569188,
+          "home": 0.4651513027384015
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.032911456282917466,
+    "ce3n_minus_ce_log_loss": -0.022111457942316202,
     "coverage": {
-      "matches_scored": 54
+      "matches_scored": 72
     },
     "eligible": false,
     "interval_95": [
       -0.05431836744005905,
-      0.009902366031365677
+      0.010095451555426646
     ],
     "log_loss": {
-      "CE": 1.0580336537861286,
-      "CE3n": 1.0251221975032112
+      "CE": 1.0501033727471245,
+      "CE3n": 1.0279919148048082
     },
-    "matches": 54,
+    "matches": 72,
     "rule": "After at least 150 graded European matches across at least 3 weeks, roll back research v6 (CE3n, UCL/UEL) if CE3n's research log loss on AH all lines minus CE's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero (pooled over UCL and UEL). Rolling back is setting research_config.json live.european to \"v4\". Per competition: reported, and a warning (not a rollback) when one competition's interval is entirely above zero before the pooled trigger is eligible.",
     "triggered": false,
     "weeks": 2
@@ -117,18 +120,18 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.5625,
-      "fixtures": 34,
+      "fixtures": 36,
       "graded": 32,
-      "picks": 49,
+      "picks": 52,
       "v4_predicted_home_win": 0.5786955291173194,
       "v5_predicted_home_win": 0.5885299393451382
     },
     "by_league": {
       "Eredivisie": {
         "actual_home_win": 0.4,
-        "fixtures": 11,
+        "fixtures": 13,
         "graded": 10,
-        "picks": 15,
+        "picks": 18,
         "v4_predicted_home_win": 0.5844390049772491,
         "v5_predicted_home_win": 0.5950428986066804
       },
@@ -259,6 +262,20 @@
         "v5_p_home": 0.5319556135973252
       },
       {
+        "fixture": "Heerenveen v Go Ahead Eagles",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-12T17:45:00+00:00",
+        "league": "Eredivisie",
+        "markets": [
+          "Asian Handicap Home +0.00",
+          "Home win"
+        ],
+        "picks": 2,
+        "v4_p_home": 0.5676233533186925,
+        "v5_p_home": 0.5537045355859912
+      },
+      {
         "fixture": "PSV v Go Ahead Eagles",
         "graded": true,
         "home_won": true,
@@ -298,6 +315,19 @@
         "v5_p_home": 0.4314401614804066
       },
       {
+        "fixture": "FC Utrecht v Fortuna Sittard",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-12T15:30:00+00:00",
+        "league": "Eredivisie",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.46410639708980084,
+        "v5_p_home": 0.4775681639104823
+      },
+      {
         "fixture": "Academico de Viseu v Alverca",
         "graded": true,
         "home_won": false,
@@ -320,8 +350,8 @@
           "Asian Handicap Home +1.00"
         ],
         "picks": 1,
-        "v4_p_home": 0.4784278426805669,
-        "v5_p_home": 0.4381323020809846
+        "v4_p_home": 0.4783774540333794,
+        "v5_p_home": 0.43807778997950425
       },
       {
         "fixture": "Alverca v Moreirense",
