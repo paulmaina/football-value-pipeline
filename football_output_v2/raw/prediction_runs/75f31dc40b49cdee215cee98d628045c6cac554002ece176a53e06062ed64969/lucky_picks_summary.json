@@ -1,0 +1,120 @@
+{
+  "version": "lucky-picks-v2",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-11T08:14:40.384266+00:00",
+  "master_version": "master-market-ratio-v1-live-v19",
+  "seed": "d566b07ca6a688bf551fab41c3061de5687212c526612442cdfeae055c4b502d",
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 6,
+  "master_picks_by_group": {
+    "asian_handicap": 6,
+    "other": 0
+  },
+  "drawn": 6,
+  "filled_from_other_group": 2,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-11T20:15:00+00:00",
+      "league": "Primeira Liga",
+      "home_team": "Academico de Viseu",
+      "away_team": "Arouca",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2227,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 1.0,
+      "kickoff_utc": "2026-12-11T17:00:00+00:00",
+      "league": "Super Lig",
+      "home_team": "\u00c7orum FK",
+      "away_team": "Amed SK",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2174,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 5.0,
+      "kickoff_utc": "2026-12-11T19:45:00+00:00",
+      "league": "Ligue 1",
+      "home_team": "Auxerre",
+      "away_team": "Toulouse",
+      "market": "Asian Handicap Away +0.00",
+      "offered_decimal_odds": 1.4098,
+      "weight": 2.0,
+      "facts_for": [
+        "xi_value"
+      ]
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 3.0,
+      "kickoff_utc": "2026-12-11T19:30:00+00:00",
+      "league": "Bundesliga",
+      "home_team": "Hamburger SV",
+      "away_team": "Schalke 04",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.339,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 5,
+      "group": "asian_handicap",
+      "place": "other",
+      "filled_from_other_group": true,
+      "master_rank": 6.0,
+      "kickoff_utc": "2026-12-11T20:00:00+00:00",
+      "league": "La Liga",
+      "home_team": "Elche",
+      "away_team": "Sevilla",
+      "market": "Asian Handicap Away +0.00",
+      "offered_decimal_odds": 1.4405,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 6,
+      "group": "asian_handicap",
+      "place": "other",
+      "filled_from_other_group": true,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-11T19:45:00+00:00",
+      "league": "Serie A",
+      "home_team": "Udinese",
+      "away_team": "Frosinone",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.3311,
+      "weight": 1.0,
+      "facts_for": []
+    }
+  ]
+}
