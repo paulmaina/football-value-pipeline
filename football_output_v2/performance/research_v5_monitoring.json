@@ -1,32 +1,32 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 168,
+      "matches_scored": 172,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.002938133086365071,
+    "d_pow2_minus_d_log_loss": 0.0030615306062383007,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 303,
-      "domestic_records": 2109,
+      "domestic_fixtures": 307,
+      "domestic_records": 2176,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 57
+      "runs": 58
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.004860931357785804,
+      -0.0030939437894217906,
       0.006774870503849506
     ],
     "log_loss": {
-      "D": 0.9081071057232675,
-      "D_pow2": 0.9110452388096326
+      "D": 0.9076040609334002,
+      "D_pow2": 0.9106655915396384
     },
-    "matches": 168,
+    "matches": 172,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 4
@@ -119,29 +119,29 @@
   },
   "home_favourites": {
     "all": {
-      "actual_home_win": 0.5625,
+      "actual_home_win": 0.5454545454545454,
       "fixtures": 36,
-      "graded": 32,
-      "picks": 52,
-      "v4_predicted_home_win": 0.5786955291173194,
-      "v5_predicted_home_win": 0.5885299393451382
+      "graded": 33,
+      "picks": 51,
+      "v4_predicted_home_win": 0.5756555874481091,
+      "v5_predicted_home_win": 0.5839707833037554
     },
     "by_league": {
       "Eredivisie": {
         "actual_home_win": 0.4,
         "fixtures": 13,
         "graded": 10,
-        "picks": 18,
+        "picks": 17,
         "v4_predicted_home_win": 0.5844390049772491,
         "v5_predicted_home_win": 0.5950428986066804
       },
       "Primeira Liga": {
-        "actual_home_win": 0.5,
+        "actual_home_win": 0.42857142857142855,
         "fixtures": 7,
-        "graded": 6,
+        "graded": 7,
         "picks": 11,
-        "v4_predicted_home_win": 0.523933908895147,
-        "v5_predicted_home_win": 0.5324335999191935
+        "v4_predicted_home_win": 0.5174258439148945,
+        "v5_predicted_home_win": 0.5189541984992377
       },
       "Super Lig": {
         "actual_home_win": 0.6875,
@@ -268,12 +268,11 @@
         "kickoff_utc": "2026-12-12T17:45:00+00:00",
         "league": "Eredivisie",
         "markets": [
-          "Asian Handicap Home +0.00",
           "Home win"
         ],
-        "picks": 2,
-        "v4_p_home": 0.5676233533186925,
-        "v5_p_home": 0.5537045355859912
+        "picks": 1,
+        "v4_p_home": 0.5676256364930956,
+        "v5_p_home": 0.5537069095988852
       },
       {
         "fixture": "PSV v Go Ahead Eagles",
@@ -324,8 +323,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.46410639708980084,
-        "v5_p_home": 0.4775681639104823
+        "v4_p_home": 0.46411867319869843,
+        "v5_p_home": 0.4775816952284895
       },
       {
         "fixture": "Academico de Viseu v Alverca",
@@ -342,8 +341,8 @@
       },
       {
         "fixture": "Academico de Viseu v Arouca",
-        "graded": false,
-        "home_won": null,
+        "graded": true,
+        "home_won": false,
         "kickoff_utc": "2026-12-11T20:15:00+00:00",
         "league": "Primeira Liga",
         "markets": [
@@ -646,24 +645,24 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 221,
+      "matches_scored": 225,
       "no_in_scope_ah_offer": 5,
       "offer_excluded:older than 24h before kickoff": 16,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
     },
     "eligible": true,
     "interval_95": [
-      -0.004480362081819977,
-      0.0034602512301630988
+      -0.0028716132509210546,
+      0.008081396298672565
     ],
     "log_loss": {
-      "v4": 0.9375016861690979,
-      "v5": 0.9374308230838679
+      "v4": 0.9393685628396168,
+      "v5": 0.9404006029964012
     },
-    "matches": 221,
+    "matches": 225,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": -7.086308523004042e-05,
+    "v5_minus_v4_log_loss": 0.0010320401567844866,
     "weeks": 4
   },
   "ucl_live_check": {

@@ -17,10 +17,10 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 376 | -1.9% | -2.3% to -1.5% | 28% | 837 | -0.2% | -4.7% to +4.4% |
-| per fixture (a match's picks averaged) | 239 | -1.9% | -2.4% to -1.4% | 21% | 450 | +0.4% | -4.5% to +5.4% |
+| per pick | 383 | -1.9% | -2.3% to -1.5% | 28% | 842 | -0.3% | -4.8% to +4.2% |
+| per fixture (a match's picks averaged) | 244 | -1.9% | -2.4% to -1.4% | 21% | 454 | +0.2% | -4.7% to +5.1% |
 
-881 picks on 481 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
+892 picks on 488 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Research v5 (C6) rollback check
 
@@ -28,7 +28,7 @@ Released on 14 Nov 2026 without holdout proof (Paul's exception). After at least
 
 | Graded matches | Weeks | v5 − v4 log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 221 | 4 | -0.00007 | -0.00448 to +0.00346 | not triggered |
+| 225 | 4 | +0.00103 | -0.00287 to +0.00808 | not triggered |
 
 ## Home favourites in Eredivisie, Primeira Liga and Süper Lig (v5 value picks)
 
@@ -36,10 +36,10 @@ C6 was too confident on these leagues' home sides in the holdout (home slope 0.7
 
 | League | Matches | Picks | Graded | v5 predicted home win | v4 on the same forecasts | Actual home win |
 |---|---|---|---|---|---|---|
-| Eredivisie | 13 | 18 | 10 | 59.5% | 58.4% | 40.0% |
-| Primeira Liga | 7 | 11 | 6 | 53.2% | 52.4% | 50.0% |
+| Eredivisie | 13 | 17 | 10 | 59.5% | 58.4% | 40.0% |
+| Primeira Liga | 7 | 11 | 7 | 51.9% | 51.7% | 42.9% |
 | Super Lig | 16 | 23 | 16 | 60.5% | 59.6% | 68.8% |
-| All three | 36 | 52 | 32 | 58.9% | 57.9% | 56.2% |
+| All three | 36 | 51 | 33 | 58.4% | 57.6% | 54.5% |
 
 ## Research v6 (CE3n, UCL/UEL) rollback check
 
@@ -71,28 +71,28 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 168 | 4 | +0.00294 | -0.00486 to +0.00677 | not triggered |
+| 172 | 4 | +0.00306 | -0.00309 to +0.00677 | not triggered |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 57 | 2109 | 0 | 303 | 0 | 0 |
+| 58 | 2176 | 0 | 307 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
 | Group | Graded | W-L | Win rate | Simulated ROI |
 |---|---:|---:|---:|---:|
-| All selections | 837 | 576-253 | 68.8% | -0.2% |
+| All selections | 842 | 578-255 | 68.6% | -0.3% |
 
-Unsettled / unverified entries: **44**.
-Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
+Unsettled / unverified entries: **50**.
+Whole-fixture 1X2 multiclass Brier (n=679): 0.5701
 
 ## First-prediction reference — historical comparison
 
 | Group | Graded | W-L | Win rate | Simulated ROI |
 |---|---:|---:|---:|---:|
-| Unique fixtures | 450 | 340-104 | 75.6% | +3.8% |
+| Unique fixtures | 454 | 342-105 | 75.3% | +3.7% |
 
 ## Latest selections by prediction run (generation UTC)
 
@@ -174,20 +174,21 @@ Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
 | 2026-12-09T19:29:33.915995+00:00 | 9 | 4-5 | 44.4% | -36.9% |
 | 2026-12-10T17:13:26.005761+00:00 | 12 | 8-2 | 66.7% | +14.7% |
 | 2026-12-11T08:14:40.384266+00:00 | 0 | 0-0 | — | — |
-| 2026-12-11T18:30:20.161889+00:00 | 0 | 0-0 | — | — |
+| 2026-12-11T18:30:20.161889+00:00 | 5 | 2-2 | 40.0% | -24.1% |
+| 2026-12-11T22:29:02.509261+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
 | Group | Graded | W-L | Win rate | Simulated ROI |
 |---|---:|---:|---:|---:|
 | PROVISIONAL | 29 | 20-9 | 69.0% | -9.0% |
-| STRICT | 808 | 556-244 | 68.8% | +0.2% |
+| STRICT | 813 | 558-246 | 68.6% | +0.0% |
 
 ## By policy
 
 | Group | Graded | W-L | Win rate | Simulated ROI |
 |---|---:|---:|---:|---:|
-| 48h-ah-price-edge-cagey-v28 | 754 | 515-234 | 68.3% | -0.5% |
+| 48h-ah-price-edge-cagey-v28 | 759 | 517-236 | 68.1% | -0.7% |
 | 48h-top-ten-probability-ev-no-under35-v14 | 9 | 7-2 | 77.8% | +3.6% |
 | 48h-top-twelve-probability-ev-no-under35-v15 | 12 | 8-4 | 66.7% | -11.4% |
 | 48h-top-twelve-profitable-win-probability-v23 | 1 | 1-0 | 100.0% | +15.0% |
@@ -232,11 +233,11 @@ Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
 | Asian Handicap Away -2.50 | 0 | 0-0 | — | — |
 | Asian Handicap Away -2.75 | 0 | 0-0 | — | — |
 | Asian Handicap Away -3.00 | 0 | 0-0 | — | — |
-| Asian Handicap Home +0.00 | 11 | 7-4 | 63.6% | +4.2% |
+| Asian Handicap Home +0.00 | 12 | 7-5 | 58.3% | -4.5% |
 | Asian Handicap Home +0.25 | 45 | 37-8 | 82.2% | +9.0% |
 | Asian Handicap Home +0.50 | 10 | 7-3 | 70.0% | -1.7% |
 | Asian Handicap Home +0.75 | 3 | 2-1 | 66.7% | +20.0% |
-| Asian Handicap Home +1.00 | 15 | 10-3 | 66.7% | +10.5% |
+| Asian Handicap Home +1.00 | 18 | 12-3 | 66.7% | +13.2% |
 | Asian Handicap Home +1.25 | 42 | 34-8 | 81.0% | +11.6% |
 | Asian Handicap Home +1.50 | 8 | 4-4 | 50.0% | -31.9% |
 | Asian Handicap Home +1.75 | 0 | 0-0 | — | — |
@@ -258,7 +259,7 @@ Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
 | Asian Handicap Home -2.50 | 0 | 0-0 | — | — |
 | Asian Handicap Home -2.75 | 0 | 0-0 | — | — |
 | Asian Handicap Home -3.00 | 0 | 0-0 | — | — |
-| Away win | 86 | 50-36 | 58.1% | -0.4% |
+| Away win | 87 | 50-37 | 57.5% | -1.5% |
 | Both Teams to Score - Yes | 3 | 2-1 | 66.7% | +0.7% |
 | Corners Over 10.5 | 0 | 0-0 | — | — |
 | Corners Over 11.5 | 0 | 0-0 | — | — |
@@ -284,13 +285,13 @@ Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
 
 | Group | Graded | W-L | Win rate | Simulated ROI |
 |---|---:|---:|---:|---:|
-| Bundesliga | 79 | 55-23 | 69.6% | -0.0% |
+| Bundesliga | 80 | 55-24 | 68.8% | -1.3% |
 | Eredivisie | 72 | 45-27 | 62.5% | -9.6% |
 | La Liga | 103 | 70-32 | 68.0% | -1.9% |
-| Ligue 1 | 75 | 55-20 | 73.3% | +4.7% |
+| Ligue 1 | 77 | 56-21 | 72.7% | +4.1% |
 | Premier League | 116 | 78-37 | 67.2% | -0.3% |
-| Primeira Liga | 48 | 34-14 | 70.8% | +3.5% |
-| Serie A | 101 | 68-31 | 67.3% | -2.4% |
+| Primeira Liga | 49 | 35-14 | 71.4% | +3.9% |
+| Serie A | 102 | 68-31 | 66.7% | -2.3% |
 | Super Lig | 77 | 57-20 | 74.0% | +11.9% |
 | UEFA Champions League | 78 | 54-23 | 69.2% | -0.9% |
 | UEFA Europa League | 88 | 60-26 | 68.2% | -3.7% |
@@ -307,7 +308,7 @@ Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
 | 2026-W47 | 113 | 67-44 | 59.3% | +0.6% |
 | 2026-W48 | 149 | 100-49 | 67.1% | -6.0% |
 | 2026-W49 | 139 | 93-46 | 66.9% | -4.2% |
-| 2026-W50 | 46 | 28-15 | 60.9% | -2.5% |
+| 2026-W50 | 51 | 30-17 | 58.8% | -4.6% |
 
 ## Gameweeks: closing-line value first, per pick and per fixture
 
@@ -329,18 +330,18 @@ Whole-fixture 1X2 multiclass Brier (n=675): 0.5687
 | 2026-W48 | per fixture (a match's picks averaged) | 62 | -2.3% | -3.1% to -1.6% | 15% | 95 | -4.1% | -14.8% to +6.6% |
 | 2026-W49 | per pick | 59 | -1.3% | -2.1% to -0.6% | 37% | 139 | -4.2% | -14.4% to +6.1% |
 | 2026-W49 | per fixture (a match's picks averaged) | 38 | -1.3% | -2.1% to -0.5% | 24% | 85 | -2.1% | -12.6% to +8.5% |
-| 2026-W50 | per pick | 47 | -1.8% | -2.3% to -1.3% | 17% | 46 | -2.5% | -21.2% to +16.3% |
-| 2026-W50 | per fixture (a match's picks averaged) | 30 | -1.7% | -2.3% to -1.2% | 7% | 29 | -4.7% | -24.5% to +15.2% |
+| 2026-W50 | per pick | 54 | -1.7% | -2.2% to -1.3% | 19% | 51 | -4.6% | -22.0% to +12.8% |
+| 2026-W50 | per fixture (a match's picks averaged) | 35 | -1.6% | -2.2% to -1.1% | 9% | 33 | -7.1% | -25.5% to +11.3% |
 
 ## Confidence calibration of shortlisted markets
 
 | Forecast bin | Samples | Average forecast | Observed event rate (frozen probability basis) | Binary Brier |
 |---|---:|---:|---:|---:|
-| 0%–50% | 105 | 42.2% | 48.6% | 0.2531 |
+| 0%–50% | 106 | 42.2% | 48.1% | 0.2526 |
 | 50%–60% | 108 | 55.1% | 62.0% | 0.2388 |
 | 60%–70% | 127 | 65.2% | 68.5% | 0.2160 |
-| 70%–80% | 292 | 75.7% | 71.2% | 0.2048 |
-| 80%–90% | 174 | 83.5% | 78.7% | 0.1705 |
+| 70%–80% | 294 | 75.7% | 71.1% | 0.2056 |
+| 80%–90% | 176 | 83.5% | 78.4% | 0.1730 |
 | 90%–100% | 31 | 93.4% | 93.5% | 0.0582 |
 
 Calibration bins report observed outcomes against the originally
@@ -373,13 +374,13 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 2 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 1 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 38, "exchange_quotes": 0, "missing_quote_age": 38, "quote_age_over_24h": 0, "costs_recorded": 38, "bookmakers": {"Pinnacle": 38}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 38, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 41, "exchange_quotes": 0, "missing_quote_age": 41, "quote_age_over_24h": 0, "costs_recorded": 41, "bookmakers": {"Pinnacle": 41}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 41, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-**CLOSING COVERAGE LOW**: 163 of 248 graded master and cagey picks kicking off in the 7 days to 2026-12-11 have a Pinnacle close (66%; floor 80%).
+**CLOSING COVERAGE LOW**: 160 of 245 graded master and cagey picks kicking off in the 7 days to 2026-12-11 have a Pinnacle close (65%; floor 80%).
 
 Dependency versions at review: {"python": "3.14.10", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "3.14.7", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.4"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
