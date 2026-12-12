@@ -1,0 +1,360 @@
+{
+  "fixture": {
+    "away_team": "Troyes",
+    "home_team": "Brest",
+    "kickoff_utc": "2026-12-12T19:45:00+00:00",
+    "league": "Ligue 1",
+    "odds_event_id": "1641374522"
+  },
+  "observed_at_utc": "2026-12-12T19:39:31.300242+00:00",
+  "payload": {
+    "away_team": "Troyes",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-12T19:39:31Z",
+            "outcomes": [
+              {
+                "name": "Brest",
+                "price": 1.8696
+              },
+              {
+                "name": "Troyes",
+                "price": 4.31
+              },
+              {
+                "name": "Draw",
+                "price": 3.84
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-12T19:39:31Z",
+            "outcomes": [
+              {
+                "name": "Brest",
+                "point": -0.5,
+                "price": 1.8772
+              },
+              {
+                "name": "Troyes",
+                "point": 0.5,
+                "price": 2.05
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-12T19:39:31Z",
+            "outcomes": [
+              {
+                "name": "Brest",
+                "point": -1.75,
+                "price": 4.26
+              },
+              {
+                "name": "Brest",
+                "point": -1.5,
+                "price": 3.34
+              },
+              {
+                "name": "Brest",
+                "point": -1.25,
+                "price": 2.96
+              },
+              {
+                "name": "Brest",
+                "point": -1.0,
+                "price": 2.58
+              },
+              {
+                "name": "Brest",
+                "point": -0.75,
+                "price": 2.13
+              },
+              {
+                "name": "Brest",
+                "point": -0.25,
+                "price": 1.6329
+              },
+              {
+                "name": "Brest",
+                "point": 0.0,
+                "price": 1.3953
+              },
+              {
+                "name": "Brest",
+                "point": 0.25,
+                "price": 1.3106
+              },
+              {
+                "name": "Brest",
+                "point": 0.5,
+                "price": 1.2577
+              },
+              {
+                "name": "Troyes",
+                "point": 1.75,
+                "price": 1.2564
+              },
+              {
+                "name": "Troyes",
+                "point": 1.5,
+                "price": 1.3663
+              },
+              {
+                "name": "Troyes",
+                "point": 1.25,
+                "price": 1.4425
+              },
+              {
+                "name": "Troyes",
+                "point": 1.0,
+                "price": 1.5618
+              },
+              {
+                "name": "Troyes",
+                "point": 0.75,
+                "price": 1.8065
+              },
+              {
+                "name": "Troyes",
+                "point": 0.25,
+                "price": 2.43
+              },
+              {
+                "name": "Troyes",
+                "point": 0.0,
+                "price": 3.22
+              },
+              {
+                "name": "Troyes",
+                "point": -0.25,
+                "price": 3.73
+              },
+              {
+                "name": "Troyes",
+                "point": -0.5,
+                "price": 4.25
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-12T19:39:31Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 2.0
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.9091
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-12T19:45:00Z",
+    "home_team": "Brest",
+    "id": "1641374522",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_france_ligue_one"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5258853831893815,
+      "selection": "home",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.84,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2510975105422416,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.31,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.22301710626837695,
+      "selection": "away",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.05,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8772,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.22,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8065,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5618,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4425,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3663,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2564,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.26,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.34,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.96,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.13,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6329,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3953,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3106,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2577,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-12T19:39:31+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
