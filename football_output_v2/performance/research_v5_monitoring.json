@@ -12,10 +12,10 @@
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 307,
-      "domestic_records": 2243,
+      "domestic_records": 2307,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 59
+      "runs": 60
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -120,9 +120,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.5454545454545454,
-      "fixtures": 36,
+      "fixtures": 38,
       "graded": 33,
-      "picks": 51,
+      "picks": 54,
       "v4_predicted_home_win": 0.5756555874481091,
       "v5_predicted_home_win": 0.5839707833037554
     },
@@ -145,9 +145,9 @@
       },
       "Super Lig": {
         "actual_home_win": 0.6875,
-        "fixtures": 16,
+        "fixtures": 18,
         "graded": 16,
-        "picks": 23,
+        "picks": 26,
         "v4_predicted_home_win": 0.5956414642881779,
         "v5_predicted_home_win": 0.6054954670914037
       }
@@ -271,8 +271,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.5676072535424652,
-        "v5_p_home": 0.553687636995013
+        "v4_p_home": 0.5676180696342709,
+        "v5_p_home": 0.5536989633375128
       },
       {
         "fixture": "PSV v Go Ahead Eagles",
@@ -323,8 +323,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.46408444484830924,
-        "v5_p_home": 0.477543983231381
+        "v4_p_home": 0.4641066803902415,
+        "v5_p_home": 0.47756842212835415
       },
       {
         "fixture": "Academico de Viseu v Alverca",
@@ -570,6 +570,19 @@
         "v5_p_home": 0.458179255862647
       },
       {
+        "fixture": "Goztepe v Torku Konyaspor",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-13T13:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Home win"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.4699561452225373,
+        "v5_p_home": 0.47073368854226094
+      },
+      {
         "fixture": "Kasimpasa SK v Alanyaspor",
         "graded": true,
         "home_won": true,
@@ -582,6 +595,20 @@
         "picks": 2,
         "v4_p_home": 0.5337766610889291,
         "v5_p_home": 0.5429318796089154
+      },
+      {
+        "fixture": "Kocaelispor v Genclerbirligi SK",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-13T10:30:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home +0.00",
+          "Home win"
+        ],
+        "picks": 2,
+        "v4_p_home": 0.5420492952788943,
+        "v5_p_home": 0.6222108009128766
       },
       {
         "fixture": "Samsunspor v Genclerbirligi SK",

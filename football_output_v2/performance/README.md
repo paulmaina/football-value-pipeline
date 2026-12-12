@@ -17,10 +17,10 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 383 | -1.9% | -2.3% to -1.5% | 28% | 844 | -0.4% | -4.9% to +4.1% |
-| per fixture (a match's picks averaged) | 244 | -1.9% | -2.4% to -1.4% | 21% | 455 | +0.1% | -4.8% to +5.0% |
+| per pick | 386 | -1.9% | -2.3% to -1.5% | 27% | 844 | -0.4% | -4.9% to +4.1% |
+| per fixture (a match's picks averaged) | 247 | -1.9% | -2.4% to -1.4% | 21% | 455 | +0.1% | -4.8% to +5.0% |
 
-892 picks on 488 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
+904 picks on 496 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Research v5 (C6) rollback check
 
@@ -38,8 +38,8 @@ C6 was too confident on these leagues' home sides in the holdout (home slope 0.7
 |---|---|---|---|---|---|---|
 | Eredivisie | 13 | 17 | 10 | 59.5% | 58.4% | 40.0% |
 | Primeira Liga | 7 | 11 | 7 | 51.9% | 51.7% | 42.9% |
-| Super Lig | 16 | 23 | 16 | 60.5% | 59.6% | 68.8% |
-| All three | 36 | 51 | 33 | 58.4% | 57.6% | 54.5% |
+| Super Lig | 18 | 26 | 16 | 60.5% | 59.6% | 68.8% |
+| All three | 38 | 54 | 33 | 58.4% | 57.6% | 54.5% |
 
 ## Research v6 (CE3n, UCL/UEL) rollback check
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 59 | 2243 | 0 | 307 | 0 | 0 |
+| 60 | 2307 | 0 | 307 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -85,7 +85,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 |---|---:|---:|---:|---:|
 | All selections | 844 | 579-256 | 68.6% | -0.4% |
 
-Unsettled / unverified entries: **48**.
+Unsettled / unverified entries: **60**.
 Whole-fixture 1X2 multiclass Brier (n=680): 0.5704
 
 ## First-prediction reference — historical comparison
@@ -176,6 +176,7 @@ Whole-fixture 1X2 multiclass Brier (n=680): 0.5704
 | 2026-12-11T08:14:40.384266+00:00 | 0 | 0-0 | — | — |
 | 2026-12-11T18:30:20.161889+00:00 | 7 | 3-3 | 42.9% | -26.7% |
 | 2026-12-12T06:16:14.552344+00:00 | 0 | 0-0 | — | — |
+| 2026-12-12T13:33:10.820197+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -330,8 +331,8 @@ Whole-fixture 1X2 multiclass Brier (n=680): 0.5704
 | 2026-W48 | per fixture (a match's picks averaged) | 62 | -2.3% | -3.1% to -1.6% | 15% | 95 | -4.1% | -14.8% to +6.6% |
 | 2026-W49 | per pick | 59 | -1.3% | -2.1% to -0.6% | 37% | 139 | -4.2% | -14.4% to +6.1% |
 | 2026-W49 | per fixture (a match's picks averaged) | 38 | -1.3% | -2.1% to -0.5% | 24% | 85 | -2.1% | -12.6% to +8.5% |
-| 2026-W50 | per pick | 54 | -1.7% | -2.2% to -1.3% | 19% | 53 | -5.7% | -22.6% to +11.2% |
-| 2026-W50 | per fixture (a match's picks averaged) | 35 | -1.6% | -2.2% to -1.1% | 9% | 34 | -7.9% | -25.8% to +10.1% |
+| 2026-W50 | per pick | 57 | -1.7% | -2.1% to -1.3% | 18% | 53 | -5.7% | -22.6% to +11.2% |
+| 2026-W50 | per fixture (a match's picks averaged) | 38 | -1.6% | -2.1% to -1.1% | 8% | 34 | -7.9% | -25.8% to +10.1% |
 
 ## Confidence calibration of shortlisted markets
 
@@ -363,24 +364,24 @@ A missing, ambiguous or unverified result is **never called a win**.
 
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
-| Bundesliga | 2026-12-06 | 1640 | 6 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Bundesliga | 2026-12-11 | 1641 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | EPL | 2026-12-06 | 2040 | 6 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Eredivisie | 2026-12-06 | 1664 | 6 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-07 | 2052 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Ligue1 | 2026-12-06 | 1797 | 6 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-11 | 2053 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Ligue1 | 2026-12-11 | 1798 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | PrimeiraLiga | 2026-12-07 | 1646 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SerieA | 2026-12-07 | 2040 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SerieA | 2026-12-11 | 2041 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SuperLig | 2026-12-07 | 1876 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | UCL | 2026-12-09 | 611 | 3 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 2 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 41, "exchange_quotes": 0, "missing_quote_age": 41, "quote_age_over_24h": 0, "costs_recorded": 41, "bookmakers": {"Pinnacle": 41}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 41, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 50, "exchange_quotes": 0, "missing_quote_age": 50, "quote_age_over_24h": 0, "costs_recorded": 50, "bookmakers": {"Pinnacle": 50}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 50, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-**CLOSING COVERAGE LOW**: 163 of 248 graded master and cagey picks kicking off in the 7 days to 2026-12-12 have a Pinnacle close (66%; floor 80%).
+**CLOSING COVERAGE LOW**: 163 of 239 graded master and cagey picks kicking off in the 7 days to 2026-12-12 have a Pinnacle close (68%; floor 80%).
 
 Dependency versions at review: {"python": "3.14.10", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "3.14.7", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.4"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
