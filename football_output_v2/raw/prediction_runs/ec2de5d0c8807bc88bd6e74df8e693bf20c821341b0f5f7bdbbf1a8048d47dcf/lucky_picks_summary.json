@@ -1,0 +1,126 @@
+{
+  "version": "lucky-picks-v2",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-12T06:16:14.552344+00:00",
+  "master_version": "master-market-ratio-v1-live-v19",
+  "seed": "2fa171dff737d626cc28b032e4e20bac7dd0558200b530c9c5c787730b405282",
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 15,
+  "master_picks_by_group": {
+    "asian_handicap": 10,
+    "other": 5
+  },
+  "drawn": 6,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 8.0,
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "league": "Bundesliga",
+      "home_team": "Borussia Dortmund",
+      "away_team": "Augsburg",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2433,
+      "weight": 2.0,
+      "facts_for": [
+        "xi_value"
+      ]
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "league": "Serie A",
+      "home_team": "Como",
+      "away_team": "Bologna",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2326,
+      "weight": 2.0,
+      "facts_for": [
+        "xi_value"
+      ]
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 5.0,
+      "kickoff_utc": "2026-12-12T17:00:00+00:00",
+      "league": "Serie A",
+      "home_team": "Lecce",
+      "away_team": "Sassuolo",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2247,
+      "weight": 2.0,
+      "facts_for": [
+        "xi_value"
+      ]
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "league": "Ligue 1",
+      "home_team": "Le Havre",
+      "away_team": "Le Mans",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2433,
+      "weight": 2.0,
+      "facts_for": [
+        "xi_value"
+      ]
+    },
+    {
+      "draw_order": 5,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 14.0,
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "league": "Premier League",
+      "home_team": "Manchester City",
+      "away_team": "Chelsea",
+      "market": "Home win",
+      "offered_decimal_odds": 1.641,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 6,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 13.0,
+      "kickoff_utc": "2026-12-12T20:00:00+00:00",
+      "league": "La Liga",
+      "home_team": "Real Betis",
+      "away_team": "Real Racing Club de Santander",
+      "market": "Home win",
+      "offered_decimal_odds": 1.5,
+      "weight": 1.0,
+      "facts_for": []
+    }
+  ]
+}

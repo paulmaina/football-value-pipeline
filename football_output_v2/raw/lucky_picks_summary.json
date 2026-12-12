@@ -1,9 +1,9 @@
 {
   "version": "lucky-picks-v2",
   "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
-  "generated_at_utc": "2026-12-11T22:29:02.509261+00:00",
+  "generated_at_utc": "2026-12-12T06:16:14.552344+00:00",
   "master_version": "master-market-ratio-v1-live-v19",
-  "seed": "ca2f5ddb39ba80a0b6fde5556fddb02a8d6ca33d6e027302783bece12add9b27",
+  "seed": "2fa171dff737d626cc28b032e4e20bac7dd0558200b530c9c5c787730b405282",
   "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
   "picks_wanted": {
     "asian_handicap": 4,
@@ -29,16 +29,16 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 4.0,
-      "kickoff_utc": "2026-12-12T14:00:00+00:00",
-      "league": "Serie A",
-      "home_team": "Cagliari",
-      "away_team": "Venezia",
-      "market": "Asian Handicap Home +1.00",
-      "offered_decimal_odds": 1.2404,
+      "master_rank": 8.0,
+      "kickoff_utc": "2026-12-12T14:30:00+00:00",
+      "league": "Bundesliga",
+      "home_team": "Borussia Dortmund",
+      "away_team": "Augsburg",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2433,
       "weight": 2.0,
       "facts_for": [
-        "referee"
+        "xi_value"
       ]
     },
     {
@@ -46,16 +46,16 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 6.0,
-      "kickoff_utc": "2026-12-12T15:30:00+00:00",
-      "league": "Primeira Liga",
-      "home_team": "Estoril",
-      "away_team": "Santa Clara",
-      "market": "Asian Handicap Home +1.00",
-      "offered_decimal_odds": 1.2404,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "league": "Serie A",
+      "home_team": "Como",
+      "away_team": "Bologna",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2326,
       "weight": 2.0,
       "facts_for": [
-        "referee"
+        "xi_value"
       ]
     },
     {
@@ -63,28 +63,30 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 10.0,
-      "kickoff_utc": "2026-12-12T15:30:00+00:00",
-      "league": "Eredivisie",
-      "home_team": "FC Utrecht",
-      "away_team": "Fortuna Sittard",
-      "market": "Asian Handicap Home +0.00",
-      "offered_decimal_odds": 1.2915,
-      "weight": 1.0,
-      "facts_for": []
+      "master_rank": 5.0,
+      "kickoff_utc": "2026-12-12T17:00:00+00:00",
+      "league": "Serie A",
+      "home_team": "Lecce",
+      "away_team": "Sassuolo",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2247,
+      "weight": 2.0,
+      "facts_for": [
+        "xi_value"
+      ]
     },
     {
       "draw_order": 4,
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 1.0,
-      "kickoff_utc": "2026-12-12T13:00:00+00:00",
-      "league": "La Liga",
-      "home_team": "Levante",
-      "away_team": "Alaves",
-      "market": "Asian Handicap Away +1.00",
-      "offered_decimal_odds": 1.2045,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "league": "Ligue 1",
+      "home_team": "Le Havre",
+      "away_team": "Le Mans",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2433,
       "weight": 2.0,
       "facts_for": [
         "xi_value"
@@ -95,13 +97,13 @@
       "group": "other",
       "place": "other",
       "filled_from_other_group": false,
-      "master_rank": 12.0,
-      "kickoff_utc": "2026-12-12T16:15:00+00:00",
-      "league": "Ligue 1",
-      "home_team": "Paris Saint-Germain",
-      "away_team": "Paris FC",
+      "master_rank": 14.0,
+      "kickoff_utc": "2026-12-12T17:30:00+00:00",
+      "league": "Premier League",
+      "home_team": "Manchester City",
+      "away_team": "Chelsea",
       "market": "Home win",
-      "offered_decimal_odds": 1.4651,
+      "offered_decimal_odds": 1.641,
       "weight": 1.0,
       "facts_for": []
     },
