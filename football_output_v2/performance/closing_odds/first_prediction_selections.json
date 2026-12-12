@@ -147719,13 +147719,25 @@
     "chance_of_positive_return": "0.5989858971141677",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.4878,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "be18f5bd58438b6d96a6d9402aa5ea1cf9c576599dbed4093e5f46b2f20c154d",
+        "observed_at_utc": "2026-12-12T14:54:20.733745+00:00",
+        "offered_price_clv": -0.02097056055921498,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 339.266255,
+        "selection": "Asian Handicap Home +0.00",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-12T14:54:20+00:00"
       }
     },
     "corrected_cagey_score": "0.35213692566315313",
@@ -147930,13 +147942,25 @@
     "chance_of_positive_return": "0.6115981892724582",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.3279,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "12832e80231912e53db24ae1b1b1d97bcd68b01b11d795b837d7826d5b4de278",
+        "observed_at_utc": "2026-12-12T14:54:20.636754+00:00",
+        "offered_price_clv": -0.003238195647262576,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 339.363246,
+        "selection": "Asian Handicap Home +1.00",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-12T14:54:20+00:00"
       }
     },
     "corrected_cagey_score": "0.34178127050065193",
@@ -148575,13 +148599,25 @@
     "chance_of_positive_return": "0.5786259522993031",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.4878,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "c084ab39647952cbe9c839617ab42a9bc1f4ea45a0f965dc41343144af54f7ae",
+        "observed_at_utc": "2026-12-12T14:54:20.686778+00:00",
+        "offered_price_clv": 0.025877134023390314,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 339.313222,
+        "selection": "Asian Handicap Away +0.00",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-12T14:54:20+00:00"
       }
     },
     "corrected_cagey_score": "0.35395553951069064",
@@ -151812,13 +151848,25 @@
     "chance_of_positive_return": "0.5989858971141677",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 2.01,
+        "devig_method": "power_complete_1x2",
+        "fair_close_ev": -0.044687030377446035,
+        "fair_probability": 0.4870318478830252,
+        "observation_sha256": "be18f5bd58438b6d96a6d9402aa5ea1cf9c576599dbed4093e5f46b2f20c154d",
+        "observed_at_utc": "2026-12-12T14:54:20.733745+00:00",
+        "offered_price_clv": null,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 339.266255,
+        "selection": "home",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-12T14:54:20+00:00"
       }
     },
     "corrected_cagey_score": "0.35213692566315313",
