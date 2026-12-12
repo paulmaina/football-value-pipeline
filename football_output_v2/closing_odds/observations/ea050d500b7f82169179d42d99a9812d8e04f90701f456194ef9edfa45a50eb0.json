@@ -1,0 +1,364 @@
+{
+  "fixture": {
+    "away_team": "Barcelona",
+    "home_team": "Malaga",
+    "kickoff_utc": "2026-12-12T17:30:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1641364780"
+  },
+  "observed_at_utc": "2026-12-12T17:24:43.645455+00:00",
+  "payload": {
+    "away_team": "Barcelona",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-12T17:24:35Z",
+            "outcomes": [
+              {
+                "name": "Malaga",
+                "price": 19.0
+              },
+              {
+                "name": "Barcelona",
+                "price": 1.13
+              },
+              {
+                "name": "Draw",
+                "price": 10.25
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-12T17:24:35Z",
+            "outcomes": [
+              {
+                "name": "Malaga",
+                "point": 2.5,
+                "price": 2.0
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.5,
+                "price": 1.91
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-12T17:24:35Z",
+            "outcomes": [
+              {
+                "name": "Malaga",
+                "point": 1.5,
+                "price": 3.3
+              },
+              {
+                "name": "Malaga",
+                "point": 1.75,
+                "price": 2.98
+              },
+              {
+                "name": "Malaga",
+                "point": 2.0,
+                "price": 2.67
+              },
+              {
+                "name": "Malaga",
+                "point": 2.25,
+                "price": 2.24
+              },
+              {
+                "name": "Malaga",
+                "point": 2.75,
+                "price": 1.78
+              },
+              {
+                "name": "Malaga",
+                "point": 3.0,
+                "price": 1.58
+              },
+              {
+                "name": "Malaga",
+                "point": 3.25,
+                "price": 1.47
+              },
+              {
+                "name": "Malaga",
+                "point": 3.5,
+                "price": 1.39
+              },
+              {
+                "name": "Barcelona",
+                "point": -1.5,
+                "price": 1.34
+              },
+              {
+                "name": "Barcelona",
+                "point": -1.75,
+                "price": 1.4
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.0,
+                "price": 1.5
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.25,
+                "price": 1.7
+              },
+              {
+                "name": "Barcelona",
+                "point": -2.75,
+                "price": 2.11
+              },
+              {
+                "name": "Barcelona",
+                "point": -3.0,
+                "price": 2.44
+              },
+              {
+                "name": "Barcelona",
+                "point": -3.25,
+                "price": 2.7
+              },
+              {
+                "name": "Barcelona",
+                "point": -3.5,
+                "price": 2.99
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-12T17:24:35Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 4.0,
+                "price": 1.81
+              },
+              {
+                "name": "Under",
+                "point": 4.0,
+                "price": 2.1
+              }
+            ]
+          },
+          {
+            "key": "draw_no_bet",
+            "last_update": "2026-12-12T17:24:29Z",
+            "outcomes": [
+              {
+                "name": "Malaga",
+                "price": 17.83
+              },
+              {
+                "name": "Barcelona",
+                "price": 1.03
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-12T17:30:00Z",
+    "home_team": "Malaga",
+    "id": "1641364780",
+    "odds_provider": "the-odds-api",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.03,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-12T17:24:29+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 17.83,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-12T17:24:29+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 19.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.041903012513202664,
+      "selection": "home",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 10.25,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.08147527865892135,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.13,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.876621708827876,
+      "selection": "away",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.91,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.50",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.50",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.99,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -3.50",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -3.25",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -3.00",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.75",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.25",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.00",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.34,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.98,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.67,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.00",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.24,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.25",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.78,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.75",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +3.00",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.47,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +3.25",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.39,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +3.50",
+      "updated_at_utc": "2026-12-12T17:24:35+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
