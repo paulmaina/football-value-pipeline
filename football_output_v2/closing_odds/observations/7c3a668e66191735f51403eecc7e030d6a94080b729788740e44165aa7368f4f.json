@@ -1,0 +1,364 @@
+{
+  "fixture": {
+    "away_team": "Sassuolo",
+    "home_team": "Lecce",
+    "kickoff_utc": "2026-12-12T17:00:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1641392677"
+  },
+  "observed_at_utc": "2026-12-12T16:54:27.558334+00:00",
+  "payload": {
+    "away_team": "Sassuolo",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-12T16:54:15Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "price": 2.8
+              },
+              {
+                "name": "Sassuolo",
+                "price": 2.74
+              },
+              {
+                "name": "Draw",
+                "price": 3.31
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-12T16:54:15Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "point": 0.0,
+                "price": 1.99
+              },
+              {
+                "name": "Sassuolo",
+                "point": 0.0,
+                "price": 1.93
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-12T16:54:15Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "point": -1.0,
+                "price": 4.82
+              },
+              {
+                "name": "Lecce",
+                "point": -0.75,
+                "price": 3.43
+              },
+              {
+                "name": "Lecce",
+                "point": -0.5,
+                "price": 2.79
+              },
+              {
+                "name": "Lecce",
+                "point": -0.25,
+                "price": 2.39
+              },
+              {
+                "name": "Lecce",
+                "point": 0.25,
+                "price": 1.68
+              },
+              {
+                "name": "Lecce",
+                "point": 0.5,
+                "price": 1.52
+              },
+              {
+                "name": "Lecce",
+                "point": 0.75,
+                "price": 1.37
+              },
+              {
+                "name": "Lecce",
+                "point": 1.0,
+                "price": 1.23
+              },
+              {
+                "name": "Sassuolo",
+                "point": 1.0,
+                "price": 1.22
+              },
+              {
+                "name": "Sassuolo",
+                "point": 0.75,
+                "price": 1.35
+              },
+              {
+                "name": "Sassuolo",
+                "point": 0.5,
+                "price": 1.5
+              },
+              {
+                "name": "Sassuolo",
+                "point": 0.25,
+                "price": 1.65
+              },
+              {
+                "name": "Sassuolo",
+                "point": -0.25,
+                "price": 2.33
+              },
+              {
+                "name": "Sassuolo",
+                "point": -0.5,
+                "price": 2.72
+              },
+              {
+                "name": "Sassuolo",
+                "point": -0.75,
+                "price": 3.33
+              },
+              {
+                "name": "Sassuolo",
+                "point": -1.0,
+                "price": 4.65
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-12T16:54:15Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.92
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.99
+              }
+            ]
+          },
+          {
+            "key": "draw_no_bet",
+            "last_update": "2026-12-12T16:54:04Z",
+            "outcomes": [
+              {
+                "name": "Lecce",
+                "price": 1.96
+              },
+              {
+                "name": "Sassuolo",
+                "price": 1.91
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-12T17:00:00Z",
+    "home_team": "Lecce",
+    "id": "1641392677",
+    "odds_provider": "the-odds-api",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.93,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.99,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.8,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3490209663304062,
+      "selection": "home",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.31,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.29414261845486567,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.74,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.35683641521472814,
+      "selection": "away",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.65,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.72,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.65,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.35,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.22,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.79,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.39,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.68,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.52,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.37,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.23,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.92,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5092597047415571,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.99,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.4907402952584428,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-12T16:54:15+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
