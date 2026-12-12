@@ -22,13 +22,13 @@ Closing coverage: 163 of 248 graded master and cagey picks kicking off in the 7 
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 2461 captured recommendations; 2367 graded; 405 distinct fixtures.
-cagey: 1924 captured recommendations; 1831 graded; 365 distinct fixtures.
+value: 2502 captured recommendations; 2367 graded; 405 distinct fixtures.
+cagey: 1965 captured recommendations; 1831 graded; 365 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 324 graded picks with mean CLV -1.99% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-12T00:44:23.078683+00:00. Frozen v27 picks: 809.
+Reviewed 2026-12-12T06:17:36.492060+00:00. Frozen v27 picks: 809.
 
 **Mean CLV vs Pinnacle close:** -1.99% ± 0.42% (n=324). **Flat-stake profit per bet:** -0.77% ± 5.00% (n=761).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -148,7 +148,7 @@ By labels:
 
 ## Market ratio (live since 7 Dec 2026): rollback check
 
-The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (13 of 13 runs replayed).
+The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (14 of 14 runs replayed).
 
 Rollback rule (Paul, 7 Dec 2026): Each weekly report replays today's previous master (master-new-fill-rule-v4, ratio off) from the same frozen inputs as every run the ratio master made (the run's recorded decision rows, its frozen predictions, cagey settings and totals-line switch), grades both lists the same way and, after at least 150 graded matches over at least 3 calendar weeks on each list, compares ratio minus previous: flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks for both), 95% interval. If either interval is entirely below zero, the report says ROLLBACK TRIGGERED at the top. Nothing switches automatically: Paul decides, and rolling back is setting market_ratio to "off".
 
@@ -179,7 +179,7 @@ Six picks drawn at random from each run's master (4 Asian handicap, 2 home win /
 
 Live rule local-research-no-loss-120-200-v1 since Phase 12 step A4; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
 
-Status: **collecting (31 of 150 graded fixtures, 1 of 3 weeks)**. Runs: {'runs': 12}.
+Status: **collecting (31 of 150 graded fixtures, 1 of 3 weeks)**. Runs: {'runs': 13}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -192,7 +192,7 @@ Live minus v3, points (week-resampled 95%): no-loss rate +0.0; strict win rate -
 
 C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
 
-Status: **collecting (45 of 150 graded picks, 1 of 3 weeks)**. Runs: {'runs': 11}.
+Status: **collecting (45 of 150 graded picks, 1 of 3 weeks)**. Runs: {'runs': 12}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -213,16 +213,16 @@ Level by line family (forecast minus observed no-loss rate, points; report only)
 
 ### Research view: C6S2 everywhere against C6 replayed (report only)
 
-Runs recorded under the research view: 10. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
+Runs recorded under the research view: 11. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
 
-Master picks: 120 (41 priced by C6S2; gap check changed on 14).
+Master picks: 135 (55 priced by C6S2; gap check changed on 19).
 
 | research view | agree | research too optimistic | research more pessimistic | no research check | both agree | inspection flag | mean gap (points) |
 |---|---|---|---|---|---|---|---|
-| C6S2 (live) | 37 | 44 | 39 | 0 | 6 | 0 | +0.1 |
-| C6 (replayed) | 43 | 42 | 35 | 0 | 5 | 0 | +0.1 |
+| C6S2 (live) | 42 | 48 | 45 | 0 | 8 | 0 | -0.0 |
+| C6 (replayed) | 53 | 43 | 39 | 0 | 8 | 0 | -0.0 |
 
-Value-list advisory stakes on 173 picks: C6S2 100.00 units (110 staked), C6 replayed 100.00 units (97 staked); 64 picks staked differently, 14.12 units of absolute difference.
+Value-list advisory stakes on 214 picks: C6S2 110.00 units (140 staked), C6 replayed 110.00 units (118 staked); 94 picks staked differently, 20.53 units of absolute difference.
 
 ## Heads-up vs losses
 

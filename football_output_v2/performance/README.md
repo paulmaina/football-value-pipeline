@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 58 | 2176 | 0 | 307 | 0 | 0 |
+| 59 | 2243 | 0 | 307 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -175,7 +175,7 @@ Whole-fixture 1X2 multiclass Brier (n=680): 0.5704
 | 2026-12-10T17:13:26.005761+00:00 | 12 | 8-2 | 66.7% | +14.7% |
 | 2026-12-11T08:14:40.384266+00:00 | 0 | 0-0 | — | — |
 | 2026-12-11T18:30:20.161889+00:00 | 7 | 3-3 | 42.9% | -26.7% |
-| 2026-12-11T22:29:02.509261+00:00 | 0 | 0-0 | — | — |
+| 2026-12-12T06:16:14.552344+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
