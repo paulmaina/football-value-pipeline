@@ -1,14 +1,14 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 192,
+      "matches_scored": 198,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.002698021511216781,
+    "d_pow2_minus_d_log_loss": 0.002693998006450291,
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 307,
@@ -19,14 +19,14 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.001801217710220462,
+      -0.0012252557781806386,
       0.006774870503849506
     ],
     "log_loss": {
-      "D": 0.9062877664849839,
-      "D_pow2": 0.9089857879962007
+      "D": 0.9077893679414336,
+      "D_pow2": 0.9104833659478839
     },
-    "matches": 192,
+    "matches": 198,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 4
@@ -738,7 +738,7 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 245,
+      "matches_scored": 251,
       "no_in_scope_ah_offer": 5,
       "offer_excluded:older than 24h before kickoff": 16,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
@@ -746,16 +746,16 @@
     "eligible": true,
     "interval_95": [
       -0.0025365413134920676,
-      0.011381428311578717
+      0.015604200267271507
     ],
     "log_loss": {
-      "v4": 0.9385691478342718,
-      "v5": 0.94085910123524
+      "v4": 0.9403106618634571,
+      "v5": 0.9437712896081952
     },
-    "matches": 245,
+    "matches": 251,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.002289953400968187,
+    "v5_minus_v4_log_loss": 0.003460627744738126,
     "weeks": 4
   },
   "ucl_live_check": {
