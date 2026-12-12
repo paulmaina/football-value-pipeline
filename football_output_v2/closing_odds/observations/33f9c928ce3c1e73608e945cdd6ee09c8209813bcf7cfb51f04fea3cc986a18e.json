@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Alaves",
+    "home_team": "Levante",
+    "kickoff_utc": "2026-12-12T13:00:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1641331803"
+  },
+  "observed_at_utc": "2026-12-12T12:54:23.304026+00:00",
+  "payload": {
+    "away_team": "Alaves",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-12T12:54:23Z",
+            "outcomes": [
+              {
+                "name": "Levante",
+                "price": 2.8
+              },
+              {
+                "name": "Alaves",
+                "price": 2.62
+              },
+              {
+                "name": "Draw",
+                "price": 3.43
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-12T12:54:23Z",
+            "outcomes": [
+              {
+                "name": "Levante",
+                "point": 0.0,
+                "price": 2.02
+              },
+              {
+                "name": "Alaves",
+                "point": 0.0,
+                "price": 1.885
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-12T12:54:23Z",
+            "outcomes": [
+              {
+                "name": "Levante",
+                "point": -1.0,
+                "price": 4.9
+              },
+              {
+                "name": "Levante",
+                "point": -0.75,
+                "price": 3.44
+              },
+              {
+                "name": "Levante",
+                "point": -0.5,
+                "price": 2.79
+              },
+              {
+                "name": "Levante",
+                "point": -0.25,
+                "price": 2.4
+              },
+              {
+                "name": "Levante",
+                "point": 0.25,
+                "price": 1.7092
+              },
+              {
+                "name": "Levante",
+                "point": 0.5,
+                "price": 1.5435
+              },
+              {
+                "name": "Levante",
+                "point": 0.75,
+                "price": 1.3846
+              },
+              {
+                "name": "Levante",
+                "point": 1.0,
+                "price": 1.2353
+              },
+              {
+                "name": "Alaves",
+                "point": 1.0,
+                "price": 1.2045
+              },
+              {
+                "name": "Alaves",
+                "point": 0.75,
+                "price": 1.3413
+              },
+              {
+                "name": "Alaves",
+                "point": 0.5,
+                "price": 1.4854
+              },
+              {
+                "name": "Alaves",
+                "point": 0.25,
+                "price": 1.6289
+              },
+              {
+                "name": "Alaves",
+                "point": -0.25,
+                "price": 2.25
+              },
+              {
+                "name": "Alaves",
+                "point": -0.5,
+                "price": 2.61
+              },
+              {
+                "name": "Alaves",
+                "point": -0.75,
+                "price": 3.19
+              },
+              {
+                "name": "Alaves",
+                "point": -1.0,
+                "price": 4.43
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-12T12:54:23Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.9434
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.9434
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-12T13:00:00Z",
+    "home_team": "Levante",
+    "id": "1641331803",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.8,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.346935725418868,
+      "selection": "home",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.43,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2815988196464963,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.62,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3714654549346357,
+      "selection": "away",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.885,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.61,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4854,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3413,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2045,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.9,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.79,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.4,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7092,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3846,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2353,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9434,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9434,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-12T12:54:23+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
