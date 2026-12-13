@@ -218,16 +218,16 @@
   "both_tiers_profit_by": {
     "balanced": {
       "no": {
-        "mean": -0.02546299911268855,
-        "n": 1127,
-        "positive_share": 0.6459627329192547,
-        "standard_error": 0.02039845600437759
+        "mean": -0.027720490367775828,
+        "n": 1142,
+        "positive_share": 0.6444833625218914,
+        "standard_error": 0.020266579291434484
       },
       "yes": {
-        "mean": 0.05295607734806631,
-        "n": 362,
-        "positive_share": 0.7016574585635359,
-        "standard_error": 0.03176720685073035
+        "mean": 0.04948058510638298,
+        "n": 376,
+        "positive_share": 0.7021276595744681,
+        "standard_error": 0.031191508701226063
       }
     },
     "bookmaker": {
@@ -238,18 +238,18 @@
         "standard_error": 0.04137252119459338
       },
       "Pinnacle": {
-        "mean": -0.02289230152365677,
-        "n": 1247,
-        "positive_share": 0.6423416198877305,
-        "standard_error": 0.018979103423186056
+        "mean": -0.02513487460815047,
+        "n": 1276,
+        "positive_share": 0.6418495297805643,
+        "standard_error": 0.018751429907786363
       }
     },
     "cagey_tier_rule": {
       "n/a": {
-        "mean": -0.01179297820823244,
-        "n": 826,
-        "positive_share": 0.6694915254237288,
-        "standard_error": 0.02438899681958722
+        "mean": -0.013715576694411417,
+        "n": 841,
+        "positive_share": 0.6682520808561236,
+        "standard_error": 0.024137236757724227
       },
       "narrow-63-flagged-v2": {
         "mean": 0.14285714285714288,
@@ -258,10 +258,10 @@
         "standard_error": 0.06034481418182889
       },
       "no-loss-market-reference-120-200-v6": {
-        "mean": -0.017442506142506132,
-        "n": 407,
-        "positive_share": 0.6167076167076168,
-        "standard_error": 0.031457230477904774
+        "mean": -0.020975534441805218,
+        "n": 421,
+        "positive_share": 0.6175771971496437,
+        "standard_error": 0.03097951868400797
       },
       "no-loss-market-reference-v5": {
         "mean": 0.025355020080321287,
@@ -272,34 +272,34 @@
     },
     "corrected_cagey_quintile": {
       "Q1 cagiest": {
-        "mean": 0.03055673076923078,
-        "n": 260,
-        "positive_share": 0.6653846153846154,
-        "standard_error": 0.042306495834316615
+        "mean": 0.03474185606060606,
+        "n": 264,
+        "positive_share": 0.6704545454545454,
+        "standard_error": 0.04171782189302268
       },
       "Q2": {
-        "mean": 0.001100000000000012,
-        "n": 275,
-        "positive_share": 0.6654545454545454,
-        "standard_error": 0.04004032352718832
+        "mean": 0.00604659498207887,
+        "n": 279,
+        "positive_share": 0.6702508960573477,
+        "standard_error": 0.039542396928778506
       },
       "Q3": {
-        "mean": 0.026330918727915188,
-        "n": 283,
-        "positive_share": 0.6713780918727915,
-        "standard_error": 0.039092620856597746
+        "mean": 0.02186289198606271,
+        "n": 287,
+        "positive_share": 0.6689895470383276,
+        "standard_error": 0.03892388114349678
       },
       "Q4": {
-        "mean": -0.024570411985018723,
-        "n": 267,
-        "positive_share": 0.6404494382022472,
-        "standard_error": 0.04134382301970506
+        "mean": -0.04490693430656934,
+        "n": 274,
+        "positive_share": 0.6277372262773723,
+        "standard_error": 0.041216365910961186
       },
       "Q5 most open": {
-        "mean": -0.06169430147058824,
-        "n": 272,
-        "positive_share": 0.6654411764705882,
-        "standard_error": 0.03692849178319245
+        "mean": -0.05672570921985816,
+        "n": 282,
+        "positive_share": 0.6666666666666666,
+        "standard_error": 0.036209975419345654
       },
       "n/a": {
         "mean": -0.01427613636363638,
@@ -310,10 +310,10 @@
     },
     "even_odds": {
       "no": {
-        "mean": -0.01079996389891697,
-        "n": 1385,
-        "positive_share": 0.6555956678700361,
-        "standard_error": 0.017954007610994898
+        "mean": -0.013071676096181043,
+        "n": 1414,
+        "positive_share": 0.6548797736916548,
+        "standard_error": 0.017761826604638837
       },
       "yes": {
         "mean": 0.052223557692307694,
@@ -324,66 +324,66 @@
     },
     "high_draw": {
       "no": {
-        "mean": -0.021763041700735893,
-        "n": 1223,
-        "positive_share": 0.651676206050695,
-        "standard_error": 0.01912866024644975
+        "mean": -0.02576556982343499,
+        "n": 1246,
+        "positive_share": 0.6492776886035313,
+        "standard_error": 0.018973815663040444
       },
       "yes": {
-        "mean": 0.06424624060150376,
-        "n": 266,
-        "positive_share": 0.6954887218045113,
-        "standard_error": 0.04006076039233878
+        "mean": 0.07004338235294118,
+        "n": 272,
+        "positive_share": 0.7022058823529411,
+        "standard_error": 0.03924803264673176
       }
     },
     "low_total": {
       "no": {
-        "mean": -0.009716371367824236,
-        "n": 1411,
-        "positive_share": 0.6569808646350106,
-        "standard_error": 0.017782823552383153
+        "mean": -0.01234916550764951,
+        "n": 1438,
+        "positive_share": 0.6557719054242003,
+        "standard_error": 0.017618527373090533
       },
       "yes": {
-        "mean": 0.05362948717948717,
-        "n": 78,
-        "positive_share": 0.7051282051282052,
-        "standard_error": 0.07316899219576763
+        "mean": 0.058824999999999995,
+        "n": 80,
+        "positive_share": 0.7125,
+        "standard_error": 0.0714229302589312
       }
     },
     "policy": {
       "v28": {
-        "mean": -0.006398052384150435,
-        "n": 1489,
-        "positive_share": 0.6595030221625252,
-        "standard_error": 0.017280093270630428
+        "mean": -0.008598221343873518,
+        "n": 1518,
+        "positive_share": 0.6587615283267457,
+        "standard_error": 0.017108866519925523
       }
     },
     "price_flag": {
       "below fair": {
-        "mean": -0.006242901716068633,
-        "n": 641,
-        "positive_share": 0.6443057722308893,
-        "standard_error": 0.024643910518652126
+        "mean": -0.009204587155963295,
+        "n": 654,
+        "positive_share": 0.6437308868501529,
+        "standard_error": 0.024449099630741603
       },
       "n/a": {
-        "mean": -0.01179297820823244,
-        "n": 826,
-        "positive_share": 0.6694915254237288,
-        "standard_error": 0.02438899681958722
+        "mean": -0.013715576694411417,
+        "n": 841,
+        "positive_share": 0.6682520808561236,
+        "standard_error": 0.024137236757724227
       },
       "value": {
-        "mean": 0.19163636363636363,
-        "n": 22,
-        "positive_share": 0.7272727272727273,
-        "standard_error": 0.1159779674824562
+        "mean": 0.1957608695652174,
+        "n": 23,
+        "positive_share": 0.7391304347826086,
+        "standard_error": 0.11089751112571766
       }
     },
     "qualified_only_by_correction": {
       "no": {
-        "mean": -0.006398052384150435,
-        "n": 1489,
-        "positive_share": 0.6595030221625252,
-        "standard_error": 0.017280093270630428
+        "mean": -0.008598221343873518,
+        "n": 1518,
+        "positive_share": 0.6587615283267457,
+        "standard_error": 0.017108866519925523
       }
     },
     "reference_type": {
@@ -394,10 +394,10 @@
         "standard_error": 0.04872899180537913
       },
       "a": {
-        "mean": -0.008194462540716606,
-        "n": 1228,
-        "positive_share": 0.6351791530944625,
-        "standard_error": 0.01979161124381764
+        "mean": -0.010810023866348443,
+        "n": 1257,
+        "positive_share": 0.6348448687350835,
+        "standard_error": 0.01953780532499822
       },
       "b": {
         "mean": -0.0017769841269841358,
@@ -414,16 +414,16 @@
     },
     "tier": {
       "cagey": {
-        "mean": 0.00032322775263952296,
-        "n": 663,
-        "positive_share": 0.6470588235294118,
-        "standard_error": 0.024160150101524055
+        "mean": -0.00224121122599704,
+        "n": 677,
+        "positive_share": 0.6469719350073855,
+        "standard_error": 0.023946621283892203
       },
       "value": {
-        "mean": -0.01179297820823244,
-        "n": 826,
-        "positive_share": 0.6694915254237288,
-        "standard_error": 0.02438899681958722
+        "mean": -0.013715576694411417,
+        "n": 841,
+        "positive_share": 0.6682520808561236,
+        "standard_error": 0.024137236757724227
       }
     }
   },
@@ -437,10 +437,10 @@
       "standard_error": 0.001981237123585932
     },
     "profit": {
-      "mean": 0.00032322775263952296,
-      "n": 663,
-      "positive_share": 0.6470588235294118,
-      "standard_error": 0.024160150101524055
+      "mean": -0.00224121122599704,
+      "n": 677,
+      "positive_share": 0.6469719350073855,
+      "standard_error": 0.023946621283892203
     }
   },
   "cagey_tier_active_rule": "no-loss-market-reference-120-200-v6",
@@ -448,10 +448,10 @@
   "cagey_tier_review": false,
   "cagey_tier_review_rule": ">= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false",
   "cagey_tier_roi": {
-    "mean": 0.17514285714285713,
-    "n": 7,
-    "positive_share": 0.8571428571428571,
-    "standard_error": 0.1968335323459453
+    "mean": 0.1890625,
+    "n": 8,
+    "positive_share": 0.875,
+    "standard_error": 0.1710302196955472
   },
   "cagey_tier_roi_by_rule": {
     "narrow-63-flagged-v2": {
@@ -476,22 +476,22 @@
     },
     "no-loss-market-reference-120-200-v6": {
       "all": {
-        "mean": -0.017442506142506132,
-        "n": 407,
-        "positive_share": 0.6167076167076168,
-        "standard_error": 0.031457230477904774
+        "mean": -0.020975534441805218,
+        "n": 421,
+        "positive_share": 0.6175771971496437,
+        "standard_error": 0.03097951868400797
       },
       "below fair": {
-        "mean": -0.020812749999999998,
-        "n": 400,
-        "positive_share": 0.6125,
-        "standard_error": 0.03182276298969165
+        "mean": -0.02504406779661017,
+        "n": 413,
+        "positive_share": 0.612590799031477,
+        "standard_error": 0.03139388961522132
       },
       "value": {
-        "mean": 0.17514285714285713,
-        "n": 7,
-        "positive_share": 0.8571428571428571,
-        "standard_error": 0.1968335323459453
+        "mean": 0.1890625,
+        "n": 8,
+        "positive_share": 0.875,
+        "standard_error": 0.1710302196955472
       }
     },
     "no-loss-market-reference-v5": {
@@ -517,26 +517,26 @@
   },
   "closing_coverage": {
     "floor": 0.8,
-    "graded": 197,
+    "graded": 215,
     "lists": {
       "cagey tier": {
-        "graded": 131,
-        "share": 0.9923664122137404,
-        "with_close": 130
+        "graded": 145,
+        "share": 0.993103448275862,
+        "with_close": 144
       },
       "master": {
-        "graded": 66,
-        "share": 1.0,
-        "with_close": 66
+        "graded": 70,
+        "share": 0.9857142857142858,
+        "with_close": 69
       }
     },
     "low": false,
-    "message": "196 of 197 graded master and cagey picks kicking off in the 7 days to 2026-12-13 have a Pinnacle close (99%; floor 80%).",
-    "share": 0.9949238578680203,
+    "message": "213 of 215 graded master and cagey picks kicking off in the 7 days to 2026-12-13 have a Pinnacle close (99%; floor 80%).",
+    "share": 0.9906976744186047,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-13T20:34:48.180410+00:00",
-    "with_close": 196
+    "window_end_utc": "2026-12-13T23:01:20.864597+00:00",
+    "with_close": 213
   },
   "clv": {
     "mean": -0.018781209449786167,
@@ -781,25 +781,25 @@
   "correction_monitoring": {
     "by_quintile": {
       "Q1 cagiest": {
-        "2plus_actual": 0.3125,
+        "2plus_actual": 0.35294117647058826,
         "2plus_actual_interval": {
           "high95": 0.5,
-          "low95": 0.14285714285714285,
-          "mean": 0.3125,
-          "n": 16
+          "low95": 0.2631578947368421,
+          "mean": 0.35294117647058826,
+          "n": 17
         },
-        "2plus_corrected": 0.2726528276436263,
-        "2plus_uncorrected": 0.30878327946261996,
-        "3plus_actual": 0.0625,
+        "2plus_corrected": 0.27223747104493423,
+        "2plus_uncorrected": 0.30810756222011826,
+        "3plus_actual": 0.058823529411764705,
         "3plus_actual_interval": {
-          "high95": 0.15384615384615385,
+          "high95": 0.15,
           "low95": 0.0,
-          "mean": 0.0625,
-          "n": 16
+          "mean": 0.058823529411764705,
+          "n": 17
         },
-        "3plus_corrected": 0.08933709187482515,
-        "3plus_uncorrected": 0.10390127909126884,
-        "n": 16
+        "3plus_corrected": 0.08875263316333337,
+        "3plus_uncorrected": 0.10339347509725853,
+        "n": 17
       },
       "Q2": {
         "2plus_actual": 0.24489795918367346,
@@ -823,67 +823,67 @@
         "n": 49
       },
       "Q3": {
-        "2plus_actual": 0.26744186046511625,
+        "2plus_actual": 0.26666666666666666,
         "2plus_actual_interval": {
-          "high95": 0.35294117647058826,
+          "high95": 0.34408602150537637,
           "low95": 0.1839080459770115,
-          "mean": 0.26744186046511625,
-          "n": 86
+          "mean": 0.26666666666666666,
+          "n": 90
         },
-        "2plus_corrected": 0.3493055222753044,
-        "2plus_uncorrected": 0.3681294790962312,
-        "3plus_actual": 0.09302325581395349,
+        "2plus_corrected": 0.34939712466483164,
+        "2plus_uncorrected": 0.3678613425104989,
+        "3plus_actual": 0.08888888888888889,
         "3plus_actual_interval": {
-          "high95": 0.1568627450980392,
+          "high95": 0.14678899082568808,
           "low95": 0.034482758620689655,
-          "mean": 0.09302325581395349,
-          "n": 86
+          "mean": 0.08888888888888889,
+          "n": 90
         },
-        "3plus_corrected": 0.1375551340410086,
-        "3plus_uncorrected": 0.14540924772898206,
-        "n": 86
+        "3plus_corrected": 0.13729004139872467,
+        "3plus_uncorrected": 0.14514003023202912,
+        "n": 90
       },
       "Q4": {
-        "2plus_actual": 0.375,
+        "2plus_actual": 0.3698630136986301,
         "2plus_actual_interval": {
-          "high95": 0.4307692307692308,
-          "low95": 0.2923076923076923,
-          "mean": 0.375,
-          "n": 144
+          "high95": 0.42424242424242425,
+          "low95": 0.2922077922077922,
+          "mean": 0.3698630136986301,
+          "n": 146
         },
-        "2plus_corrected": 0.40407542010728137,
-        "2plus_uncorrected": 0.41331233562732117,
-        "3plus_actual": 0.16666666666666666,
+        "2plus_corrected": 0.404034518888632,
+        "2plus_uncorrected": 0.41317704559145846,
+        "3plus_actual": 0.1643835616438356,
         "3plus_actual_interval": {
-          "high95": 0.25,
+          "high95": 0.2413793103448276,
           "low95": 0.09523809523809523,
-          "mean": 0.16666666666666666,
-          "n": 144
+          "mean": 0.1643835616438356,
+          "n": 146
         },
-        "3plus_corrected": 0.18296064970172418,
-        "3plus_uncorrected": 0.18296630259211144,
-        "n": 144
+        "3plus_corrected": 0.18290171767828825,
+        "3plus_uncorrected": 0.18283291776366442,
+        "n": 146
       },
       "Q5 most open": {
-        "2plus_actual": 0.43636363636363634,
+        "2plus_actual": 0.43478260869565216,
         "2plus_actual_interval": {
-          "high95": 0.4666666666666667,
-          "low95": 0.4153846153846154,
-          "mean": 0.43636363636363634,
-          "n": 110
+          "high95": 0.46551724137931033,
+          "low95": 0.4142857142857143,
+          "mean": 0.43478260869565216,
+          "n": 115
         },
-        "2plus_corrected": 0.5408282177089805,
-        "2plus_uncorrected": 0.5495673100270677,
-        "3plus_actual": 0.2636363636363636,
+        "2plus_corrected": 0.5437006723820718,
+        "2plus_uncorrected": 0.5523349963615484,
+        "3plus_actual": 0.26956521739130435,
         "3plus_actual_interval": {
           "high95": 0.29213483146067415,
-          "low95": 0.234375,
-          "mean": 0.2636363636363636,
-          "n": 110
+          "low95": 0.2517985611510791,
+          "mean": 0.26956521739130435,
+          "n": 115
         },
-        "3plus_corrected": 0.3137293400141431,
-        "3plus_uncorrected": 0.3179454401907642,
-        "n": 110
+        "3plus_corrected": 0.3162743765964399,
+        "3plus_uncorrected": 0.32102579413189547,
+        "n": 115
       }
     },
     "correction_review": false,
@@ -894,43 +894,43 @@
     "fair_price_returns": {
       "corrected": {
         "high95": 0.06708409522177436,
-        "low95": 0.028133791660570312,
-        "mean": 0.04563525468142628,
-        "n": 4050
+        "low95": 0.02889659428481801,
+        "mean": 0.04575559761753172,
+        "n": 4170
       },
       "uncorrected": {
         "high95": 0.07664026002373771,
-        "low95": 0.03521260307636383,
-        "mean": 0.05391444697263411,
-        "n": 4050
+        "low95": 0.037051347300354615,
+        "mean": 0.05400240753151049,
+        "n": 4170
       }
     },
     "fixtures": {
       "eligible": 434,
       "excluded": 86,
-      "graded": 405,
-      "pending": 29
+      "graded": 417,
+      "pending": 17
     },
     "log_loss": {
       "2plus": {
-        "corrected": 0.6445432961205942,
+        "corrected": 0.6444855709595323,
         "paired_gain": {
-          "high95": 0.006958249087560425,
-          "low95": 0.0002719005240449606,
-          "mean": 0.0035519269271740966,
-          "n": 405
+          "high95": 0.006952336529188638,
+          "low95": 0.00028895904489768755,
+          "mean": 0.0034718553815167937,
+          "n": 417
         },
-        "uncorrected": 0.6480952230477683
+        "uncorrected": 0.6479574263410491
       },
       "3plus": {
-        "corrected": 0.4081830286984019,
+        "corrected": 0.40534243054590907,
         "paired_gain": {
-          "high95": 0.005628948226879683,
-          "low95": -0.0002614464263983315,
-          "mean": 0.0024954934953715325,
-          "n": 405
+          "high95": 0.005445852814879992,
+          "low95": -0.00040220496643312843,
+          "mean": 0.0022980144352434334,
+          "n": 417
         },
-        "uncorrected": 0.41067852219377343
+        "uncorrected": 0.4076404449811525
       }
     },
     "model_versions": [
@@ -962,13 +962,13 @@
           "t_stat": -8.881038325976524
         },
         "return": {
-          "independent_fixtures": 374,
-          "mean": 0.012058734402852055,
-          "median": 0.22419999999999995,
-          "n": 374,
-          "positive_share": 0.5802139037433155,
-          "standard_error": 0.02666975295803563,
-          "t_stat": 0.45215021008354495
+          "independent_fixtures": 386,
+          "mean": 0.008969861830742656,
+          "median": 0.22675,
+          "n": 386,
+          "positive_share": 0.582901554404145,
+          "standard_error": 0.026503937105734895,
+          "t_stat": 0.3384350707956429
         }
       },
       "per_pick": {
@@ -982,13 +982,13 @@
           "t_stat": -8.539992730962842
         },
         "return": {
-          "independent_fixtures": 374,
-          "mean": 0.00032322775263952296,
+          "independent_fixtures": 386,
+          "mean": -0.00224121122599704,
           "median": 0.25,
-          "n": 663,
-          "positive_share": 0.6470588235294118,
-          "standard_error": 0.02775309623248101,
-          "t_stat": 0.011646547467422079
+          "n": 677,
+          "positive_share": 0.6469719350073855,
+          "standard_error": 0.027514075688209953,
+          "t_stat": -0.08145689687687457
         }
       },
       "picks": 703
@@ -1007,13 +1007,13 @@
           "t_stat": -8.391219957352433
         },
         "return": {
-          "independent_fixtures": 264,
-          "mean": 0.03610511363636364,
+          "independent_fixtures": 268,
+          "mean": 0.0348554104477612,
           "median": 0.25805,
-          "n": 264,
-          "positive_share": 0.6856060606060606,
-          "standard_error": 0.03358071014005136,
-          "t_stat": 1.0751742141778429
+          "n": 268,
+          "positive_share": 0.6865671641791045,
+          "standard_error": 0.033340153287591164,
+          "t_stat": 1.0454484161215298
         }
       },
       "per_pick": {
@@ -1027,13 +1027,13 @@
           "t_stat": -8.391219957352433
         },
         "return": {
-          "independent_fixtures": 264,
-          "mean": 0.03610511363636364,
+          "independent_fixtures": 268,
+          "mean": 0.0348554104477612,
           "median": 0.25805,
-          "n": 264,
-          "positive_share": 0.6856060606060606,
-          "standard_error": 0.03358071014005136,
-          "t_stat": 1.0751742141778429
+          "n": 268,
+          "positive_share": 0.6865671641791045,
+          "standard_error": 0.033340153287591164,
+          "t_stat": 1.0454484161215298
         }
       },
       "picks": 281
@@ -1052,13 +1052,13 @@
           "t_stat": -8.758657477322423
         },
         "return": {
-          "independent_fixtures": 414,
-          "mean": -0.0063481682769726275,
-          "median": 0.08499999999999999,
-          "n": 414,
-          "positive_share": 0.5193236714975845,
-          "standard_error": 0.02545311117980254,
-          "t_stat": -0.24940637834521395
+          "independent_fixtures": 426,
+          "mean": -0.008317233959311426,
+          "median": 0.09083333333333335,
+          "n": 426,
+          "positive_share": 0.5211267605633803,
+          "standard_error": 0.025181322381443244,
+          "t_stat": -0.3302937722381334
         }
       },
       "per_pick": {
@@ -1072,13 +1072,13 @@
           "t_stat": -10.491321710635923
         },
         "return": {
-          "independent_fixtures": 414,
-          "mean": -0.01179297820823244,
+          "independent_fixtures": 426,
+          "mean": -0.013715576694411417,
           "median": 0.26,
-          "n": 826,
-          "positive_share": 0.6694915254237288,
-          "standard_error": 0.023626325767897898,
-          "t_stat": -0.4991456701344593
+          "n": 841,
+          "positive_share": 0.6682520808561236,
+          "standard_error": 0.023451889862632226,
+          "t_stat": -0.5848388669207228
         }
       },
       "picks": 868
@@ -1094,16 +1094,16 @@
           "positive_share": 0.1794871794871795,
           "standard_error": 0.0039301908343205875
         },
-        "no_loss_rate": 0.8857142857142857,
+        "no_loss_rate": 0.8648648648648649,
         "picks": 46,
         "profit": {
-          "mean": 0.08163714285714284,
-          "n": 35,
-          "positive_share": 0.7142857142857143,
-          "standard_error": 0.06939375593513522
+          "mean": 0.05658648648648647,
+          "n": 37,
+          "positive_share": 0.7027027027027027,
+          "standard_error": 0.07197925096861203
         },
-        "settled": 35,
-        "win_rate": 0.7142857142857143
+        "settled": 37,
+        "win_rate": 0.7027027027027027
       },
       "other": {
         "clv": {
@@ -1112,16 +1112,16 @@
           "positive_share": 0.23076923076923078,
           "standard_error": 0.010144040849925921
         },
-        "no_loss_rate": 0.5454545454545454,
+        "no_loss_rate": 0.5833333333333334,
         "picks": 13,
         "profit": {
-          "mean": -0.22219999999999995,
-          "n": 11,
-          "positive_share": 0.5454545454545454,
-          "standard_error": 0.22529369397622862
+          "mean": -0.17644999999999997,
+          "n": 12,
+          "positive_share": 0.5833333333333334,
+          "standard_error": 0.21069117119901373
         },
-        "settled": 11,
-        "win_rate": 0.5454545454545454
+        "settled": 12,
+        "win_rate": 0.5833333333333334
       }
     },
     "graded_from_utc": "2026-12-09T00:00:00+00:00",
@@ -1132,16 +1132,16 @@
         "positive_share": 0.19230769230769232,
         "standard_error": 0.003836539416440954
       },
-      "no_loss_rate": 0.8043478260869565,
+      "no_loss_rate": 0.7959183673469388,
       "picks": 59,
       "profit": {
-        "mean": 0.008980434782608696,
-        "n": 46,
-        "positive_share": 0.6739130434782609,
-        "standard_error": 0.07641226749903202
+        "mean": -0.00048367346938776076,
+        "n": 49,
+        "positive_share": 0.673469387755102,
+        "standard_error": 0.07506451088075168
       },
-      "settled": 46,
-      "win_rate": 0.6739130434782609
+      "settled": 49,
+      "win_rate": 0.673469387755102
     },
     "master_same_runs": {
       "clv": {
@@ -1150,16 +1150,16 @@
         "positive_share": 0.2222222222222222,
         "standard_error": 0.0030511197754076315
       },
-      "no_loss_rate": 0.8148148148148148,
+      "no_loss_rate": 0.8103448275862069,
       "picks": 70,
       "profit": {
-        "mean": 0.043108333333333346,
-        "n": 54,
-        "positive_share": 0.7222222222222222,
-        "standard_error": 0.07129819394193342
+        "mean": 0.03685086206896552,
+        "n": 58,
+        "positive_share": 0.7241379310344828,
+        "standard_error": 0.06912084902728803
       },
-      "settled": 54,
-      "win_rate": 0.7222222222222222
+      "settled": 58,
+      "win_rate": 0.7241379310344828
     },
     "version": "lucky-picks-v1"
   },
@@ -1169,9 +1169,9 @@
       "min_flagged_picks": 40,
       "min_graded_picks": 300
     },
-    "graded_picks": 130,
+    "graded_picks": 134,
     "note": "Expected losses: 1 - the cagey no-loss probability (Pinnacle stand-in where the cagey view is missing); riskier groups are supposed to lose more, so only actual minus expected counts. Many facts are tested at once, so one can pass by chance. A fact that passes becomes a candidate rule for Paul's decision through the release gate; nothing changes automatically.",
-    "picks_with_close": 91,
+    "picks_with_close": 94,
     "proven": [],
     "rule": "a proven warning sign needs at least 300 graded master picks in total, at least 40 in the flagged group, actual minus expected losses with a 95% interval (whole kickoff weeks resampled) entirely above zero, and actual minus expected above zero in both halves of the sample split by kickoff date",
     "status": "collecting",
@@ -1191,28 +1191,28 @@
           "warning_test": true
         },
         {
-          "difference": -1.46843405419685,
-          "expected": 3.46843405419685,
+          "difference": -0.6567595773940517,
+          "expected": 3.6567595773940518,
           "first_half": 0.0,
           "group": "absences against the pick, MIXED (amber)",
-          "high95": -1.4684340541968501,
-          "losses": 2.0,
-          "low95": -1.4684340541968501,
-          "picks": 16,
-          "second_half": -1.46843405419685,
+          "high95": -0.6567595773940518,
+          "losses": 3.0,
+          "low95": -0.6567595773940518,
+          "picks": 17,
+          "second_half": -0.6567595773940517,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": 0.331775229528979,
-          "expected": 0.668224770471021,
+          "difference": 0.19453237003430757,
+          "expected": 0.8054676299656924,
           "first_half": 0.0,
           "group": "absences for the pick, GREEN",
-          "high95": 0.331775229528979,
+          "high95": 0.19453237003430757,
           "losses": 1.0,
-          "low95": 0.331775229528979,
-          "picks": 2,
-          "second_half": 0.331775229528979,
+          "low95": 0.19453237003430757,
+          "picks": 3,
+          "second_half": 0.19453237003430757,
           "status": "collecting",
           "warning_test": false
         },
@@ -1230,28 +1230,28 @@
           "warning_test": false
         },
         {
-          "difference": -1.1267194062466075,
-          "expected": 7.126719406246608,
+          "difference": -1.5460647807321601,
+          "expected": 7.54606478073216,
           "first_half": 0.0,
           "group": "absences captured, neither way",
-          "high95": -1.126719406246608,
+          "high95": -1.5460647807321601,
           "losses": 6.0,
-          "low95": -1.126719406246608,
-          "picks": 30,
-          "second_half": -1.1267194062466075,
+          "low95": -1.5460647807321601,
+          "picks": 32,
+          "second_half": -1.5460647807321601,
           "status": "collecting",
           "warning_test": false
         },
         {
           "difference": 0.398627171062235,
           "expected": 0.601372828937765,
-          "first_half": -0.18258024418601282,
+          "first_half": 0.398627171062235,
           "group": "absences not captured, not mapped or unavailable",
           "high95": 0.398627171062235,
           "losses": 1.0,
           "low95": 0.398627171062235,
           "picks": 3,
-          "second_half": 0.5812074152482478,
+          "second_half": 0.0,
           "status": "collecting",
           "warning_test": false
         },
@@ -1271,28 +1271,28 @@
       ],
       "against: absences": [
         {
-          "difference": -1.3842008052129176,
-          "expected": 4.3842008052129176,
+          "difference": -0.5725263284101193,
+          "expected": 4.572526328410119,
           "first_half": 0.0,
           "group": "absences against the pick",
-          "high95": -1.3842008052129178,
-          "losses": 3.0,
-          "low95": -1.3842008052129178,
-          "picks": 20,
-          "second_half": -1.3842008052129176,
+          "high95": -0.5725263284101195,
+          "losses": 4.0,
+          "low95": -0.5725263284101195,
+          "picks": 21,
+          "second_half": -0.5725263284101193,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -8.735148648856239,
-          "expected": 24.73514864885624,
-          "first_half": -6.663218399635684,
+          "difference": -9.291736882836464,
+          "expected": 25.291736882836464,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -4.509020986813133,
+          "high95": -5.622197454773582,
           "losses": 16.0,
           "low95": -12.961276310899343,
-          "picks": 110,
-          "second_half": -2.0719302492205536,
+          "picks": 113,
+          "second_half": -3.2097258984490256,
           "status": "collecting",
           "warning_test": false
         }
@@ -1312,71 +1312,71 @@
           "warning_test": true
         },
         {
-          "difference": -8.968080644751492,
-          "expected": 24.96808064475149,
-          "first_half": -6.002574200037118,
+          "difference": -8.712994401928919,
+          "expected": 25.712994401928917,
+          "first_half": -5.42136678478887,
           "group": "the rest",
-          "high95": -6.296173377800776,
-          "losses": 16.0,
+          "high95": -5.786000892155628,
+          "losses": 17.0,
           "low95": -11.63998791170221,
-          "picks": 112,
-          "second_half": -2.965506444714375,
+          "picks": 116,
+          "second_half": -3.2916276171400494,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "against: dominance": [
         {
-          "difference": -0.6975136650986283,
-          "expected": 2.6975136650986284,
+          "difference": -1.1168590395841806,
+          "expected": 3.116859039584181,
           "first_half": 0.0,
           "group": "dominance against the pick",
-          "high95": -0.6975136650986284,
+          "high95": -1.1168590395841809,
           "losses": 2.0,
-          "low95": -0.6975136650986284,
-          "picks": 11,
-          "second_half": -0.6975136650986283,
+          "low95": -1.1168590395841809,
+          "picks": 13,
+          "second_half": -1.1168590395841806,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -9.421835788970528,
-          "expected": 26.42183578897053,
-          "first_half": -6.663218399635684,
+          "difference": -8.747404171662403,
+          "expected": 26.7474041716624,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -5.882395267041713,
-          "losses": 17.0,
+          "high95": -4.53353203242546,
+          "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 119,
-          "second_half": -2.7586173893348436,
+          "picks": 121,
+          "second_half": -2.6653931872749648,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "against: price": [
         {
-          "difference": 2.572032340358785,
-          "expected": 4.427967659641215,
+          "difference": 2.4039819596786076,
+          "expected": 4.5960180403213915,
           "first_half": -0.5917577204114745,
           "group": "price against the pick",
-          "high95": 6.327580121540519,
+          "high95": 5.991479360180165,
           "losses": 7.0,
           "low95": -1.183515440822949,
-          "picks": 16,
-          "second_half": 3.1637900607702596,
+          "picks": 17,
+          "second_half": 2.9957396800900824,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -12.691381794427942,
-          "expected": 24.69138179442794,
-          "first_half": -6.07146067922421,
+          "difference": -12.268245170925193,
+          "expected": 25.26824517092519,
+          "first_half": -5.490253263975964,
           "group": "the rest",
           "high95": -11.777760870076396,
-          "losses": 12.0,
-          "low95": -13.60500271877949,
-          "picks": 114,
-          "second_half": -6.6199211152037325,
+          "losses": 13.0,
+          "low95": -12.758729471773984,
+          "picks": 117,
+          "second_half": -6.777991906949229,
           "status": "collecting",
           "warning_test": false
         }
@@ -1396,43 +1396,43 @@
           "warning_test": true
         },
         {
-          "difference": -10.605618060376052,
-          "expected": 27.605618060376052,
-          "first_half": -6.663218399635684,
+          "difference": -10.350531817553478,
+          "expected": 28.350531817553478,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -8.249959809852761,
-          "losses": 17.0,
+          "high95": -7.7397873242076125,
+          "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 125,
-          "second_half": -3.942399660740368,
+          "picks": 129,
+          "second_half": -4.268520833166041,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "against: research": [
         {
-          "difference": -4.800389814577354,
-          "expected": 5.800389814577354,
-          "first_half": -2.5292209735767264,
+          "difference": -3.988715337774556,
+          "expected": 5.988715337774556,
+          "first_half": -2.7339895860673247,
           "group": "research against the pick",
-          "high95": -4.542337682001257,
-          "losses": 1.0,
+          "high95": -2.9189887283956604,
+          "losses": 2.0,
           "low95": -5.058441947153452,
-          "picks": 26,
-          "second_half": -2.2711688410006285,
+          "picks": 27,
+          "second_half": -1.254725751707232,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -5.318959639491803,
-          "expected": 23.3189596394918,
-          "first_half": -4.133997426058959,
+          "difference": -5.875547873472026,
+          "expected": 23.875547873472023,
+          "first_half": -3.348021398320113,
           "group": "the rest",
-          "high95": -2.735084915237713,
+          "high95": -3.8482613831981602,
           "losses": 18.0,
           "low95": -7.9028343637458915,
-          "picks": 104,
-          "second_half": -1.1849622134328437,
+          "picks": 107,
+          "second_half": -2.5275264751519133,
           "status": "collecting",
           "warning_test": false
         }
@@ -1452,15 +1452,15 @@
           "warning_test": true
         },
         {
-          "difference": -8.432348158116717,
-          "expected": 25.432348158116724,
-          "first_half": -6.236279601655211,
+          "difference": -8.177261915294142,
+          "expected": 26.177261915294146,
+          "first_half": -5.655072186406963,
           "group": "the rest",
-          "high95": -4.75729760129504,
-          "losses": 17.0,
+          "high95": -4.247125115649893,
+          "losses": 18.0,
           "low95": -12.107398714938395,
-          "picks": 116,
-          "second_half": -2.196068556461507,
+          "picks": 120,
+          "second_half": -2.522189728887181,
           "status": "collecting",
           "warning_test": false
         }
@@ -1480,15 +1480,15 @@
           "warning_test": true
         },
         {
-          "difference": -9.575660502174248,
-          "expected": 26.575660502174244,
-          "first_half": -6.663218399635684,
+          "difference": -9.320574259351675,
+          "expected": 27.320574259351673,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -6.1900446934491535,
-          "losses": 17.0,
+          "high95": -5.679872207804004,
+          "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 120,
-          "second_half": -2.912442102538564,
+          "picks": 124,
+          "second_half": -3.2385632749642363,
           "status": "collecting",
           "warning_test": false
         }
@@ -1508,15 +1508,15 @@
           "warning_test": true
         },
         {
-          "difference": -9.900581251577172,
-          "expected": 28.900581251577172,
-          "first_half": -6.663218399635684,
+          "difference": -9.6454950087546,
+          "expected": 29.6454950087546,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -6.839886192255003,
-          "losses": 19.0,
+          "high95": -6.329713706609854,
+          "losses": 20.0,
           "low95": -12.961276310899343,
-          "picks": 129,
-          "second_half": -3.2373628519414885,
+          "picks": 133,
+          "second_half": -3.563484024367162,
           "status": "collecting",
           "warning_test": false
         }
@@ -1536,15 +1536,15 @@
           "warning_test": true
         },
         {
-          "difference": -10.119349454069155,
-          "expected": 29.11934945406916,
-          "first_half": -6.663218399635684,
+          "difference": -9.864263211246584,
+          "expected": 29.864263211246584,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -7.27742259723897,
-          "losses": 19.0,
+          "high95": -6.767250111593822,
+          "losses": 20.0,
           "low95": -12.961276310899343,
-          "picks": 130,
-          "second_half": -3.456131054433472,
+          "picks": 134,
+          "second_half": -3.7822522268591454,
           "status": "collecting",
           "warning_test": false
         }
@@ -1564,43 +1564,43 @@
           "warning_test": true
         },
         {
-          "difference": -9.780790161456396,
-          "expected": 25.780790161456395,
-          "first_half": -6.663218399635684,
+          "difference": -9.525703918633821,
+          "expected": 26.525703918633823,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -6.6003040120134475,
-          "losses": 16.0,
+          "high95": -6.090131526368299,
+          "losses": 17.0,
           "low95": -12.961276310899343,
-          "picks": 115,
-          "second_half": -3.117571761820711,
+          "picks": 119,
+          "second_half": -3.4436929342463842,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "against: xg_form": [
         {
-          "difference": -1.0210570071778766,
-          "expected": 3.021057007177877,
+          "difference": -1.272352000983252,
+          "expected": 3.2723520009832523,
           "first_half": 0.0,
           "group": "xg_form against the pick",
-          "high95": -1.0210570071778764,
+          "high95": -1.2723520009832519,
           "losses": 2.0,
-          "low95": -1.0210570071778764,
-          "picks": 11,
-          "second_half": -1.0210570071778766,
+          "low95": -1.2723520009832519,
+          "picks": 12,
+          "second_half": -1.272352000983252,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -9.098292446891278,
-          "expected": 26.09829244689128,
-          "first_half": -6.663218399635684,
+          "difference": -8.59191121026333,
+          "expected": 26.591911210263326,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -5.235308582883216,
-          "losses": 17.0,
+          "high95": -4.2225461096273165,
+          "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 119,
-          "second_half": -2.435074047255595,
+          "picks": 122,
+          "second_half": -2.509900225875893,
           "status": "collecting",
           "warning_test": false
         }
@@ -1620,99 +1620,99 @@
           "warning_test": true
         },
         {
-          "difference": -9.953466754823442,
-          "expected": 28.95346675482344,
-          "first_half": -6.663218399635684,
+          "difference": -9.698380512000867,
+          "expected": 29.69838051200087,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -6.945657198747539,
-          "losses": 19.0,
+          "high95": -6.435484713102389,
+          "losses": 20.0,
           "low95": -12.961276310899343,
-          "picks": 129,
-          "second_half": -3.2902483551877566,
+          "picks": 133,
+          "second_half": -3.6163695276134296,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: absences": [
         {
-          "difference": -1.5264182582221943,
-          "expected": 3.526418258222195,
+          "difference": -1.6636611177168659,
+          "expected": 3.6636611177168663,
           "first_half": 0.0,
           "group": "absences for the pick",
-          "high95": -1.5264182582221946,
+          "high95": -1.6636611177168659,
           "losses": 2.0,
-          "low95": -1.5264182582221946,
-          "picks": 13,
-          "second_half": -1.5264182582221943,
+          "low95": -1.6636611177168659,
+          "picks": 14,
+          "second_half": -1.6636611177168659,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -8.592931195846964,
-          "expected": 25.592931195846962,
-          "first_half": -6.663218399635684,
+          "difference": -8.200602093529717,
+          "expected": 26.200602093529717,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -4.224586080794579,
-          "losses": 17.0,
+          "high95": -3.4399278761600884,
+          "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 117,
-          "second_half": -1.9297127962112768,
+          "picks": 120,
+          "second_half": -2.118591109142279,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: congestion": [
         {
-          "difference": -0.12490460046894147,
-          "expected": 1.1249046004689416,
+          "difference": -0.29295498114911844,
+          "expected": 1.2929549811491186,
           "first_half": -0.12490460046894147,
           "group": "congestion for the pick",
-          "high95": -0.12490460046894147,
+          "high95": -0.24980920093788295,
           "losses": 1.0,
-          "low95": -0.12490460046894147,
-          "picks": 5,
-          "second_half": 0.0,
+          "low95": -0.33610076136035394,
+          "picks": 6,
+          "second_half": -0.16805038068017697,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -9.994444853600216,
-          "expected": 27.994444853600214,
-          "first_half": -6.538313799166743,
+          "difference": -9.571308230097465,
+          "expected": 28.571308230097465,
+          "first_half": -5.957106383918496,
           "group": "the rest",
-          "high95": -7.27742259723897,
-          "losses": 18.0,
+          "high95": -6.431149350233467,
+          "losses": 19.0,
           "low95": -12.711467109961461,
-          "picks": 125,
-          "second_half": -3.456131054433472,
+          "picks": 128,
+          "second_half": -3.6142018461789687,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: dominance": [
         {
-          "difference": -2.416537101369656,
-          "expected": 2.416537101369656,
+          "difference": -1.604862624566858,
+          "expected": 2.604862624566858,
           "first_half": 0.0,
           "group": "dominance for the pick",
-          "high95": -2.4165371013696566,
-          "losses": 0.0,
-          "low95": -2.4165371013696566,
-          "picks": 12,
-          "second_half": -2.416537101369656,
+          "high95": -1.6048626245668585,
+          "losses": 1.0,
+          "low95": -1.6048626245668585,
+          "picks": 13,
+          "second_half": -1.604862624566858,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -7.7028123526995005,
-          "expected": 26.7028123526995,
-          "first_half": -6.663218399635684,
+          "difference": -8.259400586679725,
+          "expected": 27.259400586679725,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -2.444348394499656,
+          "high95": -3.5575248624601032,
           "losses": 19.0,
           "low95": -12.961276310899343,
-          "picks": 118,
-          "second_half": -1.0395939530638152,
+          "picks": 121,
+          "second_half": -2.1773896022922865,
           "status": "collecting",
           "warning_test": false
         }
@@ -1732,43 +1732,43 @@
           "warning_test": false
         },
         {
-          "difference": -7.0186522405803835,
-          "expected": 25.01865224058038,
-          "first_half": -5.748806369421324,
+          "difference": -6.7635659977578095,
+          "expected": 25.76356599775781,
+          "first_half": -5.1675989541730765,
           "group": "the rest",
-          "high95": -2.9048522306901443,
-          "losses": 18.0,
+          "high95": -2.3946797450449964,
+          "losses": 19.0,
           "low95": -11.132452250470621,
-          "picks": 112,
-          "second_half": -1.2698458711590592,
+          "picks": 116,
+          "second_half": -1.595967043584733,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: referee": [
         {
-          "difference": -0.4327998626317642,
-          "expected": 1.4327998626317642,
+          "difference": 0.24163175467636278,
+          "expected": 1.7583682453236373,
           "first_half": 0.0,
           "group": "referee for the pick",
-          "high95": -0.4327998626317642,
-          "losses": 1.0,
-          "low95": -0.4327998626317642,
-          "picks": 7,
-          "second_half": -0.4327998626317642,
+          "high95": 0.24163175467636278,
+          "losses": 2.0,
+          "low95": 0.24163175467636278,
+          "picks": 9,
+          "second_half": 0.24163175467636278,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -9.686549591437393,
-          "expected": 27.68654959143739,
-          "first_half": -6.663218399635684,
+          "difference": -10.105894965922944,
+          "expected": 28.10589496592295,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -6.411822871975442,
+          "high95": -7.2505136209465455,
           "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 123,
-          "second_half": -3.023331191801708,
+          "picks": 125,
+          "second_half": -4.023883981535508,
           "status": "collecting",
           "warning_test": false
         }
@@ -1788,71 +1788,71 @@
           "warning_test": false
         },
         {
-          "difference": -9.901760832222951,
-          "expected": 25.901760832222948,
-          "first_half": -5.875215277605313,
+          "difference": -9.646674589400376,
+          "expected": 26.646674589400376,
+          "first_half": -5.2940078623570646,
           "group": "the rest",
-          "high95": -8.4182515976073,
-          "losses": 16.0,
+          "high95": -7.908079111962153,
+          "losses": 17.0,
           "low95": -11.3852700668386,
-          "picks": 118,
-          "second_half": -4.026545554617638,
+          "picks": 122,
+          "second_half": -4.352666727043311,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: rest": [
         {
-          "difference": 0.008950925541813648,
-          "expected": 0.9910490744581864,
+          "difference": -0.15909945513836332,
+          "expected": 1.1590994551383633,
           "first_half": 0.18090117747613954,
           "group": "rest for the pick",
           "high95": 0.3618023549522791,
           "losses": 1.0,
-          "low95": -0.3439005038686518,
-          "picks": 5,
-          "second_half": -0.1719502519343259,
+          "low95": -0.6800012652290057,
+          "picks": 6,
+          "second_half": -0.34000063261450286,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -10.12830037961097,
-          "expected": 28.12830037961097,
-          "first_half": -6.844119577111824,
+          "difference": -9.705163756108217,
+          "expected": 28.70516375610822,
+          "first_half": -6.262912161863577,
           "group": "the rest",
-          "high95": -6.933522093370317,
-          "losses": 18.0,
+          "high95": -6.0872488463648144,
+          "losses": 19.0,
           "low95": -13.323078665851622,
-          "picks": 125,
-          "second_half": -3.2841808024991455,
+          "picks": 128,
+          "second_half": -3.4422515942446417,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: second_half": [
         {
-          "difference": 1.8822209050386323,
-          "expected": 5.117779094961367,
+          "difference": 2.556652522346759,
+          "expected": 5.443347477653241,
           "first_half": 0.0,
           "group": "second_half for the pick",
-          "high95": 1.8822209050386318,
-          "losses": 7.0,
-          "low95": 1.8822209050386318,
-          "picks": 19,
-          "second_half": 1.8822209050386323,
+          "high95": 2.5566525223467584,
+          "losses": 8.0,
+          "low95": 2.5566525223467584,
+          "picks": 21,
+          "second_half": 2.556652522346759,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -12.001570359107788,
-          "expected": 24.001570359107788,
-          "first_half": -6.663218399635684,
+          "difference": -12.42091573359334,
+          "expected": 24.420915733593343,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -11.04186440731623,
+          "high95": -11.880555156287338,
           "losses": 12.0,
           "low95": -12.961276310899343,
-          "picks": 111,
-          "second_half": -5.338351959472103,
+          "picks": 113,
+          "second_half": -6.338904749205904,
           "status": "collecting",
           "warning_test": false
         }
@@ -1872,15 +1872,15 @@
           "warning_test": false
         },
         {
-          "difference": -11.629397866332365,
-          "expected": 27.62939786633237,
-          "first_half": -6.663218399635684,
+          "difference": -11.37431162350979,
+          "expected": 28.37431162350979,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -10.297519421765386,
-          "losses": 16.0,
+          "high95": -9.787346936120239,
+          "losses": 17.0,
           "low95": -12.961276310899343,
-          "picks": 125,
-          "second_half": -4.966179466696681,
+          "picks": 129,
+          "second_half": -5.292300639122355,
           "status": "collecting",
           "warning_test": false
         }
@@ -1900,71 +1900,71 @@
           "warning_test": false
         },
         {
-          "difference": -10.119349454069155,
-          "expected": 29.11934945406916,
-          "first_half": -6.663218399635684,
+          "difference": -9.864263211246584,
+          "expected": 29.864263211246584,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -7.27742259723897,
-          "losses": 19.0,
+          "high95": -6.767250111593822,
+          "losses": 20.0,
           "low95": -12.961276310899343,
-          "picks": 130,
-          "second_half": -3.456131054433472,
+          "picks": 134,
+          "second_half": -3.7822522268591454,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: travel": [
         {
-          "difference": -0.4378771023014678,
-          "expected": 3.4378771023014676,
+          "difference": 0.37379737450133044,
+          "expected": 3.6262026254986695,
           "first_half": 0.0,
           "group": "travel for the pick",
-          "high95": -0.4378771023014676,
-          "losses": 3.0,
-          "low95": -0.4378771023014676,
-          "picks": 14,
-          "second_half": -0.4378771023014678,
+          "high95": 0.37379737450133066,
+          "losses": 4.0,
+          "low95": 0.37379737450133066,
+          "picks": 15,
+          "second_half": 0.37379737450133044,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -9.68147235176769,
-          "expected": 25.681472351767688,
-          "first_half": -6.663218399635684,
+          "difference": -10.238060585747913,
+          "expected": 26.238060585747917,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -6.401668392636035,
+          "high95": -7.514844860596481,
           "losses": 16.0,
           "low95": -12.961276310899343,
-          "picks": 116,
-          "second_half": -3.0182539521320044,
+          "picks": 119,
+          "second_half": -4.1560496013604755,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "for: xg_form": [
         {
-          "difference": -0.6606221263725776,
-          "expected": 1.6606221263725776,
+          "difference": 0.1510523504302207,
+          "expected": 1.8489476495697792,
           "first_half": 0.0,
           "group": "xg_form for the pick",
-          "high95": -0.6606221263725777,
-          "losses": 1.0,
-          "low95": -0.6606221263725777,
-          "picks": 9,
-          "second_half": -0.6606221263725776,
+          "high95": 0.15105235043022058,
+          "losses": 2.0,
+          "low95": 0.15105235043022058,
+          "picks": 10,
+          "second_half": 0.1510523504302207,
           "status": "collecting",
           "warning_test": false
         },
         {
-          "difference": -9.458727327696579,
-          "expected": 27.45872732769658,
-          "first_half": -6.663218399635684,
+          "difference": -10.015315561676804,
+          "expected": 28.0153155616768,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -5.956178344493815,
+          "high95": -7.069354812454262,
           "losses": 18.0,
           "low95": -12.961276310899343,
-          "picks": 121,
-          "second_half": -2.7955089280608947,
+          "picks": 124,
+          "second_half": -3.9333045772893658,
           "status": "collecting",
           "warning_test": false
         }
@@ -1984,15 +1984,15 @@
           "warning_test": false
         },
         {
-          "difference": -9.377320480639057,
-          "expected": 27.377320480639057,
-          "first_half": -6.663218399635684,
+          "difference": -9.122234237816485,
+          "expected": 28.122234237816485,
+          "first_half": -6.082010984387437,
           "group": "the rest",
-          "high95": -5.793364650378771,
-          "losses": 18.0,
+          "high95": -5.283192164733622,
+          "losses": 19.0,
           "low95": -12.961276310899343,
-          "picks": 122,
-          "second_half": -2.7141020810033725,
+          "picks": 126,
+          "second_half": -3.0402232534290463,
           "status": "collecting",
           "warning_test": false
         }
@@ -2001,54 +2001,54 @@
         {
           "difference": -0.4869346092030752,
           "expected": 2.4869346092030753,
-          "first_half": -0.10839626998673857,
+          "first_half": -0.31316488247733665,
           "group": "price moved 2+ pts against the pick after selection",
           "high95": -0.21679253997347714,
           "losses": 2.0,
           "low95": -0.7570766784326732,
           "picks": 11,
-          "second_half": -0.3785383392163366,
+          "second_half": -0.17376972672573854,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -9.632414844866084,
-          "expected": 26.63241484486608,
-          "first_half": -6.554822129648946,
+          "difference": -9.377328602043509,
+          "expected": 27.377328602043505,
+          "first_half": -5.768846101910101,
           "group": "the rest (or no close)",
-          "high95": -6.520345918806296,
-          "losses": 17.0,
+          "high95": -6.010173433161148,
+          "losses": 18.0,
           "low95": -12.744483770925868,
-          "picks": 119,
-          "second_half": -3.077592715217135,
+          "picks": 123,
+          "second_half": -3.608482500133406,
           "status": "collecting",
           "warning_test": false
         }
       ],
       "verdict: red flags vs the rest": [
         {
-          "difference": -2.865106289355058,
-          "expected": 5.86510628935506,
-          "first_half": -2.5375938793732287,
+          "difference": -3.1164012831604335,
+          "expected": 6.116401283160435,
+          "first_half": -2.742362491863827,
           "group": "RED FLAG",
-          "high95": -0.6550248199636606,
+          "high95": -1.1576148075744115,
           "losses": 3.0,
           "low95": -5.0751877587464564,
-          "picks": 27,
-          "second_half": -0.3275124099818303,
+          "picks": 28,
+          "second_half": -0.37403879129660766,
           "status": "collecting",
           "warning_test": true
         },
         {
-          "difference": -7.254243164714097,
-          "expected": 23.2542431647141,
-          "first_half": -4.125624520262456,
+          "difference": -6.747861928086149,
+          "expected": 23.747861928086145,
+          "first_half": -3.3396484925236107,
           "group": "the rest",
-          "high95": -6.622397777275308,
-          "losses": 16.0,
+          "high95": -5.6096353040194105,
+          "losses": 17.0,
           "low95": -7.886088552152887,
-          "picks": 103,
-          "second_half": -3.1286186444516413,
+          "picks": 106,
+          "second_half": -3.408213435562538,
           "status": "collecting",
           "warning_test": false
         }
@@ -2056,54 +2056,54 @@
     },
     "verdicts": [
       {
-        "difference": -2.865106289355058,
-        "expected": 5.86510628935506,
-        "first_half": -2.5375938793732287,
+        "difference": -3.1164012831604335,
+        "expected": 6.116401283160435,
+        "first_half": -2.742362491863827,
         "group": "RED FLAG",
-        "high95": -0.6550248199636606,
+        "high95": -1.1576148075744115,
         "losses": 3.0,
         "low95": -5.0751877587464564,
-        "picks": 27,
-        "second_half": -0.3275124099818303,
+        "picks": 28,
+        "second_half": -0.37403879129660766,
         "status": "collecting",
         "warning_test": true
       },
       {
-        "difference": -0.048206301064246726,
-        "expected": 5.048206301064247,
+        "difference": -0.18544916055891814,
+        "expected": 5.185449160558918,
         "first_half": -0.4383332005578302,
         "group": "GREEN",
-        "high95": 0.7802537989871667,
+        "high95": 0.5057680799978239,
         "losses": 5.0,
         "low95": -0.8766664011156602,
-        "picks": 22,
-        "second_half": 0.39012689949358315,
+        "picks": 23,
+        "second_half": 0.25288403999891174,
         "status": "collecting",
         "warning_test": false
       },
       {
-        "difference": -5.0761403706129276,
-        "expected": 11.076140370612928,
+        "difference": -4.4325162744903075,
+        "expected": 11.432516274490307,
         "first_half": -1.0457757118777429,
         "group": "MIXED",
         "high95": -2.0915514237554858,
-        "losses": 6.0,
-        "low95": -8.06072931747037,
-        "picks": 47,
-        "second_half": -4.030364658735185,
+        "losses": 7.0,
+        "low95": -6.773481125225128,
+        "picks": 49,
+        "second_half": -3.386740562612564,
         "status": "collecting",
         "warning_test": false
       },
       {
         "difference": -2.129896493036923,
         "expected": 7.129896493036924,
-        "first_half": -2.6415156078268835,
+        "first_half": -1.8555395800880377,
         "group": "No flags",
         "high95": 0.6580777412078953,
         "losses": 5.0,
         "low95": -4.917870727281742,
         "picks": 34,
-        "second_half": 0.5116191147899605,
+        "second_half": -0.2743569129488854,
         "status": "collecting",
         "warning_test": false
       }
@@ -2120,10 +2120,10 @@
           "standard_error": 0.0033909578560663667
         },
         "profit": {
-          "mean": 0.01166261261261262,
-          "n": 111,
-          "positive_share": 0.6306306306306306,
-          "standard_error": 0.0489881497373411
+          "mean": 0.007864473684210536,
+          "n": 114,
+          "positive_share": 0.631578947368421,
+          "standard_error": 0.04865183009927667
         }
       },
       "both agree": {
@@ -2134,10 +2134,10 @@
           "standard_error": 0.00824993887668064
         },
         "profit": {
-          "mean": 0.21279200000000004,
-          "n": 25,
-          "positive_share": 0.88,
-          "standard_error": 0.07883572559865651
+          "mean": 0.21258846153846156,
+          "n": 26,
+          "positive_share": 0.8846153846153846,
+          "standard_error": 0.07574318864058859
         }
       },
       "one view missing": {
@@ -2234,10 +2234,10 @@
           "standard_error": 0.004642083807124886
         },
         "profit": {
-          "mean": 0.04917945205479452,
-          "n": 73,
-          "positive_share": 0.684931506849315,
-          "standard_error": 0.08143180125799848
+          "mean": 0.05277837837837838,
+          "n": 74,
+          "positive_share": 0.6891891891891891,
+          "standard_error": 0.08040441887070997
         }
       },
       "safe": {
@@ -2248,10 +2248,10 @@
           "standard_error": 0.002820457164733041
         },
         "profit": {
-          "mean": 0.03110811518324607,
-          "n": 191,
-          "positive_share": 0.6858638743455497,
-          "standard_error": 0.034592244681675065
+          "mean": 0.02801881443298969,
+          "n": 194,
+          "positive_share": 0.6855670103092784,
+          "standard_error": 0.03450688685959767
         }
       }
     },
@@ -2262,20 +2262,20 @@
       "standard_error": 0.002414801553365589
     },
     "profit": {
-      "mean": 0.03610511363636364,
-      "n": 264,
-      "positive_share": 0.6856060606060606,
-      "standard_error": 0.03358071014005135
+      "mean": 0.0348554104477612,
+      "n": 268,
+      "positive_share": 0.6865671641791045,
+      "standard_error": 0.03334015328759116
     }
   },
   "new_master_picks": 281,
   "note": "CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, as clv_report). Near-kickoff feed quotes, not verified official closes or executed bets. Tagged candidates are tracked for the narrow-margin hypothesis only; they never change a decision.",
   "policy": "48h-ah-price-edge-pinnacle-ref-v27",
   "profit": {
-    "mean": -0.01179297820823244,
-    "n": 826,
-    "positive_share": 0.6694915254237288,
-    "standard_error": 0.02438899681958722
+    "mean": -0.013715576694411417,
+    "n": 841,
+    "positive_share": 0.6682520808561236,
+    "standard_error": 0.024137236757724227
   },
   "ratio_by_group": {
     "asian_handicap": {
@@ -2285,16 +2285,16 @@
         "positive_share": 0.2037037037037037,
         "standard_error": 0.002630785801804389
       },
-      "no_loss_rate": 0.8958333333333334,
+      "no_loss_rate": 0.8823529411764706,
       "picks": 61,
       "profit": {
-        "mean": 0.10638645833333332,
-        "n": 48,
-        "positive_share": 0.75,
-        "standard_error": 0.05759585655446045
+        "mean": 0.09020686274509804,
+        "n": 51,
+        "positive_share": 0.7450980392156863,
+        "standard_error": 0.058535040084427246
       },
-      "settled": 48,
-      "win_rate": 0.75
+      "settled": 51,
+      "win_rate": 0.7450980392156863
     },
     "other": {
       "clv": {
@@ -2303,16 +2303,16 @@
         "positive_share": 0.3333333333333333,
         "standard_error": 0.01020570085041378
       },
-      "no_loss_rate": 0.6,
+      "no_loss_rate": 0.625,
       "picks": 18,
       "profit": {
-        "mean": -0.08343999999999996,
-        "n": 15,
-        "positive_share": 0.6,
-        "standard_error": 0.20624006164800143
+        "mean": -0.05850624999999998,
+        "n": 16,
+        "positive_share": 0.625,
+        "standard_error": 0.19452450883902137
       },
-      "settled": 15,
-      "win_rate": 0.6
+      "settled": 16,
+      "win_rate": 0.625
     }
   },
   "ratio_rollback": {
@@ -2322,17 +2322,17 @@
     "min_graded_matches": 150,
     "min_weeks": 3,
     "previous_master_replayed": {
-      "average_price": 1.3204169230769234,
-      "flat_stake_return_per_bet": 0.08084384615384614,
-      "graded_matches": 65,
-      "no_loss_rate": 0.8615384615384616,
+      "average_price": 1.3179704225352116,
+      "flat_stake_return_per_bet": 0.08054577464788733,
+      "graded_matches": 71,
+      "no_loss_rate": 0.8591549295774648,
       "weeks": 1
     },
     "ratio_master": {
-      "average_price": 1.3584619047619046,
-      "flat_stake_return_per_bet": 0.061189682539682544,
-      "graded_matches": 63,
-      "no_loss_rate": 0.8253968253968254,
+      "average_price": 1.3533955223880596,
+      "flat_stake_return_per_bet": 0.05469328358208955,
+      "graded_matches": 67,
+      "no_loss_rate": 0.8208955223880597,
       "weeks": 1
     },
     "rule": "Each weekly report replays today's previous master (master-new-fill-rule-v4, ratio off) from the same frozen inputs as every run the ratio master made (the run's recorded decision rows, its frozen predictions, cagey settings and totals-line switch), grades both lists the same way and, after at least 150 graded matches over at least 3 calendar weeks on each list, compares ratio minus previous: flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks for both), 95% interval. If either interval is entirely below zero, the report says ROLLBACK TRIGGERED at the top. Nothing switches automatically: Paul decides, and rolling back is setting market_ratio to \"off\".",
@@ -2348,72 +2348,72 @@
   "recommendation_history": {
     "cagey": {
       "distinct_fixtures": 403,
-      "graded": 2051,
-      "no_loss_share": 0.7630424183325207,
-      "positive_return_share": 0.6655290102389079,
+      "graded": 2096,
+      "no_loss_share": 0.7609732824427481,
+      "positive_return_share": 0.6645992366412213,
       "recommendations": 2162,
-      "simulated_mean_unit_return": 0.02011955143832277
+      "simulated_mean_unit_return": 0.01711937022900763
     },
     "note": "Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.",
     "value": {
       "distinct_fixtures": 443,
-      "graded": 2587,
-      "no_loss_share": 0.7027444916892153,
-      "positive_return_share": 0.6791650560494782,
+      "graded": 2632,
+      "no_loss_share": 0.7025075987841946,
+      "positive_return_share": 0.6781914893617021,
       "recommendations": 2699,
-      "simulated_mean_unit_return": 0.002390007730962507
+      "simulated_mean_unit_return": 0.0008681800911854084
     }
   },
   "rejected_observation_files": [],
   "research_no_loss_review": {
     "c6_replayed": {
-      "average_odds": 1.4990781818181818,
-      "fixtures": 73,
-      "no_loss_rate": 0.6818181818181818,
-      "picks": 110,
-      "return_per_bet": -0.049246363636363616,
-      "strict_win_rate": 0.5909090909090909,
+      "average_odds": 1.4939503999999997,
+      "fixtures": 85,
+      "no_loss_rate": 0.68,
+      "picks": 125,
+      "return_per_bet": -0.05682639999999999,
+      "strict_win_rate": 0.592,
       "weeks": 1
     },
     "eligible": false,
     "eligible_bets": {
-      "bets": 478,
+      "bets": 603,
       "weeks": 1
     },
     "levels": {
       "ah_plus": {
-        "bets": 315,
-        "level_c6_points": -1.4145083460598173,
-        "level_c6s2_points": -1.0725782686694996,
-        "observed_no_loss": 0.6952380952380952
+        "bets": 399,
+        "level_c6_points": -1.2507082285235116,
+        "level_c6s2_points": -0.8284125755819716,
+        "observed_no_loss": 0.6967418546365914
       },
       "ah_zero_minus": {
-        "bets": 138,
-        "level_c6_points": 4.168269488211662,
-        "level_c6s2_points": 8.399927003151886,
-        "observed_no_loss": 0.5434782608695652
+        "bets": 176,
+        "level_c6_points": 4.522796568971255,
+        "level_c6s2_points": 8.709883950741371,
+        "observed_no_loss": 0.5284090909090909
       },
       "dc": {
         "bets": 0
       },
       "win": {
-        "bets": 25,
-        "level_c6_points": 2.0572164832118434,
-        "level_c6s2_points": 6.051352927738474,
-        "observed_no_loss": 0.52
+        "bets": 28,
+        "level_c6_points": 4.026378391536289,
+        "level_c6s2_points": 7.895852524838265,
+        "observed_no_loss": 0.5
       }
     },
     "live": {
-      "average_odds": 1.49999,
-      "fixtures": 73,
-      "no_loss_rate": 0.6818181818181818,
-      "picks": 110,
-      "return_per_bet": -0.0649281818181818,
-      "strict_win_rate": 0.5545454545454546,
+      "average_odds": 1.4938919999999998,
+      "fixtures": 85,
+      "no_loss_rate": 0.68,
+      "picks": 125,
+      "return_per_bet": -0.07148719999999999,
+      "strict_win_rate": 0.56,
       "weeks": 1
     },
     "log_loss_gain_c6_minus_c6s2": {
-      "estimate": -0.012490468507876499,
+      "estimate": -0.013855804196390325,
       "high": null,
       "low": null
     },
@@ -2476,11 +2476,11 @@
       "low": null
     },
     "shortlist_return_per_bet_c6s2_minus_c6": {
-      "estimate": -0.015681818181818186,
+      "estimate": -0.014660799999999995,
       "high": null,
       "low": null
     },
-    "status": "collecting (110 of 150 graded picks, 1 of 3 weeks)",
+    "status": "collecting (125 of 150 graded picks, 1 of 3 weeks)",
     "triggered": false,
     "version": "research-no-loss-review-v1"
   },
@@ -2488,29 +2488,29 @@
     "baseline_rule": "local-research-profit-120-200-dc12-v3",
     "difference_live_minus_v3": {
       "no_loss_rate": {
-        "estimate": 0.0636363636363636,
+        "estimate": 0.05600000000000005,
         "high": null,
         "low": null
       },
       "return_per_bet": {
-        "estimate": 0.057545454545454594,
+        "estimate": 0.0444788,
         "high": null,
         "low": null
       },
       "strict_win_rate": {
-        "estimate": -0.0636363636363636,
+        "estimate": -0.06399999999999995,
         "high": null,
         "low": null
       }
     },
     "eligible": false,
     "live": {
-      "average_odds": 1.49999,
-      "fixtures": 73,
-      "no_loss_rate": 0.6818181818181818,
-      "picks": 110,
-      "return_per_bet": -0.0649281818181818,
-      "strict_win_rate": 0.5545454545454546,
+      "average_odds": 1.4938919999999998,
+      "fixtures": 85,
+      "no_loss_rate": 0.68,
+      "picks": 125,
+      "return_per_bet": -0.07148719999999999,
+      "strict_win_rate": 0.56,
       "weeks": 1
     },
     "live_rule": "local-research-no-loss-120-200-v1",
@@ -2519,47 +2519,47 @@
     "runs": {
       "runs": 18
     },
-    "status": "collecting (73 of 150 graded fixtures, 1 of 3 weeks)",
+    "status": "collecting (85 of 150 graded fixtures, 1 of 3 weeks)",
     "switch_back": false,
     "v3_replayed": {
-      "average_odds": 1.5235390909090907,
-      "fixtures": 73,
-      "no_loss_rate": 0.6181818181818182,
-      "picks": 110,
-      "return_per_bet": -0.1224736363636364,
-      "strict_win_rate": 0.6181818181818182,
+      "average_odds": 1.5162471999999998,
+      "fixtures": 85,
+      "no_loss_rate": 0.624,
+      "picks": 125,
+      "return_per_bet": -0.11596599999999999,
+      "strict_win_rate": 0.624,
       "weeks": 1
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-13T20:34:48.180410+00:00",
+  "reviewed_at_utc": "2026-12-13T23:01:20.864597+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
     "by_tag": {
       "balanced": {
-        "mean": 0.006956770530818874,
-        "n": 4418,
-        "positive_share": 0.5943866002716162,
-        "standard_error": 0.013131314681940006
+        "mean": 0.009791860569636433,
+        "n": 4623,
+        "positive_share": 0.5950681375730046,
+        "standard_error": 0.012921042248655777
       },
       "even_odds": {
-        "mean": 0.003279047107488796,
-        "n": 1100,
-        "positive_share": 0.5909090909090909,
-        "standard_error": 0.027600239819585797
+        "mean": 0.007592845021272345,
+        "n": 1104,
+        "positive_share": 0.5914855072463768,
+        "standard_error": 0.027922620330656466
       },
       "high_draw": {
-        "mean": 0.00224580041430428,
-        "n": 2753,
-        "positive_share": 0.6000726480203414,
-        "standard_error": 0.016921633684667026
+        "mean": 0.005126109721481682,
+        "n": 2841,
+        "positive_share": 0.6004927842309046,
+        "standard_error": 0.016777423496968487
       },
       "low_total": {
-        "mean": 0.0005683588358182162,
-        "n": 692,
-        "positive_share": 0.6069364161849711,
-        "standard_error": 0.03392027657690574
+        "mean": 0.008821848628193794,
+        "n": 722,
+        "positive_share": 0.6038781163434903,
+        "standard_error": 0.03442190441289143
       }
     },
     "edge_at_capture_1xbet": {
@@ -2570,16 +2570,16 @@
     },
     "frozen": 6390,
     "return_at_capture_fair": {
-      "mean": 0.0034986129513088415,
-      "n": 5446,
-      "positive_share": 0.5952993022401762,
-      "standard_error": 0.011852997575022395
+      "mean": 0.0059434091914881285,
+      "n": 5651,
+      "positive_share": 0.5958237480092019,
+      "standard_error": 0.01169741657526817
     },
     "return_at_capture_fair_plus_lines": {
-      "mean": 0.02032611128648378,
-      "n": 3311,
-      "positive_share": 0.7520386590154032,
-      "standard_error": 0.00916688711985815
+      "mean": 0.02248151915934146,
+      "n": 3439,
+      "positive_share": 0.7528351264902587,
+      "standard_error": 0.008998929322712132
     },
     "with_offered_price": 6390
   },
@@ -2587,52 +2587,52 @@
     "by_list": {
       "cagey tier": {
         "main line": {
-          "cagey_no_loss_predicted": 0.6934413174587514,
+          "cagey_no_loss_predicted": 0.6946031173746706,
           "clv": {
             "high95": null,
             "low95": null,
-            "mean": -0.009685241997377145,
-            "n": 14
+            "mean": -0.010019724620326772,
+            "n": 15
           },
           "hit_minus_predicted": {
             "high95": null,
             "low95": null,
-            "mean": 0.1065586825412487,
-            "n": 20
+            "mean": 0.06730164453009133,
+            "n": 21
           },
           "intervals": false,
-          "n": 20,
-          "no_loss_hit_rate": 0.8,
+          "n": 21,
+          "no_loss_hit_rate": 0.7619047619047619,
           "roi": {
             "high95": null,
             "low95": null,
-            "mean": 0.12609499999999998,
-            "n": 20
+            "mean": 0.07247142857142855,
+            "n": 21
           },
           "weeks": 2
         },
         "rest": {
-          "cagey_no_loss_predicted": 0.7266749175951867,
+          "cagey_no_loss_predicted": 0.7272253730329548,
           "clv": {
-            "high95": -0.013573995570580014,
+            "high95": -0.012962413520739449,
             "low95": -0.025740130385100545,
-            "mean": -0.020558090522660336,
-            "n": 351
+            "mean": -0.019810948842102667,
+            "n": 364
           },
           "hit_minus_predicted": {
-            "high95": 0.049874691894820494,
+            "high95": 0.046745094033554244,
             "low95": -0.024631165985824627,
-            "mean": 0.015160230149758928,
-            "n": 643
+            "mean": 0.013628285503630527,
+            "n": 656
           },
           "intervals": true,
-          "n": 643,
-          "no_loss_hit_rate": 0.7418351477449455,
+          "n": 656,
+          "no_loss_hit_rate": 0.7408536585365854,
           "roi": {
-            "high95": 0.04439374090247454,
+            "high95": 0.040722720897615715,
             "low95": -0.05862053422370617,
-            "mean": -0.00358880248833592,
-            "n": 643
+            "mean": -0.004632926829268291,
+            "n": 656
           },
           "weeks": 5
         }
@@ -2664,27 +2664,27 @@
           "weeks": 2
         },
         "rest": {
-          "cagey_no_loss_predicted": 0.7781264071565893,
+          "cagey_no_loss_predicted": 0.7787657821081418,
           "clv": {
-            "high95": -0.018256956923634687,
+            "high95": -0.016953434366225494,
             "low95": -0.025797685149235285,
-            "mean": -0.02204838452309867,
-            "n": 179
+            "mean": -0.021453621260313003,
+            "n": 182
           },
           "hit_minus_predicted": {
-            "high95": 0.07941605927152728,
-            "low95": -0.031913519785357884,
-            "mean": 0.03465898097126449,
-            "n": 219
+            "high95": 0.07490621297303372,
+            "low95": -0.032958045717170516,
+            "mean": 0.032893410716970176,
+            "n": 223
           },
           "intervals": true,
-          "n": 255,
-          "no_loss_hit_rate": 0.8,
+          "n": 259,
+          "no_loss_hit_rate": 0.7992277992277992,
           "roi": {
-            "high95": 0.09460528455284553,
+            "high95": 0.09064059829059828,
             "low95": -0.02439090909090908,
-            "mean": 0.0330072549019608,
-            "n": 255
+            "mean": 0.03176196911196912,
+            "n": 259
           },
           "weeks": 4
         }
@@ -2693,52 +2693,52 @@
     "message": null,
     "pooled": {
       "main line": {
-        "cagey_no_loss_predicted": 0.6917196058917026,
+        "cagey_no_loss_predicted": 0.6928552367526309,
         "clv": {
           "high95": null,
           "low95": null,
-          "mean": -0.004648480977815728,
-          "n": 16
+          "mean": -0.005239892763921953,
+          "n": 17
         },
         "hit_minus_predicted": {
           "high95": null,
           "low95": null,
-          "mean": 0.08100766683557027,
-          "n": 22
+          "mean": 0.046275198029977815,
+          "n": 23
         },
         "intervals": false,
-        "n": 22,
-        "no_loss_hit_rate": 0.7727272727272727,
+        "n": 23,
+        "no_loss_hit_rate": 0.7391304347826086,
         "roi": {
           "high95": null,
           "low95": null,
-          "mean": 0.08788181818181817,
-          "n": 22
+          "mean": 0.04058260869565215,
+          "n": 23
         },
         "weeks": 2
       },
       "rest": {
-        "cagey_no_loss_predicted": 0.7272443105484518,
+        "cagey_no_loss_predicted": 0.7279605762713512,
         "clv": {
-          "high95": -0.01400046975837533,
+          "high95": -0.013400114447162197,
           "low95": -0.02462192355684186,
-          "mean": -0.02053780132502955,
-          "n": 386
+          "mean": -0.01985685943993233,
+          "n": 399
         },
         "hit_minus_predicted": {
-          "high95": 0.04912598452114192,
+          "high95": 0.04756101491317569,
           "low95": -0.023622980335839736,
-          "mean": 0.015655539974717095,
-          "n": 669
+          "mean": 0.014352747301123051,
+          "n": 683
         },
         "intervals": true,
-        "n": 698,
-        "no_loss_hit_rate": 0.7421203438395415,
+        "n": 712,
+        "no_loss_hit_rate": 0.7415730337078652,
         "roi": {
-          "high95": 0.043274305555555566,
+          "high95": 0.040253074866310176,
           "low95": -0.04468062130177516,
-          "mean": 0.000682951289398286,
-          "n": 698
+          "mean": -6.65730337078647e-05,
+          "n": 712
         },
         "weeks": 5
       }

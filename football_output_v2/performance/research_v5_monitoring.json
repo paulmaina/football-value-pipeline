@@ -1,14 +1,14 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 215,
+      "matches_scored": 227,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.003098891324601305,
+    "d_pow2_minus_d_log_loss": 0.003140117426759364,
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 307,
@@ -19,14 +19,14 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.0004223516953812016,
+      -0.00022831695316439905,
       0.006774870503849506
     ],
     "log_loss": {
-      "D": 0.9069030703794478,
-      "D_pow2": 0.9100019617040492
+      "D": 0.9079247794439683,
+      "D_pow2": 0.9110648968707277
     },
-    "matches": 215,
+    "matches": 227,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 4
@@ -119,21 +119,21 @@
   },
   "home_favourites": {
     "all": {
-      "actual_home_win": 0.5675675675675675,
+      "actual_home_win": 0.5641025641025641,
       "fixtures": 44,
-      "graded": 37,
+      "graded": 39,
       "picks": 61,
-      "v4_predicted_home_win": 0.5618378743520525,
-      "v5_predicted_home_win": 0.569706482280127
+      "v4_predicted_home_win": 0.560586695857853,
+      "v5_predicted_home_win": 0.56827461843183
     },
     "by_league": {
       "Eredivisie": {
         "actual_home_win": 0.5,
         "fixtures": 15,
-        "graded": 12,
+        "graded": 14,
         "picks": 19,
-        "v4_predicted_home_win": 0.5730095666497502,
-        "v5_predicted_home_win": 0.5818080309610559
+        "v4_predicted_home_win": 0.5679281848019523,
+        "v5_predicted_home_win": 0.576090474714953
       },
       "Primeira Liga": {
         "actual_home_win": 0.4444444444444444,
@@ -181,8 +181,8 @@
       },
       {
         "fixture": "Ajax v SC Cambuur",
-        "graded": false,
-        "home_won": null,
+        "graded": true,
+        "home_won": true,
         "kickoff_utc": "2026-12-13T19:00:00+00:00",
         "league": "Eredivisie",
         "markets": [
@@ -207,8 +207,8 @@
       },
       {
         "fixture": "AZ Alkmaar v NEC Nijmegen",
-        "graded": false,
-        "home_won": null,
+        "graded": true,
+        "home_won": false,
         "kickoff_utc": "2026-12-13T15:45:00+00:00",
         "league": "Eredivisie",
         "markets": [
@@ -751,7 +751,7 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 268,
+      "matches_scored": 280,
       "no_in_scope_ah_offer": 5,
       "offer_excluded:older than 24h before kickoff": 16,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
@@ -759,16 +759,16 @@
     "eligible": true,
     "interval_95": [
       -0.0025365413134920676,
-      0.019157590515282635
+      0.019797564796894023
     ],
     "log_loss": {
-      "v4": 0.9379123935227741,
-      "v5": 0.9431200628638551
+      "v4": 0.9359902773618154,
+      "v5": 0.9419916021227124
     },
-    "matches": 268,
+    "matches": 280,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.00520766934108099,
+    "v5_minus_v4_log_loss": 0.006001324760896925,
     "weeks": 4
   },
   "ucl_live_check": {
