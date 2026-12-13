@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Valencia",
+    "home_team": "Atletico Madrid",
+    "kickoff_utc": "2026-12-13T13:00:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1641388442"
+  },
+  "observed_at_utc": "2026-12-13T12:54:30.941037+00:00",
+  "payload": {
+    "away_team": "Valencia",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-13T12:54:30Z",
+            "outcomes": [
+              {
+                "name": "Atletico Madrid",
+                "price": 1.3774
+              },
+              {
+                "name": "Valencia",
+                "price": 9.5
+              },
+              {
+                "name": "Draw",
+                "price": 5.0
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-13T12:54:30Z",
+            "outcomes": [
+              {
+                "name": "Atletico Madrid",
+                "point": -1.25,
+                "price": 1.9091
+              },
+              {
+                "name": "Valencia",
+                "point": 1.25,
+                "price": 2.02
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-13T12:54:30Z",
+            "outcomes": [
+              {
+                "name": "Atletico Madrid",
+                "point": -2.25,
+                "price": 3.77
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -2.0,
+                "price": 3.32
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -1.75,
+                "price": 2.58
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -1.5,
+                "price": 2.18
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -1.0,
+                "price": 1.6061
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -0.75,
+                "price": 1.463
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -0.5,
+                "price": 1.3676
+              },
+              {
+                "name": "Atletico Madrid",
+                "point": -0.25,
+                "price": 1.2445
+              },
+              {
+                "name": "Valencia",
+                "point": 2.25,
+                "price": 1.3058
+              },
+              {
+                "name": "Valencia",
+                "point": 2.0,
+                "price": 1.369
+              },
+              {
+                "name": "Valencia",
+                "point": 1.75,
+                "price": 1.565
+              },
+              {
+                "name": "Valencia",
+                "point": 1.5,
+                "price": 1.7576
+              },
+              {
+                "name": "Valencia",
+                "point": 1.0,
+                "price": 2.47
+              },
+              {
+                "name": "Valencia",
+                "point": 0.75,
+                "price": 2.91
+              },
+              {
+                "name": "Valencia",
+                "point": 0.5,
+                "price": 3.33
+              },
+              {
+                "name": "Valencia",
+                "point": 0.25,
+                "price": 4.41
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-13T12:54:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.8772
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 2.03
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-13T13:00:00Z",
+    "home_team": "Atletico Madrid",
+    "id": "1641388442",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3774,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.7166143371646363,
+      "selection": "home",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.18733056365039688,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 9.5,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.0960550991849668,
+      "selection": "away",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.91,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.47,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7576,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.565,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.369,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3058,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.77,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.18,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6061,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.463,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3676,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2445,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8772,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5202854804614743,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.03,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.47971451953852584,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-13T12:54:30+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
