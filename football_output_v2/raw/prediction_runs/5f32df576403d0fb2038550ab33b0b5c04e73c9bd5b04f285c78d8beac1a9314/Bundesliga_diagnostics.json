@@ -1,0 +1,151 @@
+{
+  "league": "Bundesliga",
+  "training_matches": 1646,
+  "training_seasons_requested": 6,
+  "training_seasons_loaded": [
+    "2122",
+    "2223",
+    "2324",
+    "2425",
+    "2526",
+    "2627"
+  ],
+  "training_sha256": "6636ac089d29a80586c70ce7c193c3409300c47b4c2ec4778a43bc60c0954db0",
+  "training_as_of_utc": "2026-12-13T20:33:51.124520+00:00",
+  "training_data_provenance": {
+    "bbs_confirmed_rows": 114,
+    "bbs_added_results": 6,
+    "bbs_result_conflicts": 0,
+    "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
+    "api_football": {
+      "status": "AVAILABLE",
+      "matched_results": 254,
+      "added_results": 2,
+      "conflicts": 0,
+      "unmapped": 668,
+      "ambiguous": 0,
+      "excluded_phase": 0,
+      "source": "api-football",
+      "usage": "supplementary_cached_observations"
+    }
+  },
+  "model_version": "dc-blend70-hl480-pinnacle-ou25-anchor-gated-shots-production-v2",
+  "totals_anchor_enabled": true,
+  "shot_features_model": {
+    "version": "football-data-lagged-shot-strength-v1",
+    "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
+    "cutoff_date": "2026-12-13",
+    "selected_weight": 0.0,
+    "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
+    "lag_rule": "matches dated strictly before the origin date",
+    "gates": {
+      "min_form": 3,
+      "min_train": 60,
+      "min_tune": 20,
+      "min_audit": 40,
+      "min_audit_matchdays": 8,
+      "min_audit_gain": 0.01,
+      "bootstrap_lower95": ">0",
+      "market_brier_safety": [
+        "1x2",
+        "over_1_5",
+        "under_3_5",
+        "btts_yes"
+      ],
+      "max_goal_rate_ratio": 1.25
+    },
+    "shot_matches": 1637,
+    "tune_start_date": "2025-12-14",
+    "audit_start_date": "2026-06-14",
+    "training_shot_matches": 1346,
+    "tuning_matches": 183,
+    "audit_matches": 100,
+    "audit_matchdays": 36,
+    "selected_shrinkage": 15.0,
+    "selected_component": "shots_on_target_and_total_shots",
+    "proposed_weight": 0.2,
+    "audit_baseline_poisson_score": 0.7299169423916897,
+    "audit_candidate_poisson_score": 0.7173417409173319,
+    "audit_gain": 0.012575201474357756,
+    "audit_gain_lower95": -0.0028672774603070357,
+    "audit_baseline_briers": [
+      0.5829030749309418,
+      0.1599430952988076,
+      0.27366773301792824,
+      0.23746507885067658
+    ],
+    "audit_candidate_briers": [
+      0.5807495648561926,
+      0.15786593467553828,
+      0.26917527863673557,
+      0.2375704899011342
+    ],
+    "audit_brier_order": [
+      "1x2",
+      "over_1_5",
+      "under_3_5",
+      "btts_yes"
+    ],
+    "failed_gates": [
+      "bootstrap_lower95_not_positive",
+      "market_brier_worse"
+    ]
+  },
+  "training_end": "2026-12-12",
+  "fit_success": true,
+  "objective": 1639.8586754521432,
+  "base": 0.2570609423792908,
+  "home_adv": 0.2356661546434333,
+  "rho": -0.07646377876131659,
+  "half_life_days": 480.0,
+  "xi_per_day": 0.0014440566261665526,
+  "max_goals": 10,
+  "devig_method": "power",
+  "market_weight": 0.7,
+  "elo_ratings": {
+    "version": "venue-elo-v1",
+    "teams": 27,
+    "matches": 1646,
+    "k_factor": 20.0,
+    "home_advantage": 60.0,
+    "venue_weight": 0.5,
+    "season_regression": 0.2,
+    "last_match_date": "2026-12-12"
+  },
+  "training_data_health": {
+    "training_end": "2026-12-12",
+    "days_since_latest_result": 1,
+    "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
+  },
+  "training_source": "Football-Data.co.uk",
+  "fixture_provider_mode": "auto",
+  "fixture_sources": [],
+  "the_odds_api_enabled": true,
+  "odds_regions": "eu",
+  "live_odds_matched": 0,
+  "excluded_started_fixtures": [
+    {
+      "home_team": "Hoffenheim",
+      "away_team": "Bayern Munich",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
+    },
+    {
+      "home_team": "Mainz",
+      "away_team": "Freiburg",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
+    },
+    {
+      "home_team": "Werder Bremen",
+      "away_team": "Leverkusen",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
+    }
+  ],
+  "excluded_unresolved_team_fixtures": [],
+  "additional_event_odds_calls_used_before_this_league": 2,
+  "additional_event_odds_calls_budget": null,
+  "additional_event_odds_league_quota": null,
+  "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
+}

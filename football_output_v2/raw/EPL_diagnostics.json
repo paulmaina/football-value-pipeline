@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "024e17be50ea8262bea3911b878a353acd5c28fbaed8fe7811fd409a41944936",
-  "training_as_of_utc": "2026-12-13T12:24:21.885933+00:00",
+  "training_as_of_utc": "2026-12-13T20:33:43.977268+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 144,
     "bbs_added_results": 4,
@@ -92,10 +92,10 @@
   },
   "training_end": "2026-12-12",
   "fit_success": true,
-  "objective": 1930.6042057207815,
-  "base": 0.2120142291445264,
-  "home_adv": 0.18348021519910201,
-  "rho": -0.07623714287164247,
+  "objective": 1929.6571640533307,
+  "base": 0.21201326717750688,
+  "home_adv": 0.18342499449223856,
+  "rho": -0.07620656195592886,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -123,7 +123,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 6,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -133,49 +133,11 @@
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "1641395989",
-      "event_id": "1641395989",
-      "home_team": "Arsenal",
-      "away_team": "Bournemouth",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641395990",
-      "event_id": "1641395990",
-      "home_team": "Brighton",
-      "away_team": "Everton",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641395988",
-      "event_id": "1641395988",
-      "home_team": "Sunderland",
-      "away_team": "Nottingham Forest",
-      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "fixture_id": "1641396117",
+      "event_id": "1641396117",
+      "home_team": "Hull City",
+      "away_team": "Tottenham Hotspur",
+      "kickoff_utc": "2026-12-14T20:00:00+00:00",
       "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -188,73 +150,21 @@
       "dc_bookmakers": 0,
       "over_1_5_quote": true,
       "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641396113",
-      "event_id": "1641396113",
-      "home_team": "Coventry City",
-      "away_team": "Aston Villa",
-      "kickoff_utc": "2026-12-13T16:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641395987",
-      "event_id": "1641395987",
-      "home_team": "Crystal Palace",
-      "away_team": "Manchester United",
-      "kickoff_utc": "2026-12-13T19:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641396117",
-      "event_id": "1641396117",
-      "home_team": "Hull City",
-      "away_team": "Tottenham Hotspur",
-      "kickoff_utc": "2026-12-14T20:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 5,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 5,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4,
-    "ANCHORED_MAIN": 2
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 6
+    "none": 1
   },
   "legacy_comparison_status": {
-    "None": 6
+    "None": 1
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

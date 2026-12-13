@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "6636ac089d29a80586c70ce7c193c3409300c47b4c2ec4778a43bc60c0954db0",
-  "training_as_of_utc": "2026-12-13T12:24:30.230416+00:00",
+  "training_as_of_utc": "2026-12-13T20:33:51.124520+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 114,
     "bbs_added_results": 6,
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-12",
   "fit_success": true,
-  "objective": 1640.6634360845558,
-  "base": 0.2571300194713986,
-  "home_adv": 0.2356759779120652,
-  "rho": -0.07656940664721815,
+  "objective": 1639.8586754521432,
+  "base": 0.2570609423792908,
+  "home_adv": 0.2356661546434333,
+  "rho": -0.07646377876131659,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -119,93 +119,33 @@
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [
-    "The Odds API"
-  ],
+  "fixture_sources": [],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 3,
-  "excluded_started_fixtures": [],
-  "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 9,
-  "additional_event_odds_calls_budget": null,
-  "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
-  "additional_odds_coverage_mode": "all",
-  "additional_odds_coverage": [
+  "live_odds_matched": 0,
+  "excluded_started_fixtures": [
     {
-      "fixture_id": "1641404069",
-      "event_id": "1641404069",
-      "home_team": "FSV Mainz 05",
-      "away_team": "Freiburg",
-      "kickoff_utc": "2026-12-13T14:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641404070",
-      "event_id": "1641404070",
-      "home_team": "TSG Hoffenheim",
+      "home_team": "Hoffenheim",
       "away_team": "Bayern Munich",
-      "kickoff_utc": "2026-12-13T16:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
     },
     {
-      "fixture_id": "1641404071",
-      "event_id": "1641404071",
+      "home_team": "Mainz",
+      "away_team": "Freiburg",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
+    },
+    {
       "home_team": "Werder Bremen",
-      "away_team": "Bayer Leverkusen",
-      "kickoff_utc": "2026-12-13T18:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "away_team": "Leverkusen",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 3,
-  "additional_odds_unrequested_linked_fixtures": 0,
-  "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 3,
-  "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1,
-    "ANCHORED_ALTERNATE": 1
-  },
-  "shot_features_applied_fixtures": 0,
-  "goal_rate_features_used": {
-    "none": 3
-  },
-  "legacy_comparison_status": {
-    "None": 3
-  },
+  "excluded_unresolved_team_fixtures": [],
+  "additional_event_odds_calls_used_before_this_league": 2,
+  "additional_event_odds_calls_budget": null,
+  "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
