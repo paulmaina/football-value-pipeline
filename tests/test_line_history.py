@@ -1,5 +1,8 @@
-"""The Pinnacle price history (line_history.py): parsing, de-duplication, the budget skip, drops, the plan step, the
-derived table and the Heads-up's use of the recorded opening price.
+"""The Pinnacle price history (line_history.py): parsing, de-duplication, the budget skip, drops, the plan step's
+window (8 hours before a UTC day's first kickoff to its last), the relay, the duplicate-hour skip, the retry, the
+coverage log and LINE HISTORY COVERAGE LOW, the derived table and the Heads-up's use of the recorded opening price.
+
+Temporary folders only: nothing reads or writes the live line_history/, usage log or pipeline_health.json.
 
 Every response is mocked; no request reaches a provider and no real key is used.
 """
@@ -259,8 +262,18 @@ class RecordTest(LineHistoryCase):
         self.assertEqual(r.state['pinnodds'].failures, {'error': 1})
 
 
+def usage(at, outcome='RECORDED', workflow='line-history'):
+    """A usage-log line as a line-history run writes it (only the fields the plan and coverage read)."""
+    return {'workflow': workflow, 'recorded_at_utc': lh.iso(at),
+            'line_history': {'outcome': outcome, 'fetched_at_utc': lh.iso(at)}}
+
+
 class PlanTest(LineHistoryCase):
-    def plan(self, when, kickoffs=(), event='schedule', forecast=()):
+    def plan(self, when, kickoffs=(), event='schedule', forecast=(), records=(), **kinds):
+        self.write_kickoffs(kickoffs, forecast)
+        return lh.plan(self.repo, when, event=event, records=list(records), **kinds)
+
+    def write_kickoffs(self, kickoffs=(), forecast=()):
         root = self.repo / lh.ROOT
         root.mkdir(parents=True, exist_ok=True)
         (root / 'tracked.json').write_text(json.dumps({'fixtures': [
@@ -269,42 +282,241 @@ class PlanTest(LineHistoryCase):
         raw.mkdir(parents=True, exist_ok=True)
         (raw / 'all_leagues_predictions.csv').write_text(
             'league,kickoff_utc\n' + ''.join(f'Premier League,{lh.iso(k)}\n' for k in forecast), encoding='utf-8')
-        return lh.plan(self.repo, when, event=event)
 
-    def test_hourly_only_in_the_eight_hours_before_the_days_first_kickoff(self):
+    def test_window_runs_from_eight_hours_before_the_first_kickoff_to_the_last(self):
         first = NOW.replace(hour=12, minute=30)
-        later = [first, first + timedelta(hours=5), first + timedelta(hours=7)]
-        self.assertFalse(self.plan(first - timedelta(hours=8, minutes=30), later)['ready'])
-        result = self.plan(first - timedelta(hours=8), later)
-        self.assertEqual((result['ready'], result['reason'], result['first_kickoff_utc']),
-                         (True, 'FIRST_KICKOFF_WITHIN_WINDOW', lh.iso(first)))
-        self.assertTrue(self.plan(first - timedelta(minutes=30), later)['ready'])
-        # Once the day's first game has kicked off, its later games open no window.
-        self.assertFalse(self.plan(first + timedelta(hours=1), later)['ready'])
-        # The next day's first kickoff opens its own window, even before midnight.
-        early = (NOW + timedelta(days=1)).replace(hour=2, minute=0)
-        self.assertTrue(self.plan(NOW.replace(hour=20), later + [early])['ready'])
-        self.assertEqual(self.plan(NOW.replace(hour=3))['reason'], 'NO_FIRST_KICKOFF_WITHIN_WINDOW')
+        day = [first, first + timedelta(hours=5), first + timedelta(hours=7)]  # 12:30, 17:30, 19:30
+        self.assertEqual(self.plan(NOW.replace(hour=3, minute=59), day)['reason'], 'OUTSIDE_WINDOW')
+        # The window opens at 04:30; its first hour slot is 04:00.
+        result = self.plan(NOW.replace(hour=4), day)
+        self.assertEqual((result['ready'], result['reason'], result['window_opens_utc'],
+                          result['window_last_kickoff_utc']),
+                         (True, 'INSIDE_WINDOW', lh.iso(first - timedelta(hours=8)), lh.iso(day[-1])))
+        # It no longer closes at the first kickoff: every hour until the last kickoff records.
+        self.assertTrue(self.plan(first + timedelta(hours=1), day)['ready'])
+        self.assertTrue(self.plan(NOW.replace(hour=19, minute=29), day)['ready'])
+        self.assertEqual(self.plan(NOW.replace(hour=19, minute=30), day)['reason'], 'OUTSIDE_WINDOW')
+        self.assertFalse(self.plan(NOW.replace(hour=20), day)['ready'])
+        window = lh.day_windows(day, config())[0]
+        self.assertEqual((window['slots'][0], window['slots'][-1], len(window['slots'])),
+                         (NOW.replace(hour=4), NOW.replace(hour=19), 16))
         self.assertEqual(self.plan(NOW.replace(hour=3), event='workflow_dispatch')['reason'], 'MANUAL')
+        self.assertEqual(lh.plan(self.repo, NOW, config=config(enabled=False), records=[])['reason'], 'DISABLED')
+
+    def test_a_day_with_one_match_records_its_eight_hours(self):
+        kick = NOW.replace(hour=20)
+        self.assertEqual(len(lh.day_windows([kick], config())[0]['slots']), 8)  # 12:00 .. 19:00
+        self.assertFalse(self.plan(NOW.replace(hour=11, minute=59), [kick])['ready'])
+        self.assertTrue(self.plan(NOW.replace(hour=12), [kick])['ready'])
+        self.assertTrue(self.plan(NOW.replace(hour=19, minute=59), [kick])['ready'])
+        self.assertFalse(self.plan(kick, [kick])['ready'])
+
+    def test_a_late_last_kickoff_and_the_next_days_window_before_midnight(self):
+        day = [NOW.replace(hour=14), NOW.replace(hour=23, minute=30)]
+        slots = lh.day_windows(day, config())[0]['slots']
+        self.assertEqual((slots[0], slots[-1], len(slots)), (NOW.replace(hour=6), NOW.replace(hour=23), 18))
+        self.assertTrue(self.plan(NOW.replace(hour=23, minute=10), day)['ready'])
+        self.assertFalse(self.plan(NOW.replace(hour=23, minute=40), day)['ready'])
+        # The next UTC day's 02:00 kickoff opens its window at 18:00 today: 23:40 records for it.
+        early = (NOW + timedelta(days=1)).replace(hour=2)
+        result = self.plan(NOW.replace(hour=23, minute=40), day + [early])
+        self.assertEqual((result['ready'], result['window_day']), (True, early.date().isoformat()))
 
     def test_the_latest_forecast_opens_a_window_for_fixtures_not_tracked_yet(self):
         first = NOW.replace(hour=15)
         self.assertFalse(self.plan(first - timedelta(hours=2))['ready'])
         self.assertTrue(self.plan(first - timedelta(hours=2), forecast=[first])['ready'])
 
-    def test_the_plan_step_imports_the_standard_library_only(self):
+    def test_an_hour_slot_already_recorded_is_skipped(self):
+        day = [NOW.replace(hour=18)]
+        done = [usage(NOW.replace(hour=13, minute=4))]
+        # A scheduled backup start in an hour a relay run already recorded: skipped, no request.
+        self.assertEqual(self.plan(NOW.replace(hour=13, minute=40), day, records=done)['reason'],
+                         'SLOT_ALREADY_RECORDED')
+        self.assertTrue(self.plan(NOW.replace(hour=14), day, records=done)['ready'])
+        # A run that got no board leaves the slot open; another workflow's line never counts.
+        open_ = [usage(NOW.replace(hour=13, minute=4), 'NO_BOARD'), usage(NOW.replace(hour=13), workflow='x')]
+        self.assertTrue(self.plan(NOW.replace(hour=13, minute=40), day, records=open_)['ready'])
+        # A plain manual start always records.
+        self.assertTrue(self.plan(NOW.replace(hour=13, minute=40), day, records=done,
+                                  event='workflow_dispatch')['ready'])
+
+    def test_a_retry_records_only_when_its_slot_holds_no_snapshot(self):
+        day = [NOW.replace(hour=18)]
+        at = NOW.replace(hour=13, minute=20)
+        failed = self.plan(at, day, event='workflow_dispatch', retry_of='42', records=[usage(at, 'NO_BOARD')])
+        self.assertEqual((failed['kind'], failed['ready']), ('retry', True))
+        published = self.plan(at, day, event='workflow_dispatch', retry_of='42', records=[usage(at)])
+        self.assertEqual((published['kind'], published['reason']), ('retry', 'SLOT_ALREADY_RECORDED'))
+        # A relay or retry follows the window like a scheduled start, unlike a plain manual one.
+        self.assertEqual(self.plan(NOW.replace(hour=3), day, event='workflow_dispatch', relay_of='41')['reason'],
+                         'OUTSIDE_WINDOW')
+
+    def test_relay_hands_off_to_the_next_hour_only_inside_a_window(self):
+        day = [NOW.replace(hour=12, minute=30), NOW.replace(hour=20, minute=30)]
+        self.write_kickoffs(day)
+        hand_off = lambda when, **kw: lh.next_relay(self.repo, when, **kw)
+        self.assertEqual(hand_off(NOW.replace(hour=10, minute=3)), NOW.replace(hour=11))
+        self.assertEqual(hand_off(NOW.replace(hour=19, minute=3)), NOW.replace(hour=20))  # 20:00 < 20:30
+        self.assertIsNone(hand_off(NOW.replace(hour=20, minute=3)))  # the window ends at the last kickoff
+        # A start in the hour before the window opens (04:30; slot 04:00) starts the chain.
+        self.assertEqual(hand_off(NOW.replace(hour=3, minute=50)), NOW.replace(hour=4))
+        self.assertIsNone(hand_off(NOW.replace(hour=1)))
+        self.assertIsNone(hand_off(NOW.replace(hour=10), config=config(enabled=False)))
+
+    def command(self, *args, env=None):
+        """Run the command line in the temporary repository (never the live checkout) with GitHub's output file."""
+        output = self.repo / 'github_output.txt'
+        output.write_text('', encoding='utf-8')
+        environment = {**os.environ, 'PYTHONPATH': str(ROOT), 'GITHUB_OUTPUT': str(output),
+                       'GITHUB_STEP_SUMMARY': str(self.repo / 'summary.md'), 'LINE_HISTORY_RELAY_OF': '',
+                       'LINE_HISTORY_RETRY_OF': '', **(env or {})}
+        result = subprocess.run([sys.executable, str(ROOT / 'line_history.py'), *args], cwd=self.repo, env=environment,
+                                capture_output=True, text=True, stdin=subprocess.DEVNULL)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        return dict(line.split('=', 1) for line in output.read_text(encoding='utf-8').splitlines())
+
+    def test_the_plan_and_relay_commands_write_their_outputs(self):
+        now = datetime.now(timezone.utc)
+        self.write_kickoffs([now + timedelta(hours=3)])
+        self.assertEqual(self.command('plan', '--event', 'schedule'), {'ready': 'true', 'reason': 'INSIDE_WINDOW'})
+        retry = self.command('plan', '--event', 'workflow_dispatch', env={'LINE_HISTORY_RETRY_OF': '7'})
+        self.assertEqual(retry['ready'], 'true')
+        relay = self.command('relay')
+        self.assertEqual(relay, {'relay': 'true', 'relay_at': lh.iso(lh.floor_hour(now) + timedelta(hours=1))})
+        self.write_kickoffs([now + timedelta(days=3)])
+        self.assertEqual(self.command('relay'), {'relay': 'false', 'relay_at': ''})
+
+    def test_the_plan_and_relay_steps_import_the_standard_library_only(self):
         code = ("import sys, line_history; line_history.plan('.', event='schedule'); "
+                "line_history.next_relay('.', line_history.datetime.now(line_history.timezone.utc)); "
                 "bad = [m for m in ('pandas', 'numpy', 'requests', 'scipy') if m in sys.modules]; "
                 "print(bad); raise SystemExit(1 if bad else 0)")
-        result = subprocess.run([sys.executable, '-c', code], cwd=ROOT, capture_output=True, text=True,
-                                stdin=subprocess.DEVNULL)
+        result = subprocess.run([sys.executable, '-c', code], cwd=self.repo, capture_output=True, text=True,
+                                env={**os.environ, 'PYTHONPATH': str(ROOT)}, stdin=subprocess.DEVNULL)
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_the_workflow_decides_before_installing_and_never_names_the_odds_api(self):
+    def test_the_workflow_relays_retries_once_and_never_names_the_odds_api(self):
         source = (ROOT / '.github/workflows/line-history.yml').read_text(encoding='utf-8')
         self.assertLess(source.index('line_history.py plan'), source.index('pip install'))
-        self.assertIn("cron: '0 * * * *'", source)
+        self.assertIn("cron: '0 * * * *'", source)  # the schedule stays as a backup
         self.assertNotIn('THE_ODDS_API', source)
+        self.assertIn('group: line-history', source)
+        self.assertIn('cancel-in-progress: false', source)
+        self.assertIn('actions: write', source)
+        # A relay run waits for its hour before the checkout, so it plans and budgets from main at that hour.
+        self.assertLess(source.index('sleep "$wait"'), source.index('actions/checkout'))
+        # The relay: after every run that is not about to be retried; the retry: once, never of a retry.
+        self.assertIn("if: ${{ !cancelled() && !(failure() && !inputs.retry_of) }}\n        run: python line_history.py "
+                      "relay", source)
+        self.assertIn('-f relay_of="$GITHUB_RUN_ID" -f relay_at="$RELAY_AT"', source)
+        self.assertIn('if: failure() && !inputs.retry_of', source)
+        self.assertIn('-f retry_of="$GITHUB_RUN_ID"', source)
+        for name in ('relay_of', 'relay_at', 'retry_of'):
+            self.assertIn(f'      {name}:', source)
+
+
+class CoverageTest(LineHistoryCase):
+    """Expected vs recorded snapshots per window, the coverage log and LINE HISTORY COVERAGE LOW."""
+
+    def setUp(self):
+        super().setUp()
+        self.root = self.repo / lh.ROOT
+        self.root.mkdir(parents=True)
+
+    def day(self, offset, first_hour=12, last_hour=20):
+        """Kickoffs of a day `offset` days after NOW's: windows of last-first+8 slots (first at :00)."""
+        base = (NOW + timedelta(days=offset)).replace(hour=first_hour)
+        return [base, base.replace(hour=last_hour)]
+
+    def recorded(self, kickoffs, skip=0):
+        """Usage lines recording every slot of the windows, less the first `skip` slots of each."""
+        return [usage(slot + timedelta(minutes=2)) for w in lh.day_windows(kickoffs, config())
+                for slot in w['slots'][skip:]]
+
+    def test_expected_and_recorded_per_closed_window(self):
+        kicks = self.day(-2) + self.day(-1) + self.day(1)
+        records = [usage(NOW - timedelta(days=30))] + self.recorded(kicks, skip=2)
+        windows = lh.closed_windows(kicks, records, NOW)
+        self.assertEqual([(w['day'], w['expected'], w['recorded']) for w in windows],
+                         [('2026-12-07', 16, 14), ('2026-12-08', 16, 14)])  # tomorrow's is still open
+        self.assertEqual(windows[0]['missing_slots_utc'], ['2026-12-07T04:00:00Z', '2026-12-07T05:00:00Z'])
+        # Slots before the recorder's first run are never expected.
+        late = [usage((NOW - timedelta(days=1)).replace(hour=10))]
+        self.assertEqual([(w['day'], w['expected'], w['recorded']) for w in lh.closed_windows(kicks, late, NOW)],
+                         [('2026-12-08', 10, 1)])
+        self.assertEqual(lh.closed_windows(kicks, [], NOW), [])
+
+    def test_alarm_under_80_percent_of_expected_snapshots_in_seven_days(self):
+        kicks = self.day(-2) + self.day(-1)  # 32 slots expected
+        ok = lh.coverage(self.root, self.recorded(kicks)[:26] + [usage(NOW - timedelta(days=30))], NOW, kickoffs=kicks)
+        self.assertEqual((ok['expected'], ok['recorded'], ok['low'], ok['status']), (32, 26, False, 'OK'))  # 81%
+        low = lh.coverage(self.root, self.recorded(kicks)[:25] + [usage(NOW - timedelta(days=30))], NOW,
+                          kickoffs=kicks)
+        self.assertEqual((low['recorded'], low['low'], low['status']), (25, True, 'LINE HISTORY COVERAGE LOW'))
+        self.assertIn('25 of 32', low['message'])
+        self.assertTrue(lh.coverage_line(low).startswith('**LINE HISTORY COVERAGE LOW**: '))
+        # 7 of 9 (78%) is under the floor; exactly 80% (8 of 10) is not.
+        five = self.day(-1, 12, 13)  # 9 slots
+        records = self.recorded(five)
+        self.assertEqual(lh.coverage(self.root, records[:7] + [usage(NOW - timedelta(days=30))], NOW,
+                                     kickoffs=five)['low'], True)
+        ten = self.day(-1, 12, 14)  # 10 slots
+        self.assertEqual(lh.coverage(self.root, self.recorded(ten)[:8] + [usage(NOW - timedelta(days=30))], NOW,
+                                     kickoffs=ten)['status'], 'OK')
+
+    def test_no_alarm_when_nothing_was_expected(self):
+        old = self.day(-9)  # closed more than 7 days ago
+        for records, kicks in (([], self.day(-1)), (self.recorded(old, skip=10), old), (self.recorded([]), [])):
+            result = lh.coverage(self.root, records, NOW, kickoffs=kicks)
+            self.assertEqual((result['expected'], result['low'], result['status']), (0, False, 'NOTHING_EXPECTED'))
+            self.assertIn('No line-history snapshot was expected', lh.coverage_line(result))
+
+    def test_coverage_reads_kickoffs_from_the_recorded_files_and_tracked_json(self):
+        rows, fixtures = self.rows(board(), at=KICKOFF - timedelta(hours=6))
+        lh.write_bytes(lh.snapshot_path(self.root, KICKOFF - timedelta(hours=6)), lh.gzip_csv(rows, lh.COLUMNS))
+        lh.write_tracked(self.root, [])
+        records = [usage(slot) for slot in lh.day_windows([KICKOFF], config())[0]['slots'][:4]]
+        result = lh.coverage(self.root, records, KICKOFF + timedelta(hours=1))
+        self.assertEqual((result['expected'], result['recorded'], result['low']), (8, 4, True))
+
+    def test_the_coverage_log_adds_each_closed_window_once_and_keeps_90_days(self):
+        path = self.root / lh.COVERAGE_LOG
+        kicks = self.day(-100) + self.day(-2) + self.day(-1)
+        records = [usage(NOW - timedelta(days=101))] + self.recorded(kicks, skip=1)
+        windows = lh.closed_windows(kicks, records, NOW)
+        self.assertEqual(len(windows), 3)
+        self.assertTrue(lh.update_coverage_log(path, windows, NOW))
+        lines = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual([(l['day'], l['expected'], l['recorded']) for l in lines],
+                         [('2026-12-07', 16, 15), ('2026-12-08', 16, 15)])  # 31 Aug is past 90 days
+        self.assertNotIn(b'\r', path.read_bytes())
+        # Logged once: the same windows again change nothing; a logged day is final.
+        self.assertFalse(lh.update_coverage_log(path, windows, NOW))
+        changed = [{**windows[2], 'recorded': 0}]
+        self.assertFalse(lh.update_coverage_log(path, changed, NOW))
+        # A later window is added in day order; old lines leave as the clock moves on.
+        tomorrow = lh.closed_windows(self.day(1), self.recorded(self.day(1)), NOW + timedelta(days=2))
+        self.assertTrue(lh.update_coverage_log(path, tomorrow, NOW + timedelta(days=89)))
+        days = [json.loads(line)['day'] for line in path.read_text(encoding='utf-8').splitlines()]
+        self.assertEqual(days, ['2026-12-08', '2026-12-10'])
+
+    def test_weekly_review_and_pipeline_health_carry_the_alarm(self):
+        import pipeline_health
+        kick = NOW - timedelta(hours=2)
+        lh.write_tracked(self.root, [{'fixture_key': 'k', 'kickoff_utc': lh.iso(kick)}])
+        slots = lh.day_windows([kick], config())[0]['slots']
+        log = self.repo / 'football_output_v2' / 'odds_api_usage' / 'usage_log.jsonl'
+        log.parent.mkdir(parents=True)
+        log.write_text(''.join(json.dumps(usage(s)) + '\n' for s in slots[:5]), encoding='utf-8')
+        health = pipeline_health.line_history_coverage(self.repo / 'football_output_v2', NOW)
+        self.assertEqual((health['expected'], health['recorded'], health['status']),
+                         (8, 5, 'LINE HISTORY COVERAGE LOW'))
+        summary = lh.review(self.root, NOW)
+        self.assertEqual(summary['coverage']['status'], 'LINE HISTORY COVERAGE LOW')
+        self.assertIn('**LINE HISTORY COVERAGE LOW**: 5 of 8', '\n'.join(lh.report_lines(summary)))
+        empty = tempfile.mkdtemp(dir=self.repo)
+        self.assertEqual(pipeline_health.line_history_coverage(Path(empty), NOW)['status'], 'NOTHING_EXPECTED')
 
 
 class DerivedTableTest(LineHistoryCase):

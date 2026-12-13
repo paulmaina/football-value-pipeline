@@ -1,19 +1,39 @@
 name: Line history
 
 # Pinnacle price history (line_history.py; docs/odds-providers.md, "Line history"): recording and reporting only.
-# Starts every hour; the plan step decides, before any dependency is installed, whether the start records: only in the
-# 8 hours before a day's first kickoff (UTC day; line_history_config.json hours_before_first_kickoff), from the fixtures
-# the recorder tracks and the latest forecast run. Each recording run makes one kit board request (pinnapi, then
-# pinnodds; never The Odds API) and one pinnodds /api/drops request, and is skipped before any request when today's
-# projected kit requests would pass the cap (150, shared with the forecast and closing runs through the usage log).
+# One snapshot an hour inside each UTC day's window: from 8 hours before the day's first kickoff
+# (line_history_config.json hours_before_first_kickoff) until its last kickoff, from the fixtures the recorder tracks and
+# the latest forecast run. The plan step decides, before any dependency is installed. Each recording run makes one kit
+# board request (pinnapi, then pinnodds; never The Odds API) and one pinnodds /api/drops request, and is skipped before
+# any request when today's projected kit requests would pass the cap (150, shared with the forecast and closing runs
+# through the usage log).
 on:
   schedule:
+    # Backup starts only: GitHub drops most scheduled starts (3 recording runs from 9 to 13 Dec 2026), so a run that
+    # ends with the next hour inside a window starts that hour's run itself (the relay, below).
     - cron: '0 * * * *'
   workflow_dispatch:
+    inputs:
+      relay_of:
+        description: 'Set by the workflow: the run that started this one for the next hour slot (the relay).'
+        required: false
+        default: ''
+      relay_at:
+        description: 'Set by the workflow: the hour slot (UTC, ISO 8601) a relay run waits for before planning.'
+        required: false
+        default: ''
+      retry_of:
+        description: 'Set by the workflow: the failed run this run retries. A retry is never retried again.'
+        required: false
+        default: ''
 
 permissions:
   contents: write
+  # Only to start the next hour's run (relay) or the one retry; GITHUB_TOKEN dispatches do start runs.
+  actions: write
 
+# One run at a time, so two runs never record the same hour slot; a start whose slot already holds a recorded
+# snapshot is skipped by the plan step.
 concurrency:
   group: line-history
   cancel-in-progress: false
@@ -22,8 +42,19 @@ jobs:
   record:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # A relay run waits up to 70 minutes for its hour, then records (one request pair) and publishes.
+    timeout-minutes: 90
     steps:
+      # Before the checkout, so the run plans and budgets from main as it stands at its hour.
+      - name: Wait for the relay's hour slot
+        if: inputs.relay_at
+        env:
+          RELAY_AT: ${{ inputs.relay_at }}
+        run: |
+          at=$(date -u -d "$RELAY_AT" +%s 2>/dev/null) || { echo "relay_at not a time: not waiting"; exit 0; }
+          wait=$(( at - $(date -u +%s) ))
+          if [ "$wait" -gt 4200 ]; then wait=4200; fi
+          if [ "$wait" -gt 0 ]; then echo "Waiting ${wait}s for $RELAY_AT"; sleep "$wait"; fi
       - uses: actions/checkout@v7
         with:
           ref: main
@@ -31,6 +62,9 @@ jobs:
           fetch-depth: 1
       - name: Decide whether this start records, without installing dependencies
         id: plan
+        env:
+          LINE_HISTORY_RELAY_OF: ${{ inputs.relay_of }}
+          LINE_HISTORY_RETRY_OF: ${{ inputs.retry_of }}
         run: python line_history.py plan --event "${{ github.event_name }}"
       - uses: actions/setup-python@v7
         if: steps.plan.outputs.ready == 'true'
@@ -48,3 +82,24 @@ jobs:
           PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
           PINNODDS_API_KEY: ${{ secrets.PINNODDS_API_KEY }}
         run: python -u line_history.py record --publish
+      # The relay: every run that ends with the next hour inside a window starts that hour's run, except a failed run
+      # that is about to be retried (the retry carries the relay on). A newer pending run replaces an older one in the
+      # concurrency group, so the relay never doubles.
+      - name: Check whether the next hour lies inside a window
+        id: relay
+        if: ${{ !cancelled() && !(failure() && !inputs.retry_of) }}
+        run: python line_history.py relay
+      - name: Start the next hour's run
+        if: ${{ !cancelled() && steps.relay.outputs.relay == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELAY_AT: ${{ steps.relay.outputs.relay_at }}
+        run: gh workflow run line-history.yml --repo "$GITHUB_REPOSITORY" --ref main -f relay_of="$GITHUB_RUN_ID" -f relay_at="$RELAY_AT"
+      # One retry for a failed run (no board from either kit provider, or a publication failure). The retry plans the
+      # same hour slot again: it records only when that slot holds no recorded snapshot yet. A failed retry is not
+      # retried again.
+      - name: Retry a failed run once
+        if: failure() && !inputs.retry_of
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run line-history.yml --repo "$GITHUB_REPOSITORY" --ref main -f retry_of="$GITHUB_RUN_ID"

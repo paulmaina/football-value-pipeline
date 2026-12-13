@@ -162,6 +162,14 @@ def closing_coverage(root, clock):
                            'cagey tier': read_csv(folder/'cagey_tier_picks.csv')}, clock)
 
 
+def line_history_coverage(root, clock):
+    """LINE HISTORY COVERAGE LOW (14 Dec 2026): under 80% of the hourly line-history snapshots expected in the windows
+    closed in the last 7 days were recorded (line_history.coverage; report only). Nothing expected, no alert."""
+    import line_history
+    folder = root/'line_history'
+    return line_history.coverage(folder, line_history.usage_records(folder), clock)
+
+
 def write_report(root, metrics, clock):
     """Keep one reviewed observation per UTC day; never reinterpret old snapshots."""
     from performance_tracking import write_json, snapshots
@@ -192,6 +200,7 @@ def write_report(root, metrics, clock):
     data['experimental_reports'] = {name:read(output/name/'summary.json', {}) for name in LIVE_EXPERIMENTS}
     data['closing_odds']=read(output/'closing_odds/summary.json',{})
     data['closing_coverage'] = closing_coverage(root, clock)
+    data['line_history_coverage'] = line_history_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     # Full experiment summaries stay in pipeline_health.json; repeating them daily dominated the history size.
     observation = {k:v for k,v in data.items() if k not in ('snapshot_capture_history', 'experimental_reports')}
@@ -212,6 +221,8 @@ def write_report(root, metrics, clock):
         'removed on 25 Nov 2026; they are in git history.']
     coverage = data['closing_coverage']
     lines += ['', (f"**{coverage['status']}**: " if coverage['low'] else 'Closing coverage: ')+coverage['message']]
+    from line_history import coverage_line
+    lines += ['', coverage_line(data['line_history_coverage'])]
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
         'Daily observations: [health_history.json](health_history.json). Frozen forecast health: [pipeline_health.json](pipeline_health.json).', '',
