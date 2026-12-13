@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4cbdf194f3110ff7be777d5e07f2488230a4ca6cd4d97dd3c1023e915544cbdf",
-  "training_as_of_utc": "2026-12-13T06:39:36.701703+00:00",
+  "training_as_of_utc": "2026-12-13T12:24:47.971452+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-12-07",
   "fit_success": true,
-  "objective": 1687.5593422745837,
-  "base": 0.14273384486409219,
-  "home_adv": 0.23041923688608193,
-  "rho": -0.08746217288120547,
+  "objective": 1686.9753866011629,
+  "base": 0.1427516285384701,
+  "home_adv": 0.23039508705492517,
+  "rho": -0.08748595660129625,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,34 +114,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 5,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 28,
+  "additional_event_odds_calls_used_before_this_league": 26,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 4,
+  "over_1_5_in_window_quote_fixtures": 3,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641423826",
-      "event_id": "1641423826",
-      "home_team": "Kocaelispor",
-      "away_team": "Genclerbirligi SK",
-      "kickoff_utc": "2026-12-13T10:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1641429276",
       "event_id": "1641429276",
@@ -213,21 +194,21 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 4,
+  "additional_odds_in_window_linked_fixtures": 3,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 4,
+  "additional_event_odds_calls_this_league": 3,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 3,
+    "ANCHORED_ALTERNATE": 2,
     "ANCHORED_MAIN": 1,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 5
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 5
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

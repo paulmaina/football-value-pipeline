@@ -1,0 +1,120 @@
+{
+  "version": "lucky-picks-v2",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-13T12:25:22.033172+00:00",
+  "master_version": "master-market-ratio-v1-live-v19",
+  "seed": "e88de0cad731820429448f9872f4b2f091c7a1cdf53c391011bc527e28def46d",
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 15,
+  "master_picks_by_group": {
+    "asian_handicap": 10,
+    "other": 5
+  },
+  "drawn": 6,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-13T17:30:00+00:00",
+      "league": "La Liga",
+      "home_team": "Real Sociedad",
+      "away_team": "Getafe",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2037,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 6.0,
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "league": "Premier League",
+      "home_team": "Arsenal",
+      "away_team": "Bournemouth",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2865,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 8.0,
+      "kickoff_utc": "2026-12-13T14:00:00+00:00",
+      "league": "Premier League",
+      "home_team": "Sunderland",
+      "away_team": "Nottingham Forest",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.3534,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-13T15:45:00+00:00",
+      "league": "Eredivisie",
+      "home_team": "AZ Alkmaar",
+      "away_team": "NEC Nijmegen",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.2849,
+      "weight": 2.0,
+      "facts_for": [
+        "referee"
+      ]
+    },
+    {
+      "draw_order": 5,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 14.0,
+      "kickoff_utc": "2026-12-13T16:00:00+00:00",
+      "league": "Super Lig",
+      "home_team": "Fenerbahce",
+      "away_team": "Trabzonspor",
+      "market": "Home win",
+      "offered_decimal_odds": 1.7353,
+      "weight": 1.0,
+      "facts_for": []
+    },
+    {
+      "draw_order": 6,
+      "group": "other",
+      "place": "other",
+      "filled_from_other_group": false,
+      "master_rank": 13.0,
+      "kickoff_utc": "2026-12-13T13:00:00+00:00",
+      "league": "La Liga",
+      "home_team": "Atletico Madrid",
+      "away_team": "Valencia",
+      "market": "Home win",
+      "offered_decimal_odds": 1.3891,
+      "weight": 1.0,
+      "facts_for": []
+    }
+  ]
+}
