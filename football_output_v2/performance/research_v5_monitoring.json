@@ -1,32 +1,32 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 198,
+      "matches_scored": 199,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.002693998006450291,
+    "d_pow2_minus_d_log_loss": 0.0027164090360610755,
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 307,
-      "domestic_records": 2345,
+      "domestic_records": 2383,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 61
+      "runs": 62
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.0012252557781806386,
+      -0.001143108242129883,
       0.006774870503849506
     ],
     "log_loss": {
-      "D": 0.9077893679414336,
-      "D_pow2": 0.9104833659478839
+      "D": 0.9084244954505398,
+      "D_pow2": 0.9111409044866009
     },
-    "matches": 198,
+    "matches": 199,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 4
@@ -189,8 +189,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.6636945527578234,
-        "v5_p_home": 0.6609581296660084
+        "v4_p_home": 0.6636891621481619,
+        "v5_p_home": 0.6609527202105802
       },
       {
         "fixture": "Ajax v FC Utrecht",
@@ -215,8 +215,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.41120674474642954,
-        "v5_p_home": 0.422634125344111
+        "v4_p_home": 0.4112091141866915,
+        "v5_p_home": 0.4226368062080967
       },
       {
         "fixture": "SC Cambuur v Sparta Rotterdam",
@@ -443,8 +443,8 @@
           "Asian Handicap Home +1.00"
         ],
         "picks": 1,
-        "v4_p_home": 0.3472928340610227,
-        "v5_p_home": 0.3756733409582096
+        "v4_p_home": 0.3472999026205884,
+        "v5_p_home": 0.3756811712826457
       },
       {
         "fixture": "Vitória SC v Alverca",
@@ -579,8 +579,8 @@
           "Home win"
         ],
         "picks": 2,
-        "v4_p_home": 0.5056350795592593,
-        "v5_p_home": 0.495391284308765
+        "v4_p_home": 0.5056423959455264,
+        "v5_p_home": 0.4953996328966634
       },
       {
         "fixture": "Galatasaray v Caykur Rizespor",
@@ -645,8 +645,8 @@
           "Home win"
         ],
         "picks": 1,
-        "v4_p_home": 0.4699465016105627,
-        "v5_p_home": 0.4707231038309055
+        "v4_p_home": 0.46994857884571534,
+        "v5_p_home": 0.47072572072762797
       },
       {
         "fixture": "Kasimpasa SK v Alanyaspor",
@@ -673,8 +673,8 @@
           "Home win"
         ],
         "picks": 2,
-        "v4_p_home": 0.5420307569747878,
-        "v5_p_home": 0.6221920244287616
+        "v4_p_home": 0.5420762833756384,
+        "v5_p_home": 0.6222382154000983
       },
       {
         "fixture": "Samsunspor v Genclerbirligi SK",
@@ -738,7 +738,7 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 251,
+      "matches_scored": 252,
       "no_in_scope_ah_offer": 5,
       "offer_excluded:older than 24h before kickoff": 16,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
@@ -746,16 +746,16 @@
     "eligible": true,
     "interval_95": [
       -0.0025365413134920676,
-      0.015604200267271507
+      0.014923297364462611
     ],
     "log_loss": {
-      "v4": 0.9403106618634571,
-      "v5": 0.9437712896081952
+      "v4": 0.9401064234924627,
+      "v5": 0.9434594249347955
     },
-    "matches": 251,
+    "matches": 252,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.003460627744738126,
+    "v5_minus_v4_log_loss": 0.0033530014423329155,
     "weeks": 4
   },
   "ucl_live_check": {
