@@ -17,8 +17,8 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 423 | -1.9% | -2.3% to -1.5% | 26% | 883 | -0.8% | -5.2% to +3.6% |
-| per fixture (a match's picks averaged) | 272 | -1.9% | -2.4% to -1.4% | 20% | 481 | -0.1% | -4.9% to +4.6% |
+| per pick | 427 | -1.9% | -2.3% to -1.5% | 27% | 883 | -0.8% | -5.2% to +3.6% |
+| per fixture (a match's picks averaged) | 275 | -1.9% | -2.3% to -1.4% | 21% | 481 | -0.1% | -4.9% to +4.6% |
 
 940 picks on 520 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 62 | 2383 | 0 | 307 | 0 | 0 |
+| 63 | 2418 | 0 | 307 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -177,8 +177,8 @@ Whole-fixture 1X2 multiclass Brier (n=706): 0.5719
 | 2026-12-11T18:30:20.161889+00:00 | 8 | 3-4 | 37.5% | -35.9% |
 | 2026-12-12T06:16:14.552344+00:00 | 1 | 1-0 | 100.0% | +20.4% |
 | 2026-12-12T13:33:10.820197+00:00 | 37 | 19-11 | 51.4% | -8.1% |
-| 2026-12-12T21:06:12.790210+00:00 | 0 | 0-0 | — | — |
 | 2026-12-13T06:40:13.300802+00:00 | 0 | 0-0 | — | — |
+| 2026-12-13T12:25:22.033172+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -333,8 +333,8 @@ Whole-fixture 1X2 multiclass Brier (n=706): 0.5719
 | 2026-W48 | per fixture (a match's picks averaged) | 62 | -2.3% | -3.1% to -1.6% | 15% | 95 | -4.1% | -14.8% to +6.6% |
 | 2026-W49 | per pick | 59 | -1.3% | -2.1% to -0.6% | 37% | 139 | -4.2% | -14.4% to +6.1% |
 | 2026-W49 | per fixture (a match's picks averaged) | 38 | -1.3% | -2.1% to -0.5% | 24% | 85 | -2.1% | -12.6% to +8.5% |
-| 2026-W50 | per pick | 94 | -1.8% | -2.2% to -1.3% | 17% | 92 | -7.4% | -20.9% to +6.1% |
-| 2026-W50 | per fixture (a match's picks averaged) | 63 | -1.7% | -2.2% to -1.2% | 10% | 60 | -6.6% | -20.1% to +6.9% |
+| 2026-W50 | per pick | 98 | -1.7% | -2.2% to -1.3% | 18% | 92 | -7.4% | -20.9% to +6.1% |
+| 2026-W50 | per fixture (a match's picks averaged) | 66 | -1.6% | -2.1% to -1.2% | 12% | 60 | -6.6% | -20.1% to +6.9% |
 
 ## Confidence calibration of shortlisted markets
 
@@ -377,13 +377,13 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 4 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 3 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 46, "exchange_quotes": 0, "missing_quote_age": 46, "quote_age_over_24h": 0, "costs_recorded": 46, "bookmakers": {"Pinnacle": 46}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 46, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 43, "exchange_quotes": 0, "missing_quote_age": 43, "quote_age_over_24h": 0, "costs_recorded": 43, "bookmakers": {"Pinnacle": 43}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 43, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-**CLOSING COVERAGE LOW**: 166 of 224 graded master and cagey picks kicking off in the 7 days to 2026-12-13 have a Pinnacle close (74%; floor 80%).
+**CLOSING COVERAGE LOW**: 166 of 218 graded master and cagey picks kicking off in the 7 days to 2026-12-13 have a Pinnacle close (76%; floor 80%).
 
 Dependency versions at review: {"python": "3.14.10", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "3.14.7", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.4"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
