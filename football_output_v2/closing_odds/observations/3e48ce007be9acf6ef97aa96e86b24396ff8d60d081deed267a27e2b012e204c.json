@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Alverca",
+    "home_team": "Vit\u00f3ria SC",
+    "kickoff_utc": "2026-12-13T18:00:00+00:00",
+    "league": "Primeira Liga",
+    "odds_event_id": "1641804878"
+  },
+  "observed_at_utc": "2026-12-13T17:54:43.479117+00:00",
+  "payload": {
+    "away_team": "Alverca",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-13T17:54:43Z",
+            "outcomes": [
+              {
+                "name": "Vit\u00f3ria SC",
+                "price": 2.04
+              },
+              {
+                "name": "Alverca",
+                "price": 3.85
+              },
+              {
+                "name": "Draw",
+                "price": 3.57
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-13T17:54:43Z",
+            "outcomes": [
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": -0.5,
+                "price": 2.04
+              },
+              {
+                "name": "Alverca",
+                "point": 0.5,
+                "price": 1.8696
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-13T17:54:43Z",
+            "outcomes": [
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": -1.5,
+                "price": 3.87
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": -1.25,
+                "price": 3.44
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": -1.0,
+                "price": 3.01
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": -0.75,
+                "price": 2.37
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": -0.25,
+                "price": 1.7576
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": 0.0,
+                "price": 1.4785
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": 0.25,
+                "price": 1.3636
+              },
+              {
+                "name": "Vit\u00f3ria SC",
+                "point": 0.5,
+                "price": 1.2941
+              },
+              {
+                "name": "Alverca",
+                "point": 1.5,
+                "price": 1.2865
+              },
+              {
+                "name": "Alverca",
+                "point": 1.25,
+                "price": 1.3425
+              },
+              {
+                "name": "Alverca",
+                "point": 1.0,
+                "price": 1.4292
+              },
+              {
+                "name": "Alverca",
+                "point": 0.75,
+                "price": 1.6452
+              },
+              {
+                "name": "Alverca",
+                "point": 0.25,
+                "price": 2.17
+              },
+              {
+                "name": "Alverca",
+                "point": 0.0,
+                "price": 2.81
+              },
+              {
+                "name": "Alverca",
+                "point": -0.25,
+                "price": 3.3
+              },
+              {
+                "name": "Alverca",
+                "point": -0.5,
+                "price": 3.8
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-13T17:54:43Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.9259
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.9615
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-13T18:00:00Z",
+    "home_team": "Vit\u00f3ria SC",
+    "id": "1641804878",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_portugal_primeira_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.04,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.480195181461912,
+      "selection": "home",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.57,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.26999332497257444,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.85,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2498114935655137,
+      "selection": "away",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.04,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.81,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.17,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6452,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4292,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3425,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2865,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.87,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.37,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7576,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4785,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3636,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2941,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9259,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5047762290755395,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.4952237709244604,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-13T17:54:43+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
