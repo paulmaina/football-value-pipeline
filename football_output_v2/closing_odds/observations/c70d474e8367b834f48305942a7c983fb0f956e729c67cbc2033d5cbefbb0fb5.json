@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Getafe",
+    "home_team": "Real Sociedad",
+    "kickoff_utc": "2026-12-13T17:30:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1641395953"
+  },
+  "observed_at_utc": "2026-12-13T17:24:07.264418+00:00",
+  "payload": {
+    "away_team": "Getafe",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-13T17:24:07Z",
+            "outcomes": [
+              {
+                "name": "Real Sociedad",
+                "price": 1.6536
+              },
+              {
+                "name": "Getafe",
+                "price": 5.71
+              },
+              {
+                "name": "Draw",
+                "price": 3.98
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-13T17:24:07Z",
+            "outcomes": [
+              {
+                "name": "Real Sociedad",
+                "point": -1.0,
+                "price": 2.11
+              },
+              {
+                "name": "Getafe",
+                "point": 1.0,
+                "price": 1.8333
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-13T17:24:07Z",
+            "outcomes": [
+              {
+                "name": "Real Sociedad",
+                "point": -2.0,
+                "price": 4.43
+              },
+              {
+                "name": "Real Sociedad",
+                "point": -1.75,
+                "price": 3.29
+              },
+              {
+                "name": "Real Sociedad",
+                "point": -1.5,
+                "price": 2.73
+              },
+              {
+                "name": "Real Sociedad",
+                "point": -1.25,
+                "price": 2.41
+              },
+              {
+                "name": "Real Sociedad",
+                "point": -0.75,
+                "price": 1.8197
+              },
+              {
+                "name": "Real Sociedad",
+                "point": -0.5,
+                "price": 1.6494
+              },
+              {
+                "name": "Real Sociedad",
+                "point": -0.25,
+                "price": 1.4464
+              },
+              {
+                "name": "Real Sociedad",
+                "point": 0.0,
+                "price": 1.2513
+              },
+              {
+                "name": "Getafe",
+                "point": 2.0,
+                "price": 1.2427
+              },
+              {
+                "name": "Getafe",
+                "point": 1.75,
+                "price": 1.3745
+              },
+              {
+                "name": "Getafe",
+                "point": 1.5,
+                "price": 1.5128
+              },
+              {
+                "name": "Getafe",
+                "point": 1.25,
+                "price": 1.6329
+              },
+              {
+                "name": "Getafe",
+                "point": 0.75,
+                "price": 2.1
+              },
+              {
+                "name": "Getafe",
+                "point": 0.5,
+                "price": 2.37
+              },
+              {
+                "name": "Getafe",
+                "point": 0.25,
+                "price": 2.94
+              },
+              {
+                "name": "Getafe",
+                "point": 0.0,
+                "price": 4.32
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-13T17:24:07Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.8621
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 2.05
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-13T17:30:00Z",
+    "home_team": "Real Sociedad",
+    "id": "1641395953",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6536,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5947237043929017,
+      "selection": "home",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.98,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.23999059883943732,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.71,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.16528569676766108,
+      "selection": "away",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8333,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.94,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.37,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6329,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5128,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3745,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2427,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.29,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8197,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6494,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4464,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2513,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-13T17:24:07+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
