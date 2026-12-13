@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Nacional",
+    "home_team": "Casa Pia",
+    "kickoff_utc": "2026-12-13T15:30:00+00:00",
+    "league": "Primeira Liga",
+    "odds_event_id": "1641797884"
+  },
+  "observed_at_utc": "2026-12-13T15:24:40.660121+00:00",
+  "payload": {
+    "away_team": "Nacional",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-13T15:24:40Z",
+            "outcomes": [
+              {
+                "name": "Casa Pia",
+                "price": 2.18
+              },
+              {
+                "name": "Nacional",
+                "price": 3.81
+              },
+              {
+                "name": "Draw",
+                "price": 3.23
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-13T15:24:40Z",
+            "outcomes": [
+              {
+                "name": "Casa Pia",
+                "point": -0.25,
+                "price": 1.8547
+              },
+              {
+                "name": "Nacional",
+                "point": 0.25,
+                "price": 2.06
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-13T15:24:40Z",
+            "outcomes": [
+              {
+                "name": "Casa Pia",
+                "point": -1.25,
+                "price": 4.04
+              },
+              {
+                "name": "Casa Pia",
+                "point": -1.0,
+                "price": 3.51
+              },
+              {
+                "name": "Casa Pia",
+                "point": -0.75,
+                "price": 2.61
+              },
+              {
+                "name": "Casa Pia",
+                "point": -0.5,
+                "price": 2.17
+              },
+              {
+                "name": "Casa Pia",
+                "point": 0.0,
+                "price": 1.5236
+              },
+              {
+                "name": "Casa Pia",
+                "point": 0.25,
+                "price": 1.3846
+              },
+              {
+                "name": "Casa Pia",
+                "point": 0.5,
+                "price": 1.2985
+              },
+              {
+                "name": "Casa Pia",
+                "point": 0.75,
+                "price": 1.2004
+              },
+              {
+                "name": "Nacional",
+                "point": 1.25,
+                "price": 1.2688
+              },
+              {
+                "name": "Nacional",
+                "point": 1.0,
+                "price": 1.3311
+              },
+              {
+                "name": "Nacional",
+                "point": 0.75,
+                "price": 1.5435
+              },
+              {
+                "name": "Nacional",
+                "point": 0.5,
+                "price": 1.7576
+              },
+              {
+                "name": "Nacional",
+                "point": 0.0,
+                "price": 2.68
+              },
+              {
+                "name": "Nacional",
+                "point": -0.25,
+                "price": 3.24
+              },
+              {
+                "name": "Nacional",
+                "point": -0.5,
+                "price": 3.76
+              },
+              {
+                "name": "Nacional",
+                "point": -0.75,
+                "price": 4.97
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-13T15:24:40Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 1.9615
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 1.9259
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-13T15:30:00Z",
+    "home_team": "Casa Pia",
+    "id": "1641797884",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_portugal_primeira_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.18,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.4483997360229666,
+      "selection": "home",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.23,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2991823317368559,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.81,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.25241793224017745,
+      "selection": "away",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8547,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.97,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.76,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.24,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.68,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7576,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3311,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2688,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.04,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.51,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.61,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.17,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5236,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3846,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2985,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2004,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-13T15:24:40+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
