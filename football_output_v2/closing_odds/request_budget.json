@@ -1,7 +1,7 @@
 {
   "daily_request_cap": 100,
   "date": "2026-12-13",
-  "requests": 29,
+  "requests": 39,
   "reservations": {
     "actions-49074341067-1-1": {
       "allowance": 10,
@@ -104,6 +104,12 @@
       "reserved_at_utc": "2026-12-13T18:12:17.746088+00:00",
       "status": "complete",
       "used": 1
+    },
+    "actions-49132555897-1-6": {
+      "allowance": 10,
+      "reserved_at_utc": "2026-12-13T18:42:13.615272+00:00",
+      "status": "reserved",
+      "used": 0
     }
   }
 }
