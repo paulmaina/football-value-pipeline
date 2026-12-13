@@ -1,43 +1,43 @@
 {
-  "fixtures": 140,
+  "fixtures": 115,
   "history_failures": {},
-  "reviewed_at_utc": "2026-12-13T12:26:16Z",
+  "reviewed_at_utc": "2026-12-13T20:34:48Z",
   "store": {
     "export_dir": ".football_cache/fotmob",
-    "lines": 10436,
+    "lines": 10460,
     "matches_by_league_season": {
       "Bundesliga 2023/2024": 306,
       "Bundesliga 2024/2025": 306,
       "Bundesliga 2025/2026": 306,
-      "Bundesliga 2026/2027": 114,
+      "Bundesliga 2026/2027": 116,
       "EPL 2023/2024": 380,
       "EPL 2024/2025": 380,
       "EPL 2025/2026": 380,
-      "EPL 2026/2027": 144,
+      "EPL 2026/2027": 148,
       "Eredivisie 2023/2024": 309,
       "Eredivisie 2024/2025": 309,
       "Eredivisie 2025/2026": 309,
-      "Eredivisie 2026/2027": 137,
+      "Eredivisie 2026/2027": 141,
       "LaLiga 2023/2024": 380,
       "LaLiga 2024/2025": 380,
       "LaLiga 2025/2026": 380,
-      "LaLiga 2026/2027": 157,
+      "LaLiga 2026/2027": 160,
       "Ligue1 2023/2024": 306,
       "Ligue1 2024/2025": 306,
       "Ligue1 2025/2026": 306,
-      "Ligue1 2026/2027": 123,
+      "Ligue1 2026/2027": 125,
       "PrimeiraLiga 2023/2024": 306,
       "PrimeiraLiga 2024/2025": 306,
       "PrimeiraLiga 2025/2026": 306,
-      "PrimeiraLiga 2026/2027": 120,
+      "PrimeiraLiga 2026/2027": 122,
       "SerieA 2023/2024": 380,
       "SerieA 2024/2025": 380,
       "SerieA 2025/2026": 380,
-      "SerieA 2026/2027": 144,
+      "SerieA 2026/2027": 147,
       "SuperLig 2023/2024": 380,
       "SuperLig 2024/2025": 342,
       "SuperLig 2025/2026": 306,
-      "SuperLig 2026/2027": 130,
+      "SuperLig 2026/2027": 134,
       "UCL 2023/2024": 125,
       "UCL 2024/2025": 189,
       "UCL 2025/2026": 189,
@@ -47,43 +47,43 @@
       "UEL 2025/2026": 189,
       "UEL 2026/2027": 108
     },
-    "matches_read": 10436,
+    "matches_read": 10460,
     "skipped": {},
     "unresolved_team_sides": {}
   },
   "teams_by_league": {
     "Bundesliga": {
-      "fresh": 22,
-      "teams": 22
+      "fresh": 18,
+      "teams": 18
     },
     "EPL": {
-      "fresh": 26,
-      "teams": 26
+      "fresh": 20,
+      "teams": 20
     },
     "Eredivisie": {
-      "fresh": 22,
-      "teams": 22
+      "fresh": 16,
+      "teams": 16
     },
     "LaLiga": {
-      "fresh": 29,
-      "stale": 3,
-      "teams": 32
+      "fresh": 22,
+      "stale": 2,
+      "teams": 24
     },
     "Ligue1": {
+      "fresh": 18,
+      "teams": 18
+    },
+    "PrimeiraLiga": {
+      "fresh": 18,
+      "teams": 18
+    },
+    "SerieA": {
       "fresh": 24,
       "teams": 24
     },
-    "PrimeiraLiga": {
-      "fresh": 26,
-      "teams": 26
-    },
-    "SerieA": {
-      "fresh": 30,
-      "teams": 30
-    },
     "SuperLig": {
-      "fresh": 26,
-      "teams": 26
+      "fresh": 20,
+      "teams": 20
     },
     "UCL": {
       "fresh": 36,
