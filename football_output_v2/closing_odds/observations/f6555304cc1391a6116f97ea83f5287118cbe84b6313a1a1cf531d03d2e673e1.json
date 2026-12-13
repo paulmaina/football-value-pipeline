@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Freiburg",
+    "home_team": "FSV Mainz 05",
+    "kickoff_utc": "2026-12-13T14:30:00+00:00",
+    "league": "Bundesliga",
+    "odds_event_id": "1641404069"
+  },
+  "observed_at_utc": "2026-12-13T14:24:19.178041+00:00",
+  "payload": {
+    "away_team": "Freiburg",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-13T14:24:19Z",
+            "outcomes": [
+              {
+                "name": "FSV Mainz 05",
+                "price": 2.64
+              },
+              {
+                "name": "Freiburg",
+                "price": 2.94
+              },
+              {
+                "name": "Draw",
+                "price": 3.26
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-13T14:24:19Z",
+            "outcomes": [
+              {
+                "name": "FSV Mainz 05",
+                "point": 0.0,
+                "price": 1.8621
+              },
+              {
+                "name": "Freiburg",
+                "point": 0.0,
+                "price": 2.07
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-13T14:24:19Z",
+            "outcomes": [
+              {
+                "name": "FSV Mainz 05",
+                "point": -1.0,
+                "price": 4.55
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": -0.75,
+                "price": 3.23
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": -0.5,
+                "price": 2.63
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": -0.25,
+                "price": 2.25
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": 0.25,
+                "price": 1.6024
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": 0.5,
+                "price": 1.4608
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": 0.75,
+                "price": 1.3185
+              },
+              {
+                "name": "FSV Mainz 05",
+                "point": 1.0,
+                "price": 1.1855
+              },
+              {
+                "name": "Freiburg",
+                "point": 1.0,
+                "price": 1.2336
+              },
+              {
+                "name": "Freiburg",
+                "point": 0.75,
+                "price": 1.3846
+              },
+              {
+                "name": "Freiburg",
+                "point": 0.5,
+                "price": 1.5464
+              },
+              {
+                "name": "Freiburg",
+                "point": 0.25,
+                "price": 1.7246
+              },
+              {
+                "name": "Freiburg",
+                "point": -0.25,
+                "price": 2.5
+              },
+              {
+                "name": "Freiburg",
+                "point": -0.5,
+                "price": 2.92
+              },
+              {
+                "name": "Freiburg",
+                "point": -0.75,
+                "price": 3.67
+              },
+              {
+                "name": "Freiburg",
+                "point": -1.0,
+                "price": 5.38
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-13T14:24:19Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 1.8772
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 2.03
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-13T14:30:00Z",
+    "home_team": "FSV Mainz 05",
+    "id": "1641404069",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_germany_bundesliga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.64,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.37017178361174136,
+      "selection": "home",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.26,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2982759458979857,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.94,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3315522704902731,
+      "selection": "away",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.07,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8621,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.67,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7246,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5464,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3846,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2336,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.55,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.23,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.63,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6024,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4608,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3185,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.1855,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-13T14:24:19+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
