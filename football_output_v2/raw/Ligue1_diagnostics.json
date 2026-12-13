@@ -1,6 +1,6 @@
 {
   "league": "Ligue 1",
-  "training_matches": 1798,
+  "training_matches": 1803,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "89e11715e28702b3f9c413a1c40a0519870118276371fad9ccccd97698ae15f7",
-  "training_as_of_utc": "2026-12-12T21:05:21.973140+00:00",
+  "training_sha256": "a1a9daee239ab7f7e9c3c87906fd37c3ac2a1032c13803cb681289992bde172f",
+  "training_as_of_utc": "2026-12-13T06:39:22.978628+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 118,
-    "bbs_added_results": 1,
+    "bbs_confirmed_rows": 123,
+    "bbs_added_results": 6,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-12",
+    "cutoff_date": "2026-12-13",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1795,
-    "tune_start_date": "2025-12-13",
-    "audit_start_date": "2026-06-13",
-    "training_shot_matches": 1508,
-    "tuning_matches": 170,
-    "audit_matches": 112,
+    "tune_start_date": "2025-12-14",
+    "audit_start_date": "2026-06-14",
+    "training_shot_matches": 1511,
+    "tuning_matches": 167,
+    "audit_matches": 114,
     "audit_matchdays": 42,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8543763769435093,
-    "audit_candidate_poisson_score": 0.8495987549056628,
-    "audit_gain": 0.004777622037846485,
-    "audit_gain_lower95": -0.001332497198506651,
+    "audit_baseline_poisson_score": 0.8568640512939627,
+    "audit_candidate_poisson_score": 0.8517311863396192,
+    "audit_gain": 0.005132864954343508,
+    "audit_gain_lower95": -0.0008825620839549557,
     "audit_baseline_briers": [
-      0.5784067241388995,
-      0.16823318360505954,
-      0.22562949360569662,
-      0.2451963587152807
+      0.5838196771370214,
+      0.1653578075378531,
+      0.2277627734601142,
+      0.24459867417645353
     ],
     "audit_candidate_briers": [
-      0.5782557121801891,
-      0.1670087397101379,
-      0.22301478416855583,
-      0.24333006261018084
+      0.5835532446036179,
+      0.16429439187414188,
+      0.2247038314929948,
+      0.24282159071455964
     ],
     "audit_brier_order": [
       "1x2",
@@ -91,12 +91,12 @@
       "bootstrap_lower95_not_positive"
     ]
   },
-  "training_end": "2026-12-11",
+  "training_end": "2026-12-12",
   "fit_success": true,
-  "objective": 1616.5307014687137,
-  "base": 0.20433304832509802,
-  "home_adv": 0.1845063594988392,
-  "rho": -0.04208061873082185,
+  "objective": 1628.8982871375076,
+  "base": 0.19856842297755514,
+  "home_adv": 0.18638015473031577,
+  "rho": -0.02941399021513348,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -105,15 +105,15 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 26,
-    "matches": 1798,
+    "matches": 1803,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-11"
+    "last_match_date": "2026-12-12"
   },
   "training_data_health": {
-    "training_end": "2026-12-11",
+    "training_end": "2026-12-12",
     "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },

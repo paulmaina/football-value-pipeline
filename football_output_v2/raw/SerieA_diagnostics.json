@@ -1,6 +1,6 @@
 {
   "league": "Serie A",
-  "training_matches": 2041,
+  "training_matches": 2044,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "2be453cf71229ac38763824d6a43bc87ada0325c8203a3731cff06eeef50bb32",
-  "training_as_of_utc": "2026-12-12T21:05:17.574812+00:00",
+  "training_sha256": "ac9710ec261ba0614156c28653bbb7c2b59519da26d7f8c734d67923cd603742",
+  "training_as_of_utc": "2026-12-13T06:39:18.863511+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 141,
-    "bbs_added_results": 1,
+    "bbs_confirmed_rows": 144,
+    "bbs_added_results": 4,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-12",
+    "cutoff_date": "2026-12-13",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2039,
-    "tune_start_date": "2025-12-13",
-    "audit_start_date": "2026-06-13",
-    "training_shot_matches": 1661,
-    "tuning_matches": 239,
+    "tune_start_date": "2025-12-14",
+    "audit_start_date": "2026-06-14",
+    "training_shot_matches": 1664,
+    "tuning_matches": 236,
     "audit_matches": 139,
     "audit_matchdays": 48,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.790382904134235,
-    "audit_candidate_poisson_score": 0.791094825056506,
-    "audit_gain": -0.0007119209222710143,
-    "audit_gain_lower95": -0.004356885333960126,
+    "audit_baseline_poisson_score": 0.7890627347313754,
+    "audit_candidate_poisson_score": 0.7901027445752893,
+    "audit_gain": -0.001040009843913836,
+    "audit_gain_lower95": -0.004844839108355145,
     "audit_baseline_briers": [
-      0.5317863557730893,
-      0.15658462966790168,
-      0.2119033390829866,
-      0.24319343791132927
+      0.5316626494154405,
+      0.15656519674880726,
+      0.2116271893874414,
+      0.2427284191339831
     ],
     "audit_candidate_briers": [
-      0.5357135050741064,
-      0.15489388177447244,
-      0.2121448947362333,
-      0.24377301956200734
+      0.5356442135506918,
+      0.15489733858591856,
+      0.2119121787206937,
+      0.24341054933063594
     ],
     "audit_brier_order": [
       "1x2",
@@ -92,12 +92,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-11",
+  "training_end": "2026-12-12",
   "fit_success": true,
-  "objective": 1845.7472439547457,
-  "base": 0.13813122593683302,
-  "home_adv": 0.1403380569625504,
-  "rho": -0.008801394171612461,
+  "objective": 1851.3133955164299,
+  "base": 0.13586082841424385,
+  "home_adv": 0.13945741220547114,
+  "rho": -0.008695380097543462,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -106,15 +106,15 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 2041,
+    "matches": 2044,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-11"
+    "last_match_date": "2026-12-12"
   },
   "training_data_health": {
-    "training_end": "2026-12-11",
+    "training_end": "2026-12-12",
     "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
@@ -242,7 +242,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 4,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4,
+    "ANCHORED_ALTERNATE": 3,
+    "ANCHORED_MAIN": 1,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
   },
   "shot_features_applied_fixtures": 0,
