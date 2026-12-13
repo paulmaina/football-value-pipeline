@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Torino",
+    "home_team": "Internazionale",
+    "kickoff_utc": "2026-12-13T14:00:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1641395965"
+  },
+  "observed_at_utc": "2026-12-13T13:54:51.542028+00:00",
+  "payload": {
+    "away_team": "Torino",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-13T13:54:51Z",
+            "outcomes": [
+              {
+                "name": "Internazionale",
+                "price": 1.2778
+              },
+              {
+                "name": "Torino",
+                "price": 11.0
+              },
+              {
+                "name": "Draw",
+                "price": 6.35
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-13T13:54:51Z",
+            "outcomes": [
+              {
+                "name": "Internazionale",
+                "point": -1.75,
+                "price": 2.02
+              },
+              {
+                "name": "Torino",
+                "point": 1.75,
+                "price": 1.8772
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-13T13:54:51Z",
+            "outcomes": [
+              {
+                "name": "Internazionale",
+                "point": -2.5,
+                "price": 3.07
+              },
+              {
+                "name": "Internazionale",
+                "point": -2.25,
+                "price": 2.73
+              },
+              {
+                "name": "Internazionale",
+                "point": -2.0,
+                "price": 2.4
+              },
+              {
+                "name": "Internazionale",
+                "point": -1.5,
+                "price": 1.8197
+              },
+              {
+                "name": "Internazionale",
+                "point": -1.25,
+                "price": 1.5952
+              },
+              {
+                "name": "Internazionale",
+                "point": -1.0,
+                "price": 1.3876
+              },
+              {
+                "name": "Internazionale",
+                "point": -0.75,
+                "price": 1.3115
+              },
+              {
+                "name": "Internazionale",
+                "point": -0.5,
+                "price": 1.2625
+              },
+              {
+                "name": "Torino",
+                "point": 2.5,
+                "price": 1.4167
+              },
+              {
+                "name": "Torino",
+                "point": 2.25,
+                "price": 1.5025
+              },
+              {
+                "name": "Torino",
+                "point": 2.0,
+                "price": 1.6369
+              },
+              {
+                "name": "Torino",
+                "point": 1.5,
+                "price": 2.13
+              },
+              {
+                "name": "Torino",
+                "point": 1.25,
+                "price": 2.5
+              },
+              {
+                "name": "Torino",
+                "point": 1.0,
+                "price": 3.26
+              },
+              {
+                "name": "Torino",
+                "point": 0.75,
+                "price": 3.72
+              },
+              {
+                "name": "Torino",
+                "point": 0.5,
+                "price": 4.19
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-13T13:54:51Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.25,
+                "price": 2.04
+              },
+              {
+                "name": "Under",
+                "point": 3.25,
+                "price": 1.8772
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-13T14:00:00Z",
+    "home_team": "Internazionale",
+    "id": "1641395965",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2778,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.7738552568302315,
+      "selection": "home",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 6.35,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.1446934393193514,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 11.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.08145130385041721,
+      "selection": "away",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8772,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.72,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.26,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.13,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6369,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5025,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4167,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.50",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.07,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.50",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.4,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8197,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5952,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3876,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3115,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2625,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-13T13:54:51+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
