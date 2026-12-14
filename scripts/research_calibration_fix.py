@@ -936,7 +936,650 @@ def verdict(events: pd.DataFrame, candidate: str, base: str, alpha: float) -> di
     return {'groups': out, 'qualifies': bool(ok)}
 
 
-STAGES = {'baseline': baseline, 'diagnose': diagnose}
+# ---------------------------------------------------------------------------
+# Steps 2-3: the candidates (rule.md), fitted on development only, and their scores
+# ---------------------------------------------------------------------------
+
+CANDIDATES = ('A1', 'A2', 'A3')
+ALPHA = 0.05 / len(CANDIDATES)
+PRIOR_SD = 0.20  # A3's normal prior on every league offset
+CANDIDATE_LABELS = {'A1': 'A1 AH calibration refit', 'A2': 'A2 league supremacy scale, then A1\'s refit',
+                    'A3': 'A3 partially pooled calibration by league'}
+GROUP_NAMES = {True: 'blend', False: 'c6_fallback'}
+
+
+def fit_steps(dev: pd.DataFrame, column: str) -> dict:
+    """A1's step: (a, b) per AH family and C6S2 group, unbounded unpenalised logistic ML on development events."""
+    out = {}
+    for (fam, fresh), g in dev.groupby(['family', 'fresh']):
+        a, b = nlc.fit(g[column], g.y)
+        out[f'{GROUP_NAMES[bool(fresh)]}|{fam}'] = {'a': a, 'b': b, 'events': int(len(g))}
+    return out
+
+
+def step_keys(events: pd.DataFrame) -> np.ndarray:
+    return (events.fresh.map(GROUP_NAMES) + '|' + events.family).to_numpy()
+
+
+def apply_steps(events: pd.DataFrame, column: str, steps: Mapping, offsets: Optional[Mapping] = None) -> np.ndarray:
+    keys = step_keys(events)
+    a = np.array([steps[k]['a'] for k in keys])
+    b = np.array([steps[k]['b'] for k in keys])
+    if offsets is not None:
+        a = a + events.league.map(lambda x: offsets[x]['da']).to_numpy(float)
+        b = b + events.league.map(lambda x: offsets[x]['db']).to_numpy(float)
+    return 1 / (1 + np.exp(-(a + b * nlc.logit(events[column].to_numpy(float)))))
+
+
+def fit_pooled_by_league(dev: pd.DataFrame, column: str, start: Mapping) -> tuple:
+    """A3: the four (a, b) and a (da, db) per league, penalised ML (normal prior PRIOR_SD on every offset)."""
+    from scipy.optimize import minimize
+    keys = sorted(start)
+    leagues = sorted(set(dev.league))
+    ki = pd.Series(step_keys(dev)).map({k: i for i, k in enumerate(keys)}).to_numpy()
+    li = dev.league.map({k: i for i, k in enumerate(leagues)}).to_numpy()
+    x, y = nlc.logit(dev[column].to_numpy(float)), dev.y.to_numpy(float)
+    nk, nl, n = len(keys), len(leagues), len(dev)
+
+    def unpack(theta):
+        return theta[:nk], theta[nk:2 * nk], theta[2 * nk:2 * nk + nl], theta[2 * nk + nl:]
+
+    def loss(theta):
+        a, b, da, db = unpack(theta)
+        eta = a[ki] + da[li] + (b[ki] + db[li]) * x
+        r = 1 / (1 + np.exp(-eta)) - y
+        value = np.sum(np.logaddexp(0, eta) - y * eta) + (da @ da + db @ db) / (2 * PRIOR_SD ** 2)
+        grad = np.concatenate([np.bincount(ki, r, nk), np.bincount(ki, r * x, nk),
+                               np.bincount(li, r, nl) + da / PRIOR_SD ** 2,
+                               np.bincount(li, r * x, nl) + db / PRIOR_SD ** 2])
+        return value / n, grad / n
+
+    theta0 = np.concatenate([[start[k]['a'] for k in keys], [start[k]['b'] for k in keys], np.zeros(2 * nl)])
+    result = minimize(loss, theta0, jac=True, method='L-BFGS-B', options={'maxiter': 5000, 'gtol': 1e-10})
+    a, b, da, db = unpack(result.x)
+    steps = {k: {'a': float(a[i]), 'b': float(b[i]), 'events': start[k]['events']} for i, k in enumerate(keys)}
+    offsets = {lg: {'da': float(da[i]), 'db': float(db[i])} for i, lg in enumerate(leagues)}
+    return steps, offsets
+
+
+def league_scales(fixtures: pd.DataFrame, dist: np.ndarray) -> dict:
+    """A2's k_L: OLS slope of the actual margin on C6S2's predicted mean margin over each league's development
+    fixtures, shrunk to the pooled nine-league slope by empirical Bayes. Results only."""
+    dev = fixtures.loc[fixtures.phase.eq('development')]
+    mu = dist[dev.index.to_numpy()] @ SUPPORT
+    pooled = ols(mu, dev.margin.to_numpy(float))['slope']
+    raw = {}
+    for league, part in dev.groupby('league'):
+        fit = ols(mu[dev.index.get_indexer(part.index)], part.margin.to_numpy(float))
+        raw[league] = (fit['slope'], fit['slope_se'])
+    slopes = np.array([v[0] for v in raw.values()])
+    tau2 = max(0.0, float(np.var(slopes, ddof=1) - np.mean([v[1] ** 2 for v in raw.values()])))
+    out = {}
+    for league, (s, se) in raw.items():
+        weight = tau2 / (tau2 + se ** 2) if tau2 > 0 else 0.0
+        out[league] = {'raw': s, 'se': se, 'weight': weight, 'k': pooled + weight * (s - pooled)}
+    return {'pooled': pooled, 'tau2': tau2, 'leagues': out}
+
+
+class Scaled:
+    """Picklable transform: the supremacy scale k carried by each input (A2)."""
+
+    def __call__(self, inp, w):
+        return lever_distribution(inp, w, 'S', inp['k'])
+
+
+def fit_candidates(data: Mapping, fixtures: pd.DataFrame, events: pd.DataFrame, dists: Mapping, workers=None) -> dict:
+    """Fits every candidate on development (in-window events, development results) and adds p_<candidate> to
+    `events` for every period. Returns the frozen parameters."""
+    dev = events.loc[events.phase.eq('development') & events.in_window]
+    a1 = fit_steps(dev, 'p_raw')
+    events['p_A1'] = apply_steps(events, 'p_raw', a1)
+    scales = league_scales(fixtures, dists['research'])
+    league_of = dict(zip(fixtures.fixture_key, fixtures.league))
+    scaled_inputs = {k: {**v, 'k': scales['leagues'][league_of[k]]['k']} for k, v in data['inputs'].items()
+                     if k in league_of}
+    dists['A2'] = research_distributions({'inputs': scaled_inputs}, fixtures, Scaled(), workers)
+    events['p_A2_raw'] = event_probabilities(dists['A2'], events)
+    a2 = fit_steps(events.loc[dev.index], 'p_A2_raw')
+    events['p_A2'] = apply_steps(events, 'p_A2_raw', a2)
+    a3, offsets = fit_pooled_by_league(dev, 'p_raw', a1)
+    events['p_A3'] = apply_steps(events, 'p_raw', a3, offsets)
+    return {'A1': {'steps': a1}, 'A2': {'scales': scales, 'steps': a2},
+            'A3': {'steps': a3, 'offsets': offsets, 'prior_sd': PRIOR_SD},
+            'fit': 'development events in (1.20, 2.00] and development results only (1 Aug 2022 - 30 Jun 2025)'}
+
+
+def league_table(events: pd.DataFrame, columns: Sequence[str]) -> dict:
+    out = {}
+    part = events.loc[events.phase.isin(SCORED_PERIODS) & events.in_window]
+    for league, g in part.groupby('league'):
+        out[league] = {}
+        for c in columns:
+            m = metrics(g, c)
+            out[league][c] = {**{k: v for k, v in m.items() if k != 'failing_tenths'},
+                              'failing_tenths': len(m['failing_tenths'])}
+            if c != 'p_c6s2':
+                out[league][c]['gain'] = gain(g, c, 'p_c6s2', 0.05)
+    return out
+
+
+def score(data: Mapping, args) -> int:
+    fixtures, events, dists = prepare(data, args.workers)
+    params = fit_candidates(data, fixtures, events, dists, args.workers)
+    columns = ['p_c6s2'] + [f'p_{c}' for c in CANDIDATES]
+    result = {'rule': RULE, 'source_commit': eh.git_commit(), 'build_commit': data['source_commit'],
+              'alpha': ALPHA, 'parameters': params, 'verdicts': {}, 'development': {}, 'tables': {}}
+    dev = events.loc[events.phase.eq('development') & events.in_window]
+    for c in CANDIDATES:
+        result['verdicts'][c] = verdict(events, f'p_{c}', 'p_c6s2', ALPHA)
+        result['development'][c] = {g: gain(dev.loc[dev.group.eq(g)], f'p_{c}', 'p_c6s2', ALPHA) for g in GROUPS}
+    for group in GROUPS:
+        g = events.loc[events.group.eq(group) & events.in_window]
+        result['tables'][group] = {p: per_band(g.loc[g.phase.eq(p)], columns + ['p_M'])
+                                   for p in ('development',) + SCORED_PERIODS}
+        q = g.loc[g.phase.isin(SCORED_PERIODS)]
+        result['tables'][group]['validation_and_retrospective'] = per_band(q, columns + ['p_M'])
+        result['tables'][group]['quoted_main_line_only'] = per_band(q.loc[q.price_kind.eq('quoted main line')],
+                                                                    columns + ['p_M'])
+    result['leagues'] = league_table(events, columns)
+    qualified = [c for c in CANDIDATES if result['verdicts'][c]['qualifies']]
+    best = max(CANDIDATES, key=lambda c: result['verdicts'][c]['groups'][EIGHT]['pooled']['log_loss_gain'])
+    result['qualified'] = qualified
+    result['best_for_picks'] = best
+    result['priced_from_m_share'] = {p: float(events.loc[events.phase.eq(p) & events.in_window].price_kind.eq(
+        'priced from M').mean()) for p in ('development',) + SCORED_PERIODS}
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / 'results.json').write_text(json.dumps(result, indent=1, sort_keys=True, default=float) + '\n',
+                                              encoding='utf-8', newline='\n')
+    (args.output / 'frozen_parameters.json').write_text(
+        json.dumps(params, indent=1, sort_keys=True, default=float) + '\n', encoding='utf-8', newline='\n')
+    with open(args.output / 'events.pkl', 'wb') as handle:  # scratch for the report
+        pickle.dump(events, handle)
+    for c in CANDIDATES:
+        v = result['verdicts'][c]['groups']
+        print(c, {g: (round(v[g]['pooled']['log_loss_gain'], 5), v[g]['pooled']['interval'],
+                      v[g]['calibration']['passes'], v[g]['passes']) for g in GROUPS})
+    print('qualified', qualified, 'best', best)
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# Step 5: effect on picks (archived runs from 16 Nov 2026, today's rules; report only)
+# ---------------------------------------------------------------------------
+
+PICKS_FROM = '2026-11-16'
+GRADED_BEFORE = '2026-12-02'  # forward holdout 2 starts here and is never read
+RESEARCH_GATE = 0.70  # the dormant strong master's research_gate, applied as a counterfactual only
+ARMS = ('C6S2', 'candidate')
+
+
+def live_rows(predictions: pd.DataFrame, clock: pd.Timestamp, freeze: Mapping) -> dict:
+    """Per domestic v5 forecast row: C6's rates and frozen fit, C6F2xg's rates where both sides are fresh (FotMob
+    collected before the run's clock, the run day's training histories; research_no_loss_c6s_shortlist.live_inputs)."""
+    import fotmob_features as ff
+    import research_fotmob_v2 as rf
+    import research_no_loss_c6s_shortlist as rnc
+    from team_research import decode
+    index = json.loads((REPO / 'fotmob_collector' / 'data' / 'index.json').read_text(encoding='utf-8'))['fixtures']
+    collected = {v['fixture_id']: pd.Timestamp(v.get('collected_at_utc')) for v in index.values()
+                 if v.get('collected_at_utc')}
+    full = rnc._export()
+    store = ff.FotmobStore([m for m in full.matches if m.match_id in collected and collected[m.match_id] < clock],
+                           full.summary)
+    keys = ff._league_keys_by_name()
+    rows = []
+    for p in predictions.to_dict('records'):
+        key = keys.get(str(p.get('league') or '').casefold())
+        evidence = decode(p.get('team_research_json'))
+        if key not in rf.LIVE_LEAGUES or not evidence.get('c6_fit') or not evidence.get('goal_rates'):
+            continue
+        rows.append((p, key, evidence))
+    histories = {key: ff.training_history(key, clock) for key in sorted({k for _, k, _ in rows})}
+    v2 = ff.FotmobFeaturesV2(ff.FotmobFeatures(store, histories))
+    s = rf.spec(['xg'])
+    fit = freeze['C6F2xg_fit']
+    scales = {k: tuple(v) for k, v in fit['scales'].items()}
+    out = {}
+    for p, key, evidence in rows:
+        home = p.get('model_home_team') or p['home_team']
+        away = p.get('model_away_team') or p['away_team']
+        feature = rf.candidate_features([rf.row_values(v2, key, home, away, str(pd.Timestamp(p['kickoff_utc']).date()),
+                                                       None)], s)[0]
+        rates = [float(x) for x in evidence['goal_rates']]
+        xg = ([float(x) for x in rf.adjusted_rates(rates, fit, rf.vectors(feature, s, scales), s)]
+              if feature is not None else rates)
+        out[(str(p['league']), str(p['home_team']), str(p['away_team']), str(p['kickoff_utc']))] = {
+            'league_key': key, 'rates': rates, 'xg_rates': xg, 'fresh': feature is not None,
+            'c6_fit': evidence['c6_fit']}
+    return out
+
+
+def arm_margins(info: Mapping, arm: str, params: Mapping, candidate: str, w: float) -> dict:
+    """The arm's settlement distribution (margin -> probability, team_research's format) on the forecast's C6 fit."""
+    import research_low_score_sharpen as c6
+    from asian_handicap import margins as margin_json
+    rates = c6s2_rates(info, w)
+    if arm == 'candidate' and candidate == 'A2':
+        rates = lever_rates(rates, 'S', params['A2']['scales']['leagues'][info['league_key']]['k'])
+    return json.loads(margin_json(c6.live_grid(rates, info['c6_fit'])))
+
+
+def arm_no_loss(p: float, family: str, info: Mapping, arm: str, params: Mapping, candidate: str) -> float:
+    import research_no_loss_live as nll
+    group = GROUP_NAMES[bool(info['fresh'])]
+    if arm == 'C6S2':
+        return nll.calibrated(p, family, group)
+    spec = params[candidate]
+    step = spec['steps'][f'{group}|{family}']
+    a, b = step['a'], step['b']
+    if candidate == 'A3':
+        off = spec['offsets'].get(info['league_key'], {'da': 0.0, 'db': 0.0})
+        a, b = a + off['da'], b + off['db']
+    return float(nlc.apply([p], (a, b))[0])
+
+
+def replay_arm(folder: Path, summary: dict, arm: str, rows: dict, params: Mapping, candidate: str, w: float):
+    """The run's value list rebuilt with the arm's research no-loss, positive-return probability and expected return
+    on AH offers, read as live C6S2 reads its block (profit_shortlist.no_loss_fields: the arm's grid for these columns
+    only, C6's settlement everywhere else). Recorded blocks are ignored (research_no_loss_live.c6_only), so runs from
+    before and after 8 Dec 2026 replay alike and the two arms differ only in the AH no-loss columns."""
+    import profit_shortlist as ps
+    import research_no_loss_compare as cmp
+    import research_no_loss_live as nll
+    original_fields = ps.no_loss_fields
+    cache = {}
+
+    def ident(row):
+        return (str(row.get('league')), str(row.get('home_team')), str(row.get('away_team')),
+                str(row.get('kickoff_utc')))
+
+    def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
+        original_fields(item, row, evidence, now, rule, probs, price, cost)
+        key = ident(row)
+        info = rows.get(key)
+        if info is None or probs is None or price is None or not str(item.get('market') or '').startswith(
+                'Asian Handicap '):
+            return
+        if key not in cache:
+            cache[key] = arm_margins(info, arm, params, candidate, w)
+        view = nll.offer_probabilities(cache[key], item)
+        if view is None:
+            return
+        kinds = ('win', 'half_win', 'push', 'half_loss', 'loss')
+        mass = np.array([view['p_' + k] for k in kinds])
+        returns = np.array([price - 1, (price - 1) / 2, 0, -.5, -1]) - cost
+        line = item.get('handicap_line')
+        line = None if line is None or (isinstance(line, float) and np.isnan(line)) else float(line)
+        q = arm_no_loss(float(mass[returns >= -1e-12].sum()), nlc.family(item['market'], line), info, arm, params,
+                        candidate)
+        expected = float(mass @ returns)
+        item.update(research_no_loss_probability=q, rank_probability=q, predicted_probability=q,
+                    research_positive_return_probability=float(mass[returns > 1e-12].sum()),
+                    research_expected_return=expected, research_expected_value=1 + expected)
+
+    ps.no_loss_fields = no_loss_fields
+    try:
+        with nll.c6_only():
+            return cmp.replay(folder, summary, ps.RULE_NO_LOSS)
+    finally:
+        ps.no_loss_fields = original_fields
+
+
+def picks_one(root: str, sha: str, params: Mapping, candidate: str) -> dict:
+    """One archived run: both arms' value lists (AH picks) and AH-only masters, with each master pick's nominating
+    lists and the arm's research no-loss on it. No outcome is read here."""
+    import master_shortlist
+    import price_edge_cagey_shortlist as v28
+    import profit_shortlist as ps
+    import research_no_loss_compare as cmp
+    import research_no_loss_live as nll
+    import shortlist_window
+    folder = Path(root) / 'performance' / 'snapshots' / sha[:16]
+    path = folder / 'selection_summary.json'
+    if not path.exists():
+        return {'note': 'no selection summary'}
+    summary = json.loads(path.read_text(encoding='utf-8'))
+    if summary.get('selection_policy_version') != v28.POLICY or summary.get('value_rule') not in (
+            *cmp.REPLAYED_RULES, ps.RULE_NO_LOSS):
+        return {'note': 'not a v28 local-research run'}
+    clock = pd.Timestamp(summary['generated_at_utc'])
+    if clock < pd.Timestamp(PICKS_FROM, tz='UTC'):
+        return {'note': 'before 16 Nov 2026'}
+    freeze = nll.parameters()
+    w = float(freeze[nll.LIVE]['w'])
+    predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
+    rows = live_rows(predictions, clock, freeze)
+    out = {'note': 'rebuilt', 'generated_at_utc': summary['generated_at_utc'], 'sha': sha, 'lists': {}, 'master': {},
+           'built': {}, 'fresh': int(sum(v['fresh'] for v in rows.values())), 'rows': len(rows)}
+    for arm in ARMS:
+        preds, (selected, decisions, _) = replay_arm(folder, summary, arm, rows, params, candidate, w)
+        ah = selected[selected.market.astype(str).str.startswith('Asian Handicap ')]
+        out['lists'][arm] = sorted({cmp.offer_key(r) for r in cmp.clean(ah.to_dict('records'))})
+        out['built'][arm] = cmp.clean(ah.to_dict('records'))
+        no_loss = {cmp.offer_key(r): r.get('research_no_loss_probability')
+                   for r in cmp.clean(decisions.to_dict('records'))}
+        try:
+            with shortlist_window.scope(summary['shortlist_lookahead_hours']), nll.c6_only():
+                frame, _ = master_shortlist.previous_live(
+                    decisions, summary['generated_at_utc'], preds, summary.get('cagey_model_version'),
+                    master_shortlist.cagey_settings(summary), None, None, ah_only=True)
+            chosen = frame[frame.new_master_decision.eq('SHORTLISTED')]
+            out['master'][arm] = [{'key': cmp.offer_key(r), 'value': bool(r.get('in_value_shortlist')),
+                                   'cagey': bool(r.get('in_cagey_tier')), 'research_no_loss': no_loss.get(
+                                       cmp.offer_key(r))} for r in cmp.clean(chosen.to_dict('records'))]
+        except Exception as exc:  # counted, never hidden
+            out['master'][arm] = {'error': f'{type(exc).__name__}: {exc}'}
+    return out
+
+
+def picks(data: Mapping, args) -> int:
+    from concurrent.futures import ProcessPoolExecutor
+    import performance_tracking as pt
+    import research_no_loss_compare as cmp
+    result = json.loads((args.output / 'results.json').read_text(encoding='utf-8'))
+    params = json.loads((args.output / 'frozen_parameters.json').read_text(encoding='utf-8'))
+    candidate = result['best_for_picks']
+    root = REPO / 'football_output_v2'
+    archive = pt.snapshots(root)
+    shas = [meta['git_commit_sha'] for meta, _, _ in archive]
+    with ProcessPoolExecutor(max_workers=args.workers) as pool:
+        results = list(pool.map(picks_one, [str(root)] * len(shas), shas, [params] * len(shas),
+                                [candidate] * len(shas)))
+    runs = [(meta, r) for (meta, _, _), r in zip(archive, results) if r.get('note') == 'rebuilt']
+    notes = Counter(r.get('note') for r in results)
+    counts = Counter()
+    for _, r in runs:
+        a, b = set(map(tuple, r['lists']['candidate'])), set(map(tuple, r['lists']['C6S2']))
+        counts['value_picks_C6S2'] += len(b)
+        counts['value_picks_candidate'] += len(a)
+        counts['value_picks_added'] += len(a - b)
+        counts['value_picks_removed'] += len(b - a)
+        ma, mb = r['master'].get('candidate'), r['master'].get('C6S2')
+        if not isinstance(ma, list) or not isinstance(mb, list):
+            counts['master_not_rebuilt'] += 1
+            continue
+        sa, sb = {tuple(x['key']) for x in ma}, {tuple(x['key']) for x in mb}
+        counts['master_runs'] += 1
+        counts['master_picks_C6S2'] += len(sb)
+        counts['master_picks_candidate'] += len(sa)
+        counts['master_added'] += len(sa - sb)
+        counts['master_removed'] += len(sb - sa)
+        counts['master_runs_changed'] += bool(sa ^ sb)
+        fill_a = {tuple(x['key']) for x in ma if x['value'] and not x['cagey']}
+        fill_b = {tuple(x['key']) for x in mb if x['value'] and not x['cagey']}
+        counts['research_filled_C6S2'] += len(fill_b)
+        counts['research_filled_candidate'] += len(fill_a)
+        counts['research_filled_gained'] += len(fill_a - fill_b)
+        counts['research_filled_lost'] += len(fill_b - fill_a)
+        for arm, m in (('C6S2', mb), ('candidate', ma)):
+            for x in m:
+                p = x['research_no_loss']
+                counts[f'gate_{arm}_with_view'] += p is not None
+                counts[f'gate_{arm}_pass'] += p is not None and p + 1e-9 >= RESEARCH_GATE
+    built = {arm: [(meta, [], r['built'][arm]) for meta, r in runs] for arm in ARMS}
+    clock = pd.Timestamp.now(tz='UTC')
+    graded = cmp.graded_picks(root, archive, built, {}, clock)
+    cut = pd.Timestamp(GRADED_BEFORE, tz='UTC')
+    graded_out = {}
+    for arm, frame in graded.items():
+        if len(frame):
+            frame = frame[pd.to_datetime(frame.kickoff_utc, utc=True) < cut].copy()
+        graded_out[arm] = cmp.figures(frame) if len(frame) else {'picks': 0}
+    out = {'candidate': candidate, 'runs': len(runs), 'notes': dict(notes), 'counts': dict(counts),
+           'first_run': min((r['generated_at_utc'] for _, r in runs), default=None),
+           'last_run': max((r['generated_at_utc'] for _, r in runs), default=None),
+           'graded_kickoff_before': GRADED_BEFORE, 'graded_at_utc': clock.isoformat(), 'graded': graded_out,
+           'prices': 'each run\'s recorded Pinnacle quotes; no figure here rests on a line priced from M'}
+    (args.output / 'picks.json').write_text(json.dumps(out, indent=1, sort_keys=True, default=float) + '\n',
+                                            encoding='utf-8', newline='\n')
+    print(json.dumps({k: out[k] for k in ('candidate', 'runs', 'counts', 'graded')}, default=float, indent=1))
+    return 0
+
+
+
+# ---------------------------------------------------------------------------
+# Report (results.md from results.json and picks.json)
+# ---------------------------------------------------------------------------
+
+GROUP_LABELS = {EIGHT: 'Eight leagues', CHAMPIONSHIP: 'Championship'}
+COLUMN_LABELS = {'p_c6s2': 'C6S2 (baseline)', 'p_A1': 'A1', 'p_A2': 'A2', 'p_A3': 'A3', 'p_M': 'M (benchmark)'}
+
+
+def _ordered(table: Mapping) -> list:
+    return [(c, table[c]) for c in COLUMN_LABELS if c in table]
+
+
+def _ll(gain_block: Mapping, key: str = 'interval') -> str:
+    i = gain_block.get(key)
+    if not i:
+        return _n(gain_block['log_loss_gain'], 5, True)
+    return f"{gain_block['log_loss_gain']:+.5f} ({i['low']:+.5f} to {i['high']:+.5f})"
+
+
+def _tenths(cell: Mapping) -> str:
+    if not cell['failing_tenths']:
+        return 'none'
+    return '; '.join(f"{t['band_lower']:.1f}-{t['band_lower'] + .1:.1f}: {_p(t['mean_forecast'])} vs "
+                     f"{_p(t['observed'])} ({t['matches']} matches)" for t in cell['failing_tenths'])
+
+
+def results_report(result: Mapping, picks_result: Optional[Mapping]) -> str:
+    v = result['verdicts']
+    cands = list(CANDIDATES)
+    best = result['best_for_picks']
+    lines = ['# Research model (C6S2) calibration fix: results', '',
+             'Report only: nothing live reads this study and no production file changed. Written by '
+             '`scripts/research_calibration_fix.py --stage report` from `results.json` (step 3, `--stage score`) and '
+             '`picks.json` (step 5, `--stage picks`). Rule: `rule.md` (committed and pushed before any candidate '
+             'was scored). Frozen candidate parameters: `frozen_parameters.json`.', '',
+             '## Verdict', '']
+    qualified = result['qualified']
+    if qualified:
+        lines += [f"Qualified: {', '.join(qualified)}.", '']
+    else:
+        vr = {g: result['tables'][g]['validation_and_retrospective']['all'] for g in GROUPS}
+        q = {g: result['tables'][g]['quoted_main_line_only']['all'] for g in GROUPS}
+        lines += [f"**No candidate qualifies.** {', '.join(cands)} all lower the no-loss log loss on validation and "
+                  'the retrospective period (A1 and A2 with Bonferroni intervals clear of zero in both groups; A3 not in '
+                  'the eight leagues), but none passes calibration in either group, so no holdout is opened and no '
+                  'declaration is written (rule.md, "Holdout"). C6S2 stays as it is.', '',
+                  f"- Eight leagues: the overall slope rises from {_n(vr[EIGHT]['p_c6s2']['slope'])} to "
+                  f"{_n(vr[EIGHT][f'p_{best}']['slope'])} ({best}) and the 0.8-0.9 overconfidence goes, but AH 0 and "
+                  'the big minus lines keep slopes near 0.4 and low tenths (0.3-0.7) stay 5-20 points below what '
+                  'happens: one step per AH family cannot fit bands that disagree with each other.',
+                  f"- Championship: the slope rises only from {_n(vr[CHAMPIONSHIP]['p_c6s2']['slope'])} to "
+                  f"{_n(vr[CHAMPIONSHIP][f'p_{best}']['slope'])} ({best}); its 0.8-0.9 tenth is still about 9 points "
+                  'overstated, and its retrospective slopes are far below validation\'s for C6S2 and every candidate, '
+                  'while M stays near 1.',
+                  f"- On the quoted main line alone (the line whose price is real), C6S2's slope is "
+                  f"{_n(q[EIGHT]['p_c6s2']['slope'])} (eight leagues) and {_n(q[CHAMPIONSHIP]['p_c6s2']['slope'])} "
+                  f"(Championship), and the best candidate reaches only {_n(q[EIGHT][f'p_{best}']['slope'])} and "
+                  f"{_n(q[CHAMPIONSHIP][f'p_{best}']['slope'])}; M is {_n(q[EIGHT]['p_M']['slope'])} and "
+                  f"{_n(q[CHAMPIONSHIP]['p_M']['slope'])}. Where the market makes a line close to even, the research "
+                  'model\'s departures from even are mostly wrong. A calibration that may not read prices cannot see '
+                  'that selection, and the research list picks exactly where research and price disagree, so the '
+                  'shortfall between predicted and delivered no-loss on picks is not something these candidates '
+                  'remove (an interpretation, not a tested rule).', '']
+    lines += ['| Candidate | Group | Gain, val + retro (alpha 0.05/3 interval) | Validation | Retrospective | '
+              'Interval clear | Each period > 0 | Calibration | Passes |', '|' + '---|' * 9]
+    for c in cands:
+        for g in GROUPS:
+            x = v[c]['groups'][g]
+            lines.append(f"| {c} | {GROUP_LABELS[g]} | {_ll(x['pooled'])} | "
+                         f"{_n(x['periods']['validation']['log_loss_gain'], 5, True)} | "
+                         f"{_n(x['periods']['retrospective']['log_loss_gain'], 5, True)} | "
+                         f"{'yes' if x['interval_clear'] else 'no'} | {'yes' if x['each_period_positive'] else 'no'} | "
+                         f"{'pass' if x['calibration']['passes'] else 'fail'} | {'yes' if x['passes'] else 'no'} |")
+    lines += ['', 'Gain is C6S2 minus candidate no-loss log loss per event (positive: the candidate is better), '
+              'week-resampled, 2,000 samples, seed 136.', '',
+              f"The candidate with the largest pooled eight-league gain is **{best}**; it is the one replayed on the "
+              'archived runs in step 5 (rule.md), whether or not it qualifies.', '']
+
+    lines += ['## Why calibration fails', '',
+              'Per line band, validation and retrospective pooled: the logistic slope (candidate against C6S2 on the '
+              'same events; a slope passes inside 0.90-1.10 or when closer to 1 than C6S2\'s) and the tenths of '
+              'probability with 30+ distinct matches that are more than 5 points off (forecast vs observed). Bands '
+              'with fewer than 30 fixtures are shown but not judged.', '']
+    for g in GROUPS:
+        lines += [f'### {GROUP_LABELS[g]}', '', '| Band | Judged | C6S2 slope | ' + ' | '.join(
+            f'{c} slope' for c in cands) + ' | C6S2 failing tenths | ' + f'{best} failing tenths |',
+                  '|' + '---|' * (4 + len(cands) + 1)]
+        for band in ('all',) + BANDS:
+            cell = {c: v[c]['groups'][g]['calibration']['cells'].get(band) for c in cands}
+            if cell[cands[0]] is None:
+                continue
+            base_cell = result['tables'][g]['validation_and_retrospective'][band]['p_c6s2']
+            lines.append(f"| {band} | {'yes' if cell[cands[0]]['judged'] else 'no'} | "
+                         f"{_n(cell[cands[0]]['base_slope'])} | "
+                         + ' | '.join(f"{_n(cell[c]['slope'])}{'' if cell[c]['slope_ok'] else ' (fails)'}"
+                                      for c in cands)
+                         + f" | {_tenths(base_cell)} | {_tenths(cell[best])} |")
+        lines.append('')
+    lines += ['The tenth rule is judged within line bands; over every event (row "all") only the slope is judged.', '']
+
+    lines += ['## Figures by period', '',
+              'Every in-window event (odds in (1.20, 2.00]), all line bands. M is the margin-free market benchmark '
+              '(never a target or input).', '']
+    for g in GROUPS:
+        lines += [f'### {GROUP_LABELS[g]}', '', '| Period | Model | Events | Fixtures | Log loss | Brier | Slope | '
+                  'Intercept | Forecast | Observed | Failing tenths |', '|' + '---|' * 11]
+        for period in ('development', 'validation', 'retrospective', 'validation_and_retrospective'):
+            for col, m in _ordered(result['tables'][g][period]['all']):
+                lines.append(f"| {period.replace('_', ' ')} | {COLUMN_LABELS[col]} | {m['events']:,} | "
+                             f"{m['fixtures']:,} | {_n(m['log_loss'], 5)} | {_n(m['brier'], 5)} | {_n(m['slope'])} | "
+                             f"{_n(m['intercept'], 3, True)} | {_p(m['mean_forecast'])} | {_p(m['observed'])} | "
+                             f"{len(m['failing_tenths'])} |")
+        lines.append('')
+
+    lines += ['## Line bands, validation and retrospective pooled', '']
+    for g in GROUPS:
+        lines += [f'### {GROUP_LABELS[g]}', '', '| Band | Model | Events | Fixtures | Log loss | Slope | Forecast | '
+                  'Observed |', '|' + '---|' * 8]
+        for band in BANDS:
+            for col, m in _ordered(result['tables'][g]['validation_and_retrospective'].get(band, {})):
+                lines.append(f"| {band} | {COLUMN_LABELS[col]} | {m['events']:,} | {m['fixtures']:,} | "
+                             f"{_n(m['log_loss'], 5)} | {_n(m['slope'])} | {_p(m['mean_forecast'])} | "
+                             f"{_p(m['observed'])} |")
+        lines.append('')
+
+    lines += ['## Leagues, validation and retrospective pooled', '',
+              'Per-league gains use a plain 95% week-resampled interval (no Bonferroni); nothing is judged per '
+              'league. Eredivisie, Primeira Liga and Süper Lig enter only from 11 Oct 2026 (their 16 Jan - 10 Oct 2026 '
+              'holdout is never built).', '',
+              '| League | Events | C6S2 slope | ' + ' | '.join(f'{c} slope' for c in cands) + ' | '
+              + ' | '.join(f'{c} gain (95%)' for c in cands) + ' |', '|' + '---|' * (3 + 2 * len(cands))]
+    for league in sorted(result['leagues']):
+        x = result['leagues'][league]
+        lines.append(f"| {league} | {x['p_c6s2']['events']:,} | {_n(x['p_c6s2']['slope'])} | "
+                     + ' | '.join(_n(x[f'p_{c}']['slope']) for c in cands) + ' | '
+                     + ' | '.join(_ll(x[f'p_{c}']['gain'], 'interval_95') for c in cands) + ' |')
+    lines.append('')
+
+    lines += ['## Quoted main lines only (price-dependence check)', '',
+              'Which offers are events depends on prices, and '
+              + ', '.join(f"{_p(share)} of {p} events" for p, share in result['priced_from_m_share'].items())
+              + ' are AH lines priced from M at live Pinnacle margins, not quoted (PR #321 method (a)). **Every figure '
+              'above rests mostly on model-priced lines for its event selection** (the outcome and the model '
+              'probability never depend on a price). Below, the same comparison on the quoted main line only, '
+              'validation and retrospective pooled, all bands:', '',
+              '| Group | Model | Events | Fixtures | Log loss | Slope | Forecast | Observed | Failing tenths |',
+              '|' + '---|' * 9]
+    for g in GROUPS:
+        for col, m in _ordered(result['tables'][g]['quoted_main_line_only']['all']):
+            lines.append(f"| {GROUP_LABELS[g]} | {COLUMN_LABELS[col]} | {m['events']:,} | {m['fixtures']:,} | "
+                         f"{_n(m['log_loss'], 5)} | {_n(m['slope'])} | {_p(m['mean_forecast'])} | "
+                         f"{_p(m['observed'])} | {len(m['failing_tenths'])} |")
+    lines.append('')
+
+    params = result['parameters']
+    lines += ['## Frozen parameters (development only)', '',
+              'A1 and A2 steps: logit p\' = a + b logit p on C6S2\'s raw AH no-loss, per C6S2 group and AH family. '
+              'C6S2\'s frozen step bounds b at 0.85 or above; the free fits land well below it.', '',
+              '| Step | A1 a | A1 b | A2 a | A2 b | A3 a | A3 b | Events |', '|' + '---|' * 8]
+    for key, a1 in params['A1']['steps'].items():
+        a2, a3 = params['A2']['steps'][key], params['A3']['steps'][key]
+        lines.append(f"| {key} | {_n(a1['a'])} | {_n(a1['b'])} | {_n(a2['a'])} | {_n(a2['b'])} | {_n(a3['a'])} | "
+                     f"{_n(a3['b'])} | {a1['events']:,} |")
+    sc = params['A2']['scales']
+    lines += ['', f"A2's supremacy scale: pooled slope {_n(sc['pooled'])}; between-league variance beyond sampling "
+              f"noise tau^2 = {_n(sc['tau2'], 4)}, so empirical Bayes shrinks every league fully to the pooled value "
+              'and A2 is one supremacy scale for all nine leagues. Raw league slopes (standard error): '
+              + ', '.join(f"{k} {_n(x['raw'])} ({_n(x['se'])})" for k, x in sorted(sc['leagues'].items())) + '.', '',
+              'A3 league offsets (prior sd ' + _n(params['A3']['prior_sd'], 2) + '): '
+              + ', '.join(f"{k} {_n(x['da'], 3, True)} / {_n(x['db'], 3, True)}"
+                          for k, x in sorted(params['A3']['offsets'].items())) + ' (intercept / slope).', '']
+
+    lines += ['## Holdout (step 4)', '',
+              'Not opened: nothing qualified. No declaration was written; the locked holdout (Eredivisie, Primeira '
+              'Liga, Süper Lig, 16 Jan - 10 Oct 2026), forward holdout 2 (from 2 Dec 2026) and the cagey refit holdout '
+              '(from 10 Dec 2026) stay unread and their ledgers unchanged. A Championship holdout would have been '
+              'prospective: the PR #320 gate scored every completed Championship match from 1 Aug 2022 to 9 Dec 2026 '
+              '(2,362), so none is outside it. UCL and UEL were not scored (rule.md: only if a candidate qualifies '
+              'domestically).', '']
+
+    lines += picks_section(picks_result)
+    return '\n'.join(lines) + '\n'
+
+
+def picks_section(r: Optional[Mapping]) -> list:
+    lines = ['## Effect on picks (step 5, report only)', '']
+    if not r:
+        return lines + ['Not run.', '']
+    c = r['counts']
+    cand = r['candidate']
+    lines += [f"{cand} replayed beside C6S2 on {r['runs']} archived runs ({r['first_run'][:16].replace('T', ' ')} to "
+              f"{r['last_run'][:16].replace('T', ' ')} UTC: every run since 16 Nov 2026), "
+              'each from its frozen forecasts at its own clock (FotMob as collected before it), under today\'s rules: '
+              'value rule `local-research-no-loss-120-200-v1` on Asian handicap lines and the AH-only master '
+              '(`master_shortlist.previous_live(..., ah_only=True)`). Recorded C6S2 blocks are ignored in both arms '
+              '(`research_no_loss_live.c6_only`), so the arms differ only in the research list\'s AH no-loss columns. '
+              'The value list picks one offer per fixture and market group, so its Asian handicap picks are those '
+              'of an AH-only list.', '',
+              '| Count (all runs) | C6S2 | ' + cand + ' |', '|---|---|---|',
+              f"| Research list AH picks | {c.get('value_picks_C6S2', 0):,} | {c.get('value_picks_candidate', 0):,} |",
+              f"| Master picks | {c.get('master_picks_C6S2', 0):,} | {c.get('master_picks_candidate', 0):,} |",
+              f"| Research-filled master slots (value list only, not the cagey tier) | "
+              f"{c.get('research_filled_C6S2', 0):,} | {c.get('research_filled_candidate', 0):,} |",
+              f"| Master picks passing research no-loss >= 70% (counterfactual) | "
+              f"{c.get('gate_C6S2_pass', 0):,} of {c.get('gate_C6S2_with_view', 0):,} | "
+              f"{c.get('gate_candidate_pass', 0):,} of {c.get('gate_candidate_with_view', 0):,} |", '',
+              f"Research list: {c.get('value_picks_added', 0):,} picks added and {c.get('value_picks_removed', 0):,} "
+              f"removed under {cand} (the same total: the arm changes which offer is picked, "
+              f"not how many). Master: {c.get('master_added', 0):,} picks added and "
+              f"{c.get('master_removed', 0):,} removed, in {c.get('master_runs_changed', 0)} of "
+              f"{c.get('master_runs', 0)} runs; research-filled slots gained {c.get('research_filled_gained', 0):,}, "
+              f"lost {c.get('research_filled_lost', 0):,}."
+              + (f" Masters not rebuilt: {c['master_not_rebuilt']}." if c.get('master_not_rebuilt') else ''), '',
+              '**The live AH-only master has no research no-loss >= 70% check.** Its inclusion and fill read the market '
+              'view only; research reaches it only through the value list\'s nominations. The 70% row applies the '
+              'dormant strong master\'s `research_gate` to each arm\'s master picks as a counterfactual.', '',
+              f"### Predicted against delivered no-loss (research list picks, kickoff before {r['graded_kickoff_before']})",
+              '', 'Graded on verified results as the weekly review grades the value list (graded '
+              + r['graded_at_utc'][:10] + '); forward holdout 2 (from 2 Dec 2026) is not read. Prices are the run\'s '
+              'recorded Pinnacle quotes, so these figures do not rest on lines priced from M.', '',
+              '| Arm | Picks | Fixtures | Weeks | Predicted no-loss | Delivered no-loss | Return per bet | Average odds |',
+              '|' + '---|' * 8]
+    for arm, f in r['graded'].items():
+        arm = cand if arm == 'candidate' else arm
+        if not f.get('picks'):
+            lines.append(f"| {arm} | 0 | | | | | | |")
+            continue
+        lines.append(f"| {arm} | {f['picks']} | {f['fixtures']} | {f['weeks']} | {_p(f['predicted_no_loss_mean'])} | "
+                     f"{_p(f['no_loss_rate'])} | {_n(f['return_per_bet'], 3, True)} | {_n(f['average_odds'], 2)} |")
+    lines += ['', 'Small samples: a few weeks of graded picks; no interval is claimed and nothing is judged on them.',
+              '']
+    return lines
+
+
+def report(data: Mapping, args) -> int:
+    result = json.loads((args.output / 'results.json').read_text(encoding='utf-8'))
+    path = args.output / 'picks.json'
+    picks_result = json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+    (args.output / 'results.md').write_text(results_report(result, picks_result), encoding='utf-8', newline='\n')
+    return 0
+
+
+STAGES = {'baseline': baseline, 'diagnose': diagnose, 'score': score, 'picks': picks, 'report': report}
 
 
 # ---------------------------------------------------------------------------
@@ -945,7 +1588,7 @@ STAGES = {'baseline': baseline, 'diagnose': diagnose}
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('--stage', choices=('build', 'baseline', 'diagnose', 'score'), required=True)
+    parser.add_argument('--stage', choices=('build', 'baseline', 'diagnose', 'score', 'picks', 'report'), required=True)
     parser.add_argument('--cache', type=Path, required=True, help='pickle of the build stage')
     parser.add_argument('--workers', type=int, default=None)
     parser.add_argument('--output', type=Path, default=OUT)
@@ -962,6 +1605,8 @@ def main(argv=None) -> int:
         return 0
     if args.stage == 'baseline':  # its own Championship build, to the gate's end
         return baseline({}, args)
+    if args.stage in ('picks', 'report'):  # read the score stage's outputs, not the build
+        return STAGES[args.stage]({}, args)
     with open(args.cache, 'rb') as handle:
         data = pickle.load(handle)
     return STAGES[args.stage](data, args)

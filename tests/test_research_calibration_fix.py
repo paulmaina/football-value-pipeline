@@ -1,6 +1,7 @@
 """The research calibration fix study (scripts/research_calibration_fix.py): fixtures only, no archived run read."""
 from __future__ import annotations
 
+import math
 import sys
 import unittest
 from pathlib import Path
@@ -111,6 +112,36 @@ class MeasureTest(unittest.TestCase):
         self.assertTrue(out['groups'][rcf.EIGHT]['passes'])
         self.assertFalse(out['groups'][rcf.CHAMPIONSHIP]['passes'])
         self.assertFalse(out['qualifies'])
+
+
+class CandidateStepTest(unittest.TestCase):
+    """Step 5's per-offer no-loss: C6S2's frozen step for the baseline arm, the candidate's own step (and A3's league
+    offsets) for the other; the candidate steps are fitted from synthetic events only."""
+
+    PARAMS = {'A1': {'steps': {'blend|ah_plus': {'a': 0.2, 'b': 0.7}, 'c6_fallback|ah_plus': {'a': 0.3, 'b': 0.5}}},
+              'A3': {'steps': {'blend|ah_plus': {'a': 0.2, 'b': 0.7}},
+                     'offsets': {'Bundesliga': {'da': 0.1, 'db': -0.2}}}}
+
+    def test_baseline_arm_is_live_c6s2(self):
+        import research_no_loss_live as nll
+        info = {'fresh': True, 'league_key': 'Bundesliga'}
+        self.assertAlmostEqual(rcf.arm_no_loss(0.8, 'ah_plus', info, 'C6S2', self.PARAMS, 'A1'),
+                               nll.calibrated(0.8, 'ah_plus', 'blend'), places=12)
+
+    def test_candidate_step_and_offsets(self):
+        p = 0.8
+        x = math.log(p / (1 - p))
+        fresh = {'fresh': True, 'league_key': 'Bundesliga'}
+        stale = {'fresh': False, 'league_key': 'EPL'}
+        self.assertAlmostEqual(rcf.arm_no_loss(p, 'ah_plus', fresh, 'candidate', self.PARAMS, 'A1'),
+                               1 / (1 + math.exp(-(0.2 + 0.7 * x))), places=12)
+        self.assertAlmostEqual(rcf.arm_no_loss(p, 'ah_plus', stale, 'candidate', self.PARAMS, 'A1'),
+                               1 / (1 + math.exp(-(0.3 + 0.5 * x))), places=12)
+        self.assertAlmostEqual(rcf.arm_no_loss(p, 'ah_plus', fresh, 'candidate', self.PARAMS, 'A3'),
+                               1 / (1 + math.exp(-(0.3 + 0.5 * x))), places=12)
+        other = {'fresh': True, 'league_key': 'EPL'}  # no offset fitted: the pooled step
+        self.assertAlmostEqual(rcf.arm_no_loss(p, 'ah_plus', other, 'candidate', self.PARAMS, 'A3'),
+                               1 / (1 + math.exp(-(0.2 + 0.7 * x))), places=12)
 
 
 if __name__ == '__main__':
