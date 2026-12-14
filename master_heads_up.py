@@ -419,7 +419,7 @@ def table_facts(table: pd.DataFrame, team: str, places: Mapping, stakes: Mapping
         fighting.append('title')
     europe_gap = (me - at(europe + 1)) if pos <= europe else from_europe
     if europe_gap <= within + TOLERANCE:
-        fighting.append('Europe')
+        fighting.append(str(places.get('upper_label', 'Europe')))
     drop_gap = (at(zone - 1) - me) if pos >= zone else (me - at(zone))
     if drop_gap <= within + TOLERANCE:
         fighting.append('relegation')
@@ -437,7 +437,8 @@ def table_facts(table: pd.DataFrame, team: str, places: Mapping, stakes: Mapping
     return {'position': pos, 'points': me, 'played': played[i], 'teams': n, 'remaining': remaining[i],
             'points_from_title': from_title, 'points_from_europe': from_europe, 'points_above_drop': above_drop,
             'lead': me - at(2) if pos == 1 else None, 'in_europe': pos <= europe, 'in_drop_zone': pos >= zone,
-            'fighting': fighting, 'fighting_applies': bool(fighting_applies), 'nothing_to_play_for': nothing}, None
+            'fighting': fighting, 'fighting_applies': bool(fighting_applies), 'nothing_to_play_for': nothing,
+            **({'upper_label': str(places['upper_label'])} if 'upper_label' in places else {})}, None
 
 
 def table_text(facts: Mapping) -> str:
@@ -451,7 +452,7 @@ def table_text(facts: Mapping) -> str:
     off = lambda n, what: f'level with {what}' if n == 0 else f'{_pts(n)} off {what}'
     options = [(facts['points_from_title'], off(facts['points_from_title'], 'top'))]
     if not facts.get('in_europe'):
-        options.append((facts['points_from_europe'], off(facts['points_from_europe'], 'Europe')))
+        options.append((facts['points_from_europe'], off(facts['points_from_europe'], facts.get('upper_label', 'Europe'))))
     options.append((facts['points_above_drop'], f"{_pts(facts['points_above_drop'])} above drop"))
     return f'{_ordinal(pos)} ({min(options, key=lambda o: o[0])[1]})'
 

@@ -16,6 +16,7 @@ DEFAULT_ALLOWED_LEAGUES: tuple[str, ...] = (
     "Primeira Liga",
     "Serie A",
     "Super Lig",
+    "Championship",  # England, second tier (14 Dec 2026); FotMob uses the same name
     "UEFA Champions League",
     "UEFA Europa League",
     # FotMob's own names for the same leagues (league_registry.py fotmob_name, confirmed 1 Dec 2026).
@@ -27,7 +28,7 @@ DEFAULT_ALLOWED_LEAGUES: tuple[str, ...] = (
 )
 # FotMob league IDs of the same leagues (league_registry.py fotmob_id). A match page whose league or parent league
 # is one of these is allowed whatever its league name says (UEFA knockout pages can carry a stage name).
-DEFAULT_ALLOWED_LEAGUE_IDS: tuple[str, ...] = ("42", "47", "53", "54", "55", "57", "61", "71", "73", "87")
+DEFAULT_ALLOWED_LEAGUE_IDS: tuple[str, ...] = ("42", "47", "48", "53", "54", "55", "57", "61", "71", "73", "87")
 # The compact feature export and the pre-kickoff captures (FotMob step 4): <repo>/.football_cache/fotmob.
 DEFAULT_FEATURES_DIR = Path(__file__).resolve().parents[2] / ".football_cache" / "fotmob"
 

@@ -92,6 +92,7 @@ class LeagueIdentityTests(unittest.TestCase):
                 "Eredivisie": (57, "eredivisie", "Eredivisie", "YYYY/YYYY"),
                 "PrimeiraLiga": (61, "liga-portugal", "Liga Portugal", "YYYY/YYYY"),
                 "SuperLig": (71, "super-lig", "Süper Lig", "YYYY/YYYY"),
+                "Championship": (48, "championship", "Championship", "YYYY/YYYY"),
             },
         )
         self.assertEqual(EPL.fixtures_url(), "https://www.fotmob.com/leagues/47/fixtures/premier-league")

@@ -591,7 +591,7 @@ class TrainingHistoryTest(unittest.TestCase):
             return out.sort_values(columns[:3]).reset_index(drop=True)
 
         domestic = [x.key for x in league_registry.REGISTRY if x.refresh_method == league_registry.FOOTBALL_DATA_UK]
-        self.assertEqual(len(domestic), 8)
+        self.assertEqual(len(domestic), 9)
         for key in domestic:
             with self.subTest(league=key):
                 ours = frame(ff.training_history(key, clock, cache))

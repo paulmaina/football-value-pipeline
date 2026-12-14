@@ -854,7 +854,7 @@ class ResearchCollector:
         lines = [
             "# FotMob weekly top-up",
             "",
-            "FotMob automated (Paul, 3 Dec 2026): every finished match of the current season of the ten competitions "
+            "FotMob automated (Paul, 3 Dec 2026): every finished match of the current season of the competitions in league_registry.py "
             "not stored yet, resumed from the league-season checkpoints. Written by the latest top-up run.",
             "",
             f"- Run: started `{report['started_at_utc']}`",

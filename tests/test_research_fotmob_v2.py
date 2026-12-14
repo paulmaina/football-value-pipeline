@@ -119,7 +119,7 @@ class IndependenceTest(unittest.TestCase):
         tree = ast.parse((REPO / 'research_fotmob_v2.py').read_text(encoding='utf-8'))
         imported = {a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
         imported |= {n.module.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom) and n.module}
-        self.assertEqual(imported - {'__future__', 'math', 'typing', 'numpy', 'pandas'}, {'research_xg'})
+        self.assertEqual(imported - {'__future__', 'math', 'typing', 'numpy', 'pandas'}, {'research_xg', 'league_registry'})  # names only
         names = {n.id for n in ast.walk(tree) if isinstance(n, ast.Name)}
         names |= {n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)}
         self.assertFalse({x for x in names if any(w in x.lower() for w in ('odds', 'market', 'price', 'grid'))})

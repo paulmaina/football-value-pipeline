@@ -296,8 +296,8 @@ the weekly report's "Price history" section and the master Heads-up's price move
 
 **One run.** One kit board request through the router (`OddsProviderRouter.kit_board`: pinnapi, then pinnodds; never
 The Odds API), with the same daily counts, Retry-After blocks, empty-answer rule and switches as every other routed
-request. A board with no event in a configured league counts as empty and passes to pinnodds. Fixtures in the ten
-configured leagues (domestic, UCL, UEL) kicking off within 7 days are kept. Then one request to pinnodds
+request. A board with no event in a configured league counts as empty and passes to pinnodds. Fixtures in the
+configured leagues (`line_history_config.json` `leagues`: the nine domestic leagues, UCL and UEL) kicking off within 7 days are kept. Then one request to pinnodds
 `/api/drops` (`mode=prematch`, `sport_id=1`, `min_drop_pct=2`, `max_age_sec=10800`, header `x-api-key`), counted
 against pinnodds like a kit request. A failed drops request is logged and never fails the run.
 
@@ -379,6 +379,29 @@ history recorded before the run's clock (`line_history.openings`, through the sa
 back to the earliest archived forecast snapshot when the history holds no quote for the bet. An offer that used the
 history carries `earliest_source` "line history" in the frozen inputs; earlier runs keep their inputs and replay byte
 for byte. Display only, as before.
+
+## Championship (14 Dec 2026)
+
+The Championship (England, second tier; registry key `Championship`) was added to the provider mapping and the line
+history on 14 Dec 2026 (`docs/championship-onboarding.md`).
+
+- **Names, checked that day.** Pinnacle's board names the league "England - Championship" (`odds_provider_config.json`;
+  12 fixtures on the prematch board, one pinnodds request). The Odds API lists `soccer_efl_champ` (active) in
+  `GET /v4/sports` (free). Of the 24 clubs on the board only Pinnacle's "Wolverhampton" differs from The Odds API's
+  spelling under `canonical_team_key` ("Wolverhampton Wanderers"; "Wrexham" against "Wrexham AFC" already matches):
+  `odds_provider_team_aliases.json` maps it under `Championship` and, for the day the club returns, under `EPL`.
+- **Line history.** `line_history_config.json` `leagues` adds `Championship`; nothing else changes.
+- **Budget, checked before collection was switched on.** One kit board request answers every league, so the
+  forecast run, the closing collector and each line-history snapshot cost what they cost before; what the
+  Championship can add is hour slots, where its kickoffs widen a UTC day's recording window. Rebuilt from 2025/26's
+  real kickoffs of all ten competitions with and without the Championship (`line_history.day_windows`): 34 more
+  slots over the season (+1.1%); a Saturday at most 3 (mean 0.2), a Sunday 0, a UCL night at most 1 (mean 0.0), a
+  Friday or midweek day without UCL at most 8 (Boxing Day, and 5 Jan 2026, the season's one Championship-only day).
+  Each slot is one pinnapi board request and one pinnodds drops request. Against about 50 pinnapi and 30 pinnodds
+  requests on a weekend day, that is at most 53 and 33 (53% and 33% of 100 a day); a Championship-only midweek day
+  is under 20 of each; the shared cap of 150 is never near. The closing collector's sessions follow the master's 15
+  picks, which the Championship can only replace, not add to. The Odds API is the final fallback only: if both kit
+  providers fail, the league adds one league odds request (3 credits) and per-event requests in `all` coverage.
 
 ## Files
 

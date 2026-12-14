@@ -34,6 +34,13 @@ Eredivisie (`N1`, `soccer_netherlands_eredivisie`) and Primeira Liga (`P1`, `soc
 
 Süper Lig (`T1`, `soccer_turkey_super_league`) was added the same way on 2026-10-26; see [audits/2026-10-26-super-lig-validation.md](audits/2026-10-26-super-lig-validation.md). football-data.org does not offer it, so it has no competition code and its forecasts are not settled by forward performance tracking. Its reviewed Odds API team names are under `SuperLig` in `bbs_team_aliases.json`.
 
+The Championship (`E1`, `soccer_efl_champ`, football-data.org `ELC`, FotMob 48) was added on 2026-12-14; see
+[championship-onboarding.md](championship-onboarding.md). Unlike the leagues above it also has its own release gate:
+`championship_config.json` `shortlists` decides whether its forecasts reach the cagey tier, the value shortlist and the
+master (`league_shortlists.py`). A later league can use the same switch. Pooled fits (C6's windows, C6S2's
+calibration, the cagey correction, CE3n's domestic strengths) stay on the eight leagues of
+`evaluation_harness_config.json`, so adding a league moves no existing league's forecast.
+
 ### Archived policies
 
 Archived captures replay unchanged. Policies up to v24 keep their frozen view: the seven leagues in `ARCHIVED_LEAGUE_APPROVAL` (EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL) were league-reviewed, so older policies that showed their failed audits as PROVISIONAL warnings still do. Leagues added later are rejected with `per-market approval: …` in every policy. The market-led paper experiment, which does not use the model audit, stays limited to those seven and spends no event-odds credits on the others.
