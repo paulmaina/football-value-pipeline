@@ -29,9 +29,18 @@ Storage (football_output_v2/line_history/, committed; deterministic gzip, LF):
     tracked.json                                the fixtures on the board within the look-ahead, with kickoffs, which
                                                 the workflow's plan step reads (standard library only) with the latest
                                                 forecast's kickoffs to decide whether an hourly start records
+    coverage_log.jsonl                          expected vs recorded snapshots per closed window (90 days)
 
-Schedule (Paul, 9 Dec 2026): the workflow starts every hour; a start records only in the 8 hours before a day's first
-kickoff (UTC day; `hours_before_first_kickoff`), decided before any dependency is installed.
+Schedule (Paul, 9 Dec 2026; window to the last kickoff 14 Dec 2026): one snapshot an hour inside each UTC day's
+window, from 8 hours before its first kickoff (`hours_before_first_kickoff`) until its last kickoff (`day_windows`),
+decided before any dependency is installed. GitHub drops most scheduled starts, so a run that ends with the next hour
+inside a window starts that hour's run itself (the relay, as the closing collector's, #314; it waits for the hour); the
+hourly schedule stays as a backup; a failed run is retried once. One snapshot per hour slot: the concurrency group
+serialises runs and a start whose slot already holds a recorded snapshot (usage log) is skipped.
+
+Coverage (`coverage_log.jsonl`, report only): each closed window's expected and recorded hourly snapshots, one line per
+UTC day, trimmed to 90 days. LINE HISTORY COVERAGE LOW (pipeline_health.json and the weekly report) when under 80% of
+the snapshots expected in the windows closed in the last 7 days were recorded; nothing expected, no alert.
 
 The derived table (`derive`, report only): per fixture and selection, the opening price, the price at the forecast
 freeze (the latest archived forecast run generated before kickoff), the latest price, the move since opening and in
@@ -194,38 +203,116 @@ def forecast_kickoffs(repo: Path) -> List[datetime]:
         return []
 
 
-def first_kickoffs(kickoffs: Iterable[datetime]) -> List[datetime]:
-    """The first kickoff of each UTC day."""
-    first: Dict[str, datetime] = {}
+def floor_hour(value: datetime) -> datetime:
+    return value.astimezone(timezone.utc).replace(minute=0, second=0, microsecond=0)
+
+
+def day_windows(kickoffs: Iterable[datetime], config: Optional[Mapping] = None) -> List[dict]:
+    """One recording window per UTC day with a kickoff: from `hours_before_first_kickoff` (8) hours before the day's
+    first kickoff until its last kickoff. Its hour slots are the UTC hours that overlap it (a window opening at 02:30
+    has the 02:00 slot; one whose last kickoff is 20:30 has the 20:00 slot, one ending at 20:00 does not)."""
+    config = dict(config or load_config())
+    lead = timedelta(hours=float(config['hours_before_first_kickoff']))
+    days: Dict[str, List[datetime]] = {}
     for kick in kickoffs:
-        day = kick.date().isoformat()
-        if day not in first or kick < first[day]:
-            first[day] = kick
-    return sorted(first.values())
+        kick = kick.astimezone(timezone.utc)
+        days.setdefault(kick.date().isoformat(), []).append(kick)
+    out = []
+    for day in sorted(days):
+        first, last = min(days[day]), max(days[day])
+        opens = first - lead
+        slots, slot = [], floor_hour(opens)
+        while slot < last:
+            slots.append(slot)
+            slot += timedelta(hours=1)
+        out.append({'day': day, 'first_kickoff': first, 'last_kickoff': last, 'opens': opens, 'slots': slots})
+    return out
 
 
-def plan(repo: Path | str = '.', clock: Optional[datetime] = None, *, event: str = 'schedule',
-         config: Optional[Mapping] = None) -> dict:
-    """Whether this hourly start records: only in the `hours_before_first_kickoff` (8) hours before a day's first
-    kickoff (UTC day), from the fixtures the recorder tracks (tracked.json) and the latest forecast run. A manual start
-    always records. No request, no dependency; the request budget is checked later, once dependencies are installed."""
+def window_at(windows: Iterable[Mapping], clock: datetime) -> Optional[Mapping]:
+    """The window this moment records for: its hour slot is one of the window's and its last kickoff is still ahead."""
+    slot = floor_hour(clock)
+    for window in windows:
+        if slot in window['slots'] and clock < window['last_kickoff']:
+            return window
+    return None
+
+
+def recorded_slots(records: Iterable[Mapping]) -> set:
+    """Hour slots (UTC) holding a recorded snapshot: line-history usage lines whose run recorded a board."""
+    out = set()
+    for record in records:
+        if not isinstance(record, Mapping) or record.get('workflow') != WORKFLOW:
+            continue
+        block = record.get('line_history') if isinstance(record.get('line_history'), Mapping) else {}
+        when = utc(block.get('fetched_at_utc'))
+        if block.get('outcome') == 'RECORDED' and when is not None:
+            out.add(floor_hour(when))
+    return out
+
+
+def read_usage(repo: Path) -> List[dict]:
+    from odds_api_usage import read_log  # standard library only
+    return read_log(repo)
+
+
+def known_kickoffs(repo: Path) -> List[datetime]:
+    """The kickoffs that open windows: the fixtures the recorder tracks and the latest forecast run's."""
+    return tracked_kickoffs(Path(repo) / ROOT) + forecast_kickoffs(Path(repo))
+
+
+def run_kind(event: str, relay_of: str = '', retry_of: str = '') -> str:
+    if relay_of:
+        return 'relay'
+    if retry_of:
+        return 'retry'
+    return 'manual' if event == 'workflow_dispatch' else 'schedule'
+
+
+def plan(repo: Path | str = '.', clock: Optional[datetime] = None, *, event: str = 'schedule', relay_of: str = '',
+         retry_of: str = '', config: Optional[Mapping] = None, records: Optional[Sequence[Mapping]] = None,
+         kickoffs: Optional[Sequence[datetime]] = None) -> dict:
+    """Whether this start records: only inside a day's window (8 hours before the UTC day's first kickoff until its
+    last kickoff; `day_windows`), from the fixtures the recorder tracks (tracked.json) and the latest forecast run, and
+    only once per hour slot (a scheduled backup start after a relay run, or a retry of a run that had already recorded,
+    skips). A plain manual start always records. No request, no dependency; the request budget is checked later."""
     clock = (clock or datetime.now(timezone.utc)).astimezone(timezone.utc)
     config = dict(config or load_config())
     repo = Path(repo)
-    kickoffs = tracked_kickoffs(repo / ROOT) + forecast_kickoffs(repo)
-    window = timedelta(hours=float(config['hours_before_first_kickoff']))
-    firsts = [k for k in first_kickoffs(kickoffs) if k > clock]
-    due = [k for k in firsts if k - clock <= window]
+    kind = run_kind(event, relay_of, retry_of)
+    kickoffs = list(known_kickoffs(repo) if kickoffs is None else kickoffs)
+    windows = day_windows(kickoffs, config)
+    window = window_at(windows, clock)
+    later = [w for w in windows if w['last_kickoff'] > clock and w is not window]
+    slot_done = floor_hour(clock) in recorded_slots(read_usage(repo) if records is None else records)
     if not config['enabled']:
         ready, reason = False, 'DISABLED'
-    elif event == 'workflow_dispatch':
+    elif kind == 'manual':
         ready, reason = True, 'MANUAL'
-    elif due:
-        ready, reason = True, 'FIRST_KICKOFF_WITHIN_WINDOW'
+    elif window is None:
+        ready, reason = False, 'OUTSIDE_WINDOW'
+    elif slot_done:
+        ready, reason = False, 'SLOT_ALREADY_RECORDED'
     else:
-        ready, reason = False, 'NO_FIRST_KICKOFF_WITHIN_WINDOW'
-    return {'checked_at_utc': iso(clock), 'ready': ready, 'reason': reason, 'known_kickoffs': len(kickoffs),
-            'first_kickoff_utc': iso(due[0]) if due else '', 'next_first_kickoff_utc': iso(firsts[0]) if firsts else ''}
+        ready, reason = True, 'INSIDE_WINDOW'
+    return {'checked_at_utc': iso(clock), 'ready': ready, 'reason': reason, 'kind': kind,
+            'slot_utc': iso(floor_hour(clock)), 'known_kickoffs': len(kickoffs),
+            'window_day': window['day'] if window else '',
+            'window_opens_utc': iso(window['opens']) if window else '',
+            'window_last_kickoff_utc': iso(window['last_kickoff']) if window else '',
+            'next_window_opens_utc': iso(min(w['opens'] for w in later)) if later else ''}
+
+
+def next_relay(repo: Path | str, clock: datetime, config: Optional[Mapping] = None,
+               kickoffs: Optional[Sequence[datetime]] = None) -> Optional[datetime]:
+    """The relay's hand-off: the next hour slot when it lies inside a window (that hour's run is started now and waits
+    for it), else None. From the kickoffs on disk after this run (its own tracked.json included)."""
+    config = dict(config or load_config())
+    if not config['enabled']:
+        return None
+    slot = floor_hour(clock) + timedelta(hours=1)
+    kickoffs = list(known_kickoffs(Path(repo)) if kickoffs is None else kickoffs)
+    return slot if window_at(day_windows(kickoffs, config), slot) is not None else None
 
 
 def write_outputs(values: Mapping[str, Any]) -> None:
@@ -698,7 +785,8 @@ def summary_lines(outcome: Mapping) -> List[str]:
 def publish(repo: Path | str, outcome: Mapping, *, attempts: int = 3, remote: str = 'origin',
             branch: str = 'main') -> bool:
     """Commit the run's new files, tracked.json and its usage line on latest main (no rebase, no force): the snapshot
-    files are new names, tracked.json is this run's, and the usage line is appended to main's log."""
+    files are new names, tracked.json is this run's, the usage line is appended to main's log, and the windows closed
+    by now are added to main's coverage log (trimmed to 90 days)."""
     import shutil
     import tempfile
     import odds_api_usage
@@ -711,6 +799,9 @@ def publish(repo: Path | str, outcome: Mapping, *, attempts: int = 3, remote: st
     written = [Path(p).resolve().relative_to(repo) for p in outcome.get('written') or []]
     if not written and not record_:
         return True
+    clock = utc(outcome.get('started_at_utc')) or datetime.now(timezone.utc)
+    coverage_path = ROOT / COVERAGE_LOG
+    kickoffs = window_kickoffs(repo / ROOT, clock)
     with tempfile.TemporaryDirectory(prefix='line-history-') as directory:
         for attempt in range(attempts):
             git(repo, 'fetch', remote, branch)
@@ -722,11 +813,126 @@ def publish(repo: Path | str, outcome: Mapping, *, attempts: int = 3, remote: st
                     (work / path).parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(repo / path, work / path)
                 usage = merge_usage_log(repo, work) if record_ else []
-                if commit_push(work, [*written, *usage], 'Record Pinnacle line history', remote, branch):
+                # The coverage log on main: windows closed by now, from main's usage log with this run's line.
+                closed = closed_windows(kickoffs, odds_api_usage.read_log(work), clock)
+                logs = [coverage_path] if update_coverage_log(work / coverage_path, closed, clock) else []
+                if commit_push(work, [*written, *usage, *logs], 'Record Pinnacle line history', remote, branch):
                     return True
             finally:
                 git(repo, 'worktree', 'remove', '--force', str(work))
     raise RuntimeError('Line history publication failed after retries')
+
+
+# --- coverage: expected vs recorded snapshots per window ----------------------------------------------------------
+
+COVERAGE_LOG = 'coverage_log.jsonl'
+COVERAGE_SCHEMA = 'line-history-coverage-v1'
+COVERAGE_ALARM = 'LINE HISTORY COVERAGE LOW'
+COVERAGE_FLOOR = 0.80
+COVERAGE_DAYS = 7
+COVERAGE_KEEP_DAYS = 90
+
+
+def window_kickoffs(root: Path, clock: datetime, days: float = 21.0) -> List[datetime]:
+    """Kickoffs of the fixtures the recorder has seen (each fixture's latest recorded kickoff) and tracks now."""
+    latest: Dict[str, Tuple[datetime, datetime]] = {}
+    for row in history(root, since=clock - timedelta(days=days), until=clock):
+        fetched, kick = utc(row.get('fetched_at_utc')), utc(row.get('kickoff_utc'))
+        if fetched is None or kick is None:
+            continue
+        if row['fixture_key'] not in latest or fetched >= latest[row['fixture_key']][0]:
+            latest[row['fixture_key']] = (fetched, kick)
+    return [k for _, k in latest.values()] + tracked_kickoffs(root)
+
+
+def first_run(records: Sequence[Mapping]) -> Optional[datetime]:
+    starts = [utc(r.get('recorded_at_utc')) for r in records
+              if isinstance(r, Mapping) and r.get('workflow') == WORKFLOW]
+    starts = [s for s in starts if s is not None]
+    return floor_hour(min(starts)) if starts else None
+
+
+def closed_windows(kickoffs: Iterable[datetime], records: Sequence[Mapping], clock: datetime,
+                   config: Optional[Mapping] = None) -> List[dict]:
+    """Every closed window (its last kickoff at or before `clock`): the hour slots it expected, from the recorder's
+    first run on, and those a run recorded a board in. A window wholly before the recorder's first run expects nothing
+    and is left out."""
+    begin = first_run(records)
+    if begin is None:
+        return []
+    done = recorded_slots(records)
+    out = []
+    for window in day_windows(kickoffs, config):
+        if window['last_kickoff'] > clock:
+            continue
+        expected = [s for s in window['slots'] if s >= begin]
+        if not expected:
+            continue
+        missing = [s for s in expected if s not in done]
+        out.append({'schema': COVERAGE_SCHEMA, 'day': window['day'], 'opens_utc': iso(window['opens']),
+                    'first_kickoff_utc': iso(window['first_kickoff']), 'last_kickoff_utc': iso(window['last_kickoff']),
+                    'expected': len(expected), 'recorded': len(expected) - len(missing),
+                    'missing_slots_utc': [iso(s) for s in missing]})
+    return out
+
+
+def coverage(root: Path | str, records: Sequence[Mapping], clock: datetime, *, days: int = COVERAGE_DAYS,
+             config: Optional[Mapping] = None, kickoffs: Optional[Sequence[datetime]] = None) -> dict:
+    """LINE HISTORY COVERAGE LOW when under 80% of the hourly snapshots expected in the windows that closed in the
+    `days` (7) days to `clock` were recorded; no alert when nothing was expected. Computed from the recorded files,
+    tracked.json and the usage log (not from the coverage log), so a window no run reached counts as none of its
+    slots. Reporting only: a missed snapshot stays missing."""
+    root = Path(root)
+    kickoffs = window_kickoffs(root, clock) if kickoffs is None else kickoffs
+    closed = [w for w in closed_windows(kickoffs, records, clock, config)
+              if clock - timedelta(days=days) < utc(w['last_kickoff_utc']) <= clock]
+    expected = sum(w['expected'] for w in closed)
+    recorded = sum(w['recorded'] for w in closed)
+    share = recorded / expected if expected else None
+    low = share is not None and share < COVERAGE_FLOOR
+    day = clock.date().isoformat()
+    return {'window_days': days, 'floor': COVERAGE_FLOOR, 'window_end_utc': iso(clock), 'windows': len(closed),
+            'expected': expected, 'recorded': recorded, 'share': None if share is None else round(share, 4),
+            'low': low, 'status': COVERAGE_ALARM if low else 'OK' if expected else 'NOTHING_EXPECTED',
+            'message': (f"{recorded} of {expected} hourly line-history snapshots expected in the {len(closed)} "
+                        f"window(s) closed in the {days} days to {day} were recorded ({share:.0%}; alarm under "
+                        f"{COVERAGE_FLOOR:.0%})." if expected else
+                        f"No line-history snapshot was expected in the {days} days to {day}."),
+            'windows_detail': [{k: w[k] for k in ('day', 'expected', 'recorded')} for w in closed]}
+
+
+def read_jsonl(path: Path) -> List[dict]:
+    out = []
+    if path.exists():
+        for line in path.read_text(encoding='utf-8').splitlines():
+            try:
+                item = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(item, dict):
+                out.append(item)
+    return out
+
+
+def update_coverage_log(path: Path, windows: Iterable[Mapping], clock: datetime,
+                        keep_days: int = COVERAGE_KEEP_DAYS) -> bool:
+    """Add each closed window the log lacks (one line per UTC day; a logged day is final) and drop lines whose day is
+    more than `keep_days` (90) days before `clock`, so the log stays small. Rewritten sorted by day, LF. Returns whether
+    the file changed."""
+    path = Path(path)
+    cutoff = (clock - timedelta(days=keep_days)).date().isoformat()
+    lines = {item['day']: item for item in read_jsonl(path) if isinstance(item.get('day'), str)}
+    for window in windows:
+        lines.setdefault(window['day'], dict(window))
+    kept = [lines[d] for d in sorted(lines) if d >= cutoff]
+    text = ''.join(json.dumps(item, sort_keys=True, allow_nan=False) + '\n' for item in kept)
+    before = path.read_text(encoding='utf-8') if path.exists() else ''
+    if text == before:
+        return False
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', encoding='utf-8', newline='\n') as handle:
+        handle.write(text)
+    return True
 
 
 # --- the derived table (report only) -------------------------------------------------------------------------------
@@ -961,6 +1167,8 @@ def report_lines(summary: Optional[Mapping]) -> List[str]:
              'nothing that decides a forecast, list, rank or grade reads it.', '']
     if summary.get('unavailable'):
         return lines + [f"Unavailable: {summary['unavailable']}.", '']
+    if summary.get('coverage'):
+        lines += [coverage_line(summary['coverage']), '']
     if not summary.get('fixtures'):
         return lines + ['No fixture kicking off this week has recorded prices yet.', '']
     lines += [f"Fixtures kicking off this week with recorded prices: {summary['fixtures']} ({summary['snapshots']} "
@@ -982,9 +1190,9 @@ def report_lines(summary: Optional[Mapping]) -> List[str]:
 
 
 def review(root: Path | str, clock: datetime, *, snapshots: Optional[Path] = None, output: Optional[Path] = None,
-           config: Optional[Mapping] = None) -> dict:
-    """The weekly review's view: the derived table over the last five weeks (written to `output` as a CSV) and the
-    latest ISO week's summary."""
+           config: Optional[Mapping] = None, records: Optional[Sequence[Mapping]] = None) -> dict:
+    """The weekly review's view: the derived table over the last five weeks (written to `output` as a CSV), the latest
+    ISO week's summary and the last 7 days' coverage (`records`: the usage log, default the one beside `root`)."""
     config = dict(config or load_config())
     since = clock - timedelta(days=35)
     table = derive(root, clock, snapshots=snapshots, recent_hours=float(config['derived']['recent_hours']),
@@ -993,7 +1201,23 @@ def review(root: Path | str, clock: datetime, *, snapshots: Optional[Path] = Non
         write_derived(Path(output), table)
     day = clock.astimezone(timezone.utc)
     start = datetime.combine((day - timedelta(days=day.weekday())).date(), datetime.min.time(), timezone.utc)
-    return weekly_summary(table, start, start + timedelta(days=7), root)
+    summary = weekly_summary(table, start, start + timedelta(days=7), root)
+    summary['coverage'] = coverage(root, usage_records(root) if records is None else records, clock, config=config)
+    return summary
+
+
+def usage_records(root: Path | str) -> List[dict]:
+    """The shared usage log beside the line history (football_output_v2/odds_api_usage/usage_log.jsonl)."""
+    from odds_api_usage import read_log
+    return read_log(Path(root).parent, Path('odds_api_usage') / 'usage_log.jsonl')
+
+
+def coverage_line(result: Optional[Mapping]) -> str:
+    if not result:
+        return ''
+    if result.get('low'):
+        return f"**{COVERAGE_ALARM}**: {result['message']}"
+    return f"Line-history coverage: {result['message']}"
 
 
 # --- command line --------------------------------------------------------------------------------------------------
@@ -1003,18 +1227,29 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('plan', help='decide whether this start records (standard library only)')
     p.add_argument('--event', default='schedule')
+    p.add_argument('--relay-of', default=os.getenv('LINE_HISTORY_RELAY_OF', ''))
+    p.add_argument('--retry-of', default=os.getenv('LINE_HISTORY_RETRY_OF', ''))
+    sub.add_parser('relay', help="print whether the next hour lies inside a window (the relay's hand-off)")
     r = sub.add_parser('record', help='record one snapshot (and publish it with --publish)')
     r.add_argument('--publish', action='store_true')
     d = sub.add_parser('derive', help='write the derived table (report only)')
     d.add_argument('--output', required=True)
     args = parser.parse_args(argv)
     if args.command == 'plan':
-        result = plan('.', event=args.event)
+        result = plan('.', event=args.event, relay_of=args.relay_of.strip(), retry_of=args.retry_of.strip())
         print(json.dumps(result, sort_keys=True))
         write_outputs({'ready': result['ready'], 'reason': result['reason']})
         if not result['ready']:
-            write_step_summary(['### Line history', '', f"Not recording this start: {result['reason']} (next "
-                                f"day's first kickoff: {result['next_first_kickoff_utc'] or 'none known'})."])
+            write_step_summary(['### Line history', '', f"Not recording this start ({result['kind']}, slot "
+                                f"{result['slot_utc']}): {result['reason']}. Next window opens "
+                                f"{result['next_window_opens_utc'] or 'when a kickoff is known'}."])
+        return 0
+    if args.command == 'relay':
+        relay_at = next_relay('.', datetime.now(timezone.utc))
+        print(json.dumps({'relay': relay_at is not None, 'relay_at': iso(relay_at)}, sort_keys=True))
+        write_outputs({'relay': relay_at is not None, 'relay_at': iso(relay_at)})
+        write_step_summary([f"Relay: the next hour's run is started now and waits for {iso(relay_at)}." if relay_at
+                            else 'Relay: the next hour lies outside every window; the schedule starts the next one.'])
         return 0
     if args.command == 'record':
         outcome = record('.')

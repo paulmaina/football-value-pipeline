@@ -321,22 +321,50 @@ and the board's `X-Data-Status` header (`fresh`, `stale`: board withheld, `unkno
   byte-identical). De-duplication rebuilds the last recorded row per line from the last 8 days' files, so no state
   file is rewritten every run.
 
-**Schedule** (Paul, 9 Dec 2026). The cron starts every hour. The plan step (`line_history.py plan`, standard library
-only, before Python or any dependency is set up) records only in the 8 hours before a day's first kickoff (UTC day;
-`hours_before_first_kickoff`), from the fixtures the recorder tracks (`tracked.json`) and the latest forecast run's
-kickoffs (so a fixture not yet seen still opens a window). Once a day's first game has kicked off, its later games
-open no window; a day without fixtures has no runs. A manual start always records. So a fixture's recorded opening
-price is its price in the first window after it reached Pinnacle's board within the 7-day look-ahead, not Pinnacle's
-true open. GitHub dropped most scheduled closing runs from 28 Nov to 9 Dec 2026 (above), so expect gaps: the history
-records what the runs that start see, and a missed snapshot is never filled in.
+**Schedule** (Paul, 9 Dec 2026; window to the last kickoff, 14 Dec 2026). One snapshot an hour inside each UTC day's
+window: from 8 hours before the day's first kickoff (`hours_before_first_kickoff`) until its last kickoff
+(`line_history.day_windows`). A window's hour slots are the UTC hours that overlap it: a window opening at 02:30 has
+the 02:00 slot, one whose last kickoff is 20:30 has the 20:00 slot, one ending at 20:00 ends with the 19:00 slot; a
+start after the last kickoff records nothing. Windows come from the fixtures the recorder tracks (`tracked.json`) and
+the latest forecast run's kickoffs (so a fixture not yet seen still opens a window); a day without fixtures has no
+runs. The plan step (`line_history.py plan`, standard library only, before Python or any dependency is set up)
+decides; a plain manual start always records. A fixture's recorded opening price is its price in the first window
+after it reached Pinnacle's board within the 7-day look-ahead, not Pinnacle's true open.
+
+**Relay, retry and one snapshot an hour** (14 Dec 2026). GitHub drops most scheduled starts: from 9 to 13 Dec 2026
+three line-history runs recorded, against about 60 expected hours. So the workflow carries the closing collector's
+relay (#314): every run that ends with the next hour inside a window (`line_history.py relay`, `next_relay`) starts
+that hour's run itself (`workflow_dispatch` with `relay_of` and `relay_at`), and the new run waits for its hour (at
+most 70 minutes) before it checks out main, so it plans and budgets from main as it stands then. A start in the hour
+before a window opens starts the chain too. The hourly cron stays as a backup. A failed run (no board from either kit
+provider, a publication failure) is retried once (`retry_of`); a failed run that is retried does not relay (its retry
+does), and a retry is never retried. No hour is recorded twice: the concurrency group `line-history` runs one at a time
+(a newer pending start replaces an older one, so the relay never doubles), and a start whose hour slot already holds a
+recorded snapshot (a `RECORDED` line-history line in the usage log) is skipped before any request, as a scheduled
+backup after a relay run, or a retry of a run that failed after recording, is. A missed snapshot is never filled in.
+
+**Coverage.** Each recording run adds the windows closed by then to `line_history/coverage_log.jsonl` (one line per
+UTC day: window, expected hourly snapshots from the recorder's first run on, recorded, missing slots; a logged day is
+final; lines older than 90 days are dropped). LINE HISTORY COVERAGE LOW is raised in `performance/pipeline_health.json`
+(`line_history_coverage`, with a line in the performance README) and in the weekly report's "Price history" section
+when under 80% of the snapshots expected in the windows closed in the last 7 days were recorded
+(`line_history.coverage`, from the recorded files, `tracked.json` and the usage log, so a window no run reached counts
+as missed); no alarm when nothing was expected. Report only.
 
 **Budget.** The daily counter is the usage log, shared with the forecast and closing runs: every line-history run
 that makes a request appends a record (workflow `line-history`) with its `odds_provider` block, as they do, so the
 routers of all three seed each other's kit requests. Before any request, a run adds the kit requests already made
 today by every workflow, its own two, and the forecast runs still scheduled today at their median routed requests;
 when that would pass `daily_request_cap` (150) it is skipped with no request. Closing sessions are not reserved for:
-they are counted once they have run. A match day costs at most 16 requests (8 hourly runs, two each), plus any
-manual run.
+they are counted once they have run. A snapshot is two requests (the board from pinnapi, the drops from pinnodds),
+three when pinnapi fails and pinnodds serves the board; relay runs add none (they replace scheduled starts, and a
+duplicate hour is skipped before any request); a retry adds at most one snapshot's requests. Expected per match day
+(14 Dec 2026, from `tracked.json`, the recorded files and recent forecasts): a typical Saturday or Sunday (first
+kickoff 10:30, last 20:30 UTC) 19 snapshots, 38 requests (19 pinnapi, 19 pinnodds; at most 57 if pinnapi failed every
+hour, plus 3 per retry); a midweek UCL or UEL day (17:45 and 20:00) 11 snapshots, 22 requests; a Friday (19:30 to
+20:15) 9 snapshots, 18 requests. With the forecast and closing runs (Saturday 12 and Sunday 13 Dec 2026: 21 to 30
+pinnapi and 5 to 11 pinnodds requests), a weekend day stays near 50 of pinnapi's 100 a day and 30 of pinnodds' 100, and
+under the shared cap of 150.
 
 **Derived table** (`line_history.derive`, report only): per fixture and selection, the opening price, the price at
 the forecast freeze (the latest archived forecast run, `performance/snapshots`, generated and captured before
