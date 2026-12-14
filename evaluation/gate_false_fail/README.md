@@ -94,3 +94,7 @@ The price of loosening, from the known-bad models (a miss = a bad model passes):
 3. Log loss: for a league-inclusion gate, "no worse" (L1) instead of "better"; for releases, a "better" test on a
    holdout of 300-640 fixtures needs a true gain of 0.0024-0.0052 to be seen with 80% power.
 4. Judge calibration pooled across leagues where possible, and per league only for what is per league.
+
+## Adopted (14 Dec 2026)
+
+Paul adopted `release-gate-v2` from these findings (`docs/release-gate.md`). `report.md` section 5 and `adopted_release_gate_v2.json` give v2's decisions on the same draws; sections 1-4 and `results.json` are unchanged (byte-identical on rerun). The study's statistics moved to `release_gate.py`, which the harness runs. Test files: `adopted_decisions.npz` (each repetition's PR #326 rules and v2 decisions, bit-packed), `fixture_championship_simulation.npz` (the Championship's events and first 20 draws) and `fixture_pinnacle.json.gz` (every development and validation match's quote view), all read by `tests/test_release_gate.py`.
