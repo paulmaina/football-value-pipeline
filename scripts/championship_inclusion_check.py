@@ -175,6 +175,55 @@ def counts(predictions, shortlist, decisions, tier, frame, lucky) -> dict:
                             'master_picks': int(len(chosen)), 'lucky_picks': int(len(lucky))}}
 
 
+def same_but_identity(a: pd.DataFrame, b: pd.DataFrame, league: str) -> bool:
+    """Equal tables once b's Championship rows are named back to `league`, leaving out what names the fixture
+    (fixture_key holds the league) and the master's Heads-up (frozen in the run summary under the fixture's key, so a
+    relabelled fixture finds none: display only)."""
+    if a is None or b is None or list(a.columns) != list(b.columns) or a.shape != b.shape:
+        return False
+    b = b.copy()
+    if 'league' in b:
+        b['league'] = b['league'].replace(LEAGUE, league)
+    keep = [c for c in a.columns if c != 'fixture_key' and not c.startswith('heads_up')]
+    return a[keep].reset_index(drop=True).astype(str).equals(b[keep].reset_index(drop=True).astype(str))
+
+
+def same_rules(predictions: pd.DataFrame, summary: dict, today: dict) -> dict:
+    """Stand-in for a Championship fixture while none is forecast: the league of the run's best-ranked domestic master
+    pick is relabelled "Championship" and the run rebuilt. Under today's settings its decision rows, value shortlist,
+    cagey tier and master must equal the original (same rules, no Championship-specific rule); under the settings before
+    the release (excluded) its rows must leave every list. Lucky_Picks is counted only (its weights read the Heads-up)."""
+    import league_registry
+    base = build(predictions, summary, today)
+    chosen = base[3].loc[base[3].new_master_decision.eq('SHORTLISTED')] if base[3] is not None and len(base[3]) \
+        else pd.DataFrame()
+    domestic = set(league_registry.shortlist_names(domestic_only=True)) - {LEAGUE}
+    pool = chosen.loc[chosen.league.isin(domestic)] if len(chosen) else chosen
+    if 'new_master_rank' in pool and len(pool):
+        pool = pool.sort_values('new_master_rank')
+    if not len(pool):
+        return {'league': None}
+    league = str(pool.league.iloc[0])
+    moved = predictions.copy()
+    mask = moved['league'].eq(league)
+    moved.loc[mask, 'league'] = LEAGUE
+    after = build(moved, summary, today)
+    before = build(moved, summary, {**today, 'excluded_leagues': [LEAGUE]})
+    rows = lambda f: int(f['league'].eq(LEAGUE).sum()) if f is not None and len(f) and 'league' in f else 0
+    out = {'league': league, 'relabelled_forecasts': int(mask.sum()), 'lists': {}}
+    for i, name in ((1, 'decision rows'), (0, 'value shortlist'), (2, 'cagey tier'), (3, 'master (every candidate)')):
+        out['lists'][name] = {'same_as_under_its_own_league': same_but_identity(base[i], after[i], league),
+                              'championship_rows_today': rows(after[i]),
+                              'championship_rows_before_release': rows(before[i])}
+    picked = lambda r: rows(r[3].loc[r[3].new_master_decision.eq('SHORTLISTED')]) if r[3] is not None and len(r[3]) \
+        else 0
+    out['master_picks'] = {'today': picked(after), 'before_release': picked(before)}
+    out['lucky_picks'] = {'today': rows(after[5]), 'before_release': rows(before[5])}
+    out['before_release_summary'] = {'excluded_leagues': before[6].get('excluded_leagues'),
+                                     'excluded_league_fixtures': before[6].get('excluded_league_fixtures')}
+    return out
+
+
 def dry_run(raw: Path = OUTPUT / 'raw') -> dict:
     import price_edge_cagey_shortlist as v28
     summary = json.loads((raw / 'conservative_bet_summary.json').read_text(encoding='utf-8'))
@@ -182,11 +231,15 @@ def dry_run(raw: Path = OUTPUT / 'raw') -> dict:
     today = {**v28.load_settings(), 'shortlist_lookahead_hours': summary['shortlist_lookahead_hours']}
     out = {'generated_at_utc': summary['generated_at_utc'], 'recorded_excluded_leagues': summary.get('excluded_leagues'),
            'today_excluded_leagues': today.get('excluded_leagues')}
+    kickoffs = pd.to_datetime(predictions['kickoff_utc'], utc=True, errors='coerce').dropna() if len(predictions) \
+        else pd.Series(dtype='datetime64[ns, UTC]')
+    out['forecast_kickoffs'] = ([kickoffs.min().isoformat(), kickoffs.max().isoformat()] if len(kickoffs) else None)
     for name, settings in ((RECORDED, recorded_settings(summary)), (TODAY, today)):
         shortlist, decisions, tier, frame, _, lucky, built = build(predictions, summary, settings)
         out[name] = {**counts(predictions, shortlist, decisions, tier, frame, lucky),
                      'summary_records_excluded_leagues': 'excluded_leagues' in built,
                      'excluded_league_fixtures': built.get('excluded_league_fixtures')}
+    out['same_rules'] = same_rules(predictions, summary, today)
     return out
 
 
@@ -236,6 +289,32 @@ def report(result: dict) -> str:
         lines.append(f"| run summary records excluded_leagues | {d[RECORDED]['summary_records_excluded_leagues']} | "
                      f"{d[TODAY]['summary_records_excluded_leagues']} |")
         lines.append('')
+        window = d.get('forecast_kickoffs')
+        if not d[TODAY]['forecast_fixtures']:
+            lines += ['This run forecast no Championship fixture: its forecasts kick off '
+                      + (f"from {window[0][:16].replace('T', ' ')} to {window[1][:16].replace('T', ' ')} UTC"
+                         if window else 'nowhere (no forecast)')
+                      + ', and no Championship match falls in that window, so these counts show only that the '
+                      'release leaves the other leagues\' lists unchanged.', '']
+        r = d.get('same_rules') or {}
+        if r.get('league'):
+            lines += ['### Same rules: a fixture relabelled as the Championship', '',
+                      f"Stand-in while no Championship match is forecast: the {r['relabelled_forecasts']} "
+                      f"{r['league']} forecast(s) of this run (the league of its best-ranked domestic master pick) "
+                      'relabelled "Championship" and the run rebuilt. **Same** compares with the original run, leaving '
+                      'out `fixture_key` (it holds the league) and the master\'s Heads-up columns (frozen in the run '
+                      'summary under the original key, so a relabelled fixture finds none; display only).', '',
+                      '| | same as under its own league | Championship rows, today | Championship rows, before the '
+                      'release |', '|---|---|---|---|']
+            for name, v in r['lists'].items():
+                lines.append(f"| {name} | {'yes' if v['same_as_under_its_own_league'] else 'NO'} | "
+                             f"{v['championship_rows_today']} | {v['championship_rows_before_release']} |")
+            lines += [f"| master picks | | {r['master_picks']['today']} | {r['master_picks']['before_release']} |",
+                      f"| Lucky_Picks (weights read the Heads-up, so counted only) | | {r['lucky_picks']['today']} | "
+                      f"{r['lucky_picks']['before_release']} |", '',
+                      'Before the release the run summary records `excluded_leagues` '
+                      f"{r['before_release_summary']['excluded_leagues']} with "
+                      f"{r['before_release_summary']['excluded_league_fixtures']} fixture(s) kept out.", '']
     return '\n'.join(lines) + '\n'
 
 

@@ -188,6 +188,10 @@ slope on the gate's matches is 0.733 with 9 bands off (`evaluation/research_cali
   replay is `tests/test_championship_inclusion.py`: rebuilt under the config before and after the release, the
   files are byte-identical (the release changes nothing in them), and they match the archived files to 1e-7 (the
   fits are not bit-stable across machines).
+- Dry run on the 14 Dec 2026 16:00 run: no Championship match in its window (next kickoff 18 Dec 2026 20:00 UTC),
+  so 0 Championship fixtures reached any list; a fixture of that run relabelled "Championship" follows the same
+  rules (same decisions, lists and master) and is kept out under the old setting. The first runs with Championship
+  fixtures are 18 Dec (one match) and 19 Dec 2026 05:45 UTC (eleven).
 - The readable league file and workbook tab show the lists and the master's verdict for its fixtures as for every
   league.
 - Monitoring, report only: the weekly price-edge report has a Championship section (`championship_review.py`):
