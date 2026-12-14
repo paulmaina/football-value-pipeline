@@ -9,6 +9,7 @@ The full 29-run check is scripts/shortlist_entry_reproduction.py (evaluation/sho
 """
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
@@ -20,16 +21,23 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 import shortlist_entry_audit as sea  # noqa: E402
 import shortlist_entry_reproduction as reproduction  # noqa: E402
 
-RUNS = reproduction.runs()
-# Two full slates: 31 Oct (68 value and 62 cagey picks, the lists differ) and the latest run (8 Nov, 12:20 UTC).
-SAMPLE = [run for run in RUNS if run[1].name in ('f82ff3e276c6c573', 'd5829163b3fa9bf3')]
+import pinned_runs  # noqa: E402
+from slow import slow  # noqa: E402
+
+# Two full slates, pinned: 31 Oct (68 value and 62 cagey picks, the lists differ) and the window's last run (8 Nov,
+# 12:20 UTC).
+SAMPLE_RUNS = ('f82ff3e276c6c573', 'd5829163b3fa9bf3')
 
 
-@unittest.skipUnless(SAMPLE, 'no saved live runs in the reproduction window')
+@slow
 class SavedRunReproductionTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.decisions = {directory.name: reproduction.rebuild(directory, generated) for generated, directory in SAMPLE}
+        sample = []
+        for folder in pinned_runs.snapshots(*SAMPLE_RUNS):
+            summary = json.loads((folder / 'selection_summary.json').read_text(encoding='utf-8'))
+            sample.append((summary['generated_at_utc'], folder))
+        cls.decisions = {directory.name: reproduction.rebuild(directory, generated) for generated, directory in sample}
 
     def test_harness_selects_exactly_the_live_lists(self):
         for name, decisions in self.decisions.items():

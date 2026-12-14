@@ -178,8 +178,12 @@ def check_bundle(raw: Path, formatted: Optional[Path] = None) -> Dict[str, objec
             mine = offers.get(rv.offer_key(pick))
             if mine is None:
                 problems.append(f'{label}: missing from the readable view')
-            elif not _same(mine[name], _no_loss(pick, prefix)):
-                problems.append(f'{label}: {name} {mine[name]} vs list file {_no_loss(pick, prefix)}')
+            else:
+                # The value list's research figure as the readable views show it: C6S2's calibrated one for a pick
+                # read through the research view, as in check 1 (a C6S2 run's research_p_* are the blended grid's).
+                expected = _research_no_loss(pick) if prefix == 'research_p_' else _no_loss(pick, prefix)
+                if not _same(mine[name], expected):
+                    problems.append(f'{label}: {name} {mine[name]} vs list file {expected}')
 
     # 4. The formatted CSVs: what a reader sees.
     if formatted is not None:

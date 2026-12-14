@@ -2,16 +2,22 @@
 
 ## Pipeline self-test
 
-Each code PR and relevant branch push runs two combinations: Python 3.14 on
-Ubuntu and Windows (every workflow runs Python 3.14). Manual dispatch is supported.
-Read-only permissions, 30-minute job limits, and branch concurrency avoid
-overlapping duplicate runs.
-All matrix legs run even if one fails.
+Each code PR and relevant branch push runs Python 3.14 on Ubuntu and Windows
+(every workflow runs Python 3.14). Manual dispatch is supported. Read-only
+permissions, 90-minute job limits, and branch concurrency avoid overlapping
+duplicate runs. All matrix legs run even if one fails.
 
-Each leg checks installed dependencies, compiles every root/test Python module,
-exercises all nine CLI help pages (including argparse percent formatting), runs
-the offline Dixon–Coles self-test, and runs the complete unittest suite under
-coverage. Tests cover chronological leakage protection, model gradients,
+Since 14 Dec 2026 each system runs the suite once, split in two parallel jobs,
+both with pytest-xdist (`-n auto --dist loadfile`) and under coverage: "suite"
+runs every test except the heavy real-data replays (`pytest -m "not slow"`), and
+"slow" runs those (`pytest -m slow`; marked with `tests/slow.py`). A coverage job
+per system combines the two jobs' data and enforces the floors on the result.
+The suite job also checks installed dependencies, compiles every root/test Python
+module, exercises all CLI help pages (including argparse percent formatting),
+runs the offline Dixon–Coles self-test and a short smoke of the plain pytest and
+dotted unittest entry points. Tests that replay real archived runs name them by
+snapshot id (`tests/pinned_runs.py`), never the latest run: a missing pinned run
+skips locally and fails on CI. Tests cover chronological leakage protection, model gradients,
 market/decay validation, odds failover and sanitization, environment precedence,
 shortlist rules, scores including extra time/penalties, both shadow experiments,
 immutable capture, report math and native Excel, cache refresh, and publishing
@@ -32,7 +38,7 @@ Install local test dependencies with:
 ```powershell
 py -m pip install -r football_value_dev_requirements.txt
 py workflow_checks.py smoke
-py -m coverage run run_offline_tests.py
+py -m pytest -n auto --dist loadfile --cov --cov-fail-under=0 tests
 py -m coverage json --fail-under=0
 py workflow_checks.py coverage
 ```
@@ -116,7 +122,7 @@ experimental evidence. Older raw experiment files are not retroactively graded.
 
 Daily source, execution and experimental capture evidence is described in [daily evidence](daily-evidence.md). The new UCL refresh CLI is included in smoke checks; its validation/publishing modules, quote policy and health reporting have dedicated regression and coverage gates.
 
-Offline cases inject their own quote policy for the test lifecycle, including failures, without editing the personal account allowlist. Both `py run_offline_tests.py` and ordinary `py -m pytest -q tests` / `py -m unittest discover -s tests -q` use this isolation. CI runs the canonical coverage suite, ordinary pytest and a dotted unittest smoke check with the production policy file present. Use `py run_offline_tests.py --model-self-test` for the model-only check. Production still loads `shortlist_quote_policy.json`.
+Offline cases inject their own quote policy for the test lifecycle, including failures, without editing the personal account allowlist. Both `py run_offline_tests.py` and ordinary `py -m pytest -q tests` / `py -m unittest discover -s tests -q` use this isolation. CI runs the suite with pytest (in two parallel jobs, as above), a plain-pytest smoke and a dotted unittest smoke check with the production policy file present; `run_offline_tests.py` remains the canonical runner of the other workflows. Use `py run_offline_tests.py --model-self-test` for the model-only check. Production still loads `shortlist_quote_policy.json`.
 
 The optional recency extension reuses the goal sidecar manifest. Fresh recency reports are additionally reconciled with first frozen variant probabilities, half-lives, official finished scores, complete graded/coverage cohorts, paired score differences, calibration and weekly aggregates before publication. See [recency experiment](recency-experiment.md).
 

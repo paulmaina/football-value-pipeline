@@ -3,6 +3,11 @@
 Nothing here reads a result of a match played after 10 Oct 2026: the period is exercised on made-up files, and on
 real EPL history with its start moved into 2024. Nothing is scored and no ledger in the repo is written.
 """
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import json
 from pathlib import Path
 import tempfile

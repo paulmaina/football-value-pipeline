@@ -419,13 +419,31 @@ class WorkflowChecksTests(OfflineQuotePolicyTestCase):
         matrix=ci['jobs']['self-test']['strategy']['matrix']
         self.assertEqual(set(matrix['os']),{'ubuntu-latest','windows-latest'})
         self.assertEqual(matrix['python'],['3.14'])
+        self.assertEqual(matrix['part'],['suite','slow'])
         self.assertNotIn('exclude',matrix)
-        self.assertEqual(ci['jobs']['self-test']['timeout-minutes'],'60')
+        self.assertEqual(ci['jobs']['self-test']['timeout-minutes'],'90')
         steps={s.get('name'):s for s in ci['jobs']['self-test']['steps']}
-        # The full offline suite runs on both systems; only the production-policy pytest rerun is Linux-only.
-        self.assertNotIn('if',steps['Run complete offline regression and integration suite'])
-        self.assertEqual(steps['Verify conventional pytest entry point with production policy present']['if'],
-                         "runner.os == 'Linux'")
+        # Each system runs the suite once, split in two parallel jobs (14 Dec 2026): every test but the slow
+        # real-data replays, and those replays; together they are the whole suite, each under coverage.
+        suite,slow=steps['Run the offline suite except the slow replays'],steps['Run the slow real-data replays']
+        self.assertEqual((suite['if'],slow['if']),("matrix.part == 'suite'","matrix.part == 'slow'"))
+        self.assertIn('-m "not slow"',suite['run'])
+        self.assertIn('-m slow',slow['run'])
+        full=[s for s in steps.values() if s.get('run','').rstrip().endswith(' tests')]
+        self.assertEqual(full,[suite,slow])  # no other step runs the whole tests folder
+        for step in (suite,slow):
+            self.assertIn('--cov ',step['run'])
+            self.assertIn('--cov-fail-under=0',step['run'])  # each share alone; the floors apply to the combination
+        # The conventional pytest entry point is a smoke of a few files, not a second pass over the suite.
+        smoke_run=steps['Verify conventional pytest entry point']['run']
+        self.assertEqual(len([w for w in smoke_run.split() if w.startswith('tests/')]),3)
+        # The floors are enforced once per system, on both jobs' coverage combined.
+        coverage=ci['jobs']['coverage']
+        self.assertEqual((coverage['needs'],coverage['if']),('self-test','${{ !cancelled() }}'))
+        self.assertEqual(set(coverage['strategy']['matrix']['os']),{'ubuntu-latest','windows-latest'})
+        combine=next(s['run'] for s in coverage['steps'] if 'coverage combine' in s.get('run',''))
+        for part in ('suite.coverage','slow.coverage','workflow_checks.py coverage'):
+            self.assertIn(part,combine)
         # Every other workflow sets up the production Python, 3.14.
         for path in sorted(workflows.glob('*.yml')):
             if path.name=='pipeline-self-test.yml':

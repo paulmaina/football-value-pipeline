@@ -1,5 +1,10 @@
 """Candidate C2 (research_low_score): the draw and low-score correction, its walk-forward fit
 and its independence from odds (docs/plan.md, Phase 2a)."""
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import json
 from pathlib import Path
 import unittest

@@ -1,6 +1,11 @@
 """C8 variants (docs/plan.md, Phase 2g, "Penalty and season carry-over on top of C8"): the season carry-over of
 the Dixon-Coles fit, the harness variants' goal rates and plumbing, and the report's choice rule. DixonColesModel's
 defaults, every other candidate and a plain run are unchanged."""
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import inspect
 import json
 from pathlib import Path

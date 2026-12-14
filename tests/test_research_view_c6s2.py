@@ -3,7 +3,7 @@ time, every reader of research probabilities read through it (forecast and offer
 and labels, readable views, research monitoring), C6's values kept in c6_* columns, the fallback flag, the run
 summary, the activity log, the weekly report section, the harness refusing C6S2 as a declared model, and the two
 archived-run checks: with the switch off the stored masters replay byte for byte, and with it on no master pick or
-rank (and no value or cagey pick) changes across the last 10 archived runs."""
+rank (and no value or cagey pick) changes on the most varied of the 10 archived runs before the release (pinned)."""
 from __future__ import annotations
 
 import copy
@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 
 from offline_test_case import OfflineQuotePolicyTestCase
+from slow import slow
+import pinned_runs
 from test_price_edge_shortlist import NOW
 from test_research_no_loss_live import BLENDED, FIT, RATES, ROW, FakeFeatures, c6_context, with_block
 from test_research_no_loss_rule import DISTRIBUTION, KINDS, evidence_row, item
@@ -427,18 +429,40 @@ def _runs():
     return sorted(runs, key=lambda r: r[0])
 
 
-def archived_runs(n=10):
-    """The last n runs generated before the C6S2-everywhere release (summary without "research_view"): the runs these
-    tests were written for, however many runs arrive later."""
-    release = view_release_utc()
-    before = [(folder, data) for stamp, folder, data in _runs()
-              if 'research_view' not in data and pd.Timestamp(stamp) < release]
-    return before[-n:]
+# The runs these tests replay, pinned by snapshot id (tests/pinned_runs.py), never "the last n" or "every" run.
+# ARCHIVED_RUNS: the last 10 runs generated before the C6S2-everywhere release, 4-8 Dec 2026 (ViewRunsTest checks the
+# pins are exactly those). The switch-off replay reads all 10: each replays its stored master from its recorded decision
+# rows, which is cheap.
+ARCHIVED_RUNS = ('fdfc2e17ef38103f', '7a723fd7166c311b', '3e54872cbb5fee65', 'b983dc41bc1d4758', '19200cd050050eda',
+                 '4e930c48e895b7d0', '739f798e138ed73e', '74f1f40ec5bdaee1', 'fa5ce6910437721e', 'c3e4b1370dd55ea9')
+# The pick-invariance replay rebuilds every list twice per run, so it reads the most varied of the 10 (14 Dec 2026;
+# cut from 10 runs: each dropped run's case is covered by a kept one, docs/plan.md, Decisions, "CI speed"):
+#   fdfc2e17ef38103f  Fri 4 Dec: domestic slate only, master picks in both market groups (4 AH, 2 win/double chance)
+#   19200cd050050eda  Sun 6 Dec: domestic and UCL mixed, a full 15-pick AH master, the view moves research and gaps
+#   c3e4b1370dd55ea9  Tue 8 Dec: midweek UCL and UEL with domestic fixtures, market-ratio master, the live no-loss rule,
+#                     native C6S2 blocks, and the only master rows outside the view (UCL/UEL, CE3n)
+#   fa5ce6910437721e  Tue 8 Dec: as above, but no decision row is read through the view (no view columns written)
+PICK_INVARIANCE_RUNS = ('fdfc2e17ef38103f', '19200cd050050eda', 'c3e4b1370dd55ea9', 'fa5ce6910437721e')
+# Runs made under the view, replayed under their frozen markers (was every view run, 16 by 13 Dec and 3 more a day):
+#   f0cd67614c025a14  Wed 9 Dec 08:49: the first view run, midweek UCL and UEL with domestic fixtures
+#   3ba1ef271b1a61ae  Thu 10 Dec 13:49: UEL and eight domestic leagues, one C6 fallback block
+#   de9b00cde11abb38  Sun 13 Dec 12:25: domestic weekend, eight leagues
+VIEW_RUNS = ('f0cd67614c025a14', '3ba1ef271b1a61ae', 'de9b00cde11abb38')
+
+
+def pinned(names):
+    """(folder, summary) of each pinned run, in generation order."""
+    runs = [(folder, json.loads((folder / 'selection_summary.json').read_text(encoding='utf-8')))
+            for folder in pinned_runs.snapshots(*names)]
+    return sorted(runs, key=lambda r: r[1]['generated_at_utc'])
+
+
+def archived_runs(names=ARCHIVED_RUNS):
+    return pinned(names)
 
 
 def view_runs():
-    """Every archived run whose summary records the research view "C6S2"."""
-    return [(folder, data) for _, folder, data in _runs() if recorded_view(data) == nll.VIEW_LIVE]
+    return pinned(VIEW_RUNS)
 
 
 def same_table(stored: pd.DataFrame, replayed: pd.DataFrame) -> list:
@@ -515,6 +539,7 @@ PICK = ['new_master_rank', 'new_master_tier', 'new_master_decision', 'kickoff_ut
         'ranking_no_loss_probability']
 
 
+@slow
 class ArchivedRunsTest(OfflineQuotePolicyTestCase):
     def test_switch_off_replays_the_stored_masters_byte_for_byte(self):
         import decision_history
@@ -541,9 +566,9 @@ class ArchivedRunsTest(OfflineQuotePolicyTestCase):
             checked += 1
         self.assertGreaterEqual(checked, 5)
 
-    def test_no_master_pick_or_rank_changes_across_the_last_10_runs(self):
-        runs = archived_runs()
-        self.assertEqual(len(runs), 10)
+    def test_no_master_pick_or_rank_changes_across_the_pinned_runs(self):
+        runs = archived_runs(PICK_INVARIANCE_RUNS)
+        self.assertEqual(len(runs), len(PICK_INVARIANCE_RUNS))
         research_moved = gap_moved = 0
         for folder, summary in runs:
             plain, viewed = arms(pd.read_csv(folder / 'predictions.csv', low_memory=False))
@@ -584,6 +609,7 @@ class ArchivedRunsTest(OfflineQuotePolicyTestCase):
         self.assertGreater(gap_moved, 0)
 
 
+@slow
 class ViewRunsTest(OfflineQuotePolicyTestCase):
     """Runs made under C6S2 everywhere replay under their recorded view: the frozen markers decide, whatever the switch
     says (tests hold it at C6)."""
@@ -594,6 +620,14 @@ class ViewRunsTest(OfflineQuotePolicyTestCase):
         release = view_release_utc()
         self.assertTrue(all('research_view' not in s and pd.Timestamp(s['generated_at_utc']) < release
                             for _, s in runs))
+        # The pins are exactly the last 10 runs generated before the release (no later run can change that).
+        before = [folder.name for stamp, folder, data in _runs()
+                  if 'research_view' not in data and pd.Timestamp(stamp) < release]
+        self.assertEqual([folder.name for folder, _ in runs], before[-10:])
+        self.assertTrue(set(PICK_INVARIANCE_RUNS) <= set(ARCHIVED_RUNS))
+
+    def test_view_runs_are_runs_made_under_the_view(self):
+        self.assertEqual([recorded_view(s) for _, s in view_runs()], [nll.VIEW_LIVE] * len(VIEW_RUNS))
 
     def test_view_runs_replay_their_stored_master_and_value_list(self):
         import decision_history
@@ -604,8 +638,6 @@ class ViewRunsTest(OfflineQuotePolicyTestCase):
         import price_edge_cagey_shortlist as v28
         from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
         runs = view_runs()
-        if not runs:
-            self.skipTest('no archived run made under the research view')
         self.assertEqual(nll.view_configured(), nll.VIEW_ROLLBACK)  # replays follow the frozen markers
         for folder, summary in runs:
             name = folder.name

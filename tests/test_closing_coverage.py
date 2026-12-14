@@ -251,8 +251,10 @@ class CoverageAlarmTests(OfflineQuotePolicyTestCase):
         import price_edge_tracking as pet
         clock = g.utc('2026-12-09T12:00:00+00:00')
         low = c.close_coverage({'master': [pick(3, '')], 'cagey tier': [pick(4, 0.5)]}, clock)
-        committed = Path(__file__).resolve().parents[1]/'football_output_v2'/pet.OUTPUT_DIR/'summary.json'
-        summary = {k: v for k, v in json.loads(committed.read_text(encoding='utf-8')).items() if k != 'closing_coverage'}
+        # A real weekly price-edge summary, frozen (the review of 13 Dec 2026 20:34 UTC): the committed summary.json is
+        # rewritten by every capture, so reading it made this test depend on whatever the last run wrote.
+        frozen = Path(__file__).with_name('fixtures')/'price_edge_summary_2026-12-13.json'
+        summary = {k: v for k, v in json.loads(frozen.read_text(encoding='utf-8')).items() if k != 'closing_coverage'}
         text = pet.report({**summary, 'closing_coverage': low})
         self.assertIn(f'> **{c.COVERAGE_ALARM}**: 1 of 2 graded', text.split('## ')[0])
         self.assertIn('Closing coverage: 1 of 2 graded', text)
