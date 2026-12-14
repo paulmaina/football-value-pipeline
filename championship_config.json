@@ -1,8 +1,20 @@
 {
   "schema": "championship-config-v1",
   "league": "Championship",
-  "note": "The Championship's release gate and its shortlist switch (docs/championship-onboarding.md; docs/plan.md, Decisions, 'Championship onboarded (14 Dec 2026)'). The league is always collected, forecast and reported; `shortlists` decides whether its forecasts may enter the cagey tier, the value shortlist and the master (and so Lucky_Picks, drawn from the master only). 'excluded' removes its rows before any list is built; selection, ranking and market rules are untouched. Changing it is Paul's decision: 'included' or 'excluded', nothing else.",
-  "shortlists": "excluded",
+  "note": "The Championship's release gate and its shortlist switch (docs/championship-onboarding.md; docs/plan.md, Decisions, 'Championship onboarded (14 Dec 2026)' and 'Championship included (14 Dec 2026)'). The league is always collected, forecast and reported; `shortlists` decides whether its forecasts may enter the cagey tier, the value shortlist and the master (and so Lucky_Picks, drawn from the master only). 'excluded' removes its rows before any list is built; 'included' lets them in on the same rules as every domestic league; selection, ranking and market rules are untouched either way. Changing it is Paul's decision: 'included' or 'excluded', nothing else. Runs record the setting only when a league is excluded, so each run replays under its own.",
+  "shortlists": "included",
+  "release": {
+    "shortlists": "included",
+    "decided": "2026-12-14",
+    "by": "Paul",
+    "kind": "direct release, a deliberate exception to the release gate (as the 24 Nov 2026 odds floor)",
+    "reason": "The gate failed (research C6S2 slope 0.733 with real FotMob data, 9 bands off; cagey D_pow2 slope 0.975, 2 bands off on lines -1 and below, where Pinnacle also missed). The eight existing leagues' research model would fail the same gate (AH slope about 0.76, quoted main-line slope 0.39; evaluation/research_calibration_fix/results.md), so the Championship joins on the same terms as every other domestic league: same rules, odds window (above 1.20, at most 2.00), Asian handicap markets and ranking; no Championship-specific rule.",
+    "gate_result_kept": "`result` below is the gate as scored once on 14 Dec 2026; the release does not change it"
+  },
+  "review": {
+    "review_after_master_picks": 50,
+    "note": "Report only (championship_review.py, in the weekly price-edge report): graded cagey, research and master picks beside every other league combined; CHAMPIONSHIP REVIEW DUE once 50 Championship master picks are graded. Nothing switches automatically."
+  },
   "gate": {
     "name": "championship-ah-no-loss-v1",
     "decided": "2026-12-14",

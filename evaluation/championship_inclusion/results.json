@@ -1,0 +1,116 @@
+{
+ "dry_run": {
+  "forecast_kickoffs": [
+   "2026-12-14T17:00:00+00:00",
+   "2026-12-14T20:15:00+00:00"
+  ],
+  "generated_at_utc": "2026-12-14T16:00:13.411142+00:00",
+  "recorded settings": {
+   "all_leagues": {
+    "forecast_fixtures": 6,
+    "lucky_picks": 6,
+    "master_picks": 6
+   },
+   "cagey_tier_fixtures": 0,
+   "excluded_league_fixtures": null,
+   "forecast_fixtures": 0,
+   "lucky_picks": 0,
+   "master_picks": 0,
+   "master_research_fills": 0,
+   "priced_offers": 0,
+   "summary_records_excluded_leagues": true,
+   "value_shortlist_fixtures": 0
+  },
+  "recorded_excluded_leagues": [
+   "Championship"
+  ],
+  "same_rules": {
+   "before_release_summary": {
+    "excluded_league_fixtures": 1,
+    "excluded_leagues": [
+     "Championship"
+    ]
+   },
+   "league": "La Liga",
+   "lists": {
+    "cagey tier": {
+     "championship_rows_before_release": 0,
+     "championship_rows_today": 1,
+     "same_as_under_its_own_league": true
+    },
+    "decision rows": {
+     "championship_rows_before_release": 0,
+     "championship_rows_today": 29,
+     "same_as_under_its_own_league": true
+    },
+    "master (every candidate)": {
+     "championship_rows_before_release": 0,
+     "championship_rows_today": 1,
+     "same_as_under_its_own_league": true
+    },
+    "value shortlist": {
+     "championship_rows_before_release": 0,
+     "championship_rows_today": 1,
+     "same_as_under_its_own_league": true
+    }
+   },
+   "lucky_picks": {
+    "before_release": 0,
+    "today": 1
+   },
+   "master_picks": {
+    "before_release": 0,
+    "today": 1
+   },
+   "relabelled_forecasts": 1
+  },
+  "today's settings": {
+   "all_leagues": {
+    "forecast_fixtures": 6,
+    "lucky_picks": 6,
+    "master_picks": 6
+   },
+   "cagey_tier_fixtures": 0,
+   "excluded_league_fixtures": null,
+   "forecast_fixtures": 0,
+   "lucky_picks": 0,
+   "master_picks": 0,
+   "master_research_fills": 0,
+   "priced_offers": 0,
+   "summary_records_excluded_leagues": false,
+   "value_shortlist_fixtures": 0
+  },
+  "today_excluded_leagues": []
+ },
+ "platform": "Windows (Python 3.14.8)",
+ "replay": [
+  {
+   "championship_forecasts": 0,
+   "excluded_leagues": [
+    "Championship"
+   ],
+   "files": {
+    "cagey tier": {
+     "archive_byte_identical": false,
+     "archive_same_values": true,
+     "release_byte_identical": true,
+     "stored": true
+    },
+    "master": {
+     "archive_byte_identical": false,
+     "archive_same_values": true,
+     "release_byte_identical": true,
+     "stored": true
+    },
+    "value shortlist": {
+     "archive_byte_identical": false,
+     "archive_same_values": true,
+     "release_byte_identical": true,
+     "stored": true
+    }
+   },
+   "generated_at_utc": "2026-12-14T16:00:13.411142+00:00",
+   "snapshot": "1cae94bc4999b384"
+  }
+ ]
+}

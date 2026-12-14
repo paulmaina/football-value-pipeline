@@ -206,11 +206,21 @@ class ShortlistSwitchTest(unittest.TestCase):
         import price_edge_cagey_shortlist as v28
         self.assertEqual(v28.load_settings()['excluded_leagues'], ls.configured())
 
-    def test_the_switch_matches_the_recorded_gate(self):
+    def test_the_switch_follows_the_release_over_the_recorded_gate(self):
+        # Paul's direct release (14 Dec 2026) overrides the failed gate; the gate's result stays as scored once.
         config = load('championship_config.json')
         self.assertIn(config['shortlists'], ('included', 'excluded'))
-        if config.get('result') is not None:
-            self.assertEqual(config['shortlists'], config['result']['shortlists'])
+        decided = config.get('release') or config.get('result')
+        if decided is not None:
+            self.assertEqual(config['shortlists'], decided['shortlists'])
+        self.assertEqual(config['release']['shortlists'], 'included')
+        self.assertEqual(config['result'], {**config['result'], 'passes': False, 'shortlists': 'excluded'})
+
+    def test_included_runs_record_no_excluded_leagues(self):
+        import league_shortlists as ls
+        import price_edge_cagey_shortlist as v28
+        self.assertEqual(ls.configured(), [])
+        self.assertEqual(v28.load_settings()['excluded_leagues'], [])
 
 
 class ExistingLeaguesUnchangedTest(unittest.TestCase):
