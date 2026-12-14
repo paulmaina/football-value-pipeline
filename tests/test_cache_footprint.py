@@ -21,7 +21,10 @@ import cache_footprint  # noqa: E402
 def git(repo, *args):
     env = {**os.environ, 'GIT_AUTHOR_NAME': 't', 'GIT_AUTHOR_EMAIL': 't@example.invalid',
            'GIT_COMMITTER_NAME': 't', 'GIT_COMMITTER_EMAIL': 't@example.invalid'}
-    subprocess.run(['git', '-C', str(repo), *args], check=True, capture_output=True, env=env,
+    # No automatic maintenance or gc: newer git detaches it after a commit, and its background writes to .git/objects
+    # would race the no-write check below.
+    subprocess.run(['git', '-c', 'maintenance.auto=false', '-c', 'gc.auto=0', '-C', str(repo), *args], check=True,
+                   capture_output=True, env=env,
                    stdin=subprocess.DEVNULL)
 
 
