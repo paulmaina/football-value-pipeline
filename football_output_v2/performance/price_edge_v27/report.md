@@ -26,7 +26,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 412 graded picks with mean CLV -1.88% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-14T07:39:12.593663+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-14T11:13:56.182221+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.88% ± 0.36% (n=412). **Flat-stake profit per bet:** -1.37% ± 4.73% (n=841).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -144,26 +144,6 @@ By labels:
 | research too optimistic | -2.43% ± 0.99% (n=27) | -0.54% ± 21.51% (n=33) |
 | research too optimistic; unvalidated view | -2.71% ± 2.29% (n=22) | -5.55% ± 22.84% (n=24) |
 | unvalidated view | -1.55% ± 1.21% (n=30) | +7.73% ± 16.33% (n=34) |
-
-## Market ratio (live since 7 Dec 2026): rollback check
-
-The live master is the previous master with the market ratio (master-market-ratio-v1: 10 Asian handicap and 5 home win / away win / 1X / X2 picks), released by Paul on 7 Dec 2026 for market variety. No shadow list runs: the previous master with the ratio off is replayed from each ratio run's frozen inputs (19 of 19 runs replayed).
-
-Rollback rule (Paul, 7 Dec 2026): Each weekly report replays today's previous master (master-new-fill-rule-v4, ratio off) from the same frozen inputs as every run the ratio master made (the run's recorded decision rows, its frozen predictions, cagey settings and totals-line switch), grades both lists the same way and, after at least 150 graded matches over at least 3 calendar weeks on each list, compares ratio minus previous: flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks for both), 95% interval. If either interval is entirely below zero, the report says ROLLBACK TRIGGERED at the top. Nothing switches automatically: Paul decides, and rolling back is setting market_ratio to "off".
-
-**Rollback status: WAITING.** Not triggered: waiting for at least 150 graded matches over at least 3 weeks on each list.
-
-| list | graded matches | weeks | flat-stake return per bet | no-loss rate | average price |
-|---|---|---|---|---|---|
-| ratio master (live) | 67 | 1 | +5.47% | 82.1% | 1.35 |
-| previous master (replayed, ratio off) | 71 | 1 | +8.05% | 85.9% | 1.32 |
-
-Ratio master by group (context only; the rule never reads it):
-
-| group | settled picks | no-loss rate | win rate | flat-stake return per bet (n) |
-|---|---|---|---|---|
-| asian_handicap | 51 | 88.2% | 74.5% | +9.02% ± 11.47% (n=51) |
-| other | 16 | 62.5% | 62.5% | -5.85% ± 38.13% (n=16) |
 
 ## Lucky_Picks (display only)
 

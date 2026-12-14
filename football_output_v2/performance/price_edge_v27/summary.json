@@ -535,7 +535,7 @@
     "share": 0.9906976744186047,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-14T07:39:12.593663+00:00",
+    "window_end_utc": "2026-12-14T11:13:56.182221+00:00",
     "with_close": 213
   },
   "clv": {
@@ -2277,74 +2277,6 @@
     "positive_share": 0.6682520808561236,
     "standard_error": 0.024137236757724227
   },
-  "ratio_by_group": {
-    "asian_handicap": {
-      "clv": {
-        "mean": -0.012494294294260052,
-        "n": 54,
-        "positive_share": 0.2037037037037037,
-        "standard_error": 0.002630785801804389
-      },
-      "no_loss_rate": 0.8823529411764706,
-      "picks": 61,
-      "profit": {
-        "mean": 0.09020686274509804,
-        "n": 51,
-        "positive_share": 0.7450980392156863,
-        "standard_error": 0.058535040084427246
-      },
-      "settled": 51,
-      "win_rate": 0.7450980392156863
-    },
-    "other": {
-      "clv": {
-        "mean": -0.015644557483572623,
-        "n": 18,
-        "positive_share": 0.3333333333333333,
-        "standard_error": 0.01020570085041378
-      },
-      "no_loss_rate": 0.625,
-      "picks": 18,
-      "profit": {
-        "mean": -0.05850624999999998,
-        "n": 16,
-        "positive_share": 0.625,
-        "standard_error": 0.19452450883902137
-      },
-      "settled": 16,
-      "win_rate": 0.625
-    }
-  },
-  "ratio_rollback": {
-    "market_ratio": "on",
-    "measures": {},
-    "message": "Not triggered: waiting for at least 150 graded matches over at least 3 weeks on each list.",
-    "min_graded_matches": 150,
-    "min_weeks": 3,
-    "previous_master_replayed": {
-      "average_price": 1.3179704225352116,
-      "flat_stake_return_per_bet": 0.08054577464788733,
-      "graded_matches": 71,
-      "no_loss_rate": 0.8591549295774648,
-      "weeks": 1
-    },
-    "ratio_master": {
-      "average_price": 1.3533955223880596,
-      "flat_stake_return_per_bet": 0.05469328358208955,
-      "graded_matches": 67,
-      "no_loss_rate": 0.8208955223880597,
-      "weeks": 1
-    },
-    "rule": "Each weekly report replays today's previous master (master-new-fill-rule-v4, ratio off) from the same frozen inputs as every run the ratio master made (the run's recorded decision rows, its frozen predictions, cagey settings and totals-line switch), grades both lists the same way and, after at least 150 graded matches over at least 3 calendar weeks on each list, compares ratio minus previous: flat-stake return per bet at Pinnacle prices and no-loss rate, whole kickoff weeks resampled (the same weeks for both), 95% interval. If either interval is entirely below zero, the report says ROLLBACK TRIGGERED at the top. Nothing switches automatically: Paul decides, and rolling back is setting market_ratio to \"off\".",
-    "runs": {
-      "missing_inputs": 0,
-      "missing_snapshots": [],
-      "ratio_runs": 19,
-      "replayed": 19
-    },
-    "status": "WAITING",
-    "triggered": false
-  },
   "recommendation_history": {
     "cagey": {
       "distinct_fixtures": 403,
@@ -2532,7 +2464,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-14T07:39:12.593663+00:00",
+  "reviewed_at_utc": "2026-12-14T11:13:56.182221+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
