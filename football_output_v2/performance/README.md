@@ -370,16 +370,16 @@ A missing, ambiguous or unverified result is **never called a win**.
 
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
-| Bundesliga | 2026-12-12 | 1646 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| EPL | 2026-12-12 | 2044 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Eredivisie | 2026-12-06 | 1664 | 7 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-12 | 2057 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Ligue1 | 2026-12-12 | 1803 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| PrimeiraLiga | 2026-12-07 | 1646 | 6 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SerieA | 2026-12-12 | 2044 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SuperLig | 2026-12-07 | 1876 | 6 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| UCL | 2026-12-09 | 611 | 4 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
-| UEL | 2026-12-10 | 768 | 3 | VERIFIED_WITHIN_24_HOURS |
+| Bundesliga | 2026-12-12 | 1646 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| EPL | 2026-12-12 | 2044 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Eredivisie | 2026-12-06 | 1664 | 8 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-12 | 2057 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Ligue1 | 2026-12-12 | 1803 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| PrimeiraLiga | 2026-12-07 | 1646 | 7 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SerieA | 2026-12-12 | 2044 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SuperLig | 2026-12-07 | 1876 | 7 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| UCL | 2026-12-09 | 611 | 5 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
+| UEL | 2026-12-10 | 768 | 4 | VERIFIED_WITHIN_24_HOURS |
 
 Latest shortlist audit: {"selected_quotes": 11, "exchange_quotes": 0, "missing_quote_age": 11, "quote_age_over_24h": 0, "costs_recorded": 11, "bookmakers": {"Pinnacle": 11}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 11, "unknown_kickoff_count": 0}.
 
@@ -387,7 +387,9 @@ Source refresh does not retrain stored forecasts. Days since the last match do n
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-Closing coverage: 213 of 215 graded master and cagey picks kicking off in the 7 days to 2026-12-13 have a Pinnacle close (99%; floor 80%).
+Closing coverage: 213 of 215 graded master and cagey picks kicking off in the 7 days to 2026-12-14 have a Pinnacle close (99%; floor 80%).
+
+**LINE HISTORY COVERAGE LOW**: 3 of 40 hourly line-history snapshots expected in the 3 window(s) closed in the 7 days to 2026-12-14 were recorded (8%; alarm under 80%).
 
 Dependency versions at review: {"python": "3.14.10", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "3.14.7", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.4"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
