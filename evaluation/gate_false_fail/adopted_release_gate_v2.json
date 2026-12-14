@@ -67,7 +67,9 @@
       "rule": "One pick per match: the event with the highest candidate no-loss probability among the bettable lines at odds in (1.20, 2.00] (then the higher price). Not overconfident: the week-resampled 95% interval of observed minus predicted no-loss rate on the picks is not entirely below zero."
     },
     "sample_minimum": "Unchanged: benchmark_promotion_rules.json promotion_review_gates (300 fixtures and 6 weeks for a domestic holdout).",
-    "scope": "Domestic leagues (the forecasts must have prices for the no-loss events). No historical European prices exist, so a UCL/UEL declaration cannot be judged under it; that is Paul's decision when one is needed."
+    "scope": "Domestic leagues (the forecasts must have prices for the no-loss events). No historical European prices exist, so a UCL/UEL declaration cannot be judged under it; that is Paul's decision when one is needed.",
+    "superseded": "2026-12-15",
+    "superseded_note": "Declarations made on 14 Dec 2026 name release-gate-v2 and are judged under it; from 15 Dec 2026 they name release-gate-v2.1. None exists outside the tests."
   },
   "pinnacle": {
     "Bundesliga": {

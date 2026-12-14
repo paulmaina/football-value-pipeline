@@ -8,23 +8,34 @@ declared or scored is ever judged again under a newer version.
 | Version | Decided | Applies to | Where |
 | --- | --- | --- | --- |
 | `release-gate-v1` | 11 Nov 2026 (calibration v2), with the later rules v3 (12 Nov) and `cagey-events-v1` (12–13 Nov) | Every declaration made before 14 Dec 2026, and the Championship's inclusion gate `championship-ah-no-loss-v1` (scored once on 14 Dec 2026: failed) | `docs/plan.md`, "Release gate"; `evaluation_harness.holdout_verdict` |
-| `release-gate-v2` | Paul, 14 Dec 2026, from the gate false-fail study (PR #326) | Every declaration made on or after 14 Dec 2026 | Below; `release_gate.py`, `evaluation_harness.holdout_verdict_v2` |
+| `release-gate-v2` | Paul, 14 Dec 2026, from the gate false-fail study (PR #326) | Declarations made on 14 Dec 2026 (none outside the tests) | Below; `release_gate.py`, `evaluation_harness.holdout_verdict_v2` |
+| `release-gate-v2.1` | Paul, 14–15 Dec 2026: v2's slope rule fixed where the slope cannot be measured | Every declaration made from 15 Dec 2026 | Below; the same code, with its own slope rule |
 
-Both versions are in `evaluation_harness_config.json`, `release_gates`, with `current` set to `release-gate-v2`. The
-v2 thresholds there must equal PR #326's (`release_gate.PR326`); `release_gate.gate` refuses the config if they don't.
+Every version is in `evaluation_harness_config.json`, `release_gates`, with `current` set to `release-gate-v2.1`. The
+thresholds of v2 and v2.1 there must equal PR #326's (`release_gate.PR326`), and v2.1's slope fix must equal Paul's
+decision (`release_gate.V21_SLOPE`); `release_gate.gate` refuses the config if they don't.
 
 ## Which version judges a declaration
 
-`release_gate.declared_gate` decides, using the declaration's `release_gate` field and the date in `declared_at`:
+`release_gate.declared_gate` decides, using the declaration's `release_gate` field and the date in `declared_at`. The
+version in force on that date is the latest whose `applies_from` is on or before it, and the declaration must name
+exactly that version:
 
 - No `release_gate` field: a v1 declaration. This covers every declaration in `evaluation/declarations/`.
   `evaluation_harness.validate_declaration` and `holdout_verdict` read it exactly as before, and the existing tests
   pin their hashes and verdicts.
-- Declared on or after 2026-12-14: the declaration must name `"release_gate": "release-gate-v2"`. A missing field
-  or `release-gate-v1` is refused.
-- Declared before 2026-12-14 and naming v2: refused. That would be judging a past decision again.
+- Declared on 2026-12-14: it must name `"release_gate": "release-gate-v2"`, and it is judged under v2.
+- Declared from 2026-12-15: it must name `"release_gate": "release-gate-v2.1"`.
+- Anything else is refused: a missing field after 13 Dec, a version not in force on the date, or a `declared_at`
+  that isn't a date. A declaration made before 14 Dec that names a later version would be judging a past decision
+  again.
 
-## release-gate-v2
+The verdict uses the slope rule of the version the declaration names, so a v2 declaration stays judged as v2.
+
+## release-gate-v2 and release-gate-v2.1
+
+v2.1 is v2 with one change, the slope rule (part (a) below). Everything else (events, bands, log loss, claims, picks,
+power, sample minimum) is identical.
 
 ### Scope and events
 
@@ -51,8 +62,15 @@ A candidate passes when all of the following hold.
 
 **(a) Calibration, pooled across every league in scope.**
 
-- The logistic calibration slope on the no-loss events is between 0.90 and 1.10, OR it is closer to 1.0 than the
-  baseline's slope on the same events.
+- The slope, release-gate-v2.1. The slope is the logistic calibration slope on the no-loss events; its 95% interval
+  comes from the sandwich standard error clustered by match.
+  - If the candidate's interval is wider than 0.5, the slope is **not assessable** and does not decide. Calibration
+    then rests on the band rule, and the report says so: `slope_status` "not assessable" and a line in `notes`.
+  - Otherwise it passes when it is between 0.90 and 1.10.
+  - It also passes when it is closer to 1.0 than the baseline's slope on the same events, but only if the baseline's
+    slope is measurable too (interval at most 0.5 wide) and the candidate's slope is between 0.80 and 1.25.
+- The slope, release-gate-v2 (declarations of 14 Dec 2026 only): between 0.90 and 1.10, or closer to 1.0 than the
+  baseline's slope on the same events, whatever the intervals.
 - No band fails. A band is a line band (floor of the line) × a probability tenth with at least 30 distinct matches.
   It fails only if it is more than 5 percentage points from its observed rate AND statistically clear:
   |gap| / sqrt(p(1−p)/n) is above the two-sided normal quantile for 0.05 divided by the number of bands checked
@@ -80,7 +98,8 @@ those picks must not lie entirely below zero.
 **(b) Per-league calibration warnings.** For each league in scope the report says whether:
 
 - the slope is clearly outside 0.90–1.10 (its 95% interval, with the sandwich standard error clustered by match,
-  lies entirely outside);
+  lies entirely outside); the interval's width is reported too, and under v2.1 a league slope wider than 0.5 is not
+  assessable;
 - any band is statistically clear (the band test above, on that league's events only).
 
 **(e) Pick return.** The flat-stake return at the event price on the same picks, with its interval.
@@ -94,13 +113,15 @@ holdout result says the candidate is not clearly worse. It does not say the cand
 
 - **Development and validation:** run
   `python evaluation_harness.py --output <dir> --release-gate CANDIDATE:BASELINE`. This is a locked run only (no
-  holdout match is read). It writes `release_gate.json` for development, validation and the two pooled, with
+  holdout match is read). It writes `release_gate.json` under the current version (v2.1) for development,
+  validation and the two pooled, with
   `improvement_evidence.gain_clear_of_zero` from the pooled scope. Add `--cagey-candidates` or
   `--feature-candidates` when the candidate is one of those.
 - **Holdout:** use a declaration with these fields: `candidate`, `baseline`, `primary_metric` ("AH all"),
-  `draw_sensitive_lines` (as in the config), `release_gate` ("release-gate-v2"), `claim` ("inclusion",
+  `draw_sensitive_lines` (as in the config), `release_gate` (the version in force: "release-gate-v2.1" from 15 Dec 2026), `claim` ("inclusion",
   "simplification" or "improvement"), `declared_by` and `declared_at`.
-  - An improvement also needs `development_validation_evidence`: {"path", "sha256"}.
+  - An improvement also needs `development_validation_evidence`: {"path", "sha256"}, a `release_gate.json` made
+    under the same version.
   - A forward holdout also needs `holdout_period`.
   - The declaration states no `calibration_tolerance` and no `deciding_criterion`, because the gate decides both;
     stating either is refused.
@@ -108,7 +129,7 @@ holdout result says the candidate is not clearly worse. It does not say the cand
   run of a candidate). The verdict's `gate` holds the full report. The ledger entry records `release_gate` and
   `claim`.
 
-### Evidence (PR #326, `evaluation/gate_false_fail/`)
+### Evidence for release-gate-v2 (PR #326, `evaluation/gate_false_fail/`)
 
 All figures are from the same simulated seasons as sections 1–4 of the study. They are computed by `release_gate.py`,
 the code the harness runs, and are in `report.md` section 5 and `adopted_release_gate_v2.json`. The per-repetition
@@ -161,6 +182,36 @@ separates them.
 it is 0.0002–0.0020 against M and 0.007–0.053 against C6. On holdouts of 300–640 fixtures it is 0.0024–0.0052
 (PR #326, section 3).
 
+### Evidence for release-gate-v2.1 (`evaluation/gate_false_fail/`, report section 6)
+
+v2.1 was computed on the same simulated seasons and the same Pinnacle views as v2, by the same code. The results are in
+`adopted_release_gate_v2_1.json`, and each repetition's decisions in `adopted_decisions.npz`.
+
+**Why v2 needed the fix.** On Pinnacle's quoted lines (one balanced main line per match), the slope can't be measured.
+Pinnacle's slope intervals are 1.22–9.75 wide, and C6's on the same events are 0.25–2.23. Under v2, Pinnacle's
+Bundesliga development slope of 2.11 (interval 3.98 wide) passed only because C6's −0.13 (0.81 wide) was even further
+from 1. Under v2.1 that slope is "not assessable", and the bands decide the case (they pass).
+
+**What changed on PR #326's data.** Exactly three figures change; every other one is identical. They are pinned in
+`tests/test_release_gate.py`, `test_v21_differs_from_v2_in_exactly_three_figures`.
+
+| Figure (1,000 seasons) | v2 | v2.1 | Cause |
+| --- | --- | --- | --- |
+| Perfect model, research-shaped, Bundesliga alone: fails | 19.4% | 19.9% | 5 seasons whose slope lies outside 0.80–1.25 no longer pass by being closer to 1 than the baseline's |
+| Perfect model, research-shaped, Eredivisie alone: fails | 17.8% | 17.9% | The same, 1 season |
+| Too-flat research model (t 0.8), PrimeiraLiga alone: passes (a miss) | 21.5% | 21.8% | In 5 seasons its slope interval is wider than 0.5. v2's slope failed it there; under v2.1 the slope doesn't decide, and 3 of those seasons pass the bands, log loss and picks |
+
+- **Unchanged:** every other perfect-model and known-bad-model figure, including all pooled ones (6.9% and 10.5% for
+  the perfect model; 0.0–0.1% for the bad models).
+- **The 3-season breach is accepted** (Paul, 15 Dec 2026). Any rule in which an unmeasurable slope does not decide
+  passes these seasons. Letting a not-assessable slope still fail when its interval lies entirely outside 0.90–1.10
+  changes nothing here, because those intervals overlap the band.
+- **The ladder slope is measurable.** No perfect-model slope on the no-loss ladder was ever "not assessable".
+- **Pinnacle's quoted-line view under v2.1:** every slope is "not assessable".
+  - Pooled: passes in both periods against C6 and against M, as under v2.
+  - Single leagues: 18 of 18 against C6 (v2: 14) and 17 of 18 against M (v2: 10).
+  - The remaining failure is EPL development against M, on "no worse" log loss: −0.0003 (−0.0006 to −0.0000).
+
 ## release-gate-v1
 
 `docs/plan.md`, "Release gate", describes v1 as it was applied:
@@ -171,5 +222,5 @@ it is 0.0002–0.0020 against M and 0.007–0.053 against C6. On holdouts of 300
 - the sample minimum, applied by `evaluation_harness.holdout_verdict`;
 - for the Championship's inclusion, `championship-ah-no-loss-v1` (`championship_config.json`).
 
-Every ledger entry and verdict so far was made under v1 and stands as recorded. That includes C6, D, CE3n, C8,
+No declaration has been made under v2 or v2.1 yet. Every ledger entry and verdict so far was made under v1 and stands as recorded. That includes C6, D, CE3n, C8,
 D_pow2, C9, C6-NL0 and C6S2 on their holdouts, and the Championship's failed gate.
