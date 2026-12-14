@@ -547,6 +547,28 @@ BEST_OFFER_COLUMNS = [
 BENCHMARK_PREFIX = "Benchmark "
 
 
+def ah_only_run(run) -> bool:
+    """Whether the run bundle is an Asian-handicap-only run (its master summary records VERSION_AH_LIVE; Paul, 14 Dec
+    2026). Its league files then show Asian handicap lines only, as the workbook's league tabs do; every earlier run
+    is formatted exactly as before."""
+    return bool(getattr(run, "ah_only", False))
+
+
+def ah_only_column(column: str) -> bool:
+    """Whether an Asian-handicap-only run's readable league CSV keeps a column: identity, each view's model and its
+    AH no-loss, the lists, the best offer, the safest AH line and training status. The 1X2 leans, every view's 1X2,
+    goals, Over/Under, BTTS and double chance, Pinnacle's 1X2 odds and the benchmark columns are dropped."""
+    import readable_views as rv
+    if column.startswith(BENCHMARK_PREFIX) or column in ("Views agree on the lean", "Pinnacle home odds",
+                                                          "Pinnacle draw odds", "Pinnacle away odds"):
+        return False
+    for view in (rv.RESEARCH, rv.CAGEY):
+        if column in (f"{view} lean", f"{view} lean probability",
+                      *(f"{view} {suffix}" for suffix, _, _ in VIEW_FIELDS)):
+            return False
+    return True
+
+
 def view_value(markets: Optional[Mapping[str, Any]], key: str, kind: str) -> str:
     if not markets:
         return "—"
@@ -730,6 +752,8 @@ def readable_predictions_frame(
             "Training refresh warning": row.get("training_refresh_warning"),
             **benchmark_values(row, scorelines),
         })
+        if ah_only_run(run):
+            out = {k: v for k, v in out.items() if ah_only_column(k)}
         rows.append(out)
     return pd.DataFrame(rows)
 
@@ -934,7 +958,8 @@ def match_markdown(
     home = str(row.get("home_team", "Home"))
     away = str(row.get("away_team", "Away"))
     date = str(row.get("date", "Date unavailable"))
-    lines = [f"## {date} — {home} vs {away}", "", views_summary(row, info), ""]
+    ah_only = ah_only_run(run)  # Asian handicap lines only: no 1X2 leans, market table or scorelines
+    lines = [f"## {date} — {home} vs {away}", ""] + ([] if ah_only else [views_summary(row, info), ""])
     source = row.get("fixture_source")
     if not is_missing(source):
         lines.extend([f"**Fixture source:** {source}", ""])
@@ -947,7 +972,7 @@ def match_markdown(
         f"- **Cagey:** {view_model_text(rv.CAGEY, info, row)}",
         "",
     ])
-    if research or cagey:
+    if (research or cagey) and not ah_only:
         table = []
         for suffix, key, kind in VIEW_FIELDS:
             label = suffix[0].upper() + suffix[1:]
@@ -962,7 +987,7 @@ def match_markdown(
 
     ranked = {view: rv.ranked_scores(source["matrix"])[:top_n] for view, source in
               ((rv.RESEARCH, info["research"]), (rv.CAGEY, info["cagey"])) if "matrix" in source}
-    if ranked:
+    if ranked and not ah_only:
         cell = lambda view, i: (f"{ranked[view][i][0]} ({pct(ranked[view][i][1], 2)})"
                                 if view in ranked and i < len(ranked[view]) else "—")
         lines.extend([
@@ -989,18 +1014,22 @@ def match_markdown(
         f"- **Cagey tier:** {rv.list_text(info['cagey_picks'], info['offers'], with_tier=True)}",
         f"- **Master shortlist:** {rv.master_text(info)}",
         "",
-        "### The master's verdict on every Pinnacle offer",
+        "### The master's verdict on every Pinnacle " + ("Asian handicap offer" if ah_only else "offer"),
         "",
     ])
-    if info["offers"] is None:
+    offers = info["offers"]
+    if ah_only and offers is not None:  # the master refuses every other market in such a run
+        offers = [o for o in offers if mr.asian_handicap(o)]
+    if offers is None:
         lines.extend([f"_{rv.MISSING_DECISIONS[0].upper() + rv.MISSING_DECISIONS[1:]}._", ""])
-    elif not info["offers"]:
-        lines.extend(["_No Pinnacle offer of this match in the run's decision rows._", ""])
+    elif not offers:
+        lines.extend(["_No Pinnacle " + ("Asian handicap " if ah_only else "")
+                      + "offer of this match in the run's decision rows._", ""])
     else:
         config = mr.load_config()
         best = info["best"]
         table = []
-        for offer in sorted(info["offers"], key=lambda o: (-(to_float(o.get("ranking_no_loss_probability")) or -1),
+        for offer in sorted(offers, key=lambda o: (-(to_float(o.get("ranking_no_loss_probability")) or -1),
                                                            str(o.get("market_to_bet")))):
             gap = to_float(offer.get("gap_points"))
             table.append([("**best** " if best is not None and rv.offer_key(offer) == rv.offer_key(best) else "")
@@ -1017,7 +1046,7 @@ def match_markdown(
             "below 50%) and fair price; the research view only labels. No probability is blended._",
             "",
         ])
-        missing = sorted({o.get("missing_evidence_reason") for o in info["offers"] if o.get("missing_evidence_reason")})
+        missing = sorted({o.get("missing_evidence_reason") for o in offers if o.get("missing_evidence_reason")})
         if missing:
             lines.extend(["_Views the master could not use: " + "; ".join(missing) + "._", ""])
 
@@ -1221,7 +1250,9 @@ def league_key_from_path(path: Path) -> str:
     return path.name.removesuffix("_predictions.csv")
 
 
-def write_readme(output_dir: Path) -> None:
+def write_readme(output_dir: Path, ah_only: bool = False) -> None:
+    """The readable folder's README; `ah_only` (an Asian-handicap-only run) describes its Asian-handicap-only league
+    files (README_AH_ONLY), every other run the files exactly as before."""
     text = """# Human-readable football reports
 
 This folder is generated by `format_football_output.py`. Display only: no list, grade, stake
@@ -1340,7 +1371,81 @@ exact-score forecast.
 **Closing-line value (CLV)** — compares the price taken with the de-vigged closing
 market probability. It is mainly useful when evaluated over many bets.
 """
+    if ah_only:
+        for old, new in README_AH_ONLY:
+            if text.count(old) != 1:
+                raise ValueError(f"README_AH_ONLY: {old[:60]!r} is not in the README once")
+            text = text.replace(old, new)
     (output_dir / "README.md").write_text(text, encoding="utf-8")
+
+
+# An Asian-handicap-only run's README (14 Dec 2026): (text of the full README, its replacement).
+README_AH_ONLY = [
+    ("""Every league file shows, for each fixture, the two models the shortlists use, side by side:""",
+     """Since 14 Dec 2026 the lists and the master take Asian handicap lines only, and every league
+file shows those lines only: for each fixture, the two models the shortlists use, side by
+side, on Pinnacle's quoted Asian handicap lines:"""),
+    ("""  odds). Live research v5 (C6 grid) for domestic leagues and v6 (CE3n) for UCL/UEL, exactly
+  as the forecast row carries it: home/draw/away are the row's research probabilities, and
+  the other markets come from the score grid rebuilt from the goal rates and fit frozen in
+  the forecast by the live grid function, shown only when it reproduces the frozen forecast.""",
+     """  odds). Live research v5 (C6 grid) for domestic leagues and v6 (CE3n) for UCL/UEL, exactly
+  as the forecast row carries it: its Asian handicap no-loss probabilities come from the
+  score grid rebuilt from the goal rates and fit frozen in the forecast by the live grid
+  function, shown only when it reproduces the frozen forecast."""),
+    ("""  the model column). Over/Under 1.5 come from the uncorrected Pinnacle grid, as the cagey
+  tier prices Over 1.5. Without Pinnacle 1X2 and O/U 2.5 there is no cagey grid, and its
+  columns are blank with the reason.""",
+     """  the model column). Without Pinnacle 1X2 and O/U 2.5 there is no cagey grid, and its
+  columns are blank with the reason."""),
+    ("""For every Pinnacle offer in the run's decision rows, the master's own reconciliation""",
+     """For every Pinnacle Asian handicap offer in the run's decision rows, the master's own reconciliation"""),
+    ("""The production forecasting model blends 70% of Pinnacle's prices into its grid. It is kept
+only as a benchmark: the last columns of the CSV (prefixed "Benchmark") and the section
+"Benchmark (70% Pinnacle blend), display only" at the end of each report. Its EV is never
+a headline.""",
+     """The production forecasting model (70% Pinnacle blend) prices 1X2 and goals markets, so the
+league files no longer show it. Files of runs before 14 Dec 2026 keep every view, the
+benchmark and the scorelines."""),
+    ("""- `*_report.md` — per match: both views (1X2, expected goals, most likely scores, Over/Under
+  1.5, 2.5 and 3.5, BTTS, double chance 1X and X2), each view's no-loss on the quoted
+  Pinnacle AH lines, the lists the match is on, the master's verdict on every Pinnacle
+  offer and the cagey tier's safest AH line; then the benchmark section.""",
+     """- `*_report.md` — per match: each view's model and its no-loss on the quoted Pinnacle AH
+  lines, the lists the match is on, the master's verdict on every Pinnacle Asian handicap
+  offer and the cagey tier's safest AH line."""),
+    ("""- `*_predictions_readable.csv` — one row per fixture: for each view its model (or why it is
+  blank), lean and lean probability, the markets above and its AH no-loss on the quoted
+  Pinnacle lines; whether the two leans agree; Pinnacle's 1X2 odds; whether the fixture is
+  on the value shortlist, the cagey tier (with its cagey tier class) and the master (with
+  its rank); the fixture's best offer with research and cagey no-loss, gap, gap label,
+  cagey tier, master labels and master check; the **Safest AH** columns; training status;
+  then the benchmark columns.""",
+     """- `*_predictions_readable.csv` — one row per fixture: for each view its model (or why it is
+  blank) and its AH no-loss on the quoted Pinnacle lines; whether the fixture is on the
+  value shortlist, the cagey tier (with its cagey tier class) and the master (with its
+  rank); the fixture's best offer (an Asian handicap line) with research and cagey no-loss,
+  gap, gap label, cagey tier, master labels and master check; the **Safest AH** columns;
+  training status. The league tabs of `league_predictions.xlsx` show these columns."""),
+    ("""- `*_scorelines_readable.csv` — ranked scorelines per match with a **Model** column:
+  Research and Cagey (every score at 0.01% or more), then the benchmark's scorelines.
+""", ""),
+    ("""  the latest run. League tabs show both views, the lists, the best offer's verdict, the
+  safest AH line and the benchmark's 1X2 last. Only the columns used to choose a bet are""",
+     """  the latest run. League tabs show the lists, the best offer's verdict and the safest AH
+  line with both views' no-loss. Only the columns used to choose a bet are"""),
+    ("""- `*_backtest_bets_readable.csv` — historical selected bets, when backtest files exist.
+""", ""),
+    ("""not a guaranteed return. In the league files it is shown for the cagey view (Safest AH) and
+for the benchmark (display only).""",
+     """not a guaranteed return. In the league files it is shown for the cagey view (Safest AH)."""),
+    ("""**Expected goals** — a view's average scoring expectation from its score grid, not an
+exact-score forecast.
+
+**Scoreline probability** — estimated probability assigned to a particular final score.
+
+""", ""),
+]
 
 
 
@@ -2455,7 +2560,12 @@ def process_league(
         encoding="utf-8-sig",
     )
 
-    flat_scores = flattened_scorelines_frame(df, scorelines, run, infos)
+    ah_only = ah_only_run(run)
+    if ah_only:
+        # Asian handicap lines only (14 Dec 2026): no scoreline or benchmark backtest file; an earlier run's copy goes.
+        for name in (f"{key}_scorelines_readable.csv", f"{key}_backtest_bets_readable.csv"):
+            (output_dir / name).unlink(missing_ok=True)
+    flat_scores = pd.DataFrame() if ah_only else flattened_scorelines_frame(df, scorelines, run, infos)
     if not flat_scores.empty:
         flat_scores.to_csv(
             output_dir / f"{key}_scorelines_readable.csv",
@@ -2464,7 +2574,7 @@ def process_league(
         )
 
     bets: Optional[pd.DataFrame] = None
-    if bets_path.exists():
+    if bets_path.exists() and not ah_only:
         try:
             bets = pd.read_csv(bets_path, low_memory=False)
         except pd.errors.EmptyDataError:
@@ -2483,22 +2593,31 @@ def process_league(
         else key
     )
 
+    if ah_only:
+        intro = ("> Asian handicap lines only, as the lists and the master take them. Each match shows the two "
+                 "models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the "
+                 "master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and "
+                 "**Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model "
+                 "estimates, not guarantees. No probability here is blended or averaged.")
+        terms = ("Research", "Cagey", "No-loss", "Gap", "Cagey tier", "Best offer", "Fixture source")
+    else:
+        intro = ("> Each match shows the two models the shortlists use, side by side, and the master's verdict on them: "
+                 "**Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey "
+                 "tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. "
+                 "No probability here is blended or averaged. The production model (70% Pinnacle blend) is kept only as "
+                 "a benchmark at the end of this report.")
+        terms = ("Research", "Cagey", "No-loss", "Gap", "Cagey tier", "Best offer", "Expected goals",
+                 "Fixture source")
     lines = [
         f"# {league_name} — football model report",
         "",
         f"Fixtures in this report: **{len(df):,}**.",
         "",
-        "> Each match shows the two models the shortlists use, side by side, and the master's verdict on them: "
-        "**Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey "
-        "tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. "
-        "No probability here is blended or averaged. The production model (70% Pinnacle blend) is kept only as "
-        "a benchmark at the end of this report.",
+        intro,
         "",
         "## Quick reference",
         "",
-        *[f"- **{term}:** {TECH_EXPLANATIONS[term]}" for term in (
-            "Research", "Cagey", "No-loss", "Gap", "Cagey tier", "Best offer", "Expected goals",
-            "Fixture source")],
+        *[f"- **{term}:** {TECH_EXPLANATIONS[term]}" for term in terms],
         "",
         "---",
         "",
@@ -2508,6 +2627,10 @@ def process_league(
         lines.append(match_markdown(row, scorelines, top_n=top_scorelines, include_technical=include_technical,
                                     run=run, info=info))
         lines.extend(["", "---", ""])
+
+    if ah_only:  # no benchmark, model-context or backtest section: the production model prices 1X2 and goals
+        (output_dir / f"{key}_report.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+        return key, len(df)
 
     lines.extend([
         f"## {rv.BENCHMARK}",
@@ -2790,7 +2913,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         )
 
     output_dir.mkdir(parents=True, exist_ok=True)
-    write_readme(output_dir)
+    import readable_views
+    run = readable_views.Run(input_dir)  # the run bundle, read once for every league
+    write_readme(output_dir, ah_only=ah_only_run(run))
 
     prediction_files = discover_prediction_files(input_dir)
     if not prediction_files:
@@ -2803,8 +2928,6 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             f"No *_predictions.csv files were found in {input_dir}.{hint}"
         )
 
-    import readable_views
-    run = readable_views.Run(input_dir)  # the run bundle, read once for every league
     processed: List[Tuple[str, int]] = []
     for path in prediction_files:
         if path.name == "all_leagues_predictions.csv":

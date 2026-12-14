@@ -1,7 +1,9 @@
 """The two shortlist models, and the master's verdict on them, for the readable league outputs (display only).
 
 format_football_output.py (football_output_v2/readable: *_predictions_readable.csv, *_report.md,
-*_scorelines_readable.csv) and the league tabs of league_predictions.xlsx show, for every fixture:
+*_scorelines_readable.csv) and the league tabs of league_predictions.xlsx show, for every fixture (a run of the
+Asian-handicap-only master, 14 Dec 2026: its league files and tabs show the Asian handicap lines only;
+format_football_output.ah_only_column):
 
 - Research, the value shortlist's model: live research v5 (domestic, C6) or v6 (UCL/UEL, CE3n), exactly as the
   forecast row carries it. Home/draw/away are the row's research_p_home/draw/away. The score grid behind the other

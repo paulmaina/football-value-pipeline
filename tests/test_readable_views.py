@@ -3,7 +3,12 @@
 The agreement tests are the PR's check: for every fixture and every Pinnacle offer, the readable research and cagey
 no-loss probabilities, gap, label and cagey tier equal those in the run's shortlist and master files
 (scripts/readable_views_check.py). They run on a synthetic run built by the real lists, on a pinned committed run
-bundle as published and on one saved live run with every list rebuilt."""
+bundle as published and on one saved live run with every list rebuilt.
+
+Since 14 Dec 2026 an Asian-handicap-only run's league files show Asian handicap lines only, as the workbook's league
+tabs do (AhOnlyLeagueFileTests, on a run made by today's lists). Every earlier run is formatted as before: the
+synthetic run of the other classes is made as runs were before that day (readable_view_fixtures.bundle, past=True),
+and their tests of every view, the scorelines and the benchmark are those tests unchanged."""
 from __future__ import annotations
 
 import contextlib
@@ -56,6 +61,8 @@ def format_bundle(raw: Path, out: Path) -> None:
 
 
 class SyntheticRunCase(OfflineQuotePolicyTestCase):
+    PAST = True  # a run made before the Asian-handicap-only pipeline (14 Dec 2026): every view, as before
+
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
@@ -63,13 +70,14 @@ class SyntheticRunCase(OfflineQuotePolicyTestCase):
         cls.raw, cls.out = root / 'raw', root / 'readable'
         import quote_policy
         with mock.patch.object(quote_policy, 'CONFIG', REPO / 'shortlist_quote_policy.json'):
-            fx.bundle(cls.raw, synthetic_rows())
+            fx.bundle(cls.raw, synthetic_rows(), past=cls.PAST)
             format_bundle(cls.raw, cls.out)
         cls.csv = pd.read_csv(cls.out / 'EPL_predictions_readable.csv', dtype=str, keep_default_na=False,
                               encoding='utf-8-sig')
         cls.report = (cls.out / 'EPL_report.md').read_text(encoding='utf-8')
-        cls.scores = pd.read_csv(cls.out / 'EPL_scorelines_readable.csv', dtype=str, keep_default_na=False,
-                                 encoding='utf-8-sig')
+        scores = cls.out / 'EPL_scorelines_readable.csv'
+        cls.scores = (pd.read_csv(scores, dtype=str, keep_default_na=False, encoding='utf-8-sig')
+                      if scores.exists() else None)
 
     @classmethod
     def tearDownClass(cls):
@@ -320,6 +328,106 @@ class WorkbookLeagueTabTests(SyntheticRunCase):
         for row in rows:
             for header in headers:
                 self.assertNotIn(row[header], (None, ''), header)
+
+
+class AhOnlyLeagueFileTests(SyntheticRunCase):
+    """A run made by today's lists (the Asian-handicap-only master): its league files show Asian handicap lines only."""
+    PAST = False
+
+    def test_the_run_is_asian_handicap_only_and_the_past_run_is_not(self):
+        self.assertTrue(rv.Run(self.raw).ah_only)
+        with tempfile.TemporaryDirectory() as tmp:
+            import quote_policy
+            with mock.patch.object(quote_policy, 'CONFIG', REPO / 'shortlist_quote_policy.json'):
+                fx.bundle(Path(tmp) / 'raw', synthetic_rows()[:1], past=True)
+            self.assertFalse(rv.Run(Path(tmp) / 'raw').ah_only)
+
+    def test_csv_has_no_1x2_double_chance_goals_or_benchmark_column(self):
+        columns = list(self.csv.columns)
+        for column in columns:
+            for word in ('lean', 'home win', 'draw', 'away win', 'Double Chance', 'Over ', 'Under ', 'BTTS',
+                         'expected home goals', 'expected away goals', 'expected total goals', 'most likely score',
+                         'Benchmark', 'Pinnacle home odds'):
+                self.assertNotIn(word, column, column)
+        self.assertTrue(all(fo.ah_only_column(c) for c in columns))
+        # Exactly the full layout's columns that are kept, in the same order.
+        full = list(fo.readable_predictions_frame(pd.DataFrame([fx.forecast(0)]), {}).columns)
+        self.assertEqual(columns, [c for c in full if fo.ah_only_column(c)])
+        self.assertIn('Research AH no-loss (quoted Pinnacle lines)', columns)
+        self.assertIn('Cagey AH no-loss (quoted Pinnacle lines)', columns)
+
+    def test_csv_keeps_every_column_the_workbook_league_tab_reads(self):
+        import predictions_workbook as pw
+        wanted = {c for _, c, _ in pw.LEAGUE_FIELDS if c} | {
+            'Home team', 'Away team', 'Match date', 'Kickoff (UTC)', 'Research model', 'Cagey model',
+            'Best offer note', 'Safest AH reason'}
+        self.assertEqual(wanted - set(self.csv.columns), set())
+
+    def test_best_offers_and_master_picks_are_asian_handicap_lines(self):
+        best = [b for b in self.csv['Best offer'] if b != '—']
+        self.assertGreater(len(best), 0)
+        self.assertTrue(all(b.startswith('Asian Handicap ') for b in best), best)
+
+    def test_report_shows_asian_handicap_sections_only(self):
+        for gone in (f'## {rv.BENCHMARK}', 'most likely scorelines', '| Measure |', ' leans **', 'Model context',
+                     'Double Chance', 'Expected goals', 'Over/Under', 'Benchmark'):
+            self.assertNotIn(gone, self.report)
+        self.assertEqual(self.report.count('### No-loss on the quoted Pinnacle Asian handicap lines'), 4)
+        self.assertEqual(self.report.count("### The master's verdict on every Pinnacle Asian handicap offer"), 4)
+        self.assertEqual(self.report.count('### Safest Asian handicap (cagey tier)'), 4)
+        self.assertIn('Asian handicap lines only', self.report)
+        verdicts = [line for part in self.report.split("### The master's verdict on every Pinnacle Asian handicap "
+                                                        "offer")[1:]
+                    for line in part.split('###')[0].splitlines()
+                    if line.startswith('| ') and not line.startswith('| Offer') and not line.startswith('| ---')]
+        self.assertGreater(len(verdicts), 0)
+        for line in verdicts:
+            self.assertTrue(line.startswith('| Asian Handicap ') or line.startswith('| **best** Asian Handicap '), line)
+        # Every Asian handicap offer of the run is listed; the other markets' offers are not.
+        run = rv.Run(self.raw)
+        import master_reconciliation as mr
+        self.assertEqual(len(verdicts), sum(mr.asian_handicap(o) for v in run.offers().values() for o in v))
+
+    def test_no_scorelines_or_backtest_file_and_an_earlier_copy_is_removed(self):
+        self.assertIsNone(self.scores)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'readable'
+            out.mkdir()
+            for name in ('EPL_scorelines_readable.csv', 'EPL_backtest_bets_readable.csv'):
+                (out / name).write_text('stale\n', encoding='utf-8')
+            format_bundle(self.raw, out)
+            self.assertEqual(sorted(p.name for p in out.glob('EPL_*')),
+                             ['EPL_predictions_readable.csv', 'EPL_report.md'])
+
+    def test_readme_describes_the_asian_handicap_files(self):
+        readme = (self.out / 'README.md').read_text(encoding='utf-8')
+        for gone in ('scorelines_readable', 'backtest_bets_readable', '1X2, expected goals', 'Expected goals**',
+                     'benchmark\'s 1X2'):
+            self.assertNotIn(gone, readme)
+        self.assertIn('every league\nfile shows those lines only', readme)
+        with tempfile.TemporaryDirectory() as tmp:
+            fo.write_readme(Path(tmp))
+            full = (Path(tmp) / 'README.md').read_text(encoding='utf-8')
+        self.assertIn('scorelines_readable', full)  # earlier runs: the README as before
+        self.assertNotEqual(readme, full)
+
+    def test_every_offer_agrees_with_the_shortlist_and_master_files(self):
+        result = checker().check_bundle(self.raw, self.out)
+        self.assertEqual(result['problems'], [])
+        self.assertGreater(result['counts']['formatted_master_fixtures'], 0)
+
+    def test_workbook_league_tab_matches_the_csv_and_names_it_without_the_old_views(self):
+        import excel_book as xb
+        import predictions_workbook as pw
+        from test_league_predictions_workbook import table
+        book = xb.read_workbook(self.out / 'league_predictions.xlsx')
+        headers, rows = table(book, 'EPL')
+        self.assertEqual(headers, pw.LEAGUE_COLUMNS)
+        first = {r['Match']: r for r in rows}['Home_0 v Away_0']
+        self.assertEqual(first['Best offer'], self.fixture_row(0)['Best offer'])
+        text = ' '.join(str(v) for v in book['cells']['EPL'].values())
+        self.assertIn('Full columns: readable/EPL_predictions_readable.csv', text)
+        self.assertNotIn("1X2, goals and the benchmark", text)
 
 
 if __name__ == '__main__':

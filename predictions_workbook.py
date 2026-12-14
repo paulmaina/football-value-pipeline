@@ -60,7 +60,8 @@ LIST_COLUMNS = ['Kickoff (EAT)', 'League', 'Match', 'Bet', 'Price', 'Chance of n
 LIST_KINDS = ['datetime', 'text', 'text', 'text', 'odds', 'pct', 'pct', 'signed_pct', 'text', 'wrap']
 # League tabs: Asian handicap only (Paul, 14 Dec 2026; docs/plan.md Decisions, "Asian-handicap-only pipeline"): the
 # lists and the master's verdict, then the safest quoted AH line with both views' no-loss. The 1X2, goals, Over 2.5,
-# BTTS and benchmark columns were removed; the readable CSVs (readable/*_predictions_readable.csv) keep every view.
+# BTTS and benchmark columns were removed. The readable CSVs (readable/*_predictions_readable.csv) of an
+# Asian-handicap-only run carry these columns too (format_football_output.ah_only_column); earlier runs' keep every view.
 # (column, readable CSV column, kind); kind 'reason' columns are text with the reason when blank.
 LEAGUE_FIELDS = [
     ('Kickoff (EAT)', None, 'datetime'), ('Match', None, 'text'),
@@ -646,13 +647,14 @@ def league_rows(frame: pd.DataFrame, raw: Dict[Tuple[str, str, str], dict]) -> L
 def league_tab(book: xb.Book, key: str, frame: pd.DataFrame, raw: Dict, run: str) -> None:
     s = book.sheet(key, '5B6B7B')
     league = next((str(v) for v in frame.get('League', []) if xb.present(v)), key)
+    # A run before the Asian-handicap-only one still has every view in its readable CSV.
+    full = " (both views' 1X2, goals and the benchmark too)" if 'Research home win' in frame.columns else ''
     s.title(f'{league}: Asian handicap views of each match, and the master\'s verdict',
             f'Run {run}. Asian handicap lines only. Research is the value shortlist\'s model (v5 domestic, v6 UCL/UEL); '
             f'cagey is the cagey tier\'s Pinnacle market view (D_pow2 domestic, D UCL/UEL; blank without Pinnacle 1X2 '
             f'and O/U 2.5). Best offer: the master pick, else the master\'s own rule over every Pinnacle Asian handicap '
             f'offer; gap = research minus cagey no-loss. Safest AH: the quoted Pinnacle line with the highest cagey '
-            f'no-loss. Full columns (both views\' 1X2, goals and the benchmark too): '
-            f'readable/{key}_predictions_readable.csv.', span=12)
+            f'no-loss. Full columns{full}: readable/{key}_predictions_readable.csv.', span=12)
     table = s.table(4, LEAGUE_COLUMNS, league_rows(frame, raw), LEAGUE_KINDS, freeze_columns=2,
                     empty='No fixtures for this league in this run.',
                     widths={'Match': 32, 'On value shortlist': 24,
