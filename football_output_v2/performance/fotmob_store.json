@@ -1,10 +1,10 @@
 {
-  "fixtures": 115,
+  "fixtures": 110,
   "history_failures": {},
-  "reviewed_at_utc": "2026-12-14T16:00:44Z",
+  "reviewed_at_utc": "2026-12-14T21:37:08Z",
   "store": {
     "export_dir": ".football_cache/fotmob",
-    "lines": 12389,
+    "lines": 12391,
     "matches_by_league_season": {
       "Bundesliga 2023/2024": 306,
       "Bundesliga 2024/2025": 306,
@@ -37,11 +37,11 @@
       "SerieA 2023/2024": 380,
       "SerieA 2024/2025": 380,
       "SerieA 2025/2026": 380,
-      "SerieA 2026/2027": 148,
+      "SerieA 2026/2027": 149,
       "SuperLig 2023/2024": 380,
       "SuperLig 2024/2025": 342,
       "SuperLig 2025/2026": 306,
-      "SuperLig 2026/2027": 134,
+      "SuperLig 2026/2027": 135,
       "UCL 2023/2024": 125,
       "UCL 2024/2025": 189,
       "UCL 2025/2026": 189,
@@ -51,7 +51,7 @@
       "UEL 2025/2026": 189,
       "UEL 2026/2027": 108
     },
-    "matches_read": 12389,
+    "matches_read": 12391,
     "skipped": {},
     "unresolved_team_sides": {}
   },
@@ -69,25 +69,25 @@
       "teams": 16
     },
     "LaLiga": {
-      "fresh": 22,
+      "fresh": 20,
       "stale": 2,
-      "teams": 24
+      "teams": 22
     },
     "Ligue1": {
       "fresh": 18,
       "teams": 18
     },
     "PrimeiraLiga": {
-      "fresh": 18,
-      "teams": 18
+      "fresh": 16,
+      "teams": 16
     },
     "SerieA": {
-      "fresh": 24,
-      "teams": 24
-    },
-    "SuperLig": {
       "fresh": 20,
       "teams": 20
+    },
+    "SuperLig": {
+      "fresh": 18,
+      "teams": 18
     },
     "UCL": {
       "fresh": 36,
