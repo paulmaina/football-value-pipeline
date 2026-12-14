@@ -2,9 +2,12 @@
 
 1. Replay (--replay): every archived run generated from 14 Dec 2026 is rebuilt with today's code and config from its
    own recorded settings (price_edge_cagey_shortlist.REPLAY_SETTINGS, as workflow_checks replays a run) and its frozen
-   predictions: the value shortlist, the cagey tier and the master (master_shortlist.refresh into a scratch folder).
-   Each is written as the forecast run writes it and compared byte for byte with the archived file. A run that
-   recorded `excluded_leagues` replays without its Championship rows whatever championship_config.json says now.
+   predictions: the value shortlist, the cagey tier and the master (master_shortlist.refresh into a scratch folder),
+   written as the forecast run writes it. Twice: under the released config ("included") and under the config before
+   the release ("excluded"); the two must be byte-identical, so the release changes no byte of an earlier run's
+   replay (a run that recorded `excluded_leagues` replays without its Championship rows whatever the config says).
+   Each rebuild is also compared with the archived file: equal up to floating-point noise (numbers to 1e-7), since the
+   fits are not bit-stable across machines (BLAS, the optimiser).
 2. Dry run (--dry-run): the latest stored inputs (football_output_v2/raw: the run's predictions and summary) rebuilt
    at the run's clock under today's settings (price_edge_cagey_shortlist.load_settings, so the Championship is
    included), no request and nothing written outside the output folder: how many Championship fixtures are forecast
@@ -18,6 +21,7 @@ Report only; it writes `report.md` and `results.json` to --output.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import io
 import json
@@ -95,6 +99,32 @@ def same_values(stored: bytes, built: bytes, tol: float = 1e-7) -> bool:
     return True
 
 
+@contextlib.contextmanager
+def switch_as(choice: str):
+    """championship_config.json as it is, except `shortlists` = choice (\"excluded\": the config before the release)."""
+    import league_shortlists as ls
+    data = json.loads(ls.CONFIG.read_text(encoding='utf-8'))
+    data['shortlists'] = choice
+    previous = ls.CONFIG
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / previous.name
+        path.write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+        ls.CONFIG = path
+        try:
+            yield
+        finally:
+            ls.CONFIG = previous
+
+
+def rebuilt_files(folder: Path, summary: dict, choice: str) -> dict:
+    """The run's value shortlist, cagey tier and master rebuilt under its recorded settings, config switch = choice."""
+    predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
+    with switch_as(choice):
+        shortlist, _, tier, _, master, _, built = build(predictions, summary, recorded_settings(summary))
+    return {'value shortlist': csv_bytes(shortlist), 'cagey tier': csv_bytes(tier), 'master': master,
+            'excluded_leagues': built.get('excluded_leagues')}
+
+
 def runs_since(since: str = SINCE):
     out = []
     for path in SNAPSHOTS.glob('*/selection_summary.json'):
@@ -108,8 +138,8 @@ def replay(since: str = SINCE) -> list:
     rows = []
     for folder, summary in runs_since(since):
         predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
-        shortlist, _, tier, _, master, _, _ = build(predictions, summary, recorded_settings(summary))
-        built = {'value shortlist': csv_bytes(shortlist), 'cagey tier': csv_bytes(tier), 'master': master}
+        built = rebuilt_files(folder, summary, 'included')
+        before = rebuilt_files(folder, summary, 'excluded')
         row = {'snapshot': folder.name, 'generated_at_utc': summary['generated_at_utc'],
                'excluded_leagues': summary.get('excluded_leagues'),
                'championship_forecasts': int(predictions['league'].eq(LEAGUE).sum()) if 'league' in predictions else 0,
@@ -118,8 +148,10 @@ def replay(since: str = SINCE) -> list:
             path = folder / file
             stored = path.read_bytes() if path.exists() else None
             same = stored is not None and built[name] is not None
-            row['files'][name] = {'stored': stored is not None, 'byte_identical': same and stored == built[name],
-                                  'same_values': same and same_values(stored, built[name])}
+            row['files'][name] = {'stored': stored is not None,
+                                  'release_byte_identical': built[name] == before[name],
+                                  'archive_byte_identical': same and stored == built[name],
+                                  'archive_same_values': same and same_values(stored, built[name])}
         rows.append(row)
     return rows
 
@@ -164,17 +196,22 @@ def report(result: dict) -> str:
              '(`championship_config.json` `shortlists` "included").', '']
     if 'replay' in result:
         lines += ['## Replay of the archived runs since 14 Dec 2026', '',
-                  "Each run rebuilt from its own recorded settings and frozen predictions with today's code and "
-                  'config, written as the forecast run writes it and compared byte for byte with the archived file. '
-                  f"Replayed on {result.get('platform', 'an unrecorded platform')}: the archived files were written on "
-                  'Linux runners, and a Windows replay differs only in the last digits of some floats (BLAS) and in '
-                  'line endings, so there the table says "same values"; byte identity on Linux is asserted by '
-                  '`tests/test_championship_inclusion.py` on the pinned runs (Ubuntu CI).',
+                  "Each run rebuilt from its own recorded settings and frozen predictions with today's code, written "
+                  'as the forecast run writes it, twice: under the released config ("included") and under the config '
+                  'before the release ("excluded"). **Release** compares the two byte for byte: identical means the '
+                  'release changes nothing in that run. **Archive** compares the rebuild with the archived file: the '
+                  'fits are not bit-stable across machines (BLAS, the optimiser; a CI Linux runner and the forecast '
+                  'runner differ near the 9th digit), so it reports "same values" when every text cell is equal and '
+                  'every number is within 1e-7. '
+                  f"Replayed on {result.get('platform', 'an unrecorded platform')}; "
+                  '`tests/test_championship_inclusion.py` asserts both on the pinned runs on every CI platform.',
                   '', '| run (UTC) | snapshot | recorded excluded_leagues | Championship forecasts | value shortlist | '
                   'cagey tier | master |', '|---|---|---|---|---|---|---|']
         for r in result['replay']:
-            cell = lambda f: (('byte-identical' if f['byte_identical'] else 'same values (floats to 1e-7)'
-                               if f['same_values'] else 'DIFFERS') if f['stored'] else 'not stored')
+            cell = lambda f: ((('release: byte-identical' if f['release_byte_identical'] else 'release: DIFFERS')
+                               + '; archive: ' + ('byte-identical' if f['archive_byte_identical'] else
+                                                  'same values' if f['archive_same_values'] else 'DIFFERS'))
+                              if f['stored'] else 'not stored')
             lines.append(f"| {r['generated_at_utc'][:16].replace('T', ' ')} | {r['snapshot']} | "
                          f"{', '.join(r['excluded_leagues'] or []) or 'none'} | {r['championship_forecasts']} | "
                          + ' | '.join(cell(r['files'][n]) for n in FILES) + ' |')

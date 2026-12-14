@@ -185,7 +185,9 @@ slope on the gate's matches is 0.733 with 9 bands off (`evaluation/research_cali
 - Runs from the release record no `excluded_leagues`; the runs made while it was excluded (from 14 Dec 2026) recorded
   it and replay without the Championship's rows under their own settings. `scripts/championship_inclusion_check.py`
   replays them and dry-runs the latest stored inputs (`evaluation/championship_inclusion/report.md`); the pinned
-  replay is `tests/test_championship_inclusion.py` (byte for byte on Linux).
+  replay is `tests/test_championship_inclusion.py`: rebuilt under the config before and after the release, the
+  files are byte-identical (the release changes nothing in them), and they match the archived files to 1e-7 (the
+  fits are not bit-stable across machines).
 - The readable league file and workbook tab show the lists and the master's verdict for its fixtures as for every
   league.
 - Monitoring, report only: the weekly price-edge report has a Championship section (`championship_review.py`):

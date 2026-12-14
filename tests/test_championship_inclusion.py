@@ -9,7 +9,6 @@ endings aside) elsewhere: a Windows replay differs in the last digits of some fi
 from __future__ import annotations
 
 import json
-import platform
 import sys
 import tempfile
 import unittest
@@ -104,25 +103,21 @@ class ExcludedRunsReplayTest(unittest.TestCase):
     """The runs that recorded the Championship as excluded replay under their own settings with today's config."""
 
     def test_pinned_runs_replay_exactly(self):
+        """The release changes no byte of their replay (rebuilt under the config before and after it, on the same
+        machine), and the replay matches the archived files up to floating-point noise: the fits are not bit-stable
+        across machines (a CI Linux runner and the forecast runner differ near the 9th digit)."""
         import championship_inclusion_check as check
-        linux = platform.system() == 'Linux'
         for name in EXCLUDED_RUNS:
             folder = pinned_runs.snapshot(name, *check.FILES.values())
             summary = json.loads((folder / 'selection_summary.json').read_text(encoding='utf-8'))
             self.assertEqual(summary.get('excluded_leagues'), ['Championship'], name)
-            predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
-            shortlist, _, tier, _, master, _, built = check.build(predictions, summary,
-                                                                   check.recorded_settings(summary))
-            self.assertEqual(built.get('excluded_leagues'), ['Championship'], name)
-            rebuilt = {'value shortlist': check.csv_bytes(shortlist), 'cagey tier': check.csv_bytes(tier),
-                       'master': master}
+            after = check.rebuilt_files(folder, summary, 'included')
+            before = check.rebuilt_files(folder, summary, 'excluded')
+            self.assertEqual(after['excluded_leagues'], ['Championship'], name)
             for label, file in check.FILES.items():
-                stored = (folder / file).read_bytes()
-                if linux:
-                    self.assertEqual(stored, rebuilt[label], f'{name} {label}')
-                else:
-                    self.assertTrue(check.same_values(stored, rebuilt[label]), f'{name} {label}')
-
+                self.assertIsNotNone(after[label], f'{name} {label}')
+                self.assertEqual(after[label], before[label], f'{name} {label}: the release changed the replay')
+                self.assertTrue(check.same_values((folder / file).read_bytes(), after[label]), f'{name} {label}')
 
 if __name__ == '__main__':
     unittest.main()
