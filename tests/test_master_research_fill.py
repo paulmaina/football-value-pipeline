@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import io
 import json
-import platform
 import sys
 import unittest
 import warnings
@@ -225,28 +224,50 @@ class ActivityTest(unittest.TestCase):
 @slow
 class PreReleaseReplayTest(unittest.TestCase):
     """Runs made before the floor replay under their own rule with today's code and config: no floor applied, the
-    master file byte for byte as archived on Linux (the forecast runner's platform; a Windows replay differs in the
-    last digit of some floats, so there the values must match within the workflow check's tolerances)."""
+    replay byte for byte the same whether or not a live floor is in force, and the archived master and summary matched
+    within the workflow check's tolerances. The archive was written on the forecast runner; a replay elsewhere, Linux
+    CI included, can differ in the last digit of some floats with the code before the release too, so bytes against
+    the archive are not asserted. The before-vs-after byte comparison (the code before the release against this code
+    on one machine) is run by scripts/research_fill_release_check.py --code-before; its committed result is checked
+    below."""
 
     def test_pinned_pre_release_runs_replay_exactly(self):
         import research_fill_release_check as check
-        linux = platform.system() == 'Linux'
         for name in PRE_RELEASE_RUNS:
             folder = pinned_runs.snapshot(name, 'master_shortlist.csv', 'run_manifest.json')
             summary = json.loads((folder / 'selection_summary.json').read_text(encoding='utf-8'))
             self.assertIsNone(ms.recorded_research_fill(summary['master_shortlist']), name)
-            result = check.replay_run(folder, summary)
+            with ms.research_fill_scope(None):
+                result = check.replay_run(folder, summary)
             if result is None:
                 pinned_runs.missing(f'{name}: its recorded decision rows are not in this checkout')
             stored, frame, built = result
+            with ms.research_fill_scope(0.75):
+                _, live_frame, live_built = check.replay_run(folder, summary)
+            self.assertEqual(check.csv_bytes(frame), check.csv_bytes(live_frame), f'{name} master')
+            self.assertEqual(check.summary_bytes(built), check.summary_bytes(live_built), f'{name} summary')
             self.assertNotIn(mr.RESEARCH_FILL_COLUMN, frame.columns, name)
             self.assertNotIn('research_fill', built, name)
-            if linux:
-                self.assertEqual(stored, check.csv_bytes(frame), f'{name} master')
-                self.assertEqual(built, summary['master_shortlist'], f'{name} summary')
-            else:
-                self.assertTrue(ms.matches_new(pd.read_csv(io.BytesIO(stored), low_memory=False), frame), name)
-                self.assertTrue(check.same_json(built, summary['master_shortlist']), name)
+            self.assertTrue(ms.matches_new(pd.read_csv(io.BytesIO(stored), low_memory=False), frame), name)
+            self.assertTrue(check.same_json(built, summary['master_shortlist']), name)
+
+
+class ReleaseCheckRecordTest(unittest.TestCase):
+    """The committed release check: every pre-release run replayed byte for byte the same with the code before the
+    release and with this code, and matched the archive on values, with no floor applied."""
+
+    def test_committed_replay_record(self):
+        path = Path(__file__).resolve().parents[1] / 'evaluation' / 'research_fill_release' / 'results.json'
+        result = json.loads(path.read_text(encoding='utf-8'))
+        self.assertTrue(result['code_before'])
+        rows = [r for r in result['replay'] if r['replayed']]
+        self.assertEqual(len(rows), len(result['replay']))
+        self.assertGreaterEqual(len(rows), 30)
+        for row in rows:
+            self.assertTrue(row['before_code_identical'], row['snapshot'])
+            self.assertTrue(row['same_values'] and row['summary_same_values'], row['snapshot'])
+            self.assertFalse(row['floor_applied'], row['snapshot'])
+            self.assertIsNone(row['recorded_floor'], row['snapshot'])
 
 
 if __name__ == '__main__':

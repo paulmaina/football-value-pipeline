@@ -5,8 +5,12 @@
    and config (the floor live at 0.75) from the run's own recorded decision rows (decision_history.recorded_for_run),
    frozen predictions and recorded settings (Heads-up inputs, market ratio, Asian handicap only, research-fill floor:
    none recorded), exactly as workflow_checks replays a run. The master file is written as the forecast runner writes
-   it (pandas to_csv, "\\n") and compared byte for byte with the archived file, and the summary with the archived one.
-   A run without its recorded decision rows is listed, not replayed.
+   it (pandas to_csv, "\\n"). With --code-before (a checkout of the code before the release) every run is also
+   replayed on the same machine with that code, in a child process, and the two replays (master file and summary)
+   are compared byte for byte: the release's evidence. Each replay is also compared with the archived file, byte for
+   byte and within the workflow check's tolerances: the archive was written on the forecast runner, and a replay on
+   another machine can differ in the last digit of some floats whichever code runs it. A run without its recorded
+   decision rows is listed, not replayed.
 2. Before/after (--before-after): the 83 archived v28 runs of PR #328 (3 Nov - 14 Dec 2026), each rebuilt from its
    own forecasts at its own clock under today's list rules (scripts/research_fill_policy.replay_one's decisions), then
    the live master (master_shortlist.previous_live, Asian handicap only) without the floor and with it: picks per run,
@@ -15,7 +19,8 @@
 
 Report only; writes report.md and results.json to --output.
 
-    python scripts/research_fill_release_check.py --replay --before-after --output evaluation/research_fill_release
+    python scripts/research_fill_release_check.py --replay --code-before <checkout of 737fece12> --before-after \
+        --output evaluation/research_fill_release
 """
 from __future__ import annotations
 
@@ -31,10 +36,18 @@ from pathlib import Path
 
 import pandas as pd
 
+import os
+import subprocess
+import tempfile
+
 ROOT = Path(__file__).resolve().parents[1]
-for path in (ROOT, ROOT / 'scripts'):
-    if str(path) not in sys.path:
-        sys.path.insert(0, str(path))
+# The code a replay runs: this checkout, or (RESEARCH_FILL_CODE_ROOT, set by --code-before for its child process) a
+# checkout of the code before the release. The archived data is always this checkout's.
+CODE = Path(os.environ.get('RESEARCH_FILL_CODE_ROOT') or ROOT).resolve()
+for path in (ROOT / 'scripts', CODE):
+    if str(path) in sys.path:
+        sys.path.remove(str(path))
+    sys.path.insert(0, str(path))
 
 OUTPUT = ROOT / 'football_output_v2'
 SNAPSHOTS = OUTPUT / 'performance' / 'snapshots'
@@ -76,17 +89,47 @@ def replay_run(folder: Path, summary: dict):
     decisions = pd.read_csv(path, low_memory=False)
     predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
     from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
+    # The code before the release has no research-fill argument; it replays exactly as it always did.
+    floor = {'research_fill': ms.recorded_research_fill(info)} if hasattr(ms, 'recorded_research_fill') else {}
     with warnings.catch_warnings(), totals_fallback_scope(recorded_totals_fallback(summary)):
         warnings.simplefilter('ignore')
         frame, built = ms.previous_live(decisions, summary['generated_at_utc'], predictions,
                                         summary.get('cagey_model_version'), ms.cagey_settings(summary),
                                         master_heads_up.recorded(summary), ms.recorded_ratio(info),
-                                        ah_only=ms.recorded_ah_only(info),
-                                        research_fill=ms.recorded_research_fill(info))
+                                        ah_only=ms.recorded_ah_only(info), **floor)
     return (folder / 'master_shortlist.csv').read_bytes(), frame, json.loads(json.dumps(built, default=str))
 
 
-def replay() -> list:
+def summary_bytes(built: dict) -> bytes:
+    return (json.dumps(built, indent=1, sort_keys=True) + '\n').encode('utf-8')
+
+
+def dump(folder: Path) -> None:
+    """Writes each archived run's replayed master and summary (bytes) to `folder` with the code at CODE."""
+    import master_shortlist as ms
+    folder.mkdir(parents=True, exist_ok=True)
+    for path in sorted(SNAPSHOTS.glob('*/selection_summary.json')):
+        summary = json.loads(path.read_text(encoding='utf-8'))
+        if not ms.is_previous_live(summary.get('master_shortlist')):
+            continue
+        result = replay_run(path.parent, summary)
+        if result is not None:
+            (folder / f'{path.parent.name}.csv').write_bytes(csv_bytes(result[1]))
+            (folder / f'{path.parent.name}.json').write_bytes(summary_bytes(result[2]))
+
+
+def code_before(code: Path) -> tuple[Path, str]:
+    """Replays every run with the code before the release (a checkout at `code`) on this machine, in a child process
+    so no module of this checkout is loaded there; (folder of its replays, its commit)."""
+    folder = Path(tempfile.mkdtemp(prefix='research_fill_before_'))
+    subprocess.run([sys.executable, str(Path(__file__).resolve()), '--dump', str(folder)], check=True,
+                   stdin=subprocess.DEVNULL, env={**os.environ, 'RESEARCH_FILL_CODE_ROOT': str(code)})
+    commit = subprocess.run(['git', '-C', str(code), 'rev-parse', '--short=9', 'HEAD'], capture_output=True,
+                            text=True, check=True).stdout.strip()
+    return folder, commit
+
+
+def replay(before: Path | None = None) -> list:
     import master_reconciliation as mr
     import master_shortlist as ms
     rows = []
@@ -106,6 +149,12 @@ def replay() -> list:
                        same_values=ms.matches_new(pd.read_csv(io.BytesIO(stored), low_memory=False), frame),
                        summary_identical=built == info, summary_same_values=same_json(built, info),
                        floor_applied=mr.RESEARCH_FILL_COLUMN in frame.columns or 'research_fill' in built)
+            if before is not None:
+                name = path.parent.name
+                row['before_code_identical'] = (
+                    (before / f'{name}.csv').exists()
+                    and (before / f'{name}.csv').read_bytes() == csv_bytes(frame)
+                    and (before / f'{name}.json').read_bytes() == summary_bytes(built))
         rows.append(row)
     return sorted(rows, key=lambda r: r['generated_at_utc'])
 
@@ -192,26 +241,39 @@ def report(result: dict) -> str:
     if 'replay' in result:
         rows = result['replay']
         done = [r for r in rows if r['replayed']]
+        before = result.get('code_before')
         lines += ['## Earlier runs replay under their own rule', '',
                   'Every archived run of the previous master live alone (versions v18, v19 and v20), replayed with '
-                  "today's code and config from its own recorded decision rows and settings. None recorded a floor, "
-                  'so none is applied. **Bytes** compares the master file as the forecast runner writes it with the '
-                  'archived file; **values** allows floating-point noise (the workflow check\'s tolerances: a '
-                  'Windows replay differs in the last digit of some floats). Summary likewise.', '',
+                  "today's code and config (the floor live) from its own recorded decision rows and settings. None "
+                  'recorded a floor, so none is applied.', '']
+        if before:
+            lines += [f"**Before vs after the release**: the same runs replayed on the same machine with the code "
+                      f"before this release (commit {before}, no floor anywhere) and with this release's code, master "
+                      'file (as the forecast runner writes it) and summary compared byte for byte: '
+                      f"{sum(r.get('before_code_identical', False) for r in done)} of {len(done)} byte-identical.", '']
+        lines += ['**Against the archive**: the replayed master compared with the archived file, byte for byte and '
+                  "within the workflow check's tolerances (**values**). The archived files were written on the "
+                  'forecast runner; a replay on another machine, Linux CI included, can differ in the last digit of '
+                  'some floats (the same noise with the code before the release), so the archive is matched on '
+                  'values. Summary likewise.', '',
                   f"{len(done)} of {len(rows)} runs replayed ({len(rows) - len(done)} without recorded decision "
-                  f"rows); floor applied in {sum(r['floor_applied'] for r in done)}; master byte-identical in "
-                  f"{sum(r['byte_identical'] for r in done)}, same values in {sum(r['same_values'] for r in done)}; "
-                  f"summary identical in {sum(r['summary_identical'] for r in done)}, same values in "
+                  f"rows); floor applied in {sum(r['floor_applied'] for r in done)}; master byte-identical with the "
+                  f"archive in {sum(r['byte_identical'] for r in done)}, same values in "
+                  f"{sum(r['same_values'] for r in done)}; summary identical in "
+                  f"{sum(r['summary_identical'] for r in done)}, same values in "
                   f"{sum(r['summary_same_values'] for r in done)}.", '',
-                  '| run (UTC) | snapshot | version | master | summary |', '|---|---|---|---|---|']
+                  '| run (UTC) | snapshot | version | before vs after (bytes) | master vs archive | summary vs archive |',
+                  '|---|---|---|---|---|---|']
         cell = lambda same, values: 'byte-identical' if same else 'same values' if values else 'DIFFERS'
         for r in rows:
             if not r['replayed']:
                 lines.append(f"| {r['generated_at_utc'][:16].replace('T', ' ')} | {r['snapshot']} | {r['version']} | "
-                             'no recorded decision rows | |')
+                             'no recorded decision rows | | |')
                 continue
+            code = ('byte-identical' if r['before_code_identical'] else 'DIFFERS') \
+                if 'before_code_identical' in r else 'not run'
             lines.append(f"| {r['generated_at_utc'][:16].replace('T', ' ')} | {r['snapshot']} | {r['version']} | "
-                         f"{cell(r['byte_identical'], r['same_values'])} | "
+                         f"{code} | {cell(r['byte_identical'], r['same_values'])} | "
                          f"{cell(r['summary_identical'], r['summary_same_values'])} |")
         lines.append('')
     if 'before_after' in result:
@@ -242,12 +304,23 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('--replay', action='store_true')
     parser.add_argument('--before-after', action='store_true')
+    parser.add_argument('--code-before', type=Path, default=None,
+                        help='a checkout of the code before the release: --replay also replays with it, same machine')
+    parser.add_argument('--dump', type=Path, default=None, help=argparse.SUPPRESS)
     parser.add_argument('--workers', type=int, default=None)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--output', type=Path, default=None)
     args = parser.parse_args(argv)
+    if args.dump is not None:
+        dump(args.dump)
+        return 0
+    if args.output is None:
+        parser.error('--output is required')
     result = {'platform': f'{platform.system()} (Python {platform.python_version()})'}
     if args.replay:
-        result['replay'] = replay()
+        before = None
+        if args.code_before is not None:
+            before, result['code_before'] = code_before(args.code_before)
+        result['replay'] = replay(before)
     if args.before_after:
         result['before_after'] = before_after(args.workers)
     args.output.mkdir(parents=True, exist_ok=True)
