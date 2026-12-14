@@ -1,0 +1,2723 @@
+{
+ "rule": "evaluation/ah_reliability/rule.md",
+ "source_commit": "ffe6bba68b233a909fc27f93153f479cfc0b2158",
+ "build_commit": "ffe6bba68b233a909fc27f93153f479cfc0b2158",
+ "run_end": "2026-12-02",
+ "leakage": {
+  "holdout_fixtures_built": 0,
+  "fixtures_on_or_after_2026_12_02": 0,
+  "research_rows_on_or_after_run_end": 0,
+  "feature_matches_not_finished_before_cutoff": 0,
+  "stored_domestic_holdout_matches": 0,
+  "stored_european_holdout_matches": 0,
+  "stored_matches_on_or_after_run_end": 0,
+  "frozen_parameters_not_released_file": 0
+ },
+ "c6s2_build_checks": {
+  "c6_grid_reproduced": 9759,
+  "c6_fallback": 2403,
+  "blend": 7356
+ },
+ "bands": {
+  "minus_big": "<= -1.5",
+  "minus": "-1.25 to -0.25",
+  "zero": "0",
+  "plus": "+0.25 to +1.25",
+  "plus_big": ">= +1.5"
+ },
+ "window": [
+  1.2,
+  2.0
+ ],
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 136,
+  "unit": "whole kickoff weeks"
+ },
+ "candidates_from_development": [],
+ "validation": {
+  "phase": "validation",
+  "fixtures": 1305,
+  "events": 11977,
+  "weeks": 22,
+  "priced_from_m_share": 0.846706,
+  "books": {
+   "pinnacle": 1305
+  },
+  "research_blend_share": 0.970115,
+  "l1_anchored_share": 1.0,
+  "cagey_events": {
+   "all": {
+    "cagey": {
+     "events": 11977,
+     "fixtures": 1305,
+     "mean_forecast": 0.66523,
+     "observed": 0.674209,
+     "level_gap": -0.008979,
+     "brier": 0.207974,
+     "log_loss": 0.604354,
+     "intercept": -0.008446,
+     "slope": 1.078954,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 11977,
+     "fixtures": 1305,
+     "mean_forecast": 0.658173,
+     "observed": 0.674209,
+     "level_gap": -0.016036,
+     "brier": 0.20819,
+     "log_loss": 0.604948,
+     "intercept": -0.008624,
+     "slope": 1.136493,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "cagey": {
+     "events": 267,
+     "fixtures": 127,
+     "mean_forecast": 0.576682,
+     "observed": 0.606742,
+     "level_gap": -0.03006,
+     "brier": 0.232289,
+     "log_loss": 0.656851,
+     "intercept": 0.021538,
+     "slope": 1.356852,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 90,
+       "mean_forecast": 0.63378,
+       "observed_rate": 0.766667,
+       "z": 2.616753,
+       "bar": 2.39398,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 267,
+     "fixtures": 127,
+     "mean_forecast": 0.580281,
+     "observed": 0.606742,
+     "level_gap": -0.026461,
+     "brier": 0.231292,
+     "log_loss": 0.654864,
+     "intercept": -0.11963,
+     "slope": 1.743791,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 90,
+       "mean_forecast": 0.630339,
+       "observed_rate": 0.766667,
+       "z": 2.679262,
+       "bar": 2.241403,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "minus": {
+    "cagey": {
+     "events": 2389,
+     "fixtures": 989,
+     "mean_forecast": 0.590456,
+     "observed": 0.60653,
+     "level_gap": -0.016074,
+     "brier": 0.223968,
+     "log_loss": 0.638852,
+     "intercept": -0.025355,
+     "slope": 1.284594,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 722,
+       "mean_forecast": 0.648731,
+       "observed_rate": 0.707756,
+       "z": 3.3224,
+       "bar": 2.575829,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 2389,
+     "fixtures": 989,
+     "mean_forecast": 0.584469,
+     "observed": 0.60653,
+     "level_gap": -0.022061,
+     "brier": 0.224516,
+     "log_loss": 0.640191,
+     "intercept": -0.028382,
+     "slope": 1.395854,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 748,
+       "mean_forecast": 0.646502,
+       "observed_rate": 0.72861,
+       "z": 4.697404,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "zero": {
+    "cagey": {
+     "events": 1080,
+     "fixtures": 1017,
+     "mean_forecast": 0.735995,
+     "observed": 0.765741,
+     "level_gap": -0.029746,
+     "brier": 0.176277,
+     "log_loss": 0.535512,
+     "intercept": 0.030379,
+     "slope": 1.132978,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 1080,
+     "fixtures": 1017,
+     "mean_forecast": 0.731628,
+     "observed": 0.765741,
+     "level_gap": -0.034113,
+     "brier": 0.176557,
+     "log_loss": 0.536313,
+     "intercept": 0.022217,
+     "slope": 1.167687,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "cagey": {
+     "events": 6203,
+     "fixtures": 1133,
+     "mean_forecast": 0.679242,
+     "observed": 0.686926,
+     "level_gap": -0.007684,
+     "brier": 0.205413,
+     "log_loss": 0.598921,
+     "intercept": 0.015243,
+     "slope": 1.030703,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 6203,
+     "fixtures": 1133,
+     "mean_forecast": 0.672921,
+     "observed": 0.686926,
+     "level_gap": -0.014005,
+     "brier": 0.205525,
+     "log_loss": 0.599216,
+     "intercept": 0.003284,
+     "slope": 1.093159,
+     "failing_tenths": []
+    }
+   },
+   "plus_big": {
+    "cagey": {
+     "events": 2038,
+     "fixtures": 784,
+     "mean_forecast": 0.684331,
+     "observed": 0.675172,
+     "level_gap": 0.009159,
+     "brier": 0.210628,
+     "log_loss": 0.610051,
+     "intercept": -0.110625,
+     "slope": 1.089719,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2038,
+     "fixtures": 784,
+     "mean_forecast": 0.670964,
+     "observed": 0.675172,
+     "level_gap": -0.004207,
+     "brier": 0.210899,
+     "log_loss": 0.610912,
+     "intercept": -0.045292,
+     "slope": 1.095035,
+     "failing_tenths": []
+    }
+   }
+  },
+  "cagey_events_quoted_main_line": {
+   "all": {
+    "cagey": {
+     "events": 1836,
+     "fixtures": 1305,
+     "mean_forecast": 0.547446,
+     "observed": 0.5561,
+     "level_gap": -0.008654,
+     "brier": 0.244256,
+     "log_loss": 0.681513,
+     "intercept": 0.089352,
+     "slope": 0.711617,
+     "failing_tenths": [
+      {
+       "band_lower": 0.4,
+       "n": 563,
+       "mean_forecast": 0.451741,
+       "observed_rate": 0.50444,
+       "z": 2.512577,
+       "bar": 2.39398,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 1836,
+     "fixtures": 1305,
+     "mean_forecast": 0.544941,
+     "observed": 0.5561,
+     "level_gap": -0.011159,
+     "brier": 0.243978,
+     "log_loss": 0.680941,
+     "intercept": 0.086493,
+     "slope": 0.769714,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "cagey": {
+     "events": 93,
+     "fixtures": 93,
+     "mean_forecast": 0.534246,
+     "observed": 0.55914,
+     "level_gap": -0.024894,
+     "brier": 0.242374,
+     "log_loss": 0.677584,
+     "intercept": 0.060739,
+     "slope": 1.308498,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 93,
+     "fixtures": 93,
+     "mean_forecast": 0.54157,
+     "observed": 0.55914,
+     "level_gap": -0.01757,
+     "brier": 0.241829,
+     "log_loss": 0.676513,
+     "intercept": -0.025688,
+     "slope": 1.598753,
+     "failing_tenths": []
+    }
+   },
+   "minus": {
+    "cagey": {
+     "events": 623,
+     "fixtures": 623,
+     "mean_forecast": 0.501509,
+     "observed": 0.513644,
+     "level_gap": -0.012135,
+     "brier": 0.246143,
+     "log_loss": 0.685278,
+     "intercept": 0.049825,
+     "slope": 0.883754,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 623,
+     "fixtures": 623,
+     "mean_forecast": 0.50123,
+     "observed": 0.513644,
+     "level_gap": -0.012413,
+     "brier": 0.245877,
+     "log_loss": 0.684758,
+     "intercept": 0.050598,
+     "slope": 0.971325,
+     "failing_tenths": []
+    }
+   },
+   "zero": {
+    "cagey": {
+     "events": 233,
+     "fixtures": 170,
+     "mean_forecast": 0.657025,
+     "observed": 0.669528,
+     "level_gap": -0.012503,
+     "brier": 0.222514,
+     "log_loss": 0.637277,
+     "intercept": 1.531963,
+     "slope": -1.266054,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 233,
+     "fixtures": 170,
+     "mean_forecast": 0.653878,
+     "observed": 0.669528,
+     "level_gap": -0.015649,
+     "brier": 0.222537,
+     "log_loss": 0.637316,
+     "intercept": 1.512181,
+     "slope": -1.263024,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "cagey": {
+     "events": 750,
+     "fixtures": 750,
+     "mean_forecast": 0.553453,
+     "observed": 0.553333,
+     "level_gap": 0.00012,
+     "brier": 0.249224,
+     "log_loss": 0.691695,
+     "intercept": 0.15813,
+     "slope": 0.257984,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 182,
+       "mean_forecast": 0.630267,
+       "observed_rate": 0.543956,
+       "z": 2.412108,
+       "bar": 2.39398,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 750,
+     "fixtures": 750,
+     "mean_forecast": 0.549953,
+     "observed": 0.553333,
+     "level_gap": -0.00338,
+     "brier": 0.248767,
+     "log_loss": 0.690755,
+     "intercept": 0.158645,
+     "slope": 0.274526,
+     "failing_tenths": []
+    }
+   },
+   "plus_big": {
+    "cagey": {
+     "events": 137,
+     "fixtures": 137,
+     "mean_forecast": 0.54606,
+     "observed": 0.569343,
+     "level_gap": -0.023283,
+     "brier": 0.24673,
+     "log_loss": 0.686555,
+     "intercept": 0.203897,
+     "slope": 0.403007,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 137,
+     "fixtures": 137,
+     "mean_forecast": 0.533288,
+     "observed": 0.569343,
+     "level_gap": -0.036055,
+     "brier": 0.247047,
+     "log_loss": 0.687053,
+     "intercept": 0.219905,
+     "slope": 0.442806,
+     "failing_tenths": []
+    }
+   }
+  },
+  "research_events": {
+   "all": {
+    "research": {
+     "events": 11977,
+     "fixtures": 1305,
+     "mean_forecast": 0.672676,
+     "observed": 0.674209,
+     "level_gap": -0.001533,
+     "brier": 0.212567,
+     "log_loss": 0.615163,
+     "intercept": 0.129041,
+     "slope": 0.823176,
+     "failing_tenths": [
+      {
+       "band_lower": 0.9,
+       "n": 37,
+       "mean_forecast": 0.929782,
+       "observed_rate": 0.783784,
+       "z": 3.475634,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    },
+    "cagey": {
+     "events": 11977,
+     "fixtures": 1305,
+     "mean_forecast": 0.66523,
+     "observed": 0.674209,
+     "level_gap": -0.008979,
+     "brier": 0.207974,
+     "log_loss": 0.604354,
+     "intercept": -0.008446,
+     "slope": 1.078954,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 11977,
+     "fixtures": 1305,
+     "mean_forecast": 0.658173,
+     "observed": 0.674209,
+     "level_gap": -0.016036,
+     "brier": 0.20819,
+     "log_loss": 0.604948,
+     "intercept": -0.008624,
+     "slope": 1.136493,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "research": {
+     "events": 267,
+     "fixtures": 127,
+     "mean_forecast": 0.605598,
+     "observed": 0.606742,
+     "level_gap": -0.001144,
+     "brier": 0.241496,
+     "log_loss": 0.676058,
+     "intercept": 0.297581,
+     "slope": 0.309289,
+     "failing_tenths": []
+    },
+    "cagey": {
+     "events": 267,
+     "fixtures": 127,
+     "mean_forecast": 0.576682,
+     "observed": 0.606742,
+     "level_gap": -0.03006,
+     "brier": 0.232289,
+     "log_loss": 0.656851,
+     "intercept": 0.021538,
+     "slope": 1.356852,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 90,
+       "mean_forecast": 0.63378,
+       "observed_rate": 0.766667,
+       "z": 2.616753,
+       "bar": 2.39398,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 267,
+     "fixtures": 127,
+     "mean_forecast": 0.580281,
+     "observed": 0.606742,
+     "level_gap": -0.026461,
+     "brier": 0.231292,
+     "log_loss": 0.654864,
+     "intercept": -0.11963,
+     "slope": 1.743791,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 90,
+       "mean_forecast": 0.630339,
+       "observed_rate": 0.766667,
+       "z": 2.679262,
+       "bar": 2.241403,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "minus": {
+    "research": {
+     "events": 2389,
+     "fixtures": 989,
+     "mean_forecast": 0.611503,
+     "observed": 0.60653,
+     "level_gap": 0.004973,
+     "brier": 0.229326,
+     "log_loss": 0.650301,
+     "intercept": -0.014982,
+     "slope": 0.984442,
+     "failing_tenths": []
+    },
+    "cagey": {
+     "events": 2389,
+     "fixtures": 989,
+     "mean_forecast": 0.590456,
+     "observed": 0.60653,
+     "level_gap": -0.016074,
+     "brier": 0.223968,
+     "log_loss": 0.638852,
+     "intercept": -0.025355,
+     "slope": 1.284594,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 722,
+       "mean_forecast": 0.648731,
+       "observed_rate": 0.707756,
+       "z": 3.3224,
+       "bar": 2.575829,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 2389,
+     "fixtures": 989,
+     "mean_forecast": 0.584469,
+     "observed": 0.60653,
+     "level_gap": -0.022061,
+     "brier": 0.224516,
+     "log_loss": 0.640191,
+     "intercept": -0.028382,
+     "slope": 1.395854,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 748,
+       "mean_forecast": 0.646502,
+       "observed_rate": 0.72861,
+       "z": 4.697404,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "zero": {
+    "research": {
+     "events": 1080,
+     "fixtures": 1017,
+     "mean_forecast": 0.736861,
+     "observed": 0.765741,
+     "level_gap": -0.02888,
+     "brier": 0.17923,
+     "log_loss": 0.544439,
+     "intercept": 0.590012,
+     "slope": 0.569379,
+     "failing_tenths": []
+    },
+    "cagey": {
+     "events": 1080,
+     "fixtures": 1017,
+     "mean_forecast": 0.735995,
+     "observed": 0.765741,
+     "level_gap": -0.029746,
+     "brier": 0.176277,
+     "log_loss": 0.535512,
+     "intercept": 0.030379,
+     "slope": 1.132978,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 1080,
+     "fixtures": 1017,
+     "mean_forecast": 0.731628,
+     "observed": 0.765741,
+     "level_gap": -0.034113,
+     "brier": 0.176557,
+     "log_loss": 0.536313,
+     "intercept": 0.022217,
+     "slope": 1.167687,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "research": {
+     "events": 6203,
+     "fixtures": 1133,
+     "mean_forecast": 0.682644,
+     "observed": 0.686926,
+     "level_gap": -0.004282,
+     "brier": 0.209424,
+     "log_loss": 0.608731,
+     "intercept": 0.186782,
+     "slope": 0.773919,
+     "failing_tenths": []
+    },
+    "cagey": {
+     "events": 6203,
+     "fixtures": 1133,
+     "mean_forecast": 0.679242,
+     "observed": 0.686926,
+     "level_gap": -0.007684,
+     "brier": 0.205413,
+     "log_loss": 0.598921,
+     "intercept": 0.015243,
+     "slope": 1.030703,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 6203,
+     "fixtures": 1133,
+     "mean_forecast": 0.672921,
+     "observed": 0.686926,
+     "level_gap": -0.014005,
+     "brier": 0.205525,
+     "log_loss": 0.599216,
+     "intercept": 0.003284,
+     "slope": 1.093159,
+     "failing_tenths": []
+    }
+   },
+   "plus_big": {
+    "research": {
+     "events": 2038,
+     "fixtures": 784,
+     "mean_forecast": 0.688823,
+     "observed": 0.675172,
+     "level_gap": 0.013651,
+     "brier": 0.216365,
+     "log_loss": 0.62305,
+     "intercept": 0.186761,
+     "slope": 0.674024,
+     "failing_tenths": []
+    },
+    "cagey": {
+     "events": 2038,
+     "fixtures": 784,
+     "mean_forecast": 0.684331,
+     "observed": 0.675172,
+     "level_gap": 0.009159,
+     "brier": 0.210628,
+     "log_loss": 0.610051,
+     "intercept": -0.110625,
+     "slope": 1.089719,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2038,
+     "fixtures": 784,
+     "mean_forecast": 0.670964,
+     "observed": 0.675172,
+     "level_gap": -0.004207,
+     "brier": 0.210899,
+     "log_loss": 0.610912,
+     "intercept": -0.045292,
+     "slope": 1.095035,
+     "failing_tenths": []
+    }
+   }
+  },
+  "every_ladder_line_any_price": {
+   "all": {
+    "cagey": {
+     "events": 23420,
+     "fixtures": 1305,
+     "mean_forecast": 0.530289,
+     "observed": 0.531939,
+     "level_gap": -0.00165,
+     "brier": 0.213319,
+     "log_loss": 0.61586,
+     "intercept": 0.00147,
+     "slope": 1.059836,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 23420,
+     "fixtures": 1305,
+     "mean_forecast": 0.562715,
+     "observed": 0.531939,
+     "level_gap": 0.030776,
+     "brier": 0.220193,
+     "log_loss": 0.6312,
+     "intercept": -0.157468,
+     "slope": 1.073839,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 2948,
+       "mean_forecast": 0.355185,
+       "observed_rate": 0.291045,
+       "z": 7.276915,
+       "bar": 2.772921,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 23420,
+     "fixtures": 1305,
+     "mean_forecast": 0.529182,
+     "observed": 0.531939,
+     "level_gap": -0.002757,
+     "brier": 0.213514,
+     "log_loss": 0.61637,
+     "intercept": 0.001046,
+     "slope": 1.1171,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "cagey": {
+     "events": 2231,
+     "fixtures": 784,
+     "mean_forecast": 0.373106,
+     "observed": 0.387719,
+     "level_gap": -0.014613,
+     "brier": 0.222336,
+     "log_loss": 0.635425,
+     "intercept": 0.131471,
+     "slope": 1.13046,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 90,
+       "mean_forecast": 0.63378,
+       "observed_rate": 0.766667,
+       "z": 2.616753,
+       "bar": 2.575829,
+       "fails": true
+      }
+     ]
+    },
+    "research": {
+     "events": 2231,
+     "fixtures": 784,
+     "mean_forecast": 0.434341,
+     "observed": 0.387719,
+     "level_gap": 0.046623,
+     "brier": 0.231561,
+     "log_loss": 0.655106,
+     "intercept": -0.248921,
+     "slope": 0.809115,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 670,
+       "mean_forecast": 0.355485,
+       "observed_rate": 0.29403,
+       "z": 3.323277,
+       "bar": 2.575829,
+       "fails": true
+      },
+      {
+       "band_lower": 0.5,
+       "n": 356,
+       "mean_forecast": 0.543514,
+       "observed_rate": 0.455056,
+       "z": 3.350754,
+       "bar": 2.575829,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 2231,
+     "fixtures": 784,
+     "mean_forecast": 0.386326,
+     "observed": 0.387719,
+     "level_gap": -0.001393,
+     "brier": 0.222583,
+     "log_loss": 0.636185,
+     "intercept": 0.08499,
+     "slope": 1.176412,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 90,
+       "mean_forecast": 0.630339,
+       "observed_rate": 0.766667,
+       "z": 2.679262,
+       "bar": 2.575829,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "minus": {
+    "cagey": {
+     "events": 8428,
+     "fixtures": 1297,
+     "mean_forecast": 0.417195,
+     "observed": 0.41635,
+     "level_gap": 0.000844,
+     "brier": 0.217212,
+     "log_loss": 0.624419,
+     "intercept": 0.030353,
+     "slope": 1.10837,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 756,
+       "mean_forecast": 0.647031,
+       "observed_rate": 0.706349,
+       "z": 3.412853,
+       "bar": 2.734369,
+       "fails": true
+      }
+     ]
+    },
+    "research": {
+     "events": 8428,
+     "fixtures": 1297,
+     "mean_forecast": 0.469995,
+     "observed": 0.41635,
+     "level_gap": 0.053645,
+     "brier": 0.225684,
+     "log_loss": 0.643096,
+     "intercept": -0.231654,
+     "slope": 1.048949,
+     "failing_tenths": [
+      {
+       "band_lower": 0.1,
+       "n": 103,
+       "mean_forecast": 0.173295,
+       "observed_rate": 0.281553,
+       "z": 2.902758,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.2,
+       "n": 848,
+       "mean_forecast": 0.262235,
+       "observed_rate": 0.204009,
+       "z": 3.854835,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.3,
+       "n": 1837,
+       "mean_forecast": 0.353478,
+       "observed_rate": 0.285248,
+       "z": 6.117249,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.4,
+       "n": 2234,
+       "mean_forecast": 0.450595,
+       "observed_rate": 0.389436,
+       "z": 5.809823,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.5,
+       "n": 1791,
+       "mean_forecast": 0.546808,
+       "observed_rate": 0.485204,
+       "z": 5.23722,
+       "bar": 2.734369,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 8428,
+     "fixtures": 1297,
+     "mean_forecast": 0.418517,
+     "observed": 0.41635,
+     "level_gap": 0.002167,
+     "brier": 0.217412,
+     "log_loss": 0.624914,
+     "intercept": 0.042569,
+     "slope": 1.169155,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 769,
+       "mean_forecast": 0.645409,
+       "observed_rate": 0.729519,
+       "z": 4.875591,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "zero": {
+    "cagey": {
+     "events": 2102,
+     "fixtures": 1051,
+     "mean_forecast": 0.635717,
+     "observed": 0.647003,
+     "level_gap": -0.011286,
+     "brier": 0.207543,
+     "log_loss": 0.602528,
+     "intercept": -0.013197,
+     "slope": 1.132641,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 2102,
+     "fixtures": 1051,
+     "mean_forecast": 0.653137,
+     "observed": 0.647003,
+     "level_gap": 0.006135,
+     "brier": 0.212235,
+     "log_loss": 0.613998,
+     "intercept": -0.032077,
+     "slope": 1.005353,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2102,
+     "fixtures": 1051,
+     "mean_forecast": 0.633982,
+     "observed": 0.647003,
+     "level_gap": -0.013021,
+     "brier": 0.207651,
+     "log_loss": 0.602862,
+     "intercept": -0.024482,
+     "slope": 1.173223,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "cagey": {
+     "events": 8428,
+     "fixtures": 1297,
+     "mean_forecast": 0.623236,
+     "observed": 0.624941,
+     "level_gap": -0.001705,
+     "brier": 0.209002,
+     "log_loss": 0.606615,
+     "intercept": -0.028697,
+     "slope": 1.079298,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 588,
+       "mean_forecast": 0.35405,
+       "observed_rate": 0.290816,
+       "z": 3.206315,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    },
+    "research": {
+     "events": 8428,
+     "fixtures": 1297,
+     "mean_forecast": 0.637922,
+     "observed": 0.624941,
+     "level_gap": 0.012982,
+     "brier": 0.214296,
+     "log_loss": 0.618656,
+     "intercept": -0.083106,
+     "slope": 1.042355,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 8428,
+     "fixtures": 1297,
+     "mean_forecast": 0.619155,
+     "observed": 0.624941,
+     "level_gap": -0.005786,
+     "brier": 0.209199,
+     "log_loss": 0.607061,
+     "intercept": -0.03636,
+     "slope": 1.142085,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 596,
+       "mean_forecast": 0.355785,
+       "observed_rate": 0.268456,
+       "z": 4.453169,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "plus_big": {
+    "cagey": {
+     "events": 2231,
+     "fixtures": 784,
+     "mean_forecast": 0.664247,
+     "observed": 0.65307,
+     "level_gap": 0.011177,
+     "brier": 0.211346,
+     "log_loss": 0.611441,
+     "intercept": -0.139948,
+     "slope": 1.133009,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 2231,
+     "fixtures": 784,
+     "mean_forecast": 0.672051,
+     "observed": 0.65307,
+     "level_gap": 0.018981,
+     "brier": 0.217854,
+     "log_loss": 0.62595,
+     "intercept": 0.014513,
+     "slope": 0.84965,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2231,
+     "fixtures": 784,
+     "mean_forecast": 0.651461,
+     "observed": 0.65307,
+     "level_gap": -0.001609,
+     "brier": 0.211541,
+     "log_loss": 0.612178,
+     "intercept": -0.088078,
+     "slope": 1.160251,
+     "failing_tenths": []
+    }
+   }
+  },
+  "candidates": {},
+  "baselines": {
+   "cagey": {
+    "calibration": {
+     "bands": {
+      "minus_big": {
+       "judged": true,
+       "slope": 1.356852,
+       "base_slope": 1.743791,
+       "slope_ok": true,
+       "tenths_ok": false,
+       "level_gap": -0.03006,
+       "level_ok": true,
+       "passes": false
+      },
+      "minus": {
+       "judged": true,
+       "slope": 1.284594,
+       "base_slope": 1.395854,
+       "slope_ok": true,
+       "tenths_ok": false,
+       "level_gap": -0.016074,
+       "level_ok": true,
+       "passes": false
+      },
+      "zero": {
+       "judged": true,
+       "slope": 1.132978,
+       "base_slope": 1.167687,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": -0.029746,
+       "level_ok": true,
+       "passes": true
+      },
+      "plus": {
+       "judged": true,
+       "slope": 1.030703,
+       "base_slope": 1.093159,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": -0.007684,
+       "level_ok": true,
+       "passes": true
+      },
+      "plus_big": {
+       "judged": true,
+       "slope": 1.089719,
+       "base_slope": 1.095035,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": 0.009159,
+       "level_ok": true,
+       "passes": true
+      }
+     },
+     "passes": false
+    },
+    "picks": {
+     "picks": 1305,
+     "no_loss_rate": 0.788506,
+     "win_rate": 0.560153,
+     "mean_predicted_no_loss": 0.796407,
+     "return_per_bet": -0.032665,
+     "mean_odds": 1.328487,
+     "priced_from_m_share": 0.985441,
+     "no_loss_interval_95": {
+      "low": 0.770399,
+      "high": 0.807093
+     },
+     "return_interval_95": {
+      "low": -0.056296,
+      "high": -0.009302
+     },
+     "by_band": {
+      "minus": {
+       "picks": 92,
+       "no_loss_rate": 0.815217,
+       "mean_predicted_no_loss": 0.7805,
+       "return_per_bet": 0.028715
+      },
+      "minus_big": {
+       "picks": 5,
+       "no_loss_rate": 0.6,
+       "mean_predicted_no_loss": 0.761293,
+       "return_per_bet": -0.195287
+      },
+      "plus": {
+       "picks": 611,
+       "no_loss_rate": 0.790507,
+       "mean_predicted_no_loss": 0.804277,
+       "return_per_bet": -0.038267
+      },
+      "plus_big": {
+       "picks": 220,
+       "no_loss_rate": 0.759091,
+       "mean_predicted_no_loss": 0.786198,
+       "return_per_bet": -0.046431
+      },
+      "zero": {
+       "picks": 377,
+       "no_loss_rate": 0.798408,
+       "mean_predicted_no_loss": 0.793956,
+       "return_per_bet": -0.028373
+      }
+     }
+    }
+   },
+   "research": {
+    "calibration": {
+     "bands": {
+      "minus_big": {
+       "judged": true,
+       "slope": 0.309289,
+       "base_slope": 1.743791,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": -0.001144,
+       "level_ok": true,
+       "passes": true
+      },
+      "minus": {
+       "judged": true,
+       "slope": 0.984442,
+       "base_slope": 1.395854,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": 0.004973,
+       "level_ok": true,
+       "passes": true
+      },
+      "zero": {
+       "judged": true,
+       "slope": 0.569379,
+       "base_slope": 1.167687,
+       "slope_ok": false,
+       "tenths_ok": true,
+       "level_gap": -0.02888,
+       "level_ok": true,
+       "passes": false
+      },
+      "plus": {
+       "judged": true,
+       "slope": 0.773919,
+       "base_slope": 1.093159,
+       "slope_ok": false,
+       "tenths_ok": true,
+       "level_gap": -0.004282,
+       "level_ok": true,
+       "passes": false
+      },
+      "plus_big": {
+       "judged": true,
+       "slope": 0.674024,
+       "base_slope": 1.095035,
+       "slope_ok": false,
+       "tenths_ok": true,
+       "level_gap": 0.013651,
+       "level_ok": true,
+       "passes": false
+      }
+     },
+     "passes": false
+    },
+    "picks": {
+     "picks": 1305,
+     "no_loss_rate": 0.787739,
+     "win_rate": 0.547126,
+     "mean_predicted_no_loss": 0.801643,
+     "return_per_bet": -0.015374,
+     "mean_odds": 1.38499,
+     "priced_from_m_share": 0.970881,
+     "no_loss_interval_95": {
+      "low": 0.761559,
+      "high": 0.814649
+     },
+     "return_interval_95": {
+      "low": -0.048061,
+      "high": 0.021748
+     },
+     "by_band": {
+      "minus": {
+       "picks": 89,
+       "no_loss_rate": 0.786517,
+       "mean_predicted_no_loss": 0.784822,
+       "return_per_bet": 0.018524
+      },
+      "minus_big": {
+       "picks": 7,
+       "no_loss_rate": 0.714286,
+       "mean_predicted_no_loss": 0.788164,
+       "return_per_bet": 0.008241
+      },
+      "plus": {
+       "picks": 517,
+       "no_loss_rate": 0.793037,
+       "mean_predicted_no_loss": 0.804964,
+       "return_per_bet": -0.019514
+      },
+      "plus_big": {
+       "picks": 233,
+       "no_loss_rate": 0.763948,
+       "mean_predicted_no_loss": 0.802256,
+       "return_per_bet": -0.0421
+      },
+      "zero": {
+       "picks": 459,
+       "no_loss_rate": 0.795207,
+       "mean_predicted_no_loss": 0.801058,
+       "return_per_bet": -0.004078
+      }
+     }
+    }
+   },
+   "M": {
+    "gain_vs_cagey": {
+     "events": 11977,
+     "weeks": 22,
+     "log_loss_gain": -0.000594,
+     "interval": {
+      "low": -0.001173,
+      "high": 0.000119
+     },
+     "interval_95": {
+      "low": -0.001173,
+      "high": 0.000119
+     },
+     "brier_gain": -0.000216,
+     "brier_interval_95": {
+      "low": -0.000476,
+      "high": 9.5e-05
+     }
+    },
+    "gain_vs_research": {
+     "events": 11977,
+     "weeks": 22,
+     "log_loss_gain": 0.010215,
+     "interval": {
+      "low": 0.002812,
+      "high": 0.016368
+     },
+     "interval_95": {
+      "low": 0.002812,
+      "high": 0.016368
+     },
+     "brier_gain": 0.004377,
+     "brier_interval_95": {
+      "low": 0.001308,
+      "high": 0.006963
+     }
+    }
+   }
+  },
+  "ah_only_master": {
+   "picks": 848,
+   "days": 100,
+   "no_loss_rate": 0.801887,
+   "win_rate": 0.553066,
+   "return_per_bet": -0.038864,
+   "mean_predicted_no_loss": 0.813082,
+   "mean_odds": 1.292447,
+   "priced_from_m_share": 1.0,
+   "no_loss_interval_95": {
+    "low": 0.779487,
+    "high": 0.823227
+   },
+   "return_interval_95": {
+    "low": -0.067102,
+    "high": -0.008695
+   },
+   "by_band": {
+    "minus": {
+     "picks": 51,
+     "no_loss_rate": 0.764706,
+     "return_per_bet": -0.037827
+    },
+    "plus": {
+     "picks": 423,
+     "no_loss_rate": 0.78487,
+     "return_per_bet": -0.064826
+    },
+    "plus_big": {
+     "picks": 122,
+     "no_loss_rate": 0.778689,
+     "return_per_bet": -0.043729
+    },
+    "zero": {
+     "picks": 252,
+     "no_loss_rate": 0.849206,
+     "return_per_bet": 0.006861
+    }
+   }
+  }
+ },
+ "validation_verdict": {},
+ "retrospective_diagnostics": {
+  "phase": "retrospective",
+  "fixtures": 1579,
+  "events": 14852,
+  "weeks": 32,
+  "priced_from_m_share": 0.829047,
+  "books": {
+   "bet365": 1579
+  },
+  "research_blend_share": 0.887904,
+  "l1_anchored_share": 1.0,
+  "cagey_events": {
+   "all": {
+    "cagey": {
+     "events": 14852,
+     "fixtures": 1579,
+     "mean_forecast": 0.658349,
+     "observed": 0.662874,
+     "level_gap": -0.004525,
+     "brier": 0.212499,
+     "log_loss": 0.614494,
+     "intercept": 0.007139,
+     "slope": 1.022609,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 14852,
+     "fixtures": 1579,
+     "mean_forecast": 0.652725,
+     "observed": 0.662874,
+     "level_gap": -0.010148,
+     "brier": 0.212629,
+     "log_loss": 0.614815,
+     "intercept": 0.007492,
+     "slope": 1.066499,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "cagey": {
+     "events": 388,
+     "fixtures": 175,
+     "mean_forecast": 0.579511,
+     "observed": 0.546392,
+     "level_gap": 0.033119,
+     "brier": 0.252156,
+     "log_loss": 0.698563,
+     "intercept": 0.110186,
+     "slope": 0.230288,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 120,
+       "mean_forecast": 0.643128,
+       "observed_rate": 0.525,
+       "z": 2.701091,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 388,
+     "fixtures": 175,
+     "mean_forecast": 0.577825,
+     "observed": 0.546392,
+     "level_gap": 0.031433,
+     "brier": 0.250928,
+     "log_loss": 0.69573,
+     "intercept": 0.097225,
+     "slope": 0.277325,
+     "failing_tenths": []
+    }
+   },
+   "minus": {
+    "cagey": {
+     "events": 3099,
+     "fixtures": 1244,
+     "mean_forecast": 0.588051,
+     "observed": 0.595676,
+     "level_gap": -0.007625,
+     "brier": 0.229947,
+     "log_loss": 0.651218,
+     "intercept": -0.001242,
+     "slope": 1.102111,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 3099,
+     "fixtures": 1244,
+     "mean_forecast": 0.579145,
+     "observed": 0.595676,
+     "level_gap": -0.016531,
+     "brier": 0.23026,
+     "log_loss": 0.652078,
+     "intercept": 0.010412,
+     "slope": 1.201681,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 1010,
+       "mean_forecast": 0.642735,
+       "observed_rate": 0.69604,
+       "z": 3.535212,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "zero": {
+    "cagey": {
+     "events": 1349,
+     "fixtures": 1244,
+     "mean_forecast": 0.735273,
+     "observed": 0.74129,
+     "level_gap": -0.006016,
+     "brier": 0.190949,
+     "log_loss": 0.569303,
+     "intercept": 0.421504,
+     "slope": 0.611716,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 465,
+       "mean_forecast": 0.663583,
+       "observed_rate": 0.716129,
+       "z": 2.398162,
+       "bar": 2.39398,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 1349,
+     "fixtures": 1244,
+     "mean_forecast": 0.730219,
+     "observed": 0.74129,
+     "level_gap": -0.011071,
+     "brier": 0.190863,
+     "log_loss": 0.569017,
+     "intercept": 0.401813,
+     "slope": 0.648485,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "cagey": {
+     "events": 7516,
+     "fixtures": 1387,
+     "mean_forecast": 0.67295,
+     "observed": 0.677222,
+     "level_gap": -0.004272,
+     "brier": 0.208145,
+     "log_loss": 0.605255,
+     "intercept": -0.007617,
+     "slope": 1.040853,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 7516,
+     "fixtures": 1387,
+     "mean_forecast": 0.668475,
+     "observed": 0.677222,
+     "level_gap": -0.008747,
+     "brier": 0.208297,
+     "log_loss": 0.605612,
+     "intercept": -0.022999,
+     "slope": 1.096679,
+     "failing_tenths": []
+    }
+   },
+   "plus_big": {
+    "cagey": {
+     "events": 2500,
+     "fixtures": 991,
+     "mean_forecast": 0.672323,
+     "observed": 0.6788,
+     "level_gap": -0.006477,
+     "brier": 0.209435,
+     "log_loss": 0.608083,
+     "intercept": -0.020035,
+     "slope": 1.073496,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2500,
+     "fixtures": 991,
+     "mean_forecast": 0.666397,
+     "observed": 0.6788,
+     "level_gap": -0.012403,
+     "brier": 0.209595,
+     "log_loss": 0.608449,
+     "intercept": -0.009724,
+     "slope": 1.102675,
+     "failing_tenths": []
+    }
+   }
+  },
+  "cagey_events_quoted_main_line": {
+   "all": {
+    "cagey": {
+     "events": 2539,
+     "fixtures": 1577,
+     "mean_forecast": 0.542023,
+     "observed": 0.539189,
+     "level_gap": 0.002834,
+     "brier": 0.24394,
+     "log_loss": 0.680805,
+     "intercept": 0.00614,
+     "slope": 0.892195,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2539,
+     "fixtures": 1577,
+     "mean_forecast": 0.540226,
+     "observed": 0.539189,
+     "level_gap": 0.001037,
+     "brier": 0.243869,
+     "log_loss": 0.680656,
+     "intercept": 0.005092,
+     "slope": 0.940813,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "cagey": {
+     "events": 158,
+     "fixtures": 158,
+     "mean_forecast": 0.525951,
+     "observed": 0.544304,
+     "level_gap": -0.018353,
+     "brier": 0.247973,
+     "log_loss": 0.689071,
+     "intercept": 0.117503,
+     "slope": 0.578715,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 158,
+     "fixtures": 158,
+     "mean_forecast": 0.52883,
+     "observed": 0.544304,
+     "level_gap": -0.015474,
+     "brier": 0.24783,
+     "log_loss": 0.688789,
+     "intercept": 0.106641,
+     "slope": 0.615126,
+     "failing_tenths": []
+    }
+   },
+   "minus": {
+    "cagey": {
+     "events": 915,
+     "fixtures": 915,
+     "mean_forecast": 0.510262,
+     "observed": 0.506011,
+     "level_gap": 0.004251,
+     "brier": 0.248805,
+     "log_loss": 0.690779,
+     "intercept": -0.001501,
+     "slope": 0.607002,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 915,
+     "fixtures": 915,
+     "mean_forecast": 0.507028,
+     "observed": 0.506011,
+     "level_gap": 0.001017,
+     "brier": 0.248561,
+     "log_loss": 0.690273,
+     "intercept": 0.005449,
+     "slope": 0.648421,
+     "failing_tenths": []
+    }
+   },
+   "zero": {
+    "cagey": {
+     "events": 298,
+     "fixtures": 193,
+     "mean_forecast": 0.651604,
+     "observed": 0.697987,
+     "level_gap": -0.046383,
+     "brier": 0.21274,
+     "log_loss": 0.616937,
+     "intercept": 0.302175,
+     "slope": 0.855535,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 298,
+     "fixtures": 193,
+     "mean_forecast": 0.648863,
+     "observed": 0.697987,
+     "level_gap": -0.049124,
+     "brier": 0.212723,
+     "log_loss": 0.616908,
+     "intercept": -0.03137,
+     "slope": 1.417085,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "cagey": {
+     "events": 1010,
+     "fixtures": 1010,
+     "mean_forecast": 0.544458,
+     "observed": 0.527723,
+     "level_gap": 0.016735,
+     "brier": 0.247731,
+     "log_loss": 0.688544,
+     "intercept": -0.016986,
+     "slope": 0.711668,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 1010,
+     "fixtures": 1010,
+     "mean_forecast": 0.544091,
+     "observed": 0.527723,
+     "level_gap": 0.016368,
+     "brier": 0.247759,
+     "log_loss": 0.688607,
+     "intercept": -0.021755,
+     "slope": 0.745748,
+     "failing_tenths": []
+    }
+   },
+   "plus_big": {
+    "cagey": {
+     "events": 158,
+     "fixtures": 158,
+     "mean_forecast": 0.519781,
+     "observed": 0.5,
+     "level_gap": 0.019781,
+     "brier": 0.246332,
+     "log_loss": 0.685762,
+     "intercept": -0.086853,
+     "slope": 1.084018,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 158,
+     "fixtures": 158,
+     "mean_forecast": 0.514264,
+     "observed": 0.5,
+     "level_gap": 0.014264,
+     "brier": 0.24661,
+     "log_loss": 0.686233,
+     "intercept": -0.062596,
+     "slope": 1.086019,
+     "failing_tenths": []
+    }
+   }
+  },
+  "research_events": {
+   "all": {
+    "research": {
+     "events": 14852,
+     "fixtures": 1579,
+     "mean_forecast": 0.668857,
+     "observed": 0.662874,
+     "level_gap": 0.005984,
+     "brier": 0.217514,
+     "log_loss": 0.626454,
+     "intercept": 0.169104,
+     "slope": 0.707781,
+     "failing_tenths": [
+      {
+       "band_lower": 0.2,
+       "n": 30,
+       "mean_forecast": 0.264108,
+       "observed_rate": 0.7,
+       "z": 5.415547,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.4,
+       "n": 921,
+       "mean_forecast": 0.462505,
+       "observed_rate": 0.526602,
+       "z": 3.901373,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.8,
+       "n": 1534,
+       "mean_forecast": 0.832435,
+       "observed_rate": 0.760756,
+       "z": 7.516884,
+       "bar": 2.734369,
+       "fails": true
+      }
+     ]
+    },
+    "cagey": {
+     "events": 14852,
+     "fixtures": 1579,
+     "mean_forecast": 0.658349,
+     "observed": 0.662874,
+     "level_gap": -0.004525,
+     "brier": 0.212499,
+     "log_loss": 0.614494,
+     "intercept": 0.007139,
+     "slope": 1.022609,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 14852,
+     "fixtures": 1579,
+     "mean_forecast": 0.652725,
+     "observed": 0.662874,
+     "level_gap": -0.010148,
+     "brier": 0.212629,
+     "log_loss": 0.614815,
+     "intercept": 0.007492,
+     "slope": 1.066499,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "research": {
+     "events": 388,
+     "fixtures": 175,
+     "mean_forecast": 0.563667,
+     "observed": 0.546392,
+     "level_gap": 0.017275,
+     "brier": 0.252763,
+     "log_loss": 0.700166,
+     "intercept": 0.110694,
+     "slope": 0.2886,
+     "failing_tenths": [
+      {
+       "band_lower": 0.7,
+       "n": 41,
+       "mean_forecast": 0.741023,
+       "observed_rate": 0.560976,
+       "z": 2.631678,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    },
+    "cagey": {
+     "events": 388,
+     "fixtures": 175,
+     "mean_forecast": 0.579511,
+     "observed": 0.546392,
+     "level_gap": 0.033119,
+     "brier": 0.252156,
+     "log_loss": 0.698563,
+     "intercept": 0.110186,
+     "slope": 0.230288,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 120,
+       "mean_forecast": 0.643128,
+       "observed_rate": 0.525,
+       "z": 2.701091,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 388,
+     "fixtures": 175,
+     "mean_forecast": 0.577825,
+     "observed": 0.546392,
+     "level_gap": 0.031433,
+     "brier": 0.250928,
+     "log_loss": 0.69573,
+     "intercept": 0.097225,
+     "slope": 0.277325,
+     "failing_tenths": []
+    }
+   },
+   "minus": {
+    "research": {
+     "events": 3099,
+     "fixtures": 1244,
+     "mean_forecast": 0.590946,
+     "observed": 0.595676,
+     "level_gap": -0.00473,
+     "brier": 0.234616,
+     "log_loss": 0.661191,
+     "intercept": 0.093192,
+     "slope": 0.796953,
+     "failing_tenths": []
+    },
+    "cagey": {
+     "events": 3099,
+     "fixtures": 1244,
+     "mean_forecast": 0.588051,
+     "observed": 0.595676,
+     "level_gap": -0.007625,
+     "brier": 0.229947,
+     "log_loss": 0.651218,
+     "intercept": -0.001242,
+     "slope": 1.102111,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 3099,
+     "fixtures": 1244,
+     "mean_forecast": 0.579145,
+     "observed": 0.595676,
+     "level_gap": -0.016531,
+     "brier": 0.23026,
+     "log_loss": 0.652078,
+     "intercept": 0.010412,
+     "slope": 1.201681,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 1010,
+       "mean_forecast": 0.642735,
+       "observed_rate": 0.69604,
+       "z": 3.535212,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "zero": {
+    "research": {
+     "events": 1349,
+     "fixtures": 1244,
+     "mean_forecast": 0.730755,
+     "observed": 0.74129,
+     "level_gap": -0.010534,
+     "brier": 0.19692,
+     "log_loss": 0.584534,
+     "intercept": 0.89979,
+     "slope": 0.148002,
+     "failing_tenths": [
+      {
+       "band_lower": 0.5,
+       "n": 62,
+       "mean_forecast": 0.568397,
+       "observed_rate": 0.741935,
+       "z": 2.758817,
+       "bar": 2.497705,
+       "fails": true
+      },
+      {
+       "band_lower": 0.6,
+       "n": 367,
+       "mean_forecast": 0.659042,
+       "observed_rate": 0.724796,
+       "z": 2.657329,
+       "bar": 2.497705,
+       "fails": true
+      },
+      {
+       "band_lower": 0.8,
+       "n": 270,
+       "mean_forecast": 0.83427,
+       "observed_rate": 0.766667,
+       "z": 2.987441,
+       "bar": 2.497705,
+       "fails": true
+      }
+     ]
+    },
+    "cagey": {
+     "events": 1349,
+     "fixtures": 1244,
+     "mean_forecast": 0.735273,
+     "observed": 0.74129,
+     "level_gap": -0.006016,
+     "brier": 0.190949,
+     "log_loss": 0.569303,
+     "intercept": 0.421504,
+     "slope": 0.611716,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 465,
+       "mean_forecast": 0.663583,
+       "observed_rate": 0.716129,
+       "z": 2.398162,
+       "bar": 2.39398,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 1349,
+     "fixtures": 1244,
+     "mean_forecast": 0.730219,
+     "observed": 0.74129,
+     "level_gap": -0.011071,
+     "brier": 0.190863,
+     "log_loss": 0.569017,
+     "intercept": 0.401813,
+     "slope": 0.648485,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "research": {
+     "events": 7516,
+     "fixtures": 1387,
+     "mean_forecast": 0.682559,
+     "observed": 0.677222,
+     "level_gap": 0.005337,
+     "brier": 0.213592,
+     "log_loss": 0.6182,
+     "intercept": 0.193615,
+     "slope": 0.702576,
+     "failing_tenths": [
+      {
+       "band_lower": 0.8,
+       "n": 874,
+       "mean_forecast": 0.831437,
+       "observed_rate": 0.762014,
+       "z": 5.482315,
+       "bar": 2.638257,
+       "fails": true
+      }
+     ]
+    },
+    "cagey": {
+     "events": 7516,
+     "fixtures": 1387,
+     "mean_forecast": 0.67295,
+     "observed": 0.677222,
+     "level_gap": -0.004272,
+     "brier": 0.208145,
+     "log_loss": 0.605255,
+     "intercept": -0.007617,
+     "slope": 1.040853,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 7516,
+     "fixtures": 1387,
+     "mean_forecast": 0.668475,
+     "observed": 0.677222,
+     "level_gap": -0.008747,
+     "brier": 0.208297,
+     "log_loss": 0.605612,
+     "intercept": -0.022999,
+     "slope": 1.096679,
+     "failing_tenths": []
+    }
+   },
+   "plus_big": {
+    "research": {
+     "events": 2500,
+     "fixtures": 991,
+     "mean_forecast": 0.70717,
+     "observed": 0.6788,
+     "level_gap": 0.02837,
+     "brier": 0.213746,
+     "log_loss": 0.619387,
+     "intercept": 0.119177,
+     "slope": 0.698084,
+     "failing_tenths": [
+      {
+       "band_lower": 0.8,
+       "n": 359,
+       "mean_forecast": 0.833923,
+       "observed_rate": 0.749304,
+       "z": 4.308227,
+       "bar": 2.638257,
+       "fails": true
+      }
+     ]
+    },
+    "cagey": {
+     "events": 2500,
+     "fixtures": 991,
+     "mean_forecast": 0.672323,
+     "observed": 0.6788,
+     "level_gap": -0.006477,
+     "brier": 0.209435,
+     "log_loss": 0.608083,
+     "intercept": -0.020035,
+     "slope": 1.073496,
+     "failing_tenths": []
+    },
+    "M": {
+     "events": 2500,
+     "fixtures": 991,
+     "mean_forecast": 0.666397,
+     "observed": 0.6788,
+     "level_gap": -0.012403,
+     "brier": 0.209595,
+     "log_loss": 0.608449,
+     "intercept": -0.009724,
+     "slope": 1.102675,
+     "failing_tenths": []
+    }
+   }
+  },
+  "every_ladder_line_any_price": {
+   "all": {
+    "cagey": {
+     "events": 28264,
+     "fixtures": 1579,
+     "mean_forecast": 0.529539,
+     "observed": 0.530498,
+     "level_gap": -0.000959,
+     "brier": 0.217232,
+     "log_loss": 0.624582,
+     "intercept": 0.002628,
+     "slope": 1.017252,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 28264,
+     "fixtures": 1579,
+     "mean_forecast": 0.562999,
+     "observed": 0.530498,
+     "level_gap": 0.032501,
+     "brier": 0.224227,
+     "log_loss": 0.640204,
+     "intercept": -0.137322,
+     "slope": 0.961501,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 3538,
+       "mean_forecast": 0.3555,
+       "observed_rate": 0.283493,
+       "z": 8.94789,
+       "bar": 2.807034,
+       "fails": true
+      },
+      {
+       "band_lower": 0.8,
+       "n": 1718,
+       "mean_forecast": 0.834046,
+       "observed_rate": 0.764261,
+       "z": 7.774807,
+       "bar": 2.807034,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 28264,
+     "fixtures": 1579,
+     "mean_forecast": 0.528667,
+     "observed": 0.530498,
+     "level_gap": -0.001832,
+     "brier": 0.217324,
+     "log_loss": 0.624804,
+     "intercept": 0.002044,
+     "slope": 1.063373,
+     "failing_tenths": []
+    }
+   },
+   "minus_big": {
+    "cagey": {
+     "events": 2760,
+     "fixtures": 993,
+     "mean_forecast": 0.386718,
+     "observed": 0.376087,
+     "level_gap": 0.010631,
+     "brier": 0.223746,
+     "log_loss": 0.638786,
+     "intercept": -0.076565,
+     "slope": 0.934592,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 120,
+       "mean_forecast": 0.643128,
+       "observed_rate": 0.525,
+       "z": 2.701091,
+       "bar": 2.638257,
+       "fails": true
+      }
+     ]
+    },
+    "research": {
+     "events": 2760,
+     "fixtures": 993,
+     "mean_forecast": 0.414635,
+     "observed": 0.376087,
+     "level_gap": 0.038548,
+     "brier": 0.229133,
+     "log_loss": 0.650443,
+     "intercept": -0.250738,
+     "slope": 0.745031,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 882,
+       "mean_forecast": 0.356024,
+       "observed_rate": 0.280045,
+       "z": 4.712484,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 2760,
+     "fixtures": 993,
+     "mean_forecast": 0.392562,
+     "observed": 0.376087,
+     "level_gap": 0.016475,
+     "brier": 0.223762,
+     "log_loss": 0.638826,
+     "intercept": -0.077015,
+     "slope": 0.990859,
+     "failing_tenths": []
+    }
+   },
+   "minus": {
+    "cagey": {
+     "events": 10092,
+     "fixtures": 1556,
+     "mean_forecast": 0.423141,
+     "observed": 0.425386,
+     "level_gap": -0.002246,
+     "brier": 0.22139,
+     "log_loss": 0.633609,
+     "intercept": 0.020502,
+     "slope": 1.03541,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 10092,
+     "fixtures": 1556,
+     "mean_forecast": 0.467227,
+     "observed": 0.425386,
+     "level_gap": 0.041841,
+     "brier": 0.229845,
+     "log_loss": 0.651695,
+     "intercept": -0.187881,
+     "slope": 0.947726,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 2189,
+       "mean_forecast": 0.353546,
+       "observed_rate": 0.282321,
+       "z": 6.970511,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.5,
+       "n": 2263,
+       "mean_forecast": 0.546741,
+       "observed_rate": 0.493593,
+       "z": 5.078908,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.6,
+       "n": 1419,
+       "mean_forecast": 0.643368,
+       "observed_rate": 0.592671,
+       "z": 3.986869,
+       "bar": 2.734369,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 10092,
+     "fixtures": 1556,
+     "mean_forecast": 0.4225,
+     "observed": 0.425386,
+     "level_gap": -0.002886,
+     "brier": 0.221513,
+     "log_loss": 0.633918,
+     "intercept": 0.04236,
+     "slope": 1.099528,
+     "failing_tenths": [
+      {
+       "band_lower": 0.6,
+       "n": 1020,
+       "mean_forecast": 0.642364,
+       "observed_rate": 0.698039,
+       "z": 3.709797,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "zero": {
+    "cagey": {
+     "events": 2560,
+     "fixtures": 1280,
+     "mean_forecast": 0.63206,
+     "observed": 0.629687,
+     "level_gap": 0.002372,
+     "brier": 0.217385,
+     "log_loss": 0.624874,
+     "intercept": 0.035524,
+     "slope": 0.906814,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 2560,
+     "fixtures": 1280,
+     "mean_forecast": 0.654342,
+     "observed": 0.629687,
+     "level_gap": 0.024655,
+     "brier": 0.223775,
+     "log_loss": 0.639875,
+     "intercept": 0.022703,
+     "slope": 0.774998,
+     "failing_tenths": [
+      {
+       "band_lower": 0.8,
+       "n": 305,
+       "mean_forecast": 0.837206,
+       "observed_rate": 0.760656,
+       "z": 3.621293,
+       "bar": 2.638257,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 2560,
+     "fixtures": 1280,
+     "mean_forecast": 0.631088,
+     "observed": 0.629687,
+     "level_gap": 0.0014,
+     "brier": 0.21726,
+     "log_loss": 0.624537,
+     "intercept": 0.017884,
+     "slope": 0.950943,
+     "failing_tenths": []
+    }
+   },
+   "plus": {
+    "cagey": {
+     "events": 10092,
+     "fixtures": 1556,
+     "mean_forecast": 0.616094,
+     "observed": 0.617618,
+     "level_gap": -0.001524,
+     "brier": 0.212352,
+     "log_loss": 0.613913,
+     "intercept": -0.011505,
+     "slope": 1.042605,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 10092,
+     "fixtures": 1556,
+     "mean_forecast": 0.641343,
+     "observed": 0.617618,
+     "level_gap": 0.023725,
+     "brier": 0.219183,
+     "log_loss": 0.629509,
+     "intercept": -0.090414,
+     "slope": 0.964441,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 396,
+       "mean_forecast": 0.363253,
+       "observed_rate": 0.282828,
+       "z": 3.327739,
+       "bar": 2.734369,
+       "fails": true
+      },
+      {
+       "band_lower": 0.8,
+       "n": 1016,
+       "mean_forecast": 0.833216,
+       "observed_rate": 0.769685,
+       "z": 5.432179,
+       "bar": 2.734369,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 10092,
+     "fixtures": 1556,
+     "mean_forecast": 0.614385,
+     "observed": 0.617618,
+     "level_gap": -0.003233,
+     "brier": 0.212496,
+     "log_loss": 0.614269,
+     "intercept": -0.031063,
+     "slope": 1.106934,
+     "failing_tenths": [
+      {
+       "band_lower": 0.3,
+       "n": 781,
+       "mean_forecast": 0.358682,
+       "observed_rate": 0.303457,
+       "z": 3.217878,
+       "bar": 2.69011,
+       "fails": true
+      }
+     ]
+    }
+   },
+   "plus_big": {
+    "cagey": {
+     "events": 2760,
+     "fixtures": 993,
+     "mean_forecast": 0.64983,
+     "observed": 0.658696,
+     "level_gap": -0.008866,
+     "brier": 0.213216,
+     "log_loss": 0.616111,
+     "intercept": 0.062741,
+     "slope": 0.964015,
+     "failing_tenths": []
+    },
+    "research": {
+     "events": 2760,
+     "fixtures": 993,
+     "mean_forecast": 0.690363,
+     "observed": 0.658696,
+     "level_gap": 0.031667,
+     "brier": 0.217645,
+     "log_loss": 0.627359,
+     "intercept": 0.03387,
+     "slope": 0.759512,
+     "failing_tenths": [
+      {
+       "band_lower": 0.8,
+       "n": 364,
+       "mean_forecast": 0.834102,
+       "observed_rate": 0.747253,
+       "z": 4.454399,
+       "bar": 2.638257,
+       "fails": true
+      }
+     ]
+    },
+    "M": {
+     "events": 2760,
+     "fixtures": 993,
+     "mean_forecast": 0.644541,
+     "observed": 0.658696,
+     "level_gap": -0.014155,
+     "brier": 0.213278,
+     "log_loss": 0.616224,
+     "intercept": 0.065991,
+     "slope": 0.999727,
+     "failing_tenths": []
+    }
+   }
+  },
+  "candidates": {},
+  "baselines": {
+   "cagey": {
+    "calibration": {
+     "bands": {
+      "minus_big": {
+       "judged": true,
+       "slope": 0.230288,
+       "base_slope": 0.277325,
+       "slope_ok": false,
+       "tenths_ok": false,
+       "level_gap": 0.033119,
+       "level_ok": true,
+       "passes": false
+      },
+      "minus": {
+       "judged": true,
+       "slope": 1.102111,
+       "base_slope": 1.201681,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": -0.007625,
+       "level_ok": true,
+       "passes": true
+      },
+      "zero": {
+       "judged": true,
+       "slope": 0.611716,
+       "base_slope": 0.648485,
+       "slope_ok": false,
+       "tenths_ok": false,
+       "level_gap": -0.006016,
+       "level_ok": true,
+       "passes": false
+      },
+      "plus": {
+       "judged": true,
+       "slope": 1.040853,
+       "base_slope": 1.096679,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": -0.004272,
+       "level_ok": true,
+       "passes": true
+      },
+      "plus_big": {
+       "judged": true,
+       "slope": 1.073496,
+       "base_slope": 1.102675,
+       "slope_ok": true,
+       "tenths_ok": true,
+       "level_gap": -0.006477,
+       "level_ok": true,
+       "passes": true
+      }
+     },
+     "passes": false
+    },
+    "picks": {
+     "picks": 1579,
+     "no_loss_rate": 0.788474,
+     "win_rate": 0.572514,
+     "mean_predicted_no_loss": 0.791068,
+     "return_per_bet": -0.023265,
+     "mean_odds": 1.332585,
+     "priced_from_m_share": 0.998733,
+     "no_loss_interval_95": {
+      "low": 0.760096,
+      "high": 0.816831
+     },
+     "return_interval_95": {
+      "low": -0.057037,
+      "high": 0.008722
+     },
+     "by_band": {
+      "minus": {
+       "picks": 122,
+       "no_loss_rate": 0.811475,
+       "mean_predicted_no_loss": 0.769671,
+       "return_per_bet": 0.055106
+      },
+      "minus_big": {
+       "picks": 15,
+       "no_loss_rate": 0.6,
+       "mean_predicted_no_loss": 0.726662,
+       "return_per_bet": -0.174128
+      },
+      "plus": {
+       "picks": 713,
+       "no_loss_rate": 0.795231,
+       "mean_predicted_no_loss": 0.796045,
+       "return_per_bet": -0.026933
+      },
+      "plus_big": {
+       "picks": 219,
+       "no_loss_rate": 0.794521,
+       "mean_predicted_no_loss": 0.774465,
+       "return_per_bet": 0.002528
+      },
+      "zero": {
+       "picks": 510,
+       "no_loss_rate": 0.776471,
+       "mean_predicted_no_loss": 0.798251,
+       "return_per_bet": -0.043523
+      }
+     }
+    }
+   },
+   "research": {
+    "calibration": {
+     "bands": {
+      "minus_big": {
+       "judged": true,
+       "slope": 0.2886,
+       "base_slope": 0.277325,
+       "slope_ok": true,
+       "tenths_ok": false,
+       "level_gap": 0.017275,
+       "level_ok": true,
+       "passes": false
+      },
+      "minus": {
+       "judged": true,
+       "slope": 0.796953,
+       "base_slope": 1.201681,
+       "slope_ok": false,
+       "tenths_ok": true,
+       "level_gap": -0.00473,
+       "level_ok": true,
+       "passes": false
+      },
+      "zero": {
+       "judged": true,
+       "slope": 0.148002,
+       "base_slope": 0.648485,
+       "slope_ok": false,
+       "tenths_ok": false,
+       "level_gap": -0.010534,
+       "level_ok": true,
+       "passes": false
+      },
+      "plus": {
+       "judged": true,
+       "slope": 0.702576,
+       "base_slope": 1.096679,
+       "slope_ok": false,
+       "tenths_ok": false,
+       "level_gap": 0.005337,
+       "level_ok": true,
+       "passes": false
+      },
+      "plus_big": {
+       "judged": true,
+       "slope": 0.698084,
+       "base_slope": 1.102675,
+       "slope_ok": false,
+       "tenths_ok": false,
+       "level_gap": 0.02837,
+       "level_ok": true,
+       "passes": false
+      }
+     },
+     "passes": false
+    },
+    "picks": {
+     "picks": 1579,
+     "no_loss_rate": 0.765674,
+     "win_rate": 0.552248,
+     "mean_predicted_no_loss": 0.806135,
+     "return_per_bet": -0.031518,
+     "mean_odds": 1.389893,
+     "priced_from_m_share": 0.977201,
+     "no_loss_interval_95": {
+      "low": 0.733775,
+      "high": 0.79333
+     },
+     "return_interval_95": {
+      "low": -0.071647,
+      "high": 0.001976
+     },
+     "by_band": {
+      "minus": {
+       "picks": 76,
+       "no_loss_rate": 0.802632,
+       "mean_predicted_no_loss": 0.772768,
+       "return_per_bet": 0.068248
+      },
+      "minus_big": {
+       "picks": 11,
+       "no_loss_rate": 0.636364,
+       "mean_predicted_no_loss": 0.736108,
+       "return_per_bet": -0.042836
+      },
+      "plus": {
+       "picks": 632,
+       "no_loss_rate": 0.792722,
+       "mean_predicted_no_loss": 0.810834,
+       "return_per_bet": -0.017628
+      },
+      "plus_big": {
+       "picks": 337,
+       "no_loss_rate": 0.771513,
+       "mean_predicted_no_loss": 0.814223,
+       "return_per_bet": -0.022271
+      },
+      "zero": {
+       "picks": 523,
+       "no_loss_rate": 0.726577,
+       "mean_predicted_no_loss": 0.801565,
+       "return_per_bet": -0.068521
+      }
+     }
+    }
+   },
+   "M": {
+    "gain_vs_cagey": {
+     "events": 14852,
+     "weeks": 32,
+     "log_loss_gain": -0.000322,
+     "interval": {
+      "low": -0.00123,
+      "high": 0.000501
+     },
+     "interval_95": {
+      "low": -0.00123,
+      "high": 0.000501
+     },
+     "brier_gain": -0.000129,
+     "brier_interval_95": {
+      "low": -0.000504,
+      "high": 0.000211
+     }
+    },
+    "gain_vs_research": {
+     "events": 14852,
+     "weeks": 32,
+     "log_loss_gain": 0.011639,
+     "interval": {
+      "low": 0.00457,
+      "high": 0.018464
+     },
+     "interval_95": {
+      "low": 0.00457,
+      "high": 0.018464
+     },
+     "brier_gain": 0.004885,
+     "brier_interval_95": {
+      "low": 0.002013,
+      "high": 0.007667
+     }
+    }
+   }
+  },
+  "ah_only_master": {
+   "picks": 1211,
+   "days": 147,
+   "no_loss_rate": 0.808423,
+   "win_rate": 0.586292,
+   "return_per_bet": -0.012538,
+   "mean_predicted_no_loss": 0.802593,
+   "mean_odds": 1.309114,
+   "priced_from_m_share": 1.0,
+   "no_loss_interval_95": {
+    "low": 0.778297,
+    "high": 0.837713
+   },
+   "return_interval_95": {
+    "low": -0.047371,
+    "high": 0.021646
+   },
+   "by_band": {
+    "minus": {
+     "picks": 92,
+     "no_loss_rate": 0.76087,
+     "return_per_bet": -0.021881
+    },
+    "minus_big": {
+     "picks": 6,
+     "no_loss_rate": 0.666667,
+     "return_per_bet": -0.047007
+    },
+    "plus": {
+     "picks": 563,
+     "no_loss_rate": 0.813499,
+     "return_per_bet": -0.013383
+    },
+    "plus_big": {
+     "picks": 127,
+     "no_loss_rate": 0.850394,
+     "return_per_bet": 0.049545
+    },
+    "zero": {
+     "picks": 423,
+     "no_loss_rate": 0.801418,
+     "return_per_bet": -0.027532
+    }
+   }
+  }
+ }
+}
