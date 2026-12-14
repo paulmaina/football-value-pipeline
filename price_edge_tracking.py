@@ -41,6 +41,7 @@ from typing import Dict, List, Optional
 import numpy as np
 import pandas as pd
 
+import championship_review
 import research_no_loss_review
 import research_rule_review
 
@@ -1407,6 +1408,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'research_no_loss_review': research_no_loss_review.review(root, archive, observations, records, clock),
         # Closing coverage (9 Dec 2026; reporting only): graded master and cagey picks of the last 7 days with a
         # Pinnacle close, CLOSING COVERAGE LOW under 80%.
+        # The Championship (included 14 Dec 2026, a direct release after a failed gate; report only): its graded
+        # picks beside every other league, CHAMPIONSHIP REVIEW DUE after 50 graded master picks.
+        'championship_review': championship_review.review({'cagey tier': tier, 'research list': graded,
+                                                           'master': new_master}),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'rejected_observation_files': rejected,
@@ -1713,6 +1718,7 @@ def report(summary: dict) -> str:
     fallback = summary.get('totals_line_fallback_review') or {}
     if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
         lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
+    lines += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
     coverage = summary.get('closing_coverage') or {}
     if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
         lines += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "
@@ -1760,6 +1766,7 @@ def report(summary: dict) -> str:
         lines.append('')
     lines += previous_master_report(summary)
     lines += lucky_report(summary)
+    lines += championship_review.lines(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))
     lines += research_no_loss_review.markdown(summary.get('research_no_loss_review'))
     import master_heads_up

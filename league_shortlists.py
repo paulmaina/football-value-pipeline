@@ -3,7 +3,7 @@
 The Championship (14 Dec 2026) is collected, forecast and reported like every league; whether its forecasts may enter
 the cagey tier, the value shortlist and the master (and so Lucky_Picks, which draws from the master only) is
 `shortlists` in championship_config.json, set by its release gate (scripts/championship_release_gate.py) and changed
-afterwards only by Paul. This module turns that switch into the v28 setting `excluded_leagues` (league display names):
+afterwards only by Paul ("included" since 14 Dec 2026, his direct release: the config's `release` block). This module turns that switch into the v28 setting `excluded_leagues` (league display names):
 price_edge_cagey_shortlist.load_settings reads it, build_shortlist removes those leagues' forecasts before any list is
 built, and the run summary records it, so a replay from the summary reproduces the run. Selection, ranking, market
 rules (Asian handicap only since 14 Dec 2026) are untouched: an excluded league's rows never reach them.

@@ -141,8 +141,9 @@ their own leagues), so this scores no locked data. Pass: pooled slope 0.90-1.10 
 probability tenth with 30 or more matches more than 5 points off. Both research and cagey must pass for the
 league to feed the lists.
 
-**Result: FAIL. The Championship is collected, forecast and reported, but kept out of the cagey tier, the value
-shortlist, the master and Lucky_Picks** (`championship_config.json` `shortlists` "excluded").
+**Result: FAIL. The Championship was collected, forecast and reported, but kept out of the cagey tier, the value
+shortlist, the master and Lucky_Picks** (`championship_config.json` `shortlists` "excluded") until Paul included it
+the same day (below).
 
 | Tier | Matches | Mean forecast | Observed | Slope | Bands > 5 pts off | Passes |
 | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -168,6 +169,30 @@ the release gate); or keep it excluded. Including it in every list is switching 
 `championship_config.json`; the run summary records `excluded_leagues` while it is excluded, so replays keep the
 rule each run used. Full tables per line band: `evaluation/championship_gate/report.md`; events: `events.csv.gz`;
 figures: `results.json`.
+
+### Included (14 Dec 2026, Paul's direct release)
+
+Paul included the Championship in every list the same day, a deliberate exception to the release gate (as the
+24 Nov 2026 odds floor was): `championship_config.json` `shortlists` "included", with the decision in its `release`
+block; the gate's `result` stays as scored (FAIL). Why: the eight existing leagues' research model would fail the
+same gate (AH no-loss slope about 0.76, slope 0.39 on quoted main lines; `evaluation/research_calibration_fix/`),
+so the Championship joins on the same terms as every other domestic league. With real FotMob features its research
+slope on the gate's matches is 0.733 with 9 bands off (`evaluation/research_calibration_fix/championship_baseline.md`).
+
+- It takes part in the cagey tier, the value shortlist, the master (research fills included) and Lucky_Picks
+  exactly like the other domestic leagues: same rules, odds window (above 1.20, at most 2.00), Asian handicap
+  markets and ranking. There is no Championship-specific rule.
+- Runs from the release record no `excluded_leagues`; the runs made while it was excluded (from 14 Dec 2026) recorded
+  it and replay without the Championship's rows under their own settings. `scripts/championship_inclusion_check.py`
+  replays them and dry-runs the latest stored inputs (`evaluation/championship_inclusion/report.md`); the pinned
+  replay is `tests/test_championship_inclusion.py` (byte for byte on Linux).
+- The readable league file and workbook tab show the lists and the master's verdict for its fixtures as for every
+  league.
+- Monitoring, report only: the weekly price-edge report has a Championship section (`championship_review.py`):
+  graded cagey, research and master picks, no-loss hit rate against predicted and flat-stake return at the recorded
+  Pinnacle price, beside every other league combined. Once 50 Championship master picks are graded it says
+  CHAMPIONSHIP REVIEW DUE at the top (`championship_config.json` `review`). Nothing switches automatically; taking it
+  out again is setting `shortlists` to "excluded".
 
 ## 6. Outputs
 

@@ -1,0 +1,227 @@
+"""Championship included (Paul, 14 Dec 2026; a direct release): the two checks run before merging.
+
+1. Replay (--replay): every archived run generated from 14 Dec 2026 is rebuilt with today's code and config from its
+   own recorded settings (price_edge_cagey_shortlist.REPLAY_SETTINGS, as workflow_checks replays a run) and its frozen
+   predictions: the value shortlist, the cagey tier and the master (master_shortlist.refresh into a scratch folder).
+   Each is written as the forecast run writes it and compared byte for byte with the archived file. A run that
+   recorded `excluded_leagues` replays without its Championship rows whatever championship_config.json says now.
+2. Dry run (--dry-run): the latest stored inputs (football_output_v2/raw: the run's predictions and summary) rebuilt
+   at the run's clock under today's settings (price_edge_cagey_shortlist.load_settings, so the Championship is
+   included), no request and nothing written outside the output folder: how many Championship fixtures are forecast
+   and how many reach the cagey tier, the value shortlist, the master and Lucky_Picks, beside the same run replayed
+   under its own recorded settings.
+
+Report only; it writes `report.md` and `results.json` to --output.
+
+    python scripts/championship_inclusion_check.py --replay --dry-run --output evaluation/championship_inclusion
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import io
+import json
+import sys
+import tempfile
+import warnings
+from pathlib import Path
+
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+
+OUTPUT = REPO / 'football_output_v2'
+SNAPSHOTS = OUTPUT / 'performance' / 'snapshots'
+SINCE = '2026-12-14T00:00:00+00:00'
+LEAGUE = 'Championship'
+RECORDED, TODAY = 'recorded settings', "today's settings"
+FILES = {'value shortlist': 'shortlist.csv', 'cagey tier': 'cagey_tier_shortlist.csv',
+         'master': 'master_shortlist.csv'}
+
+
+def recorded_settings(summary: dict) -> dict:
+    import price_edge_cagey_shortlist as v28
+    return {**{k: summary.get(k) for k in v28.REPLAY_SETTINGS},
+            'price_edge_execution_version': summary.get('price_edge_execution_version', 1),
+            'shortlist_lookahead_hours': summary['shortlist_lookahead_hours']}
+
+
+def build(predictions: pd.DataFrame, summary: dict, settings: dict):
+    """(value shortlist, decisions, cagey tier, master frame, lucky picks, build summary) at the run's clock."""
+    import master_shortlist as ms
+    import narrow_margin
+    import price_edge_cagey_shortlist as v28
+    from performance_tracking import utc
+    model = narrow_margin.load(summary['cagey_model_version']) if summary.get('cagey_model_version') else None
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore')
+        shortlist, decisions, built = v28.build_shortlist(
+            predictions, utc(summary['generated_at_utc']), None, summary.get('quote_execution_policy'),
+            settings=settings, model=model)
+        tier = v28.cagey_tier_list(decisions, summary.get('cagey_tier_labels_version'))
+        run = copy.deepcopy(summary)
+        with tempfile.TemporaryDirectory() as tmp:
+            frame = ms.refresh(decisions, tmp, run, predictions)
+            master = (Path(tmp) / ms.FILE).read_bytes() if (Path(tmp) / ms.FILE).exists() else None
+            lucky_path = Path(tmp) / 'lucky_picks.csv'
+            lucky = pd.read_csv(lucky_path) if lucky_path.exists() else pd.DataFrame()
+    return shortlist, decisions, tier, frame, master, lucky, built
+
+
+def csv_bytes(frame: pd.DataFrame) -> bytes:
+    buffer = io.StringIO()
+    frame.to_csv(buffer, index=False, lineterminator='\n')
+    return buffer.getvalue().encode('utf-8')
+
+
+def same_values(stored: bytes, built: bytes, tol: float = 1e-7) -> bool:
+    """The same file up to floating-point noise and line endings: equal columns, rows and text cells, numbers equal to
+    an absolute 1e-7 (gap columns are in points, so 1e-9 in probability). The archived files were written on Linux runners; a Windows replay differs in the last digits of
+    some floats (BLAS, the fits' optimiser) and writes CRLF, so byte identity is asserted on Linux only (tests)."""
+    import numpy as np
+    a = pd.read_csv(io.BytesIO(stored), low_memory=False, dtype=str, keep_default_na=False)
+    b = pd.read_csv(io.BytesIO(built), low_memory=False, dtype=str, keep_default_na=False)
+    if list(a.columns) != list(b.columns) or a.shape != b.shape:
+        return False
+    for column in a.columns:
+        x, y = a[column], b[column]
+        if x.equals(y):
+            continue
+        nx, ny = pd.to_numeric(x, errors='coerce'), pd.to_numeric(y, errors='coerce')
+        text = nx.isna() | ny.isna()
+        if not x[text].equals(y[text]) or not np.allclose(nx[~text], ny[~text], rtol=0, atol=tol):
+            return False
+    return True
+
+
+def runs_since(since: str = SINCE):
+    out = []
+    for path in SNAPSHOTS.glob('*/selection_summary.json'):
+        summary = json.loads(path.read_text(encoding='utf-8'))
+        if pd.Timestamp(summary.get('generated_at_utc', '1970-01-01T00:00:00Z')) >= pd.Timestamp(since):
+            out.append((summary['generated_at_utc'], path.parent, summary))
+    return [(folder, summary) for _, folder, summary in sorted(out, key=lambda x: x[0])]
+
+
+def replay(since: str = SINCE) -> list:
+    rows = []
+    for folder, summary in runs_since(since):
+        predictions = pd.read_csv(folder / 'predictions.csv', low_memory=False)
+        shortlist, _, tier, _, master, _, _ = build(predictions, summary, recorded_settings(summary))
+        built = {'value shortlist': csv_bytes(shortlist), 'cagey tier': csv_bytes(tier), 'master': master}
+        row = {'snapshot': folder.name, 'generated_at_utc': summary['generated_at_utc'],
+               'excluded_leagues': summary.get('excluded_leagues'),
+               'championship_forecasts': int(predictions['league'].eq(LEAGUE).sum()) if 'league' in predictions else 0,
+               'files': {}}
+        for name, file in FILES.items():
+            path = folder / file
+            stored = path.read_bytes() if path.exists() else None
+            same = stored is not None and built[name] is not None
+            row['files'][name] = {'stored': stored is not None, 'byte_identical': same and stored == built[name],
+                                  'same_values': same and same_values(stored, built[name])}
+        rows.append(row)
+    return rows
+
+
+def counts(predictions, shortlist, decisions, tier, frame, lucky) -> dict:
+    is_c = lambda f: f['league'].eq(LEAGUE) if len(f) and 'league' in f else pd.Series(dtype=bool)
+    fixtures = lambda f: int(f.loc[is_c(f), ['home_team', 'away_team', 'kickoff_utc']].drop_duplicates().shape[0]) \
+        if len(f) and is_c(f).any() else 0
+    chosen = frame.loc[frame.new_master_decision.eq('SHORTLISTED')] if frame is not None and len(frame) \
+        and 'new_master_decision' in frame else pd.DataFrame()
+    research = chosen.loc[chosen.in_value_shortlist.astype(str).eq('True') & ~chosen.in_cagey_tier.astype(str).eq(
+        'True')] if len(chosen) else chosen
+    return {'forecast_fixtures': fixtures(predictions),
+            'priced_offers': int(is_c(decisions).sum()) if len(decisions) else 0,
+            'cagey_tier_fixtures': fixtures(tier), 'value_shortlist_fixtures': fixtures(shortlist),
+            'master_picks': int(is_c(chosen).sum()) if len(chosen) else 0,
+            'master_research_fills': int(is_c(research).sum()) if len(research) else 0,
+            'lucky_picks': int(is_c(lucky).sum()) if len(lucky) else 0,
+            'all_leagues': {'forecast_fixtures': int(predictions[['home_team', 'away_team', 'kickoff_utc']]
+                                                     .drop_duplicates().shape[0]) if len(predictions) else 0,
+                            'master_picks': int(len(chosen)), 'lucky_picks': int(len(lucky))}}
+
+
+def dry_run(raw: Path = OUTPUT / 'raw') -> dict:
+    import price_edge_cagey_shortlist as v28
+    summary = json.loads((raw / 'conservative_bet_summary.json').read_text(encoding='utf-8'))
+    predictions = pd.read_csv(raw / 'all_leagues_predictions.csv', low_memory=False)
+    today = {**v28.load_settings(), 'shortlist_lookahead_hours': summary['shortlist_lookahead_hours']}
+    out = {'generated_at_utc': summary['generated_at_utc'], 'recorded_excluded_leagues': summary.get('excluded_leagues'),
+           'today_excluded_leagues': today.get('excluded_leagues')}
+    for name, settings in ((RECORDED, recorded_settings(summary)), (TODAY, today)):
+        shortlist, decisions, tier, frame, _, lucky, built = build(predictions, summary, settings)
+        out[name] = {**counts(predictions, shortlist, decisions, tier, frame, lucky),
+                     'summary_records_excluded_leagues': 'excluded_leagues' in built,
+                     'excluded_league_fixtures': built.get('excluded_league_fixtures')}
+    return out
+
+
+def report(result: dict) -> str:
+    lines = ['# Championship included: replay and dry run', '',
+             'Report only. Written by `scripts/championship_inclusion_check.py` with the release applied '
+             '(`championship_config.json` `shortlists` "included").', '']
+    if 'replay' in result:
+        lines += ['## Replay of the archived runs since 14 Dec 2026', '',
+                  "Each run rebuilt from its own recorded settings and frozen predictions with today's code and "
+                  'config, written as the forecast run writes it and compared byte for byte with the archived file. '
+                  f"Replayed on {result.get('platform', 'an unrecorded platform')}: the archived files were written on "
+                  'Linux runners, and a Windows replay differs only in the last digits of some floats (BLAS) and in '
+                  'line endings, so there the table says "same values"; byte identity on Linux is asserted by '
+                  '`tests/test_championship_inclusion.py` on the pinned runs (Ubuntu CI).',
+                  '', '| run (UTC) | snapshot | recorded excluded_leagues | Championship forecasts | value shortlist | '
+                  'cagey tier | master |', '|---|---|---|---|---|---|---|']
+        for r in result['replay']:
+            cell = lambda f: (('byte-identical' if f['byte_identical'] else 'same values (floats to 1e-7)'
+                               if f['same_values'] else 'DIFFERS') if f['stored'] else 'not stored')
+            lines.append(f"| {r['generated_at_utc'][:16].replace('T', ' ')} | {r['snapshot']} | "
+                         f"{', '.join(r['excluded_leagues'] or []) or 'none'} | {r['championship_forecasts']} | "
+                         + ' | '.join(cell(r['files'][n]) for n in FILES) + ' |')
+        lines.append('')
+    if 'dry_run' in result:
+        d = result['dry_run']
+        lines += ['## Dry run on the latest stored inputs', '',
+                  f"Run of {d['generated_at_utc'][:16].replace('T', ' ')} UTC (`football_output_v2/raw`), rebuilt at "
+                  "its own clock without any request, under the settings it recorded and under today's settings "
+                  f"(excluded leagues: recorded {d['recorded_excluded_leagues'] or 'none'}, today "
+                  f"{d['today_excluded_leagues'] or 'none'}).", '',
+                  "| Championship | recorded settings | today's settings |", '|---|---|---|']
+        keys = (('forecast fixtures', 'forecast_fixtures'), ('priced offers (decision rows)', 'priced_offers'),
+                ('fixtures on the cagey tier', 'cagey_tier_fixtures'),
+                ('fixtures on the value shortlist', 'value_shortlist_fixtures'), ('master picks', 'master_picks'),
+                ('of which research fills', 'master_research_fills'), ('Lucky_Picks', 'lucky_picks'))
+        for label, key in keys:
+            lines.append(f"| {label} | {d[RECORDED][key]} | {d[TODAY][key]} |")
+        for label, key in (('all leagues: master picks', 'master_picks'), ('all leagues: Lucky_Picks', 'lucky_picks')):
+            lines.append(f"| {label} | {d[RECORDED]['all_leagues'][key]} | "
+                         f"{d[TODAY]['all_leagues'][key]} |")
+        lines.append(f"| run summary records excluded_leagues | {d[RECORDED]['summary_records_excluded_leagues']} | "
+                     f"{d[TODAY]['summary_records_excluded_leagues']} |")
+        lines.append('')
+    return '\n'.join(lines) + '\n'
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--replay', action='store_true')
+    parser.add_argument('--dry-run', action='store_true')
+    parser.add_argument('--since', default=SINCE)
+    parser.add_argument('--output', type=Path, required=True)
+    args = parser.parse_args(argv)
+    import platform
+    result = {'platform': f'{platform.system()} (Python {platform.python_version()})'}
+    if args.replay:
+        result['replay'] = replay(args.since)
+    if args.dry_run:
+        result['dry_run'] = dry_run()
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / 'results.json').write_text(json.dumps(result, indent=1, sort_keys=True) + '\n', encoding='utf-8',
+                                              newline='\n')
+    (args.output / 'report.md').write_text(report(result), encoding='utf-8', newline='\n')
+    print(report(result))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
