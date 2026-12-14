@@ -1,17 +1,16 @@
-"""The master market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 1): a candidate, not live.
+"""The master market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11): live 7-14 Dec 2026, retired by the
+Asian-handicap-only master (14 Dec 2026).
 
-10 Asian handicap and 5 home win / away win / 1X / X2 picks, filled across groups only with safe or fill picks, behind
-master_shortlist_config.json `market_ratio` ("off" live: every output byte-identical)."""
+10 Asian handicap and 5 home win / away win / 1X / X2 picks, filled across groups only with safe or fill picks. The
+selection stays for replaying the runs it made (from the rule each recorded) and for the completed offline studies
+(rule frozen in evaluation/master_market_ratio/rule.json); the live config no longer carries it."""
 from __future__ import annotations
 
-import contextlib
 import json
 import random
-import tempfile
 import unittest
 import warnings
 from pathlib import Path
-from unittest import mock
 
 import pandas as pd
 
@@ -19,7 +18,8 @@ import master_reconciliation as mr
 import master_shortlist as ms
 
 TOL = 1e-9
-RULE = ms.load_config()['market_ratio_rule']
+RULE_FILE = Path(__file__).resolve().parents[1] / 'evaluation' / 'master_market_ratio' / 'rule.json'
+RULE = {k: v for k, v in json.loads(RULE_FILE.read_text(encoding='utf-8')).items() if k != 'note'}
 
 
 def offer(match, group, no_loss, profit=None, odds=1.6, line=0.5, market=None, **extra):
@@ -57,23 +57,24 @@ def summary(rows):
 
 
 class RuleTest(unittest.TestCase):
-    def test_the_committed_switch_is_on_and_the_rule_is_written(self):
-        # Released by Paul on 7 Dec 2026 (ratio_release); rolling back is market_ratio "off".
+    def test_retired_from_the_live_config_and_frozen_for_the_studies(self):
+        # Retired by the Asian-handicap-only master (Paul, 14 Dec 2026): no switch, no rule, no rollback rule live.
         config = ms.load_config()
-        self.assertEqual(config['market_ratio'], 'on')
-        self.assertEqual(ms.market_ratio(), RULE)
+        for key in ('market_ratio', 'market_ratio_rule', 'ratio_release'):
+            self.assertNotIn(key, config)
+        self.assertFalse(hasattr(ms, 'market_ratio'))
+        import sys
+        sys.path.insert(0, str(RULE_FILE.parents[2] / 'scripts'))
+        try:
+            import master_ratio_backtest as mrb
+        finally:
+            sys.path.pop(0)
+        self.assertEqual(mrb.rule(), RULE)
         self.assertEqual(RULE['version'], mr.RATIO_VERSION)
         self.assertEqual(RULE['slots'], {'asian_handicap': 10, 'other': 5})
         self.assertEqual(RULE['cross_fill_tiers'], ['safe', 'fill'])
         self.assertIn('Paul, 7 Dec 2026', RULE['decided'])
         self.assertEqual(sum(RULE['slots'].values()), mr.load_config()['target_fixtures'])
-
-    def test_switch_values(self):
-        for value, expected in (('on', RULE), ('off', None)):
-            with switched_ratio(value):
-                self.assertEqual(ms.market_ratio(), expected)
-        with switched_ratio('maybe'), self.assertRaises(ValueError):
-            ms.market_ratio()
 
     def test_groups(self):
         for market in ('Asian Handicap Home +0.00', 'Asian Handicap Away -0.50', 'Asian Handicap Home +0.50',
@@ -262,76 +263,46 @@ class IneligibleMarketTest(unittest.TestCase):
         self.assertEqual(rows[0]['new_master_reason'], 'not nominated by either list')
 
 
-@contextlib.contextmanager
-def switched_ratio(value, live='previous', drop=False):
-    """The committed master config with live set and market_ratio set to `value` (or removed: the config before the
-    ratio existed)."""
-    config = json.loads(ms.CONFIG.read_text(encoding='utf-8'))
-    config['live'] = live
-    if drop:
-        config.pop('market_ratio')
-        config.pop('market_ratio_rule')
-    else:
-        config['market_ratio'] = value
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / 'master_shortlist_config.json'
-        path.write_text(json.dumps(config), encoding='utf-8')
-        with mock.patch.object(ms, 'CONFIG', path):
-            yield
-
-
-class LivePathTest(unittest.TestCase):
-    """On a real frozen forecast: the switch "off" writes exactly the files of a config without the ratio; "on" records
-    its version, columns and summary and replays from what the run recorded."""
+class ReplayTest(unittest.TestCase):
+    """On a real frozen forecast: a ratio run (7-14 Dec 2026) records its version, columns and rule and replays from
+    what it recorded; without a recorded rule the replay is the plain previous master."""
 
     @classmethod
     def setUpClass(cls):
         from test_master_reconciliation import production_run
         cls.predictions, cls.decisions, cls.summary = production_run()
 
-    def refresh(self, **switch):
-        with tempfile.TemporaryDirectory() as tmp, switched_ratio(**switch), warnings.catch_warnings():
+    def live(self, **kwargs):
+        run = json.loads(json.dumps(self.summary))
+        with warnings.catch_warnings():
             warnings.simplefilter('ignore')
-            run = json.loads(json.dumps(self.summary))
-            ms.refresh(self.decisions, tmp, run, self.predictions)
-            files = {p.name: p.read_bytes() for p in sorted(Path(tmp).iterdir())}
-        return files, run
+            return ms.previous_live(self.decisions, run.get('generated_at_utc'), self.predictions,
+                                    run.get('cagey_model_version'), ms.cagey_settings(run), None, **kwargs), run
 
-    def test_switch_off_is_byte_identical(self):
-        before, run_before = self.refresh(value=None, drop=True)
-        after, run_after = self.refresh(value='off')
-        self.assertEqual(before, after)
-        self.assertEqual(json.dumps(run_before, sort_keys=True, default=str),
-                         json.dumps(run_after, sort_keys=True, default=str))
-        self.assertNotIn('market_ratio', run_after['master_shortlist'])
-        self.assertNotIn('market_ratio_group', after[ms.FILE].split(b'\n', 1)[0].decode())
-
-    def test_switch_on_records_the_ratio_and_replays(self):
-        files, run = self.refresh(value='on')
-        info = run['master_shortlist']
+    def test_a_ratio_run_replays_from_its_recorded_rule(self):
+        (frame, info), run = self.live(ratio=RULE)
+        info = json.loads(json.dumps(info, default=str))
         self.assertEqual(info['version'], ms.VERSION_RATIO_LIVE)
         self.assertEqual(info['rule'], mr.VERSION)
         self.assertTrue(ms.is_previous_live(info))
+        self.assertFalse(ms.recorded_ah_only(info))
         self.assertEqual(info['market_ratio']['version'], mr.RATIO_VERSION)
         self.assertEqual(ms.recorded_ratio(info), {k: RULE[k] for k in ('version', 'slots', 'cross_fill_tiers')})
-        import io
-        written = pd.read_csv(io.BytesIO(files[ms.FILE]), low_memory=False)
-        at = list(written.columns).index('new_master_version') + 1
-        self.assertEqual(list(written.columns[at:at + len(mr.RATIO_COLUMNS)]), mr.RATIO_COLUMNS)
-        chosen = written.loc[written.new_master_decision.eq('SHORTLISTED')]
+        at = list(frame.columns).index('new_master_version') + 1
+        self.assertEqual(list(frame.columns[at:at + len(mr.RATIO_COLUMNS)]), mr.RATIO_COLUMNS)
+        chosen = frame.loc[frame.new_master_decision.eq('SHORTLISTED')]
         self.assertTrue(chosen.market_ratio_slot.isin(mr.RATIO_GROUPS).all())
         self.assertTrue(chosen.new_master_version.eq(ms.VERSION_RATIO_LIVE).all())
-        # The replay check's path: the run's recorded rule gives the same file.
-        replayed, replayed_info = ms.previous_live(self.decisions, run.get('generated_at_utc'), self.predictions,
-                                                   run.get('cagey_model_version'), ms.cagey_settings(run), None,
-                                                   ms.recorded_ratio(info))
-        self.assertTrue(ms.matches_new(written, replayed))
+        (replayed, replayed_info), _ = self.live(ratio=ms.recorded_ratio(info))
+        self.assertTrue(ms.matches_new(frame, replayed))
         self.assertEqual(json.loads(json.dumps(replayed_info, default=str)), info)
-        # Without the recorded rule (a run that ran with the switch off) the replay is the plain previous master.
-        plain, plain_info = ms.previous_live(self.decisions, run.get('generated_at_utc'), self.predictions,
-                                             run.get('cagey_model_version'), ms.cagey_settings(run))
+        (plain, plain_info), _ = self.live()
         self.assertNotIn('market_ratio', plain_info)
         self.assertEqual(plain_info['version'], ms.VERSION_PREVIOUS_LIVE)
+
+    def test_the_ratio_and_asian_handicap_only_exclude_each_other(self):
+        with self.assertRaises(ValueError):
+            self.live(ratio=RULE, ah_only=True)
 
 
 if __name__ == '__main__':

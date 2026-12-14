@@ -16,6 +16,7 @@ from conservative_bet_filter import build_conservative_shortlist
 from format_football_output import main as format_main
 from performance_tracking import capture,review,verified_record,write_json
 from test_conservative_bet_filter import fixture,NOW
+from test_price_edge_shortlist import ah_pair
 from test_graded_candidates import sample_report
 from forecast_fixtures import history,tuning,ToyModel
 from workflow_checks import raw_check,report_check
@@ -38,6 +39,8 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
             row['price_edge_quotes']=json.dumps([
                 {'bookmaker':'Pinnacle','market':'h2h','market_key':'h2h','point':None,'last_update_utc':stamp,
                  'prices':{'home':1.9,'draw':3.5,'away':4.4}}])
+            # A Pinnacle Asian handicap pair: since 14 Dec 2026 the lists and the master take Asian handicap lines only.
+            row['asian_handicap_offers']=json.dumps(ah_pair(0.5,1.30,3.6,stamp=stamp,key='spreads'))
             frames[key]=pd.DataFrame([row])
             match={'id':i+1,'status':'FINISHED','utcDate':row['kickoff_utc'],
                 'homeTeam':{'name':row['home_team']},'awayTeam':{'name':row['away_team']},
@@ -78,23 +81,27 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 summary = json.loads((raw/'conservative_bet_summary.json').read_text())
                 self.assertEqual(summary['selection_policy_version'], '48h-ah-price-edge-cagey-v28')
                 self.assertTrue(summary['cagey_correction_enabled'] and summary['cagey_tier_enabled'])
-                self.assertTrue({'Home win','Away win','Double Chance 1X','Double Chance X2'}.issubset(summary['eligible_markets']))
-                for excluded in ('Draw', 'Double Chance 12', 'Over 1.5'):
+                # Asian handicap only since 14 Dec 2026: both lists nominate Asian handicap lines only.
+                self.assertTrue(summary['eligible_markets'])
+                self.assertTrue(all(m.startswith('Asian Handicap ') for m in summary['eligible_markets']))
+                for excluded in ('Home win', 'Away win', 'Double Chance 1X', 'Double Chance X2', 'Draw',
+                                 'Double Chance 12', 'Over 1.5'):
                     self.assertNotIn(excluded,summary['eligible_markets'])
                 self.assertEqual(summary.get('value_rule'), 'local-research-no-loss-120-200-v1')  # Phase 12 A4, 8 Dec 2026
                 # The pipeline writes the master shortlist beside the other lists and records it in the summary.
                 # Since 28 Nov 2026 (live "previous") the live master_shortlist.csv is the previous master (rule
                 # master-new-fill-rule-v4; every nominated offer, its picks SHORTLISTED, one per match, at most 15),
-                # the only master list: no shadow file of any kind. Since 7 Dec 2026 with the market ratio (10 Asian
-                # handicap / 5 other picks, version master-market-ratio-v1-live-v19, the rule recorded in the summary).
+                # the only master list: no shadow file of any kind. Since 14 Dec 2026 on Asian handicap lines only
+                # (version master-asian-handicap-only-v1-live-v20; the market ratio of 7-14 Dec 2026 is retired).
                 live = pd.read_csv(raw/'master_shortlist.csv')
                 import master_shortlist
-                self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_RATIO_LIVE)
+                self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_AH_LIVE)
                 self.assertEqual(summary['master_shortlist']['rule'], 'master-new-fill-rule-v4')
-                self.assertEqual(summary['master_shortlist']['market_ratio']['slots'],
-                                 {'asian_handicap': 10, 'other': 5})
-                self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_RATIO_LIVE).all())
+                self.assertNotIn('market_ratio', summary['master_shortlist'])
+                self.assertIn('asian_handicap_only', summary['master_shortlist'])
+                self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_AH_LIVE).all())
                 picks_live = live.loc[live.new_master_decision.eq('SHORTLISTED')]
+                self.assertTrue(picks_live.market.str.startswith('Asian Handicap ').all())
                 self.assertEqual(len(picks_live), summary['master_shortlist']['ranked_fixtures'])
                 self.assertEqual(len(picks_live[['league','home_team','away_team','kickoff_utc']].drop_duplicates()),
                                  len(picks_live))
@@ -107,7 +114,7 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 self.assertFalse((raw/'master_shortlist_old.csv').exists())
                 self.assertNotIn('master_shortlist_old', summary)
                 self.assertNotIn('Over 1.5', summary['eligible_markets'])
-                self.assertEqual(set(picks.market),{'Home win'})
+                self.assertEqual(set(picks.market),{'Asian Handicap Home +0.50'})
                 self.assertEqual(set(picks.bookmaker),{'Pinnacle'})
                 self.assertIn('Asian Handicap Home +0.00', summary['eligible_markets'])
                 self.assertEqual(format_main(['--root-dir',str(root)]),0)

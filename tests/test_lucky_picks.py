@@ -247,7 +247,7 @@ class RefreshTest(unittest.TestCase):
         self.assertEqual(len(lucky), min(6, len(ranked)))
         self.assertTrue(set(zip(lucky.home_team, lucky.market)) <= set(zip(ranked.home_team, ranked.market)))
         info = json.loads(files[lp.SUMMARY_FILE])
-        self.assertEqual(info['seed'], lp.seed(run['generated_at_utc'], ms.VERSION_PREVIOUS_LIVE))
+        self.assertEqual(info['seed'], lp.seed(run['generated_at_utc'], ms.VERSION_AH_LIVE))  # the live master
         # The reports check: drawn again from the written master, the same picks.
         import workflow_checks
         with tempfile.TemporaryDirectory() as tmp:

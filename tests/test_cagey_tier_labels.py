@@ -49,7 +49,9 @@ class ProductionCageyRowsTest(unittest.TestCase):
     def test_production_rule_and_research_value_rule_are_exercised(self):
         self.assertEqual(self.summary['cagey_tier']['rule_version'], v28.TIER_RULE_MARKET_BASIS_120)
         self.assertIn(self.summary['value_rule'], v28.PROFIT_RULES)
-        self.assertGreaterEqual(len(self.picks), 2)
+        # One pick per fixture and market group; since 14 Dec 2026 Asian handicap lines only, so one here.
+        self.assertEqual(len(self.picks), 1)
+        self.assertTrue(self.picks.market.str.startswith('Asian Handicap ').all())
 
     def test_cagey_rows_carry_the_cagey_tiers_own_probabilities(self):
         assert_own_probabilities(self, self.picks)

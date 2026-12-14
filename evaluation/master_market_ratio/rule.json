@@ -1,0 +1,22 @@
+{
+  "note": "Frozen copy of master_shortlist_config.json market_ratio_rule, moved here when the market ratio was retired by the Asian-handicap-only master (Paul, 14 Dec 2026; docs/plan.md Decisions). Read only by the completed offline studies of Phases 11-13 (scripts/master_ratio_backtest.rule); ratio runs replay from the rule their own summary records.",
+  "version": "master-market-ratio-v1",
+  "decided": "Paul, 7 Dec 2026 (docs/plan.md, Decisions: Master market ratio release; Phase 11 step 2b): released live, a deliberate exception to the release gate, chosen for market variety.",
+  "switch": "market_ratio: \"on\" (live since 7 Dec 2026) = the previous master's picks chosen by master_reconciliation.select_ratio with this rule, recorded as master-market-ratio-v1-live-v19 with the rule in the summary's market_ratio section; \"off\" = rolled back: the previous master exactly as before (master-new-fill-rule-v4-live-v18), every output byte-identical to the output before the ratio existed.",
+  "slots": {
+    "asian_handicap": 10,
+    "other": 5
+  },
+  "groups": {
+    "asian_handicap": "any Asian handicap line (0, -0.5 and +0.5 included)",
+    "other": "Home win, Away win, Double Chance 1X and Double Chance X2",
+    "ineligible": "any other market a list nominates (Over 1.5, for example): not eligible under the ratio; counted in the summary (market_ratio.ineligible_market_offers)"
+  },
+  "unchanged": "Everything else is today's master (master-new-fill-rule-v4, master_reconciliation_config.json): the cagey tier's and value shortlist's nominations only, one pick per match, the odds window, the double-chance limit (1X and X2 only), the tiers (safe, fill, risky fill), the ranking and the timing checks.",
+  "filling": "1. Candidates: for each group, each match's best offer among that group's offers by today's three steps restricted to the group (safe by no-loss, else fill by chance of profit, else risky fill). 2. Today's ranking: every candidate in today's order (step, then no-loss or chance of profit to 9 decimals, then higher odds, kickoff, league, teams, market, side, line). 3. Walk the ranking once: a candidate takes a slot of its own group while the group has room and its match has no pick yet, so a match whose best offer lands in a full group is considered with its best offer in the other group, at that offer's own place in the ranking. 4. If one group still has empty slots, walk again and fill them with unused matches' candidates of the other group whose tier is in cross_fill_tiers. Slots still empty stay empty, with the reason in the summary. Picks are ranked in today's order.",
+  "cross_fill_tiers": [
+    "safe",
+    "fill"
+  ],
+  "good_enough": "A pick may fill the other group's slots only if it qualifies under today's master as safe or fill tier, never risky fill. A risky-fill pick may still take a slot of its own group, as today."
+}

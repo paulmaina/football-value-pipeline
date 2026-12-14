@@ -49,8 +49,12 @@ LISTS = ('today', 'ratio')
 LIST_NAMES = {'today': "today's master (master-new-fill-rule-v4)", 'ratio': 'ratio master (master-market-ratio-v1)'}
 
 
+RULE_FILE = ROOT / 'evaluation' / 'master_market_ratio' / 'rule.json'
+
+
 def rule() -> dict:
-    return ms.load_config()['market_ratio_rule']
+    """The ratio rule as it was live (7-14 Dec 2026), frozen beside this study when the ratio was retired."""
+    return {k: v for k, v in json.loads(RULE_FILE.read_text(encoding='utf-8')).items() if k != 'note'}
 
 
 def market_kind(market: str) -> str:

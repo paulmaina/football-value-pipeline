@@ -377,7 +377,8 @@ def _raw_check(raw):
                     pd.read_csv(raw/'all_leagues_predictions.csv', low_memory=False),
                     summary.get('cagey_model_version'), master_shortlist.cagey_settings(summary),
                     master_heads_up.recorded(summary),  # the run's frozen heads-up inputs (display only)
-                    master_shortlist.recorded_ratio(live_info))  # the market ratio, only if the run recorded it
+                    master_shortlist.recorded_ratio(live_info),  # the market ratio, only if the run recorded it
+                    ah_only=master_shortlist.recorded_ah_only(live_info))  # Asian handicap lines only (14 Dec 2026)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:

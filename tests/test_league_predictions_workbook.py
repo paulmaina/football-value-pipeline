@@ -29,14 +29,16 @@ MASTER = ['Rank', 'Kickoff (EAT)', 'League', 'Match', 'Bet', 'Price', 'Tier', 'C
 TAIL = ['Quote time (EAT)', 'Re-check price before betting']
 LISTS = ['Kickoff (EAT)', 'League', 'Match', 'Bet', 'Price', 'Chance of no loss', 'Chance of profit',
          'Expected return', 'Probability basis', 'Price check status']
-LEAGUE = ['Kickoff (EAT)', 'Match', 'Research lean', 'Research lean chance', 'Cagey lean', 'Cagey lean chance',
-          'Views agree', 'Research home win', 'Research draw', 'Research away win', 'Cagey home win', 'Cagey draw',
-          'Cagey away win', 'Research expected goals', 'Cagey expected goals', 'Research most likely score',
-          'Cagey most likely score', 'Research Over 2.5', 'Cagey Over 2.5', 'Research BTTS Yes', 'Cagey BTTS Yes',
-          'On value shortlist', 'On cagey tier', 'On master', 'Best offer', 'Research no-loss', 'Cagey no-loss',
-          'Gap (points)', 'Gap label', 'Cagey tier', 'Master check', 'Safest AH line (cagey)',
-          'Safest AH odds (Pinnacle)', 'Safest AH cagey no-loss', 'Safest AH research no-loss', 'Benchmark home win',
-          'Benchmark draw', 'Benchmark away win']
+# Asian handicap only (14 Dec 2026): the 1X2, goals, Over 2.5, BTTS and benchmark columns stay in the readable CSV.
+LEAGUE = ['Kickoff (EAT)', 'Match', 'On value shortlist', 'On cagey tier', 'On master', 'Best offer',
+          'Research no-loss', 'Cagey no-loss', 'Gap (points)', 'Gap label', 'Cagey tier', 'Master check',
+          'Safest AH line (cagey)', 'Safest AH odds (Pinnacle)', 'Safest AH cagey no-loss',
+          'Safest AH research no-loss']
+NON_AH_LEAGUE = ['Research lean', 'Research lean chance', 'Cagey lean', 'Cagey lean chance', 'Views agree',
+                 'Research home win', 'Research draw', 'Research away win', 'Cagey home win', 'Cagey draw',
+                 'Cagey away win', 'Research expected goals', 'Cagey expected goals', 'Research most likely score',
+                 'Cagey most likely score', 'Research Over 2.5', 'Cagey Over 2.5', 'Research BTTS Yes',
+                 'Cagey BTTS Yes', 'Benchmark home win', 'Benchmark draw', 'Benchmark away win']
 KICKOFF = '2026-11-17T19:00:00+00:00'  # 22:00 in Nairobi
 
 
@@ -192,21 +194,20 @@ class TabsAndColumnsTests(WorkbookCase):
         self.assertEqual(lazio['Quote time (EAT)'], 'not recorded')
         self.assertEqual(lazio['Re-check price before betting'], 'yes: re-check at Pinnacle before betting')
 
-    def test_league_tab_shows_both_views_and_the_benchmark_last(self):
+    def test_league_tab_shows_asian_handicap_columns_only(self):
         headers, rows = table(self.book, 'EPL')
         self.assertEqual(headers, LEAGUE)
         self.assertEqual(len(rows), 3)
         for dropped in ('Model lean', 'Benchmark BTTS Yes', 'Benchmark Over 0.5', 'Fixture source', 'Training status',
-                        'Benchmark best EV (display only)', 'Best model-estimated value'):
+                        'Benchmark best EV (display only)', 'Best model-estimated value', *NON_AH_LEAGUE):
             self.assertNotIn(dropped, headers)
         csv = pd.read_csv(self.readable / 'EPL_predictions_readable.csv', dtype=str, keep_default_na=False,
                           encoding='utf-8-sig')
-        for kept in ('Research BTTS No', 'Cagey Under 3.5', 'Benchmark BTTS Yes'):
+        for kept in ('Research BTTS No', 'Cagey Under 3.5', 'Benchmark BTTS Yes', 'Research home win'):
             self.assertIn(kept, csv.columns)  # full detail stays in the CSV
         row = rows[0]
-        self.assertAlmostEqual(row['Benchmark home win'], xb.number(csv.loc[0, 'Benchmark home win']))
-        self.assertEqual(row['Research home win'], xb.number(csv.loc[0, 'Research home win'])
-                         if xb.number(csv.loc[0, 'Research home win']) is not None else 'no research view')
+        self.assertEqual(row['Safest AH odds (Pinnacle)'], xb.number(csv.loc[0, 'Safest AH Pinnacle odds'])
+                         if xb.number(csv.loc[0, 'Safest AH Pinnacle odds']) is not None else 'no line')
         self.assertIsInstance(row['Kickoff (EAT)'], float)
 
     def test_titles_name_the_run_time_in_eat_and_the_csv_with_full_columns(self):
@@ -516,7 +517,8 @@ class OpenpyxlTests(WorkbookCase):
         self.assertTrue(master.conditional_formatting)
         epl = book['EPL']
         self.assertEqual(epl.freeze_panes, 'C5')
-        self.assertEqual(epl['D5'].number_format, '0.0%')  # research lean chance
+        self.assertEqual(epl['A5'].number_format, 'ddd dd mmm hh:mm')  # kickoff; no AH quote here, so reasons
+        self.assertEqual(epl['N5'].value, 'no line')  # Safest AH odds (Pinnacle), blank with its reason
 
 
 def setUpModule():

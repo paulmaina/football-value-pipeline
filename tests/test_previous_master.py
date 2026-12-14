@@ -71,24 +71,28 @@ class PreviousReleaseTest(unittest.TestCase):
                                         lucky_picks.FILE, lucky_picks.SUMMARY_FILE]))
         # fit_totals_line follows the run's decision rows (runs that record the totals-line fallback switch).
         self.assertEqual(list(live.columns), master_shortlist.live_columns(mr.has_fit_columns(decisions)))
-        self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_PREVIOUS_LIVE).all())
+        # Since 14 Dec 2026 the previous master runs on Asian handicap lines only (VERSION_AH_LIVE).
+        self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_AH_LIVE).all())
         info = run['master_shortlist']
         self.assertEqual(info, summary)
-        self.assertEqual((info['version'], info['rule']), (master_shortlist.VERSION_PREVIOUS_LIVE, mr.VERSION))
+        self.assertEqual((info['version'], info['rule']), (master_shortlist.VERSION_AH_LIVE, mr.VERSION))
+        self.assertEqual(info['asian_handicap_only']['version'], mr.AH_ONLY_VERSION)
         self.assertNotIn('overlap_with_old_master', info)
         self.assertNotIn(master_shortlist.OLD_SUMMARY_KEY, run)
         self.assertNotIn(master_shortlist.RELEASE_STATUS_KEY, run)
         self.assertFalse(live.in_old_master.any())
 
     def test_the_list_is_the_previous_masters_exactly(self):
-        """Every row and column the shadow writer gives on the same decisions (master_shortlist_new.csv before)."""
+        """Every row and column the previous master's rule gives on the same decisions, on Asian handicap lines only
+        since 14 Dec 2026 (the shadow writer's reconcile with the Asian-handicap-only refusal)."""
         with tempfile.TemporaryDirectory() as out:
             run, predictions, decisions = refresh(out)
             live = pd.read_csv(Path(out) / master_shortlist.FILE)
             shadow = Path(out) / 'shadow'
             shadow.mkdir()
-            mr.write_shadow(decisions, shadow, None, run['generated_at_utc'], predictions)
-            baseline = pd.read_csv(shadow / mr.load_config()['file'])
+            mr.reconcile(decisions, None, mr.load_config(), predictions, run['generated_at_utc'],
+                         ah_only=True).to_csv(shadow / 'baseline.csv', index=False)
+            baseline = pd.read_csv(shadow / 'baseline.csv')
         named = live.rename(columns={v: k for k, v in master_shortlist.LIVE_RENAMES.items()})
         columns = [c for c in baseline.columns if c != 'new_master_version']
         key = lambda f: f[columns].astype(str).sort_values(columns).reset_index(drop=True)
@@ -124,7 +128,7 @@ class RawCheckTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             raw, summary, check = helper.pipeline_run(tmp)
             self.addCleanup(helper.doCleanups)
-            self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_PREVIOUS_LIVE)
+            self.assertEqual(summary['master_shortlist']['version'], master_shortlist.VERSION_AH_LIVE)
             check()
             live = (raw / master_shortlist.FILE).read_bytes()
             frame = pd.read_csv(raw / master_shortlist.FILE)
@@ -145,7 +149,8 @@ class TrackingTest(unittest.TestCase):
         import price_edge_tracking as tracking
         self.assertEqual(tracking.new_master_versions(),
                          (mr.VERSION, master_shortlist.VERSION_NEW_LIVE, master_shortlist.VERSION_PREVIOUS_LIVE,
-                          master_shortlist.VERSION_RATIO_LIVE))  # the ratio continues the history (7 Dec 2026)
+                          master_shortlist.VERSION_RATIO_LIVE,  # the ratio continues the history (7 Dec 2026)
+                          master_shortlist.VERSION_AH_LIVE))  # and Asian handicap only (14 Dec 2026)
 
     def test_the_weekly_report_shows_the_master_alone(self):
         import price_edge_tracking as tracking
@@ -191,7 +196,7 @@ class PerformanceWorkbookTest(unittest.TestCase):
             self.assertEqual(layout.lists(Path(tmp)), ('new',))
             self.assertEqual(layout.list_names(Path(tmp)), {'new': 'Master (live)'})
             self.assertTrue(layout.release_status(Path(tmp), 'master').startswith(
-                'Live (previous master, the only master list; no shadow)'))
+                'Live (previous master on Asian handicap lines only, the only master list; no shadow)'))
         with tempfile.TemporaryDirectory() as tmp, switched('strong'):
             self.assertEqual(layout.lists(Path(tmp)), ('new', 'old'))
 

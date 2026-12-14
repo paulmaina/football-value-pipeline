@@ -13,16 +13,22 @@ from unittest import mock
 
 import master_shortlist as ms
 
+# The lists' market exclusions before the Asian-handicap-only change (14 Dec 2026): tests about other behaviour (Pinnacle
+# scope, frozen replay, research checks) on home win, away win and double chance offers pin these.
+PRE_AH_ONLY_EXCLUSIONS = ('Double Chance 12', 'Draw No Bet Away', 'Draw No Bet Home', 'Over 1.5')
+
+
+def pre_ah_only_settings() -> dict:
+    """The live cagey/value settings with the exclusions as they were before 14 Dec 2026."""
+    import price_edge_cagey_shortlist as v28
+    return {**v28.load_settings(), 'excluded_markets': list(PRE_AH_ONLY_EXCLUSIONS)}
+
 
 @contextlib.contextmanager
-def switched(live: str, market_ratio: str = 'off'):
-    """The committed master_shortlist_config.json with only its `live` switch set to `live` and its `market_ratio`
-    switch to `market_ratio`: "off" by default, so tests of live "previous" test the previous master itself (the
-    ratio's rollback state; only live "previous" reads the ratio). The ratio's own live state (on since 7 Dec 2026)
-    is tested in test_master_ratio_release.py and test_master_market_ratio.py."""
+def switched(live: str):
+    """The committed master_shortlist_config.json with only its `live` switch set to `live`."""
     config = json.loads(ms.CONFIG.read_text(encoding='utf-8'))
     config['live'] = live
-    config['market_ratio'] = market_ratio
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'master_shortlist_config.json'
         path.write_text(json.dumps(config), encoding='utf-8')

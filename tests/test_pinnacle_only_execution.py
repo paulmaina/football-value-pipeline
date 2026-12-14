@@ -11,6 +11,7 @@ import master_shortlist as master
 from test_cagey_tier_v3 import sample
 from test_local_research_v2 import row_with_evidence
 from test_price_edge_shortlist import NOW, ah_pair, offer
+from master_switch import pre_ah_only_settings
 
 PIN={'allowed_bookmakers':['Pinnacle'],'per_stake_cost_bps':0}
 OLD={'allowed_bookmakers':['Pinnacle','1xBet'],'per_stake_cost_bps':0}
@@ -72,7 +73,7 @@ class PinnacleOnlyTests(OfflineQuotePolicyTestCase):
         row['kickoff_utc'] = (NOW + pd.Timedelta(hours=25)).isoformat()
         predictions=pd.DataFrame([row])
         # Explicit archived settings without a horizon retain the former default.
-        value,decisions,info=v28.build_shortlist(predictions,NOW,execution_policy=OLD,settings=v28.load_settings())
+        value,decisions,info=v28.build_shortlist(predictions,NOW,execution_policy=OLD,settings=pre_ah_only_settings())
         self.assertEqual(info['shortlist_lookahead_hours'],48)
         self.assertTrue(value.bookmaker.eq('1xBet').any())
         with tempfile.TemporaryDirectory() as tmp,qp.policy_scope(PIN):

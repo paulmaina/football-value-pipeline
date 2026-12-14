@@ -353,8 +353,6 @@ def switch_state(master_config: Path | str, research_config: Path | str,
     state = {'master_live': master.get('live'), 'research_domestic': live.get('domestic'),
              'research_european': live.get('european'), 'master_config_version': master.get('version'),
              'research_config_version': research.get('version')}
-    if 'market_ratio' in master:  # the market ratio's switch (since 7 Dec 2026; live "on", rolled back "off")
-        state['master_market_ratio'] = master['market_ratio']
     no_loss = research.get('no_loss')
     if isinstance(no_loss, dict):  # the research no-loss model's switch (since 8 Dec 2026; "C6S2", rolled back "C6")
         state['research_no_loss_domestic'] = no_loss.get('domestic')
@@ -426,29 +424,36 @@ MASTER_RELEASE_LINES = {
 }
 
 
-# The market ratio's release (master_shortlist_config.json market_ratio "on"): logged once, like a master release.
-RATIO_RELEASE = ("The master's market ratio (master-market-ratio-v1) went live: the previous master's 15 picks split "
-                 "into 10 Asian handicap and 5 home win / away win / 1X / X2 picks (master_shortlist.csv, version "
-                 "master-market-ratio-v1-live-v19); every other master rule unchanged; no shadow list. Paul's "
-                 "exception of 7 Dec 2026, for market variety: the full-ladder backtest showed no measurable "
-                 "difference in return and no gain in no-loss rate. Rollback rule: each weekly report replays the "
-                 "previous master with the ratio off from the same frozen inputs; after 150 graded matches over 3 "
-                 "weeks on each list, ratio minus previous return per bet or no-loss rate with a 95% interval "
-                 'entirely below zero; rolling back is master_shortlist_config.json market_ratio "off". Takes effect '
-                 'with the merge of its PR.')
-RATIO_RELEASE_LINE = ('master shortlist (market ratio)', '2026-12-07', 'master-new-fill-rule-v4-live-v18',
-                      'master-market-ratio-v1-live-v19')
+# The Asian-handicap-only pipeline (Paul, 14 Dec 2026; docs/plan.md Decisions): no switch, so it is logged once, by its
+# release PR (SOURCE_RELEASE, with the switch change that removes the market ratio's switch) or, failing that, by the
+# first forecast run whose master summary records the Asian-handicap-only master.
+AH_ONLY_MASTER_VERSION = 'master-asian-handicap-only-v1-live-v20'  # master_shortlist.VERSION_AH_LIVE
+AH_ONLY_RELEASE = ("Asian handicap only: every live list and model output optimises for Asian handicap lines. The "
+                   "master's 15 picks are all Asian handicap lines on Pinnacle's ladder (AH 0 and +/-0.5 included), "
+                   "one per match, by the previous master's fill rule unchanged (cagey tier first, research last, odds "
+                   "above 1.20 up to 2.00); any other market is refused and a short list stays short (master_shortlist"
+                   ".csv, version master-asian-handicap-only-v1-live-v20). The cagey tier and the research (value) "
+                   "shortlist nominate Asian handicap lines only (cagey_correction_config.json excluded_markets: home "
+                   "win, away win, 1X and X2 added); Lucky_Picks draws six of the master's Asian handicap picks "
+                   "(lucky-picks-v3). The market ratio (10 Asian handicap / 5 other picks) and its rollback check are "
+                   "retired. 1X2, totals, double chance and draw-no-bet odds are still collected as pricing inputs. "
+                   "Paul's direct policy change of 14 Dec 2026; no rollback switch: rolling back is reverting its PR.")
+AH_ONLY_RELEASE_LINE = ('live lists: Asian handicap only', '2026-12-14', 'master-market-ratio-v1-live-v19',
+                        AH_ONLY_MASTER_VERSION)
 
 
-def ratio_release_event(log: Sequence[Mapping], state: Mapping, when: Any = None,
-                        source: str = SOURCE_FORECAST) -> Optional[dict]:
-    """The market ratio's release line, the first time it is found on."""
-    if state.get('master_market_ratio') != 'on' or last(log, 'release:master market ratio') is not None:
+def ah_only_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
+                          source: str = SOURCE_FORECAST) -> Optional[dict]:
+    """The Asian-handicap-only release line: written by its release PR (SOURCE_RELEASE) or, failing that, by the
+    first forecast run whose master records it."""
+    if ((summary.get('master_shortlist') or {}).get('version') != AH_ONLY_MASTER_VERSION
+            or last(log, 'release:asian handicap only') is not None):
         return None
-    model, decided, before, after = RATIO_RELEASE_LINE
-    return event(RELEASE, model, f'RELEASED ({EXCEPTION})', RATIO_RELEASE, key='release:master market ratio',
+    model, decided, before, after = AH_ONLY_RELEASE_LINE
+    return event(RELEASE, model, 'RELEASED (direct policy change)', AH_ONLY_RELEASE, key='release:asian handicap only',
                  source=source, when=when,
-                 data={'decided': decided, 'decision': EXCEPTION, 'versions': {'before': before, 'after': after}})
+                 data={'decided': decided, 'decision': 'direct policy change',
+                       'versions': {'before': before, 'after': after}})
 
 
 # Rule changes of the live lists made by editing the live rules (Paul, 24 Nov 2026; docs/plan.md Phase 4d), keyed by
@@ -647,8 +652,6 @@ def switch_settings_text(state: Mapping) -> str:
                  f'cagey correction UCL/UEL "{state.get("cagey_european")}"')
     if 'cagey_totals_line_fallback' in state:
         text += f', totals-line fallback {"on" if state["cagey_totals_line_fallback"] else "off"}'
-    if state.get('master_market_ratio') == 'on':
-        text += ', master market ratio on'
     if 'research_no_loss_domestic' in state:
         text += f', domestic research no-loss model "{state["research_no_loss_domestic"]}"'
     if 'research_view' in state:
@@ -928,9 +931,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     master_release = master_release_event(log, state, when)
     if master_release is not None:
         events.append(master_release)
-    ratio_release = ratio_release_event(log, state, when)
-    if ratio_release is not None:
-        events.append(ratio_release)
+    ah_only_release = ah_only_release_event(log, summary, when)
+    if ah_only_release is not None:
+        events.append(ah_only_release)
     rule_release = rule_release_event(log, summary, when)
     if rule_release is not None:
         events.append(rule_release)

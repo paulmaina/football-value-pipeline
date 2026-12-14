@@ -11,6 +11,7 @@ import master_shortlist as master
 import price_edge_cagey_shortlist as cagey
 from test_price_edge_shortlist import FRESH, NOW, ah_pair, pinnacle_market, quote, row
 from test_value_per_market import PIN_15
+from master_switch import pre_ah_only_settings
 
 PINNACLE = {'allowed_bookmakers': ['Pinnacle'], 'per_stake_cost_bps': 0}
 
@@ -37,7 +38,9 @@ class PinnacleMarketScopeTests(OfflineQuotePolicyTestCase):
                             + ah_pair(0, 1.22, 5.0, key='draw_no_bet')
                             + ah_pair(3.5, 1.16, 7.0, book='1xBet'))
         forecasts = pd.DataFrame([dc, away_dc, handicap])
-        value, decisions, info = cagey.build_shortlist(forecasts, NOW, execution_policy=PINNACLE)
+        # Pinnacle scope on every market the lists took before 14 Dec 2026 (Asian handicap only since then).
+        value, decisions, info = cagey.build_shortlist(forecasts, NOW, execution_policy=PINNACLE,
+                                                       settings=pre_ah_only_settings())
         tier = cagey.cagey_tier_list(decisions)
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

@@ -17,7 +17,13 @@ referee, read from the pick's heads_up_for, the fact keys the Heads-up recorded 
 it, 3 if both, otherwise 1. Earlier runs are `lucky-picks-v1`, equal weights, and replay exactly as they were drawn.
 The seed keeps its `lucky-picks-v1` prefix for every run, so the seeding is unchanged.
 
-Draw order: the group draws first (Asian handicap places, then the other group's, each by key), then any places filled
+Asian handicap only (Paul, 14 Dec 2026; docs/plan.md Decisions, "Asian-handicap-only pipeline"): a run whose master
+is the Asian-handicap-only master (its master file's version is the config's asian_handicap_only.master_version) is
+`lucky-picks-v3`: six of the master's Asian handicap picks (all of them if it has fewer), highest key first, with the
+same seed and the same weights; no group places and no filling from another market. The group rules below are kept
+for the earlier runs only (lucky-picks-v1 and v2), which the weekly review still grades.
+
+Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places filled
 from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns) and
 raw/lucky_picks_summary.json; both are frozen in the run bundle, and the reports check draws again from the run's
 master file and requires the same six.
@@ -57,7 +63,19 @@ def load_config(path: Optional[Path] = None) -> dict:
         if not weights.get('version') or weights['version'] == VERSION:
             raise ValueError('Weighted Lucky_Picks need their own version')
         canonical_clock(weights['from_utc'])  # must be a clock
+    ah_only = config.get('asian_handicap_only')
+    if ah_only is not None:
+        if ah_only.get('version') in (VERSION, weights.get('version')) or not ah_only.get('master_version'):
+            raise ValueError('The Asian-handicap-only Lucky_Picks need their own version and master version')
+        if int(ah_only['picks']) < 0:
+            raise ValueError('Lucky_Picks counts must not be negative')
     return config
+
+
+def ah_only(master_version_: Optional[str], config: Mapping) -> bool:
+    """Whether a run's draw is the Asian-handicap-only rule: its master is the Asian-handicap-only master."""
+    rule = config.get('asian_handicap_only') or {}
+    return master_version_ is not None and master_version_ == rule.get('master_version')
 
 
 def weighted(generated_at_utc, config: Mapping) -> bool:
@@ -68,8 +86,11 @@ def weighted(generated_at_utc, config: Mapping) -> bool:
     return pd.Timestamp(canonical_clock(generated_at_utc)) >= pd.Timestamp(canonical_clock(weights['from_utc']))
 
 
-def run_version(generated_at_utc, config: Mapping) -> str:
-    """The rule a run's draw follows: the weighted version from weights.from_utc, else lucky-picks-v1."""
+def run_version(generated_at_utc, config: Mapping, master_version_: Optional[str] = None) -> str:
+    """The rule a run's draw follows: Asian handicap only for an Asian-handicap-only master, else the weighted version
+    from weights.from_utc, else lucky-picks-v1."""
+    if ah_only(master_version_, config):
+        return config['asian_handicap_only']['version']
     return config['weights']['version'] if weighted(generated_at_utc, config) else VERSION
 
 
@@ -141,8 +162,16 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
     if not picks or generated_at_utc is None or version is None:
         return pd.DataFrame(columns=columns)
     run_seed = seed(generated_at_utc, version)
-    rule = run_version(generated_at_utc, config)
+    rule = run_version(generated_at_utc, config, version)
     weigh = weighted(generated_at_utc, config)
+    if ah_only(version, config):  # lucky-picks-v3: six of the master's Asian handicap picks, nothing else
+        keyed = sorted(((-draw_key(run_seed, row, weight(row, config) if weigh else 1.0), _identity(row), row)
+                        for row in picks if mr.asian_handicap(row)), key=lambda item: (item[0], item[1]))
+        out = [{**row, 'lucky_draw_order': order, 'lucky_group': GROUPS[0], 'lucky_place': GROUPS[0],
+                'lucky_filled_from_other_group': False, 'lucky_draw_key': -key, 'lucky_seed': run_seed,
+                'lucky_version': rule}
+               for order, (key, _, row) in enumerate(keyed[:int(config['asian_handicap_only']['picks'])], start=1)]
+        return pd.DataFrame(out, columns=columns)
     counts = {g: int(config['picks'][g]) for g in GROUPS}
     by_group: Dict[str, List[tuple]] = {g: [] for g in GROUPS}
     for row in picks:
@@ -174,12 +203,15 @@ def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_ut
     version = master_version(master)
     picks = master_picks(master)
     weigh = weighted(generated_at_utc, config)
-    return {'version': run_version(generated_at_utc, config), 'status': config['status'],
+    only = ah_only(version, config)
+    wanted = ({GROUPS[0]: int(config['asian_handicap_only']['picks'])} if only
+              else {g: int(config['picks'][g]) for g in GROUPS})
+    return {'version': run_version(generated_at_utc, config, version), 'status': config['status'],
             'generated_at_utc': generated_at_utc,
             'master_version': version,
             'seed': seed(generated_at_utc, version) if version and generated_at_utc else None,
             'seed_source': 'sha256 of "lucky-picks-v1|<generation clock, canonical UTC>|<master version>"',
-            'picks_wanted': {g: int(config['picks'][g]) for g in GROUPS}, 'master_picks': len(picks),
+            'picks_wanted': wanted, 'master_picks': len(picks),
             'master_picks_by_group': {g: sum(mr.ratio_group(r) == g for r in picks) for g in GROUPS},
             'drawn': int(len(lucky)),
             'filled_from_other_group': int(lucky.lucky_filled_from_other_group.eq(True).sum()) if len(lucky) else 0,

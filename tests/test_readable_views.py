@@ -96,8 +96,9 @@ class AgreementTests(SyntheticRunCase):
             raw = Path(tmp) / 'raw'
             shutil.copytree(self.raw, raw)
             master = pd.read_csv(raw / 'master_shortlist.csv')
-            master.loc[0, 'cagey_no_loss_probability'] += 0.01
-            master.loc[0, 'gap_check'] = 'agree' if master.loc[0, 'gap_check'] != 'agree' else 'research_too_optimistic'
+            at = master.cagey_no_loss_probability.first_valid_index()  # a row with a cagey figure to change
+            master.loc[at, 'cagey_no_loss_probability'] += 0.01
+            master.loc[at, 'gap_check'] = 'agree' if master.loc[at, 'gap_check'] != 'agree' else 'research_too_optimistic'
             master.to_csv(raw / 'master_shortlist.csv', index=False)
             problems = tool.check_bundle(raw)['problems']
         self.assertTrue(any('cagey_no_loss_probability' in p for p in problems), problems)
@@ -299,20 +300,23 @@ class ViewTests(SyntheticRunCase):
 
 
 class WorkbookLeagueTabTests(SyntheticRunCase):
-    def test_league_tab_shows_both_views_the_verdict_and_the_benchmark_last(self):
+    def test_league_tab_shows_the_asian_handicap_verdict_and_the_safest_line_last(self):
         import excel_book as xb
         import predictions_workbook as pw
         from test_league_predictions_workbook import table
         book = xb.read_workbook(self.out / 'league_predictions.xlsx')
         headers, rows = table(book, 'EPL')
         self.assertEqual(headers, pw.LEAGUE_COLUMNS)
-        self.assertEqual(headers[-3:], ['Benchmark home win', 'Benchmark draw', 'Benchmark away win'])
+        self.assertEqual(headers[-4:], ['Safest AH line (cagey)', 'Safest AH odds (Pinnacle)',
+                                        'Safest AH cagey no-loss', 'Safest AH research no-loss'])
+        for gone in ('Research home win', 'Cagey lean', 'Benchmark home win', 'Research BTTS Yes'):
+            self.assertNotIn(gone, headers)
         by_match = {r['Match']: r for r in rows}
         first = by_match['Home_0 v Away_0']
-        self.assertAlmostEqual(first['Research home win'], xb.number(self.fixture_row(0)['Research home win']))
-        self.assertAlmostEqual(first['Cagey home win'], xb.number(self.fixture_row(0)['Cagey home win']))
-        self.assertEqual(by_match['Home_2 v Away_2']['Cagey home win'], 'no cagey view')
-        self.assertTrue(by_match['Home_2 v Away_2']['Cagey lean'].startswith('unavailable: no cagey grid'))
+        expected = xb.number(self.fixture_row(0)['Best offer cagey no-loss'])
+        if expected is not None:
+            self.assertAlmostEqual(first['Cagey no-loss'], expected)
+        self.assertEqual(first['Best offer'], self.fixture_row(0)['Best offer'])
         for row in rows:
             for header in headers:
                 self.assertNotIn(row[header], (None, ''), header)
