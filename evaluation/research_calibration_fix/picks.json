@@ -1,0 +1,64 @@
+{
+ "candidate": "A2",
+ "counts": {
+  "gate_C6S2_pass": 471,
+  "gate_C6S2_with_view": 600,
+  "gate_candidate_pass": 451,
+  "gate_candidate_with_view": 600,
+  "master_added": 2,
+  "master_picks_C6S2": 600,
+  "master_picks_candidate": 600,
+  "master_removed": 2,
+  "master_runs": 64,
+  "master_runs_changed": 2,
+  "research_filled_C6S2": 59,
+  "research_filled_candidate": 58,
+  "research_filled_gained": 1,
+  "research_filled_lost": 2,
+  "value_picks_C6S2": 1012,
+  "value_picks_added": 58,
+  "value_picks_candidate": 1012,
+  "value_picks_removed": 58
+ },
+ "first_run": "2026-11-18T21:46:12.965167+00:00",
+ "graded": {
+  "C6S2": {
+   "also_nominated_by_cagey_tier": 0.0,
+   "average_odds": 1.5869269938650308,
+   "clv_mean": -0.02420472755702104,
+   "fixtures": 163,
+   "loss_rate": 0.3312883435582822,
+   "max_drawdown_units": 11.721900000000002,
+   "no_loss_rate": 0.6687116564417178,
+   "picks": 163,
+   "predicted_no_loss_mean": 0.7294456355846691,
+   "return_per_bet": -0.02840460122699386,
+   "strict_win_rate": 0.5398773006134969,
+   "weeks": 3
+  },
+  "candidate": {
+   "also_nominated_by_cagey_tier": 0.0,
+   "average_odds": 1.5883865030674846,
+   "clv_mean": -0.024492893985571598,
+   "fixtures": 163,
+   "loss_rate": 0.32515337423312884,
+   "max_drawdown_units": 12.41325,
+   "no_loss_rate": 0.6748466257668712,
+   "picks": 163,
+   "predicted_no_loss_mean": 0.7301002885522723,
+   "return_per_bet": -0.0207441717791411,
+   "strict_win_rate": 0.5337423312883436,
+   "weeks": 3
+  }
+ },
+ "graded_at_utc": "2026-12-14T16:49:41.595104+00:00",
+ "graded_kickoff_before": "2026-12-02",
+ "last_run": "2026-12-13T20:34:25.844123+00:00",
+ "notes": {
+  "before 16 Nov 2026": 11,
+  "not a v28 local-research run": 71,
+  "rebuilt": 64
+ },
+ "prices": "each run's recorded Pinnacle quotes; no figure here rests on a line priced from M",
+ "runs": 64
+}
