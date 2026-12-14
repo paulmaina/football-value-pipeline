@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "3f107df12d7cbe6c7526d95310904c94b1ccb36b26e0af8c665d87f5a27f4a3c",
-  "training_as_of_utc": "2026-12-13T20:34:04.432780+00:00",
+  "training_as_of_utc": "2026-12-14T15:59:45.350073+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-13",
+    "cutoff_date": "2026-12-14",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,30 +44,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1664,
-    "tune_start_date": "2025-12-14",
-    "audit_start_date": "2026-06-14",
-    "training_shot_matches": 1363,
-    "tuning_matches": 167,
-    "audit_matches": 130,
+    "tune_start_date": "2025-12-15",
+    "audit_start_date": "2026-06-15",
+    "training_shot_matches": 1367,
+    "tuning_matches": 163,
+    "audit_matches": 129,
     "audit_matchdays": 45,
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.6663352908087014,
-    "audit_candidate_poisson_score": 0.6588487709802391,
-    "audit_gain": 0.007486519828462268,
-    "audit_gain_lower95": -0.003926365098987388,
+    "audit_baseline_poisson_score": 0.6743270556756195,
+    "audit_candidate_poisson_score": 0.6647276684735577,
+    "audit_gain": 0.009599387202061771,
+    "audit_gain_lower95": -0.0018788217633923165,
     "audit_baseline_briers": [
-      0.6303189568604916,
-      0.11374674735702332,
-      0.2840848256766724,
-      0.2263873239795798
+      0.6309521160017114,
+      0.11528684316942364,
+      0.2865985632384149,
+      0.22881249891422878
     ],
     "audit_candidate_briers": [
-      0.6273118462453342,
-      0.1134324934225331,
-      0.28064960712833686,
-      0.2215827370855076
+      0.6274612280927004,
+      0.11470160263414766,
+      0.28225937159426695,
+      0.2235068060987146
     ],
     "audit_brier_order": [
       "1x2",
@@ -82,10 +82,10 @@
   },
   "training_end": "2026-12-06",
   "fit_success": true,
-  "objective": 1656.5066654657048,
-  "base": 0.3062734100661393,
-  "home_adv": 0.16976802331273907,
-  "rho": -0.0638901762760852,
+  "objective": 1654.5716823231958,
+  "base": 0.3062731559747989,
+  "home_adv": 0.169754794234595,
+  "rho": -0.06386603446953966,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -103,7 +103,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-06",
-    "days_since_latest_result": 7,
+    "days_since_latest_result": 8,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -112,14 +112,7 @@
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
-  "excluded_started_fixtures": [
-    {
-      "home_team": "AFC Ajax",
-      "away_team": "SC Cambuur-Leeuwarden",
-      "kickoff_utc": "2026-12-13T19:00:00+00:00",
-      "fixture_source": "football-data.org"
-    }
-  ],
+  "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 4,
   "additional_event_odds_calls_budget": null,

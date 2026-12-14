@@ -1,6 +1,6 @@
 {
   "league": "Bundesliga",
-  "training_matches": 1646,
+  "training_matches": 1649,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "6636ac089d29a80586c70ce7c193c3409300c47b4c2ec4778a43bc60c0954db0",
-  "training_as_of_utc": "2026-12-13T20:33:51.124520+00:00",
+  "training_sha256": "a6bf578d3d0dbdbc7fe8f41fb07697e39df8c16d300e533d5f0eed9966f6616d",
+  "training_as_of_utc": "2026-12-14T15:59:30.785104+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 114,
-    "bbs_added_results": 6,
+    "bbs_confirmed_rows": 117,
+    "bbs_added_results": 9,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-13",
+    "cutoff_date": "2026-12-14",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1637,
-    "tune_start_date": "2025-12-14",
-    "audit_start_date": "2026-06-14",
-    "training_shot_matches": 1346,
-    "tuning_matches": 183,
+    "tune_start_date": "2025-12-15",
+    "audit_start_date": "2026-06-15",
+    "training_shot_matches": 1349,
+    "tuning_matches": 180,
     "audit_matches": 100,
     "audit_matchdays": 36,
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7299169423916897,
-    "audit_candidate_poisson_score": 0.7173417409173319,
-    "audit_gain": 0.012575201474357756,
-    "audit_gain_lower95": -0.0028672774603070357,
+    "audit_baseline_poisson_score": 0.7279389457240524,
+    "audit_candidate_poisson_score": 0.7158250858941778,
+    "audit_gain": 0.012113859829874563,
+    "audit_gain_lower95": -0.003366611232472559,
     "audit_baseline_briers": [
-      0.5829030749309418,
-      0.1599430952988076,
-      0.27366773301792824,
-      0.23746507885067658
+      0.5828229361022825,
+      0.15946102448779342,
+      0.27281317655634985,
+      0.2367601530165723
     ],
     "audit_candidate_briers": [
-      0.5807495648561926,
-      0.15786593467553828,
-      0.26917527863673557,
-      0.2375704899011342
+      0.580686391375962,
+      0.15752619098497836,
+      0.26846357671179477,
+      0.23700498699227096
     ],
     "audit_brier_order": [
       "1x2",
@@ -91,12 +91,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-12",
+  "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1639.8586754521432,
-  "base": 0.2570609423792908,
-  "home_adv": 0.2356661546434333,
-  "rho": -0.07646377876131659,
+  "objective": 1649.5197456864219,
+  "base": 0.25909700929085805,
+  "home_adv": 0.23319008478023096,
+  "rho": -0.07702263767031234,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -105,15 +105,15 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 1646,
+    "matches": 1649,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-12"
+    "last_match_date": "2026-12-13"
   },
   "training_data_health": {
-    "training_end": "2026-12-12",
+    "training_end": "2026-12-13",
     "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
@@ -123,26 +123,7 @@
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
-  "excluded_started_fixtures": [
-    {
-      "home_team": "Hoffenheim",
-      "away_team": "Bayern Munich",
-      "kickoff_utc": null,
-      "fixture_source": "Football-Data.co.uk"
-    },
-    {
-      "home_team": "Mainz",
-      "away_team": "Freiburg",
-      "kickoff_utc": null,
-      "fixture_source": "Football-Data.co.uk"
-    },
-    {
-      "home_team": "Werder Bremen",
-      "away_team": "Leverkusen",
-      "kickoff_utc": null,
-      "fixture_source": "Football-Data.co.uk"
-    }
-  ],
+  "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 2,
   "additional_event_odds_calls_budget": null,
