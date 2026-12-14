@@ -1,0 +1,5004 @@
+{
+  "pinnacle": {
+    "Bundesliga": {
+      "development": {
+        "bands_checked": 8,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 826.5,
+        "events": 943,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 4,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.012843801228433515,
+              0.04233051054456553
+            ],
+            "mean_gain": 0.027312360148633783
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0004467375589355057,
+              0.00031738097190388655
+            ],
+            "mean_gain": -5.8682005453880076e-05
+          }
+        },
+        "matches": 684,
+        "mean_forecast": 0.5116563559414656,
+        "observed": 0.5172413793103449,
+        "pick_gap": 0.018992286782515327,
+        "roi": 0.009510233918128653,
+        "slope": 2.1127324765916966,
+        "weeks": 79
+      },
+      "development, half lines only": {
+        "bands_checked": 2,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 197.0,
+        "events": 197,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.021836884297705524,
+              0.04294241243381901
+            ],
+            "mean_gain": 0.010973615185531058
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0014160101739349065,
+              0.0005185064575209615
+            ],
+            "mean_gain": -0.00040688684815184077
+          }
+        },
+        "matches": 140,
+        "mean_forecast": 0.510286445907629,
+        "observed": 0.49238578680203043,
+        "pick_gap": -0.03171621344966355,
+        "roi": -0.08457142857142859,
+        "slope": -0.1316361160783052,
+        "weeks": 79
+      },
+      "validation": {
+        "bands_checked": 2,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 181.5,
+        "events": 205,
+        "failed_rules": [
+          "S0",
+          "B0"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.016059603904088292,
+              0.07761814317235957
+            ],
+            "mean_gain": 0.04644961369096641
+          },
+          "M": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.00018742279092811344,
+              0.0012708711128496337
+            ],
+            "mean_gain": 0.0007142702605444012
+          }
+        },
+        "matches": 141,
+        "mean_forecast": 0.5093484482205098,
+        "observed": 0.5179063360881543,
+        "pick_gap": 0.03962818241474103,
+        "roi": 0.045886524822695014,
+        "slope": 2.2133531704988054,
+        "weeks": 17
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 53.0,
+        "events": 53,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.010690904515835918,
+              0.15411976944711395
+            ],
+            "mean_gain": 0.05616288055523524
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0018076015044082773,
+              0.0011664857833703442
+            ],
+            "mean_gain": -0.00037326142161495974
+          }
+        },
+        "matches": 35,
+        "mean_forecast": 0.5078787142984366,
+        "observed": 0.5471698113207547,
+        "pick_gap": 0.1415895126427896,
+        "roi": 0.24685714285714283,
+        "slope": 6.235963865025655,
+        "weeks": 17
+      }
+    },
+    "Championship": {
+      "development": {
+        "bands_checked": 7,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 1940.5,
+        "events": 2235,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.005550719161136498,
+              0.025098422242781703
+            ],
+            "mean_gain": 0.014927007360628596
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.00016911539915286867,
+              0.00014295991994540873
+            ],
+            "mean_gain": -7.704467852614788e-06
+          }
+        },
+        "matches": 1628,
+        "mean_forecast": 0.5128322103579687,
+        "observed": 0.5240917289358413,
+        "pick_gap": 0.01372288437757116,
+        "roi": -0.0016154791154791215,
+        "slope": 1.5130084647735627,
+        "weeks": 108
+      },
+      "development, half lines only": {
+        "bands_checked": 4,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 553.0,
+        "events": 553,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.002473228411188048,
+              0.04776055076979819
+            ],
+            "mean_gain": 0.023525340654460627
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0002105986626327627,
+              0.0004903559520764043
+            ],
+            "mean_gain": 0.00015719319190064077
+          }
+        },
+        "matches": 388,
+        "mean_forecast": 0.510311005225064,
+        "observed": 0.5207956600361664,
+        "pick_gap": 0.02606306312847803,
+        "roi": 0.02231958762886597,
+        "slope": 2.3805610453454698,
+        "weeks": 108
+      },
+      "validation": {
+        "bands_checked": 4,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 329.0,
+        "events": 370,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0012662483598572187,
+              0.04017318570315691
+            ],
+            "mean_gain": 0.0178455551913314
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0010239748526249487,
+              0.00020789516051615472
+            ],
+            "mean_gain": -0.00035944506319615763
+          }
+        },
+        "matches": 258,
+        "mean_forecast": 0.5116580639100878,
+        "observed": 0.5197568389057751,
+        "pick_gap": 8.333085329292139e-05,
+        "roi": -0.03032945736434108,
+        "slope": 0.7897681756634412,
+        "weeks": 18
+      },
+      "validation, half lines only": {
+        "bands_checked": 1,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 82.0,
+        "events": 82,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.01050693569817735,
+              0.06608702670608316
+            ],
+            "mean_gain": 0.02368362646861433
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0019204307165363768,
+              0.0009549218432868108
+            ],
+            "mean_gain": -0.0005847879766556753
+          }
+        },
+        "matches": 59,
+        "mean_forecast": 0.512903482261966,
+        "observed": 0.5121951219512195,
+        "pick_gap": 0.03875728792689641,
+        "roi": 0.03932203389830506,
+        "slope": 3.3328887840806916,
+        "weeks": 18
+      }
+    },
+    "EPL": {
+      "development": {
+        "bands_checked": 8,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": false,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": false,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": false
+        },
+        "event_weight": 1175.0,
+        "events": 1342,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B1",
+          "B3",
+          "L0 vs M",
+          "L1 vs M"
+        ],
+        "failing_bands_B0": 3,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.003540936835026255,
+              0.02400297825323833
+            ],
+            "mean_gain": 0.013583268385515724
+          },
+          "M": {
+            "L0": false,
+            "L1": false,
+            "interval": [
+              -0.0005515639690608549,
+              -1.4847105997927394e-05
+            ],
+            "mean_gain": -0.0002806420214998981
+          }
+        },
+        "matches": 989,
+        "mean_forecast": 0.5120980653099219,
+        "observed": 0.5131914893617021,
+        "pick_gap": -0.003959255824584785,
+        "roi": -0.02766936299292215,
+        "slope": 0.6996395782182876,
+        "weeks": 95
+      },
+      "development, half lines only": {
+        "bands_checked": 5,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 329.0,
+        "events": 329,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.017162799973307323,
+              0.0308987404888918
+            ],
+            "mean_gain": 0.007925206672989795
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0013017514221100581,
+              0.000212199374353384
+            ],
+            "mean_gain": -0.0005688843593910447
+          }
+        },
+        "matches": 239,
+        "mean_forecast": 0.5107313391142065,
+        "observed": 0.5045592705167173,
+        "pick_gap": -0.023646869588388263,
+        "roi": -0.06857740585774062,
+        "slope": -0.6859307435272807,
+        "weeks": 95
+      },
+      "validation": {
+        "bands_checked": 3,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 249.5,
+        "events": 283,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.021406136005347624,
+              0.02647024997169558
+            ],
+            "mean_gain": 0.0027899527825797216
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0007853787803137684,
+              0.0005098695780491083
+            ],
+            "mean_gain": -0.00014733061441430363
+          }
+        },
+        "matches": 208,
+        "mean_forecast": 0.5124405471191593,
+        "observed": 0.5210420841683366,
+        "pick_gap": 0.014993866827361584,
+        "roi": 0.00495192307692307,
+        "slope": -0.6842218262212874,
+        "weeks": 19
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 72.0,
+        "events": 72,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.05763894711332601,
+              0.02296560355964237
+            ],
+            "mean_gain": -0.017762741416803566
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.002579870722224571,
+              0.0011043460949827172
+            ],
+            "mean_gain": -0.0008371108884807317
+          }
+        },
+        "matches": 51,
+        "mean_forecast": 0.5110215749232233,
+        "observed": 0.5416666666666666,
+        "pick_gap": -0.028224281775217342,
+        "roi": -0.07941176470588233,
+        "slope": -2.2818816696763817,
+        "weeks": 19
+      }
+    },
+    "Eight leagues pooled": {
+      "development": {
+        "bands_checked": 12,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 8201.5,
+        "events": 9472,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 3,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.01657017440109605,
+              0.0260814141002028
+            ],
+            "mean_gain": 0.021033186819630935
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.00014304181916115652,
+              6.699789331739e-05
+            ],
+            "mean_gain": -3.880984565468624e-05
+          }
+        },
+        "matches": 6875,
+        "mean_forecast": 0.5120057029937515,
+        "observed": 0.5131378406389075,
+        "pick_gap": 0.0034613314470632664,
+        "roi": -0.017359272727272737,
+        "slope": 1.3810733858228754,
+        "weeks": 106
+      },
+      "development, half lines only": {
+        "bands_checked": 8,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 2239.0,
+        "events": 2239,
+        "failed_rules": [
+          "S0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.008737269921836864,
+              0.02667813152492402
+            ],
+            "mean_gain": 0.017683227547665117
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0003357539719162977,
+              0.00023970883410372718
+            ],
+            "mean_gain": -4.4926788565041786e-05
+          }
+        },
+        "matches": 1576,
+        "mean_forecast": 0.510018880487737,
+        "observed": 0.5109423849933006,
+        "pick_gap": 0.005381299860930299,
+        "roi": -0.01624365482233504,
+        "slope": 1.4125796744518568,
+        "weeks": 106
+      },
+      "validation": {
+        "bands_checked": 9,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 1570.0,
+        "events": 1836,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 4,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.006912953954135774,
+              0.026087456349641647
+            ],
+            "mean_gain": 0.01715140049313773
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0003077699971058029,
+              0.00030329187126435224
+            ],
+            "mean_gain": 7.894476232775809e-06
+          }
+        },
+        "matches": 1305,
+        "mean_forecast": 0.5119326339468832,
+        "observed": 0.5178343949044586,
+        "pick_gap": -0.0025082291521194813,
+        "roi": -0.028272030651341,
+        "slope": 0.7833136906657545,
+        "weeks": 22
+      },
+      "validation, half lines only": {
+        "bands_checked": 5,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 443.0,
+        "events": 443,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B1",
+          "B3",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 4,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.004834967494783129,
+              0.022050697636802646
+            ],
+            "mean_gain": 0.008495403524478752
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0015003277192347107,
+              2.3959073408171603e-05
+            ],
+            "mean_gain": -0.0007690940662232235
+          }
+        },
+        "matches": 316,
+        "mean_forecast": 0.5115287923566134,
+        "observed": 0.5304740406320542,
+        "pick_gap": 0.012532185994854431,
+        "roi": -0.005949367088607609,
+        "slope": 1.8527486540162879,
+        "weeks": 22
+      }
+    },
+    "Eredivisie": {
+      "development": {
+        "bands_checked": 9,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 927.5,
+        "events": 1065,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.0011417267673275824,
+              0.03142814364419664
+            ],
+            "mean_gain": 0.01605994355245891
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0006716587597584712,
+              0.00022659506036016363
+            ],
+            "mean_gain": -0.0002356165447936952
+          }
+        },
+        "matches": 709,
+        "mean_forecast": 0.509175712188729,
+        "observed": 0.5088948787061994,
+        "pick_gap": -0.00888072495316938,
+        "roi": -0.04236953455571227,
+        "slope": 1.329819695466611,
+        "weeks": 80
+      },
+      "development, half lines only": {
+        "bands_checked": 4,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 248.0,
+        "events": 248,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 3,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.016689417376964055,
+              0.024333448417063117
+            ],
+            "mean_gain": 0.0042561622784052155
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0015073349218552021,
+              0.0009298888610100234
+            ],
+            "mean_gain": -0.0002512414107055532
+          }
+        },
+        "matches": 164,
+        "mean_forecast": 0.5077749045383784,
+        "observed": 0.5080645161290323,
+        "pick_gap": -0.016305558356138516,
+        "roi": -0.06189024390243904,
+        "slope": 1.4063035274447266,
+        "weeks": 80
+      },
+      "validation": {
+        "bands_checked": 3,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": false,
+          "G6 (G5+P-ROI), L vs M": false
+        },
+        "event_weight": 175.5,
+        "events": 207,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "P-ROI",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.005048819739540769,
+              0.054420406511880015
+            ],
+            "mean_gain": 0.023895140382820285
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0019091564097461803,
+              0.0008096165007678495
+            ],
+            "mean_gain": -0.0005767257114418795
+          }
+        },
+        "matches": 141,
+        "mean_forecast": 0.5106132368548413,
+        "observed": 0.5242165242165242,
+        "pick_gap": -0.04491062210335695,
+        "roi": -0.10439716312056735,
+        "slope": 0.1811053741087901,
+        "weeks": 16
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 46.0,
+        "events": 46,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.08181901096394961,
+              0.00547073851130746
+            ],
+            "mean_gain": -0.038894355711645685
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0038463411320233034,
+              0.00021515438347042182
+            ],
+            "mean_gain": -0.0018158881550533249
+          }
+        },
+        "matches": 33,
+        "mean_forecast": 0.5137559905139508,
+        "observed": 0.5,
+        "pick_gap": -0.03840882576604075,
+        "roi": -0.10696969696969696,
+        "slope": -1.4112500048693144,
+        "weeks": 16
+      }
+    },
+    "LaLiga": {
+      "development": {
+        "bands_checked": 7,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 1140.0,
+        "events": 1326,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 3,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.010301368193544404,
+              0.029060054306790043
+            ],
+            "mean_gain": 0.01979122855931153
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -4.566360215819646e-05,
+              0.0004741008575231452
+            ],
+            "mean_gain": 0.00020680636888393563
+          }
+        },
+        "matches": 1004,
+        "mean_forecast": 0.514037152270748,
+        "observed": 0.5153508771929824,
+        "pick_gap": 0.004753966761904113,
+        "roi": -0.013042828685258972,
+        "slope": 1.2266628574905127,
+        "weeks": 96
+      },
+      "development, half lines only": {
+        "bands_checked": 4,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 317.0,
+        "events": 317,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 3,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.004220415622096864,
+              0.048201041324057364
+            ],
+            "mean_gain": 0.027103403959450295
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -7.744204843825267e-05,
+              0.0010853424939800355
+            ],
+            "mean_gain": 0.0004914066923737771
+          }
+        },
+        "matches": 230,
+        "mean_forecast": 0.5113167331173565,
+        "observed": 0.5173501577287066,
+        "pick_gap": 0.007819058093279178,
+        "roi": -0.010173913043478264,
+        "slope": 1.302749447064393,
+        "weeks": 96
+      },
+      "validation": {
+        "bands_checked": 3,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 207.5,
+        "events": 254,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.016868569562309487,
+              0.026300143974026014
+            ],
+            "mean_gain": 0.004478822199537251
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0007166810545325429,
+              0.0005194864567815279
+            ],
+            "mean_gain": -7.921894759073773e-05
+          }
+        },
+        "matches": 186,
+        "mean_forecast": 0.5139936099338734,
+        "observed": 0.5036144578313253,
+        "pick_gap": 0.027761021150217596,
+        "roi": 0.025080645161290317,
+        "slope": 1.4537560969690022,
+        "weeks": 20
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": false,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": false,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": false
+        },
+        "event_weight": 48.0,
+        "events": 48,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M",
+          "L1 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.02962087496788393,
+              0.05236102829158901
+            ],
+            "mean_gain": 0.011257427476591229
+          },
+          "M": {
+            "L0": false,
+            "L1": false,
+            "interval": [
+              -0.0017059733914610304,
+              -6.996753900930503e-06
+            ],
+            "mean_gain": -0.0008720985623414554
+          }
+        },
+        "matches": 34,
+        "mean_forecast": 0.5107386611824355,
+        "observed": 0.5,
+        "pick_gap": 0.04151826610708187,
+        "roi": 0.052647058823529415,
+        "slope": 6.716693902021606,
+        "weeks": 20
+      }
+    },
+    "Ligue1": {
+      "development": {
+        "bands_checked": 7,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 1000.5,
+        "events": 1135,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B1",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 3,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.002827651527699804,
+              0.024480594806851195
+            ],
+            "mean_gain": 0.013637745915169829
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0003740641059409471,
+              0.00017124493439063757
+            ],
+            "mean_gain": -0.00010149071438488139
+          }
+        },
+        "matches": 866,
+        "mean_forecast": 0.5133736101172466,
+        "observed": 0.512743628185907,
+        "pick_gap": 0.008552515145547617,
+        "roi": -0.007292147806004616,
+        "slope": 2.2987770872306457,
+        "weeks": 93
+      },
+      "development, half lines only": {
+        "bands_checked": 2,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 268.0,
+        "events": 268,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B1",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0019155664926907045,
+              0.04264188266415028
+            ],
+            "mean_gain": 0.019111139181903745
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0011663461199652588,
+              0.0004282906728543262
+            ],
+            "mean_gain": -0.0003595810673728044
+          }
+        },
+        "matches": 197,
+        "mean_forecast": 0.5107363939305357,
+        "observed": 0.5223880597014925,
+        "pick_gap": 0.05655246839914206,
+        "roi": 0.08365482233502536,
+        "slope": 4.713792344678432,
+        "weeks": 93
+      },
+      "validation": {
+        "bands_checked": 2,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 172.0,
+        "events": 202,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.004932891850000199,
+              0.04450580258244402
+            ],
+            "mean_gain": 0.018758854050055306
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0009758367259066564,
+              0.0006154683165911357
+            ],
+            "mean_gain": -0.00016981295905398023
+          }
+        },
+        "matches": 150,
+        "mean_forecast": 0.51346171279353,
+        "observed": 0.5058139534883721,
+        "pick_gap": -0.05668630255667732,
+        "roi": -0.1144,
+        "slope": -1.7797412884496357,
+        "weeks": 16
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 57.0,
+        "events": 57,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.009313437301177376,
+              0.11119907524812675
+            ],
+            "mean_gain": 0.053659050687139054
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0003172950021676455,
+              0.0025928160665850157
+            ],
+            "mean_gain": 0.0011273103073554537
+          }
+        },
+        "matches": 42,
+        "mean_forecast": 0.5113822861110782,
+        "observed": 0.5263157894736842,
+        "pick_gap": -0.016971922298958515,
+        "roi": -0.05928571428571427,
+        "slope": 1.7006968056200296,
+        "weeks": 16
+      }
+    },
+    "PrimeiraLiga": {
+      "development": {
+        "bands_checked": 9,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 863.0,
+        "events": 1020,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 7,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.00969826402510273,
+              0.04694101129328558
+            ],
+            "mean_gain": 0.026651544210534835
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.00012700565567662955,
+              0.0006040992044474381
+            ],
+            "mean_gain": 0.00024808897360184746
+          }
+        },
+        "matches": 719,
+        "mean_forecast": 0.5115993506187332,
+        "observed": 0.5052143684820394,
+        "pick_gap": 0.007145314492624833,
+        "roi": -0.014172461752433934,
+        "slope": 1.9800912620676847,
+        "weeks": 83
+      },
+      "development, half lines only": {
+        "bands_checked": 2,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 242.0,
+        "events": 242,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.03192420101601228,
+              0.008373927846260612
+            ],
+            "mean_gain": -0.01168715995775381
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0008860118964347525,
+              0.0009145026969524395
+            ],
+            "mean_gain": 4.229489886263075e-05
+          }
+        },
+        "matches": 168,
+        "mean_forecast": 0.5106211191063009,
+        "observed": 0.5247933884297521,
+        "pick_gap": -0.007120155191962978,
+        "roi": -0.045595238095238085,
+        "slope": 1.3929334762440742,
+        "weeks": 83
+      },
+      "validation": {
+        "bands_checked": 2,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 189.5,
+        "events": 227,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.02739425952948797,
+              0.031498866728029075
+            ],
+            "mean_gain": 0.001101149670558715
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0006643074299766643,
+              0.0019286950009200427
+            ],
+            "mean_gain": 0.0007089217146458101
+          }
+        },
+        "matches": 152,
+        "mean_forecast": 0.5111553905854662,
+        "observed": 0.5224274406332454,
+        "pick_gap": 0.007748188141916171,
+        "roi": -0.02,
+        "slope": 2.771308215103934,
+        "weeks": 19
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 49.0,
+        "events": 49,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.029508228130872987,
+              0.061158292128081146
+            ],
+            "mean_gain": 0.014697026291790963
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.002280696798340342,
+              0.0020673603710978437
+            ],
+            "mean_gain": -0.000289689722369316
+          }
+        },
+        "matches": 36,
+        "mean_forecast": 0.5146912894039993,
+        "observed": 0.5918367346938775,
+        "pick_gap": 0.06017357861431768,
+        "roi": 0.06749999999999999,
+        "slope": 5.605414371310268,
+        "weeks": 19
+      }
+    },
+    "SerieA": {
+      "development": {
+        "bands_checked": 8,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 1134.5,
+        "events": 1332,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.002752830990010575,
+              0.02283759327915949
+            ],
+            "mean_gain": 0.01297150928874373
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.00016078124717733386,
+              0.0002570928724673203
+            ],
+            "mean_gain": 5.91729293990253e-05
+          }
+        },
+        "matches": 1004,
+        "mean_forecast": 0.513401305794761,
+        "observed": 0.5204936095196122,
+        "pick_gap": 0.002878513261403829,
+        "roi": -0.01615537848605579,
+        "slope": 0.7391972888076752,
+        "weeks": 97
+      },
+      "development, half lines only": {
+        "bands_checked": 4,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 322.0,
+        "events": 322,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 2,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.0010124964862340286,
+              0.04441536207685526
+            ],
+            "mean_gain": 0.021969447618367152
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -3.959382425063038e-06,
+              0.0010409106194736375
+            ],
+            "mean_gain": 0.0005173426073822588
+          }
+        },
+        "matches": 230,
+        "mean_forecast": 0.510822023074561,
+        "observed": 0.5031055900621118,
+        "pick_gap": 0.012683288580987006,
+        "roi": 0.002130434782608685,
+        "slope": 0.6040175968243504,
+        "weeks": 97
+      },
+      "validation": {
+        "bands_checked": 3,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": true,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": true,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": true,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": true,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 230.5,
+        "events": 266,
+        "failed_rules": [
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.01092873109290034,
+              0.04721524123592113
+            ],
+            "mean_gain": 0.028071231505361356
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0003119970097098167,
+              0.0007672289420017911
+            ],
+            "mean_gain": 0.0002340260557549386
+          }
+        },
+        "matches": 199,
+        "mean_forecast": 0.5142380990675388,
+        "observed": 0.5292841648590022,
+        "pick_gap": -0.009477407654257742,
+        "roi": -0.038291457286432164,
+        "slope": 0.9261839663401152,
+        "weeks": 19
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 64.0,
+        "events": 64,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.034683302312728585,
+              0.03405545804182021
+            ],
+            "mean_gain": -0.0012740496082149731
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0018104228555383137,
+              0.0008661313981899042
+            ],
+            "mean_gain": -0.0005225942180061243
+          }
+        },
+        "matches": 49,
+        "mean_forecast": 0.5138916226513617,
+        "observed": 0.546875,
+        "pick_gap": 0.05085667713588353,
+        "roi": 0.07224489795918368,
+        "slope": 2.7422672837548427,
+        "weeks": 19
+      }
+    },
+    "SuperLig": {
+      "development": {
+        "bands_checked": 8,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": true,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 1134.5,
+        "events": 1309,
+        "failed_rules": [
+          "B0",
+          "B1",
+          "B3",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 4,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.023749128678489603,
+              0.06136741306256852
+            ],
+            "mean_gain": 0.0413717950910774
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0005187098081704899,
+              0.00020893626466060315
+            ],
+            "mean_gain": -0.00015511148495766513
+          }
+        },
+        "matches": 900,
+        "mean_forecast": 0.5101440490122048,
+        "observed": 0.510356985456148,
+        "pick_gap": 0.0009592187579750262,
+        "roi": -0.02513888888888889,
+        "slope": 1.088470285213741,
+        "weeks": 98
+      },
+      "development, half lines only": {
+        "bands_checked": 4,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 316.0,
+        "events": 316,
+        "failed_rules": [
+          "S0",
+          "B0",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 1,
+        "log_loss": {
+          "C6": {
+            "L0": true,
+            "L1": true,
+            "interval": [
+              0.019850123494998876,
+              0.08373029729591909
+            ],
+            "mean_gain": 0.05121210611448294
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0008882716891133775,
+              0.0008873615102033554
+            ],
+            "mean_gain": -2.3816915708872732e-05
+          }
+        },
+        "matches": 208,
+        "mean_forecast": 0.5076813178760431,
+        "observed": 0.5126582278481012,
+        "pick_gap": 0.03166693234782755,
+        "roi": 0.02793269230769229,
+        "slope": 2.89030188945237,
+        "weeks": 98
+      },
+      "validation": {
+        "bands_checked": 3,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": true,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": true,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": true
+        },
+        "event_weight": 164.0,
+        "events": 192,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.016800573414485837,
+              0.05856411304122727
+            ],
+            "mean_gain": 0.01940014284570447
+          },
+          "M": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.0016160818257879895,
+              0.00018407840885766523
+            ],
+            "mean_gain": -0.0007231823418197628
+          }
+        },
+        "matches": 128,
+        "mean_forecast": 0.5088782643753033,
+        "observed": 0.5152439024390244,
+        "pick_gap": -0.01260528714413538,
+        "roi": -0.0509375,
+        "slope": 0.7255811880767242,
+        "weeks": 17
+      },
+      "validation, half lines only": {
+        "bands_checked": 0,
+        "composites_pass": {
+          "G0 current (S0+B0+L0), L vs C6": false,
+          "G0 current (S0+B0+L0), L vs M": false,
+          "G1 (S0+B1+L0), L vs C6": false,
+          "G1 (S0+B1+L0), L vs M": false,
+          "G2 (S0+B2+L0), L vs C6": false,
+          "G2 (S0+B2+L0), L vs M": false,
+          "G3 (S0+B3+L0), L vs C6": false,
+          "G3 (S0+B3+L0), L vs M": false,
+          "G4 (S1+B2+L1), L vs C6": true,
+          "G4 (S1+B2+L1), L vs M": false,
+          "G5 (G4+P-NL), L vs C6": true,
+          "G5 (G4+P-NL), L vs M": false,
+          "G6 (G5+P-ROI), L vs C6": true,
+          "G6 (G5+P-ROI), L vs M": false
+        },
+        "event_weight": 54.0,
+        "events": 54,
+        "failed_rules": [
+          "S0",
+          "L0 vs C6",
+          "L0 vs M",
+          "L1 vs M"
+        ],
+        "failing_bands_B0": 0,
+        "log_loss": {
+          "C6": {
+            "L0": false,
+            "L1": true,
+            "interval": [
+              -0.047102235533750474,
+              0.04689663340662486
+            ],
+            "mean_gain": -0.0054121370478483356
+          },
+          "M": {
+            "L0": false,
+            "L1": false,
+            "interval": [
+              -0.005112447039877883,
+              -0.0009442585244426903
+            ],
+            "mean_gain": -0.0030281207178461697
+          }
+        },
+        "matches": 36,
+        "mean_forecast": 0.5090772430088392,
+        "observed": 0.48148148148148145,
+        "pick_gap": -0.10126552411573503,
+        "roi": -0.22805555555555554,
+        "slope": -1.1623585503425273,
+        "weeks": 17
+      }
+    }
+  },
+  "power": {
+    "C6 vs C": {
+      "Championship": {
+        "fixtures": 1628,
+        "interval": [
+          -0.002611852509212048,
+          0.00023007431110834818
+        ],
+        "mde_at_own_size": 0.0020672527192381347,
+        "mean_log_loss_baseline": 0.74127505763432,
+        "observed_gain": -0.0011143881874489,
+        "se": 0.0007378867884770432,
+        "sigma_per_fixture": 0.029772611805607425,
+        "weeks": 108
+      },
+      "eight leagues": {
+        "fixtures": 6875,
+        "interval": [
+          -6.806705412495422e-05,
+          0.0014717836263439571
+        ],
+        "mde_at_own_size": 0.0010922574629301169,
+        "mean_log_loss_baseline": 0.7174251050453612,
+        "observed_gain": 0.0007305428041132492,
+        "se": 0.0003898712257147817,
+        "sigma_per_fixture": 0.03232641430629726,
+        "weeks": 106
+      },
+      "mde": {
+        "development, Bundesliga": 0.003462847141299446,
+        "development, EPL": 0.0028798059600716568,
+        "development, Eredivisie": 0.0034012476474681343,
+        "development, LaLiga": 0.0028582125090051294,
+        "development, Ligue1": 0.0030775309270503555,
+        "development, PrimeiraLiga": 0.003377512202934799,
+        "development, SerieA": 0.0028582125090051294,
+        "development, SuperLig": 0.0030188401491705995,
+        "development, eight leagues pooled": 0.0010922574629301167,
+        "first domestic holdout (~640)": 0.0035799040362530865,
+        "first forward holdout (401)": 0.0045226104895237165,
+        "minimum (300)": 0.005228784518292286,
+        "validation, eight leagues pooled": 0.0025070102878960838
+      },
+      "sizes": {
+        "development, Bundesliga": 684,
+        "development, EPL": 989,
+        "development, Eredivisie": 709,
+        "development, LaLiga": 1004,
+        "development, Ligue1": 866,
+        "development, PrimeiraLiga": 719,
+        "development, SerieA": 1004,
+        "development, SuperLig": 900,
+        "development, eight leagues pooled": 6875,
+        "first domestic holdout (~640)": 640,
+        "first forward holdout (401)": 401,
+        "minimum (300)": 300,
+        "validation, eight leagues pooled": 1305
+      }
+    },
+    "D_pow2 vs D": {
+      "Championship": {
+        "fixtures": 1628,
+        "interval": [
+          -0.0004888665972808751,
+          0.001228032770653138
+        ],
+        "mde_at_own_size": 0.0012127303515971548,
+        "mean_log_loss_baseline": 0.7276650643704135,
+        "observed_gain": 0.00039325634699195007,
+        "se": 0.0004328729120058678,
+        "sigma_per_fixture": 0.0174657648999424,
+        "weeks": 108
+      },
+      "eight leagues": {
+        "fixtures": 6875,
+        "interval": [
+          0.00042614675210815307,
+          0.001461092259998347
+        ],
+        "mde_at_own_size": 0.0007257140204925893,
+        "mean_log_loss_baseline": 0.6976633952331702,
+        "observed_gain": 0.0009808080217638172,
+        "se": 0.00025903692516674555,
+        "sigma_per_fixture": 0.021478207190636624,
+        "weeks": 106
+      },
+      "mde": {
+        "development, Bundesliga": 0.0023007732211068233,
+        "development, EPL": 0.001913390965455768,
+        "development, Eredivisie": 0.002259845493125266,
+        "development, LaLiga": 0.0018990439175099831,
+        "development, Ligue1": 0.0020447627212988834,
+        "development, PrimeiraLiga": 0.0022440752691029395,
+        "development, SerieA": 0.0018990439175099831,
+        "development, SuperLig": 0.0020057675925618406,
+        "development, eight leagues pooled": 0.0007257140204925894,
+        "first domestic holdout (~640)": 0.002378547768543008,
+        "first forward holdout (401)": 0.003004897611474783,
+        "minimum (300)": 0.003474091378492219,
+        "validation, eight leagues pooled": 0.0016656993219937887
+      },
+      "sizes": {
+        "development, Bundesliga": 684,
+        "development, EPL": 989,
+        "development, Eredivisie": 709,
+        "development, LaLiga": 1004,
+        "development, Ligue1": 866,
+        "development, PrimeiraLiga": 719,
+        "development, SerieA": 1004,
+        "development, SuperLig": 900,
+        "development, eight leagues pooled": 6875,
+        "first domestic holdout (~640)": 640,
+        "first forward holdout (401)": 401,
+        "minimum (300)": 300,
+        "validation, eight leagues pooled": 1305
+      }
+    },
+    "M vs C6": {
+      "Championship": {
+        "fixtures": 1628,
+        "interval": [
+          0.006677112943461931,
+          0.022442037027543816
+        ],
+        "mde_at_own_size": 0.011260908913344494,
+        "mean_log_loss_baseline": 0.7423894458217688,
+        "observed_gain": 0.014412560289307793,
+        "se": 0.0040194775588262765,
+        "sigma_per_fixture": 0.16217981794643346,
+        "weeks": 108
+      },
+      "eight leagues": {
+        "fixtures": 6875,
+        "interval": [
+          0.015113829037878515,
+          0.02252285421796847
+        ],
+        "mde_at_own_size": 0.005388140834237264,
+        "mean_log_loss_baseline": 0.716694562241248,
+        "observed_gain": 0.018625892421116657,
+        "se": 0.0019232471671400712,
+        "sigma_per_fixture": 0.1594672308129389,
+        "weeks": 106
+      },
+      "mde": {
+        "development, Bundesliga": 0.01708233518011778,
+        "development, EPL": 0.014206174473293314,
+        "development, Eredivisie": 0.016778462916164135,
+        "development, LaLiga": 0.01409965329180233,
+        "development, Ligue1": 0.015181558029536687,
+        "development, PrimeiraLiga": 0.016661375212715757,
+        "development, SerieA": 0.01409965329180233,
+        "development, SuperLig": 0.014892034553964614,
+        "development, eight leagues pooled": 0.005388140834237264,
+        "first domestic holdout (~640)": 0.0176597805691717,
+        "first forward holdout (401)": 0.022310181512132755,
+        "minimum (300)": 0.02579376047553803,
+        "validation, eight leagues pooled": 0.012367161555324678
+      },
+      "sizes": {
+        "development, Bundesliga": 684,
+        "development, EPL": 989,
+        "development, Eredivisie": 709,
+        "development, LaLiga": 1004,
+        "development, Ligue1": 866,
+        "development, PrimeiraLiga": 719,
+        "development, SerieA": 1004,
+        "development, SuperLig": 900,
+        "development, eight leagues pooled": 6875,
+        "first domestic holdout (~640)": 640,
+        "first forward holdout (401)": 401,
+        "minimum (300)": 300,
+        "validation, eight leagues pooled": 1305
+      }
+    }
+  },
+  "reps": 1000,
+  "rule": "evaluation/gate_false_fail/rule.md",
+  "seed": 20261214,
+  "simulation": {
+    "Bundesliga": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.0030000000000000027,
+              "B1": 0.4079999999999999,
+              "B2": 0.93,
+              "B3": 0.20300000000000007,
+              "P-NL": 0.974,
+              "P-ROI": 0.869,
+              "S0": 0.93,
+              "S0+B0 (current calibration)": 0.0030000000000000027,
+              "S0+B2": 0.865,
+              "S1": 1.0,
+              "S1+B2": 0.93,
+              "S1+B2+P-NL": 0.906
+            },
+            "slope_median": 0.9987886538553589
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.20199999999999996,
+              "B2": 0.886,
+              "B3": 0.07000000000000006,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.491,
+              "G5 (G4+P-NL)": 0.491,
+              "G6 (G5+P-ROI)": 0.4099999999999999,
+              "L0": 0.0,
+              "L1": 0.537,
+              "P-NL": 1.0,
+              "P-ROI": 0.888,
+              "S0": 0.21799999999999997,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.20100000000000007,
+              "S1": 0.912,
+              "S1+B2": 0.826,
+              "S1+B2+P-NL": 0.826
+            },
+            "slope_median": 1.1457252416297865,
+            "true_gain_vs_baseline": -0.0029453638301845985
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.14100000000000001,
+              "B2": 0.745,
+              "B3": 0.10899999999999999,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.541,
+              "G5 (G4+P-NL)": 0.32099999999999995,
+              "G6 (G5+P-ROI)": 0.32099999999999995,
+              "L0": 0.0010000000000000009,
+              "L1": 0.685,
+              "P-NL": 0.475,
+              "P-ROI": 0.866,
+              "S0": 0.281,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.256,
+              "S1": 0.922,
+              "S1+B2": 0.72,
+              "S1+B2+P-NL": 0.391
+            },
+            "slope_median": 0.8728999662902206,
+            "true_gain_vs_baseline": -0.0035599511696968052
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (105 matches)": 0.354,
+          "+0 0.5-0.6 (227 matches)": 0.127,
+          "+0 0.7-0.8 (236 matches)": 0.062,
+          "+0 0.8-0.9 (109 matches)": 0.234,
+          "+1 0.4-0.5 (33 matches)": 0.588,
+          "+1 0.5-0.6 (85 matches)": 0.349,
+          "+1 0.6-0.7 (140 matches)": 0.209,
+          "+1 0.7-0.8 (263 matches)": 0.057,
+          "+1 0.8-0.9 (170 matches)": 0.068,
+          "+2 0.6-0.7 (58 matches)": 0.432,
+          "+2 0.7-0.8 (112 matches)": 0.232,
+          "+2 0.8-0.9 (89 matches)": 0.256,
+          "-1 0.4-0.5 (160 matches)": 0.194,
+          "-1 0.5-0.6 (147 matches)": 0.214,
+          "-1 0.6-0.7 (104 matches)": 0.288,
+          "-1 0.7-0.8 (70 matches)": 0.304,
+          "-2 0.4-0.5 (64 matches)": 0.498,
+          "-2 0.5-0.6 (51 matches)": 0.47
+        },
+        "bands_checked": 19,
+        "baseline": "D",
+        "events": 7531,
+        "fail": {
+          "B0": 0.997,
+          "B1": 0.602,
+          "B2": 0.051000000000000045,
+          "B3": 0.881,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.987,
+          "G2 (S0+B2+L0)": 0.9359999999999999,
+          "G3 (S0+B3+L0)": 0.996,
+          "G4 (S1+B2+L1)": 0.05900000000000005,
+          "G5 (G4+P-NL)": 0.08299999999999996,
+          "G6 (G5+P-ROI)": 0.15900000000000003,
+          "L0": 0.925,
+          "L1": 0.008000000000000007,
+          "P-NL": 0.026000000000000023,
+          "P-ROI": 0.11299999999999999,
+          "S0": 0.05500000000000005,
+          "S0+B0 (current calibration)": 0.997,
+          "S0+B2": 0.10199999999999998,
+          "S1": 0.0,
+          "S1+B2": 0.051000000000000045,
+          "S1+B2+P-NL": 0.07599999999999996
+        },
+        "fail_v2_1x2_calibration": 0.5700000000000001,
+        "mean_gain": 0.00021941499760181853,
+        "slope_quantiles": [
+          0.9074546982701076,
+          1.0033623514852663,
+          1.1112433199205891
+        ],
+        "true_gain": 0.00021028020524832205,
+        "truth": "D_pow2"
+      },
+      "matches": 684,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.25,
+              "B2": 0.899,
+              "B3": 0.10499999999999998,
+              "P-NL": 0.986,
+              "P-ROI": 1.0,
+              "S0": 0.722,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.656,
+              "S1": 0.993,
+              "S1+B2": 0.894,
+              "S1+B2+P-NL": 0.885
+            },
+            "slope_median": 1.0222060682250633
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.14,
+              "B2": 0.878,
+              "B3": 0.03500000000000003,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.592,
+              "G5 (G4+P-NL)": 0.592,
+              "G6 (G5+P-ROI)": 0.592,
+              "L0": 0.0010000000000000009,
+              "L1": 0.685,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.344,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.31099999999999994,
+              "S1": 0.934,
+              "S1+B2": 0.83,
+              "S1+B2+P-NL": 0.83
+            },
+            "slope_median": 1.1391587627914408,
+            "true_gain_vs_baseline": -0.002052054196563913
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.08799999999999997,
+              "B2": 0.729,
+              "B3": 0.03600000000000003,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0030000000000000027,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.621,
+              "G5 (G4+P-NL)": 0.3400000000000001,
+              "G6 (G5+P-ROI)": 0.3400000000000001,
+              "L0": 0.0040000000000000036,
+              "L1": 0.839,
+              "P-NL": 0.45399999999999996,
+              "P-ROI": 1.0,
+              "S0": 0.364,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.30699999999999994,
+              "S1": 0.952,
+              "S1+B2": 0.712,
+              "S1+B2+P-NL": 0.363
+            },
+            "slope_median": 0.8743336753735726,
+            "true_gain_vs_baseline": -0.00261270525449027
+          }
+        },
+        "band_failure_share": {
+          "+0 0.3-0.4 (40 matches)": 0.627,
+          "+0 0.4-0.5 (108 matches)": 0.351,
+          "+0 0.5-0.6 (231 matches)": 0.151,
+          "+0 0.6-0.7 (185 matches)": 0.061,
+          "+0 0.7-0.8 (238 matches)": 0.081,
+          "+0 0.8-0.9 (116 matches)": 0.166,
+          "+1 0.5-0.6 (89 matches)": 0.35,
+          "+1 0.6-0.7 (164 matches)": 0.211,
+          "+1 0.7-0.8 (256 matches)": 0.069,
+          "+1 0.8-0.9 (171 matches)": 0.086,
+          "+2 0.6-0.7 (33 matches)": 0.552,
+          "+2 0.7-0.8 (105 matches)": 0.245,
+          "+2 0.8-0.9 (108 matches)": 0.194,
+          "-1 0.3-0.4 (33 matches)": 0.608,
+          "-1 0.4-0.5 (118 matches)": 0.341,
+          "-1 0.5-0.6 (146 matches)": 0.297,
+          "-1 0.6-0.7 (127 matches)": 0.236,
+          "-1 0.7-0.8 (57 matches)": 0.431,
+          "-2 0.3-0.4 (33 matches)": 0.6,
+          "-2 0.4-0.5 (49 matches)": 0.491,
+          "-2 0.5-0.6 (33 matches)": 0.591
+        },
+        "bands_checked": 21,
+        "baseline": "C",
+        "events": 7531,
+        "fail": {
+          "B0": 1.0,
+          "B1": 0.738,
+          "B2": 0.07099999999999995,
+          "B3": 0.9299999999999999,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.979,
+          "G2 (S0+B2+L0)": 0.915,
+          "G3 (S0+B3+L0)": 0.994,
+          "G4 (S1+B2+L1)": 0.07999999999999996,
+          "G5 (G4+P-NL)": 0.10099999999999998,
+          "G6 (G5+P-ROI)": 0.10099999999999998,
+          "L0": 0.863,
+          "L1": 0.0040000000000000036,
+          "P-NL": 0.02400000000000002,
+          "P-ROI": 0.0,
+          "S0": 0.273,
+          "S0+B0 (current calibration)": 1.0,
+          "S0+B2": 0.31499999999999995,
+          "S1": 0.0050000000000000044,
+          "S1+B2": 0.07599999999999996,
+          "S1+B2+P-NL": 0.09699999999999998
+        },
+        "fail_v2_1x2_calibration": 0.619,
+        "mean_gain": 0.0009269698776559339,
+        "slope_quantiles": [
+          0.8425435880145781,
+          1.0015980789941472,
+          1.1638367011909525
+        ],
+        "true_gain": 0.000983199828297774,
+        "truth": "C6"
+      },
+      "weeks": 79
+    },
+    "Championship": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.04200000000000004,
+              "B1": 0.507,
+              "B2": 0.908,
+              "B3": 0.31099999999999994,
+              "P-NL": 0.961,
+              "P-ROI": 0.919,
+              "S0": 0.982,
+              "S0+B0 (current calibration)": 0.04200000000000004,
+              "S0+B2": 0.893,
+              "S1": 1.0,
+              "S1+B2": 0.908,
+              "S1+B2+P-NL": 0.872
+            },
+            "slope_median": 0.9792197570466535
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.026000000000000023,
+              "B1": 0.272,
+              "B2": 0.701,
+              "B3": 0.19100000000000006,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.22399999999999998,
+              "G5 (G4+P-NL)": 0.22399999999999998,
+              "G6 (G5+P-ROI)": 0.18100000000000005,
+              "L0": 0.0,
+              "L1": 0.265,
+              "P-NL": 1.0,
+              "P-ROI": 0.911,
+              "S0": 0.10199999999999998,
+              "S0+B0 (current calibration)": 0.006000000000000005,
+              "S0+B2": 0.09099999999999997,
+              "S1": 0.779,
+              "S1+B2": 0.591,
+              "S1+B2+P-NL": 0.591
+            },
+            "slope_median": 1.1455372428388535,
+            "true_gain_vs_baseline": -0.003346421333453374
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.027000000000000024,
+              "B1": 0.22599999999999998,
+              "B2": 0.569,
+              "B3": 0.18799999999999994,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.15000000000000002,
+              "G5 (G4+P-NL)": 0.031000000000000028,
+              "G6 (G5+P-ROI)": 0.031000000000000028,
+              "L0": 0.0,
+              "L1": 0.20899999999999996,
+              "P-NL": 0.07999999999999996,
+              "P-ROI": 0.923,
+              "S0": 0.11199999999999999,
+              "S0+B0 (current calibration)": 0.006000000000000005,
+              "S0+B2": 0.08699999999999997,
+              "S1": 0.765,
+              "S1+B2": 0.496,
+              "S1+B2+P-NL": 0.05400000000000005
+            },
+            "slope_median": 0.8600821979822282,
+            "true_gain_vs_baseline": -0.0040471967664530584
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (316 matches)": 0.099,
+          "+1 0.5-0.6 (66 matches)": 0.392,
+          "+1 0.6-0.7 (225 matches)": 0.11,
+          "+2 0.7-0.8 (84 matches)": 0.285,
+          "+2 0.8-0.9 (150 matches)": 0.117,
+          "-1 0.5-0.6 (375 matches)": 0.057,
+          "-1 0.6-0.7 (141 matches)": 0.23,
+          "-1 0.7-0.8 (59 matches)": 0.395,
+          "-2 0.4-0.5 (55 matches)": 0.499
+        },
+        "bands_checked": 16,
+        "baseline": "D",
+        "events": 16399,
+        "fail": {
+          "B0": 0.897,
+          "B1": 0.42100000000000004,
+          "B2": 0.05600000000000005,
+          "B3": 0.51,
+          "G0 current (S0+B0+L0)": 0.994,
+          "G1 (S0+B1+L0)": 0.95,
+          "G2 (S0+B2+L0)": 0.901,
+          "G3 (S0+B3+L0)": 0.967,
+          "G4 (S1+B2+L1)": 0.05900000000000005,
+          "G5 (G4+P-NL)": 0.08399999999999996,
+          "G6 (G5+P-ROI)": 0.14400000000000002,
+          "L0": 0.883,
+          "L1": 0.0050000000000000044,
+          "P-NL": 0.026000000000000023,
+          "P-ROI": 0.09099999999999997,
+          "S0": 0.009000000000000008,
+          "S0+B0 (current calibration)": 0.897,
+          "S0+B2": 0.06499999999999995,
+          "S1": 0.0,
+          "S1+B2": 0.05600000000000005,
+          "S1+B2+P-NL": 0.08099999999999996
+        },
+        "fail_v2_1x2_calibration": 0.517,
+        "mean_gain": 0.0003014785695165328,
+        "slope_quantiles": [
+          0.9293499658534604,
+          0.9956826321028671,
+          1.0680251846057527
+        ],
+        "true_gain": 0.00029420676604218767,
+        "truth": "D_pow2"
+      },
+      "matches": 1628,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0030000000000000027,
+              "B1": 0.363,
+              "B2": 0.896,
+              "B3": 0.22299999999999998,
+              "P-NL": 0.987,
+              "P-ROI": 1.0,
+              "S0": 0.923,
+              "S0+B0 (current calibration)": 0.0030000000000000027,
+              "S0+B2": 0.827,
+              "S1": 1.0,
+              "S1+B2": 0.896,
+              "S1+B2+P-NL": 0.884
+            },
+            "slope_median": 1.0223060102304413
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0030000000000000027,
+              "B1": 0.17000000000000004,
+              "B2": 0.665,
+              "B3": 0.118,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.20199999999999996,
+              "G5 (G4+P-NL)": 0.20199999999999996,
+              "G6 (G5+P-ROI)": 0.20199999999999996,
+              "L0": 0.0,
+              "L1": 0.267,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.22999999999999998,
+              "S0+B0 (current calibration)": 0.0020000000000000018,
+              "S0+B2": 0.18599999999999994,
+              "S1": 0.899,
+              "S1+B2": 0.63,
+              "S1+B2+P-NL": 0.63
+            },
+            "slope_median": 1.1444550267581155,
+            "true_gain_vs_baseline": -0.002765910159453381
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.10499999999999998,
+              "B2": 0.5,
+              "B3": 0.133,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.30600000000000005,
+              "G5 (G4+P-NL)": 0.05899999999999994,
+              "G6 (G5+P-ROI)": 0.05899999999999994,
+              "L0": 0.0,
+              "L1": 0.497,
+              "P-NL": 0.09699999999999998,
+              "P-ROI": 1.0,
+              "S0": 0.28,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.19799999999999995,
+              "S1": 0.919,
+              "S1+B2": 0.489,
+              "S1+B2+P-NL": 0.07000000000000006
+            },
+            "slope_median": 0.8722296451106837,
+            "true_gain_vs_baseline": -0.0034107346330722404
+          }
+        },
+        "band_failure_share": {
+          "+0 0.3-0.4 (52 matches)": 0.443,
+          "+0 0.4-0.5 (310 matches)": 0.105,
+          "+1 0.5-0.6 (73 matches)": 0.446,
+          "+1 0.6-0.7 (259 matches)": 0.113,
+          "+1 0.9-1.0 (60 matches)": 0.127,
+          "+2 0.7-0.8 (69 matches)": 0.355,
+          "+2 0.8-0.9 (146 matches)": 0.13,
+          "-1 0.3-0.4 (128 matches)": 0.248,
+          "-1 0.4-0.5 (406 matches)": 0.056,
+          "-1 0.5-0.6 (351 matches)": 0.094,
+          "-1 0.6-0.7 (142 matches)": 0.236,
+          "-1 0.7-0.8 (41 matches)": 0.478,
+          "-2 0.4-0.5 (39 matches)": 0.566
+        },
+        "bands_checked": 19,
+        "baseline": "C",
+        "events": 16399,
+        "fail": {
+          "B0": 0.982,
+          "B1": 0.5820000000000001,
+          "B2": 0.08799999999999997,
+          "B3": 0.675,
+          "G0 current (S0+B0+L0)": 0.997,
+          "G1 (S0+B1+L0)": 0.928,
+          "G2 (S0+B2+L0)": 0.8260000000000001,
+          "G3 (S0+B3+L0)": 0.949,
+          "G4 (S1+B2+L1)": 0.08999999999999997,
+          "G5 (G4+P-NL)": 0.11299999999999999,
+          "G6 (G5+P-ROI)": 0.11299999999999999,
+          "L0": 0.7989999999999999,
+          "L1": 0.0020000000000000018,
+          "P-NL": 0.026000000000000023,
+          "P-ROI": 0.0,
+          "S0": 0.050000000000000044,
+          "S0+B0 (current calibration)": 0.982,
+          "S0+B2": 0.131,
+          "S1": 0.0,
+          "S1+B2": 0.08799999999999997,
+          "S1+B2+P-NL": 0.11099999999999999
+        },
+        "fail_v2_1x2_calibration": 0.515,
+        "mean_gain": 0.0006348080523167976,
+        "slope_quantiles": [
+          0.9034275981399397,
+          1.0019084105040483,
+          1.1047117783029017
+        ],
+        "true_gain": 0.0006250010427334143,
+        "truth": "C6"
+      },
+      "weeks": 108
+    },
+    "EPL": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.0050000000000000044,
+              "B1": 0.356,
+              "B2": 0.933,
+              "B3": 0.09299999999999997,
+              "P-NL": 0.981,
+              "P-ROI": 0.878,
+              "S0": 0.961,
+              "S0+B0 (current calibration)": 0.0050000000000000044,
+              "S0+B2": 0.899,
+              "S1": 1.0,
+              "S1+B2": 0.933,
+              "S1+B2+P-NL": 0.915
+            },
+            "slope_median": 0.9939544891937984
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0020000000000000018,
+              "B1": 0.14700000000000002,
+              "B2": 0.845,
+              "B3": 0.05500000000000005,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.387,
+              "G5 (G4+P-NL)": 0.387,
+              "G6 (G5+P-ROI)": 0.31299999999999994,
+              "L0": 0.0,
+              "L1": 0.43300000000000005,
+              "P-NL": 1.0,
+              "P-ROI": 0.875,
+              "S0": 0.19900000000000007,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.17900000000000005,
+              "S1": 0.868,
+              "S1+B2": 0.758,
+              "S1+B2+P-NL": 0.758
+            },
+            "slope_median": 1.1425188976163874,
+            "true_gain_vs_baseline": -0.002871389595933247
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.09999999999999998,
+              "B2": 0.636,
+              "B3": 0.030000000000000027,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.42100000000000004,
+              "G5 (G4+P-NL)": 0.19799999999999995,
+              "G6 (G5+P-ROI)": 0.19799999999999995,
+              "L0": 0.0010000000000000009,
+              "L1": 0.598,
+              "P-NL": 0.31800000000000006,
+              "P-ROI": 0.885,
+              "S0": 0.20699999999999996,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.17199999999999993,
+              "S1": 0.858,
+              "S1+B2": 0.601,
+              "S1+B2+P-NL": 0.236
+            },
+            "slope_median": 0.8678353816724228,
+            "true_gain_vs_baseline": -0.0034845617734430533
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (168 matches)": 0.227,
+          "+0 0.5-0.6 (268 matches)": 0.115,
+          "+0 0.8-0.9 (184 matches)": 0.1,
+          "+1 0.4-0.5 (48 matches)": 0.427,
+          "+1 0.5-0.6 (135 matches)": 0.252,
+          "+1 0.6-0.7 (227 matches)": 0.1,
+          "+2 0.6-0.7 (73 matches)": 0.356,
+          "+2 0.7-0.8 (185 matches)": 0.107,
+          "+2 0.8-0.9 (145 matches)": 0.162,
+          "+3 0.7-0.8 (36 matches)": 0.443,
+          "+3 0.8-0.9 (45 matches)": 0.298,
+          "-1 0.4-0.5 (217 matches)": 0.157,
+          "-1 0.5-0.6 (246 matches)": 0.124,
+          "-1 0.6-0.7 (150 matches)": 0.203,
+          "-1 0.7-0.8 (120 matches)": 0.224,
+          "-1 0.8-0.9 (41 matches)": 0.413,
+          "-2 0.4-0.5 (104 matches)": 0.319,
+          "-2 0.5-0.6 (72 matches)": 0.398
+        },
+        "bands_checked": 22,
+        "baseline": "D",
+        "events": 10710,
+        "fail": {
+          "B0": 0.986,
+          "B1": 0.614,
+          "B2": 0.061000000000000054,
+          "B3": 0.861,
+          "G0 current (S0+B0+L0)": 0.999,
+          "G1 (S0+B1+L0)": 0.972,
+          "G2 (S0+B2+L0)": 0.915,
+          "G3 (S0+B3+L0)": 0.994,
+          "G4 (S1+B2+L1)": 0.061000000000000054,
+          "G5 (G4+P-NL)": 0.08399999999999996,
+          "G6 (G5+P-ROI)": 0.17500000000000004,
+          "L0": 0.907,
+          "L1": 0.0,
+          "P-NL": 0.02400000000000002,
+          "P-ROI": 0.125,
+          "S0": 0.030000000000000027,
+          "S0+B0 (current calibration)": 0.986,
+          "S0+B2": 0.08999999999999997,
+          "S1": 0.0,
+          "S1+B2": 0.061000000000000054,
+          "S1+B2+P-NL": 0.08399999999999996
+        },
+        "fail_v2_1x2_calibration": 0.41000000000000003,
+        "mean_gain": 0.00035395461592450017,
+        "slope_quantiles": [
+          0.9097847459307784,
+          1.0001420130577374,
+          1.0926387714713746
+        ],
+        "true_gain": 0.00033792174520036597,
+        "truth": "D_pow2"
+      },
+      "matches": 989,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.254,
+              "B2": 0.909,
+              "B3": 0.20399999999999996,
+              "P-NL": 0.985,
+              "P-ROI": 1.0,
+              "S0": 0.885,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.807,
+              "S1": 0.998,
+              "S1+B2": 0.908,
+              "S1+B2+P-NL": 0.895
+            },
+            "slope_median": 1.0072299243119303
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.127,
+              "B2": 0.817,
+              "B3": 0.07799999999999996,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.479,
+              "G5 (G4+P-NL)": 0.479,
+              "G6 (G5+P-ROI)": 0.479,
+              "L0": 0.0,
+              "L1": 0.574,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.267,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.242,
+              "S1": 0.929,
+              "S1+B2": 0.775,
+              "S1+B2+P-NL": 0.775
+            },
+            "slope_median": 1.1456256636935707,
+            "true_gain_vs_baseline": -0.0022346901597701777
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.05300000000000005,
+              "B2": 0.615,
+              "B3": 0.06899999999999995,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.496,
+              "G5 (G4+P-NL)": 0.19399999999999995,
+              "G6 (G5+P-ROI)": 0.19399999999999995,
+              "L0": 0.0,
+              "L1": 0.779,
+              "P-NL": 0.28200000000000003,
+              "P-ROI": 1.0,
+              "S0": 0.29899999999999993,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.22999999999999998,
+              "S1": 0.94,
+              "S1+B2": 0.601,
+              "S1+B2+P-NL": 0.21499999999999997
+            },
+            "slope_median": 0.8693921601341947,
+            "true_gain_vs_baseline": -0.0028063143726821792
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (169 matches)": 0.233,
+          "+0 0.5-0.6 (300 matches)": 0.095,
+          "+0 0.8-0.9 (134 matches)": 0.14,
+          "+1 0.5-0.6 (108 matches)": 0.335,
+          "+1 0.6-0.7 (249 matches)": 0.111,
+          "+2 0.6-0.7 (46 matches)": 0.502,
+          "+2 0.7-0.8 (135 matches)": 0.201,
+          "+2 0.8-0.9 (196 matches)": 0.072,
+          "+3 0.8-0.9 (51 matches)": 0.217,
+          "-1 0.3-0.4 (67 matches)": 0.455,
+          "-1 0.4-0.5 (194 matches)": 0.21,
+          "-1 0.5-0.6 (243 matches)": 0.157,
+          "-1 0.6-0.7 (167 matches)": 0.196,
+          "-1 0.7-0.8 (82 matches)": 0.338,
+          "-2 0.3-0.4 (55 matches)": 0.513,
+          "-2 0.4-0.5 (85 matches)": 0.417,
+          "-2 0.5-0.6 (50 matches)": 0.49
+        },
+        "bands_checked": 21,
+        "baseline": "C",
+        "events": 10710,
+        "fail": {
+          "B0": 0.997,
+          "B1": 0.6819999999999999,
+          "B2": 0.07999999999999996,
+          "B3": 0.843,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.959,
+          "G2 (S0+B2+L0)": 0.875,
+          "G3 (S0+B3+L0)": 0.983,
+          "G4 (S1+B2+L1)": 0.07999999999999996,
+          "G5 (G4+P-NL)": 0.09899999999999998,
+          "G6 (G5+P-ROI)": 0.09899999999999998,
+          "L0": 0.844,
+          "L1": 0.0,
+          "P-NL": 0.02100000000000002,
+          "P-ROI": 0.0,
+          "S0": 0.10499999999999998,
+          "S0+B0 (current calibration)": 0.997,
+          "S0+B2": 0.17100000000000004,
+          "S1": 0.0010000000000000009,
+          "S1+B2": 0.07999999999999996,
+          "S1+B2+P-NL": 0.09899999999999998
+        },
+        "fail_v2_1x2_calibration": 0.481,
+        "mean_gain": 0.0008506342203187301,
+        "slope_quantiles": [
+          0.8854594278001627,
+          0.999982870471318,
+          1.1317185445739124
+        ],
+        "true_gain": 0.0008795531901655113,
+        "truth": "C6"
+      },
+      "weeks": 95
+    },
+    "Eight leagues pooled": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.039000000000000035,
+              "B1": 0.403,
+              "B2": 0.848,
+              "B3": 0.18900000000000006,
+              "P-NL": 0.958,
+              "P-ROI": 0.65,
+              "S0": 1.0,
+              "S0+B0 (current calibration)": 0.039000000000000035,
+              "S0+B2": 0.848,
+              "S1": 1.0,
+              "S1+B2": 0.848,
+              "S1+B2+P-NL": 0.813
+            },
+            "slope_median": 0.9876101504707079
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.009000000000000008,
+              "B1": 0.20199999999999996,
+              "B2": 0.592,
+              "B3": 0.19700000000000006,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.0,
+              "G5 (G4+P-NL)": 0.0,
+              "G6 (G5+P-ROI)": 0.0,
+              "L0": 0.0,
+              "L1": 0.0,
+              "P-NL": 1.0,
+              "P-ROI": 0.636,
+              "S0": 0.006000000000000005,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.006000000000000005,
+              "S1": 0.352,
+              "S1+B2": 0.23099999999999998,
+              "S1+B2+P-NL": 0.23099999999999998
+            },
+            "slope_median": 1.1459182084281134,
+            "true_gain_vs_baseline": -0.0029991351561616596
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0040000000000000036,
+              "B1": 0.15600000000000003,
+              "B2": 0.482,
+              "B3": 0.138,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.0,
+              "G5 (G4+P-NL)": 0.0,
+              "G6 (G5+P-ROI)": 0.0,
+              "L0": 0.0,
+              "L1": 0.0010000000000000009,
+              "P-NL": 0.0,
+              "P-ROI": 0.663,
+              "S0": 0.006000000000000005,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.0050000000000000044,
+              "S1": 0.33099999999999996,
+              "S1+B2": 0.19300000000000006,
+              "S1+B2+P-NL": 0.0
+            },
+            "slope_median": 0.8639672697450568,
+            "true_gain_vs_baseline": -0.00365192637281045
+          }
+        },
+        "band_failure_share": {
+          "+1 0.4-0.5 (278 matches)": 0.1,
+          "+2 0.5-0.6 (115 matches)": 0.302,
+          "+3 0.6-0.7 (31 matches)": 0.558,
+          "+3 0.7-0.8 (225 matches)": 0.091,
+          "-2 0.6-0.7 (180 matches)": 0.179,
+          "-2 0.7-0.8 (48 matches)": 0.408,
+          "-3 0.4-0.5 (88 matches)": 0.391
+        },
+        "bands_checked": 27,
+        "baseline": "D",
+        "events": 72034,
+        "fail": {
+          "B0": 0.924,
+          "B1": 0.394,
+          "B2": 0.03400000000000003,
+          "B3": 0.5640000000000001,
+          "G0 current (S0+B0+L0)": 0.972,
+          "G1 (S0+B1+L0)": 0.774,
+          "G2 (S0+B2+L0)": 0.646,
+          "G3 (S0+B3+L0)": 0.833,
+          "G4 (S1+B2+L1)": 0.03400000000000003,
+          "G5 (G4+P-NL)": 0.06899999999999995,
+          "G6 (G5+P-ROI)": 0.366,
+          "L0": 0.63,
+          "L1": 0.0,
+          "P-NL": 0.03600000000000003,
+          "P-ROI": 0.346,
+          "S0": 0.0,
+          "S0+B0 (current calibration)": 0.924,
+          "S0+B2": 0.03400000000000003,
+          "S1": 0.0,
+          "S1+B2": 0.03400000000000003,
+          "S1+B2+P-NL": 0.06899999999999995
+        },
+        "fail_v2_1x2_calibration": 0.038000000000000034,
+        "mean_gain": 0.0004139661529767949,
+        "slope_quantiles": [
+          0.9674280318255976,
+          0.9998138894889592,
+          1.0348391240543129
+        ],
+        "true_gain": 0.0004128303676817246,
+        "truth": "D_pow2"
+      },
+      "matches": 6875,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0020000000000000018,
+              "B1": 0.22399999999999998,
+              "B2": 0.844,
+              "B3": 0.15900000000000003,
+              "P-NL": 0.994,
+              "P-ROI": 1.0,
+              "S0": 0.999,
+              "S0+B0 (current calibration)": 0.0020000000000000018,
+              "S0+B2": 0.844,
+              "S1": 1.0,
+              "S1+B2": 0.844,
+              "S1+B2+P-NL": 0.838
+            },
+            "slope_median": 1.014787447607417
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0020000000000000018,
+              "B1": 0.15700000000000003,
+              "B2": 0.627,
+              "B3": 0.06800000000000006,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.006000000000000005,
+              "G5 (G4+P-NL)": 0.006000000000000005,
+              "G6 (G5+P-ROI)": 0.006000000000000005,
+              "L0": 0.0,
+              "L1": 0.008000000000000007,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.06400000000000006,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.05500000000000005,
+              "S1": 0.67,
+              "S1+B2": 0.47,
+              "S1+B2+P-NL": 0.47
+            },
+            "slope_median": 1.1443254032654908,
+            "true_gain_vs_baseline": -0.0022982973865568576
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.07099999999999995,
+              "B2": 0.43500000000000005,
+              "B3": 0.06099999999999994,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.05600000000000005,
+              "G5 (G4+P-NL)": 0.0,
+              "G6 (G5+P-ROI)": 0.0,
+              "L0": 0.0,
+              "L1": 0.121,
+              "P-NL": 0.0,
+              "P-ROI": 1.0,
+              "S0": 0.08699999999999997,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.06099999999999994,
+              "S1": 0.726,
+              "S1+B2": 0.358,
+              "S1+B2+P-NL": 0.0
+            },
+            "slope_median": 0.869190740585494,
+            "true_gain_vs_baseline": -0.0028948292011235187
+          }
+        },
+        "band_failure_share": {
+          "+0 0.3-0.4 (234 matches)": 0.166,
+          "+0 0.9-1.0 (80 matches)": 0.093,
+          "+1 0.4-0.5 (192 matches)": 0.217,
+          "+2 0.5-0.6 (102 matches)": 0.381,
+          "+2 0.6-0.7 (275 matches)": 0.088,
+          "+2 0.9-1.0 (121 matches)": 0.084,
+          "+3 0.7-0.8 (130 matches)": 0.191,
+          "+3 0.9-1.0 (69 matches)": 0.112,
+          "-1 0.2-0.3 (62 matches)": 0.485,
+          "-1 0.3-0.4 (429 matches)": 0.055,
+          "-1 0.8-0.9 (106 matches)": 0.188,
+          "-2 0.2-0.3 (35 matches)": 0.529,
+          "-2 0.3-0.4 (286 matches)": 0.114,
+          "-2 0.5-0.6 (304 matches)": 0.111,
+          "-2 0.6-0.7 (120 matches)": 0.245,
+          "-3 0.3-0.4 (33 matches)": 0.566,
+          "-3 0.4-0.5 (60 matches)": 0.483
+        },
+        "bands_checked": 35,
+        "baseline": "C",
+        "events": 72034,
+        "fail": {
+          "B0": 0.999,
+          "B1": 0.71,
+          "B2": 0.07499999999999996,
+          "B3": 0.866,
+          "G0 current (S0+B0+L0)": 0.999,
+          "G1 (S0+B1+L0)": 0.7969999999999999,
+          "G2 (S0+B2+L0)": 0.353,
+          "G3 (S0+B3+L0)": 0.901,
+          "G4 (S1+B2+L1)": 0.07499999999999996,
+          "G5 (G4+P-NL)": 0.10499999999999998,
+          "G6 (G5+P-ROI)": 0.10499999999999998,
+          "L0": 0.29900000000000004,
+          "L1": 0.0,
+          "P-NL": 0.030000000000000027,
+          "P-ROI": 0.0,
+          "S0": 0.0,
+          "S0+B0 (current calibration)": 0.999,
+          "S0+B2": 0.07499999999999996,
+          "S1": 0.0,
+          "S1+B2": 0.07499999999999996,
+          "S1+B2+P-NL": 0.10499999999999998
+        },
+        "fail_v2_1x2_calibration": 0.04800000000000004,
+        "mean_gain": 0.0009504001993806725,
+        "slope_quantiles": [
+          0.9507137958382536,
+          1.0004793130530305,
+          1.050643222279409
+        ],
+        "true_gain": 0.0009358292263402282,
+        "truth": "C6"
+      },
+      "weeks": 106
+    },
+    "Eredivisie": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.31699999999999995,
+              "B2": 0.939,
+              "B3": 0.14400000000000002,
+              "P-NL": 0.976,
+              "P-ROI": 0.895,
+              "S0": 0.944,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.89,
+              "S1": 1.0,
+              "S1+B2": 0.939,
+              "S1+B2+P-NL": 0.917
+            },
+            "slope_median": 0.9936420333058421
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.18700000000000006,
+              "B2": 0.896,
+              "B3": 0.07299999999999995,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.541,
+              "G5 (G4+P-NL)": 0.541,
+              "G6 (G5+P-ROI)": 0.46599999999999997,
+              "L0": 0.0,
+              "L1": 0.6,
+              "P-NL": 1.0,
+              "P-ROI": 0.898,
+              "S0": 0.236,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.22299999999999998,
+              "S1": 0.928,
+              "S1+B2": 0.841,
+              "S1+B2+P-NL": 0.841
+            },
+            "slope_median": 1.1406358917792452,
+            "true_gain_vs_baseline": -0.0027292313415628352
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.10799999999999998,
+              "B2": 0.733,
+              "B3": 0.07499999999999996,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.565,
+              "G5 (G4+P-NL)": 0.33299999999999996,
+              "G6 (G5+P-ROI)": 0.33299999999999996,
+              "L0": 0.0,
+              "L1": 0.755,
+              "P-NL": 0.479,
+              "P-ROI": 0.9,
+              "S0": 0.22899999999999998,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.20599999999999996,
+              "S1": 0.892,
+              "S1+B2": 0.683,
+              "S1+B2+P-NL": 0.378
+            },
+            "slope_median": 0.8670898540577012,
+            "true_gain_vs_baseline": -0.0033255956755383364
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (106 matches)": 0.297,
+          "+0 0.5-0.6 (181 matches)": 0.168,
+          "+0 0.7-0.8 (227 matches)": 0.081,
+          "+0 0.8-0.9 (127 matches)": 0.175,
+          "+1 0.4-0.5 (40 matches)": 0.587,
+          "+1 0.5-0.6 (103 matches)": 0.302,
+          "+1 0.6-0.7 (150 matches)": 0.223,
+          "+1 0.7-0.8 (216 matches)": 0.1,
+          "+1 0.8-0.9 (130 matches)": 0.086,
+          "+2 0.5-0.6 (39 matches)": 0.523,
+          "+2 0.6-0.7 (59 matches)": 0.421,
+          "+2 0.7-0.8 (135 matches)": 0.185,
+          "+2 0.8-0.9 (92 matches)": 0.274,
+          "+3 0.7-0.8 (55 matches)": 0.308,
+          "+3 0.8-0.9 (36 matches)": 0.374,
+          "-1 0.4-0.5 (152 matches)": 0.218,
+          "-1 0.5-0.6 (137 matches)": 0.243,
+          "-1 0.6-0.7 (123 matches)": 0.262,
+          "-1 0.7-0.8 (94 matches)": 0.261,
+          "-1 0.8-0.9 (42 matches)": 0.435,
+          "-2 0.4-0.5 (86 matches)": 0.386,
+          "-2 0.5-0.6 (61 matches)": 0.422,
+          "-2 0.6-0.7 (40 matches)": 0.491,
+          "-3 0.4-0.5 (31 matches)": 0.526
+        },
+        "bands_checked": 25,
+        "baseline": "D",
+        "events": 7724,
+        "fail": {
+          "B0": 1.0,
+          "B1": 0.6890000000000001,
+          "B2": 0.05600000000000005,
+          "B3": 0.886,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.978,
+          "G2 (S0+B2+L0)": 0.918,
+          "G3 (S0+B3+L0)": 0.992,
+          "G4 (S1+B2+L1)": 0.06299999999999994,
+          "G5 (G4+P-NL)": 0.08999999999999997,
+          "G6 (G5+P-ROI)": 0.15900000000000003,
+          "L0": 0.899,
+          "L1": 0.008000000000000007,
+          "P-NL": 0.030000000000000027,
+          "P-ROI": 0.10299999999999998,
+          "S0": 0.050000000000000044,
+          "S0+B0 (current calibration)": 1.0,
+          "S0+B2": 0.10299999999999998,
+          "S1": 0.0,
+          "S1+B2": 0.05600000000000005,
+          "S1+B2+P-NL": 0.08299999999999996
+        },
+        "fail_v2_1x2_calibration": 0.473,
+        "mean_gain": 0.00045671811028244447,
+        "slope_quantiles": [
+          0.9036034975755864,
+          0.9987002865412282,
+          1.101145941754748
+        ],
+        "true_gain": 0.00044791108952072097,
+        "truth": "D_pow2"
+      },
+      "matches": 709,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.22499999999999998,
+              "B2": 0.901,
+              "B3": 0.11399999999999999,
+              "P-NL": 0.988,
+              "P-ROI": 1.0,
+              "S0": 0.771,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.709,
+              "S1": 0.999,
+              "S1+B2": 0.9,
+              "S1+B2+P-NL": 0.893
+            },
+            "slope_median": 1.0189665495723959
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.15600000000000003,
+              "B2": 0.906,
+              "B3": 0.05600000000000005,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.638,
+              "G5 (G4+P-NL)": 0.638,
+              "G6 (G5+P-ROI)": 0.638,
+              "L0": 0.0,
+              "L1": 0.721,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.3380000000000001,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.31499999999999995,
+              "S1": 0.933,
+              "S1+B2": 0.854,
+              "S1+B2+P-NL": 0.854
+            },
+            "slope_median": 1.1400509281117577,
+            "true_gain_vs_baseline": -0.0018856403997710388
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.06000000000000005,
+              "B2": 0.686,
+              "B3": 0.03500000000000003,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.606,
+              "G5 (G4+P-NL)": 0.3420000000000001,
+              "G6 (G5+P-ROI)": 0.3420000000000001,
+              "L0": 0.0040000000000000036,
+              "L1": 0.893,
+              "P-NL": 0.44900000000000007,
+              "P-ROI": 1.0,
+              "S0": 0.344,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.28400000000000003,
+              "S1": 0.939,
+              "S1+B2": 0.665,
+              "S1+B2+P-NL": 0.362
+            },
+            "slope_median": 0.8739109819353965,
+            "true_gain_vs_baseline": -0.002433619977993322
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (110 matches)": 0.328,
+          "+0 0.5-0.6 (204 matches)": 0.177,
+          "+0 0.6-0.7 (129 matches)": 0.094,
+          "+0 0.7-0.8 (238 matches)": 0.08,
+          "+0 0.8-0.9 (116 matches)": 0.164,
+          "+1 0.4-0.5 (35 matches)": 0.559,
+          "+1 0.5-0.6 (88 matches)": 0.346,
+          "+1 0.6-0.7 (150 matches)": 0.208,
+          "+1 0.7-0.8 (263 matches)": 0.058,
+          "+1 0.8-0.9 (116 matches)": 0.122,
+          "+2 0.5-0.6 (35 matches)": 0.567,
+          "+2 0.6-0.7 (53 matches)": 0.438,
+          "+2 0.7-0.8 (109 matches)": 0.261,
+          "+2 0.8-0.9 (118 matches)": 0.176,
+          "+3 0.7-0.8 (42 matches)": 0.488,
+          "+3 0.8-0.9 (51 matches)": 0.318,
+          "-1 0.4-0.5 (136 matches)": 0.284,
+          "-1 0.5-0.6 (151 matches)": 0.247,
+          "-1 0.6-0.7 (118 matches)": 0.288,
+          "-1 0.7-0.8 (82 matches)": 0.271,
+          "-2 0.4-0.5 (71 matches)": 0.438,
+          "-2 0.5-0.6 (55 matches)": 0.49,
+          "-2 0.6-0.7 (38 matches)": 0.532
+        },
+        "bands_checked": 23,
+        "baseline": "C",
+        "events": 7724,
+        "fail": {
+          "B0": 1.0,
+          "B1": 0.696,
+          "B2": 0.07299999999999995,
+          "B3": 0.918,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.952,
+          "G2 (S0+B2+L0)": 0.878,
+          "G3 (S0+B3+L0)": 0.99,
+          "G4 (S1+B2+L1)": 0.07799999999999996,
+          "G5 (G4+P-NL)": 0.09799999999999998,
+          "G6 (G5+P-ROI)": 0.09799999999999998,
+          "L0": 0.827,
+          "L1": 0.0040000000000000036,
+          "P-NL": 0.025000000000000022,
+          "P-ROI": 0.0,
+          "S0": 0.21499999999999997,
+          "S0+B0 (current calibration)": 1.0,
+          "S0+B2": 0.264,
+          "S1": 0.0010000000000000009,
+          "S1+B2": 0.07399999999999995,
+          "S1+B2+P-NL": 0.09399999999999997
+        },
+        "fail_v2_1x2_calibration": 0.502,
+        "mean_gain": 0.0012252070192557071,
+        "slope_quantiles": [
+          0.8412775967411846,
+          1.0020644753218981,
+          1.1497141441580774
+        ],
+        "true_gain": 0.0012157608206283571,
+        "truth": "C6"
+      },
+      "weeks": 80
+    },
+    "LaLiga": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.006000000000000005,
+              "B1": 0.356,
+              "B2": 0.904,
+              "B3": 0.21299999999999997,
+              "P-NL": 0.966,
+              "P-ROI": 0.949,
+              "S0": 0.928,
+              "S0+B0 (current calibration)": 0.0050000000000000044,
+              "S0+B2": 0.853,
+              "S1": 1.0,
+              "S1+B2": 0.904,
+              "S1+B2+P-NL": 0.878
+            },
+            "slope_median": 0.9780904334372085
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.16200000000000003,
+              "B2": 0.803,
+              "B3": 0.07399999999999995,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.394,
+              "G5 (G4+P-NL)": 0.394,
+              "G6 (G5+P-ROI)": 0.359,
+              "L0": 0.0,
+              "L1": 0.45799999999999996,
+              "P-NL": 1.0,
+              "P-ROI": 0.946,
+              "S0": 0.18199999999999994,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.17000000000000004,
+              "S1": 0.853,
+              "S1+B2": 0.718,
+              "S1+B2+P-NL": 0.718
+            },
+            "slope_median": 1.1517059932901426,
+            "true_gain_vs_baseline": -0.003232047762404091
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0020000000000000018,
+              "B1": 0.11199999999999999,
+              "B2": 0.565,
+              "B3": 0.06400000000000006,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.33099999999999996,
+              "G5 (G4+P-NL)": 0.14200000000000002,
+              "G6 (G5+P-ROI)": 0.14200000000000002,
+              "L0": 0.0,
+              "L1": 0.513,
+              "P-NL": 0.22899999999999998,
+              "P-ROI": 0.951,
+              "S0": 0.15000000000000002,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.129,
+              "S1": 0.82,
+              "S1+B2": 0.519,
+              "S1+B2+P-NL": 0.17500000000000004
+            },
+            "slope_median": 0.8601481232669113,
+            "true_gain_vs_baseline": -0.003927212299007647
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (176 matches)": 0.188,
+          "+0 0.5-0.6 (296 matches)": 0.083,
+          "+0 0.8-0.9 (226 matches)": 0.062,
+          "+1 0.4-0.5 (30 matches)": 0.521,
+          "+1 0.5-0.6 (81 matches)": 0.332,
+          "+1 0.6-0.7 (172 matches)": 0.181,
+          "+2 0.6-0.7 (45 matches)": 0.476,
+          "+2 0.7-0.8 (91 matches)": 0.269,
+          "+2 0.8-0.9 (131 matches)": 0.17,
+          "+3 0.8-0.9 (31 matches)": 0.454,
+          "-1 0.4-0.5 (257 matches)": 0.132,
+          "-1 0.5-0.6 (251 matches)": 0.104,
+          "-1 0.6-0.7 (111 matches)": 0.279,
+          "-1 0.7-0.8 (85 matches)": 0.33,
+          "-1 0.8-0.9 (33 matches)": 0.473,
+          "-2 0.4-0.5 (71 matches)": 0.416,
+          "-2 0.5-0.6 (46 matches)": 0.5
+        },
+        "bands_checked": 21,
+        "baseline": "D",
+        "events": 9953,
+        "fail": {
+          "B0": 0.996,
+          "B1": 0.612,
+          "B2": 0.07299999999999995,
+          "B3": 0.69,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.961,
+          "G2 (S0+B2+L0)": 0.899,
+          "G3 (S0+B3+L0)": 0.969,
+          "G4 (S1+B2+L1)": 0.07699999999999996,
+          "G5 (G4+P-NL)": 0.10099999999999998,
+          "G6 (G5+P-ROI)": 0.128,
+          "L0": 0.885,
+          "L1": 0.0040000000000000036,
+          "P-NL": 0.028000000000000025,
+          "P-ROI": 0.05400000000000005,
+          "S0": 0.028000000000000025,
+          "S0+B0 (current calibration)": 0.996,
+          "S0+B2": 0.09499999999999997,
+          "S1": 0.0,
+          "S1+B2": 0.07299999999999995,
+          "S1+B2+P-NL": 0.09699999999999998
+        },
+        "fail_v2_1x2_calibration": 0.522,
+        "mean_gain": 0.00045492121626334935,
+        "slope_quantiles": [
+          0.9089011129105694,
+          0.9987616556313517,
+          1.0876638477350407
+        ],
+        "true_gain": 0.00046087086836754665,
+        "truth": "D_pow2"
+      },
+      "matches": 1004,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.272,
+              "B2": 0.894,
+              "B3": 0.19999999999999996,
+              "P-NL": 0.989,
+              "P-ROI": 1.0,
+              "S0": 0.844,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.768,
+              "S1": 0.999,
+              "S1+B2": 0.893,
+              "S1+B2+P-NL": 0.886
+            },
+            "slope_median": 1.0176330014343145
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.123,
+              "B2": 0.82,
+              "B3": 0.04300000000000004,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.41100000000000003,
+              "G5 (G4+P-NL)": 0.41100000000000003,
+              "G6 (G5+P-ROI)": 0.41100000000000003,
+              "L0": 0.0,
+              "L1": 0.496,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.259,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.22799999999999998,
+              "S1": 0.893,
+              "S1+B2": 0.757,
+              "S1+B2+P-NL": 0.757
+            },
+            "slope_median": 1.1471774233423004,
+            "true_gain_vs_baseline": -0.0025499675051310158
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.05400000000000005,
+              "B2": 0.556,
+              "B3": 0.05700000000000005,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.4590000000000001,
+              "G5 (G4+P-NL)": 0.18999999999999995,
+              "G6 (G5+P-ROI)": 0.18999999999999995,
+              "L0": 0.0010000000000000009,
+              "L1": 0.736,
+              "P-NL": 0.273,
+              "P-ROI": 1.0,
+              "S0": 0.2869999999999999,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.22199999999999998,
+              "S1": 0.93,
+              "S1+B2": 0.545,
+              "S1+B2+P-NL": 0.20699999999999996
+            },
+            "slope_median": 0.865011507799986,
+            "true_gain_vs_baseline": -0.003191828698627631
+          }
+        },
+        "band_failure_share": {
+          "+0 0.3-0.4 (33 matches)": 0.607,
+          "+0 0.4-0.5 (163 matches)": 0.268,
+          "+0 0.5-0.6 (326 matches)": 0.09,
+          "+0 0.8-0.9 (202 matches)": 0.079,
+          "+1 0.5-0.6 (80 matches)": 0.379,
+          "+1 0.6-0.7 (200 matches)": 0.157,
+          "+2 0.7-0.8 (88 matches)": 0.304,
+          "+2 0.8-0.9 (134 matches)": 0.146,
+          "+3 0.8-0.9 (33 matches)": 0.443,
+          "-1 0.3-0.4 (64 matches)": 0.438,
+          "-1 0.4-0.5 (204 matches)": 0.195,
+          "-1 0.5-0.6 (236 matches)": 0.148,
+          "-1 0.6-0.7 (141 matches)": 0.213,
+          "-1 0.7-0.8 (66 matches)": 0.356,
+          "-2 0.3-0.4 (34 matches)": 0.614,
+          "-2 0.4-0.5 (50 matches)": 0.568,
+          "-2 0.5-0.6 (37 matches)": 0.593
+        },
+        "bands_checked": 21,
+        "baseline": "C",
+        "events": 9953,
+        "fail": {
+          "B0": 0.999,
+          "B1": 0.7070000000000001,
+          "B2": 0.07599999999999996,
+          "B3": 0.766,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.958,
+          "G2 (S0+B2+L0)": 0.87,
+          "G3 (S0+B3+L0)": 0.969,
+          "G4 (S1+B2+L1)": 0.07699999999999996,
+          "G5 (G4+P-NL)": 0.09399999999999997,
+          "G6 (G5+P-ROI)": 0.09399999999999997,
+          "L0": 0.834,
+          "L1": 0.0020000000000000018,
+          "P-NL": 0.02300000000000002,
+          "P-ROI": 0.0,
+          "S0": 0.126,
+          "S0+B0 (current calibration)": 0.999,
+          "S0+B2": 0.18400000000000005,
+          "S1": 0.0,
+          "S1+B2": 0.07599999999999996,
+          "S1+B2+P-NL": 0.09299999999999997
+        },
+        "fail_v2_1x2_calibration": 0.5529999999999999,
+        "mean_gain": 0.0008710664880672181,
+        "slope_quantiles": [
+          0.8742954698414203,
+          0.9987720473233095,
+          1.1310266128801822
+        ],
+        "true_gain": 0.0008851403483911921,
+        "truth": "C6"
+      },
+      "weeks": 96
+    },
+    "Ligue1": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.02400000000000002,
+              "B1": 0.42300000000000004,
+              "B2": 0.924,
+              "B3": 0.19700000000000006,
+              "P-NL": 0.974,
+              "P-ROI": 0.912,
+              "S0": 0.952,
+              "S0+B0 (current calibration)": 0.02400000000000002,
+              "S0+B2": 0.882,
+              "S1": 1.0,
+              "S1+B2": 0.924,
+              "S1+B2+P-NL": 0.899
+            },
+            "slope_median": 0.9892818944200872
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0030000000000000027,
+              "B1": 0.17900000000000005,
+              "B2": 0.834,
+              "B3": 0.11299999999999999,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.4159999999999999,
+              "G5 (G4+P-NL)": 0.4159999999999999,
+              "G6 (G5+P-ROI)": 0.353,
+              "L0": 0.0,
+              "L1": 0.475,
+              "P-NL": 1.0,
+              "P-ROI": 0.911,
+              "S0": 0.18700000000000006,
+              "S0+B0 (current calibration)": 0.0030000000000000027,
+              "S0+B2": 0.17199999999999993,
+              "S1": 0.877,
+              "S1+B2": 0.759,
+              "S1+B2+P-NL": 0.759
+            },
+            "slope_median": 1.1498944183616855,
+            "true_gain_vs_baseline": -0.0031110679048770235
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.01200000000000001,
+              "B1": 0.14500000000000002,
+              "B2": 0.635,
+              "B3": 0.09699999999999998,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.395,
+              "G5 (G4+P-NL)": 0.21299999999999997,
+              "G6 (G5+P-ROI)": 0.21299999999999997,
+              "L0": 0.0,
+              "L1": 0.577,
+              "P-NL": 0.345,
+              "P-ROI": 0.91,
+              "S0": 0.22199999999999998,
+              "S0+B0 (current calibration)": 0.006000000000000005,
+              "S0+B2": 0.18900000000000006,
+              "S1": 0.867,
+              "S1+B2": 0.599,
+              "S1+B2+P-NL": 0.274
+            },
+            "slope_median": 0.8672520382711408,
+            "true_gain_vs_baseline": -0.003767409122180558
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (165 matches)": 0.21,
+          "+0 0.5-0.6 (276 matches)": 0.088,
+          "+0 0.8-0.9 (173 matches)": 0.119,
+          "+1 0.5-0.6 (102 matches)": 0.313,
+          "+1 0.6-0.7 (177 matches)": 0.149,
+          "+2 0.6-0.7 (32 matches)": 0.584,
+          "+2 0.7-0.8 (128 matches)": 0.187,
+          "+2 0.8-0.9 (114 matches)": 0.199,
+          "-1 0.4-0.5 (227 matches)": 0.142,
+          "-1 0.5-0.6 (213 matches)": 0.163,
+          "-1 0.6-0.7 (145 matches)": 0.193,
+          "-1 0.7-0.8 (68 matches)": 0.348,
+          "-2 0.4-0.5 (79 matches)": 0.379,
+          "-2 0.5-0.6 (30 matches)": 0.602
+        },
+        "bands_checked": 18,
+        "baseline": "D",
+        "events": 9069,
+        "fail": {
+          "B0": 0.992,
+          "B1": 0.5329999999999999,
+          "B2": 0.05800000000000005,
+          "B3": 0.843,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.981,
+          "G2 (S0+B2+L0)": 0.942,
+          "G3 (S0+B3+L0)": 0.995,
+          "G4 (S1+B2+L1)": 0.06000000000000005,
+          "G5 (G4+P-NL)": 0.08699999999999997,
+          "G6 (G5+P-ROI)": 0.138,
+          "L0": 0.931,
+          "L1": 0.0030000000000000027,
+          "P-NL": 0.028000000000000025,
+          "P-ROI": 0.08299999999999996,
+          "S0": 0.031000000000000028,
+          "S0+B0 (current calibration)": 0.993,
+          "S0+B2": 0.08899999999999997,
+          "S1": 0.0,
+          "S1+B2": 0.05800000000000005,
+          "S1+B2+P-NL": 0.08499999999999996
+        },
+        "fail_v2_1x2_calibration": 0.51,
+        "mean_gain": 0.0002914341254284761,
+        "slope_quantiles": [
+          0.9130752135666217,
+          1.0033496018938681,
+          1.0958548316516485
+        ],
+        "true_gain": 0.00029535538457915,
+        "truth": "D_pow2"
+      },
+      "matches": 866,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.32299999999999995,
+              "B2": 0.9,
+              "B3": 0.20499999999999996,
+              "P-NL": 0.981,
+              "P-ROI": 1.0,
+              "S0": 0.841,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.76,
+              "S1": 0.997,
+              "S1+B2": 0.899,
+              "S1+B2+P-NL": 0.884
+            },
+            "slope_median": 1.0121698121288456
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.16400000000000003,
+              "B2": 0.837,
+              "B3": 0.06099999999999994,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.487,
+              "G5 (G4+P-NL)": 0.487,
+              "G6 (G5+P-ROI)": 0.487,
+              "L0": 0.0,
+              "L1": 0.576,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.281,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.25,
+              "S1": 0.937,
+              "S1+B2": 0.793,
+              "S1+B2+P-NL": 0.793
+            },
+            "slope_median": 1.1489584808388247,
+            "true_gain_vs_baseline": -0.0024667513059043063
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.08299999999999996,
+              "B2": 0.639,
+              "B3": 0.07599999999999996,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.501,
+              "G5 (G4+P-NL)": 0.22599999999999998,
+              "G6 (G5+P-ROI)": 0.22599999999999998,
+              "L0": 0.0,
+              "L1": 0.761,
+              "P-NL": 0.31200000000000006,
+              "P-ROI": 1.0,
+              "S0": 0.31099999999999994,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.245,
+              "S1": 0.92,
+              "S1+B2": 0.618,
+              "S1+B2+P-NL": 0.245
+            },
+            "slope_median": 0.8710224171985368,
+            "true_gain_vs_baseline": -0.0030724448615125693
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (150 matches)": 0.276,
+          "+0 0.5-0.6 (293 matches)": 0.117,
+          "+0 0.8-0.9 (137 matches)": 0.142,
+          "+1 0.5-0.6 (64 matches)": 0.437,
+          "+1 0.6-0.7 (199 matches)": 0.142,
+          "+1 0.8-0.9 (213 matches)": 0.052,
+          "+2 0.7-0.8 (76 matches)": 0.342,
+          "+2 0.8-0.9 (159 matches)": 0.097,
+          "-1 0.3-0.4 (51 matches)": 0.496,
+          "-1 0.4-0.5 (209 matches)": 0.189,
+          "-1 0.5-0.6 (227 matches)": 0.156,
+          "-1 0.6-0.7 (128 matches)": 0.246,
+          "-1 0.7-0.8 (41 matches)": 0.481,
+          "-2 0.3-0.4 (39 matches)": 0.506,
+          "-2 0.4-0.5 (44 matches)": 0.581
+        },
+        "bands_checked": 18,
+        "baseline": "C",
+        "events": 9069,
+        "fail": {
+          "B0": 0.991,
+          "B1": 0.627,
+          "B2": 0.08399999999999996,
+          "B3": 0.769,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.971,
+          "G2 (S0+B2+L0)": 0.917,
+          "G3 (S0+B3+L0)": 0.978,
+          "G4 (S1+B2+L1)": 0.08899999999999997,
+          "G5 (G4+P-NL)": 0.10999999999999999,
+          "G6 (G5+P-ROI)": 0.10999999999999999,
+          "L0": 0.878,
+          "L1": 0.0030000000000000027,
+          "P-NL": 0.026000000000000023,
+          "P-ROI": 0.0,
+          "S0": 0.14400000000000002,
+          "S0+B0 (current calibration)": 0.992,
+          "S0+B2": 0.21099999999999997,
+          "S1": 0.0020000000000000018,
+          "S1+B2": 0.08599999999999997,
+          "S1+B2+P-NL": 0.10699999999999998
+        },
+        "fail_v2_1x2_calibration": 0.5609999999999999,
+        "mean_gain": 0.0007014069147407226,
+        "slope_quantiles": [
+          0.8595169504193664,
+          1.0025353040160003,
+          1.1325497908220428
+        ],
+        "true_gain": 0.000768143087652499,
+        "truth": "C6"
+      },
+      "weeks": 93
+    },
+    "PrimeiraLiga": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.30400000000000005,
+              "B2": 0.91,
+              "B3": 0.593,
+              "P-NL": 0.977,
+              "P-ROI": 0.967,
+              "S0": 0.924,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.845,
+              "S1": 1.0,
+              "S1+B2": 0.91,
+              "S1+B2+P-NL": 0.89
+            },
+            "slope_median": 0.9866037793895628
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.14700000000000002,
+              "B2": 0.891,
+              "B3": 0.21899999999999997,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.567,
+              "G5 (G4+P-NL)": 0.567,
+              "G6 (G5+P-ROI)": 0.535,
+              "L0": 0.0,
+              "L1": 0.635,
+              "P-NL": 1.0,
+              "P-ROI": 0.964,
+              "S0": 0.21099999999999997,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.19599999999999995,
+              "S1": 0.893,
+              "S1+B2": 0.808,
+              "S1+B2+P-NL": 0.808
+            },
+            "slope_median": 1.151567396466127,
+            "true_gain_vs_baseline": -0.0028032302367201954
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.09899999999999998,
+              "B2": 0.665,
+              "B3": 0.10299999999999998,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.508,
+              "G5 (G4+P-NL)": 0.269,
+              "G6 (G5+P-ROI)": 0.269,
+              "L0": 0.0010000000000000009,
+              "L1": 0.747,
+              "P-NL": 0.384,
+              "P-ROI": 0.96,
+              "S0": 0.21299999999999997,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.18300000000000005,
+              "S1": 0.858,
+              "S1+B2": 0.62,
+              "S1+B2+P-NL": 0.30800000000000005
+            },
+            "slope_median": 0.8609432486293098,
+            "true_gain_vs_baseline": -0.0034743202148177577
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (83 matches)": 0.378,
+          "+0 0.5-0.6 (211 matches)": 0.159,
+          "+0 0.7-0.8 (264 matches)": 0.064,
+          "+0 0.8-0.9 (96 matches)": 0.219,
+          "+1 0.4-0.5 (48 matches)": 0.487,
+          "+1 0.5-0.6 (68 matches)": 0.443,
+          "+1 0.6-0.7 (83 matches)": 0.343,
+          "+1 0.7-0.8 (181 matches)": 0.121,
+          "+2 0.6-0.7 (76 matches)": 0.35,
+          "+2 0.7-0.8 (100 matches)": 0.254,
+          "+2 0.8-0.9 (66 matches)": 0.319,
+          "+3 0.7-0.8 (36 matches)": 0.455,
+          "+3 0.8-0.9 (58 matches)": 0.379,
+          "-1 0.4-0.5 (186 matches)": 0.186,
+          "-1 0.5-0.6 (97 matches)": 0.293,
+          "-1 0.6-0.7 (81 matches)": 0.381,
+          "-1 0.7-0.8 (87 matches)": 0.309,
+          "-1 0.8-0.9 (64 matches)": 0.343,
+          "-2 0.4-0.5 (59 matches)": 0.418,
+          "-2 0.5-0.6 (80 matches)": 0.355,
+          "-2 0.6-0.7 (37 matches)": 0.491
+        },
+        "bands_checked": 23,
+        "baseline": "D",
+        "events": 7259,
+        "fail": {
+          "B0": 0.998,
+          "B1": 0.6619999999999999,
+          "B2": 0.061000000000000054,
+          "B3": 0.56,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.96,
+          "G2 (S0+B2+L0)": 0.886,
+          "G3 (S0+B3+L0)": 0.9390000000000001,
+          "G4 (S1+B2+L1)": 0.06499999999999995,
+          "G5 (G4+P-NL)": 0.08399999999999996,
+          "G6 (G5+P-ROI)": 0.09899999999999998,
+          "L0": 0.865,
+          "L1": 0.0050000000000000044,
+          "P-NL": 0.02200000000000002,
+          "P-ROI": 0.038000000000000034,
+          "S0": 0.051000000000000045,
+          "S0+B0 (current calibration)": 0.998,
+          "S0+B2": 0.10699999999999998,
+          "S1": 0.0,
+          "S1+B2": 0.061000000000000054,
+          "S1+B2+P-NL": 0.07999999999999996
+        },
+        "fail_v2_1x2_calibration": 0.508,
+        "mean_gain": 0.0007697855612941849,
+        "slope_quantiles": [
+          0.898526810449334,
+          1.0023725476298702,
+          1.0975108115460093
+        ],
+        "true_gain": 0.0007688445959503921,
+        "truth": "D_pow2"
+      },
+      "matches": 719,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.259,
+              "B2": 0.903,
+              "B3": 0.19599999999999995,
+              "P-NL": 0.985,
+              "P-ROI": 1.0,
+              "S0": 0.785,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.722,
+              "S1": 0.998,
+              "S1+B2": 0.902,
+              "S1+B2+P-NL": 0.89
+            },
+            "slope_median": 1.008232125854442
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.15000000000000002,
+              "B2": 0.871,
+              "B3": 0.03200000000000003,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.563,
+              "G5 (G4+P-NL)": 0.563,
+              "G6 (G5+P-ROI)": 0.563,
+              "L0": 0.0,
+              "L1": 0.648,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.29200000000000004,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.263,
+              "S1": 0.914,
+              "S1+B2": 0.808,
+              "S1+B2+P-NL": 0.808
+            },
+            "slope_median": 1.1495528090432892,
+            "true_gain_vs_baseline": -0.002303125742858426
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.07899999999999996,
+              "B2": 0.645,
+              "B3": 0.08099999999999996,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0010000000000000009,
+              "G2 (S0+B2+L0)": 0.0010000000000000009,
+              "G3 (S0+B3+L0)": 0.0010000000000000009,
+              "G4 (S1+B2+L1)": 0.556,
+              "G5 (G4+P-NL)": 0.277,
+              "G6 (G5+P-ROI)": 0.277,
+              "L0": 0.0020000000000000018,
+              "L1": 0.847,
+              "P-NL": 0.39,
+              "P-ROI": 1.0,
+              "S0": 0.31600000000000006,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.263,
+              "S1": 0.921,
+              "S1+B2": 0.621,
+              "S1+B2+P-NL": 0.29699999999999993
+            },
+            "slope_median": 0.8655169992052747,
+            "true_gain_vs_baseline": -0.002916047423963557
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (96 matches)": 0.383,
+          "+0 0.5-0.6 (221 matches)": 0.16,
+          "+0 0.7-0.8 (250 matches)": 0.07,
+          "+0 0.8-0.9 (92 matches)": 0.213,
+          "+1 0.5-0.6 (64 matches)": 0.44,
+          "+1 0.6-0.7 (118 matches)": 0.267,
+          "+1 0.7-0.8 (213 matches)": 0.11,
+          "+1 0.8-0.9 (214 matches)": 0.056,
+          "+2 0.6-0.7 (39 matches)": 0.472,
+          "+2 0.7-0.8 (95 matches)": 0.244,
+          "+2 0.8-0.9 (99 matches)": 0.183,
+          "+3 0.8-0.9 (61 matches)": 0.254,
+          "-1 0.3-0.4 (46 matches)": 0.513,
+          "-1 0.4-0.5 (134 matches)": 0.288,
+          "-1 0.5-0.6 (140 matches)": 0.273,
+          "-1 0.6-0.7 (97 matches)": 0.306,
+          "-1 0.7-0.8 (75 matches)": 0.315,
+          "-2 0.3-0.4 (36 matches)": 0.514,
+          "-2 0.4-0.5 (74 matches)": 0.417,
+          "-2 0.5-0.6 (46 matches)": 0.518
+        },
+        "bands_checked": 21,
+        "baseline": "C",
+        "events": 7259,
+        "fail": {
+          "B0": 0.999,
+          "B1": 0.724,
+          "B2": 0.08399999999999996,
+          "B3": 0.716,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.958,
+          "G2 (S0+B2+L0)": 0.885,
+          "G3 (S0+B3+L0)": 0.965,
+          "G4 (S1+B2+L1)": 0.08599999999999997,
+          "G5 (G4+P-NL)": 0.09999999999999998,
+          "G6 (G5+P-ROI)": 0.09999999999999998,
+          "L0": 0.835,
+          "L1": 0.0030000000000000027,
+          "P-NL": 0.016000000000000014,
+          "P-ROI": 0.0,
+          "S0": 0.21499999999999997,
+          "S0+B0 (current calibration)": 0.999,
+          "S0+B2": 0.268,
+          "S1": 0.0020000000000000018,
+          "S1+B2": 0.08399999999999996,
+          "S1+B2+P-NL": 0.09799999999999998
+        },
+        "fail_v2_1x2_calibration": 0.5509999999999999,
+        "mean_gain": 0.0010509528518667323,
+        "slope_quantiles": [
+          0.8542045165108209,
+          1.00030581308719,
+          1.1552354107348237
+        ],
+        "true_gain": 0.0010601781875729066,
+        "truth": "C6"
+      },
+      "weeks": 83
+    },
+    "SerieA": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.052000000000000046,
+              "B1": 0.42399999999999993,
+              "B2": 0.897,
+              "B3": 0.17399999999999993,
+              "P-NL": 0.962,
+              "P-ROI": 0.943,
+              "S0": 0.932,
+              "S0+B0 (current calibration)": 0.050000000000000044,
+              "S0+B2": 0.848,
+              "S1": 1.0,
+              "S1+B2": 0.897,
+              "S1+B2+P-NL": 0.866
+            },
+            "slope_median": 0.9765898556068904
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0050000000000000044,
+              "B1": 0.15100000000000002,
+              "B2": 0.804,
+              "B3": 0.05500000000000005,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.388,
+              "G5 (G4+P-NL)": 0.388,
+              "G6 (G5+P-ROI)": 0.344,
+              "L0": 0.0,
+              "L1": 0.45199999999999996,
+              "P-NL": 1.0,
+              "P-ROI": 0.939,
+              "S0": 0.16900000000000004,
+              "S0+B0 (current calibration)": 0.0020000000000000018,
+              "S0+B2": 0.15900000000000003,
+              "S1": 0.841,
+              "S1+B2": 0.707,
+              "S1+B2+P-NL": 0.707
+            },
+            "slope_median": 1.1517087231171872,
+            "true_gain_vs_baseline": -0.003171258597943201
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.017000000000000015,
+              "B1": 0.121,
+              "B2": 0.531,
+              "B3": 0.09299999999999997,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.348,
+              "G5 (G4+P-NL)": 0.15700000000000003,
+              "G6 (G5+P-ROI)": 0.15700000000000003,
+              "L0": 0.0,
+              "L1": 0.554,
+              "P-NL": 0.27,
+              "P-ROI": 0.936,
+              "S0": 0.16500000000000004,
+              "S0+B0 (current calibration)": 0.008000000000000007,
+              "S0+B2": 0.133,
+              "S1": 0.82,
+              "S1+B2": 0.498,
+              "S1+B2+P-NL": 0.19500000000000006
+            },
+            "slope_median": 0.859810369188311,
+            "true_gain_vs_baseline": -0.003871087349708559
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (194 matches)": 0.172,
+          "+0 0.5-0.6 (307 matches)": 0.089,
+          "+0 0.8-0.9 (235 matches)": 0.053,
+          "+1 0.5-0.6 (97 matches)": 0.312,
+          "+1 0.6-0.7 (191 matches)": 0.172,
+          "+2 0.7-0.8 (114 matches)": 0.214,
+          "+2 0.8-0.9 (148 matches)": 0.146,
+          "-1 0.4-0.5 (260 matches)": 0.122,
+          "-1 0.5-0.6 (266 matches)": 0.109,
+          "-1 0.6-0.7 (145 matches)": 0.196,
+          "-1 0.7-0.8 (79 matches)": 0.341,
+          "-2 0.4-0.5 (87 matches)": 0.334
+        },
+        "bands_checked": 16,
+        "baseline": "D",
+        "events": 10096,
+        "fail": {
+          "B0": 0.88,
+          "B1": 0.489,
+          "B2": 0.04500000000000004,
+          "B3": 0.726,
+          "G0 current (S0+B0+L0)": 0.991,
+          "G1 (S0+B1+L0)": 0.961,
+          "G2 (S0+B2+L0)": 0.906,
+          "G3 (S0+B3+L0)": 0.981,
+          "G4 (S1+B2+L1)": 0.04500000000000004,
+          "G5 (G4+P-NL)": 0.07099999999999995,
+          "G6 (G5+P-ROI)": 0.10999999999999999,
+          "L0": 0.89,
+          "L1": 0.0010000000000000009,
+          "P-NL": 0.028000000000000025,
+          "P-ROI": 0.06699999999999995,
+          "S0": 0.028000000000000025,
+          "S0+B0 (current calibration)": 0.881,
+          "S0+B2": 0.06899999999999995,
+          "S1": 0.0,
+          "S1+B2": 0.04500000000000004,
+          "S1+B2+P-NL": 0.07099999999999995
+        },
+        "fail_v2_1x2_calibration": 0.46399999999999997,
+        "mean_gain": 0.0004928803271560589,
+        "slope_quantiles": [
+          0.9150605784414791,
+          0.999399383724008,
+          1.0877501190889032
+        ],
+        "true_gain": 0.00046741698900494273,
+        "truth": "D_pow2"
+      },
+      "matches": 1004,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.013000000000000012,
+              "B1": 0.30699999999999994,
+              "B2": 0.894,
+              "B3": 0.14800000000000002,
+              "P-NL": 0.99,
+              "P-ROI": 1.0,
+              "S0": 0.848,
+              "S0+B0 (current calibration)": 0.013000000000000012,
+              "S0+B2": 0.764,
+              "S1": 0.999,
+              "S1+B2": 0.893,
+              "S1+B2+P-NL": 0.887
+            },
+            "slope_median": 1.0130449476251675
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0030000000000000027,
+              "B1": 0.121,
+              "B2": 0.82,
+              "B3": 0.038000000000000034,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.45799999999999996,
+              "G5 (G4+P-NL)": 0.45799999999999996,
+              "G6 (G5+P-ROI)": 0.4570000000000001,
+              "L0": 0.0,
+              "L1": 0.553,
+              "P-NL": 1.0,
+              "P-ROI": 0.999,
+              "S0": 0.30000000000000004,
+              "S0+B0 (current calibration)": 0.0030000000000000027,
+              "S0+B2": 0.259,
+              "S1": 0.915,
+              "S1+B2": 0.768,
+              "S1+B2+P-NL": 0.768
+            },
+            "slope_median": 1.140793215965288,
+            "true_gain_vs_baseline": -0.0024525581332188536
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.05400000000000005,
+              "B2": 0.57,
+              "B3": 0.06000000000000005,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.44199999999999995,
+              "G5 (G4+P-NL)": 0.19700000000000006,
+              "G6 (G5+P-ROI)": 0.19700000000000006,
+              "L0": 0.0,
+              "L1": 0.729,
+              "P-NL": 0.29200000000000004,
+              "P-ROI": 1.0,
+              "S0": 0.27,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.21099999999999997,
+              "S1": 0.908,
+              "S1+B2": 0.547,
+              "S1+B2+P-NL": 0.21699999999999997
+            },
+            "slope_median": 0.8648551439003072,
+            "true_gain_vs_baseline": -0.0030771739145405872
+          }
+        },
+        "band_failure_share": {
+          "+0 0.3-0.4 (32 matches)": 0.666,
+          "+0 0.4-0.5 (190 matches)": 0.2,
+          "+0 0.5-0.6 (313 matches)": 0.094,
+          "+0 0.8-0.9 (201 matches)": 0.076,
+          "+1 0.5-0.6 (103 matches)": 0.35,
+          "+1 0.6-0.7 (219 matches)": 0.105,
+          "+1 0.8-0.9 (237 matches)": 0.057,
+          "+2 0.7-0.8 (111 matches)": 0.24,
+          "+2 0.8-0.9 (138 matches)": 0.138,
+          "-1 0.3-0.4 (65 matches)": 0.418,
+          "-1 0.4-0.5 (200 matches)": 0.195,
+          "-1 0.5-0.6 (258 matches)": 0.14,
+          "-1 0.6-0.7 (164 matches)": 0.199,
+          "-1 0.7-0.8 (71 matches)": 0.363,
+          "-2 0.4-0.5 (68 matches)": 0.478
+        },
+        "bands_checked": 18,
+        "baseline": "C",
+        "events": 10096,
+        "fail": {
+          "B0": 0.991,
+          "B1": 0.644,
+          "B2": 0.08499999999999996,
+          "B3": 0.848,
+          "G0 current (S0+B0+L0)": 0.999,
+          "G1 (S0+B1+L0)": 0.957,
+          "G2 (S0+B2+L0)": 0.86,
+          "G3 (S0+B3+L0)": 0.981,
+          "G4 (S1+B2+L1)": 0.08699999999999997,
+          "G5 (G4+P-NL)": 0.11499999999999999,
+          "G6 (G5+P-ROI)": 0.11499999999999999,
+          "L0": 0.8140000000000001,
+          "L1": 0.0020000000000000018,
+          "P-NL": 0.031000000000000028,
+          "P-ROI": 0.0,
+          "S0": 0.131,
+          "S0+B0 (current calibration)": 0.991,
+          "S0+B2": 0.19799999999999995,
+          "S1": 0.0,
+          "S1+B2": 0.08499999999999996,
+          "S1+B2+P-NL": 0.11299999999999999
+        },
+        "fail_v2_1x2_calibration": 0.53,
+        "mean_gain": 0.0009080843859839931,
+        "slope_quantiles": [
+          0.8639539287082991,
+          0.996763722797271,
+          1.1258736996689955
+        ],
+        "true_gain": 0.0009062922935558002,
+        "truth": "C6"
+      },
+      "weeks": 97
+    },
+    "SuperLig": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "the baseline D": {
+            "pass": {
+              "B0": 0.0040000000000000036,
+              "B1": 0.376,
+              "B2": 0.934,
+              "B3": 0.138,
+              "P-NL": 0.982,
+              "P-ROI": 0.905,
+              "S0": 0.978,
+              "S0+B0 (current calibration)": 0.0040000000000000036,
+              "S0+B2": 0.916,
+              "S1": 1.0,
+              "S1+B2": 0.934,
+              "S1+B2+P-NL": 0.917
+            },
+            "slope_median": 0.9935056427665347
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0010000000000000009,
+              "B1": 0.20499999999999996,
+              "B2": 0.851,
+              "B3": 0.10599999999999998,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.42100000000000004,
+              "G5 (G4+P-NL)": 0.42100000000000004,
+              "G6 (G5+P-ROI)": 0.367,
+              "L0": 0.0,
+              "L1": 0.473,
+              "P-NL": 1.0,
+              "P-ROI": 0.915,
+              "S0": 0.20199999999999996,
+              "S0+B0 (current calibration)": 0.0010000000000000009,
+              "S0+B2": 0.18700000000000006,
+              "S1": 0.896,
+              "S1+B2": 0.779,
+              "S1+B2+P-NL": 0.779
+            },
+            "slope_median": 1.1409951289454052,
+            "true_gain_vs_baseline": -0.002989965639561228
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.122,
+              "B2": 0.669,
+              "B3": 0.138,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.43900000000000006,
+              "G5 (G4+P-NL)": 0.20999999999999996,
+              "G6 (G5+P-ROI)": 0.20999999999999996,
+              "L0": 0.0,
+              "L1": 0.604,
+              "P-NL": 0.3360000000000001,
+              "P-ROI": 0.909,
+              "S0": 0.20199999999999996,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.17300000000000004,
+              "S1": 0.872,
+              "S1+B2": 0.633,
+              "S1+B2+P-NL": 0.265
+            },
+            "slope_median": 0.8688196053362085,
+            "true_gain_vs_baseline": -0.0036420032261488488
+          }
+        },
+        "band_failure_share": {
+          "+0 0.4-0.5 (156 matches)": 0.245,
+          "+0 0.5-0.6 (351 matches)": 0.057,
+          "+0 0.8-0.9 (132 matches)": 0.178,
+          "+1 0.4-0.5 (45 matches)": 0.438,
+          "+1 0.5-0.6 (81 matches)": 0.393,
+          "+1 0.6-0.7 (154 matches)": 0.192,
+          "+2 0.6-0.7 (62 matches)": 0.453,
+          "+2 0.7-0.8 (109 matches)": 0.248,
+          "+2 0.8-0.9 (89 matches)": 0.277,
+          "+3 0.7-0.8 (30 matches)": 0.519,
+          "+3 0.8-0.9 (36 matches)": 0.403,
+          "-1 0.4-0.5 (297 matches)": 0.096,
+          "-1 0.5-0.6 (191 matches)": 0.167,
+          "-1 0.6-0.7 (103 matches)": 0.302,
+          "-1 0.7-0.8 (78 matches)": 0.313,
+          "-1 0.8-0.9 (35 matches)": 0.456,
+          "-2 0.4-0.5 (58 matches)": 0.491,
+          "-2 0.5-0.6 (59 matches)": 0.464
+        },
+        "bands_checked": 22,
+        "baseline": "D",
+        "events": 9692,
+        "fail": {
+          "B0": 1.0,
+          "B1": 0.618,
+          "B2": 0.05700000000000005,
+          "B3": 0.786,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.981,
+          "G2 (S0+B2+L0)": 0.924,
+          "G3 (S0+B3+L0)": 0.99,
+          "G4 (S1+B2+L1)": 0.05900000000000005,
+          "G5 (G4+P-NL)": 0.07599999999999996,
+          "G6 (G5+P-ROI)": 0.14200000000000002,
+          "L0": 0.913,
+          "L1": 0.0040000000000000036,
+          "P-NL": 0.018000000000000016,
+          "P-ROI": 0.08599999999999997,
+          "S0": 0.019000000000000017,
+          "S0+B0 (current calibration)": 1.0,
+          "S0+B2": 0.07199999999999995,
+          "S1": 0.0,
+          "S1+B2": 0.05700000000000005,
+          "S1+B2+P-NL": 0.07399999999999995
+        },
+        "fail_v2_1x2_calibration": 0.5329999999999999,
+        "mean_gain": 0.0003296801004237071,
+        "slope_quantiles": [
+          0.918403922668736,
+          0.9998629324288542,
+          1.0874882414269726
+        ],
+        "true_gain": 0.0003355839029031071,
+        "truth": "D_pow2"
+      },
+      "matches": 900,
+      "research-shaped (C6)": {
+        "bad_models": {
+          "the baseline C": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.27,
+              "B2": 0.905,
+              "B3": 0.16500000000000004,
+              "P-NL": 0.992,
+              "P-ROI": 1.0,
+              "S0": 0.793,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.717,
+              "S1": 1.0,
+              "S1+B2": 0.905,
+              "S1+B2+P-NL": 0.897
+            },
+            "slope_median": 1.0281484170900996
+          },
+          "too flat (t 0.8)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.11199999999999999,
+              "B2": 0.837,
+              "B3": 0.027000000000000024,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.499,
+              "G5 (G4+P-NL)": 0.499,
+              "G6 (G5+P-ROI)": 0.499,
+              "L0": 0.0010000000000000009,
+              "L1": 0.585,
+              "P-NL": 1.0,
+              "P-ROI": 1.0,
+              "S0": 0.2929999999999999,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.259,
+              "S1": 0.925,
+              "S1+B2": 0.793,
+              "S1+B2+P-NL": 0.793
+            },
+            "slope_median": 1.1443836427707277,
+            "true_gain_vs_baseline": -0.0022616356330518914
+          },
+          "too sharp (t 1.25)": {
+            "pass": {
+              "B0": 0.0,
+              "B1": 0.04800000000000004,
+              "B2": 0.632,
+              "B3": 0.05800000000000005,
+              "G0 current (S0+B0+L0)": 0.0,
+              "G1 (S0+B1+L0)": 0.0,
+              "G2 (S0+B2+L0)": 0.0040000000000000036,
+              "G3 (S0+B3+L0)": 0.0,
+              "G4 (S1+B2+L1)": 0.527,
+              "G5 (G4+P-NL)": 0.254,
+              "G6 (G5+P-ROI)": 0.254,
+              "L0": 0.0040000000000000036,
+              "L1": 0.784,
+              "P-NL": 0.348,
+              "P-ROI": 1.0,
+              "S0": 0.34299999999999997,
+              "S0+B0 (current calibration)": 0.0,
+              "S0+B2": 0.276,
+              "S1": 0.925,
+              "S1+B2": 0.619,
+              "S1+B2+P-NL": 0.275
+            },
+            "slope_median": 0.8739426991287895,
+            "true_gain_vs_baseline": -0.0028472499035025914
+          }
+        },
+        "band_failure_share": {
+          "+0 0.3-0.4 (52 matches)": 0.488,
+          "+0 0.4-0.5 (168 matches)": 0.219,
+          "+0 0.5-0.6 (299 matches)": 0.101,
+          "+0 0.8-0.9 (156 matches)": 0.117,
+          "+1 0.5-0.6 (82 matches)": 0.415,
+          "+1 0.6-0.7 (209 matches)": 0.139,
+          "+1 0.8-0.9 (213 matches)": 0.05,
+          "+1 0.9-1.0 (32 matches)": 0.374,
+          "+2 0.6-0.7 (31 matches)": 0.533,
+          "+2 0.7-0.8 (86 matches)": 0.278,
+          "+2 0.8-0.9 (131 matches)": 0.135,
+          "+3 0.8-0.9 (43 matches)": 0.373,
+          "-1 0.3-0.4 (78 matches)": 0.417,
+          "-1 0.4-0.5 (199 matches)": 0.239,
+          "-1 0.5-0.6 (207 matches)": 0.181,
+          "-1 0.6-0.7 (135 matches)": 0.225,
+          "-1 0.7-0.8 (55 matches)": 0.424,
+          "-2 0.3-0.4 (39 matches)": 0.548,
+          "-2 0.4-0.5 (53 matches)": 0.526,
+          "-2 0.5-0.6 (35 matches)": 0.604
+        },
+        "bands_checked": 23,
+        "baseline": "C",
+        "events": 9692,
+        "fail": {
+          "B0": 0.999,
+          "B1": 0.726,
+          "B2": 0.08299999999999996,
+          "B3": 0.784,
+          "G0 current (S0+B0+L0)": 1.0,
+          "G1 (S0+B1+L0)": 0.972,
+          "G2 (S0+B2+L0)": 0.903,
+          "G3 (S0+B3+L0)": 0.981,
+          "G4 (S1+B2+L1)": 0.08299999999999996,
+          "G5 (G4+P-NL)": 0.10299999999999998,
+          "G6 (G5+P-ROI)": 0.10299999999999998,
+          "L0": 0.864,
+          "L1": 0.0010000000000000009,
+          "P-NL": 0.02200000000000002,
+          "P-ROI": 0.0,
+          "S0": 0.16100000000000003,
+          "S0+B0 (current calibration)": 0.999,
+          "S0+B2": 0.22399999999999998,
+          "S1": 0.0,
+          "S1+B2": 0.08299999999999996,
+          "S1+B2+P-NL": 0.10299999999999998
+        },
+        "fail_v2_1x2_calibration": 0.5880000000000001,
+        "mean_gain": 0.0008428895848461151,
+        "slope_quantiles": [
+          0.8615857294147814,
+          1.002751504064984,
+          1.138732812958345
+        ],
+        "true_gain": 0.0008926514648304797,
+        "truth": "C6"
+      },
+      "weeks": 98
+    }
+  }
+}
