@@ -28,6 +28,7 @@ from unittest import mock
 import zipfile
 
 import quote_policy
+from slow import slow
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURE = Path(__file__).with_name('fixtures') / 'saved_runs_readable_csv_main.zip'
@@ -70,6 +71,7 @@ def differences(got: bytes, want: bytes, label: str) -> list:
 
 
 class SavedRunsReadableCsvTests(unittest.TestCase):
+    @slow
     def test_every_readable_csv_of_the_saved_runs_matches_main(self):
         import format_football_output as formatter
         tool = script()

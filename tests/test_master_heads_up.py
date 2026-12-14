@@ -14,6 +14,10 @@ import numpy as np
 import pandas as pd
 
 import master_heads_up as hu
+import pinned_runs
+from slow import slow
+
+HEADS_UP_RUN = '4e930c48e895b7d0'
 
 CONFIG = hu.load_config()
 M = hu.MINUS
@@ -881,19 +885,21 @@ class AbsencesOldRunsTest(unittest.TestCase):
         self.assertEqual(out['heads_up_absences'], 'no source')
         self.assertFalse(set(hu.ABSENCE_COLUMNS) & set(out))
 
+    @slow
     def test_committed_heads_up_runs_replay_unchanged(self):
         import master_shortlist as ms
         import sys
         sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
         import previous_master_replay as pmr
         from master_switch import switched
-        snapshots = Path(__file__).resolve().parents[1] / 'football_output_v2' / 'performance' / 'snapshots'
-        found = [(d, summary) for _, d, summary in pmr.runs('2026-11-30', snapshots)
-                 if hu.recorded(summary) is not None and not hu.absences_recorded(hu.recorded(summary))
-                 and (d / ms.FILE).exists() and pmr.recorded_decisions(summary) is not None]
-        if not found:
-            self.skipTest('no committed run recorded the heads-up before absences')
-        directory, summary = found[-1]
+        # Pinned (tests/pinned_runs.py): the last committed run that recorded the heads-up before absences (6 Dec 2026
+        # 14:42 UTC); it used to be "the latest such run".
+        directory = pinned_runs.snapshot(HEADS_UP_RUN, ms.FILE)
+        summary = json.loads((directory / 'selection_summary.json').read_text(encoding='utf-8'))
+        self.assertIsNotNone(hu.recorded(summary))
+        self.assertFalse(hu.absences_recorded(hu.recorded(summary)))
+        if pmr.recorded_decisions(summary) is None:
+            pinned_runs.missing(f'the recorded decision rows of pinned run {HEADS_UP_RUN} are not in this checkout')
         decisions = pd.read_csv(pmr.recorded_decisions(summary), low_memory=False)
         predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
         with switched('previous'), warnings.catch_warnings():

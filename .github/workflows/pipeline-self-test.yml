@@ -26,19 +26,105 @@ concurrency:
   group: pipeline-self-test-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 
+# Each job runs its share of the suite once (14 Dec 2026): "suite" runs every test except the heavy real-data
+# replays (tests/slow.py), "slow" runs those, side by side on each system, both with pytest-xdist and under coverage.
+# The coverage job combines the two jobs' data per system and enforces the floors on the combined result.
 jobs:
   self-test:
-    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    name: Python ${{ matrix.python }} ${{ matrix.part }} on ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         # Production workflows run Python 3.14 on Linux; local work uses 3.14 on Windows.
         python: ['3.14']
+        part: [suite, slow]
     runs-on: ${{ matrix.os }}
-    # Runners vary: Windows took 24-45 min for the same suite on 23 Nov 2026, and Ubuntu (two full passes) 22 min to
-    # over 45 min for the same commit on 30 Nov - 1 Dec 2026, timing out twice on PR #256. 60 minutes on both.
-    timeout-minutes: 60
+    # Headroom: the suite took 22-45 min on one runner before it was split and run in parallel (Nov-Dec 2026).
+    timeout-minutes: 90
+    env:
+      COVERAGE_FILE: workflow_artifacts/coverage-data/${{ matrix.part }}.coverage
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            football_value_requirements.txt
+            football_value_dev_requirements.txt
+      - name: Install runtime and test dependencies
+        run: |
+          python -m pip install -r football_value_dev_requirements.txt
+          python -c "import os; os.makedirs('workflow_artifacts/coverage-data', exist_ok=True)"
+      - name: Validate local Windows collector setup script
+        if: runner.os == 'Windows' && matrix.part == 'suite'
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'register_closing_odds_task.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count -gt 0) { throw ($parseErrors | Out-String) }
+      - name: Verify installed dependencies
+        run: python -m pip check
+      - name: Compile all modules and check every CLI help page
+        if: matrix.part == 'suite'
+        run: python workflow_checks.py smoke --output workflow_artifacts/smoke.json
+      - name: Run model offline self-test
+        if: matrix.part == 'suite'
+        run: python run_offline_tests.py --model-self-test
+      - name: Run the offline suite except the slow replays
+        # Every test once, with the production quote policy present (offline tests inject their own policy:
+        # tests/offline_test_case.py). Coverage is combined with the slow job's and checked in the coverage job, so
+        # this run's own share is never held to the floor.
+        if: matrix.part == 'suite'
+        run: >-
+          python -m pytest -q -p no:cacheprovider -n auto --dist loadfile -m "not slow"
+          --cov --cov-report= --cov-fail-under=0 --durations=25 tests
+      - name: Run the slow real-data replays
+        if: matrix.part == 'slow'
+        run: >-
+          python -m pytest -q -p no:cacheprovider -n auto --dist loadfile -m slow
+          --cov --cov-report= --cov-fail-under=0 --durations=25 tests
+      - name: Verify conventional pytest entry point
+        # Smoke only: plain pytest, no plugins, collects and runs unittest and pytest-style tests.
+        if: matrix.part == 'suite'
+        run: >-
+          python -m pytest -q -p no:cacheprovider -p no:xdist -p no:cov
+          tests/test_double_chance.py tests/test_all_market_ev_thresholds.py tests/test_fetch_understat_history.py
+      - name: Verify dotted unittest entry point
+        if: matrix.part == 'suite'
+        run: python -m unittest tests.test_all_market_ev_thresholds tests.test_double_chance
+      - name: Retain coverage data for the coverage job
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-data-${{ runner.os }}-python-${{ matrix.python }}-${{ matrix.part }}
+          path: workflow_artifacts/coverage-data/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Retain test diagnostics
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pipeline-tests-${{ runner.os }}-python-${{ matrix.python }}-${{ matrix.part }}
+          path: workflow_artifacts/
+          if-no-files-found: warn
+          retention-days: 30
+
+  coverage:
+    name: Coverage floors on ${{ matrix.os }}
+    needs: self-test
+    # Combined even when a test job failed (the floors were checked after a failing suite before the split too);
+    # a missing data file fails this job.
+    if: always()
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -50,53 +136,27 @@ jobs:
             football_value_dev_requirements.txt
       - name: Install runtime and test dependencies
         run: python -m pip install -r football_value_dev_requirements.txt
-      - name: Validate local Windows collector setup script
-        if: runner.os == 'Windows'
-        shell: pwsh
+      - name: Fetch both jobs' coverage data
+        uses: actions/download-artifact@v7
+        with:
+          pattern: coverage-data-${{ runner.os }}-python-${{ matrix.python }}-*
+          path: workflow_artifacts/coverage-data
+          merge-multiple: true
+      - name: Combine coverage and enforce application and critical-module floors
         run: |
-          $tokens = $null
-          $parseErrors = $null
-          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD 'register_closing_odds_task.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
-          if ($parseErrors.Count -gt 0) { throw ($parseErrors | Out-String) }
-      - name: Verify installed dependencies
-        run: python -m pip check
-      - name: Compile all modules and check every CLI help page
-        run: python workflow_checks.py smoke --output workflow_artifacts/smoke.json
-      - name: Run model offline self-test
-        run: python run_offline_tests.py --model-self-test
-      - name: Run complete offline regression and integration suite
-        run: python -m coverage run run_offline_tests.py
-      - name: Verify conventional pytest entry point with production policy present
-        # The offline suite above already ran every test, on both systems. This pass exists to rerun them
-        # with the production quote policy present, so it skips the offline research/harness modules: none
-        # of them loads quote_policy, and together they take most of the suite's time. Linux only (since
-        # 23 Nov 2026): on Windows it repeated the whole suite and pushed the job past its timeout.
-        if: runner.os == 'Linux'
-        run: >-
-          python -m pytest -q tests
-          --ignore=tests/test_european_candidates.py
-          --ignore=tests/test_european_backtest.py
-          --ignore=tests/test_european_backfill.py
-          --ignore=tests/test_evaluation_harness.py
-          --ignore=tests/test_research_low_score_sharpen.py
-          --ignore=tests/test_research_sharpen.py
-          --ignore=tests/test_research_low_score.py
-          --ignore=tests/test_research_rate_calibration.py
-          --ignore=tests/test_research_c8_variants.py
-          --ignore=tests/test_understat_xg.py
-      - name: Verify dotted unittest entry point
-        run: python -m unittest tests.test_all_market_ev_thresholds tests.test_double_chance
-      - name: Export coverage and enforce application and critical-module floors
-        if: always()
-        run: |
+          python -m coverage combine --keep workflow_artifacts/coverage-data/suite.coverage workflow_artifacts/coverage-data/slow.coverage
+          python -m coverage report --fail-under=0 --format=total
           python -m coverage xml --fail-under=0
           python -m coverage json --fail-under=0
           python workflow_checks.py coverage --output workflow_artifacts/coverage-check.json
-      - name: Retain test diagnostics
+      - name: Retain coverage reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: pipeline-tests-${{ runner.os }}-python-${{ matrix.python }}
-          path: workflow_artifacts/
+          name: pipeline-coverage-${{ runner.os }}-python-${{ matrix.python }}
+          path: |
+            workflow_artifacts/coverage.xml
+            workflow_artifacts/coverage.json
+            workflow_artifacts/coverage-check.json
           if-no-files-found: warn
           retention-days: 30

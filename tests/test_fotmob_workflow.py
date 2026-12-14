@@ -25,6 +25,7 @@ import fotmob_run_args
 import league_registry
 from fotmob_run_args import MAX_FIXTURES, MAX_LIMIT, build as _build, cool_down, coverage, main as args_main
 import publish_fotmob_data
+from slow import slow
 from publish_fotmob_data import DATA, publish, git
 
 REPO = Path(__file__).resolve().parents[1]
@@ -893,15 +894,21 @@ class WaitStatusTests(unittest.TestCase):
         self.assertIn('wait timed out: job state unreadable: network after 35 minutes', line)
 
     def test_main_prints_the_status_lines_and_the_final_line(self):
-        printed = []
+        # wait() binds its clock, sleep and poll interval as defaults, so main's wait runs here on a simulated clock
+        # (patching POLL_SECONDS cannot reach the bound default: this test used to sleep 3 x 15 s for real).
+        printed, clock = [], [0.0]
         states = iter([('in_progress', None)] * 3 + [('completed', 'success')])
+        real_wait = fotmob_refresh.wait
+        simulated = lambda settings: real_wait(settings, clock=lambda: clock[0],
+                                               sleep=lambda s: clock.__setitem__(0, clock[0] + s))
         with patch.object(fotmob_refresh, 'job_state', lambda fetch=None: next(states)), \
-                patch.object(fotmob_refresh, 'POLL_SECONDS', 0.01), patch.object(fotmob_refresh, 'STATUS_SECONDS', 0.0), \
+                patch.object(fotmob_refresh, 'wait', simulated), \
                 patch('builtins.print', lambda *a, **k: printed.append(' '.join(map(str, a)))), \
                 patch.dict(os.environ, {'GITHUB_STEP_SUMMARY': ''}):
             self.assertEqual(fotmob_refresh.main(['wait', '--repo', str(REPO)]), 0)
-        self.assertTrue(printed[0].startswith('FotMob look-ahead still running: 0m'), printed)
-        self.assertTrue(printed[-1].startswith('FotMob refresh: job finished (success)'), printed)
+        self.assertEqual(clock[0], 3 * fotmob_refresh.POLL_SECONDS)
+        self.assertEqual(printed[0], 'FotMob look-ahead still running: 0m30s of 35m')
+        self.assertTrue(printed[-1].startswith('FotMob refresh: job finished (success) after 45 s'), printed)
 
 
 class StreamingTests(unittest.TestCase):
@@ -1047,6 +1054,7 @@ class CommittedStoreTests(unittest.TestCase):
         ids = [Path(n).name for n in files]
         self.assertEqual(len(ids), len(set(ids)))
 
+    @slow
     def test_the_committed_export_regenerates_byte_for_byte_from_the_store(self):
         root = REPO/'fotmob_collector/data/normalized/fotmob'
         records = [self.storage.read_json_file(p) for p in sorted(root.rglob('*.json.gz'))]

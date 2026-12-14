@@ -29,6 +29,8 @@ import master_shortlist as ms
 import price_edge_cagey_shortlist as v28
 import quote_policy
 import master_golden as mg
+import pinned_runs
+from slow import slow
 from master_switch import switched
 from test_master_reconciliation import production_run
 
@@ -119,6 +121,7 @@ _SNAPSHOT_PREDICTIONS = {}
 def snapshot_inputs():
     """A saved live run (5 Nov 2026 13:37 UTC): its archived forecasts and main's frozen decision rows."""
     if 'value' not in _SNAPSHOT_PREDICTIONS:
+        pinned_runs.snapshot(SNAPSHOT.name)  # pinned: skipped locally if absent, a failure on CI
         _SNAPSHOT_PREDICTIONS['value'] = pd.read_csv(SNAPSHOT / 'predictions.csv', low_memory=False)
     return frozen_run_inputs('snapshot_a00d5e530cc2e80e', _SNAPSHOT_PREDICTIONS['value'])
 
@@ -175,6 +178,7 @@ class SwitchTest(unittest.TestCase):
         out, summary = refresh(frozen_inputs(), 'old')
         self.assert_pre_release('frozen_forecast', out, summary)
 
+    @slow
     def test_old_restores_the_pre_release_output_on_a_saved_run(self):
         out, summary = refresh(snapshot_inputs(), 'old')
         self.assert_pre_release('snapshot_a00d5e530cc2e80e', out, summary)
@@ -188,6 +192,7 @@ class SwitchTest(unittest.TestCase):
         self.assertEqual(master_listing(out), sorted(RELEASE_FILES))
 
 
+@slow
 class RoleSwapTest(unittest.TestCase):
     """live "new": master_shortlist.csv is main's master_shortlist_new.csv and master_shortlist_old.csv is main's
     master_shortlist.csv, byte for byte apart from file names and the version field."""
@@ -290,6 +295,7 @@ class RoleSwapTest(unittest.TestCase):
         self.assertEqual(decisions.to_csv(index=False), before)
 
 
+@slow
 class FailureTest(unittest.TestCase):
     """A new-master failure publishes the old master for that run (NEW MASTER FAILED - OLD MASTER PUBLISHED); an
     old-master (shadow) failure keeps the new master and records that the run has no comparison baseline."""
@@ -370,6 +376,7 @@ def live_with(inputs, config):
         return ms.new_live(decisions, None, summary['generated_at_utc'], predictions)
 
 
+@slow
 class InspectionTest(unittest.TestCase):
     """Each "research strongly disagrees" pick says what the disagreement is about, in its row and in the "For
     inspection" section; nothing else changes."""
@@ -873,6 +880,7 @@ class ReadersTest(unittest.TestCase):
         self.assertEqual({source['home_team']: selected for source, selected in targets},
                          {'Fallback FC': {'Asian Handicap Away +1.00'}})
 
+    @slow
     def test_readable_output_and_workbook_show_the_new_masters_picks(self):
         from format_football_output import (MASTER_READABLE, master_section, read_shortlist_tabs,
                                             write_predictions_workbook)
@@ -940,6 +948,7 @@ class ReadersTest(unittest.TestCase):
         self.assertIn('"live": "old"', readme)
 
 
+@slow
 class RawCheckTest(unittest.TestCase):
     """workflow_checks raw check: the live new master and the old shadow are both bound to the deterministic replay."""
 

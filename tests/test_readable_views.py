@@ -2,8 +2,8 @@
 
 The agreement tests are the PR's check: for every fixture and every Pinnacle offer, the readable research and cagey
 no-loss probabilities, gap, label and cagey tier equal those in the run's shortlist and master files
-(scripts/readable_views_check.py). They run on a synthetic run built by the real lists, on the latest committed run
-bundle and on one saved live run with every list rebuilt."""
+(scripts/readable_views_check.py). They run on a synthetic run built by the real lists, on a pinned committed run
+bundle as published and on one saved live run with every list rebuilt."""
 from __future__ import annotations
 
 import contextlib
@@ -23,9 +23,15 @@ import format_football_output as fo
 import readable_views as rv
 import readable_view_fixtures as fx
 
+import pinned_runs
+from slow import slow
+
 REPO = Path(__file__).resolve().parents[1]
 # A saved live run whose rebuilt lists put fixtures on the master, the value shortlist and the cagey tier.
 SAVED_RUN = 'fd052ff5e9f0163b'
+# A committed run bundle checked as published (13 Dec 2026 12:25 UTC, made under C6S2 everywhere): eight domestic
+# leagues, 35 fixtures, 43 value and cagey picks, 15 master fixtures.
+PINNED_BUNDLE_RUN = 'de9b00cde11abb38'
 
 
 def checker():
@@ -97,18 +103,46 @@ class AgreementTests(SyntheticRunCase):
         self.assertTrue(any('cagey_no_loss_probability' in p for p in problems), problems)
         self.assertTrue(any('gap_check' in p for p in problems), problems)
 
-    def test_latest_committed_run_bundle_agrees(self):
-        raw = REPO / 'football_output_v2' / 'raw'
-        if not (raw / 'current_run.json').exists():
-            self.skipTest('no committed run bundle')
+
+def pinned_bundle(snapshot: Path, raw: Path) -> Path:
+    """The raw bundle a pinned archived run published: its archived lists and forecasts (format_saved_runs.bundle)
+    and its own recorded decision rows (raw/shortlist_history), exactly as the run wrote them; nothing rebuilt."""
+    import decision_history
+    spec = importlib.util.spec_from_file_location('format_saved_runs', REPO / 'scripts' / 'format_saved_runs.py')
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    summary = json.loads((snapshot / 'selection_summary.json').read_text(encoding='utf-8'))
+    decisions = decision_history.recorded_for_run(pinned_runs.OUTPUT / 'raw' / decision_history.FOLDER,
+                                                  snapshot / 'run_manifest.json', summary.get('generated_at_utc'))
+    if decisions is None:
+        pinned_runs.missing(f'the recorded decision rows of pinned run {snapshot.name} are not in this checkout')
+    tool.bundle(snapshot, raw)
+    (raw / 'conservative_bet_rejections.csv').write_bytes(decision_history.read_bytes(decisions))
+    return raw
+
+
+@slow
+class PinnedRunAgreementTests(OfflineQuotePolicyTestCase):
+    """A committed run bundle, as published: pinned to a named run (it used to read the latest committed bundle, so it
+    passed or failed with whatever the last forecast run contained)."""
+
+    def test_a_pinned_c6s2_run_bundle_agrees(self):
+        snapshot = pinned_runs.snapshot(PINNED_BUNDLE_RUN, 'shortlist.csv', 'master_shortlist.csv',
+                                        'cagey_tier_shortlist.csv', 'run_manifest.json')
         with tempfile.TemporaryDirectory() as tmp:
+            raw = pinned_bundle(snapshot, Path(tmp) / 'raw')
             out = Path(tmp) / 'readable'
             format_bundle(raw, out)
             result = checker().check_bundle(raw, out)
         self.assertEqual(result['problems'], [])
-        self.assertGreater(result['counts']['offers'], 0)
+        # What this run is pinned for: every list has picks, and the domestic picks are read through C6S2.
+        for name in ('offers', 'master_rows', 'value_picks', 'cagey_picks', 'formatted_master_fixtures'):
+            self.assertGreater(result['counts'][name], 0, name)
+        summary = json.loads((snapshot / 'selection_summary.json').read_text(encoding='utf-8'))
+        self.assertEqual(summary['research_view']['view'], 'C6S2')
 
 
+@slow
 class SavedRunAgreementTests(OfflineQuotePolicyTestCase):
     def test_a_saved_live_run_with_every_list_rebuilt_agrees(self):
         tool = checker()

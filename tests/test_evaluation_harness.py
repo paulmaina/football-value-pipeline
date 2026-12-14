@@ -9,8 +9,12 @@ import numpy as np
 import pandas as pd
 
 import evaluation_harness as eh
+import pinned_runs
+from slow import slow
 
 REPO = Path(__file__).resolve().parents[1]
+# The archived runs LiveReplayTest replays (5 Nov, 8 Nov, 29 Nov and 4 Dec 2026), pinned by snapshot id.
+LIVE_REPLAY_RUNS = ('a00d5e530cc2e80e', 'd5829163b3fa9bf3', 'e4ba4c240bb7905a', 'fdfc2e17ef38103f')
 CFG = json.loads((REPO / 'evaluation_harness_config.json').read_text(encoding='utf-8'))
 
 
@@ -558,10 +562,18 @@ class LiveReplayTest(unittest.TestCase):
         self.assertEqual(records, [])
         self.assertEqual(coverage['no_in_scope_offer'], 1)
 
+    @slow
     def test_repository_replay_scores_only_scoped_offers_once_per_match(self):
-        records, coverage = eh.live_replay(REPO / 'football_output_v2')
-        if not records:
-            self.skipTest('no graded live forecasts in this checkout')
+        # Pinned archived runs (tests/pinned_runs.py), not every committed snapshot: the replay grew with every run.
+        # 5 Nov, 8 Nov, 29 Nov and 4 Dec 2026: 72 graded matches, every candidate and market group.
+        from unittest.mock import patch
+        import performance_tracking as pt
+        folders = pinned_runs.snapshots(*LIVE_REPLAY_RUNS)
+        pinned = sorted((pt.load_snapshot(folder) for folder in folders),
+                        key=lambda s: (pt.utc(s[0]['captured_at_utc']), pt.utc(s[0]['generated_at_utc'])))
+        with patch.object(pt, 'snapshots', return_value=pinned):
+            records, coverage = eh.live_replay(REPO / 'football_output_v2')
+        self.assertGreaterEqual(coverage['matches_scored'], 50)
         frame = pd.DataFrame(records)
         self.assertEqual(frame.fixture_key.nunique(), coverage['matches_scored'])
         self.assertLessEqual(coverage['matches_scored'], coverage['verified_matches_graded'])
@@ -572,6 +584,7 @@ class LiveReplayTest(unittest.TestCase):
         self.assertTrue(frame.loc[frame.market_group == 'Asian handicap', 'market'].str.match(
             r'^Asian Handicap (Home|Away) [+-]\d\.\d\d$').all())
         self.assertIn('D', set(frame.candidate))
+        self.assertEqual(set(frame.market_group), {'Asian handicap', 'Win', 'Double chance'})
 
 
 if __name__ == '__main__':

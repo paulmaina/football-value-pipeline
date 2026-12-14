@@ -7,6 +7,8 @@ wins), the byte-identical probabilities of every fixture that fits without the f
 """
 
 from offline_test_case import OfflineQuotePolicyTestCase
+import pinned_runs
+from slow import slow
 import json
 import unittest
 from pathlib import Path
@@ -363,11 +365,12 @@ class RunTests(OfflineQuotePolicyTestCase):
             self.assertEqual('matrix' in view, expect_grid, view.get('reason'))
 
 
-@unittest.skipUnless(SNAPSHOT.is_dir(), 'archived 29 Nov 2026 snapshot not in this checkout')
+@slow
 class ArchivedRunTests(OfflineQuotePolicyTestCase):
     def test_an_archived_run_gives_the_same_decisions_with_the_switch_on(self):
         """The 29 Nov 2026 14:34 run (22 forecasts, two without a 2.5 pair), rebuilt with its recorded settings:
         switching the fallback on changes nothing, because that run captured no main line other than 2.5."""
+        pinned_runs.snapshot(SNAPSHOT.name)  # pinned: skipped locally if absent, a failure on CI
         summary = json.loads((SNAPSHOT / 'selection_summary.json').read_text(encoding='utf-8'))
         predictions = pd.read_csv(SNAPSHOT / 'predictions.csv', low_memory=False)
         base = {**{k: summary.get(k) for k in v28.REPLAY_SETTINGS},

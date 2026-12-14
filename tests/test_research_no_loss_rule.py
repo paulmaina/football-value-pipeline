@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 
 from offline_test_case import OfflineQuotePolicyTestCase
+from slow import slow
+import pinned_runs
 from test_price_edge_shortlist import NOW, FRESH, quote, offer
 from test_team_research_profit import researched
 from test_value_per_market import run, V2
@@ -243,16 +245,6 @@ class IndependenceTest(OfflineQuotePolicyTestCase):
         self.assertNotEqual(base['research_expected_return'], other['research_expected_return'])
 
 
-def snapshots_with_rule(rule):
-    root = REPO / 'football_output_v2' / 'performance' / 'snapshots'
-    found = []
-    for summary in sorted(root.glob('*/selection_summary.json')):
-        data = json.loads(summary.read_text(encoding='utf-8'))
-        if data.get('value_rule') == rule and data.get('selection_policy_version') == v28.POLICY:
-            found.append((summary.parent, data))
-    return sorted(found, key=lambda pair: pair[1]['generated_at_utc'])
-
-
 def replay(folder, summary, rule):
     import narrow_margin
     from performance_tracking import utc
@@ -265,16 +257,21 @@ def replay(folder, summary, rule):
         model=narrow_margin.load(summary['cagey_model_version']) if summary.get('cagey_model_version') else None)
 
 
+# The stored v3 run StoredRunTest replays, pinned (tests/pinned_runs.py): the last run made under the v3 value rule
+# (8 Dec 2026 01:20 UTC, before the no-loss rule went live); it used to be "the latest stored v3 run".
+STORED_V3_RUN = '74f1f40ec5bdaee1'
+
+
+@slow
 class StoredRunTest(unittest.TestCase):
     """A real stored v3 run: v3 replays byte for byte, the new rule leaves the cagey tier's picks alone, and the
     master takes nominations from both lists."""
 
     @classmethod
     def setUpClass(cls):
-        runs = snapshots_with_rule(ps.RULE_V3)
-        if not runs:
-            raise unittest.SkipTest('no stored v3 run')
-        cls.folder, cls.summary = runs[-1]
+        cls.folder = pinned_runs.snapshot(STORED_V3_RUN, 'shortlist.csv')
+        cls.summary = json.loads((cls.folder / 'selection_summary.json').read_text(encoding='utf-8'))
+        assert (cls.summary.get('value_rule'), cls.summary.get('selection_policy_version')) == (ps.RULE_V3, v28.POLICY)
         cls.predictions, cls.v3 = replay(cls.folder, cls.summary, ps.RULE_V3)
         _, cls.no_loss = replay(cls.folder, cls.summary, ps.RULE_NO_LOSS)
 
