@@ -83,9 +83,13 @@ def production_policy() -> Dict[str, object]:
         (Path(__file__).resolve().parents[1] / 'shortlist_quote_policy.json').read_text(encoding='utf-8')))
 
 
-def bundle(raw: Path, rows: List[Dict[str, object]], league_key: str = 'EPL') -> Dict[str, object]:
-    """Run the real value shortlist, cagey tier and master on `rows` at CLOCK and write a run bundle."""
+def bundle(raw: Path, rows: List[Dict[str, object]], league_key: str = 'EPL', past: bool = False) -> Dict[str, object]:
+    """Run the real value shortlist, cagey tier and master on `rows` at CLOCK and write a run bundle. `past`: a run as
+    made before the Asian-handicap-only pipeline (14 Dec 2026): the lists' market exclusions of then
+    (master_switch.pre_ah_only_settings) and the previous master on every market (VERSION_PREVIOUS_LIVE)."""
+    import contextlib
     import warnings
+    from unittest import mock
     import master_shortlist
     import narrow_margin as nm
     import price_edge_cagey_shortlist as pecs
@@ -93,7 +97,16 @@ def bundle(raw: Path, rows: List[Dict[str, object]], league_key: str = 'EPL') ->
     predictions = pd.DataFrame(rows)
     predictions.to_csv(raw / f'{league_key}_predictions.csv', index=False)
     predictions.to_csv(raw / 'all_leagues_predictions.csv', index=False)
-    with warnings.catch_warnings():
+    then = contextlib.ExitStack()
+    if past:
+        from master_switch import pre_ah_only_settings
+        settings = pre_ah_only_settings()
+        previous_live = master_shortlist.previous_live
+        then.enter_context(mock.patch.object(pecs, 'load_settings', lambda *args, **kwargs: dict(settings)))
+        then.enter_context(mock.patch.object(
+            master_shortlist, 'previous_live',
+            lambda *args, **kwargs: previous_live(*args, **{**kwargs, 'ah_only': False})))
+    with warnings.catch_warnings(), then:
         warnings.simplefilter('ignore')
         selected, decisions, run_summary = pecs.build_shortlist(
             predictions, pd.Timestamp(CLOCK), execution_policy=production_policy(), model=nm.production_model())
