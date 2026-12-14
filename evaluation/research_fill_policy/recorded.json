@@ -1,0 +1,395 @@
+{
+ "file": "football_output_v2/performance/price_edge_v27/master_shortlist_picks.csv",
+ "file_sha256": "ecd22dcba55a77b885963b434b534cad46cf534d78d30e405cc61b8926ac1035",
+ "kickoff_before": "2026-12-02",
+ "leagues": {
+  "Bundesliga": 11,
+  "Eredivisie": 9,
+  "La Liga": 19,
+  "Ligue 1": 14,
+  "Premier League": 17,
+  "Primeira Liga": 8,
+  "Serie A": 16,
+  "Super Lig": 14,
+  "UEFA Champions League": 15,
+  "UEFA Europa League": 15
+ },
+ "parts": {
+  "Asian handicap only": {
+   "all": {
+    "average_odds": 1.364727,
+    "fixtures": null,
+    "gap_cagey_points": {
+     "estimate": 0.7393511067602395,
+     "high": 19.24112883964429,
+     "low": -10.831159451054807,
+     "se": 5.128898433981699,
+     "weeks": 3
+    },
+    "gap_research_points": {
+     "estimate": 1.2161721630904165,
+     "high": 19.26913271995739,
+     "low": -11.073242819264218,
+     "se": 5.3778704632475485,
+     "weeks": 3
+    },
+    "no_loss_rate": {
+     "estimate": 0.78,
+     "high": 1.0,
+     "low": 0.6,
+     "se": 0.07466240604355368,
+     "weeks": 3
+    },
+    "picks": 100,
+    "predicted_cagey": {
+     "estimate": 0.7783207746466834,
+     "high": 0.807588711603557,
+     "low": 0.7194227056216591,
+     "se": 0.021954241658988786,
+     "weeks": 3
+    },
+    "predicted_research": {
+     "estimate": 0.7678382783690958,
+     "high": 0.8073086728004262,
+     "low": 0.7107324281926422,
+     "se": 0.0221389152314071,
+     "weeks": 3
+    },
+    "return_per_bet": {
+     "estimate": -0.004200000000000008,
+     "high": 0.30689999999999995,
+     "low": -0.1165,
+     "se": 0.07031128706971834,
+     "weeks": 3
+    },
+    "weeks": 3
+   },
+   "by_tier": {
+    "fill": {
+     "cagey tier": 6,
+     "research fill": 11
+    },
+    "safe": {
+     "cagey tier": 83
+    }
+   },
+   "cagey tier": {
+    "average_odds": 1.3510696629213483,
+    "fixtures": null,
+    "gap_cagey_points": {
+     "estimate": 0.32123616640919456,
+     "high": 19.24112883964429,
+     "low": -10.831159451054807,
+     "se": 5.146857353054147,
+     "weeks": 3
+    },
+    "gap_research_points": {
+     "estimate": 1.4200739571725267,
+     "high": 19.26913271995739,
+     "low": -12.493058465816498,
+     "se": 5.782608927531698,
+     "weeks": 3
+    },
+    "no_loss_rate": {
+     "estimate": 0.7865168539325843,
+     "high": 1.0,
+     "low": 0.6111111111111112,
+     "se": 0.07188569201008042,
+     "weeks": 3
+    },
+    "picks": 89,
+    "predicted_cagey": {
+     "estimate": 0.7833044922684924,
+     "high": 0.807588711603557,
+     "low": 0.7194227056216591,
+     "se": 0.024396755364440106,
+     "weeks": 3
+    },
+    "predicted_research": {
+     "estimate": 0.7723161143608591,
+     "high": 0.8073086728004262,
+     "low": 0.7360416957692761,
+     "se": 0.014222279952941404,
+     "weeks": 3
+    },
+    "return_per_bet": {
+     "estimate": -0.003703370786516865,
+     "high": 0.30689999999999995,
+     "low": -0.12166666666666667,
+     "se": 0.07165387272249615,
+     "weeks": 3
+    },
+    "weeks": 3
+   },
+   "research fill": {
+    "average_odds": 1.4752272727272726,
+    "fixtures": null,
+    "gap_cagey_points": {
+     "estimate": 4.874043294676131,
+     "high": null,
+     "low": null,
+     "se": null,
+     "weeks": 1
+    },
+    "gap_research_points": {
+     "estimate": -0.4335787163012015,
+     "high": 1.7050979997063145,
+     "low": -0.9088402087473162,
+     "se": 1.018056492700522,
+     "weeks": 2
+    },
+    "no_loss_rate": {
+     "estimate": 0.7272727272727273,
+     "high": 0.7777777777777778,
+     "low": 0.5,
+     "se": 0.1081867464502484,
+     "weeks": 2
+    },
+    "picks": 11,
+    "predicted_cagey": {
+     "estimate": 0.7290373448310165,
+     "high": null,
+     "low": null,
+     "se": null,
+     "weeks": 1
+    },
+    "predicted_research": {
+     "estimate": 0.7316085144357394,
+     "high": 0.786866179865251,
+     "low": 0.4829490200029368,
+     "se": 0.11836731137725365,
+     "weeks": 2
+    },
+    "return_per_bet": {
+     "estimate": -0.008218181818181807,
+     "high": 0.005511111111111115,
+     "low": -0.06999999999999995,
+     "se": 0.0294094851550355,
+     "weeks": 2
+    },
+    "weeks": 2
+   },
+   "research_fills_needed": {
+    "10": 152,
+    "5": 606
+   },
+   "research_minus_cagey_no_loss": {
+    "design_effect": 1.0,
+    "estimate": -0.05924412665985701,
+    "high": -0.037606837606837584,
+    "low": -0.2666666666666667,
+    "mde_80": 0.37091221266082663,
+    "mde_80_binomial": 0.37091221266082663,
+    "mde_80_weeks": 0.20323915487116448,
+    "n_a": 11,
+    "n_b": 89,
+    "se": 0.07254434152392407,
+    "weeks": 3
+   },
+   "research_minus_cagey_return": {
+    "design_effect": null,
+    "estimate": -0.004514811031664942,
+    "high": 0.05166666666666672,
+    "low": -0.11975999999999994,
+    "mde_80": 0.12081999526601869,
+    "mde_80_binomial": null,
+    "mde_80_weeks": 0.12081999526601869,
+    "n_a": 11,
+    "n_b": 89,
+    "se": 0.043125582789660076,
+    "weeks": 3
+   }
+  },
+  "all markets": {
+   "all": {
+    "average_odds": 1.3847195652173911,
+    "fixtures": null,
+    "gap_cagey_points": {
+     "estimate": -1.0033242424630129,
+     "high": 19.24112883964429,
+     "low": -13.571314976851484,
+     "se": 5.618775573975001,
+     "weeks": 3
+    },
+    "gap_research_points": {
+     "estimate": 3.0292707912073302,
+     "high": 19.26913271995739,
+     "low": 2.1613702408004807,
+     "se": 3.153224226279823,
+     "weeks": 3
+    },
+    "no_loss_rate": {
+     "estimate": 0.7536231884057971,
+     "high": 1.0,
+     "low": 0.6666666666666666,
+     "se": 0.06070287341089837,
+     "weeks": 3
+    },
+    "picks": 138,
+    "predicted_cagey": {
+     "estimate": 0.7747391247775713,
+     "high": 0.807588711603557,
+     "low": 0.7146605181895673,
+     "se": 0.02266650806461003,
+     "weeks": 3
+    },
+    "predicted_research": {
+     "estimate": 0.7233304804937238,
+     "high": 0.8073086728004262,
+     "low": 0.6414855265334111,
+     "se": 0.04354990792628225,
+     "weeks": 3
+    },
+    "return_per_bet": {
+     "estimate": -0.009986956521739138,
+     "high": 0.30689999999999995,
+     "low": -0.033958333333333326,
+     "se": 0.06131613776258324,
+     "weeks": 3
+    },
+    "weeks": 3
+   },
+   "by_tier": {
+    "fill": {
+     "cagey tier": 10,
+     "research fill": 36
+    },
+    "safe": {
+     "cagey tier": 83,
+     "research fill": 9
+    }
+   },
+   "cagey tier": {
+    "average_odds": 1.3535150537634408,
+    "fixtures": null,
+    "gap_cagey_points": {
+     "estimate": -1.5721017460571234,
+     "high": 19.24112883964429,
+     "low": -13.571314976851484,
+     "se": 5.617688032970496,
+     "weeks": 3
+    },
+    "gap_research_points": {
+     "estimate": -0.5521334007489148,
+     "high": 19.26913271995739,
+     "low": -14.503263072245279,
+     "se": 6.027217015787855,
+     "weeks": 3
+    },
+    "no_loss_rate": {
+     "estimate": 0.7634408602150538,
+     "high": 1.0,
+     "low": 0.5789473684210527,
+     "se": 0.07726941710025341,
+     "weeks": 3
+    },
+    "picks": 93,
+    "predicted_cagey": {
+     "estimate": 0.7791618776756251,
+     "high": 0.807588711603557,
+     "low": 0.7146605181895673,
+     "se": 0.024848532036728092,
+     "weeks": 3
+    },
+    "predicted_research": {
+     "estimate": 0.768962194222543,
+     "high": 0.8073086728004262,
+     "low": 0.7239799991435054,
+     "se": 0.01758192399869531,
+     "weeks": 3
+    },
+    "return_per_bet": {
+     "estimate": -0.032533333333333345,
+     "high": 0.30689999999999995,
+     "low": -0.16789473684210526,
+     "se": 0.0790862624075004,
+     "weeks": 3
+    },
+    "weeks": 3
+   },
+   "research fill": {
+    "average_odds": 1.4492088888888888,
+    "fixtures": null,
+    "gap_cagey_points": {
+     "estimate": 4.874043294676131,
+     "high": null,
+     "low": null,
+     "se": null,
+     "weeks": 1
+    },
+    "gap_research_points": {
+     "estimate": 10.43083945458357,
+     "high": 13.670050724561628,
+     "low": 4.559769027748341,
+     "se": 3.2828730650335873,
+     "weeks": 2
+    },
+    "no_loss_rate": {
+     "estimate": 0.7333333333333333,
+     "high": 0.75,
+     "low": 0.7241379310344828,
+     "se": 0.009319348450293882,
+     "weeks": 2
+    },
+    "picks": 45,
+    "predicted_cagey": {
+     "estimate": 0.7290373448310165,
+     "high": null,
+     "low": null,
+     "se": null,
+     "weeks": 1
+    },
+    "predicted_research": {
+     "estimate": 0.6290249387874977,
+     "high": 0.7044023097225166,
+     "low": 0.5874374237888665,
+     "se": 0.04214807910062973,
+     "weeks": 2
+    },
+    "return_per_bet": {
+     "estimate": 0.036608888888888885,
+     "high": 0.05379310344827586,
+     "low": 0.005462499999999981,
+     "se": 0.017415843061435034,
+     "weeks": 2
+    },
+    "weeks": 2
+   },
+   "research_fills_needed": {
+    "10": 217,
+    "5": 866
+   },
+   "research_minus_cagey_no_loss": {
+    "design_effect": 1.0,
+    "estimate": -0.03010752688172047,
+    "high": 0.1451905626134301,
+    "low": -0.07499999999999996,
+    "mde_80": 0.21921622316527065,
+    "mde_80_binomial": 0.21921622316527065,
+    "mde_80_weeks": 0.15379184615549388,
+    "n_a": 45,
+    "n_b": 93,
+    "se": 0.05489458081131713,
+    "weeks": 3
+   },
+   "research_minus_cagey_return": {
+    "design_effect": null,
+    "estimate": 0.06914222222222223,
+    "high": 0.22168784029038113,
+    "low": -0.019610000000000006,
+    "mde_80": 0.16638588611055266,
+    "mde_80_binomial": null,
+    "mde_80_weeks": 0.16638588611055266,
+    "n_a": 45,
+    "n_b": 93,
+    "se": 0.059389907197833984,
+    "weeks": 3
+   }
+  }
+ },
+ "versions": {
+  "master-new-fill-rule-v4": 69,
+  "master-new-fill-rule-v4-live-v10": 49,
+  "master-new-fill-rule-v4-live-v18": 20
+ }
+}

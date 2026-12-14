@@ -524,7 +524,7 @@ def period_section(title: str, r: Mapping) -> list:
                              ('Research pick', r['baselines']['research']['picks']),
                              ('AH-only master', r.get('ah_only_master'))]), '']
     m = r['baselines']['M']
-    out += [f"Benchmark M minus model, no-loss log loss per event (positive = M better): against the cagey tier "
+    out += [f"Benchmark M minus model, no-loss log loss per event (positive = M worse, the model better): against the cagey tier "
             f"{_f(-m['gain_vs_cagey']['log_loss_gain'], 5, signed=True)}{_ci(_neg(m['gain_vs_cagey']['interval_95']), 5, False, True)}, "
             f"against research {_f(-m['gain_vs_research']['log_loss_gain'], 5, signed=True)}"
             f"{_ci(_neg(m['gain_vs_research']['interval_95']), 5, False, True)}.", '']
