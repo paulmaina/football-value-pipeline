@@ -31,29 +31,21 @@ for path in (ROOT, ROOT / 'scripts'):
         sys.path.insert(0, str(path))
 
 import evaluation_harness as eh  # noqa: E402
+import release_gate as rg  # noqa: E402
+from release_gate import (  # noqa: E402,F401  PR #326's statistics, moved unchanged into release_gate
+    AH_LINES, BOOT_SAMPLES, BOOT_SEED, SUPPORT, Z80, Z95, EventSet, ah_all_log_loss, aligned, category_table, chunked,
+    log_loss_rules, logistic_batch, logit, settle, week_counts, week_interval)
 
 CHAMPIONSHIP = 'Championship'
 PERIODS = ('development', 'validation')
 MODELS = ('D_pow2', 'D', 'M', 'C', 'C6')
-SUPPORT = np.arange(-40, 41)  # goal margins, home minus away: market_implied grids reach 2 x MAX_GOALS
 SEED = 20261214
 REPS = 1000
-BOOT_SAMPLES, BOOT_SEED = 2000, 136  # evaluation_harness.paired
-Z95, Z80 = NormalDist().inv_cdf(0.975), NormalDist().inv_cdf(0.80)
 
 
 # ---------------------------------------------------------------------------
 # Build: one locked harness pass per league
 # ---------------------------------------------------------------------------
-
-def aligned(margins, probs) -> np.ndarray:
-    out = np.zeros(len(SUPPORT))
-    # Margins beyond +-40 (never seen; none expected) fold into the end bins: every event (lines up to +-3) and
-    # the log-loss lines (+-2) settle them exactly as the end bin, so nothing scored changes.
-    index = np.clip(np.asarray(margins, int), SUPPORT[0], SUPPORT[-1]) - SUPPORT[0]
-    np.add.at(out, index, np.asarray(probs, float))
-    return out / out.sum()
-
 
 def league_config(league: str, cache: Path) -> dict:
     import championship_release_gate as crg
@@ -117,9 +109,8 @@ def build(cache: Path, output: Path, workers: int | None, leagues=None) -> Path:
 # Shared pieces
 # ---------------------------------------------------------------------------
 
-AH_LINES = tuple(i / 4 for i in range(-8, 9))  # research_backtest.AH_LINES: the primary metric's 17 lines
 HOLDOUT_SIZES = {'first domestic holdout (~640)': 640, 'first forward holdout (401)': 401, 'minimum (300)': 300}
-GATE = {'slope_min': 0.9, 'slope_max': 1.1, 'band_min_matches': 30, 'band_max_deviation': 0.05}
+GATE = rg.PR326
 BAD_TEMPERS = {'too sharp (t 1.25)': 1.25, 'too flat (t 0.8)': 0.8}
 TRUTHS = {'cagey-shaped (D_pow2)': ('D_pow2', 'D'), 'research-shaped (C6)': ('C6', 'C')}
 RULES = ('S0', 'S1', 'B0', 'B1', 'B2', 'B3', 'L0', 'L1', 'P-NL', 'P-ROI')
@@ -129,203 +120,6 @@ COMPOSITES = {'G0 current (S0+B0+L0)': ('S0', 'B0', 'L0'), 'G1 (S0+B1+L0)': ('S0
               'G6 (G5+P-ROI)': ('S1', 'B2', 'L1', 'P-NL', 'P-ROI')}
 CALIBRATION_ONLY = {'S0+B0 (current calibration)': ('S0', 'B0'), 'S0+B2': ('S0', 'B2'), 'S1+B2': ('S1', 'B2'),
                     'S1+B2+P-NL': ('S1', 'B2', 'P-NL')}
-
-
-def settle(margin, line):
-    from ah_close_backtest import settle as s
-    return s(margin, line)
-
-
-def category_table() -> np.ndarray:
-    """(lines, margins) -> five-way settlement index (win, half win, push, half loss, loss) as score_fixture."""
-    table = np.zeros((len(AH_LINES), len(SUPPORT)), int)
-    index = {(1., 0.): 0, (.5, 0.): 1, (0., 0.): 2, (0., .5): 3, (0., 1.): 4}
-    for i, line in enumerate(AH_LINES):
-        won, lost = settle(SUPPORT, line)
-        table[i] = [index[(float(w), float(l))] for w, l in zip(won, lost)]
-    return table
-
-
-def ah_all_log_loss(dists: np.ndarray) -> np.ndarray:
-    """(matches, margins) -> each match's AH-all log loss (mean over the 17 lines) at every possible margin."""
-    table = category_table()
-    onehot = np.eye(5)[table]                       # lines, margins, 5
-    masses = np.einsum('lmk,nm->nlk', onehot, dists)  # matches, lines, 5
-    picked = np.take_along_axis(masses, np.broadcast_to(table[None], (len(dists), *table.shape)), axis=2)
-    return (-np.log(np.maximum(picked, 1e-15))).mean(axis=1)
-
-
-def week_counts(n_weeks: int) -> np.ndarray:
-    """(weeks, samples) counts of each week in evaluation_harness.paired's resamples (same rng, seed, size)."""
-    draws = np.random.default_rng(BOOT_SEED).integers(0, n_weeks, size=(BOOT_SAMPLES, n_weeks))
-    counts = np.zeros((n_weeks, BOOT_SAMPLES))
-    for s in range(BOOT_SAMPLES):
-        counts[:, s] = np.bincount(draws[s], minlength=n_weeks)
-    return counts
-
-
-def week_interval(values: np.ndarray, weights: np.ndarray, week_index: np.ndarray, n_weeks: int,
-                  counts: np.ndarray | None = None) -> np.ndarray:
-    """Weighted mean's week-resampled 95% interval for each row of `values` (reps, items): (reps, 2)."""
-    values = np.atleast_2d(values)
-    onehot = np.zeros((values.shape[1], n_weeks))
-    onehot[np.arange(values.shape[1]), week_index] = 1
-    sums = (values * weights) @ onehot
-    totals = weights @ onehot
-    counts = week_counts(n_weeks) if counts is None else counts
-    means = (sums @ counts) / (totals @ counts)
-    return np.quantile(means, [.025, .975], axis=1).T
-
-
-def logistic_batch(x: np.ndarray, y: np.ndarray, w: np.ndarray | None = None, clusters: np.ndarray | None = None):
-    """Weighted logistic calibration fits logit P(y) = a + b x for each row of y (reps, events), Newton's method
-    as evaluation_harness.calibration_slope. Returns slopes and, with clusters, the clustered sandwich SE of b."""
-    y = np.atleast_2d(np.asarray(y, float))
-    reps, n = y.shape
-    w = np.ones(n) if w is None else np.asarray(w, float)
-    coef = np.zeros((reps, 2))
-    ok = np.ones(reps, bool)
-    for _ in range(50):
-        eta = coef[:, :1] + coef[:, 1:] * x[None]
-        q = 1 / (1 + np.exp(-eta))
-        v = w * q * (1 - q)
-        h00, h01, h11 = v.sum(1), (v * x).sum(1), (v * x * x).sum(1)
-        r = w * (y - q)
-        g0, g1 = r.sum(1), (r * x).sum(1)
-        det = h00 * h11 - h01 ** 2
-        bad = ~(np.isfinite(det) & (np.abs(det) > 1e-12))
-        ok &= ~bad
-        det = np.where(bad, 1., det)
-        step = np.column_stack([(h11 * g0 - h01 * g1) / det, (h00 * g1 - h01 * g0) / det])
-        step[~np.isfinite(step)] = 0
-        coef += np.where(ok[:, None], step, 0)
-        if np.abs(step[ok]).max(initial=0) < 1e-10:
-            break
-    slopes = np.where(ok, coef[:, 1], np.nan)
-    if clusters is None:
-        return slopes, None
-    eta = coef[:, :1] + coef[:, 1:] * x[None]
-    q = 1 / (1 + np.exp(-eta))
-    v = w * q * (1 - q)
-    h = np.stack([[v.sum(1), (v * x).sum(1)], [(v * x).sum(1), (v * x * x).sum(1)]])  # 2, 2, reps
-    r = w * (y - q)
-    from scipy import sparse
-    k = clusters.max() + 1
-    onehot = sparse.csr_matrix((np.ones(n), (np.arange(n), clusters)), shape=(n, k))
-    g0, g1 = (onehot.T @ r.T).T, (onehot.T @ (r * x).T).T                             # reps, clusters
-    meat = np.stack([[(g0 * g0).sum(1), (g0 * g1).sum(1)], [(g0 * g1).sum(1), (g1 * g1).sum(1)]])
-    se = np.empty(reps)
-    for i in range(reps):
-        try:
-            inv = np.linalg.inv(h[:, :, i])
-            se[i] = math.sqrt(max((inv @ meat[:, :, i] @ inv)[1, 1], 0))
-        except np.linalg.LinAlgError:
-            se[i] = np.nan
-    return slopes, se
-
-
-def logit(p):
-    p = np.clip(np.asarray(p, float), 1e-6, 1 - 1e-6)
-    return np.log(p / (1 - p))
-
-
-# ---------------------------------------------------------------------------
-# The gate's rules on fixed forecasts and many outcome draws
-# ---------------------------------------------------------------------------
-
-class EventSet:
-    """Fixed events (one row each): match index, side sign, line, line band, price, settlement weights by margin;
-    forecasts fixed, so band membership and distinct-match counts are fixed and computed once."""
-
-    def __init__(self, match, sign, line, price, p, n_matches, weeks, n_weeks, weighted=False):
-        self.match, self.sign, self.line, self.price = map(np.asarray, (match, sign, line, price))
-        self.p = np.asarray(p, float)
-        self.band = np.floor(np.round(self.line * 4) / 4).astype(int)
-        self.weighted = weighted
-        self.weeks, self.n_weeks, self.n_matches = weeks, n_weeks, n_matches
-        self.x = logit(self.p)
-        tenth = np.minimum(9, (self.p * 10).astype(int))
-        keys = self.band * 10 + tenth
-        self.groups = np.unique(keys, return_inverse=True)[1]
-        self.n_groups = self.groups.max() + 1 if len(self.groups) else 0
-        self.g_onehot = np.zeros((len(self.p), self.n_groups))
-        self.g_onehot[np.arange(len(self.p)), self.groups] = 1
-        self.g_matches = np.array([len(set(self.match[self.groups == g])) for g in range(self.n_groups)])
-        self.g_sides = np.array([len(set(zip(self.match[self.groups == g], self.sign[self.groups == g])))
-                                 for g in range(self.n_groups)])
-        self.g_label = [(int(self.band[self.groups == g][0]), int(tenth[self.groups == g][0]))
-                        for g in range(self.n_groups)]
-        # picks: per match, highest forecast, then higher price
-        order = np.lexsort((-self.price, -self.p, self.match))
-        first = np.ones(len(order), bool)
-        first[1:] = self.match[order][1:] != self.match[order][:-1]
-        self.picks = order[first]
-
-    def outcome(self, margins: np.ndarray):
-        """margins (reps, matches) -> (y, weights) for every event: (reps, events) each."""
-        side_margin = self.sign[None] * margins[:, self.match]
-        if not self.weighted:
-            y = (side_margin >= -self.band[None]).astype(float)
-            return y, np.ones_like(y)
-        won, lost = np.zeros_like(side_margin, float), np.zeros_like(side_margin, float)
-        for line in np.unique(self.line):
-            m = self.line == line
-            won[:, m], lost[:, m] = settle(side_margin[:, m], line)
-        weight = won + lost
-        return np.where(weight > 0, won / np.where(weight > 0, weight, 1), 0.), weight
-
-    def returns(self, margins: np.ndarray) -> np.ndarray:
-        side_margin = self.sign[None] * margins[:, self.match]
-        out = np.zeros_like(side_margin, float)
-        for line in np.unique(self.line):
-            m = self.line == line
-            won, lost = settle(side_margin[:, m], line)
-            out[:, m] = won * (self.price[m] - 1) - lost
-        return out
-
-    def rules(self, margins: np.ndarray, counts=None) -> dict:
-        """Pass (True) / fail (False) per repetition for S0, S1, B0-B3, P-NL, P-ROI; plus slopes."""
-        y, w = self.outcome(margins)
-        slopes, se = logistic_batch(self.x, y, w if self.weighted else None, clusters=self.match)
-        out = {'slope': slopes}
-        inside = (slopes >= GATE['slope_min']) & (slopes <= GATE['slope_max'])
-        out['S0'] = inside
-        low, high = slopes - Z95 * se, slopes + Z95 * se
-        out['S1'] = ~((high < GATE['slope_min']) | (low > GATE['slope_max']))
-        wsum = w @ self.g_onehot
-        observed = (y * w) @ self.g_onehot / np.where(wsum > 0, wsum, 1)
-        mean = (self.p[None] * w) @ self.g_onehot / np.where(wsum > 0, wsum, 1)
-        gap = np.abs(observed - mean)
-        n_eff = self.g_sides[None] * (wsum / np.maximum(self.g_onehot.sum(0)[None], 1))
-        se_band = np.sqrt(np.clip(mean * (1 - mean), 1e-12, None) / np.maximum(n_eff, 1e-9))
-        z = gap / se_band
-        checked = self.g_matches >= GATE['band_min_matches']
-        off = gap > GATE['band_max_deviation']
-        bar = NormalDist().inv_cdf(1 - 0.05 / (2 * max(1, int(checked.sum()))))
-        out['B0'] = ~(off & checked[None]).any(1)
-        out['B1'] = ~(off & checked[None] & (z > Z95)).any(1)
-        out['B2'] = ~(off & checked[None] & (z > bar)).any(1)
-        out['B3'] = ~(off & (self.g_matches >= 100)[None]).any(1)
-        out['bands_checked'] = int(checked.sum())
-        out['band_failures'] = (off & checked[None]).sum(0)
-        picks = self.picks
-        pw = w[:, picks]
-        weeks = self.weeks[self.match[picks]]
-        counts = week_counts(self.n_weeks) if counts is None else counts
-        gap_ci = week_interval(y[:, picks] - self.p[picks][None], pw, weeks, self.n_weeks, counts)
-        out['P-NL'] = ~(gap_ci[:, 1] < 0)
-        ret = self.returns(margins)[:, picks]
-        roi_ci = week_interval(ret, np.ones_like(ret), weeks, self.n_weeks, counts)
-        out['P-ROI'] = ~(roi_ci[:, 1] < 0)
-        out['pick_gap'] = ((y[:, picks] - self.p[picks][None]) * pw).sum(1) / pw.sum(1)
-        out['roi'] = ret.mean(1)
-        return out
-
-
-def log_loss_rules(diff: np.ndarray, weeks: np.ndarray, n_weeks: int, counts=None) -> dict:
-    """diff (reps, matches): baseline minus candidate log loss. L0 better, L1 no worse."""
-    ci = week_interval(diff, np.ones_like(diff), weeks, n_weeks, counts)
-    return {'L0': ci[:, 0] > 0, 'L1': ~(ci[:, 1] < 0), 'mean_gain': diff.mean(1), 'interval': ci}
 
 
 def one_x_two_v2(probs: np.ndarray, margins: np.ndarray) -> np.ndarray:
@@ -370,20 +164,6 @@ def no_loss_events(part, dists, weeks, n_weeks) -> EventSet:
             match.append(i), sign.append(s), line.append(ln), price.append(pr)
             p.append(dists[i][s * SUPPORT >= -k].sum())
     return EventSet(match, sign, line, price, p, len(part), weeks, n_weeks)
-
-
-def chunked(events: 'EventSet', margins: np.ndarray, counts, size: int = 50) -> dict:
-    """EventSet.rules over blocks of repetitions (memory), merged."""
-    parts = [events.rules(margins[i:i + size], counts) for i in range(0, len(margins), size)]
-    out = {}
-    for key in parts[0]:
-        if key == 'bands_checked':
-            out[key] = parts[0][key]
-        elif key == 'band_failures':
-            out[key] = sum(p[key] for p in parts)
-        else:
-            out[key] = np.concatenate([p[key] for p in parts])
-    return out
 
 
 def tempered(dists: np.ndarray, t: float) -> np.ndarray:
@@ -448,7 +228,46 @@ def simulate(rows, leagues, reps: int, seed: int) -> dict:
         entry['bad_models'][f'the baseline {baseline}'] = {
             'pass': {k: 1 - v for k, v in summarise(base_result, [r for r in RULES if not r.startswith('L')]).items()},
             'slope_median': float(np.nanmedian(base_result['slope']))}
+        # release-gate-v2 (adopted 14 Dec 2026): written to adopted_release_gate_v2.json, never into results.json
+        decision = rg.v2_passes(result, base_result['slope'], result, 'inclusion', GATE_V2)
+        entry['_adopted'] = {'truth': truth, 'baseline': baseline, 'fail': adopted_shares(decision, result),
+                             'bad_models': {}}
+        for bad_label, t in BAD_TEMPERS.items():
+            bad = tempered(dists, t)
+            ll_bad = ah_all_log_loss(bad)
+            bad_result = {**chunked(no_loss_events(part, bad, weeks, n_weeks), margins, counts),
+                          **log_loss_rules(ll_base[rows_idx, idx] - ll_bad[rows_idx, idx], weeks, n_weeks, counts)}
+            bad_decision = rg.v2_passes(bad_result, base_result['slope'], bad_result, 'inclusion', GATE_V2)
+            entry['_adopted']['bad_models'][bad_label] = {
+                k: 1 - v for k, v in adopted_shares(bad_decision, bad_result).items()}
+        entry['_bits'] = {k: np.asarray(v, bool) for k, v in (
+            ('S0', result['S0']), ('S1', result['S1']), ('B2', result['B2']), ('L0', result['L0']),
+            ('L1', result['L1']), ('P-NL', result['P-NL']), ('slope_v2', decision['slope']),
+            ('gate_v2', decision['passes']))}
+        if leagues == [CHAMPIONSHIP]:
+            k = FIXTURE_REPS
+            entry['_fixture'] = {'match': events.match, 'sign': events.sign, 'line': events.line,
+                                 'price': events.price, 'p': events.p,
+                                 'p_baseline': no_loss_events(part, base, weeks, n_weeks).p,
+                                 'weeks': weeks, 'n_weeks': np.array(n_weeks), 'margins': margins[:k].astype(np.int8),
+                                 'll_diff': diff[:k]}
         out[label] = entry
+    return out
+
+
+FIXTURE_REPS = 20
+GATE_V2 = rg.gate(rg.V2)
+ADOPTED = ('gate', 'calibration', 'slope', 'bands', 'log_loss_no_worse', 'picks_not_overconfident')
+
+
+def adopted_shares(decision: dict, rules: dict) -> dict:
+    """release-gate-v2's fail shares: the gate (inclusion or simplification: pooled calibration, no worse, picks)
+    and each part, the improvement precondition (development gain clear of zero) and the per-scope warnings."""
+    out = {'gate': float(1 - decision['passes'].mean())}
+    out.update({k: float(1 - decision[k].mean()) for k in ADOPTED[1:]})
+    out['improvement_precondition'] = float(1 - rules['L0'].mean())
+    out['warning_slope_clearly_outside'] = float(1 - rules['S1'].mean())
+    out['warning_clear_bands'] = float(1 - rules['B2'].mean())
     return out
 
 
@@ -462,12 +281,24 @@ def effective(dist: np.ndarray, line: float) -> float:
     return float(w / (w + l)) if w + l > 0 else 0.5
 
 
-def pinnacle(rows, leagues, period, half_only=False) -> dict | None:
+PINNACLE_FIELDS = ('league', 'phase', 'week', 'book', 'main_ah', 'margin', 'p_C6', 'p_M')
+
+
+def pinnacle_rows(rows) -> list[dict]:
+    """The compact view the Pinnacle part reads: per match its quote, result and C6's and M's effective probability
+    of the home side at the quoted line (the away side's is its complement)."""
+    return [{'league': r['league'], 'phase': r['phase'], 'week': r['week'], 'book': r['book'],
+             'main_ah': list(r['main_ah']), 'margin': r['margin'],
+             'p_C6': effective(r['dists']['C6'], r['main_ah'][0]), 'p_M': effective(r['dists']['M'], r['main_ah'][0])}
+            for r in rows]
+
+
+def pinnacle_inputs(rows, leagues, period, half_only=False):
     part, weeks, n_weeks = frame_for(rows, leagues, period)
     part_idx = [i for i, r in enumerate(part) if r['book'] == 'pinnacle']
     if not part_idx:
         return None
-    match, sign, line, price, p = [], [], [], [], []
+    match, sign, line, price, p, p_base = [], [], [], [], [], {'C6': [], 'M': []}
     ll = {'Pinnacle': [], 'C6': [], 'M': []}
     for i in part_idx:
         r = part[i]
@@ -479,19 +310,29 @@ def pinnacle(rows, leagues, period, half_only=False) -> dict | None:
         for s, ln, pr, pp in ((1, home_line, home_price, p_home), (-1, -home_line, away_price, 1 - p_home)):
             if 1.2 < pr <= 2.0:
                 match.append(i), sign.append(s), line.append(ln), price.append(pr), p.append(pp)
+                for base in p_base:
+                    p_base[base].append(r[f'p_{base}'] if s == 1 else 1 - r[f'p_{base}'])
         won, lost = settle(np.array([r['margin']]), home_line)
-        for name, prob in (('Pinnacle', p_home), ('C6', effective(r['dists']['C6'], home_line)),
-                           ('M', effective(r['dists']['M'], home_line))):
+        for name, prob in (('Pinnacle', p_home), ('C6', r['p_C6']), ('M', r['p_M'])):
             prob = min(max(prob, 1e-12), 1 - 1e-12)
             ll[name].append(float(-(won[0] * math.log(prob) + lost[0] * math.log(1 - prob))))
     if not match:
         return None
     events = EventSet(match, sign, line, price, p, len(part), weeks, n_weeks, weighted=True)
     margins = np.array([[r['margin'] for r in part]])
-    result = events.rules(margins)
     used = sorted({i for i in part_idx if not half_only or round(part[i]['main_ah'][0] * 4) % 4 == 2})
+    return {'part': part, 'weeks': weeks, 'n_weeks': n_weeks, 'events': events, 'margins': margins, 'used': used,
+            'lls': {k: np.array(v) for k, v in ll.items()}, 'p_base': {k: np.array(v) for k, v in p_base.items()}}
+
+
+def pinnacle(rows, leagues, period, half_only=False) -> dict | None:
+    inputs = pinnacle_inputs(rows, leagues, period, half_only)
+    if inputs is None:
+        return None
+    part, weeks, n_weeks, events, margins = (inputs[k] for k in ('part', 'weeks', 'n_weeks', 'events', 'margins'))
+    result = events.rules(margins)
+    used, lls = inputs['used'], inputs['lls']
     w_idx = weeks[used]
-    lls = {k: np.array(v) for k, v in ll.items()}
     versus = {}
     for base in ('C6', 'M'):
         lr = log_loss_rules((lls[base] - lls['Pinnacle'])[None], w_idx, n_weeks)
@@ -514,6 +355,36 @@ def pinnacle(rows, leagues, period, half_only=False) -> dict | None:
             'bands_checked': result['bands_checked'], 'failing_bands_B0': int(result['band_failures'].sum()),
             'pick_gap': float(result['pick_gap'][0]), 'roi': float(result['roi'][0]),
             'log_loss': versus, 'failed_rules': fails, 'composites_pass': composite}
+
+
+def pinnacle_adopted(rows, leagues, period) -> dict | None:
+    """release-gate-v2 on Pinnacle's margin-free view of one scope and period (all quoted lines): pooled calibration
+    with the slope relative to the baseline's on the same events, "no worse" log loss with its power, the pick check,
+    the warnings; with the baseline C6 and, as context, M."""
+    inputs = pinnacle_inputs(rows, leagues, period)
+    if inputs is None:
+        return None
+    events, margins, weeks, n_weeks = (inputs[k] for k in ('events', 'margins', 'weeks', 'n_weeks'))
+    counts = week_counts(n_weeks)
+    cand = events.rules(margins, counts)
+    league_of = np.array([r['league'] for r in inputs['part']])
+    warnings = rg.league_warnings(events, league_of, margins, counts)
+    out = {}
+    for base in ('C6', 'M'):
+        base_rules = events.subset(None, inputs['p_base'][base]).rules(margins, counts)
+        loss = log_loss_rules((inputs['lls'][base] - inputs['lls']['Pinnacle'])[None], weeks[inputs['used']],
+                              n_weeks, counts)
+        decision = rg.v2_passes(cand, base_rules['slope'], loss, 'inclusion', GATE_V2)
+        out[f'against {base}'] = {
+            'passes': bool(decision['passes'][0]), 'pinnacle_slope': float(cand['slope'][0]),
+            'baseline_slope': float(base_rules['slope'][0]),
+            **{k: bool(decision[k][0]) for k in ADOPTED[1:]},
+            'log_loss': {'mean_gain': float(loss['mean_gain'][0]), 'interval_95': [float(v) for v in loss['interval'][0]],
+                         'smallest_detectable_gain_80': float(loss['mde_80'][0])},
+            'improvement_precondition': bool(loss['L0'][0])}
+    out['warnings'] = {lg: {'slope_clearly_outside': bool(w['slope_clearly_outside'][0]),
+                            'clear_bands': bool(w['clear_bands'][0])} for lg, w in warnings.items()}
+    return out
 
 
 # ---------------------------------------------------------------------------
@@ -580,18 +451,67 @@ def report_main(build_dirs, output: Path, reps: int) -> None:
     scopes = {**{lg: [lg] for lg in eight}, CHAMPIONSHIP: [CHAMPIONSHIP], 'Eight leagues pooled': eight}
     results = {'rule': 'evaluation/gate_false_fail/rule.md', 'reps': reps, 'seed': SEED,
                'simulation': {}, 'pinnacle': {}, 'power': power(rows, eight, CHAMPIONSHIP)}
+    adopted = {'release_gate': rg.V2, 'gate': GATE_V2, 'reps': reps, 'seed': SEED,
+               'simulation': {}, 'pinnacle': {}}
+    bits, fixture = {}, {}
     for i, (scope, leagues) in enumerate(scopes.items()):
         print('simulating', scope, flush=True)
-        results['simulation'][scope] = simulate(rows, leagues, reps, SEED + i)
+        entry = simulate(rows, leagues, reps, SEED + i)
+        adopted['simulation'][scope] = {}
+        for label in TRUTHS:
+            adopted['simulation'][scope][label] = entry[label].pop('_adopted')
+            for rule, values in entry[label].pop('_bits').items():
+                bits[f'{scope}|{label}|{rule}'] = values
+            for key, values in entry[label].pop('_fixture', {}).items():
+                fixture[f'{label}|{key}'] = values
+        results['simulation'][scope] = entry
+    compact = pinnacle_rows(rows)
     for scope, leagues in scopes.items():
         results['pinnacle'][scope] = {}
+        adopted['pinnacle'][scope] = {}
         for period in PERIODS:
-            results['pinnacle'][scope][period] = pinnacle(rows, leagues, period)
-            results['pinnacle'][scope][f'{period}, half lines only'] = pinnacle(rows, leagues, period, True)
+            results['pinnacle'][scope][period] = pinnacle(compact, leagues, period)
+            results['pinnacle'][scope][f'{period}, half lines only'] = pinnacle(compact, leagues, period, True)
+            adopted['pinnacle'][scope][period] = pinnacle_adopted(compact, leagues, period)
     output.mkdir(parents=True, exist_ok=True)
     (output / 'results.json').write_text(json.dumps(results, indent=2, sort_keys=True, default=float) + '\n',
                                          encoding='utf-8', newline='\n')
-    (output / 'report.md').write_text(render(results), encoding='utf-8', newline='\n')
+    (output / ADOPTED_FILE).write_text(json.dumps(adopted, indent=2, sort_keys=True, default=float) + '\n',
+                                       encoding='utf-8', newline='\n')
+    write_npz(output / BITS_FILE, {k: np.packbits(v) for k, v in bits.items()})
+    write_npz(output / SIMULATION_FIXTURE, fixture)
+    write_gzip_json(output / PINNACLE_FIXTURE, [{k: r[k] for k in PINNACLE_FIELDS} for r in compact])
+    (output / 'report.md').write_text(render(results) + render_adopted(adopted), encoding='utf-8', newline='\n')
+
+
+ADOPTED_FILE = 'adopted_release_gate_v2.json'
+BITS_FILE = 'adopted_decisions.npz'            # per repetition: PR #326's rules and release-gate-v2's decisions
+SIMULATION_FIXTURE = 'fixture_championship_simulation.npz'  # the Championship scope, first FIXTURE_REPS draws
+PINNACLE_FIXTURE = 'fixture_pinnacle.json.gz'  # every development and validation match's quote view
+
+
+def write_npz(path: Path, arrays: dict) -> None:
+    """Deterministic npz (fixed zip timestamps), so a rerun writes the same bytes."""
+    import io
+    import zipfile
+    with zipfile.ZipFile(path, 'w', zipfile.ZIP_DEFLATED) as archive:
+        for name in sorted(arrays):
+            buffer = io.BytesIO()
+            np.save(buffer, np.asarray(arrays[name]), allow_pickle=False)
+            info = zipfile.ZipInfo(f'{name}.npy', date_time=(1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, buffer.getvalue())
+
+
+def write_gzip_json(path: Path, value) -> None:
+    text = json.dumps(value, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    with open(path, 'wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', mtime=0, filename='') as handle:
+        handle.write(text)
+
+
+def unpack_bits(path: Path) -> dict:
+    with np.load(path) as data:
+        return {k: np.unpackbits(data[k]).astype(bool) for k in data.files}
 
 
 def pct(v) -> str:
@@ -706,6 +626,61 @@ def render(results: dict) -> str:
     return '\n'.join(out) + '\n'
 
 
+def render_adopted(adopted: dict) -> str:
+    sim, pin = adopted['simulation'], adopted['pinnacle']
+    out = ['## 5. The adopted version, release-gate-v2 (Paul, 14 Dec 2026)', '',
+           'Added after Paul adopted the revised gate; computed by `release_gate.py`, the code the harness runs, on the '
+           'same draws as sections 1-4 (whose figures are unchanged). Gate (league inclusion or simplification): '
+           'pooled calibration (slope 0.90-1.10 or closer to 1 than the baseline\'s on the same events; bands more '
+           'than 5 points off AND Bonferroni-clear) + log loss "no worse" + picks not overconfident. An improvement '
+           'needs its development + validation gain clear of zero first ("Improvement precondition" = L0 on '
+           'development here), then the gate on the holdout. Warnings (per league, never failing): slope clearly '
+           'outside, statistically clear bands. Shares are of repetitions that FAIL.', '']
+    parts = [('gate', 'Gate fails'), ('calibration', 'Calibration'), ('slope', 'Slope'), ('bands', 'Bands'),
+             ('log_loss_no_worse', 'No worse'), ('picks_not_overconfident', 'Picks'),
+             ('improvement_precondition', 'Improvement precondition'),
+             ('warning_slope_clearly_outside', 'Warning: slope'), ('warning_clear_bands', 'Warning: bands')]
+    for label in TRUTHS:
+        first = next(iter(sim.values()))[label]
+        out += [f"### Perfect model, truth {label}; baseline {first['baseline']}", '',
+                '| Scope | ' + ' | '.join(h for _, h in parts) + ' |', '| --- | ' + ' | '.join('---:' for _ in parts) + ' |']
+        for scope, entry in sim.items():
+            f = entry[label]['fail']
+            out.append(f'| {scope} | ' + ' | '.join(pct(f[k]) for k, _ in parts) + ' |')
+        out += ['', 'Known-bad models: share of repetitions that PASS the gate (a miss).', '',
+                '| Scope | ' + ' | '.join(BAD_TEMPERS) + ' |', '| --- | ' + ' | '.join('---:' for _ in BAD_TEMPERS) + ' |']
+        for scope, entry in sim.items():
+            out.append(f'| {scope} | ' + ' | '.join(pct(entry[label]['bad_models'][b]['gate']) for b in BAD_TEMPERS)
+                       + ' |')
+        out.append('')
+    out += ['### Pinnacle margin-free AH probabilities (quoted lines), release-gate-v2', '',
+            'Each scope judged as if it were the scope of a decision; for the pooled scope the per-league warnings '
+            'are listed.', '',
+            '| Scope | Period | Baseline | Passes | Slope (baseline) | Slope ok | Bands ok | No worse: gain (95% interval), '
+            'smallest detectable | Picks ok | Improvement precondition |',
+            '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
+    yes = lambda v: 'yes' if v else 'no'  # noqa: E731
+    for scope, periods in pin.items():
+        for period, e in periods.items():
+            if e is None:
+                continue
+            for base in ('C6', 'M'):
+                a = e[f'against {base}']
+                ll = a['log_loss']
+                out.append(f"| {scope} | {period} | {base} | {yes(a['passes'])} | {a['pinnacle_slope']:.2f} "
+                           f"({a['baseline_slope']:.2f}) | {yes(a['slope'])} | {yes(a['bands'])} | "
+                           f"{yes(a['log_loss_no_worse'])}: {num(ll['mean_gain'])} ({num(ll['interval_95'][0])} to "
+                           f"{num(ll['interval_95'][1])}), {ll['smallest_detectable_gain_80']:.4f} | "
+                           f"{yes(a['picks_not_overconfident'])} | {yes(a['improvement_precondition'])} |")
+    pooled = [(period, e) for period, e in pin.get('Eight leagues pooled', {}).items() if e]
+    for period, e in pooled:
+        flagged = [f"{lg} ({', '.join(n for n, v in (('slope', w['slope_clearly_outside']), ('bands', w['clear_bands'])) if v)})"
+                   for lg, w in e['warnings'].items() if w['slope_clearly_outside'] or w['clear_bands']]
+        out.append(f"\nEight leagues pooled, {period}: per-league warnings: {'; '.join(flagged) or 'none'}.")
+    out.append('')
+    return '\n'.join(out) + '\n'
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -725,7 +700,9 @@ def main(argv=None) -> int:
         build(args.cache, args.output, args.workers, args.leagues)
     elif args.command == 'render':
         results = json.loads((args.output / 'results.json').read_text(encoding='utf-8'))
-        (args.output / 'report.md').write_text(render(results), encoding='utf-8', newline='\n')
+        adopted = args.output / ADOPTED_FILE
+        extra = render_adopted(json.loads(adopted.read_text(encoding='utf-8'))) if adopted.exists() else ''
+        (args.output / 'report.md').write_text(render(results) + extra, encoding='utf-8', newline='\n')
     else:
         report_main(args.build, args.output, args.reps)
     return 0

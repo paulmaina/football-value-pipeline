@@ -230,6 +230,9 @@ SLOPE_FIT_END = 'development_end'  # C9's slope reads only matches played before
 WALK_FORWARD_CANDIDATES = frozenset({'C2', 'C5', 'C6', *RATE_CALIBRATION_CANDIDATES, *RATE_VARIANTS, 'C9',
                                      *FEATURE_CANDIDATES})  # fitted on earlier forecasts
 FORWARD_RUN = 'scoring_period'  # in memory only: set by forward_run_config for a forward holdout run
+# In memory only: the candidates whose calib rows carry their goal-margin distribution (`gate_margins`), for
+# release-gate-v2's no-loss events (a --release-gate run or a release-gate-v2 declaration); absent, nothing changes.
+GATE_MARGINS = 'release_gate_margins'
 FORWARD_HOLDOUTS = ('forward_holdout', 'forward_holdout_2')  # config keys of the forward periods, oldest first
 RESEARCH_BASELINES = ('C0', 'DC')  # diagnostics: scored wherever C is; never live and never a declared candidate
 # Live comparison baselines (C6S2 everywhere, Paul, 9 Dec 2026; docs/plan.md, Decisions): the live domestic research
@@ -263,7 +266,7 @@ SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benc
                'research_sharpen.py', 'research_low_score_sharpen.py', 'research_rate_calibration.py',
                'elo_ratings.py', 'narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json',
                'cagey_margin_sharpen.py', 'cagey_margin_sharpen_fits.json',
-               'research_xg.py', 'fotmob_features.py', 'fotmob_features_config.json')
+               'research_xg.py', 'fotmob_features.py', 'fotmob_features_config.json', 'release_gate.py')
 CALIBRATION_MIN_BIN = 30  # diagnostics' smallest reported band; the release rule's own minimum is in the config
 CAGEY_EVENT_CANDIDATES = ('D', 'M')  # calib rows carry their margin distribution for rule cagey-events-v1
 # What decides a declared verdict; a declaration without one is log-loss superiority.
@@ -764,7 +767,8 @@ def evaluate_league(league, cache, cfg, include_holdout, keep=None, master_rows=
                                  else {}),
                               # Diagnostics: C's row carries what the segment tables need for this fixture.
                               **({'fixture': {'date': identity['date'], 'week': identity['week'], **extra['fixture']}}
-                                 if cand == 'C' else {})})
+                                 if cand == 'C' else {}),
+                              **gate_margins(cfg, cand, matrix)})
             for cand, probs in quotes.items():
                 calib.append({'phase': identity['phase'], 'league': league, 'fixture_key': identity['fixture_key'],
                               'candidate': cand, 'probs': probs, 'outcome': outcome})
@@ -817,7 +821,7 @@ def low_score_candidate(research, cfg, end, keep=None):
             calib.append({'phase': r['identity']['phase'], 'league': r['identity']['league'],
                           'fixture_key': r['identity']['fixture_key'], 'candidate': 'C2',
                           'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()), float(matrix[h < a].sum())],
-                          'outcome': 0 if hg > ag else 1 if hg == ag else 2})
+                          'outcome': 0 if hg > ag else 1 if hg == ag else 2, **gate_margins(cfg, 'C2', matrix)})
     return records, calib, coverage, fits
 
 
@@ -863,7 +867,8 @@ def sharpen_candidate(research, cfg, end, keep=None):
             records.extend(rb.score_fixture(r['identity'], {'C5': matrix}, hg, ag))
             calib.append({'phase': r['identity']['phase'], 'league': r['identity']['league'],
                           'fixture_key': r['identity']['fixture_key'], 'candidate': 'C5',
-                          'probs': [float(v) for v in rs.one_x_two(matrix)], 'outcome': int(outcomes[i])})
+                          'probs': [float(v) for v in rs.one_x_two(matrix)], 'outcome': int(outcomes[i]),
+                          **gate_margins(cfg, 'C5', matrix)})
     return records, calib, coverage, fits
 
 
@@ -962,7 +967,7 @@ def low_score_sharpen_candidate(research, cfg, end, keep=None, matrices=None):
             calib.append({'phase': r['identity']['phase'], 'league': r['identity']['league'],
                           'fixture_key': r['identity']['fixture_key'], 'candidate': 'C6',
                           'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()), float(matrix[h < a].sum())],
-                          'outcome': int(outcomes[i])})
+                          'outcome': int(outcomes[i]), **gate_margins(cfg, 'C6', matrix)})
     return records, calib, coverage, fits
 
 
@@ -1073,7 +1078,8 @@ def rate_calibration_candidate(research, cfg, end, name, keep=None):
                           'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()), float(matrix[h < a].sum())],
                           'outcome': 0 if hg > ag else 1 if hg == ag else 2,
                           # Reporting only (rate_goals_frame): the grid's expected goals beside the score.
-                          'goals': {'expected': expected_goals(matrix), 'actual': [float(hg), float(ag)]}})
+                          'goals': {'expected': expected_goals(matrix), 'actual': [float(hg), float(ag)]},
+                          **gate_margins(cfg, name, matrix)})
     return records, calib, coverage, fits
 
 
@@ -1156,7 +1162,7 @@ def rate_calibration_slope_candidate(research, cfg, end, keep=None):
             calib.append({'phase': r['identity']['phase'], 'league': r['identity']['league'],
                           'fixture_key': r['identity']['fixture_key'], 'candidate': 'C9',
                           'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()), float(matrix[h < a].sum())],
-                          'outcome': int(outcomes[i])})
+                          'outcome': int(outcomes[i]), **gate_margins(cfg, 'C9', matrix)})
     return records, calib, coverage, fits
 
 
@@ -1231,7 +1237,7 @@ def fotmob_xg_candidate(research, cfg, end, cache, include_holdout, variant, kee
             calib.append({'phase': r['identity']['phase'], 'league': league,
                           'fixture_key': r['identity']['fixture_key'], 'candidate': name,
                           'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()), float(matrix[h < a].sum())],
-                          'outcome': int(outcomes[i])})
+                          'outcome': int(outcomes[i]), **gate_margins(cfg, name, matrix)})
     return records, calib, coverage, fits
 
 
@@ -1709,6 +1715,14 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
     domestic = candidates is None or candidates is CANDIDATES
     registry = {**CANDIDATES, **CAGEY_CANDIDATES, **FEATURE_CANDIDATES} if domestic else candidates
     data = json.loads(Path(path).read_text(encoding='utf-8'))
+    if data.get('candidate') in COMPARISON_BASELINES or data.get('baseline') in COMPARISON_BASELINES:
+        raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline, never declared: '
+                         'the harness and holdout baselines stay C6')
+    import release_gate as rg
+    # The gate it is judged under (docs/release-gate.md): none named is release-gate-v1, every declaration before
+    # 14 Dec 2026, validated below exactly as before; one made from then names release-gate-v2.
+    if rg.declared_gate(data, cfg if cfg and 'release_gates' in cfg else None) == rg.V2:
+        return validate_declaration_v2(data, cfg, setup, ledger, domestic, registry)
     missing = [k for k in DECLARATION_FIELDS if data.get(k) in (None, '', [])]
     if missing:
         raise ValueError('Declaration missing ' + ', '.join(missing))
@@ -1772,6 +1786,53 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
         raise ValueError(f"holdout_period {period!r} is not a configured forward holdout")
     digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     return {**data, 'calibration_rule': rule, 'sha256': digest}
+
+
+V2_DECLARATION_FIELDS = ('candidate', 'baseline', 'primary_metric', 'draw_sensitive_lines', 'release_gate', 'claim',
+                         'declared_by', 'declared_at')
+
+
+def validate_declaration_v2(data, cfg, setup, ledger, domestic, registry):
+    """A release-gate-v2 declaration (docs/release-gate.md): a registered domestic candidate and baseline, the gate's
+    primary metric, the configured draw-sensitive lines, a claim (improvement, inclusion, simplification) and, for an
+    improvement, its development + validation evidence; scored once per candidate, as every declaration. The
+    calibration rule, deciding criterion and sample minimum are the gate's own, so a declaration states none."""
+    import release_gate as rg
+    gate_v2 = rg.gate(rg.V2, cfg if 'release_gates' in cfg else None)
+    missing = [k for k in V2_DECLARATION_FIELDS if data.get(k) in (None, '', [])]
+    if missing:
+        raise ValueError('Declaration missing ' + ', '.join(missing))
+    if not domestic:
+        raise ValueError('release-gate-v2 judges domestic candidates only (no historical European prices for its '
+                         'no-loss events); a European declaration under it is Paul\'s decision first')
+    stated = [k for k in ('calibration_tolerance', 'deciding_criterion') if k in data]
+    if stated:
+        raise ValueError(f"A release-gate-v2 declaration states no {', '.join(stated)}: the gate decides")
+    if data['candidate'] in COMPARISON_BASELINES or data['baseline'] in COMPARISON_BASELINES:
+        raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline, never declared: '
+                         'the harness and holdout baselines stay C6')
+    if data['candidate'] not in registry or data['baseline'] not in registry or data['candidate'] == data['baseline']:
+        raise ValueError('Candidate and baseline must be two different candidates registered in the harness')
+    if data['candidate'] in (*RESEARCH_BASELINES, *QUOTE_REFERENCES) or data['baseline'] in QUOTE_REFERENCES:
+        raise ValueError('Diagnostic references cannot be declared: C0 and DC may only be the baseline, and the '
+                         'quote references (QPROP, QPOW) neither candidate nor baseline')
+    if data['primary_metric'] != gate_v2['log_loss']['metric']:
+        raise ValueError(f"release-gate-v2's primary metric is {gate_v2['log_loss']['metric']!r}")
+    if sorted(round(float(v), 2) for v in data['draw_sensitive_lines']) != sorted(round(float(v), 2) for v in cfg['draw_sensitive_lines']):
+        raise ValueError('Draw-sensitive lines differ from the configured scoring; change the config in a reviewed PR first')
+    if data['claim'] not in rg.CLAIMS:
+        raise ValueError('claim must be one of ' + ', '.join(rg.CLAIMS))
+    evidence = validate_v2_evidence(data) if data['claim'] == 'improvement' else None
+    if evidence is None and 'development_validation_evidence' in data:
+        raise ValueError('Only an improvement claim names development + validation evidence')
+    entries = json.loads(ledger.read_text(encoding='utf-8')) if ledger.exists() else []
+    if any(e['candidate'] == data['candidate'] for e in entries):
+        raise ValueError(f"Holdout already scored for candidate {data['candidate']!r}")
+    period = data.get('holdout_period')
+    if period is not None and period not in {p['name'] for p in forward_periods(cfg)}:
+        raise ValueError(f"holdout_period {period!r} is not a configured forward holdout")
+    digest = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
+    return {**data, 'release_gate_definition': gate_v2, 'sha256': digest}
 
 
 # ---------------------------------------------------------------------------
@@ -1941,9 +2002,171 @@ def record_holdout(declaration, setup, commit, fixtures, verdict, ledger=LEDGER)
                     **({'deciding_criterion': declaration['deciding_criterion'],
                         'calibration_tolerance': declaration['calibration_rule']['name']}
                        if 'deciding_criterion' in declaration else {}),
+                    **({'release_gate': declaration['release_gate'], 'claim': declaration['claim']}
+                       if 'release_gate' in declaration else {}),
                     'scored_at_utc': datetime.now(timezone.utc).isoformat()})
     ledger.parent.mkdir(parents=True, exist_ok=True)
     ledger.write_text(json.dumps(entries, indent=2) + '\n', encoding='utf-8')
+
+
+# ---------------------------------------------------------------------------
+# Release gate v2 (Paul, 14 Dec 2026; docs/release-gate.md, release_gate.py)
+# ---------------------------------------------------------------------------
+
+def gate_margins(cfg, cand, matrix) -> dict:
+    """A calib row's goal-margin distribution, only for the candidates a release-gate-v2 run names (GATE_MARGINS)."""
+    names = cfg.get(GATE_MARGINS)
+    return {'gate_margins': _margins(matrix)} if names and cand in names else {}
+
+
+def gate_bet_rule(cfg, gate_v2) -> dict:
+    """The no-loss events' bettable lines: release-gate-v2's ladder and odds window, priced as cagey-events-v1."""
+    cagey = cfg['calibration_tolerance_rules']['rules']['cagey-events-v1']
+    if gate_v2['events']['synthetic_margin_rule'] != cagey['name']:
+        raise ValueError('release-gate-v2 prices its synthetic lines as cagey-events-v1')
+    return {'lines': gate_v2['events']['lines'], 'odds_window': gate_v2['events']['odds_window'],
+            'synthetic_ah_margin': cagey['synthetic_ah_margin']}
+
+
+def release_gate_inputs(calib, records, cfg, cand, base, phases) -> dict | None:
+    """release-gate-v2's inputs for one scope (`phases`, every league the run scored): per match with the period
+    bookmaker's main AH quote (M's calib row) and both forecasts' margins, the no-loss events on the bettable lines
+    (both sides, odds in the window; scripts/gate_false_fail.py builds them the same way), each forecast's no-loss
+    probability, the result margin and league; and baseline minus candidate AH-all log loss per fixture both scored
+    (as paired()). None when no match has events."""
+    import release_gate as rg
+    gate_v2 = rg.gate(rg.V2, cfg)
+    rule = gate_bet_rule(cfg, gate_v2)
+    quotes, dists = {}, {cand: {}, base: {}}
+    for r in calib:
+        if r.get('phase') not in phases or 'fixture_key' not in r:
+            continue
+        key = (r['phase'], r['fixture_key'])
+        if r['candidate'] == 'M' and 'cagey' in r:
+            quotes[key] = (r['league'], r['cagey'])
+        if r['candidate'] in dists and 'gate_margins' in r:
+            dists[r['candidate']][key] = r['gate_margins']
+    keys = sorted(k for k, (_, q) in quotes.items()
+                  if k in dists[cand] and k in dists[base] and np.isfinite(q['margin']))
+    match, sign, line, price, p_cand, p_base, kept = [], [], [], [], [], [], []
+    for key in keys:
+        league, quote = quotes[key]
+        bettable = cagey_bettable(quote, quote, rule)
+        events = [(side, float(ln), float(pr)) for side, lines in sorted(bettable.items()) for ln, pr, _ in lines]
+        if not events:
+            continue
+        i = len(kept)
+        kept.append(key)
+        dc, db = rg.aligned(*dists[cand][key]), rg.aligned(*dists[base][key])
+        for side, ln, pr in events:
+            s = 1 if side == 'home' else -1
+            k = no_loss_family(ln)
+            match.append(i), sign.append(s), line.append(ln), price.append(pr)
+            p_cand.append(float(dc[s * rg.SUPPORT >= -k].sum())), p_base.append(float(db[s * rg.SUPPORT >= -k].sum()))
+    if not kept:
+        return None
+    week_names = sorted({quotes[k][1]['week'] for k in kept})
+    index = {w: i for i, w in enumerate(week_names)}
+    weeks = np.array([index[quotes[k][1]['week']] for k in kept])
+    events = rg.EventSet(match, sign, line, price, p_cand, len(kept), weeks, len(week_names),
+                         params={k: gate_v2['calibration'][k] for k in rg.PR326})
+    scores = fixture_scores(records, cfg['draw_sensitive_lines'])
+    part = scores.loc[scores.phase.isin(phases) & (scores.group == gate_v2['log_loss']['metric'])]
+    table = part.pivot_table(index=['fixture_key', 'week'], columns='candidate', values='log_loss')
+    diff = loss_weeks = None
+    n_loss_weeks = 0
+    if cand in table and base in table:
+        pairs = table[[base, cand]].dropna()
+        if len(pairs):
+            diff = (pairs[base] - pairs[cand]).to_numpy(float)
+            names = pairs.index.get_level_values('week')
+            loss_index = {w: i for i, w in enumerate(sorted(set(names)))}
+            loss_weeks, n_loss_weeks = np.array([loss_index[w] for w in names]), len(loss_index)
+    return {'events': events, 'p_base': np.array(p_base), 'leagues': np.array([quotes[k][0] for k in kept]),
+            'margins': np.array([int(quotes[k][1]['margin']) for k in kept]), 'books': sorted({quotes[k][1]['book']
+                                                                                           for k in kept}),
+            'll_diff': diff, 'loss_weeks': loss_weeks, 'n_loss_weeks': n_loss_weeks, 'gate': gate_v2}
+
+
+def release_gate_report(calib, records, cfg, cand, base, phases, claim) -> dict:
+    """release-gate-v2 on one scope: the decision and everything it reports (release_gate.one_report), with the
+    scope. No events: fails, with the reason."""
+    import release_gate as rg
+    inputs = release_gate_inputs(calib, records, cfg, cand, base, phases)
+    scope = {'candidate': cand, 'baseline': base, 'phases': list(phases)}
+    if inputs is None:
+        return {'release_gate': rg.V2, 'claim': claim, **scope, 'passes': False,
+                'reason': 'no priced no-loss event with both forecasts'}
+    report = rg.one_report(inputs['events'], inputs['p_base'], inputs['leagues'], inputs['margins'],
+                           inputs['ll_diff'], inputs['loss_weeks'], inputs['n_loss_weeks'], claim, inputs['gate'])
+    if inputs['ll_diff'] is None:  # no paired log loss: "no worse" cannot be shown
+        report['passes'] = False
+        report['reason'] = f"no fixture with both {cand} and {base} scored on {inputs['gate']['log_loss']['metric']}"
+    return {**report, **scope, 'leagues': sorted(set(inputs['leagues'].tolist())), 'books': inputs['books'],
+            'weeks': int(inputs['events'].n_weeks)}
+
+
+RELEASE_GATE_SCOPES = {'development': ('development',), 'validation': ('validation',),
+                       'development+validation': ('development', 'validation')}
+
+
+def release_gate_run(calib, records, cfg, cand, base) -> dict:
+    """A locked run's release-gate-v2 report (--release-gate CAND:BASE): development, validation and both pooled.
+    The pooled gain clear of zero is an improvement claim's precondition (declared with this file's sha256)."""
+    import release_gate as rg
+    out = {'release_gate': rg.V2, 'candidate': cand, 'baseline': base,
+           'scopes': {name: release_gate_report(calib, records, cfg, cand, base, phases, 'improvement')
+                      for name, phases in RELEASE_GATE_SCOPES.items()}}
+    pooled = out['scopes']['development+validation'].get('log_loss')
+    out['improvement_evidence'] = {
+        'scope': 'development+validation', 'gain_clear_of_zero': bool(pooled and pooled['clear_of_zero']),
+        'rule': 'An improvement claim needs the development + validation gain on the primary metric clear of zero '
+                'before its holdout is scored (release-gate-v2 claims.improvement).'}
+    return out
+
+
+def validate_v2_evidence(data, root=Path(__file__).parent):
+    """An improvement claim's development + validation evidence: a locked run's release_gate.json for the same
+    candidate and baseline under release-gate-v2, unchanged (sha256), whose pooled gain is clear of zero."""
+    evidence = data.get('development_validation_evidence')
+    if not isinstance(evidence, dict) or not evidence.get('path') or not evidence.get('sha256'):
+        raise ValueError('An improvement claim names its development + validation evidence: '
+                         '{"path": <a --release-gate run\'s release_gate.json>, "sha256": ...}')
+    path = root / evidence['path']
+    if not path.exists() or file_sha256(path) != evidence['sha256']:
+        raise ValueError(f"Development + validation evidence {evidence['path']!r} is missing or changed (sha256)")
+    report = json.loads(path.read_text(encoding='utf-8'))
+    if (report.get('release_gate'), report.get('candidate'), report.get('baseline')) != \
+            ('release-gate-v2', data['candidate'], data['baseline']):
+        raise ValueError('The evidence is not a release-gate-v2 report for this candidate and baseline')
+    if not report.get('improvement_evidence', {}).get('gain_clear_of_zero'):
+        raise ValueError('An improvement claim needs the development + validation gain clear of zero first; '
+                         'the evidence does not show it, so the holdout is not scored')
+    return {'path': evidence['path'], 'sha256': evidence['sha256']}
+
+
+def holdout_verdict_v2(records, calib, declaration, cfg, minimum=None) -> dict:
+    """release-gate-v2 on the holdout a declaration names: calibration pooled across every league scored (slope
+    0.90-1.10 or closer to 1 than the baseline's on the same events; bands fail only when more than 5 points off AND
+    Bonferroni-clear), per-league warnings, log loss "no worse" with its power, the pick check, pick return reported,
+    and the sample minimum. An improvement's development + validation gain was checked when the declaration was
+    validated."""
+    cand, base = declaration['candidate'], declaration['baseline']
+    report = release_gate_report(calib, records, cfg, cand, base, ('holdout',), declaration['claim'])
+    scores = fixture_scores(records, declaration['draw_sensitive_lines'])
+    hold = scores.loc[scores.phase == 'holdout']
+    primary = paired(hold.loc[hold.group == declaration['primary_metric']], base, cand)
+    draw = paired(hold.loc[hold.group == 'AH draw-sensitive'], base, cand)
+    minimum = minimum or promotion_minimums()
+    enough = bool(primary and primary['fixtures'] >= minimum['fixtures'] and primary['weeks'] >= minimum['weeks'])
+    return {'candidate': cand, 'baseline': base, 'release_gate': report['release_gate'],
+            'claim': declaration['claim'], 'primary_metric': declaration['primary_metric'], 'primary': primary,
+            'draw_sensitive': draw, 'sample_minimum': minimum, 'sample_minimum_met': enough,
+            'gate': report, 'passes_holdout_gate': bool(enough and report['passes']),
+            **({'development_validation_evidence': declaration['development_validation_evidence']}
+               if declaration['claim'] == 'improvement' else {}),
+            'next_steps': 'Passing the holdout is necessary, not sufficient: parity test and live replay follow, '
+                          'then a reviewed PR.'}
 
 
 # ---------------------------------------------------------------------------
@@ -4259,7 +4482,12 @@ def main(argv=None):
                         help='Historical locked runs only: also score these cagey candidates (offline research)')
     parser.add_argument('--feature-candidates', nargs='+', choices=sorted(FEATURE_CANDIDATES), default=[],
                         help='Historical locked runs only: also score these FotMob feature candidates (offline research)')
+    parser.add_argument('--release-gate', metavar='CANDIDATE:BASELINE',
+                        help='Historical locked runs only: also write release_gate.json, release-gate-v2 on development, '
+                             'validation and both pooled (docs/release-gate.md); an improvement claim declares it')
     args = parser.parse_args(argv)
+    if args.release_gate and (args.mode != 'historical' or args.declaration):
+        raise ValueError('--release-gate is for locked historical runs only (a declaration is judged by its own gate)')
     if args.rate_variants and (args.mode != 'historical' or args.declaration):
         raise ValueError('--rate-variants is for locked historical runs only')
     if args.cagey_candidates and (args.mode != 'historical' or args.declaration):
@@ -4328,8 +4556,19 @@ def main(argv=None):
         setup = setup_fingerprint(run_cfg, args.cache)
         declaration = validate_declaration(args.declaration, cfg, setup, ledger)
         keep = {declaration['candidate'], declaration['baseline'], 'M'}
+    gate_pair = None
+    if declaration is not None and 'release_gate' in declaration:
+        gate_pair = (declaration['candidate'], declaration['baseline'])
+    elif args.release_gate:
+        gate_pair = tuple(args.release_gate.split(':'))
+        computed = {*CANDIDATES, *args.cagey_candidates, *args.feature_candidates, *args.rate_variants}
+        if len(gate_pair) != 2 or gate_pair[0] == gate_pair[1] or not set(gate_pair) <= computed:
+            raise ValueError('--release-gate names two different candidates this run computes, CANDIDATE:BASELINE')
+    # The candidates' margin distributions ride on their calib rows (in memory; the setup and config hashes are of
+    # run_cfg, unchanged).
+    scored_cfg = {**run_cfg, GATE_MARGINS: list(gate_pair)} if gate_pair else run_cfg
     records, folds, coverage, overrounds, sources, calib = historical(
-        args.cache, run_cfg, include_holdout=declaration is not None, keep=keep, leagues=args.leagues,
+        args.cache, scored_cfg, include_holdout=declaration is not None, keep=keep, leagues=args.leagues,
         workers=args.workers, variants=args.rate_variants, cagey=args.cagey_candidates,
         features=args.feature_candidates)
     metadata = {'mode': 'forward_holdout' if forward else 'holdout' if declaration else 'historical',
@@ -4349,12 +4588,21 @@ def main(argv=None):
         summary['cagey_events_check'] = {r['name']: cagey_events_checks(calib, r) for r in cagey_rules}
     import understat_history as uh
     summary['calibration_1x2_understat_leagues'] = calibration([r for r in calib if r.get('league') in uh.LEAGUES])
-    if declaration is not None:
+    if declaration is not None and 'release_gate' in declaration:  # release-gate-v2 (docs/release-gate.md)
+        verdict = holdout_verdict_v2(records, calib, declaration, cfg)
+        summary.update(declaration=declaration, setup=setup, holdout_verdict=verdict)
+        fixtures = len({r['fixture_key'] for r in records if r['phase'] == 'holdout'})
+        record_holdout(declaration, setup, commit, fixtures, verdict, ledger)
+    elif declaration is not None:
         verdict = holdout_verdict(records, calib, declaration, summary['bet365_gap'])
         summary.update(declaration=declaration, setup=setup, holdout_verdict=verdict)
         fixtures = len({r['fixture_key'] for r in records if r['phase'] == 'holdout'})
         record_holdout(declaration, setup, commit, fixtures, verdict, ledger)
     hb.write_json(args.output / 'results.json', summary)
+    if args.release_gate:
+        hb.write_json(args.output / 'release_gate.json', {**release_gate_run(calib, records, cfg, *gate_pair),
+                                                           'source_commit': commit,
+                                                           'config_sha256': metadata['config_sha256']})
     fixture_scores(records, cfg['draw_sensitive_lines']).to_csv(args.output / 'fixture_scores.csv', index=False)
     if declaration is None:  # per-forecast 1X2 for calibration work; locked runs only
         pd.DataFrame([{k: r[k] for k in ('phase', 'league', 'fixture_key', 'candidate', 'outcome')}
