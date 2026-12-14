@@ -12,6 +12,11 @@ Versions live in evaluation_harness_config.json `release_gates`:
   inclusion and simplifications, and for an improvement a development + validation gain clear of zero first, then
   "no worse" on the holdout; the pick-level no-loss check (not overconfident: observed minus predicted on the picks
   not clearly below zero); pick return reported, never gating; every log-loss result with its power.
+- release-gate-v2.1 (Paul, 15 Dec 2026): v2 with the slope rule fixed where the slope cannot be measured. A candidate
+  slope whose 95% interval is wider than 0.5 is "not assessable" and does not decide (calibration then rests on the
+  band rule; the report says so). A measurable slope passes inside 0.90-1.10, or closer to 1 than the baseline's only
+  when the baseline's slope is measurable too and the candidate's is within 0.80-1.25. Declarations from 15 Dec 2026
+  name it; a v2 declaration stays judged as v2.
 
 The statistics here are PR #326's, moved unchanged (scripts/gate_false_fail.py imports them), and are vectorised over
 repetitions: a real run is one repetition. Standard library, numpy and scipy only; no odds-reading module, no harness
@@ -29,7 +34,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / 'evaluation_harness_config.json'
-V1, V2 = 'release-gate-v1', 'release-gate-v2'
+V1, V2, V21 = 'release-gate-v1', 'release-gate-v2', 'release-gate-v2.1'
+V2_FAMILY = (V2, V21)  # judged by holdout_verdict_v2; each by its own slope rule
 CLAIMS = ('improvement', 'inclusion', 'simplification')
 AH_LINES = tuple(i / 4 for i in range(-8, 9))  # research_backtest.AH_LINES: the primary metric's 17 lines
 SUPPORT = np.arange(-40, 41)  # goal margins, home minus away: market_implied grids reach 2 x MAX_GOALS
@@ -37,6 +43,8 @@ BOOT_SAMPLES, BOOT_SEED = 2000, 136  # evaluation_harness.paired
 Z95, Z80 = NormalDist().inv_cdf(0.975), NormalDist().inv_cdf(0.80)
 # PR #326's thresholds (rule.md); release-gate-v2 states the same values in the config, checked by gate()
 PR326 = {'slope_min': 0.9, 'slope_max': 1.1, 'band_min_matches': 30, 'band_max_deviation': 0.05, 'band_alpha': 0.05}
+# release-gate-v2.1's slope fix (Paul, 15 Dec 2026), checked against the config by gate()
+V21_SLOPE = {'slope_measurable_max_width': 0.5, 'relative_slope_min': 0.8, 'relative_slope_max': 1.25}
 
 
 # ---------------------------------------------------------------------------
@@ -59,17 +67,20 @@ def gate(version: str, cfg: dict | None = None) -> dict:
     if version not in block['versions']:
         raise ValueError(f"Unknown release gate {version!r}; configured: {', '.join(block['versions'])}")
     out = block['versions'][version]
-    if version == V2:
+    if version in V2_FAMILY:
         cal = out['calibration']
         if {k: cal[k] for k in PR326} != PR326:
-            raise ValueError('release-gate-v2 thresholds differ from PR #326 (evaluation/gate_false_fail/rule.md)')
+            raise ValueError(f'{version} thresholds differ from PR #326 (evaluation/gate_false_fail/rule.md)')
+        if version == V21 and {k: cal.get(k) for k in V21_SLOPE} != V21_SLOPE:
+            raise ValueError("release-gate-v2.1's slope fix differs from Paul's decision of 15 Dec 2026")
     return out
 
 
 def declared_gate(declaration: dict, cfg: dict | None = None) -> str:
-    """The gate a declaration is judged under. A declaration without `release_gate` is a release-gate-v1 declaration
-    (every declaration before 14 Dec 2026); one declared on or after release-gate-v2's `applies_from` date must name
-    release-gate-v2 (or a later version), and one declared before it may not name a later gate."""
+    """The gate a declaration is judged under: the version in force on its `declared_at` date, the latest whose
+    `applies_from` is on or before it (release-gate-v1 has none: every declaration before 14 Dec 2026, which names no
+    `release_gate`). A declaration must name exactly that version: none named is release-gate-v1, so a later
+    declaration without one is refused, and so is one naming a version not in force on its date."""
     block = gates(cfg)
     version = declaration.get('release_gate', V1)
     if version not in block['versions']:
@@ -80,12 +91,16 @@ def declared_gate(declaration: dict, cfg: dict | None = None) -> str:
             date.fromisoformat(declared)
         except ValueError:
             raise ValueError(f'declared_at {declaration["declared_at"]!r} is not an ISO date') from None
-    start = block['versions'][V2]['applies_from']
-    if declared >= start and version == V1:
-        raise ValueError(f'Declarations made on or after {start} are judged under {block["current"]}: name it as '
-                         '`release_gate` (release-gate-v1 stays only to read past declarations)')
-    if declared < start and version != V1:
-        raise ValueError(f'A declaration made before {start} is a release-gate-v1 declaration and is not re-judged')
+    in_force = V1
+    for name, entry in block['versions'].items():  # oldest first
+        if entry.get('applies_from') and declared >= entry['applies_from']:
+            in_force = name
+    if version != in_force:
+        if in_force == V1:
+            raise ValueError(f'A declaration made before {block["versions"][V2]["applies_from"]} is a release-gate-v1 '
+                             'declaration and is not re-judged')
+        raise ValueError(f'Declarations made on {declared or "an unknown date"} are judged under {in_force}: name it as '
+                         f'`release_gate` (earlier versions stay only to read past declarations)')
     return version
 
 
@@ -342,7 +357,8 @@ def chunked(events: EventSet, margins: np.ndarray, counts, size: int = 50) -> di
 # ---------------------------------------------------------------------------
 
 def slope_passes(slope, baseline_slope, gate_v2: dict):
-    """0.90-1.10, or (slope_relative_to_baseline) closer to 1 than the baseline's on the same events. Per repetition."""
+    """release-gate-v2: 0.90-1.10, or (slope_relative_to_baseline) closer to 1 than the baseline's on the same events.
+    Per repetition."""
     cal = gate_v2['calibration']
     slope = np.asarray(slope, float)
     inside = (slope >= cal['slope_min']) & (slope <= cal['slope_max'])
@@ -353,14 +369,45 @@ def slope_passes(slope, baseline_slope, gate_v2: dict):
     return inside | closer
 
 
-def v2_passes(cand: dict, base_slope, loss: dict | None, claim: str, gate_v2: dict) -> dict:
-    """release-gate-v2 per repetition from the candidate's pooled rules (EventSet.rules on the scope's events), the
-    baseline's slope on the same events, and the log-loss rules (log_loss_rules; None: not computed). For an
-    improvement the holdout needs "no worse"; its development + validation gain is checked before the holdout is
-    scored (improvement_evidence)."""
+def interval_width(se) -> np.ndarray:
+    """A slope's 95% interval width, 2 x 1.960 x its clustered sandwich standard error (nan: unknown)."""
+    return 2 * Z95 * np.asarray(se, float)
+
+
+def slope_decision(slope, se, baseline_slope, baseline_se, gate: dict) -> dict:
+    """The slope rule of a v2-family gate, per repetition: `passes` (True also when the slope does not decide) and
+    `assessable`. release-gate-v2: slope_passes, always assessable. release-gate-v2.1: a slope whose 95% interval is
+    wider than slope_measurable_max_width (or unknown) is not assessable and does not decide; a measurable one passes
+    inside slope_min-slope_max, or closer to 1 than the baseline's when the baseline's slope is measurable too and the
+    candidate's is within relative_slope_min-relative_slope_max."""
+    cal = gate['calibration']
+    slope = np.asarray(slope, float)
+    if 'slope_measurable_max_width' not in cal:
+        passes = slope_passes(slope, baseline_slope, gate)
+        return {'passes': passes, 'assessable': np.ones_like(passes, bool)}
+    limit = cal['slope_measurable_max_width']
+    width = interval_width(se)
+    assessable = np.isfinite(slope) & np.isfinite(width) & (width <= limit)
+    inside = (slope >= cal['slope_min']) & (slope <= cal['slope_max'])
+    base, base_width = np.asarray(baseline_slope, float), interval_width(baseline_se)
+    relative = (np.isfinite(base) & np.isfinite(base_width) & (base_width <= limit)
+                & (slope >= cal['relative_slope_min']) & (slope <= cal['relative_slope_max'])
+                & (np.abs(slope - 1) < np.abs(base - 1)))
+    return {'passes': ~assessable | inside | relative, 'assessable': assessable}
+
+
+def v2_passes(cand: dict, base_slope, loss: dict | None, claim: str, gate_v2: dict, base_se=None) -> dict:
+    """A v2-family gate per repetition from the candidate's pooled rules (EventSet.rules on the scope's events), the
+    baseline's slope (and, for release-gate-v2.1, its standard error) on the same events, and the log-loss rules
+    (log_loss_rules; None: not computed). `slope` is True also where the slope is not assessable (`slope_assessable`
+    False: calibration then rests on the bands). For an improvement the holdout needs "no worse"; its development +
+    validation gain is checked before the holdout is scored (improvement_evidence)."""
     if claim not in CLAIMS:
         raise ValueError(f'claim must be one of {", ".join(CLAIMS)}')
-    out = {'slope': slope_passes(cand['slope'], base_slope, gate_v2), 'bands': cand['B2'],
+    if 'slope_measurable_max_width' in gate_v2['calibration'] and base_se is None:
+        raise ValueError(f"{gate_v2['name']} needs the baseline slope's standard error")
+    slope = slope_decision(cand['slope'], cand.get('slope_se'), base_slope, base_se, gate_v2)
+    out = {'slope': slope['passes'], 'slope_assessable': slope['assessable'], 'bands': cand['B2'],
            'picks_not_overconfident': cand['P-NL']}
     out['calibration'] = out['slope'] & out['bands']
     gating = [out['calibration'], out['picks_not_overconfident']]
@@ -380,6 +427,7 @@ def league_warnings(events: EventSet, leagues: np.ndarray, margins: np.ndarray, 
         part = events.subset(leagues[events.match] == league)
         rules = part.rules(margins, counts)
         out[league] = {'slope': rules['slope'], 'slope_clearly_outside': ~rules['S1'],
+                       'slope_interval_width': interval_width(rules['slope_se']),
                        'clear_bands': ~rules['B2'], 'events': int(len(part.p)),
                        'matches': int(len(set(part.match.tolist())))}
     return out
@@ -399,20 +447,31 @@ def one_report(events: EventSet, base_p, leagues, margin, ll_diff, weeks, n_week
     cand = events.rules(margins, counts)
     base = events.subset(None, base_p).rules(margins, counts)
     loss = log_loss_rules(np.asarray(ll_diff, float)[None], np.asarray(weeks), n_weeks) if ll_diff is not None else None
-    decision = v2_passes(cand, base['slope'], loss, claim, gate_v2)
+    decision = v2_passes(cand, base['slope'], loss, claim, gate_v2, base['slope_se'])
     warnings = league_warnings(events, leagues, margins, counts)
+    assessable = bool(decision['slope_assessable'][0])
+    width = float(interval_width(cand['slope_se'])[0])
+    limit = gate_v2['calibration'].get('slope_measurable_max_width')
     detail = cand['band_detail']
     failing = [{'line_band': b, 'band_lower': t / 10, 'matches': int(m), 'mean_forecast': float(detail['mean'][0, g]),
                 'observed_rate': float(detail['observed'][0, g]), 'z': float(detail['z'][0, g])}
                for g, ((b, t), m) in enumerate(zip(events.g_label, events.g_matches)) if detail['clear'][0, g]]
     return {
-        'release_gate': V2, 'claim': claim, 'passes': bool(decision['passes'][0]),
+        'release_gate': gate_v2['name'], 'claim': claim, 'passes': bool(decision['passes'][0]),
+        'notes': [] if assessable else [
+            f'Slope not assessable (95% interval {width:.2f} wide, more than {limit}): it does not decide; calibration '
+            'rests on the statistically clear band rule.'],
         'calibration': {'events': int(len(events.p)), 'matches': int(len(set(events.match.tolist()))),
                         'slope': float(cand['slope'][0]), 'baseline_slope': float(base['slope'][0]),
+                        'slope_interval_width': width,
+                        'baseline_slope_interval_width': float(interval_width(base['slope_se'])[0]),
+                        'slope_status': ('not assessable' if not assessable else
+                                         'passes' if bool(decision['slope'][0]) else 'fails'),
                         'slope_passes': bool(decision['slope'][0]), 'bands_checked': cand['bands_checked'],
                         'band_z_threshold': float(detail['bar']), 'failing_bands': failing,
                         'bands_pass': bool(decision['bands'][0]), 'passes': bool(decision['calibration'][0])},
         'league_warnings': {lg: {'slope': float(w['slope'][0]), 'events': w['events'], 'matches': w['matches'],
+                                 'slope_interval_width': float(w['slope_interval_width'][0]),
                                  'slope_clearly_outside': bool(w['slope_clearly_outside'][0]),
                                  'clear_bands': bool(w['clear_bands'][0])} for lg, w in warnings.items()},
         'log_loss': None if loss is None else {

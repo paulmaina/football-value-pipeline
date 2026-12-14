@@ -1720,8 +1720,8 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
                          'the harness and holdout baselines stay C6')
     import release_gate as rg
     # The gate it is judged under (docs/release-gate.md): none named is release-gate-v1, every declaration before
-    # 14 Dec 2026, validated below exactly as before; one made from then names release-gate-v2.
-    if rg.declared_gate(data, cfg if cfg and 'release_gates' in cfg else None) == rg.V2:
+    # 14 Dec 2026, validated below exactly as before; one made from then names the v2-family version in force.
+    if rg.declared_gate(data, cfg if cfg and 'release_gates' in cfg else None) in rg.V2_FAMILY:
         return validate_declaration_v2(data, cfg, setup, ledger, domestic, registry)
     missing = [k for k in DECLARATION_FIELDS if data.get(k) in (None, '', [])]
     if missing:
@@ -1798,7 +1798,7 @@ def validate_declaration_v2(data, cfg, setup, ledger, domestic, registry):
     improvement, its development + validation evidence; scored once per candidate, as every declaration. The
     calibration rule, deciding criterion and sample minimum are the gate's own, so a declaration states none."""
     import release_gate as rg
-    gate_v2 = rg.gate(rg.V2, cfg if 'release_gates' in cfg else None)
+    gate_v2 = rg.gate(data['release_gate'], cfg if 'release_gates' in cfg else None)
     missing = [k for k in V2_DECLARATION_FIELDS if data.get(k) in (None, '', [])]
     if missing:
         raise ValueError('Declaration missing ' + ', '.join(missing))
@@ -2028,14 +2028,14 @@ def gate_bet_rule(cfg, gate_v2) -> dict:
             'synthetic_ah_margin': cagey['synthetic_ah_margin']}
 
 
-def release_gate_inputs(calib, records, cfg, cand, base, phases) -> dict | None:
+def release_gate_inputs(calib, records, cfg, cand, base, phases, version=None) -> dict | None:
     """release-gate-v2's inputs for one scope (`phases`, every league the run scored): per match with the period
     bookmaker's main AH quote (M's calib row) and both forecasts' margins, the no-loss events on the bettable lines
     (both sides, odds in the window; scripts/gate_false_fail.py builds them the same way), each forecast's no-loss
     probability, the result margin and league; and baseline minus candidate AH-all log loss per fixture both scored
     (as paired()). None when no match has events."""
     import release_gate as rg
-    gate_v2 = rg.gate(rg.V2, cfg)
+    gate_v2 = rg.gate(version or rg.gates(cfg)['current'], cfg)
     rule = gate_bet_rule(cfg, gate_v2)
     quotes, dists = {}, {cand: {}, base: {}}
     for r in calib:
@@ -2088,14 +2088,15 @@ def release_gate_inputs(calib, records, cfg, cand, base, phases) -> dict | None:
             'll_diff': diff, 'loss_weeks': loss_weeks, 'n_loss_weeks': n_loss_weeks, 'gate': gate_v2}
 
 
-def release_gate_report(calib, records, cfg, cand, base, phases, claim) -> dict:
-    """release-gate-v2 on one scope: the decision and everything it reports (release_gate.one_report), with the
-    scope. No events: fails, with the reason."""
+def release_gate_report(calib, records, cfg, cand, base, phases, claim, version=None) -> dict:
+    """A v2-family gate (`version`; None: the current one) on one scope: the decision and everything it reports
+    (release_gate.one_report), with the scope. No events: fails, with the reason."""
     import release_gate as rg
-    inputs = release_gate_inputs(calib, records, cfg, cand, base, phases)
+    version = version or rg.gates(cfg)['current']
+    inputs = release_gate_inputs(calib, records, cfg, cand, base, phases, version)
     scope = {'candidate': cand, 'baseline': base, 'phases': list(phases)}
     if inputs is None:
-        return {'release_gate': rg.V2, 'claim': claim, **scope, 'passes': False,
+        return {'release_gate': version, 'claim': claim, **scope, 'passes': False,
                 'reason': 'no priced no-loss event with both forecasts'}
     report = rg.one_report(inputs['events'], inputs['p_base'], inputs['leagues'], inputs['margins'],
                            inputs['ll_diff'], inputs['loss_weeks'], inputs['n_loss_weeks'], claim, inputs['gate'])
@@ -2111,11 +2112,13 @@ RELEASE_GATE_SCOPES = {'development': ('development',), 'validation': ('validati
 
 
 def release_gate_run(calib, records, cfg, cand, base) -> dict:
-    """A locked run's release-gate-v2 report (--release-gate CAND:BASE): development, validation and both pooled.
-    The pooled gain clear of zero is an improvement claim's precondition (declared with this file's sha256)."""
+    """A locked run's report under the current release gate (--release-gate CAND:BASE): development, validation and
+    both pooled. The pooled gain clear of zero is an improvement claim's precondition (declared with this file's
+    sha256)."""
     import release_gate as rg
-    out = {'release_gate': rg.V2, 'candidate': cand, 'baseline': base,
-           'scopes': {name: release_gate_report(calib, records, cfg, cand, base, phases, 'improvement')
+    version = rg.gates(cfg)['current']
+    out = {'release_gate': version, 'candidate': cand, 'baseline': base,
+           'scopes': {name: release_gate_report(calib, records, cfg, cand, base, phases, 'improvement', version)
                       for name, phases in RELEASE_GATE_SCOPES.items()}}
     pooled = out['scopes']['development+validation'].get('log_loss')
     out['improvement_evidence'] = {
@@ -2127,7 +2130,7 @@ def release_gate_run(calib, records, cfg, cand, base) -> dict:
 
 def validate_v2_evidence(data, root=Path(__file__).parent):
     """An improvement claim's development + validation evidence: a locked run's release_gate.json for the same
-    candidate and baseline under release-gate-v2, unchanged (sha256), whose pooled gain is clear of zero."""
+    candidate and baseline under the declaration's own gate, unchanged (sha256), whose pooled gain is clear of zero."""
     evidence = data.get('development_validation_evidence')
     if not isinstance(evidence, dict) or not evidence.get('path') or not evidence.get('sha256'):
         raise ValueError('An improvement claim names its development + validation evidence: '
@@ -2137,8 +2140,8 @@ def validate_v2_evidence(data, root=Path(__file__).parent):
         raise ValueError(f"Development + validation evidence {evidence['path']!r} is missing or changed (sha256)")
     report = json.loads(path.read_text(encoding='utf-8'))
     if (report.get('release_gate'), report.get('candidate'), report.get('baseline')) != \
-            ('release-gate-v2', data['candidate'], data['baseline']):
-        raise ValueError('The evidence is not a release-gate-v2 report for this candidate and baseline')
+            (data['release_gate'], data['candidate'], data['baseline']):
+        raise ValueError(f"The evidence is not a {data['release_gate']} report for this candidate and baseline")
     if not report.get('improvement_evidence', {}).get('gain_clear_of_zero'):
         raise ValueError('An improvement claim needs the development + validation gain clear of zero first; '
                          'the evidence does not show it, so the holdout is not scored')
@@ -2152,7 +2155,8 @@ def holdout_verdict_v2(records, calib, declaration, cfg, minimum=None) -> dict:
     and the sample minimum. An improvement's development + validation gain was checked when the declaration was
     validated."""
     cand, base = declaration['candidate'], declaration['baseline']
-    report = release_gate_report(calib, records, cfg, cand, base, ('holdout',), declaration['claim'])
+    report = release_gate_report(calib, records, cfg, cand, base, ('holdout',), declaration['claim'],
+                                 declaration['release_gate'])
     scores = fixture_scores(records, declaration['draw_sensitive_lines'])
     hold = scores.loc[scores.phase == 'holdout']
     primary = paired(hold.loc[hold.group == declaration['primary_metric']], base, cand)
