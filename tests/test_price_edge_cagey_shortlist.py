@@ -128,8 +128,8 @@ class SwitchTests(OfflineQuotePolicyTestCase):
                                         'D_pow2': {'model_version': nm.ONE_X_TWO_VERSION, 'devig_method': 'power'}},
                                     # Totals-line fallback (plan Phase 3c): on since 30 Nov 2026 (Paul).
                                     'totals_line_fallback': True,
-                                    # Championship release gate failed (14 Dec 2026, championship_config.json).
-                                    'excluded_leagues': ['Championship']})
+                                    # Championship gate failed, then included by Paul's direct release (14 Dec 2026).
+                                    'excluded_leagues': []})
         self.assertEqual(PRODUCTION_POLICY, v28.POLICY)
         self.assertIn(v27.POLICY, POLICIES)
 
