@@ -14,9 +14,9 @@
   ]
  },
  "built_with": {
-  "commit": "883addffaccba1ed8c249f9d5d150650586057e7",
-  "end_exclusive": "2026-12-14",
-  "config_sha256": "4f047212774016df0d10d012f59b6b4aad4765bcadb78ea3da99b1f24f4ea10e",
+  "commit": "99411688532dd332b95d1a72ac3d1029082b80df",
+  "end_exclusive": "2026-12-28",
+  "config_sha256": "68d4beda4d4c8a3f20254cb697a5bdee48766eac9a419098c3def2731f5ad1d5",
   "seasons": [
    "2122",
    "2223",
@@ -25,10 +25,10 @@
    "2526",
    "2627"
   ],
-  "research_rows": 10537,
-  "holdout_period_rows": 640,
-  "last_result_date": "2026-11-29",
-  "results_known_through_utc": "2026-12-01T02:12:25.398049Z",
+  "research_rows": 10631,
+  "holdout_period_rows": 725,
+  "last_result_date": "2026-12-07",
+  "results_known_through_utc": "2026-12-14T12:04:00.675433Z",
   "leagues": [
    "EPL",
    "LaLiga",
@@ -1327,6 +1327,17 @@
    "slope": 1.1386771872930632,
    "slope_status": "fitted",
    "slope_matches": 7914
+  },
+  {
+   "origin": "2026-12-14",
+   "end_exclusive": "2026-12-28",
+   "rho": -0.012537007354970804,
+   "delta": 0.06519627191503383,
+   "low_score_status": "fitted",
+   "low_score_matches": 10631,
+   "slope": 1.1351023718881907,
+   "slope_status": "fitted",
+   "slope_matches": 7978
   }
  ]
 }
