@@ -1,0 +1,31 @@
+{
+  "schema": "championship-config-v1",
+  "league": "Championship",
+  "note": "The Championship's release gate and its shortlist switch (docs/championship-onboarding.md; docs/plan.md, Decisions, 'Championship onboarded (14 Dec 2026)'). The league is always collected, forecast and reported; `shortlists` decides whether its forecasts may enter the cagey tier, the value shortlist and the master (and so Lucky_Picks, drawn from the master only). 'excluded' removes its rows before any list is built; selection, ranking, market groups and the ratio are untouched. Changing it is Paul's decision: 'included' or 'excluded', nothing else.",
+  "shortlists": "excluded",
+  "gate": {
+    "name": "championship-ah-no-loss-v1",
+    "decided": "2026-12-14",
+    "decided_note": "Written on 14 Dec 2026 before any Championship forecast was scored (Paul's terms: AH no-loss reliability per line band, slopes 0.90-1.10, no band of 30+ matches off by more than 5 points). Scored once by scripts/championship_release_gate.py; the result is recorded below and in evaluation/championship_gate/.",
+    "matches": "Every Championship (E1) match from test_start (1 Aug 2022) to the last result in the committed E1 files, forecast walk-forward exactly as evaluation_harness.evaluate_league forecasts a domestic league: 14-day folds, each fitted only on results before its origin (2021/22 is warm-up). No Championship match was ever scored before, so every one is held out.",
+    "prices": "Pinnacle pre-match to 15 Jan 2026, Bet365 pre-match margin-free from 16 Jan 2026 (evaluation_harness.period_book). Prices choose the bettable lines only; no tier's probabilities read them except the cagey tier, which is the market view by design.",
+    "tiers": {
+      "research": "C6S2 as it runs for the Championship without FotMob history (group c6_fallback): C's goal rates, C6's grid under the harness's frozen eight-league window fit (research_c6_fits.json, the window with the latest origin on or before the fold origin), then C6S2's frozen c6_fallback calibration per line family (evaluation/research_no_loss_model/c6s2_frozen_parameters.json). Nothing is refitted on the Championship.",
+      "cagey": "D_pow2, the live domestic cagey correction (narrow_margin_models, frozen), on the period bookmaker's quote.",
+      "reference": "M, the margin-free market grid, reported beside them and never gated."
+    },
+    "lines": [-3.0, -2.75, -2.5, -2.25, -2.0, -1.75, -1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0],
+    "odds_window": {"min_exclusive": 1.2, "max_inclusive": 2.0, "source": "the live lists' odds window (above 1.20, at most 2.00)"},
+    "pricing": "cagey-events-v1's: the main line at the period bookmaker's real AH quote, every other line at M's fair odds divided by 1 + that bookmaker's average main-line AH margin (Pinnacle 2.70%, Bet365 4.15%; evaluation_harness_config.json, cagey-events-v1 synthetic_ah_margin).",
+    "events": "Every scored match, both sides, every line in `lines` whose price is in the odds window: one event per (match, side, line), y = 1 when the bet does not lose (net >= 0), i.e. side margin >= -floor(line). Events of one match are nested and not independent; the band test treats each as one observation.",
+    "line_bands": "floor(line): the lines k to k + 0.75 share the event 'side margin >= -k' (evaluation_harness.no_loss_family).",
+    "pass": "Per tier: (a) the logistic calibration slope (logit P(y) = a + b logit(p)) over every event is between 0.90 and 1.10; and (b) in every line band, no probability band (tenths of probability) holding at least 30 distinct matches has its observed no-loss rate more than 5 percentage points from its mean forecast. No significance test: the Bonferroni z is reported, not used. Per-band slopes are reported, not gated.",
+    "decision": "Both research and cagey pass: shortlists 'included'. Otherwise 'excluded' (collect, forecast and report only; the cagey tier, value shortlist, master and Lucky_Picks leave the league out) and the inclusion decision is Paul's.",
+    "slope_min": 0.9,
+    "slope_max": 1.1,
+    "band_width": 0.1,
+    "band_min_matches": 30,
+    "band_max_deviation": 0.05
+  },
+  "result": null
+}
