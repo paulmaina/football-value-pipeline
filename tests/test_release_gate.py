@@ -226,6 +226,22 @@ class HarnessTest(unittest.TestCase):
         self.assertFalse(verdict['gate']['log_loss']['no_worse'])
         self.assertFalse(verdict['passes_holdout_gate'])
 
+    def test_a_no_loss_step_calibrates_only_the_forecast_that_carries_it(self):
+        """A calib row's `gate_no_loss` (NO_LOSS_CANDIDATES) calibrates that forecast's no-loss probability per AH family
+        (research_no_loss_calibration.apply); the other forecast reads its margins as they are."""
+        import research_no_loss_calibration as nlc
+        records, calib = synthetic(n_weeks=2, per_week=30)
+        plain = eh.release_gate_inputs(calib, records, CFG, 'C6', 'C', ('holdout',))
+        step = {'ah_plus': [.2, .7], 'ah_zero_minus': [-.1, 1.3]}
+        stepped = [{**r, 'gate_no_loss': step} if r['candidate'] == 'C6' and 'gate_margins' in r else r for r in calib]
+        ours = eh.release_gate_inputs(stepped, records, CFG, 'C6', 'C', ('holdout',))
+        line = plain['events'].line
+        family = np.where(line > 0, 'ah_plus', 'ah_zero_minus')
+        expected = np.array([nlc.apply(p, step[f]) for p, f in zip(plain['events'].p, family)], float)
+        np.testing.assert_allclose(ours['events'].p, expected, rtol=0, atol=1e-15)
+        np.testing.assert_array_equal(ours['p_base'], plain['p_base'])
+        self.assertTrue((line > 0).any() and (line <= 0).any())
+
     def test_a_verdict_resting_on_a_slope_not_assessable_says_so(self):
         declaration = {'candidate': 'C6', 'baseline': 'C', 'primary_metric': 'AH all',
                        'draw_sensitive_lines': [-0.5, 0.0, 0.5], 'claim': 'inclusion', 'release_gate': rg.V21}
@@ -326,7 +342,7 @@ class DeclarationTest(unittest.TestCase):
                ({'primary_metric': '1X2'}, "primary metric is 'AH all'"),
                ({'calibration_tolerance': 'cagey-events-v1'}, 'states no calibration_tolerance'),
                ({'deciding_criterion': 'calibration'}, 'states no deciding_criterion'),
-               ({'candidate': 'C6S2'}, 'comparison baseline'), ({'candidate': 'QPROP'}, 'Diagnostic'),
+               ({'candidate': 'QPROP'}, 'Diagnostic'),
                ({'baseline': 'C9'}, 'two different'), ({'holdout_period': 'nope'}, 'not a configured forward'),
                ({'release_gate': ...}, 'judged under release-gate-v2.1'),
                ({'release_gate': rg.V1}, 'judged under release-gate-v2.1'),
@@ -338,6 +354,20 @@ class DeclarationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'domestic candidates only'):
             eh.validate_declaration(self.declaration(candidate='CE3n', baseline='CE'), CFG, self.setup, self.ledger,
                                     eh.EUROPEAN_CANDIDATES)
+
+    def test_c6s2_and_a2_are_declared_only_under_a_v2_family_gate(self):
+        """Since 15 Dec 2026 (Paul) the harness computes C6S2 and A2 (NO_LOSS_CANDIDATES): a v2.1 declaration may name
+        them; a v1 declaration never does."""
+        declared = eh.validate_declaration(self.declaration(candidate='A2', baseline='C6S2'), CFG, self.setup,
+                                           self.ledger)
+        self.assertEqual((declared['candidate'], declared['baseline']), ('A2', 'C6S2'))
+        v1 = {k: 'x' for k in eh.DECLARATION_FIELDS}
+        for candidate, baseline, message in (('A2', 'C6S2', 'comparison baseline'), ('A2', 'C6', 'release-gate-v2')):
+            path = self.dir / 'v1.json'
+            path.write_text(json.dumps({**v1, 'candidate': candidate, 'baseline': baseline,
+                                        'declared_at': '2026-12-01T10:00:00Z'}), encoding='utf-8')
+            with self.subTest(candidate=candidate, baseline=baseline), self.assertRaisesRegex(ValueError, message):
+                eh.validate_declaration(path, CFG, self.setup, self.ledger)
 
     def test_scored_once_and_recorded_with_its_gate_and_claim(self):
         declared = eh.validate_declaration(self.declaration(), CFG, self.setup, self.ledger)

@@ -384,7 +384,7 @@ class ActivityTest(unittest.TestCase):
 
 
 class HarnessTest(unittest.TestCase):
-    def test_c6s2_is_a_comparison_baseline_never_declared(self):
+    def test_c6s2_is_a_comparison_baseline_never_declared_in_a_v1_declaration(self):
         import evaluation_harness as eh
         self.assertIn('C6S2', eh.COMPARISON_BASELINES)
         self.assertNotIn('C6S2', eh.CANDIDATES)
