@@ -439,7 +439,7 @@ class WorkflowChecksTests(OfflineQuotePolicyTestCase):
         self.assertEqual(len([w for w in smoke_run.split() if w.startswith('tests/')]),3)
         # The floors are enforced once per system, on both jobs' coverage combined.
         coverage=ci['jobs']['coverage']
-        self.assertEqual((coverage['needs'],coverage['if']),('self-test','always()'))
+        self.assertEqual((coverage['needs'],coverage['if']),('self-test','${{ !cancelled() }}'))
         self.assertEqual(set(coverage['strategy']['matrix']['os']),{'ubuntu-latest','windows-latest'})
         combine=next(s['run'] for s in coverage['steps'] if 'coverage combine' in s.get('run',''))
         for part in ('suite.coverage','slow.coverage','workflow_checks.py coverage'):

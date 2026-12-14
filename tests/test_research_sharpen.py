@@ -1,5 +1,10 @@
 """Candidate C5 (research_sharpen): the walk-forward home/away sharpening, its fit and its
 independence from odds."""
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import json
 from pathlib import Path
 import unittest

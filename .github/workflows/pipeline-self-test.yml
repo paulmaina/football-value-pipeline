@@ -115,9 +115,9 @@ jobs:
   coverage:
     name: Coverage floors on ${{ matrix.os }}
     needs: self-test
-    # Combined even when a test job failed (the floors were checked after a failing suite before the split too);
-    # a missing data file fails this job.
-    if: always()
+    # Combined even when a test job failed (the floors were checked after a failing suite before the split too), but not
+    # for a cancelled run; a missing data file fails this job.
+    if: ${{ !cancelled() }}
     strategy:
       fail-fast: false
       matrix:

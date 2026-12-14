@@ -1,5 +1,10 @@
 """Candidates C7 and C8 (research_rate_calibration): the fitted rate calibration on C0's goal rates, C8's Elo
 term, their walk-forward fits and their independence from odds (docs/plan.md, Phase 2g)."""
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import json
 from pathlib import Path
 import tempfile

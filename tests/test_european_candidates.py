@@ -4,6 +4,11 @@ the European lock, and the fixed blend weight.
 Real cached results are used only for locked runs (never a European holdout score); every run that
 includes the holdout uses synthetic results.
 """
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import hashlib
 import json
 from pathlib import Path

@@ -3,6 +3,11 @@
 Nothing here reads a result of a match played after 10 Oct 2026: C9 is exercised on made-up research rows, the
 forward period on made-up files and on a forward start moved into 2024 on real EPL history.
 """
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import io
 import json
 from pathlib import Path

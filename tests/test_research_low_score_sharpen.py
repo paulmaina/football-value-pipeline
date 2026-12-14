@@ -1,5 +1,10 @@
 """Candidate C6 (research_low_score_sharpen): C2's grid with C5's sharpening, its walk-forward fits
 and its independence from odds."""
+from slow import slow
+
+# A harness run on the real cached history, shared with other files (tests/conftest.py): CI's slow job.
+pytestmark = slow
+
 import json
 from pathlib import Path
 import unittest
