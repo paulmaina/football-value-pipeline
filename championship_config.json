@@ -1,7 +1,7 @@
 {
   "schema": "championship-config-v1",
   "league": "Championship",
-  "note": "The Championship's release gate and its shortlist switch (docs/championship-onboarding.md; docs/plan.md, Decisions, 'Championship onboarded (14 Dec 2026)'). The league is always collected, forecast and reported; `shortlists` decides whether its forecasts may enter the cagey tier, the value shortlist and the master (and so Lucky_Picks, drawn from the master only). 'excluded' removes its rows before any list is built; selection, ranking, market groups and the ratio are untouched. Changing it is Paul's decision: 'included' or 'excluded', nothing else.",
+  "note": "The Championship's release gate and its shortlist switch (docs/championship-onboarding.md; docs/plan.md, Decisions, 'Championship onboarded (14 Dec 2026)'). The league is always collected, forecast and reported; `shortlists` decides whether its forecasts may enter the cagey tier, the value shortlist and the master (and so Lucky_Picks, drawn from the master only). 'excluded' removes its rows before any list is built; selection, ranking and market rules are untouched. Changing it is Paul's decision: 'included' or 'excluded', nothing else.",
   "shortlists": "excluded",
   "gate": {
     "name": "championship-ah-no-loss-v1",

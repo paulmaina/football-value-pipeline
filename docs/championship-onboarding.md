@@ -2,7 +2,7 @@
 
 The Championship (England, second tier) joins as a full league: collected, forecast, graded and reported like the
 other domestic leagues. Whether it feeds the shortlists is decided by its own release gate (below). Shortlist
-selection, ranking, market groups and the master's ratio are not touched: the league flows through whatever
+selection, ranking and market rules (Asian handicap only since 14 Dec 2026) are not touched: the league flows through whatever
 selection rules are on `main`, or is removed before them when its gate says so.
 
 ## 0. Inventory

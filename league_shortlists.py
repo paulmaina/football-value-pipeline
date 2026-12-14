@@ -6,7 +6,7 @@ the cagey tier, the value shortlist and the master (and so Lucky_Picks, which dr
 afterwards only by Paul. This module turns that switch into the v28 setting `excluded_leagues` (league display names):
 price_edge_cagey_shortlist.load_settings reads it, build_shortlist removes those leagues' forecasts before any list is
 built, and the run summary records it, so a replay from the summary reproduces the run. Selection, ranking, market
-groups and the master's ratio are untouched: an excluded league's rows never reach them.
+rules (Asian handicap only since 14 Dec 2026) are untouched: an excluded league's rows never reach them.
 
 A summary without the setting (every run before 14 Dec 2026, and every run with the league included) means no league
 is excluded, never today's config.
