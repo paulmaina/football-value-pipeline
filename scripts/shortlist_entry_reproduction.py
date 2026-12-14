@@ -47,10 +47,13 @@ def rebuild(directory, generated):
     import price_edge_cagey_shortlist as v28
     from quote_policy import load_policy
     import shortlist_window
+    import shortlist_entry_audit as sea
     predictions = pd.read_csv(directory / 'predictions.csv', low_memory=False)
     # The audit expresses the research profit rule (v3), kept for replay since the no-loss rule went live
-    # (Phase 12 A4); the live config's other settings and the live look-ahead window stay.
+    # (Phase 12 A4), and the audit's own market exclusions (sea.EXCLUDED_TODAY; the lists are Asian handicap only
+    # since 14 Dec 2026); the live config's other settings and the live look-ahead window stay.
     settings = {**v28.load_settings(), 'value_rule': v28.VALUE_RULE_LOCAL_RESEARCH_120,
+                'excluded_markets': sorted(sea.EXCLUDED_TODAY),
                 'shortlist_lookahead_hours': shortlist_window.DEFAULT_HOURS}
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')
