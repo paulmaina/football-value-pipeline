@@ -72,24 +72,30 @@ fail).
   Bet365 pre-match and closing prices (Pinnacle ends 15 Jan 2026, as in every file).
 - ClubElo: no league uses it (parked). ESPN: read live by the research and the Heads-up (`eng.2`); the offline C6R
   schedule backfill is a parked eight-league study and was not extended.
-- FotMob, 2023/24 onward: prepared, not run. Run locally as one continuous session from `fotmob_collector/`:
+- FotMob, 2023/24 onward: collected locally on 14 Dec 2026 as one continuous session from `fotmob_collector/`.
+  The common flags (`--data-dir`, `--max-requests`, `--delay` and the rest) belong to each subcommand, so they go
+  after it:
 
   ```bash
   for season in 2023/2024 2024/2025 2025/2026 2026/2027; do
-    python -m football_research.fotmob_research --data-dir data --max-requests 600 \
-      collect-league --league Championship --season "$season" --finished-only || break
+    python -m football_research.fotmob_research collect-league --league Championship --season "$season" \
+      --finished-only --data-dir data --max-requests 600 || break
   done
-  python -m football_research.fotmob_research --data-dir data seed-team-aliases
-  python -m football_research.fotmob_research --data-dir data export-features
-  python -m football_research.fotmob_research --data-dir data report --check --profile backfill
+  python -m football_research.fotmob_research seed-team-aliases --data-dir data
+  python -m football_research.fotmob_research export-features --from-store --data-dir data
+  python -m football_research.fotmob_research report --check --profile backfill --data-dir data
   ```
 
   Expected requests: one fixtures page per season (two if the first `?season=` spelling is refused), robots.txt
   once per command, and one page per finished match: 552 for each of the three complete seasons and about 250 of
   2026/27 by mid-December, about 1,920 in all (each season under its own 600 budget). At 1 to 2 seconds between
-  requests plus the response, about 65 to 95 minutes. Then commit the records, export, checkpoints, reports and
-  alias file as `publish_fotmob_data.py` would (or let the next weekly top-up publish nothing new). Until then the
-  Championship's C6S2 runs as `c6_fallback` (C6 with C6S2's fallback calibration), flagged on every forecast.
+  requests plus the response, about 65 to 95 minutes. Result: 1,921 stored records (records, index and
+  checkpoints committed to `main`); `seed-team-aliases` added the Championship clubs whose names match exactly, and
+  the ten former Championship clubs it could not match (Coventry, Huddersfield, Hull, Ipswich, Leicester, Luton,
+  Oxford, Plymouth, Rotherham, Sheffield Weds) were added as reviewed entries, so no team is unresolved; the export
+  `.football_cache/fotmob/Championship/` holds 557, 557, 555 and 252 matches (play-off matches included); the
+  backfill profile is met. With the export in place the Championship's C6S2 runs as C6S2 wherever both sides are
+  fresh (before it, every Championship forecast ran as `c6_fallback`, C6 with C6S2's fallback calibration).
 
 ## 3. Team identity
 

@@ -1,14 +1,14 @@
 # Football Research Data Coverage Report
 
-- Generated at (UTC): `2026-12-08T13:14:15Z`
+- Generated at (UTC): `2026-12-14T15:05:40Z`
 
 ## Collection Summary
 
 | Metric | Count |
 |---|---:|
-| Fixtures attempted | 10383 |
-| Fixtures stored | 10383 |
-| Successfully collected (complete) | 10383 |
+| Fixtures attempted | 12396 |
+| Fixtures stored | 12396 |
+| Successfully collected (complete) | 12396 |
 | Partially collected | 0 |
 | Collection failures | 0 |
 
@@ -16,26 +16,44 @@
 
 - Verdict: **MET** (the `backfill` profile's scope decides this run; every required field at 100.0% of the fixtures in its phase)
 - Coverage profile: `backfill`
-- current (upcoming and recent): NOT MET, 106 matches
-- backfill (history): MET, 10277 matches
+- current (upcoming and recent): NOT MET, 140 matches
+- backfill (history): MET, 12256 matches
 - Upcoming and recent: kickoff within the next 48 hours or within the last 7 days (both edges inside), judged by `current`: before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, not required, until the match is played.
 - History: every other stored match, judged by `backfill`: finished matches need identity, status, goals, xG, xGA and team statistics; everything else is reported, not required. A match not yet played needs only identity and status.
-- Fixtures by phase: pre-match `20`, post-match `10363`
+- Fixtures by phase: pre-match `15`, post-match `12381`
 
-### current (upcoming and recent): fixtures missing required fields (6; does not fail this run)
+### current (upcoming and recent): fixtures missing required fields (24; does not fail this run)
 
 | Fixture ID | Match | Phase | Kickoff (UTC) | Missing required fields |
 |---|---|---|---|---|
-| `6106241` | Bayern München-vs-Slavia Prague_Tue, Dec 8, 2026, 20:00 UTC | pre_match | 2026-12-08T20:00:00.000Z | head_to_head |
-| `6106329` | Villarreal-vs-Sabah FK_Tue, Dec 8, 2026, 17:45 UTC | pre_match | 2026-12-08T17:45:00.000Z | team_news, head_to_head |
-| `6106395` | Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC | pre_match | 2026-12-09T17:45:00.000Z | head_to_head |
-| `6106399` | VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC | pre_match | 2026-12-09T20:00:00.000Z | head_to_head |
-| `6106415` | Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC | pre_match | 2026-12-09T20:00:00.000Z | head_to_head |
-| `6106419` | Viking-vs-Feyenoord_Tue, Dec 8, 2026, 17:45 UTC | pre_match | 2026-12-08T17:45:00.000Z | head_to_head |
+| `5803026` | Lyon-vs-Marseille_Sun, Dec 13, 2026, 19:45 UTC | pre_match | 2026-12-13T19:45:00.000Z | team_news |
+| `5904830` | Gaziantep FK-vs-Beşiktaş_Mon, Dec 14, 2026, 17:00 UTC | pre_match | 2026-12-14T17:00:00.000Z | team_news |
+| `6106241` | Bayern München-vs-Slavia Prague_Tue, Dec 8, 2026, 20:00 UTC | post_match | 2026-12-08T20:00:00.000Z | head_to_head |
+| `6106329` | Villarreal-vs-Sabah FK_Tue, Dec 8, 2026, 17:45 UTC | post_match | 2026-12-08T17:45:00.000Z | head_to_head |
+| `6106395` | Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC | post_match | 2026-12-09T17:45:00.000Z | head_to_head |
+| `6106399` | VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC | post_match | 2026-12-09T20:00:00.000Z | head_to_head |
+| `6106415` | Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC | post_match | 2026-12-09T20:00:00.000Z | head_to_head |
+| `6106419` | Viking-vs-Feyenoord_Tue, Dec 8, 2026, 17:45 UTC | post_match | 2026-12-08T17:45:00.000Z | head_to_head |
+| `6112245` | Bayer Leverkusen-vs-Beşiktaş_Thu, Dec 10, 2026, 20:15 UTC | post_match | 2026-12-10T20:15:00.000Z | head_to_head |
+| `6112249` | Benfica-vs-OFI Crete_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112256` | Milan-vs-Sunderland_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112259` | Lyon-vs-Union St.Gilloise_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112264` | AZ Alkmaar-vs-Sturm Graz_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112273` | Real Sociedad-vs-Torreense_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112276` | Marseille-vs-Celta Vigo_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112307` | Rennes-vs-Dinamo Zagreb_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112319` | Lech Poznań-vs-Ferencváros_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112327` | AFC Bournemouth-vs-Viktoria Plzeň_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112334` | NK Celje-vs-Olympiacos_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112340` | Jagiellonia Białystok-vs-Crystal Palace_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112343` | Omonia Nicosia-vs-Celtic_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112362` | Hapoel Beer Sheva-vs-Juventus_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
+| `6112381` | Levski Sofia-vs-Lillestrøm_Thu, Dec 10, 2026, 20:00 UTC | post_match | 2026-12-10T20:00:00.000Z | head_to_head |
+| `6112385` | Ararat Armenia-vs-NEC Nijmegen_Thu, Dec 10, 2026, 17:45 UTC | post_match | 2026-12-10T17:45:00.000Z | head_to_head |
 
-### Information: history missing current-only fields (663 matches; never a failure)
+### Information: history missing current-only fields (689 matches; never a failure)
 
-- By field: `head_to_head` 662, `player_statistics` 1
+- By field: `head_to_head` 688, `player_statistics` 1
 - Most recent 25 listed:
 
 | Fixture ID | Match | Phase | Kickoff (UTC) | Missing current-only fields |
@@ -69,79 +87,53 @@
 ## Competitions
 
 - Mapped by FotMob number (parentLeagueId, else leagueId) to a league_registry key, never by name.
-- Stored records by league: Bundesliga `1026`, EPL `1280`, Eredivisie `1062`, LaLiga `1292`, Ligue1 `1035`, PrimeiraLiga `1034`, SerieA `1280`, SuperLig `1154`, UCL `611`, UEL `609`
+- Stored records by league: Bundesliga `1035`, Championship `1921`, EPL `1290`, Eredivisie `1070`, LaLiga `1302`, Ligue1 `1044`, PrimeiraLiga `1043`, SerieA `1290`, SuperLig `1163`, UCL `611`, UEL `627`
 - Unmapped records: `0`
-
-## Look-ahead Readiness (next 48 hours)
-
-- Forecast fixtures: `19`; ready `13`, missing fields `6`, not collected `0`
-
-| Kickoff (UTC) | League | Match | FotMob ID | State | Missing required fields |
-|---|---|---|---|---|---|
-| 2026-12-08T17:45:00Z | UEFA Champions League | Viking FK vs Feyenoord | `6106419` | missing fields | head_to_head |
-| 2026-12-08T17:45:00Z | UEFA Champions League | Villarreal vs Sabah FK | `6106329` | missing fields | team_news, head_to_head |
-| 2026-12-08T20:00:00Z | UEFA Champions League | AEK Athens vs Galatasaray | `6106403` | ready |  |
-| 2026-12-08T20:00:00Z | UEFA Champions League | AS Roma vs Sporting CP | `6106275` | ready |  |
-| 2026-12-08T20:00:00Z | UEFA Champions League | Aston Villa vs Paris Saint-Germain | `6106282` | ready |  |
-| 2026-12-08T20:00:00Z | UEFA Champions League | Barcelona vs Manchester City | `6106262` | ready |  |
-| 2026-12-08T20:00:00Z | UEFA Champions League | Bayern Munich vs Slavia Prague | `6106241` | missing fields | head_to_head |
-| 2026-12-08T20:00:00Z | UEFA Champions League | Manchester United vs RB Leipzig | `6106292` | ready |  |
-| 2026-12-08T20:00:00Z | UEFA Champions League | Napoli vs Club Brugge | `6106319` | ready |  |
-| 2026-12-09T17:45:00Z | UEFA Champions League | Real Betis vs Como | `6106301` | ready |  |
-| 2026-12-09T17:45:00Z | UEFA Champions League | ŠK Slovan Bratislava vs Shakhtar Donetsk | `6106395` | missing fields | head_to_head |
-| 2026-12-09T19:00:00Z | La Liga | Rayo Vallecano de Madrid vs Athletic Club | `5868088` | ready |  |
-| 2026-12-09T20:00:00Z | UEFA Champions League | Arsenal vs Real Madrid | `6106258` | ready |  |
-| 2026-12-09T20:00:00Z | UEFA Champions League | Borussia Dortmund vs Inter Milan | `6106270` | ready |  |
-| 2026-12-09T20:00:00Z | UEFA Champions League | LASK vs Fenerbahce | `6106407` | ready |  |
-| 2026-12-09T20:00:00Z | UEFA Champions League | Liverpool vs Porto | `6106247` | ready |  |
-| 2026-12-09T20:00:00Z | UEFA Champions League | PSV vs Atletico Madrid | `6106302` | ready |  |
-| 2026-12-09T20:00:00Z | UEFA Champions League | RC Lens vs Bodø/Glimt | `6106415` | missing fields | head_to_head |
-| 2026-12-09T20:00:00Z | UEFA Champions League | VfB Stuttgart vs Lille | `6106399` | missing fields | head_to_head |
 
 ## Key Feature Availability
 
 | Feature | Available | Applicable | Coverage | Requirement |
 |---|---:|---:|---:|---|
-| xG availability | 10363 | 10363 | 100.0% | met |
-| Injury availability | 10383 | 10383 | 100.0% | met |
-| Suspension availability | 10383 | 10383 | 100.0% | met |
-| Team news availability | 10382 | 10383 | 99.99% | NOT MET |
-| Form availability | 10383 | 10383 | 100.0% | met |
-| Team statistics availability | 10363 | 10363 | 100.0% | met |
-| Player statistics availability | 10362 | 10363 | 99.99% | met |
+| xG availability | 12381 | 12381 | 100.0% | met |
+| Injury availability | 12396 | 12396 | 100.0% | met |
+| Suspension availability | 12396 | 12396 | 100.0% | met |
+| Team news availability | 12394 | 12396 | 99.98% | NOT MET |
+| Form availability | 12396 | 12396 | 100.0% | met |
+| Team statistics availability | 12381 | 12381 | 100.0% | met |
+| Player statistics availability | 12380 | 12381 | 99.99% | met |
 
 ## Per-Field Coverage
 
 | Field | Present | Applicable | Coverage | Requirement |
 |---|---:|---:|---:|---|
-| `match_id` | 10383 | 10383 | 100.0% | met |
-| `league_name` | 10383 | 10383 | 100.0% | met |
-| `season` | 10383 | 10383 | 100.0% | met |
-| `kickoff_utc` | 10383 | 10383 | 100.0% | met |
-| `home_team` | 10383 | 10383 | 100.0% | met |
-| `away_team` | 10383 | 10383 | 100.0% | met |
-| `match_status` | 10383 | 10383 | 100.0% | met |
-| `team_form` | 10383 | 10383 | 100.0% | met |
-| `recent_results` | 10383 | 10383 | 100.0% | met |
-| `goals_scored_conceded` | 10383 | 10383 | 100.0% | met |
-| `xg_match` | 10363 | 10363 | 100.0% | met |
-| `xga_match` | 10363 | 10363 | 100.0% | met |
-| `team_statistics` | 10363 | 10363 | 100.0% | met |
-| `injuries_availability` | 10383 | 10383 | 100.0% | met |
-| `suspensions` | 10383 | 10383 | 100.0% | met |
-| `team_news` | 10382 | 10383 | 99.99% | NOT MET |
-| `lineups_formations` | 10383 | 10383 | 100.0% | met |
-| `player_statistics` | 10362 | 10363 | 99.99% | met |
-| `head_to_head` | 9715 | 10383 | 93.57% | NOT MET |
-| `weather_or_venue` | 10383 | 10383 | 100.0% | met |
+| `match_id` | 12396 | 12396 | 100.0% | met |
+| `league_name` | 12396 | 12396 | 100.0% | met |
+| `season` | 12396 | 12396 | 100.0% | met |
+| `kickoff_utc` | 12396 | 12396 | 100.0% | met |
+| `home_team` | 12396 | 12396 | 100.0% | met |
+| `away_team` | 12396 | 12396 | 100.0% | met |
+| `match_status` | 12396 | 12396 | 100.0% | met |
+| `team_form` | 12396 | 12396 | 100.0% | met |
+| `recent_results` | 12396 | 12396 | 100.0% | met |
+| `goals_scored_conceded` | 12396 | 12396 | 100.0% | met |
+| `xg_match` | 12381 | 12381 | 100.0% | met |
+| `xga_match` | 12381 | 12381 | 100.0% | met |
+| `team_statistics` | 12381 | 12381 | 100.0% | met |
+| `injuries_availability` | 12396 | 12396 | 100.0% | met |
+| `suspensions` | 12396 | 12396 | 100.0% | met |
+| `team_news` | 12394 | 12396 | 99.98% | NOT MET |
+| `lineups_formations` | 12396 | 12396 | 100.0% | met |
+| `player_statistics` | 12380 | 12381 | 99.99% | met |
+| `head_to_head` | 11686 | 12396 | 94.27% | NOT MET |
+| `weather_or_venue` | 12396 | 12396 | 100.0% | met |
 
 ## Data Freshness
 
 - Stale threshold: `12.0 hours`
-- Fresh records: `100`
-- Stale records: `10283`
+- Fresh records: `1921`
+- Stale records: `10475`
 - Oldest fetched timestamp: `2026-12-01T10:31:49Z`
-- Newest fetched timestamp: `2026-12-08T13:12:53Z`
+- Newest fetched timestamp: `2026-12-14T14:44:20Z`
 
 ## Collection Limitations
 
@@ -533,6 +525,558 @@
 | `4193908` | Luton Town-vs-Fulham_Sun, May 19, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4193909` | Manchester City-vs-West Ham United_Sun, May 19, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4193910` | Sheffield United-vs-Tottenham Hotspur_Sun, May 19, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202238` | Sheffield Wednesday-vs-Southampton_Fri, Aug 4, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202239` | Hull City-vs-Sheffield Wednesday_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202240` | Ipswich Town-vs-Stoke City_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202241` | Millwall-vs-Bristol City_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202242` | Preston North End-vs-Sunderland_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202243` | Rotherham United-vs-Blackburn Rovers_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202244` | Southampton-vs-Norwich City_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202245` | Watford-vs-Plymouth Argyle_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202246` | Blackburn Rovers-vs-Hull City_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202247` | Bristol City-vs-Birmingham City_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202248` | Huddersfield Town-vs-Leicester City_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202249` | Coventry City-vs-Middlesbrough_Sat, Aug 12, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202250` | Birmingham City-vs-Leeds United_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202251` | Blackburn Rovers-vs-West Bromwich Albion_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202252` | Bristol City-vs-Preston North End_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202253` | Middlesbrough-vs-Millwall_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202254` | Norwich City-vs-Hull City_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202255` | Plymouth Argyle-vs-Huddersfield Town_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202256` | Watford-vs-Queens Park Rangers_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202257` | Stoke City-vs-Rotherham United_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202258` | Leicester City-vs-Coventry City_Sun, Aug 6, 2023, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202259` | Sunderland-vs-Ipswich Town_Sun, Aug 6, 2023, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202260` | Leeds United-vs-West Bromwich Albion_Fri, Aug 18, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202261` | Middlesbrough-vs-Huddersfield Town_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202262` | Rotherham United-vs-Leicester City_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202263` | Southampton-vs-Queens Park Rangers_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202264` | Watford-vs-Blackburn Rovers_Sun, Aug 27, 2023, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202265` | West Bromwich Albion-vs-Middlesbrough_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202266` | Birmingham City-vs-Millwall_Sat, Sep 2, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202267` | Coventry City-vs-Watford_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202268` | Leeds United-vs-Sheffield Wednesday_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202269` | Leicester City-vs-Hull City_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202270` | Middlesbrough-vs-Queens Park Rangers_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202271` | Plymouth Argyle-vs-Blackburn Rovers_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202272` | Millwall-vs-Stoke City_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202273` | Ipswich Town-vs-Leeds United_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202274` | Norwich City-vs-Millwall_Sun, Aug 20, 2023, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202275` | Plymouth Argyle-vs-Southampton_Sat, Aug 19, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202276` | Queens Park Rangers-vs-Ipswich Town_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202277` | Sheffield Wednesday-vs-Preston North End_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202278` | Stoke City-vs-Watford_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202279` | Sunderland-vs-Rotherham United_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202280` | Birmingham City-vs-Plymouth Argyle_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202281` | Coventry City-vs-Sunderland_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202282` | Huddersfield Town-vs-Norwich City_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202283` | Hull City-vs-Bristol City_Fri, Aug 25, 2023, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202284` | Rotherham United-vs-Norwich City_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202285` | Stoke City-vs-Preston North End_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202286` | Southampton-vs-Ipswich Town_Tue, Sep 19, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202287` | Sheffield Wednesday-vs-Middlesbrough_Tue, Sep 19, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202288` | Preston North End-vs-Birmingham City_Tue, Sep 19, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202289` | Bristol City-vs-Plymouth Argyle_Tue, Sep 19, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202290` | Watford-vs-Birmingham City_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202291` | Southampton-vs-Leicester City_Fri, Sep 15, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202292` | Sheffield Wednesday-vs-Ipswich Town_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202293` | Queens Park Rangers-vs-Sunderland_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202294` | Preston North End-vs-Plymouth Argyle_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202295` | Norwich City-vs-Stoke City_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202296` | Millwall-vs-Leeds United_Sun, Sep 17, 2023, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202297` | Hull City-vs-Coventry City_Fri, Sep 15, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202298` | Huddersfield Town-vs-Rotherham United_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202299` | Bristol City-vs-West Bromwich Albion_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202300` | Blackburn Rovers-vs-Middlesbrough_Sat, Sep 16, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202301` | West Bromwich Albion-vs-Huddersfield Town_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202302` | Sunderland-vs-Southampton_Sat, Sep 2, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202303` | Blackburn Rovers-vs-Sunderland_Wed, Sep 20, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202304` | Huddersfield Town-vs-Stoke City_Wed, Sep 20, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202305` | Huddersfield Town-vs-Ipswich Town_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202306` | Hull City-vs-Plymouth Argyle_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202307` | Norwich City-vs-Birmingham City_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202308` | Preston North End-vs-West Bromwich Albion_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202309` | Queens Park Rangers-vs-Coventry City_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202310` | Sheffield Wednesday-vs-Sunderland_Fri, Sep 29, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202311` | Southampton-vs-Leeds United_Sat, Sep 30, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202312` | Watford-vs-Middlesbrough_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202313` | Birmingham City-vs-Huddersfield Town_Tue, Oct 3, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202314` | Ipswich Town-vs-Hull City_Tue, Oct 3, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202315` | Plymouth Argyle-vs-Millwall_Tue, Oct 3, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202316` | Stoke City-vs-Southampton_Tue, Oct 3, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202317` | West Bromwich Albion-vs-Sheffield Wednesday_Tue, Oct 3, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202318` | Bristol City-vs-Stoke City_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202319` | Blackburn Rovers-vs-Leicester City_Sun, Oct 1, 2023, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202320` | West Bromwich Albion-vs-Millwall_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202321` | Hull City-vs-Leeds United_Wed, Sep 20, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202322` | Millwall-vs-Rotherham United_Wed, Sep 20, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202323` | Norwich City-vs-Leicester City_Wed, Sep 20, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202324` | Watford-vs-West Bromwich Albion_Wed, Sep 20, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202325` | Birmingham City-vs-Queens Park Rangers_Fri, Sep 22, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202326` | Coventry City-vs-Huddersfield Town_Mon, Sep 25, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202327` | Ipswich Town-vs-Blackburn Rovers_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202328` | Leeds United-vs-Watford_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202329` | Leicester City-vs-Bristol City_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202330` | Middlesbrough-vs-Southampton_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202331` | Plymouth Argyle-vs-Norwich City_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202332` | Rotherham United-vs-Preston North End_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202333` | Stoke City-vs-Hull City_Sun, Sep 24, 2023, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202334` | Coventry City-vs-Blackburn Rovers_Wed, Oct 4, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202335` | Leeds United-vs-Queens Park Rangers_Wed, Oct 4, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202336` | Leicester City-vs-Stoke City_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202337` | Leeds United-vs-Bristol City_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202338` | Ipswich Town-vs-Preston North End_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202339` | Coventry City-vs-Norwich City_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202340` | Birmingham City-vs-West Bromwich Albion_Fri, Oct 6, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202341` | Sunderland-vs-Watford_Wed, Oct 4, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202342` | Rotherham United-vs-Bristol City_Wed, Oct 4, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202343` | Leicester City-vs-Preston North End_Wed, Oct 4, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202344` | Millwall-vs-Hull City_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202345` | Queens Park Rangers-vs-Blackburn Rovers_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202346` | Middlesbrough-vs-Stoke City_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202347` | Leeds United-vs-Huddersfield Town_Sat, Oct 28, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202348` | Ipswich Town-vs-Plymouth Argyle_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202349` | Hull City-vs-Preston North End_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202350` | Coventry City-vs-West Bromwich Albion_Mon, Oct 30, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202351` | Stoke City-vs-Leeds United_Wed, Oct 25, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202352` | Rotherham United-vs-Coventry City_Wed, Oct 25, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202353` | Preston North End-vs-Southampton_Wed, Oct 25, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202354` | Queens Park Rangers-vs-Leicester City_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202355` | Sheffield Wednesday-vs-Rotherham United_Sun, Oct 29, 2023, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202356` | Millwall-vs-Southampton_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202357` | Leicester City-vs-Leeds United_Fri, Nov 3, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202358` | Huddersfield Town-vs-Watford_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202359` | Bristol City-vs-Sheffield Wednesday_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202360` | Birmingham City-vs-Ipswich Town_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202361` | Watford-vs-Millwall_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202362` | Sunderland-vs-Norwich City_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202363` | Southampton-vs-Birmingham City_Sat, Oct 28, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202364` | Plymouth Argyle-vs-Sheffield Wednesday_Wed, Oct 25, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202365` | Bristol City-vs-Ipswich Town_Wed, Oct 25, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202366` | Norwich City-vs-Leeds United_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202367` | Middlesbrough-vs-Birmingham City_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202368` | Hull City-vs-Southampton_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202369` | Huddersfield Town-vs-Queens Park Rangers_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202370` | Bristol City-vs-Coventry City_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202371` | Sunderland-vs-Middlesbrough_Sat, Oct 7, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202372` | Southampton-vs-Rotherham United_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202373` | Sheffield Wednesday-vs-Huddersfield Town_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202374` | Preston North End-vs-Millwall_Sat, Oct 21, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202375` | Rotherham United-vs-Ipswich Town_Tue, Nov 7, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202376` | Birmingham City-vs-Hull City_Wed, Oct 25, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202377` | West Bromwich Albion-vs-Queens Park Rangers_Tue, Oct 24, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202378` | Norwich City-vs-Middlesbrough_Tue, Oct 24, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202379` | Millwall-vs-Blackburn Rovers_Tue, Oct 24, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202380` | Leicester City-vs-Sunderland_Tue, Oct 24, 2023, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202381` | West Bromwich Albion-vs-Plymouth Argyle_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202382` | Watford-vs-Sheffield Wednesday_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202383` | Stoke City-vs-Sunderland_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202384` | Norwich City-vs-Blackburn Rovers_Sun, Nov 5, 2023, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202385` | Plymouth Argyle-vs-Sunderland_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202386` | Hull City-vs-Huddersfield Town_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202387` | Coventry City-vs-Stoke City_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202388` | Blackburn Rovers-vs-Preston North End_Fri, Nov 10, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202389` | Swansea City-vs-Sunderland_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202390` | Stoke City-vs-Cardiff City_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202391` | Cardiff City-vs-Bristol City_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202392` | Blackburn Rovers-vs-Swansea City_Sat, Oct 28, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202393` | Swansea City-vs-Watford_Tue, Oct 24, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202394` | Huddersfield Town-vs-Cardiff City_Tue, Oct 24, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202395` | Swansea City-vs-Leicester City_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202396` | Leeds United-vs-Plymouth Argyle_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202397` | Middlesbrough-vs-Leicester City_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202398` | Queens Park Rangers-vs-Bristol City_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202399` | Norwich City-vs-Queens Park Rangers_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202400` | Millwall-vs-Coventry City_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202401` | Leicester City-vs-Watford_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202402` | Huddersfield Town-vs-Southampton_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202403` | Bristol City-vs-Middlesbrough_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202404` | Birmingham City-vs-Sheffield Wednesday_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202405` | Watford-vs-Rotherham United_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202406` | Sunderland-vs-Birmingham City_Sat, Nov 11, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202407` | Southampton-vs-West Bromwich Albion_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202408` | Sheffield Wednesday-vs-Millwall_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202409` | Blackburn Rovers-vs-Cardiff City_Sat, Oct 21, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202410` | Plymouth Argyle-vs-Swansea City_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202411` | Cardiff City-vs-Sheffield Wednesday_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202412` | Swansea City-vs-Coventry City_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202413` | Leicester City-vs-Cardiff City_Sat, Aug 19, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202414` | West Bromwich Albion-vs-Swansea City_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202415` | Cardiff City-vs-Queens Park Rangers_Sat, Aug 12, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202416` | Leeds United-vs-Cardiff City_Sun, Aug 6, 2023, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202417` | Swansea City-vs-Birmingham City_Sat, Aug 5, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202418` | West Bromwich Albion-vs-Hull City_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202419` | Rotherham United-vs-Queens Park Rangers_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202420` | Preston North End-vs-Coventry City_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202421` | Preston North End-vs-Swansea City_Sat, Aug 26, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202422` | Ipswich Town-vs-Cardiff City_Sat, Sep 2, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202423` | Swansea City-vs-Bristol City_Sat, Sep 2, 2023, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202424` | Cardiff City-vs-Watford_Sat, Oct 7, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202425` | Swansea City-vs-Norwich City_Wed, Oct 4, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202426` | Middlesbrough-vs-Cardiff City_Tue, Oct 3, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202427` | Millwall-vs-Swansea City_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202428` | Cardiff City-vs-Rotherham United_Sat, Sep 30, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202429` | Swansea City-vs-Sheffield Wednesday_Sat, Sep 23, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202430` | Sunderland-vs-Cardiff City_Sun, Sep 24, 2023, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202431` | Queens Park Rangers-vs-Swansea City_Tue, Sep 19, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202432` | Cardiff City-vs-Coventry City_Tue, Sep 19, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202433` | Cardiff City-vs-Swansea City_Sat, Sep 16, 2023, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202434` | Plymouth Argyle-vs-Middlesbrough_Sat, Nov 4, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202435` | Sunderland-vs-Leeds United_Tue, Dec 12, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202436` | Preston North End-vs-Queens Park Rangers_Fri, Dec 1, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202437` | Sheffield Wednesday-vs-Blackburn Rovers_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202438` | West Bromwich Albion-vs-Leicester City_Sat, Dec 2, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202439` | Blackburn Rovers-vs-Leeds United_Sat, Dec 9, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202440` | Coventry City-vs-Birmingham City_Fri, Dec 8, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202441` | Huddersfield Town-vs-Bristol City_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202442` | Leicester City-vs-Plymouth Argyle_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202443` | Middlesbrough-vs-Ipswich Town_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202444` | Norwich City-vs-Preston North End_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202445` | Queens Park Rangers-vs-Hull City_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202446` | Stoke City-vs-Sheffield Wednesday_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202447` | Sunderland-vs-West Bromwich Albion_Sat, Dec 9, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202448` | Watford-vs-Southampton_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202449` | Blackburn Rovers-vs-Bristol City_Tue, Dec 12, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202450` | Huddersfield Town-vs-Preston North End_Tue, Dec 12, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202451` | Rotherham United-vs-West Bromwich Albion_Tue, Dec 12, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202452` | Plymouth Argyle-vs-Stoke City_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202453` | Millwall-vs-Sunderland_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202454` | Leeds United-vs-Middlesbrough_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202455` | Rotherham United-vs-Leeds United_Fri, Nov 24, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202456` | Stoke City-vs-Blackburn Rovers_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202457` | West Bromwich Albion-vs-Ipswich Town_Sat, Nov 25, 2023, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202458` | Coventry City-vs-Plymouth Argyle_Tue, Nov 28, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202459` | Hull City-vs-Rotherham United_Tue, Nov 28, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202460` | Middlesbrough-vs-Preston North End_Tue, Nov 28, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202461` | Queens Park Rangers-vs-Stoke City_Tue, Nov 28, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202462` | Watford-vs-Norwich City_Tue, Nov 28, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202463` | Blackburn Rovers-vs-Birmingham City_Wed, Nov 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202464` | Ipswich Town-vs-Millwall_Wed, Nov 29, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202465` | Ipswich Town-vs-Coventry City_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202466` | Hull City-vs-Watford_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202467` | Bristol City-vs-Norwich City_Sun, Dec 3, 2023, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202468` | Birmingham City-vs-Rotherham United_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202469` | Sunderland-vs-Huddersfield Town_Wed, Nov 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202470` | Southampton-vs-Bristol City_Wed, Nov 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202471` | Sheffield Wednesday-vs-Leicester City_Wed, Nov 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202472` | Plymouth Argyle-vs-Rotherham United_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202473` | Millwall-vs-Huddersfield Town_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202474` | Leeds United-vs-Coventry City_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202475` | Ipswich Town-vs-Norwich City_Sat, Dec 16, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202476` | Bristol City-vs-Sunderland_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202477` | Birmingham City-vs-Leicester City_Mon, Dec 18, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202478` | Queens Park Rangers-vs-Plymouth Argyle_Wed, Dec 13, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202479` | Norwich City-vs-Sheffield Wednesday_Wed, Dec 13, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202480` | Middlesbrough-vs-Hull City_Wed, Dec 13, 2023, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202481` | Leicester City-vs-Millwall_Wed, Dec 13, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202482` | Coventry City-vs-Southampton_Wed, Dec 13, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202483` | Watford-vs-Ipswich Town_Tue, Dec 12, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202484` | Preston North End-vs-Watford_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202485` | Sheffield Wednesday-vs-Queens Park Rangers_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202486` | Huddersfield Town-vs-Blackburn Rovers_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202487` | Hull City-vs-Sunderland_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202488` | Ipswich Town-vs-Leicester City_Tue, Dec 26, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202489` | Millwall-vs-Queens Park Rangers_Tue, Dec 26, 2023, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202490` | Preston North End-vs-Leeds United_Tue, Dec 26, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202491` | Rotherham United-vs-Middlesbrough_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202492` | Watford-vs-Bristol City_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202493` | West Bromwich Albion-vs-Norwich City_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202494` | Birmingham City-vs-Bristol City_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202495` | Huddersfield Town-vs-Middlesbrough_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202496` | Hull City-vs-Blackburn Rovers_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202497` | Ipswich Town-vs-Queens Park Rangers_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202498` | Coventry City-vs-Sheffield Wednesday_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202499` | Birmingham City-vs-Stoke City_Tue, Dec 26, 2023, 17:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202500` | Southampton-vs-Blackburn Rovers_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4202501` | West Bromwich Albion-vs-Stoke City_Sun, Dec 17, 2023, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202502` | Blackburn Rovers-vs-Watford_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202503` | Bristol City-vs-Hull City_Fri, Dec 22, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202504` | Leeds United-vs-Ipswich Town_Sat, Dec 23, 2023, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202505` | Leicester City-vs-Rotherham United_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202506` | Middlesbrough-vs-West Bromwich Albion_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202507` | Norwich City-vs-Huddersfield Town_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202508` | Plymouth Argyle-vs-Birmingham City_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202509` | Queens Park Rangers-vs-Southampton_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202510` | Stoke City-vs-Millwall_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202511` | Sunderland-vs-Coventry City_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202512` | Millwall-vs-Norwich City_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202513` | Preston North End-vs-Sheffield Wednesday_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202514` | Sheffield Wednesday-vs-Hull City_Mon, Jan 1, 2024, 17:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202515` | Stoke City-vs-Ipswich Town_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202516` | Sunderland-vs-Preston North End_Mon, Jan 1, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202517` | Coventry City-vs-Leicester City_Sat, Jan 13, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202518` | Huddersfield Town-vs-Plymouth Argyle_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202519` | Hull City-vs-Norwich City_Fri, Jan 12, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202520` | Ipswich Town-vs-Sunderland_Sat, Jan 13, 2024, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202521` | Millwall-vs-Middlesbrough_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202522` | Preston North End-vs-Bristol City_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202523` | Plymouth Argyle-vs-Watford_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202524` | Norwich City-vs-Southampton_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202525` | Rotherham United-vs-Sunderland_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202526` | Southampton-vs-Plymouth Argyle_Fri, Dec 29, 2023, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202527` | Watford-vs-Stoke City_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202528` | West Bromwich Albion-vs-Leeds United_Fri, Dec 29, 2023, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202529` | Blackburn Rovers-vs-Rotherham United_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202530` | Bristol City-vs-Millwall_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202531` | Leeds United-vs-Birmingham City_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202532` | Leicester City-vs-Huddersfield Town_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202533` | Middlesbrough-vs-Coventry City_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202534` | Rotherham United-vs-Stoke City_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202535` | Southampton-vs-Sheffield Wednesday_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202536` | Millwall-vs-Preston North End_Sat, Jan 27, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202537` | Leeds United-vs-Norwich City_Wed, Jan 24, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202538` | Ipswich Town-vs-Rotherham United_Tue, Feb 20, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202539` | Coventry City-vs-Bristol City_Tue, Jan 30, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202540` | Birmingham City-vs-Middlesbrough_Tue, Mar 12, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202541` | Sunderland-vs-Hull City_Fri, Jan 19, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202542` | Stoke City-vs-Birmingham City_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202543` | Sheffield Wednesday-vs-Coventry City_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202544` | Queens Park Rangers-vs-Millwall_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202545` | Norwich City-vs-West Bromwich Albion_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202546` | Queens Park Rangers-vs-Watford_Sun, Jan 14, 2024, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202547` | West Bromwich Albion-vs-Blackburn Rovers_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202548` | Blackburn Rovers-vs-Huddersfield Town_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202549` | Bristol City-vs-Watford_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202550` | Leeds United-vs-Preston North End_Sun, Jan 21, 2024, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202551` | Leicester City-vs-Ipswich Town_Mon, Jan 22, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202552` | Middlesbrough-vs-Rotherham United_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202553` | Swansea City-vs-Huddersfield Town_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202554` | Southampton-vs-Cardiff City_Sat, Dec 2, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202555` | Leeds United-vs-Swansea City_Wed, Nov 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202556` | Cardiff City-vs-West Bromwich Albion_Tue, Nov 28, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202557` | Swansea City-vs-Hull City_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202558` | Preston North End-vs-Cardiff City_Sat, Nov 25, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202559` | Cardiff City-vs-Millwall_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202560` | Rotherham United-vs-Swansea City_Sat, Dec 9, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202561` | Stoke City-vs-Swansea City_Tue, Dec 12, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202562` | Cardiff City-vs-Birmingham City_Wed, Dec 13, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202563` | Hull City-vs-Cardiff City_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202564` | Swansea City-vs-Middlesbrough_Sat, Dec 16, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202565` | Sheffield Wednesday-vs-Cardiff City_Sat, Dec 23, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202566` | Swansea City-vs-Preston North End_Fri, Dec 22, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202567` | Cardiff City-vs-Plymouth Argyle_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202568` | Ipswich Town-vs-Swansea City_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202569` | Cardiff City-vs-Norwich City_Sat, Nov 11, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202570` | Queens Park Rangers-vs-Huddersfield Town_Sun, Jan 28, 2024, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202571` | Sheffield Wednesday-vs-Watford_Wed, Jan 31, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202572` | Southampton-vs-Hull City_Tue, Feb 20, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202573` | Sunderland-vs-Stoke City_Sat, Jan 27, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202574` | Blackburn Rovers-vs-Queens Park Rangers_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202575` | Bristol City-vs-Leeds United_Fri, Feb 2, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202576` | Huddersfield Town-vs-Sheffield Wednesday_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202577` | Hull City-vs-Millwall_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202578` | Middlesbrough-vs-Sunderland_Sun, Feb 4, 2024, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202579` | Norwich City-vs-Coventry City_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202580` | Preston North End-vs-Ipswich Town_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202581` | Rotherham United-vs-Southampton_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202582` | Stoke City-vs-Leicester City_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202583` | West Bromwich Albion-vs-Birmingham City_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202584` | Plymouth Argyle-vs-West Bromwich Albion_Tue, Feb 20, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202585` | Southampton-vs-Swansea City_Tue, Dec 26, 2023, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202586` | Cardiff City-vs-Leeds United_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202587` | Birmingham City-vs-Swansea City_Sat, Jan 13, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202588` | Swansea City-vs-West Bromwich Albion_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202589` | Queens Park Rangers-vs-Cardiff City_Mon, Jan 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202590` | Coventry City-vs-Swansea City_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202591` | Cardiff City-vs-Leicester City_Fri, Dec 29, 2023, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202592` | Plymouth Argyle-vs-Leeds United_Sat, Feb 17, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202593` | Millwall-vs-Sheffield Wednesday_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202594` | Leicester City-vs-Middlesbrough_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202595` | Huddersfield Town-vs-Hull City_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202596` | Bristol City-vs-Queens Park Rangers_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202597` | Birmingham City-vs-Sunderland_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202598` | Stoke City-vs-Queens Park Rangers_Wed, Feb 14, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202599` | Preston North End-vs-Middlesbrough_Wed, Feb 14, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202600` | Plymouth Argyle-vs-Coventry City_Wed, Feb 14, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202601` | Preston North End-vs-Blackburn Rovers_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202602` | Rotherham United-vs-Watford_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202603` | Queens Park Rangers-vs-Rotherham United_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202604` | Middlesbrough-vs-Plymouth Argyle_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202605` | Leeds United-vs-Leicester City_Fri, Feb 23, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202606` | Ipswich Town-vs-Birmingham City_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202607` | Hull City-vs-West Bromwich Albion_Sat, Feb 24, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202608` | Coventry City-vs-Preston North End_Fri, Feb 23, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202609` | Blackburn Rovers-vs-Norwich City_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202610` | West Bromwich Albion-vs-Southampton_Fri, Feb 16, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202611` | Stoke City-vs-Coventry City_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202612` | Millwall-vs-Ipswich Town_Wed, Feb 14, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202613` | Huddersfield Town-vs-Sunderland_Wed, Feb 14, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202614` | Rotherham United-vs-Hull City_Tue, Feb 13, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202615` | Ipswich Town-vs-West Bromwich Albion_Sat, Feb 10, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202616` | Coventry City-vs-Millwall_Sun, Feb 11, 2024, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202617` | Blackburn Rovers-vs-Stoke City_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202618` | Watford-vs-Cardiff City_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202619` | Swansea City-vs-Plymouth Argyle_Sat, Feb 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202620` | Leicester City-vs-Swansea City_Tue, Jan 30, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202621` | Cardiff City-vs-Blackburn Rovers_Tue, Feb 20, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202622` | Swansea City-vs-Southampton_Sat, Jan 20, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202623` | Leeds United-vs-Rotherham United_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202624` | Middlesbrough-vs-Bristol City_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202625` | Queens Park Rangers-vs-Norwich City_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202626` | Norwich City-vs-Watford_Tue, Feb 13, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202627` | Leicester City-vs-Sheffield Wednesday_Tue, Feb 13, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202628` | Bristol City-vs-Southampton_Tue, Feb 13, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202629` | Birmingham City-vs-Blackburn Rovers_Tue, Feb 13, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202630` | Watford-vs-Leicester City_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202631` | Sunderland-vs-Plymouth Argyle_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202632` | Southampton-vs-Huddersfield Town_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202633` | Sheffield Wednesday-vs-Birmingham City_Fri, Feb 9, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202634` | Plymouth Argyle-vs-Cardiff City_Sat, Jan 20, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202635` | Plymouth Argyle-vs-Preston North End_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202636` | Preston North End-vs-Stoke City_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202637` | Norwich City-vs-Rotherham United_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202638` | Millwall-vs-Birmingham City_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202639` | Hull City-vs-Leicester City_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202640` | Huddersfield Town-vs-West Bromwich Albion_Sun, Mar 10, 2024, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202641` | Blackburn Rovers-vs-Plymouth Argyle_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202642` | Southampton-vs-Preston North End_Tue, Apr 16, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202643` | Sheffield Wednesday-vs-Plymouth Argyle_Tue, Mar 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202644` | Queens Park Rangers-vs-Middlesbrough_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202645` | Sheffield Wednesday-vs-Leeds United_Fri, Mar 8, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202646` | Middlesbrough-vs-Blackburn Rovers_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202647` | Leicester City-vs-Southampton_Tue, Apr 23, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202648` | Leeds United-vs-Millwall_Sun, Mar 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202649` | Ipswich Town-vs-Sheffield Wednesday_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202650` | Coventry City-vs-Hull City_Wed, Apr 24, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202651` | Birmingham City-vs-Watford_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202652` | Watford-vs-Coventry City_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202653` | Southampton-vs-Sunderland_Sat, Mar 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202654` | Queens Park Rangers-vs-West Bromwich Albion_Wed, Mar 6, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202655` | Middlesbrough-vs-Norwich City_Wed, Mar 6, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202656` | Norwich City-vs-Sunderland_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202657` | Millwall-vs-Watford_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202658` | Leicester City-vs-Queens Park Rangers_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202659` | Huddersfield Town-vs-Leeds United_Sat, Mar 2, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202660` | Birmingham City-vs-Southampton_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202661` | Watford-vs-Huddersfield Town_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202662` | Southampton-vs-Millwall_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202663` | Sheffield Wednesday-vs-Bristol City_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202664` | Plymouth Argyle-vs-Ipswich Town_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202665` | Preston North End-vs-Hull City_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202666` | Rotherham United-vs-Sheffield Wednesday_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202667` | Sunderland-vs-Leicester City_Tue, Mar 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202668` | Leeds United-vs-Stoke City_Tue, Mar 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202669` | Ipswich Town-vs-Bristol City_Tue, Mar 5, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202670` | Hull City-vs-Birmingham City_Tue, Mar 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202671` | Coventry City-vs-Rotherham United_Tue, Mar 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202672` | Blackburn Rovers-vs-Millwall_Tue, Mar 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202673` | West Bromwich Albion-vs-Coventry City_Fri, Mar 1, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202674` | Stoke City-vs-Middlesbrough_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202675` | Millwall-vs-West Bromwich Albion_Fri, Mar 29, 2024, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202676` | Hull City-vs-Stoke City_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202677` | Huddersfield Town-vs-Coventry City_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202678` | Bristol City-vs-Leicester City_Fri, Mar 29, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202679` | Blackburn Rovers-vs-Ipswich Town_Fri, Mar 29, 2024, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202680` | West Bromwich Albion-vs-Bristol City_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202681` | Sunderland-vs-Queens Park Rangers_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202682` | Stoke City-vs-Norwich City_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202683` | Rotherham United-vs-Huddersfield Town_Sat, Mar 16, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202684` | Norwich City-vs-Plymouth Argyle_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202685` | Preston North End-vs-Huddersfield Town_Tue, Apr 9, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202686` | Coventry City-vs-Leeds United_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202687` | Huddersfield Town-vs-Millwall_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202688` | Leicester City-vs-Birmingham City_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202689` | Norwich City-vs-Ipswich Town_Sat, Apr 6, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202690` | Queens Park Rangers-vs-Sheffield Wednesday_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202691` | Rotherham United-vs-Plymouth Argyle_Fri, Apr 5, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202692` | Stoke City-vs-West Bromwich Albion_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202693` | Sunderland-vs-Bristol City_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202694` | Watford-vs-Preston North End_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202695` | Leeds United-vs-Sunderland_Tue, Apr 9, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202696` | Millwall-vs-Leicester City_Tue, Apr 9, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202697` | Plymouth Argyle-vs-Queens Park Rangers_Tue, Apr 9, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202698` | Blackburn Rovers-vs-Southampton_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202699` | West Bromwich Albion-vs-Watford_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202700` | Preston North End-vs-Rotherham United_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202701` | Queens Park Rangers-vs-Birmingham City_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202702` | Southampton-vs-Middlesbrough_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202703` | Watford-vs-Leeds United_Fri, Mar 29, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202704` | Birmingham City-vs-Preston North End_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202705` | Ipswich Town-vs-Southampton_Mon, Apr 1, 2024, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202706` | Leeds United-vs-Hull City_Mon, Apr 1, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202707` | Leicester City-vs-Norwich City_Mon, Apr 1, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202708` | Sunderland-vs-Blackburn Rovers_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202709` | Stoke City-vs-Huddersfield Town_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202710` | Rotherham United-vs-Millwall_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202711` | Plymouth Argyle-vs-Bristol City_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202712` | Middlesbrough-vs-Sheffield Wednesday_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202713` | Preston North End-vs-Norwich City_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202714` | Sheffield Wednesday-vs-Stoke City_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202715` | Southampton-vs-Watford_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202716` | West Bromwich Albion-vs-Sunderland_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202717` | Blackburn Rovers-vs-Sheffield Wednesday_Sun, Apr 21, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202718` | Coventry City-vs-Ipswich Town_Tue, Apr 30, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202719` | Leicester City-vs-West Bromwich Albion_Sat, Apr 20, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202720` | Middlesbrough-vs-Leeds United_Mon, Apr 22, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202721` | Norwich City-vs-Bristol City_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202722` | Plymouth Argyle-vs-Leicester City_Fri, Apr 12, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202723` | Leeds United-vs-Blackburn Rovers_Sat, Apr 13, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202724` | Ipswich Town-vs-Middlesbrough_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202725` | Sheffield Wednesday-vs-Norwich City_Tue, Apr 9, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202726` | Southampton-vs-Coventry City_Tue, Apr 9, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202727` | Bristol City-vs-Blackburn Rovers_Wed, Apr 10, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202728` | Hull City-vs-Middlesbrough_Wed, Apr 10, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202729` | Ipswich Town-vs-Watford_Wed, Apr 10, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202730` | West Bromwich Albion-vs-Rotherham United_Wed, Apr 10, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202731` | Birmingham City-vs-Coventry City_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202732` | Bristol City-vs-Huddersfield Town_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202733` | Hull City-vs-Queens Park Rangers_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202734` | Queens Park Rangers-vs-Preston North End_Sat, Apr 20, 2024, 16:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202735` | Rotherham United-vs-Birmingham City_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202736` | Birmingham City-vs-Norwich City_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202737` | Watford-vs-Sunderland_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202738` | Southampton-vs-Stoke City_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202739` | Sheffield Wednesday-vs-West Bromwich Albion_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202740` | Queens Park Rangers-vs-Leeds United_Fri, Apr 26, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202741` | Preston North End-vs-Leicester City_Mon, Apr 29, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202742` | Millwall-vs-Plymouth Argyle_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202743` | Hull City-vs-Ipswich Town_Sat, Apr 27, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202744` | Stoke City-vs-Plymouth Argyle_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202745` | Sunderland-vs-Millwall_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202746` | Watford-vs-Hull City_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202747` | Blackburn Rovers-vs-Coventry City_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202748` | Bristol City-vs-Rotherham United_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202749` | Huddersfield Town-vs-Birmingham City_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202750` | Sheffield Wednesday-vs-Swansea City_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202751` | Cardiff City-vs-Sunderland_Fri, Mar 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202752` | Swansea City-vs-Cardiff City_Sat, Mar 16, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202753` | Cardiff City-vs-Ipswich Town_Sat, Mar 9, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202754` | Bristol City-vs-Swansea City_Sun, Mar 10, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202755` | Watford-vs-Swansea City_Wed, Mar 6, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202756` | Cardiff City-vs-Huddersfield Town_Wed, Mar 6, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202757` | Coventry City-vs-Cardiff City_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202758` | Swansea City-vs-Queens Park Rangers_Mon, Apr 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202759` | Cardiff City-vs-Hull City_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202760` | Middlesbrough-vs-Swansea City_Sat, Apr 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202761` | Birmingham City-vs-Cardiff City_Wed, Apr 10, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202762` | Swansea City-vs-Stoke City_Wed, Apr 10, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202763` | Millwall-vs-Cardiff City_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202764` | Swansea City-vs-Rotherham United_Sat, Apr 13, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202765` | Cardiff City-vs-Southampton_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202766` | Swansea City-vs-Blackburn Rovers_Sat, Mar 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202767` | Bristol City-vs-Cardiff City_Sat, Mar 2, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202768` | Sunderland-vs-Swansea City_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202769` | Ipswich Town-vs-Huddersfield Town_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202770` | Leeds United-vs-Southampton_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202771` | Leicester City-vs-Blackburn Rovers_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202772` | Middlesbrough-vs-Watford_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202773` | Plymouth Argyle-vs-Hull City_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202774` | Stoke City-vs-Bristol City_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202775` | Sunderland-vs-Sheffield Wednesday_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202776` | West Bromwich Albion-vs-Preston North End_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202777` | Cardiff City-vs-Preston North End_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202778` | Hull City-vs-Swansea City_Sat, Feb 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202779` | Swansea City-vs-Leeds United_Tue, Feb 13, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202780` | West Bromwich Albion-vs-Cardiff City_Tue, Feb 13, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202781` | Norwich City-vs-Cardiff City_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202782` | Swansea City-vs-Ipswich Town_Sat, Feb 17, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202783` | Cardiff City-vs-Stoke City_Sat, Feb 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202784` | Coventry City-vs-Queens Park Rangers_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202785` | Huddersfield Town-vs-Swansea City_Sat, Apr 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202786` | Cardiff City-vs-Middlesbrough_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202787` | Norwich City-vs-Swansea City_Sat, Apr 27, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202788` | Rotherham United-vs-Cardiff City_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4202789` | Swansea City-vs-Millwall_Sat, May 4, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4205343` | Almeria-vs-Rayo Vallecano_Fri, Aug 11, 2023, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4205344` | Athletic Club-vs-Real Madrid_Sat, Aug 12, 2023, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4205345` | Atletico Madrid-vs-Granada_Mon, Aug 14, 2023, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -3164,6 +3708,11 @@
 | `4446411` | Roma-vs-Bayer Leverkusen_Thu, May 2, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4446412` | Bayer Leverkusen-vs-Roma_Thu, May 9, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4446413` | Atalanta-vs-Bayer Leverkusen_Wed, May 22, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4473657` | Norwich City-vs-Leeds United_Sun, May 12, 2024, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4473658` | Leeds United-vs-Norwich City_Thu, May 16, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4473659` | West Bromwich Albion-vs-Southampton_Sun, May 12, 2024, 13:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4473660` | Southampton-vs-West Bromwich Albion_Fri, May 17, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4473671` | Leeds United-vs-Southampton_Sun, May 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4481100` | NEC Nijmegen-vs-Go Ahead Eagles_Thu, May 23, 2024, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4481101` | FC Utrecht-vs-Sparta Rotterdam_Thu, May 23, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4481104` | FC Utrecht-vs-Go Ahead Eagles_Sun, May 26, 2024, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -4539,6 +5088,558 @@
 | `4514152` | Toulouse-vs-Lens_Sat, May 10, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4514153` | Brest-vs-Lille_Sat, May 10, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4514154` | Monaco-vs-Lyon_Sat, May 10, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519507` | Stoke City-vs-West Bromwich Albion_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519508` | West Bromwich Albion-vs-Leeds United_Sat, Aug 17, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519509` | Blackburn Rovers-vs-Oxford United_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519510` | Bristol City-vs-Coventry City_Sat, Aug 24, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519511` | Hull City-vs-Millwall_Sat, Aug 24, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519512` | Middlesbrough-vs-Portsmouth_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519513` | Norwich City-vs-Sheffield United_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519514` | Preston North End-vs-Luton Town_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519515` | Queens Park Rangers-vs-Plymouth Argyle_Sat, Aug 24, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519516` | Sheffield Wednesday-vs-Leeds United_Fri, Aug 23, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519517` | Watford-vs-Stoke City_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519518` | Sunderland-vs-Burnley_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519519` | Watford-vs-Derby County_Sat, Aug 24, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519520` | Burnley-vs-Blackburn Rovers_Sat, Aug 31, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519521` | Coventry City-vs-Norwich City_Sat, Aug 31, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519522` | Derby County-vs-Bristol City_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519523` | Leeds United-vs-Hull City_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519524` | Luton Town-vs-Queens Park Rangers_Fri, Aug 30, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519525` | Millwall-vs-Sheffield Wednesday_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519526` | Middlesbrough-vs-Swansea City_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519527` | Leeds United-vs-Portsmouth_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519528` | Millwall-vs-Watford_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519529` | Oxford United-vs-Norwich City_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4519530` | Queens Park Rangers-vs-West Bromwich Albion_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519531` | Stoke City-vs-Coventry City_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519532` | Sheffield Wednesday-vs-Plymouth Argyle_Sun, Aug 11, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519533` | Luton Town-vs-Burnley_Mon, Aug 12, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519534` | Cardiff City-vs-Sunderland_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519535` | Hull City-vs-Bristol City_Sat, Aug 10, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519536` | Bristol City-vs-Millwall_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519537` | Coventry City-vs-Oxford United_Fri, Aug 16, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519538` | Derby County-vs-Middlesbrough_Sat, Aug 17, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519539` | Norwich City-vs-Blackburn Rovers_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519540` | Plymouth Argyle-vs-Hull City_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519541` | Portsmouth-vs-Luton Town_Sat, Aug 17, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519542` | Sheffield United-vs-Queens Park Rangers_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519543` | Sunderland-vs-Sheffield Wednesday_Sun, Aug 18, 2024, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519544` | Oxford United-vs-Preston North End_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4519545` | Plymouth Argyle-vs-Stoke City_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519546` | Portsmouth-vs-Sunderland_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519547` | Watford-vs-Sunderland_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519548` | Blackburn Rovers-vs-Queens Park Rangers_Sat, Sep 28, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519549` | Derby County-vs-Norwich City_Sat, Sep 28, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519550` | Leeds United-vs-Coventry City_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519551` | Middlesbrough-vs-Stoke City_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519552` | Millwall-vs-Preston North End_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519553` | Oxford United-vs-Burnley_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4519554` | Plymouth Argyle-vs-Luton Town_Fri, Sep 27, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519555` | Portsmouth-vs-Sheffield United_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519556` | Sheffield Wednesday-vs-West Bromwich Albion_Sat, Sep 28, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519557` | West Bromwich Albion-vs-Plymouth Argyle_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519558` | Burnley-vs-Plymouth Argyle_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519559` | Coventry City-vs-Blackburn Rovers_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519560` | Luton Town-vs-Oxford United_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519561` | Queens Park Rangers-vs-Hull City_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519562` | Sunderland-vs-Derby County_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519563` | West Bromwich Albion-vs-Middlesbrough_Tue, Oct 1, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519564` | Bristol City-vs-Sheffield Wednesday_Wed, Oct 2, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519565` | Norwich City-vs-Leeds United_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519566` | Preston North End-vs-Watford_Wed, Oct 2, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519567` | Watford-vs-Coventry City_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519568` | Blackburn Rovers-vs-Bristol City_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519569` | Hull City-vs-Sheffield United_Fri, Sep 13, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519570` | Leeds United-vs-Burnley_Sat, Sep 14, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519571` | Middlesbrough-vs-Preston North End_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519572` | Millwall-vs-Luton Town_Sat, Sep 14, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519573` | Oxford United-vs-Stoke City_Sat, Sep 14, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4519574` | Plymouth Argyle-vs-Sunderland_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519575` | Portsmouth-vs-West Bromwich Albion_Sun, Sep 15, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4519576` | Sheffield Wednesday-vs-Queens Park Rangers_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519577` | Sheffield United-vs-Watford_Sun, Sep 1, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519578` | Bristol City-vs-Oxford United_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519579` | Burnley-vs-Portsmouth_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519580` | Luton Town-vs-Sheffield Wednesday_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519581` | Norwich City-vs-Watford_Sat, Sep 21, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519582` | Preston North End-vs-Blackburn Rovers_Sun, Sep 22, 2024, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519583` | Queens Park Rangers-vs-Millwall_Sat, Sep 21, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519584` | Sheffield United-vs-Derby County_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519585` | Stoke City-vs-Hull City_Fri, Sep 20, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519586` | Sunderland-vs-Middlesbrough_Sat, Sep 21, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519587` | Stoke City-vs-Portsmouth_Wed, Oct 2, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519588` | Burnley-vs-Preston North End_Sat, Oct 5, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519589` | Coventry City-vs-Sheffield Wednesday_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519590` | Derby County-vs-Queens Park Rangers_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519591` | Norwich City-vs-Hull City_Sat, Oct 5, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519592` | Plymouth Argyle-vs-Blackburn Rovers_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519593` | Portsmouth-vs-Oxford United_Sat, Oct 5, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519594` | Sheffield United-vs-Luton Town_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519595` | Sunderland-vs-Leeds United_Fri, Oct 4, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519596` | Watford-vs-Middlesbrough_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519597` | West Bromwich Albion-vs-Millwall_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519598` | Hull City-vs-Sunderland_Sun, Oct 20, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519599` | Leeds United-vs-Sheffield United_Fri, Oct 18, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519600` | Stoke City-vs-Bristol City_Tue, Oct 22, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519601` | Sunderland-vs-Oxford United_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519602` | Sheffield United-vs-Stoke City_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519603` | Portsmouth-vs-Sheffield Wednesday_Fri, Oct 25, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519604` | Plymouth Argyle-vs-Preston North End_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519605` | Norwich City-vs-Middlesbrough_Sun, Oct 27, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519606` | Derby County-vs-Hull City_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519607` | Coventry City-vs-Luton Town_Sat, Oct 26, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519608` | Burnley-vs-Queens Park Rangers_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519609` | Bristol City-vs-Leeds United_Sat, Oct 26, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519610` | Millwall-vs-Plymouth Argyle_Wed, Oct 23, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519611` | Middlesbrough-vs-Sheffield United_Wed, Oct 23, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519612` | Luton Town-vs-Sunderland_Wed, Oct 23, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519613` | Blackburn Rovers-vs-West Bromwich Albion_Wed, Oct 23, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519614` | Luton Town-vs-Watford_Sat, Oct 19, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519615` | Queens Park Rangers-vs-Coventry City_Tue, Oct 22, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519616` | Preston North End-vs-Norwich City_Tue, Oct 22, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519617` | Oxford United-vs-Derby County_Tue, Oct 22, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519618` | Leeds United-vs-Watford_Tue, Oct 22, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519619` | Hull City-vs-Burnley_Wed, Oct 23, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519620` | Stoke City-vs-Norwich City_Sat, Oct 19, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519621` | Sheffield Wednesday-vs-Burnley_Sat, Oct 19, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519622` | Queens Park Rangers-vs-Portsmouth_Sat, Oct 19, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519623` | Preston North End-vs-Coventry City_Sat, Oct 19, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519624` | Oxford United-vs-West Bromwich Albion_Sat, Oct 19, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519625` | Millwall-vs-Derby County_Sat, Oct 19, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519626` | Middlesbrough-vs-Bristol City_Sat, Oct 19, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519627` | Queens Park Rangers-vs-Middlesbrough_Tue, Nov 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519628` | Sunderland-vs-Coventry City_Sat, Nov 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519629` | Stoke City-vs-Millwall_Sat, Nov 9, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519630` | Sheffield United-vs-Sheffield Wednesday_Sun, Nov 10, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519631` | Portsmouth-vs-Preston North End_Sat, Nov 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519632` | Norwich City-vs-Bristol City_Sat, Nov 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519633` | Middlesbrough-vs-Luton Town_Sat, Nov 9, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519634` | Leeds United-vs-Queens Park Rangers_Sat, Nov 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519635` | Hull City-vs-West Bromwich Albion_Sun, Nov 10, 2024, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519636` | Derby County-vs-Plymouth Argyle_Sat, Nov 9, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519637` | Preston North End-vs-Sunderland_Wed, Nov 6, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519638` | Coventry City-vs-Derby County_Wed, Nov 6, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519639` | Blackburn Rovers-vs-Stoke City_Wed, Nov 6, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519640` | West Bromwich Albion-vs-Burnley_Thu, Nov 7, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519641` | Sheffield Wednesday-vs-Norwich City_Tue, Nov 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519642` | Watford-vs-Blackburn Rovers_Sat, Oct 26, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519643` | Plymouth Argyle-vs-Portsmouth_Tue, Nov 5, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519644` | Oxford United-vs-Hull City_Tue, Nov 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519645` | Millwall-vs-Leeds United_Wed, Nov 6, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519646` | Bristol City-vs-Sheffield United_Tue, Nov 5, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519647` | Stoke City-vs-Derby County_Sat, Nov 2, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519648` | Sheffield Wednesday-vs-Watford_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519649` | Queens Park Rangers-vs-Sunderland_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519650` | Preston North End-vs-Bristol City_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519651` | Millwall-vs-Burnley_Sun, Nov 3, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519652` | Middlesbrough-vs-Coventry City_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519653` | Luton Town-vs-West Bromwich Albion_Fri, Nov 1, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519654` | Leeds United-vs-Plymouth Argyle_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519655` | Hull City-vs-Portsmouth_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519656` | Blackburn Rovers-vs-Sheffield United_Sat, Nov 2, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519657` | Watford-vs-Oxford United_Fri, Nov 8, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519658` | Blackburn Rovers-vs-Portsmouth_Wed, Jan 15, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519659` | Bristol City-vs-Burnley_Sat, Nov 23, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519660` | Coventry City-vs-Sheffield United_Sat, Nov 23, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519661` | Luton Town-vs-Hull City_Sat, Nov 23, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519662` | Millwall-vs-Sunderland_Sat, Nov 23, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519663` | Oxford United-vs-Middlesbrough_Sat, Nov 23, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519664` | Plymouth Argyle-vs-Watford_Fri, Nov 22, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519665` | Preston North End-vs-Derby County_Sat, Nov 23, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519666` | Queens Park Rangers-vs-Stoke City_Sat, Nov 23, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519667` | West Bromwich Albion-vs-Sheffield United_Sun, Dec 8, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519668` | Burnley-vs-Middlesbrough_Fri, Dec 6, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519669` | Hull City-vs-Blackburn Rovers_Sat, Dec 7, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519670` | Leeds United-vs-Derby County_Sat, Dec 7, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519671` | Millwall-vs-Coventry City_Sat, Dec 7, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519672` | Plymouth Argyle-vs-Oxford United_Tue, Jan 14, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519673` | Portsmouth-vs-Bristol City_Sat, Dec 7, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519674` | Queens Park Rangers-vs-Norwich City_Sat, Dec 7, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519675` | Sheffield Wednesday-vs-Preston North End_Sat, Dec 7, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519676` | Sunderland-vs-Stoke City_Sat, Dec 7, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519677` | Watford-vs-Queens Park Rangers_Sat, Nov 30, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519678` | Burnley-vs-Derby County_Tue, Dec 10, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519679` | Leeds United-vs-Middlesbrough_Tue, Dec 10, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519680` | Luton Town-vs-Stoke City_Tue, Dec 10, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519681` | Millwall-vs-Sheffield United_Wed, Dec 11, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519682` | Portsmouth-vs-Norwich City_Tue, Dec 10, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519683` | Sheffield Wednesday-vs-Blackburn Rovers_Tue, Dec 10, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519684` | Sunderland-vs-Bristol City_Tue, Dec 10, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519685` | Hull City-vs-Watford_Wed, Dec 11, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519686` | Queens Park Rangers-vs-Oxford United_Wed, Dec 11, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519687` | Portsmouth-vs-Millwall_Tue, Jan 28, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519688` | Burnley-vs-Coventry City_Tue, Nov 26, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519689` | Hull City-vs-Sheffield Wednesday_Tue, Nov 26, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519690` | Leeds United-vs-Luton Town_Wed, Nov 27, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519691` | Norwich City-vs-Plymouth Argyle_Tue, Nov 26, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519692` | Sheffield United-vs-Oxford United_Tue, Nov 26, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519693` | Stoke City-vs-Preston North End_Tue, Nov 26, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519694` | Sunderland-vs-West Bromwich Albion_Tue, Nov 26, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519695` | Watford-vs-Bristol City_Tue, Nov 26, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519696` | Middlesbrough-vs-Blackburn Rovers_Wed, Nov 27, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519697` | West Bromwich Albion-vs-Norwich City_Sat, Nov 23, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519698` | Blackburn Rovers-vs-Leeds United_Sat, Nov 30, 2024, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519699` | Bristol City-vs-Plymouth Argyle_Sat, Nov 30, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519700` | Derby County-vs-Sheffield Wednesday_Sun, Dec 1, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519701` | Middlesbrough-vs-Hull City_Sat, Nov 30, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519702` | Norwich City-vs-Luton Town_Sat, Nov 30, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519703` | Oxford United-vs-Millwall_Sat, Nov 30, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519704` | Preston North End-vs-West Bromwich Albion_Sat, Nov 30, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519705` | Sheffield United-vs-Sunderland_Fri, Nov 29, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519706` | Stoke City-vs-Burnley_Sat, Nov 30, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519707` | West Bromwich Albion-vs-Coventry City_Wed, Dec 11, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519708` | Blackburn Rovers-vs-Luton Town_Sat, Dec 14, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519709` | Bristol City-vs-Queens Park Rangers_Sat, Dec 14, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519710` | Coventry City-vs-Hull City_Sat, Dec 14, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519711` | Derby County-vs-Portsmouth_Fri, Dec 13, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519712` | West Bromwich Albion-vs-Cardiff City_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519713` | Sheffield United-vs-Swansea City_Wed, Oct 2, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519714` | Bristol City-vs-Cardiff City_Sun, Oct 6, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519715` | Swansea City-vs-Stoke City_Sat, Oct 5, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519716` | Blackburn Rovers-vs-Swansea City_Sat, Oct 19, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519717` | Cardiff City-vs-Plymouth Argyle_Sat, Oct 19, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519718` | Cardiff City-vs-Portsmouth_Tue, Oct 22, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519719` | Sheffield Wednesday-vs-Swansea City_Tue, Oct 22, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519720` | Swansea City-vs-Millwall_Sat, Oct 26, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519721` | Cardiff City-vs-Millwall_Tue, Oct 1, 2024, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519722` | Cardiff City-vs-Norwich City_Sat, Nov 2, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519723` | Oxford United-vs-Swansea City_Sat, Nov 2, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519724` | Swansea City-vs-Watford_Tue, Nov 5, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519725` | Luton Town-vs-Cardiff City_Wed, Nov 6, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519726` | Burnley-vs-Swansea City_Sun, Nov 10, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519727` | Cardiff City-vs-Blackburn Rovers_Sat, Nov 9, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519728` | Sheffield Wednesday-vs-Cardiff City_Sat, Nov 23, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519729` | Swansea City-vs-Leeds United_Sun, Nov 24, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519730` | Cardiff City-vs-Middlesbrough_Sat, Aug 31, 2024, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519731` | Norwich City-vs-Burnley_Sun, Dec 15, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519732` | Oxford United-vs-Sheffield Wednesday_Sat, Dec 14, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519733` | Preston North End-vs-Leeds United_Sat, Dec 14, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519734` | Sheffield United-vs-Plymouth Argyle_Sat, Dec 14, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519735` | Watford-vs-West Bromwich Albion_Sun, Dec 15, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519736` | Burnley-vs-Cardiff City_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519737` | Swansea City-vs-Preston North End_Sat, Aug 17, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519738` | Swansea City-vs-Cardiff City_Sun, Aug 25, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519739` | Middlesbrough-vs-Millwall_Sat, Dec 14, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519740` | West Bromwich Albion-vs-Swansea City_Sat, Aug 31, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519741` | Derby County-vs-Cardiff City_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519742` | Swansea City-vs-Norwich City_Sat, Sep 14, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519743` | Cardiff City-vs-Leeds United_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519744` | Coventry City-vs-Swansea City_Sat, Sep 21, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519745` | Hull City-vs-Cardiff City_Sat, Sep 28, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519746` | Swansea City-vs-Bristol City_Sun, Sep 29, 2024, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519747` | Portsmouth-vs-Coventry City_Sat, Dec 21, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519748` | Watford-vs-Portsmouth_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519749` | Stoke City-vs-Leeds United_Thu, Dec 26, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519750` | Sheffield United-vs-Burnley_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519751` | Preston North End-vs-Hull City_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519752` | Norwich City-vs-Millwall_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519753` | Middlesbrough-vs-Sheffield Wednesday_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519754` | Derby County-vs-West Bromwich Albion_Thu, Dec 26, 2024, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519755` | Coventry City-vs-Plymouth Argyle_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519756` | Bristol City-vs-Luton Town_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519757` | Blackburn Rovers-vs-Sunderland_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519758` | West Bromwich Albion-vs-Bristol City_Sun, Dec 22, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519759` | Sunderland-vs-Norwich City_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519760` | Sheffield Wednesday-vs-Stoke City_Sat, Dec 21, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519761` | Queens Park Rangers-vs-Preston North End_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519762` | Cardiff City-vs-Queens Park Rangers_Wed, Nov 27, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519763` | Plymouth Argyle-vs-Middlesbrough_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519764` | Millwall-vs-Blackburn Rovers_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519765` | Luton Town-vs-Derby County_Fri, Dec 20, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519766` | Leeds United-vs-Oxford United_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519767` | Burnley-vs-Watford_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519768` | Swansea City-vs-Sunderland_Sat, Dec 14, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519769` | Stoke City-vs-Cardiff City_Sat, Dec 14, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519770` | Cardiff City-vs-Preston North End_Wed, Dec 11, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519771` | Plymouth Argyle-vs-Swansea City_Tue, Dec 10, 2024, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519772` | Luton Town-vs-Swansea City_Sat, Dec 7, 2024, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519773` | Cardiff City-vs-Watford_Tue, Jan 14, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519774` | Swansea City-vs-Portsmouth_Sat, Nov 30, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519775` | Coventry City-vs-Cardiff City_Sat, Nov 30, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519776` | Derby County-vs-Swansea City_Wed, Nov 27, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519777` | Stoke City-vs-Sunderland_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519778` | Blackburn Rovers-vs-Hull City_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519779` | Bristol City-vs-Portsmouth_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519780` | Coventry City-vs-Millwall_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519781` | Derby County-vs-Leeds United_Sun, Dec 29, 2024, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519782` | Middlesbrough-vs-Burnley_Sun, Dec 29, 2024, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519783` | Norwich City-vs-Queens Park Rangers_Sun, Dec 29, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519784` | Oxford United-vs-Plymouth Argyle_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519785` | Preston North End-vs-Sheffield Wednesday_Sun, Dec 29, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519786` | Sheffield United-vs-West Bromwich Albion_Sun, Dec 29, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519787` | Burnley-vs-Stoke City_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519788` | Hull City-vs-Middlesbrough_Wed, Jan 1, 2025, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519789` | Leeds United-vs-Blackburn Rovers_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519790` | Luton Town-vs-Norwich City_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4519791` | Millwall-vs-Oxford United_Wed, Jan 1, 2025, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520343` | Preston North End-vs-Sheffield United_Fri, Aug 9, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520344` | Blackburn Rovers-vs-Derby County_Fri, Aug 9, 2024, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520345` | Oxford United-vs-Luton Town_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520346` | Oxford United-vs-Blackburn Rovers_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520347` | Plymouth Argyle-vs-Queens Park Rangers_Sat, Jan 18, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520348` | Portsmouth-vs-Middlesbrough_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520349` | Sheffield United-vs-Norwich City_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520350` | West Bromwich Albion-vs-Stoke City_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520351` | Blackburn Rovers-vs-Coventry City_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520352` | Derby County-vs-Sunderland_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520353` | Hull City-vs-Queens Park Rangers_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520354` | Middlesbrough-vs-West Bromwich Albion_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520355` | Millwall-vs-Hull City_Sat, Jan 18, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520356` | Watford-vs-Preston North End_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520357` | Leeds United-vs-Norwich City_Wed, Jan 22, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520358` | Plymouth Argyle-vs-Burnley_Wed, Jan 22, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520359` | Portsmouth-vs-Stoke City_Wed, Jan 22, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520360` | Sheffield Wednesday-vs-Bristol City_Wed, Jan 22, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520361` | Bristol City-vs-Blackburn Rovers_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520362` | Burnley-vs-Leeds United_Mon, Jan 27, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520363` | Coventry City-vs-Watford_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520364` | Luton Town-vs-Millwall_Sat, Jan 25, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520365` | Queens Park Rangers-vs-Luton Town_Mon, Jan 6, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520366` | Queens Park Rangers-vs-Watford_Wed, Jan 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520367` | Sheffield Wednesday-vs-Derby County_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520368` | Sunderland-vs-Sheffield United_Wed, Jan 1, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520369` | West Bromwich Albion-vs-Preston North End_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520370` | Blackburn Rovers-vs-Burnley_Sat, Jan 4, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520371` | Bristol City-vs-Derby County_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520372` | Hull City-vs-Leeds United_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520373` | Norwich City-vs-Coventry City_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520374` | Preston North End-vs-Oxford United_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520375` | Plymouth Argyle-vs-Bristol City_Wed, Jan 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520376` | Sheffield Wednesday-vs-Millwall_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520377` | Stoke City-vs-Plymouth Argyle_Sat, Jan 4, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520378` | Sunderland-vs-Portsmouth_Sun, Jan 5, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520379` | Watford-vs-Sheffield United_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520380` | Burnley-vs-Sunderland_Fri, Jan 17, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520381` | Coventry City-vs-Bristol City_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520382` | Derby County-vs-Watford_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520383` | Leeds United-vs-Sheffield Wednesday_Sun, Jan 19, 2025, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520384` | Luton Town-vs-Preston North End_Sat, Jan 18, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520385` | Plymouth Argyle-vs-Millwall_Wed, Feb 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520386` | Queens Park Rangers-vs-Blackburn Rovers_Tue, Feb 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520387` | Sheffield United-vs-Portsmouth_Sat, Feb 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520388` | Stoke City-vs-Middlesbrough_Tue, Feb 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520389` | Sunderland-vs-Watford_Sat, Feb 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520390` | West Bromwich Albion-vs-Sheffield Wednesday_Sat, Feb 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520391` | Bristol City-vs-Stoke City_Wed, Feb 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520392` | Coventry City-vs-Queens Park Rangers_Tue, Feb 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520393` | Derby County-vs-Oxford United_Tue, Feb 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520394` | Norwich City-vs-Preston North End_Tue, Feb 11, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520395` | Preston North End-vs-Millwall_Tue, Feb 18, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520396` | Watford-vs-Leeds United_Tue, Feb 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520397` | Burnley-vs-Hull City_Wed, Feb 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520398` | Sheffield United-vs-Middlesbrough_Wed, Feb 12, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520399` | Sunderland-vs-Luton Town_Wed, Feb 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520400` | West Bromwich Albion-vs-Blackburn Rovers_Wed, Feb 12, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520401` | Blackburn Rovers-vs-Plymouth Argyle_Sat, Feb 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520402` | Hull City-vs-Norwich City_Sat, Feb 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520403` | Leeds United-vs-Sunderland_Mon, Feb 17, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520404` | Luton Town-vs-Sheffield United_Sat, Feb 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520405` | Millwall-vs-Queens Park Rangers_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520406` | Queens Park Rangers-vs-Sheffield Wednesday_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520407` | Sheffield United-vs-Hull City_Fri, Jan 24, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520408` | Stoke City-vs-Oxford United_Sat, Jan 25, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520409` | Sunderland-vs-Plymouth Argyle_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520410` | West Bromwich Albion-vs-Portsmouth_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520411` | Blackburn Rovers-vs-Preston North End_Fri, Jan 31, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520412` | Derby County-vs-Sheffield United_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520413` | Hull City-vs-Stoke City_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520414` | Middlesbrough-vs-Sunderland_Mon, Feb 3, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520415` | Preston North End-vs-Middlesbrough_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520416` | Oxford United-vs-Bristol City_Sat, Feb 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520417` | Plymouth Argyle-vs-West Bromwich Albion_Sat, Feb 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520418` | Portsmouth-vs-Burnley_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520419` | Sheffield Wednesday-vs-Luton Town_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520420` | Watford-vs-Norwich City_Sat, Feb 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520421` | Burnley-vs-Oxford United_Tue, Feb 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520422` | Coventry City-vs-Leeds United_Wed, Feb 5, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520423` | Luton Town-vs-Plymouth Argyle_Wed, Feb 19, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520424` | Norwich City-vs-Derby County_Sat, Feb 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520425` | Sheffield United-vs-Leeds United_Mon, Feb 24, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520426` | Queens Park Rangers-vs-Sheffield United_Sat, Mar 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520427` | Oxford United-vs-Coventry City_Sat, Mar 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520428` | Millwall-vs-Bristol City_Tue, Mar 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520429` | Middlesbrough-vs-Derby County_Sat, Mar 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520430` | Luton Town-vs-Portsmouth_Sat, Mar 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520431` | Leeds United-vs-West Bromwich Albion_Sat, Mar 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520432` | Hull City-vs-Plymouth Argyle_Tue, Mar 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520433` | Blackburn Rovers-vs-Norwich City_Sat, Mar 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520434` | West Bromwich Albion-vs-Oxford United_Sat, Feb 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520435` | Watford-vs-Luton Town_Sun, Feb 23, 2025, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520436` | Sunderland-vs-Hull City_Sat, Feb 22, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520437` | Middlesbrough-vs-Watford_Sat, Feb 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520438` | Portsmouth-vs-Queens Park Rangers_Sat, Feb 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520439` | Norwich City-vs-Stoke City_Sat, Feb 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520440` | Derby County-vs-Millwall_Sat, Feb 22, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520441` | Coventry City-vs-Preston North End_Sat, Feb 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520442` | Burnley-vs-Sheffield Wednesday_Fri, Feb 21, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520443` | Bristol City-vs-Middlesbrough_Fri, Feb 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520444` | Sheffield Wednesday-vs-Coventry City_Sat, Feb 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520445` | Queens Park Rangers-vs-Derby County_Fri, Feb 14, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520446` | Preston North End-vs-Burnley_Sat, Feb 15, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520447` | Oxford United-vs-Portsmouth_Sat, Feb 15, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520448` | Millwall-vs-West Bromwich Albion_Sat, Feb 15, 2025, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520449` | Plymouth Argyle-vs-Sheffield Wednesday_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520450` | Portsmouth-vs-Plymouth Argyle_Wed, Mar 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520451` | Middlesbrough-vs-Queens Park Rangers_Tue, Mar 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520452` | Derby County-vs-Coventry City_Tue, Mar 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520453` | Burnley-vs-West Bromwich Albion_Tue, Mar 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520454` | West Bromwich Albion-vs-Queens Park Rangers_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520455` | Watford-vs-Millwall_Sat, Mar 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520456` | Sheffield United-vs-Preston North End_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520457` | Portsmouth-vs-Leeds United_Sun, Mar 9, 2025, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520458` | Norwich City-vs-Oxford United_Fri, Mar 7, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520459` | Derby County-vs-Blackburn Rovers_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520460` | Coventry City-vs-Stoke City_Sat, Mar 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520461` | Burnley-vs-Luton Town_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520462` | Bristol City-vs-Hull City_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520463` | Stoke City-vs-Watford_Sat, Mar 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520464` | Sheffield Wednesday-vs-Sunderland_Fri, Feb 28, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520465` | Swansea City-vs-Luton Town_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520466` | Portsmouth-vs-Blackburn Rovers_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520467` | Sheffield United-vs-Coventry City_Fri, Mar 28, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520468` | Stoke City-vs-Queens Park Rangers_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520469` | Sunderland-vs-Millwall_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520470` | Watford-vs-Plymouth Argyle_Sat, Mar 29, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520471` | Cardiff City-vs-Sheffield United_Sat, Dec 21, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520472` | Hull City-vs-Swansea City_Sat, Dec 21, 2024, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520473` | Oxford United-vs-Cardiff City_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520474` | Swansea City-vs-Queens Park Rangers_Thu, Dec 26, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520475` | Norwich City-vs-West Bromwich Albion_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520476` | Watford-vs-Cardiff City_Sun, Dec 29, 2024, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520477` | Cardiff City-vs-Coventry City_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520478` | Portsmouth-vs-Swansea City_Wed, Jan 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520479` | Middlesbrough-vs-Cardiff City_Sat, Jan 4, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520480` | Swansea City-vs-West Bromwich Albion_Sat, Jan 4, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520481` | Cardiff City-vs-Swansea City_Sat, Jan 18, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520482` | Millwall-vs-Cardiff City_Tue, Jan 21, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520483` | Swansea City-vs-Sheffield United_Tue, Jan 21, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520484` | Cardiff City-vs-Derby County_Sat, Jan 25, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520485` | Oxford United-vs-Watford_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520486` | Sunderland-vs-Preston North End_Tue, Mar 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520487` | Hull City-vs-Oxford United_Wed, Mar 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520488` | Leeds United-vs-Millwall_Wed, Mar 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520489` | Norwich City-vs-Sheffield Wednesday_Tue, Mar 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520490` | Sheffield United-vs-Bristol City_Tue, Mar 11, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520491` | Bristol City-vs-Norwich City_Fri, Mar 14, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520492` | Coventry City-vs-Sunderland_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520493` | Luton Town-vs-Middlesbrough_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520494` | Millwall-vs-Stoke City_Sat, Mar 15, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520495` | Stoke City-vs-Blackburn Rovers_Wed, Mar 12, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520496` | Plymouth Argyle-vs-Derby County_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520497` | Preston North End-vs-Portsmouth_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520498` | Queens Park Rangers-vs-Leeds United_Sat, Mar 15, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520499` | Sheffield Wednesday-vs-Sheffield United_Sun, Mar 16, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520500` | West Bromwich Albion-vs-Hull City_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520501` | Burnley-vs-Bristol City_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520502` | Derby County-vs-Preston North End_Wed, Apr 2, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520503` | Hull City-vs-Luton Town_Sat, Mar 29, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520504` | Middlesbrough-vs-Oxford United_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520505` | Norwich City-vs-Swansea City_Sat, Jan 25, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520506` | West Bromwich Albion-vs-Sunderland_Sat, Apr 5, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520507` | Blackburn Rovers-vs-Middlesbrough_Fri, Apr 4, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520508` | Bristol City-vs-Watford_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520509` | Coventry City-vs-Burnley_Sat, Apr 5, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520510` | Luton Town-vs-Leeds United_Sat, Apr 5, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520511` | Millwall-vs-Portsmouth_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520512` | Oxford United-vs-Sheffield United_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520513` | Plymouth Argyle-vs-Norwich City_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520514` | Preston North End-vs-Stoke City_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520515` | Sheffield Wednesday-vs-Hull City_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520516` | Leeds United-vs-Swansea City_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520517` | Blackburn Rovers-vs-Sheffield Wednesday_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520518` | Bristol City-vs-West Bromwich Albion_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520519` | Middlesbrough-vs-Leeds United_Tue, Apr 8, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520520` | Norwich City-vs-Sunderland_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520521` | Sheffield United-vs-Millwall_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520522` | Stoke City-vs-Luton Town_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520523` | Watford-vs-Hull City_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520524` | Coventry City-vs-Portsmouth_Wed, Apr 9, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520525` | Derby County-vs-Burnley_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520526` | Cardiff City-vs-Burnley_Tue, Mar 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520527` | Swansea City-vs-Coventry City_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520528` | Bristol City-vs-Swansea City_Sun, Feb 9, 2025, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520529` | Cardiff City-vs-Hull City_Tue, Feb 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520530` | Portsmouth-vs-Cardiff City_Tue, Feb 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520531` | Swansea City-vs-Sheffield Wednesday_Wed, Feb 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520532` | Cardiff City-vs-Bristol City_Sat, Feb 15, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520533` | Stoke City-vs-Swansea City_Sat, Feb 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520534` | Plymouth Argyle-vs-Cardiff City_Sat, Feb 22, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520535` | Swansea City-vs-Blackburn Rovers_Sat, Feb 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520536` | Leeds United-vs-Cardiff City_Sat, Feb 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520537` | Preston North End-vs-Swansea City_Tue, Mar 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520538` | Sunderland-vs-Cardiff City_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520539` | Swansea City-vs-Middlesbrough_Sat, Mar 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520540` | Cardiff City-vs-Luton Town_Tue, Mar 11, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520541` | Watford-vs-Swansea City_Wed, Mar 12, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520542` | Blackburn Rovers-vs-Cardiff City_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520543` | Swansea City-vs-Burnley_Sat, Mar 15, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520544` | Cardiff City-vs-Sheffield Wednesday_Sat, Mar 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520545` | Blackburn Rovers-vs-Millwall_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520546` | Hull City-vs-Preston North End_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520547` | Watford-vs-Burnley_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520548` | Stoke City-vs-Sheffield Wednesday_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520549` | Preston North End-vs-Queens Park Rangers_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520550` | Oxford United-vs-Leeds United_Fri, Apr 18, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520551` | Norwich City-vs-Portsmouth_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520552` | Middlesbrough-vs-Plymouth Argyle_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520553` | Derby County-vs-Luton Town_Fri, Apr 18, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520554` | Coventry City-vs-West Bromwich Albion_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520555` | Bristol City-vs-Sunderland_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520556` | Oxford United-vs-Queens Park Rangers_Wed, Apr 9, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520557` | West Bromwich Albion-vs-Watford_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520558` | Sheffield Wednesday-vs-Oxford United_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520559` | Queens Park Rangers-vs-Bristol City_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520560` | Portsmouth-vs-Derby County_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520561` | Plymouth Argyle-vs-Sheffield United_Sat, Apr 12, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520562` | Millwall-vs-Middlesbrough_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520563` | Luton Town-vs-Blackburn Rovers_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520564` | Leeds United-vs-Preston North End_Sat, Apr 12, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520565` | Hull City-vs-Coventry City_Mon, Apr 14, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520566` | Burnley-vs-Norwich City_Fri, Apr 11, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520567` | Hull City-vs-Derby County_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520568` | Stoke City-vs-Sheffield United_Fri, Apr 25, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520569` | Sheffield Wednesday-vs-Portsmouth_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520570` | Queens Park Rangers-vs-Burnley_Sat, Apr 26, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520571` | Preston North End-vs-Plymouth Argyle_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520572` | Oxford United-vs-Sunderland_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520573` | Middlesbrough-vs-Norwich City_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520574` | Luton Town-vs-Coventry City_Sat, Apr 26, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520575` | Leeds United-vs-Bristol City_Mon, Apr 28, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520576` | Leeds United-vs-Stoke City_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520577` | Burnley-vs-Sheffield United_Mon, Apr 21, 2025, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520578` | West Bromwich Albion-vs-Derby County_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520579` | Sunderland-vs-Blackburn Rovers_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520580` | Sheffield Wednesday-vs-Middlesbrough_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520581` | Portsmouth-vs-Watford_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520582` | Plymouth Argyle-vs-Coventry City_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520583` | Millwall-vs-Norwich City_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520584` | Luton Town-vs-Bristol City_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520586` | Cardiff City-vs-West Bromwich Albion_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520587` | Millwall-vs-Swansea City_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520588` | Norwich City-vs-Cardiff City_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520589` | Swansea City-vs-Oxford United_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520595` | Queens Park Rangers-vs-Swansea City_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520605` | West Bromwich Albion-vs-Luton Town_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520606` | Bristol City-vs-Preston North End_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520607` | Burnley-vs-Millwall_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520608` | Coventry City-vs-Middlesbrough_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520609` | Derby County-vs-Stoke City_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520610` | Plymouth Argyle-vs-Leeds United_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520611` | Portsmouth-vs-Hull City_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520612` | Sheffield United-vs-Blackburn Rovers_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520613` | Sunderland-vs-Queens Park Rangers_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520614` | Watford-vs-Sheffield Wednesday_Sat, May 3, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520615` | Blackburn Rovers-vs-Watford_Sat, Apr 26, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520616` | Queens Park Rangers-vs-Cardiff City_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520617` | Swansea City-vs-Derby County_Sat, Apr 5, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520618` | Preston North End-vs-Cardiff City_Tue, Apr 8, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520619` | Swansea City-vs-Plymouth Argyle_Wed, Apr 9, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520620` | Cardiff City-vs-Stoke City_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520621` | Sunderland-vs-Swansea City_Sat, Apr 12, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520622` | Sheffield United-vs-Cardiff City_Fri, Apr 18, 2025, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520623` | Swansea City-vs-Hull City_Fri, Apr 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4520624` | Cardiff City-vs-Oxford United_Mon, Apr 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4534540` | Borussia Mönchengladbach-vs-Bayer Leverkusen_Fri, Aug 23, 2024, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4534541` | Borussia Dortmund-vs-Eintracht Frankfurt_Sat, Aug 24, 2024, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4534542` | RB Leipzig-vs-Bochum_Sat, Aug 24, 2024, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -6251,6 +7352,11 @@
 | `4737726` | Bodø/Glimt-vs-Tottenham Hotspur_Thu, May 8, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4737727` | Manchester United-vs-Athletic Club_Thu, May 8, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4737728` | Tottenham Hotspur-vs-Manchester United_Wed, May 21, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4783296` | Bristol City-vs-Sheffield United_Thu, May 8, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4783297` | Coventry City-vs-Sunderland_Fri, May 9, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4783298` | Sheffield United-vs-Bristol City_Mon, May 12, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4783299` | Sunderland-vs-Coventry City_Tue, May 13, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4785697` | Sheffield United-vs-Sunderland_Sat, May 24, 2025, 14:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4791349` | AZ Alkmaar-vs-SC Heerenveen_Thu, May 22, 2025, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4791350` | FC Twente-vs-NEC Nijmegen_Thu, May 22, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4791351` | AZ Alkmaar-vs-FC Twente_Sun, May 25, 2025, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -7321,6 +8427,555 @@
 | `4815540` | FC Utrecht-vs-Fortuna Sittard_Sun, May 17, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4815541` | PEC Zwolle-vs-Feyenoord_Sun, May 17, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4824901` | Bayern München-vs-RB Leipzig_Fri, Aug 22, 2025, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825019` | Birmingham City-vs-Ipswich Town_Fri, Aug 8, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825020` | Charlton Athletic-vs-Watford_Sat, Aug 9, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825021` | Coventry City-vs-Hull City_Sat, Aug 9, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825022` | Southampton-vs-Wrexham_Sat, Aug 9, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825023` | Middlesbrough-vs-Swansea City_Sat, Aug 9, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825024` | Norwich City-vs-Millwall_Sat, Aug 9, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825025` | Oxford United-vs-Portsmouth_Sat, Aug 9, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825026` | Queens Park Rangers-vs-Preston North End_Sat, Aug 9, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825027` | Stoke City-vs-Derby County_Sat, Aug 9, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825028` | West Bromwich Albion-vs-Blackburn Rovers_Sat, Aug 9, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825029` | Sheffield United-vs-Bristol City_Sat, Aug 9, 2025, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825030` | Leicester City-vs-Sheffield Wednesday_Sun, Aug 10, 2025, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825045` | Blackburn Rovers-vs-Birmingham City_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825046` | Bristol City-vs-Charlton Athletic_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825047` | Derby County-vs-Coventry City_Sat, Aug 16, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825048` | Hull City-vs-Oxford United_Sun, Aug 17, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825049` | Ipswich Town-vs-Southampton_Sun, Aug 17, 2025, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825050` | Millwall-vs-Middlesbrough_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825051` | Portsmouth-vs-Norwich City_Sat, Aug 16, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825052` | Preston North End-vs-Leicester City_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825053` | Sheffield Wednesday-vs-Stoke City_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825054` | Swansea City-vs-Sheffield United_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825055` | Watford-vs-Queens Park Rangers_Sat, Aug 16, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825056` | Wrexham-vs-West Bromwich Albion_Sat, Aug 16, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825057` | Birmingham City-vs-Oxford United_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825058` | Charlton Athletic-vs-Leicester City_Sat, Aug 23, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825059` | Coventry City-vs-Queens Park Rangers_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825060` | Derby County-vs-Bristol City_Fri, Aug 22, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825061` | Hull City-vs-Blackburn Rovers_Sat, Aug 23, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825062` | Norwich City-vs-Middlesbrough_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825063` | Preston North End-vs-Ipswich Town_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825064` | Sheffield United-vs-Millwall_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825065` | Southampton-vs-Stoke City_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825066` | Swansea City-vs-Watford_Sat, Aug 23, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825067` | West Bromwich Albion-vs-Portsmouth_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825068` | Wrexham-vs-Sheffield Wednesday_Sat, Aug 23, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825069` | Blackburn Rovers-vs-Norwich City_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825070` | Bristol City-vs-Hull City_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825071` | Ipswich Town-vs-Derby County_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825072` | Leicester City-vs-Birmingham City_Fri, Aug 29, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825073` | Middlesbrough-vs-Sheffield United_Sat, Aug 30, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825074` | Millwall-vs-Wrexham_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825075` | Oxford United-vs-Coventry City_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825076` | Portsmouth-vs-Preston North End_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825077` | Queens Park Rangers-vs-Charlton Athletic_Sat, Aug 30, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825078` | Sheffield Wednesday-vs-Swansea City_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825079` | Stoke City-vs-West Bromwich Albion_Sat, Aug 30, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825080` | Watford-vs-Southampton_Sat, Aug 30, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825081` | Charlton Athletic-vs-Millwall_Sat, Sep 13, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825082` | Coventry City-vs-Norwich City_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825083` | Ipswich Town-vs-Sheffield United_Fri, Sep 12, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825084` | Oxford United-vs-Leicester City_Sat, Sep 13, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825085` | Preston North End-vs-Middlesbrough_Sat, Sep 13, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825086` | Sheffield Wednesday-vs-Bristol City_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825087` | Southampton-vs-Portsmouth_Sun, Sep 14, 2025, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825088` | Stoke City-vs-Birmingham City_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825089` | Swansea City-vs-Hull City_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825090` | Watford-vs-Blackburn Rovers_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825091` | West Bromwich Albion-vs-Derby County_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825092` | Wrexham-vs-Queens Park Rangers_Sat, Sep 13, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825093` | Birmingham City-vs-Swansea City_Sat, Sep 20, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825095` | Bristol City-vs-Oxford United_Sun, Sep 21, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825096` | Derby County-vs-Preston North End_Sat, Sep 20, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825097` | Hull City-vs-Southampton_Sat, Sep 20, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825098` | Leicester City-vs-Coventry City_Sat, Sep 20, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825099` | Middlesbrough-vs-West Bromwich Albion_Fri, Sep 19, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825100` | Millwall-vs-Watford_Mon, Sep 22, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825101` | Norwich City-vs-Wrexham_Sat, Sep 20, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825102` | Portsmouth-vs-Sheffield Wednesday_Sat, Sep 20, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825103` | Queens Park Rangers-vs-Stoke City_Sat, Sep 20, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825104` | Sheffield United-vs-Charlton Athletic_Sat, Sep 20, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825105` | Charlton Athletic-vs-Blackburn Rovers_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825106` | Coventry City-vs-Birmingham City_Sat, Sep 27, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825107` | Ipswich Town-vs-Portsmouth_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825108` | Oxford United-vs-Sheffield United_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825109` | Preston North End-vs-Bristol City_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825110` | Sheffield Wednesday-vs-Queens Park Rangers_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825111` | Southampton-vs-Middlesbrough_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825112` | Stoke City-vs-Norwich City_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825113` | Swansea City-vs-Millwall_Sat, Sep 27, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825114` | Watford-vs-Hull City_Sat, Sep 27, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825115` | West Bromwich Albion-vs-Leicester City_Fri, Sep 26, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825116` | Wrexham-vs-Derby County_Sat, Sep 27, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825117` | Birmingham City-vs-Sheffield Wednesday_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825118` | Blackburn Rovers-vs-Swansea City_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825119` | Bristol City-vs-Ipswich Town_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825120` | Derby County-vs-Charlton Athletic_Tue, Sep 30, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825121` | Hull City-vs-Preston North End_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825122` | Leicester City-vs-Wrexham_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825123` | Middlesbrough-vs-Stoke City_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825124` | Sheffield United-vs-Southampton_Tue, Sep 30, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825125` | Millwall-vs-Coventry City_Wed, Oct 1, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825126` | Norwich City-vs-West Bromwich Albion_Wed, Oct 1, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825127` | Portsmouth-vs-Watford_Wed, Oct 1, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825128` | Queens Park Rangers-vs-Oxford United_Wed, Oct 1, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825129` | Blackburn Rovers-vs-Stoke City_Sat, Oct 4, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825130` | Bristol City-vs-Queens Park Rangers_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825131` | Derby County-vs-Southampton_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825132` | Hull City-vs-Sheffield United_Sat, Oct 4, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825133` | Ipswich Town-vs-Norwich City_Sun, Oct 5, 2025, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825134` | Millwall-vs-West Bromwich Albion_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825135` | Portsmouth-vs-Middlesbrough_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825136` | Preston North End-vs-Charlton Athletic_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825137` | Sheffield Wednesday-vs-Coventry City_Sat, Oct 4, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825138` | Swansea City-vs-Leicester City_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825139` | Watford-vs-Oxford United_Sat, Oct 4, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825140` | Wrexham-vs-Birmingham City_Fri, Oct 3, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825141` | Birmingham City-vs-Hull City_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825142` | Charlton Athletic-vs-Sheffield Wednesday_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825143` | Coventry City-vs-Blackburn Rovers_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825144` | Leicester City-vs-Portsmouth_Sat, Oct 18, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825145` | Middlesbrough-vs-Ipswich Town_Fri, Oct 17, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825146` | Norwich City-vs-Bristol City_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825147` | Oxford United-vs-Derby County_Sat, Oct 18, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825148` | Queens Park Rangers-vs-Millwall_Sat, Oct 18, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825149` | Sheffield United-vs-Watford_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825150` | Southampton-vs-Swansea City_Sat, Oct 18, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825151` | Stoke City-vs-Wrexham_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825152` | West Bromwich Albion-vs-Preston North End_Sat, Oct 18, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825153` | Blackburn Rovers-vs-Sheffield United_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825154` | Bristol City-vs-Southampton_Tue, Oct 21, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825155` | Derby County-vs-Norwich City_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825156` | Hull City-vs-Leicester City_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825157` | Ipswich Town-vs-Charlton Athletic_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825158` | Millwall-vs-Stoke City_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825159` | Portsmouth-vs-Coventry City_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825160` | Preston North End-vs-Birmingham City_Tue, Oct 21, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825161` | Sheffield Wednesday-vs-Middlesbrough_Wed, Oct 22, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825162` | Swansea City-vs-Queens Park Rangers_Wed, Oct 22, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825163` | Watford-vs-West Bromwich Albion_Wed, Oct 22, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825164` | Wrexham-vs-Oxford United_Wed, Oct 22, 2025, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825165` | Blackburn Rovers-vs-Southampton_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825166` | Bristol City-vs-Birmingham City_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825167` | Coventry City-vs-Watford_Sat, Oct 25, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825168` | Derby County-vs-Queens Park Rangers_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825169` | Hull City-vs-Charlton Athletic_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825170` | Ipswich Town-vs-West Bromwich Albion_Sat, Oct 25, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825171` | Middlesbrough-vs-Wrexham_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825172` | Millwall-vs-Leicester City_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825173` | Portsmouth-vs-Stoke City_Sat, Oct 25, 2025, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825174` | Preston North End-vs-Sheffield United_Fri, Oct 24, 2025, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825175` | Sheffield Wednesday-vs-Oxford United_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825176` | Swansea City-vs-Norwich City_Sat, Oct 25, 2025, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825177` | Birmingham City-vs-Portsmouth_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825178` | Charlton Athletic-vs-Swansea City_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825179` | Leicester City-vs-Blackburn Rovers_Sat, Nov 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825180` | Norwich City-vs-Hull City_Sat, Nov 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825181` | Oxford United-vs-Millwall_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825182` | Queens Park Rangers-vs-Ipswich Town_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825183` | Sheffield United-vs-Derby County_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825184` | Southampton-vs-Preston North End_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825185` | Stoke City-vs-Bristol City_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825186` | Watford-vs-Middlesbrough_Sat, Nov 1, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825187` | West Bromwich Albion-vs-Sheffield Wednesday_Sat, Nov 1, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825188` | Wrexham-vs-Coventry City_Fri, Oct 31, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825189` | Birmingham City-vs-Millwall_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825190` | Bristol City-vs-Blackburn Rovers_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825191` | Charlton Athletic-vs-West Bromwich Albion_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825192` | Coventry City-vs-Sheffield United_Tue, Nov 4, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825193` | Derby County-vs-Hull City_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825194` | Ipswich Town-vs-Watford_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825195` | Leicester City-vs-Middlesbrough_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825196` | Oxford United-vs-Stoke City_Tue, Nov 4, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825197` | Portsmouth-vs-Wrexham_Wed, Nov 5, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825198` | Preston North End-vs-Swansea City_Wed, Nov 5, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825199` | Queens Park Rangers-vs-Southampton_Wed, Nov 5, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825200` | Sheffield Wednesday-vs-Norwich City_Wed, Nov 5, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825201` | Blackburn Rovers-vs-Derby County_Sat, Nov 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825202` | Hull City-vs-Portsmouth_Sat, Nov 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825203` | Middlesbrough-vs-Birmingham City_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825204` | Millwall-vs-Preston North End_Sat, Nov 8, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825205` | Norwich City-vs-Leicester City_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825206` | Sheffield United-vs-Queens Park Rangers_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825207` | Southampton-vs-Sheffield Wednesday_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825208` | Stoke City-vs-Coventry City_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825209` | Swansea City-vs-Ipswich Town_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825210` | Watford-vs-Bristol City_Fri, Nov 7, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825211` | West Bromwich Albion-vs-Oxford United_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825212` | Wrexham-vs-Charlton Athletic_Sat, Nov 8, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825213` | Birmingham City-vs-Norwich City_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825214` | Bristol City-vs-Swansea City_Sat, Nov 22, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825215` | Charlton Athletic-vs-Southampton_Sat, Nov 22, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825216` | Coventry City-vs-West Bromwich Albion_Sat, Nov 22, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825217` | Derby County-vs-Watford_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825218` | Ipswich Town-vs-Wrexham_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825219` | Leicester City-vs-Stoke City_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825220` | Oxford United-vs-Middlesbrough_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825221` | Portsmouth-vs-Millwall_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825222` | Preston North End-vs-Blackburn Rovers_Fri, Nov 21, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825223` | Queens Park Rangers-vs-Hull City_Sat, Nov 22, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825224` | Sheffield Wednesday-vs-Sheffield United_Sun, Nov 23, 2025, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825225` | Hull City-vs-Ipswich Town_Tue, Nov 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825226` | Middlesbrough-vs-Coventry City_Tue, Nov 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825227` | Millwall-vs-Sheffield Wednesday_Wed, Nov 26, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825228` | Sheffield United-vs-Portsmouth_Wed, Nov 26, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825229` | Southampton-vs-Leicester City_Tue, Nov 25, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825230` | Stoke City-vs-Charlton Athletic_Tue, Nov 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825231` | Swansea City-vs-Derby County_Tue, Nov 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825232` | Watford-vs-Preston North End_Tue, Nov 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825233` | Blackburn Rovers-vs-Queens Park Rangers_Wed, Nov 26, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825234` | Norwich City-vs-Oxford United_Tue, Nov 25, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825235` | West Bromwich Albion-vs-Birmingham City_Wed, Nov 26, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825236` | Wrexham-vs-Bristol City_Wed, Nov 26, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825237` | Birmingham City-vs-Watford_Mon, Dec 1, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825238` | Coventry City-vs-Charlton Athletic_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825239` | Leicester City-vs-Sheffield United_Sat, Nov 29, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825240` | Middlesbrough-vs-Derby County_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825241` | Millwall-vs-Southampton_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825242` | Norwich City-vs-Queens Park Rangers_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825243` | Oxford United-vs-Ipswich Town_Fri, Nov 28, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825244` | Portsmouth-vs-Bristol City_Sat, Nov 29, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825245` | Sheffield Wednesday-vs-Preston North End_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825246` | Stoke City-vs-Hull City_Sat, Nov 29, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825247` | West Bromwich Albion-vs-Swansea City_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825248` | Wrexham-vs-Blackburn Rovers_Sat, Nov 29, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825250` | Bristol City-vs-Millwall_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825252` | Derby County-vs-Leicester City_Sat, Dec 6, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825253` | Hull City-vs-Middlesbrough_Fri, Dec 5, 2025, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825254` | Ipswich Town-vs-Coventry City_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825255` | Preston North End-vs-Wrexham_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825256` | Queens Park Rangers-vs-West Bromwich Albion_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825257` | Sheffield United-vs-Stoke City_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825258` | Southampton-vs-Birmingham City_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825259` | Swansea City-vs-Oxford United_Sat, Dec 6, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825260` | Watford-vs-Norwich City_Sat, Dec 6, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825261` | Blackburn Rovers-vs-Oxford United_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825262` | Charlton Athletic-vs-Middlesbrough_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825263` | Preston North End-vs-Coventry City_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825264` | Queens Park Rangers-vs-Birmingham City_Tue, Dec 9, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825265` | Sheffield United-vs-Norwich City_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825266` | Southampton-vs-West Bromwich Albion_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825267` | Swansea City-vs-Portsmouth_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825268` | Watford-vs-Sheffield Wednesday_Tue, Dec 9, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825270` | Bristol City-vs-Leicester City_Wed, Dec 10, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825271` | Derby County-vs-Millwall_Wed, Dec 10, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825272` | Hull City-vs-Wrexham_Wed, Dec 10, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825273` | Ipswich Town-vs-Stoke City_Wed, Dec 10, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825274` | Birmingham City-vs-Charlton Athletic_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825275` | Coventry City-vs-Bristol City_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825276` | Leicester City-vs-Ipswich Town_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825277` | Middlesbrough-vs-Queens Park Rangers_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825278` | Millwall-vs-Hull City_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825279` | Norwich City-vs-Southampton_Sat, Dec 13, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825280` | Oxford United-vs-Preston North End_Sat, Dec 13, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825281` | Portsmouth-vs-Blackburn Rovers_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825282` | Sheffield Wednesday-vs-Derby County_Mon, Dec 15, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825283` | Stoke City-vs-Swansea City_Sat, Dec 13, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825284` | West Bromwich Albion-vs-Sheffield United_Fri, Dec 12, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825285` | Wrexham-vs-Watford_Sat, Dec 13, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825286` | Blackburn Rovers-vs-Millwall_Sat, Dec 20, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825287` | Bristol City-vs-Middlesbrough_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825288` | Charlton Athletic-vs-Oxford United_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825289` | Derby County-vs-Portsmouth_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825290` | Hull City-vs-West Bromwich Albion_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825291` | Ipswich Town-vs-Sheffield Wednesday_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825292` | Preston North End-vs-Norwich City_Sat, Dec 20, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825293` | Queens Park Rangers-vs-Leicester City_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825294` | Sheffield United-vs-Birmingham City_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825295` | Southampton-vs-Coventry City_Sat, Dec 20, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825296` | Swansea City-vs-Wrexham_Fri, Dec 19, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `4825297` | Watford-vs-Stoke City_Sat, Dec 20, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825298` | Birmingham City-vs-Derby County_Fri, Dec 26, 2025, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825299` | Coventry City-vs-Swansea City_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825300` | Leicester City-vs-Watford_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825301` | Middlesbrough-vs-Blackburn Rovers_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825302` | Millwall-vs-Ipswich Town_Fri, Dec 26, 2025, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825303` | Norwich City-vs-Charlton Athletic_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825304` | Oxford United-vs-Southampton_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825305` | Portsmouth-vs-Queens Park Rangers_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825306` | Sheffield Wednesday-vs-Hull City_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825307` | Stoke City-vs-Preston North End_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825308` | West Bromwich Albion-vs-Bristol City_Fri, Dec 26, 2025, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825309` | Wrexham-vs-Sheffield United_Fri, Dec 26, 2025, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825310` | Birmingham City-vs-Southampton_Mon, Dec 29, 2025, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825311` | Coventry City-vs-Ipswich Town_Mon, Dec 29, 2025, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825312` | Leicester City-vs-Derby County_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825313` | Middlesbrough-vs-Hull City_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825314` | Millwall-vs-Bristol City_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825315` | Norwich City-vs-Watford_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825316` | Oxford United-vs-Swansea City_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825317` | Portsmouth-vs-Charlton Athletic_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825318` | Sheffield Wednesday-vs-Blackburn Rovers_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825319` | Stoke City-vs-Sheffield United_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825320` | West Bromwich Albion-vs-Queens Park Rangers_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825321` | Wrexham-vs-Preston North End_Mon, Dec 29, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825322` | Blackburn Rovers-vs-Wrexham_Thu, Jan 1, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825323` | Bristol City-vs-Portsmouth_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825324` | Charlton Athletic-vs-Coventry City_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825325` | Derby County-vs-Middlesbrough_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825326` | Hull City-vs-Stoke City_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825327` | Ipswich Town-vs-Oxford United_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825328` | Preston North End-vs-Sheffield Wednesday_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825329` | Queens Park Rangers-vs-Norwich City_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825330` | Sheffield United-vs-Leicester City_Thu, Jan 1, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825331` | Southampton-vs-Millwall_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825332` | Swansea City-vs-West Bromwich Albion_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825333` | Watford-vs-Birmingham City_Thu, Jan 1, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825334` | Birmingham City-vs-Coventry City_Sun, Jan 4, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825335` | Blackburn Rovers-vs-Charlton Athletic_Sun, Jan 4, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825336` | Bristol City-vs-Preston North End_Sun, Jan 4, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825337` | Derby County-vs-Wrexham_Sun, Jan 4, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825338` | Hull City-vs-Watford_Tue, Feb 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825339` | Leicester City-vs-West Bromwich Albion_Mon, Jan 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825340` | Middlesbrough-vs-Southampton_Sun, Jan 4, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825341` | Millwall-vs-Swansea City_Sun, Jan 4, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825342` | Norwich City-vs-Stoke City_Sun, Jan 4, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825343` | Portsmouth-vs-Ipswich Town_Tue, Apr 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825344` | Queens Park Rangers-vs-Sheffield Wednesday_Sun, Jan 4, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825345` | Sheffield United-vs-Oxford United_Tue, Feb 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825346` | Charlton Athletic-vs-Sheffield United_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825347` | Coventry City-vs-Leicester City_Sat, Jan 17, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825348` | Ipswich Town-vs-Blackburn Rovers_Sat, Jan 17, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825349` | Oxford United-vs-Bristol City_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825350` | Preston North End-vs-Derby County_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825351` | Sheffield Wednesday-vs-Portsmouth_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825352` | Southampton-vs-Hull City_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825353` | Stoke City-vs-Queens Park Rangers_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825354` | Swansea City-vs-Birmingham City_Sat, Jan 17, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825355` | Watford-vs-Millwall_Sat, Jan 17, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825356` | West Bromwich Albion-vs-Middlesbrough_Fri, Jan 16, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825357` | Wrexham-vs-Norwich City_Sat, Jan 17, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825358` | Coventry City-vs-Millwall_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825359` | Ipswich Town-vs-Bristol City_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825360` | Oxford United-vs-Queens Park Rangers_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825361` | Preston North End-vs-Hull City_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825362` | Sheffield Wednesday-vs-Birmingham City_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825363` | Swansea City-vs-Blackburn Rovers_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825364` | West Bromwich Albion-vs-Norwich City_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825365` | Wrexham-vs-Leicester City_Tue, Jan 20, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825366` | Charlton Athletic-vs-Derby County_Tue, Jan 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825367` | Southampton-vs-Sheffield United_Wed, Jan 21, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825368` | Stoke City-vs-Middlesbrough_Wed, Jan 21, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825369` | Watford-vs-Portsmouth_Wed, Jan 21, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825370` | Birmingham City-vs-Stoke City_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825371` | Blackburn Rovers-vs-Watford_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825372` | Bristol City-vs-Sheffield Wednesday_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825373` | Derby County-vs-West Bromwich Albion_Fri, Jan 23, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825374` | Hull City-vs-Swansea City_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825375` | Leicester City-vs-Oxford United_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825376` | Middlesbrough-vs-Preston North End_Sat, Jan 24, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825377` | Millwall-vs-Charlton Athletic_Sat, Jan 24, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825378` | Norwich City-vs-Coventry City_Mon, Jan 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825379` | Portsmouth-vs-Southampton_Sun, Jan 25, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825380` | Queens Park Rangers-vs-Wrexham_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825381` | Sheffield United-vs-Ipswich Town_Sat, Jan 24, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825382` | Blackburn Rovers-vs-Hull City_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825383` | Bristol City-vs-Derby County_Fri, Jan 30, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825384` | Ipswich Town-vs-Preston North End_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825385` | Leicester City-vs-Charlton Athletic_Sat, Jan 31, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825386` | Middlesbrough-vs-Norwich City_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825387` | Millwall-vs-Sheffield United_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825388` | Oxford United-vs-Birmingham City_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825389` | Portsmouth-vs-West Bromwich Albion_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825390` | Queens Park Rangers-vs-Coventry City_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825391` | Sheffield Wednesday-vs-Wrexham_Sat, Jan 31, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825392` | Stoke City-vs-Southampton_Sat, Jan 31, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825393` | Watford-vs-Swansea City_Sat, Jan 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825394` | Birmingham City-vs-Leicester City_Sat, Feb 7, 2026, 15:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825395` | Charlton Athletic-vs-Queens Park Rangers_Fri, Feb 6, 2026, 20:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825396` | Coventry City-vs-Oxford United_Sat, Feb 7, 2026, 15:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825397` | Derby County-vs-Ipswich Town_Sat, Feb 7, 2026, 12:31 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825398` | Hull City-vs-Bristol City_Sat, Feb 7, 2026, 15:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825399` | Norwich City-vs-Blackburn Rovers_Sat, Feb 7, 2026, 12:31 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825400` | Preston North End-vs-Portsmouth_Sat, Feb 7, 2026, 15:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825401` | Sheffield United-vs-Middlesbrough_Mon, Feb 9, 2026, 20:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825402` | Southampton-vs-Watford_Sat, Feb 7, 2026, 12:31 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825403` | Swansea City-vs-Sheffield Wednesday_Sun, Feb 8, 2026, 12:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825404` | West Bromwich Albion-vs-Stoke City_Sat, Feb 7, 2026, 15:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825405` | Wrexham-vs-Millwall_Sat, Feb 7, 2026, 15:01 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825406` | Birmingham City-vs-West Bromwich Albion_Tue, Feb 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825407` | Bristol City-vs-Wrexham_Tue, Feb 17, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825408` | Charlton Athletic-vs-Stoke City_Wed, Feb 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825409` | Coventry City-vs-Middlesbrough_Mon, Feb 16, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825410` | Derby County-vs-Swansea City_Sat, Feb 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825411` | Ipswich Town-vs-Hull City_Tue, Mar 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825412` | Leicester City-vs-Southampton_Tue, Feb 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825413` | Oxford United-vs-Norwich City_Tue, Feb 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825414` | Portsmouth-vs-Sheffield United_Sat, Feb 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825415` | Preston North End-vs-Watford_Sat, Feb 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825416` | Queens Park Rangers-vs-Blackburn Rovers_Sat, Feb 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825417` | Sheffield Wednesday-vs-Millwall_Sat, Feb 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825418` | Blackburn Rovers-vs-Preston North End_Fri, Feb 20, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825419` | Hull City-vs-Queens Park Rangers_Sat, Feb 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825420` | Middlesbrough-vs-Oxford United_Sat, Feb 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825421` | Millwall-vs-Portsmouth_Sat, Feb 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825422` | Norwich City-vs-Birmingham City_Sat, Feb 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825423` | Sheffield United-vs-Sheffield Wednesday_Sun, Feb 22, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825424` | Southampton-vs-Charlton Athletic_Sat, Feb 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825425` | Stoke City-vs-Leicester City_Sat, Feb 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825426` | Swansea City-vs-Bristol City_Sat, Feb 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825427` | Watford-vs-Derby County_Sat, Feb 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825428` | West Bromwich Albion-vs-Coventry City_Sat, Feb 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825429` | Wrexham-vs-Ipswich Town_Sat, Feb 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825430` | Hull City-vs-Derby County_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825431` | Middlesbrough-vs-Leicester City_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825432` | Southampton-vs-Queens Park Rangers_Tue, Feb 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825433` | Stoke City-vs-Oxford United_Wed, Feb 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825434` | Swansea City-vs-Preston North End_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825435` | Watford-vs-Ipswich Town_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825436` | West Bromwich Albion-vs-Charlton Athletic_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825437` | Wrexham-vs-Portsmouth_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825438` | Blackburn Rovers-vs-Bristol City_Tue, Feb 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825439` | Millwall-vs-Birmingham City_Wed, Feb 25, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825440` | Norwich City-vs-Sheffield Wednesday_Wed, Feb 25, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825441` | Sheffield United-vs-Coventry City_Wed, Feb 25, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825442` | Birmingham City-vs-Middlesbrough_Mon, Mar 2, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825443` | Bristol City-vs-Watford_Fri, Feb 27, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825444` | Charlton Athletic-vs-Wrexham_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825445` | Coventry City-vs-Stoke City_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825446` | Derby County-vs-Blackburn Rovers_Sat, Feb 28, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825447` | Ipswich Town-vs-Swansea City_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825448` | Leicester City-vs-Norwich City_Sat, Feb 28, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825449` | Oxford United-vs-West Bromwich Albion_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825450` | Portsmouth-vs-Hull City_Sat, Feb 28, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825451` | Preston North End-vs-Millwall_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825452` | Queens Park Rangers-vs-Sheffield United_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825453` | Sheffield Wednesday-vs-Southampton_Sat, Feb 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825454` | Blackburn Rovers-vs-Portsmouth_Sat, Mar 7, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825455` | Bristol City-vs-Coventry City_Sat, Mar 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825456` | Charlton Athletic-vs-Birmingham City_Sat, Mar 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825457` | Derby County-vs-Sheffield Wednesday_Sat, Mar 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825458` | Hull City-vs-Millwall_Sat, Mar 7, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825459` | Ipswich Town-vs-Leicester City_Sat, Mar 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825460` | Preston North End-vs-Oxford United_Fri, Mar 6, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825461` | Queens Park Rangers-vs-Middlesbrough_Sun, Mar 8, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825462` | Sheffield United-vs-West Bromwich Albion_Sat, Mar 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825463` | Southampton-vs-Norwich City_Wed, Mar 18, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825464` | Swansea City-vs-Stoke City_Sat, Mar 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825465` | Watford-vs-Wrexham_Tue, Mar 17, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825466` | Birmingham City-vs-Queens Park Rangers_Wed, Mar 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825467` | Leicester City-vs-Bristol City_Tue, Mar 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825468` | Millwall-vs-Derby County_Tue, Mar 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825469` | Norwich City-vs-Sheffield United_Wed, Mar 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825470` | Portsmouth-vs-Swansea City_Tue, Mar 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825471` | Sheffield Wednesday-vs-Watford_Tue, Mar 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825472` | Stoke City-vs-Ipswich Town_Tue, Mar 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825473` | Wrexham-vs-Hull City_Tue, Mar 10, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825474` | Coventry City-vs-Preston North End_Wed, Mar 11, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825475` | Middlesbrough-vs-Charlton Athletic_Wed, Mar 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825476` | Oxford United-vs-Blackburn Rovers_Wed, Mar 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825477` | West Bromwich Albion-vs-Southampton_Wed, Mar 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825478` | Birmingham City-vs-Sheffield United_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825479` | Coventry City-vs-Southampton_Sat, Mar 14, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825480` | Leicester City-vs-Queens Park Rangers_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825481` | Middlesbrough-vs-Bristol City_Sat, Mar 14, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825482` | Millwall-vs-Blackburn Rovers_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825483` | Norwich City-vs-Preston North End_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825484` | Oxford United-vs-Charlton Athletic_Sat, Mar 14, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825485` | Portsmouth-vs-Derby County_Mon, Mar 16, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825486` | Sheffield Wednesday-vs-Ipswich Town_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825487` | Stoke City-vs-Watford_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825488` | West Bromwich Albion-vs-Hull City_Sat, Mar 14, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825489` | Wrexham-vs-Swansea City_Fri, Mar 13, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825490` | Blackburn Rovers-vs-Middlesbrough_Sat, Mar 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825491` | Bristol City-vs-West Bromwich Albion_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825492` | Charlton Athletic-vs-Norwich City_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825493` | Derby County-vs-Birmingham City_Sat, Mar 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825494` | Hull City-vs-Sheffield Wednesday_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825495` | Ipswich Town-vs-Millwall_Sat, Mar 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825496` | Preston North End-vs-Stoke City_Fri, Mar 20, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825497` | Queens Park Rangers-vs-Portsmouth_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825498` | Sheffield United-vs-Wrexham_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825499` | Southampton-vs-Oxford United_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825500` | Swansea City-vs-Coventry City_Sat, Mar 21, 2026, 17:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825501` | Watford-vs-Leicester City_Sat, Mar 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825502` | Birmingham City-vs-Blackburn Rovers_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825503` | Charlton Athletic-vs-Bristol City_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825504` | Coventry City-vs-Derby County_Fri, Apr 3, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825505` | Leicester City-vs-Preston North End_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825506` | Middlesbrough-vs-Millwall_Fri, Apr 3, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825507` | Norwich City-vs-Portsmouth_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825508` | Oxford United-vs-Hull City_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825509` | Queens Park Rangers-vs-Watford_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825510` | Sheffield United-vs-Swansea City_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825511` | Southampton-vs-Ipswich Town_Tue, Apr 28, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825512` | Stoke City-vs-Sheffield Wednesday_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825513` | West Bromwich Albion-vs-Wrexham_Fri, Apr 3, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825514` | Blackburn Rovers-vs-West Bromwich Albion_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825515` | Bristol City-vs-Sheffield United_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825516` | Derby County-vs-Stoke City_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825517` | Hull City-vs-Coventry City_Mon, Apr 6, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825518` | Ipswich Town-vs-Birmingham City_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825519` | Millwall-vs-Norwich City_Mon, Apr 6, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825520` | Portsmouth-vs-Oxford United_Mon, Apr 6, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825521` | Preston North End-vs-Queens Park Rangers_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825522` | Sheffield Wednesday-vs-Leicester City_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825523` | Swansea City-vs-Middlesbrough_Mon, Apr 6, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825524` | Watford-vs-Charlton Athletic_Mon, Apr 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825525` | Wrexham-vs-Southampton_Tue, Apr 7, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825526` | Birmingham City-vs-Wrexham_Sun, Apr 12, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825527` | Charlton Athletic-vs-Preston North End_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825528` | Coventry City-vs-Sheffield Wednesday_Sat, Apr 11, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825529` | Leicester City-vs-Swansea City_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825530` | Middlesbrough-vs-Portsmouth_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825531` | Norwich City-vs-Ipswich Town_Sat, Apr 11, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825532` | Oxford United-vs-Watford_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825533` | Queens Park Rangers-vs-Bristol City_Sat, Apr 11, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825534` | Sheffield United-vs-Hull City_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825535` | Southampton-vs-Derby County_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825536` | Stoke City-vs-Blackburn Rovers_Sat, Apr 11, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825537` | West Bromwich Albion-vs-Millwall_Fri, Apr 10, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825538` | Blackburn Rovers-vs-Coventry City_Fri, Apr 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825539` | Bristol City-vs-Norwich City_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825540` | Derby County-vs-Oxford United_Sat, Apr 18, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825541` | Hull City-vs-Birmingham City_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825542` | Ipswich Town-vs-Middlesbrough_Sun, Apr 19, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825543` | Millwall-vs-Queens Park Rangers_Sat, Apr 18, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825544` | Portsmouth-vs-Leicester City_Sat, Apr 18, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825545` | Preston North End-vs-West Bromwich Albion_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825546` | Sheffield Wednesday-vs-Charlton Athletic_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825547` | Swansea City-vs-Southampton_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825548` | Watford-vs-Sheffield United_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825549` | Wrexham-vs-Stoke City_Sat, Apr 18, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825550` | Coventry City-vs-Portsmouth_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825551` | Middlesbrough-vs-Sheffield Wednesday_Wed, Apr 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825552` | Norwich City-vs-Derby County_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825553` | Oxford United-vs-Wrexham_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825554` | Queens Park Rangers-vs-Swansea City_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825555` | Southampton-vs-Bristol City_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825556` | Stoke City-vs-Millwall_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825557` | West Bromwich Albion-vs-Watford_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825558` | Birmingham City-vs-Preston North End_Wed, Apr 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825559` | Charlton Athletic-vs-Ipswich Town_Wed, Apr 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825560` | Leicester City-vs-Hull City_Tue, Apr 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825561` | Sheffield United-vs-Blackburn Rovers_Wed, Apr 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825562` | Birmingham City-vs-Bristol City_Sat, Apr 25, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825563` | Charlton Athletic-vs-Hull City_Sat, Apr 25, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825564` | Coventry City-vs-Wrexham_Sun, Apr 26, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825565` | Leicester City-vs-Millwall_Fri, Apr 24, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825566` | Middlesbrough-vs-Watford_Sat, Apr 25, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825567` | Norwich City-vs-Swansea City_Sat, Apr 25, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825568` | Oxford United-vs-Sheffield Wednesday_Sat, Apr 25, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825569` | Queens Park Rangers-vs-Derby County_Sat, Apr 25, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825570` | Sheffield United-vs-Preston North End_Sat, Apr 25, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825571` | Southampton-vs-Blackburn Rovers_Tue, Apr 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825572` | Stoke City-vs-Portsmouth_Sat, Apr 25, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825573` | West Bromwich Albion-vs-Ipswich Town_Sat, Apr 25, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825574` | Blackburn Rovers-vs-Leicester City_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825575` | Bristol City-vs-Stoke City_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825576` | Derby County-vs-Sheffield United_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825577` | Hull City-vs-Norwich City_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825578` | Ipswich Town-vs-Queens Park Rangers_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825579` | Millwall-vs-Oxford United_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825580` | Portsmouth-vs-Birmingham City_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825581` | Preston North End-vs-Southampton_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825582` | Sheffield Wednesday-vs-West Bromwich Albion_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825583` | Swansea City-vs-Charlton Athletic_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825584` | Watford-vs-Coventry City_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `4825585` | Wrexham-vs-Middlesbrough_Sat, May 2, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4829221` | Bayer Leverkusen-vs-Hoffenheim_Sat, Aug 23, 2025, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4829222` | Eintracht Frankfurt-vs-Werder Bremen_Sat, Aug 23, 2025, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `4829223` | Freiburg-vs-Augsburg_Sat, Aug 23, 2025, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -9212,6 +10867,9 @@
 | `4947914` | Brann-vs-Fenerbahçe_Thu, Dec 11, 2025, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `4947915` | Brann-vs-FC Midtjylland_Thu, Jan 22, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `4947916` | Brann-vs-FC Utrecht_Thu, Oct 2, 2025, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `5008942` | Blackburn Rovers-vs-Ipswich Town_Tue, Dec 2, 2025, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5102917` | Blackburn Rovers-vs-Sheffield Wednesday_Tue, Feb 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5154249` | Charlton Athletic-vs-Portsmouth_Tue, Feb 17, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5161859` | Benfica-vs-Real Madrid_Tue, Feb 17, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5161860` | Real Madrid-vs-Benfica_Wed, Feb 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5161861` | Bodø/Glimt-vs-Inter_Wed, Feb 18, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
@@ -9302,6 +10960,9 @@
 | `5206175` | Freiburg-vs-Braga_Thu, May 7, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5206176` | Aston Villa-vs-Nottingham Forest_Thu, May 7, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5206177` | Freiburg-vs-Aston Villa_Wed, May 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `5427700` | Hull City-vs-Millwall_Fri, May 8, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5427702` | Millwall-vs-Hull City_Mon, May 11, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5438782` | Hull City-vs-Middlesbrough_Sat, May 23, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5642628` | Ajax-vs-FC Groningen_Thu, May 21, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5642629` | FC Utrecht-vs-SC Heerenveen_Thu, May 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5642632` | Ajax-vs-FC Utrecht_Sun, May 24, 2026, 10:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -9445,6 +11106,16 @@
 | `5749777` | Monza-vs-Como_Sat, Dec 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749778` | Napoli-vs-Lecce_Sat, Dec 5, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749779` | Venezia-vs-Sassuolo_Mon, Dec 7, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749780` | Atalanta-vs-Genoa_Mon, Dec 14, 2026, 17:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5749781` | Cagliari-vs-Venezia_Sat, Dec 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749782` | Como-vs-Bologna_Sat, Dec 12, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749783` | Inter-vs-Torino_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749784` | Juventus-vs-Monza_Mon, Dec 14, 2026, 19:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5749785` | Lazio-vs-Roma_Sun, Dec 13, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749786` | Lecce-vs-Sassuolo_Sat, Dec 12, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749787` | Napoli-vs-Milan_Sun, Dec 13, 2026, 19:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5749788` | Parma-vs-Fiorentina_Sun, Dec 13, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749789` | Udinese-vs-Frosinone_Fri, Dec 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781696` | Sparta Rotterdam-vs-Feyenoord_Sun, Aug 9, 2026, 10:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781697` | PEC Zwolle-vs-Ajax_Sun, Aug 9, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781698` | NEC Nijmegen-vs-Telstar_Sat, Aug 8, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -9580,6 +11251,14 @@
 | `5781828` | Go Ahead Eagles-vs-FC Twente_Sun, Dec 6, 2026, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781829` | Fortuna Sittard-vs-PEC Zwolle_Sat, Dec 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781830` | Sparta Rotterdam-vs-NEC Nijmegen_Sat, Dec 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781831` | AZ Alkmaar-vs-NEC Nijmegen_Sun, Dec 13, 2026, 15:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781832` | Ajax-vs-Cambuur_Sun, Dec 13, 2026, 19:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5781833` | Willem II-vs-ADO Den Haag_Sun, Dec 13, 2026, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781834` | PSV Eindhoven-vs-Telstar_Sun, Dec 13, 2026, 11:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781835` | FC Utrecht-vs-Fortuna Sittard_Sat, Dec 12, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781836` | PEC Zwolle-vs-Excelsior_Sat, Dec 12, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781837` | SC Heerenveen-vs-Go Ahead Eagles_Sat, Dec 12, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781839` | FC Groningen-vs-Feyenoord_Sun, Dec 13, 2026, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795363` | Arsenal-vs-Coventry City_Fri, Aug 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795364` | Hull City-vs-Manchester United_Sat, Aug 22, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795365` | Everton-vs-Crystal Palace_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -9720,6 +11399,16 @@
 | `5795552` | Newcastle United-vs-Sunderland_Sun, Dec 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795553` | Nottingham Forest-vs-Brighton & Hove Albion_Sat, Dec 5, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795554` | Tottenham Hotspur-vs-Arsenal_Sun, Dec 6, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795555` | Arsenal-vs-AFC Bournemouth_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795556` | Brighton & Hove Albion-vs-Everton_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795557` | Coventry City-vs-Aston Villa_Sun, Dec 13, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795558` | Crystal Palace-vs-Manchester United_Sun, Dec 13, 2026, 19:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795559` | Fulham-vs-Brentford_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795560` | Hull City-vs-Tottenham Hotspur_Mon, Dec 14, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795561` | Ipswich Town-vs-Newcastle United_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795562` | Liverpool-vs-Leeds United_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795563` | Manchester City-vs-Chelsea_Sat, Dec 12, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795564` | Sunderland-vs-Nottingham Forest_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802901` | Angers-vs-Lille_Sun, Aug 23, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802902` | Le Havre-vs-Monaco_Sun, Aug 23, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802903` | Le Mans-vs-Brest_Sat, Aug 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -9836,7 +11525,268 @@
 | `5803015` | Strasbourg-vs-Lorient_Sat, Dec 5, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5803016` | Toulouse-vs-Paris Saint-Germain_Fri, Dec 4, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5803017` | Troyes-vs-Lyon_Sun, Dec 6, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803018` | Angers-vs-Strasbourg_Sat, Dec 12, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803019` | Auxerre-vs-Toulouse_Fri, Dec 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803020` | Brest-vs-Troyes_Sat, Dec 12, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803021` | Le Havre-vs-Le Mans_Sat, Dec 12, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803022` | Lorient-vs-Lille_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803023` | Nice-vs-Lens_Sat, Dec 12, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803024` | Paris Saint-Germain-vs-Paris FC_Sat, Dec 12, 2026, 16:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803025` | Rennes-vs-Monaco_Sun, Dec 13, 2026, 16:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5803026` | Lyon-vs-Marseille_Sun, Dec 13, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
 | `5803105` | Rennes-vs-Paris Saint-Germain_Sun, Aug 23, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836754` | Wolverhampton Wanderers-vs-Blackburn Rovers_Fri, Aug 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836755` | Bolton Wanderers-vs-Preston North End_Sat, Aug 15, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836756` | Bristol City-vs-Millwall_Sat, Aug 15, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836757` | Charlton Athletic-vs-Derby County_Sat, Aug 15, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836758` | Middlesbrough-vs-Lincoln City_Sat, Aug 15, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836759` | Norwich City-vs-West Bromwich Albion_Sat, Aug 15, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836760` | Portsmouth-vs-Queens Park Rangers_Sat, Aug 15, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836761` | Stoke City-vs-Swansea City_Sat, Aug 15, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836762` | Sheffield United-vs-Birmingham City_Sat, Aug 15, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836763` | Watford-vs-Southampton_Sun, Aug 16, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836764` | Burnley-vs-West Ham United_Sun, Aug 16, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836765` | Cardiff City-vs-Wrexham_Mon, Aug 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836766` | Birmingham City-vs-Bristol City_Sat, Aug 22, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836767` | Blackburn Rovers-vs-Middlesbrough_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836768` | Derby County-vs-Cardiff City_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836769` | Lincoln City-vs-Portsmouth_Sat, Aug 22, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836770` | Millwall-vs-Norwich City_Sat, Aug 22, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836771` | Preston North End-vs-Wolverhampton Wanderers_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836772` | Queens Park Rangers-vs-Bolton Wanderers_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836773` | Southampton-vs-Stoke City_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836774` | Swansea City-vs-Sheffield United_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836775` | West Bromwich Albion-vs-Burnley_Sun, Aug 23, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836776` | West Ham United-vs-Charlton Athletic_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836777` | Wrexham-vs-Watford_Sat, Aug 22, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836778` | Blackburn Rovers-vs-Queens Park Rangers_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836779` | Bolton Wanderers-vs-Lincoln City_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836780` | Bristol City-vs-Portsmouth_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836781` | Cardiff City-vs-Sheffield United_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836782` | Charlton Athletic-vs-Preston North End_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836783` | Derby County-vs-Swansea City_Sat, Aug 29, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836784` | Middlesbrough-vs-West Bromwich Albion_Sat, Aug 29, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836785` | Norwich City-vs-Burnley_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836786` | Southampton-vs-Millwall_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836787` | Watford-vs-West Ham United_Sat, Aug 29, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836788` | Wolverhampton Wanderers-vs-Stoke City_Sat, Aug 29, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836789` | Wrexham-vs-Birmingham City_Fri, Aug 28, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836790` | Birmingham City-vs-Southampton_Tue, Sep 1, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836791` | Lincoln City-vs-Blackburn Rovers_Tue, Sep 1, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836792` | Portsmouth-vs-Derby County_Tue, Sep 1, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836793` | Preston North End-vs-Bristol City_Tue, Sep 1, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836794` | Sheffield United-vs-Bolton Wanderers_Tue, Sep 1, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836795` | Stoke City-vs-Norwich City_Tue, Sep 1, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836796` | Swansea City-vs-Watford_Tue, Sep 1, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836797` | West Ham United-vs-Wolverhampton Wanderers_Tue, Sep 1, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836798` | Burnley-vs-Middlesbrough_Wed, Sep 2, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836799` | Millwall-vs-Wrexham_Wed, Sep 2, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836800` | Queens Park Rangers-vs-Cardiff City_Wed, Sep 2, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836801` | West Bromwich Albion-vs-Charlton Athletic_Wed, Sep 2, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836802` | Birmingham City-vs-Wolverhampton Wanderers_Sun, Sep 6, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836803` | Burnley-vs-Bristol City_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836804` | Lincoln City-vs-Southampton_Sat, Sep 5, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836805` | Millwall-vs-Bolton Wanderers_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836806` | Portsmouth-vs-Cardiff City_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836807` | Preston North End-vs-Blackburn Rovers_Sat, Sep 5, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836808` | Queens Park Rangers-vs-Middlesbrough_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836809` | Sheffield United-vs-Norwich City_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836810` | Stoke City-vs-Charlton Athletic_Sat, Sep 5, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836811` | Swansea City-vs-Wrexham_Sat, Sep 5, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836812` | West Bromwich Albion-vs-Watford_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836813` | West Ham United-vs-Derby County_Sat, Sep 5, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836814` | Blackburn Rovers-vs-Sheffield United_Tue, Sep 8, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836815` | Bolton Wanderers-vs-West Ham United_Tue, Sep 8, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836816` | Bristol City-vs-Lincoln City_Tue, Sep 15, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836817` | Cardiff City-vs-Stoke City_Tue, Sep 8, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836818` | Middlesbrough-vs-Millwall_Tue, Sep 15, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836819` | Southampton-vs-Swansea City_Tue, Sep 8, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836820` | Watford-vs-Preston North End_Tue, Sep 8, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836821` | Wolverhampton Wanderers-vs-Portsmouth_Tue, Oct 20, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836822` | Charlton Athletic-vs-Queens Park Rangers_Wed, Sep 9, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836823` | Derby County-vs-West Bromwich Albion_Wed, Sep 9, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836824` | Norwich City-vs-Birmingham City_Wed, Sep 9, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836825` | Wrexham-vs-Burnley_Tue, Sep 8, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836826` | Blackburn Rovers-vs-Millwall_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836827` | Bolton Wanderers-vs-Cardiff City_Sat, Sep 12, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836828` | Charlton Athletic-vs-Portsmouth_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836829` | Derby County-vs-Birmingham City_Sat, Sep 12, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836830` | Middlesbrough-vs-Norwich City_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836831` | Preston North End-vs-Lincoln City_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836832` | Sheffield United-vs-Wolverhampton Wanderers_Sun, Sep 13, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836833` | Southampton-vs-Bristol City_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836834` | Swansea City-vs-Burnley_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836835` | Watford-vs-Stoke City_Sat, Sep 12, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836836` | West Bromwich Albion-vs-Queens Park Rangers_Sat, Sep 12, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836837` | West Ham United-vs-Wrexham_Fri, Sep 11, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836838` | Birmingham City-vs-Middlesbrough_Sat, Sep 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836839` | Bristol City-vs-Watford_Fri, Sep 18, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836840` | Burnley-vs-Derby County_Sat, Sep 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836841` | Cardiff City-vs-Charlton Athletic_Sat, Sep 19, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836842` | Lincoln City-vs-Swansea City_Sat, Sep 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836843` | Millwall-vs-West Ham United_Sat, Sep 19, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836844` | Norwich City-vs-Bolton Wanderers_Sun, Sep 20, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836845` | Portsmouth-vs-Blackburn Rovers_Sat, Sep 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836846` | Queens Park Rangers-vs-Preston North End_Sat, Sep 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836847` | Stoke City-vs-Sheffield United_Sat, Sep 19, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836848` | Wolverhampton Wanderers-vs-West Bromwich Albion_Sun, Sep 20, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836849` | Wrexham-vs-Southampton_Sat, Sep 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836850` | Blackburn Rovers-vs-Cardiff City_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836851` | Bolton Wanderers-vs-Stoke City_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836852` | Charlton Athletic-vs-Bristol City_Sat, Oct 10, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836853` | Derby County-vs-Wrexham_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836854` | Middlesbrough-vs-Wolverhampton Wanderers_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836855` | Preston North End-vs-Millwall_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836856` | Sheffield United-vs-Lincoln City_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836857` | Southampton-vs-Portsmouth_Sun, Oct 11, 2026, 11:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836858` | Swansea City-vs-Norwich City_Sat, Oct 10, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836859` | Watford-vs-Burnley_Sat, Oct 10, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836860` | West Bromwich Albion-vs-Birmingham City_Sat, Oct 10, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836861` | West Ham United-vs-Queens Park Rangers_Fri, Oct 9, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836862` | Birmingham City-vs-Preston North End_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836863` | Bristol City-vs-Blackburn Rovers_Tue, Oct 13, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836864` | Burnley-vs-Charlton Athletic_Tue, Oct 13, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836865` | Cardiff City-vs-Watford_Tue, Oct 13, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836866` | Millwall-vs-Swansea City_Tue, Oct 13, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836867` | Stoke City-vs-Middlesbrough_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836868` | Wolverhampton Wanderers-vs-Bolton Wanderers_Tue, Oct 13, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836869` | Wrexham-vs-West Bromwich Albion_Tue, Oct 13, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836870` | Lincoln City-vs-West Ham United_Wed, Oct 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836871` | Norwich City-vs-Southampton_Wed, Oct 14, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836872` | Portsmouth-vs-Sheffield United_Wed, Oct 14, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836873` | Queens Park Rangers-vs-Derby County_Wed, Oct 14, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836874` | Birmingham City-vs-Queens Park Rangers_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836875` | Bristol City-vs-Sheffield United_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836876` | Burnley-vs-Wolverhampton Wanderers_Fri, Oct 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836877` | Derby County-vs-Stoke City_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836878` | Middlesbrough-vs-Cardiff City_Sat, Oct 17, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836879` | Millwall-vs-Lincoln City_Sat, Oct 17, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836880` | Norwich City-vs-Portsmouth_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836881` | Southampton-vs-Bolton Wanderers_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836882` | Swansea City-vs-West Ham United_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836883` | Watford-vs-Charlton Athletic_Sat, Oct 17, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836884` | West Bromwich Albion-vs-Blackburn Rovers_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836885` | Wrexham-vs-Preston North End_Sat, Oct 17, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836886` | Blackburn Rovers-vs-Wrexham_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836887` | Bolton Wanderers-vs-Middlesbrough_Fri, Oct 23, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836888` | Cardiff City-vs-Birmingham City_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836889` | Charlton Athletic-vs-Norwich City_Sat, Oct 24, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836890` | Lincoln City-vs-Burnley_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836891` | Portsmouth-vs-Millwall_Sat, Oct 24, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836892` | Preston North End-vs-West Bromwich Albion_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836893` | Queens Park Rangers-vs-Swansea City_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836894` | Sheffield United-vs-Derby County_Sat, Oct 24, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836895` | Stoke City-vs-Bristol City_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836896` | West Ham United-vs-Southampton_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836897` | Wolverhampton Wanderers-vs-Watford_Sat, Oct 24, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836898` | Bolton Wanderers-vs-Bristol City_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836899` | Burnley-vs-Portsmouth_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836900` | Lincoln City-vs-Birmingham City_Sat, Oct 31, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836901` | Middlesbrough-vs-Charlton Athletic_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836902` | Millwall-vs-Derby County_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836903` | Norwich City-vs-Watford_Sat, Oct 31, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836904` | Sheffield United-vs-Wrexham_Fri, Oct 30, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836905` | Southampton-vs-Queens Park Rangers_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836906` | Stoke City-vs-Preston North End_Sat, Oct 31, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836907` | Swansea City-vs-Blackburn Rovers_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836908` | West Ham United-vs-West Bromwich Albion_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836909` | Wolverhampton Wanderers-vs-Cardiff City_Sat, Oct 31, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836910` | Birmingham City-vs-Millwall_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836911` | Blackburn Rovers-vs-Stoke City_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836912` | Derby County-vs-Norwich City_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836913` | Portsmouth-vs-Swansea City_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836914` | Preston North End-vs-Sheffield United_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836915` | Queens Park Rangers-vs-Burnley_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836916` | Watford-vs-Lincoln City_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836917` | West Bromwich Albion-vs-Southampton_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836918` | Bristol City-vs-Wolverhampton Wanderers_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836919` | Cardiff City-vs-West Ham United_Wed, Nov 4, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836920` | Charlton Athletic-vs-Bolton Wanderers_Tue, Nov 3, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836921` | Wrexham-vs-Middlesbrough_Wed, Nov 4, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836922` | Birmingham City-vs-Swansea City_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836923` | Blackburn Rovers-vs-West Ham United_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836924` | Bristol City-vs-Norwich City_Sat, Nov 7, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836925` | Cardiff City-vs-Burnley_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836926` | Charlton Athletic-vs-Sheffield United_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836927` | Derby County-vs-Bolton Wanderers_Fri, Nov 6, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836928` | Portsmouth-vs-Stoke City_Sat, Nov 7, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836929` | Preston North End-vs-Southampton_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836930` | Queens Park Rangers-vs-Lincoln City_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836931` | Watford-vs-Middlesbrough_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836932` | West Bromwich Albion-vs-Millwall_Sat, Nov 7, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836933` | Wrexham-vs-Wolverhampton Wanderers_Sat, Nov 7, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836934` | Bolton Wanderers-vs-Portsmouth_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836935` | Burnley-vs-Blackburn Rovers_Sun, Nov 22, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836936` | Lincoln City-vs-Wrexham_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836937` | Middlesbrough-vs-Bristol City_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836938` | Millwall-vs-Queens Park Rangers_Sat, Nov 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836939` | Norwich City-vs-Cardiff City_Sat, Nov 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836940` | Sheffield United-vs-Watford_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836941` | Southampton-vs-Derby County_Sat, Nov 21, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836942` | Stoke City-vs-Birmingham City_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836943` | Swansea City-vs-West Bromwich Albion_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836944` | West Ham United-vs-Preston North End_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836945` | Wolverhampton Wanderers-vs-Charlton Athletic_Sat, Nov 21, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836946` | Bristol City-vs-Wrexham_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836947` | Cardiff City-vs-Preston North End_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836948` | Charlton Athletic-vs-Lincoln City_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836949` | Middlesbrough-vs-Swansea City_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836950` | Norwich City-vs-Queens Park Rangers_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836951` | Portsmouth-vs-West Ham United_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836952` | Sheffield United-vs-Southampton_Tue, Nov 24, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836953` | Wolverhampton Wanderers-vs-Derby County_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836954` | Bolton Wanderers-vs-West Bromwich Albion_Wed, Nov 25, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836955` | Burnley-vs-Birmingham City_Wed, Nov 25, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836956` | Stoke City-vs-Millwall_Wed, Nov 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836957` | Watford-vs-Blackburn Rovers_Wed, Nov 25, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836958` | Birmingham City-vs-Bolton Wanderers_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836959` | Blackburn Rovers-vs-Charlton Athletic_Sat, Nov 28, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836960` | Derby County-vs-Watford_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836961` | Lincoln City-vs-Wolverhampton Wanderers_Sat, Nov 28, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836962` | Millwall-vs-Burnley_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836963` | Preston North End-vs-Norwich City_Sat, Nov 28, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836964` | Queens Park Rangers-vs-Sheffield United_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836965` | Southampton-vs-Middlesbrough_Fri, Nov 27, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836966` | Swansea City-vs-Cardiff City_Sun, Nov 29, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836967` | West Bromwich Albion-vs-Bristol City_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836968` | West Ham United-vs-Stoke City_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836969` | Wrexham-vs-Portsmouth_Sat, Nov 28, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836970` | Bolton Wanderers-vs-Blackburn Rovers_Sat, Dec 5, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836971` | Bristol City-vs-Swansea City_Sat, Dec 5, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836972` | Burnley-vs-Preston North End_Sun, Dec 6, 2026, 12:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836973` | Cardiff City-vs-Lincoln City_Sat, Dec 5, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836974` | Charlton Athletic-vs-Birmingham City_Sat, Dec 5, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836975` | Middlesbrough-vs-Derby County_Sat, Dec 5, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836976` | Norwich City-vs-Wrexham_Sat, Dec 5, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836977` | Portsmouth-vs-West Bromwich Albion_Sat, Dec 5, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836978` | Sheffield United-vs-West Ham United_Fri, Dec 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836979` | Stoke City-vs-Queens Park Rangers_Sat, Dec 5, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836980` | Watford-vs-Millwall_Sat, Dec 5, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836981` | Wolverhampton Wanderers-vs-Southampton_Sat, Dec 5, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836982` | Birmingham City-vs-Watford_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836983` | Blackburn Rovers-vs-Norwich City_Tue, Dec 8, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836984` | Millwall-vs-Sheffield United_Tue, Dec 8, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836985` | Queens Park Rangers-vs-Wolverhampton Wanderers_Tue, Dec 8, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836986` | Swansea City-vs-Bolton Wanderers_Tue, Dec 8, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836987` | West Bromwich Albion-vs-Cardiff City_Tue, Dec 8, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836988` | West Ham United-vs-Middlesbrough_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836989` | Wrexham-vs-Charlton Athletic_Tue, Dec 8, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836990` | Derby County-vs-Bristol City_Wed, Dec 9, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836991` | Lincoln City-vs-Stoke City_Wed, Dec 9, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836992` | Preston North End-vs-Portsmouth_Wed, Dec 9, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836993` | Southampton-vs-Burnley_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836994` | Blackburn Rovers-vs-Derby County_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836995` | Bolton Wanderers-vs-Wrexham_Fri, Dec 11, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836996` | Cardiff City-vs-Southampton_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836997` | Charlton Athletic-vs-Swansea City_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836998` | Lincoln City-vs-Norwich City_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5836999` | Portsmouth-vs-Birmingham City_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837000` | Preston North End-vs-Middlesbrough_Sat, Dec 12, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837001` | Queens Park Rangers-vs-Watford_Sat, Dec 12, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837002` | Sheffield United-vs-Burnley_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837003` | Stoke City-vs-West Bromwich Albion_Sat, Dec 12, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837004` | West Ham United-vs-Bristol City_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837005` | Wolverhampton Wanderers-vs-Millwall_Sat, Dec 12, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868011` | Deportivo Alavés-vs-Getafe_Sat, Aug 15, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868012` | Atlético Madrid-vs-Málaga_Wed, Aug 19, 2026, 19:05 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868013` | Celta Vigo-vs-Osasuna_Thu, Aug 27, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -9987,6 +11937,16 @@
 | `5868158` | Rayo Vallecano-vs-Levante_Sat, Dec 5, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868159` | Sevilla-vs-Málaga_Mon, Dec 7, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868160` | Villarreal-vs-Real Sociedad_Sat, Dec 5, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868161` | Atlético Madrid-vs-Valencia_Sun, Dec 13, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868162` | Real Betis-vs-Racing Santander_Sat, Dec 12, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868163` | Deportivo A Coruña-vs-Athletic Club_Sun, Dec 13, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868164` | Elche-vs-Sevilla_Fri, Dec 11, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868165` | Espanyol-vs-Celta Vigo_Mon, Dec 14, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5868166` | Levante-vs-Deportivo Alavés_Sat, Dec 12, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868167` | Málaga-vs-Barcelona_Sat, Dec 12, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868168` | Real Madrid-vs-Osasuna_Sun, Dec 13, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5868169` | Real Sociedad-vs-Getafe_Sun, Dec 13, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868170` | Villarreal-vs-Rayo Vallecano_Sat, Dec 12, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868237` | Barcelona-vs-Atlético Madrid_Wed, Dec 2, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868239` | Real Sociedad-vs-Real Madrid_Wed, Dec 2, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881143` | Bayern München-vs-VfB Stuttgart_Fri, Aug 28, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -10097,6 +12057,15 @@
 | `5881248` | RB Leipzig-vs-Mainz 05_Sat, Dec 5, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881249` | Schalke 04-vs-Borussia Dortmund_Sun, Dec 6, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881250` | Union Berlin-vs-Hamburger SV_Sat, Dec 5, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881251` | Borussia Mönchengladbach-vs-Eintracht Frankfurt_Sat, Dec 12, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881252` | Borussia Dortmund-vs-Augsburg_Sat, Dec 12, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881253` | 1. FC Köln-vs-RB Leipzig_Sat, Dec 12, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881254` | Hamburger SV-vs-Schalke 04_Fri, Dec 11, 2026, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881255` | Hoffenheim-vs-Bayern München_Sun, Dec 13, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881256` | Mainz 05-vs-Freiburg_Sun, Dec 13, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881257` | Paderborn-vs-Elversberg_Sat, Dec 12, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881258` | VfB Stuttgart-vs-Union Berlin_Sat, Dec 12, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881259` | Werder Bremen-vs-Bayer Leverkusen_Sun, Dec 13, 2026, 18:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
 | `5887558` | Estrela da Amadora-vs-Sporting CP_Sat, Aug 8, 2026, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887559` | Estoril-vs-Famalicão_Fri, Aug 7, 2026, 19:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887560` | Gil Vicente-vs-Rio Ave_Sun, Aug 9, 2026, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -10213,6 +12182,15 @@
 | `5887696` | Rio Ave-vs-Casa Pia AC_Sun, Dec 6, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887697` | Santa Clara-vs-FC Porto_Sat, Dec 5, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887698` | Sporting CP-vs-Marítimo_Fri, Dec 4, 2026, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887699` | Académico Viseu-vs-Arouca_Fri, Dec 11, 2026, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887700` | Casa Pia AC-vs-Nacional_Sun, Dec 13, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887701` | Estoril-vs-Santa Clara_Sat, Dec 12, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887702` | Gil Vicente-vs-Sporting CP_Sat, Dec 12, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887703` | Marítimo-vs-Rio Ave_Sat, Dec 12, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887704` | Moreirense-vs-Famalicão_Sun, Dec 13, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887705` | FC Porto-vs-Estrela da Amadora_Sun, Dec 13, 2026, 20:30 UTC | complete | No | Yes | Yes | Yes | No | 3 |
+| `5887706` | Benfica-vs-Braga_Mon, Dec 14, 2026, 20:15 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887707` | Vitória de Guimarães-vs-Alverca_Sun, Dec 13, 2026, 18:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
 | `5904704` | Gaziantep FK-vs-Alanyaspor_Sat, Aug 15, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904705` | Kasımpaşa-vs-Trabzonspor_Sat, Aug 15, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904706` | Başakşehir-vs-Kocaelispor_Sun, Aug 16, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -10339,17 +12317,26 @@
 | `5904827` | Galatasaray-vs-Rizespor_Fri, Dec 4, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904828` | Beşiktaş-vs-Samsunspor_Sun, Dec 6, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904829` | Erzurumspor FK-vs-Kocaelispor_Sun, Dec 6, 2026, 10:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904830` | Gaziantep FK-vs-Beşiktaş_Mon, Dec 14, 2026, 17:00 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5904831` | Eyüpspor-vs-Galatasaray_Sat, Dec 12, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904832` | Alanyaspor-vs-Samsunspor_Sat, Dec 12, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904833` | Rizespor-vs-Başakşehir_Sun, Dec 13, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904834` | Göztepe-vs-Konyaspor_Sun, Dec 13, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904835` | Çorum FK-vs-Amed Sportif_Fri, Dec 11, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904836` | Fenerbahçe-vs-Trabzonspor_Sun, Dec 13, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904837` | Kocaelispor-vs-Gençlerbirliği_Sun, Dec 13, 2026, 10:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5904838` | Erzurumspor FK-vs-Kasımpaşa_Sat, Dec 12, 2026, 10:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106234` | Paris Saint-Germain-vs-Barcelona_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106235` | Paris Saint-Germain-vs-Roma_Wed, Nov 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106237` | Paris Saint-Germain-vs-Slovan Bratislava_Wed, Sep 9, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106238` | Bayern München-vs-Arsenal_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106240` | Bayern München-vs-Bodø/Glimt_Thu, Sep 10, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106241` | Bayern München-vs-Slavia Prague_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 5 |
+| `6106241` | Bayern München-vs-Slavia Prague_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106242` | Real Madrid-vs-Inter_Tue, Sep 8, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106243` | Real Madrid-vs-PSV Eindhoven_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106244` | Real Madrid-vs-RB Leipzig_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106246` | Liverpool-vs-Atlético Madrid_Wed, Sep 9, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106247` | Liverpool-vs-FC Porto_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106247` | Liverpool-vs-FC Porto_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106248` | Liverpool-vs-Villarreal_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106251` | Inter-vs-Club Brugge_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106252` | Inter-vs-Shakhtar Donetsk_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -10357,40 +12344,40 @@
 | `6106254` | Manchester City-vs-Paris Saint-Germain_Wed, Oct 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106256` | Manchester City-vs-Napoli_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106257` | Manchester City-vs-AEK Athens_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106258` | Arsenal-vs-Real Madrid_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106258` | Arsenal-vs-Real Madrid_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106259` | Arsenal-vs-Borussia Dortmund_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106260` | Arsenal-vs-Lille_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106262` | Barcelona-vs-Manchester City_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106262` | Barcelona-vs-Manchester City_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106263` | Barcelona-vs-Aston Villa_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106264` | Barcelona-vs-Feyenoord_Wed, Sep 9, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106266` | Atlético Madrid-vs-Bayern München_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106267` | Atlético Madrid-vs-Manchester United_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106269` | Atlético Madrid-vs-Viking_Wed, Nov 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106270` | Borussia Dortmund-vs-Inter_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106270` | Borussia Dortmund-vs-Inter_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106271` | Borussia Dortmund-vs-Real Betis_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106272` | Borussia Dortmund-vs-Villarreal_Tue, Sep 8, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106274` | Roma-vs-Real Madrid_Wed, Oct 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106275` | Roma-vs-Sporting CP_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106275` | Roma-vs-Sporting CP_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106277` | Roma-vs-Slovan Bratislava_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106279` | Sporting CP-vs-Manchester United_Wed, Nov 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106280` | Sporting CP-vs-Galatasaray_Wed, Sep 9, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106281` | Sporting CP-vs-LASK_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106282` | Aston Villa-vs-Paris Saint-Germain_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106282` | Aston Villa-vs-Paris Saint-Germain_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106284` | Aston Villa-vs-Fenerbahçe_Wed, Oct 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106285` | Aston Villa-vs-Viking_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106286` | FC Porto-vs-Manchester City_Tue, Sep 8, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106287` | FC Porto-vs-PSV Eindhoven_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106288` | FC Porto-vs-Napoli_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106291` | Manchester United-vs-Roma_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106292` | Manchester United-vs-RB Leipzig_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106292` | Manchester United-vs-RB Leipzig_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106293` | Manchester United-vs-Sabah FK_Thu, Sep 10, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106294` | Club Brugge-vs-Liverpool_Wed, Nov 25, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106295` | Club Brugge-vs-Aston Villa_Tue, Sep 8, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106297` | Club Brugge-vs-Lens_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106299` | Real Betis-vs-FC Porto_Wed, Oct 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106300` | Real Betis-vs-Feyenoord_Wed, Oct 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106301` | Real Betis-vs-Como_Wed, Dec 9, 2026, 17:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `6106302` | PSV Eindhoven-vs-Atlético Madrid_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106301` | Real Betis-vs-Como_Wed, Dec 9, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6106302` | PSV Eindhoven-vs-Atlético Madrid_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106303` | PSV Eindhoven-vs-Club Brugge_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106304` | PSV Eindhoven-vs-Shakhtar Donetsk_Thu, Sep 10, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106306` | Feyenoord-vs-Inter_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -10403,14 +12390,14 @@
 | `6106316` | Bodø/Glimt-vs-Lille_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106317` | Bodø/Glimt-vs-LASK_Tue, Nov 24, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106318` | Napoli-vs-Arsenal_Wed, Sep 9, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106319` | Napoli-vs-Club Brugge_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106319` | Napoli-vs-Club Brugge_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106320` | Napoli-vs-Bodø/Glimt_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106322` | RB Leipzig-vs-Manchester City_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106323` | RB Leipzig-vs-PSV Eindhoven_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106325` | RB Leipzig-vs-Lens_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106326` | Villarreal-vs-Paris Saint-Germain_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106328` | Villarreal-vs-Napoli_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106329` | Villarreal-vs-Sabah FK_Tue, Dec 8, 2026, 17:45 UTC | complete | No | Yes | No | Yes | No | 6 |
+| `6106329` | Villarreal-vs-Sabah FK_Tue, Dec 8, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106330` | Fenerbahçe-vs-Liverpool_Wed, Nov 4, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106331` | Fenerbahçe-vs-Roma_Thu, Sep 10, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106333` | Fenerbahçe-vs-Slavia Prague_Tue, Oct 20, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -10424,48 +12411,55 @@
 | `6106391` | Slavia Prague-vs-Villarreal_Wed, Nov 25, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106392` | Slavia Prague-vs-Lens_Thu, Sep 10, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106394` | Slovan Bratislava-vs-Real Betis_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106395` | Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC | complete | No | Yes | Yes | Yes | No | 5 |
+| `6106395` | Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106396` | Slovan Bratislava-vs-VfB Stuttgart_Wed, Oct 14, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106397` | VfB Stuttgart-vs-Atlético Madrid_Tue, Oct 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106399` | VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 5 |
+| `6106399` | VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106400` | VfB Stuttgart-vs-Viking_Wed, Sep 9, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106401` | AEK Athens-vs-Real Madrid_Wed, Nov 4, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106403` | AEK Athens-vs-Galatasaray_Tue, Dec 8, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106403` | AEK Athens-vs-Galatasaray_Tue, Dec 8, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106404` | AEK Athens-vs-LASK_Tue, Sep 8, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106405` | LASK-vs-Liverpool_Wed, Oct 14, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `6106407` | LASK-vs-Fenerbahçe_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `6106407` | LASK-vs-Fenerbahçe_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6106408` | LASK-vs-Slovan Bratislava_Tue, Nov 3, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106410` | Como-vs-Manchester United_Wed, Oct 21, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106411` | Como-vs-RB Leipzig_Thu, Sep 10, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106412` | Como-vs-AEK Athens_Tue, Nov 24, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106414` | Lens-vs-Sporting CP_Tue, Oct 13, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106415` | Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 5 |
+| `6106415` | Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106416` | Lens-vs-Como_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106417` | Viking-vs-Bayern München_Tue, Oct 13, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
-| `6106419` | Viking-vs-Feyenoord_Tue, Dec 8, 2026, 17:45 UTC | complete | No | Yes | Yes | Yes | No | 5 |
+| `6106419` | Viking-vs-Feyenoord_Tue, Dec 8, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106420` | Viking-vs-Sabah FK_Wed, Nov 4, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106421` | Sabah FK-vs-Barcelona_Wed, Nov 25, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106422` | Sabah FK-vs-Borussia Dortmund_Tue, Oct 20, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6106424` | Sabah FK-vs-Slavia Prague_Tue, Oct 13, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112242` | Bayer Leverkusen-vs-Marseille_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112244` | Bayer Leverkusen-vs-NK Celje_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112245` | Bayer Leverkusen-vs-Beşiktaş_Thu, Dec 10, 2026, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112247` | Benfica-vs-Celtic_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112248` | Benfica-vs-Lech Poznań_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112249` | Benfica-vs-OFI Crete_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112251` | Juventus-vs-Rennes_Thu, Oct 22, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112252` | Juventus-vs-Omonia Nicosia_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112253` | Juventus-vs-NEC Nijmegen_Thu, Sep 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112254` | Milan-vs-Benfica_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112255` | Milan-vs-Ferencváros_Thu, Nov 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112256` | Milan-vs-Sunderland_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112259` | Lyon-vs-Union St.Gilloise_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112260` | Lyon-vs-Crystal Palace_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112261` | Lyon-vs-Lillestrøm_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112262` | AZ Alkmaar-vs-Juventus_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112264` | AZ Alkmaar-vs-Sturm Graz_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112265` | AZ Alkmaar-vs-Hapoel Beer Sheva_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112266` | Olympiacos-vs-Milan_Thu, Nov 26, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112267` | Olympiacos-vs-Sparta Prague_Thu, Oct 22, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112268` | Olympiacos-vs-Jagiellonia Białystok_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112270` | Real Sociedad-vs-Lyon_Thu, Nov 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112272` | Real Sociedad-vs-AFC Bournemouth_Thu, Sep 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112273` | Real Sociedad-vs-Torreense_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112274` | Marseille-vs-Olympiacos_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112276` | Marseille-vs-Celta Vigo_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112277` | Marseille-vs-Levski Sofia_Thu, Nov 26, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112279` | Ferencváros-vs-Viktoria Plzeň_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112280` | Ferencváros-vs-NK Celje_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
@@ -10480,6 +12474,7 @@
 | `6112291` | Dinamo Zagreb-vs-Anderlecht_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112293` | Dinamo Zagreb-vs-NEC Nijmegen_Thu, Oct 22, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112294` | Salzburg-vs-Milan_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112295` | Salzburg-vs-Sparta Prague_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112297` | Salzburg-vs-Ararat Armenia_Thu, Nov 26, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112299` | Celtic-vs-Ferencváros_Thu, Sep 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112300` | Celtic-vs-Celta Vigo_Thu, Oct 22, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
@@ -10488,27 +12483,34 @@
 | `6112304` | Sparta Prague-vs-AFC Bournemouth_Thu, Nov 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112305` | Sparta Prague-vs-Lillestrøm_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112306` | Rennes-vs-Olympiacos_Wed, Nov 4, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112307` | Rennes-vs-Dinamo Zagreb_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112309` | Rennes-vs-OFI Crete_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112310` | Anderlecht-vs-Lyon_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112311` | Anderlecht-vs-Salzburg_Thu, Nov 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112313` | Anderlecht-vs-Hoffenheim_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112314` | Sturm Graz-vs-Marseille_Thu, Oct 22, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112315` | Sturm Graz-vs-Rennes_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112316` | Sturm Graz-vs-NK Celje_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112318` | Lech Poznań-vs-Bayer Leverkusen_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112319` | Lech Poznań-vs-Ferencváros_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112320` | Lech Poznań-vs-Sunderland_Thu, Oct 22, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112322` | Crystal Palace-vs-Real Sociedad_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112324` | Crystal Palace-vs-Lech Poznań_Thu, Sep 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112325` | Crystal Palace-vs-Hoffenheim_Thu, Nov 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112326` | AFC Bournemouth-vs-Milan_Thu, Oct 22, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112327` | AFC Bournemouth-vs-Viktoria Plzeň_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112328` | AFC Bournemouth-vs-Sturm Graz_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112330` | Sunderland-vs-AZ Alkmaar_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112331` | Sunderland-vs-Dinamo Zagreb_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112332` | Sunderland-vs-Jagiellonia Białystok_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112334` | NK Celje-vs-Olympiacos_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112335` | NK Celje-vs-Salzburg_Thu, Oct 22, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112336` | NK Celje-vs-Omonia Nicosia_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112339` | Jagiellonia Białystok-vs-Anderlecht_Thu, Oct 22, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112340` | Jagiellonia Białystok-vs-Crystal Palace_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112341` | Jagiellonia Białystok-vs-Ararat Armenia_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112342` | Omonia Nicosia-vs-Benfica_Thu, Oct 22, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112343` | Omonia Nicosia-vs-Celtic_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112344` | Omonia Nicosia-vs-Celta Vigo_Wed, Sep 16, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112346` | Celta Vigo-vs-Juventus_Thu, Oct 15, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112347` | Celta Vigo-vs-Union St.Gilloise_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
@@ -10522,6 +12524,7 @@
 | `6112359` | Torreense-vs-Celtic_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112360` | Torreense-vs-Sunderland_Thu, Oct 15, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112361` | Torreense-vs-Ararat Armenia_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112362` | Hapoel Beer Sheva-vs-Juventus_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112363` | Hapoel Beer Sheva-vs-Dinamo Zagreb_Wed, Sep 16, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `6112365` | Hapoel Beer Sheva-vs-OFI Crete_Thu, Nov 5, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112367` | NEC Nijmegen-vs-Rennes_Thu, Nov 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
@@ -10535,5 +12538,7 @@
 | `6112377` | Lillestrøm-vs-Torreense_Thu, Sep 17, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112379` | Levski Sofia-vs-Salzburg_Thu, Sep 17, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112380` | Levski Sofia-vs-Jagiellonia Białystok_Thu, Nov 5, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
+| `6112381` | Levski Sofia-vs-Lillestrøm_Thu, Dec 10, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112382` | Ararat Armenia-vs-AZ Alkmaar_Thu, Oct 22, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
 | `6112383` | Ararat Armenia-vs-Sparta Prague_Wed, Sep 16, 2026, 16:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `6112385` | Ararat Armenia-vs-NEC Nijmegen_Thu, Dec 10, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 1 |
