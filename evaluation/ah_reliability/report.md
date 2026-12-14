@@ -107,7 +107,7 @@ By line band (picks: no-loss rate / return per bet):
 | Research pick | 45: 73.3% / -0.8% | 483: 76.8% / +0.5% | 2450: 79.5% / +1.0% | 2526: 79.3% / -2.6% | 1371: 78.2% / -0.2% |
 | AH-only master | 17: 64.7% / -18.4% | 374: 78.9% / -1.0% | 1467: 84.0% / +1.3% | 2159: 82.2% / -0.6% | 505: 79.6% / -1.9% |
 
-Benchmark M minus model, no-loss log loss per event (positive = M better): against the cagey tier +0.00064 (+0.00029 to +0.00099), against research -0.01165 (-0.01537 to -0.00842).
+Benchmark M minus model, no-loss log loss per event (positive = M worse, the model better): against the cagey tier +0.00064 (+0.00029 to +0.00099), against research -0.01165 (-0.01537 to -0.00842).
 
 ## Validation (1 Jul 2025 - 15 Jan 2026, Pinnacle)
 
@@ -188,7 +188,7 @@ By line band (picks: no-loss rate / return per bet):
 | Research pick | 7: 71.4% / +0.8% | 89: 78.7% / +1.9% | 459: 79.5% / -0.4% | 517: 79.3% / -2.0% | 233: 76.4% / -4.2% |
 | AH-only master | - | 51: 76.5% / -3.8% | 252: 84.9% / +0.7% | 423: 78.5% / -6.5% | 122: 77.9% / -4.4% |
 
-Benchmark M minus model, no-loss log loss per event (positive = M better): against the cagey tier +0.00059 (-0.00012 to +0.00117), against research -0.01022 (-0.01637 to -0.00281).
+Benchmark M minus model, no-loss log loss per event (positive = M worse, the model better): against the cagey tier +0.00059 (-0.00012 to +0.00117), against research -0.01022 (-0.01637 to -0.00281).
 
 ## Retrospective (16 Jan - 1 Dec 2026, Bet365 margin-free; diagnostics only)
 
@@ -269,7 +269,7 @@ By line band (picks: no-loss rate / return per bet):
 | Research pick | 11: 63.6% / -4.3% | 76: 80.3% / +6.8% | 523: 72.7% / -6.9% | 632: 79.3% / -1.8% | 337: 77.2% / -2.2% |
 | AH-only master | 6: 66.7% / -4.7% | 92: 76.1% / -2.2% | 423: 80.1% / -2.8% | 563: 81.3% / -1.3% | 127: 85.0% / +5.0% |
 
-Benchmark M minus model, no-loss log loss per event (positive = M better): against the cagey tier +0.00032 (-0.00050 to +0.00123), against research -0.01164 (-0.01846 to -0.00457).
+Benchmark M minus model, no-loss log loss per event (positive = M worse, the model better): against the cagey tier +0.00032 (-0.00050 to +0.00123), against research -0.01164 (-0.01846 to -0.00457).
 
 ## Notes
 
