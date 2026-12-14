@@ -20,13 +20,13 @@ Closing coverage: 213 of 215 graded master and cagey picks kicking off in the 7 
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 2699 captured recommendations; 2632 graded; 443 distinct fixtures.
-cagey: 2162 captured recommendations; 2096 graded; 403 distinct fixtures.
+value: 2705 captured recommendations; 2632 graded; 443 distinct fixtures.
+cagey: 2168 captured recommendations; 2096 graded; 403 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 412 graded picks with mean CLV -1.88% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-14T12:04:47.126960+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-14T16:00:44.232755+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.88% ± 0.36% (n=412). **Flat-stake profit per bet:** -1.37% ± 4.73% (n=841).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -158,7 +158,7 @@ Six picks drawn at random from each run's master (4 Asian handicap, 2 home win /
 
 Live rule local-research-no-loss-120-200-v1 since Phase 12 step A4; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
 
-Status: **collecting (85 of 150 graded fixtures, 1 of 3 weeks)**. Runs: {'runs': 18}.
+Status: **collecting (85 of 150 graded fixtures, 1 of 3 weeks)**. Runs: {'runs': 19}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -171,7 +171,7 @@ Live minus v3, points (week-resampled 95%): no-loss rate +5.6; strict win rate -
 
 C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
 
-Status: **collecting (125 of 150 graded picks, 1 of 3 weeks)**. Runs: {'runs': 17}.
+Status: **collecting (125 of 150 graded picks, 1 of 3 weeks)**. Runs: {'runs': 18}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
@@ -192,16 +192,16 @@ Level by line family (forecast minus observed no-loss rate, points; report only)
 
 ### Research view: C6S2 everywhere against C6 replayed (report only)
 
-Runs recorded under the research view: 16. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
+Runs recorded under the research view: 17. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
 
-Master picks: 201 (120 priced by C6S2; gap check changed on 38).
+Master picks: 207 (126 priced by C6S2; gap check changed on 39).
 
 | research view | agree | research too optimistic | research more pessimistic | no research check | both agree | inspection flag | mean gap (points) |
 |---|---|---|---|---|---|---|---|
-| C6S2 (live) | 69 | 56 | 76 | 0 | 21 | 2 | -1.1 |
-| C6 (replayed) | 83 | 50 | 68 | 0 | 13 | 3 | -1.5 |
+| C6S2 (live) | 72 | 57 | 78 | 0 | 23 | 2 | -1.1 |
+| C6 (replayed) | 87 | 50 | 70 | 0 | 13 | 3 | -1.6 |
 
-Value-list advisory stakes on 411 picks: C6S2 160.00 units (262 staked), C6 replayed 160.00 units (220 staked); 217 picks staked differently, 44.27 units of absolute difference.
+Value-list advisory stakes on 417 picks: C6S2 170.00 units (268 staked), C6 replayed 167.95 units (224 staked); 223 picks staked differently, 50.84 units of absolute difference.
 
 ## Heads-up vs losses
 
@@ -428,7 +428,7 @@ Grading fact: selection-to-close movement:
 
 ## Both tiers (value and cagey)
 
-Cagey-tier picks frozen: 703; CLV -1.98% ± 0.39% (n=390); realised profit per bet -0.22% ± 4.69% (n=677). Correction-only value picks: CLV n/a (0).
+Cagey-tier picks frozen: 698; CLV -1.98% ± 0.39% (n=390); realised profit per bet -0.22% ± 4.69% (n=677). Correction-only value picks: CLV n/a (0).
 Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends cagey_correction_enabled = false; >= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false.
 
 ### Cagey-tier realised profit per bet by rule
@@ -475,10 +475,10 @@ Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | Q1 cagiest | -2.44% ± 0.59% (n=134) | +3.47% ± 8.18% (n=264) |
-| Q2 | -2.07% ± 0.48% (n=148) | +0.60% ± 7.75% (n=279) |
-| Q3 | -1.66% ± 0.53% (n=122) | +2.19% ± 7.63% (n=287) |
-| Q4 | -1.38% ± 0.52% (n=182) | -4.49% ± 8.08% (n=274) |
-| Q5 most open | -2.16% ± 0.81% (n=154) | -5.67% ± 7.10% (n=282) |
+| Q2 | -2.07% ± 0.48% (n=149) | +0.68% ± 7.70% (n=281) |
+| Q3 | -1.65% ± 0.54% (n=120) | +2.03% ± 7.71% (n=284) |
+| Q4 | -1.39% ± 0.51% (n=185) | -4.02% ± 8.01% (n=277) |
+| Q5 most open | -2.17% ± 0.82% (n=152) | -6.02% ± 7.13% (n=280) |
 | n/a | -2.03% ± 1.13% (n=62) | -1.43% ± 12.89% (n=132) |
 
 ### By balanced

@@ -5,51 +5,47 @@ or decision reads these files.
 
 ## The two views, and the master's verdict
 
-Every league file shows, for each fixture, the two models the shortlists use, side by side:
+Since 14 Dec 2026 the lists and the master take Asian handicap lines only, and every league
+file shows those lines only: for each fixture, the two models the shortlists use, side by
+side, on Pinnacle's quoted Asian handicap lines:
 
 - **Research**: the value shortlist's model (team form, goal rates and xG; never bookmaker
   odds). Live research v5 (C6 grid) for domestic leagues and v6 (CE3n) for UCL/UEL, exactly
-  as the forecast row carries it: home/draw/away are the row's research probabilities, and
-  the other markets come from the score grid rebuilt from the goal rates and fit frozen in
-  the forecast by the live grid function, shown only when it reproduces the frozen forecast.
+  as the forecast row carries it: its Asian handicap no-loss probabilities come from the
+  score grid rebuilt from the goal rates and fit frozen in the forecast by the live grid
+  function, shown only when it reproduces the frozen forecast.
 - **Cagey**: the cagey tier's market view, the grid the cagey tier builds from Pinnacle's
   1X2, O/U 2.5 and main AH line at the run's clock, with the run's correction (D_pow2 for
   domestic leagues, D for UCL/UEL; D where D_pow2's power fit fails its check, flagged in
-  the model column). Over/Under 1.5 come from the uncorrected Pinnacle grid, as the cagey
-  tier prices Over 1.5. Without Pinnacle 1X2 and O/U 2.5 there is no cagey grid, and its
+  the model column). Without Pinnacle 1X2 and O/U 2.5 there is no cagey grid, and its
   columns are blank with the reason.
 
-For every Pinnacle offer in the run's decision rows, the master's own reconciliation
+For every Pinnacle Asian handicap offer in the run's decision rows, the master's own reconciliation
 (`master_reconciliation.offer_row`, the function the master builds its rows with) gives
 research's and cagey's no-loss probability, the gap, its label and the cagey tier. No
 probability is blended or averaged.
 
-The production forecasting model blends 70% of Pinnacle's prices into its grid. It is kept
-only as a benchmark: the last columns of the CSV (prefixed "Benchmark") and the section
-"Benchmark (70% Pinnacle blend), display only" at the end of each report. Its EV is never
-a headline.
+The production forecasting model (70% Pinnacle blend) prices 1X2 and goals markets, so the
+league files no longer show it. Files of runs before 14 Dec 2026 keep every view, the
+benchmark and the scorelines.
 
 ## Files
 
-- `*_report.md` — per match: both views (1X2, expected goals, most likely scores, Over/Under
-  1.5, 2.5 and 3.5, BTTS, double chance 1X and X2), each view's no-loss on the quoted
-  Pinnacle AH lines, the lists the match is on, the master's verdict on every Pinnacle
-  offer and the cagey tier's safest AH line; then the benchmark section.
+- `*_report.md` — per match: each view's model and its no-loss on the quoted Pinnacle AH
+  lines, the lists the match is on, the master's verdict on every Pinnacle Asian handicap
+  offer and the cagey tier's safest AH line.
 - `*_predictions_readable.csv` — one row per fixture: for each view its model (or why it is
-  blank), lean and lean probability, the markets above and its AH no-loss on the quoted
-  Pinnacle lines; whether the two leans agree; Pinnacle's 1X2 odds; whether the fixture is
-  on the value shortlist, the cagey tier (with its cagey tier class) and the master (with
-  its rank); the fixture's best offer with research and cagey no-loss, gap, gap label,
-  cagey tier, master labels and master check; the **Safest AH** columns; training status;
-  then the benchmark columns.
+  blank) and its AH no-loss on the quoted Pinnacle lines; whether the fixture is on the
+  value shortlist, the cagey tier (with its cagey tier class) and the master (with its
+  rank); the fixture's best offer (an Asian handicap line) with research and cagey no-loss,
+  gap, gap label, cagey tier, master labels and master check; the **Safest AH** columns;
+  training status. The league tabs of `league_predictions.xlsx` show these columns.
   The **Safest AH** columns show, for display only, the quoted Pinnacle AH line with the
   highest cagey no-loss probability (win, half win or refund) among lines with cagey
   expected value >= 0 at odds >= 1.20; ties go to higher expected value, then higher odds.
   Research's no-loss on the same line is beside it. The cagey break-even win share,
   (full win + ½ half win) / (that + full loss + ½ half loss), excludes refunds and is
   compared with Pinnacle's no-vig share at the same line.
-- `*_scorelines_readable.csv` — ranked scorelines per match with a **Model** column:
-  Research and Cagey (every score at 0.01% or more), then the benchmark's scorelines.
 - `master_shortlist_readable.csv` — the master's picks (since 28 Nov 2026 the previous
   master, the only master list): Rank, Tier, Kickoff (UTC), League, Home, Away, Market to
   bet, Price, Chance of profit, Cagey, Pinnacle and Research no-loss, Heads-up, Research
@@ -60,13 +56,12 @@ a headline.
   the pick and neutral context; an alert to check a pick, not a verdict.
 - `league_predictions.xlsx` — tabs: Master shortlist (the readable master's columns),
   Value shortlist, Cagey tier, then one tab per league with fixtures in
-  the latest run. League tabs show both views, the lists, the best offer's verdict, the
-  safest AH line and the benchmark's 1X2 last. Only the columns used to choose a bet are
+  the latest run. League tabs show the lists, the best offer's verdict and the safest AH
+  line with both views' no-loss. Only the columns used to choose a bet are
   shown; each tab's title line names the CSV with the full columns. The master tab's
   times are in UTC, as in the readable master; the other tabs' kickoff and quote times are
   in Nairobi time (EAT, UTC+3); blanks carry a short reason. Refreshes and price
   checks rewrite the list tabs and keep the league tabs. Display only.
-- `*_backtest_bets_readable.csv` — historical selected bets, when backtest files exist.
 - `conservative_bet_shortlist_readable.csv` — shortlisted matches with
   **the actual selected betting market** beside each fixture, probability,
   odds, bookmaker, and expected value.
@@ -105,13 +100,7 @@ markets) and quote timing checks.
 **Fair odds** — 1 / probability. These do not include a bookmaker margin.
 
 **Expected value (EV)** — probability × available decimal odds − 1. It is a model estimate,
-not a guaranteed return. In the league files it is shown for the cagey view (Safest AH) and
-for the benchmark (display only).
-
-**Expected goals** — a view's average scoring expectation from its score grid, not an
-exact-score forecast.
-
-**Scoreline probability** — estimated probability assigned to a particular final score.
+not a guaranteed return. In the league files it is shown for the cagey view (Safest AH).
 
 **Closing-line value (CLV)** — compares the price taken with the de-vigged closing
 market probability. It is mainly useful when evaluated over many bets.
