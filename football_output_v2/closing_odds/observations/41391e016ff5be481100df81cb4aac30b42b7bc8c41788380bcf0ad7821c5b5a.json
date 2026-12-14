@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Genoa",
+    "home_team": "Atalanta BC",
+    "kickoff_utc": "2026-12-14T17:30:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1641396087"
+  },
+  "observed_at_utc": "2026-12-14T17:24:30.652307+00:00",
+  "payload": {
+    "away_team": "Genoa",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-14T17:24:30Z",
+            "outcomes": [
+              {
+                "name": "Atalanta BC",
+                "price": 1.7874
+              },
+              {
+                "name": "Genoa",
+                "price": 4.52
+              },
+              {
+                "name": "Draw",
+                "price": 4.0
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-14T17:24:30Z",
+            "outcomes": [
+              {
+                "name": "Atalanta BC",
+                "point": -0.75,
+                "price": 2.02
+              },
+              {
+                "name": "Genoa",
+                "point": 0.75,
+                "price": 1.9091
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-14T17:24:30Z",
+            "outcomes": [
+              {
+                "name": "Atalanta BC",
+                "point": -1.75,
+                "price": 3.82
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.5,
+                "price": 3.08
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.25,
+                "price": 2.74
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -1.0,
+                "price": 2.38
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -0.5,
+                "price": 1.7874
+              },
+              {
+                "name": "Atalanta BC",
+                "point": -0.25,
+                "price": 1.5714
+              },
+              {
+                "name": "Atalanta BC",
+                "point": 0.0,
+                "price": 1.3521
+              },
+              {
+                "name": "Atalanta BC",
+                "point": 0.25,
+                "price": 1.2857
+              },
+              {
+                "name": "Genoa",
+                "point": 1.75,
+                "price": 1.3003
+              },
+              {
+                "name": "Genoa",
+                "point": 1.5,
+                "price": 1.4149
+              },
+              {
+                "name": "Genoa",
+                "point": 1.25,
+                "price": 1.5102
+              },
+              {
+                "name": "Genoa",
+                "point": 1.0,
+                "price": 1.6452
+              },
+              {
+                "name": "Genoa",
+                "point": 0.5,
+                "price": 2.14
+              },
+              {
+                "name": "Genoa",
+                "point": 0.25,
+                "price": 2.56
+              },
+              {
+                "name": "Genoa",
+                "point": 0.0,
+                "price": 3.43
+              },
+              {
+                "name": "Genoa",
+                "point": -0.25,
+                "price": 3.95
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-14T17:24:30Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.8475
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 2.07
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-14T17:30:00Z",
+    "home_team": "Atalanta BC",
+    "id": "1641396087",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7874,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5494551046422758,
+      "selection": "home",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.23944805759550994,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.52,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.21109683776221438,
+      "selection": "away",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9091,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.95,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.56,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6452,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5102,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4149,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3003,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.74,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7874,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5714,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3521,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2857,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-14T17:24:30+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
