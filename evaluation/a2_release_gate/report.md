@@ -17,7 +17,10 @@ improvement declaration whose evidence does not show a gain clear of zero. Nothi
 python evaluation_harness.py --output <dir> --no-loss-candidates C6S2 A2 --release-gate A2:C6S2
 ```
 
-- Locked historical run at `0cec72e8e`, the commit that registers both candidates (`NO_LOSS_CANDIDATES`).
+- Locked historical run at `0cec72e8e`, the commit that registers both candidates (`NO_LOSS_CANDIDATES`). That SHA
+  is recorded in `release_gate.json` and predates a rebase onto main; the same commit on main is `85e10e3ea`. The
+  rebase changed no scoring code (harness, gate, research or FotMob modules, config). The FotMob export on main has
+  moved on since, so a rerun today reads newer data.
 - `release_gate.json` (sha256 `287474e74cfb94a846b2bf12ed83b9122040ef83a50c72e58a00dc34b00252eb`) and `results.json` are
   the run's own files. The large per-fixture CSVs are not committed; the command rebuilds them.
 - Both candidates read C6's walk-forward fits, the FotMob export (C6F2xg's xG family under its frozen development fit;
