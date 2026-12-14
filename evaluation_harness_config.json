@@ -96,8 +96,8 @@
   },
   "release_rule": "A candidate is scored on the holdout once, against a written declaration. It must beat its baseline with the 95% week-resampled interval clear of zero, and must beat the market reference by more than the measured Bet365-Pinnacle gap to count as beating the market. Before release it must pass a parity test (harness and live pipeline give identical probabilities) and a replay over the saved live forecasts. There is no forward waiting for backtestable changes. Changes reach production only through a reviewed PR, with monitoring and a rollback trigger afterwards.",
   "release_gates": {
-    "current": "release-gate-v2",
-    "note": "The release gate by version id (docs/release-gate.md; release_gate.py). A declaration names `release_gate`; without it, it is a release-gate-v1 declaration, as every declaration before 14 Dec 2026 is. Declarations made on or after release-gate-v2's applies_from must name release-gate-v2. Past declarations, ledgers and verdicts stay under release-gate-v1 and are never rescored.",
+    "current": "release-gate-v2.1",
+    "note": "The release gate by version id (docs/release-gate.md; release_gate.py). A declaration names `release_gate`; without it, it is a release-gate-v1 declaration, as every declaration before 14 Dec 2026 is. A declaration names the version in force on its declared_at date (the latest applies_from on or before it): release-gate-v2 on 14 Dec 2026, release-gate-v2.1 from 15 Dec 2026. Past declarations, ledgers and verdicts stay under release-gate-v1 and are never rescored.",
     "versions": {
       "release-gate-v1": {
         "name": "release-gate-v1",
@@ -110,6 +110,8 @@
         "decided": "2026-12-14",
         "decided_by": "Paul, from the gate false-fail study (evaluation/gate_false_fail, PR #326)",
         "applies_from": "2026-12-14",
+        "superseded": "2026-12-15",
+        "superseded_note": "Declarations made on 14 Dec 2026 name release-gate-v2 and are judged under it; from 15 Dec 2026 they name release-gate-v2.1. None exists outside the tests.",
         "scope": "Domestic leagues (the forecasts must have prices for the no-loss events). No historical European prices exist, so a UCL/UEL declaration cannot be judged under it; that is Paul's decision when one is needed.",
         "events": {
           "family": "AH no-loss: each match, both sides, every line of the ladder whose price is in the odds window; y = side margin >= -floor(line); priced as cagey-events-v1 (the main line at the period bookmaker's real quote, every other line at M's fair odds / (1 + that bookmaker's average main-line margin, cagey-events-v1 synthetic_ah_margin))",
@@ -128,6 +130,50 @@
           "band_alpha": 0.05
         },
         "league_warnings": "Per league in scope, reported as warnings, never failures: the slope clearly outside slope_min-slope_max (its 95% interval, sandwich standard error clustered by match, entirely outside) and statistically clear bands (the calibration band test on the league's events alone).",
+        "log_loss": {
+          "metric": "AH all",
+          "rule": "Baseline minus candidate on the primary metric, whole calendar weeks resampled (2,000 samples, seed 136), 95% interval. No worse: the interval is not entirely below -non_inferiority_margin. Gain: the interval entirely above zero. Every result is reported with its power: the smallest true gain detectable at 80% power, one-sided 2.5%, (1.960 + 0.842) x the resampled standard error.",
+          "non_inferiority_margin": 0.0,
+          "bootstrap_samples": 2000,
+          "seed": 136
+        },
+        "claims": {
+          "inclusion": "League inclusion: the gate (calibration, no worse, picks) on the league's matches against the declared baseline.",
+          "simplification": "A simplification: the gate against the model it simplifies.",
+          "improvement": "An improvement: the development + validation gain clear of zero first (one locked run's release_gate.json for this candidate and baseline, named in the declaration with its sha256), then the gate on the holdout."
+        },
+        "picks": {
+          "rule": "One pick per match: the event with the highest candidate no-loss probability among the bettable lines at odds in (1.20, 2.00] (then the higher price). Not overconfident: the week-resampled 95% interval of observed minus predicted no-loss rate on the picks is not entirely below zero.",
+          "pick_return": "Flat-stake return at the price on the same picks: reported, never gating."
+        },
+        "sample_minimum": "Unchanged: benchmark_promotion_rules.json promotion_review_gates (300 fixtures and 6 weeks for a domestic holdout)."
+      },
+      "release-gate-v2.1": {
+        "name": "release-gate-v2.1",
+        "decided": "2026-12-15",
+        "decided_by": "Paul (14-15 Dec 2026): v2's slope rule fixed where the slope cannot be measured, after its relative-slope option passed Pinnacle's quoted-line slope of 2.11 (Bundesliga, development) against C6's unmeasurable -0.13 (evaluation/gate_false_fail, report section 6)",
+        "applies_from": "2026-12-15",
+        "scope": "Domestic leagues (the forecasts must have prices for the no-loss events). No historical European prices exist, so a UCL/UEL declaration cannot be judged under it; that is Paul's decision when one is needed.",
+        "events": {
+          "family": "AH no-loss: each match, both sides, every line of the ladder whose price is in the odds window; y = side margin >= -floor(line); priced as cagey-events-v1 (the main line at the period bookmaker's real quote, every other line at M's fair odds / (1 + that bookmaker's average main-line margin, cagey-events-v1 synthetic_ah_margin))",
+          "lines": [-3.0, -2.75, -2.5, -2.25, -2.0, -1.75, -1.5, -1.25, -1.0, -0.75, -0.5, -0.25, 0.0, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0],
+          "odds_window": {"min_exclusive": 1.2, "max_inclusive": 2.0},
+          "synthetic_margin_rule": "cagey-events-v1"
+        },
+        "calibration": {
+          "rule": "Pooled across the leagues in scope, on the no-loss events. The slope (logistic calibration slope; its 95% interval from the sandwich standard error clustered by match) is assessable only when that interval is at most slope_measurable_max_width wide. A slope that is not assessable does not decide: calibration then rests on the band rule, and the report says so. An assessable slope passes between slope_min and slope_max, or when it is closer to 1 than the baseline's slope on the same events, the baseline's slope is assessable too and the candidate's is between relative_slope_min and relative_slope_max. Bands as release-gate-v2: no line band x probability tenth with at least band_min_matches distinct matches more than band_max_deviation from its observed rate AND statistically clear (Bonferroni over the bands checked).",
+          "slope_min": 0.9,
+          "slope_max": 1.1,
+          "slope_relative_to_baseline": true,
+          "band_width": 0.1,
+          "band_min_matches": 30,
+          "band_max_deviation": 0.05,
+          "band_alpha": 0.05,
+          "slope_measurable_max_width": 0.5,
+          "relative_slope_min": 0.8,
+          "relative_slope_max": 1.25
+        },
+        "league_warnings": "Per league in scope, reported as warnings, never failures: the slope clearly outside slope_min-slope_max (its 95% interval, sandwich standard error clustered by match, entirely outside) and statistically clear bands (the calibration band test on the league's events alone). Each league's slope interval width is reported; a league slope interval wider than slope_measurable_max_width is not assessable.",
         "log_loss": {
           "metric": "AH all",
           "rule": "Baseline minus candidate on the primary metric, whole calendar weeks resampled (2,000 samples, seed 136), 95% interval. No worse: the interval is not entirely below -non_inferiority_margin. Gain: the interval entirely above zero. Every result is reported with its power: the smallest true gain detectable at 80% power, one-sided 2.5%, (1.960 + 0.842) x the resampled standard error.",

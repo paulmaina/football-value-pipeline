@@ -63,10 +63,21 @@ def synthetic(n_weeks=10, per_week=40, seed=7, phase='holdout', truth_is_candida
 
 
 class VersionTest(unittest.TestCase):
-    def test_both_versions_are_configured_and_v2_states_pr326s_thresholds(self):
+    def test_every_version_is_configured_and_v2s_state_pr326s_thresholds(self):
         block = rg.gates(CFG)
-        self.assertEqual(block['current'], rg.V2)
-        self.assertEqual(set(block['versions']), {rg.V1, rg.V2})
+        self.assertEqual(block['current'], rg.V21)
+        self.assertEqual(list(block['versions']), [rg.V1, rg.V2, rg.V21])
+        gate21 = rg.gate(rg.V21, CFG)
+        self.assertEqual({k: gate21['calibration'][k] for k in rg.V21_SLOPE}, rg.V21_SLOPE)
+        self.assertEqual(rg.V21_SLOPE, {'slope_measurable_max_width': 0.5, 'relative_slope_min': 0.8,
+                                        'relative_slope_max': 1.25})
+        self.assertEqual(gate21['applies_from'], '2026-12-15')
+        for key in ('events', 'log_loss', 'claims', 'picks'):
+            self.assertEqual(gate21[key], rg.gate(rg.V2, CFG)[key], key)
+        changed = json.loads(json.dumps(CFG))
+        changed['release_gates']['versions'][rg.V21]['calibration']['relative_slope_max'] = 1.5
+        with self.assertRaisesRegex(ValueError, "slope fix differs"):
+            rg.gate(rg.V21, changed)
         gate = rg.gate(rg.V2, CFG)
         self.assertEqual({k: gate['calibration'][k] for k in rg.PR326}, rg.PR326)
         self.assertTrue(gate['calibration']['slope_relative_to_baseline'])
@@ -83,9 +94,14 @@ class VersionTest(unittest.TestCase):
         self.assertEqual(rg.declared_gate({'declared_at': '2026-12-13T23:59:00Z'}, CFG), rg.V1)
         self.assertEqual(rg.declared_gate({}, CFG), rg.V1)
         self.assertEqual(rg.declared_gate({'declared_at': '2026-12-14', 'release_gate': rg.V2}, CFG), rg.V2)
-        with self.assertRaisesRegex(ValueError, 'judged under release-gate-v2'):
+        self.assertEqual(rg.declared_gate({'declared_at': '2026-12-15T08:00:00Z', 'release_gate': rg.V21}, CFG), rg.V21)
+        with self.assertRaisesRegex(ValueError, 'judged under release-gate-v2:'):
             rg.declared_gate({'declared_at': '2026-12-14T09:00:00Z'}, CFG)
-        with self.assertRaisesRegex(ValueError, 'judged under release-gate-v2'):
+        with self.assertRaisesRegex(ValueError, 'judged under release-gate-v2:'):
+            rg.declared_gate({'declared_at': '2026-12-14', 'release_gate': rg.V21}, CFG)
+        with self.assertRaisesRegex(ValueError, 'judged under release-gate-v2.1'):
+            rg.declared_gate({'declared_at': '2026-12-15', 'release_gate': rg.V2}, CFG)
+        with self.assertRaisesRegex(ValueError, 'judged under release-gate-v2.1'):
             rg.declared_gate({'declared_at': '2026-12-20', 'release_gate': rg.V1}, CFG)
         with self.assertRaisesRegex(ValueError, 'not re-judged'):
             rg.declared_gate({'declared_at': '2026-11-24', 'release_gate': rg.V2}, CFG)
@@ -108,9 +124,37 @@ class RuleTest(unittest.TestCase):
         fixed = {**gate, 'calibration': {**gate['calibration'], 'slope_relative_to_baseline': False}}
         self.assertEqual(rg.slope_passes(slopes, base, fixed).tolist(), [True, True, False, False, False, False])
 
+    def test_v21_slope_decides_only_where_it_is_measurable(self):
+        gate = rg.gate(rg.V21, CFG)
+        se = lambda width: width / (2 * rg.Z95)  # noqa: E731  a standard error giving that interval width
+        cases = [  # (slope, width, baseline slope, baseline width) -> (passes, assessable)
+            ((2.11, 3.98, -0.13, 0.81), (True, False)),  # Pinnacle, Bundesliga development: not assessable
+            ((1.00, 0.30, 1.00, 0.30), (True, True)), ((0.85, 0.30, 1.00, 0.30), (False, True)),
+            ((1.15, 0.40, 1.30, 0.40), (True, True)),   # closer than a measurable baseline, within 0.80-1.25
+            ((1.15, 0.40, 1.30, 0.60), (False, True)),  # the baseline's slope is not measurable
+            ((1.30, 0.40, 1.50, 0.40), (False, True)),  # outside 0.80-1.25
+            ((0.80, 0.50, 0.70, 0.50), (True, True)),   # widths of exactly 0.5 are measurable
+            ((1.00, np.nan, 1.00, 0.30), (True, False)), ((np.nan, 0.30, 1.00, 0.30), (True, False))]
+        for (s, w, b, bw), (passes, assessable) in cases:
+            with self.subTest(slope=s, width=w, baseline=b, baseline_width=bw):
+                out = rg.slope_decision(np.array([s]), np.array([se(w)]), np.array([b]), np.array([se(bw)]), gate)
+                self.assertEqual((bool(out['passes'][0]), bool(out['assessable'][0])), (passes, assessable))
+        # release-gate-v2 is unchanged: the relative option whatever the widths, every slope assessable
+        out = rg.slope_decision(np.array([2.11]), np.array([se(3.98)]), np.array([-0.13]), np.array([se(.81)]),
+                                rg.gate(rg.V2, CFG))
+        self.assertEqual((bool(out['passes'][0]), bool(out['assessable'][0])), (True, True))
+        cand = {'slope': np.array([2.11]), 'slope_se': np.array([se(3.98)]), 'B2': np.array([False]),
+                'P-NL': np.array([True])}
+        with self.assertRaisesRegex(ValueError, "baseline slope's standard error"):
+            rg.v2_passes(cand, np.array([1.]), None, 'inclusion', gate)
+        out = rg.v2_passes(cand, np.array([1.]), None, 'inclusion', gate, np.array([se(.3)]))
+        self.assertEqual((bool(out['slope'][0]), bool(out['slope_assessable'][0]), bool(out['passes'][0])),
+                         (True, False, False))  # not assessable: the bands decide, and fail
+
     def test_v2_needs_calibration_no_worse_and_picks_never_pick_return(self):
         gate = rg.gate(rg.V2, CFG)
-        cand = {'slope': np.array([1.0, 1.0, 1.0, 1.0, 1.4]), 'B2': np.array([True, False, True, True, True]),
+        cand = {'slope': np.array([1.0, 1.0, 1.0, 1.0, 1.4]), 'slope_se': np.full(5, .05),
+                'B2': np.array([True, False, True, True, True]),
                 'P-NL': np.array([True, True, False, True, True]), 'P-ROI': np.zeros(5, bool)}
         loss = {'L1': np.array([True, True, True, False, True])}
         out = rg.v2_passes(cand, np.ones(5), loss, 'inclusion', gate)
@@ -142,7 +186,7 @@ class HarnessTest(unittest.TestCase):
         import gate_false_fail as gff
         records, calib = synthetic(n_weeks=2, per_week=30)
         inputs = eh.release_gate_inputs(calib, records, CFG, 'C6', 'C', ('holdout',))
-        rule = eh.gate_bet_rule(CFG, rg.gate(rg.V2, CFG))
+        rule = eh.gate_bet_rule(CFG, rg.gate(rg.V21, CFG))
         rows = {r['fixture_key']: r for r in calib if r['candidate'] == 'M'}
         dists = {(r['fixture_key'], r['candidate']): rg.aligned(*r['gate_margins']) for r in calib if 'gate_margins' in r}
         part, kept = [], []
@@ -163,7 +207,7 @@ class HarnessTest(unittest.TestCase):
 
     def test_a_calibrated_better_candidate_passes_and_a_worse_one_fails(self):
         declaration = {'candidate': 'C6', 'baseline': 'C', 'primary_metric': 'AH all',
-                       'draw_sensitive_lines': [-0.5, 0.0, 0.5], 'claim': 'inclusion'}
+                       'draw_sensitive_lines': [-0.5, 0.0, 0.5], 'claim': 'inclusion', 'release_gate': rg.V21}
         records, calib = synthetic()
         verdict = eh.holdout_verdict_v2(records, calib, declaration, CFG)
         gate = verdict['gate']
@@ -182,9 +226,25 @@ class HarnessTest(unittest.TestCase):
         self.assertFalse(verdict['gate']['log_loss']['no_worse'])
         self.assertFalse(verdict['passes_holdout_gate'])
 
+    def test_a_verdict_resting_on_a_slope_not_assessable_says_so(self):
+        declaration = {'candidate': 'C6', 'baseline': 'C', 'primary_metric': 'AH all',
+                       'draw_sensitive_lines': [-0.5, 0.0, 0.5], 'claim': 'inclusion', 'release_gate': rg.V21}
+        records, calib = synthetic(n_weeks=2, per_week=25)
+        gate = eh.holdout_verdict_v2(records, calib, declaration, CFG)['gate']
+        self.assertGreater(gate['calibration']['slope_interval_width'], .5)
+        self.assertEqual(gate['calibration']['slope_status'], 'not assessable')
+        self.assertTrue(gate['calibration']['slope_passes'])
+        self.assertEqual(gate['calibration']['passes'], gate['calibration']['bands_pass'])
+        self.assertEqual(len(gate['notes']), 1)
+        self.assertIn('rests on the statistically clear band rule', gate['notes'][0])
+        # the same holdout under release-gate-v2: the slope decides, no note
+        v2 = eh.holdout_verdict_v2(records, calib, {**declaration, 'release_gate': rg.V2}, CFG)['gate']
+        self.assertEqual((v2['release_gate'], v2['notes']), (rg.V2, []))
+        self.assertNotEqual(v2['calibration']['slope_status'], 'not assessable')
+
     def test_no_events_fail(self):
         declaration = {'candidate': 'C6', 'baseline': 'C', 'primary_metric': 'AH all',
-                       'draw_sensitive_lines': [-0.5, 0.0, 0.5], 'claim': 'inclusion'}
+                       'draw_sensitive_lines': [-0.5, 0.0, 0.5], 'claim': 'inclusion', 'release_gate': rg.V21}
         records, calib = synthetic(n_weeks=1, per_week=5)
         calib = [r for r in calib if r['candidate'] != 'M']
         verdict = eh.holdout_verdict_v2(records, calib, declaration, CFG)
@@ -202,6 +262,7 @@ class HarnessTest(unittest.TestCase):
             if 'cagey' in r:
                 r['cagey'] = {**r['cagey'], 'week': r['cagey']['week'].replace('2026', '2025')}
         report = eh.release_gate_run(dev_calib + val_calib, dev_records + val_records, CFG, 'C6', 'C')
+        self.assertEqual(report['release_gate'], rg.V21)
         self.assertEqual(set(report['scopes']), {'development', 'validation', 'development+validation'})
         pooled = report['scopes']['development+validation']
         self.assertEqual(pooled['weeks'], 7)
@@ -219,7 +280,7 @@ class DeclarationTest(unittest.TestCase):
 
     def declaration(self, **extra):
         data = {'candidate': 'C9', 'baseline': 'C6', 'primary_metric': 'AH all',
-                'draw_sensitive_lines': [-0.5, 0, 0.5], 'release_gate': rg.V2, 'claim': 'inclusion',
+                'draw_sensitive_lines': [-0.5, 0, 0.5], 'release_gate': rg.V21, 'claim': 'inclusion',
                 'declared_by': 'Paul', 'declared_at': '2026-12-15T10:00:00Z'}
         data.update(extra)
         data = {k: v for k, v in data.items() if v is not ...}
@@ -227,17 +288,21 @@ class DeclarationTest(unittest.TestCase):
         path.write_text(json.dumps(data), encoding='utf-8')
         return path
 
-    def evidence(self, clear=True, candidate='C9'):
+    def evidence(self, clear=True, candidate='C9', gate=rg.V21):
         path = self.dir / f'release_gate_{clear}_{candidate}.json'  # absolute: read as is (a declaration names a
-        path.write_text(json.dumps({'release_gate': rg.V2, 'candidate': candidate, 'baseline': 'C6',  # repo path)
+        path.write_text(json.dumps({'release_gate': gate, 'candidate': candidate, 'baseline': 'C6',  # repo path)
                                     'improvement_evidence': {'gain_clear_of_zero': clear}}), encoding='utf-8')
         return {'path': str(path), 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
 
     def test_a_v2_declaration_validates_without_a_calibration_rule(self):
         declared = eh.validate_declaration(self.declaration(), CFG, self.setup, self.ledger)
-        self.assertEqual(declared['release_gate'], rg.V2)
-        self.assertEqual(declared['release_gate_definition'], rg.gate(rg.V2, CFG))
+        self.assertEqual(declared['release_gate'], rg.V21)
+        self.assertEqual(declared['release_gate_definition'], rg.gate(rg.V21, CFG))
         self.assertNotIn('calibration_rule', declared)
+        # a declaration made on 14 Dec 2026 names release-gate-v2 and is judged under it
+        declared = eh.validate_declaration(self.declaration(release_gate=rg.V2, declared_at='2026-12-14T18:00:00Z'),
+                                           CFG, self.setup, self.ledger)
+        self.assertEqual(declared['release_gate_definition'], rg.gate(rg.V2, CFG))
 
     def test_an_improvement_needs_its_development_validation_gain(self):
         evidence = self.evidence()
@@ -248,7 +313,9 @@ class DeclarationTest(unittest.TestCase):
                ({'claim': 'improvement', 'development_validation_evidence': self.evidence(clear=False)}, 'clear of zero'),
                ({'claim': 'improvement', 'development_validation_evidence': {**evidence, 'sha256': '0' * 64}}, 'changed'),
                ({'claim': 'improvement', 'development_validation_evidence': self.evidence(candidate='C8')},
-                'not a release-gate-v2 report'),
+                'not a release-gate-v2.1 report'),
+               ({'claim': 'improvement', 'development_validation_evidence': self.evidence(gate=rg.V2)},
+                'not a release-gate-v2.1 report'),
                ({'development_validation_evidence': evidence}, 'Only an improvement')]
         for extra, message in bad:
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
@@ -261,8 +328,9 @@ class DeclarationTest(unittest.TestCase):
                ({'deciding_criterion': 'calibration'}, 'states no deciding_criterion'),
                ({'candidate': 'C6S2'}, 'comparison baseline'), ({'candidate': 'QPROP'}, 'Diagnostic'),
                ({'baseline': 'C9'}, 'two different'), ({'holdout_period': 'nope'}, 'not a configured forward'),
-               ({'release_gate': ...}, 'judged under release-gate-v2'),
-               ({'release_gate': rg.V1}, 'judged under release-gate-v2'),
+               ({'release_gate': ...}, 'judged under release-gate-v2.1'),
+               ({'release_gate': rg.V1}, 'judged under release-gate-v2.1'),
+               ({'release_gate': rg.V2}, 'judged under release-gate-v2.1'),
                ({'declared_at': '2026-12-01'}, 'not re-judged')]
         for extra, message in bad:
             with self.subTest(message=message), self.assertRaisesRegex(ValueError, message):
@@ -275,7 +343,7 @@ class DeclarationTest(unittest.TestCase):
         declared = eh.validate_declaration(self.declaration(), CFG, self.setup, self.ledger)
         eh.record_holdout(declared, self.setup, 'abc', 400, {'passes_holdout_gate': False}, self.ledger)
         entry = json.loads(self.ledger.read_text(encoding='utf-8'))[0]
-        self.assertEqual((entry['release_gate'], entry['claim']), (rg.V2, 'inclusion'))
+        self.assertEqual((entry['release_gate'], entry['claim']), (rg.V21, 'inclusion'))
         self.assertNotIn('calibration_tolerance', entry)
         with self.assertRaisesRegex(ValueError, "already scored for candidate 'C9'"):
             eh.validate_declaration(self.declaration(), CFG, self.setup, self.ledger)
@@ -322,12 +390,74 @@ class PR326Test(unittest.TestCase):
         cls.gff = gff
         cls.results = json.loads((STUDY / 'results.json').read_text(encoding='utf-8'))
         cls.adopted = json.loads((STUDY / gff.ADOPTED_FILE).read_text(encoding='utf-8'))
+        cls.adopted21 = json.loads((STUDY / gff.ADOPTED_V21_FILE).read_text(encoding='utf-8'))
         cls.bits = {k: v[:cls.results['reps']] for k, v in gff.unpack_bits(STUDY / gff.BITS_FILE).items()}
 
     def test_the_adopted_file_is_release_gate_v2(self):
         self.assertEqual(self.adopted['release_gate'], rg.V2)
         self.assertEqual(self.adopted['gate'], rg.gate(rg.V2, CFG))
         self.assertEqual((self.adopted['reps'], self.adopted['seed']), (self.results['reps'], self.results['seed']))
+
+    def test_the_stored_decisions_give_the_v21_table(self):
+        """release-gate-v2.1's decision on every repetition is slope (True where not assessable) AND bands AND no worse
+        AND picks, and gives adopted_release_gate_v2_1.json's shares."""
+        self.assertEqual(self.adopted21['release_gate'], rg.V21)
+        self.assertEqual(self.adopted21['gate'], rg.gate(rg.V21, CFG))
+        def fail(*names):
+            return float(1 - np.mean(np.all([self.bits[f'{prefix}|{n}'] for n in names], axis=0)))
+        for scope, truths in self.adopted21['simulation'].items():
+            for label, entry in truths.items():
+                prefix = f'{scope}|{label}'
+                with self.subTest(scope=scope, truth=label):
+                    expected = {'gate': fail('slope_v21', 'B2', 'L1', 'P-NL'), 'calibration': fail('slope_v21', 'B2'),
+                                'slope': fail('slope_v21'), 'bands': fail('B2'), 'log_loss_no_worse': fail('L1'),
+                                'picks_not_overconfident': fail('P-NL'), 'improvement_precondition': fail('L0'),
+                                'warning_slope_clearly_outside': fail('S1'), 'warning_clear_bands': fail('B2'),
+                                'slope_not_assessable': fail('slope_assessable_v21')}
+                    close(self, entry['fail'], expected)
+                    self.assertAlmostEqual(fail('gate_v21'), entry['fail']['gate'], places=12)
+
+    def test_v21_differs_from_v2_in_exactly_three_figures(self):
+        """Accepted by Paul (15 Dec 2026): on PR #326's draws v2.1 changes three figures and nothing else (in 1,000
+        seasons). The perfect model (research-shaped) fails 5 more seasons in Bundesliga and 1 more in Eredivisie: a
+        slope outside 0.80-1.25 no longer passes by being closer to 1 than the baseline's. The too-flat research model
+        passes 3 more seasons in PrimeiraLiga: in 5 seasons its slope interval is wider than 0.5, so the slope, which
+        failed it under v2, does not decide, and 3 of those pass the bands, log loss and picks."""
+        expected = {('perfect', 'Bundesliga', 'research-shaped (C6)', 'fail'): (0.194, 0.199),
+                    ('perfect', 'Eredivisie', 'research-shaped (C6)', 'fail'): (0.178, 0.179),
+                    ('too flat (t 0.8)', 'PrimeiraLiga', 'research-shaped (C6)', 'pass'): (0.215, 0.218)}
+        found = {}
+        for scope, truths in self.adopted21['simulation'].items():
+            for label, entry in truths.items():
+                old = self.adopted['simulation'][scope][label]
+                if entry['fail']['gate'] != old['fail']['gate']:
+                    found[('perfect', scope, label, 'fail')] = (old['fail']['gate'], entry['fail']['gate'])
+                for temper, shares in entry['bad_models'].items():
+                    if shares['gate'] != old['bad_models'][temper]['gate']:
+                        found[(temper, scope, label, 'pass')] = (old['bad_models'][temper]['gate'], shares['gate'])
+        self.assertEqual(set(found), set(expected))
+        for key, (v2, v21) in expected.items():
+            with self.subTest(key=key):
+                self.assertAlmostEqual(found[key][0], v2, places=12)
+                self.assertAlmostEqual(found[key][1], v21, places=12)
+        primeira = self.adopted21['simulation']['PrimeiraLiga']['research-shaped (C6)']['bad_models']['too flat (t 0.8)']
+        self.assertAlmostEqual(1 - primeira['slope_not_assessable'], 0.005, places=12)  # stored as a pass share
+        for scope, truths in self.adopted21['simulation'].items():  # every perfect-model slope is measurable
+            for label, entry in truths.items():
+                self.assertEqual(entry['fail']['slope_not_assessable'], 0.0, (scope, label))
+
+    def test_the_unmeasurable_pinnacle_slope_is_not_assessable_and_the_bands_decide(self):
+        cell = self.adopted21['pinnacle']['Bundesliga']['development']['against C6']
+        self.assertAlmostEqual(cell['pinnacle_slope'], 2.11, places=2)
+        self.assertGreater(cell['pinnacle_slope_interval_width'], .5)
+        self.assertFalse(cell['slope_assessable'])
+        self.assertTrue(cell['slope'])
+        self.assertEqual(cell['calibration'], cell['bands'])
+        for scope, periods in self.adopted21['pinnacle'].items():  # no quoted-line slope is measurable
+            for period, e in periods.items():
+                for base in ('C6', 'M'):
+                    with self.subTest(scope=scope, period=period, baseline=base):
+                        self.assertFalse(e[f'against {base}']['slope_assessable'])
 
     def test_the_stored_decisions_give_both_tables(self):
         """Each repetition's PR #326 rules give results.json's fail shares, and release-gate-v2's decision is exactly
@@ -371,9 +501,12 @@ class PR326Test(unittest.TestCase):
                 decision = rg.v2_passes(cand, base['slope'], loss, 'inclusion', gate)
                 stored = {k.split('|')[-1]: v[:len(margins)] for k, v in self.bits.items()
                           if k.startswith(f'Championship|{label}|')}
+                decision21 = rg.v2_passes(cand, base['slope'], loss, 'inclusion', rg.gate(rg.V21, CFG), base['slope_se'])
                 for name, ours in (('S0', cand['S0']), ('S1', cand['S1']), ('B2', cand['B2']),
                                    ('P-NL', cand['P-NL']), ('L0', loss['L0']), ('L1', loss['L1']),
-                                   ('slope_v2', decision['slope']), ('gate_v2', decision['passes'])):
+                                   ('slope_v2', decision['slope']), ('gate_v2', decision['passes']),
+                                   ('slope_v21', decision21['slope']), ('gate_v21', decision21['passes']),
+                                   ('slope_assessable_v21', decision21['slope_assessable'])):
                     np.testing.assert_array_equal(np.asarray(ours, bool), stored[name], name)
 
     def test_pinnacle_recomputes_both_tables(self):
@@ -388,3 +521,6 @@ class PR326Test(unittest.TestCase):
                     close(self, ours, self.results['pinnacle'][scope][period])
                     ours = json.loads(json.dumps(self.gff.pinnacle_adopted(compact, leagues, period), default=float))
                     close(self, ours, self.adopted['pinnacle'][scope][period])
+                    ours = json.loads(json.dumps(self.gff.pinnacle_adopted(compact, leagues, period, rg.gate(rg.V21, CFG)),
+                                                 default=float))
+                    close(self, ours, self.adopted21['pinnacle'][scope][period])

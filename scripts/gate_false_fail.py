@@ -240,10 +240,24 @@ def simulate(rows, leagues, reps: int, seed: int) -> dict:
             bad_decision = rg.v2_passes(bad_result, base_result['slope'], bad_result, 'inclusion', GATE_V2)
             entry['_adopted']['bad_models'][bad_label] = {
                 k: 1 - v for k, v in adopted_shares(bad_decision, bad_result).items()}
+        # release-gate-v2.1 (15 Dec 2026): the same draws, v2's slope rule fixed where the slope is unmeasurable
+        decision21 = rg.v2_passes(result, base_result['slope'], result, 'inclusion', GATE_V21, base_result['slope_se'])
+        entry['_adopted21'] = {'truth': truth, 'baseline': baseline, 'fail': adopted_shares(decision21, result, True),
+                               'bad_models': {}}
+        for bad_label, t in BAD_TEMPERS.items():
+            bad = tempered(dists, t)
+            ll_bad = ah_all_log_loss(bad)
+            bad_result = {**chunked(no_loss_events(part, bad, weeks, n_weeks), margins, counts),
+                          **log_loss_rules(ll_base[rows_idx, idx] - ll_bad[rows_idx, idx], weeks, n_weeks, counts)}
+            bad_decision = rg.v2_passes(bad_result, base_result['slope'], bad_result, 'inclusion', GATE_V21,
+                                        base_result['slope_se'])
+            entry['_adopted21']['bad_models'][bad_label] = {
+                k: 1 - v for k, v in adopted_shares(bad_decision, bad_result, True).items()}
         entry['_bits'] = {k: np.asarray(v, bool) for k, v in (
             ('S0', result['S0']), ('S1', result['S1']), ('B2', result['B2']), ('L0', result['L0']),
             ('L1', result['L1']), ('P-NL', result['P-NL']), ('slope_v2', decision['slope']),
-            ('gate_v2', decision['passes']))}
+            ('gate_v2', decision['passes']), ('slope_v21', decision21['slope']),
+            ('slope_assessable_v21', decision21['slope_assessable']), ('gate_v21', decision21['passes']))}
         if leagues == [CHAMPIONSHIP]:
             k = FIXTURE_REPS
             entry['_fixture'] = {'match': events.match, 'sign': events.sign, 'line': events.line,
@@ -257,10 +271,11 @@ def simulate(rows, leagues, reps: int, seed: int) -> dict:
 
 FIXTURE_REPS = 20
 GATE_V2 = rg.gate(rg.V2)
+GATE_V21 = rg.gate(rg.V21)
 ADOPTED = ('gate', 'calibration', 'slope', 'bands', 'log_loss_no_worse', 'picks_not_overconfident')
 
 
-def adopted_shares(decision: dict, rules: dict) -> dict:
+def adopted_shares(decision: dict, rules: dict, assessable: bool = False) -> dict:
     """release-gate-v2's fail shares: the gate (inclusion or simplification: pooled calibration, no worse, picks)
     and each part, the improvement precondition (development gain clear of zero) and the per-scope warnings."""
     out = {'gate': float(1 - decision['passes'].mean())}
@@ -268,6 +283,8 @@ def adopted_shares(decision: dict, rules: dict) -> dict:
     out['improvement_precondition'] = float(1 - rules['L0'].mean())
     out['warning_slope_clearly_outside'] = float(1 - rules['S1'].mean())
     out['warning_clear_bands'] = float(1 - rules['B2'].mean())
+    if assessable:  # release-gate-v2.1: how often the slope does not decide
+        out['slope_not_assessable'] = float(1 - decision['slope_assessable'].mean())
     return out
 
 
@@ -357,7 +374,7 @@ def pinnacle(rows, leagues, period, half_only=False) -> dict | None:
             'log_loss': versus, 'failed_rules': fails, 'composites_pass': composite}
 
 
-def pinnacle_adopted(rows, leagues, period) -> dict | None:
+def pinnacle_adopted(rows, leagues, period, gate: dict | None = None) -> dict | None:
     """release-gate-v2 on Pinnacle's margin-free view of one scope and period (all quoted lines): pooled calibration
     with the slope relative to the baseline's on the same events, "no worse" log loss with its power, the pick check,
     the warnings; with the baseline C6 and, as context, M."""
@@ -374,8 +391,13 @@ def pinnacle_adopted(rows, leagues, period) -> dict | None:
         base_rules = events.subset(None, inputs['p_base'][base]).rules(margins, counts)
         loss = log_loss_rules((inputs['lls'][base] - inputs['lls']['Pinnacle'])[None], weeks[inputs['used']],
                               n_weeks, counts)
-        decision = rg.v2_passes(cand, base_rules['slope'], loss, 'inclusion', GATE_V2)
-        out[f'against {base}'] = {
+        gate = gate or GATE_V2
+        decision = rg.v2_passes(cand, base_rules['slope'], loss, 'inclusion', gate, base_rules['slope_se'])
+        extra = {} if gate['name'] == rg.V2 else {
+            'slope_assessable': bool(decision['slope_assessable'][0]),
+            'pinnacle_slope_interval_width': float(rg.interval_width(cand['slope_se'])[0]),
+            'baseline_slope_interval_width': float(rg.interval_width(base_rules['slope_se'])[0])}
+        out[f'against {base}'] = {**extra,
             'passes': bool(decision['passes'][0]), 'pinnacle_slope': float(cand['slope'][0]),
             'baseline_slope': float(base_rules['slope'][0]),
             **{k: bool(decision[k][0]) for k in ADOPTED[1:]},
@@ -383,7 +405,10 @@ def pinnacle_adopted(rows, leagues, period) -> dict | None:
                          'smallest_detectable_gain_80': float(loss['mde_80'][0])},
             'improvement_precondition': bool(loss['L0'][0])}
     out['warnings'] = {lg: {'slope_clearly_outside': bool(w['slope_clearly_outside'][0]),
-                            'clear_bands': bool(w['clear_bands'][0])} for lg, w in warnings.items()}
+                            'clear_bands': bool(w['clear_bands'][0]),
+                            **({} if (gate or GATE_V2)['name'] == rg.V2 else
+                               {'slope_interval_width': float(w['slope_interval_width'][0])})}
+                       for lg, w in warnings.items()}
     return out
 
 
@@ -453,13 +478,17 @@ def report_main(build_dirs, output: Path, reps: int) -> None:
                'simulation': {}, 'pinnacle': {}, 'power': power(rows, eight, CHAMPIONSHIP)}
     adopted = {'release_gate': rg.V2, 'gate': GATE_V2, 'reps': reps, 'seed': SEED,
                'simulation': {}, 'pinnacle': {}}
+    adopted21 = {'release_gate': rg.V21, 'gate': GATE_V21, 'reps': reps, 'seed': SEED,
+                 'simulation': {}, 'pinnacle': {}}
     bits, fixture = {}, {}
     for i, (scope, leagues) in enumerate(scopes.items()):
         print('simulating', scope, flush=True)
         entry = simulate(rows, leagues, reps, SEED + i)
         adopted['simulation'][scope] = {}
+        adopted21['simulation'][scope] = {}
         for label in TRUTHS:
             adopted['simulation'][scope][label] = entry[label].pop('_adopted')
+            adopted21['simulation'][scope][label] = entry[label].pop('_adopted21')
             for rule, values in entry[label].pop('_bits').items():
                 bits[f'{scope}|{label}|{rule}'] = values
             for key, values in entry[label].pop('_fixture', {}).items():
@@ -469,22 +498,26 @@ def report_main(build_dirs, output: Path, reps: int) -> None:
     for scope, leagues in scopes.items():
         results['pinnacle'][scope] = {}
         adopted['pinnacle'][scope] = {}
+        adopted21['pinnacle'][scope] = {}
         for period in PERIODS:
             results['pinnacle'][scope][period] = pinnacle(compact, leagues, period)
             results['pinnacle'][scope][f'{period}, half lines only'] = pinnacle(compact, leagues, period, True)
             adopted['pinnacle'][scope][period] = pinnacle_adopted(compact, leagues, period)
+            adopted21['pinnacle'][scope][period] = pinnacle_adopted(compact, leagues, period, GATE_V21)
     output.mkdir(parents=True, exist_ok=True)
     (output / 'results.json').write_text(json.dumps(results, indent=2, sort_keys=True, default=float) + '\n',
                                          encoding='utf-8', newline='\n')
-    (output / ADOPTED_FILE).write_text(json.dumps(adopted, indent=2, sort_keys=True, default=float) + '\n',
-                                       encoding='utf-8', newline='\n')
+    for name, value in ((ADOPTED_FILE, adopted), (ADOPTED_V21_FILE, adopted21)):
+        (output / name).write_text(json.dumps(value, indent=2, sort_keys=True, default=float) + '\n',
+                                   encoding='utf-8', newline='\n')
     write_npz(output / BITS_FILE, {k: np.packbits(v) for k, v in bits.items()})
     write_npz(output / SIMULATION_FIXTURE, fixture)
     write_gzip_json(output / PINNACLE_FIXTURE, [{k: r[k] for k in PINNACLE_FIELDS} for r in compact])
-    (output / 'report.md').write_text(render(results) + render_adopted(adopted), encoding='utf-8', newline='\n')
+    render_report(output)  # from the files just written (sorted keys), as the render command
 
 
 ADOPTED_FILE = 'adopted_release_gate_v2.json'
+ADOPTED_V21_FILE = 'adopted_release_gate_v2_1.json'
 BITS_FILE = 'adopted_decisions.npz'            # per repetition: PR #326's rules and release-gate-v2's decisions
 SIMULATION_FIXTURE = 'fixture_championship_simulation.npz'  # the Championship scope, first FIXTURE_REPS draws
 PINNACLE_FIXTURE = 'fixture_pinnacle.json.gz'  # every development and validation match's quote view
@@ -681,6 +714,72 @@ def render_adopted(adopted: dict) -> str:
     return '\n'.join(out) + '\n'
 
 
+def render_report(output: Path) -> None:
+    """report.md from the files in `output`: sections 1-4 (results.json), 5 (release-gate-v2) and 6 (v2.1)."""
+    def read(name):
+        path = output / name
+        return json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
+    results, adopted, adopted21 = read('results.json'), read(ADOPTED_FILE), read(ADOPTED_V21_FILE)
+    text = render(results) + (render_adopted(adopted) if adopted else '')
+    if adopted and adopted21:
+        text += render_v21(adopted, adopted21)
+    (output / 'report.md').write_text(text, encoding='utf-8', newline='\n')
+
+
+def render_v21(v2: dict, v21: dict) -> str:
+    """Section 6: release-gate-v2.1 beside release-gate-v2 on the same draws and the same Pinnacle views."""
+    yes = lambda v: 'yes' if v else 'no'  # noqa: E731
+    out = ['## 6. release-gate-v2.1: the slope rule where the slope cannot be measured (Paul, 15 Dec 2026)', '',
+           'Same draws and views as sections 1-5, computed by `release_gate.py`. A candidate slope whose 95% interval '
+           '(clustered sandwich standard error) is wider than 0.5 is "not assessable" and does not decide: calibration '
+           'then rests on the statistically clear band rule. A measurable slope passes inside 0.90-1.10, or closer to 1 '
+           'than the baseline\'s when the baseline\'s slope is measurable too and the candidate\'s is within '
+           '0.80-1.25. Log loss and the pick check as in v2.', '']
+    for label in TRUTHS:
+        first = next(iter(v21['simulation'].values()))[label]
+        out += [f"### Perfect model, truth {label}; baseline {first['baseline']}", '',
+                'Gate fails: share of repetitions. Known-bad models: share that PASS (a miss).', '',
+                '| Scope | Gate fails, v2 | Gate fails, v2.1 | Slope fails, v2 | Slope fails, v2.1 | Slope not assessable, '
+                'v2.1 | ' + ' | '.join(f'{b}: v2 / v2.1' for b in BAD_TEMPERS) + ' |',
+                '| --- | ---: | ---: | ---: | ---: | ---: | ' + ' | '.join('---:' for _ in BAD_TEMPERS) + ' |']
+        for scope in v21['simulation']:
+            a, b = v2['simulation'][scope][label], v21['simulation'][scope][label]
+            out.append(f"| {scope} | {pct(a['fail']['gate'])} | {pct(b['fail']['gate'])} | {pct(a['fail']['slope'])} | "
+                       f"{pct(b['fail']['slope'])} | {pct(b['fail']['slope_not_assessable'])} | "
+                       + ' | '.join(f"{pct(a['bad_models'][t]['gate'])} / {pct(b['bad_models'][t]['gate'])}"
+                                    for t in BAD_TEMPERS) + ' |')
+        out.append('')
+    out += ['### Pinnacle margin-free AH probabilities (quoted lines), release-gate-v2.1', '',
+            '| Scope | Period | Baseline | Passes v2 | Passes v2.1 | Slope (interval width) | Baseline slope (width) | '
+            'Slope, v2.1 | Bands ok | No worse | Picks ok |', '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |']
+    for scope, periods in v21['pinnacle'].items():
+        for period, e in periods.items():
+            if e is None:
+                continue
+            for base in ('C6', 'M'):
+                a, old = e[f'against {base}'], v2['pinnacle'][scope][period][f'against {base}']
+                status = 'not assessable' if not a['slope_assessable'] else 'passes' if a['slope'] else 'fails'
+                out.append(f"| {scope} | {period} | {base} | {yes(old['passes'])} | {yes(a['passes'])} | "
+                           f"{a['pinnacle_slope']:.2f} ({a['pinnacle_slope_interval_width']:.2f}) | "
+                           f"{a['baseline_slope']:.2f} ({a['baseline_slope_interval_width']:.2f}) | {status} | "
+                           f"{yes(a['bands'])} | {yes(a['log_loss_no_worse'])} | {yes(a['picks_not_overconfident'])} |")
+    out += ['', 'Passes, single leagues (nine leagues x two periods) and pooled (two periods):', '',
+            '| Baseline | Single leagues, v2 | Single leagues, v2.1 | Pooled, v2 | Pooled, v2.1 |', '| --- | ---: | ---: | ---: | ---: |']
+    for base in ('C6', 'M'):
+        counts = []
+        for version in (v2, v21):
+            cells = [(scope, e[f'against {base}']['passes']) for scope, periods in version['pinnacle'].items()
+                     for e in periods.values() if e]
+            counts.append((sum(p for s, p in cells if s != 'Eight leagues pooled'),
+                           sum(s != 'Eight leagues pooled' for s, _ in cells),
+                           sum(p for s, p in cells if s == 'Eight leagues pooled'),
+                           sum(s == 'Eight leagues pooled' for s, _ in cells)))
+        (a1, a2, a3, a4), (b1, b2, b3, b4) = counts
+        out.append(f'| {base} | {a1} of {a2} | {b1} of {b2} | {a3} of {a4} | {b3} of {b4} |')
+    out.append('')
+    return '\n'.join(out) + '\n'
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest='command', required=True)
@@ -699,10 +798,7 @@ def main(argv=None) -> int:
     if args.command == 'build':
         build(args.cache, args.output, args.workers, args.leagues)
     elif args.command == 'render':
-        results = json.loads((args.output / 'results.json').read_text(encoding='utf-8'))
-        adopted = args.output / ADOPTED_FILE
-        extra = render_adopted(json.loads(adopted.read_text(encoding='utf-8'))) if adopted.exists() else ''
-        (args.output / 'report.md').write_text(render(results) + extra, encoding='utf-8', newline='\n')
+        render_report(args.output)
     else:
         report_main(args.build, args.output, args.reps)
     return 0
