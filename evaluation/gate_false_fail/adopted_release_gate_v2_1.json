@@ -1,0 +1,2092 @@
+{
+  "gate": {
+    "applies_from": "2026-12-15",
+    "calibration": {
+      "band_alpha": 0.05,
+      "band_max_deviation": 0.05,
+      "band_min_matches": 30,
+      "band_width": 0.1,
+      "relative_slope_max": 1.25,
+      "relative_slope_min": 0.8,
+      "rule": "Pooled across the leagues in scope, on the no-loss events. The slope (logistic calibration slope; its 95% interval from the sandwich standard error clustered by match) is assessable only when that interval is at most slope_measurable_max_width wide. A slope that is not assessable does not decide: calibration then rests on the band rule, and the report says so. An assessable slope passes between slope_min and slope_max, or when it is closer to 1 than the baseline's slope on the same events, the baseline's slope is assessable too and the candidate's is between relative_slope_min and relative_slope_max. Bands as release-gate-v2: no line band x probability tenth with at least band_min_matches distinct matches more than band_max_deviation from its observed rate AND statistically clear (Bonferroni over the bands checked).",
+      "slope_max": 1.1,
+      "slope_measurable_max_width": 0.5,
+      "slope_min": 0.9,
+      "slope_relative_to_baseline": true
+    },
+    "claims": {
+      "improvement": "An improvement: the development + validation gain clear of zero first (one locked run's release_gate.json for this candidate and baseline, named in the declaration with its sha256), then the gate on the holdout.",
+      "inclusion": "League inclusion: the gate (calibration, no worse, picks) on the league's matches against the declared baseline.",
+      "simplification": "A simplification: the gate against the model it simplifies."
+    },
+    "decided": "2026-12-15",
+    "decided_by": "Paul (14-15 Dec 2026): v2's slope rule fixed where the slope cannot be measured, after its relative-slope option passed Pinnacle's quoted-line slope of 2.11 (Bundesliga, development) against C6's unmeasurable -0.13 (evaluation/gate_false_fail, report section 6)",
+    "events": {
+      "family": "AH no-loss: each match, both sides, every line of the ladder whose price is in the odds window; y = side margin >= -floor(line); priced as cagey-events-v1 (the main line at the period bookmaker's real quote, every other line at M's fair odds / (1 + that bookmaker's average main-line margin, cagey-events-v1 synthetic_ah_margin))",
+      "lines": [
+        -3.0,
+        -2.75,
+        -2.5,
+        -2.25,
+        -2.0,
+        -1.75,
+        -1.5,
+        -1.25,
+        -1.0,
+        -0.75,
+        -0.5,
+        -0.25,
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5,
+        1.75,
+        2.0,
+        2.25,
+        2.5,
+        2.75,
+        3.0
+      ],
+      "odds_window": {
+        "max_inclusive": 2.0,
+        "min_exclusive": 1.2
+      },
+      "synthetic_margin_rule": "cagey-events-v1"
+    },
+    "league_warnings": "Per league in scope, reported as warnings, never failures: the slope clearly outside slope_min-slope_max (its 95% interval, sandwich standard error clustered by match, entirely outside) and statistically clear bands (the calibration band test on the league's events alone). Each league's slope interval width is reported; a league slope interval wider than slope_measurable_max_width is not assessable.",
+    "log_loss": {
+      "bootstrap_samples": 2000,
+      "metric": "AH all",
+      "non_inferiority_margin": 0.0,
+      "rule": "Baseline minus candidate on the primary metric, whole calendar weeks resampled (2,000 samples, seed 136), 95% interval. No worse: the interval is not entirely below -non_inferiority_margin. Gain: the interval entirely above zero. Every result is reported with its power: the smallest true gain detectable at 80% power, one-sided 2.5%, (1.960 + 0.842) x the resampled standard error.",
+      "seed": 136
+    },
+    "name": "release-gate-v2.1",
+    "picks": {
+      "pick_return": "Flat-stake return at the price on the same picks: reported, never gating.",
+      "rule": "One pick per match: the event with the highest candidate no-loss probability among the bettable lines at odds in (1.20, 2.00] (then the higher price). Not overconfident: the week-resampled 95% interval of observed minus predicted no-loss rate on the picks is not entirely below zero."
+    },
+    "sample_minimum": "Unchanged: benchmark_promotion_rules.json promotion_review_gates (300 fixtures and 6 weeks for a domestic holdout).",
+    "scope": "Domestic leagues (the forecasts must have prices for the no-loss events). No historical European prices exist, so a UCL/UEL declaration cannot be judged under it; that is Paul's decision when one is needed."
+  },
+  "pinnacle": {
+    "Bundesliga": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.1340357297715548,
+          "baseline_slope_interval_width": 0.8090904304575258,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.012843801228433515,
+              0.04233051054456553
+            ],
+            "mean_gain": 0.027312360148633783,
+            "smallest_detectable_gain_80": 0.020954200306756293
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.1127324765916966,
+          "pinnacle_slope_interval_width": 3.9794798316684554,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 2.1839303822713743,
+          "baseline_slope_interval_width": 4.027985151375616,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0004467375589355057,
+              0.00031738097190388655
+            ],
+            "mean_gain": -5.8682005453880076e-05,
+            "smallest_detectable_gain_80": 0.0005326827036858069
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.1127324765916966,
+          "pinnacle_slope_interval_width": 3.9794798316684554,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Bundesliga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.9794798316684554
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -1.196323007590651,
+          "baseline_slope_interval_width": 2.0204823569871926,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.016059603904088292,
+              0.07761814317235957
+            ],
+            "mean_gain": 0.04644961369096641,
+            "smallest_detectable_gain_80": 0.045463914569866405
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.2133531704988054,
+          "pinnacle_slope_interval_width": 9.473214190916352,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.2166569805503546,
+          "baseline_slope_interval_width": 9.45867939116223,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.00018742279092811344,
+              0.0012708711128496337
+            ],
+            "mean_gain": 0.0007142702605444012,
+            "smallest_detectable_gain_80": 0.0007946847687418234
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.2133531704988054,
+          "pinnacle_slope_interval_width": 9.473214190916352,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Bundesliga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 9.473214190916352
+          }
+        }
+      }
+    },
+    "Championship": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.16912741169307446,
+          "baseline_slope_interval_width": 0.4974195851868101,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.005550719161136498,
+              0.025098422242781703
+            ],
+            "mean_gain": 0.014927007360628596,
+            "smallest_detectable_gain_80": 0.014221288392365214
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.5130084647735627,
+          "pinnacle_slope_interval_width": 2.3794808400984695,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.574740593855114,
+          "baseline_slope_interval_width": 2.394258122627636,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.00016911539915286867,
+              0.00014295991994540873
+            ],
+            "mean_gain": -7.704467852614788e-06,
+            "smallest_detectable_gain_80": 0.00022273506494605524
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.5130084647735627,
+          "pinnacle_slope_interval_width": 2.3794808400984695,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Championship": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 2.3794808400984695
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.01596657620253802,
+          "baseline_slope_interval_width": 1.3321309023172947,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0012662483598572187,
+              0.04017318570315691
+            ],
+            "mean_gain": 0.0178455551913314,
+            "smallest_detectable_gain_80": 0.029368622186991673
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7897681756634412,
+          "pinnacle_slope_interval_width": 5.865424430805066,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.2219592802047805,
+          "baseline_slope_interval_width": 5.8661099190686254,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0010239748526249487,
+              0.00020789516051615472
+            ],
+            "mean_gain": -0.00035944506319615763,
+            "smallest_detectable_gain_80": 0.0008935900850043771
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7897681756634412,
+          "pinnacle_slope_interval_width": 5.865424430805066,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Championship": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 5.865424430805066
+          }
+        }
+      }
+    },
+    "EPL": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.09634849933371598,
+          "baseline_slope_interval_width": 0.6961484329410025,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.003540936835026255,
+              0.02400297825323833
+            ],
+            "mean_gain": 0.013583268385515724,
+            "smallest_detectable_gain_80": 0.014608277366567628
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.6996395782182876,
+          "pinnacle_slope_interval_width": 3.2533602081203616,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.0790900948204158,
+          "baseline_slope_interval_width": 3.2901544167574115,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0005515639690608549,
+              -1.4847105997927394e-05
+            ],
+            "mean_gain": -0.0002806420214998981,
+            "smallest_detectable_gain_80": 0.00038665410576638887
+          },
+          "log_loss_no_worse": false,
+          "passes": false,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.6996395782182876,
+          "pinnacle_slope_interval_width": 3.2533602081203616,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "EPL": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.2533602081203616
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.28968844541481903,
+          "baseline_slope_interval_width": 1.3123753956296762,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.021406136005347624,
+              0.02647024997169558
+            ],
+            "mean_gain": 0.0027899527825797216,
+            "smallest_detectable_gain_80": 0.034704091155031536
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": -0.6842218262212874,
+          "pinnacle_slope_interval_width": 6.861684062952244,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": -0.38341465210907016,
+          "baseline_slope_interval_width": 6.9573817963290985,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0007853787803137684,
+              0.0005098695780491083
+            ],
+            "mean_gain": -0.00014733061441430363,
+            "smallest_detectable_gain_80": 0.0009358159784700639
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": -0.6842218262212874,
+          "pinnacle_slope_interval_width": 6.861684062952244,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "EPL": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 6.861684062952244
+          }
+        }
+      }
+    },
+    "Eight leagues pooled": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.02923468780924291,
+          "baseline_slope_interval_width": 0.24916373787309015,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.01657017440109605,
+              0.0260814141002028
+            ],
+            "mean_gain": 0.021033186819630935,
+            "smallest_detectable_gain_80": 0.007010726984271442
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.3810733858228754,
+          "pinnacle_slope_interval_width": 1.217382045798049,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.4022187722626112,
+          "baseline_slope_interval_width": 1.229083353717955,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.00014304181916115652,
+              6.699789331739e-05
+            ],
+            "mean_gain": -3.880984565468624e-05,
+            "smallest_detectable_gain_80": 0.00015280736976112927
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.3810733858228754,
+          "pinnacle_slope_interval_width": 1.217382045798049,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Bundesliga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.9794798316684536
+          },
+          "EPL": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.2533602081203616
+          },
+          "Eredivisie": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 4.046242045341949
+          },
+          "LaLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 2.9697856876217488
+          },
+          "Ligue1": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.421860708012902
+          },
+          "PrimeiraLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.678054432794855
+          },
+          "SerieA": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.120230051412544
+          },
+          "SuperLig": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.446522757616012
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.1763655221314716,
+          "baseline_slope_interval_width": 0.6348898150277146,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.006912953954135774,
+              0.026087456349641647
+            ],
+            "mean_gain": 0.01715140049313773,
+            "smallest_detectable_gain_80": 0.013840832651651787
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7833136906657545,
+          "pinnacle_slope_interval_width": 2.711679139937733,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 0.7470231906637438,
+          "baseline_slope_interval_width": 2.7053561129407013,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0003077699971058029,
+              0.00030329187126435224
+            ],
+            "mean_gain": 7.894476232775809e-06,
+            "smallest_detectable_gain_80": 0.00043997784975216846
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7833136906657545,
+          "pinnacle_slope_interval_width": 2.711679139937733,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Bundesliga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 9.473214190916352
+          },
+          "EPL": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 6.861684062952244
+          },
+          "Eredivisie": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 8.253493859930346
+          },
+          "LaLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 6.686065583386425
+          },
+          "Ligue1": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 8.04083127608933
+          },
+          "PrimeiraLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 7.754422473199934
+          },
+          "SerieA": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 6.464269459152604
+          },
+          "SuperLig": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 9.754708391952091
+          }
+        }
+      }
+    },
+    "Eredivisie": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.1969363798590988,
+          "baseline_slope_interval_width": 0.7986733034437488,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.0011417267673275824,
+              0.03142814364419664
+            ],
+            "mean_gain": 0.01605994355245891,
+            "smallest_detectable_gain_80": 0.021275908246518576
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.329819695466611,
+          "pinnacle_slope_interval_width": 4.046242045341949,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.4333019675825525,
+          "baseline_slope_interval_width": 4.013308709367267,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0006716587597584712,
+              0.00022659506036016363
+            ],
+            "mean_gain": -0.0002356165447936952,
+            "smallest_detectable_gain_80": 0.0006408210685920718
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.329819695466611,
+          "pinnacle_slope_interval_width": 4.046242045341949,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Eredivisie": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 4.046242045341949
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.1335348312028716,
+          "baseline_slope_interval_width": 1.9934646260232318,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.005048819739540769,
+              0.054420406511880015
+            ],
+            "mean_gain": 0.023895140382820285,
+            "smallest_detectable_gain_80": 0.0417318538291994
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.1811053741087901,
+          "pinnacle_slope_interval_width": 8.253493859930346,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 0.5342704089253826,
+          "baseline_slope_interval_width": 7.886347849237336,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0019091564097461803,
+              0.0008096165007678495
+            ],
+            "mean_gain": -0.0005767257114418795,
+            "smallest_detectable_gain_80": 0.0019813175863058483
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.1811053741087901,
+          "pinnacle_slope_interval_width": 8.253493859930346,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Eredivisie": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 8.253493859930346
+          }
+        }
+      }
+    },
+    "LaLiga": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.1232604205953218,
+          "baseline_slope_interval_width": 0.748810785244227,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.010301368193544404,
+              0.029060054306790043
+            ],
+            "mean_gain": 0.01979122855931153,
+            "smallest_detectable_gain_80": 0.013885022474764464
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.2266628574905127,
+          "pinnacle_slope_interval_width": 2.9697856876217488,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 0.8987392096481216,
+          "baseline_slope_interval_width": 2.983819905322701,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -4.566360215819646e-05,
+              0.0004741008575231452
+            ],
+            "mean_gain": 0.00020680636888393563,
+            "smallest_detectable_gain_80": 0.0003796935997731865
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.2266628574905127,
+          "pinnacle_slope_interval_width": 2.9697856876217488,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "LaLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 2.9697856876217488
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.014426747016464927,
+          "baseline_slope_interval_width": 1.8309780584494422,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.016868569562309487,
+              0.026300143974026014
+            ],
+            "mean_gain": 0.004478822199537251,
+            "smallest_detectable_gain_80": 0.03062800909101523
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.4537560969690022,
+          "pinnacle_slope_interval_width": 6.686065583386425,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.6537041633148513,
+          "baseline_slope_interval_width": 6.652168452586238,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0007166810545325429,
+              0.0005194864567815279
+            ],
+            "mean_gain": -7.921894759073773e-05,
+            "smallest_detectable_gain_80": 0.0008981434052807395
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.4537560969690022,
+          "pinnacle_slope_interval_width": 6.686065583386425,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "LaLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 6.686065583386425
+          }
+        }
+      }
+    },
+    "Ligue1": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.24060533079771118,
+          "baseline_slope_interval_width": 0.7635525365388708,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.002827651527699804,
+              0.024480594806851195
+            ],
+            "mean_gain": 0.013637745915169829,
+            "smallest_detectable_gain_80": 0.01590397883708442
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.2987770872306457,
+          "pinnacle_slope_interval_width": 3.421860708012902,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 2.5477982991152923,
+          "baseline_slope_interval_width": 3.4302845751298965,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0003740641059409471,
+              0.00017124493439063757
+            ],
+            "mean_gain": -0.00010149071438488139,
+            "smallest_detectable_gain_80": 0.0003936815770858352
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.2987770872306457,
+          "pinnacle_slope_interval_width": 3.421860708012902,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Ligue1": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.421860708012902
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.052192422190547566,
+          "baseline_slope_interval_width": 1.8311859835082187,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.004932891850000199,
+              0.04450580258244402
+            ],
+            "mean_gain": 0.018758854050055306,
+            "smallest_detectable_gain_80": 0.034416398844226447
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": -1.7797412884496357,
+          "pinnacle_slope_interval_width": 8.040831276089328,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": -1.7280987622284782,
+          "baseline_slope_interval_width": 8.05795970101296,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0009758367259066564,
+              0.0006154683165911357
+            ],
+            "mean_gain": -0.00016981295905398023,
+            "smallest_detectable_gain_80": 0.001127678470008152
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": -1.7797412884496357,
+          "pinnacle_slope_interval_width": 8.040831276089328,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "Ligue1": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 8.040831276089328
+          }
+        }
+      }
+    },
+    "PrimeiraLiga": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.13266860775340875,
+          "baseline_slope_interval_width": 0.665234983116018,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.00969826402510273,
+              0.04694101129328558
+            ],
+            "mean_gain": 0.026651544210534835,
+            "smallest_detectable_gain_80": 0.0270226232950001
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.9800912620676847,
+          "pinnacle_slope_interval_width": 3.6780544327948546,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.644053303457643,
+          "baseline_slope_interval_width": 3.701260786922651,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.00012700565567662955,
+              0.0006040992044474381
+            ],
+            "mean_gain": 0.00024808897360184746,
+            "smallest_detectable_gain_80": 0.000530611229621596
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.9800912620676847,
+          "pinnacle_slope_interval_width": 3.6780544327948546,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "PrimeiraLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.6780544327948546
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.44389185845479223,
+          "baseline_slope_interval_width": 1.8790018623413345,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.02739425952948797,
+              0.031498866728029075
+            ],
+            "mean_gain": 0.001101149670558715,
+            "smallest_detectable_gain_80": 0.04263548092876884
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.771308215103934,
+          "pinnacle_slope_interval_width": 7.7544224731999325,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 2.2454979466051057,
+          "baseline_slope_interval_width": 7.853520031655998,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0006643074299766643,
+              0.0019286950009200427
+            ],
+            "mean_gain": 0.0007089217146458101,
+            "smallest_detectable_gain_80": 0.001841169989566845
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 2.771308215103934,
+          "pinnacle_slope_interval_width": 7.7544224731999325,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "PrimeiraLiga": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 7.7544224731999325
+          }
+        }
+      }
+    },
+    "SerieA": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": 0.0005835890104150449,
+          "baseline_slope_interval_width": 0.7640468405339562,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.002752830990010575,
+              0.02283759327915949
+            ],
+            "mean_gain": 0.01297150928874373,
+            "smallest_detectable_gain_80": 0.014675455017187734
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7391972888076752,
+          "pinnacle_slope_interval_width": 3.1202300514125447,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 0.6671246528613282,
+          "baseline_slope_interval_width": 3.1544898764893756,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.00016078124717733386,
+              0.0002570928724673203
+            ],
+            "mean_gain": 5.91729293990253e-05,
+            "smallest_detectable_gain_80": 0.00029656971792909025
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7391972888076752,
+          "pinnacle_slope_interval_width": 3.1202300514125447,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "SerieA": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.1202300514125447
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.758602035790817,
+          "baseline_slope_interval_width": 1.68701251459784,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.01092873109290034,
+              0.04721524123592113
+            ],
+            "mean_gain": 0.028071231505361356,
+            "smallest_detectable_gain_80": 0.026314556345900585
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.9261839663401152,
+          "pinnacle_slope_interval_width": 6.464269459152604,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 0.48121462167061935,
+          "baseline_slope_interval_width": 6.473826904201635,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0003119970097098167,
+              0.0007672289420017911
+            ],
+            "mean_gain": 0.0002340260557549386,
+            "smallest_detectable_gain_80": 0.0007739860436788851
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.9261839663401152,
+          "pinnacle_slope_interval_width": 6.464269459152604,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "SerieA": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 6.464269459152604
+          }
+        }
+      }
+    },
+    "SuperLig": {
+      "development": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.19345871994811328,
+          "baseline_slope_interval_width": 0.5083538459441125,
+          "calibration": true,
+          "improvement_precondition": true,
+          "log_loss": {
+            "interval_95": [
+              0.023749128678489603,
+              0.06136741306256852
+            ],
+            "mean_gain": 0.0413717950910774,
+            "smallest_detectable_gain_80": 0.027354024947474777
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.088470285213741,
+          "pinnacle_slope_interval_width": 3.446522757616012,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.24211557453861,
+          "baseline_slope_interval_width": 3.48938783139028,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0005187098081704899,
+              0.00020893626466060315
+            ],
+            "mean_gain": -0.00015511148495766513,
+            "smallest_detectable_gain_80": 0.0005190516155880354
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 1.088470285213741,
+          "pinnacle_slope_interval_width": 3.446522757616012,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "SuperLig": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 3.446522757616012
+          }
+        }
+      },
+      "validation": {
+        "against C6": {
+          "bands": true,
+          "baseline_slope": -0.5459679805895497,
+          "baseline_slope_interval_width": 2.2314091732981325,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.016800573414485837,
+              0.05856411304122727
+            ],
+            "mean_gain": 0.01940014284570447,
+            "smallest_detectable_gain_80": 0.05317344370822013
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7255811880767242,
+          "pinnacle_slope_interval_width": 9.754708391952091,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "against M": {
+          "bands": true,
+          "baseline_slope": 1.6563089195455003,
+          "baseline_slope_interval_width": 9.800948530838156,
+          "calibration": true,
+          "improvement_precondition": false,
+          "log_loss": {
+            "interval_95": [
+              -0.0016160818257879895,
+              0.00018407840885766523
+            ],
+            "mean_gain": -0.0007231823418197628,
+            "smallest_detectable_gain_80": 0.0013135851670644497
+          },
+          "log_loss_no_worse": true,
+          "passes": true,
+          "picks_not_overconfident": true,
+          "pinnacle_slope": 0.7255811880767242,
+          "pinnacle_slope_interval_width": 9.754708391952091,
+          "slope": true,
+          "slope_assessable": false
+        },
+        "warnings": {
+          "SuperLig": {
+            "clear_bands": false,
+            "slope_clearly_outside": false,
+            "slope_interval_width": 9.754708391952091
+          }
+        }
+      }
+    }
+  },
+  "release_gate": "release-gate-v2.1",
+  "reps": 1000,
+  "seed": 20261214,
+  "simulation": {
+    "Bundesliga": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.886,
+            "calibration": 0.20100000000000007,
+            "gate": 0.17300000000000004,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.537,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.21799999999999997,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.886,
+            "warning_slope_clearly_outside": 0.912
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.745,
+            "calibration": 0.256,
+            "gate": 0.18500000000000005,
+            "improvement_precondition": 0.0010000000000000009,
+            "log_loss_no_worse": 0.685,
+            "picks_not_overconfident": 0.475,
+            "slope": 0.281,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.745,
+            "warning_slope_clearly_outside": 0.922
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.051000000000000045,
+          "calibration": 0.07099999999999995,
+          "gate": 0.10099999999999998,
+          "improvement_precondition": 0.925,
+          "log_loss_no_worse": 0.008000000000000007,
+          "picks_not_overconfident": 0.026000000000000023,
+          "slope": 0.02200000000000002,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.051000000000000045,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.878,
+            "calibration": 0.31400000000000006,
+            "gate": 0.25,
+            "improvement_precondition": 0.0010000000000000009,
+            "log_loss_no_worse": 0.685,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.347,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.878,
+            "warning_slope_clearly_outside": 0.934
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.729,
+            "calibration": 0.31000000000000005,
+            "gate": 0.22799999999999998,
+            "improvement_precondition": 0.0040000000000000036,
+            "log_loss_no_worse": 0.839,
+            "picks_not_overconfident": 0.45399999999999996,
+            "slope": 0.369,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.729,
+            "warning_slope_clearly_outside": 0.952
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.07099999999999995,
+          "calibration": 0.18999999999999995,
+          "gate": 0.19899999999999995,
+          "improvement_precondition": 0.863,
+          "log_loss_no_worse": 0.0040000000000000036,
+          "picks_not_overconfident": 0.02400000000000002,
+          "slope": 0.133,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.07099999999999995,
+          "warning_slope_clearly_outside": 0.0050000000000000044
+        },
+        "truth": "C6"
+      }
+    },
+    "Championship": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.701,
+            "calibration": 0.09099999999999997,
+            "gate": 0.06800000000000006,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.265,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.10199999999999998,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.701,
+            "warning_slope_clearly_outside": 0.779
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.569,
+            "calibration": 0.08699999999999997,
+            "gate": 0.019000000000000017,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.20899999999999996,
+            "picks_not_overconfident": 0.07999999999999996,
+            "slope": 0.11199999999999999,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.569,
+            "warning_slope_clearly_outside": 0.765
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.05600000000000005,
+          "calibration": 0.061000000000000054,
+          "gate": 0.08899999999999997,
+          "improvement_precondition": 0.883,
+          "log_loss_no_worse": 0.0050000000000000044,
+          "picks_not_overconfident": 0.026000000000000023,
+          "slope": 0.0050000000000000044,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.05600000000000005,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.665,
+            "calibration": 0.18599999999999994,
+            "gate": 0.07999999999999996,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.267,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.22999999999999998,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.665,
+            "warning_slope_clearly_outside": 0.899
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.5,
+            "calibration": 0.19799999999999995,
+            "gate": 0.04300000000000004,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.497,
+            "picks_not_overconfident": 0.09699999999999998,
+            "slope": 0.28,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.5,
+            "warning_slope_clearly_outside": 0.919
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.08799999999999997,
+          "calibration": 0.10399999999999998,
+          "gate": 0.123,
+          "improvement_precondition": 0.7989999999999999,
+          "log_loss_no_worse": 0.0020000000000000018,
+          "picks_not_overconfident": 0.026000000000000023,
+          "slope": 0.02100000000000002,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.08799999999999997,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "C6"
+      }
+    },
+    "EPL": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.845,
+            "calibration": 0.17900000000000005,
+            "gate": 0.138,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.43300000000000005,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.19900000000000007,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.845,
+            "warning_slope_clearly_outside": 0.868
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.636,
+            "calibration": 0.17199999999999993,
+            "gate": 0.09699999999999998,
+            "improvement_precondition": 0.0010000000000000009,
+            "log_loss_no_worse": 0.598,
+            "picks_not_overconfident": 0.31800000000000006,
+            "slope": 0.20699999999999996,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.636,
+            "warning_slope_clearly_outside": 0.858
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.061000000000000054,
+          "calibration": 0.07499999999999996,
+          "gate": 0.09799999999999998,
+          "improvement_precondition": 0.907,
+          "log_loss_no_worse": 0.0,
+          "picks_not_overconfident": 0.02400000000000002,
+          "slope": 0.014000000000000012,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.061000000000000054,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.817,
+            "calibration": 0.242,
+            "gate": 0.17500000000000004,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.574,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.267,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.817,
+            "warning_slope_clearly_outside": 0.929
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.615,
+            "calibration": 0.22999999999999998,
+            "gate": 0.124,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.779,
+            "picks_not_overconfident": 0.28200000000000003,
+            "slope": 0.29899999999999993,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.615,
+            "warning_slope_clearly_outside": 0.94
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.07999999999999996,
+          "calibration": 0.122,
+          "gate": 0.135,
+          "improvement_precondition": 0.844,
+          "log_loss_no_worse": 0.0,
+          "picks_not_overconfident": 0.02100000000000002,
+          "slope": 0.052000000000000046,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.07999999999999996,
+          "warning_slope_clearly_outside": 0.0010000000000000009
+        },
+        "truth": "C6"
+      }
+    },
+    "Eight leagues pooled": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.592,
+            "calibration": 0.006000000000000005,
+            "gate": 0.0,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.0,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.006000000000000005,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.592,
+            "warning_slope_clearly_outside": 0.352
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.482,
+            "calibration": 0.0050000000000000044,
+            "gate": 0.0,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.0010000000000000009,
+            "picks_not_overconfident": 0.0,
+            "slope": 0.006000000000000005,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.482,
+            "warning_slope_clearly_outside": 0.33099999999999996
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.03400000000000003,
+          "calibration": 0.03400000000000003,
+          "gate": 0.06899999999999995,
+          "improvement_precondition": 0.63,
+          "log_loss_no_worse": 0.0,
+          "picks_not_overconfident": 0.03600000000000003,
+          "slope": 0.0,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.03400000000000003,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.627,
+            "calibration": 0.05500000000000005,
+            "gate": 0.0010000000000000009,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.008000000000000007,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.06400000000000006,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.627,
+            "warning_slope_clearly_outside": 0.67
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.43500000000000005,
+            "calibration": 0.06099999999999994,
+            "gate": 0.0,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.121,
+            "picks_not_overconfident": 0.0,
+            "slope": 0.08699999999999997,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.43500000000000005,
+            "warning_slope_clearly_outside": 0.726
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.07499999999999996,
+          "calibration": 0.07499999999999996,
+          "gate": 0.10499999999999998,
+          "improvement_precondition": 0.29900000000000004,
+          "log_loss_no_worse": 0.0,
+          "picks_not_overconfident": 0.030000000000000027,
+          "slope": 0.0,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.07499999999999996,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "C6"
+      }
+    },
+    "Eredivisie": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.896,
+            "calibration": 0.22299999999999998,
+            "gate": 0.19799999999999995,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.6,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.236,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.896,
+            "warning_slope_clearly_outside": 0.928
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.733,
+            "calibration": 0.20599999999999996,
+            "gate": 0.15000000000000002,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.755,
+            "picks_not_overconfident": 0.479,
+            "slope": 0.22899999999999998,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.733,
+            "warning_slope_clearly_outside": 0.892
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.05600000000000005,
+          "calibration": 0.07899999999999996,
+          "gate": 0.11199999999999999,
+          "improvement_precondition": 0.899,
+          "log_loss_no_worse": 0.008000000000000007,
+          "picks_not_overconfident": 0.030000000000000027,
+          "slope": 0.02300000000000002,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.05600000000000005,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.906,
+            "calibration": 0.31800000000000006,
+            "gate": 0.262,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.721,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.34099999999999997,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.906,
+            "warning_slope_clearly_outside": 0.933
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.686,
+            "calibration": 0.28400000000000003,
+            "gate": 0.20599999999999996,
+            "improvement_precondition": 0.0040000000000000036,
+            "log_loss_no_worse": 0.893,
+            "picks_not_overconfident": 0.44900000000000007,
+            "slope": 0.344,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.686,
+            "warning_slope_clearly_outside": 0.939
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.07299999999999995,
+          "calibration": 0.16500000000000004,
+          "gate": 0.17900000000000005,
+          "improvement_precondition": 0.827,
+          "log_loss_no_worse": 0.0040000000000000036,
+          "picks_not_overconfident": 0.025000000000000022,
+          "slope": 0.10399999999999998,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.07299999999999995,
+          "warning_slope_clearly_outside": 0.0010000000000000009
+        },
+        "truth": "C6"
+      }
+    },
+    "LaLiga": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.803,
+            "calibration": 0.17000000000000004,
+            "gate": 0.138,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.45799999999999996,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.18199999999999994,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.803,
+            "warning_slope_clearly_outside": 0.853
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.565,
+            "calibration": 0.129,
+            "gate": 0.06600000000000006,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.513,
+            "picks_not_overconfident": 0.22899999999999998,
+            "slope": 0.15000000000000002,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.565,
+            "warning_slope_clearly_outside": 0.82
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.07299999999999995,
+          "calibration": 0.08399999999999996,
+          "gate": 0.11199999999999999,
+          "improvement_precondition": 0.885,
+          "log_loss_no_worse": 0.0040000000000000036,
+          "picks_not_overconfident": 0.028000000000000025,
+          "slope": 0.01200000000000001,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.07299999999999995,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.82,
+            "calibration": 0.22799999999999998,
+            "gate": 0.14800000000000002,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.496,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.259,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.82,
+            "warning_slope_clearly_outside": 0.893
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.556,
+            "calibration": 0.22199999999999998,
+            "gate": 0.126,
+            "improvement_precondition": 0.0010000000000000009,
+            "log_loss_no_worse": 0.736,
+            "picks_not_overconfident": 0.273,
+            "slope": 0.2869999999999999,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.556,
+            "warning_slope_clearly_outside": 0.93
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.07599999999999996,
+          "calibration": 0.12,
+          "gate": 0.13,
+          "improvement_precondition": 0.834,
+          "log_loss_no_worse": 0.0020000000000000018,
+          "picks_not_overconfident": 0.02300000000000002,
+          "slope": 0.05300000000000005,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.07599999999999996,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "C6"
+      }
+    },
+    "Ligue1": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.834,
+            "calibration": 0.17199999999999993,
+            "gate": 0.14300000000000002,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.475,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.18700000000000006,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.834,
+            "warning_slope_clearly_outside": 0.877
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.635,
+            "calibration": 0.18900000000000006,
+            "gate": 0.128,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.577,
+            "picks_not_overconfident": 0.345,
+            "slope": 0.22199999999999998,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.635,
+            "warning_slope_clearly_outside": 0.867
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.05800000000000005,
+          "calibration": 0.07599999999999996,
+          "gate": 0.10499999999999998,
+          "improvement_precondition": 0.931,
+          "log_loss_no_worse": 0.0030000000000000027,
+          "picks_not_overconfident": 0.028000000000000025,
+          "slope": 0.018000000000000016,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.05800000000000005,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.837,
+            "calibration": 0.251,
+            "gate": 0.18700000000000006,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.576,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.28200000000000003,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.837,
+            "warning_slope_clearly_outside": 0.937
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.639,
+            "calibration": 0.245,
+            "gate": 0.14400000000000002,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.761,
+            "picks_not_overconfident": 0.31200000000000006,
+            "slope": 0.31099999999999994,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.639,
+            "warning_slope_clearly_outside": 0.92
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.08399999999999996,
+          "calibration": 0.15000000000000002,
+          "gate": 0.16800000000000004,
+          "improvement_precondition": 0.878,
+          "log_loss_no_worse": 0.0030000000000000027,
+          "picks_not_overconfident": 0.026000000000000023,
+          "slope": 0.07699999999999996,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.08399999999999996,
+          "warning_slope_clearly_outside": 0.0020000000000000018
+        },
+        "truth": "C6"
+      }
+    },
+    "PrimeiraLiga": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.891,
+            "calibration": 0.19799999999999995,
+            "gate": 0.17599999999999993,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.635,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.21299999999999997,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.891,
+            "warning_slope_clearly_outside": 0.893
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.665,
+            "calibration": 0.18300000000000005,
+            "gate": 0.127,
+            "improvement_precondition": 0.0010000000000000009,
+            "log_loss_no_worse": 0.747,
+            "picks_not_overconfident": 0.384,
+            "slope": 0.21299999999999997,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.665,
+            "warning_slope_clearly_outside": 0.858
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.061000000000000054,
+          "calibration": 0.08599999999999997,
+          "gate": 0.10499999999999998,
+          "improvement_precondition": 0.865,
+          "log_loss_no_worse": 0.0050000000000000044,
+          "picks_not_overconfident": 0.02200000000000002,
+          "slope": 0.028000000000000025,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.061000000000000054,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.871,
+            "calibration": 0.27,
+            "gate": 0.21799999999999997,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.648,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.29899999999999993,
+            "slope_not_assessable": 0.995,
+            "warning_clear_bands": 0.871,
+            "warning_slope_clearly_outside": 0.914
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.645,
+            "calibration": 0.263,
+            "gate": 0.16000000000000003,
+            "improvement_precondition": 0.0020000000000000018,
+            "log_loss_no_worse": 0.847,
+            "picks_not_overconfident": 0.39,
+            "slope": 0.31600000000000006,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.645,
+            "warning_slope_clearly_outside": 0.921
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.08399999999999996,
+          "calibration": 0.15900000000000003,
+          "gate": 0.17200000000000004,
+          "improvement_precondition": 0.835,
+          "log_loss_no_worse": 0.0030000000000000027,
+          "picks_not_overconfident": 0.016000000000000014,
+          "slope": 0.08999999999999997,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.08399999999999996,
+          "warning_slope_clearly_outside": 0.0020000000000000018
+        },
+        "truth": "C6"
+      }
+    },
+    "SerieA": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.804,
+            "calibration": 0.15900000000000003,
+            "gate": 0.134,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.45199999999999996,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.16900000000000004,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.804,
+            "warning_slope_clearly_outside": 0.841
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.531,
+            "calibration": 0.133,
+            "gate": 0.08099999999999996,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.554,
+            "picks_not_overconfident": 0.27,
+            "slope": 0.16500000000000004,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.531,
+            "warning_slope_clearly_outside": 0.82
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.04500000000000004,
+          "calibration": 0.05300000000000005,
+          "gate": 0.07899999999999996,
+          "improvement_precondition": 0.89,
+          "log_loss_no_worse": 0.0010000000000000009,
+          "picks_not_overconfident": 0.028000000000000025,
+          "slope": 0.01100000000000001,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.04500000000000004,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.82,
+            "calibration": 0.259,
+            "gate": 0.19399999999999995,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.553,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.30000000000000004,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.82,
+            "warning_slope_clearly_outside": 0.915
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.57,
+            "calibration": 0.21099999999999997,
+            "gate": 0.127,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.729,
+            "picks_not_overconfident": 0.29200000000000004,
+            "slope": 0.27,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.57,
+            "warning_slope_clearly_outside": 0.908
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.08499999999999996,
+          "calibration": 0.14600000000000002,
+          "gate": 0.16700000000000004,
+          "improvement_precondition": 0.8140000000000001,
+          "log_loss_no_worse": 0.0020000000000000018,
+          "picks_not_overconfident": 0.031000000000000028,
+          "slope": 0.06999999999999995,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.08499999999999996,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "C6"
+      }
+    },
+    "SuperLig": {
+      "cagey-shaped (D_pow2)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.851,
+            "calibration": 0.18700000000000006,
+            "gate": 0.15400000000000003,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.473,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.20199999999999996,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.851,
+            "warning_slope_clearly_outside": 0.896
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.669,
+            "calibration": 0.17300000000000004,
+            "gate": 0.10799999999999998,
+            "improvement_precondition": 0.0,
+            "log_loss_no_worse": 0.604,
+            "picks_not_overconfident": 0.3360000000000001,
+            "slope": 0.20199999999999996,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.669,
+            "warning_slope_clearly_outside": 0.872
+          }
+        },
+        "baseline": "D",
+        "fail": {
+          "bands": 0.05700000000000005,
+          "calibration": 0.06899999999999995,
+          "gate": 0.08699999999999997,
+          "improvement_precondition": 0.913,
+          "log_loss_no_worse": 0.0040000000000000036,
+          "picks_not_overconfident": 0.018000000000000016,
+          "slope": 0.013000000000000012,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.05700000000000005,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "D_pow2"
+      },
+      "research-shaped (C6)": {
+        "bad_models": {
+          "too flat (t 0.8)": {
+            "bands": 0.837,
+            "calibration": 0.259,
+            "gate": 0.20199999999999996,
+            "improvement_precondition": 0.0010000000000000009,
+            "log_loss_no_worse": 0.585,
+            "picks_not_overconfident": 1.0,
+            "slope": 0.2929999999999999,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.837,
+            "warning_slope_clearly_outside": 0.925
+          },
+          "too sharp (t 1.25)": {
+            "bands": 0.632,
+            "calibration": 0.276,
+            "gate": 0.16800000000000004,
+            "improvement_precondition": 0.0040000000000000036,
+            "log_loss_no_worse": 0.784,
+            "picks_not_overconfident": 0.348,
+            "slope": 0.34299999999999997,
+            "slope_not_assessable": 1.0,
+            "warning_clear_bands": 0.632,
+            "warning_slope_clearly_outside": 0.925
+          }
+        },
+        "baseline": "C",
+        "fail": {
+          "bands": 0.08299999999999996,
+          "calibration": 0.15600000000000003,
+          "gate": 0.16500000000000004,
+          "improvement_precondition": 0.864,
+          "log_loss_no_worse": 0.0010000000000000009,
+          "picks_not_overconfident": 0.02200000000000002,
+          "slope": 0.08299999999999996,
+          "slope_not_assessable": 0.0,
+          "warning_clear_bands": 0.08299999999999996,
+          "warning_slope_clearly_outside": 0.0
+        },
+        "truth": "C6"
+      }
+    }
+  }
+}

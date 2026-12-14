@@ -98,3 +98,7 @@ The price of loosening, from the known-bad models (a miss = a bad model passes):
 ## Adopted (14 Dec 2026)
 
 Paul adopted `release-gate-v2` from these findings (`docs/release-gate.md`). `report.md` section 5 and `adopted_release_gate_v2.json` give v2's decisions on the same draws; sections 1-4 and `results.json` are unchanged (byte-identical on rerun). The study's statistics moved to `release_gate.py`, which the harness runs. Test files: `adopted_decisions.npz` (each repetition's PR #326 rules and v2 decisions, bit-packed), `fixture_championship_simulation.npz` (the Championship's events and first 20 draws) and `fixture_pinnacle.json.gz` (every development and validation match's quote view), all read by `tests/test_release_gate.py`.
+
+## release-gate-v2.1 (15 Dec 2026)
+
+Paul fixed v2's slope rule where the slope cannot be measured (`docs/release-gate.md`). `report.md` section 6 and `adopted_release_gate_v2_1.json` give v2.1 beside v2 on the same draws and Pinnacle views; `adopted_decisions.npz` adds each repetition's v2.1 slope, assessability and gate decision. Sections 1-5, `results.json` and every v2 figure are unchanged (the v2 file's embedded gate definition now records "superseded 15 Dec 2026"). Exactly three figures differ (Bundesliga and Eredivisie perfect model, PrimeiraLiga too-flat model); see `docs/release-gate.md`.

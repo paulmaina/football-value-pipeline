@@ -349,3 +349,93 @@ Eight leagues pooled, development: per-league warnings: none.
 
 Eight leagues pooled, validation: per-league warnings: none.
 
+## 6. release-gate-v2.1: the slope rule where the slope cannot be measured (Paul, 15 Dec 2026)
+
+Same draws and views as sections 1-5, computed by `release_gate.py`. A candidate slope whose 95% interval (clustered sandwich standard error) is wider than 0.5 is "not assessable" and does not decide: calibration then rests on the statistically clear band rule. A measurable slope passes inside 0.90-1.10, or closer to 1 than the baseline's when the baseline's slope is measurable too and the candidate's is within 0.80-1.25. Log loss and the pick check as in v2.
+
+### Perfect model, truth cagey-shaped (D_pow2); baseline D
+
+Gate fails: share of repetitions. Known-bad models: share that PASS (a miss).
+
+| Scope | Gate fails, v2 | Gate fails, v2.1 | Slope fails, v2 | Slope fails, v2.1 | Slope not assessable, v2.1 | too sharp (t 1.25): v2 / v2.1 | too flat (t 0.8): v2 / v2.1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bundesliga | 10.1% | 10.1% | 2.2% | 2.2% | 0.0% | 18.5% / 18.5% | 17.3% / 17.3% |
+| Championship | 8.9% | 8.9% | 0.5% | 0.5% | 0.0% | 1.9% / 1.9% | 6.8% / 6.8% |
+| EPL | 9.8% | 9.8% | 1.4% | 1.4% | 0.0% | 9.7% / 9.7% | 13.8% / 13.8% |
+| Eight leagues pooled | 6.9% | 6.9% | 0.0% | 0.0% | 0.0% | 0.0% / 0.0% | 0.0% / 0.0% |
+| Eredivisie | 11.2% | 11.2% | 2.3% | 2.3% | 0.0% | 15.0% / 15.0% | 19.8% / 19.8% |
+| LaLiga | 11.2% | 11.2% | 1.2% | 1.2% | 0.0% | 6.6% / 6.6% | 13.8% / 13.8% |
+| Ligue1 | 10.5% | 10.5% | 1.8% | 1.8% | 0.0% | 12.8% / 12.8% | 14.3% / 14.3% |
+| PrimeiraLiga | 10.5% | 10.5% | 2.8% | 2.8% | 0.0% | 12.7% / 12.7% | 17.6% / 17.6% |
+| SerieA | 7.9% | 7.9% | 1.1% | 1.1% | 0.0% | 8.1% / 8.1% | 13.4% / 13.4% |
+| SuperLig | 8.7% | 8.7% | 1.3% | 1.3% | 0.0% | 10.8% / 10.8% | 15.4% / 15.4% |
+
+### Perfect model, truth research-shaped (C6); baseline C
+
+Gate fails: share of repetitions. Known-bad models: share that PASS (a miss).
+
+| Scope | Gate fails, v2 | Gate fails, v2.1 | Slope fails, v2 | Slope fails, v2.1 | Slope not assessable, v2.1 | too sharp (t 1.25): v2 / v2.1 | too flat (t 0.8): v2 / v2.1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Bundesliga | 19.4% | 19.9% | 12.8% | 13.3% | 0.0% | 22.8% / 22.8% | 25.0% / 25.0% |
+| Championship | 12.3% | 12.3% | 2.1% | 2.1% | 0.0% | 4.3% / 4.3% | 8.0% / 8.0% |
+| EPL | 13.5% | 13.5% | 5.1% | 5.2% | 0.0% | 12.4% / 12.4% | 17.5% / 17.5% |
+| Eight leagues pooled | 10.5% | 10.5% | 0.0% | 0.0% | 0.0% | 0.0% / 0.0% | 0.1% / 0.1% |
+| Eredivisie | 17.8% | 17.9% | 10.3% | 10.4% | 0.0% | 20.6% / 20.6% | 26.2% / 26.2% |
+| LaLiga | 13.0% | 13.0% | 5.2% | 5.3% | 0.0% | 12.6% / 12.6% | 14.8% / 14.8% |
+| Ligue1 | 16.8% | 16.8% | 7.7% | 7.7% | 0.0% | 14.4% / 14.4% | 18.7% / 18.7% |
+| PrimeiraLiga | 17.2% | 17.2% | 8.8% | 9.0% | 0.0% | 16.0% / 16.0% | 21.5% / 21.8% |
+| SerieA | 16.7% | 16.7% | 7.0% | 7.0% | 0.0% | 12.7% / 12.7% | 19.4% / 19.4% |
+| SuperLig | 16.5% | 16.5% | 8.3% | 8.3% | 0.0% | 16.8% / 16.8% | 20.2% / 20.2% |
+
+### Pinnacle margin-free AH probabilities (quoted lines), release-gate-v2.1
+
+| Scope | Period | Baseline | Passes v2 | Passes v2.1 | Slope (interval width) | Baseline slope (width) | Slope, v2.1 | Bands ok | No worse | Picks ok |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bundesliga | development | C6 | yes | yes | 2.11 (3.98) | -0.13 (0.81) | not assessable | yes | yes | yes |
+| Bundesliga | development | M | yes | yes | 2.11 (3.98) | 2.18 (4.03) | not assessable | yes | yes | yes |
+| Bundesliga | validation | C6 | yes | yes | 2.21 (9.47) | -1.20 (2.02) | not assessable | yes | yes | yes |
+| Bundesliga | validation | M | no | yes | 2.21 (9.47) | 1.22 (9.46) | not assessable | yes | yes | yes |
+| Championship | development | C6 | yes | yes | 1.51 (2.38) | 0.17 (0.50) | not assessable | yes | yes | yes |
+| Championship | development | M | yes | yes | 1.51 (2.38) | 1.57 (2.39) | not assessable | yes | yes | yes |
+| Championship | validation | C6 | yes | yes | 0.79 (5.87) | 0.02 (1.33) | not assessable | yes | yes | yes |
+| Championship | validation | M | yes | yes | 0.79 (5.87) | 1.22 (5.87) | not assessable | yes | yes | yes |
+| EPL | development | C6 | yes | yes | 0.70 (3.25) | 0.10 (0.70) | not assessable | yes | yes | yes |
+| EPL | development | M | no | no | 0.70 (3.25) | 1.08 (3.29) | not assessable | yes | no | yes |
+| EPL | validation | C6 | no | yes | -0.68 (6.86) | 0.29 (1.31) | not assessable | yes | yes | yes |
+| EPL | validation | M | no | yes | -0.68 (6.86) | -0.38 (6.96) | not assessable | yes | yes | yes |
+| Eight leagues pooled | development | C6 | yes | yes | 1.38 (1.22) | -0.03 (0.25) | not assessable | yes | yes | yes |
+| Eight leagues pooled | development | M | yes | yes | 1.38 (1.22) | 1.40 (1.23) | not assessable | yes | yes | yes |
+| Eight leagues pooled | validation | C6 | yes | yes | 0.78 (2.71) | -0.18 (0.63) | not assessable | yes | yes | yes |
+| Eight leagues pooled | validation | M | yes | yes | 0.78 (2.71) | 0.75 (2.71) | not assessable | yes | yes | yes |
+| Eredivisie | development | C6 | yes | yes | 1.33 (4.05) | 0.20 (0.80) | not assessable | yes | yes | yes |
+| Eredivisie | development | M | yes | yes | 1.33 (4.05) | 1.43 (4.01) | not assessable | yes | yes | yes |
+| Eredivisie | validation | C6 | yes | yes | 0.18 (8.25) | -0.13 (1.99) | not assessable | yes | yes | yes |
+| Eredivisie | validation | M | no | yes | 0.18 (8.25) | 0.53 (7.89) | not assessable | yes | yes | yes |
+| LaLiga | development | C6 | yes | yes | 1.23 (2.97) | -0.12 (0.75) | not assessable | yes | yes | yes |
+| LaLiga | development | M | no | yes | 1.23 (2.97) | 0.90 (2.98) | not assessable | yes | yes | yes |
+| LaLiga | validation | C6 | yes | yes | 1.45 (6.69) | -0.01 (1.83) | not assessable | yes | yes | yes |
+| LaLiga | validation | M | yes | yes | 1.45 (6.69) | 1.65 (6.65) | not assessable | yes | yes | yes |
+| Ligue1 | development | C6 | no | yes | 2.30 (3.42) | 0.24 (0.76) | not assessable | yes | yes | yes |
+| Ligue1 | development | M | yes | yes | 2.30 (3.42) | 2.55 (3.43) | not assessable | yes | yes | yes |
+| Ligue1 | validation | C6 | no | yes | -1.78 (8.04) | -0.05 (1.83) | not assessable | yes | yes | yes |
+| Ligue1 | validation | M | no | yes | -1.78 (8.04) | -1.73 (8.06) | not assessable | yes | yes | yes |
+| PrimeiraLiga | development | C6 | yes | yes | 1.98 (3.68) | -0.13 (0.67) | not assessable | yes | yes | yes |
+| PrimeiraLiga | development | M | no | yes | 1.98 (3.68) | 1.64 (3.70) | not assessable | yes | yes | yes |
+| PrimeiraLiga | validation | C6 | no | yes | 2.77 (7.75) | 0.44 (1.88) | not assessable | yes | yes | yes |
+| PrimeiraLiga | validation | M | no | yes | 2.77 (7.75) | 2.25 (7.85) | not assessable | yes | yes | yes |
+| SerieA | development | C6 | yes | yes | 0.74 (3.12) | 0.00 (0.76) | not assessable | yes | yes | yes |
+| SerieA | development | M | yes | yes | 0.74 (3.12) | 0.67 (3.15) | not assessable | yes | yes | yes |
+| SerieA | validation | C6 | yes | yes | 0.93 (6.46) | -0.76 (1.69) | not assessable | yes | yes | yes |
+| SerieA | validation | M | yes | yes | 0.93 (6.46) | 0.48 (6.47) | not assessable | yes | yes | yes |
+| SuperLig | development | C6 | yes | yes | 1.09 (3.45) | -0.19 (0.51) | not assessable | yes | yes | yes |
+| SuperLig | development | M | yes | yes | 1.09 (3.45) | 1.24 (3.49) | not assessable | yes | yes | yes |
+| SuperLig | validation | C6 | yes | yes | 0.73 (9.75) | -0.55 (2.23) | not assessable | yes | yes | yes |
+| SuperLig | validation | M | yes | yes | 0.73 (9.75) | 1.66 (9.80) | not assessable | yes | yes | yes |
+
+Passes, single leagues (nine leagues x two periods) and pooled (two periods):
+
+| Baseline | Single leagues, v2 | Single leagues, v2.1 | Pooled, v2 | Pooled, v2.1 |
+| --- | ---: | ---: | ---: | ---: |
+| C6 | 14 of 18 | 18 of 18 | 2 of 2 | 2 of 2 |
+| M | 10 of 18 | 17 of 18 | 2 of 2 | 2 of 2 |
+
