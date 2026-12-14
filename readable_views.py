@@ -24,7 +24,9 @@ format_football_output.py (football_output_v2/readable: *_predictions_readable.c
 - The master's verdict on every Pinnacle offer in the run's decision rows: master_reconciliation.offer_row, the
   function the master builds its own rows with (classify: research and cagey no-loss, gap g, gap check, labels,
   market safety and price; execution and timing checks). The fixture's best offer is its master pick, else the
-  offer master_reconciliation.select would choose for it.
+  offer master_reconciliation.select would choose for it. In a run of the Asian-handicap-only master (14 Dec 2026)
+  every other market's offer gets the master's own refusal (master_reconciliation.asian_handicap_only), so the best
+  offer is always an Asian handicap line.
 
 No probability is blended, averaged or computed in another way than the live code computes it. Nothing here is read
 by a list, a grade, a stake or a decision.
@@ -409,6 +411,8 @@ class Run:
         master = _read_csv(base / 'master_shortlist.csv') if base else None
         self.master_new = master is not None and 'new_master_decision' in master.columns
         self.master = master
+        import master_shortlist
+        self.ah_only = master_shortlist.recorded_ah_only(self.summary.get('master_shortlist'))
         self.predictions = self._predictions(base)
         self._offers: Optional[Dict[str, List[dict]]] = None
 
@@ -440,8 +444,10 @@ class Run:
         clock = mr.run_clock(_records(self.decisions), self.summary.get('generated_at_utc'))
         by_fixture, fits = mr.forecasts(self.predictions), {}
         self._offers = {}
-        for record in records:
-            row = mr.offer_row(record, self.config, clock, by_fixture, fits)
+        rows = [mr.offer_row(record, self.config, clock, by_fixture, fits) for record in records]
+        if self.ah_only:  # the Asian-handicap-only master refuses every other market, here as in the master
+            mr.asian_handicap_only(rows)
+        for row in rows:
             self._offers.setdefault(row['_match'], []).append(row)
         return self._offers
 

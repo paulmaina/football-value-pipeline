@@ -223,7 +223,7 @@ RELEASES = {
                # Since 23 Nov 2026: the strong-team master live, today's master its shadow baseline.
                'strong': 'strong', 'strong_live': "Live (strong-team master; today's master in shadow)",
                # Since 28 Nov 2026: the previous master live alone, no shadow and no comparison.
-               'previous': 'previous', 'previous_live': 'Live (previous master, the only master list; no shadow)'},
+               'previous': 'previous', 'previous_live': 'Live (previous master on Asian handicap lines only, the only master list; no shadow)'},
     'v5': {'config': 'RESEARCH_CONFIG', 'path': ('live', 'domestic'), 'released': 'v5', 'rolled': 'v4',
            'live': 'Live (research v5)', 'back': 'Rolled back to research v4', 'european': False,
            'figures': 'rollback', 'matches': 'domestic', 'minimum': ('MIN_MATCHES', 'MIN_WEEKS')},
@@ -243,14 +243,6 @@ def config_path(key: str) -> Path:
         return Path(master_shortlist.CONFIG)
     import team_research
     return Path(team_research.RESEARCH_CONFIG)
-
-
-def market_ratio_on() -> bool:
-    """master_shortlist_config.json market_ratio is "on" (the master's market ratio, live since 7 Dec 2026)."""
-    try:
-        return json.loads(config_path('master').read_text(encoding='utf-8')).get('market_ratio') == 'on'
-    except (OSError, ValueError, AttributeError):
-        return False
 
 
 def switch(key: str) -> Tuple[Optional[str], str]:
@@ -353,10 +345,6 @@ def release_status(root: Path, key: str, state: Optional[str] = None, missing: s
         return spec['back'] + (f' on {xb.eat_text(date)} (first forecast run after the switch)' if date else
                                ' (date not known: no archived forecast run since the switch)')
     if key == 'master' and value == spec.get('previous'):
-        if market_ratio_on():  # since 7 Dec 2026: the previous master with the market ratio, still no shadow
-            return ('Live (previous master with the market ratio: 10 Asian handicap / 5 other picks; no shadow) - its '
-                    'rollback check (ratio vs the previous master replayed with the ratio off) is in the weekly report '
-                    '(performance/price_edge_v27/report.md)')
         return (f"{spec['previous_live']} - no comparison or rollback check runs (Paul, 28 Nov 2026); its own grading "
                 f"and closing-line value are below")
     if key == 'master' and value == spec.get('strong'):

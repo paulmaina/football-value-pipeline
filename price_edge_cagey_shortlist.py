@@ -237,6 +237,11 @@ def excluded_markets(settings: Mapping) -> list:
     return sorted(set(markets))
 
 
+def text_or_none(value):
+    """A reason cell as text; NaN (a row the tier gave no reason) as None."""
+    return value if isinstance(value, str) else None
+
+
 def apply_market_exclusions(item: dict, settings: Mapping) -> None:
     excluded = excluded_markets(settings)
     if item.get('market') not in excluded and item.get('market_to_bet') not in excluded:
@@ -248,7 +253,7 @@ def apply_market_exclusions(item: dict, settings: Mapping) -> None:
     item['qualified_only_by_correction'] = False
     if item.get('cagey_tier_decision'):
         item['cagey_tier_decision'] = 'REJECTED'
-        item['cagey_tier_reasons'] = '; '.join(filter(None, [item.get('cagey_tier_reasons'), reason]))
+        item['cagey_tier_reasons'] = '; '.join(filter(None, [text_or_none(item.get('cagey_tier_reasons')), reason]))
 
 
 def tier_rule(settings: Mapping) -> str:
@@ -290,6 +295,17 @@ MARKET_GROUPS = (GROUP_AH, GROUP_WIN, GROUP_DC, GROUP_OVER_1_5)
 GROUP_MIN_EDGE = 0.01
 OVER_1_5 = 'Over 1.5'
 VALUE_GROUP_COLUMNS = ['value_market_group']
+# The market labels of each non-AH value group: a group every label of which is in excluded_markets is dropped from
+# the run summary's groups (Over 1.5 since its exclusion; home/away win and double chance since the
+# Asian-handicap-only pipeline, 14 Dec 2026). Runs that excluded fewer markets keep exactly their groups.
+GROUP_MARKETS = {GROUP_WIN: ('Home win', 'Away win'),
+                 GROUP_DC: ('Double Chance 1X', 'Double Chance X2', 'Double Chance 12'),
+                 GROUP_OVER_1_5: (OVER_1_5,)}
+
+
+def excluded_groups(exclusions) -> List[str]:
+    """The value market groups whose every market is excluded, in MARKET_GROUPS order."""
+    return [g for g in MARKET_GROUPS if g in GROUP_MARKETS and set(GROUP_MARKETS[g]) <= set(exclusions)]
 
 
 def market_group(item: Mapping, rule=None) -> str:
@@ -773,7 +789,7 @@ def apply_cutoff_timing(item: Dict[str, object], fit_info: Mapping, context: Opt
         tier_inputs = own + (list(context['input_stamps']) if context is not None else [])
         if any(after(s, now) for s in tier_inputs):
             reason = FUTURE_REASON if any(after(s, now) for s in own) else FUTURE_TIER_REASON
-            item['cagey_tier_reasons'] = '; '.join(filter(None, [item.get('cagey_tier_reasons'), reason]))
+            item['cagey_tier_reasons'] = '; '.join(filter(None, [text_or_none(item.get('cagey_tier_reasons')), reason]))
             item['cagey_tier_decision'] = 'REJECTED'
 
 
@@ -1306,10 +1322,10 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
     if exclusions:
         summary['excluded_markets'] = exclusions
         summary['eligible_markets'] = [m for m in summary['eligible_markets'] if m not in exclusions]
-        if OVER_1_5 in exclusions:
-            summary['value_market_groups'] = [g for g in summary.get('value_market_groups', []) if g != GROUP_OVER_1_5]
+        for gone in excluded_groups(exclusions):
+            summary['value_market_groups'] = [g for g in summary.get('value_market_groups', []) if g != gone]
             for key in ('value_market_group_counts', 'min_edge_by_market_group'):
-                summary.get(key, {}).pop(GROUP_OVER_1_5, None)
+                summary.get(key, {}).pop(gone, None)
         summary['selection_method'] += '; configured excluded markets are rejected before selection'
         tier['excluded_markets'] = exclusions
         if tier.get('rule'):

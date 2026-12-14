@@ -17,8 +17,9 @@ A strong-master run never reads master_shortlist_old.csv, which that release sto
 Sources: the master tabs read the run bundle's raw master files (master_shortlist.csv, and
 master_shortlist_old.csv or master_shortlist_new.csv), so both lists, their overlap and the inspection details are
 shown as the pipeline wrote them; the value and cagey tabs read their readable CSVs; league tabs read the readable
-league CSVs (the research and cagey views, the lists, the master's verdict on the best offer, the cagey tier's safest
-AH line, then the benchmark's 1X2; readable_views.py) plus the raw forecasts for kickoff times when a CSV lacks them.
+league CSVs (since 14 Dec 2026 Asian handicap only: the lists, the master's verdict on the best offer, the research and
+cagey no-loss figures and the cagey tier's safest AH line; readable_views.py) plus the raw forecasts for kickoff times
+when a CSV lacks them.
 Nothing here selects, ranks or recomputes a pick, and no CSV is written.
 """
 from __future__ import annotations
@@ -57,23 +58,12 @@ IN_PREVIOUS, IN_STRONG = 'In previous master (shadow)', 'In strong master (live)
 LIST_COLUMNS = ['Kickoff (EAT)', 'League', 'Match', 'Bet', 'Price', 'Chance of no loss', 'Chance of profit',
                 'Expected return', 'Probability basis', 'Price check status']
 LIST_KINDS = ['datetime', 'text', 'text', 'text', 'odds', 'pct', 'pct', 'signed_pct', 'text', 'wrap']
-# League tabs: the two shortlist models side by side, the lists and the master's verdict, the benchmark last.
+# League tabs: Asian handicap only (Paul, 14 Dec 2026; docs/plan.md Decisions, "Asian-handicap-only pipeline"): the
+# lists and the master's verdict, then the safest quoted AH line with both views' no-loss. The 1X2, goals, Over 2.5,
+# BTTS and benchmark columns were removed; the readable CSVs (readable/*_predictions_readable.csv) keep every view.
 # (column, readable CSV column, kind); kind 'reason' columns are text with the reason when blank.
 LEAGUE_FIELDS = [
     ('Kickoff (EAT)', None, 'datetime'), ('Match', None, 'text'),
-    ('Research lean', 'Research lean', 'text'), ('Research lean chance', 'Research lean probability', 'pct'),
-    ('Cagey lean', 'Cagey lean', 'text'), ('Cagey lean chance', 'Cagey lean probability', 'pct'),
-    ('Views agree', 'Views agree on the lean', 'text'),
-    ('Research home win', 'Research home win', 'pct'), ('Research draw', 'Research draw', 'pct'),
-    ('Research away win', 'Research away win', 'pct'),
-    ('Cagey home win', 'Cagey home win', 'pct'), ('Cagey draw', 'Cagey draw', 'pct'),
-    ('Cagey away win', 'Cagey away win', 'pct'),
-    ('Research expected goals', 'Research expected total goals', 'odds'),
-    ('Cagey expected goals', 'Cagey expected total goals', 'odds'),
-    ('Research most likely score', 'Research most likely score', 'text'),
-    ('Cagey most likely score', 'Cagey most likely score', 'text'),
-    ('Research Over 2.5', 'Research Over 2.5', 'pct'), ('Cagey Over 2.5', 'Cagey Over 2.5', 'pct'),
-    ('Research BTTS Yes', 'Research BTTS Yes', 'pct'), ('Cagey BTTS Yes', 'Cagey BTTS Yes', 'pct'),
     ('On value shortlist', 'On value shortlist', 'wrap'), ('On cagey tier', 'On cagey tier', 'wrap'),
     ('On master', 'On master', 'wrap'),
     ('Best offer', 'Best offer', 'wrap'), ('Research no-loss', 'Best offer research no-loss', 'pct'),
@@ -83,8 +73,6 @@ LEAGUE_FIELDS = [
     ('Safest AH line (cagey)', 'Safest AH line', 'wrap'), ('Safest AH odds (Pinnacle)', 'Safest AH Pinnacle odds', 'odds'),
     ('Safest AH cagey no-loss', 'Safest AH cagey no-loss probability', 'pct'),
     ('Safest AH research no-loss', 'Safest AH research no-loss probability', 'pct'),
-    ('Benchmark home win', 'Benchmark home win', 'pct'), ('Benchmark draw', 'Benchmark draw', 'pct'),
-    ('Benchmark away win', 'Benchmark away win', 'pct'),
 ]
 LEAGUE_COLUMNS = [name for name, _, _ in LEAGUE_FIELDS]
 LEAGUE_KINDS = [kind for _, _, kind in LEAGUE_FIELDS]
@@ -486,12 +474,18 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
            "drawn at random, each weighted 1 plus 1 for each of two Heads-up facts for it (the opponent's XI "
            "weakened against its usual value; the referee's results leaning to the backed side), 2 for one, 3 for "
            'both')
+    only = config.get('asian_handicap_only') or {}
+    if only.get('version') in versions:  # lucky-picks-v3 (Asian handicap only, 14 Dec 2026)
+        which = (f"{only['picks']} of the master's Asian handicap picks, {how}; a master with fewer than "
+                 f"{only['picks']} picks gives them all")
+    else:
+        which = (f"{wanted['asian_handicap']} of the master's Asian handicap picks and {wanted['other']} of its home "
+                 f'win, away win, 1X and X2 picks, {how}; a short group is filled from the other group, and a master '
+                 'with fewer than six picks gives them all')
     s.title("Lucky_Picks: six picks drawn at random from this run's master shortlist",
-            f"Run {run}. Display only: {wanted['asian_handicap']} of the master's Asian handicap picks and "
-            f'{wanted["other"]} of its home win, away win, 1X and X2 picks, {how}; a '
-            'short group is filled from the other group, and a master with fewer than six picks gives them all. The '
-            'draw is seeded from the run, so this run always shows the same six. The master is unchanged. Times in '
-            'UTC. Re-check every price at Pinnacle before betting. Full columns: raw/lucky_picks.csv.', span=12)
+            f"Run {run}. Display only: {which}. The draw is seeded from the run, so this run always shows the same "
+            'six. The master is unchanged. Times in UTC. Re-check every price at Pinnacle before betting. Full '
+            'columns: raw/lucky_picks.csv.', span=12)
     empty = 'No master picks in this run, so no Lucky_Picks.'
     kinds = ['int', *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
     columns = ['Draw order', *mrd.COLUMNS]
@@ -631,10 +625,6 @@ def league_rows(frame: pd.DataFrame, raw: Dict[Tuple[str, str, str], dict]) -> L
                 continue
             value = r.get(column)
             view = name.split(' ')[0]
-            if name in ('Research lean', 'Cagey lean') and not xb.present(value):
-                model = str(r.get(f'{view} model') or '').strip()
-                out.append(model or 'not in this run')
-                continue
             if name.startswith('Safest AH'):
                 reason = f'none: {safest}' if name == 'Safest AH line (cagey)' else 'no line'
             elif name in ('Research no-loss', 'Cagey no-loss', 'Gap (points)') and xb.present(r.get('Best offer')):
@@ -656,19 +646,19 @@ def league_rows(frame: pd.DataFrame, raw: Dict[Tuple[str, str, str], dict]) -> L
 def league_tab(book: xb.Book, key: str, frame: pd.DataFrame, raw: Dict, run: str) -> None:
     s = book.sheet(key, '5B6B7B')
     league = next((str(v) for v in frame.get('League', []) if xb.present(v)), key)
-    s.title(f'{league}: research and cagey views of each match, and the master\'s verdict',
-            f'Run {run}. Research is the value shortlist\'s model (v5 domestic, v6 UCL/UEL); cagey is the cagey tier\'s '
-            f'Pinnacle market view (D_pow2 domestic, D UCL/UEL; blank without Pinnacle 1X2 and O/U 2.5). Best offer: the '
-            f'master pick, else the master\'s own rule over every Pinnacle offer; gap = research minus cagey no-loss. '
-            f'Safest AH: the quoted Pinnacle line with the highest cagey no-loss. The benchmark (70% Pinnacle blend) is '
-            f'display only. Full columns: readable/{key}_predictions_readable.csv.', span=12)
+    s.title(f'{league}: Asian handicap views of each match, and the master\'s verdict',
+            f'Run {run}. Asian handicap lines only. Research is the value shortlist\'s model (v5 domestic, v6 UCL/UEL); '
+            f'cagey is the cagey tier\'s Pinnacle market view (D_pow2 domestic, D UCL/UEL; blank without Pinnacle 1X2 '
+            f'and O/U 2.5). Best offer: the master pick, else the master\'s own rule over every Pinnacle Asian handicap '
+            f'offer; gap = research minus cagey no-loss. Safest AH: the quoted Pinnacle line with the highest cagey '
+            f'no-loss. Full columns (both views\' 1X2, goals and the benchmark too): '
+            f'readable/{key}_predictions_readable.csv.', span=12)
     table = s.table(4, LEAGUE_COLUMNS, league_rows(frame, raw), LEAGUE_KINDS, freeze_columns=2,
                     empty='No fixtures for this league in this run.',
-                    widths={'Match': 32, 'Research lean': 24, 'Cagey lean': 24, 'On value shortlist': 24,
+                    widths={'Match': 32, 'On value shortlist': 24,
                             'On cagey tier': 28, 'On master': 28, 'Best offer': 26, 'Gap label': 26,
                             'Cagey tier': 24, 'Master check': 24, 'Safest AH line (cagey)': 30})
     s.highlight(table.column_range('Safest AH line (cagey)'), 'muted', 'begins', 'none')
-    s.highlight(table.column_range('Views agree'), 'warn', 'equals', 'no')
     s.highlight(table.column_range('On master'), 'info', 'begins', 'yes')
     s.highlight(table.column_range('Gap label'), 'bad', 'contains', 'flagged for inspection')
     s.highlight(table.column_range('Gap (points)'), 'bad', 'below', -4)

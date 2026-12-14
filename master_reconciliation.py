@@ -369,9 +369,52 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
 
 
 # ---------------------------------------------------------------------------
-# Market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 1): a candidate, not live. Behind
-# master_shortlist_config.json `market_ratio` ("off" live: select() above runs exactly as before and every output is
-# byte-identical; "on": select_ratio() with the rule in `market_ratio_rule`).
+# Asian-handicap-only master (Paul, 14 Dec 2026; docs/plan.md Decisions, "Asian-handicap-only pipeline"): every
+# master pick is an Asian handicap line on Pinnacle's ladder (AH 0 and +/-0.5 included), one per match, by select()
+# above, unchanged. Both lists nominate Asian handicap lines only (cagey_correction_config.json excluded_markets), and
+# the master refuses any other nominated offer itself (not executable, AH_ONLY_REASON), so a short list stays short
+# and is never filled from another market. Runs record it as master_shortlist.VERSION_AH_LIVE and replay with it.
+# ---------------------------------------------------------------------------
+
+AH_ONLY_VERSION = 'master-asian-handicap-only-v1'
+AH_ONLY_REASON = 'market other than an Asian handicap line (Asian-handicap-only master)'
+
+
+def asian_handicap(row: Mapping) -> bool:
+    """An Asian handicap line ('Asian Handicap <side> <line>', AH 0 and +/-0.5 included). Whether it is a native
+    Pinnacle spreads quote is the execution rule's question (master_selection_pinnacle_markets.allowed)."""
+    from asian_handicap import parse_label
+    return parse_label(row.get('market')) is not None
+
+
+def asian_handicap_only(rows: List[Dict[str, object]], prefix: str = 'new_master') -> int:
+    """Mark every offer that is not an Asian handicap line not executable (AH_ONLY_REASON, unless already blocked);
+    returns how many offers that refused. Mutates `rows`."""
+    refused = 0
+    for row in rows:
+        if asian_handicap(row):
+            continue
+        refused += 1
+        if row.get(f'{prefix}_executable', True) is not False:
+            row.update({f'{prefix}_executable': False, f'{prefix}_reason': AH_ONLY_REASON})
+    return refused
+
+
+def ah_only_summary(frame: pd.DataFrame) -> Dict[str, object]:
+    """The Asian-handicap-only section of a run's master summary."""
+    reasons = frame.new_master_reason if 'new_master_reason' in frame else pd.Series(dtype=object)
+    return {'version': AH_ONLY_VERSION,
+            'rule': 'Every pick is an Asian handicap line on Pinnacle\'s ladder (AH 0 and +/-0.5 included), one per '
+                    'match, by the fill rule unchanged; any other market is refused, and a short list is never filled '
+                    'from another market.',
+            'refused_offers': int(reasons.eq(AH_ONLY_REASON).sum())}
+
+
+# ---------------------------------------------------------------------------
+# Market ratio (Paul, 7 Dec 2026; docs/plan.md Phase 11): live from 7 to 14 Dec 2026, retired by the
+# Asian-handicap-only master. select_ratio stays for two uses only: replaying the runs it made (their master summary
+# records the rule: master_shortlist.recorded_ratio) and the completed offline studies of Phases 11-13
+# (scripts/master_ratio_backtest.py and the scripts built on it, rule frozen in evaluation/master_market_ratio/).
 # ---------------------------------------------------------------------------
 
 RATIO_VERSION = 'master-market-ratio-v1'
@@ -404,8 +447,8 @@ def ratio_slots(rule: Mapping) -> Dict[str, int]:
 
 def select_ratio(rows: List[Dict[str, object]], rule: Mapping, match_key: str = '_match', prefix: str = 'new_master',
                  fill_min_no_loss: float = 0.5) -> List[Dict[str, object]]:
-    """The market ratio's selection (rule master-market-ratio-v1; `rule` is master_shortlist_config.json
-    market_ratio_rule): today's fill rule (select) with the 15 picks split into group slots, 10 Asian handicap and 5
+    """The market ratio's selection (rule master-market-ratio-v1; `rule` is the one a ratio run recorded, or the frozen
+    evaluation/master_market_ratio/rule.json for the offline studies): today's fill rule (select) with the 15 picks split into group slots, 10 Asian handicap and 5
     home win / away win / 1X / X2. Deterministic, in four steps:
 
     1. Candidates: for each group, each match's best offer among that group's offers, by exactly today's three steps
@@ -734,7 +777,7 @@ def offer_row(record: Mapping, config: Mapping, clock, by_fixture: Mapping, fits
 def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = None,
               config: Optional[Mapping] = None, predictions: Optional[pd.DataFrame] = None,
               generated_at_utc=None, version: Optional[str] = None,
-              ratio: Optional[Mapping] = None) -> pd.DataFrame:
+              ratio: Optional[Mapping] = None, ah_only: bool = False) -> pd.DataFrame:
     """The new master of one run: every nominated offer with both views, its timing check, gap check, group, tier
     and decision.
 
@@ -746,12 +789,18 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     master_shortlist.csv records master_shortlist.VERSION_NEW_LIVE, with the old master as `live_master`.
     `ratio`: the market ratio's rule (master_shortlist_config.json market_ratio_rule) when the ratio is on: picks by
     select_ratio and RATIO_COLUMNS last; None (the switch "off") is exactly the selection and columns before it.
+    `ah_only` (the Asian-handicap-only master, since 14 Dec 2026): any nominated offer that is not an Asian handicap
+    line is not executable (AH_ONLY_REASON) before select() runs; columns unchanged.
     """
+    if ratio is not None and ah_only:
+        raise ValueError('The market ratio and the Asian-handicap-only master exclude each other')
     config = config or load_config()
     records = pool(decisions)
     clock = run_clock(_records(decisions), generated_at_utc)
     by_fixture, fits = forecasts(predictions), {}
     rows = [offer_row(record, config, clock, by_fixture, fits) for record in records]
+    if ah_only:
+        asian_handicap_only(rows)
     if ratio is None:
         select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
     else:
@@ -818,7 +867,7 @@ INSPECTION_FIELDS = ('new_master_rank', 'kickoff_utc', 'league', 'home_team', 'a
 
 def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, config: Optional[Mapping] = None,
             generated_at_utc: Optional[str] = None, top: int = 15,
-            ratio: Optional[Mapping] = None) -> Dict[str, object]:
+            ratio: Optional[Mapping] = None, ah_only: bool = False) -> Dict[str, object]:
     """Counts of included and left-out offers, labels and flags, the "For inspection" section (ranked picks the
     research view strongly disputes, with p_r, p_c and g) and overlap with the live master. Counts are over the
     executable (Pinnacle, native market, odds window) offers; others are counted apart. `ratio` (the market ratio's
@@ -906,6 +955,8 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
         'note': 'Shadow only: master_shortlist.csv, every probability, pick and stake are unchanged.'}
     if ratio is not None:
         out['market_ratio'] = ratio_summary(frame, ratio)
+    if ah_only:
+        out['asian_handicap_only'] = ah_only_summary(frame)
     return out
 
 

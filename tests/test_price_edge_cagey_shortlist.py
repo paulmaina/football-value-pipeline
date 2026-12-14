@@ -117,8 +117,10 @@ class SwitchTests(OfflineQuotePolicyTestCase):
                                     # Research no-loss rule live since Phase 12 A4 (Paul, 7 Dec 2026); v3 is the rollback.
                                     'value_rule': v28.VALUE_RULE_LOCAL_NO_LOSS,
                                     'quote_timing_rule': v28.TIMING_RULE_CUTOFF,
-                                    'excluded_markets': ['Double Chance 12', 'Draw No Bet Away',
-                                                         'Draw No Bet Home', 'Over 1.5'],
+                                    # Asian handicap lines only since 14 Dec 2026.
+                                    'excluded_markets': ['Away win', 'Double Chance 12', 'Double Chance 1X',
+                                                         'Double Chance X2', 'Draw No Bet Away', 'Draw No Bet Home',
+                                                         'Home win', 'Over 1.5'],
                                     # Released 17 Nov 2026 (plan 3b-3): D_pow2 for domestic leagues, D for UCL/UEL.
                                     'cagey_correction_live': {'domestic': 'D_pow2', 'european': 'D'},
                                     'cagey_corrections': {
