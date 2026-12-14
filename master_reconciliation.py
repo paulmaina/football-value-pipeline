@@ -360,7 +360,8 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
         if not executable(row):
             row.update({decision: 'NOT_EXECUTABLE', reason: row.get(reason) or 'not executable'})
         elif not nominated(row):  # never picked (rule v4: every step uses the nominations only)
-            row.update({decision: 'NOT_SELECTED', reason: 'not nominated by either list'})
+            row.update({decision: 'NOT_SELECTED', reason: RESEARCH_FILL_REASON if row.get(_FILL_REFUSED)
+                        else 'not nominated by either list'})
         elif row[group] in RANKED:
             row.update({decision: 'NOT_SELECTED', reason: 'another offer chosen for this match'})
         else:
@@ -774,10 +775,70 @@ def offer_row(record: Mapping, config: Mapping, clock, by_fixture: Mapping, fits
     return row
 
 
+# ---------------------------------------------------------------------------
+# Research-fill floor (Paul, 15 Dec 2026, a direct release; docs/plan.md Decisions, "Master fill policy (b)"): the
+# research (value) list may fill a master slot only when the market no-loss on that same line is at least the floor
+# (master_shortlist_config.json research_fill.min_market_no_loss, 0.75): the figure the master ranks by
+# (ranking_no_loss_probability: the cagey tier's no-loss where it has a view, otherwise Pinnacle's margin-free), else
+# the cagey column. A value-only nomination below it (or with no market figure) is not nominated, so no step draws on
+# it and its slot stays empty if nothing else qualifies (RESEARCH_FILL_REASON). Cagey-tier nominations are untouched.
+# One floor for every league. Runs record it (summary research_fill, column RESEARCH_FILL_COLUMN) and replay with it;
+# without it (None) the selection and columns are exactly as before. PR #328 policy (b).
+# ---------------------------------------------------------------------------
+
+RESEARCH_FILL_VERSION = 'master-research-fill-market-no-loss-v1'
+RESEARCH_FILL_REASON = 'research fill refused: market no-loss on this line below the research-fill floor'
+RESEARCH_FILL_COLUMN = 'new_master_research_fill_floor'
+_FILL_REFUSED = '_research_fill_refused'
+
+
+def research_only(row: Mapping) -> bool:
+    """Nominated by the research (value) list and not by the cagey tier: a research fill if picked."""
+    return bool(row.get('in_value_shortlist') is True or str(row.get('in_value_shortlist')) == 'True') and not (
+        row.get('in_cagey_tier') is True or str(row.get('in_cagey_tier')) == 'True')
+
+
+def market_no_loss(row: Mapping) -> Optional[float]:
+    """The line's market no-loss as the master reads it: ranking_no_loss_probability, else the cagey column."""
+    for column in ('ranking_no_loss_probability', 'cagey_no_loss_probability'):
+        value = _number(row.get(column))
+        if value is not None:
+            return value
+    return None
+
+
+def research_fill(rows: List[Dict[str, object]], floor: float, prefix: str = 'new_master') -> int:
+    """Withdraw the nomination of every research-only offer whose market no-loss is below `floor` (or missing);
+    returns how many. Mutates `rows`."""
+    refused = 0
+    for row in rows:
+        if not research_only(row) or row.get(f'{prefix}_nominated', True) is False:
+            continue
+        value = market_no_loss(row)
+        if value is not None and value + TOLERANCE >= floor:
+            continue
+        row.update({f'{prefix}_nominated': False, _FILL_REFUSED: True})
+        refused += 1
+    return refused
+
+
+def research_fill_summary(frame: pd.DataFrame, floor: float) -> Dict[str, object]:
+    """The research-fill section of a run's master summary."""
+    reasons = frame.new_master_reason if 'new_master_reason' in frame else pd.Series(dtype=object)
+    ranked = frame.loc[frame.new_master_decision.eq('SHORTLISTED')] if 'new_master_decision' in frame else frame
+    fills = sum(research_only(r) for r in ranked.astype(object).where(ranked.notna(), None).to_dict('records'))
+    return {'version': RESEARCH_FILL_VERSION, 'min_market_no_loss': floor,
+            'rule': 'The research list may fill a master slot only when the market no-loss on that same line (the '
+                    'cagey tier\'s where it has a view, otherwise Pinnacle\'s margin-free: the figure the master ranks '
+                    'by) is at least the floor; otherwise the slot stays empty. Cagey-tier picks are unchanged.',
+            'refused_offers': int(reasons.eq(RESEARCH_FILL_REASON).sum()), 'research_fills': int(fills)}
+
+
 def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = None,
               config: Optional[Mapping] = None, predictions: Optional[pd.DataFrame] = None,
               generated_at_utc=None, version: Optional[str] = None,
-              ratio: Optional[Mapping] = None, ah_only: bool = False) -> pd.DataFrame:
+              ratio: Optional[Mapping] = None, ah_only: bool = False,
+              research_fill_floor: Optional[float] = None) -> pd.DataFrame:
     """The new master of one run: every nominated offer with both views, its timing check, gap check, group, tier
     and decision.
 
@@ -791,6 +852,8 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     select_ratio and RATIO_COLUMNS last; None (the switch "off") is exactly the selection and columns before it.
     `ah_only` (the Asian-handicap-only master, since 14 Dec 2026): any nominated offer that is not an Asian handicap
     line is not executable (AH_ONLY_REASON) before select() runs; columns unchanged.
+    `research_fill_floor` (since 15 Dec 2026): research-only nominations below the floor are withdrawn before select()
+    (research_fill); columns unchanged (the live master appends RESEARCH_FILL_COLUMN last). None: exactly as before.
     """
     if ratio is not None and ah_only:
         raise ValueError('The market ratio and the Asian-handicap-only master exclude each other')
@@ -801,6 +864,8 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     rows = [offer_row(record, config, clock, by_fixture, fits) for record in records]
     if ah_only:
         asian_handicap_only(rows)
+    if research_fill_floor is not None:
+        research_fill(rows, float(research_fill_floor))
     if ratio is None:
         select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
     else:
@@ -867,7 +932,8 @@ INSPECTION_FIELDS = ('new_master_rank', 'kickoff_utc', 'league', 'home_team', 'a
 
 def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, config: Optional[Mapping] = None,
             generated_at_utc: Optional[str] = None, top: int = 15,
-            ratio: Optional[Mapping] = None, ah_only: bool = False) -> Dict[str, object]:
+            ratio: Optional[Mapping] = None, ah_only: bool = False,
+            research_fill_floor: Optional[float] = None) -> Dict[str, object]:
     """Counts of included and left-out offers, labels and flags, the "For inspection" section (ranked picks the
     research view strongly disputes, with p_r, p_c and g) and overlap with the live master. Counts are over the
     executable (Pinnacle, native market, odds window) offers; others are counted apart. `ratio` (the market ratio's
@@ -957,6 +1023,8 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
         out['market_ratio'] = ratio_summary(frame, ratio)
     if ah_only:
         out['asian_handicap_only'] = ah_only_summary(frame)
+    if research_fill_floor is not None:
+        out['research_fill'] = research_fill_summary(frame, float(research_fill_floor))
     return out
 
 
