@@ -111,6 +111,14 @@ REGISTRY: Tuple[League, ...] = (
     # do not offer this league, so it has no competition code or BBS slug.
     League('SuperLig', 'Super Lig', 'Turkey', 'T1', 'soccer_turkey_super_league', '', 6,
            FOOTBALL_DATA_UK, PER_MARKET_APPROVAL, **_fotmob(71, 'super-lig', 'S\u00fcper Lig')),
+    # Championship (England, second tier), added 14 Dec 2026 (docs/championship-onboarding.md). Checked that day:
+    # The Odds API GET /v4/sports lists soccer_efl_champ (active); football-data.org lists ELC on this account's
+    # plan; Pinnacle's board names it "England - Championship"; FotMob's public fixtures page /leagues/48/fixtures/
+    # championship gives details.id 48, name "Championship", seasons 2015/2016 to 2026/2027. No BBS slug and no
+    # API-Football id (neither collector is extended to it). Whether it feeds the shortlists is decided by its own
+    # release gate (championship_config.json), not here.
+    League('Championship', 'Championship', 'England', 'E1', 'soccer_efl_champ', 'ELC', 6,
+           FOOTBALL_DATA_UK, PER_MARKET_APPROVAL, **_fotmob(48, 'championship', 'Championship')),
 )
 
 LEAGUES: Dict[str, League] = {league.key: league for league in REGISTRY}

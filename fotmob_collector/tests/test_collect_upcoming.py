@@ -260,8 +260,8 @@ class CollectUpcomingTests(Base):
         code, result = self.run_cli("--hours", "3")
         self.assertEqual((code, self.site.match_requests()), (0, [self.ids["soon"]]))
         self.site.requests.clear()
-        # robots.txt and ten league pages are 11 requests; 5 are kept back for retries; room for one match.
-        code, result = self.run_cli("--hours", "24", max_requests_per_run=17)
+        # robots.txt and eleven league pages are 12 requests; 5 are kept back for retries; room for one match.
+        code, result = self.run_cli("--hours", "24", max_requests_per_run=18)
         self.assertEqual(code, 0, result)
         self.assertEqual(self.site.match_requests(), [self.ids["soon"]])
         self.assertEqual(result["upcoming"]["deferred_for_budget"], [self.ids["later"]])

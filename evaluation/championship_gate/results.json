@@ -1,0 +1,2175 @@
+{
+  "result": {
+    "context": {
+      "market_reference": {
+        "bands_pass": false,
+        "events": 23821,
+        "failing_bands": [
+          {
+            "band_lower": 0.6,
+            "checked": true,
+            "events": 774,
+            "fails": true,
+            "line_band": -1,
+            "matches": 201,
+            "mean_forecast": 0.638436363824886,
+            "observed_minus_forecast": -0.057041014987676664,
+            "observed_rate": 0.5813953488372093,
+            "z": 3.30298456861488
+          },
+          {
+            "band_lower": 0.7,
+            "checked": true,
+            "events": 244,
+            "fails": true,
+            "line_band": -1,
+            "matches": 68,
+            "mean_forecast": 0.7321718858858819,
+            "observed_minus_forecast": 0.05471336001575744,
+            "observed_rate": 0.7868852459016393,
+            "z": 1.9299839320423806
+          },
+          {
+            "band_lower": 0.4,
+            "checked": true,
+            "events": 37,
+            "fails": true,
+            "line_band": 1,
+            "matches": 30,
+            "mean_forecast": 0.47278876493561117,
+            "observed_minus_forecast": -0.06738335953020574,
+            "observed_rate": 0.40540540540540543,
+            "z": 0.8209706281519036
+          }
+        ],
+        "line_bands": {
+          "+0": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 546,
+                "fails": false,
+                "matches": 451,
+                "mean_forecast": 0.4693941741213823,
+                "observed_minus_forecast": 0.032437327710119535,
+                "observed_rate": 0.5018315018315018,
+                "z": 1.5187508543170254
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 2471,
+                "fails": false,
+                "matches": 983,
+                "mean_forecast": 0.5603802035964313,
+                "observed_minus_forecast": -0.013637993964703221,
+                "observed_rate": 0.546742209631728,
+                "z": 1.3658620984603287
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 4739,
+                "fails": false,
+                "matches": 749,
+                "mean_forecast": 0.6543795932260389,
+                "observed_minus_forecast": -0.01373810768056516,
+                "observed_rate": 0.6406414855454737,
+                "z": 1.988637882443964
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3887,
+                "fails": false,
+                "matches": 1104,
+                "mean_forecast": 0.7423374498361096,
+                "observed_minus_forecast": -0.004493354132482086,
+                "observed_rate": 0.7378440957036275,
+                "z": 0.6405478567104327
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 666,
+                "fails": false,
+                "matches": 341,
+                "mean_forecast": 0.8174194970733565,
+                "observed_minus_forecast": -0.0036056832595426913,
+                "observed_rate": 0.8138138138138138,
+                "z": 0.24086571826171563
+              }
+            ],
+            "events": 12309,
+            "failing_bands": 0,
+            "matches": 2179,
+            "mean_forecast": 0.6639012630610991,
+            "observed_rate": 0.6556990819725405,
+            "slope": 0.9137200489746686
+          },
+          "+1": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 37,
+                "fails": true,
+                "matches": 30,
+                "mean_forecast": 0.47278876493561117,
+                "observed_minus_forecast": -0.06738335953020574,
+                "observed_rate": 0.40540540540540543,
+                "z": 0.8209706281519036
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 321,
+                "fails": false,
+                "matches": 122,
+                "mean_forecast": 0.5627096299326017,
+                "observed_minus_forecast": 0.04165174078390921,
+                "observed_rate": 0.6043613707165109,
+                "z": 1.5043834347831195
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 1688,
+                "fails": false,
+                "matches": 425,
+                "mean_forecast": 0.6624053284250282,
+                "observed_minus_forecast": 0.04316339195411878,
+                "observed_rate": 0.705568720379147,
+                "z": 3.7500934206743217
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3479,
+                "fails": false,
+                "matches": 1032,
+                "mean_forecast": 0.7545950259091216,
+                "observed_minus_forecast": 0.013729205191769456,
+                "observed_rate": 0.7683242311008911,
+                "z": 1.8818021509928047
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 1535,
+                "fails": false,
+                "matches": 723,
+                "mean_forecast": 0.8185306439138271,
+                "observed_minus_forecast": 0.02251170136304581,
+                "observed_rate": 0.8410423452768729,
+                "z": 2.288460328425784
+              }
+            ],
+            "events": 7060,
+            "failing_bands": 1,
+            "matches": 2324,
+            "mean_forecast": 0.7362526633764858,
+            "observed_rate": 0.7597733711048159,
+            "slope": 0.9219188785171032
+          },
+          "+2": {
+            "bands": [
+              {
+                "band_lower": 0.5,
+                "checked": false,
+                "events": 20,
+                "fails": false,
+                "matches": 7,
+                "mean_forecast": 0.5825712465153413,
+                "observed_minus_forecast": -0.03257124651534127,
+                "observed_rate": 0.55,
+                "z": 0.2953817600918598
+              },
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 96,
+                "fails": false,
+                "matches": 24,
+                "mean_forecast": 0.6657227059176019,
+                "observed_minus_forecast": 0.04261062741573152,
+                "observed_rate": 0.7083333333333334,
+                "z": 0.8850206856797198
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 473,
+                "fails": false,
+                "matches": 141,
+                "mean_forecast": 0.7582623259385357,
+                "observed_minus_forecast": 0.021864523955756,
+                "observed_rate": 0.7801268498942917,
+                "z": 1.1106793247760491
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 299,
+                "fails": false,
+                "matches": 188,
+                "mean_forecast": 0.8210709411941793,
+                "observed_minus_forecast": -0.0016729478831425393,
+                "observed_rate": 0.8193979933110368,
+                "z": 0.07547223758904217
+              }
+            ],
+            "events": 888,
+            "failing_bands": 0,
+            "matches": 360,
+            "mean_forecast": 0.7654494327526843,
+            "observed_rate": 0.7804054054054054,
+            "slope": 0.8276403663821863
+          },
+          "+3": {
+            "bands": [
+              {
+                "band_lower": 0.7,
+                "checked": false,
+                "events": 10,
+                "fails": false,
+                "matches": 10,
+                "mean_forecast": 0.7727459355120523,
+                "observed_minus_forecast": 0.12725406448794774,
+                "observed_rate": 0.9,
+                "z": 0.9602790809485688
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 13,
+                "fails": false,
+                "matches": 13,
+                "mean_forecast": 0.8253291619352748,
+                "observed_minus_forecast": 0.09774776114164829,
+                "observed_rate": 0.9230769230769231,
+                "z": 0.9282280705063811
+              }
+            ],
+            "events": 23,
+            "failing_bands": 0,
+            "matches": 23,
+            "mean_forecast": 0.8024668895773519,
+            "observed_rate": 0.9130434782608695,
+            "slope": -0.24638479613499606
+          },
+          "-1": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 933,
+                "fails": false,
+                "matches": 796,
+                "mean_forecast": 0.4591095325598218,
+                "observed_minus_forecast": 0.0028411641175629665,
+                "observed_rate": 0.46195069667738475,
+                "z": 0.17415033896900245
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 1363,
+                "fails": false,
+                "matches": 549,
+                "mean_forecast": 0.5491181490232123,
+                "observed_minus_forecast": -0.017936931121524835,
+                "observed_rate": 0.5311812179016875,
+                "z": 1.3308582227377563
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 774,
+                "fails": true,
+                "matches": 201,
+                "mean_forecast": 0.638436363824886,
+                "observed_minus_forecast": -0.057041014987676664,
+                "observed_rate": 0.5813953488372093,
+                "z": 3.30298456861488
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 244,
+                "fails": true,
+                "matches": 68,
+                "mean_forecast": 0.7321718858858819,
+                "observed_minus_forecast": 0.05471336001575744,
+                "observed_rate": 0.7868852459016393,
+                "z": 1.9299839320423806
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 15,
+                "fails": false,
+                "matches": 9,
+                "mean_forecast": 0.816621767578558,
+                "observed_minus_forecast": 0.18337823242144202,
+                "observed_rate": 1.0,
+                "z": 1.8353083672846684
+              }
+            ],
+            "events": 3329,
+            "failing_bands": 2,
+            "matches": 1623,
+            "mean_forecast": 0.5592809381998339,
+            "observed_rate": 0.5443075998798438,
+            "slope": 1.0011944010997382
+          },
+          "-2": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 91,
+                "fails": false,
+                "matches": 77,
+                "mean_forecast": 0.46364503825721326,
+                "observed_minus_forecast": -0.002106576718751696,
+                "observed_rate": 0.46153846153846156,
+                "z": 0.040297584701868096
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 82,
+                "fails": false,
+                "matches": 33,
+                "mean_forecast": 0.5416617497952694,
+                "observed_minus_forecast": 0.043704103863267174,
+                "observed_rate": 0.5853658536585366,
+                "z": 0.7942770432015688
+              },
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 36,
+                "fails": false,
+                "matches": 9,
+                "mean_forecast": 0.6331449313236633,
+                "observed_minus_forecast": -0.07758937576810776,
+                "observed_rate": 0.5555555555555556,
+                "z": 0.9659500716604291
+              }
+            ],
+            "events": 209,
+            "failing_bands": 0,
+            "matches": 119,
+            "mean_forecast": 0.5234506195802411,
+            "observed_rate": 0.5263157894736842,
+            "slope": 0.3469203251882153
+          },
+          "-3": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": false,
+                "events": 3,
+                "fails": false,
+                "matches": 3,
+                "mean_forecast": 0.4327187853020657,
+                "observed_minus_forecast": -0.4327187853020657,
+                "observed_rate": 0.0,
+                "z": 1.5127400354003837
+              }
+            ],
+            "events": 3,
+            "failing_bands": 0,
+            "matches": 3,
+            "mean_forecast": 0.4327187853020657,
+            "observed_rate": 0.0,
+            "slope": -6.77136891103769e-16
+          }
+        },
+        "matches": 2362,
+        "mean_forecast": 0.6733817163140566,
+        "observed_rate": 0.67465681541497,
+        "passes": false,
+        "slope": 1.0283058476074582,
+        "slope_in_range": true
+      },
+      "research_c6_uncalibrated": {
+        "bands_pass": false,
+        "events": 23821,
+        "failing_bands": [
+          {
+            "band_lower": 0.3,
+            "checked": true,
+            "events": 59,
+            "fails": true,
+            "line_band": -2,
+            "matches": 43,
+            "mean_forecast": 0.3558966252391002,
+            "observed_minus_forecast": 0.1525779510320862,
+            "observed_rate": 0.5084745762711864,
+            "z": 2.4478120142193647
+          },
+          {
+            "band_lower": 0.4,
+            "checked": true,
+            "events": 95,
+            "fails": true,
+            "line_band": -2,
+            "matches": 49,
+            "mean_forecast": 0.4460211777169904,
+            "observed_minus_forecast": 0.06976829596722017,
+            "observed_rate": 0.5157894736842106,
+            "z": 1.3680299237562572
+          },
+          {
+            "band_lower": 0.2,
+            "checked": true,
+            "events": 44,
+            "fails": true,
+            "line_band": -1,
+            "matches": 32,
+            "mean_forecast": 0.26718528437553574,
+            "observed_minus_forecast": 0.3691783519881006,
+            "observed_rate": 0.6363636363636364,
+            "z": 5.534255516064526
+          },
+          {
+            "band_lower": 0.3,
+            "checked": true,
+            "events": 284,
+            "fails": true,
+            "line_band": -1,
+            "matches": 223,
+            "mean_forecast": 0.36215239060774573,
+            "observed_minus_forecast": 0.0955940882654937,
+            "observed_rate": 0.45774647887323944,
+            "z": 3.35186146960148
+          },
+          {
+            "band_lower": 0.3,
+            "checked": true,
+            "events": 112,
+            "fails": true,
+            "line_band": 0,
+            "matches": 70,
+            "mean_forecast": 0.37000091730233226,
+            "observed_minus_forecast": 0.17464193984052484,
+            "observed_rate": 0.5446428571428571,
+            "z": 3.828125781724793
+          },
+          {
+            "band_lower": 0.4,
+            "checked": true,
+            "events": 825,
+            "fails": true,
+            "line_band": 0,
+            "matches": 424,
+            "mean_forecast": 0.462111298329517,
+            "observed_minus_forecast": 0.07000991379169513,
+            "observed_rate": 0.5321212121212121,
+            "z": 4.033360239011012
+          },
+          {
+            "band_lower": 0.7,
+            "checked": true,
+            "events": 3601,
+            "fails": true,
+            "line_band": 0,
+            "matches": 1075,
+            "mean_forecast": 0.7437986035202099,
+            "observed_minus_forecast": -0.052601713767363445,
+            "observed_rate": 0.6911968897528464,
+            "z": 7.230911210236095
+          },
+          {
+            "band_lower": 0.8,
+            "checked": true,
+            "events": 953,
+            "fails": true,
+            "line_band": 0,
+            "matches": 358,
+            "mean_forecast": 0.8341604899532954,
+            "observed_minus_forecast": -0.0692077092607456,
+            "observed_rate": 0.7649527806925498,
+            "z": 5.744233878646821
+          },
+          {
+            "band_lower": 0.9,
+            "checked": true,
+            "events": 63,
+            "fails": true,
+            "line_band": 0,
+            "matches": 31,
+            "mean_forecast": 0.9335362998292877,
+            "observed_minus_forecast": -0.13988550617849405,
+            "observed_rate": 0.7936507936507936,
+            "z": 4.457436147681199
+          },
+          {
+            "band_lower": 0.5,
+            "checked": true,
+            "events": 248,
+            "fails": true,
+            "line_band": 1,
+            "matches": 91,
+            "mean_forecast": 0.5629963155194686,
+            "observed_minus_forecast": 0.10232626512569265,
+            "observed_rate": 0.6653225806451613,
+            "z": 3.248760061890825
+          },
+          {
+            "band_lower": 0.8,
+            "checked": true,
+            "events": 2183,
+            "fails": true,
+            "line_band": 1,
+            "matches": 852,
+            "mean_forecast": 0.8371739994928603,
+            "observed_minus_forecast": -0.05522255652446817,
+            "observed_rate": 0.7819514429683921,
+            "z": 6.988333665196866
+          },
+          {
+            "band_lower": 0.9,
+            "checked": true,
+            "events": 180,
+            "fails": true,
+            "line_band": 1,
+            "matches": 84,
+            "mean_forecast": 0.9340902678467198,
+            "observed_minus_forecast": -0.11186804562449759,
+            "observed_rate": 0.8222222222222222,
+            "z": 6.0488540594376285
+          },
+          {
+            "band_lower": 0.9,
+            "checked": true,
+            "events": 69,
+            "fails": true,
+            "line_band": 2,
+            "matches": 36,
+            "mean_forecast": 0.9225042357564495,
+            "observed_minus_forecast": -0.13989554010427552,
+            "observed_rate": 0.782608695652174,
+            "z": 4.346155366765972
+          }
+        ],
+        "line_bands": {
+          "+0": {
+            "bands": [
+              {
+                "band_lower": 0.0,
+                "checked": false,
+                "events": 3,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.09725230623814185,
+                "observed_minus_forecast": 0.9027476937618581,
+                "observed_rate": 1.0,
+                "z": 5.277082291620535
+              },
+              {
+                "band_lower": 0.1,
+                "checked": false,
+                "events": 4,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.1296196448214932,
+                "observed_minus_forecast": 0.8703803551785068,
+                "observed_rate": 1.0,
+                "z": 5.182617083299767
+              },
+              {
+                "band_lower": 0.2,
+                "checked": false,
+                "events": 23,
+                "fails": false,
+                "matches": 11,
+                "mean_forecast": 0.26459165176661786,
+                "observed_minus_forecast": 0.6049735656246864,
+                "observed_rate": 0.8695652173913043,
+                "z": 6.577304829706722
+              },
+              {
+                "band_lower": 0.3,
+                "checked": true,
+                "events": 112,
+                "fails": true,
+                "matches": 70,
+                "mean_forecast": 0.37000091730233226,
+                "observed_minus_forecast": 0.17464193984052484,
+                "observed_rate": 0.5446428571428571,
+                "z": 3.828125781724793
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 825,
+                "fails": true,
+                "matches": 424,
+                "mean_forecast": 0.462111298329517,
+                "observed_minus_forecast": 0.07000991379169513,
+                "observed_rate": 0.5321212121212121,
+                "z": 4.033360239011012
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 2617,
+                "fails": false,
+                "matches": 985,
+                "mean_forecast": 0.5570615762163129,
+                "observed_minus_forecast": 0.049740105098169285,
+                "observed_rate": 0.6068016813144822,
+                "z": 5.122539077615911
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 4108,
+                "fails": false,
+                "matches": 763,
+                "mean_forecast": 0.6515051212057608,
+                "observed_minus_forecast": 0.0028278875576277507,
+                "observed_rate": 0.6543330087633885,
+                "z": 0.3803822450761803
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3601,
+                "fails": true,
+                "matches": 1075,
+                "mean_forecast": 0.7437986035202099,
+                "observed_minus_forecast": -0.052601713767363445,
+                "observed_rate": 0.6911968897528464,
+                "z": 7.230911210236095
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 953,
+                "fails": true,
+                "matches": 358,
+                "mean_forecast": 0.8341604899532954,
+                "observed_minus_forecast": -0.0692077092607456,
+                "observed_rate": 0.7649527806925498,
+                "z": 5.744233878646821
+              },
+              {
+                "band_lower": 0.9,
+                "checked": true,
+                "events": 63,
+                "fails": true,
+                "matches": 31,
+                "mean_forecast": 0.9335362998292877,
+                "observed_minus_forecast": -0.13988550617849405,
+                "observed_rate": 0.7936507936507936,
+                "z": 4.457436147681199
+              }
+            ],
+            "events": 12309,
+            "failing_bands": 5,
+            "matches": 2179,
+            "mean_forecast": 0.6577282846137552,
+            "observed_rate": 0.6556990819725405,
+            "slope": 0.4401136536549129
+          },
+          "+1": {
+            "bands": [
+              {
+                "band_lower": 0.2,
+                "checked": false,
+                "events": 3,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.27306049378494784,
+                "observed_minus_forecast": 0.7269395062150521,
+                "observed_rate": 1.0,
+                "z": 2.826053163866398
+              },
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 3,
+                "fails": false,
+                "matches": 2,
+                "mean_forecast": 0.39548472928778194,
+                "observed_minus_forecast": 0.2711819373788847,
+                "observed_rate": 0.6666666666666666,
+                "z": 0.9606227971964474
+              },
+              {
+                "band_lower": 0.4,
+                "checked": false,
+                "events": 51,
+                "fails": false,
+                "matches": 18,
+                "mean_forecast": 0.46410329810739304,
+                "observed_minus_forecast": 0.339818270520058,
+                "observed_rate": 0.803921568627451,
+                "z": 4.866132653012157
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 248,
+                "fails": true,
+                "matches": 91,
+                "mean_forecast": 0.5629963155194686,
+                "observed_minus_forecast": 0.10232626512569265,
+                "observed_rate": 0.6653225806451613,
+                "z": 3.248760061890825
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 1263,
+                "fails": false,
+                "matches": 360,
+                "mean_forecast": 0.6610627852183095,
+                "observed_minus_forecast": 0.03173214748161135,
+                "observed_rate": 0.6927949326999209,
+                "z": 2.382430041213367
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3129,
+                "fails": false,
+                "matches": 980,
+                "mean_forecast": 0.7543418049319862,
+                "observed_minus_forecast": 0.020027002993868726,
+                "observed_rate": 0.7743688079258549,
+                "z": 2.602369903753639
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 2183,
+                "fails": true,
+                "matches": 852,
+                "mean_forecast": 0.8371739994928603,
+                "observed_minus_forecast": -0.05522255652446817,
+                "observed_rate": 0.7819514429683921,
+                "z": 6.988333665196866
+              },
+              {
+                "band_lower": 0.9,
+                "checked": true,
+                "events": 180,
+                "fails": true,
+                "matches": 84,
+                "mean_forecast": 0.9340902678467198,
+                "observed_minus_forecast": -0.11186804562449759,
+                "observed_rate": 0.8222222222222222,
+                "z": 6.0488540594376285
+              }
+            ],
+            "events": 7060,
+            "failing_bands": 3,
+            "matches": 2324,
+            "mean_forecast": 0.7586746295452914,
+            "observed_rate": 0.7597733711048159,
+            "slope": 0.40803714819314946
+          },
+          "+2": {
+            "bands": [
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 49,
+                "fails": false,
+                "matches": 15,
+                "mean_forecast": 0.6614347233459161,
+                "observed_minus_forecast": 0.07325915420510432,
+                "observed_rate": 0.7346938775510204,
+                "z": 1.083665476542418
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 280,
+                "fails": false,
+                "matches": 89,
+                "mean_forecast": 0.7623056238058068,
+                "observed_minus_forecast": -0.00873419523437824,
+                "observed_rate": 0.7535714285714286,
+                "z": 0.34334276159989985
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 490,
+                "fails": false,
+                "matches": 220,
+                "mean_forecast": 0.8495331622175829,
+                "observed_minus_forecast": -0.04953316221758286,
+                "observed_rate": 0.8,
+                "z": 3.0667864036306165
+              },
+              {
+                "band_lower": 0.9,
+                "checked": true,
+                "events": 69,
+                "fails": true,
+                "matches": 36,
+                "mean_forecast": 0.9225042357564495,
+                "observed_minus_forecast": -0.13989554010427552,
+                "observed_rate": 0.782608695652174,
+                "z": 4.346155366765972
+              }
+            ],
+            "events": 888,
+            "failing_bands": 1,
+            "matches": 360,
+            "mean_forecast": 0.8173197273236332,
+            "observed_rate": 0.7804054054054054,
+            "slope": 0.2287771415960996
+          },
+          "+3": {
+            "bands": [
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 17,
+                "fails": false,
+                "matches": 17,
+                "mean_forecast": 0.8660610650777757,
+                "observed_minus_forecast": 0.07511540551045959,
+                "observed_rate": 0.9411764705882353,
+                "z": 0.9093389607215283
+              },
+              {
+                "band_lower": 0.9,
+                "checked": false,
+                "events": 6,
+                "fails": false,
+                "matches": 6,
+                "mean_forecast": 0.9211258201867653,
+                "observed_minus_forecast": -0.08779248685343188,
+                "observed_rate": 0.8333333333333334,
+                "z": 0.7978221145924883
+              }
+            ],
+            "events": 23,
+            "failing_bands": 0,
+            "matches": 23,
+            "mean_forecast": 0.8804257838018599,
+            "observed_rate": 0.9130434782608695,
+            "slope": 1.5716775401887002
+          },
+          "-1": {
+            "bands": [
+              {
+                "band_lower": 0.0,
+                "checked": false,
+                "events": 11,
+                "fails": false,
+                "matches": 5,
+                "mean_forecast": 0.04761587032964934,
+                "observed_minus_forecast": 0.588747766033987,
+                "observed_rate": 0.6363636363636364,
+                "z": 9.169458230158279
+              },
+              {
+                "band_lower": 0.1,
+                "checked": false,
+                "events": 17,
+                "fails": false,
+                "matches": 12,
+                "mean_forecast": 0.15741575059760474,
+                "observed_minus_forecast": 0.31317248469651293,
+                "observed_rate": 0.47058823529411764,
+                "z": 3.5454984361849884
+              },
+              {
+                "band_lower": 0.2,
+                "checked": true,
+                "events": 44,
+                "fails": true,
+                "matches": 32,
+                "mean_forecast": 0.26718528437553574,
+                "observed_minus_forecast": 0.3691783519881006,
+                "observed_rate": 0.6363636363636364,
+                "z": 5.534255516064526
+              },
+              {
+                "band_lower": 0.3,
+                "checked": true,
+                "events": 284,
+                "fails": true,
+                "matches": 223,
+                "mean_forecast": 0.36215239060774573,
+                "observed_minus_forecast": 0.0955940882654937,
+                "observed_rate": 0.45774647887323944,
+                "z": 3.35186146960148
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 993,
+                "fails": false,
+                "matches": 602,
+                "mean_forecast": 0.4557623943418578,
+                "observed_minus_forecast": 0.043734080985433244,
+                "observed_rate": 0.499496475327291,
+                "z": 2.767139867024026
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 1188,
+                "fails": false,
+                "matches": 497,
+                "mean_forecast": 0.5458891254770513,
+                "observed_minus_forecast": -0.015586095174020986,
+                "observed_rate": 0.5303030303030303,
+                "z": 1.0789774585580774
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 606,
+                "fails": false,
+                "matches": 193,
+                "mean_forecast": 0.6400948861813702,
+                "observed_minus_forecast": -0.016332509943746465,
+                "observed_rate": 0.6237623762376238,
+                "z": 0.8376701808557762
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 170,
+                "fails": false,
+                "matches": 53,
+                "mean_forecast": 0.7327904457643719,
+                "observed_minus_forecast": -0.009261033999666046,
+                "observed_rate": 0.7235294117647059,
+                "z": 0.2728777018854417
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 16,
+                "fails": false,
+                "matches": 6,
+                "mean_forecast": 0.8128653397849676,
+                "observed_minus_forecast": -0.06286533978496756,
+                "observed_rate": 0.75,
+                "z": 0.644740332955228
+              }
+            ],
+            "events": 3329,
+            "failing_bands": 2,
+            "matches": 1623,
+            "mean_forecast": 0.5239931915498719,
+            "observed_rate": 0.5443075998798438,
+            "slope": 0.4503854484392933
+          },
+          "-2": {
+            "bands": [
+              {
+                "band_lower": 0.2,
+                "checked": false,
+                "events": 12,
+                "fails": false,
+                "matches": 10,
+                "mean_forecast": 0.27155337201445506,
+                "observed_minus_forecast": 0.3117799613188783,
+                "observed_rate": 0.5833333333333334,
+                "z": 2.4283559889946793
+              },
+              {
+                "band_lower": 0.3,
+                "checked": true,
+                "events": 59,
+                "fails": true,
+                "matches": 43,
+                "mean_forecast": 0.3558966252391002,
+                "observed_minus_forecast": 0.1525779510320862,
+                "observed_rate": 0.5084745762711864,
+                "z": 2.4478120142193647
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 95,
+                "fails": true,
+                "matches": 49,
+                "mean_forecast": 0.4460211777169904,
+                "observed_minus_forecast": 0.06976829596722017,
+                "observed_rate": 0.5157894736842106,
+                "z": 1.3680299237562572
+              },
+              {
+                "band_lower": 0.5,
+                "checked": false,
+                "events": 36,
+                "fails": false,
+                "matches": 14,
+                "mean_forecast": 0.5366384786696935,
+                "observed_minus_forecast": -0.0366384786696935,
+                "observed_rate": 0.5,
+                "z": 0.44084690358455697
+              },
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 7,
+                "fails": false,
+                "matches": 3,
+                "mean_forecast": 0.6118505672791478,
+                "observed_minus_forecast": 0.24529228986370932,
+                "observed_rate": 0.8571428571428571,
+                "z": 1.3317133581433174
+              }
+            ],
+            "events": 209,
+            "failing_bands": 2,
+            "matches": 119,
+            "mean_forecast": 0.43172484420793045,
+            "observed_rate": 0.5263157894736842,
+            "slope": 0.303773617913398
+          },
+          "-3": {
+            "bands": [
+              {
+                "band_lower": 0.2,
+                "checked": false,
+                "events": 2,
+                "fails": false,
+                "matches": 2,
+                "mean_forecast": 0.2791136192188945,
+                "observed_minus_forecast": -0.2791136192188945,
+                "observed_rate": 0.0,
+                "z": 0.8799785813162722
+              },
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 1,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.3070865922368874,
+                "observed_minus_forecast": -0.3070865922368874,
+                "observed_rate": 0.0,
+                "z": 0.6657189891338419
+              }
+            ],
+            "events": 3,
+            "failing_bands": 0,
+            "matches": 3,
+            "mean_forecast": 0.28843794355822544,
+            "observed_rate": 0.0,
+            "slope": 1.498739464087246e-14
+          }
+        },
+        "matches": 2362,
+        "mean_forecast": 0.6730917758167564,
+        "observed_rate": 0.67465681541497,
+        "passes": false,
+        "slope": 0.5939385941545618,
+        "slope_in_range": false
+      }
+    },
+    "events_by_book": {
+      "bet365": 4819,
+      "pinnacle": 19002
+    },
+    "matches_by_phase": {
+      "development": 1628,
+      "retrospective": 476,
+      "validation": 258
+    },
+    "passes": false,
+    "rule": "championship-ah-no-loss-v1",
+    "shortlists": "excluded",
+    "tiers": {
+      "cagey": {
+        "bands_pass": false,
+        "events": 23821,
+        "failing_bands": [
+          {
+            "band_lower": 0.6,
+            "checked": true,
+            "events": 793,
+            "fails": true,
+            "line_band": -1,
+            "matches": 213,
+            "mean_forecast": 0.6402868928818575,
+            "observed_minus_forecast": -0.07408260536609457,
+            "observed_rate": 0.5662042875157629,
+            "z": 4.3469776156468845
+          },
+          {
+            "band_lower": 0.7,
+            "checked": true,
+            "events": 301,
+            "fails": true,
+            "line_band": -1,
+            "matches": 81,
+            "mean_forecast": 0.7387229576878236,
+            "observed_minus_forecast": 0.05529697586699367,
+            "observed_rate": 0.7940199335548173,
+            "z": 2.1837011612690205
+          }
+        ],
+        "line_bands": {
+          "+0": {
+            "bands": [
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 1,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.39448141309626567,
+                "observed_minus_forecast": -0.39448141309626567,
+                "observed_rate": 0.0,
+                "z": 0.8071412317889597
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 585,
+                "fails": false,
+                "matches": 470,
+                "mean_forecast": 0.46655355486094907,
+                "observed_minus_forecast": 0.036010547703153484,
+                "observed_rate": 0.5025641025641026,
+                "z": 1.7458683654378069
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 2377,
+                "fails": false,
+                "matches": 945,
+                "mean_forecast": 0.560319553649965,
+                "observed_minus_forecast": -0.012990988231370126,
+                "observed_rate": 0.5473285654185949,
+                "z": 1.2760577074263395
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 4493,
+                "fails": false,
+                "matches": 699,
+                "mean_forecast": 0.6538869645072202,
+                "observed_minus_forecast": -0.01244472101734706,
+                "observed_rate": 0.6414422434898731,
+                "z": 1.7534486681426424
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 4031,
+                "fails": false,
+                "matches": 1127,
+                "mean_forecast": 0.7418336402404374,
+                "observed_minus_forecast": -0.015959167404912766,
+                "observed_rate": 0.7258744728355246,
+                "z": 2.3153334282755567
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 822,
+                "fails": false,
+                "matches": 393,
+                "mean_forecast": 0.8201772829324215,
+                "observed_minus_forecast": -0.007525214805900848,
+                "observed_rate": 0.8126520681265207,
+                "z": 0.561796027931707
+              }
+            ],
+            "events": 12309,
+            "failing_bands": 0,
+            "matches": 2179,
+            "mean_forecast": 0.6667998336130728,
+            "observed_rate": 0.6556990819725405,
+            "slope": 0.8811685794465317
+          },
+          "+1": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": false,
+                "events": 27,
+                "fails": false,
+                "matches": 23,
+                "mean_forecast": 0.4713833341875197,
+                "observed_minus_forecast": -0.10101296381714936,
+                "observed_rate": 0.37037037037037035,
+                "z": 1.051481070145845
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 248,
+                "fails": false,
+                "matches": 101,
+                "mean_forecast": 0.56212724868701,
+                "observed_minus_forecast": 0.03867920292589322,
+                "observed_rate": 0.6008064516129032,
+                "z": 1.2277560342899787
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 1275,
+                "fails": false,
+                "matches": 329,
+                "mean_forecast": 0.6628612286367888,
+                "observed_minus_forecast": 0.012432889010270065,
+                "observed_rate": 0.6752941176470588,
+                "z": 0.939099242922479
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3255,
+                "fails": false,
+                "matches": 916,
+                "mean_forecast": 0.7537924758818847,
+                "observed_minus_forecast": 0.009033945009052302,
+                "observed_rate": 0.762826420890937,
+                "z": 1.1963999316986638
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 2255,
+                "fails": false,
+                "matches": 961,
+                "mean_forecast": 0.8244557571464525,
+                "observed_minus_forecast": 0.0008214047160752802,
+                "observed_rate": 0.8252771618625278,
+                "z": 0.10253059842312931
+              }
+            ],
+            "events": 7060,
+            "failing_bands": 0,
+            "matches": 2324,
+            "mean_forecast": 0.7521282175028515,
+            "observed_rate": 0.7597733711048159,
+            "slope": 0.8888686198428335
+          },
+          "+2": {
+            "bands": [
+              {
+                "band_lower": 0.5,
+                "checked": false,
+                "events": 5,
+                "fails": false,
+                "matches": 2,
+                "mean_forecast": 0.5741162075216905,
+                "observed_minus_forecast": 0.42588379247830954,
+                "observed_rate": 1.0,
+                "z": 1.9258863492953913
+              },
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 87,
+                "fails": false,
+                "matches": 23,
+                "mean_forecast": 0.6640732495058659,
+                "observed_minus_forecast": -0.04338359433345207,
+                "observed_rate": 0.6206896551724138,
+                "z": 0.8567514917170187
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 447,
+                "fails": false,
+                "matches": 132,
+                "mean_forecast": 0.7624122133490668,
+                "observed_minus_forecast": 0.031771231841089764,
+                "observed_rate": 0.7941834451901566,
+                "z": 1.5782683122092298
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 349,
+                "fails": false,
+                "matches": 203,
+                "mean_forecast": 0.8258870527009659,
+                "observed_minus_forecast": -0.02646011860354469,
+                "observed_rate": 0.7994269340974212,
+                "z": 1.3035528321746384
+              }
+            ],
+            "events": 888,
+            "failing_bands": 0,
+            "matches": 360,
+            "mean_forecast": 0.7766641830003251,
+            "observed_rate": 0.7804054054054054,
+            "slope": 0.6190328636839524
+          },
+          "+3": {
+            "bands": [
+              {
+                "band_lower": 0.7,
+                "checked": false,
+                "events": 7,
+                "fails": false,
+                "matches": 7,
+                "mean_forecast": 0.7762815383365963,
+                "observed_minus_forecast": 0.2237184616634037,
+                "observed_rate": 1.0,
+                "z": 1.420333411165481
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 16,
+                "fails": false,
+                "matches": 16,
+                "mean_forecast": 0.8264841880867909,
+                "observed_minus_forecast": 0.048515811913209084,
+                "observed_rate": 0.875,
+                "z": 0.5124558934244418
+              }
+            ],
+            "events": 23,
+            "failing_bands": 0,
+            "matches": 23,
+            "mean_forecast": 0.8112051207715141,
+            "observed_rate": 0.9130434782608695,
+            "slope": -0.9623588861140596
+          },
+          "-1": {
+            "bands": [
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 893,
+                "fails": false,
+                "matches": 776,
+                "mean_forecast": 0.4581251932383406,
+                "observed_minus_forecast": 0.0021211673439662238,
+                "observed_rate": 0.46024636058230683,
+                "z": 0.12722108475522892
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 1312,
+                "fails": false,
+                "matches": 539,
+                "mean_forecast": 0.5502047625339043,
+                "observed_minus_forecast": -0.02505232350951403,
+                "observed_rate": 0.5251524390243902,
+                "z": 1.8240860825991592
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 793,
+                "fails": true,
+                "matches": 213,
+                "mean_forecast": 0.6402868928818575,
+                "observed_minus_forecast": -0.07408260536609457,
+                "observed_rate": 0.5662042875157629,
+                "z": 4.3469776156468845
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 301,
+                "fails": true,
+                "matches": 81,
+                "mean_forecast": 0.7387229576878236,
+                "observed_minus_forecast": 0.05529697586699367,
+                "observed_rate": 0.7940199335548173,
+                "z": 2.1837011612690205
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 30,
+                "fails": false,
+                "matches": 14,
+                "mean_forecast": 0.8274448984522161,
+                "observed_minus_forecast": -0.027444898452216093,
+                "observed_rate": 0.8,
+                "z": 0.3978220146413263
+              }
+            ],
+            "events": 3329,
+            "failing_bands": 2,
+            "matches": 1623,
+            "mean_forecast": 0.5665067315347656,
+            "observed_rate": 0.5443075998798438,
+            "slope": 0.9279629201540414
+          },
+          "-2": {
+            "bands": [
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 1,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.3975879247401381,
+                "observed_minus_forecast": 0.6024120752598618,
+                "observed_rate": 1.0,
+                "z": 1.230921171243135
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 104,
+                "fails": false,
+                "matches": 83,
+                "mean_forecast": 0.4563752546730013,
+                "observed_minus_forecast": 0.014778591480844872,
+                "observed_rate": 0.47115384615384615,
+                "z": 0.3025791936227521
+              },
+              {
+                "band_lower": 0.5,
+                "checked": false,
+                "events": 64,
+                "fails": false,
+                "matches": 25,
+                "mean_forecast": 0.5388504340637436,
+                "observed_minus_forecast": 0.08614956593625644,
+                "observed_rate": 0.625,
+                "z": 1.382572963726741
+              },
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 40,
+                "fails": false,
+                "matches": 10,
+                "mean_forecast": 0.633857901555433,
+                "observed_minus_forecast": -0.13385790155543298,
+                "observed_rate": 0.5,
+                "z": 1.7573295857161753
+              }
+            ],
+            "events": 209,
+            "failing_bands": 0,
+            "matches": 119,
+            "mean_forecast": 0.5153175036030103,
+            "observed_rate": 0.5263157894736842,
+            "slope": 0.10212534286110243
+          },
+          "-3": {
+            "bands": [
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 2,
+                "fails": false,
+                "matches": 2,
+                "mean_forecast": 0.3830134283288338,
+                "observed_minus_forecast": -0.3830134283288338,
+                "observed_rate": 0.0,
+                "z": 1.1142538467225913
+              },
+              {
+                "band_lower": 0.4,
+                "checked": false,
+                "events": 1,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.45040829900794194,
+                "observed_minus_forecast": -0.45040829900794194,
+                "observed_rate": 0.0,
+                "z": 0.9052803818236571
+              }
+            ],
+            "events": 3,
+            "failing_bands": 0,
+            "matches": 3,
+            "mean_forecast": 0.4054783852218698,
+            "observed_rate": 0.0,
+            "slope": -9.554153479361317e-18
+          }
+        },
+        "matches": 2362,
+        "mean_forecast": 0.680946164413056,
+        "observed_rate": 0.67465681541497,
+        "passes": false,
+        "slope": 0.9753035270594529,
+        "slope_in_range": true
+      },
+      "research": {
+        "bands_pass": false,
+        "events": 23821,
+        "failing_bands": [
+          {
+            "band_lower": 0.4,
+            "checked": true,
+            "events": 80,
+            "fails": true,
+            "line_band": -2,
+            "matches": 54,
+            "mean_forecast": 0.460024650285892,
+            "observed_minus_forecast": 0.08997534971410803,
+            "observed_rate": 0.55,
+            "z": 1.6146969231095907
+          },
+          {
+            "band_lower": 0.5,
+            "checked": true,
+            "events": 93,
+            "fails": true,
+            "line_band": -2,
+            "matches": 44,
+            "mean_forecast": 0.5459615907745583,
+            "observed_minus_forecast": -0.10510137572079487,
+            "observed_rate": 0.44086021505376344,
+            "z": 2.035741045066714
+          },
+          {
+            "band_lower": 0.3,
+            "checked": true,
+            "events": 54,
+            "fails": true,
+            "line_band": -1,
+            "matches": 41,
+            "mean_forecast": 0.36559446988572347,
+            "observed_minus_forecast": 0.2269981227068691,
+            "observed_rate": 0.5925925925925926,
+            "z": 3.463664803791573
+          },
+          {
+            "band_lower": 0.5,
+            "checked": true,
+            "events": 1376,
+            "fails": true,
+            "line_band": -1,
+            "matches": 745,
+            "mean_forecast": 0.5556794441547297,
+            "observed_minus_forecast": -0.057859676712869235,
+            "observed_rate": 0.49781976744186046,
+            "z": 4.319414193684551
+          },
+          {
+            "band_lower": 0.6,
+            "checked": true,
+            "events": 1115,
+            "fails": true,
+            "line_band": -1,
+            "matches": 400,
+            "mean_forecast": 0.6434386301079192,
+            "observed_minus_forecast": -0.05689154490612547,
+            "observed_rate": 0.5865470852017938,
+            "z": 3.96610721899214
+          },
+          {
+            "band_lower": 0.7,
+            "checked": true,
+            "events": 324,
+            "fails": true,
+            "line_band": -1,
+            "matches": 97,
+            "mean_forecast": 0.7338023292882341,
+            "observed_minus_forecast": -0.06713566262156745,
+            "observed_rate": 0.6666666666666666,
+            "z": 2.734224159100205
+          },
+          {
+            "band_lower": 0.7,
+            "checked": true,
+            "events": 3987,
+            "fails": true,
+            "line_band": 0,
+            "matches": 1509,
+            "mean_forecast": 0.7434204465565418,
+            "observed_minus_forecast": -0.05317715586178384,
+            "observed_rate": 0.690243290694758,
+            "z": 7.688116405335448
+          },
+          {
+            "band_lower": 0.8,
+            "checked": true,
+            "events": 860,
+            "fails": true,
+            "line_band": 0,
+            "matches": 465,
+            "mean_forecast": 0.8311454180401385,
+            "observed_minus_forecast": -0.05556402269130134,
+            "observed_rate": 0.7755813953488372,
+            "z": 4.349586510765056
+          },
+          {
+            "band_lower": 0.9,
+            "checked": true,
+            "events": 51,
+            "fails": true,
+            "line_band": 0,
+            "matches": 30,
+            "mean_forecast": 0.9264609915163494,
+            "observed_minus_forecast": -0.18136295230066313,
+            "observed_rate": 0.7450980392156863,
+            "z": 4.962050852792812
+          },
+          {
+            "band_lower": 0.5,
+            "checked": true,
+            "events": 196,
+            "fails": true,
+            "line_band": 1,
+            "matches": 75,
+            "mean_forecast": 0.5650982423757543,
+            "observed_minus_forecast": 0.10837114537934767,
+            "observed_rate": 0.673469387755102,
+            "z": 3.0604419020071463
+          }
+        ],
+        "line_bands": {
+          "+0": {
+            "bands": [
+              {
+                "band_lower": 0.1,
+                "checked": false,
+                "events": 6,
+                "fails": false,
+                "matches": 2,
+                "mean_forecast": 0.16371156152508073,
+                "observed_minus_forecast": 0.8362884384749193,
+                "observed_rate": 1.0,
+                "z": 5.536228364967422
+              },
+              {
+                "band_lower": 0.2,
+                "checked": false,
+                "events": 5,
+                "fails": false,
+                "matches": 4,
+                "mean_forecast": 0.25983977415860976,
+                "observed_minus_forecast": 0.14016022584139026,
+                "observed_rate": 0.4,
+                "z": 0.7146511615568958
+              },
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 45,
+                "fails": false,
+                "matches": 23,
+                "mean_forecast": 0.3633893227075032,
+                "observed_minus_forecast": 0.2810551217369413,
+                "observed_rate": 0.6444444444444445,
+                "z": 3.9198975853207267
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 441,
+                "fails": false,
+                "matches": 250,
+                "mean_forecast": 0.46642423417558787,
+                "observed_minus_forecast": 0.0437798474570652,
+                "observed_rate": 0.5102040816326531,
+                "z": 1.8429134387950383
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 2393,
+                "fails": false,
+                "matches": 1027,
+                "mean_forecast": 0.5589262034536097,
+                "observed_minus_forecast": 0.04199314464501136,
+                "observed_rate": 0.600919348098621,
+                "z": 4.137298759464061
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 4521,
+                "fails": false,
+                "matches": 892,
+                "mean_forecast": 0.6521766334624253,
+                "observed_minus_forecast": -0.007628967016948596,
+                "observed_rate": 0.6445476664454767,
+                "z": 1.0770131262512588
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3987,
+                "fails": true,
+                "matches": 1509,
+                "mean_forecast": 0.7434204465565418,
+                "observed_minus_forecast": -0.05317715586178384,
+                "observed_rate": 0.690243290694758,
+                "z": 7.688116405335448
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 860,
+                "fails": true,
+                "matches": 465,
+                "mean_forecast": 0.8311454180401385,
+                "observed_minus_forecast": -0.05556402269130134,
+                "observed_rate": 0.7755813953488372,
+                "z": 4.349586510765056
+              },
+              {
+                "band_lower": 0.9,
+                "checked": true,
+                "events": 51,
+                "fails": true,
+                "matches": 30,
+                "mean_forecast": 0.9264609915163494,
+                "observed_minus_forecast": -0.18136295230066313,
+                "observed_rate": 0.7450980392156863,
+                "z": 4.962050852792812
+              }
+            ],
+            "events": 12309,
+            "failing_bands": 3,
+            "matches": 2179,
+            "mean_forecast": 0.6691347737658717,
+            "observed_rate": 0.6556990819725405,
+            "slope": 0.5124057237469543
+          },
+          "+1": {
+            "bands": [
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 3,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.3288889321989157,
+                "observed_minus_forecast": 0.6711110678010843,
+                "observed_rate": 1.0,
+                "z": 2.4741908617632746
+              },
+              {
+                "band_lower": 0.4,
+                "checked": false,
+                "events": 30,
+                "fails": false,
+                "matches": 11,
+                "mean_forecast": 0.4776517535223757,
+                "observed_minus_forecast": 0.289014913144291,
+                "observed_rate": 0.7666666666666667,
+                "z": 3.1691669739587085
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 196,
+                "fails": true,
+                "matches": 75,
+                "mean_forecast": 0.5650982423757543,
+                "observed_minus_forecast": 0.10837114537934767,
+                "observed_rate": 0.673469387755102,
+                "z": 3.0604419020071463
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 1395,
+                "fails": false,
+                "matches": 400,
+                "mean_forecast": 0.663578193427947,
+                "observed_minus_forecast": 0.023160157826533245,
+                "observed_rate": 0.6867383512544802,
+                "z": 1.830798281942718
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 3666,
+                "fails": false,
+                "matches": 1184,
+                "mean_forecast": 0.7535279556722829,
+                "observed_minus_forecast": 0.01897613598074488,
+                "observed_rate": 0.7725040916530278,
+                "z": 2.666063541196454
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 1671,
+                "fails": false,
+                "matches": 697,
+                "mean_forecast": 0.8326450014910346,
+                "observed_minus_forecast": -0.03850975313675575,
+                "observed_rate": 0.7941352483542788,
+                "z": 4.217058986728446
+              },
+              {
+                "band_lower": 0.9,
+                "checked": true,
+                "events": 99,
+                "fails": false,
+                "matches": 38,
+                "mean_forecast": 0.9386385568743574,
+                "observed_minus_forecast": -0.03964865788445837,
+                "observed_rate": 0.898989898989899,
+                "z": 1.6438005096777615
+              }
+            ],
+            "events": 7060,
+            "failing_bands": 1,
+            "matches": 2324,
+            "mean_forecast": 0.7504922882233105,
+            "observed_rate": 0.7597733711048159,
+            "slope": 0.4800437037566458
+          },
+          "+2": {
+            "bands": [
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 55,
+                "fails": false,
+                "matches": 17,
+                "mean_forecast": 0.6693214830149512,
+                "observed_minus_forecast": 0.09431488062141247,
+                "observed_rate": 0.7636363636363637,
+                "z": 1.4867611054480814
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 337,
+                "fails": false,
+                "matches": 110,
+                "mean_forecast": 0.7604395357815821,
+                "observed_minus_forecast": -0.0007956188676354614,
+                "observed_rate": 0.7596439169139466,
+                "z": 0.034220008023248365
+              },
+              {
+                "band_lower": 0.8,
+                "checked": true,
+                "events": 462,
+                "fails": false,
+                "matches": 215,
+                "mean_forecast": 0.8407616340264165,
+                "observed_minus_forecast": -0.04206033532511777,
+                "observed_rate": 0.7987012987012987,
+                "z": 2.4707762583184656
+              },
+              {
+                "band_lower": 0.9,
+                "checked": false,
+                "events": 34,
+                "fails": false,
+                "matches": 18,
+                "mean_forecast": 0.9190451862019603,
+                "observed_minus_forecast": -0.15433930384901917,
+                "observed_rate": 0.7647058823529411,
+                "z": 3.299333556416657
+              }
+            ],
+            "events": 888,
+            "failing_bands": 0,
+            "matches": 360,
+            "mean_forecast": 0.8026579013235209,
+            "observed_rate": 0.7804054054054054,
+            "slope": 0.2691495783483531
+          },
+          "+3": {
+            "bands": [
+              {
+                "band_lower": 0.7,
+                "checked": false,
+                "events": 1,
+                "fails": false,
+                "matches": 1,
+                "mean_forecast": 0.7883366086590459,
+                "observed_minus_forecast": -0.7883366086590459,
+                "observed_rate": 0.0,
+                "z": 1.9298918506917069
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 20,
+                "fails": false,
+                "matches": 20,
+                "mean_forecast": 0.8589810813822121,
+                "observed_minus_forecast": 0.09101891861778788,
+                "observed_rate": 0.95,
+                "z": 1.1695429620058069
+              },
+              {
+                "band_lower": 0.9,
+                "checked": false,
+                "events": 2,
+                "fails": false,
+                "matches": 2,
+                "mean_forecast": 0.9160982361551148,
+                "observed_minus_forecast": 0.08390176384488524,
+                "observed_rate": 1.0,
+                "z": 0.42798595758442315
+              }
+            ],
+            "events": 23,
+            "failing_bands": 0,
+            "matches": 23,
+            "mean_forecast": 0.8608762916788486,
+            "observed_rate": 0.9130434782608695,
+            "slope": 1.8490324002220004
+          },
+          "-1": {
+            "bands": [
+              {
+                "band_lower": 0.0,
+                "checked": false,
+                "events": 10,
+                "fails": false,
+                "matches": 4,
+                "mean_forecast": 0.0868519517191283,
+                "observed_minus_forecast": 0.6131480482808717,
+                "observed_rate": 0.7,
+                "z": 6.885016120603177
+              },
+              {
+                "band_lower": 0.1,
+                "checked": false,
+                "events": 4,
+                "fails": false,
+                "matches": 3,
+                "mean_forecast": 0.1815812537730373,
+                "observed_minus_forecast": 0.3184187462269627,
+                "observed_rate": 0.5,
+                "z": 1.651982088319852
+              },
+              {
+                "band_lower": 0.2,
+                "checked": false,
+                "events": 14,
+                "fails": false,
+                "matches": 10,
+                "mean_forecast": 0.2509040778568149,
+                "observed_minus_forecast": 0.17766735071461365,
+                "observed_rate": 0.42857142857142855,
+                "z": 1.5333774348367644
+              },
+              {
+                "band_lower": 0.3,
+                "checked": true,
+                "events": 54,
+                "fails": true,
+                "matches": 41,
+                "mean_forecast": 0.36559446988572347,
+                "observed_minus_forecast": 0.2269981227068691,
+                "observed_rate": 0.5925925925925926,
+                "z": 3.463664803791573
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 409,
+                "fails": false,
+                "matches": 314,
+                "mean_forecast": 0.46466081178714747,
+                "observed_minus_forecast": 0.002331853249527338,
+                "observed_rate": 0.4669926650366748,
+                "z": 0.09455409191516766
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 1376,
+                "fails": true,
+                "matches": 745,
+                "mean_forecast": 0.5556794441547297,
+                "observed_minus_forecast": -0.057859676712869235,
+                "observed_rate": 0.49781976744186046,
+                "z": 4.319414193684551
+              },
+              {
+                "band_lower": 0.6,
+                "checked": true,
+                "events": 1115,
+                "fails": true,
+                "matches": 400,
+                "mean_forecast": 0.6434386301079192,
+                "observed_minus_forecast": -0.05689154490612547,
+                "observed_rate": 0.5865470852017938,
+                "z": 3.96610721899214
+              },
+              {
+                "band_lower": 0.7,
+                "checked": true,
+                "events": 324,
+                "fails": true,
+                "matches": 97,
+                "mean_forecast": 0.7338023292882341,
+                "observed_minus_forecast": -0.06713566262156745,
+                "observed_rate": 0.6666666666666666,
+                "z": 2.734224159100205
+              },
+              {
+                "band_lower": 0.8,
+                "checked": false,
+                "events": 23,
+                "fails": false,
+                "matches": 9,
+                "mean_forecast": 0.8166351931278687,
+                "observed_minus_forecast": 0.009451763393870438,
+                "observed_rate": 0.8260869565217391,
+                "z": 0.1171398654088052
+              }
+            ],
+            "events": 3329,
+            "failing_bands": 4,
+            "matches": 1623,
+            "mean_forecast": 0.5868066767424507,
+            "observed_rate": 0.5443075998798438,
+            "slope": 0.5298652334579923
+          },
+          "-2": {
+            "bands": [
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 15,
+                "fails": false,
+                "matches": 12,
+                "mean_forecast": 0.36963038615432625,
+                "observed_minus_forecast": 0.09703628051234042,
+                "observed_rate": 0.4666666666666667,
+                "z": 0.7785711423707401
+              },
+              {
+                "band_lower": 0.4,
+                "checked": true,
+                "events": 80,
+                "fails": true,
+                "matches": 54,
+                "mean_forecast": 0.460024650285892,
+                "observed_minus_forecast": 0.08997534971410803,
+                "observed_rate": 0.55,
+                "z": 1.6146969231095907
+              },
+              {
+                "band_lower": 0.5,
+                "checked": true,
+                "events": 93,
+                "fails": true,
+                "matches": 44,
+                "mean_forecast": 0.5459615907745583,
+                "observed_minus_forecast": -0.10510137572079487,
+                "observed_rate": 0.44086021505376344,
+                "z": 2.035741045066714
+              },
+              {
+                "band_lower": 0.6,
+                "checked": false,
+                "events": 21,
+                "fails": false,
+                "matches": 9,
+                "mean_forecast": 0.6351105245678103,
+                "observed_minus_forecast": 0.22203233257504684,
+                "observed_rate": 0.8571428571428571,
+                "z": 2.1135890265024706
+              }
+            ],
+            "events": 209,
+            "failing_bands": 2,
+            "matches": 119,
+            "mean_forecast": 0.5093692668571492,
+            "observed_rate": 0.5263157894736842,
+            "slope": 0.35738072695693907
+          },
+          "-3": {
+            "bands": [
+              {
+                "band_lower": 0.3,
+                "checked": false,
+                "events": 3,
+                "fails": false,
+                "matches": 3,
+                "mean_forecast": 0.37995255308667514,
+                "observed_minus_forecast": -0.37995255308667514,
+                "observed_rate": 0.0,
+                "z": 1.355853757772773
+              }
+            ],
+            "events": 3,
+            "failing_bands": 0,
+            "matches": 3,
+            "mean_forecast": 0.37995255308667514,
+            "observed_rate": 0.0,
+            "slope": 4.0762524421811816e-14
+          }
+        },
+        "matches": 2362,
+        "mean_forecast": 0.6854663245679278,
+        "observed_rate": 0.67465681541497,
+        "passes": false,
+        "slope": 0.706508275597834,
+        "slope_in_range": false
+      }
+    }
+  },
+  "rule": "championship-ah-no-loss-v1",
+  "run": {
+    "counts": {
+      "matches": 2362,
+      "no_market_quote": 49
+    },
+    "coverage": {
+      "Championship:A:No valid totals-scaling bracket": 2,
+      "Championship:C:available": 2411,
+      "Championship:D:available": 2362,
+      "Championship:D_pow2:available": 2362,
+      "Championship:M:available": 2362,
+      "Championship:all:unresolved training team": 26,
+      "Championship:gap:residual 0.0314 above 0.03": 1,
+      "Championship:gap:residual 0.0346 above 0.03": 1,
+      "Championship:market:bet365 prices missing": 1,
+      "Championship:market:pinnacle prices missing": 48
+    },
+    "end_exclusive": "2026-12-10",
+    "folds": 90,
+    "sources": [
+      {
+        "path": "2122_E1.csv",
+        "rows": 552,
+        "sha256": "a181451be4801b9f838daf5f6aaf21e9f09d36042be9e6c15388e71001e772ea"
+      },
+      {
+        "path": "2223_E1.csv",
+        "rows": 552,
+        "sha256": "cd38ab0586ea8cb4d573c363ff70749117f116da5b2741e5b0ea37da05860b1b"
+      },
+      {
+        "path": "2324_E1.csv",
+        "rows": 552,
+        "sha256": "5737f6cc95c95092b28317f41d3123e2fb09345434efc1c84bbdf15830849ab3"
+      },
+      {
+        "path": "2425_E1.csv",
+        "rows": 552,
+        "sha256": "f34c340446c916374be66bdc2fb25b87ee7f2662712ca009653d03ac705535f9"
+      },
+      {
+        "path": "2526_E1.csv",
+        "rows": 552,
+        "sha256": "98954c319950f19158624b17a154ef1c56eb7b8d169ef317f28f06d11d0b9a74"
+      },
+      {
+        "path": "2627_E1.csv",
+        "rows": 240,
+        "sha256": "bfec0cdfcc53a7242c28dd1f58b18acde2799262c2688834b500da78ae3eb1db"
+      }
+    ]
+  }
+}

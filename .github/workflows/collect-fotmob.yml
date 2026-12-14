@@ -2,7 +2,7 @@ name: Collect FotMob research data
 
 # FotMob automated (Paul, 3 Dec 2026; docs/plan.md, Decisions, "FotMob automated (3 Dec 2026)"), reversing the
 # 30 Nov 2026 "manual only" decision. The schedule runs the weekly top-up: every finished match of the current season
-# of the ten competitions not stored yet, resumed from the league-season checkpoints, following FotMob's default
+# of the competitions in league_registry.py not stored yet, resumed from the league-season checkpoints, following FotMob's default
 # fixtures page into a new season (and trying the next season's page once every match of the current one is
 # played). Tuesdays 02:15 UTC: after the weekend's and Monday's matches, and well before the 05:45 forecast run.
 # Its request budget is 300 (Paul, 8 Dec 2026; was 150) unless the backlog needs more: then robots.txt, the fixture
@@ -42,7 +42,7 @@ on:
         type: string
         default: '5'
       leagues:
-        description: 'top-up: league keys, comma-separated, or all (default); collect-league: one league key (EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL, Eredivisie, PrimeiraLiga, SuperLig)'
+        description: 'top-up: league keys, comma-separated, or all (default); collect-league: one league key (EPL, LaLiga, Bundesliga, SerieA, Ligue1, UCL, UEL, Eredivisie, PrimeiraLiga, SuperLig, Championship)'
         type: string
         default: ''
       seasons:

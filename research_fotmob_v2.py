@@ -40,11 +40,15 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+import league_registry
 import research_xg as rx
 
 VERSION = 'research-fotmob-v2-phase10-v1'
 CANDIDATE = 'C6F2'
-LEAGUES = rx.LEAGUES
+LEAGUES = rx.LEAGUES  # the eight leagues of every offline Phase 9/10 study; never changes
+# Every domestic registry league: the leagues live C6S2 (research_no_loss_live) prices with these features. The
+# Championship (14 Dec 2026) joins live through this list only, so no offline study's rows change.
+LIVE_LEAGUES = league_registry.keys(league_registry.FOOTBALL_DATA_UK)
 SHRINK = rx.SHRINK  # 4, C6X's and C6F-xG's value
 MIN_SIDE_MATCHES = rx.MIN_SIDE_MATCHES  # 3
 MIN_MATCHES = rx.MIN_MATCHES  # 600
@@ -186,9 +190,9 @@ def match_values(match: dict) -> dict:
 
 def row_values(v2, league: str, home: str, away: str, day, referee: str | None, families=None) -> dict | None:
     """Every feature of one research row (both sides and the match), or None when either side is stale or the
-    league is not one of the eight. ``families`` limits the builder's families (None: all switched on); a family
-    left out gives missing values, never zeros."""
-    if league not in LEAGUES:
+    league is not a domestic registry league (LIVE_LEAGUES; offline studies pass only the eight of LEAGUES). ``families``
+    limits the builder's families (None: all switched on); a family left out gives missing values, never zeros."""
+    if league not in LIVE_LEAGUES:
         return None
     kw = {} if families is None else {'families': families}
     out = v2.match(home, away, league, rx.cutoff(day), referee=referee, **kw)

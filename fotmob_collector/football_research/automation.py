@@ -5,13 +5,13 @@ Nothing here makes a request. Both read what the collector already stored: the l
 (``<features_dir>/prematch/<yyyy-mm>.jsonl``). Settings live in ``fotmob_automation_config.json`` at the
 repository root.
 
-*Top-up budget.* The weekly top-up collects every finished match of the current season of the ten competitions
+*Top-up budget.* The weekly top-up collects every finished match of the current season of the competitions in league_registry.py
 that is not stored yet. Its budget is the configured default (300 since 8 Dec 2026) unless the backlog needs more:
 then robots.txt,
 the fixture pages and the missing matches, plus a margin for retries, never above the hard cap (600). The override
 is returned (and logged by the caller) so it is never silent.
 
-*Look-ahead freshness.* For every match of the ten competitions kicking off within the next ``hours`` (48), the
+*Look-ahead freshness.* For every match of the competitions in league_registry.py kicking off within the next ``hours`` (48), the
 latest capture taken before kickoff must be recent: at most ``capture_max_age_hours`` (12) old, or, for a kickoff
 within ``near_kickoff_hours`` (3), at most ``near_kickoff_max_age_hours`` (1) old unless it already shows a
 confirmed lineup. The matches come from the stored fixture lists and, so a fixture the lists miss is not missed,

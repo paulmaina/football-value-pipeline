@@ -67,7 +67,7 @@ class RegistryTests(OfflineQuotePolicyTestCase):
         # Archived policies keep their frozen view: only leagues added later are per-market there.
         self.assertEqual(conservative_bet_filter.PER_MARKET_APPROVAL_LEAGUES,
                          league_registry.shortlist_names() - league_registry.archived_league_approved_names())
-        self.assertEqual(conservative_bet_filter.PER_MARKET_APPROVAL_LEAGUES, frozenset({'Eredivisie', 'Primeira Liga', 'Super Lig'}))
+        self.assertEqual(conservative_bet_filter.PER_MARKET_APPROVAL_LEAGUES, frozenset({'Eredivisie', 'Primeira Liga', 'Super Lig', 'Championship'}))
         self.assertEqual(bbs_data.LEAGUES, {'EPL': 'epl', 'LaLiga': 'laliga', 'Bundesliga': 'bundesliga',
                                             'SerieA': 'serie_a', 'Ligue1': 'ligue1', 'UCL': 'cl'})
         self.assertEqual(set(bbs_data.DISPLAY_NAMES), set(bbs_data.LEAGUES))
@@ -97,7 +97,8 @@ class RegistryTests(OfflineQuotePolicyTestCase):
                          {'EPL': (47, 'premier-league'), 'LaLiga': (87, 'laliga'), 'Bundesliga': (54, 'bundesliga'),
                           'SerieA': (55, 'serie'), 'Ligue1': (53, 'ligue-1'), 'UCL': (42, 'champions-league'),
                           'UEL': (73, 'europa-league'), 'Eredivisie': (57, 'eredivisie'),
-                          'PrimeiraLiga': (61, 'liga-portugal'), 'SuperLig': (71, 'super-lig')})
+                          'PrimeiraLiga': (61, 'liga-portugal'), 'SuperLig': (71, 'super-lig'),
+                          'Championship': (48, 'championship')})  # confirmed 14 Dec 2026
         self.assertEqual({l.fotmob_season_format for l in league_registry.REGISTRY}, {league_registry.FOTMOB_SPLIT_YEAR})
         good = league_registry.REGISTRY
         cls = good[0].__class__

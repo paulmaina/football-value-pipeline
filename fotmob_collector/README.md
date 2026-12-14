@@ -120,7 +120,7 @@ The league's identity (`fotmob_id`, `fotmob_slug`, `fotmob_name`, season format)
 ### Weekly Top-up (current seasons)
 
 ```bash
-# The current season of all ten competitions: finished matches not yet stored, resuming from the checkpoints
+# The current season of all eleven competitions: finished matches not yet stored, resuming from the checkpoints
 python -m football_research.fotmob_research top-up
 # Only some competitions
 python -m football_research.fotmob_research top-up --leagues EPL,UCL
@@ -134,12 +134,12 @@ Reads each competition's current fixtures page (one request each; the stored lis
 python -m football_research.fotmob_research refresh-lookahead --lookahead-file ../football_output_v2/raw/all_leagues_predictions.csv
 ```
 
-Decides from what is stored, without a request, whether anything needs fetching: every match of the ten competitions kicking off in the next 48 hours (from the stored fixture lists, plus any forecast fixture no stored list matches, which makes it read every current list) needs a pre-kickoff capture made at most 12 hours ago, or, within 3 hours of kickoff, at most 1 hour ago or one that already has a confirmed lineup; every match that kicked off between 7 days and 150 minutes ago must be stored as finished. When everything is fresh it makes no request. Otherwise it runs `collect-upcoming` over the competitions it needs (fresh captures are skipped), then fetches the missing finished matches, within 300 requests and `--wall-clock-minutes` (30; both from `fotmob_automation_config.json`, raised from 150 and 10 on 8 Dec 2026): no new fetch starts after the cap. It writes a plan line, one progress line per fixtures page or match and a closing line to stderr. The forecast run calls it through `fotmob_refresh.py` (see "Automation").
+Decides from what is stored, without a request, whether anything needs fetching: every match of the eleven competitions kicking off in the next 48 hours (from the stored fixture lists, plus any forecast fixture no stored list matches, which makes it read every current list) needs a pre-kickoff capture made at most 12 hours ago, or, within 3 hours of kickoff, at most 1 hour ago or one that already has a confirmed lineup; every match that kicked off between 7 days and 150 minutes ago must be stored as finished. When everything is fresh it makes no request. Otherwise it runs `collect-upcoming` over the competitions it needs (fresh captures are skipped), then fetches the missing finished matches, within 300 requests and `--wall-clock-minutes` (30; both from `fotmob_automation_config.json`, raised from 150 and 10 on 8 Dec 2026): no new fetch starts after the cap. It writes a plan line, one progress line per fixtures page or match and a closing line to stderr. The forecast run calls it through `fotmob_refresh.py` (see "Automation").
 
 ### Collect Upcoming Matches (pre-kickoff captures)
 
 ```bash
-# Every match of the ten competitions kicking off within the next 48 hours (1 to 48; default 48)
+# Every match of the eleven competitions kicking off within the next 48 hours (1 to 48; default 48)
 python -m football_research.fotmob_research collect-upcoming --hours 48
 ```
 

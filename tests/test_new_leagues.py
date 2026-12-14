@@ -66,8 +66,9 @@ class NewLeagueRegistryTests(OfflineQuotePolicyTestCase):
     def test_every_league_shares_the_unchanged_odds_request_budget(self):
         from goal_market_validation import distribute_event_odds_budget
         budget = distribute_event_odds_budget(list(league_registry.LEAGUES), 24)
-        self.assertEqual(budget, {'EPL': 3, 'LaLiga': 3, 'Bundesliga': 3, 'SerieA': 3, 'Ligue1': 2, 'UCL': 2,
-                                  'UEL': 2, 'Eredivisie': 2, 'PrimeiraLiga': 2, 'SuperLig': 2})
+        # Eleven leagues since the Championship (14 Dec 2026): ranked mode only; live runs use 'all' coverage.
+        self.assertEqual(budget, {'EPL': 3, 'LaLiga': 3, 'Bundesliga': 2, 'SerieA': 2, 'Ligue1': 2, 'UCL': 2,
+                                  'UEL': 2, 'Eredivisie': 2, 'PrimeiraLiga': 2, 'SuperLig': 2, 'Championship': 2})
         self.assertEqual(sum(budget.values()), 24)
 
     def test_t1_results_do_not_require_a_football_data_org_competition(self):

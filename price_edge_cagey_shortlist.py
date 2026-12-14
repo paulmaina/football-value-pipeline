@@ -126,7 +126,7 @@ CONFIG = Path(__file__).with_name('cagey_correction_config.json')
 SWITCHES = ('cagey_correction_enabled', 'cagey_tier_enabled')
 # Everything a replay needs from a run's summary to reproduce its selection.
 REPLAY_SETTINGS = (*SWITCHES, 'cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets',
-                   'cagey_correction_live', 'cagey_corrections', v27.TOTALS_FALLBACK_SETTING)
+                   'cagey_correction_live', 'cagey_corrections', v27.TOTALS_FALLBACK_SETTING, 'excluded_leagues')
 # Rules the live config must state (load_settings). Each has a default for replaying old run summaries, which in
 # the live config would silently bring back an older rule (cagey_correction_live: D everywhere, undoing D_pow2).
 LIVE_REQUIRED = ('cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets', 'cagey_correction_live',
@@ -370,6 +370,9 @@ def load_settings(path: Optional[Path] = None) -> Dict[str, object]:
                     cagey_corrections=data.get('cagey_corrections'))
     # The totals-line fallback switch (price_edge_shortlist.fallback_totals); off unless Paul switches it on.
     settings[v27.TOTALS_FALLBACK_SETTING] = v27.recorded_totals_fallback(data)
+    # Leagues their own release gate keeps out of the lists (league_shortlists.py, championship_config.json).
+    import league_shortlists
+    settings[league_shortlists.SETTING] = league_shortlists.configured()
     # Refuse a bad switch or pairing when the config is read, not halfway through a run.
     correction_models(settings, nm.load(data['model_version']))
     return settings
@@ -1130,8 +1133,12 @@ def build_shortlist(predictions: pd.DataFrame, as_of, market_reliability=None, e
     lookahead = (shortlist_window.DEFAULT_HOURS if settings is None
                  else settings.get('shortlist_lookahead_hours', shortlist_window.LEGACY_HOURS))
     settings = settings if settings is not None else load_settings()
+    import league_shortlists  # an excluded league's forecasts never reach selection (league_shortlists.py)
+    every = predictions
+    predictions = league_shortlists.apply(predictions, settings)
     with shortlist_window.scope(lookahead), v27.totals_fallback_scope(v27.recorded_totals_fallback(settings)):
-        return _build_shortlist(predictions, as_of, market_reliability, execution_policy, settings, model, monitor)
+        result = _build_shortlist(predictions, as_of, market_reliability, execution_policy, settings, model, monitor)
+    return league_shortlists.count_fixtures(result, every, predictions)
 
 
 def totals_line_counts(decisions: pd.DataFrame) -> Dict[str, int]:
@@ -1332,6 +1339,9 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
             tier['rule'] += '; configured excluded markets are rejected before selection'
         for market in exclusions:
             tier.get('probability_basis_by_market', {}).pop(market, None)
+    import league_shortlists
+    if league_shortlists.recorded(settings):  # recorded only when a league is excluded, so other runs are unchanged
+        summary[league_shortlists.SETTING] = league_shortlists.recorded(settings)
     if settings['cagey_tier_enabled'] and tier_rule(settings) in EXPANDED_RULES:
         from shortlist_schema import harmonize
         selected = harmonize(selected, 'value', value_rule(settings))

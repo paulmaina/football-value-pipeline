@@ -20,6 +20,8 @@ from test_price_edge_shortlist import ah_pair
 from test_graded_candidates import sample_report
 from forecast_fixtures import history,tuning,ToyModel
 from workflow_checks import raw_check,report_check
+import league_registry
+import league_shortlists
 
 
 class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
@@ -108,7 +110,10 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 self.assertEqual(json.loads((raw/'master_shortlist_summary.json').read_text()),
                                  summary['master_shortlist'])
                 # A negative edge and missing optional research do not block nominations.
-                self.assertEqual(len(picks_live), min(15, len(keys)))
+                # Leagues their release gate keeps out of the lists (league_shortlists.py) give no master pick.
+                listed = [k for k in keys if league_registry.get(k).name not in league_shortlists.configured()]
+                self.assertEqual(len(picks_live), min(15, len(listed)))
+                self.assertFalse(set(picks_live.league) & set(league_shortlists.configured()))
                 for shadow in ('master_shortlist_new.csv', 'master_shortlist_strong.csv'):
                     self.assertFalse((raw/shadow).exists())
                 self.assertFalse((raw/'master_shortlist_old.csv').exists())
@@ -131,15 +136,15 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 tagged_rows=pd.read_csv(snapshot)
             self.assertEqual(data['status'],'VERIFIED_WITH_WARNINGS')
             self.assertIn('UCL training/source health: DOWNLOAD_NOT_VERIFIED',data['warnings'])
-            # v27 has no cap: every toy fixture with a qualifying price gets one pick.
-            self.assertEqual(len(picks),len(keys))
+            # v27 has no cap: every toy fixture with a qualifying price gets one pick (excluded leagues: none).
+            self.assertEqual(len(picks),len(listed))
             self.assertEqual(picks.selection_tier.unique().tolist(),['STRICT'])
-            self.assertEqual(tracking['frozen_picks'],len(keys))
+            self.assertEqual(tracking['frozen_picks'],len(listed))
             self.assertFalse(tracking['stop_review'])
             self.assertTrue(tagged_rows.high_draw.all())  # Pinnacle draw 27.6%
             self.assertGreater(tracking['tagged_candidates']['frozen'],0)
             # Leagues without a verified-results source (Super Lig) stay ungraded.
-            settled = [k for k in keys if LEAGUES[k].football_data_org_code]
+            settled = [k for k in listed if LEAGUES[k].football_data_org_code]
             self.assertEqual(data['shortlist']['graded'],len(settled))
             self.assertEqual(len(data['training_end_dates']),len(keys))
             # Retired experiments (archive/) are no longer generated, captured or reviewed.

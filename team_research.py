@@ -98,6 +98,7 @@ ESPN = 'https://site.api.espn.com/apis/site/v2/sports/soccer/'
 LEAGUES = {'Premier League': 'eng.1', 'La Liga': 'esp.1', 'Bundesliga': 'ger.1',
            'Serie A': 'ita.1', 'Ligue 1': 'fra.1', 'Eredivisie': 'ned.1',
            'Primeira Liga': 'por.1', 'Super Lig': 'tur.1', 'Süper Lig': 'tur.1',
+           'Championship': 'eng.2',
            'UEFA Champions League': 'uefa.champions', 'UEFA Europa League': 'uefa.europa'}
 CATEGORIES = ('form', 'venue_splits', 'xg', 'availability', 'lineups', 'rotation',
               'h2h', 'tactics', 'motivation', 'rivalry', 'weather', 'travel')

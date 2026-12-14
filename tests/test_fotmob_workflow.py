@@ -135,7 +135,7 @@ class RunArgsTests(unittest.TestCase):
 
     def test_league_keys_are_the_registry_leagues_with_a_fotmob_page(self):
         self.assertEqual(fotmob_run_args.league_keys('all', allow_all=True), list(league_registry.fotmob_leagues()))
-        self.assertEqual(len(league_registry.fotmob_leagues()), 10)
+        self.assertEqual(len(league_registry.fotmob_leagues()), 11)
 
     def test_coverage_profile_defaults_by_command(self):
         expected = {'collect-fixture': ('current', True), 'top-up': ('backfill', True),

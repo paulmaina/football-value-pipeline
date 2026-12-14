@@ -153,7 +153,7 @@ def is_domestic_v5(row: Mapping, context: Mapping) -> bool:
     import fotmob_features as ff
     from team_research import C6_VERSIONS
     key = ff._league_keys_by_name().get(str(row.get('league') or '').casefold())
-    return (context.get('version') in C6_VERSIONS and key in rf.LEAGUES and bool(context.get('c6_fit'))
+    return (context.get('version') in C6_VERSIONS and key in rf.LIVE_LEAGUES and bool(context.get('c6_fit'))
             and bool(context.get('goal_rates')) and bool(context.get('margin_distribution')))
 
 

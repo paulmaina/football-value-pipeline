@@ -12,7 +12,7 @@ fixtures that kick off within it are fetched first.
 collect-upcoming fetches every match of our competitions kicking off within the next 1 to MAX_HOURS hours (the
 limit input) and writes its absence and lineup lists to the prematch captures, within the same budget. top-up (the
 weekly schedule's command, FotMob automated, 3 Dec 2026) collects every finished match of the current season of the
-ten competitions not stored yet; it sets its own request budget from fotmob_automation_config.json (the default,
+competitions in league_registry.py not stored yet; it sets its own request budget from fotmob_automation_config.json (the default,
 raised to what the backlog needs under the hard cap), so no --max-requests is passed to it. A scheduled run that
 meets the cool-down waits it out (FOTMOB_WAIT_COOL_DOWN=true) instead of failing.
 
