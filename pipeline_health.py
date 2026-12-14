@@ -170,6 +170,18 @@ def line_history_coverage(root, clock):
     return line_history.coverage(folder, line_history.usage_records(folder), clock)
 
 
+def clv_coverage(root, clock):
+    """CLV coverage (15 Dec 2026; report only): the share of graded master, cagey, research and Lucky picks with a real
+    Pinnacle close, as this review's closing-line value scoreboard wrote it (clv_scoreboard.coverage). NOT_COMPUTED when
+    the scoreboard holds no figures from this review."""
+    from clv_scoreboard import OUTPUT_DIR
+    data = read(root/OUTPUT_DIR/'summary.json', {}) or {}
+    block = data.get('coverage')
+    if not block or block.get('reviewed_at_utc') != clock.isoformat():
+        return {'status': 'NOT_COMPUTED', 'message': 'CLV coverage: not computed in this review.'}
+    return {'status': 'OK', **block}
+
+
 def write_report(root, metrics, clock):
     """Keep one reviewed observation per UTC day; never reinterpret old snapshots."""
     from performance_tracking import write_json, snapshots
@@ -201,6 +213,7 @@ def write_report(root, metrics, clock):
     data['closing_odds']=read(output/'closing_odds/summary.json',{})
     data['closing_coverage'] = closing_coverage(root, clock)
     data['line_history_coverage'] = line_history_coverage(root, clock)
+    data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     # Full experiment summaries stay in pipeline_health.json; repeating them daily dominated the history size.
     observation = {k:v for k,v in data.items() if k not in ('snapshot_capture_history', 'experimental_reports')}
@@ -223,6 +236,7 @@ def write_report(root, metrics, clock):
     lines += ['', (f"**{coverage['status']}**: " if coverage['low'] else 'Closing coverage: ')+coverage['message']]
     from line_history import coverage_line
     lines += ['', coverage_line(data['line_history_coverage'])]
+    lines += ['', 'CLV coverage (real Pinnacle closes): ' + data['clv_coverage']['message']]
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
         'Daily observations: [health_history.json](health_history.json). Frozen forecast health: [pipeline_health.json](pipeline_health.json).', '',

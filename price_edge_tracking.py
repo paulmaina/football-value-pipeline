@@ -1317,6 +1317,17 @@ def list_headlines(root: Path, clock, frames: Dict[str, pd.DataFrame]) -> Dict[s
     return out
 
 
+def clv_scoreboard_summary(root: Path, archive, observations: List[dict], lists: Dict[str, pd.DataFrame],
+                           clock) -> dict:
+    """The closing-line value scoreboard (clv_scoreboard.py; reporting only). Never fails the review: an error is
+    reported in its section."""
+    try:
+        import clv_scoreboard
+        return clv_scoreboard.build(root, archive, observations, lists, clock)
+    except Exception as exc:  # noqa: BLE001 - a report section, never a failed review
+        return {'unavailable': f'{type(exc).__name__}: {exc}'}
+
+
 def review(root: Path, archive, records: List[dict], clock, active_rule: Optional[str] = None) -> dict:
     """Write performance/price_edge_v27/{summary.json, picks.csv, tagged_candidates.csv, report.md}."""
     from performance_tracking import frozen_rows, write_json
@@ -1414,6 +1425,11 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                                                            'master': new_master}),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
+        # Closing-line value scoreboard (15 Dec 2026; reporting only): every graded pick of the four lists against
+        # Pinnacle's close on the same line (closing collector, then line history); its own files in
+        # performance/clv_scoreboard/.
+        'clv_scoreboard': clv_scoreboard_summary(root, archive, observations, {
+            'master': new_master, 'cagey tier': tier, 'research list': graded, 'Lucky_Picks': lucky}, clock),
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1737,6 +1753,9 @@ def report(summary: dict) -> str:
         lines += [f"Closing coverage: {coverage['message']}"
                   + ''.join(f" {name}: {part['with_close']} of {part['graded']}."
                             for name, part in coverage['lists'].items() if part['graded']), '']
+    if summary.get('clv_scoreboard'):  # the CLV scoreboard (15 Dec 2026; report only)
+        from clv_scoreboard import report_lines as scoreboard_lines
+        lines += scoreboard_lines(summary['clv_scoreboard'])
     if 'recommendation_history' in summary:
         info=summary['recommendation_history']
         lines += ['## Recommendation history and placed bets', '', info['note'], '',
