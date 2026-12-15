@@ -71,7 +71,7 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 241 | 5 | +0.00271 | -0.00026 to +0.00680 | not triggered |
+| 239 | 5 | +0.00296 | -0.00012 to +0.00680 | not triggered |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 

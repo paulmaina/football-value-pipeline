@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 423 graded picks with mean CLV -1.84% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-15T08:24:11.203764+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-15T10:28:08.610593+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.84% ± 0.36% (n=423). **Flat-stake profit per bet:** -1.23% ± 4.67% (n=863).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -248,12 +248,23 @@ By labels:
 
 ## Lucky_Picks (display only)
 
-Six picks drawn at random from each run's master (4 Asian handicap, 2 home win / away win / 1X / X2; lucky-picks-v1), graded as the master, from runs since 2026-12-09. Display only: the master is unchanged.
+Each run's six Lucky_Picks, graded as the master, from runs since 2026-12-09, each run under the rule it drew by (since 15 Dec 2026 lucky-picks-v4: research agreement first, by tier below; before it, six at random from the master). Display only: the master is unchanged.
 
 | list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |
 |---|---|---|---|---|---|
 | Lucky_Picks | 59 | 79.7% | 69.5% | +1.65% ± 13.63% (n=59) | -1.48% ± 0.73% (n=57) |
 | master, same runs | 70 | 81.4% | 74.3% | +5.94% ± 12.49% (n=70) | -1.28% ± 0.59% (n=68) |
+
+### Lucky_Picks by tier (lucky-picks-v4, since 15 Dec 2026; report only)
+
+A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed). 0 graded "both agree" and 0 graded "cagey-backed" picks (review at 150 each).
+
+| picks | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
+|---|---|---|---|---|---|---|---|
+| both agree | 0 | 0 | — | — | — | — | — |
+| cagey-backed | 0 | 0 | — | — | — | — | — |
+| research fill | 0 | 0 | — | — | — | — | — |
+| master's other picks | 0 | 0 | — | — | — | — | — |
 
 ## Championship (included since 14 Dec 2026; report only)
 
@@ -341,8 +352,23 @@ Value-list advisory stakes on 417 picks: C6S2 170.00 units (268 staked), C6 repl
 
 ## Heads-up vs losses
 
-Graded master picks with a heads-up: 146 (closes known for 105). Status: **collecting** (146 of 300 graded picks).
-Bar (declared 30 Nov 2026, before any heads-up pick was graded): a proven warning sign needs at least 300 graded master picks in total, at least 40 in the flagged group, actual minus expected losses with a 95% interval (whole kickoff weeks resampled) entirely above zero, and actual minus expected above zero in both halves of the sample split by kickoff date.
+Graded master picks with a heads-up: 146 (closes known for 105). Status: **collecting** (125 of 685 graded Asian handicap picks).
+
+Running effect of each component beyond the cagey probability (Asian handicap picks only):
+
+| component | graded picks / target | with input | against / for | effect, points | 95% interval | own need for 8 points |
+|---|---|---|---|---|---|---|
+| Overall red / green | 125 / 685 | 125 | 24 / 23 | -7.7 | -27.6 to +5.8 | 685 |
+| Price movement | 125 / 685 | 99 | 13 / 15 | +9.1 | -7.0 to +16.5 | 1090 |
+| Rest / congestion | 125 / 685 | 95 | 15 / 8 | +0.8 | -26.0 to +13.8 | 1423 |
+| Table stakes | 125 / 685 | 125 | 0 / 0 | too few flags | n/a | 1214 |
+| Absences | 64 / 685 | 61 | 18 / 13 | -3.0 | -25.1 to +10.3 | 528 |
+| Research gap (since 15 Dec 2026, A2) | 0 / 685 | 0 | 0 / 0 | too few flags | n/a | 944 |
+
+Effect: change in no-loss for one step of the flag (against, neither, for) at the same cagey probability; plus means the flag points the right way. No effect is shown below 10 flagged picks. The target is what an 8-point red / green effect needs at 80% power; most single components need more (last column), and a flag tested on one side only needs two to three times as many. Intervals are per row and looked at every week, so one can clear zero by chance before the review. FotMob facts count in the overall row and have their own tables below.
+
+Losses by group, every graded pick with a heads-up (research gap: since the A2 release only).
+Bar (declared 30 Nov 2026, before any heads-up pick was graded; its 300-pick minimum replaced by the review target on 15 Dec 2026): from 685 graded Asian handicap picks, a group is a proven warning sign with at least 40 flagged picks, actual minus expected losses with a 95% interval (whole kickoff weeks resampled) entirely above zero, and actual minus expected above zero in both halves of the sample split by kickoff date.
 Expected losses: 1 - the cagey no-loss probability (Pinnacle stand-in where the cagey view is missing); riskier groups are supposed to lose more, so only actual minus expected counts. Many facts are tested at once, so one can pass by chance. A fact that passes becomes a candidate rule for Paul's decision through the release gate; nothing changes automatically.
 
 Verdicts:
@@ -414,15 +440,15 @@ Against: research:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| research against the pick | 30 | 4 | 6.6 | -2.6 | -7.6 to +1.7 | -3.7 / +1.1 | collecting |
-| the rest | 116 | 18 | 26.1 | -8.1 | -11.9 to -2.4 | -4.0 / -4.1 | collecting |
+| research against the pick | 0 | 0 | 0.0 | +0.0 | n/a | +0.0 / +0.0 | collecting |
+| the rest | 0 | 0 | 0.0 | +0.0 | n/a | +0.0 / +0.0 | collecting |
 
 For: research:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| research for the pick | 13 | 3 | 3.7 | -0.7 | -1.6 to +0.2 | -0.8 / +0.1 | collecting |
-| the rest | 133 | 19 | 29.0 | -10.0 | -17.1 to -0.7 | -6.9 / -3.1 | collecting |
+| research for the pick | 0 | 0 | 0.0 | +0.0 | n/a | +0.0 / +0.0 | collecting |
+| the rest | 0 | 0 | 0.0 | +0.0 | n/a | +0.0 / +0.0 | collecting |
 
 Against: absences:
 
