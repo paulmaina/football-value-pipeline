@@ -10,16 +10,17 @@ name: Line history
 on:
   schedule:
     # Backup starts only: GitHub drops most scheduled starts (3 recording runs from 9 to 13 Dec 2026), so a run that
-    # ends with the next hour inside a window starts that hour's run itself (the relay, below).
+    # ends with the next hour inside a window, or with a window opening within 24 hours, starts the next run itself (the
+    # relay, below). The forecast and closing-odds workflows start one too when none is active (line_history.py start).
     - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
       relay_of:
-        description: 'Set by the workflow: the run that started this one for the next hour slot (the relay).'
+        description: 'Set by the workflow: the run that started this one (the relay). Records only inside a window.'
         required: false
         default: ''
       relay_at:
-        description: 'Set by the workflow: the hour slot (UTC, ISO 8601) a relay run waits for before planning.'
+        description: 'Set by the workflow: the time (UTC, ISO 8601) a relay run waits for before planning.'
         required: false
         default: ''
       retry_of:
@@ -42,11 +43,12 @@ jobs:
   record:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    # A relay run waits up to 70 minutes for its hour, then records (one request pair) and publishes.
+    # A relay run waits up to 70 minutes, then records (one request pair) and publishes, or, before the window opens,
+    # makes no request and starts the next waiting hop.
     timeout-minutes: 90
     steps:
       # Before the checkout, so the run plans and budgets from main as it stands at its hour.
-      - name: Wait for the relay's hour slot
+      - name: Wait for the relay's hour slot or the end of a waiting hop
         if: inputs.relay_at
         env:
           RELAY_AT: ${{ inputs.relay_at }}
@@ -82,14 +84,15 @@ jobs:
           PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
           PINNODDS_API_KEY: ${{ secrets.PINNODDS_API_KEY }}
         run: python -u line_history.py record --publish
-      # The relay: every run that ends with the next hour inside a window starts that hour's run, except a failed run
+      # The relay: every run (schedule, dispatch or relay) that ends with the next hour inside a window, or with the next
+      # window opening within 24 hours (a waiting hop of at most 70 minutes), starts the next run, except a failed run
       # that is about to be retried (the retry carries the relay on). A newer pending run replaces an older one in the
       # concurrency group, so the relay never doubles.
-      - name: Check whether the next hour lies inside a window
+      - name: Check whether a window is open next hour or opens within 24 hours
         id: relay
         if: ${{ !cancelled() && !(failure() && !inputs.retry_of) }}
         run: python line_history.py relay
-      - name: Start the next hour's run
+      - name: Start the next run
         if: ${{ !cancelled() && steps.relay.outputs.relay == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,4 +1,4 @@
-"""Generate, capture and review scheduled forecasts on fresh main; safe push retries."""
+"""Generate, capture and review scheduled forecasts on fresh main; a lost push race is rebased (forecast_push.py)."""
 import argparse
 from datetime import datetime,timezone
 import json
@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 
+import forecast_push
 import league_registry
 import model_activity
 import odds_api_usage
@@ -75,25 +76,27 @@ def append_records(work,records):
     return str(odds_api_usage.LOG)
 
 
-def commit_usage_only(work,records,message):
-    """Commit just the usage log on a run that publishes nothing else."""
+def commit_usage_only(work,base,records,message):
+    """Commit and push just the usage log on a run that publishes nothing else."""
     git(work,'add','--',append_records(work,records))
-    if git(work,'diff','--cached','--quiet',check=False).returncode==0:return True
+    if git(work,'diff','--cached','--quiet',check=False).returncode==0:return
     git(work,*BOT,'commit','-m',message)
-    return git(work,'push','origin','HEAD:main',check=False).returncode==0
+    forecast_push.land(work,base)
 
 
-def commit_activity_only(work):
-    """Commit and push just the model activity log when it is the run's only change. None: nothing to commit;
-    otherwise whether the push landed."""
-    if not (work/model_activity.LOG).exists():return None
+def commit_activity_only(work,base):
+    """Commit and push just the model activity log when it is the run's only change."""
+    if not (work/model_activity.LOG).exists():return
     git(work,'add','--',model_activity.LOG.as_posix())
-    if git(work,'diff','--cached','--quiet',check=False).returncode==0:return None
+    if git(work,'diff','--cached','--quiet',check=False).returncode==0:return
     git(work,*BOT,'commit','-m','Record model activity (forecasts unchanged) [skip ci]')
-    return git(work,'push','origin','HEAD:main',check=False).returncode==0
+    forecast_push.land(work,base)
 
 
 def publish(repo,attempts=3,runner=None):
+    """Generate and publish one forecast run. A push that loses a race to another workflow is rebased onto the latest
+    main and retried (forecast_push.land, up to 10 minutes); only when main changed something the forecast rests on is
+    the forecast generated again, at most `attempts` times in all."""
     runner=runner or subprocess.run;repo=repo.resolve()
     # Every attempt spends credits, so every attempt's usage is logged once a push lands.
     records=[]
@@ -115,7 +118,8 @@ def publish(repo,attempts=3,runner=None):
                         records.append(usage_record(outcome,attempt,work));report(outcome,records[-1])
                     if outcome is not None and outcome.get('status')==odds_api_usage.CREDITS_EXHAUSTED:
                         # Keep the balances visible on main, then stop with one line.
-                        commit_usage_only(work,records,'Record Odds API usage (credits exhausted)')
+                        try:commit_usage_only(work,base,records,'Record Odds API usage (credits exhausted)')
+                        except RuntimeError as error:print(f'::warning::Usage log not published: {error}',flush=True)
                         raise ForecastStopped(odds_api_usage.EXHAUSTED_MESSAGE) from None
                     raise
                 outcome=read_outcome(outcome_path)
@@ -123,8 +127,7 @@ def publish(repo,attempts=3,runner=None):
                     records.append(usage_record(outcome,attempt,work));report(outcome,records[-1])
                     if outcome.get('status')==odds_api_usage.NO_FIXTURES:
                         # Not an error: nothing to forecast, nothing to capture.
-                        if commit_usage_only(work,records,'Record Odds API usage (no fixtures)'):return outcome
-                        print('Main advanced; record usage on latest main.',flush=True);continue
+                        commit_usage_only(work,base,records,'Record Odds API usage (no fixtures)');return outcome
                 runner([sys.executable,'workflow_checks.py','raw'],cwd=work,check=True)
                 runner([sys.executable,'format_football_output.py'],cwd=work,check=True)
                 # Narrow-margin report: read-only over raw/, written to readable/ (committed with the review).
@@ -141,9 +144,7 @@ def publish(repo,attempts=3,runner=None):
                     git(work,'add','--',*[str(p.relative_to(work)) for p in training])
                 if git(work,'diff','--cached','--quiet',check=False).returncode==0:
                     # Forecasts unchanged: an activity-only change (switch, stale fit, ...) is still published alone.
-                    pushed=commit_activity_only(work)
-                    if pushed is not False:return outcome
-                    print('Main advanced; record model activity on latest main.',flush=True);continue
+                    commit_activity_only(work,base);return outcome
                 git(work,*BOT,'commit','-m','Generate automated pre-match forecasts')
                 # Capture forecast commit before review output is committed. Token pushes do not trigger other workflows.
                 sha=git(work,'rev-parse','HEAD').stdout.strip()
@@ -160,9 +161,10 @@ def publish(repo,attempts=3,runner=None):
                     git(work,'add','--all','--',*[f'football_output_v2/raw/prediction_runs/{run}' for run in pruned])
                 if git(work,'diff','--cached','--quiet',check=False).returncode:
                     git(work,*BOT,'commit','-m','Capture and grade automated forecasts')
-                pushed=git(work,'push','origin','HEAD:main',check=False)
-                if pushed.returncode==0:return outcome
-                print('Main advanced; regenerate forecasts on latest main. No rebase or force push.',flush=True)
+                forecast_push.land(work,base)
+                return outcome
+            except forecast_push.Overlap as overlap:
+                print(f'{overlap}; generate the forecasts again on latest main. No force push.',flush=True)
             finally:git(repo,'worktree','remove','--force',str(work),check=False)
     raise RuntimeError('Scheduled forecast push did not succeed after retries')
 

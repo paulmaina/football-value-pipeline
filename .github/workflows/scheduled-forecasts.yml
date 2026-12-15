@@ -72,6 +72,9 @@ jobs:
           retention-days: 14
 
   collect:
+    permissions:
+      contents: write
+      actions: write  # the FotMob job's state, and starting a line-history run (line_history.py start)
     runs-on: ubuntu-latest
     timeout-minutes: 150
     env:
@@ -123,6 +126,18 @@ jobs:
         id: publish
         if: steps.credentials.outputs.ready == 'true'
         run: python publish_scheduled_forecasts.py
+      # The run's new kickoffs are on main, not in this checkout, so main is fetched first.
+      # Line history (recording only): start its chain when a window is open or opens within 24 hours and no
+      # line-history run is queued, waiting or running. Never fails this run; makes no provider request.
+      - name: Start the line history when a window is near
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --depth=1 origin main
+          git checkout --force --detach FETCH_HEAD
+          python line_history.py start
       # After everything is published: a live forecast on a stale research fit (C6 or CE3n) ends the run red, so
       # GitHub emails the failure. The forecasts above are already on main (Paul, 23 Nov 2026).
       - name: Fail the run when a live forecast used a stale research fit

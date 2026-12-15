@@ -326,8 +326,8 @@ window: from 8 hours before the day's first kickoff (`hours_before_first_kickoff
 (`line_history.day_windows`). A window's hour slots are the UTC hours that overlap it: a window opening at 02:30 has
 the 02:00 slot, one whose last kickoff is 20:30 has the 20:00 slot, one ending at 20:00 ends with the 19:00 slot; a
 start after the last kickoff records nothing. Windows come from the fixtures the recorder tracks (`tracked.json`) and
-the latest forecast run's kickoffs (so a fixture not yet seen still opens a window); a day without fixtures has no
-runs. The plan step (`line_history.py plan`, standard library only, before Python or any dependency is set up)
+the latest forecast run's kickoffs (so a fixture not yet seen still opens a window); a day without fixtures records
+nothing. The plan step (`line_history.py plan`, standard library only, before Python or any dependency is set up)
 decides; a plain manual start always records. A fixture's recorded opening price is its price in the first window
 after it reached Pinnacle's board within the 7-day look-ahead, not Pinnacle's true open.
 
@@ -335,13 +335,31 @@ after it reached Pinnacle's board within the 7-day look-ahead, not Pinnacle's tr
 three line-history runs recorded, against about 60 expected hours. So the workflow carries the closing collector's
 relay (#314): every run that ends with the next hour inside a window (`line_history.py relay`, `next_relay`) starts
 that hour's run itself (`workflow_dispatch` with `relay_of` and `relay_at`), and the new run waits for its hour (at
-most 70 minutes) before it checks out main, so it plans and budgets from main as it stands then. A start in the hour
-before a window opens starts the chain too. The hourly cron stays as a backup. A failed run (no board from either kit
+most 70 minutes) before it checks out main, so it plans and budgets from main as it stands then. The hourly cron stays
+as a backup. A failed run (no board from either kit
 provider, a publication failure) is retried once (`retry_of`); a failed run that is retried does not relay (its retry
 does), and a retry is never retried. No hour is recorded twice: the concurrency group `line-history` runs one at a time
 (a newer pending start replaces an older one, so the relay never doubles), and a start whose hour slot already holds a
 recorded snapshot (a `RECORDED` line-history line in the usage log) is skipped before any request, as a scheduled
 backup after a relay run, or a retry of a run that failed after recording, is. A missed snapshot is never filled in.
+
+**Starting a window** (15 Dec 2026). That relay could only continue a window, so a window still needed a scheduled start
+inside it or in the hour before: 3 of 52 expected snapshots were recorded in the four windows of 11 to 14 Dec, none on
+14 Dec. Now any run (schedule, dispatch or relay) that ends with the next window opening within 24 hours starts a
+**waiting hop**: a relay run that waits until the window's first hour slot, at most 70 minutes, then checks out main and,
+while the window is still closed, records nothing (no dependency installed, no provider request) and starts the next hop.
+At the first hour slot it records and the hourly relay carries on to the last kickoff; after it, the chain hops on to the
+next day's window when that opens within 24 hours, else it ends. The forecast run (after publishing) and the closing-odds
+run (before its standby) also call `line_history.py start`: it dispatches one line-history run when a window is open or
+opens within 24 hours and no line-history run is queued, waiting or running. It is sent as a relay, so outside a window it
+only hands off, and a GitHub fault there is a warning, never a failed forecast or closing run. A plain manual start, which
+always records, waits for the running hop to end.
+
+**Actions minutes.** A waiting run holds a runner, so a chain costs wall-clock time: at most 1,440 runner minutes on a
+match day (60 an hour, waiting or recording) plus up to 1,440 for the 24 hours before the first window. Standard runners
+are free for this public repository; on a private one this would be the cost to look at first. Dry run on the kickoffs
+tracked on 15 Dec 2026: the 18 Dec window (opens 09:30 UTC, first slot 09:00) is started by any run from 17 Dec 09:30 on,
+and all 11 slots of 18 Dec and 16 of 19 Dec record: 870 minutes on 17 Dec, 1,440 on 18 Dec, 1,141 on 19 Dec.
 
 **Coverage.** Each recording run adds the windows closed by then to `line_history/coverage_log.jsonl` (one line per
 UTC day: window, expected hourly snapshots from the recorder's first run on, recorded, missing slots; a logged day is

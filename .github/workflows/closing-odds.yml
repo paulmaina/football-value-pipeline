@@ -25,7 +25,8 @@ on:
 
 permissions:
   contents: write
-  # Only to start the next closing-odds run (relay) or the one retry; GITHUB_TOKEN dispatches do start runs.
+  # Only to start the next closing-odds run (relay), the one retry or a line-history run; GITHUB_TOKEN dispatches do
+  # start runs.
   actions: write
 
 concurrency:
@@ -55,6 +56,14 @@ jobs:
           THE_ODDS_API_KEY_FALLBACK_1: ${{ secrets.THE_ODDS_API_KEY_FALLBACK_1 }}
           THE_ODDS_API_KEY_FALLBACK_2: ${{ secrets.THE_ODDS_API_KEY_FALLBACK_2 }}
         run: python github_closing_odds.py plan --standby-hours 5 --lookahead-hours 24
+      # Line history (recording only), before the 5-hour standby: start its chain when a window is open or opens within
+      # 24 hours and no line-history run is queued, waiting or running. Never fails this run; no provider request.
+      - name: Start the line history when a window is near
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python line_history.py start
       - uses: actions/setup-python@v7
         if: steps.plan.outputs.ready == 'true'
         with:
