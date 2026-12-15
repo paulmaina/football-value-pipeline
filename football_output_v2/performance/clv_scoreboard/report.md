@@ -1,6 +1,6 @@
 # Closing-line value scoreboard
 
-Reviewed 2026-12-15T00:13:47.459061+00:00 (clv-scoreboard-v1).
+Reviewed 2026-12-15T03:58:27.061293+00:00 (clv-scoreboard-v1).
 
 Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. CLV = price taken x Pinnacle margin-free close probability - 1 (power method). Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 3 weeks. 1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 435 of 443 graded picks kicking off in the 7 days to 2026-12-15 have a real Pinnacle close (98%).
 
