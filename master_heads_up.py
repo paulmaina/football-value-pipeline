@@ -1377,9 +1377,13 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
     """Heads-up vs losses: for each fact (against and for), each verdict, red flags vs the rest and the
     selection-to-close movement against the pick, graded picks split into groups with actual losses, expected losses
     from the cagey no-loss probability, actual minus expected and its 95% interval (whole kickoff weeks resampled).
-    A group is a proven warning sign only under the bar declared in the config before any data: at least
-    min_graded_picks graded picks in total, at least min_flagged_picks in the group, the interval entirely above zero
-    and actual minus expected above zero in both halves of the sample (split by kickoff date)."""
+    Each component's running effect beyond the cagey probability comes first (heads_up_effects.running). Everything is
+    "collecting" until review_graded_ah_picks graded Asian handicap picks (685; Paul, 15 Dec 2026), when the report
+    says HEADS-UP REVIEW DUE; from then a group is a proven warning sign only under the rest of the bar declared in the
+    config before any data: at least min_flagged_picks in the group, the interval entirely above zero and actual minus
+    expected above zero in both halves of the sample (split by kickoff date). The research gap counts only picks since
+    the A2 release, in the effects and in its own tables."""
+    import heads_up_effects
     config = config or load_config()
     bar = config['report']
     draws, seed = int(bar['draws']), int(bar['seed'])
@@ -1391,19 +1395,22 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
         halves.loc[order[:math.ceil(total / 2)]] = True
     else:
         halves = pd.Series(dtype=bool)
-    min_total, min_group = int(bar['min_graded_picks']), int(bar['min_flagged_picks'])
+    target, min_group = int(bar['review_graded_ah_picks']), int(bar['min_flagged_picks'])
+    ah_picks = int(heads_up_effects.asian_handicap(frame).sum()) if total else 0
+    due = ah_picks >= target
 
     def status(fig: Mapping, warning: bool) -> str:
-        if total < min_total or fig['picks'] < min_group:
+        if not due or fig['picks'] < min_group:
             return 'collecting'
         if not warning:
             return 'context'
         proven = (fig['low95'] is not None and fig['low95'] > 0 and fig['first_half'] > 0 and fig['second_half'] > 0)
         return 'PROVEN WARNING SIGN' if proven else 'not proven'
 
-    def split(mask: pd.Series, flagged: str, rest: str, warning: bool) -> List[dict]:
+    def split(mask: pd.Series, flagged: str, rest: str, warning: bool, counted: Optional[pd.Series] = None) -> List[dict]:
         out = []
-        for name, part, warn in ((flagged, frame.loc[mask], warning), (rest, frame.loc[~mask], False)):
+        counted = pd.Series(True, index=mask.index) if counted is None else counted
+        for name, part, warn in ((flagged, frame.loc[mask & counted], warning), (rest, frame.loc[~mask & counted], False)):
             fig = group_figures(part, halves, draws, seed) if len(part) else {
                 'picks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
                 'first_half': 0.0, 'second_half': 0.0}
@@ -1418,8 +1425,11 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
             .map(lambda xs: fact in xs)
     tables = {}
     for fact in ORDER:  # the FotMob facts (Phase 10 step 5) after the original six; earlier picks never carry them
-        tables[f'against: {fact}'] = split(has('heads_up_against', fact), f'{fact} against the pick', 'the rest', True)
-        tables[f'for: {fact}'] = split(has('heads_up_for', fact), f'{fact} for the pick', 'the rest', False)
+        # The research gap restarts at the A2 release (15 Dec 2026): earlier gaps were another model's.
+        counted = heads_up_effects.research_gap_counts(frame, bar) if fact == 'research' and total else None
+        tables[f'against: {fact}'] = split(has('heads_up_against', fact), f'{fact} against the pick', 'the rest', True,
+                                           counted)
+        tables[f'for: {fact}'] = split(has('heads_up_for', fact), f'{fact} for the pick', 'the rest', False, counted)
     words = frame['heads_up'].map(verdict) if total else pd.Series(dtype=object)
     verdicts = []
     for word in VERDICTS:
@@ -1453,11 +1463,14 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
               if fig['status'] == 'PROVEN WARNING SIGN']
     proven += [f"verdict: {fig['group']}" for fig in verdicts if fig['status'] == 'PROVEN WARNING SIGN']
     return {'version': VERSION, 'graded_picks': total, 'picks_with_close': closes,
-            'bar': {'min_graded_picks': min_total, 'min_flagged_picks': min_group, 'declared': bar['declared']},
-            'status': 'collecting' if total < min_total else ('PROVEN WARNING SIGN' if proven else 'nothing proven'),
+            'graded_ah_picks': ah_picks, 'review_due': due, 'effects': heads_up_effects.running(frame, bar),
+            'component_picks_8_points': dict(bar['component_picks_8_points']),
+            'research_gap_from_utc': bar['research_gap_from_utc'],
+            'bar': {'review_graded_ah_picks': target, 'min_flagged_picks': min_group, 'declared': bar['declared']},
+            'status': REVIEW_DUE if due else 'collecting',
             'proven': proven, 'verdicts': verdicts, 'tables': tables,
-            'rule': (f'a proven warning sign needs at least {min_total} graded master picks in total, at least '
-                     f'{min_group} in the flagged group, actual minus expected losses with a 95% interval (whole '
+            'rule': (f'from {target} graded Asian handicap picks, a group is a proven warning sign with at least '
+                     f'{min_group} flagged picks, actual minus expected losses with a 95% interval (whole '
                      'kickoff weeks resampled) entirely above zero, and actual minus expected above zero in both halves '
                      'of the sample split by kickoff date'),
             'note': ('Expected losses: 1 - the cagey no-loss probability (Pinnacle stand-in where the cagey view is '
@@ -1467,6 +1480,7 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
 
 
 BEFORE_ABSENCES = 'before absences'
+REVIEW_DUE = 'HEADS-UP REVIEW DUE'
 
 
 def absence_groups(absent: pd.Series, words: pd.Series) -> List[Tuple[str, pd.Series, bool]]:
@@ -1484,9 +1498,34 @@ def absence_groups(absent: pd.Series, words: pd.Series) -> List[Tuple[str, pd.Se
             ('runs before absences were recorded (3 Dec 2026)', absent.eq(BEFORE_ABSENCES), False)]
 
 
+def effect_lines(review_: Mapping) -> List[str]:
+    """Each component's running effect beyond the cagey probability, with its count against the review target."""
+    import heads_up_effects
+    needs = review_['component_picks_8_points']
+    since = _utc(review_['research_gap_from_utc'])
+    lines = ['Running effect of each component beyond the cagey probability (Asian handicap picks only):', '',
+             '| component | graded picks / target | with input | against / for | effect, points | 95% interval | '
+             'own need for 8 points |', '|---|---|---|---|---|---|---|']
+    for e in review_['effects']:
+        label = heads_up_effects.LABELS.get(e['component'], e['component'][0].upper() + e['component'][1:])
+        if e['component'] == 'research gap':
+            label += f' (since {since.day} {since:%b %Y}, A2)'
+        shown = e['points'] is not None
+        lines.append(f"| {label} | {e['graded']} / {e['target']} | {e['with_input']} | {e['against']} / {e['for']} | "
+                     + (f"{e['points']:+.1f} | {e['low95']:+.1f} to {e['high95']:+.1f}" if shown else 'too few flags | n/a')
+                     + f" | {needs.get(e['component'], 'n/a')} |")
+    return [*lines, '',
+            'Effect: change in no-loss for one step of the flag (against, neither, for) at the same cagey probability; '
+            'plus means the flag points the right way. No effect is shown below '
+            f'{heads_up_effects.MIN_FLAGGED} flagged picks. The target is what an 8-point red / green effect needs at '
+            '80% power; most single components need more (last column), and a flag tested on one side only needs two to '
+            'three times as many. Intervals are per row and looked at every week, so one can clear zero by chance '
+            'before the review. FotMob facts count in the overall row and have their own tables below.', '']
+
+
 def report_lines(review_: Optional[Mapping]) -> List[str]:
     """The weekly report's "Heads-up vs losses" section."""
-    if not review_:
+    if not review_ or 'effects' not in review_:  # none, or a summary written before the review target (15 Dec 2026)
         return []
     fmt = lambda v: 'n/a' if v is None else f'{v:+.1f}'
 
@@ -1499,11 +1538,15 @@ def report_lines(review_: Optional[Mapping]) -> List[str]:
             '|---|---|---|---|---|---|---|---|']
     lines = ['## Heads-up vs losses', '',
              f"Graded master picks with a heads-up: {review_['graded_picks']} (closes known for "
-             f"{review_['picks_with_close']}). Status: **{review_['status']}**"
-             + (f" ({review_['graded_picks']} of {review_['bar']['min_graded_picks']} graded picks)"
-                if review_['status'] == 'collecting' else '') + '.',
-             f"Bar (declared {review_['bar']['declared']}): {review_['rule']}.",
-             review_['note'], '']
+             f"{review_['picks_with_close']}). Status: **{review_['status']}** ({review_['graded_ah_picks']} of "
+             f"{review_['bar']['review_graded_ah_picks']} graded Asian handicap picks).", '']
+    if review_['review_due']:
+        lines += [f"**{REVIEW_DUE}**: {review_['graded_ah_picks']} graded Asian handicap picks, target "
+                  f"{review_['bar']['review_graded_ah_picks']}. Paul reviews the effects below; nothing changes "
+                  'automatically.', '']
+    lines += effect_lines(review_)
+    lines += ['Losses by group, every graded pick with a heads-up (research gap: since the A2 release only).',
+              f"Bar (declared {review_['bar']['declared']}): {review_['rule']}.", review_['note'], '']
     if review_['proven']:
         lines += ['Proven warning signs (candidate rules for Paul\'s decision): ' + '; '.join(review_['proven']), '']
     lines += ['Verdicts:', '', *head, *[row(fig) for fig in review_['verdicts']], '']

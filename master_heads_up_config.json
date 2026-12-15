@@ -115,10 +115,14 @@
     "min_points": 2.0
   },
   "report": {
-    "min_graded_picks": 300,
+    "review_graded_ah_picks": 685,
+    "review_basis": "graded Asian handicap picks an 8-point effect of the red / green verdict needs at 80% power, two-sided 5% (evaluation/heads_up_predictive/report.md; Paul, 15 Dec 2026; replaces the 300-pick bar of 30 Nov 2026)",
+    "component_picks_8_points": {"verdict": 685, "price movement": 1090, "rest / congestion": 1423, "table stakes": 1214, "absences": 528, "research gap": 944},
+    "research_gap_from_utc": "2026-12-15T00:00:00Z",
+    "research_gap_replaced_models": ["C6S2"],
     "min_flagged_picks": 40,
     "draws": 2000,
     "seed": 4251,
-    "declared": "30 Nov 2026, before any heads-up pick was graded"
+    "declared": "30 Nov 2026, before any heads-up pick was graded; its 300-pick minimum replaced by the review target on 15 Dec 2026"
   }
 }
