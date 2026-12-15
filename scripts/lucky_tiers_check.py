@@ -111,9 +111,8 @@ def replay(ref: Optional[str]) -> list:
 
 # --- 2. before and after ----------------------------------------------------------------------------------------------
 
-def rebuild(sha: str, rules: dict) -> dict:
-    """One archived run's master under today's rules, then both Lucky rules' draws (no outcome read)."""
-    import lucky_picks
+def rebuilt_master(sha: str, rules: dict) -> dict:
+    """One archived run's master under today's rules: {'note', 'summary', 'frame'} (no outcome read)."""
     import master_heads_up
     import master_shortlist as ms
     import narrow_margin
@@ -143,6 +142,17 @@ def rebuild(sha: str, rules: dict) -> dict:
             frame, _ = ms.previous_live(decisions, generated, predictions, summary.get('cagey_model_version'),
                                         ms.cagey_settings(summary), master_heads_up.recorded(summary), None,
                                         ah_only=True, research_fill=ms.live_research_fill())
+    return {'note': 'rebuilt', 'summary': summary, 'frame': frame}
+
+
+def rebuild(sha: str, rules: dict) -> dict:
+    """One archived run's master under today's rules, then both Lucky rules' draws (no outcome read)."""
+    import lucky_picks
+    run = rebuilt_master(sha, rules)
+    if run['note'] != 'rebuilt':
+        return run
+    summary, frame = run['summary'], run['frame']
+    generated = summary['generated_at_utc']
     config = lucky_picks.load_config()
     tiered, plain = config['tiers']['version'], config['asian_handicap_only']['version']
     new = lucky_picks.draw(frame, generated, config, rule=tiered)

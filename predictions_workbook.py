@@ -455,12 +455,12 @@ LUCKY_TIER_FILLS = (('good', 'both agree'), ('info', 'cagey-backed'), ('warn', '
 
 
 def lucky_tiered(files: MasterFiles) -> bool:
-    """The run drew under lucky-picks-v4: its file carries each pick's tier and score."""
+    """The run drew under lucky-picks-v4 or v5: its file carries each pick's tier and score."""
     return files.lucky is not None and 'lucky_tier' in files.lucky.columns
 
 
 def lucky_rows(files: MasterFiles) -> List[List[Any]]:
-    """The run's frozen Lucky_Picks (raw/lucky_picks.csv) in draw order: the draw order (then, under lucky-picks-v4, the
+    """The run's frozen Lucky_Picks (raw/lucky_picks.csv) in draw order: the draw order (then, under v4 and v5, the
     Lucky tier and score), then the master's columns. A pick from outside the master says so in its rank and tier."""
     lucky = files.lucky
     if lucky is None or lucky.empty or 'lucky_draw_order' not in lucky.columns:
@@ -480,8 +480,11 @@ def lucky_rows(files: MasterFiles) -> List[List[Any]]:
 
 
 def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
-    """(title, description) of a lucky-picks-v4 tab, with the count when fewer than six picks qualified."""
-    rule = config['tiers']
+    """(title, description) of a lucky-picks-v4 or v5 tab, with the count when fewer than six picks qualified."""
+    import lucky_picks
+    drawn_under = next(iter(files.lucky.lucky_version.dropna()), None) if 'lucky_version' in files.lucky else None
+    rule = (lucky_picks.tiered_config(config, drawn_under or config.get('live')) or config)['tiers']
+    floor = rule.get(lucky_picks.FLOOR)
     drawn, wanted = len(files.lucky), int(rule['picks'])
     title = 'Lucky_Picks: the best picks, research agreement first, with some randomness'
     if drawn < wanted:
@@ -492,7 +495,8 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
             '"research fill": the rest. Score is the cagey no-loss (Pinnacle\'s margin-free without one). Tiers are '
             'used in that order, each drawn from its best picks by score, weighted by score and two Heads-up facts '
             f"(no pick more than {rule['max_weight_ratio']} times another); a master under {wanted} picks is topped up "
-            'from the cagey tier and research list')
+            'from the cagey tier and research list'
+            + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}'))
     if drawn < wanted:
         text += f'. Only {drawn} of {wanted}: no other pick on any list qualified'
     return title, text
@@ -523,7 +527,7 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     title = "Lucky_Picks: six picks drawn at random from this run's master shortlist"
     empty = 'No master picks in this run, so no Lucky_Picks.'
     tiered = lucky_tiered(files)
-    if tiered:  # lucky-picks-v4 (research agreement tiers, 15 Dec 2026)
+    if tiered:  # lucky-picks-v4 and v5 (research agreement tiers, 15 Dec 2026)
         title, which = lucky_tiers_text(files, config)
         empty = 'No qualifying pick on any list in this run, so no Lucky_Picks.'
     s.title(title,

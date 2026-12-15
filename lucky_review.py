@@ -1,8 +1,8 @@
 """Lucky_Picks by tier in the weekly price-edge report (Paul, 15 Dec 2026; docs/plan.md Decisions, "Lucky_Picks:
 research agreement tiers"), report only.
 
-The graded Lucky picks of runs drawn under lucky-picks-v4 (the rows that carry lucky_tier; earlier runs never do), per
-tier ("both agree", "cagey-backed", "research fill"), beside the master's other picks since the first such run: graded
+The graded Lucky picks of runs drawn under lucky-picks-v4 or v5 (the rows that carry lucky_tier; earlier runs never do;
+the tiers are the same under both, so their picks are graded together), per tier ("both agree", "cagey-backed", "research fill"), beside the master's other picks since the first such run: graded
 picks, the no-loss hit rate (won, half won or refunded) against the predicted no-loss (the pick's score; the master's:
 the no-loss it ranked by), the flat-stake return per bet at the recorded Pinnacle price, and raw and margin-free
 closing-line value from the CLV scoreboard (clv_scoreboard `groups`).
@@ -89,7 +89,8 @@ def review(lucky: pd.DataFrame, master: pd.DataFrame, scoreboard: Optional[Mappi
     due = all(groups[name]['graded'] >= need for name in (FIRST, SECOND))
     first, second = _graded(rows[FIRST]), _graded(rows[SECOND])
     differences = {c: difference(first, second, c) for c in ('no_loss', 'profit')} if due else None
-    return {'version': config['tiers']['version'], 'graded_picks_per_tier': need, 'groups': groups, 'due': due,
+    floor = (config['tiers'].get('outside_floor') or {}).get('version')
+    return {'version': ' and '.join(v for v in (config['tiers']['version'], floor) if v), 'graded_picks_per_tier': need, 'groups': groups, 'due': due,
             'differences': differences, 'message': _message(groups, need, differences),
             'automatic_production_change': False}
 
