@@ -1,0 +1,1306 @@
+{
+ "books": {
+  "development": {
+   "pinnacle": 8503
+  },
+  "validation": {
+   "pinnacle": 1563
+  }
+ },
+ "bootstrap": {
+  "samples": 2000,
+  "seed": 136,
+  "unit": "whole kickoff weeks"
+ },
+ "build_commit": "f359d81d771efd8fae7e0c7a4ef911e4ff032d4d",
+ "decision": {
+  "a2_adds": false,
+  "development": false,
+  "validation": false
+ },
+ "disagreement": {
+  "development": {
+   "a2_higher": {
+    "a2": 0.6602053,
+    "cagey": 0.5717663,
+    "events": 16124,
+    "matches": 6364,
+    "observed": 0.5778343,
+    "observed_interval": {
+     "high": 0.5892253,
+     "low": 0.5666577
+    }
+   },
+   "a2_lower": {
+    "a2": 0.6568993,
+    "cagey": 0.7394748,
+    "events": 14633,
+    "matches": 5420,
+    "observed": 0.7446867,
+    "observed_interval": {
+     "high": 0.7560131,
+     "low": 0.7330358
+    }
+   },
+   "within": {
+    "a2": 0.6741772,
+    "cagey": 0.674829,
+    "events": 47015,
+    "matches": 7950,
+    "observed": 0.6751037,
+    "observed_interval": {
+     "high": 0.6818923,
+     "low": 0.6685349
+    }
+   }
+  },
+  "validation": {
+   "a2_higher": {
+    "a2": 0.6638893,
+    "cagey": 0.5763283,
+    "events": 2869,
+    "matches": 1168,
+    "observed": 0.5562914,
+    "observed_interval": {
+     "high": 0.5843304,
+     "low": 0.5283473
+    }
+   },
+   "a2_lower": {
+    "a2": 0.6560404,
+    "cagey": 0.7352653,
+    "events": 2232,
+    "matches": 834,
+    "observed": 0.7464158,
+    "observed_interval": {
+     "high": 0.7752917,
+     "low": 0.7111652
+    }
+   },
+   "within": {
+    "a2": 0.6777419,
+    "cagey": 0.6773909,
+    "events": 9240,
+    "matches": 1467,
+    "observed": 0.6912338,
+    "observed_interval": {
+     "high": 0.7022557,
+     "low": 0.6798563
+    }
+   }
+  }
+ },
+ "events": {
+  "calibration": {
+   "a2": {
+    "bands_checked": 19,
+    "clear_bands": 0,
+    "level_gap": -0.0012331,
+    "log_loss": 0.6157229,
+    "mean_forecast": 0.6715931,
+    "observed": 0.6728262,
+    "slope": 0.9666176,
+    "slope_high": 1.1181083,
+    "slope_low": 0.8151268
+   },
+   "cagey": {
+    "bands_checked": 22,
+    "clear_bands": 1,
+    "level_gap": -0.006646,
+    "log_loss": 0.6048481,
+    "mean_forecast": 0.6661802,
+    "observed": 0.6728262,
+    "slope": 1.084247,
+    "slope_high": 1.1584894,
+    "slope_low": 1.0100047
+   },
+   "cagey_blend": {
+    "bands_checked": 21,
+    "clear_bands": 0,
+    "level_gap": -0.0041213,
+    "log_loss": 0.6047584,
+    "mean_forecast": 0.6687048,
+    "observed": 0.6728262,
+    "slope": 1.0363654,
+    "slope_high": 1.1075328,
+    "slope_low": 0.965198
+   },
+   "cagey_recalibrated": {
+    "bands_checked": 22,
+    "clear_bands": 0,
+    "level_gap": -0.0042266,
+    "log_loss": 0.604669,
+    "mean_forecast": 0.6685996,
+    "observed": 0.6728262,
+    "slope": 1.0406143,
+    "slope_high": 1.1118689,
+    "slope_low": 0.9693597
+   },
+   "pinnacle": {
+    "bands_checked": 21,
+    "clear_bands": 1,
+    "level_gap": -0.0136871,
+    "log_loss": 0.6056205,
+    "mean_forecast": 0.6591391,
+    "observed": 0.6728262,
+    "slope": 1.1368889,
+    "slope_high": 1.2143779,
+    "slope_low": 1.0594
+   },
+   "pinnacle_blend": {
+    "bands_checked": 22,
+    "clear_bands": 1,
+    "level_gap": -0.004183,
+    "log_loss": 0.6050175,
+    "mean_forecast": 0.6686432,
+    "observed": 0.6728262,
+    "slope": 1.0360907,
+    "slope_high": 1.1069839,
+    "slope_low": 0.9651974
+   },
+   "pinnacle_recalibrated": {
+    "bands_checked": 21,
+    "clear_bands": 1,
+    "level_gap": -0.0043506,
+    "log_loss": 0.6048953,
+    "mean_forecast": 0.6684756,
+    "observed": 0.6728262,
+    "slope": 1.0425681,
+    "slope_high": 1.1136283,
+    "slope_low": 0.971508
+   }
+  },
+  "counts": {
+   "development": {
+    "events": 77772,
+    "logit_correlation_cagey_a2": 0.7839942,
+    "matches": 8503,
+    "observed": 0.6680296,
+    "weeks": 121
+   },
+   "validation": {
+    "events": 14341,
+    "logit_correlation_cagey_a2": 0.8209988,
+    "matches": 1563,
+    "observed": 0.6728262,
+    "weeks": 22
+   }
+  },
+  "views": {
+   "cagey": {
+    "development": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2135286,
+      "high": 0.19004,
+      "low": -0.1065631,
+      "se": 0.0762171,
+      "value": 0.0385112
+     },
+     "coefficients": [
+      -0.0255717,
+      1.0166131,
+      0.0385112
+     ],
+     "events": 77772,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.1518359,
+      "high": 1.118863,
+      "low": 0.9092755,
+      "se": 0.0541964,
+      "value": 1.0166131
+     },
+     "matches": 8503,
+     "weeks": 121
+    },
+    "gain_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.000427,
+     "high": 0.0003948,
+     "low": -0.000199,
+     "se": 0.0001524,
+     "value": 8.97e-05
+    },
+    "gain_over_recalibrated": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0002362,
+     "high": 8.43e-05,
+     "low": -0.0002496,
+     "se": 8.43e-05,
+     "value": -8.94e-05
+    },
+    "recalibrated_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0003091,
+     "high": 0.0003942,
+     "low": -3.93e-05,
+     "se": 0.0001103,
+     "value": 0.0001791
+    },
+    "recalibration": [
+     -0.0160027,
+     1.0419298
+    ],
+    "validation": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5196295,
+      "high": 0.2187787,
+      "low": -0.5179128,
+      "se": 0.1854769,
+      "value": -0.1979004
+     },
+     "coefficients": [
+      0.0213896,
+      1.2257219,
+      -0.1979004
+     ],
+     "events": 14341,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.3775824,
+      "high": 1.4634323,
+      "low": 0.9258244,
+      "se": 0.1347746,
+      "value": 1.2257219
+     },
+     "matches": 1563,
+     "weeks": 22
+    }
+   },
+   "pinnacle": {
+    "development": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.21571,
+      "high": 0.2103452,
+      "low": -0.0860245,
+      "se": 0.0769957,
+      "value": 0.0589813
+     },
+     "coefficients": [
+      -0.0275174,
+      1.0499937,
+      0.0589813
+     ],
+     "events": 77772,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.1610866,
+      "high": 1.158637,
+      "low": 0.9375787,
+      "se": 0.0574984,
+      "value": 1.0499937
+     },
+     "matches": 8503,
+     "weeks": 121
+    },
+    "gain_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0010524,
+     "high": 0.0013436,
+     "low": -0.0001181,
+     "se": 0.0003756,
+     "value": 0.000603
+    },
+    "gain_over_recalibrated": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0003616,
+     "high": 0.0001445,
+     "low": -0.0003625,
+     "se": 0.0001291,
+     "value": -0.0001222
+    },
+    "recalibrated_over_raw": {
+     "clear_above_zero": true,
+     "detectable_80": 0.0009126,
+     "high": 0.0013679,
+     "low": 8.21e-05,
+     "se": 0.0003258,
+     "value": 0.0007252
+    },
+    "recalibration": [
+     -0.0126772,
+     1.0904697
+    ],
+    "validation": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5091338,
+      "high": 0.2449515,
+      "low": -0.4777633,
+      "se": 0.1817306,
+      "value": -0.1614541
+     },
+     "coefficients": [
+      0.0163843,
+      1.2575741,
+      -0.1614541
+     ],
+     "events": 14341,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.3918819,
+      "high": 1.505021,
+      "low": 0.9498241,
+      "se": 0.1398786,
+      "value": 1.2575741
+     },
+     "matches": 1563,
+     "weeks": 22
+    }
+   }
+  }
+ },
+ "leakage": {
+  "feature_matches_not_finished_before_cutoff": 0,
+  "fixtures_on_or_after_2026_12_02": 0,
+  "frozen_parameters_not_released_file": 0,
+  "holdout_fixtures_built": 0,
+  "research_rows_on_or_after_run_end": 0,
+  "stored_domestic_holdout_matches": 0,
+  "stored_european_holdout_matches": 0,
+  "stored_matches_on_or_after_run_end": 0
+ },
+ "master_counts": {
+  "development": {
+   "days": 625,
+   "picks": 5299,
+   "research_fills": 23,
+   "tiers": {
+    "fill": 230,
+    "safe": 5069
+   }
+  },
+  "validation": {
+   "days": 107,
+   "picks": 958,
+   "research_fills": 7,
+   "tiers": {
+    "fill": 34,
+    "safe": 924
+   }
+  }
+ },
+ "master_picks": {
+  "calibration": {
+   "a2": {
+    "bands_checked": 7,
+    "clear_bands": 0,
+    "level_gap": -0.0234964,
+    "log_loss": 0.4970707,
+    "mean_forecast": 0.7813053,
+    "observed": 0.8048017,
+    "slope": 0.3604652,
+    "slope_high": 0.9287256,
+    "slope_low": -0.2077951
+   },
+   "cagey": {
+    "bands_checked": 6,
+    "clear_bands": 0,
+    "level_gap": 0.0096258,
+    "log_loss": 0.4933191,
+    "mean_forecast": 0.8144275,
+    "observed": 0.8048017,
+    "slope": 0.5982387,
+    "slope_high": 1.3475998,
+    "slope_low": -0.1511224
+   },
+   "cagey_blend": {
+    "bands_checked": 5,
+    "clear_bands": 0,
+    "level_gap": 0.0186069,
+    "log_loss": 0.4935961,
+    "mean_forecast": 0.8234086,
+    "observed": 0.8048017,
+    "slope": 0.7520013,
+    "slope_high": 1.6259986,
+    "slope_low": -0.1219961
+   },
+   "cagey_recalibrated": {
+    "bands_checked": 5,
+    "clear_bands": 0,
+    "level_gap": 0.0170069,
+    "log_loss": 0.4935804,
+    "mean_forecast": 0.8218085,
+    "observed": 0.8048017,
+    "slope": 0.7308627,
+    "slope_high": 1.6463503,
+    "slope_low": -0.1846249
+   },
+   "pinnacle": {
+    "bands_checked": 6,
+    "clear_bands": 0,
+    "level_gap": -0.0027807,
+    "log_loss": 0.4928703,
+    "mean_forecast": 0.802021,
+    "observed": 0.8048017,
+    "slope": 0.6407879,
+    "slope_high": 1.4551305,
+    "slope_low": -0.1735546
+   },
+   "pinnacle_blend": {
+    "bands_checked": 5,
+    "clear_bands": 0,
+    "level_gap": 0.0178365,
+    "log_loss": 0.4935168,
+    "mean_forecast": 0.8226382,
+    "observed": 0.8048017,
+    "slope": 0.7509165,
+    "slope_high": 1.6386597,
+    "slope_low": -0.1368266
+   },
+   "pinnacle_recalibrated": {
+    "bands_checked": 6,
+    "clear_bands": 0,
+    "level_gap": 0.0162234,
+    "log_loss": 0.4934997,
+    "mean_forecast": 0.8210251,
+    "observed": 0.8048017,
+    "slope": 0.7306669,
+    "slope_high": 1.6592318,
+    "slope_low": -0.197898
+   }
+  },
+  "counts": {
+   "development": {
+    "events": 5299,
+    "logit_correlation_cagey_a2": 0.4471378,
+    "matches": 5299,
+    "observed": 0.8193999,
+    "weeks": 121
+   },
+   "validation": {
+    "events": 958,
+    "logit_correlation_cagey_a2": 0.4609866,
+    "matches": 958,
+    "observed": 0.8048017,
+    "weeks": 22
+   }
+  },
+  "views": {
+   "cagey": {
+    "all_events_blend_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0017505,
+     "high": 0.0005711,
+     "low": -0.0018963,
+     "se": 0.0006248,
+     "value": -0.0006924
+    },
+    "development": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.4167562,
+      "high": 0.4516655,
+      "low": -0.1215845,
+      "se": 0.1487573,
+      "value": 0.1642818
+     },
+     "coefficients": [
+      0.2710401,
+      0.7139714,
+      0.1642818
+     ],
+     "events": 5299,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.4531541,
+      "high": 1.0414661,
+      "low": 0.4018732,
+      "se": 0.1617492,
+      "value": 0.7139714
+     },
+     "matches": 5299,
+     "weeks": 121
+    },
+    "gain_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0023922,
+     "high": 0.0014044,
+     "low": -0.001946,
+     "se": 0.0008539,
+     "value": -0.000277
+    },
+    "gain_over_recalibrated": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0007724,
+     "high": 0.0005285,
+     "low": -0.0005305,
+     "se": 0.0002757,
+     "value": -1.57e-05
+    },
+    "recalibrated_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0019986,
+     "high": 0.0011245,
+     "low": -0.0017125,
+     "se": 0.0007134,
+     "value": -0.0002614
+    },
+    "recalibration": [
+     0.316306,
+     0.8185377
+    ],
+    "validation": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.4827095,
+      "high": 0.5452546,
+      "low": -0.1301049,
+      "se": 0.1722987,
+      "value": 0.1949546
+     },
+     "coefficients": [
+      0.4687798,
+      0.4693844,
+      0.1949546
+     ],
+     "events": 958,
+     "market": {
+      "clear_above_zero": false,
+      "detectable_80": 1.1609952,
+      "high": 1.2341405,
+      "low": -0.4064132,
+      "se": 0.4144065,
+      "value": 0.4693844
+     },
+     "matches": 958,
+     "weeks": 22
+    }
+   },
+   "pinnacle": {
+    "all_events_blend_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.004296,
+     "high": 0.0022363,
+     "low": -0.0038338,
+     "se": 0.0015334,
+     "value": -0.0008676
+    },
+    "development": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.4211564,
+      "high": 0.4478539,
+      "low": -0.1315937,
+      "se": 0.1503279,
+      "value": 0.1554504
+     },
+     "coefficients": [
+      0.2560626,
+      0.7705716,
+      0.1554504
+     ],
+     "events": 5299,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.4983704,
+      "high": 1.1462878,
+      "low": 0.4393026,
+      "se": 0.1778887,
+      "value": 0.7705716
+     },
+     "matches": 5299,
+     "weeks": 121
+    },
+    "gain_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0046071,
+     "high": 0.0027922,
+     "low": -0.0038536,
+     "se": 0.0016445,
+     "value": -0.0006465
+    },
+    "gain_over_recalibrated": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0007083,
+     "high": 0.0004809,
+     "low": -0.0005021,
+     "se": 0.0002528,
+     "value": -1.72e-05
+    },
+    "recalibrated_over_raw": {
+     "clear_above_zero": false,
+     "detectable_80": 0.0043822,
+     "high": 0.0025798,
+     "low": -0.0036667,
+     "se": 0.0015642,
+     "value": -0.0006294
+    },
+    "recalibration": [
+     0.2958569,
+     0.8769905
+    ],
+    "validation": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.481424,
+      "high": 0.543462,
+      "low": -0.1223487,
+      "se": 0.1718398,
+      "value": 0.1934656
+     },
+     "coefficients": [
+      0.4644733,
+      0.5011821,
+      0.1934656
+     ],
+     "events": 958,
+     "market": {
+      "clear_above_zero": false,
+      "detectable_80": 1.1907671,
+      "high": 1.287702,
+      "low": -0.3945575,
+      "se": 0.4250333,
+      "value": 0.5011821
+     },
+     "matches": 958,
+     "weeks": 22
+    }
+   }
+  }
+ },
+ "priced_from_market_share": 0.8489898,
+ "rule": "evaluation/a2_beyond_market/rule.md",
+ "source_commit": "77abe41466882e39b8712b91168ba1be71d0af3d",
+ "subsets": {
+  "A2 fallback (no fresh xG)": {
+   "development": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.3748461,
+      "high": 0.2631291,
+      "low": -0.268154,
+      "se": 0.1337979,
+      "value": -0.0327154
+     },
+     "coefficients": [
+      0.0020935,
+      0.9912993,
+      -0.0327154
+     ],
+     "events": 25750,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.2184101,
+      "high": 1.1298682,
+      "low": 0.8293841,
+      "se": 0.0779595,
+      "value": 0.9912993
+     },
+     "matches": 2834,
+     "weeks": 62
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.3719038,
+      "high": 0.289628,
+      "low": -0.2289159,
+      "se": 0.1327476,
+      "value": 0.0024776
+     },
+     "coefficients": [
+      -0.0059331,
+      1.0201533,
+      0.0024776
+     ],
+     "events": 25750,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.2261371,
+      "high": 1.1647213,
+      "low": 0.8534484,
+      "se": 0.0807176,
+      "value": 1.0201533
+     },
+     "matches": 2834,
+     "weeks": 62
+    }
+   },
+   "validation": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 3.8144599,
+      "high": 4.7366121,
+      "low": -0.5013612,
+      "se": 1.3615363,
+      "value": 1.9782836
+     },
+     "coefficients": [
+      -0.761085,
+      0.4406768,
+      1.9782836
+     ],
+     "events": 353,
+     "market": {
+      "clear_above_zero": false,
+      "detectable_80": 1.8946787,
+      "high": 1.8544889,
+      "low": -0.8840133,
+      "se": 0.6762881,
+      "value": 0.4406768
+     },
+     "matches": 39,
+     "weeks": 10
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 3.6458806,
+      "high": 4.4888319,
+      "low": -0.4576856,
+      "se": 1.3013634,
+      "value": 1.8926027
+     },
+     "coefficients": [
+      -0.76767,
+      0.5623818,
+      1.8926027
+     ],
+     "events": 353,
+     "market": {
+      "clear_above_zero": false,
+      "detectable_80": 1.8309604,
+      "high": 1.9199722,
+      "low": -0.6678734,
+      "se": 0.6535444,
+      "value": 0.5623818
+     },
+     "matches": 39,
+     "weeks": 10
+    }
+   }
+  },
+  "A2 with fresh xG": {
+   "development": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.229996,
+      "high": 0.2041385,
+      "low": -0.1254311,
+      "se": 0.0820949,
+      "value": 0.0364167
+     },
+     "coefficients": [
+      -0.0289134,
+      1.0516329,
+      0.0364167
+     ],
+     "events": 52022,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.1821852,
+      "high": 1.1777226,
+      "low": 0.9187975,
+      "se": 0.0650293,
+      "value": 1.0516329
+     },
+     "matches": 5669,
+     "weeks": 77
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2358404,
+      "high": 0.224673,
+      "low": -0.11264,
+      "se": 0.0841811,
+      "value": 0.0533877
+     },
+     "coefficients": [
+      -0.0289348,
+      1.0863529,
+      0.0533877
+     ],
+     "events": 52022,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.1972967,
+      "high": 1.224231,
+      "low": 0.9418469,
+      "se": 0.0704232,
+      "value": 1.0863529
+     },
+     "matches": 5669,
+     "weeks": 77
+    }
+   },
+   "validation": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5590462,
+      "high": 0.1889218,
+      "low": -0.6045019,
+      "se": 0.1995464,
+      "value": -0.242744
+     },
+     "coefficients": [
+      0.034466,
+      1.2517263,
+      -0.242744
+     ],
+     "events": 13988,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.4151878,
+      "high": 1.527511,
+      "low": 0.9422354,
+      "se": 0.1481975,
+      "value": 1.2517263
+     },
+     "matches": 1524,
+     "weeks": 22
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5416483,
+      "high": 0.214951,
+      "low": -0.5530115,
+      "se": 0.1933364,
+      "value": -0.2005734
+     },
+     "coefficients": [
+      0.0293024,
+      1.2783899,
+      -0.2005734
+     ],
+     "events": 13988,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.424131,
+      "high": 1.5603219,
+      "low": 0.9680258,
+      "se": 0.1513897,
+      "value": 1.2783899
+     },
+     "matches": 1524,
+     "weeks": 22
+    }
+   }
+  },
+  "Championship": {
+   "development": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.4474162,
+      "high": 0.6127742,
+      "low": -0.0119039,
+      "se": 0.1597011,
+      "value": 0.2787724
+     },
+     "coefficients": [
+      -0.0672331,
+      0.775589,
+      0.2787724
+     ],
+     "events": 14824,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.304844,
+      "high": 0.9765141,
+      "low": 0.552466,
+      "se": 0.1088113,
+      "value": 0.775589
+     },
+     "matches": 1628,
+     "weeks": 108
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.4444708,
+      "high": 0.6148409,
+      "low": -0.0046494,
+      "se": 0.1586498,
+      "value": 0.2850362
+     },
+     "coefficients": [
+      -0.0714952,
+      0.8177786,
+      0.2850362
+     ],
+     "events": 14824,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.3200701,
+      "high": 1.0254947,
+      "low": 0.5813442,
+      "se": 0.1142461,
+      "value": 0.8177786
+     },
+     "matches": 1628,
+     "weeks": 108
+    }
+   },
+   "validation": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.9759219,
+      "high": 0.4959499,
+      "low": -0.8321565,
+      "se": 0.3483463,
+      "value": -0.3356876
+     },
+     "coefficients": [
+      -0.0291542,
+      1.3604555,
+      -0.3356876
+     ],
+     "events": 2364,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.7917895,
+      "high": 1.8123777,
+      "low": 0.7164807,
+      "se": 0.2826219,
+      "value": 1.3604555
+     },
+     "matches": 258,
+     "weeks": 18
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.9736188,
+      "high": 0.5880036,
+      "low": -0.7265277,
+      "se": 0.3475242,
+      "value": -0.2318075
+     },
+     "coefficients": [
+      -0.0351526,
+      1.3234301,
+      -0.2318075
+     ],
+     "events": 2364,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.8165742,
+      "high": 1.779109,
+      "low": 0.6574775,
+      "se": 0.2914686,
+      "value": 1.3234301
+     },
+     "matches": 258,
+     "weeks": 18
+    }
+   }
+  },
+  "Eight leagues": {
+   "development": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2246578,
+      "high": 0.1330626,
+      "low": -0.18254,
+      "se": 0.0801895,
+      "value": -0.0266268
+     },
+     "coefficients": [
+      -0.0153879,
+      1.0834477,
+      -0.0266268
+     ],
+     "events": 62948,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.1647489,
+      "high": 1.1973472,
+      "low": 0.967989,
+      "se": 0.0588056,
+      "value": 1.0834477
+     },
+     "matches": 6875,
+     "weeks": 106
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2255504,
+      "high": 0.1585297,
+      "low": -0.1551362,
+      "se": 0.0805081,
+      "value": -0.0017898
+     },
+     "coefficients": [
+      -0.0166456,
+      1.1135256,
+      -0.0017898
+     ],
+     "events": 62948,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.1727589,
+      "high": 1.2306531,
+      "low": 0.9909737,
+      "se": 0.0616647,
+      "value": 1.1135256
+     },
+     "matches": 6875,
+     "weeks": 106
+    }
+   },
+   "validation": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.6566408,
+      "high": 0.3506915,
+      "low": -0.5543553,
+      "se": 0.2343819,
+      "value": -0.16543
+     },
+     "coefficients": [
+      0.0290501,
+      1.1969128,
+      -0.16543
+     ],
+     "events": 11977,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.4888145,
+      "high": 1.4913226,
+      "low": 0.8095274,
+      "se": 0.1744778,
+      "value": 1.1969128
+     },
+     "matches": 1305,
+     "weeks": 22
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.6375484,
+      "high": 0.3609663,
+      "low": -0.5268384,
+      "se": 0.227567,
+      "value": -0.1447704
+     },
+     "coefficients": [
+      0.0247113,
+      1.2443656,
+      -0.1447704
+     ],
+     "events": 11977,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.4994296,
+      "high": 1.548134,
+      "low": 0.8533417,
+      "se": 0.1782668,
+      "value": 1.2443656
+     },
+     "matches": 1305,
+     "weeks": 22
+    }
+   }
+  },
+  "Own level and slope per line family": {
+   "development": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2131873,
+      "high": 0.2035696,
+      "low": -0.0950286,
+      "se": 0.0760952,
+      "value": 0.0471159
+     },
+     "coefficients": [
+      -0.0549553,
+      0.003539,
+      1.0309003,
+      1.0026056,
+      0.0471159
+     ],
+     "events": 77772,
+     "matches": 8503,
+     "weeks": 121
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2146335,
+      "high": 0.2220218,
+      "low": -0.0767581,
+      "se": 0.0766114,
+      "value": 0.0665444
+     },
+     "coefficients": [
+      -0.0512168,
+      -0.0037117,
+      1.0627423,
+      1.033259,
+      0.0665444
+     ],
+     "events": 77772,
+     "matches": 8503,
+     "weeks": 121
+    }
+   },
+   "validation": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5180505,
+      "high": 0.2266954,
+      "low": -0.5091578,
+      "se": 0.1849133,
+      "value": -0.1944086
+     },
+     "coefficients": [
+      0.0373447,
+      -0.0025062,
+      1.1804971,
+      1.3338921,
+      -0.1944086
+     ],
+     "events": 14341,
+     "matches": 1563,
+     "weeks": 22
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5087001,
+      "high": 0.2516816,
+      "low": -0.4699218,
+      "se": 0.1815758,
+      "value": -0.158173
+     },
+     "coefficients": [
+      0.0349187,
+      -0.0099341,
+      1.20908,
+      1.3676042,
+      -0.158173
+     ],
+     "events": 14341,
+     "matches": 1563,
+     "weeks": 22
+    }
+   }
+  },
+  "Quoted main line only": {
+   "development": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2415823,
+      "high": 0.2369674,
+      "low": -0.0948884,
+      "se": 0.0862306,
+      "value": 0.0616781
+     },
+     "coefficients": [
+      -0.010438,
+      0.9204025,
+      0.0616781
+     ],
+     "events": 11704,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.2597358,
+      "high": 1.0986613,
+      "low": 0.7358939,
+      "se": 0.0927103,
+      "value": 0.9204025
+     },
+     "matches": 8501,
+     "weeks": 121
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.2455602,
+      "high": 0.2645052,
+      "low": -0.0695907,
+      "se": 0.0876505,
+      "value": 0.0875601
+     },
+     "coefficients": [
+      -0.0166701,
+      0.9479965,
+      0.0875601
+     ],
+     "events": 11704,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.2749603,
+      "high": 1.1375388,
+      "low": 0.7491052,
+      "se": 0.0981445,
+      "value": 0.9479965
+     },
+     "matches": 8501,
+     "weeks": 121
+    }
+   },
+   "validation": {
+    "cagey": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5624652,
+      "high": 0.0611214,
+      "low": -0.7346208,
+      "se": 0.2007668,
+      "value": -0.3580559
+     },
+     "coefficients": [
+      0.1734316,
+      0.928033,
+      -0.3580559
+     ],
+     "events": 2206,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.5242675,
+      "high": 1.2662882,
+      "low": 0.5430371,
+      "se": 0.1871324,
+      "value": 0.928033
+     },
+     "matches": 1563,
+     "weeks": 22
+    },
+    "pinnacle": {
+     "a2": {
+      "clear_above_zero": false,
+      "detectable_80": 0.5622099,
+      "high": 0.0797814,
+      "low": -0.7106453,
+      "se": 0.2006756,
+      "value": -0.3378329
+     },
+     "coefficients": [
+      0.167795,
+      0.9689608,
+      -0.3378329
+     ],
+     "events": 2206,
+     "market": {
+      "clear_above_zero": true,
+      "detectable_80": 0.5712901,
+      "high": 1.329518,
+      "low": 0.546569,
+      "se": 0.2039167,
+      "value": 0.9689608
+     },
+     "matches": 1563,
+     "weeks": 22
+    }
+   }
+  }
+ }
+}
