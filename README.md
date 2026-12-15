@@ -282,6 +282,11 @@ fresh `main`:
    - v27/v28 price-edge tracking, including both tiers and the Correction
      monitoring section;
    - pipeline health.
+5. **Push** (`forecast_push.py`): when another workflow committed to `main` in
+   the meantime, the run's commits are rebased onto the latest `main` and pushed
+   again, with a backoff, for up to 10 minutes; the run summary names the
+   workflow it raced with. The forecast is generated again only when `main`
+   changed something it rests on, such as its training data.
 
 The provider requests are unchanged: the removed steps use only committed
 history, and monitoring reuses the run's own quotes.

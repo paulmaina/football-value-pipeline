@@ -34,9 +34,13 @@ Storage (football_output_v2/line_history/, committed; deterministic gzip, LF):
 Schedule (Paul, 9 Dec 2026; window to the last kickoff 14 Dec 2026): one snapshot an hour inside each UTC day's
 window, from 8 hours before its first kickoff (`hours_before_first_kickoff`) until its last kickoff (`day_windows`),
 decided before any dependency is installed. GitHub drops most scheduled starts, so a run that ends with the next hour
-inside a window starts that hour's run itself (the relay, as the closing collector's, #314; it waits for the hour); the
-hourly schedule stays as a backup; a failed run is retried once. One snapshot per hour slot: the concurrency group
-serialises runs and a start whose slot already holds a recorded snapshot (usage log) is skipped.
+inside a window starts that hour's run itself (the relay, as the closing collector's, #314; it waits for the hour), and
+since 15 Dec 2026 a run that ends with the next window opening within 24 hours starts a waiting hop: a relay run that
+waits up to 70 minutes, makes no provider request before the window, and starts the next hop until the window opens.
+The forecast and closing-odds workflows start a run (`start`) when a window is open or opens within 24 hours and no
+line-history run is queued, waiting or running; the hourly schedule stays as a backup; a failed run is retried once.
+One snapshot per hour slot: the concurrency group serialises runs and a start whose slot already holds a recorded
+snapshot (usage log) is skipped.
 
 Coverage (`coverage_log.jsonl`, report only): each closed window's expected and recorded hourly snapshots, one line per
 UTC day, trimmed to 90 days. LINE HISTORY COVERAGE LOW (pipeline_health.json and the weekly report) when under 80% of
@@ -60,6 +64,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -72,6 +77,8 @@ ROOT = Path('football_output_v2') / 'line_history'
 TRACKED = 'tracked.json'
 WORKFLOW = 'line-history'
 FORECAST_WORKFLOW = 'scheduled-forecasts'
+# How far ahead a window starts its chain, and the longest one relay run waits (the workflow's 4200-second wait).
+START_LEAD, HOP = timedelta(hours=24), timedelta(minutes=70)
 
 ONE_X_TWO, AH, OU = '1X2', 'AH', 'OU'
 QUOTED, WITHDRAWN = 'quoted', 'withdrawn'
@@ -303,16 +310,57 @@ def plan(repo: Path | str = '.', clock: Optional[datetime] = None, *, event: str
             'next_window_opens_utc': iso(min(w['opens'] for w in later)) if later else ''}
 
 
+def upcoming_window(windows: Iterable[Mapping], clock: datetime) -> Optional[Mapping]:
+    """The next window that has not reached its first hour slot and opens within `START_LEAD` (24 hours), else None."""
+    ahead = [w for w in windows if w['slots'][0] > clock and w['opens'] - clock <= START_LEAD]
+    return min(ahead, key=lambda w: w['opens']) if ahead else None
+
+
 def next_relay(repo: Path | str, clock: datetime, config: Optional[Mapping] = None,
                kickoffs: Optional[Sequence[datetime]] = None) -> Optional[datetime]:
-    """The relay's hand-off: the next hour slot when it lies inside a window (that hour's run is started now and waits
-    for it), else None. From the kickoffs on disk after this run (its own tracked.json included)."""
+    """The relay's hand-off: when the run started now waits until. The next hour slot when it lies inside a window;
+    else, when a window opens within 24 hours, its first hour slot or `HOP` (70 minutes) from now, whichever is sooner
+    (a waiting hop: before the window that run records nothing and hands off again); else None. From the kickoffs on
+    disk after this run (its own tracked.json included)."""
     config = dict(config or load_config())
     if not config['enabled']:
         return None
     slot = floor_hour(clock) + timedelta(hours=1)
-    kickoffs = list(known_kickoffs(Path(repo)) if kickoffs is None else kickoffs)
-    return slot if window_at(day_windows(kickoffs, config), slot) is not None else None
+    windows = day_windows(known_kickoffs(Path(repo)) if kickoffs is None else kickoffs, config)
+    if window_at(windows, slot) is not None:
+        return slot
+    window = upcoming_window(windows, clock)
+    return None if window is None else min(window['slots'][0], clock.replace(microsecond=0) + HOP)
+
+
+def start(repo: Path | str, clock: datetime, *, config: Optional[Mapping] = None,
+          kickoffs: Optional[Sequence[datetime]] = None, runner=None) -> dict:
+    """Start the chain from another workflow (forecast and closing odds): dispatch one line-history run when a window is
+    open or opens within 24 hours and no line-history run is queued, waiting or running. The run is a relay
+    (`relay_of`), so outside the window it records nothing and only hands off. Makes no provider request, and a GitHub
+    fault is reported, never raised: the calling workflow's own work is done."""
+    config = dict(config or load_config())
+    runner = runner or subprocess.run
+    windows = day_windows(known_kickoffs(Path(repo)) if kickoffs is None else kickoffs, config)
+    window = window_at(windows, clock) or upcoming_window(windows, clock)
+    out = {'checked_at_utc': iso(clock), 'window_day': window['day'] if window else '',
+           'window_opens_utc': iso(window['opens']) if window else '', 'started': False}
+    if not config['enabled'] or window is None:
+        return {**out, 'reason': 'NO_WINDOW_WITHIN_24_HOURS' if config['enabled'] else 'DISABLED'}
+    target = ['--repo', os.getenv('GITHUB_REPOSITORY', '')]
+    gh = lambda *args: runner(['gh', *args], check=True, capture_output=True, text=True, timeout=60).stdout
+    try:
+        runs = json.loads(gh('run', 'list', '--workflow', f'{WORKFLOW}.yml', *target, '--limit', '20',
+                             '--json', 'databaseId,status'))
+        active = [r['databaseId'] for r in runs if r['status'] != 'completed']
+        if active:
+            return {**out, 'reason': 'RUN_ALREADY_ACTIVE', 'active_runs': active}
+        gh('workflow', 'run', f'{WORKFLOW}.yml', *target, '--ref', 'main',
+           '-f', f"relay_of={os.getenv('GITHUB_RUN_ID') or 'start'}")
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        detail = ' '.join(str(getattr(error, 'stderr', None) or error).split())[:300]
+        return {**out, 'reason': 'GITHUB_FAILED', 'detail': detail}
+    return {**out, 'started': True, 'reason': 'STARTED'}
 
 
 def write_outputs(values: Mapping[str, Any]) -> None:
@@ -1229,7 +1277,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument('--event', default='schedule')
     p.add_argument('--relay-of', default=os.getenv('LINE_HISTORY_RELAY_OF', ''))
     p.add_argument('--retry-of', default=os.getenv('LINE_HISTORY_RETRY_OF', ''))
-    sub.add_parser('relay', help="print whether the next hour lies inside a window (the relay's hand-off)")
+    sub.add_parser('relay', help="print when the next run waits until: the next hour inside a window, or a waiting hop "
+                                 "towards a window opening within 24 hours (the relay's hand-off)")
+    sub.add_parser('start', help='dispatch a line-history run when a window is open or near and none is active '
+                                 '(forecast and closing-odds workflows)')
     r = sub.add_parser('record', help='record one snapshot (and publish it with --publish)')
     r.add_argument('--publish', action='store_true')
     d = sub.add_parser('derive', help='write the derived table (report only)')
@@ -1248,8 +1299,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         relay_at = next_relay('.', datetime.now(timezone.utc))
         print(json.dumps({'relay': relay_at is not None, 'relay_at': iso(relay_at)}, sort_keys=True))
         write_outputs({'relay': relay_at is not None, 'relay_at': iso(relay_at)})
-        write_step_summary([f"Relay: the next hour's run is started now and waits for {iso(relay_at)}." if relay_at
-                            else 'Relay: the next hour lies outside every window; the schedule starts the next one.'])
+        write_step_summary([f'Relay: the next run is started now and waits until {iso(relay_at)}.' if relay_at
+                            else 'Relay: no window is open or opens within 24 hours; nothing started.'])
+        return 0
+    if args.command == 'start':
+        result = start('.', datetime.now(timezone.utc))
+        print(json.dumps(result, sort_keys=True))
+        if result['reason'] == 'GITHUB_FAILED':
+            print(f"::warning::Line history not started: {result['detail']}")
+        write_step_summary([f"Line history: {result['reason']}" + (f" (window opens {result['window_opens_utc']})."
+                                                                  if result['window_opens_utc'] else '.')])
         return 0
     if args.command == 'record':
         outcome = record('.')

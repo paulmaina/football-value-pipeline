@@ -18,7 +18,8 @@ def repo(directory):
 
 
 class ScheduledPublisherTests(OfflineQuotePolicyTestCase):
-    def test_capture_commit_and_safe_retry_preserve_concurrent_main(self):
+    def race(self,concurrent):
+        """One publish whose first push loses a race to `concurrent` (path, text): the remote's files and the generations."""
         with tempfile.TemporaryDirectory() as tmp:
             source,remote=repo(tmp);calls=[];attempt=[0]
             def runner(cmd,cwd,check):
@@ -39,22 +40,29 @@ class ScheduledPublisherTests(OfflineQuotePolicyTestCase):
                 if cmd[1]=='performance_tracking.py' and cmd[2]=='review':
                     p=work/'football_output_v2/readable';p.mkdir(parents=True,exist_ok=True);(p/'football_performance_report.xlsx').write_bytes(b'workbook')
                     if attempt[0]==0:
-                        attempt[0]+=1;(source/'keep.txt').write_text('concurrent update');git(source,'add','keep.txt');git(source,'commit','-m','concurrent');git(source,'push','origin','main')
+                        attempt[0]+=1;path=source/concurrent[0];path.parent.mkdir(exist_ok=True);path.write_text(concurrent[1]);git(source,'add',concurrent[0]);git(source,'commit','-m','concurrent');git(source,'push','origin','main')
                 if cmd[1:3]==['workflow_checks.py','reports']:
                     self.assertEqual(cmd[3:],['--output','football_output_v2/performance/workflow_health.json'])
                     output=work/cmd[-1]
                     output.write_text(json.dumps({'status':'VERIFIED',
                         'forecast_commit':git(work,'rev-parse','HEAD').stdout.strip()}))
-            publish(source,runner=runner)
-            git(source,'fetch','origin','main');self.assertEqual(git(source,'show','FETCH_HEAD:keep.txt').stdout,'concurrent update')
+            with patch('forecast_push.time.sleep'):publish(source,runner=runner)
+            git(source,'fetch','origin','main')
+            self.assertEqual(git(source,'log','--format=%s','FETCH_HEAD').stdout.splitlines()[2],'concurrent')
             self.assertIn('validated training revision',git(source,'show','FETCH_HEAD:.football_cache/2627_E0.csv').stdout)
             self.assertNotEqual(git(source,'show','FETCH_HEAD:.football_cache/oddsapi_events_EPL.json',check=False).returncode,0)
             health=json.loads(git(source,'show','FETCH_HEAD:football_output_v2/performance/workflow_health.json').stdout)
             self.assertEqual(health['status'],'VERIFIED')
-            self.assertEqual(health['forecast_commit'],git(source,'rev-parse','FETCH_HEAD^').stdout.strip())
             self.assertTrue(any(c[1]=='workflow_checks.py' and c[2]=='reports' for c in calls))
-            self.assertEqual(sum(c[1]=='football_value_pipeline_v2_standalone.py' for c in calls),2)
+            self.assertEqual(git(source,'show','FETCH_HEAD:keep.txt').stdout,concurrent[1] if concurrent[0]=='keep.txt' else 'preserve')
             with patch('publish_scheduled_forecasts.publish') as p: self.assertEqual(main(['--repo',str(source)]),0);p.assert_called_once()
+            return sum(c[1]=='football_value_pipeline_v2_standalone.py' for c in calls)
+
+    def test_a_lost_race_is_rebased_without_generating_again(self):
+        self.assertEqual(self.race(('keep.txt','concurrent update')),1)
+
+    def test_forecasts_are_generated_again_when_main_changed_their_training_data(self):
+        self.assertEqual(self.race(('.football_cache/2627_E0.csv','a newer revision')),2)
 
     def test_pruned_runs_leave_main_in_the_capture_commit(self):
         import shutil

@@ -352,7 +352,7 @@ class PlanTest(LineHistoryCase):
         self.assertEqual(self.plan(NOW.replace(hour=3), day, event='workflow_dispatch', relay_of='41')['reason'],
                          'OUTSIDE_WINDOW')
 
-    def test_relay_hands_off_to_the_next_hour_only_inside_a_window(self):
+    def test_relay_hands_off_to_the_next_hour_inside_a_window(self):
         day = [NOW.replace(hour=12, minute=30), NOW.replace(hour=20, minute=30)]
         self.write_kickoffs(day)
         hand_off = lambda when, **kw: lh.next_relay(self.repo, when, **kw)
@@ -361,8 +361,89 @@ class PlanTest(LineHistoryCase):
         self.assertIsNone(hand_off(NOW.replace(hour=20, minute=3)))  # the window ends at the last kickoff
         # A start in the hour before the window opens (04:30; slot 04:00) starts the chain.
         self.assertEqual(hand_off(NOW.replace(hour=3, minute=50)), NOW.replace(hour=4))
-        self.assertIsNone(hand_off(NOW.replace(hour=1)))
+        # Earlier that day it starts a waiting hop instead (until 15 Dec 2026 nothing started the window).
+        self.assertEqual(hand_off(NOW.replace(hour=1)), NOW.replace(hour=2, minute=10))
         self.assertIsNone(hand_off(NOW.replace(hour=10), config=config(enabled=False)))
+
+    def test_relay_hops_towards_a_window_opening_within_24_hours(self):
+        # Kickoff 17:30 on the 18th: the window opens at 09:30, its first hour slot is 09:00.
+        kick = NOW.replace(hour=17, minute=30) + timedelta(days=3)
+        opens = kick - timedelta(hours=8)
+        self.write_kickoffs([kick])
+        hand_off = lambda when: lh.next_relay(self.repo, when)
+        self.assertIsNone(hand_off(opens - timedelta(hours=24, seconds=1)))
+        first = opens - timedelta(hours=24)
+        self.assertEqual(hand_off(first), first + timedelta(minutes=70))
+        # The last hop ends on the first hour slot, never after it.
+        self.assertEqual(hand_off(opens - timedelta(minutes=100)), opens - timedelta(minutes=30))
+        # After a day's last kickoff the chain goes on to the next day's window; with none near, it ends.
+        self.assertIsNone(hand_off(kick + timedelta(minutes=1)))
+        tomorrow = kick + timedelta(hours=19)  # 12:30 the next day: opens 04:30
+        self.write_kickoffs([kick, tomorrow])
+        self.assertEqual(hand_off(kick + timedelta(minutes=1)), kick + timedelta(minutes=71))
+
+    def test_a_chain_started_a_day_ahead_records_every_hour_of_the_window_and_nothing_before_it(self):
+        kicks = [NOW.replace(hour=17, minute=30) + timedelta(days=3), NOW.replace(hour=19, minute=45) + timedelta(days=3)]
+        window = lh.day_windows(kicks, config())[0]
+        when, done, waits = window['opens'] - timedelta(hours=23), [], []
+        while when is not None:
+            result = self.plan(when, kicks, event='workflow_dispatch', relay_of='1', records=done)
+            if result['ready']:
+                done.append(usage(when))
+            else:
+                self.assertEqual(result['reason'], 'OUTSIDE_WINDOW')  # a waiting hop: no record step, no request
+            ended = when + timedelta(seconds=40)
+            when = lh.next_relay(self.repo, ended)
+            if when is not None:
+                waits.append(when - ended)
+        self.assertEqual(lh.recorded_slots(done), set(window['slots']))
+        self.assertEqual(len(done), len(window['slots']))
+        self.assertLessEqual(max(waits), timedelta(minutes=70))
+
+    def start(self, when, kickoffs, runs=(), error=None, **kwargs):
+        calls = []
+        def runner(command, **_):
+            calls.append(command)
+            if error:
+                raise error
+            return subprocess.CompletedProcess(command, 0, json.dumps(list(runs)), '')
+        with patch.dict(os.environ, {'GITHUB_REPOSITORY': 'o/r', 'GITHUB_RUN_ID': '77'}):
+            return lh.start(self.repo, when, kickoffs=kickoffs, runner=runner, **kwargs), calls
+
+    def test_start_dispatches_one_run_only_when_a_window_is_near_and_none_is_active(self):
+        kick = NOW.replace(hour=17, minute=30)
+        for when in (kick - timedelta(hours=32), kick - timedelta(hours=2)):  # opening in 24 hours; open
+            result, calls = self.start(when, [kick], runs=[{'databaseId': 1, 'status': 'completed'}])
+            self.assertEqual((result['started'], result['reason']), (True, 'STARTED'))
+            # A relay, not a plain manual start: outside the window it records nothing.
+            self.assertEqual(calls[1], ['gh', 'workflow', 'run', 'line-history.yml', '--repo', 'o/r', '--ref', 'main',
+                                        '-f', 'relay_of=77'])
+        for status in ('queued', 'in_progress', 'pending', 'waiting', 'requested'):
+            result, calls = self.start(kick - timedelta(hours=2), [kick], runs=[{'databaseId': 5, 'status': status}])
+            self.assertEqual((result['reason'], result['active_runs'], len(calls)), ('RUN_ALREADY_ACTIVE', [5], 1))
+        for when in (kick - timedelta(hours=32, minutes=1), kick):
+            self.assertEqual(self.start(when, [kick])[0]['reason'], 'NO_WINDOW_WITHIN_24_HOURS')
+        result, calls = self.start(kick, [kick], config=config(enabled=False))
+        self.assertEqual((result['reason'], calls), ('DISABLED', []))
+
+    def test_start_reports_a_github_fault_and_never_raises(self):
+        fault = subprocess.CalledProcessError(1, ['gh'], stderr='HTTP 502\n')
+        result, _ = self.start(NOW, [NOW + timedelta(hours=3)], error=fault)
+        self.assertEqual((result['started'], result['reason'], result['detail']), (False, 'GITHUB_FAILED', 'HTTP 502'))
+
+    def test_the_forecast_and_closing_workflows_start_the_line_history(self):
+        for name, before in (('scheduled-forecasts.yml', 'python publish_scheduled_forecasts.py'),
+                             ('closing-odds.yml', 'github_closing_odds.py plan')):
+            with self.subTest(workflow=name):
+                source = (ROOT / '.github/workflows' / name).read_text(encoding='utf-8')
+                step = source[source.index('- name: Start the line history when a window is near'):].split('- name:')[1]
+                self.assertIn('python line_history.py start', step)
+                self.assertIn('if: always()', step)
+                self.assertIn('continue-on-error: true', step)
+                self.assertIn('actions: write', source)
+                self.assertLess(source.index(before), source.index('line_history.py start\n'))
+        # Before the closing collector's 5-hour standby, so the chain does not wait for it.
+        self.assertLess(source.index('line_history.py start\n'), source.index('github_closing_odds.py standby'))
 
     def command(self, *args, env=None):
         """Run the command line in the temporary repository (never the live checkout) with GitHub's output file."""
