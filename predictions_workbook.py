@@ -2,10 +2,10 @@
 
 Since 28 Nov 2026 (live "previous": the previous master is the only master list, no shadow): tabs, in order, Master
 shortlist (the readable master's columns, master_readable.COLUMNS, times in UTC), Lucky_Picks (since 7 Dec 2026:
-the run's frozen raw/lucky_picks.csv, draw order then the master's columns; only runs that wrote it), Value
-shortlist, Cagey tier, then one tab per league with fixtures. Runs before that keep their layout: Master shortlist, the shadow master with the
-same columns, Value shortlist, Cagey tier, then one
-tab per league with fixtures. Only the columns used to choose or review a bet are shown; every tab's title line
+the run's frozen raw/lucky_picks.csv: draw order, Lucky tier and score (since 15 Dec 2026), then the master's columns;
+only runs that wrote it), Value shortlist, Cagey tier, then one tab per league with fixtures. Runs before that keep
+their layout: Master shortlist, the shadow master with the same columns, Value shortlist, Cagey tier, then one tab per
+league with fixtures. Only the columns used to choose or review a bet are shown; every tab's title line
 names the CSV that keeps the full columns. Kickoff and quote times are in Nairobi time (EAT, UTC+3). Blank inputs
 are shown with a short reason, never as a silent blank.
 
@@ -451,19 +451,56 @@ def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
         s.highlight(heads_up, look, 'begins', word)
 
 
+LUCKY_TIER_FILLS = (('good', 'both agree'), ('info', 'cagey-backed'), ('warn', 'research fill'))
+
+
+def lucky_tiered(files: MasterFiles) -> bool:
+    """The run drew under lucky-picks-v4: its file carries each pick's tier and score."""
+    return files.lucky is not None and 'lucky_tier' in files.lucky.columns
+
+
 def lucky_rows(files: MasterFiles) -> List[List[Any]]:
-    """The run's frozen Lucky_Picks (raw/lucky_picks.csv) in draw order: the draw order, then the master's columns."""
+    """The run's frozen Lucky_Picks (raw/lucky_picks.csv) in draw order: the draw order (then, under lucky-picks-v4, the
+    Lucky tier and score), then the master's columns. A pick from outside the master says so in its rank and tier."""
     lucky = files.lucky
     if lucky is None or lucky.empty or 'lucky_draw_order' not in lucky.columns:
         return []
     lucky = lucky.assign(_order=pd.to_numeric(lucky.lucky_draw_order, errors='coerce')).sort_values('_order')
     records = lucky.drop(columns='_order').astype(object).where(lucky.notna(), None).to_dict('records')
-    return [[xb.number(r.get('lucky_draw_order')), *row] for r, row in zip(records, readable_rows(records))]
+    if not lucky_tiered(files):
+        return [[xb.number(r.get('lucky_draw_order')), *row] for r, row in zip(records, readable_rows(records))]
+    import lucky_picks
+    rows = []
+    for r, row in zip(records, readable_rows(records)):
+        if r.get('lucky_from') == lucky_picks.OUTSIDE:
+            row[0] = row[1] = lucky_picks.OUTSIDE  # Rank and master tier
+        rows.append([xb.number(r.get('lucky_draw_order')), r.get('lucky_tier'),
+                     _number_or(r.get('lucky_score'), 'not recorded'), *row])
+    return rows
+
+
+def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
+    """(title, description) of a lucky-picks-v4 tab, with the count when fewer than six picks qualified."""
+    rule = config['tiers']
+    drawn, wanted = len(files.lucky), int(rule['picks'])
+    title = 'Lucky_Picks: the best picks, research agreement first, with some randomness'
+    if drawn < wanted:
+        title += f' (only {drawn} qualifying pick{"" if drawn == 1 else "s"} in this run)'
+    text = ('"both agree": from the cagey tier, research no-loss at least '
+            f"{float(rule['min_research_no_loss']):.0%} and at most {rule['max_points_below_cagey']} points below the "
+            'cagey no-loss, and the research list not on the other team; "cagey-backed": the other cagey-tier picks; '
+            '"research fill": the rest. Score is the cagey no-loss (Pinnacle\'s margin-free without one). Tiers are '
+            'used in that order, each drawn from its best picks by score, weighted by score and two Heads-up facts '
+            f"(no pick more than {rule['max_weight_ratio']} times another); a master under {wanted} picks is topped up "
+            'from the cagey tier and research list')
+    if drawn < wanted:
+        text += f'. Only {drawn} of {wanted}: no other pick on any list qualified'
+    return title, text
 
 
 def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     """Lucky_Picks (Paul, 7 Dec 2026; display only), right after the master tab: the master tab's columns plus draw
-    order, read from the run's frozen raw/lucky_picks.csv."""
+    order and, since 15 Dec 2026, the Lucky tier and score, read from the run's frozen raw/lucky_picks.csv."""
     import master_readable as mrd
     import lucky_picks
     s = book.sheet(LUCKY_TAB, xb.NAVY)
@@ -483,19 +520,29 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
         which = (f"{wanted['asian_handicap']} of the master's Asian handicap picks and {wanted['other']} of its home "
                  f'win, away win, 1X and X2 picks, {how}; a short group is filled from the other group, and a master '
                  'with fewer than six picks gives them all')
-    s.title("Lucky_Picks: six picks drawn at random from this run's master shortlist",
-            f"Run {run}. Display only: {which}. The draw is seeded from the run, so this run always shows the same "
-            'six. The master is unchanged. Times in UTC. Re-check every price at Pinnacle before betting. Full '
-            'columns: raw/lucky_picks.csv.', span=12)
+    title = "Lucky_Picks: six picks drawn at random from this run's master shortlist"
     empty = 'No master picks in this run, so no Lucky_Picks.'
-    kinds = ['int', *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
-    columns = ['Draw order', *mrd.COLUMNS]
+    tiered = lucky_tiered(files)
+    if tiered:  # lucky-picks-v4 (research agreement tiers, 15 Dec 2026)
+        title, which = lucky_tiers_text(files, config)
+        empty = 'No qualifying pick on any list in this run, so no Lucky_Picks.'
+    s.title(title,
+            f"Run {run}. Display only: {which}. The draw is seeded from the run, so this run always shows the same "
+            f"{'picks' if tiered else 'six'}. The master is unchanged. Times in UTC. Re-check every price at Pinnacle "
+            'before betting. Full columns: raw/lucky_picks.csv.', span=12)
+    added = ['Lucky tier', 'Score (market no-loss)'] if tiered else []
+    kinds = ['int', *(['text', 'pct'] if tiered else []), *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
+    columns = ['Draw order', *added, *mrd.COLUMNS]
     for name in ('Labels', 'Heads-up'):
         kinds[columns.index(name)] = 'wrap'
     kinds[-1] = 'wrap'
-    table = s.table(4, columns, lucky_rows(files), kinds, freeze_columns=7, empty=empty,
-                    widths={'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
+    table = s.table(4, columns, lucky_rows(files), kinds, freeze_columns=7 + len(added), empty=empty,
+                    widths={**({'Lucky tier': 15, 'Score (market no-loss)': 12} if tiered else {}),
+                            'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
                             'Tier (safe / fill / risky fill)': 14, 'Heads-up': 60})
+    if tiered:
+        for look, name in LUCKY_TIER_FILLS:
+            s.highlight(table.column_range('Lucky tier'), look, 'equals', name)
     tier = table.column_range('Tier (safe / fill / risky fill)')
     s.highlight(tier, 'good', 'equals', 'safe')
     s.highlight(tier, 'info', 'equals', 'fill')

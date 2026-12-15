@@ -68,13 +68,14 @@ def close(actual, expected, label):
 
 LUCKY_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'offered_decimal_odds', 'new_master_rank',
                 'lucky_draw_order', 'lucky_group', 'lucky_place', 'lucky_filled_from_other_group', 'lucky_seed',
-                'lucky_version')
+                'lucky_version', 'lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from')
 
 
 def lucky_check(raw, master, summary):
     """Lucky_Picks (Paul, 7 Dec 2026; display only): a run generated since lucky_picks_config.json graded_from_utc
     must have written raw/lucky_picks.csv, and any run that wrote it must give the same six, in the same draw order,
-    when drawn again from its written master file with its own seed (lucky_picks.draw)."""
+    when drawn again from its written master file with its own seed (lucky_picks.draw) under the rule its summary
+    records (lucky_picks.recorded; none recorded: the rules before 15 Dec 2026)."""
     import io
     import pandas as pd
     import lucky_picks
@@ -89,7 +90,7 @@ def lucky_check(raw, master, summary):
         actual = pd.read_csv(path, low_memory=False)
     except pd.errors.EmptyDataError:
         actual = pd.DataFrame(columns=list(LUCKY_FIELDS))
-    expected = lucky_picks.draw(master, summary.get('generated_at_utc'), config)
+    expected = lucky_picks.draw(master, summary.get('generated_at_utc'), config, rule=lucky_picks.recorded(summary))
     if len(expected):  # compared as written and read back, as the run's file was
         expected = pd.read_csv(io.StringIO(expected.to_csv(index=False)), low_memory=False)
     norm = lambda frame: [tuple('' if pd.isna(v) else str(v) for v in row)

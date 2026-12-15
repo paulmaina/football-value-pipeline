@@ -26,5 +26,25 @@
     "master_version": "master-asian-handicap-only-v1-live-v20",
     "picks": 6,
     "rule": "A run whose master is the Asian-handicap-only master (its master file records master_version) draws six of the master's Asian handicap picks (all of them when it has fewer), highest draw key first, with the seed and the weights of the earlier rules; no group places and no filling from another market. Runs of earlier masters replay under lucky-picks-v1 or v2 (the picks and fill above)."
+  },
+  "live": "lucky-picks-v4",
+  "live_note": "The rule a new run draws under on an Asian-handicap-only master: \"lucky-picks-v4\" (tiers below) or, rolling back, \"lucky-picks-v3\" (asian_handicap_only above). Runs record it in their run summary (lucky_picks.version) and replay under the rule they recorded; a run that records none replays under v1, v2 or v3.",
+  "tiers": {
+    "decided": "Paul, 15 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks: research agreement tiers), a direct change: best picks with research agreement first, with randomness, always six. PR #338 found the research model adds no information beyond the cagey tier, so research decides the tier only and the cagey (market) no-loss the score.",
+    "version": "lucky-picks-v4",
+    "status": "display only: six picks, the master's best with research agreement first, drawn with some randomness; the master is unchanged",
+    "picks": 6,
+    "min_research_no_loss": 0.70,
+    "max_points_below_cagey": 8,
+    "extra_pool_picks": 4,
+    "max_weight_ratio": 3,
+    "bookmaker": "Pinnacle",
+    "min_odds_exclusive": 1.20,
+    "max_odds_inclusive": 2.00,
+    "rule": "Tiers of the master's picks: 'both agree' (from the cagey tier; research no-loss on the same line at least min_research_no_loss and no more than max_points_below_cagey points below the cagey no-loss; every research-list nomination in the match backs the same team), 'cagey-backed' (from the cagey tier otherwise, a missing research figure included), 'research fill' (the rest). Score: the cagey no-loss, else the market no-loss the master ranks by. Tiers in that order: a tier that fits the slots left is taken whole, otherwise the slots are drawn from its best (slots + extra_pool_picks) by score. Weight: score times the Heads-up weight (weights above), at most max_weight_ratio times the smallest in the draw pool. A master with fewer than six picks is topped up the same way from cagey-tier and research-list nominations in other matches, one per match, Asian handicap, Pinnacle, odds in the window. One pick per match; fewer than six only when fewer than six qualify.",
+    "review": {
+      "graded_picks_per_tier": 150,
+      "note": "The weekly price-edge report says LUCKY TIER REVIEW DUE once 'both agree' and 'cagey-backed' each have this many graded Lucky picks, with the difference in no-loss rate and return and their intervals. Nothing switches automatically."
+    }
   }
 }

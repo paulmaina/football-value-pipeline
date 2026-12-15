@@ -1,0 +1,388 @@
+"""Lucky_Picks research agreement tiers (Paul, 15 Dec 2026; lucky-picks-v4): tiers, scores, the always-six draw, the
+top-up from outside the master, the recorded rule and its replay, the workbook tab and the weekly tier review.
+Fixtures only."""
+from __future__ import annotations
+
+import copy
+import json
+import tempfile
+import unittest
+import warnings
+from pathlib import Path
+from unittest import mock
+
+import pandas as pd
+
+import lucky_picks as lp
+import lucky_review as lr
+import master_shortlist as ms
+
+CLOCK = '2026-12-16T06:00:00+00:00'
+VERSION = ms.VERSION_AH_LIVE
+V4 = 'lucky-picks-v4'
+
+
+def offer(i, rank=None, cagey=0.80, research=0.80, in_cagey=True, in_value=False, side='Home', line=0.25, odds=1.5,
+          **extra):
+    """One master-file row: a ranked pick with `rank`, otherwise a nomination the master did not pick."""
+    return {'new_master_rank': rank, 'new_master_decision': 'SHORTLISTED' if rank else 'LEFT_OUT',
+            'new_master_tier': 'safe' if rank else None, 'kickoff_utc': f'2026-12-{17 + i % 3:02d}T15:00:00+00:00',
+            'league': 'Premier League', 'home_team': f'Home {i}', 'away_team': f'Away {i}',
+            'market': f'Asian Handicap {side} {line:+.2f}', 'market_to_bet': f'{side} {line:+.2f}',
+            'bookmaker': 'Pinnacle', 'offered_decimal_odds': odds, 'in_cagey_tier': in_cagey,
+            'in_value_shortlist': in_value, 'cagey_no_loss_probability': cagey,
+            'ranking_no_loss_probability': cagey, 'research_no_loss_probability': research, 'heads_up_for': None,
+            'new_master_version': VERSION, **extra}
+
+
+def both(i, rank=None, cagey=0.80, **k):
+    return offer(i, rank, cagey, cagey, **k)
+
+
+def backed(i, rank=None, cagey=0.80, **k):  # cagey-tier pick, research below 0.70
+    return offer(i, rank, cagey, 0.60, **k)
+
+
+def fill(i, rank=None, cagey=0.78, **k):  # nominated by the research list only
+    return offer(i, rank, cagey, 0.80, in_cagey=False, in_value=True, **k)
+
+
+def draw(rows, clock=CLOCK, config=None):
+    return lp.draw(pd.DataFrame(rows), clock, config, version=VERSION, rule=V4)
+
+
+def tiers(frame):
+    return list(frame.lucky_tier)
+
+
+def only_tier(row, *others):
+    """The tier `row` gets in a master file that also holds `others`."""
+    inside, _ = lp.candidates(pd.DataFrame([row, *others]), lp.load_config())
+    return next(r['lucky_tier'] for r in inside if r['home_team'] == row['home_team'])
+
+
+class TierTest(unittest.TestCase):
+    def test_both_agree_needs_the_floor_and_at_most_eight_points_below(self):
+        self.assertEqual(only_tier(offer(1, 1, cagey=0.78, research=0.70)), lp.BOTH_AGREE)
+        self.assertEqual(only_tier(offer(1, 1, cagey=0.75, research=0.6999)), lp.CAGEY_BACKED)
+        self.assertEqual(only_tier(offer(1, 1, cagey=0.90, research=0.82)), lp.BOTH_AGREE)  # exactly 8 points
+        self.assertEqual(only_tier(offer(1, 1, cagey=0.90, research=0.8199)), lp.CAGEY_BACKED)
+        self.assertEqual(only_tier(offer(1, 1, cagey=0.75, research=0.95)), lp.BOTH_AGREE)  # above is no bar
+
+    def test_a_missing_research_figure_is_cagey_backed(self):
+        for missing in (None, float('nan')):
+            self.assertEqual(only_tier(offer(1, 1, research=missing)), lp.CAGEY_BACKED)
+
+    def test_the_research_list_must_back_the_same_team(self):
+        pick = both(1, 1, side='Home')
+        against = fill(1, side='Away', line=1.0)
+        same = fill(1, side='Home', line=-0.25)
+        elsewhere = fill(2, side='Away')
+        self.assertEqual(only_tier(pick, against), lp.CAGEY_BACKED)
+        self.assertEqual(only_tier(pick, same), lp.BOTH_AGREE)
+        self.assertEqual(only_tier(pick, elsewhere), lp.BOTH_AGREE)
+        self.assertEqual(only_tier({**pick, 'in_value_shortlist': True}), lp.BOTH_AGREE)  # on both lists
+
+    def test_a_research_fill_is_never_higher(self):
+        self.assertEqual(only_tier(fill(1, 1, cagey=0.80)), lp.RESEARCH_FILL)
+
+    def test_the_championship_and_uefa_rows_follow_the_same_rule(self):
+        for league in ('Championship', 'UEFA Champions League'):
+            self.assertEqual(only_tier({**both(1, 1), 'league': league}), lp.BOTH_AGREE)
+            self.assertEqual(only_tier({**backed(1, 1), 'league': league}), lp.CAGEY_BACKED)
+
+    def test_flags_read_back_from_csv_count(self):
+        self.assertEqual(only_tier({**both(1, 1), 'in_cagey_tier': 'True', 'in_value_shortlist': 'False'}),
+                         lp.BOTH_AGREE)
+
+
+class ScoreTest(unittest.TestCase):
+    def test_cagey_first_then_the_market_figure_never_research(self):
+        self.assertEqual(lp.score(offer(1, 1, cagey=0.81, research=0.95)), 0.81)
+        stand_in = {**fill(1, 1), 'cagey_no_loss_probability': None, 'ranking_no_loss_probability': 0.77}
+        self.assertEqual(lp.score(stand_in), 0.77)
+        self.assertIsNone(lp.score({**stand_in, 'ranking_no_loss_probability': None}))
+
+    def test_research_moves_the_tier_not_the_score(self):
+        scores = {r: draw([offer(i, i, cagey=0.80, research=r) for i in range(1, 7)]) for r in (0.80, 0.60)}
+        self.assertEqual(list(scores[0.80].lucky_score), list(scores[0.60].lucky_score))
+        self.assertNotEqual(tiers(scores[0.80]), tiers(scores[0.60]))
+
+
+class DrawTest(unittest.TestCase):
+    def test_six_from_the_ten_best_of_both_agree(self):
+        rows = [both(i, i, cagey=0.95 - i / 100) for i in range(1, 13)] + [backed(i, i, 0.99) for i in (13, 14)]
+        seen = set()
+        for day in range(1, 29):
+            out = draw(rows, f'2026-12-{day:02d}T06:00:00Z')
+            self.assertEqual(tiers(out), [lp.BOTH_AGREE] * 6)
+            self.assertEqual(list(out.lucky_draw_order), [1, 2, 3, 4, 5, 6])
+            seen |= set(out.home_team)
+        self.assertEqual(seen, {f'Home {i}' for i in range(1, 11)})  # every one of the best ten, never the 11th or 12th
+
+    def test_short_first_tier_is_taken_whole_then_the_best_of_the_next(self):
+        rows = [both(i, i) for i in (1, 2, 3)] + [backed(i, i, cagey=0.95 - i / 100) for i in range(4, 15)]
+        seen = set()
+        for day in range(1, 29):
+            out = draw(rows, f'2026-12-{day:02d}T06:00:00Z')
+            self.assertEqual(tiers(out), [lp.BOTH_AGREE] * 3 + [lp.CAGEY_BACKED] * 3)
+            self.assertEqual(set(out.home_team[:3]), {'Home 1', 'Home 2', 'Home 3'})
+            seen |= set(out.home_team[3:])
+        self.assertEqual(seen, {f'Home {i}' for i in range(4, 11)})  # 3 slots + 4: the best seven
+
+    def test_research_fills_come_last(self):
+        out = draw([both(1, 1), backed(2, 2), backed(3, 3), *[fill(i, i) for i in range(4, 9)]])
+        self.assertEqual(tiers(out), [lp.BOTH_AGREE, *[lp.CAGEY_BACKED] * 2, *[lp.RESEARCH_FILL] * 3])
+
+    def test_a_short_master_is_topped_up_from_the_lists(self):
+        rows = [both(1, 1), backed(2, 2),
+                both(3), backed(4), fill(5, cagey=0.60), fill(6, cagey=0.55)]  # nominated, not in the master
+        out = draw(rows)
+        self.assertEqual(len(out), 6)
+        self.assertEqual(list(out.lucky_from), [lp.MASTER] * 2 + [lp.OUTSIDE] * 4)
+        self.assertEqual(tiers(out), [lp.BOTH_AGREE, lp.CAGEY_BACKED, lp.BOTH_AGREE, lp.CAGEY_BACKED,
+                                      lp.RESEARCH_FILL, lp.RESEARCH_FILL])
+
+    def test_a_full_master_is_never_topped_up(self):
+        out = draw([*[fill(i, i) for i in range(1, 7)], *[both(i, cagey=0.95) for i in range(7, 12)]])
+        self.assertEqual(set(out.lucky_from), {lp.MASTER})
+
+    def test_only_qualifying_offers_top_up(self):
+        base = [both(1, 1)]
+        refused = [both(2, odds=1.20), both(3, odds=2.01), both(4, bookmaker='1xBet'),
+                   {**both(5), 'market': 'Home win'},
+                   {**both(6), 'cagey_no_loss_probability': None, 'ranking_no_loss_probability': None},
+                   {**both(7), 'in_cagey_tier': False}]
+        self.assertEqual(list(draw(base + refused).home_team), ['Home 1'])
+        out = draw(base + refused + [both(8, odds=1.21), both(9, odds=2.00)])
+        self.assertEqual(sorted(out.home_team), ['Home 1', 'Home 8', 'Home 9'])
+
+    def test_one_pick_per_match(self):
+        rows = [both(1, 1), fill(1, side='Home', line=0.5),  # the master's match: never drawn again
+                fill(2, cagey=0.95), backed(2, cagey=0.70, side='Home', line=0.0)]  # one match outside, two offers
+        out = draw(rows)
+        self.assertEqual(list(out.home_team), ['Home 1', 'Home 2'])
+        self.assertEqual(tiers(out), [lp.BOTH_AGREE, lp.CAGEY_BACKED])  # the better tier stands for the match
+
+    def test_fewer_than_six_only_when_fewer_qualify(self):
+        rows = [both(1, 1), backed(2, 2), fill(3)]
+        frame = pd.DataFrame(rows)
+        out = draw(rows)
+        info = lp.summary(out, frame, CLOCK, lp.load_config(), V4)
+        self.assertEqual(len(out), 3)
+        self.assertTrue(info['tiers']['short'])
+        self.assertIn('only 3 qualifying picks', info['tiers']['short_reason'])
+        full = draw([both(i, i) for i in range(1, 7)])
+        self.assertEqual(len(full), 6)
+        self.assertEqual(len(draw([fill(i) for i in range(1, 9)])), 6)  # no master pick at all
+        self.assertEqual(len(draw([])), 0)
+
+    def test_same_run_same_draw_whatever_the_row_order(self):
+        frame = pd.DataFrame([both(i, i, cagey=0.9 - i / 100) for i in range(1, 12)])
+        a = lp.draw(frame, CLOCK, rule=V4)
+        b = lp.draw(frame.sample(frac=1, random_state=4), '2026-12-16T06:00:00Z', rule=V4)
+        self.assertEqual(list(a.home_team), list(b.home_team))
+        self.assertTrue(a.lucky_seed.eq(lp.seed(CLOCK, VERSION)).all())  # the seed scheme is unchanged
+        draws = {tuple(lp.draw(frame, f'2026-12-{d:02d}T06:00:00Z', rule=V4).home_team) for d in range(1, 11)}
+        self.assertGreater(len(draws), 5)
+
+
+class WeightTest(unittest.TestCase):
+    def weights(self, rows):
+        config = lp.load_config()
+        return lp.capped_weights([{**r, 'lucky_score': lp.score(r)} for r in rows], config)
+
+    def test_score_times_the_heads_up_weight(self):
+        rows = [both(1, cagey=0.80), both(2, cagey=0.75, heads_up_for='referee'),
+                both(3, cagey=0.75, heads_up_for='travel')]
+        self.assertEqual(self.weights(rows), [0.80, 1.50, 0.75])
+
+    def test_never_more_than_three_times_another(self):
+        rows = [both(1, cagey=0.60), both(2, cagey=0.95, heads_up_for='xi_value; referee')]
+        self.assertEqual(self.weights(rows), [0.60, 1.80])  # 2.85 capped
+        out = draw([both(i, i, cagey=0.95 - 0.03 * i, heads_up_for='xi_value; referee' if i % 2 else None)
+                    for i in range(1, 11)])
+        self.assertLessEqual(out.lucky_weight.max(), 3 * out.lucky_weight.min() + 1e-9)
+
+    def test_heavier_picks_are_drawn_more_often(self):
+        rows = [both(i, i, heads_up_for='xi_value; referee' if i == 1 else None) for i in range(1, 11)]
+        counts = {r['home_team']: 0 for r in rows}
+        for hour in range(300):
+            for team in draw(rows, pd.Timestamp(CLOCK) + pd.Timedelta(hours=hour)).home_team:
+                counts[team] += 1
+        self.assertGreater(counts['Home 1'], max(v for k, v in counts.items() if k != 'Home 1'))
+        self.assertGreater(min(counts.values()), 0)
+
+
+class RuleTest(unittest.TestCase):
+    """The run records its rule; runs without one replay under the earlier rules."""
+
+    def test_live_rule_and_rollback(self):
+        config = lp.load_config()
+        self.assertEqual(config['live'], V4)
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V4)
+        self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': 'lucky-picks-v3'}, VERSION), 'lucky-picks-v3')
+        self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
+
+    def test_a_run_that_recorded_none_replays_as_before(self):
+        frame = pd.DataFrame([both(i, i) for i in range(1, 9)])
+        plain = lp.draw(frame, '2026-12-14T16:00:13Z')
+        self.assertEqual(set(plain.lucky_version), {'lucky-picks-v3'})
+        self.assertEqual(list(plain.columns), [*frame.columns, *lp.DRAW_COLUMNS])  # no tier column
+        self.assertIsNone(lp.recorded({}))
+        self.assertIsNone(lp.recorded({'lucky_picks': None}))
+        with self.assertRaisesRegex(ValueError, 'does not match'):
+            lp.draw(frame, CLOCK, rule='lucky-picks-v9')
+
+    def test_config_is_checked(self):
+        config = lp.load_config()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'c.json'
+            for change, message in (({'live': 'other'}, 'Unknown live'),
+                                    ({'tiers': {**config['tiers'], 'version': 'lucky-picks-v3'}}, 'own version'),
+                                    ({'tiers': {**config['tiers'], 'max_weight_ratio': 0.5}}, 'weight cap')):
+                path.write_text(json.dumps({**copy.deepcopy(config), **change}), encoding='utf-8')
+                with self.assertRaisesRegex(ValueError, message):
+                    lp.load_config(path)
+
+    def test_the_run_summary_records_it_and_the_reports_check_replays_it(self):
+        import workflow_checks
+        frame = pd.DataFrame([both(1, 1, cagey=0.812345678912345), backed(2, 2), fill(3), both(4)])
+        run = {'generated_at_utc': CLOCK}
+        with tempfile.TemporaryDirectory() as tmp:
+            ms.lucky(frame, tmp, run)
+            self.assertEqual(run['lucky_picks'], {'version': V4})
+            frame.to_csv(Path(tmp) / ms.FILE, index=False)
+            written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
+            workflow_checks.lucky_check(tmp, written, run)
+            with self.assertRaisesRegex(ValueError, 'Lucky_Picks differ'):  # another rule than the one it drew by
+                workflow_checks.lucky_check(tmp, written, {'generated_at_utc': CLOCK})
+            lucky = pd.read_csv(Path(tmp) / lp.FILE)
+            lucky.loc[0, 'lucky_tier'] = lp.RESEARCH_FILL
+            lucky.to_csv(Path(tmp) / lp.FILE, index=False)
+            with self.assertRaisesRegex(ValueError, 'Lucky_Picks differ'):
+                workflow_checks.lucky_check(tmp, written, run)
+
+    def test_a_failed_draw_records_nothing(self):
+        run = {'generated_at_utc': CLOCK, 'lucky_picks': {'version': V4}}
+        with tempfile.TemporaryDirectory() as tmp, warnings.catch_warnings(), \
+                mock.patch.object(lp, 'write', side_effect=RuntimeError('boom')):
+            warnings.simplefilter('ignore')
+            ms.lucky(pd.DataFrame([both(1, 1)]), tmp, run)
+        self.assertEqual(run, {'generated_at_utc': CLOCK})
+
+    def test_the_weekly_review_draws_under_the_recorded_rule(self):
+        import price_edge_tracking as pet
+        frame = pd.DataFrame([both(1, 1), backed(2, 2), fill(3), both(4)])
+        metas = []
+        with tempfile.TemporaryDirectory() as tmp:
+            for sha, summary in (('a' * 40, {'lucky_picks': {'version': V4}}), ('b' * 40, {})):
+                folder = Path(tmp) / 'performance' / 'snapshots' / sha[:16]
+                folder.mkdir(parents=True)
+                frame.to_csv(folder / ms.FILE, index=False)
+                (folder / 'selection_summary.json').write_text(json.dumps(summary), encoding='utf-8')
+                metas.append(({'git_commit_sha': sha, 'captured_at_utc': '2026-12-16T06:10:00Z',
+                               'generated_at_utc': '2026-12-16T06:00:00Z', 'sha256': {ms.FILE: 'x'}}, [], []))
+            tiered = pet.frozen_lucky_picks(Path(tmp), metas[:1])
+            plain = pet.frozen_lucky_picks(Path(tmp), metas[1:])
+        self.assertEqual(sorted(r['home_team'] for r in tiered), ['Home 1', 'Home 2', 'Home 3', 'Home 4'])
+        self.assertEqual({r['lucky_version'] for r in tiered}, {V4})
+        self.assertEqual(sorted(r['home_team'] for r in plain), ['Home 1', 'Home 2'])
+        self.assertNotIn('lucky_tier', plain[0])
+
+
+class WorkbookTest(unittest.TestCase):
+    def tab(self, rows):
+        import excel_book as xb
+        import predictions_workbook as pw
+        from test_league_predictions_workbook import table
+        with tempfile.TemporaryDirectory() as tmp:
+            lp.write(pd.DataFrame(rows), tmp, CLOCK)
+            files = mock.Mock(lucky=pd.read_csv(Path(tmp) / lp.FILE))
+            book = xb.Book()
+            pw.lucky_tab(book, files, 'r')
+            path = Path(tmp) / 'book.xlsx'
+            book.save(path)
+            read = xb.read_workbook(path)
+        return table(read, 'Lucky_Picks'), [str(v) for v in read['cells']['Lucky_Picks'].values()]
+
+    def test_tier_and_score_beside_the_existing_columns(self):
+        import master_readable
+        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.66)])
+        self.assertEqual(headers, ['Draw order', 'Lucky tier', 'Score (market no-loss)', *master_readable.COLUMNS])
+        self.assertEqual([r['Lucky tier'] for r in rows], list(lp.TIERS))
+        self.assertAlmostEqual(float(rows[0]['Score (market no-loss)']), 0.81)
+        self.assertAlmostEqual(float(rows[0]['Cagey no-loss']), 0.81)
+        self.assertAlmostEqual(float(rows[0]['Research no-loss']), 0.81)
+        self.assertEqual(rows[2]['Rank'], lp.OUTSIDE)
+        self.assertTrue(any('only 3 qualifying picks' in c for c in cells))
+
+    def test_six_picks_say_nothing_of_a_shortage(self):
+        (_, rows), cells = self.tab([both(i, i) for i in range(1, 8)])
+        self.assertEqual(len(rows), 6)
+        self.assertFalse(any('qualifying pick' in c for c in cells))
+
+
+class ReviewTest(unittest.TestCase):
+    def graded(self, n, tier, start=0, losses=0):
+        statuses = ['LOST'] * losses + ['WON'] * (n - losses)
+        return [{**offer(start + i, 1), 'kickoff_utc': str(pd.Timestamp('2026-12-19T15:00:00Z')
+                                                           + pd.Timedelta(weeks=i % 5)),
+                 'lucky_tier': tier, 'lucky_score': 0.8, 'result_status': s,
+                 'unit_profit': -1.0 if s == 'LOST' else 0.5, 'snapshot_generated_utc': '2026-12-16T06:00:00Z'}
+                for i, s in enumerate(statuses)]
+
+    def review(self, first, second, master=(), scoreboard=None):
+        lucky = pd.DataFrame(self.graded(first, lp.BOTH_AGREE, losses=first // 10)
+                             + self.graded(second, lp.CAGEY_BACKED, 1000, losses=second // 5))
+        return lr.review(*lr.tagged(lucky, pd.DataFrame(list(master))), scoreboard)
+
+    def test_not_due_until_both_tiers_have_150(self):
+        info = self.review(200, 149)
+        self.assertFalse(info['due'])
+        self.assertIsNone(info['differences'])
+        self.assertEqual(lr.alert({lr.KEY: info}), [])
+
+    def test_due_with_the_difference_and_intervals(self):
+        info = self.review(150, 150)
+        self.assertTrue(info['due'])
+        no_loss, profit = info['differences']['no_loss'], info['differences']['profit']
+        self.assertAlmostEqual(no_loss['difference'], 0.10)  # both agree minus cagey-backed: 90% against 80%
+        self.assertAlmostEqual(profit['difference'], 0.15)
+        self.assertLessEqual(no_loss['low'], no_loss['difference'])
+        self.assertGreaterEqual(no_loss['high'], no_loss['difference'])
+        text = lr.alert({lr.KEY: info})[0]
+        self.assertIn(lr.REVIEW_DUE, text)
+        self.assertIn('+10.0 points', text)
+        self.assertIn('Nothing switches automatically', text)
+        self.assertFalse(info['automatic_production_change'])
+
+    def test_the_masters_other_picks_and_the_closing_figures(self):
+        def own(i, when):
+            return {**offer(i, 1), 'kickoff_utc': '2026-12-19T15:00:00Z', 'result_status': 'WON', 'unit_profit': 0.5,
+                    'snapshot_generated_utc': when}
+        master = [own(0, '2026-12-16T06:00:00Z'), own(500, '2026-12-16T06:00:00Z'), own(501, '2026-12-14T06:00:00Z')]
+        block = {'n': 3, 'mean': 0.012, 'low': None, 'high': None}
+        info = self.review(5, 0, master, {'groups': {'Lucky: both agree': {'raw_clv': block, 'clv': block}}})
+        self.assertEqual(info['groups'][lr.OTHERS]['picks'], 1)  # not the Lucky match, not the earlier run
+        lines = '\n'.join(lr.lines({lr.KEY: info}))
+        self.assertIn('| both agree | 5 | 5 | 100.0% | 80.0% (+20.0) | +50.0% | +1.2%, n=3 | +1.2%, n=3 |', lines)
+        self.assertEqual(lr.lines({}), [])
+
+    def test_earlier_rules_and_empty_weeks(self):
+        plain = pd.DataFrame(self.graded(3, None)).drop(columns=['lucky_tier', 'lucky_score'])
+        for lucky in (plain, pd.DataFrame()):
+            info = lr.review(*lr.tagged(lucky, pd.DataFrame()))
+            self.assertEqual(info['groups'][lp.BOTH_AGREE]['picks'], 0)
+            self.assertFalse(info['due'])
+            self.assertTrue(lr.lines({lr.KEY: info}))
+
+    def test_tagging_leaves_the_graded_frames_alone(self):
+        lucky, master = pd.DataFrame(self.graded(2, lp.BOTH_AGREE)), pd.DataFrame(self.graded(2, None, 50))
+        before = list(lucky.columns), list(master.columns)
+        lr.tagged(lucky, master)
+        self.assertEqual((list(lucky.columns), list(master.columns)), before)
+
+
+if __name__ == '__main__':
+    unittest.main()
