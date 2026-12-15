@@ -1,0 +1,1742 @@
+{
+ "version": "heads-up-predictive-v1",
+ "rebuild_check": {
+  "price movement": {
+   "compared": 120,
+   "same": 120,
+   "flagged_live": 39,
+   "flagged_rebuilt": 39
+  },
+  "rest": {
+   "compared": 45,
+   "same": 45,
+   "flagged_live": 3,
+   "flagged_rebuilt": 3
+  },
+  "congestion": {
+   "compared": 45,
+   "same": 45,
+   "flagged_live": 10,
+   "flagged_rebuilt": 10
+  },
+  "table stakes": {
+   "compared": 114,
+   "same": 114,
+   "flagged_live": 0,
+   "flagged_rebuilt": 0
+  },
+  "research gap": {
+   "compared": 147,
+   "same": 147,
+   "flagged_live": 43,
+   "flagged_rebuilt": 43
+  }
+ },
+ "recorded_picks": 147,
+ "planning_all": {
+  "price movement": {
+   "picks": 147,
+   "assessable": 120,
+   "against": 19,
+   "for": 20,
+   "signed": {
+    "se_log_odds": 0.378757,
+    "detectable_points": 22.166968,
+    "picks_needed": {
+     "5": 1764,
+     "8": 738,
+     "10": 492
+    },
+    "detectable_points_at_300": 13.173334,
+    "graded_needed": {
+     "5": 2161,
+     "8": 905,
+     "10": 603
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.60066,
+    "detectable_points": 37.030087,
+    "picks_needed": {
+     "5": 4435,
+     "8": 1855,
+     "10": 1237
+    },
+    "detectable_points_at_300": 22.242623,
+    "graded_needed": {
+     "5": 5433,
+     "8": 2273,
+     "10": 1516
+    }
+   }
+  },
+  "rest / congestion": {
+   "picks": 147,
+   "assessable": 112,
+   "against": 22,
+   "for": 8,
+   "signed": {
+    "se_log_odds": 0.459955,
+    "detectable_points": 27.696956,
+    "picks_needed": {
+     "5": 2431,
+     "8": 1017,
+     "10": 679
+    },
+    "detectable_points_at_300": 15.809055,
+    "graded_needed": {
+     "5": 3191,
+     "8": 1335,
+     "10": 892
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.576067,
+    "detectable_points": 35.5103,
+    "picks_needed": {
+     "5": 3813,
+     "8": 1596,
+     "10": 1064
+    },
+    "detectable_points_at_300": 20.433737,
+    "graded_needed": {
+     "5": 5005,
+     "8": 2095,
+     "10": 1397
+    }
+   }
+  },
+  "table stakes": {
+   "picks": 147,
+   "assessable": 114,
+   "against": 0,
+   "for": 0,
+   "signed": null,
+   "against_vs_rest": null,
+   "assumed_10_percent_each_way": {
+    "se_log_odds": 0.443849,
+    "detectable_points": 26.619687,
+    "picks_needed": {
+     "5": 2969,
+     "8": 1243,
+     "10": 829
+    },
+    "detectable_points_at_300": 17.726217
+   }
+  },
+  "absences": {
+   "picks": 82,
+   "assessable": 79,
+   "against": 24,
+   "for": 17,
+   "signed": {
+    "se_log_odds": 0.382614,
+    "detectable_points": 22.579161,
+    "picks_needed": {
+     "5": 1226,
+     "8": 511,
+     "10": 340
+    },
+    "detectable_points_at_300": 10.696363,
+    "graded_needed": {
+     "5": 1273,
+     "8": 531,
+     "10": 353
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.597238,
+    "detectable_points": 36.796982,
+    "picks_needed": {
+     "5": 2987,
+     "8": 1243,
+     "10": 827
+    },
+    "detectable_points_at_300": 17.584188,
+    "graded_needed": {
+     "5": 3101,
+     "8": 1291,
+     "10": 859
+    }
+   }
+  },
+  "research gap": {
+   "picks": 147,
+   "assessable": 147,
+   "against": 30,
+   "for": 13,
+   "signed": {
+    "se_log_odds": 0.376204,
+    "detectable_points": 22.055719,
+    "picks_needed": {
+     "5": 2133,
+     "8": 893,
+     "10": 596
+    },
+    "detectable_points_at_300": 14.68721,
+    "graded_needed": {
+     "5": 2133,
+     "8": 893,
+     "10": 596
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.500366,
+    "detectable_points": 30.453059,
+    "picks_needed": {
+     "5": 3773,
+     "8": 1580,
+     "10": 1054
+    },
+    "detectable_points_at_300": 20.326571,
+    "graded_needed": {
+     "5": 3773,
+     "8": 1580,
+     "10": 1054
+    }
+   }
+  },
+  "verdict": {
+   "picks": 147,
+   "assessable": 147,
+   "against": 30,
+   "for": 26,
+   "signed": {
+    "se_log_odds": 0.327004,
+    "detectable_points": 18.792264,
+    "picks_needed": {
+     "5": 1612,
+     "8": 675,
+     "10": 450
+    },
+    "detectable_points_at_300": 12.538053,
+    "graded_needed": {
+     "5": 1612,
+     "8": 675,
+     "10": 450
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.50291,
+    "detectable_points": 30.625278,
+    "picks_needed": {
+     "5": 3812,
+     "8": 1596,
+     "10": 1064
+    },
+    "detectable_points_at_300": 20.444712,
+    "graded_needed": {
+     "5": 3812,
+     "8": 1596,
+     "10": 1064
+    }
+   }
+  }
+ },
+ "planning_ah": {
+  "price movement": {
+   "picks": 126,
+   "assessable": 99,
+   "against": 13,
+   "for": 15,
+   "signed": {
+    "se_log_odds": 0.469035,
+    "detectable_points": 27.757662,
+    "picks_needed": {
+     "5": 2021,
+     "8": 856,
+     "10": 575
+    },
+    "detectable_points_at_300": 14.508724,
+    "graded_needed": {
+     "5": 2573,
+     "8": 1090,
+     "10": 732
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.744452,
+    "detectable_points": 46.169845,
+    "picks_needed": {
+     "5": 5090,
+     "8": 2156,
+     "10": 1448
+    },
+    "detectable_points_at_300": 24.918997,
+    "graded_needed": {
+     "5": 6479,
+     "8": 2744,
+     "10": 1843
+    }
+   }
+  },
+  "rest / congestion": {
+   "picks": 126,
+   "assessable": 96,
+   "against": 15,
+   "for": 8,
+   "signed": {
+    "se_log_odds": 0.530751,
+    "detectable_points": 32.218372,
+    "picks_needed": {
+     "5": 2563,
+     "8": 1084,
+     "10": 728
+    },
+    "detectable_points_at_300": 16.610896,
+    "graded_needed": {
+     "5": 3364,
+     "8": 1423,
+     "10": 956
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.712694,
+    "detectable_points": 44.349607,
+    "picks_needed": {
+     "5": 4621,
+     "8": 1954,
+     "10": 1311
+    },
+    "detectable_points_at_300": 23.442341,
+    "graded_needed": {
+     "5": 6066,
+     "8": 2565,
+     "10": 1721
+    }
+   }
+  },
+  "table stakes": {
+   "picks": 126,
+   "assessable": 100,
+   "against": 0,
+   "for": 0,
+   "signed": null,
+   "against_vs_rest": null,
+   "assumed_10_percent_each_way": {
+    "se_log_odds": 0.489995,
+    "detectable_points": 29.410092,
+    "picks_needed": {
+     "5": 2871,
+     "8": 1214,
+     "10": 815
+    },
+    "detectable_points_at_300": 17.739282
+   }
+  },
+  "absences": {
+   "picks": 64,
+   "assessable": 61,
+   "against": 18,
+   "for": 13,
+   "signed": {
+    "se_log_odds": 0.458168,
+    "detectable_points": 26.98609,
+    "picks_needed": {
+     "5": 1188,
+     "8": 503,
+     "10": 338
+    },
+    "detectable_points_at_300": 10.694033,
+    "graded_needed": {
+     "5": 1247,
+     "8": 528,
+     "10": 355
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.714362,
+    "detectable_points": 44.230701,
+    "picks_needed": {
+     "5": 2888,
+     "8": 1223,
+     "10": 822
+    },
+    "detectable_points_at_300": 17.856249,
+    "graded_needed": {
+     "5": 3031,
+     "8": 1284,
+     "10": 863
+    }
+   }
+  },
+  "research gap": {
+   "picks": 126,
+   "assessable": 126,
+   "against": 24,
+   "for": 11,
+   "signed": {
+    "se_log_odds": 0.431932,
+    "detectable_points": 25.412521,
+    "picks_needed": {
+     "5": 2231,
+     "8": 944,
+     "10": 633
+    },
+    "detectable_points_at_300": 15.319932,
+    "graded_needed": {
+     "5": 2231,
+     "8": 944,
+     "10": 633
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.570377,
+    "detectable_points": 34.939384,
+    "picks_needed": {
+     "5": 3890,
+     "8": 1645,
+     "10": 1104
+    },
+    "detectable_points_at_300": 21.185119,
+    "graded_needed": {
+     "5": 3890,
+     "8": 1645,
+     "10": 1104
+    }
+   }
+  },
+  "verdict": {
+   "picks": 126,
+   "assessable": 126,
+   "against": 24,
+   "for": 23,
+   "signed": {
+    "se_log_odds": 0.368109,
+    "detectable_points": 21.082067,
+    "picks_needed": {
+     "5": 1621,
+     "8": 685,
+     "10": 460
+    },
+    "detectable_points_at_300": 12.741918,
+    "graded_needed": {
+     "5": 1621,
+     "8": 685,
+     "10": 460
+    }
+   },
+   "against_vs_rest": {
+    "se_log_odds": 0.576586,
+    "detectable_points": 35.362917,
+    "picks_needed": {
+     "5": 3975,
+     "8": 1681,
+     "10": 1128
+    },
+    "detectable_points_at_300": 21.455199,
+    "graded_needed": {
+     "5": 3975,
+     "8": 1681,
+     "10": 1128
+    }
+   }
+  }
+ },
+ "picks_per_week": 70.5,
+ "ah_picks_per_week": 60.0,
+ "old_picks_without_a_side": 5,
+ "old_picks_without_probability": 0,
+ "bonferroni_tests": 4,
+ "primary": {
+  "price movement": {
+   "assessable": 104,
+   "against": 10,
+   "for": 24,
+   "signed": {
+    "picks": 104,
+    "log_odds": 0.68868,
+    "low95": -0.099273,
+    "high95": 1.544312,
+    "p_value": 0.087512,
+    "points": 10.759119,
+    "points_low95": -1.879623,
+    "points_high95": 18.900614,
+    "cagey_logit_slope": 0.569064,
+    "low_bonferroni": -0.311158,
+    "high_bonferroni": 1.799385,
+    "points_low_bonferroni": -6.143029,
+    "points_high_bonferroni": 20.445095
+   },
+   "power": {
+    "se_log_odds": 0.402835,
+    "detectable_points": 24.801773,
+    "picks_needed": {
+     "5": 2023,
+     "8": 833,
+     "10": 550
+    },
+    "detectable_points_at_300": 13.896047
+   },
+   "status": "not distinguishable from zero",
+   "groups": {
+    "against": {
+     "picks": 10,
+     "no_loss": 0.8,
+     "predicted": 0.687656,
+     "difference_points": 11.234408,
+     "expected_low95": -28.765592,
+     "expected_high95": 21.234408
+    },
+    "neither": {
+     "picks": 70,
+     "no_loss": 0.657143,
+     "predicted": 0.744383,
+     "difference_points": -8.724059,
+     "expected_low95": -10.152631,
+     "expected_high95": 9.847369
+    },
+    "for": {
+     "picks": 24,
+     "no_loss": 0.958333,
+     "predicted": 0.736462,
+     "difference_points": 22.187084,
+     "expected_low95": -19.479583,
+     "expected_high95": 18.020417
+    }
+   },
+   "signed_offset": {
+    "picks": 104,
+    "log_odds": 0.671175,
+    "low95": -0.124089,
+    "high95": 1.533827,
+    "p_value": 0.099218,
+    "points": 10.535503,
+    "points_low95": -2.361633,
+    "points_high95": 18.829818
+   },
+   "against_vs_rest": {
+    "picks": 104,
+    "log_odds": 0.423685,
+    "low95": -0.979721,
+    "high95": 2.173206,
+    "p_value": 0.573929,
+    "points": 7.098551,
+    "points_low95": -21.262337,
+    "points_high95": 22.17537,
+    "cagey_logit_slope": 0.698834,
+    "power": {
+     "se_log_odds": 0.750745,
+     "detectable_points": 46.378335,
+     "picks_needed": {
+      "5": 7026,
+      "8": 2892,
+      "10": 1910
+     },
+     "detectable_points_at_300": 27.410188
+    }
+   },
+   "against_vs_rest_offset": {
+    "picks": 104,
+    "log_odds": 0.523528,
+    "low95": -0.887632,
+    "high95": 2.266024,
+    "p_value": 0.485243,
+    "points": 8.547599,
+    "points_low95": -19.084132,
+    "points_high95": 22.523004
+   },
+   "for_vs_rest": {
+    "picks": 104,
+    "log_odds": 2.051747,
+    "low95": 0.606597,
+    "high95": 4.284744,
+    "p_value": 0.003037,
+    "points": 21.674427,
+    "points_low95": 9.688558,
+    "points_high95": 25.768161,
+    "cagey_logit_slope": 0.688543,
+    "power": {
+     "se_log_odds": 0.539082,
+     "detectable_points": 33.767768,
+     "picks_needed": {
+      "5": 3623,
+      "8": 1491,
+      "10": 985
+     },
+     "detectable_points_at_300": 19.121805
+    }
+   },
+   "for_vs_rest_offset": {
+    "picks": 104,
+    "log_odds": 2.100717,
+    "low95": 0.640688,
+    "high95": 4.339661,
+    "p_value": 0.002658,
+    "points": 21.882954,
+    "points_low95": 10.140002,
+    "points_high95": 25.795866
+   }
+  },
+  "rest / congestion": {
+   "assessable": 97,
+   "against": 22,
+   "for": 9,
+   "signed": {
+    "picks": 97,
+    "log_odds": 0.702413,
+    "low95": -0.144092,
+    "high95": 1.601803,
+    "p_value": 0.104821,
+    "points": 10.557962,
+    "points_low95": -2.688803,
+    "points_high95": 18.479747,
+    "cagey_logit_slope": 0.997426,
+    "low_bonferroni": -0.373038,
+    "high_bonferroni": 1.86229,
+    "points_low_bonferroni": -7.298025,
+    "points_high_bonferroni": 19.889219
+   },
+   "power": {
+    "se_log_odds": 0.439762,
+    "detectable_points": 27.069263,
+    "picks_needed": {
+     "5": 2156,
+     "8": 892,
+     "10": 591
+    },
+    "detectable_points_at_300": 14.501554
+   },
+   "status": "not distinguishable from zero",
+   "groups": {
+    "against": {
+     "picks": 22,
+     "no_loss": 0.681818,
+     "predicted": 0.760115,
+     "difference_points": -7.829696,
+     "expected_low95": -16.920605,
+     "expected_high95": 14.897577
+    },
+    "neither": {
+     "picks": 66,
+     "no_loss": 0.727273,
+     "predicted": 0.744667,
+     "difference_points": -1.73946,
+     "expected_low95": -10.830369,
+     "expected_high95": 10.381752
+    },
+    "for": {
+     "picks": 9,
+     "no_loss": 1.0,
+     "predicted": 0.760667,
+     "difference_points": 23.933278,
+     "expected_low95": -31.622277,
+     "expected_high95": 23.933278
+    }
+   },
+   "signed_offset": {
+    "picks": 97,
+    "log_odds": 0.709192,
+    "low95": -0.141881,
+    "high95": 1.602966,
+    "p_value": 0.103191,
+    "points": 10.639422,
+    "points_low95": -2.646256,
+    "points_high95": 18.486765
+   },
+   "against_vs_rest": {
+    "picks": 97,
+    "log_odds": -0.493734,
+    "low95": -1.524654,
+    "high95": 0.579418,
+    "p_value": 0.357564,
+    "points": -9.878296,
+    "points_low95": -33.997538,
+    "points_high95": 9.01443,
+    "cagey_logit_slope": 0.98554,
+    "power": {
+     "se_log_odds": 0.578094,
+     "detectable_points": 36.188184,
+     "picks_needed": {
+      "5": 3726,
+      "8": 1542,
+      "10": 1021
+     },
+     "detectable_points_at_300": 19.638742
+    }
+   },
+   "against_vs_rest_offset": {
+    "picks": 97,
+    "log_odds": -0.500864,
+    "low95": -1.525836,
+    "high95": 0.577991,
+    "p_value": 0.352582,
+    "points": -10.033649,
+    "points_low95": -34.025033,
+    "points_high95": 8.99578
+   },
+   "for_vs_rest": {
+    "picks": 97,
+    "log_odds": 2.000953,
+    "low95": -0.139415,
+    "high95": 6.876066,
+    "p_value": 0.071845,
+    "points": 20.518774,
+    "points_low95": -2.598861,
+    "points_high95": 24.997958,
+    "cagey_logit_slope": 0.923432,
+    "power": {
+     "se_log_odds": 0.828599,
+     "detectable_points": 50.667032,
+     "picks_needed": {
+      "5": 7654,
+      "8": 3167,
+      "10": 2097
+     },
+     "detectable_points_at_300": 29.170832
+    }
+   },
+   "for_vs_rest_offset": {
+    "picks": 97,
+    "log_odds": 2.005005,
+    "low95": -0.143806,
+    "high95": 6.882532,
+    "p_value": 0.072509,
+    "points": 20.53603,
+    "points_low95": -2.683305,
+    "points_high95": 24.998193
+   }
+  },
+  "table stakes": {
+   "assessable": 108,
+   "against": 0,
+   "for": 0,
+   "status": "untestable",
+   "groups": {
+    "against": {
+     "picks": 0
+    },
+    "neither": {
+     "picks": 108,
+     "no_loss": 0.740741,
+     "predicted": 0.744538,
+     "difference_points": -0.379719,
+     "expected_low95": -7.787126,
+     "expected_high95": 7.953615
+    },
+    "for": {
+     "picks": 0
+    }
+   }
+  },
+  "absences": {
+   "assessable": 0,
+   "against": 0,
+   "for": 0,
+   "status": "untestable",
+   "groups": {
+    "against": {
+     "picks": 0
+    },
+    "neither": {
+     "picks": 0
+    },
+    "for": {
+     "picks": 0
+    }
+   }
+  },
+  "research gap": {
+   "assessable": 102,
+   "against": 14,
+   "for": 12,
+   "signed": {
+    "picks": 102,
+    "log_odds": 0.275845,
+    "low95": -0.629456,
+    "high95": 1.195077,
+    "p_value": 0.548671,
+    "points": 4.354562,
+    "points_low95": -12.407612,
+    "points_high95": 14.268756,
+    "cagey_logit_slope": 1.141938,
+    "low_bonferroni": -0.883029,
+    "high_bonferroni": 1.456765,
+    "points_low_bonferroni": -18.204405,
+    "points_high_bonferroni": 16.027745
+   },
+   "power": {
+    "se_log_odds": 0.47921,
+    "detectable_points": 29.289059,
+    "picks_needed": {
+     "5": 2449,
+     "8": 1025,
+     "10": 684
+    },
+    "detectable_points_at_300": 15.872649
+   },
+   "status": "not distinguishable from zero",
+   "groups": {
+    "against": {
+     "picks": 14,
+     "no_loss": 0.714286,
+     "predicted": 0.790449,
+     "difference_points": -7.616349,
+     "expected_low95": -21.902063,
+     "expected_high95": 20.95508
+    },
+    "neither": {
+     "picks": 76,
+     "no_loss": 0.776316,
+     "predicted": 0.777705,
+     "difference_points": -0.138871,
+     "expected_low95": -9.349397,
+     "expected_high95": 9.071655
+    },
+    "for": {
+     "picks": 12,
+     "no_loss": 0.75,
+     "predicted": 0.73763,
+     "difference_points": 1.237001,
+     "expected_low95": -23.762999,
+     "expected_high95": 17.903668
+    }
+   },
+   "signed_offset": {
+    "picks": 102,
+    "log_odds": 0.255224,
+    "low95": -0.636864,
+    "high95": 1.153642,
+    "p_value": 0.572361,
+    "points": 4.052742,
+    "points_low95": -12.571695,
+    "points_high95": 13.953717
+   },
+   "against_vs_rest": {
+    "picks": 102,
+    "log_odds": -0.4833,
+    "low95": -1.682164,
+    "high95": 0.834965,
+    "p_value": 0.451468,
+    "points": -9.246606,
+    "points_low95": -37.44762,
+    "points_high95": 11.152314,
+    "cagey_logit_slope": 1.104723,
+    "power": {
+     "se_log_odds": 0.714408,
+     "detectable_points": 44.671767,
+     "picks_needed": {
+      "5": 5443,
+      "8": 2278,
+      "10": 1519
+     },
+     "detectable_points_at_300": 25.013894
+    }
+   },
+   "against_vs_rest_offset": {
+    "picks": 102,
+    "log_odds": -0.473547,
+    "low95": -1.656288,
+    "high95": 0.842312,
+    "p_value": 0.458571,
+    "points": -9.041105,
+    "points_low95": -36.838605,
+    "points_high95": 11.224946
+   },
+   "for_vs_rest": {
+    "picks": 102,
+    "log_odds": 0.082235,
+    "low95": -1.209198,
+    "high95": 1.589021,
+    "p_value": 0.905529,
+    "points": 1.370114,
+    "points_low95": -26.039309,
+    "points_high95": 16.779153,
+    "cagey_logit_slope": 1.088142,
+    "power": {
+     "se_log_odds": 0.728714,
+     "detectable_points": 45.532694,
+     "picks_needed": {
+      "5": 5663,
+      "8": 2370,
+      "10": 1580
+     },
+     "detectable_points_at_300": 25.582256
+    }
+   },
+   "for_vs_rest_offset": {
+    "picks": 102,
+    "log_odds": 0.059409,
+    "low95": -1.212449,
+    "high95": 1.534443,
+    "p_value": 0.930422,
+    "points": 0.995932,
+    "points_low95": -26.118483,
+    "points_high95": 16.479403
+   }
+  },
+  "verdict": {
+   "assessable": 138,
+   "against": 35,
+   "for": 34,
+   "signed": {
+    "picks": 138,
+    "log_odds": 0.603636,
+    "low95": 0.043574,
+    "high95": 1.195987,
+    "p_value": 0.034433,
+    "points": 9.36019,
+    "points_low95": 0.781254,
+    "points_high95": 15.629971,
+    "cagey_logit_slope": 0.939181,
+    "low_bonferroni": -0.107401,
+    "high_bonferroni": 1.367053,
+    "points_low_bonferroni": -1.993628,
+    "points_high_bonferroni": 16.980552
+   },
+   "power": {
+    "se_log_odds": 0.283477,
+    "detectable_points": 16.699819,
+    "picks_needed": {
+     "5": 1281,
+     "8": 530,
+     "10": 351
+    },
+    "detectable_points_at_300": 10.888857
+   },
+   "status": "suggestive",
+   "groups": {
+    "against": {
+     "picks": 35,
+     "no_loss": 0.685714,
+     "predicted": 0.758394,
+     "difference_points": -7.267944,
+     "expected_low95": -12.98223,
+     "expected_high95": 12.732056
+    },
+    "neither": {
+     "picks": 69,
+     "no_loss": 0.724638,
+     "predicted": 0.751654,
+     "difference_points": -2.701587,
+     "expected_low95": -9.947964,
+     "expected_high95": 10.341891
+    },
+    "for": {
+     "picks": 34,
+     "no_loss": 0.882353,
+     "predicted": 0.731969,
+     "difference_points": 15.038408,
+     "expected_low95": -14.373357,
+     "expected_high95": 15.038408
+    }
+   },
+   "signed_offset": {
+    "picks": 138,
+    "log_odds": 0.614994,
+    "low95": 0.056067,
+    "high95": 1.20043,
+    "p_value": 0.030851,
+    "points": 9.506281,
+    "points_low95": 1.002266,
+    "points_high95": 15.667401
+   },
+   "against_vs_rest": {
+    "picks": 138,
+    "log_odds": -0.549261,
+    "low95": -1.396819,
+    "high95": 0.321677,
+    "p_value": 0.212047,
+    "points": -11.123675,
+    "points_low95": -31.044206,
+    "points_high95": 5.381509,
+    "cagey_logit_slope": 0.856119,
+    "power": {
+     "se_log_odds": 0.465536,
+     "detectable_points": 28.843345,
+     "picks_needed": {
+      "5": 3455,
+      "8": 1429,
+      "10": 946
+     },
+     "detectable_points_at_300": 18.820313
+    }
+   },
+   "against_vs_rest_offset": {
+    "picks": 138,
+    "log_odds": -0.569208,
+    "low95": -1.417054,
+    "high95": 0.309103,
+    "p_value": 0.199555,
+    "points": -11.566507,
+    "points_low95": -31.522611,
+    "points_high95": 5.188069
+   },
+   "for_vs_rest": {
+    "picks": 138,
+    "log_odds": 1.158793,
+    "low95": 0.143722,
+    "high95": 2.382485,
+    "p_value": 0.02388,
+    "points": 15.31148,
+    "points_low95": 2.51525,
+    "points_high95": 21.989757,
+    "cagey_logit_slope": 0.953679,
+    "power": {
+     "se_log_odds": 0.459919,
+     "detectable_points": 28.467648,
+     "picks_needed": {
+      "5": 3372,
+      "8": 1395,
+      "10": 924
+     },
+     "detectable_points_at_300": 18.568599
+    }
+   },
+   "for_vs_rest_offset": {
+    "picks": 138,
+    "log_odds": 1.175412,
+    "low95": 0.163815,
+    "high95": 2.390383,
+    "p_value": 0.021392,
+    "points": 15.454924,
+    "points_low95": 2.852696,
+    "points_high95": 22.013648
+   }
+  }
+ },
+ "all_picks": {
+  "picks": 138,
+  "no_loss": 0.753623,
+  "predicted": 0.748513,
+  "difference_points": 0.511002,
+  "expected_low95": -7.460012,
+  "expected_high95": 7.032742
+ },
+ "cagey_slope": [
+  0.8194903287656313,
+  -0.05519077082377667,
+  1.6955455370852057
+ ],
+ "cagey_view_picks": 102,
+ "split_facts": {
+  "rest": {
+   "assessable": 97,
+   "against": 10,
+   "for": 8,
+   "signed": {
+    "picks": 97,
+    "log_odds": 0.809737,
+    "low95": -0.291676,
+    "high95": 1.992853,
+    "p_value": 0.151266,
+    "points": 11.804279,
+    "points_low95": -5.615074,
+    "points_high95": 20.484086,
+    "cagey_logit_slope": 0.987039
+   },
+   "power": {
+    "se_log_odds": 0.577502,
+    "detectable_points": 36.150217,
+    "picks_needed": {
+     "5": 3718,
+     "8": 1538,
+     "10": 1019
+    },
+    "detectable_points_at_300": 19.616409
+   },
+   "status": "not distinguishable from zero",
+   "groups": {
+    "against": {
+     "picks": 10,
+     "no_loss": 0.7,
+     "predicted": 0.780805,
+     "difference_points": -8.080548,
+     "expected_low95": -28.080548,
+     "expected_high95": 21.919452
+    },
+    "neither": {
+     "picks": 79,
+     "no_loss": 0.721519,
+     "predicted": 0.742699,
+     "difference_points": -2.118036,
+     "expected_low95": -9.712972,
+     "expected_high95": 9.274369
+    },
+    "for": {
+     "picks": 8,
+     "no_loss": 1.0,
+     "predicted": 0.77941,
+     "difference_points": 22.059018,
+     "expected_low95": -27.940982,
+     "expected_high95": 22.059018
+    }
+   },
+   "signed_offset": {
+    "picks": 97,
+    "log_odds": 0.821073,
+    "low95": -0.289863,
+    "high95": 1.986374,
+    "p_value": 0.14862,
+    "points": 11.930587,
+    "points_low95": -5.578103,
+    "points_high95": 20.45616
+   },
+   "against_vs_rest": {
+    "picks": 97,
+    "log_odds": -0.508168,
+    "low95": -1.884712,
+    "high95": 1.00967,
+    "p_value": 0.487691,
+    "points": -10.193134,
+    "points_low95": -42.062849,
+    "points_high95": 13.888288,
+    "cagey_logit_slope": 0.987872,
+    "power": {
+     "se_log_odds": 0.828698,
+     "detectable_points": 50.671994,
+     "picks_needed": {
+      "5": 7656,
+      "8": 3167,
+      "10": 2098
+     },
+     "detectable_points_at_300": 29.174585
+    }
+   },
+   "against_vs_rest_offset": {
+    "picks": 97,
+    "log_odds": -0.522136,
+    "low95": -1.864659,
+    "high95": 1.000277,
+    "p_value": 0.474879,
+    "points": -10.498989,
+    "points_low95": -41.633341,
+    "points_high95": 13.797029
+   },
+   "for_vs_rest": {
+    "picks": 97,
+    "log_odds": 1.770041,
+    "low95": -0.390837,
+    "high95": 6.648603,
+    "p_value": 0.1261,
+    "points": 19.425856,
+    "points_low95": -7.672437,
+    "points_high95": 24.988642,
+    "cagey_logit_slope": 0.856638,
+    "power": {
+     "se_log_odds": 0.897115,
+     "detectable_points": 53.943712,
+     "picks_needed": {
+      "5": 8972,
+      "8": 3712,
+      "10": 2458
+     },
+     "detectable_points_at_300": 31.759464
+    }
+   },
+   "for_vs_rest_offset": {
+    "picks": 97,
+    "log_odds": 1.735945,
+    "low95": -0.415342,
+    "high95": 6.612779,
+    "p_value": 0.133503,
+    "points": 19.244983,
+    "points_low95": -8.191454,
+    "points_high95": 24.986972
+   }
+  },
+  "congestion": {
+   "assessable": 97,
+   "against": 19,
+   "for": 6,
+   "signed": {
+    "picks": 97,
+    "log_odds": 0.698195,
+    "low95": -0.243831,
+    "high95": 1.680297,
+    "p_value": 0.146957,
+    "points": 10.507088,
+    "points_low95": -4.648047,
+    "points_high95": 18.93813,
+    "cagey_logit_slope": 1.038856
+   },
+   "power": {
+    "se_log_odds": 0.496756,
+    "detectable_points": 30.874554,
+    "picks_needed": {
+     "5": 2751,
+     "8": 1138,
+     "10": 754
+    },
+    "detectable_points_at_300": 16.596901
+   },
+   "status": "not distinguishable from zero",
+   "groups": {
+    "against": {
+     "picks": 19,
+     "no_loss": 0.684211,
+     "predicted": 0.769314,
+     "difference_points": -8.510359,
+     "expected_low95": -19.036675,
+     "expected_high95": 17.80543
+    },
+    "neither": {
+     "picks": 72,
+     "no_loss": 0.736111,
+     "predicted": 0.744057,
+     "difference_points": -0.794581,
+     "expected_low95": -10.516803,
+     "expected_high95": 8.927641
+    },
+    "for": {
+     "picks": 6,
+     "no_loss": 1.0,
+     "predicted": 0.754586,
+     "difference_points": 24.541415,
+     "expected_low95": -42.125252,
+     "expected_high95": 24.541415
+    }
+   },
+   "signed_offset": {
+    "picks": 97,
+    "log_odds": 0.699094,
+    "low95": -0.240867,
+    "high95": 1.662463,
+    "p_value": 0.144962,
+    "points": 10.517948,
+    "points_low95": -4.588718,
+    "points_high95": 18.836654
+   },
+   "against_vs_rest": {
+    "picks": 97,
+    "log_odds": -0.531127,
+    "low95": -1.615971,
+    "high95": 0.607128,
+    "p_value": 0.349082,
+    "points": -10.696497,
+    "points_low95": -36.1056,
+    "points_high95": 9.373134,
+    "cagey_logit_slope": 1.012339,
+    "power": {
+     "se_log_odds": 0.617267,
+     "detectable_points": 38.668334,
+     "picks_needed": {
+      "5": 4248,
+      "8": 1758,
+      "10": 1164
+     },
+     "detectable_points_at_300": 21.119896
+    }
+   },
+   "against_vs_rest_offset": {
+    "picks": 97,
+    "log_odds": -0.534206,
+    "low95": -1.600471,
+    "high95": 0.601953,
+    "p_value": 0.34429,
+    "points": -10.764245,
+    "points_low95": -35.750302,
+    "points_high95": 9.306635
+   },
+   "for_vs_rest": {
+    "picks": 97,
+    "log_odds": 1.618999,
+    "low95": -0.599595,
+    "high95": 6.509254,
+    "p_value": 0.181023,
+    "points": 18.582797,
+    "points_low95": -12.215797,
+    "points_high95": 24.981797,
+    "cagey_logit_slope": 0.955533,
+    "power": {
+     "se_log_odds": 0.992511,
+     "detectable_points": 57.959583,
+     "picks_needed": {
+      "5": 10981,
+      "8": 4543,
+      "10": 3009
+     },
+     "detectable_points_at_300": 35.305186
+    }
+   },
+   "for_vs_rest_offset": {
+    "picks": 97,
+    "log_odds": 1.628841,
+    "low95": -0.601348,
+    "high95": 6.521868,
+    "p_value": 0.180294,
+    "points": 18.641102,
+    "points_low95": -12.255041,
+    "points_high95": 24.982456
+   }
+  }
+ },
+ "sensitivity": {
+  "asian handicap only": {
+   "price movement": {
+    "assessable": 66,
+    "against": 6,
+    "for": 12,
+    "signed": {
+     "picks": 66,
+     "log_odds": 0.682276,
+     "low95": -0.413937,
+     "high95": 1.904679,
+     "p_value": 0.226921,
+     "points": 9.67419,
+     "points_low95": -7.803283,
+     "points_high95": 18.683987,
+     "cagey_logit_slope": 0.372824
+    },
+    "power": {
+     "se_log_odds": 0.569767,
+     "detectable_points": 35.133825,
+     "picks_needed": {
+      "5": 2248,
+      "8": 938,
+      "10": 625
+     },
+     "detectable_points_at_300": 15.046047
+    },
+    "status": "not distinguishable from zero"
+   },
+   "rest / congestion": {
+    "assessable": 68,
+    "against": 12,
+    "for": 9,
+    "signed": {
+     "picks": 68,
+     "log_odds": 0.581418,
+     "low95": -0.463434,
+     "high95": 1.691411,
+     "p_value": 0.277565,
+     "points": 8.260186,
+     "points_low95": -8.726073,
+     "points_high95": 17.00432,
+     "cagey_logit_slope": 1.503134
+    },
+    "power": {
+     "se_log_odds": 0.553287,
+     "detectable_points": 34.125633,
+     "picks_needed": {
+      "5": 2126,
+      "8": 891,
+      "10": 595
+     },
+     "detectable_points_at_300": 14.694065
+    },
+    "status": "not distinguishable from zero"
+   },
+   "table stakes": {
+    "assessable": 78,
+    "against": 0,
+    "for": 0,
+    "status": "untestable"
+   },
+   "absences": {
+    "assessable": 0,
+    "against": 0,
+    "for": 0,
+    "status": "untestable"
+   },
+   "research gap": {
+    "assessable": 98,
+    "against": 12,
+    "for": 11,
+    "signed": {
+     "picks": 98,
+     "log_odds": 0.33817,
+     "low95": -0.674373,
+     "high95": 1.37145,
+     "p_value": 0.512048,
+     "points": 5.182874,
+     "points_low95": -13.311342,
+     "points_high95": 15.276634,
+     "cagey_logit_slope": 0.770417
+    },
+    "power": {
+     "se_log_odds": 0.52513,
+     "detectable_points": 32.310548,
+     "picks_needed": {
+      "5": 2778,
+      "8": 1164,
+      "10": 777
+     },
+     "detectable_points_at_300": 17.107915
+    },
+    "status": "not distinguishable from zero"
+   },
+   "verdict": {
+    "assessable": 100,
+    "against": 24,
+    "for": 24,
+    "signed": {
+     "picks": 100,
+     "log_odds": 0.588967,
+     "low95": -0.105942,
+     "high95": 1.330491,
+     "p_value": 0.097451,
+     "points": 8.489086,
+     "points_low95": -1.852659,
+     "points_high95": 15.27613,
+     "cagey_logit_slope": 0.969016
+    },
+    "power": {
+     "se_log_odds": 0.355949,
+     "detectable_points": 20.852537,
+     "picks_needed": {
+      "5": 1321,
+      "8": 553,
+      "10": 369
+     },
+     "detectable_points_at_300": 11.202966
+    },
+    "status": "not distinguishable from zero"
+   }
+  },
+  "cagey view only": {
+   "price movement": {
+    "assessable": 68,
+    "against": 5,
+    "for": 13,
+    "signed": {
+     "picks": 68,
+     "log_odds": 0.575116,
+     "low95": -0.494345,
+     "high95": 1.747876,
+     "p_value": 0.295589,
+     "points": 8.398504,
+     "points_low95": -9.505138,
+     "points_high95": 17.848731,
+     "cagey_logit_slope": 0.769721
+    },
+    "power": {
+     "se_log_odds": 0.578167,
+     "detectable_points": 35.863652,
+     "picks_needed": {
+      "5": 2396,
+      "8": 1000,
+      "10": 666
+     },
+     "detectable_points_at_300": 15.618015
+    },
+    "status": "not distinguishable from zero"
+   },
+   "rest / congestion": {
+    "assessable": 69,
+    "against": 13,
+    "for": 9,
+    "signed": {
+     "picks": 69,
+     "log_odds": 0.670701,
+     "low95": -0.330235,
+     "high95": 1.750071,
+     "p_value": 0.191371,
+     "points": 9.26486,
+     "points_low95": -6.038979,
+     "points_high95": 17.22982,
+     "cagey_logit_slope": 1.418685
+    },
+    "power": {
+     "se_log_odds": 0.529276,
+     "detectable_points": 32.574296,
+     "picks_needed": {
+      "5": 1978,
+      "8": 830,
+      "10": 554
+     },
+     "detectable_points_at_300": 14.113557
+    },
+    "status": "not distinguishable from zero"
+   },
+   "table stakes": {
+    "assessable": 77,
+    "against": 0,
+    "for": 0,
+    "status": "untestable"
+   },
+   "absences": {
+    "assessable": 0,
+    "against": 0,
+    "for": 0,
+    "status": "untestable"
+   },
+   "research gap": {
+    "assessable": 102,
+    "against": 14,
+    "for": 12,
+    "signed": {
+     "picks": 102,
+     "log_odds": 0.275845,
+     "low95": -0.629456,
+     "high95": 1.195077,
+     "p_value": 0.548671,
+     "points": 4.354562,
+     "points_low95": -12.407612,
+     "points_high95": 14.268756,
+     "cagey_logit_slope": 1.141938
+    },
+    "power": {
+     "se_log_odds": 0.47921,
+     "detectable_points": 29.289059,
+     "picks_needed": {
+      "5": 2449,
+      "8": 1025,
+      "10": 684
+     },
+     "detectable_points_at_300": 15.872649
+    },
+    "status": "not distinguishable from zero"
+   },
+   "verdict": {
+    "assessable": 102,
+    "against": 24,
+    "for": 25,
+    "signed": {
+     "picks": 102,
+     "log_odds": 0.552837,
+     "low95": -0.132504,
+     "high95": 1.278459,
+     "p_value": 0.114757,
+     "points": 8.046954,
+     "points_low95": -2.335521,
+     "points_high95": 14.871298,
+     "cagey_logit_slope": 1.361766
+    },
+    "power": {
+     "se_log_odds": 0.357681,
+     "detectable_points": 21.02993,
+     "picks_needed": {
+      "5": 1365,
+      "8": 571,
+      "10": 381
+     },
+     "detectable_points_at_300": 11.415336
+    },
+    "status": "not distinguishable from zero"
+   }
+  },
+  "pooled with old master": {
+   "price movement": {
+    "assessable": 152,
+    "against": 13,
+    "for": 39,
+    "signed": {
+     "picks": 152,
+     "log_odds": 0.392354,
+     "low95": -0.265162,
+     "high95": 1.072282,
+     "p_value": 0.243131,
+     "points": 6.881841,
+     "points_low95": -5.292745,
+     "points_high95": 15.890443,
+     "cagey_logit_slope": 1.168184
+    },
+    "power": {
+     "se_log_odds": 0.329713,
+     "detectable_points": 19.986836,
+     "picks_needed": {
+      "5": 2058,
+      "8": 841,
+      "10": 552
+     },
+     "detectable_points_at_300": 13.862219
+    },
+    "status": "not distinguishable from zero"
+   },
+   "rest / congestion": {
+    "assessable": 137,
+    "against": 22,
+    "for": 11,
+    "signed": {
+     "picks": 137,
+     "log_odds": 0.927364,
+     "low95": 0.070648,
+     "high95": 1.828774,
+     "p_value": 0.033686,
+     "points": 13.419629,
+     "points_low95": 1.275021,
+     "points_high95": 20.412583,
+     "cagey_logit_slope": 1.219154
+    },
+    "power": {
+     "se_log_odds": 0.417815,
+     "detectable_points": 25.603704,
+     "picks_needed": {
+      "5": 2810,
+      "8": 1158,
+      "10": 765
+     },
+     "detectable_points_at_300": 16.665737
+    },
+    "status": "suggestive"
+   },
+   "table stakes": {
+    "assessable": 151,
+    "against": 0,
+    "for": 0,
+    "status": "untestable"
+   },
+   "absences": {
+    "assessable": 0,
+    "against": 0,
+    "for": 0,
+    "status": "untestable"
+   },
+   "research gap": {
+    "assessable": 135,
+    "against": 21,
+    "for": 12,
+    "signed": {
+     "picks": 135,
+     "log_odds": -0.089555,
+     "low95": -0.950855,
+     "high95": 0.754968,
+     "p_value": 0.835483,
+     "points": -1.571995,
+     "points_low95": -19.862163,
+     "points_high95": 10.44314,
+     "cagey_logit_slope": 0.784206
+    },
+    "power": {
+     "se_log_odds": 0.416633,
+     "detectable_points": 25.063549,
+     "picks_needed": {
+      "5": 2478,
+      "8": 1035,
+      "10": 690
+     },
+     "detectable_points_at_300": 15.932246
+    },
+    "status": "not distinguishable from zero"
+   },
+   "verdict": {
+    "assessable": 194,
+    "against": 43,
+    "for": 49,
+    "signed": {
+     "picks": 194,
+     "log_odds": 0.410797,
+     "low95": -0.088065,
+     "high95": 0.925792,
+     "p_value": 0.106958,
+     "points": 6.970817,
+     "points_low95": -1.668811,
+     "points_high95": 13.761961,
+     "cagey_logit_slope": 1.354354
+    },
+    "power": {
+     "se_log_odds": 0.244282,
+     "detectable_points": 14.306957,
+     "picks_needed": {
+      "5": 1391,
+      "8": 571,
+      "10": 377
+     },
+     "detectable_points_at_300": 11.296048
+    },
+    "status": "not distinguishable from zero"
+   }
+  }
+ },
+ "sensitivity_all": {
+  "asian handicap only": {
+   "picks": 100,
+   "no_loss": 0.78,
+   "predicted": 0.773251,
+   "difference_points": 0.674887,
+   "expected_low95": -8.325113,
+   "expected_high95": 7.674887
+  },
+  "cagey view only": {
+   "picks": 102,
+   "no_loss": 0.764706,
+   "predicted": 0.774739,
+   "difference_points": -1.003324,
+   "expected_low95": -7.866069,
+   "expected_high95": 7.820205
+  },
+  "pooled with old master": {
+   "picks": 194,
+   "no_loss": 0.747423,
+   "predicted": 0.727872,
+   "difference_points": 1.955042,
+   "expected_low95": -6.292381,
+   "expected_high95": 6.078753
+  }
+ },
+ "continuous": {
+  "price movement, per 2 points": {
+   "picks": 104,
+   "log_odds": 0.236316,
+   "low95": -0.153238,
+   "high95": 0.659182,
+   "p_value": 0.238031,
+   "points": 4.147983,
+   "points_low95": -2.933877,
+   "points_high95": 10.380842,
+   "cagey_logit_slope": 0.536159
+  },
+  "research gap, per 8 points": {
+   "picks": 102,
+   "log_odds": 0.0446,
+   "low95": -0.40147,
+   "high95": 0.470387,
+   "p_value": 0.839381,
+   "points": 0.750671,
+   "points_low95": -7.544917,
+   "points_high95": 7.01712,
+   "cagey_logit_slope": 1.083451
+  }
+ },
+ "after_the_fact_price_for": {
+  "old master picks only": {
+   "for": {
+    "picks": 15,
+    "no_loss": 0.733333,
+    "predicted": 0.695737,
+    "difference_points": 3.759627,
+    "expected_low95": -22.907039,
+    "expected_high95": 23.759627
+   },
+   "neither or against": {
+    "picks": 33,
+    "no_loss": 0.69697,
+    "predicted": 0.650311,
+    "difference_points": 4.6659,
+    "expected_low95": -16.546221,
+    "expected_high95": 13.756809
+   },
+   "for_vs_rest": {
+    "picks": 48,
+    "log_odds": -0.326411,
+    "low95": -1.971423,
+    "high95": 1.279272,
+    "p_value": 0.685518,
+    "points": -6.832518,
+    "points_low95": -41.50509,
+    "points_high95": 20.14812,
+    "cagey_logit_slope": 2.053591
+   }
+  },
+  "pooled": {
+   "for": {
+    "picks": 39,
+    "no_loss": 0.871795,
+    "predicted": 0.720799,
+    "difference_points": 15.099601,
+    "expected_low95": -13.105527,
+    "expected_high95": 12.535498
+   },
+   "neither or against": {
+    "picks": 113,
+    "no_loss": 0.681416,
+    "predicted": 0.711891,
+    "difference_points": -3.047481,
+    "expected_low95": -8.357216,
+    "expected_high95": 7.571988
+   },
+   "for_vs_rest": {
+    "picks": 152,
+    "log_odds": 1.110037,
+    "low95": 0.159518,
+    "high95": 2.221687,
+    "p_value": 0.020871,
+    "points": 16.285954,
+    "points_low95": 2.942754,
+    "points_high95": 24.036429,
+    "cagey_logit_slope": 1.1872
+   }
+  }
+ }
+}

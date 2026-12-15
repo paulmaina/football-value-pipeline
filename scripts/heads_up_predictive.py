@@ -313,7 +313,8 @@ def power(p, flag) -> dict:
     reach = norm.ppf(.975) + norm.ppf(.8)
     shift = lambda b: 100 * (p - expit(logit(p) - b)).mean()  # the loss side: a flag against takes points off
     need = {str(e): math.ceil(len(p) * (reach * se / brentq(lambda b: shift(b) - e, 0, 20)) ** 2) for e in EFFECTS}
-    return {'se_log_odds': se, 'detectable_points': float(shift(reach * se)), 'picks_needed': need}
+    return {'se_log_odds': se, 'detectable_points': float(shift(reach * se)), 'picks_needed': need,
+            'detectable_points_at_300': float(shift(reach * se * math.sqrt(len(p) / 300)))}
 
 
 # ---------------------------------------------------------------------------
@@ -334,7 +335,8 @@ def analyse(frame: pd.DataFrame, names, tests: int, detail: bool) -> dict:
             entry['power'] = power(p, s)
             e = entry['signed']
             clear = lambda a, b: a > 0 or b < 0
-            entry['status'] = ('predictive' if clear(e.get('low_bonferroni', e['low95']), e.get('high_bonferroni', e['high95']))
+            # Only the primary sample (which carries the Bonferroni interval) can be 'predictive'.
+            entry['status'] = ('predictive' if 'low_bonferroni' in e and clear(e['low_bonferroni'], e['high_bonferroni'])
                                else 'suggestive' if clear(e['low95'], e['high95']) else 'not distinguishable from zero')
         if detail:
             entry['groups'] = {k: group(y[s.eq(v)], p[s.eq(v)]) for k, v in (('against', -1), ('neither', 0), ('for', 1))}
@@ -374,7 +376,8 @@ def check(recorded: pd.DataFrame, flags: pd.DataFrame) -> dict:
 
 
 def planning(recorded: pd.DataFrame, ah_only: bool) -> dict:
-    """Flag rates recorded live, and the picks they imply for a component the sample can't test (flags only)."""
+    """Flag rates recorded live and the picks they imply (flags only). `picks_needed` counts picks whose input is
+    known; `graded_needed` also counts the picks the input is missing for. Absences: runs that recorded them only."""
     frame = recorded
     if ah_only:
         frame = frame.loc[frame.market.astype(str).str.startswith('Asian Handicap')]
@@ -385,9 +388,20 @@ def planning(recorded: pd.DataFrame, ah_only: bool) -> dict:
     for name in [*COMPONENTS, 'verdict']:
         keep = score[name].notna() & p.notna()
         s = score.loc[keep, name]
-        out[name] = {'assessable': int(keep.sum()), 'against': int(s.eq(-1).sum()), 'for': int(s.eq(1).sum()),
-                     'signed': power(p[keep], s) if s.ne(0).sum() >= 5 else None,
-                     'against_vs_rest': power(p[keep], s.eq(-1)) if s.eq(-1).sum() >= 5 else None}
+        seen = int(frame.heads_up_absences_version.notna().sum()) if name == 'absences' else len(frame)
+        entry = {'picks': seen, 'assessable': int(keep.sum()), 'against': int(s.eq(-1).sum()), 'for': int(s.eq(1).sum()),
+                 'signed': power(p[keep], s) if s.ne(0).sum() >= 5 else None,
+                 'against_vs_rest': power(p[keep], s.eq(-1)) if s.eq(-1).sum() >= 5 else None}
+        for fit in ('signed', 'against_vs_rest'):
+            if entry[fit]:
+                entry[fit]['graded_needed'] = {k: math.ceil(v * seen / entry['assessable'])
+                                               for k, v in entry[fit]['picks_needed'].items()}
+        out[name] = entry
+    # Table stakes can't fire in the first half of the season, so its rate is assumed: 10% against and 10% for, spread
+    # evenly over the picks' own probabilities.
+    ordered = p.dropna().sort_values()
+    assumed = np.resize([-1., 0., 0., 0., 0., 1., 0., 0., 0., 0.], len(ordered))
+    out['table stakes']['assumed_10_percent_each_way'] = power(ordered, assumed)
     return out
 
 
@@ -413,6 +427,7 @@ def main(argv=None) -> int:
     day = pd.to_datetime(recorded.kickoff_utc, utc=True)
     weeks = day.loc[(day >= '2026-11-30') & (day < '2026-12-14')]
     results['picks_per_week'] = len(weeks) / 2
+    results['ah_picks_per_week'] = int(recorded.market[weeks.index].str.startswith('Asian Handicap').sum()) / 2
     if args.flags_only:
         print(json.dumps(clean(results), indent=1))
         return 0
@@ -450,6 +465,14 @@ def main(argv=None) -> int:
         keep = values.notna()
         continuous[name] = effect(frame.no_loss[keep], frame.p[keep], values[keep])
     results['continuous'] = continuous
+    # Not in the rule: does the one clear one-sided group (price moved towards the pick) hold on the old master's picks?
+    later = {}
+    for label, part in (('old master picks only', pooled.loc[pooled['sample'].eq('old master')]), ('pooled', pooled)):
+        part = part.loc[part['price movement'].notna()]
+        flag = part['price movement'].eq(1)
+        later[label] = {'for': group(part.no_loss[flag], part.p[flag]), 'neither or against': group(
+            part.no_loss[~flag], part.p[~flag]), 'for_vs_rest': effect(part.no_loss, part.p, flag)}
+    results['after_the_fact_price_for'] = later
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'results.json').write_text(json.dumps(clean(results), indent=1) + '\n', encoding='utf-8', newline='\n')
     pooled.drop(columns=['snapshot_commit']).round(6).to_csv(args.output / 'picks.csv', index=False, lineterminator='\n')
