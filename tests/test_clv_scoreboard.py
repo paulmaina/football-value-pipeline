@@ -321,5 +321,171 @@ class WiringTests(ScoreboardCase):
         self.assertEqual(importers, {'price_edge_tracking.py', 'pipeline_health.py'})
 
 
+def item(raw_clv, week, band, clv=None):
+    """A per-pick row as pick_rows writes it (only the fields the aggregates read)."""
+    return {'list': 'master', 'league': 'UEFA Europa League', 'fixture_key': f'{week}-{band}-{raw_clv}', 'week': week,
+            'lead_band': band, 'line_side': sb.PLUS, 'raw_clv': raw_clv, 'clv': raw_clv if clv is None else clv,
+            'close_ah_overround': 0.03, 'close_source': sb.COLLECTOR, 'probability_change_points': None,
+            'line_history_move': None, 'locked_holdouts': [], 'kickoff_utc': None, 'no_close_reason': None}
+
+
+class BasesTests(ScoreboardCase):
+    """Follow-up (15 Dec 2026): the raw basis beside the margin-free one, and the AH overround at close."""
+
+    def test_collector_ah_close_on_both_bases_with_the_pairs_overround(self):
+        row = pick()  # Away +1.00 taken at 1.80; closes at 1.70 against Home -1.00 at 2.25
+        obs = observation(row, [('Asian Handicap Away +1.00', 1.70, None), ('Asian Handicap Home -1.00', 2.25, None)])
+        summary, picks, _ = self.build({'master': [row]}, [obs])
+        self.assertEqual(float(picks[0]['raw_close_price']), 1.70)
+        self.assertAlmostEqual(float(picks[0]['raw_clv']), 1.80 / 1.70 - 1, places=12)
+        self.assertAlmostEqual(float(picks[0]['clv']), 1.80 * devig([1.70, 2.25], method='power')[0] - 1, places=12)
+        self.assertAlmostEqual(float(picks[0]['close_ah_overround']), 1 / 1.70 + 1 / 2.25 - 1, places=12)
+        master = summary['lists']['master']
+        self.assertAlmostEqual(master['raw_clv']['mean'], 1.80 / 1.70 - 1, places=12)
+        self.assertAlmostEqual(master['ah_overround']['mean'], 1 / 1.70 + 1 / 2.25 - 1, places=12)
+
+    def test_line_history_close_on_both_bases(self):
+        row = pick()
+        recorded = KICK - timedelta(minutes=30)
+
+        def setup(root):
+            write_snapshot(root, [lh_row(row, lh.AH, -1.0, recorded, home=2.20, away=1.72)], recorded)
+        _, picks, _ = self.build({'master': [row]}, records=[board(recorded)], setup=setup)
+        self.assertEqual(picks[0]['close_source'], sb.LINE_HISTORY)
+        self.assertAlmostEqual(float(picks[0]['raw_clv']), 1.80 / 1.72 - 1, places=12)
+        self.assertAlmostEqual(float(picks[0]['close_ah_overround']), 1 / 2.20 + 1 / 1.72 - 1, places=12)
+
+    def test_same_settlement_closes_raw_only_where_one_selection_settles_as_the_pick(self):
+        win = pick('Home win', 1.60, home='Lazio')  # AH -0.5: the 1X2 home price is its raw close
+        plus = pick('Asian Handicap Away +0.50', 1.50, home='Celtic')  # +0.5: no single 1X2 selection
+        quotes = one_x_two(1.65, 4.0, 5.5)
+        summary, picks, _ = self.build({'master': [win, plus]}, [observation(win, quotes), observation(plus, quotes)])
+        by_market = {p['market']: p for p in picks}
+        self.assertAlmostEqual(float(by_market['Home win']['raw_clv']), 1.60 / 1.65 - 1, places=12)
+        self.assertEqual(by_market['Asian Handicap Away +0.50']['raw_clv'], '')
+        self.assertNotEqual(by_market['Asian Handicap Away +0.50']['clv'], '')
+        self.assertEqual(by_market['Home win']['close_ah_overround'], '')  # a 1X2 close is not an AH pair
+        master = summary['lists']['master']
+        self.assertEqual((master['raw_clv']['n'], master['clv']['n'], master['ah_overround']['n']), (1, 2, 0))
+
+    def test_archived_over_1_5_raw_and_double_chance_12_margin_free_only(self):
+        over, twelve = pick('Over 1.5', 1.30, home='Lazio'), pick('Double Chance 12', 1.35, home='Celtic')
+        over_fair = devig([1.28, 3.80], method='power')
+        recorded = KICK - timedelta(minutes=30)
+
+        def setup(root):
+            write_snapshot(root, [lh_row(twelve, lh.ONE_X_TWO, None, recorded, home=1.65, draw=4.0, away=5.5)],
+                           recorded)
+        obs = observation(over, [('over_1_5', 1.28, over_fair[0]), ('under_1_5', 3.80, over_fair[1])])
+        _, picks, _ = self.build({'research list': [over, twelve]}, [obs], records=[board(recorded)], setup=setup)
+        by_home = {p['home_team']: p for p in picks}
+        self.assertAlmostEqual(float(by_home['Lazio']['raw_clv']), 1.30 / 1.28 - 1, places=12)
+        self.assertEqual(by_home['Celtic']['raw_clv'], '')
+        self.assertEqual({p['line_side'] for p in picks}, {sb.OTHER})
+
+
+class SplitTests(ScoreboardCase):
+    def test_lead_bands_and_line_sides(self):
+        self.assertEqual([sb.lead_band(h) for h in (0, 1.99, 2, 3.5, 4, 7.99, 8, 30)],
+                         ['<2h', '<2h', '2-4h', '2-4h', '4-8h', '4-8h', '8h+', '8h+'])
+        self.assertIsNone(sb.lead_band(-0.5))
+        self.assertIsNone(sb.lead_band(None))
+        self.assertEqual([sb.line_side('AH', x) for x in (1.0, 0.25, 0.0, -0.25, -1.5)],
+                         [sb.PLUS, sb.PLUS, sb.ZERO, sb.MINUS, sb.MINUS])
+        self.assertEqual(sb.line_side('OVER_1_5', 1.5), sb.OTHER)
+
+    def test_picks_carry_their_lead_time_and_line_side(self):
+        rows = [pick(home='Lazio', snapshot_captured_utc=(KICK - timedelta(minutes=90)).isoformat()),
+                pick('Asian Handicap Home -0.25', home='Ajax'),  # captured 6h before kickoff
+                pick('Asian Handicap Away +0.00', home='PSV', snapshot_captured_utc=(KICK - timedelta(hours=9))
+                     .isoformat())]
+        summary, picks, _ = self.build({'master': rows})
+        by_home = {p['home_team']: p for p in picks}
+        self.assertEqual((by_home['Lazio']['lead_band'], float(by_home['Lazio']['lead_hours'])), ('<2h', 1.5))
+        self.assertEqual((by_home['Ajax']['lead_band'], by_home['Ajax']['line_side']), ('4-8h', sb.MINUS))
+        self.assertEqual((by_home['PSV']['lead_band'], by_home['PSV']['line_side']), ('8h+', sb.ZERO))
+        self.assertEqual(list(summary['lead_time']['master']), ['<2h', '2-4h', '4-8h', '8h+'])
+        self.assertEqual([f['graded_picks'] for f in summary['lead_time']['master'].values()], [1, 0, 1, 1])
+        self.assertEqual([f['graded_picks'] for f in summary['line_side']['master'].values()], [1, 1, 1, 0])
+
+    def test_holdout_picks_count_in_the_splits_but_are_never_listed(self):
+        held = pick(league='Premier League', home='Arsenal', away='Chelsea')
+        summary, picks, _ = self.build({'master': [held, pick()]})
+        self.assertEqual(summary['lead_time']['master']['4-8h']['graded_picks'], 2)
+        self.assertEqual(summary['lead_time']['master']['4-8h']['in_locked_holdout'], 1)
+        self.assertEqual(len(picks), 1)
+
+
+class FindingTests(unittest.TestCase):
+    weeks = ['2026-W47', '2026-W48', '2026-W49', '2026-W50']
+
+    def test_prices_moving_against_the_picks_and_growing_with_lead_time(self):
+        items = [item(-0.002 + 0.001 * k, w, '<2h') for w in self.weeks for k in range(3)]
+        items += [item(-0.030 + 0.002 * k, w, '8h+') for w in self.weeks for k in range(3)]
+        found = sb.findings(items)
+        self.assertEqual((found['moves_against'], found['grows_with_lead_time']), ('against', 'grows'))
+        self.assertTrue(found['moves_against_text'].startswith('Yes: prices moved against the picks'))
+        self.assertTrue(found['grows_with_lead_time_text'].startswith('Yes: it grows with lead time'))
+        gap = found['lead_time_difference']
+        self.assertAlmostEqual(gap['difference'], -0.027, places=12)
+        self.assertLess(gap['high'], 0)
+        self.assertEqual((gap['n_first'], gap['n_second']), (12, 12))
+
+    def test_no_clear_move_and_no_change_with_lead_time(self):
+        items = [item(v, w, band) for w in self.weeks for band in ('<2h', '8h+') for v in (-0.01, 0.01)]
+        found = sb.findings(items)
+        self.assertEqual((found['moves_against'], found['grows_with_lead_time']), ('unclear', 'unclear'))
+        self.assertIn('spans zero', found['moves_against_text'])
+
+    def test_too_few_weeks_or_a_missing_band_is_not_answerable(self):
+        few = sb.findings([item(-0.02, '2026-W50', '<2h'), item(-0.03, '2026-W51', '8h+')])
+        self.assertEqual((few['moves_against'], few['grows_with_lead_time']), ('not answerable', 'not answerable'))
+        self.assertIn('fewer than 3', few['moves_against_text'])
+        short_only = sb.findings([item(-0.02, w, '<2h') for w in self.weeks])
+        self.assertEqual(short_only['moves_against'], 'against')
+        self.assertEqual(short_only['grows_with_lead_time'], 'not answerable')
+        self.assertIsNone(short_only['lead_time_difference']['difference'])
+        self.assertEqual(sb.findings([])['moves_against'], 'not answerable')
+
+    def test_week_difference_is_reproducible(self):
+        values = [0.01, -0.02, 0.0, -0.03, 0.02, -0.01, 0.0, -0.02]
+        weeks = [w for w in self.weeks for _ in range(2)]
+        bands = ['<2h', '8h+'] * 4
+        self.assertEqual(sb.week_difference(values, weeks, bands, '<2h', '8h+'),
+                         sb.week_difference(values, weeks, bands, '<2h', '8h+'))
+
+
+class ReportTests(ScoreboardCase):
+    def test_weekly_report_has_both_bases_and_the_lead_time_split_and_report_md_adds_line_sides(self):
+        import price_edge_tracking as pet
+        row = pick()
+        obs = observation(row, [('Asian Handicap Away +1.00', 1.70, None), ('Asian Handicap Home -1.00', 2.25, None)])
+        summary, _, files = self.build({'master': [row]}, [obs])
+        frozen = json.loads((REPO / 'tests' / 'fixtures' / 'price_edge_summary_2026-12-13.json')
+                            .read_text(encoding='utf-8'))
+        weekly = pet.report({**frozen, 'clv_scoreboard': summary})
+        for text in ('### Do prices move against the picks after the forecast?', 'Raw CLV (n)', 'Margin-free CLV (n)',
+                     'Pinnacle AH overround at close (n)', '### By lead time (hours from the forecast run to kickoff)',
+                     '| master | 4-8h | 1 | 1 | 1 (100%) | +5.9% (1) |'):
+            self.assertIn(text, weekly)
+        self.assertNotIn('### By line side', weekly)
+        report = files['report.md'].decode('utf-8')
+        self.assertIn('### By line side (the line the pick settles as)', report)
+        self.assertIn('| master | plus lines | 1 |', report)
+
+    def test_an_earlier_v1_summary_renders_on_the_margin_free_basis_only(self):
+        summary, _, _ = self.build({'master': [pick()]})
+        v1 = {k: v for k, v in summary.items() if k not in ('findings', 'lead_time', 'line_side')}
+        v1['lists'] = {n: {k: v for k, v in f.items() if k not in ('raw_clv', 'ah_overround')}
+                       for n, f in summary['lists'].items()}
+        v1['leagues'] = {n: {league: {k: v for k, v in f.items() if k not in ('raw_clv', 'ah_overround')}
+                             for league, f in leagues.items()} for n, leagues in summary['leagues'].items()}
+        text = '\n'.join(sb.report_lines(v1))
+        self.assertIn('| Mean CLV | 95% interval |', text)
+        self.assertNotIn('Raw CLV (n)', text)
+        self.assertNotIn('both bases', text)
+        self.assertNotIn('By lead time', text)
+
+
 if __name__ == '__main__':
     unittest.main()
