@@ -219,11 +219,11 @@ FEATURE_CANDIDATES = {
 # C6's walk-forward fits (c6_walk_forward on C's rates), the FotMob export (C6F2xg's xG family, the frozen development
 # fit) and frozen parameter files only: no odds.
 NO_LOSS_CANDIDATES = {
-    'C6S2': "the live domestic research model, frozen: C6's and C6F2xg's goal rates blended (w 0.8) on C6's grid where "
+    'C6S2': "the live domestic research model until 15 Dec 2026 (A2 since), frozen: C6's and C6F2xg's goal rates blended (w 0.8) on C6's grid where "
             'both sides have fresh FotMob features, else C6; AH no-loss calibrated per family and group by its frozen '
             'step (c6s2-v1, no-loss-calibration-shrunk-win-level-v1; evaluation/research_no_loss_model/'
             'c6s2_frozen_parameters.json; research_no_loss_live; uses no odds)',
-    'A2': "candidate: C6S2's goal rates with the supremacy scaled by k (0.896, the expected total kept; one k for every "
+    'A2': "candidate (released directly on 15 Dec 2026): C6S2's goal rates with the supremacy scaled by k (0.896, the expected total kept; one k for every "
           "league, empirical Bayes found no league difference) on C6's grid, then an unbounded AH no-loss calibration "
           'step (a, b) per family and C6S2 group, both fitted on development only (PR #325, '
           'evaluation/research_calibration_fix/frozen_parameters.json; uses no odds)',
@@ -264,8 +264,8 @@ COMPARISON_BASELINES = {
     'C6S2': "live comparison baseline: C6's and C6F2xg's goal rates blended (w 0.8) on C6's grid where both sides have "
             'fresh FotMob features, else C6, no-loss calibrated per line family (c6s2-v1, '
             'no-loss-calibration-shrunk-win-level-v1; frozen parameters '
-            'evaluation/research_no_loss_model/c6s2_frozen_parameters.json); the live domestic research model since '
-            '9 Dec 2026 (research_no_loss_live; uses no odds)',
+            'evaluation/research_no_loss_model/c6s2_frozen_parameters.json); the live domestic research model from '
+            '9 to 15 Dec 2026 (A2, built on it, since; research_no_loss_live; uses no odds)',
 }
 QUOTE_REFERENCES = ('QPROP', 'QPOW')  # diagnostics: 1X2 forecasts only (no score grid), Pinnacle periods only
 GAP_CANDIDATES = ('MP', 'MB')  # Pinnacle and Bet365 market fits on the same matches

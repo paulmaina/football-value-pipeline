@@ -35,6 +35,19 @@ Heads-up research-gap fact, readable views) is C6S2's calibrated one for the lin
 beside them in c6_* columns in raw files. "C6" freezes no marker, so every output is byte-identical to the release
 before; a frozen forecast replays under the marker it carries (none: C6), which is what its run summary records
 (`research_view`). c6_only() ignores the marker with the block.
+
+A2 (Paul, 15 Dec 2026, a direct release; docs/plan.md, Decisions, "A2 is the domestic research model"). Behind
+research_config.json `research_model` `domestic` ("A2" or "C6S2"; absent: C6S2), read at forecast time and only where
+the two switches above are on. Each new block is then A2's (a2_block), built from the C6S2 block the same forecast
+would have frozen: C6S2's goal rates (the blend, or C6's on the fallback) with the supremacy scaled by k (0.896, the
+expected total kept) on the forecast's C6 grid, and the AH no-loss step (a, b) per family and group of PR #325, fitted
+on development only (A2_PARAMETERS, checked by sha256). Bets outside the Asian handicap (never on a list since 14 Dec
+2026) read A2's grid through C6S2's frozen step: A2 has none for them. Everything that read C6S2 reads A2: the value
+list's no-loss columns, and under the research view research_p_* and view_no_loss. Unlike C6S2, A2 also prices the view
+of a fixture without fresh features (research_model "A2 fallback": C6's rates scaled, the fallback step). An
+'unavailable' block is C6 exactly, "C6 fallback", as before. The C6S2 block stays whole inside A2's (C6S2_KEY), so
+c6s2_only() replays a run exactly as C6S2 would have made it (the weekly A2 against C6S2 section,
+research_a2_review.py), and "C6S2" freezes that block alone: outputs byte-identical to before. UCL/UEL: no block.
 """
 from __future__ import annotations
 
@@ -64,6 +77,20 @@ NO_LOSS_MODEL_COLUMNS = ['research_no_loss_model', 'research_no_loss_group', 're
 VIEW_KEY = 'research_view'
 VIEW_LIVE, VIEW_ROLLBACK = 'C6S2', 'C6'
 MODEL_C6S2, MODEL_FALLBACK = 'C6S2', 'C6 fallback'  # research_model: the view a row's research_p_* come from
+# A2 (15 Dec 2026): the domestic research model switch, its frozen parameters and its block.
+MODEL_KEY = 'research_model'  # research_config.json
+A2, C6S2 = 'A2', 'C6S2'
+A2_VERSION = 'a2-v1'
+A2_CALIBRATION_VERSION = 'a2-ah-no-loss-step-v1'
+A2_PARAMETERS = ROOT / 'evaluation' / 'research_calibration_fix' / 'frozen_parameters.json'
+A2_PARAMETERS_SHA256 = 'e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb'
+A2_FAMILIES = ('ah_plus', 'ah_zero_minus')  # the families A2's step was fitted on
+C6S2_KEY = 'c6s2'  # the C6S2 block inside an A2 block
+MODEL_A2, MODEL_A2_FALLBACK = 'A2', 'A2 fallback'
+# research_model values priced by a calibrated research grid -> (block version, group of its no-loss step).
+PRICED_MODELS = {MODEL_C6S2: (VERSION, BLEND), MODEL_A2: (A2_VERSION, BLEND), MODEL_A2_FALLBACK: (A2_VERSION, FALLBACK)}
+# After NO_LOSS_MODEL_COLUMNS, only for forecasts frozen with an A2 block: the replaced model's no-loss beside A2's.
+A2_COLUMNS = ['research_no_loss_probability_c6s2']
 KINDS = ('win', 'half_win', 'push', 'half_loss', 'loss')
 # Written only for forecasts and offers whose block carries the marker (none under "C6": byte-identical outputs).
 FORECAST_VIEW_COLUMNS = ['research_model', 'c6_research_p_home', 'c6_research_p_draw', 'c6_research_p_away',
@@ -71,6 +98,20 @@ FORECAST_VIEW_COLUMNS = ['research_model', 'c6_research_p_home', 'c6_research_p_
 OFFER_VIEW_COLUMNS = ['research_model', *('c6_research_p_' + k for k in KINDS)]
 
 _C6_ONLY = False
+_C6S2_ONLY = False
+
+
+def model_configured(path: Optional[Path] = None) -> str:
+    """The domestic research model switch: 'A2' or 'C6S2' (research_config.json research_model.domestic; absent:
+    C6S2)."""
+    try:
+        data = json.loads(Path(path or CONFIG).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return C6S2
+    value = (data.get(MODEL_KEY) or {}).get('domestic', C6S2) if isinstance(data, dict) else C6S2
+    if value not in (A2, C6S2):
+        raise ValueError(f'research_config.json research_model.domestic must be {A2!r} or {C6S2!r}')
+    return value
 
 
 def configured(path: Optional[Path] = None) -> str:
@@ -94,6 +135,26 @@ def parameters() -> dict:
     return json.loads(raw)
 
 
+@lru_cache(maxsize=1)
+def a2_parameters() -> dict:
+    """A2's frozen parameters (PR #325, development only), refused if the file is not the released one."""
+    raw = A2_PARAMETERS.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != A2_PARAMETERS_SHA256:
+        raise ValueError('research_calibration_fix/frozen_parameters.json is not the frozen file the release names')
+    return json.loads(raw)['A2']
+
+
+@contextlib.contextmanager
+def c6s2_only():
+    """Read every A2 block as the C6S2 block frozen inside it (the weekly review's C6S2 replay of an A2 run)."""
+    global _C6S2_ONLY
+    previous, _C6S2_ONLY = _C6S2_ONLY, True
+    try:
+        yield
+    finally:
+        _C6S2_ONLY = previous
+
+
 @contextlib.contextmanager
 def c6_only():
     """Ignore every block (the weekly review's C6 replay of a C6S2 run)."""
@@ -106,11 +167,22 @@ def c6_only():
 
 
 def active_block(evidence: Mapping) -> Optional[dict]:
-    """The forecast's frozen block, unless c6_only() is in force."""
+    """The forecast's frozen block, unless c6_only() is in force; under c6s2_only() the C6S2 block inside an A2 one."""
     if _C6_ONLY:
         return None
     block = evidence.get(BLOCK) if isinstance(evidence, Mapping) else None
-    return block if isinstance(block, dict) else None
+    if not isinstance(block, dict):
+        return None
+    return block[C6S2_KEY] if _C6S2_ONLY and is_a2(block) else block
+
+
+def is_a2(block: Optional[Mapping]) -> bool:
+    return isinstance(block, Mapping) and block.get('version') == A2_VERSION
+
+
+def version_of(block: Mapping) -> str:
+    """The version a decision row priced by this block records (research_no_loss_model)."""
+    return A2_VERSION if is_a2(block) else VERSION
 
 
 # ---------------------------------------------------------------------------
@@ -215,24 +287,58 @@ def _block(row: Mapping, context: Mapping, features: Optional[Features], error: 
             'margin_distribution': distribution}
 
 
+def a2_block(c6s2: Mapping, context: Mapping, league_key: Optional[str]) -> dict:
+    """A2's frozen block, from the C6S2 block of the same forecast (kept whole under C6S2_KEY) and the forecast's C6
+    goal rates and fit. The research view's marker follows the C6S2 block's. Never raises: without C6S2's rates or A2's
+    parameters the block is 'unavailable' (C6 exactly, flagged), as C6S2's is."""
+    import research_low_score_sharpen as c6
+    from asian_handicap import margins as margin_json
+    from team_research import grid_outputs
+    marked = {VIEW_KEY: A2} if c6s2.get(VIEW_KEY) == VIEW_LIVE else {}
+    out = {'version': A2_VERSION, 'calibration_version': A2_CALIBRATION_VERSION,
+           'parameters_sha256': A2_PARAMETERS_SHA256, **marked, C6S2_KEY: dict(c6s2)}
+    group = c6s2.get('group')
+    if group not in (BLEND, FALLBACK):
+        return {**out, 'group': UNAVAILABLE, 'reason': c6s2.get('reason')}
+    try:
+        k = float(a2_parameters()['scales']['leagues'][league_key]['k'])
+        rates = [float(v) for v in (c6s2['blended_goal_rates'] if group == BLEND else context['goal_rates'])]
+        total, difference = rates[0] + rates[1], rates[0] - rates[1]
+        scaled = [max(total / 2 + k * difference / 2, 0.02), max(total / 2 - k * difference / 2, 0.02)]
+        try:
+            grid = c6.live_grid(scaled, context['c6_fit'])
+        except ValueError as exc:  # outside the low-score correction's range: C6S2's own grid (PR #325's rule)
+            scaled, grid = rates, c6.live_grid(rates, context['c6_fit'])
+            out['scale_reason'] = f'scaled grid unavailable ({exc}): C6S2 goal rates'
+        distribution, over = json.loads(margin_json(grid)), grid_outputs(grid)['p_over_1_5']
+    except Exception as exc:  # noqa: BLE001 - read as C6, flagged; the forecast goes on
+        return {**out, 'group': UNAVAILABLE, 'reason': f'A2 unavailable ({type(exc).__name__}: {exc})'}
+    return {**out, 'group': group, 'k': k, 'scaled_goal_rates': scaled, 'margin_distribution': distribution,
+            'p_over_1_5': over, **({'reason': c6s2['reason']} if c6s2.get('reason') else {})}
+
+
 class Recorder:
     """team_research.enrich's hook: one Features per run, built on first use; never raises."""
 
     def __init__(self):
         self.features, self.error, self.built = None, None, False
-        self.view = None
+        self.view, self.model = None, C6S2
 
     def __call__(self, row: Mapping, context: Mapping, clock) -> Optional[dict]:
         if configured() != LIVE or not is_domestic_v5(row, context):
             return None
         if not self.built:
             self.built = True
-            self.view = view_configured() == VIEW_LIVE
+            self.view, self.model = view_configured() == VIEW_LIVE, model_configured()
             try:
                 self.features = Features(clock)
             except Exception as exc:  # noqa: BLE001 - every fixture falls back, flagged
                 self.error = f'{type(exc).__name__}: {exc}'
-        return block(row, context, self.features, self.error, view=self.view)
+        found = block(row, context, self.features, self.error, view=self.view)
+        if self.model != A2:
+            return found
+        import fotmob_features as ff
+        return a2_block(found, context, ff._league_keys_by_name().get(str(row.get('league') or '').casefold()))
 
 
 # ---------------------------------------------------------------------------
@@ -245,14 +351,19 @@ def offer_probabilities(distribution: Mapping, item: Mapping) -> Optional[dict]:
     return ps.probabilities(None, item, {'margin_distribution': distribution})
 
 
-def calibrated(p: float, family: str, group: str) -> float:
+def calibrated(p: float, family: str, group: str, version: str = VERSION) -> float:
+    """The no-loss step of one family and group: C6S2's, or for an A2 block A2's own on Asian handicap lines."""
     import research_no_loss_calibration as nlc
-    params = parameters()[LIVE]['groups'][group][family]
+    if version == A2_VERSION and family in A2_FAMILIES:
+        params = a2_parameters()['steps'][f'{group}|{family}']
+    else:
+        params = parameters()[LIVE]['groups'][group][family]
     return float(nlc.apply([p], (params['a'], params['b']))[0])
 
 
 def no_loss_view(block: Mapping, item: Mapping, c6_probs: Optional[dict]):
-    """(settlement probabilities, group, family) of one offer under C6S2, or None to use C6 exactly."""
+    """(settlement probabilities, group, family) of one offer under the block (C6S2 or A2), or None to use C6
+    exactly. A C6S2 fallback is priced on C6's grid, an A2 fallback on its own."""
     import research_no_loss_calibration as nlc
     group = block.get('group')
     if group not in (BLEND, FALLBACK):
@@ -263,7 +374,8 @@ def no_loss_view(block: Mapping, item: Mapping, c6_probs: Optional[dict]):
         family = nlc.family(str(item.get('market')), line)
     except (ValueError, TypeError):
         return None
-    probs = offer_probabilities(block['margin_distribution'], item) if group == BLEND else c6_probs
+    own = group == BLEND or is_a2(block)
+    probs = offer_probabilities(block['margin_distribution'], item) if own else c6_probs
     if probs is None:
         return None
     return probs, group, family
@@ -286,42 +398,54 @@ def view_configured(path: Optional[Path] = None) -> str:
 
 
 def view_block(evidence: Mapping) -> Optional[dict]:
-    """The forecast's block when it was frozen under the "C6S2" view (and c6_only() is not in force), else None."""
+    """The forecast's block when it was frozen under the research view ("C6S2", or "A2" in an A2 block) and c6_only()
+    is not in force, else None."""
     found = active_block(evidence)
-    return found if found is not None and found.get(VIEW_KEY) == VIEW_LIVE else None
+    return found if found is not None and found.get(VIEW_KEY) == (A2 if is_a2(found) else VIEW_LIVE) else None
 
 
 def view_model(found: Optional[Mapping]) -> Optional[str]:
-    """research_model for a view block: 'C6S2' for a usable blend, 'C6 fallback' otherwise; None without one."""
+    """research_model for a view block: 'C6S2' for a usable blend, 'C6 fallback' otherwise; for an A2 block 'A2' (blend)
+    or 'A2 fallback' (no fresh features), 'C6 fallback' when unavailable. None without a block."""
     if found is None:
         return None
+    if is_a2(found):
+        return {BLEND: MODEL_A2, FALLBACK: MODEL_A2_FALLBACK}.get(found.get('group'), MODEL_FALLBACK)
     usable = found.get('group') == BLEND and isinstance(found.get('margin_distribution'), dict) \
         and found.get('p_over_1_5') is not None
     return MODEL_C6S2 if usable else MODEL_FALLBACK
 
 
 def view_context(evidence: Mapping) -> Optional[dict]:
-    """C6S2's research outputs (margin distribution and P(Over 1.5) of the blended grid) for a forecast read through
-    the view, in the shape profit_shortlist.probabilities and team_research.outcome_columns read; None: C6 exactly."""
+    """The view's research outputs (margin distribution and P(Over 1.5) of C6S2's or A2's grid) for a forecast read
+    through the view, in the shape profit_shortlist.probabilities and team_research.outcome_columns read; None: C6 exactly."""
     found = view_block(evidence)
-    if view_model(found) != MODEL_C6S2:
+    if view_model(found) not in PRICED_MODELS:
         return None
     return {'margin_distribution': found['margin_distribution'], 'p_over_1_5': found['p_over_1_5']}
 
 
-def view_grid(evidence: Mapping):
-    """C6S2's blended score grid rebuilt from the block (blended goal rates on the forecast's frozen C6 fit), or None
-    when the forecast is not read through a usable C6S2 view. Callers check it against the frozen block."""
+def view_rates(evidence: Mapping) -> Optional[list]:
+    """The goal rates of the view's grid (C6S2's blended, A2's scaled), or None when the view is not priced."""
     found = view_block(evidence)
-    if view_model(found) != MODEL_C6S2 or not evidence.get('c6_fit'):
+    if view_model(found) not in PRICED_MODELS:
+        return None
+    return [float(v) for v in found['scaled_goal_rates' if is_a2(found) else 'blended_goal_rates']]
+
+
+def view_grid(evidence: Mapping):
+    """The view's score grid rebuilt from the block (view_rates on the forecast's frozen C6 fit), or None when the
+    forecast is not read through a usable C6S2 or A2 view. Callers check it against the frozen block."""
+    rates = view_rates(evidence)
+    if rates is None or not evidence.get('c6_fit'):
         return None
     import research_low_score_sharpen as c6
-    return c6.live_grid([float(v) for v in found['blended_goal_rates']], evidence['c6_fit'])
+    return c6.live_grid(rates, evidence['c6_fit'])
 
 
-def calibrated_no_loss(p: Optional[float], market, line=None) -> Optional[float]:
-    """C6S2's calibrated no-loss probability for a raw blended-grid no-loss `p` on one bet (its line family, group
-    blend); None when the bet has no family or `p` is missing."""
+def calibrated_no_loss(p: Optional[float], market, line=None, model: str = MODEL_C6S2) -> Optional[float]:
+    """The calibrated no-loss probability for a raw no-loss `p` of the view's grid on one bet, under the step of
+    `model` (research_model, PRICED_MODELS); None when the bet has no family or `p` is missing."""
     import research_no_loss_calibration as nlc
     if p is None:
         return None
@@ -330,14 +454,16 @@ def calibrated_no_loss(p: Optional[float], market, line=None) -> Optional[float]
         family = nlc.family(str(market), line)
     except (ValueError, TypeError):
         return None
-    return calibrated(min(max(float(p), 1e-12), 1 - 1e-12), family, BLEND)
+    version, group = PRICED_MODELS[model]
+    return calibrated(min(max(float(p), 1e-12), 1 - 1e-12), family, group, version)
 
 
 def view_no_loss(record: Mapping) -> Optional[float]:
-    """The research no-loss probability to show or compare for an offer row read through the C6S2 view: C6S2's
-    calibrated no-loss (win, half win or push of research_p_*, calibrated for the line family); None for any row
-    not priced by C6S2 (no marker, or C6 fallback), where the readers use their raw research no-loss as before."""
-    if record.get('research_model') != MODEL_C6S2:
+    """The research no-loss probability to show or compare for an offer row read through the research view: the
+    model's (C6S2's or A2's) calibrated no-loss (win, half win or push of research_p_*, calibrated for the line
+    family); None for any row not priced by one (no marker, or C6 fallback), where the readers use their raw research no-loss as before."""
+    model = record.get('research_model')
+    if model not in PRICED_MODELS:
         return None
     try:
         mass = [float(record.get('research_p_' + k)) for k in KINDS]
@@ -345,4 +471,4 @@ def view_no_loss(record: Mapping) -> Optional[float]:
         return None
     if not all(np.isfinite(mass)):
         return None
-    return calibrated_no_loss(mass[0] + mass[1] + mass[2], record.get('market'), record.get('handicap_line'))
+    return calibrated_no_loss(mass[0] + mass[1] + mass[2], record.get('market'), record.get('handicap_line'), model)

@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 import championship_review
+import research_a2_review
 import research_fill_review
 import research_no_loss_review
 import research_rule_review
@@ -1418,6 +1419,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
         # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
         'research_no_loss_review': research_no_loss_review.review(root, archive, observations, records, clock),
+        # A2 (the domestic research model since 15 Dec 2026) against C6S2 replayed on the same runs; report only.
+        research_a2_review.KEY: research_a2_review.review(root, archive, observations, records, clock),
         # Closing coverage (9 Dec 2026; reporting only): graded master and cagey picks of the last 7 days with a
         # Pinnacle close, CLOSING COVERAGE LOW under 80%.
         # The Championship (included 14 Dec 2026, a direct release after a failed gate; report only): its graded
@@ -1792,6 +1795,7 @@ def report(summary: dict) -> str:
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))
+    lines += research_a2_review.markdown(summary.get(research_a2_review.KEY))
     lines += research_no_loss_review.markdown(summary.get('research_no_loss_review'))
     import master_heads_up
     lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))

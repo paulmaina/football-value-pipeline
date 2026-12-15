@@ -90,7 +90,8 @@ def likely_scores(matrix: np.ndarray, top: int = 3) -> List[Dict[str, object]]:
 def research_view(forecast: Mapping) -> Optional[dict]:
     """The research model's view of the fixture, from its frozen context (team_research_json). A forecast frozen
     under the research view "C6S2" (C6S2 everywhere, 9 Dec 2026) with a usable blend shows C6S2's blended goal
-    rates and grid (research_no_loss_live.view_grid), with 'model' 'C6S2'; every other forecast exactly as before."""
+    rates and grid (research_no_loss_live.view_grid), with 'model' 'C6S2'; one frozen with an A2 block (15 Dec 2026)
+    A2's, with 'model' 'A2' or 'A2 fallback'; every other forecast exactly as before."""
     from team_research import research_grid
     import research_no_loss_live as nll
     context = _decode(forecast.get('team_research_json'))
@@ -102,9 +103,9 @@ def research_view(forecast: Mapping) -> Optional[dict]:
     except (ValueError, TypeError, KeyError):
         view = None
     if view is not None:
-        blended = [float(r) for r in nll.view_block(context)['blended_goal_rates']]
-        return {'expected_goals': {'home': blended[0], 'away': blended[1]}, 'home_draw_away': hda(view),
-                'likely_scores': likely_scores(view), 'context': context, 'model': nll.MODEL_C6S2}
+        viewed = nll.view_rates(context)
+        return {'expected_goals': {'home': viewed[0], 'away': viewed[1]}, 'home_draw_away': hda(view),
+                'likely_scores': likely_scores(view), 'context': context, 'model': nll.view_model(nll.view_block(context))}
     matrix = research_grid([float(r) for r in rates])
     return {'expected_goals': {'home': float(rates[0]), 'away': float(rates[1])}, 'home_draw_away': hda(matrix),
             'likely_scores': likely_scores(matrix), 'context': context}

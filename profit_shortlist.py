@@ -185,7 +185,8 @@ def view_probabilities(row, item, evidence, probs):
     A forecast frozen under the "C6S2" view (research_no_loss_live.view_block) is priced on C6S2's blended grid, with
     research_model 'C6S2' and C6's five probabilities kept in c6_research_p_* (OFFER_VIEW_COLUMNS); a C6 fallback or
     unavailable block gives C6 exactly, research_model 'C6 fallback'. Any other forecast returns `probs` (C6)
-    untouched and writes nothing, so runs made without the view replay byte for byte. Reads no price."""
+    untouched and writes nothing, so runs made without the view replay byte for byte. An A2 block (15 Dec 2026) is
+    priced on A2's grid the same way, research_model 'A2' or, without fresh features, 'A2 fallback'. Reads no price."""
     import research_no_loss_live as nll
     found = nll.view_block(evidence)
     if found is None:
@@ -201,7 +202,7 @@ def view_probabilities(row, item, evidence, probs):
         view = None
     if view is None:
         return probs
-    item['research_model'] = nll.MODEL_C6S2
+    item['research_model'] = nll.view_model(found)
     return view
 
 
@@ -218,6 +219,8 @@ def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
     if block is not None:
         item.update(research_no_loss_model=nll.ROLLBACK, research_no_loss_group=block.get('group'),
                     research_no_loss_probability_c6=None)
+        if nll.is_a2(block):  # A2 (15 Dec 2026): C6S2's no-loss beside it, read from the C6S2 block inside A2's
+            item[nll.A2_COLUMNS[0]] = None
         if probs is not None and no_loss_market(item):
             try:
                 view = nll.no_loss_view(block, item, probs)
@@ -232,8 +235,13 @@ def no_loss_fields(item, row, evidence, now, rule, probs, price, cost):
             item['research_no_loss_probability_c6'] = no_loss
         if view is not None:
             mass = np.array([view[0]['p_' + k] for k in kinds])
-            no_loss = nll.calibrated(float(mass[returns >= -1e-12].sum()), view[2], view[1])
-            item['research_no_loss_model'] = nll.VERSION
+            no_loss = nll.calibrated(float(mass[returns >= -1e-12].sum()), view[2], view[1], nll.version_of(block))
+            item['research_no_loss_model'] = nll.version_of(block)
+            if nll.is_a2(block):
+                replaced = nll.no_loss_view(block[nll.C6S2_KEY], item, probs)
+                c6s2_mass = np.array([replaced[0]['p_' + k] for k in kinds])
+                item[nll.A2_COLUMNS[0]] = nll.calibrated(float(c6s2_mass[returns >= -1e-12].sum()), replaced[2],
+                                                         replaced[1])
         expected = float(mass @ returns)
         item.update(research_no_loss_probability=no_loss,
                     research_positive_return_probability=float(mass[returns > 1e-12].sum()),

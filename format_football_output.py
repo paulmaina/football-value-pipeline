@@ -589,6 +589,8 @@ def view_model_text(view_name: str, info: Mapping[str, Any], row: Mapping[str, A
         grid = {"team-form-research-v5": "v5, C6", "team-form-research-v6": "v6, CE3n"}.get(version, version)
         if view.get("model") == "C6S2":  # C6S2 everywhere (9 Dec 2026)
             grid = "v5, C6S2"
+        elif str(view.get("model")).startswith("A2"):  # A2 (15 Dec 2026); "A2 fallback": no fresh FotMob features
+            grid = f"v5, {view['model']}"
         elif view.get("model"):
             grid = f"{grid}; {view['model']}"
         text = f"research {grid}" if grid else "research"
