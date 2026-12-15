@@ -1,0 +1,1779 @@
+{
+  "automatic_production_change": false,
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 20261215
+  },
+  "close_sources": [
+    "closing collector",
+    "line history (last snapshot at most 90 minutes before kickoff)"
+  ],
+  "coverage": {
+    "all": {
+      "graded": 1896,
+      "lists": {
+        "Lucky_Picks": {
+          "graded": 59,
+          "share": 0.9661016949152542,
+          "with_close": 57
+        },
+        "cagey tier": {
+          "graded": 694,
+          "share": 0.569164265129683,
+          "with_close": 395
+        },
+        "master": {
+          "graded": 280,
+          "share": 0.7107142857142857,
+          "with_close": 199
+        },
+        "research list": {
+          "graded": 863,
+          "share": 0.4901506373117034,
+          "with_close": 423
+        }
+      },
+      "share": 0.5664556962025317,
+      "with_close": 1074
+    },
+    "last_days": {
+      "graded": 443,
+      "lists": {
+        "Lucky_Picks": {
+          "graded": 59,
+          "share": 0.9661016949152542,
+          "with_close": 57
+        },
+        "cagey tier": {
+          "graded": 156,
+          "share": 0.9871794871794872,
+          "with_close": 154
+        },
+        "master": {
+          "graded": 79,
+          "share": 0.9746835443037974,
+          "with_close": 77
+        },
+        "research list": {
+          "graded": 149,
+          "share": 0.9865771812080537,
+          "with_close": 147
+        }
+      },
+      "share": 0.981941309255079,
+      "with_close": 435
+    },
+    "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 435 of 443 graded picks kicking off in the 7 days to 2026-12-15 have a real Pinnacle close (98%).",
+    "reviewed_at_utc": "2026-12-15T00:13:47.459061+00:00",
+    "version": "clv-scoreboard-v1",
+    "window_days": 7
+  },
+  "definition": "CLV = price taken x Pinnacle margin-free close probability - 1 (power method). Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote.",
+  "interval": "95%, whole kickoff weeks resampled; none under 3 weeks",
+  "leagues": {
+    "Lucky_Picks": {
+      "Bundesliga": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 4
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.01794995393074078,
+          "n": 4,
+          "weeks": 1
+        },
+        "fixtures": 4,
+        "graded_picks": 4,
+        "in_locked_holdout": 4,
+        "line_history_measurable": 1,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 1.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.15490256648386103,
+          "n": 4,
+          "weeks": 1
+        },
+        "weeks": 1,
+        "with_close": 4
+      },
+      "Championship": {
+        "close_share": null,
+        "close_sources": {},
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "fixtures": 0,
+        "graded_picks": 0,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "weeks": 0,
+        "with_close": 0
+      },
+      "Eredivisie": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 2,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": 0.015119964236401828,
+          "n": 3,
+          "weeks": 1
+        },
+        "fixtures": 3,
+        "graded_picks": 3,
+        "in_locked_holdout": 3,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": 2.3731253433092494,
+          "n": 3,
+          "weeks": 1
+        },
+        "weeks": 1,
+        "with_close": 3
+      },
+      "La Liga": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 6
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.00426504658575777,
+          "n": 6,
+          "weeks": 2
+        },
+        "fixtures": 6,
+        "graded_picks": 6,
+        "in_locked_holdout": 6,
+        "line_history_measurable": 3,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 3,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": 0.6584898215950282,
+          "n": 6,
+          "weeks": 2
+        },
+        "weeks": 2,
+        "with_close": 6
+      },
+      "Ligue 1": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 4
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.05156882017890327,
+          "n": 4,
+          "weeks": 1
+        },
+        "fixtures": 4,
+        "graded_picks": 4,
+        "in_locked_holdout": 4,
+        "line_history_measurable": 4,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 4,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -2.3907677980420177,
+          "n": 4,
+          "weeks": 1
+        },
+        "weeks": 1,
+        "with_close": 4
+      },
+      "Premier League": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 4
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.0026252726678138716,
+          "n": 4,
+          "weeks": 2
+        },
+        "fixtures": 4,
+        "graded_picks": 4,
+        "in_locked_holdout": 4,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": 1.0910839230951597,
+          "n": 4,
+          "weeks": 2
+        },
+        "weeks": 2,
+        "with_close": 4
+      },
+      "Primeira Liga": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 4
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.0200926363056034,
+          "n": 4,
+          "weeks": 2
+        },
+        "fixtures": 4,
+        "graded_picks": 4,
+        "in_locked_holdout": 4,
+        "line_history_measurable": 2,
+        "moved_against": 2,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 1.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.09698061379826706,
+          "n": 4,
+          "weeks": 2
+        },
+        "weeks": 2,
+        "with_close": 4
+      },
+      "Serie A": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 8
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.0021419117935541215,
+          "n": 8,
+          "weeks": 2
+        },
+        "fixtures": 8,
+        "graded_picks": 8,
+        "in_locked_holdout": 8,
+        "line_history_measurable": 3,
+        "moved_against": 2,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.6666666666666666,
+          "n": 3,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": 1.0236953478345383,
+          "n": 8,
+          "weeks": 2
+        },
+        "weeks": 2,
+        "with_close": 8
+      },
+      "Super Lig": {
+        "close_share": 0.8,
+        "close_sources": {
+          "closing collector": 4
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.02094464612753477,
+          "n": 4,
+          "weeks": 1
+        },
+        "fixtures": 5,
+        "graded_picks": 5,
+        "in_locked_holdout": 5,
+        "line_history_measurable": 2,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.5,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.042872086204456816,
+          "n": 4,
+          "weeks": 1
+        },
+        "weeks": 2,
+        "with_close": 4
+      },
+      "UEFA Champions League": {
+        "close_share": 0.8888888888888888,
+        "close_sources": {
+          "closing collector": 8
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.014170715322448638,
+          "n": 8,
+          "weeks": 1
+        },
+        "fixtures": 9,
+        "graded_picks": 9,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": 0.24391914207229498,
+          "n": 8,
+          "weeks": 1
+        },
+        "weeks": 1,
+        "with_close": 8
+      },
+      "UEFA Europa League": {
+        "close_share": 1.0,
+        "close_sources": {
+          "closing collector": 11,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.023312789086166325,
+          "n": 12,
+          "weeks": 1
+        },
+        "fixtures": 12,
+        "graded_picks": 12,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.5122095872763374,
+          "n": 12,
+          "weeks": 1
+        },
+        "weeks": 1,
+        "with_close": 12
+      }
+    },
+    "cagey tier": {
+      "Bundesliga": {
+        "close_share": 0.4444444444444444,
+        "close_sources": {
+          "closing collector": 26,
+          "closing collector, 1X2 (same settlement)": 2
+        },
+        "clv": {
+          "high": -0.012491958220585811,
+          "low": -0.04948185796043224,
+          "mean": -0.025219772485369836,
+          "n": 28,
+          "weeks": 5
+        },
+        "fixtures": 35,
+        "graded_picks": 63,
+        "in_locked_holdout": 63,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.43543386732081274,
+          "low": -2.1844031399352497,
+          "mean": -0.48891345116592283,
+          "n": 27,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 28
+      },
+      "Championship": {
+        "close_share": null,
+        "close_sources": {},
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "fixtures": 0,
+        "graded_picks": 0,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "weeks": 0,
+        "with_close": 0
+      },
+      "Eredivisie": {
+        "close_share": 0.5238095238095238,
+        "close_sources": {
+          "closing collector": 27,
+          "closing collector, 1X2 (same settlement)": 6
+        },
+        "clv": {
+          "high": 0.0035832575709317453,
+          "low": -0.022383678256792675,
+          "mean": -0.009869632587276338,
+          "n": 33,
+          "weeks": 4
+        },
+        "fixtures": 34,
+        "graded_picks": 63,
+        "in_locked_holdout": 63,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": 2.729050883024719,
+          "low": -0.22611573078069816,
+          "mean": 0.8766503688638531,
+          "n": 30,
+          "weeks": 4
+        },
+        "weeks": 4,
+        "with_close": 33
+      },
+      "La Liga": {
+        "close_share": 0.5697674418604651,
+        "close_sources": {
+          "closing collector": 49
+        },
+        "clv": {
+          "high": -0.006548050126270978,
+          "low": -0.026825974315119763,
+          "mean": -0.0200027512780605,
+          "n": 49,
+          "weeks": 6
+        },
+        "fixtures": 47,
+        "graded_picks": 86,
+        "in_locked_holdout": 86,
+        "line_history_measurable": 3,
+        "moved_against": 2,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.6666666666666666,
+          "n": 3,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": -0.11295563196640192,
+          "low": -0.7481757186859116,
+          "mean": -0.5152533617556593,
+          "n": 48,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 49
+      },
+      "Ligue 1": {
+        "close_share": 0.625,
+        "close_sources": {
+          "closing collector": 39,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.013715351401899046,
+          "low": -0.03173811266129652,
+          "mean": -0.021285065490403054,
+          "n": 40,
+          "weeks": 5
+        },
+        "fixtures": 39,
+        "graded_picks": 64,
+        "in_locked_holdout": 64,
+        "line_history_measurable": 2,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.4286074741138831,
+          "low": -0.7818220953015579,
+          "mean": -0.16096410179487777,
+          "n": 38,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 40
+      },
+      "Premier League": {
+        "close_share": 0.4716981132075472,
+        "close_sources": {
+          "closing collector": 46,
+          "closing collector, 1X2 (same settlement)": 4
+        },
+        "clv": {
+          "high": -0.003798263278123987,
+          "low": -0.0162007975852117,
+          "mean": -0.009512772884267566,
+          "n": 50,
+          "weeks": 6
+        },
+        "fixtures": 57,
+        "graded_picks": 106,
+        "in_locked_holdout": 106,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": 0.7156029125207352,
+          "low": -0.17108725363086016,
+          "mean": 0.30812891637922185,
+          "n": 50,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 50
+      },
+      "Primeira Liga": {
+        "close_share": 0.6521739130434783,
+        "close_sources": {
+          "closing collector": 30
+        },
+        "clv": {
+          "high": -0.010333678660470665,
+          "low": -0.044550999833756474,
+          "mean": -0.028392331247627876,
+          "n": 30,
+          "weeks": 4
+        },
+        "fixtures": 32,
+        "graded_picks": 46,
+        "in_locked_holdout": 46,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.5548988624684327,
+          "low": -1.5402350367580804,
+          "mean": -0.5306485297470004,
+          "n": 30,
+          "weeks": 4
+        },
+        "weeks": 5,
+        "with_close": 30
+      },
+      "Serie A": {
+        "close_share": 0.5487804878048781,
+        "close_sources": {
+          "closing collector": 41,
+          "closing collector, 1X2 (same settlement)": 4
+        },
+        "clv": {
+          "high": -0.004666620698741382,
+          "low": -0.01990500007096391,
+          "mean": -0.011692807749704404,
+          "n": 45,
+          "weeks": 6
+        },
+        "fixtures": 44,
+        "graded_picks": 82,
+        "in_locked_holdout": 82,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 1.0566506150159962,
+          "low": -0.20747158923522982,
+          "mean": 0.39784422491117616,
+          "n": 43,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 45
+      },
+      "Super Lig": {
+        "close_share": 0.37662337662337664,
+        "close_sources": {
+          "closing collector": 28,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.008080925824306306,
+          "low": -0.031003392211103032,
+          "mean": -0.019438830860559843,
+          "n": 29,
+          "weeks": 4
+        },
+        "fixtures": 40,
+        "graded_picks": 77,
+        "in_locked_holdout": 77,
+        "line_history_measurable": 2,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.3642529300413705,
+          "low": -1.714239468137821,
+          "mean": -0.46021062990011247,
+          "n": 27,
+          "weeks": 4
+        },
+        "weeks": 6,
+        "with_close": 29
+      },
+      "UEFA Champions League": {
+        "close_share": 0.7906976744186046,
+        "close_sources": {
+          "closing collector": 32,
+          "closing collector, 1X2 (same settlement)": 2
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.018701383615784526,
+          "n": 34,
+          "weeks": 2
+        },
+        "fixtures": 30,
+        "graded_picks": 43,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.12574809446771346,
+          "n": 34,
+          "weeks": 2
+        },
+        "weeks": 3,
+        "with_close": 34
+      },
+      "UEFA Europa League": {
+        "close_share": 0.890625,
+        "close_sources": {
+          "closing collector": 55,
+          "closing collector, 1X2 (same settlement)": 2
+        },
+        "clv": {
+          "high": -0.030636563440870915,
+          "low": -0.06390084682200947,
+          "mean": -0.031222079492225212,
+          "n": 57,
+          "weeks": 3
+        },
+        "fixtures": 42,
+        "graded_picks": 64,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": -0.7462938697067404,
+          "low": -3.311216893758639,
+          "mean": -0.8260645403595224,
+          "n": 57,
+          "weeks": 3
+        },
+        "weeks": 3,
+        "with_close": 57
+      }
+    },
+    "master": {
+      "Bundesliga": {
+        "close_share": 0.6086956521739131,
+        "close_sources": {
+          "closing collector": 13,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": 0.003208214195747331,
+          "low": -0.02638207823659671,
+          "mean": -0.015361336215772434,
+          "n": 14,
+          "weeks": 4
+        },
+        "fixtures": 23,
+        "graded_picks": 23,
+        "in_locked_holdout": 23,
+        "line_history_measurable": 1,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 1.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 1.8256614671499833,
+          "low": -0.850901460320675,
+          "mean": 0.037325256706253924,
+          "n": 14,
+          "weeks": 4
+        },
+        "weeks": 4,
+        "with_close": 14
+      },
+      "Championship": {
+        "close_share": null,
+        "close_sources": {},
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "fixtures": 0,
+        "graded_picks": 0,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "weeks": 0,
+        "with_close": 0
+      },
+      "Eredivisie": {
+        "close_share": 0.5789473684210527,
+        "close_sources": {
+          "closing collector": 10,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": 0.0352306206258627,
+          "low": -0.03596048863857378,
+          "mean": -0.01051630255882227,
+          "n": 11,
+          "weeks": 4
+        },
+        "fixtures": 19,
+        "graded_picks": 19,
+        "in_locked_holdout": 19,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": 3.2718339052912726,
+          "low": -1.1659015249822602,
+          "mean": 0.5331165497531027,
+          "n": 11,
+          "weeks": 4
+        },
+        "weeks": 4,
+        "with_close": 11
+      },
+      "La Liga": {
+        "close_share": 0.6944444444444444,
+        "close_sources": {
+          "closing collector": 24,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.0062921339253120675,
+          "low": -0.030048121718673406,
+          "mean": -0.01811563469500485,
+          "n": 25,
+          "weeks": 5
+        },
+        "fixtures": 36,
+        "graded_picks": 36,
+        "in_locked_holdout": 36,
+        "line_history_measurable": 2,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.5281985827974494,
+          "low": -0.9285328494178984,
+          "mean": -0.2241363834374934,
+          "n": 25,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 25
+      },
+      "Ligue 1": {
+        "close_share": 0.8260869565217391,
+        "close_sources": {
+          "closing collector": 19
+        },
+        "clv": {
+          "high": -0.02300055406420128,
+          "low": -0.04240698952321958,
+          "mean": -0.030447260499741533,
+          "n": 19,
+          "weeks": 4
+        },
+        "fixtures": 23,
+        "graded_picks": 23,
+        "in_locked_holdout": 23,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": -0.485378455856949,
+          "low": -1.7571726837716066,
+          "mean": -1.0167838655401396,
+          "n": 19,
+          "weeks": 4
+        },
+        "weeks": 4,
+        "with_close": 19
+      },
+      "Premier League": {
+        "close_share": 0.5384615384615384,
+        "close_sources": {
+          "closing collector": 21
+        },
+        "clv": {
+          "high": -0.00035073228781415784,
+          "low": -0.027445658345698117,
+          "mean": -0.016996157363604276,
+          "n": 21,
+          "weeks": 5
+        },
+        "fixtures": 39,
+        "graded_picks": 39,
+        "in_locked_holdout": 39,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": 1.225783062389626,
+          "low": -0.7950515451933444,
+          "mean": -0.023026846008367678,
+          "n": 21,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 21
+      },
+      "Primeira Liga": {
+        "close_share": 0.8571428571428571,
+        "close_sources": {
+          "closing collector": 18
+        },
+        "clv": {
+          "high": -0.007861204055500726,
+          "low": -0.04211451829657395,
+          "mean": -0.021941947867812436,
+          "n": 18,
+          "weeks": 4
+        },
+        "fixtures": 21,
+        "graded_picks": 21,
+        "in_locked_holdout": 21,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.6903716077459956,
+          "low": -1.7530256242966753,
+          "mean": -0.34869929151181217,
+          "n": 18,
+          "weeks": 4
+        },
+        "weeks": 4,
+        "with_close": 18
+      },
+      "Serie A": {
+        "close_share": 0.7586206896551724,
+        "close_sources": {
+          "closing collector": 21,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.0027583296499183382,
+          "low": -0.029808406300190396,
+          "mean": -0.016817464244133818,
+          "n": 22,
+          "weeks": 5
+        },
+        "fixtures": 29,
+        "graded_picks": 29,
+        "in_locked_holdout": 29,
+        "line_history_measurable": 1,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 1.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.9498403600126464,
+          "low": -1.0543682261527814,
+          "mean": -0.09489140148753307,
+          "n": 22,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 22
+      },
+      "Super Lig": {
+        "close_share": 0.5185185185185185,
+        "close_sources": {
+          "closing collector": 14
+        },
+        "clv": {
+          "high": -0.015282677196489118,
+          "low": -0.03997771325168006,
+          "mean": -0.024379713148474678,
+          "n": 14,
+          "weeks": 4
+        },
+        "fixtures": 27,
+        "graded_picks": 27,
+        "in_locked_holdout": 27,
+        "line_history_measurable": 2,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.3470884801291612,
+          "low": -1.557920374374011,
+          "mean": -0.29415071940370663,
+          "n": 14,
+          "weeks": 4
+        },
+        "weeks": 5,
+        "with_close": 14
+      },
+      "UEFA Champions League": {
+        "close_share": 0.8181818181818182,
+        "close_sources": {
+          "closing collector": 25,
+          "closing collector, 1X2 (same settlement)": 2
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.018065449588425226,
+          "n": 27,
+          "weeks": 2
+        },
+        "fixtures": 33,
+        "graded_picks": 33,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.09250926737229752,
+          "n": 27,
+          "weeks": 2
+        },
+        "weeks": 2,
+        "with_close": 27
+      },
+      "UEFA Europa League": {
+        "close_share": 0.9333333333333333,
+        "close_sources": {
+          "closing collector": 26,
+          "closing collector, 1X2 (same settlement)": 2
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.021291500761790826,
+          "n": 28,
+          "weeks": 2
+        },
+        "fixtures": 30,
+        "graded_picks": 30,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.27868064937977943,
+          "n": 28,
+          "weeks": 2
+        },
+        "weeks": 2,
+        "with_close": 28
+      }
+    },
+    "research list": {
+      "Bundesliga": {
+        "close_share": 0.4588235294117647,
+        "close_sources": {
+          "closing collector": 37,
+          "closing collector, 1X2 (same settlement)": 2
+        },
+        "clv": {
+          "high": -0.006659263704898764,
+          "low": -0.02331595631020167,
+          "mean": -0.016110961944732296,
+          "n": 39,
+          "weeks": 5
+        },
+        "fixtures": 45,
+        "graded_picks": 85,
+        "in_locked_holdout": 85,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 1.0092676283455684,
+          "low": -0.29511659636049103,
+          "mean": 0.21420628367189462,
+          "n": 38,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 39
+      },
+      "Championship": {
+        "close_share": null,
+        "close_sources": {},
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "fixtures": 0,
+        "graded_picks": 0,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "weeks": 0,
+        "with_close": 0
+      },
+      "Eredivisie": {
+        "close_share": 0.48148148148148145,
+        "close_sources": {
+          "closing collector": 35,
+          "closing collector, 1X2 (same settlement)": 4
+        },
+        "clv": {
+          "high": -0.0016917823312257924,
+          "low": -0.027963632492105376,
+          "mean": -0.0175257231852954,
+          "n": 39,
+          "weeks": 5
+        },
+        "fixtures": 43,
+        "graded_picks": 81,
+        "in_locked_holdout": 81,
+        "line_history_measurable": 1,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 1.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 1.1844287965356604,
+          "low": -0.4751613181493618,
+          "mean": 0.2865456224718921,
+          "n": 36,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 39
+      },
+      "La Liga": {
+        "close_share": 0.5288461538461539,
+        "close_sources": {
+          "closing collector": 54,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.010284614192281728,
+          "low": -0.024245612619453266,
+          "mean": -0.018100990089104776,
+          "n": 55,
+          "weeks": 6
+        },
+        "fixtures": 52,
+        "graded_picks": 104,
+        "in_locked_holdout": 104,
+        "line_history_measurable": 3,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.3333333333333333,
+          "n": 3,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.3770536264004733,
+          "low": -0.6174208165222344,
+          "mean": -0.09806317602033116,
+          "n": 52,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 55
+      },
+      "Ligue 1": {
+        "close_share": 0.6049382716049383,
+        "close_sources": {
+          "closing collector": 48,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.006528410220556579,
+          "low": -0.036918697741864896,
+          "mean": -0.01862250423413846,
+          "n": 49,
+          "weeks": 5
+        },
+        "fixtures": 45,
+        "graded_picks": 81,
+        "in_locked_holdout": 81,
+        "line_history_measurable": 2,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.7620807848947772,
+          "low": -0.9522293207882423,
+          "mean": 0.11910870943694382,
+          "n": 47,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 49
+      },
+      "Premier League": {
+        "close_share": 0.4666666666666667,
+        "close_sources": {
+          "closing collector": 53,
+          "closing collector, 1X2 (same settlement)": 3
+        },
+        "clv": {
+          "high": -0.008857055853079025,
+          "low": -0.016693636955738066,
+          "mean": -0.01306406332324135,
+          "n": 56,
+          "weeks": 6
+        },
+        "fixtures": 59,
+        "graded_picks": 120,
+        "in_locked_holdout": 120,
+        "line_history_measurable": 1,
+        "moved_against": 1,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 1.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.4478286910548327,
+          "low": -0.02635540669312647,
+          "mean": 0.1974140216521066,
+          "n": 54,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 56
+      },
+      "Primeira Liga": {
+        "close_share": 0.5471698113207547,
+        "close_sources": {
+          "closing collector": 29
+        },
+        "clv": {
+          "high": -0.010749903951291166,
+          "low": -0.03752431553171502,
+          "mean": -0.023409436992482626,
+          "n": 29,
+          "weeks": 4
+        },
+        "fixtures": 32,
+        "graded_picks": 53,
+        "in_locked_holdout": 53,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.6730968418137748,
+          "low": -1.1660020353042204,
+          "mean": -0.13229463312355633,
+          "n": 29,
+          "weeks": 4
+        },
+        "weeks": 5,
+        "with_close": 29
+      },
+      "Serie A": {
+        "close_share": 0.5151515151515151,
+        "close_sources": {
+          "closing collector": 48,
+          "closing collector, 1X2 (same settlement)": 3
+        },
+        "clv": {
+          "high": -0.011043759380663296,
+          "low": -0.025982284471128776,
+          "mean": -0.018353186127788076,
+          "n": 51,
+          "weeks": 6
+        },
+        "fixtures": 49,
+        "graded_picks": 99,
+        "in_locked_holdout": 99,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.5328768458729993,
+          "low": -0.48452151199712123,
+          "mean": -0.03178293930273719,
+          "n": 49,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 51
+      },
+      "Super Lig": {
+        "close_share": 0.42045454545454547,
+        "close_sources": {
+          "closing collector": 36,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": -0.01839003502816562,
+          "low": -0.0426714276743796,
+          "mean": -0.028566932172618832,
+          "n": 37,
+          "weeks": 6
+        },
+        "fixtures": 43,
+        "graded_picks": 88,
+        "in_locked_holdout": 88,
+        "line_history_measurable": 2,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 2,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.0445580362124751,
+          "low": -1.4625073976386,
+          "mean": -0.5892054538525665,
+          "n": 33,
+          "weeks": 6
+        },
+        "weeks": 6,
+        "with_close": 37
+      },
+      "UEFA Champions League": {
+        "close_share": 0.765625,
+        "close_sources": {
+          "closing collector": 43,
+          "closing collector, 1X2 (same settlement)": 6
+        },
+        "clv": {
+          "high": 0.05473888214854879,
+          "low": -0.032862432596739155,
+          "mean": -0.01556891151799212,
+          "n": 49,
+          "weeks": 3
+        },
+        "fixtures": 41,
+        "graded_picks": 64,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": 0.9966281764809402,
+          "low": -0.876619903307175,
+          "mean": -0.11479472003333228,
+          "n": 49,
+          "weeks": 3
+        },
+        "weeks": 3,
+        "with_close": 49
+      },
+      "UEFA Europa League": {
+        "close_share": 0.2159090909090909,
+        "close_sources": {
+          "closing collector": 18,
+          "closing collector, 1X2 (same settlement)": 1
+        },
+        "clv": {
+          "high": null,
+          "low": null,
+          "mean": -0.021835651390190197,
+          "n": 19,
+          "weeks": 2
+        },
+        "fixtures": 31,
+        "graded_picks": 88,
+        "in_locked_holdout": 0,
+        "line_history_measurable": 0,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": null,
+          "n": 0,
+          "weeks": 0
+        },
+        "probability_change_points": {
+          "high": null,
+          "low": null,
+          "mean": -0.09686714015823025,
+          "n": 19,
+          "weeks": 2
+        },
+        "weeks": 3,
+        "with_close": 19
+      }
+    }
+  },
+  "line_history_max_minutes": 90,
+  "lists": {
+    "Lucky_Picks": {
+      "close_share": 0.9661016949152542,
+      "close_sources": {
+        "closing collector": 55,
+        "closing collector, 1X2 (same settlement)": 2
+      },
+      "clv": {
+        "high": null,
+        "low": null,
+        "mean": -0.01479316122122357,
+        "n": 57,
+        "weeks": 2
+      },
+      "fixtures": 59,
+      "graded_picks": 59,
+      "in_locked_holdout": 38,
+      "line_history_measurable": 17,
+      "moved_against": 6,
+      "moved_against_share": {
+        "high": null,
+        "low": null,
+        "mean": 0.35294117647058826,
+        "n": 17,
+        "weeks": 1
+      },
+      "probability_change_points": {
+        "high": null,
+        "low": null,
+        "mean": 0.15240279413513624,
+        "n": 57,
+        "weeks": 2
+      },
+      "weeks": 2,
+      "with_close": 57
+    },
+    "cagey tier": {
+      "close_share": 0.569164265129683,
+      "close_sources": {
+        "closing collector": 373,
+        "closing collector, 1X2 (same settlement)": 22
+      },
+      "clv": {
+        "high": -0.011991238689049163,
+        "low": -0.02534702607408679,
+        "mean": -0.019484064649468915,
+        "n": 395,
+        "weeks": 6
+      },
+      "fixtures": 400,
+      "graded_picks": 694,
+      "in_locked_holdout": 587,
+      "line_history_measurable": 10,
+      "moved_against": 2,
+      "moved_against_share": {
+        "high": null,
+        "low": null,
+        "mean": 0.2,
+        "n": 10,
+        "weeks": 1
+      },
+      "probability_change_points": {
+        "high": 0.11912613918326175,
+        "low": -0.5463805293090374,
+        "mean": -0.16912098638022846,
+        "n": 384,
+        "weeks": 6
+      },
+      "weeks": 6,
+      "with_close": 395
+    },
+    "master": {
+      "close_share": 0.7107142857142857,
+      "close_sources": {
+        "closing collector": 191,
+        "closing collector, 1X2 (same settlement)": 8
+      },
+      "clv": {
+        "high": -0.013828053347963151,
+        "low": -0.024738310864179085,
+        "mean": -0.019644374753575864,
+        "n": 199,
+        "weeks": 5
+      },
+      "fixtures": 280,
+      "graded_picks": 280,
+      "in_locked_holdout": 217,
+      "line_history_measurable": 8,
+      "moved_against": 2,
+      "moved_against_share": {
+        "high": null,
+        "low": null,
+        "mean": 0.25,
+        "n": 8,
+        "weeks": 1
+      },
+      "probability_change_points": {
+        "high": 0.22084739935785627,
+        "low": -0.5685376583380232,
+        "mean": -0.21006104376623175,
+        "n": 199,
+        "weeks": 5
+      },
+      "weeks": 5,
+      "with_close": 199
+    },
+    "research list": {
+      "close_share": 0.4901506373117034,
+      "close_sources": {
+        "closing collector": 401,
+        "closing collector, 1X2 (same settlement)": 22
+      },
+      "clv": {
+        "high": -0.01493335725521077,
+        "low": -0.022060870169116828,
+        "mean": -0.018442298167913606,
+        "n": 423,
+        "weeks": 6
+      },
+      "fixtures": 440,
+      "graded_picks": 863,
+      "in_locked_holdout": 711,
+      "line_history_measurable": 12,
+      "moved_against": 3,
+      "moved_against_share": {
+        "high": null,
+        "low": null,
+        "mean": 0.25,
+        "n": 12,
+        "weeks": 1
+      },
+      "probability_change_points": {
+        "high": 0.23898705649492982,
+        "low": -0.30617960447238646,
+        "mean": -0.006621780196991659,
+        "n": 406,
+        "weeks": 6
+      },
+      "weeks": 6,
+      "with_close": 423
+    }
+  },
+  "locked_holdouts": {
+    "note": "Picks inside a locked holdout are counted in these aggregates only (not in picks.csv); no model or rule decision reads this scoreboard.",
+    "picks": {
+      "Lucky_Picks": {
+        "cagey refit forward holdout": 38,
+        "forward holdout 2": 38
+      },
+      "cagey tier": {
+        "cagey refit forward holdout": 102,
+        "forward holdout": 353,
+        "forward holdout 2": 234
+      },
+      "master": {
+        "cagey refit forward holdout": 46,
+        "forward holdout": 108,
+        "forward holdout 2": 109
+      },
+      "research list": {
+        "cagey refit forward holdout": 109,
+        "forward holdout": 466,
+        "forward holdout 2": 245
+      }
+    }
+  },
+  "no_close_reasons": {
+    "Lucky_Picks": {
+      "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 2
+    },
+    "cagey tier": {
+      "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 299
+    },
+    "master": {
+      "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 81
+    },
+    "research list": {
+      "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
+    }
+  },
+  "reviewed_at_utc": "2026-12-15T00:13:47.459061+00:00",
+  "version": "clv-scoreboard-v1"
+}
