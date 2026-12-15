@@ -309,16 +309,20 @@ class WiringTests(ScoreboardCase):
             self.assertEqual(stale['status'], 'NOT_COMPUTED')
 
     def test_nothing_that_decides_imports_the_scoreboard(self):
-        """Reporting only: the weekly review and pipeline_health are its only importers."""
-        importers = set()
+        """Reporting only: the weekly review, its A2 against C6S2 section (research_a2_review, which only the weekly
+        review may import) and pipeline_health are its only importers."""
+        importers = {'clv_scoreboard': set(), 'research_a2_review': set()}
         for path in REPO.glob('*.py'):
             tree = ast.parse(path.read_text(encoding='utf-8'))
             for node in ast.walk(tree):
                 names = ([a.name for a in node.names] if isinstance(node, ast.Import) else
                          [node.module] if isinstance(node, ast.ImportFrom) else [])
-                if 'clv_scoreboard' in names:
-                    importers.add(path.name)
-        self.assertEqual(importers, {'price_edge_tracking.py', 'pipeline_health.py'})
+                for module in importers:
+                    if module in names:
+                        importers[module].add(path.name)
+        self.assertEqual(importers['clv_scoreboard'],
+                         {'price_edge_tracking.py', 'pipeline_health.py', 'research_a2_review.py'})
+        self.assertEqual(importers['research_a2_review'], {'price_edge_tracking.py'})
 
 
 def item(raw_clv, week, band, clv=None):
