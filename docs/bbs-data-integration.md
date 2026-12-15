@@ -64,10 +64,16 @@ one; a reader that loses a race with that removal re-reads `latest.json` once.
   forecast cutoff and in the training seasons, is added (`integration_status` `added`,
   `history_source` `bigballsdata`), never for UCL and never when the same ordered pair already
   has a result that season (a possible reschedule is not counted twice);
-- unmapped teams, duplicate provider fixtures and date disagreements are held and reported.
+- a primary row dated earlier than BBS's kickoff for the same pair and season, with the same finished,
+  verified score, is a postponed match published under its original date: it is moved to the day it was
+  played (`integration_status` `played_later`, `primary_date` keeps the original; domestic only). Its
+  score, prices and count don't change, and it stays in the report as a `kickoff_date_conflict`. First
+  case: Rayo Vallecano v Athletic Club, dated 10 Oct 2026, played 9 Dec 2026
+  (`evaluation/postponed_match_date/report.md`);
+- unmapped teams, duplicate provider fixtures and every other date disagreement are held and reported.
 
 The run's diagnostics record what was used (`training_data_provenance`: confirmed rows, added
-results, conflicts). A corrupt CSV or checksum mismatch fails explicitly.
+results, conflicts, and `bbs_dates_corrected` when a date was moved). A corrupt CSV or checksum mismatch fails explicitly.
 
 ## Collection
 

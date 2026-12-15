@@ -81,6 +81,19 @@ def season_year(value):
     return int(value.split('-')[0])
 
 
+def played_later(m, league, day, row):
+    """True when BBS proves the primary row carries a postponed match's original date, not the day it was played.
+
+    football-data.co.uk added Rayo Vallecano v Athletic Club (round 8, postponed from 10 Oct 2026, played
+    9 Dec 2026) on 10 Dec dated 10/10/2026. Domestic only, same finished and verified score, and only towards a
+    later day: every other date disagreement stays held and reported. A pairing alone is never enough to call
+    two matches one, because play-offs repeat a regular-season pairing (then two BBS matches make it ambiguous).
+    """
+    score = m.get('score') or {}
+    return (league != 'UCL' and m['status'] == 'finished' and bool(m.get('regulation_score_verified'))
+            and (score.get('home'), score.get('away')) == (row['FTHG'], row['FTAG']) and day > row['Date'])
+
+
 def build_dataset(store, baseline, cutoff, explicit=None):
     from football_value_pipeline_v2_standalone import canonical_team_key
     cutoff = utc(cutoff)
@@ -206,6 +219,15 @@ def build_dataset(store, baseline, cutoff, explicit=None):
                 fixture['join_status'] = 'date_conflict'
                 issues.append({'type': 'kickoff_date_conflict', 'bbs_match_id': item['entity'],
                     'bbs_date': day, 'existing_dates': [result[i]['Date'] for i in pair_index[pair]]})
+                row = result[pair_index[pair][0]]
+                # Held when BBS also lists a match on the primary's own date: that may be the one it records.
+                if (len(pair_index[pair]) == 1 and not signatures[(league, row['Date'], *key[2:])]
+                        and played_later(m, league, day, row)):
+                    # The exported row keeps the primary date; combined_training_history moves it.
+                    row.update(bbs_match_id=item['entity'], bbs_match_observed_at=item['observed'],
+                        bbs_source_updated_at=m.get('source_updated_at'), bbs_kickoff_utc=m['kickoff_utc'],
+                        bbs_home_team_id=str(m['home']['id']), bbs_away_team_id=str(m['away']['id']),
+                        integration_status='played_later')
                 continue
             if m['status'] != 'finished':
                 fixture['join_status'] = 'mapped_fixture'
@@ -390,7 +412,9 @@ def read_combined(cache_dir, league, cutoff, _retried=False):
 def combined_training_history(baseline, cache_dir, league, now, seasons_back):
     """Reconcile the shared CSV against freshly loaded primary history.
 
-    Never substitute an old exported primary score for a newer primary revision.
+    Never substitute an old exported primary score for a newer primary revision. A primary row that carries a
+    postponed match's original date (``played_later``) is moved to the day it was played; its score, prices and
+    count stay the primary's, and ``primary_date`` keeps the date it came with.
     """
     import pandas as pd
     from football_value_pipeline_v2_standalone import canonical_team_key, current_season_start_year
@@ -432,6 +456,9 @@ def combined_training_history(baseline, cache_dir, league, now, seasons_back):
                 flags = set(filter(None, str(metadata.get('bbs_conflict_flags', '')).split('|')))
                 flags.add('result_or_status_conflict')
                 metadata['bbs_conflict_flags'] = '|'.join(sorted(flags))
+            elif row['integration_status'] == 'played_later':
+                existing['primary_date'] = key[0]
+                existing['Date'] = pd.Timestamp(utc(row['bbs_kickoff_utc']).date())
             existing.update(metadata)
         elif row['integration_status'] == 'added' and league != 'UCL':
             if (year, *key[1:]) in pairs:
@@ -467,6 +494,8 @@ def training_provenance(history):
             'bbs_added_results': int(statuses.eq('added').sum()),
             'bbs_result_conflicts': int(statuses.eq('conflict').sum()),
             'note': 'Confirmed rows retain primary results; BBS-only verified additions extend score history.'}
+    if statuses.eq('played_later').any():
+        result['bbs_dates_corrected'] = int(statuses.eq('played_later').sum())
     if 'api_football' in history.attrs:
         result['api_football'] = history.attrs['api_football']
     return result
