@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 423 graded picks with mean CLV -1.84% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-15T07:38:42.293780+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-15T08:24:11.203764+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.84% ± 0.36% (n=423). **Flat-stake profit per bet:** -1.23% ± 4.67% (n=863).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -289,6 +289,19 @@ Status: **collecting (99 of 150 graded fixtures, 2 of 3 weeks)**. Runs: {'runs':
 | v3 (replayed) | 147 | 99 | 2 | 63.3% | 63.3% | -9.3% | 1.518 |
 
 Live minus v3, points (week-resampled 95%): no-loss rate +5.4 (+5.1 to +9.1); strict win rate -5.4 (-5.9 to +0.0); return per bet +3.9 (+3.5 to +9.2).
+
+## Research model: A2 against C6S2 replayed on the same runs (since 15 Dec 2026; report only)
+
+A2 is the live domestic research model; C6S2 is each run rebuilt from its own frozen inputs. Predicted is the list's research no-loss on its own picks; the gap is delivered minus predicted, in points (below zero: overconfident); CLV as in the CLV scoreboard: raw (price against closing price) and margin-free (against the close without its margin, so negative by about the margin when the price has not moved). Intervals are 95%, resampling weeks. Nothing switches automatically; rolling back is research_config.json research_model.domestic "C6S2".
+
+Runs: none yet.
+
+| research list | graded picks | weeks | predicted no-loss | delivered | gap (points) | raw CLV | margin-free CLV | return per bet |
+|---|---|---|---|---|---|---|---|---|
+| A2 (live) | 0 | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
+| C6S2 (replayed) | 0 | 0 | n/a | n/a | n/a | n/a | n/a | n/a |
+
+Graded picks on both lists: 0; only A2's: 0; only C6S2's: 0.
 
 ## Research no-loss model: C6S2 against C6 replayed on the same runs
 

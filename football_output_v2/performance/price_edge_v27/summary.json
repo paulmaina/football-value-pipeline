@@ -592,7 +592,7 @@
     "share": 0.9829787234042553,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-15T07:38:42.293780+00:00",
+    "window_end_utc": "2026-12-15T08:24:11.203764+00:00",
     "with_close": 231
   },
   "clv": {
@@ -905,7 +905,7 @@
         "with_close": 435
       },
       "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 435 of 443 graded picks kicking off in the 7 days to 2026-12-15 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-15T07:38:42.293780+00:00",
+      "reviewed_at_utc": "2026-12-15T08:24:11.203764+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -4932,7 +4932,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-15T07:38:42.293780+00:00",
+    "reviewed_at_utc": "2026-12-15T08:24:11.203764+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -6454,6 +6454,60 @@
     }
   },
   "rejected_observation_files": [],
+  "research_a2_review": {
+    "A2": {
+      "clv": {
+        "high": null,
+        "low": null,
+        "mean": null,
+        "n": 0,
+        "weeks": 0
+      },
+      "fixtures": 0,
+      "level": {
+        "picks": 0
+      },
+      "picks": 0,
+      "raw_clv": {
+        "high": null,
+        "low": null,
+        "mean": null,
+        "n": 0,
+        "weeks": 0
+      },
+      "weeks": 0
+    },
+    "C6S2": {
+      "clv": {
+        "high": null,
+        "low": null,
+        "mean": null,
+        "n": 0,
+        "weeks": 0
+      },
+      "fixtures": 0,
+      "level": {
+        "picks": 0
+      },
+      "picks": 0,
+      "raw_clv": {
+        "high": null,
+        "low": null,
+        "mean": null,
+        "n": 0,
+        "weeks": 0
+      },
+      "weeks": 0
+    },
+    "c6s2_on_a2_picks": {
+      "picks": 0
+    },
+    "only_a2": 0,
+    "only_c6s2": 0,
+    "picks_in_both": 0,
+    "runs": {},
+    "version": "research-a2-review-v1"
+  },
   "research_fill_review": {
     "cagey_picks": {
       "gap_points": null,
@@ -6648,7 +6702,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-15T07:38:42.293780+00:00",
+  "reviewed_at_utc": "2026-12-15T08:24:11.203764+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
