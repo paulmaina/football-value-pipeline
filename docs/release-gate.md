@@ -115,8 +115,13 @@ holdout result says the candidate is not clearly worse. It does not say the cand
   `python evaluation_harness.py --output <dir> --release-gate CANDIDATE:BASELINE`. This is a locked run only (no
   holdout match is read). It writes `release_gate.json` under the current version (v2.1) for development,
   validation and the two pooled, with
-  `improvement_evidence.gain_clear_of_zero` from the pooled scope. Add `--cagey-candidates` or
-  `--feature-candidates` when the candidate is one of those.
+  `improvement_evidence.gain_clear_of_zero` from the pooled scope. Add `--cagey-candidates`,
+  `--feature-candidates` or `--no-loss-candidates` when the candidate (or baseline) is one of those.
+- **Research no-loss candidates** (`evaluation_harness.NO_LOSS_CANDIDATES`, 15 Dec 2026): C6S2 (the live domestic
+  research model, frozen) and A2 (PR #325). Each is a grid plus a frozen AH no-loss calibration step per family and
+  C6S2 group. The gate's log loss (c) reads the grid. Calibration (a), the warnings (b) and picks (d) read the no-loss
+  after the step (`gate_no_loss` on the calib rows). C6S2 may be named only in a v2-family declaration; a v1
+  declaration never names it.
 - **Holdout:** use a declaration with these fields: `candidate`, `baseline`, `primary_metric` ("AH all"),
   `draw_sensitive_lines` (as in the config), `release_gate` (the version in force: "release-gate-v2.1" from 15 Dec 2026), `claim` ("inclusion",
   "simplification" or "improvement"), `declared_by` and `declared_at`.
@@ -222,5 +227,7 @@ from 1. Under v2.1 that slope is "not assessable", and the bands decide the case
 - the sample minimum, applied by `evaluation_harness.holdout_verdict`;
 - for the Championship's inclusion, `championship-ah-no-loss-v1` (`championship_config.json`).
 
-No declaration has been made under v2 or v2.1 yet. Every ledger entry and verdict so far was made under v1 and stands as recorded. That includes C6, D, CE3n, C8,
+No declaration has been made under v2 or v2.1 yet. The first claim prepared, A2 against C6S2 as an improvement
+(15 Dec 2026), stopped before a declaration: its development + validation gain was not clear of zero
+(`evaluation/a2_release_gate/`). Every ledger entry and verdict so far was made under v1 and stands as recorded. That includes C6, D, CE3n, C8,
 D_pow2, C9, C6-NL0 and C6S2 on their holdouts, and the Championship's failed gate.

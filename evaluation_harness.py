@@ -212,6 +212,25 @@ FEATURE_CANDIDATES = {
                  'for and against, each centred and scaled on the development fit rows and shrunk towards that centre; '
                  'same window, fit and grid (research_xg.py, variant F3; uses no odds)',
 }
+# Research no-loss candidates (release-gate-v2.1 declaration of A2 against C6S2, Paul, 15 Dec 2026). Kept apart from
+# CANDIDATES and computed only when asked (--no-loss-candidates, locked runs) or declared, so a plain run writes exactly
+# the bytes it did before. Each is a grid (AH all log loss) and a frozen no-loss calibration step per AH family and
+# C6S2 group that the release gate's no-loss events read (calib rows' `gate_no_loss`, with `gate_margins`). Both read
+# C6's walk-forward fits (c6_walk_forward on C's rates), the FotMob export (C6F2xg's xG family, the frozen development
+# fit) and frozen parameter files only: no odds.
+NO_LOSS_CANDIDATES = {
+    'C6S2': "the live domestic research model, frozen: C6's and C6F2xg's goal rates blended (w 0.8) on C6's grid where "
+            'both sides have fresh FotMob features, else C6; AH no-loss calibrated per family and group by its frozen '
+            'step (c6s2-v1, no-loss-calibration-shrunk-win-level-v1; evaluation/research_no_loss_model/'
+            'c6s2_frozen_parameters.json; research_no_loss_live; uses no odds)',
+    'A2': "candidate: C6S2's goal rates with the supremacy scaled by k (0.896, the expected total kept; one k for every "
+          "league, empirical Bayes found no league difference) on C6's grid, then an unbounded AH no-loss calibration "
+          'step (a, b) per family and C6S2 group, both fitted on development only (PR #325, '
+          'evaluation/research_calibration_fix/frozen_parameters.json; uses no odds)',
+}
+A2_PARAMETERS = Path(__file__).with_name('evaluation') / 'research_calibration_fix' / 'frozen_parameters.json'
+A2_PARAMETERS_SHA256 = 'e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb'
+NO_LOSS_AH_FAMILIES = ('ah_plus', 'ah_zero_minus')
 # Cagey candidates that are D_pow2's grid with its margins sharpened (cagey_margin_sharpen): same correction model
 # and method as D_pow2, then the month's walk-forward parameter applied (margin_sharpened_grid).
 MARGIN_SHARPENED = ('S1',)
@@ -228,7 +247,7 @@ RATE_VARIANTS = {'C8P1': {'l2': 1.}, 'C8P3': {'l2': 3.},
                  'C8P3S70': {'l2': 3., 'season_carry_over': .7}, 'C8P3S50': {'l2': 3., 'season_carry_over': .5}}
 SLOPE_FIT_END = 'development_end'  # C9's slope reads only matches played before cfg[SLOPE_FIT_END]
 WALK_FORWARD_CANDIDATES = frozenset({'C2', 'C5', 'C6', *RATE_CALIBRATION_CANDIDATES, *RATE_VARIANTS, 'C9',
-                                     *FEATURE_CANDIDATES})  # fitted on earlier forecasts
+                                     *FEATURE_CANDIDATES, *NO_LOSS_CANDIDATES})  # fitted on earlier forecasts
 FORWARD_RUN = 'scoring_period'  # in memory only: set by forward_run_config for a forward holdout run
 # In memory only: the candidates whose calib rows carry their goal-margin distribution (`gate_margins`), for
 # release-gate-v2's no-loss events (a --release-gate run or a release-gate-v2 declaration); absent, nothing changes.
@@ -266,7 +285,10 @@ SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benc
                'research_sharpen.py', 'research_low_score_sharpen.py', 'research_rate_calibration.py',
                'elo_ratings.py', 'narrow_margin_models/candidates/cagey-correction-through-2425-power-1x2-v1.json',
                'cagey_margin_sharpen.py', 'cagey_margin_sharpen_fits.json',
-               'research_xg.py', 'fotmob_features.py', 'fotmob_features_config.json', 'release_gate.py')
+               'research_xg.py', 'fotmob_features.py', 'fotmob_features_config.json', 'release_gate.py',
+               'research_fotmob_v2.py', 'fotmob_features_v2_config.json', 'research_no_loss_live.py',
+               'research_no_loss_calibration.py', 'evaluation/research_no_loss_model/c6s2_frozen_parameters.json',
+               'evaluation/research_calibration_fix/frozen_parameters.json')
 CALIBRATION_MIN_BIN = 30  # diagnostics' smallest reported band; the release rule's own minimum is in the config
 CAGEY_EVENT_CANDIDATES = ('D', 'M')  # calib rows carry their margin distribution for rule cagey-events-v1
 # What decides a declared verdict; a declaration without one is log-loss superiority.
@@ -1241,6 +1263,106 @@ def fotmob_xg_candidate(research, cfg, end, cache, include_holdout, variant, kee
     return records, calib, coverage, fits
 
 
+def no_loss_parameters() -> dict:
+    """The frozen parameters NO_LOSS_CANDIDATES read: C6S2's released file (research_no_loss_live.parameters, sha256
+    checked) and A2's (PR #325, sha256 checked here)."""
+    import research_no_loss_live as nll
+    raw = A2_PARAMETERS.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != A2_PARAMETERS_SHA256:
+        raise ValueError(f'{A2_PARAMETERS} is not the file PR #325 froze (sha256)')
+    return {'c6s2': nll.parameters(), 'a2': json.loads(raw)['A2']}
+
+
+def no_loss_features(cfg, cache, end, include_holdout, research):
+    """C6F2xg's xG-family features per research row (research_fotmob_v2, as the live C6S2 builds them), from the
+    run's FotMob source (fotmob_feature_builder: a locked run reads no domestic holdout match) without any stored match
+    of the European holdout (scripts/fotmob_phase10_candidates.locked_european)."""
+    import fotmob_features as ff
+    import research_fotmob_v2 as rf
+    import research_xg as rx
+    base = fotmob_feature_builder(cfg, cache, end, include_holdout)
+    e = cfg['european']
+    start, stop = pd.Timestamp(e['holdout_start']).date(), pd.Timestamp(e['holdout_end_exclusive']).date()
+    store = rx.feature_store(base.store, lambda m: not (m.league_key in e['holdout_competitions']
+                                                         and start <= m.kickoff.date() < stop))
+    locked = ff.FotmobFeatures(store, base._histories, base.config, [], base.aliases)
+    s = rf.spec(['xg'])
+    return rf.candidate_features(rf.research_values(research, ff.FotmobFeaturesV2(locked), store), s), s
+
+
+def no_loss_candidates(research, cfg, end, cache, include_holdout, names, features=None):
+    """C6S2 and A2 (NO_LOSS_CANDIDATES) for every scored match: C6's walk-forward grid on C6S2's blended rates (A2:
+    the supremacy scaled by its frozen k first), scored on every market as any grid, and on calib rows (for the
+    release gate's no-loss events) the frozen AH no-loss calibration step of the match's C6S2 group. A match whose
+    sides are not both fresh is C6's grid with the fallback group's step; a scaled grid outside the low-score
+    correction's range is C6S2's own grid (PR #325's rule). `features`, (per-row features, spec), replaces the
+    run's FotMob source (tests)."""
+    import research_fotmob_v2 as rf
+    import research_low_score_sharpen as c6
+    import research_no_loss_live as nll
+    records, calib, coverage, fits = [], [], Counter(), []
+    names = [n for n in NO_LOSS_CANDIDATES if n in names]
+    if not names or not research:
+        return records, calib, coverage, fits
+    params = no_loss_parameters()
+    live = params['c6s2'][nll.LIVE]
+    w, fit = float(live['w']), params['c6s2']['C6F2xg_fit']
+    scales = {k: tuple(v) for k, v in fit['scales'].items()}
+    research, low, windows = c6_walk_forward(research, cfg, end)
+    values, s = features if features is not None else no_loss_features(cfg, cache, end, include_holdout, research)
+    if len(values) != len(research):
+        raise ValueError('One feature value per research row')
+    outcomes = np.array([0 if r['home_goals'] > r['away_goals'] else 1 if r['home_goals'] == r['away_goals'] else 2
+                         for r in research])
+    wanted = set(cfg.get(GATE_MARGINS) or ())
+    for window in windows:
+        for i in window['scored']:
+            r = research[i]
+            league = r['identity']['league']
+            rates = [float(x) for x in r['goal_rates']]
+            fresh = values[i] is not None
+            if fresh:
+                xg = rf.adjusted_rates(np.asarray(rates, float), fit, rf.vectors(values[i], s, scales), s)
+                rates = [(1 - w) * a + w * float(b) for a, b in zip(rates, xg)]
+            group = 'blend' if fresh else 'c6_fallback'
+            try:
+                own = rb.matrix_value(c6.grid(rates, low[i], window['slope']))
+            except ValueError as exc:
+                coverage[f'{league}:C6S2:{exc}'] += 1
+                continue
+            matrices, steps = {}, {}
+            for name in names:
+                matrix = own
+                if name == 'A2':
+                    k = float(params['a2']['scales']['leagues'][league]['k'])
+                    total, diff = rates[0] + rates[1], rates[0] - rates[1]
+                    scaled = [max(total / 2 + k * diff / 2, 0.02), max(total / 2 - k * diff / 2, 0.02)]
+                    try:
+                        matrix = rb.matrix_value(c6.grid(scaled, low[i], window['slope']))
+                    except ValueError:
+                        coverage[f'{league}:A2:scaled_grid_invalid_c6s2_grid'] += 1
+                    steps[name] = {f: [float(params['a2']['steps'][f'{group}|{f}'][x]) for x in ('a', 'b')]
+                                   for f in NO_LOSS_AH_FAMILIES}
+                else:
+                    steps[name] = {f: [float(live['groups'][group][f][x]) for x in ('a', 'b')]
+                                   for f in NO_LOSS_AH_FAMILIES}
+                matrices[name] = matrix
+                coverage[f'{league}:{name}:{group}'] += 1
+            hg, ag = r['home_goals'], r['away_goals']
+            records.extend(rb.score_fixture(r['identity'], matrices, hg, ag))
+            for name, matrix in matrices.items():
+                h, a = np.indices(matrix.shape)
+                calib.append({'phase': r['identity']['phase'], 'league': league,
+                              'fixture_key': r['identity']['fixture_key'], 'candidate': name,
+                              'probs': [float(matrix[h > a].sum()), float(matrix[h == a].sum()),
+                                        float(matrix[h < a].sum())],
+                              'outcome': int(outcomes[i]), **gate_margins(cfg, name, matrix),
+                              **({'gate_no_loss': steps[name]} if name in wanted else {})})
+    fits.append({'c6s2_parameters_sha256': nll.PARAMETERS_SHA256, 'a2_parameters_sha256': A2_PARAMETERS_SHA256,
+                 'w': w, 'a2_k': {lg: v['k'] for lg, v in sorted(params['a2']['scales']['leagues'].items())}})
+    return records, calib, coverage, fits
+
+
 RATE_GOALS_COLUMNS = ['phase', 'league', 'fixture_key', 'candidate', 'expected_home_goals', 'expected_away_goals',
                       'home_goals', 'away_goals']
 
@@ -1713,11 +1835,15 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
     the setup; different declared candidates may share one. The rule's records are unchanged (C6, D, CE3n).
     `candidates` is the registry it must name (CANDIDATES; EUROPEAN_CANDIDATES for the European holdout)."""
     domestic = candidates is None or candidates is CANDIDATES
-    registry = {**CANDIDATES, **CAGEY_CANDIDATES, **FEATURE_CANDIDATES} if domestic else candidates
+    registry = {**CANDIDATES, **CAGEY_CANDIDATES, **FEATURE_CANDIDATES, **NO_LOSS_CANDIDATES} if domestic else candidates
     data = json.loads(Path(path).read_text(encoding='utf-8'))
-    if data.get('candidate') in COMPARISON_BASELINES or data.get('baseline') in COMPARISON_BASELINES:
-        raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline, never declared: '
-                         'the harness and holdout baselines stay C6')
+    # A live comparison baseline is reported beside the declared baseline. Since 15 Dec 2026 (Paul: A2 declared against
+    # C6S2) one the harness computes itself (NO_LOSS_CANDIDATES) may be named in a release-gate-v2-family declaration;
+    # a v1 declaration never names one.
+    named = {data.get('candidate'), data.get('baseline')} & set(COMPARISON_BASELINES)
+    if named and not (data.get('release_gate') and named <= set(NO_LOSS_CANDIDATES)):
+        raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline; it is declared '
+                         'only in a release-gate-v2-family declaration, as a harness-computed no-loss candidate')
     import release_gate as rg
     # The gate it is judged under (docs/release-gate.md): none named is release-gate-v1, every declaration before
     # 14 Dec 2026, validated below exactly as before; one made from then names the v2-family version in force.
@@ -1729,6 +1855,8 @@ def validate_declaration(path, cfg, setup, ledger=LEDGER, candidates=None):
     if data['candidate'] in COMPARISON_BASELINES or data['baseline'] in COMPARISON_BASELINES:
         raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline, never declared: '
                          'the harness and holdout baselines stay C6')
+    if data['candidate'] in NO_LOSS_CANDIDATES or data['baseline'] in NO_LOSS_CANDIDATES:
+        raise ValueError('The research no-loss candidates are judged under release-gate-v2 or later only')
     if data['candidate'] not in registry or data['baseline'] not in registry or data['candidate'] == data['baseline']:
         raise ValueError('Candidate and baseline must be two different candidates registered in the harness')
     # Diagnostic references are yardsticks, not candidates: a research baseline (C0, DC) may be the declared
@@ -1808,9 +1936,9 @@ def validate_declaration_v2(data, cfg, setup, ledger, domestic, registry):
     stated = [k for k in ('calibration_tolerance', 'deciding_criterion') if k in data]
     if stated:
         raise ValueError(f"A release-gate-v2 declaration states no {', '.join(stated)}: the gate decides")
-    if data['candidate'] in COMPARISON_BASELINES or data['baseline'] in COMPARISON_BASELINES:
-        raise ValueError('A live comparison baseline (C6S2) is reported beside the declared baseline, never declared: '
-                         'the harness and holdout baselines stay C6')
+    if {data['candidate'], data['baseline']} & (set(COMPARISON_BASELINES) - set(NO_LOSS_CANDIDATES)):
+        raise ValueError('A live comparison baseline the harness does not compute is reported beside the declared '
+                         'baseline, never declared')
     if data['candidate'] not in registry or data['baseline'] not in registry or data['candidate'] == data['baseline']:
         raise ValueError('Candidate and baseline must be two different candidates registered in the harness')
     if data['candidate'] in (*RESEARCH_BASELINES, *QUOTE_REFERENCES) or data['baseline'] in QUOTE_REFERENCES:
@@ -2033,11 +2161,14 @@ def release_gate_inputs(calib, records, cfg, cand, base, phases, version=None) -
     bookmaker's main AH quote (M's calib row) and both forecasts' margins, the no-loss events on the bettable lines
     (both sides, odds in the window; scripts/gate_false_fail.py builds them the same way), each forecast's no-loss
     probability, the result margin and league; and baseline minus candidate AH-all log loss per fixture both scored
-    (as paired()). None when no match has events."""
+    (as paired()). None when no match has events. A forecast whose calib row carries `gate_no_loss` (the research
+    no-loss candidates, NO_LOSS_CANDIDATES) has its no-loss probability calibrated by that step, per the line's AH
+    family; every other forecast reads its margins as they are."""
     import release_gate as rg
+    import research_no_loss_calibration as nlc
     gate_v2 = rg.gate(version or rg.gates(cfg)['current'], cfg)
     rule = gate_bet_rule(cfg, gate_v2)
-    quotes, dists = {}, {cand: {}, base: {}}
+    quotes, dists, steps = {}, {cand: {}, base: {}}, {cand: {}, base: {}}
     for r in calib:
         if r.get('phase') not in phases or 'fixture_key' not in r:
             continue
@@ -2046,6 +2177,8 @@ def release_gate_inputs(calib, records, cfg, cand, base, phases, version=None) -
             quotes[key] = (r['league'], r['cagey'])
         if r['candidate'] in dists and 'gate_margins' in r:
             dists[r['candidate']][key] = r['gate_margins']
+            if 'gate_no_loss' in r:
+                steps[r['candidate']][key] = r['gate_no_loss']
     keys = sorted(k for k, (_, q) in quotes.items()
                   if k in dists[cand] and k in dists[base] and np.isfinite(q['margin']))
     match, sign, line, price, p_cand, p_base, kept = [], [], [], [], [], [], []
@@ -2058,11 +2191,15 @@ def release_gate_inputs(calib, records, cfg, cand, base, phases, version=None) -
         i = len(kept)
         kept.append(key)
         dc, db = rg.aligned(*dists[cand][key]), rg.aligned(*dists[base][key])
+        sc, sb = steps[cand].get(key), steps[base].get(key)
         for side, ln, pr in events:
             s = 1 if side == 'home' else -1
             k = no_loss_family(ln)
             match.append(i), sign.append(s), line.append(ln), price.append(pr)
-            p_cand.append(float(dc[s * rg.SUPPORT >= -k].sum())), p_base.append(float(db[s * rg.SUPPORT >= -k].sum()))
+            pc, pb = float(dc[s * rg.SUPPORT >= -k].sum()), float(db[s * rg.SUPPORT >= -k].sum())
+            family = nlc.family('Asian Handicap ', ln) if sc or sb else None
+            p_cand.append(float(nlc.apply(pc, sc[family])) if sc else pc)
+            p_base.append(float(nlc.apply(pb, sb[family])) if sb else pb)
     if not kept:
         return None
     week_names = sorted({quotes[k][1]['week'] for k in kept})
@@ -3315,7 +3452,7 @@ def european_summary(records, calib, coverage, cfg, metadata):
 # ---------------------------------------------------------------------------
 
 def historical(cache, cfg, *, include_holdout=False, keep=None, leagues=None, workers=None, variants=(), cagey=(),
-               features=()):
+               features=(), no_loss=()):
     """`variants` are the C8 variants (RATE_VARIANTS) to score beside the candidates; a declared variant
     (`keep`) is always among them. None by default: a plain run fits and scores exactly what it did before.
     `cagey` are the cagey candidates (CAGEY_CANDIDATES) to compute beside D, on the same terms, and `features`
@@ -3324,6 +3461,7 @@ def historical(cache, cfg, *, include_holdout=False, keep=None, leagues=None, wo
     variants = [name for name in RATE_VARIANTS if name in {*variants, *(keep or ())}]
     cagey = tuple(name for name in CAGEY_CANDIDATES if name in {*cagey, *(keep or ())})
     features = tuple(name for name in FEATURE_CANDIDATES if name in {*features, *(keep or ())})
+    no_loss = tuple(name for name in NO_LOSS_CANDIDATES if name in {*no_loss, *(keep or ())})
     records, folds, coverage, overrounds, sources, calib, research = [], [], Counter(), [], [], [], []
     variant_rates = {name: {} for name in variants}
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -3364,6 +3502,11 @@ def historical(cache, cfg, *, include_holdout=False, keep=None, leagues=None, wo
             r, k, c, fits = fotmob_xg_candidate(ordered, cfg, end, cache, include_holdout, variant, values=values)
             records += r; calib += k; coverage.update(c)
             folds.append({'candidate': name, 'walk_forward_fits': fits})
+    if no_loss:  # never in a plain run, so its fold list is unchanged
+        r, k, c, fits = no_loss_candidates(research, cfg, pd.Timestamp(cfg['end_exclusive']), cache, include_holdout,
+                                           no_loss)
+        records += r; calib += k; coverage.update(c)
+        folds.append({'candidate': '+'.join(no_loss), 'frozen_parameters': fits})
     for name in variants:
         r, k, c, fits = rate_calibration_candidate(with_variant_rates(research, variant_rates[name], name), cfg,
                                                    pd.Timestamp(cfg['end_exclusive']), name, keep)
@@ -4486,6 +4629,8 @@ def main(argv=None):
                         help='Historical locked runs only: also score these cagey candidates (offline research)')
     parser.add_argument('--feature-candidates', nargs='+', choices=sorted(FEATURE_CANDIDATES), default=[],
                         help='Historical locked runs only: also score these FotMob feature candidates (offline research)')
+    parser.add_argument('--no-loss-candidates', nargs='+', choices=sorted(NO_LOSS_CANDIDATES), default=[],
+                        help='Historical locked runs only: also score these research no-loss candidates (C6S2, A2)')
     parser.add_argument('--release-gate', metavar='CANDIDATE:BASELINE',
                         help='Historical locked runs only: also write release_gate.json, release-gate-v2 on development, '
                              'validation and both pooled (docs/release-gate.md); an improvement claim declares it')
@@ -4498,6 +4643,8 @@ def main(argv=None):
         raise ValueError('--cagey-candidates is for locked historical runs only')
     if args.feature_candidates and (args.mode != 'historical' or args.declaration):
         raise ValueError('--feature-candidates is for locked historical runs only')
+    if args.no_loss_candidates and (args.mode != 'historical' or args.declaration):
+        raise ValueError('--no-loss-candidates is for locked historical runs only')
     args.output.mkdir(parents=True, exist_ok=True)
     commit = git_commit()
     if args.mode == 'live':
@@ -4565,7 +4712,8 @@ def main(argv=None):
         gate_pair = (declaration['candidate'], declaration['baseline'])
     elif args.release_gate:
         gate_pair = tuple(args.release_gate.split(':'))
-        computed = {*CANDIDATES, *args.cagey_candidates, *args.feature_candidates, *args.rate_variants}
+        computed = {*CANDIDATES, *args.cagey_candidates, *args.feature_candidates, *args.rate_variants,
+                    *args.no_loss_candidates}
         if len(gate_pair) != 2 or gate_pair[0] == gate_pair[1] or not set(gate_pair) <= computed:
             raise ValueError('--release-gate names two different candidates this run computes, CANDIDATE:BASELINE')
     # The candidates' margin distributions ride on their calib rows (in memory; the setup and config hashes are of
@@ -4574,7 +4722,7 @@ def main(argv=None):
     records, folds, coverage, overrounds, sources, calib = historical(
         args.cache, scored_cfg, include_holdout=declaration is not None, keep=keep, leagues=args.leagues,
         workers=args.workers, variants=args.rate_variants, cagey=args.cagey_candidates,
-        features=args.feature_candidates)
+        features=args.feature_candidates, no_loss=args.no_loss_candidates)
     metadata = {'mode': 'forward_holdout' if forward else 'holdout' if declaration else 'historical',
                 'source_commit': commit, 'folds': folds, 'inputs': sources,
                 'config_sha256': hashlib.sha256(json.dumps(run_cfg, sort_keys=True).encode()).hexdigest()}
@@ -4585,6 +4733,9 @@ def main(argv=None):
     scored_features = [c for c in FEATURE_CANDIDATES if c in {*args.feature_candidates, *(keep or ())}]
     if scored_features:  # never in a plain run: its results.json is unchanged
         summary['feature_candidates'] = {c: FEATURE_CANDIDATES[c] for c in scored_features}
+    scored_no_loss = [c for c in NO_LOSS_CANDIDATES if c in {*args.no_loss_candidates, *(keep or ())}]
+    if scored_no_loss:  # never in a plain run: its results.json is unchanged
+        summary['no_loss_candidates'] = {c: NO_LOSS_CANDIDATES[c] for c in scored_no_loss}
     summary['calibration_1x2'] = calibration(calib)
     summary['calibration_tolerance_check'] = calibration_checks(calib, cfg['calibration_tolerance'])
     cagey_rules = [r for r in calibration_rules(cfg).values() if r.get('kind') == 'cagey_events']

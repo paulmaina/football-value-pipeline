@@ -1,0 +1,429 @@
+{
+  "baseline": "C6S2",
+  "candidate": "A2",
+  "config_sha256": "e41b5c0d4b0e6fae70db91d41acfea5536d58299221fcd0e6c4383e87bbd281e",
+  "improvement_evidence": {
+    "gain_clear_of_zero": false,
+    "rule": "An improvement claim needs the development + validation gain on the primary metric clear of zero before its holdout is scored (release-gate-v2 claims.improvement).",
+    "scope": "development+validation"
+  },
+  "release_gate": "release-gate-v2.1",
+  "scopes": {
+    "development": {
+      "baseline": "C6S2",
+      "books": [
+        "pinnacle"
+      ],
+      "calibration": {
+        "band_z_threshold": 3.123734630323846,
+        "bands_checked": 28,
+        "bands_pass": true,
+        "baseline_slope": 0.7834699327376108,
+        "baseline_slope_interval_width": 0.14274862859157705,
+        "events": 72034,
+        "failing_bands": [],
+        "matches": 6875,
+        "passes": true,
+        "slope": 1.009650742338952,
+        "slope_interval_width": 0.16180347671917186,
+        "slope_passes": true,
+        "slope_status": "passes"
+      },
+      "candidate": "A2",
+      "claim": "improvement",
+      "league_warnings": {
+        "Bundesliga": {
+          "clear_bands": false,
+          "events": 7531,
+          "matches": 684,
+          "slope": 0.818981224948575,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.46375444581212444
+        },
+        "EPL": {
+          "clear_bands": false,
+          "events": 10710,
+          "matches": 989,
+          "slope": 1.0677331389219153,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.39047820490284924
+        },
+        "Eredivisie": {
+          "clear_bands": false,
+          "events": 7724,
+          "matches": 709,
+          "slope": 0.999377221298872,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.4928987909814073
+        },
+        "LaLiga": {
+          "clear_bands": false,
+          "events": 9953,
+          "matches": 1004,
+          "slope": 1.1957036967756967,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.3979999813898962
+        },
+        "Ligue1": {
+          "clear_bands": false,
+          "events": 9069,
+          "matches": 866,
+          "slope": 0.9950521616642344,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.4217592606178697
+        },
+        "PrimeiraLiga": {
+          "clear_bands": false,
+          "events": 7259,
+          "matches": 719,
+          "slope": 1.0661549074160497,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.6020322914280544
+        },
+        "SerieA": {
+          "clear_bands": false,
+          "events": 10096,
+          "matches": 1004,
+          "slope": 1.1812047977149576,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.3821058793516728
+        },
+        "SuperLig": {
+          "clear_bands": true,
+          "events": 9692,
+          "matches": 900,
+          "slope": 0.772006883601788,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.48036892925138625
+        }
+      },
+      "leagues": [
+        "Bundesliga",
+        "EPL",
+        "Eredivisie",
+        "LaLiga",
+        "Ligue1",
+        "PrimeiraLiga",
+        "SerieA",
+        "SuperLig"
+      ],
+      "log_loss": {
+        "clear_of_zero": false,
+        "interval_95": [
+          -0.0009541580622894343,
+          0.0009795229012864995
+        ],
+        "mean_gain": -5.5080112173407696e-05,
+        "no_worse": true,
+        "non_inferiority_margin": 0.0,
+        "power": {
+          "fixtures": 6959,
+          "se": 0.0004979387630812642,
+          "smallest_detectable_gain_80": 0.001395017878173925
+        }
+      },
+      "notes": [],
+      "passes": true,
+      "phases": [
+        "development"
+      ],
+      "pick_return": {
+        "interval_95": [
+          -0.015152863147482666,
+          0.007412311659707816
+        ],
+        "roi": -0.004020452412171749,
+        "role": "reported, never gating"
+      },
+      "picks": {
+        "interval_95": [
+          0.003477694165568638,
+          0.02135972492809146
+        ],
+        "not_overconfident": true,
+        "observed_minus_predicted": 0.012434836905447645,
+        "picks": 6875
+      },
+      "release_gate": "release-gate-v2.1",
+      "weeks": 106
+    },
+    "development+validation": {
+      "baseline": "C6S2",
+      "books": [
+        "pinnacle"
+      ],
+      "calibration": {
+        "band_z_threshold": 3.1340460549238425,
+        "bands_checked": 29,
+        "bands_pass": true,
+        "baseline_slope": 0.7926865462842796,
+        "baseline_slope_interval_width": 0.12815334362938044,
+        "events": 85664,
+        "failing_bands": [],
+        "matches": 8180,
+        "passes": true,
+        "slope": 1.0085382828116727,
+        "slope_interval_width": 0.14488536107952546,
+        "slope_passes": true,
+        "slope_status": "passes"
+      },
+      "candidate": "A2",
+      "claim": "improvement",
+      "league_warnings": {
+        "Bundesliga": {
+          "clear_bands": false,
+          "events": 9104,
+          "matches": 825,
+          "slope": 0.7731167148686204,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.41395722974251364
+        },
+        "EPL": {
+          "clear_bands": false,
+          "events": 12900,
+          "matches": 1197,
+          "slope": 1.1037671375768936,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.35037739306635357
+        },
+        "Eredivisie": {
+          "clear_bands": false,
+          "events": 9302,
+          "matches": 850,
+          "slope": 0.9992422295167621,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.43627434610096144
+        },
+        "LaLiga": {
+          "clear_bands": true,
+          "events": 11835,
+          "matches": 1190,
+          "slope": 1.1925750830028596,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.3672598137303219
+        },
+        "Ligue1": {
+          "clear_bands": false,
+          "events": 10659,
+          "matches": 1016,
+          "slope": 0.9872057831556563,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.3836489876865889
+        },
+        "PrimeiraLiga": {
+          "clear_bands": false,
+          "events": 8781,
+          "matches": 871,
+          "slope": 1.0816135253885935,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.5273517014614981
+        },
+        "SerieA": {
+          "clear_bands": false,
+          "events": 12025,
+          "matches": 1203,
+          "slope": 1.1312934627583502,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.3455141965677068
+        },
+        "SuperLig": {
+          "clear_bands": true,
+          "events": 11058,
+          "matches": 1028,
+          "slope": 0.7883414639337208,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.44166821325316763
+        }
+      },
+      "leagues": [
+        "Bundesliga",
+        "EPL",
+        "Eredivisie",
+        "LaLiga",
+        "Ligue1",
+        "PrimeiraLiga",
+        "SerieA",
+        "SuperLig"
+      ],
+      "log_loss": {
+        "clear_of_zero": false,
+        "interval_95": [
+          -0.000920186184905852,
+          0.0007971116619173666
+        ],
+        "mean_gain": -6.732645528921509e-05,
+        "no_worse": true,
+        "non_inferiority_margin": 0.0,
+        "power": {
+          "fixtures": 8313,
+          "se": 0.0004465383207075316,
+          "smallest_detectable_gain_80": 0.0012510151586152083
+        }
+      },
+      "notes": [],
+      "passes": true,
+      "phases": [
+        "development",
+        "validation"
+      ],
+      "pick_return": {
+        "interval_95": [
+          -0.01662305593439405,
+          0.005887433276502787
+        ],
+        "roi": -0.005555893355841091,
+        "role": "reported, never gating"
+      },
+      "picks": {
+        "interval_95": [
+          0.002333380924988768,
+          0.019485908358349752
+        ],
+        "not_overconfident": true,
+        "observed_minus_predicted": 0.010748532953430475,
+        "picks": 8180
+      },
+      "release_gate": "release-gate-v2.1",
+      "weeks": 128
+    },
+    "validation": {
+      "baseline": "C6S2",
+      "books": [
+        "pinnacle"
+      ],
+      "calibration": {
+        "band_z_threshold": 3.0233414397391534,
+        "bands_checked": 20,
+        "bands_pass": true,
+        "baseline_slope": 0.8429181293733802,
+        "baseline_slope_interval_width": 0.27624096391566527,
+        "events": 13630,
+        "failing_bands": [],
+        "matches": 1305,
+        "passes": true,
+        "slope": 1.0025124889253232,
+        "slope_interval_width": 0.31907895035787026,
+        "slope_passes": true,
+        "slope_status": "passes"
+      },
+      "candidate": "A2",
+      "claim": "improvement",
+      "league_warnings": {
+        "Bundesliga": {
+          "clear_bands": false,
+          "events": 1573,
+          "matches": 141,
+          "slope": 0.5777662285450375,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.8964030849871369
+        },
+        "EPL": {
+          "clear_bands": false,
+          "events": 2190,
+          "matches": 208,
+          "slope": 1.256636858843639,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.7955136534493511
+        },
+        "Eredivisie": {
+          "clear_bands": false,
+          "events": 1578,
+          "matches": 141,
+          "slope": 0.98887695753758,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.8939828112695124
+        },
+        "LaLiga": {
+          "clear_bands": true,
+          "events": 1882,
+          "matches": 186,
+          "slope": 1.1782022253353917,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.9427748064581742
+        },
+        "Ligue1": {
+          "clear_bands": false,
+          "events": 1590,
+          "matches": 150,
+          "slope": 0.9450129571514068,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.9212717742157761
+        },
+        "PrimeiraLiga": {
+          "clear_bands": false,
+          "events": 1522,
+          "matches": 152,
+          "slope": 1.1540463849024536,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.9928580847605692
+        },
+        "SerieA": {
+          "clear_bands": false,
+          "events": 1929,
+          "matches": 199,
+          "slope": 0.9143436789443876,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.8035981911405334
+        },
+        "SuperLig": {
+          "clear_bands": true,
+          "events": 1366,
+          "matches": 128,
+          "slope": 0.91157439332899,
+          "slope_clearly_outside": false,
+          "slope_interval_width": 0.9572401581861014
+        }
+      },
+      "leagues": [
+        "Bundesliga",
+        "EPL",
+        "Eredivisie",
+        "LaLiga",
+        "Ligue1",
+        "PrimeiraLiga",
+        "SerieA",
+        "SuperLig"
+      ],
+      "log_loss": {
+        "clear_of_zero": false,
+        "interval_95": [
+          -0.0021458560199009084,
+          0.0022600992485811195
+        ],
+        "mean_gain": -0.00013026759394719407,
+        "no_worse": true,
+        "non_inferiority_margin": 0.0,
+        "power": {
+          "fixtures": 1354,
+          "se": 0.0011306208803862608,
+          "smallest_detectable_gain_80": 0.003167530745780018
+        }
+      },
+      "notes": [],
+      "passes": true,
+      "phases": [
+        "validation"
+      ],
+      "pick_return": {
+        "interval_95": [
+          -0.04758024624055872,
+          0.022257952485372635
+        ],
+        "roi": -0.013644902158696815,
+        "role": "reported, never gating"
+      },
+      "picks": {
+        "interval_95": [
+          -0.024908839463767554,
+          0.028637309906533577
+        ],
+        "not_overconfident": true,
+        "observed_minus_predicted": 0.0018647477656005534,
+        "picks": 1305
+      },
+      "release_gate": "release-gate-v2.1",
+      "weeks": 22
+    }
+  },
+  "source_commit": "0cec72e8e3fd16b34d9e57f7ed88423229285a7b"
+}
