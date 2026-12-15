@@ -70,13 +70,18 @@ class PreviousReleaseTest(unittest.TestCase):
         self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE,
                                         lucky_picks.FILE, lucky_picks.SUMMARY_FILE]))
         # fit_totals_line follows the run's decision rows (runs that record the totals-line fallback switch).
-        self.assertEqual(list(live.columns), master_shortlist.live_columns(mr.has_fit_columns(decisions)))
+        # The research-fill floor (15 Dec 2026) adds its column last.
+        self.assertEqual(list(live.columns), master_shortlist.live_columns(mr.has_fit_columns(decisions),
+                                                                           research_fill=True))
+        self.assertTrue(live[mr.RESEARCH_FILL_COLUMN].eq(0.75).all())
         # Since 14 Dec 2026 the previous master runs on Asian handicap lines only (VERSION_AH_LIVE).
         self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_AH_LIVE).all())
         info = run['master_shortlist']
         self.assertEqual(info, summary)
         self.assertEqual((info['version'], info['rule']), (master_shortlist.VERSION_AH_LIVE, mr.VERSION))
         self.assertEqual(info['asian_handicap_only']['version'], mr.AH_ONLY_VERSION)
+        self.assertEqual((info['research_fill']['version'], info['research_fill']['min_market_no_loss']),
+                         (mr.RESEARCH_FILL_VERSION, 0.75))
         self.assertNotIn('overlap_with_old_master', info)
         self.assertNotIn(master_shortlist.OLD_SUMMARY_KEY, run)
         self.assertNotIn(master_shortlist.RELEASE_STATUS_KEY, run)

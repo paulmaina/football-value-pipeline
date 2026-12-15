@@ -112,7 +112,17 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 # A negative edge and missing optional research do not block nominations.
                 # Leagues their release gate keeps out of the lists (league_shortlists.py) give no master pick.
                 listed = [k for k in keys if league_registry.get(k).name not in league_shortlists.configured()]
-                self.assertEqual(len(picks_live), min(15, len(listed)))
+                # Since 15 Dec 2026 research may fill a slot only where the market no-loss on that line is at least
+                # the floor (master_shortlist_config.json research_fill): a match whose research nominations are all
+                # below it gets no pick, so every listed league gives a pick or such an empty slot.
+                import master_reconciliation as mr
+                key = ['league', 'home_team', 'away_team', 'kickoff_utc']
+                refused = live.loc[live.new_master_reason.eq(mr.RESEARCH_FILL_REASON)]
+                emptied = (refused[key].drop_duplicates().merge(picks_live[key].drop_duplicates(), how='left',
+                                                                indicator=True).query('_merge == "left_only"'))
+                self.assertEqual(len(picks_live) + len(emptied), min(15, len(listed)))
+                self.assertEqual(summary['master_shortlist']['research_fill']['refused_offers'], len(refused))
+                self.assertTrue(live[mr.RESEARCH_FILL_COLUMN].eq(0.75).all())
                 self.assertFalse(set(picks_live.league) & set(league_shortlists.configured()))
                 for shadow in ('master_shortlist_new.csv', 'master_shortlist_strong.csv'):
                     self.assertFalse((raw/shadow).exists())

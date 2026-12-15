@@ -353,6 +353,9 @@ def switch_state(master_config: Path | str, research_config: Path | str,
     state = {'master_live': master.get('live'), 'research_domestic': live.get('domestic'),
              'research_european': live.get('european'), 'master_config_version': master.get('version'),
              'research_config_version': research.get('version')}
+    if 'research_fill' in master:  # the master's research-fill floor (since 15 Dec 2026; null: no floor)
+        fill = master['research_fill']
+        state['master_fill_floor'] = fill.get('min_market_no_loss') if isinstance(fill, dict) else None
     no_loss = research.get('no_loss')
     if isinstance(no_loss, dict):  # the research no-loss model's switch (since 8 Dec 2026; "C6S2", rolled back "C6")
         state['research_no_loss_domestic'] = no_loss.get('domestic')
@@ -377,6 +380,8 @@ SWITCH_NAMES = {
     'research_european': 'research_config.json live.european (UCL/UEL research version)',
     'master_config_version': 'master_shortlist_config.json version',
     'master_market_ratio': 'master_shortlist_config.json market_ratio (10 Asian handicap / 5 other picks)',
+    'master_fill_floor': 'master_shortlist_config.json research_fill.min_market_no_loss (research may fill a master '
+                            'slot only at or above this market no-loss; null: no floor)',
     'research_config_version': 'research_config.json version',
     'research_no_loss_domestic': 'research_config.json no_loss.domestic (domestic research no-loss model)',
     'research_view': 'research_config.json research_view (the domestic research model every reader uses)',
@@ -454,6 +459,31 @@ def ah_only_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = 
                  source=source, when=when,
                  data={'decided': decided, 'decision': 'direct policy change',
                        'versions': {'before': before, 'after': after}})
+
+
+# The master's research-fill floor (Paul, 15 Dec 2026; docs/plan.md Decisions, "Master fill policy (b)"): logged once,
+# by the first forecast run whose master summary records it (research_fill); the switch itself is in switch_state.
+RESEARCH_FILL_RELEASE = ("Master fill policy (b): the research (value) list may fill a master slot only when the market "
+                         "no-loss on that same line is at least 0.75 (the cagey tier's no-loss where it has a view, "
+                         "otherwise Pinnacle's margin-free: the figure the master ranks by); otherwise the slot stays "
+                         "empty. Cagey-tier picks are unchanged; one floor for every league, the Championship "
+                         "included. Paul's direct release of 15 Dec 2026 (PR #328 could not separate the fill "
+                         "policies; the direction of PR #325's and #328's evidence). The master's version is "
+                         "unchanged; runs record the floor (summary research_fill, column "
+                         "new_master_research_fill_floor). Rolling back is master_shortlist_config.json "
+                         "research_fill.min_market_no_loss null.")
+
+
+def research_fill_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
+                                source: str = SOURCE_FORECAST) -> Optional[dict]:
+    """The research-fill floor's release line: written once, by the first forecast run whose master records it."""
+    section = (summary.get('master_shortlist') or {}).get('research_fill')
+    if not section or last(log, 'release:master research fill') is not None:
+        return None
+    return event(RELEASE, 'master shortlist: research-fill floor', 'RELEASED (direct policy change)',
+                 RESEARCH_FILL_RELEASE, key='release:master research fill', source=source, when=when,
+                 data={'decided': '2026-12-15', 'decision': 'direct policy change',
+                       'rule': section.get('version'), 'min_market_no_loss': section.get('min_market_no_loss')})
 
 
 # Rule changes of the live lists made by editing the live rules (Paul, 24 Nov 2026; docs/plan.md Phase 4d), keyed by
@@ -656,6 +686,9 @@ def switch_settings_text(state: Mapping) -> str:
         text += f', domestic research no-loss model "{state["research_no_loss_domestic"]}"'
     if 'research_view' in state:
         text += f', research view "{state["research_view"]}"'
+    if 'master_fill_floor' in state:
+        floor = state['master_fill_floor']
+        text += f', master research-fill floor {"off" if floor is None else floor}'
     return text
 
 
@@ -934,6 +967,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     ah_only_release = ah_only_release_event(log, summary, when)
     if ah_only_release is not None:
         events.append(ah_only_release)
+    fill_release = research_fill_release_event(log, summary, when)
+    if fill_release is not None:
+        events.append(fill_release)
     rule_release = rule_release_event(log, summary, when)
     if rule_release is not None:
         events.append(rule_release)

@@ -654,7 +654,10 @@ class RawCheckTest(unittest.TestCase):
             frame = pd.read_csv(raw / master_shortlist.FILE)
             wanted = hu.columns(hu.recorded(summary))
             self.assertEqual(wanted, [*hu.COLUMNS, *hu.ABSENCE_COLUMNS, *hu.FOTMOB_COLUMNS])
-            self.assertEqual(list(frame.columns[-len(wanted):]), wanted)
+            # The Heads-up columns end the file, before the research-fill floor's (15 Dec 2026).
+            import master_reconciliation as mr
+            self.assertEqual(frame.columns[-1], mr.RESEARCH_FILL_COLUMN)
+            self.assertEqual(list(frame.columns[-len(wanted) - 1:-1]), wanted)
             check()
             stored = (raw / master_shortlist.FILE).read_bytes()
             for tampered in (frame.assign(heads_up='RED FLAG · tampered'), frame.drop(columns=hu.COLUMNS),

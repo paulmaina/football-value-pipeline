@@ -51,7 +51,7 @@ def recorded_settings(summary: dict) -> dict:
             'shortlist_lookahead_hours': summary['shortlist_lookahead_hours']}
 
 
-def build(predictions: pd.DataFrame, summary: dict, settings: dict):
+def build(predictions: pd.DataFrame, summary: dict, settings: dict, settings_are_recorded: bool = True):
     """(value shortlist, decisions, cagey tier, master frame, lucky picks, build summary) at the run's clock."""
     import master_shortlist as ms
     import narrow_margin
@@ -65,7 +65,11 @@ def build(predictions: pd.DataFrame, summary: dict, settings: dict):
             settings=settings, model=model)
         tier = v28.cagey_tier_list(decisions, summary.get('cagey_tier_labels_version'))
         run = copy.deepcopy(summary)
-        with tempfile.TemporaryDirectory() as tmp:
+        # The master's research-fill floor (15 Dec 2026): a replay under recorded settings uses the floor the run
+        # recorded (none before it); today's settings the live one.
+        floor = (ms.recorded_research_fill(summary.get('master_shortlist')) if settings_are_recorded
+                 else ms.research_fill_floor())
+        with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor):
             frame = ms.refresh(decisions, tmp, run, predictions)
             master = (Path(tmp) / ms.FILE).read_bytes() if (Path(tmp) / ms.FILE).exists() else None
             lucky_path = Path(tmp) / 'lucky_picks.csv'
@@ -194,7 +198,7 @@ def same_rules(predictions: pd.DataFrame, summary: dict, today: dict) -> dict:
     cagey tier and master must equal the original (same rules, no Championship-specific rule); under the settings before
     the release (excluded) its rows must leave every list. Lucky_Picks is counted only (its weights read the Heads-up)."""
     import league_registry
-    base = build(predictions, summary, today)
+    base = build(predictions, summary, today, False)
     chosen = base[3].loc[base[3].new_master_decision.eq('SHORTLISTED')] if base[3] is not None and len(base[3]) \
         else pd.DataFrame()
     domestic = set(league_registry.shortlist_names(domestic_only=True)) - {LEAGUE}
@@ -207,8 +211,8 @@ def same_rules(predictions: pd.DataFrame, summary: dict, today: dict) -> dict:
     moved = predictions.copy()
     mask = moved['league'].eq(league)
     moved.loc[mask, 'league'] = LEAGUE
-    after = build(moved, summary, today)
-    before = build(moved, summary, {**today, 'excluded_leagues': [LEAGUE]})
+    after = build(moved, summary, today, False)
+    before = build(moved, summary, {**today, 'excluded_leagues': [LEAGUE]}, False)
     rows = lambda f: int(f['league'].eq(LEAGUE).sum()) if f is not None and len(f) and 'league' in f else 0
     out = {'league': league, 'relabelled_forecasts': int(mask.sum()), 'lists': {}}
     for i, name in ((1, 'decision rows'), (0, 'value shortlist'), (2, 'cagey tier'), (3, 'master (every candidate)')):
@@ -235,7 +239,7 @@ def dry_run(raw: Path = OUTPUT / 'raw') -> dict:
         else pd.Series(dtype='datetime64[ns, UTC]')
     out['forecast_kickoffs'] = ([kickoffs.min().isoformat(), kickoffs.max().isoformat()] if len(kickoffs) else None)
     for name, settings in ((RECORDED, recorded_settings(summary)), (TODAY, today)):
-        shortlist, decisions, tier, frame, _, lucky, built = build(predictions, summary, settings)
+        shortlist, decisions, tier, frame, _, lucky, built = build(predictions, summary, settings, name == RECORDED)
         out[name] = {**counts(predictions, shortlist, decisions, tier, frame, lucky),
                      'summary_records_excluded_leagues': 'excluded_leagues' in built,
                      'excluded_league_fixtures': built.get('excluded_league_fixtures')}

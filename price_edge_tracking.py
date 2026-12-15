@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 import championship_review
+import research_fill_review
 import research_no_loss_review
 import research_rule_review
 
@@ -1423,6 +1424,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # picks beside every other league, CHAMPIONSHIP REVIEW DUE after 50 graded master picks.
         'championship_review': championship_review.review({'cagey tier': tier, 'research list': graded,
                                                            'master': new_master}),
+        # The master's research-fill floor (15 Dec 2026, a direct release; report only): research fills under it
+        # beside the cagey picks.
+        research_fill_review.KEY: research_fill_review.review(new_master),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         # Closing-line value scoreboard (15 Dec 2026; reporting only): every graded pick of the four lists against
@@ -1786,6 +1790,7 @@ def report(summary: dict) -> str:
     lines += previous_master_report(summary)
     lines += lucky_report(summary)
     lines += championship_review.lines(summary)
+    lines += research_fill_review.lines(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))
     lines += research_no_loss_review.markdown(summary.get('research_no_loss_review'))
     import master_heads_up

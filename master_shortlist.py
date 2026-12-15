@@ -19,6 +19,7 @@ The master keeps the original offered price and shows frozen context for review.
 """
 
 import io
+import contextlib
 import json
 import math
 from pathlib import Path
@@ -167,7 +168,7 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
 
 
 def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False, ratio: bool = False,
-                 fotmob: bool = False, view: bool = False) -> List[str]:
+                 fotmob: bool = False, view: bool = False, research_fill: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
     decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
@@ -176,14 +177,16 @@ def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = Fal
     `ratio`: the run used the market ratio (master_reconciliation.RATIO_COLUMNS after the rule's columns). `fotmob`:
     the heads-up inputs include the FotMob facts (Phase 10 step 5, since 7 Dec 2026): master_heads_up.FOTMOB_COLUMNS
     last. `view`: the decision rows were priced through the research view (C6S2 everywhere, 9 Dec 2026):
-    master_reconciliation.VIEW_COLUMNS after the rule's (and the ratio's) columns."""
+    master_reconciliation.VIEW_COLUMNS after the rule's (and the ratio's) columns. `research_fill`: the run recorded
+    the research-fill floor (since 15 Dec 2026): master_reconciliation.RESEARCH_FILL_COLUMN last of all."""
     import master_reconciliation as mr
     import master_inspection
     import master_heads_up
     return ([LIVE_RENAMES.get(c, c) for c in mr.columns_for(fit, ratio, view)] + list(master_inspection.COLUMNS)
             + (list(master_heads_up.COLUMNS) if heads_up else [])
             + (list(master_heads_up.ABSENCE_COLUMNS) if heads_up and absences else [])
-            + (list(master_heads_up.FOTMOB_COLUMNS) if heads_up and fotmob else []))
+            + (list(master_heads_up.FOTMOB_COLUMNS) if heads_up and fotmob else [])
+            + ([mr.RESEARCH_FILL_COLUMN] if research_fill else []))
 
 
 def _renamed(value):
@@ -241,6 +244,48 @@ def configured_live() -> str:
 def recorded_ah_only(info: Optional[Mapping]) -> bool:
     """Whether a run's master summary records the Asian-handicap-only master (VERSION_AH_LIVE)."""
     return (info or {}).get('version') == VERSION_AH_LIVE
+
+
+def research_fill_floor(config: Optional[Mapping] = None) -> Optional[float]:
+    """The live research-fill floor (master_shortlist_config.json research_fill.min_market_no_loss; Paul, 15 Dec 2026):
+    research may fill a master slot only when the market no-loss on that line is at least it. None (null or no block):
+    no floor, the master exactly as on 14 Dec 2026 (the rollback)."""
+    block = (load_config() if config is None else config).get('research_fill')
+    if block is None:
+        return None
+    if not isinstance(block, dict) or 'min_market_no_loss' not in block:
+        raise ValueError('master_shortlist_config.json: research_fill needs min_market_no_loss (a number, or null)')
+    floor = block['min_market_no_loss']
+    if floor is None:
+        return None
+    if isinstance(floor, bool) or not isinstance(floor, (int, float)) or not 0 < float(floor) < 1:
+        raise ValueError('master_shortlist_config.json: research_fill.min_market_no_loss must be between 0 and 1')
+    return float(floor)
+
+
+_FLOOR_SCOPE: List[Optional[float]] = []
+
+
+@contextlib.contextmanager
+def research_fill_scope(floor: Optional[float]):
+    """Replays through refresh(): the floor a run recorded (recorded_research_fill; None: none) in place of the live
+    config's, as workflow_checks replays previous_live with it."""
+    _FLOOR_SCOPE.append(floor)
+    try:
+        yield
+    finally:
+        _FLOOR_SCOPE.pop()
+
+
+def live_research_fill() -> Optional[float]:
+    """The floor the live master applies: a replay's research_fill_scope, else the live config's."""
+    return _FLOOR_SCOPE[-1] if _FLOOR_SCOPE else research_fill_floor()
+
+
+def recorded_research_fill(info: Optional[Mapping]) -> Optional[float]:
+    """The research-fill floor a run recorded in its master summary (research_fill), or None: the run ran without it."""
+    section = (info or {}).get('research_fill')
+    return None if not section else float(section['min_market_no_loss'])
 
 
 def recorded_ratio(info: Optional[Mapping]) -> Optional[dict]:
@@ -587,7 +632,8 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
                           all(c in expected.columns for c in master_heads_up.ABSENCE_COLUMNS),
                           all(c in expected.columns for c in mr.RATIO_COLUMNS),
                           all(c in expected.columns for c in master_heads_up.FOTMOB_COLUMNS),
-                          all(c in expected.columns for c in mr.VIEW_COLUMNS))
+                          all(c in expected.columns for c in mr.VIEW_COLUMNS),
+                          mr.RESEARCH_FILL_COLUMN in expected.columns)
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -659,7 +705,8 @@ def cagey_settings(summary: Mapping) -> Optional[dict]:
 def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], generated_at_utc=None,
              predictions: Optional[pd.DataFrame] = None, cagey_model_version: Optional[str] = None,
              cagey: Optional[Mapping] = None, *, version: str = VERSION_NEW_LIVE, status: str = LIVE_STATUS,
-             note: str = LIVE_NOTE, ratio: Optional[Mapping] = None, ah_only: bool = False):
+             note: str = LIVE_NOTE, ratio: Optional[Mapping] = None, ah_only: bool = False,
+             research_fill: Optional[float] = None):
     """The live master under the release: (frame, summary). Exactly the new master's shadow output (the rule's
     reconcile and summary on the same inputs) with VERSION_NEW_LIVE in place of the rule version and the live status
     and note; the overlap columns compare with the old master and are named after it (LIVE_RENAMES). Each pick the
@@ -669,9 +716,10 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
     import master_inspection
     config = mr.load_config()
     frame = mr.reconcile(decisions, old_master, config, predictions, generated_at_utc, version=version, ratio=ratio,
-                         ah_only=ah_only)
+                         ah_only=ah_only, research_fill_floor=research_fill)
     frame = mr.stable_order(frame)  # platform-independent row order (ties in theory no longer follow float noise)
-    info = _renamed(mr.summary(frame, old_master, config, generated_at_utc, ratio=ratio, ah_only=ah_only))
+    info = _renamed(mr.summary(frame, old_master, config, generated_at_utc, ratio=ratio, ah_only=ah_only,
+                               research_fill_floor=research_fill))
     clock = mr.run_clock(mr._records(decisions), generated_at_utc)
     frame, details = master_inspection.annotate(frame, predictions, clock, config, cagey_model_version, cagey)
     by_rank = {frame.at[i, 'new_master_rank']: d for i, d in details.items()}
@@ -683,7 +731,8 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
 
 def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: Optional[pd.DataFrame] = None,
                   cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None,
-                  heads_up: Optional[Mapping] = None, ratio: Optional[Mapping] = None, ah_only: bool = False):
+                  heads_up: Optional[Mapping] = None, ratio: Optional[Mapping] = None, ah_only: bool = False,
+                  research_fill: Optional[float] = None):
     """The live master under live "previous": (frame, summary). Exactly new_live with no old master (the rule's
     reconcile, ranks, tiers, labels and inspection details on the same inputs), recorded as VERSION_PREVIOUS_LIVE with
     the rule in 'rule'. The summary carries no overlap section: no other list runs.
@@ -697,7 +746,11 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     master_reconciliation.select_ratio, the rows record VERSION_RATIO_LIVE and the summary gets market_ratio.
     `ah_only` (live since 14 Dec 2026; recorded_ah_only() in a replay): Asian handicap lines only, the rows record
     VERSION_AH_LIVE and the summary gets asian_handicap_only. Neither: exactly the output of 28 Nov - 7 Dec 2026
-    (VERSION_PREVIOUS_LIVE)."""
+    (VERSION_PREVIOUS_LIVE).
+    `research_fill` (the research-fill floor, live since 15 Dec 2026: research_fill_floor(); recorded_research_fill()
+    in a replay): research-only nominations below it are withdrawn, master_reconciliation.RESEARCH_FILL_COLUMN is
+    appended last and the summary gets research_fill; the version is unchanged. None: exactly
+    the output without it."""
     import master_reconciliation as mr
     import master_heads_up
     if ah_only:
@@ -707,7 +760,8 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     else:
         version, status = VERSION_RATIO_LIVE, RATIO_LIVE_STATUS
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
-                           version=version, status=status, note=PREVIOUS_LIVE_NOTE, ratio=ratio, ah_only=ah_only)
+                           version=version, status=status, note=PREVIOUS_LIVE_NOTE, ratio=ratio, ah_only=ah_only,
+                           research_fill=research_fill)
     info.pop(SUMMARY_RENAMES['overlap_with_live_master'], None)
     for pick in info.get('top_picks') or []:
         pick.pop('in_old_master', None)
@@ -716,6 +770,8 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     if heads_up is not None:
         frame = master_heads_up.annotate(frame, heads_up)
         info['heads_up'] = json.loads(json.dumps(master_heads_up.summary(frame), default=str))
+    if research_fill is not None:  # last, after the Heads-up: only runs made under the floor have it
+        frame[mr.RESEARCH_FILL_COLUMN] = float(research_fill)
     return frame, info
 
 
@@ -737,7 +793,8 @@ def previous_release(decisions: pd.DataFrame, out_dir, run_summary: Mapping,
     import master_heads_up
     frame, info = previous_live(decisions, run_summary.get('generated_at_utc'), predictions,
                                 run_summary.get('cagey_model_version'), cagey_settings(run_summary),
-                                master_heads_up.recorded(run_summary), ah_only=True)
+                                master_heads_up.recorded(run_summary), ah_only=True,
+                                research_fill=live_research_fill())
     frame.to_csv(out / FILE, index=False)
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2, default=str) + '\n', encoding='utf-8')
     run_summary['master_shortlist'] = info
