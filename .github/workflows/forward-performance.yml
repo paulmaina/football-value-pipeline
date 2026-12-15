@@ -65,7 +65,10 @@ concurrency:
 jobs:
   evaluate:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # One review and validation took 9 to 18 minutes on 14-15 Dec 2026 and grows with every archived run (the weekly
+    # comparisons replay each one). When main advances before the push, publish_performance.py reviews again, up to
+    # three times in all: the three runs cancelled at 25 minutes on those days were in their second review.
+    timeout-minutes: 90
     steps:
       - name: Check out the exact event commit
         uses: actions/checkout@v7
