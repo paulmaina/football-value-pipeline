@@ -932,7 +932,7 @@ def graded(n_weeks=30, per_week=12, seed=1, flag_every=3, extra_loss=0.0):
             rows.append({'kickoff_utc': (start + pd.Timedelta(days=7 * w, hours=k)).isoformat(),
                          'heads_up_version': hu.VERSION, 'cagey_no_loss_probability': p if k % 5 else None,
                          'pinnacle_no_loss_probability': p,
-                         'result_status': 'LOST' if lose else 'WON',
+                         'result_status': 'LOST' if lose else 'WON', 'market': 'Asian Handicap Home +0.25',
                          'heads_up': ('RED FLAG · ' if flagged else 'No flags · ') + 'x',
                          'heads_up_against': 'rest' if flagged else None, 'heads_up_for': None,
                          'heads_up_price_selection_fair': 0.5,
@@ -961,7 +961,8 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(out['picks_with_close'], 12)
         lines = hu.report_lines(out)
         self.assertEqual(lines[0], '## Heads-up vs losses')
-        self.assertIn('Status: **collecting** (12 of 300 graded picks).', '\n'.join(lines))
+        self.assertIn('Status: **collecting** (12 of 685 graded Asian handicap picks).', '\n'.join(lines))
+        self.assertNotIn('REVIEW DUE', '\n'.join(lines))
         self.assertIn('Many facts are tested at once', '\n'.join(lines))
 
     def test_interval_resamples_whole_weeks(self):
@@ -974,27 +975,28 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(hu.week_interval(pd.Series(dtype=float), pd.Series(dtype=str), 10, 1), (None, None))
 
     def test_the_bar_needs_numbers_interval_and_both_halves(self):
-        proven = hu.review(graded(extra_loss=0.4))
-        self.assertGreaterEqual(proven['graded_picks'], 300)
+        config = hu.load_config()
+        config['report']['review_graded_ah_picks'] = 300
+        proven = hu.review(graded(extra_loss=0.4), config)
         red = next(f for f in proven['verdicts'] if f['group'] == 'RED FLAG')
         self.assertGreater(red['picks'], 40)
         self.assertGreater(red['low95'], 0)
         self.assertEqual(red['status'], 'PROVEN WARNING SIGN')
-        self.assertEqual(proven['status'], 'PROVEN WARNING SIGN')
+        self.assertEqual(proven['status'], 'HEADS-UP REVIEW DUE')
         self.assertIn('verdict: RED FLAG', proven['proven'])
         self.assertEqual(proven['tables']['against: rest'][0]['status'], 'PROVEN WARNING SIGN')
         self.assertEqual(proven['tables']['against: rest'][1]['status'], 'context')
-        calm = hu.review(graded(extra_loss=0.0, seed=3))
+        calm = hu.review(graded(extra_loss=0.0, seed=3), config)
         self.assertNotEqual(next(f for f in calm['verdicts'] if f['group'] == 'RED FLAG')['status'],
                             'PROVEN WARNING SIGN')
-        few = hu.review(graded(extra_loss=0.4, n_weeks=20))  # 240 graded: below the 300 bar
+        few = hu.review(graded(extra_loss=0.4, n_weeks=20), config)  # 240 graded: below this test's 300
         self.assertEqual(few['status'], 'collecting')
         one_half = graded(extra_loss=0.0, seed=5)
         late = one_half.index >= len(one_half) // 2
         flagged = one_half.heads_up.str.startswith('RED')
         one_half.loc[late & flagged, 'result_status'] = 'LOST'  # all the excess in the second half
         one_half.loc[~late & flagged, 'result_status'] = 'WON'
-        split = hu.review(one_half)
+        split = hu.review(one_half, config)
         red = next(f for f in split['verdicts'] if f['group'] == 'RED FLAG')
         self.assertLess(red['first_half'], 0)
         self.assertEqual(red['status'], 'not proven')
@@ -1019,11 +1021,52 @@ class ReportTest(unittest.TestCase):
         self.assertEqual(groups['absences for the pick, GREEN']['picks'], 1)
         self.assertEqual(groups['absences captured, neither way']['picks'], 2)
         self.assertEqual(groups['runs before absences were recorded (3 Dec 2026)']['picks'], 2)
-        self.assertTrue(all(f['status'] == 'collecting' for f in groups.values()))  # 12 of 300 graded picks
+        self.assertTrue(all(f['status'] == 'collecting' for f in groups.values()))  # 12 of 685 graded picks
         self.assertTrue(groups['absences against the pick, RED FLAG (red)']['warning_test'])
         self.assertIn('Absences: by verdict:', hu.report_lines(out))
         older = hu.review(graded(n_weeks=2, per_week=6))  # picks before absences: one group holds them all
         self.assertEqual(older['tables']['absences: by verdict'][-1]['picks'], 12)
+
+    def test_running_effects_and_the_review_line(self):
+        frame = graded(n_weeks=58, extra_loss=0.2)  # 696 picks
+        frame['cagey_no_loss_probability'] = np.resize([.7, .75, .8, .74], len(frame))
+        frame.loc[frame.index[:12], 'market'] = 'Home win'  # graded, but not an Asian handicap pick: 684 count
+        frame['heads_up_price_move_points'] = 0.
+        frame['gap_points'] = 0.
+        out = hu.review(frame)
+        self.assertEqual((out['graded_picks'], out['graded_ah_picks'], out['status']), (696, 684, 'collecting'))
+        self.assertNotIn('REVIEW DUE', '\n'.join(hu.report_lines(out)))
+        frame.loc[frame.index[0], 'market'] = 'Asian Handicap Away +0.00'
+        out = hu.review(frame)
+        text = '\n'.join(hu.report_lines(out))
+        self.assertEqual((out['status'], out['review_due']), ('HEADS-UP REVIEW DUE', True))
+        self.assertIn('**HEADS-UP REVIEW DUE**: 685 graded Asian handicap picks, target 685.', text)
+        effects = {e['component']: e for e in out['effects']}
+        self.assertEqual(list(effects), ['verdict', 'price movement', 'rest / congestion', 'table stakes', 'absences',
+                                         'research gap'])
+        for name in ('verdict', 'rest / congestion'):  # a flag against that loses more points the right way
+            self.assertGreater(effects[name]['low95'], 0)
+            self.assertLess(effects[name]['low95'], effects[name]['points'])
+            self.assertGreater(effects[name]['high95'], effects[name]['points'])
+        self.assertIsNone(effects['price movement']['points'])  # no flag: no figure
+        self.assertIn('| Price movement | 685 / 685 | 685 | 0 / 0 | too few flags | n/a | 1090 |', text)
+        self.assertEqual(effects['absences']['graded'], 0)  # no run recorded absences
+
+    def test_the_research_gap_restarts_at_the_a2_release(self):
+        frame = graded(n_weeks=1, per_week=5).assign(
+            gap_points=-9., heads_up_against='research',
+            snapshot_generated_utc=['2026-12-14T16:00:13.411142+00:00', '2026-12-15T06:00:00Z', '2026-12-15T16:00:00.5Z',
+                                    '2026-12-16T16:00:00Z', '2026-12-16T16:00:00Z'],
+            research_model=['C6S2', 'C6S2', 'A2', None, 'C6S2'])  # earlier, before the merge, A2, UCL, rolled back
+        out = hu.review(frame)
+        effects = {e['component']: e for e in out['effects']}
+        self.assertEqual((effects['research gap']['graded'], effects['research gap']['against']), (2, 2))
+        self.assertEqual(effects['verdict']['graded'], 5)
+        self.assertEqual([f['picks'] for f in out['tables']['against: research']], [2, 0])
+        self.assertIn('| Research gap (since 15 Dec 2026, A2) | 2 / 685 |', '\n'.join(hu.report_lines(out)))
+
+    def test_an_older_summary_prints_nothing(self):
+        self.assertEqual(hu.report_lines({'graded_picks': 12, 'status': 'collecting'}), [])
 
     def test_empty_review(self):
         out = hu.review(pd.DataFrame())
