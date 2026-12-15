@@ -1,5 +1,6 @@
 """Lucky_Picks (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 3): six picks drawn at random from the run's master only,
-4 Asian handicap and 2 home win / away win / 1X / X2, seeded from the run; display only."""
+4 Asian handicap and 2 home win / away win / 1X / X2, seeded from the run; display only. The live rule since 15 Dec
+2026, lucky-picks-v4, is in tests/test_lucky_tiers.py."""
 from __future__ import annotations
 
 import json
@@ -240,7 +241,8 @@ class RefreshTest(unittest.TestCase):
         self.assertIn(lp.SUMMARY_FILE, files)
         without, run_without = self.refresh(write=lambda *a, **k: None)
         self.assertEqual({k: v for k, v in files.items() if k not in (lp.FILE, lp.SUMMARY_FILE)}, without)
-        self.assertEqual(run, run_without)  # the run summary is untouched
+        self.assertEqual(run, run_without)
+        self.assertEqual(run[lp.SUMMARY_KEY], {'version': 'lucky-picks-v4'})  # the rule the run drew under
         master = pd.read_csv(io.BytesIO(files[ms.FILE]), low_memory=False)
         lucky = pd.read_csv(io.BytesIO(files[lp.FILE]), low_memory=False)
         ranked = master.loc[master.new_master_decision.eq('SHORTLISTED')]
@@ -276,7 +278,9 @@ class RefreshTest(unittest.TestCase):
         plain, plain_run = self.refresh(write=lambda *a, **k: None)
         self.assertNotIn(lp.FILE, files)
         self.assertEqual(files, plain)
-        self.assertEqual(run, plain_run)
+        # The run summary records a rule only for a draw that was written; nothing else in it differs.
+        self.assertNotIn(lp.SUMMARY_KEY, run)
+        self.assertEqual(run, {k: v for k, v in plain_run.items() if k != lp.SUMMARY_KEY})
 
 
 class WorkbookTest(unittest.TestCase):

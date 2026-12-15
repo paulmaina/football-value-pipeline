@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 import championship_review
+import lucky_review
 import research_a2_review
 import research_fill_review
 import research_no_loss_review
@@ -256,11 +257,12 @@ def frozen_new_master_picks(root: Path, archive) -> List[dict]:
 def frozen_lucky_picks(root: Path, archive) -> List[dict]:
     """Lucky_Picks (Paul, 7 Dec 2026; display only) of every archived run since they were released
     (lucky_picks_config.json graded_from_utc): drawn again from the run's archived master_shortlist.csv with the run's
-    own seed (lucky_picks.draw: the same six the run wrote, which the reports check confirms on every run), then
-    graded exactly as the master: pre-kickoff captures only, the newest generation's pick per fixture."""
+    own seed under the rule its archived summary records (lucky_picks.draw: the same six the run wrote, which the
+    reports check confirms on every run), then graded exactly as the master: pre-kickoff captures only, the newest
+    generation's pick per fixture."""
     import lucky_picks
     from master_shortlist import FILE as MASTER_FILE
-    from performance_tracking import utc
+    from performance_tracking import load_json, utc
     config = lucky_picks.load_config()
     start = utc(config['graded_from_utc'])
     rows = []
@@ -271,7 +273,8 @@ def frozen_lucky_picks(root: Path, archive) -> List[dict]:
         captured, generated = utc(meta['captured_at_utc']), utc(meta['generated_at_utc'])
         if generated is None or generated < start:
             continue
-        drawn = lucky_picks.draw(pd.read_csv(path, low_memory=False), meta['generated_at_utc'], config)
+        rule = lucky_picks.recorded(load_json(path.with_name('selection_summary.json'), {}))
+        drawn = lucky_picks.draw(pd.read_csv(path, low_memory=False), meta['generated_at_utc'], config, rule=rule)
         for row in drawn.astype(object).where(drawn.notna(), None).to_dict('records'):
             kick = utc(row.get('kickoff_utc'))
             if kick is None or max(captured, generated) > kick - timedelta(minutes=MIN_LEAD_MINUTES):
@@ -318,16 +321,16 @@ def lucky_report(summary: dict) -> List[str]:
         return []
     rate = lambda v: '—' if v is None else f'{100 * v:.1f}%'
     lines = ['## Lucky_Picks (display only)', '',
-             f"Six picks drawn at random from each run's master (4 Asian handicap, 2 home win / away win / 1X / X2; "
-             f"{info['version']}), graded as the master, from runs since {info['graded_from_utc'][:10]}. Display "
-             'only: the master is unchanged.', '',
+             f"Each run's six Lucky_Picks, graded as the master, from runs since {info['graded_from_utc'][:10]}, each "
+             'run under the rule it drew by (since 15 Dec 2026 lucky-picks-v4: research agreement first, by tier '
+             'below; before it, six at random from the master). Display only: the master is unchanged.', '',
              '| list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |',
              '|---|---|---|---|---|---|']
     for name, key in (('Lucky_Picks', 'lucky_picks'), ('master, same runs', 'master_same_runs')):
         m = info[key]
         lines.append(f"| {name} | {m['settled']} | {rate(m['no_loss_rate'])} | {rate(m['win_rate'])} | "
                      f"{_fmt(m['profit'])} | {_fmt(m['clv'])} |")
-    return lines + ['']
+    return lines + ['', *lucky_review.lines(summary)]
 
 
 def frozen_strong_master_picks(root: Path, archive) -> List[dict]:
@@ -1364,6 +1367,12 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     clv = graded['clv'] if len(graded) else pd.Series(dtype=float)
     overall = summarize(clv)
     stop = overall['n'] >= STOP_REVIEW_MIN_PICKS and overall['mean'] is not None and overall['mean'] < 0
+    # Closing-line value scoreboard (15 Dec 2026; reporting only): every graded pick of the four lists against
+    # Pinnacle's close on the same line (closing collector, then line history); its own files in
+    # performance/clv_scoreboard/. Lucky_Picks and the master carry their Lucky tier group for the tier section.
+    lucky_tagged, master_tagged = lucky_review.tagged(lucky, new_master)
+    scoreboard = clv_scoreboard_summary(root, archive, observations, {
+        'master': master_tagged, 'cagey tier': tier, 'research list': graded, 'Lucky_Picks': lucky_tagged}, clock)
     summary = {
         'version': VERSION, 'policy': POLICY, 'reviewed_at_utc': clock.isoformat(),
         'recommendation_history': history_summary(history), 'actual_bets': actual_bets,
@@ -1415,6 +1424,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'master_heads_up_review': master_heads_up.review(new_master),
         # Lucky_Picks (since 7 Dec 2026; display only): graded beside the master over the same runs.
         'lucky_picks': lucky_summary(lucky, new_master),
+        # Lucky_Picks by tier (lucky-picks-v4, since 15 Dec 2026; report only), LUCKY TIER REVIEW DUE at 150 graded
+        # picks in each of the first two tiers.
+        lucky_review.KEY: lucky_review.review(lucky_tagged, master_tagged, scoreboard),
         # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
         # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
@@ -1432,11 +1444,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         research_fill_review.KEY: research_fill_review.review(new_master),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
-        # Closing-line value scoreboard (15 Dec 2026; reporting only): every graded pick of the four lists against
-        # Pinnacle's close on the same line (closing collector, then line history); its own files in
-        # performance/clv_scoreboard/.
-        'clv_scoreboard': clv_scoreboard_summary(root, archive, observations, {
-            'master': new_master, 'cagey tier': tier, 'research list': graded, 'Lucky_Picks': lucky}, clock),
+        'clv_scoreboard': scoreboard,
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
                 'as clv_report). '
@@ -1742,6 +1750,7 @@ def report(summary: dict) -> str:
     if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
         lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
     lines += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
+    lines += lucky_review.alert(summary)  # report only: whether the tiers stay is Paul's decision
     coverage = summary.get('closing_coverage') or {}
     if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
         lines += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "

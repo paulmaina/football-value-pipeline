@@ -23,6 +23,23 @@ is the Asian-handicap-only master (its master file's version is the config's asi
 same seed and the same weights; no group places and no filling from another market. The group rules below are kept
 for the earlier runs only (lucky-picks-v1 and v2), which the weekly review still grades.
 
+Best picks with research agreement first (Paul, 15 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: research agreement
+tiers"): `lucky-picks-v4`, the live rule (config `live`; rolling back is "lucky-picks-v3") on an Asian-handicap-only
+master. Every master pick gets a tier and a score, and exactly six are drawn (tiered_draw):
+  "both agree"      from the cagey tier; research no-loss at least 0.70 on the same line and no more than 8 points
+                    below the cagey no-loss; every research-list nomination in the match backs the same team
+  "cagey-backed"    from the cagey tier otherwise, a missing research figure included
+  "research fill"   the rest (nominated by the research list only)
+The score is the market no-loss the master ranks by: the cagey tier's, else Pinnacle's margin-free. Research decides
+the tier only, never the score. The tiers are used in that order: while a tier has more picks than the slots left, the
+slots are drawn from its best (slots + 4) by score (six from the best ten of "both agree"), otherwise all of it is
+taken. A pick's weight is its score times the Heads-up weight above, capped at 3 times the smallest weight of its draw
+pool. A master with fewer than six picks is topped up the same way from the two lists' nominations in other matches
+(the master file holds them all), one per match, odds in (1.20, 2.00], Asian handicap only. Fewer than six only when
+fewer than six picks qualify. One pick per match throughout. Same seed and draw key as before. The run records the
+rule in its run summary (`lucky_picks`), and every replay draws under the recorded rule (recorded()); a run that
+records none replays under v1, v2 or v3 exactly as it was drawn.
+
 Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places filled
 from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns) and
 raw/lucky_picks_summary.json; both are frozen in the run bundle, and the reports check draws again from the run's
@@ -32,8 +49,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional
+from typing import Dict, List, Mapping, Optional, Tuple
 
 import pandas as pd
 
@@ -43,6 +61,11 @@ FILE, SUMMARY_FILE = 'lucky_picks.csv', 'lucky_picks_summary.json'
 DRAW_COLUMNS = ['lucky_draw_order', 'lucky_group', 'lucky_place', 'lucky_filled_from_other_group', 'lucky_draw_key',
                 'lucky_seed', 'lucky_version']
 GROUPS = ('asian_handicap', 'other')
+SUMMARY_KEY = 'lucky_picks'  # the run summary's record of the rule the run drew under (since lucky-picks-v4)
+BOTH_AGREE, CAGEY_BACKED, RESEARCH_FILL = TIERS = ('both agree', 'cagey-backed', 'research fill')
+MASTER, OUTSIDE = 'master', 'outside the master'
+TIER_COLUMNS = ['lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from']  # after DRAW_COLUMNS, lucky-picks-v4 only
+TOLERANCE = 1e-9
 
 
 def load_config(path: Optional[Path] = None) -> dict:
@@ -69,6 +92,17 @@ def load_config(path: Optional[Path] = None) -> dict:
             raise ValueError('The Asian-handicap-only Lucky_Picks need their own version and master version')
         if int(ah_only['picks']) < 0:
             raise ValueError('Lucky_Picks counts must not be negative')
+    tiers = config.get('tiers')
+    if tiers is not None:
+        earlier = (VERSION, weights.get('version'), (ah_only or {}).get('version'))
+        if not tiers.get('version') or tiers['version'] in earlier:
+            raise ValueError('The tiered Lucky_Picks need their own version')
+        if int(tiers['picks']) < 0 or int(tiers['extra_pool_picks']) < 0:
+            raise ValueError('Lucky_Picks counts must not be negative')
+        if float(tiers['max_weight_ratio']) < 1:
+            raise ValueError('Lucky_Picks weight cap must be at least 1')
+    if config.get('live') not in (None, (ah_only or {}).get('version'), (tiers or {}).get('version')):
+        raise ValueError('Unknown live Lucky_Picks rule')
     return config
 
 
@@ -92,6 +126,18 @@ def run_version(generated_at_utc, config: Mapping, master_version_: Optional[str
     if ah_only(master_version_, config):
         return config['asian_handicap_only']['version']
     return config['weights']['version'] if weighted(generated_at_utc, config) else VERSION
+
+
+def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str]) -> str:
+    """The rule a new run draws under: the config's `live` on an Asian-handicap-only master, else the earlier rules."""
+    if ah_only(master_version_, config) and config.get('live'):
+        return config['live']
+    return run_version(generated_at_utc, config, master_version_)
+
+
+def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
+    """The rule a run recorded in its run summary; None for runs before lucky-picks-v4 (drawn under v1, v2 or v3)."""
+    return ((run_summary or {}).get(SUMMARY_KEY) or {}).get('version')
 
 
 def canonical_clock(value) -> str:
@@ -151,11 +197,142 @@ def master_version(master: Optional[pd.DataFrame]) -> Optional[str]:
     return versions[0] if len(versions) == 1 else None
 
 
+# --- lucky-picks-v4: research agreement tiers (Paul, 15 Dec 2026) ---------------------------------------------------
+
+def _number(value) -> Optional[float]:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return number if math.isfinite(number) else None
+
+
+def _yes(value) -> bool:
+    return value is True or str(value) == 'True'
+
+
+def _match(row: Mapping) -> str:
+    return _identity({**row, 'market': None})
+
+
+def backed_side(row: Mapping) -> Optional[str]:
+    """The team an Asian handicap pick backs ('home' or 'away'), read from its market."""
+    from asian_handicap import parse_label
+    found = parse_label(row.get('market'))
+    return found[0] if found else None
+
+
+def score(row: Mapping) -> Optional[float]:
+    """The pick's market no-loss: the cagey tier's on its line, else the figure the master ranks by (Pinnacle's
+    margin-free where the cagey tier has no view). Never a research figure. Rounded to 9 decimals, so a draw repeated
+    from the written file is the same."""
+    import master_reconciliation as mr
+    value = _number(row.get('cagey_no_loss_probability'))
+    value = mr.market_no_loss(row) if value is None else value
+    return round(value, 9) if value is not None and value > 0 else None
+
+
+def tier(row: Mapping, research_sides: Mapping, rule: Mapping) -> str:
+    """The pick's tier. `research_sides`: match -> the teams the research list nominated there."""
+    if not _yes(row.get('in_cagey_tier')):
+        return RESEARCH_FILL
+    research = _number(row.get('research_no_loss_probability'))
+    cagey = _number(row.get('cagey_no_loss_probability'))
+    agree = (research is not None and cagey is not None
+             and research + TOLERANCE >= float(rule['min_research_no_loss'])
+             and 100 * (cagey - research) <= float(rule['max_points_below_cagey']) + TOLERANCE
+             and not research_sides.get(_match(row), set()) - {backed_side(row)})
+    return BOTH_AGREE if agree else CAGEY_BACKED
+
+
+def capped_weights(pool: List[dict], config: Mapping) -> List[float]:
+    """Score times the Heads-up weight, none more than max_weight_ratio times the pool's smallest."""
+    raw = [row['lucky_score'] * weight(row, config) for row in pool]
+    top = float(config['tiers']['max_weight_ratio']) * min(raw, default=0.0)
+    return [round(min(w, top), 9) for w in raw]
+
+
+def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping) -> List[dict]:
+    """Up to `slots` of `rows`: each tier in turn, all of it when it fits, else a weighted draw from its best."""
+    chosen: List[dict] = []
+    for name in TIERS:
+        need = slots - len(chosen)
+        if need <= 0:
+            break
+        pool = sorted((r for r in rows if r['lucky_tier'] == name), key=lambda r: (-r['lucky_score'], _identity(r)))
+        if len(pool) > need:
+            pool = pool[:need + int(config['tiers']['extra_pool_picks'])]
+        pool = [{**r, 'lucky_weight': w} for r, w in zip(pool, capped_weights(pool, config))]
+        pool = [{**r, 'lucky_draw_key': draw_key(run_seed, r, r['lucky_weight'])} for r in pool]
+        chosen += sorted(pool, key=lambda r: (-r['lucky_draw_key'], _identity(r)))[:need]
+    return chosen
+
+
+def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[dict], List[dict]]:
+    """(the master's picks, the picks outside it), each with its tier and score, one per match. Outside: offers either
+    list nominated in a match the master has no pick in, Asian handicap, Pinnacle, odds in the window, with a market
+    no-loss (without one a pick has no score)."""
+    rule = config['tiers']
+    if master is None or master.empty or 'new_master_decision' not in master.columns:
+        return [], []
+    rows = master.astype(object).where(master.notna(), None).to_dict('records')
+    research_sides: Dict[str, set] = {}
+    for row in rows:
+        if _yes(row.get('in_value_shortlist')):
+            research_sides.setdefault(_match(row), set()).add(backed_side(row))
+
+    def best(offers: List[dict]) -> List[dict]:
+        kept: Dict[str, dict] = {}
+        offers = [{**r, 'lucky_tier': tier(r, research_sides, rule), 'lucky_score': score(r)} for r in offers
+                  if backed_side(r) is not None]
+        order = lambda r: (TIERS.index(r['lucky_tier']), -r['lucky_score'], _identity(r))
+        for row in sorted((r for r in offers if r['lucky_score'] is not None), key=order):
+            kept.setdefault(_match(row), row)
+        return list(kept.values())
+
+    def qualifies(row: Mapping) -> bool:
+        odds = _number(row.get('offered_decimal_odds'))
+        return ((_yes(row.get('in_cagey_tier')) or _yes(row.get('in_value_shortlist')))
+                and row.get('bookmaker') in (None, rule['bookmaker']) and odds is not None
+                and float(rule['min_odds_exclusive']) < odds <= float(rule['max_odds_inclusive']))
+
+    inside = best(master_picks(master))
+    taken = {_match(r) for r in master_picks(master)}
+    outside = best([r for r in rows if r.get('new_master_decision') != 'SHORTLISTED' and _match(r) not in taken
+                    and qualifies(r)])
+    return inside, outside
+
+
+def tiered_draw(master: Optional[pd.DataFrame], run_seed: str, config: Mapping) -> List[dict]:
+    """lucky-picks-v4's picks in draw order: the master's, then (master under six picks) those outside it."""
+    inside, outside = candidates(master, config)
+    slots = int(config['tiers']['picks'])
+    chosen = [{**r, 'lucky_from': MASTER} for r in _tier_stage(inside, slots, run_seed, config)]
+    chosen += [{**r, 'lucky_from': OUTSIDE} for r in _tier_stage(outside, slots - len(chosen), run_seed, config)]
+    return [{**row, 'lucky_draw_order': order, 'lucky_group': GROUPS[0], 'lucky_place': GROUPS[0],
+             'lucky_filled_from_other_group': False, 'lucky_seed': run_seed,
+             'lucky_version': config['tiers']['version']}
+            for order, row in enumerate(chosen, start=1)]
+
+
 def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapping] = None,
-         version: Optional[str] = None) -> pd.DataFrame:
-    """The run's Lucky_Picks: the drawn master rows (every master column) with DRAW_COLUMNS, in draw order."""
+         version: Optional[str] = None, rule: Optional[str] = None) -> pd.DataFrame:
+    """The run's Lucky_Picks: the drawn master rows (every master column) with DRAW_COLUMNS, in draw order.
+
+    `rule`: the rule the run draws under (live_rule) or recorded (recorded()); lucky-picks-v4 adds TIER_COLUMNS. None:
+    a run that recorded none, drawn under v1, v2 or v3 as its clock and master say."""
     import master_reconciliation as mr
     config = config or load_config()
+    tiers = config.get('tiers') or {}
+    if rule is not None and rule == tiers.get('version'):
+        columns = [*(list(master.columns) if master is not None else []), *DRAW_COLUMNS, *TIER_COLUMNS]
+        version = version or master_version(master)
+        if generated_at_utc is None or version is None:
+            return pd.DataFrame(columns=columns)
+        return pd.DataFrame(tiered_draw(master, seed(generated_at_utc, version), config), columns=columns)
+    known = version or master_version(master)
+    if rule is not None and known is not None and rule != run_version(generated_at_utc, config, known):
+        raise ValueError(f'Lucky_Picks rule {rule} does not match the run')
     picks = master_picks(master)
     columns = [*(list(master.columns) if master is not None else []), *DRAW_COLUMNS]
     version = version or master_version(master)
@@ -198,9 +375,38 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
     return pd.DataFrame(out, columns=columns)
 
 
-def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_utc, config: Mapping) -> dict:
+def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Mapping) -> dict:
+    """lucky-picks-v4's section of the summary: each tier's picks available and drawn, inside and outside the master."""
+    rule = config['tiers']
+    count = lambda rows, name: sum(r['lucky_tier'] == name for r in rows)
+    inside, outside = candidates(master, config)
+    drawn = lucky.to_dict('records')
+    wanted, available = int(rule['picks']), len(inside) + len(outside)
+    return {'min_research_no_loss': rule['min_research_no_loss'],
+            'max_points_below_cagey': rule['max_points_below_cagey'], 'max_weight_ratio': rule['max_weight_ratio'],
+            'master': {name: count(inside, name) for name in TIERS},
+            'outside_the_master': {name: count(outside, name) for name in TIERS},
+            'drawn': {name: count(drawn, name) for name in TIERS},
+            'drawn_outside_the_master': sum(r['lucky_from'] == OUTSIDE for r in drawn),
+            'qualifying_picks': available, 'short': len(drawn) < wanted,
+            'short_reason': (f'only {available} qualifying picks across all lists in this run'
+                             if len(drawn) < wanted else None)}
+
+
+def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_utc, config: Mapping,
+            rule: Optional[str] = None) -> dict:
     import master_reconciliation as mr
     version = master_version(master)
+    if rule is not None and rule == (config.get('tiers') or {}).get('version'):
+        info = {**summary(lucky, master, generated_at_utc, config), 'version': rule,
+                'status': config['tiers']['status'], 'picks_wanted': {GROUPS[0]: int(config['tiers']['picks'])},
+                'tiers': tier_summary(lucky, master, config)}
+        for pick, row in zip(info['picks'], lucky.astype(object).where(lucky.notna(), None).to_dict('records')):
+            pick.update(tier=row['lucky_tier'], score=row['lucky_score'], weight=row['lucky_weight'],
+                        facts_for=facts_for(row, config), taken_from=row['lucky_from'],
+                        cagey_no_loss=row.get('cagey_no_loss_probability'),
+                        research_no_loss=row.get('research_no_loss_probability'))
+        return info
     picks = master_picks(master)
     weigh = weighted(generated_at_utc, config)
     only = ah_only(version, config)
@@ -227,14 +433,14 @@ def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_ut
 
 
 def write(master: Optional[pd.DataFrame], out_dir, generated_at_utc) -> pd.DataFrame:
-    """Write raw/lucky_picks.csv and its summary from the run's master frame (display only)."""
+    """Write raw/lucky_picks.csv and its summary from the run's master frame under the live rule (display only)."""
     config = load_config()
-    lucky = draw(master, generated_at_utc, config)
+    rule = live_rule(generated_at_utc, config, master_version(master))
+    lucky = draw(master, generated_at_utc, config, rule=rule)
     out = Path(out_dir)
     lucky.to_csv(out / FILE, index=False)
-    (out / SUMMARY_FILE).write_text(json.dumps(json.loads(json.dumps(summary(lucky, master, generated_at_utc, config),
-                                                                      default=str)), indent=2) + '\n',
-                                    encoding='utf-8')
+    info = json.loads(json.dumps(summary(lucky, master, generated_at_utc, config, rule), default=str))
+    (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     return lucky
 
 

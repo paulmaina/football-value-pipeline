@@ -395,7 +395,8 @@ def pick_rows(lists: Mapping[str, pd.DataFrame], observations: Sequence[dict], h
                     'close_ah_overround': None, 'entry_probability': None,
                     'probability_change_points': None, 'line_history_last_probability': None,
                     'line_history_last_at_utc': None, 'line_history_move': None, 'no_close_reason': None,
-                    'locked_holdouts': locked_holdouts(row.get('league'), kickoff, rules)}
+                    'locked_holdouts': locked_holdouts(row.get('league'), kickoff, rules),
+                    'clv_group': row.get('clv_group') if _present(row.get('clv_group')) else None}
             if found is None or kickoff is None or captured is None or price is None or price <= 1:
                 item['no_close_reason'] = ('market has no Pinnacle closing line' if found is None else
                                            'no price taken or capture time')
@@ -599,6 +600,13 @@ def findings(items: Sequence[Mapping]) -> dict:
             'grows_with_lead_time_text': grows, 'lead_time_difference': trend}
 
 
+def group_figures(items: Sequence[Mapping]) -> dict:
+    """Figures per `clv_group`, for lists the review tagged with one (lucky_review: Lucky_Picks by tier and the
+    master's other picks); aggregates only, empty when nothing is tagged."""
+    names = sorted({i['clv_group'] for i in items if i.get('clv_group')})
+    return {name: figures([i for i in items if i.get('clv_group') == name]) for name in names}
+
+
 def summarize(items: Sequence[Mapping], lists: Sequence[str], clock: datetime) -> dict:
     leagues = league_order(items)
     holdouts: Dict[str, Dict[str, int]] = {}
@@ -636,6 +644,7 @@ def summarize(items: Sequence[Mapping], lists: Sequence[str], clock: datetime) -
         'line_side': {name: {side: figures([i for i in items if i['list'] == name and i['line_side'] == side])
                              for side in LINE_SIDES} for name in lists},
         'findings': {name: findings([i for i in items if i['list'] == name]) for name in lists},
+        'groups': group_figures(items),
         'coverage': coverage(items, lists, clock),
         'no_close_reasons': reasons,
         'locked_holdouts': {'picks': holdouts,

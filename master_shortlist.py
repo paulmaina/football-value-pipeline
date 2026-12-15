@@ -866,15 +866,20 @@ def refresh(decisions: pd.DataFrame, out_dir, run_summary: Mapping, predictions:
 def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping) -> None:
     """Lucky_Picks (Paul, 7 Dec 2026; display only): six picks drawn from the master just written (lucky_picks.py),
     written beside it as raw/lucky_picks.csv and its summary. Only a new-schema master (master-new-fill-rule-v4, live
-    or with the market ratio) has them; otherwise any copy seeded from an earlier run is removed. It never changes the
-    master, the run summary or any decision, and a failure only warns and removes its own files."""
+    or with the market ratio) has them; otherwise any copy seeded from an earlier run is removed. The run summary
+    records the rule the run drew under (lucky_picks.SUMMARY_KEY, since 15 Dec 2026), which every replay reads. It
+    never changes the master or any decision, and a failure only warns and removes its own files."""
     import warnings
     import lucky_picks
+    run_summary.pop(lucky_picks.SUMMARY_KEY, None)
     try:
         if frame is None or 'new_master_decision' not in frame.columns:
             lucky_picks.remove(out_dir)
         else:
-            lucky_picks.write(frame, out_dir, run_summary.get('generated_at_utc'))
+            generated = run_summary.get('generated_at_utc')
+            lucky_picks.write(frame, out_dir, generated)
+            run_summary[lucky_picks.SUMMARY_KEY] = {'version': lucky_picks.live_rule(
+                generated, lucky_picks.load_config(), lucky_picks.master_version(frame))}
     except Exception as exc:  # display only: never break or alter the run
         warnings.warn(f'Lucky_Picks skipped ({type(exc).__name__}: {exc})')
         try:
