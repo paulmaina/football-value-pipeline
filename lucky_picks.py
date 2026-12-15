@@ -24,8 +24,7 @@ same seed and the same weights; no group places and no filling from another mark
 for the earlier runs only (lucky-picks-v1 and v2), which the weekly review still grades.
 
 Best picks with research agreement first (Paul, 15 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: research agreement
-tiers"): `lucky-picks-v4`, the live rule (config `live`; rolling back is "lucky-picks-v3") on an Asian-handicap-only
-master. Every master pick gets a tier and a score, and exactly six are drawn (tiered_draw):
+tiers"): `lucky-picks-v4`, on an Asian-handicap-only master. Every master pick gets a tier and a score, and exactly six are drawn (tiered_draw):
   "both agree"      from the cagey tier; research no-loss at least 0.70 on the same line and no more than 8 points
                     below the cagey no-loss; every research-list nomination in the match backs the same team
   "cagey-backed"    from the cagey tier otherwise, a missing research figure included
@@ -39,6 +38,13 @@ pool. A master with fewer than six picks is topped up the same way from the two 
 fewer than six picks qualify. One pick per match throughout. Same seed and draw key as before. The run records the
 rule in its run summary (`lucky_picks`), and every replay draws under the recorded rule (recorded()); a run that
 records none replays under v1, v2 or v3 exactly as it was drawn.
+
+The top-up meets the master's research-fill floor (Paul, 15 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: the top-up
+meets the master's research-fill floor"): `lucky-picks-v5`, the live rule (config `live`; rolling back is
+"lucky-picks-v4" or "lucky-picks-v3"), is v4 except that an offer from outside the master which only the research list
+nominated needs a market no-loss on that line (master_reconciliation.market_no_loss, the figure the master's own floor
+reads) of at least the config's tiers.outside_floor.min_market_no_loss (0.75). Cagey-tier offers are unaffected, so a
+run may hold fewer than six.
 
 Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places filled
 from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns) and
@@ -64,7 +70,8 @@ GROUPS = ('asian_handicap', 'other')
 SUMMARY_KEY = 'lucky_picks'  # the run summary's record of the rule the run drew under (since lucky-picks-v4)
 BOTH_AGREE, CAGEY_BACKED, RESEARCH_FILL = TIERS = ('both agree', 'cagey-backed', 'research fill')
 MASTER, OUTSIDE = 'master', 'outside the master'
-TIER_COLUMNS = ['lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from']  # after DRAW_COLUMNS, lucky-picks-v4 only
+TIER_COLUMNS = ['lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from']  # after DRAW_COLUMNS, v4 and v5 only
+FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5 rule only (tiered_config)
 TOLERANCE = 1e-9
 
 
@@ -101,7 +108,14 @@ def load_config(path: Optional[Path] = None) -> dict:
             raise ValueError('Lucky_Picks counts must not be negative')
         if float(tiers['max_weight_ratio']) < 1:
             raise ValueError('Lucky_Picks weight cap must be at least 1')
-    if config.get('live') not in (None, (ah_only or {}).get('version'), (tiers or {}).get('version')):
+        floor = tiers.get('outside_floor')
+        if floor is not None:
+            if not floor.get('version') or floor['version'] in (*earlier, tiers['version']):
+                raise ValueError('The Lucky_Picks with a top-up floor need their own version')
+            if not 0 < float(floor['min_market_no_loss']) < 1:
+                raise ValueError('The Lucky_Picks top-up floor must be a probability')
+    if config.get('live') not in (None, (ah_only or {}).get('version'), (tiers or {}).get('version'),
+                                  ((tiers or {}).get('outside_floor') or {}).get('version')):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
 
@@ -133,6 +147,19 @@ def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str])
     if ah_only(master_version_, config) and config.get('live'):
         return config['live']
     return run_version(generated_at_utc, config, master_version_)
+
+
+def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
+    """The config a tiered rule draws under: `tiers` as they stand for lucky-picks-v4, with the version and floor of
+    tiers.outside_floor for lucky-picks-v5; None for any other rule."""
+    tiers = config.get('tiers') or {}
+    floor = tiers.get('outside_floor') or {}
+    if rule is None or rule not in (tiers.get('version'), floor.get('version')):
+        return None
+    plain = {k: v for k, v in tiers.items() if k not in ('outside_floor', FLOOR)}
+    if rule == floor.get('version'):
+        plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
+    return {**config, 'tiers': plain}
 
 
 def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
@@ -271,7 +298,9 @@ def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping) ->
 def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[dict], List[dict]]:
     """(the master's picks, the picks outside it), each with its tier and score, one per match. Outside: offers either
     list nominated in a match the master has no pick in, Asian handicap, Pinnacle, odds in the window, with a market
-    no-loss (without one a pick has no score)."""
+    no-loss (without one a pick has no score); under lucky-picks-v5 one only the research list nominated needs a market
+    no-loss at the master's research-fill floor. `config`: the rule's own (tiered_config)."""
+    import master_reconciliation as mr
     rule = config['tiers']
     if master is None or master.empty or 'new_master_decision' not in master.columns:
         return [], []
@@ -290,11 +319,17 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
             kept.setdefault(_match(row), row)
         return list(kept.values())
 
+    def meets_floor(row: Mapping) -> bool:
+        if rule.get(FLOOR) is None or not mr.research_only(row):
+            return True
+        value = mr.market_no_loss(row)
+        return value is not None and value + TOLERANCE >= rule[FLOOR]
+
     def qualifies(row: Mapping) -> bool:
         odds = _number(row.get('offered_decimal_odds'))
         return ((_yes(row.get('in_cagey_tier')) or _yes(row.get('in_value_shortlist')))
                 and row.get('bookmaker') in (None, rule['bookmaker']) and odds is not None
-                and float(rule['min_odds_exclusive']) < odds <= float(rule['max_odds_inclusive']))
+                and float(rule['min_odds_exclusive']) < odds <= float(rule['max_odds_inclusive']) and meets_floor(row))
 
     inside = best(master_picks(master))
     taken = {_match(r) for r in master_picks(master)}
@@ -304,7 +339,7 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
 
 
 def tiered_draw(master: Optional[pd.DataFrame], run_seed: str, config: Mapping) -> List[dict]:
-    """lucky-picks-v4's picks in draw order: the master's, then (master under six picks) those outside it."""
+    """A tiered rule's picks in draw order: the master's, then (master under six picks) those outside it."""
     inside, outside = candidates(master, config)
     slots = int(config['tiers']['picks'])
     chosen = [{**r, 'lucky_from': MASTER} for r in _tier_stage(inside, slots, run_seed, config)]
@@ -319,17 +354,17 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
          version: Optional[str] = None, rule: Optional[str] = None) -> pd.DataFrame:
     """The run's Lucky_Picks: the drawn master rows (every master column) with DRAW_COLUMNS, in draw order.
 
-    `rule`: the rule the run draws under (live_rule) or recorded (recorded()); lucky-picks-v4 adds TIER_COLUMNS. None:
-    a run that recorded none, drawn under v1, v2 or v3 as its clock and master say."""
+    `rule`: the rule the run draws under (live_rule) or recorded (recorded()); the tiered rules (v4, v5) add
+    TIER_COLUMNS. None: a run that recorded none, drawn under v1, v2 or v3 as its clock and master say."""
     import master_reconciliation as mr
     config = config or load_config()
-    tiers = config.get('tiers') or {}
-    if rule is not None and rule == tiers.get('version'):
+    tiered = tiered_config(config, rule)
+    if tiered is not None:
         columns = [*(list(master.columns) if master is not None else []), *DRAW_COLUMNS, *TIER_COLUMNS]
         version = version or master_version(master)
         if generated_at_utc is None or version is None:
             return pd.DataFrame(columns=columns)
-        return pd.DataFrame(tiered_draw(master, seed(generated_at_utc, version), config), columns=columns)
+        return pd.DataFrame(tiered_draw(master, seed(generated_at_utc, version), tiered), columns=columns)
     known = version or master_version(master)
     if rule is not None and known is not None and rule != run_version(generated_at_utc, config, known):
         raise ValueError(f'Lucky_Picks rule {rule} does not match the run')
@@ -376,7 +411,7 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
 
 
 def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Mapping) -> dict:
-    """lucky-picks-v4's section of the summary: each tier's picks available and drawn, inside and outside the master."""
+    """A tiered rule's section of the summary: each tier's picks available and drawn, inside and outside the master."""
     rule = config['tiers']
     count = lambda rows, name: sum(r['lucky_tier'] == name for r in rows)
     inside, outside = candidates(master, config)
@@ -384,6 +419,7 @@ def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Ma
     wanted, available = int(rule['picks']), len(inside) + len(outside)
     return {'min_research_no_loss': rule['min_research_no_loss'],
             'max_points_below_cagey': rule['max_points_below_cagey'], 'max_weight_ratio': rule['max_weight_ratio'],
+            **({FLOOR: rule[FLOOR]} if rule.get(FLOOR) is not None else {}),
             'master': {name: count(inside, name) for name in TIERS},
             'outside_the_master': {name: count(outside, name) for name in TIERS},
             'drawn': {name: count(drawn, name) for name in TIERS},
@@ -397,7 +433,9 @@ def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_ut
             rule: Optional[str] = None) -> dict:
     import master_reconciliation as mr
     version = master_version(master)
-    if rule is not None and rule == (config.get('tiers') or {}).get('version'):
+    tiered = tiered_config(config, rule)
+    if tiered is not None:
+        config = tiered
         info = {**summary(lucky, master, generated_at_utc, config), 'version': rule,
                 'status': config['tiers']['status'], 'picks_wanted': {GROUPS[0]: int(config['tiers']['picks'])},
                 'tiers': tier_summary(lucky, master, config)}

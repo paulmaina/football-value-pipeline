@@ -322,7 +322,7 @@ def lucky_report(summary: dict) -> List[str]:
     rate = lambda v: '—' if v is None else f'{100 * v:.1f}%'
     lines = ['## Lucky_Picks (display only)', '',
              f"Each run's six Lucky_Picks, graded as the master, from runs since {info['graded_from_utc'][:10]}, each "
-             'run under the rule it drew by (since 15 Dec 2026 lucky-picks-v4: research agreement first, by tier '
+             'run under the rule it drew by (since 15 Dec 2026 lucky-picks-v4 and v5: research agreement first, by tier '
              'below; before it, six at random from the master). Display only: the master is unchanged.', '',
              '| list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |',
              '|---|---|---|---|---|---|']
@@ -1424,7 +1424,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'master_heads_up_review': master_heads_up.review(new_master),
         # Lucky_Picks (since 7 Dec 2026; display only): graded beside the master over the same runs.
         'lucky_picks': lucky_summary(lucky, new_master),
-        # Lucky_Picks by tier (lucky-picks-v4, since 15 Dec 2026; report only), LUCKY TIER REVIEW DUE at 150 graded
+        # Lucky_Picks by tier (lucky-picks-v4 and v5, since 15 Dec 2026; report only), LUCKY TIER REVIEW DUE at 150 graded
         # picks in each of the first two tiers.
         lucky_review.KEY: lucky_review.review(lucky_tagged, master_tagged, scoreboard),
         # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).

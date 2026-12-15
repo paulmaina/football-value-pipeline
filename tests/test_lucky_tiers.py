@@ -1,5 +1,5 @@
-"""Lucky_Picks research agreement tiers (Paul, 15 Dec 2026; lucky-picks-v4): tiers, scores, the always-six draw, the
-top-up from outside the master, the recorded rule and its replay, the workbook tab and the weekly tier review.
+"""Lucky_Picks research agreement tiers (Paul, 15 Dec 2026; lucky-picks-v4, and v5 with its top-up floor): tiers,
+scores, the always-six draw, the top-up from outside the master, the recorded rule and its replay, the workbook tab and the weekly tier review.
 Fixtures only."""
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ import master_shortlist as ms
 
 CLOCK = '2026-12-16T06:00:00+00:00'
 VERSION = ms.VERSION_AH_LIVE
-V4 = 'lucky-picks-v4'
+V4, V5 = 'lucky-picks-v4', 'lucky-picks-v5'
 
 
 def offer(i, rank=None, cagey=0.80, research=0.80, in_cagey=True, in_value=False, side='Home', line=0.25, odds=1.5,
@@ -47,8 +47,8 @@ def fill(i, rank=None, cagey=0.78, **k):  # nominated by the research list only
     return offer(i, rank, cagey, 0.80, in_cagey=False, in_value=True, **k)
 
 
-def draw(rows, clock=CLOCK, config=None):
-    return lp.draw(pd.DataFrame(rows), clock, config, version=VERSION, rule=V4)
+def draw(rows, clock=CLOCK, config=None, rule=V4):
+    return lp.draw(pd.DataFrame(rows), clock, config, version=VERSION, rule=rule)
 
 
 def tiers(frame):
@@ -187,6 +187,52 @@ class DrawTest(unittest.TestCase):
         self.assertGreater(len(draws), 5)
 
 
+class OutsideFloorTest(unittest.TestCase):
+    """lucky-picks-v5: a research-list pick from outside the master needs the master's research-fill floor."""
+
+    def test_a_research_list_pick_below_the_floor_is_not_drawn(self):
+        rows = [both(1, 1), fill(2, cagey=0.7499), fill(3, cagey=0.75), fill(4, cagey=0.80)]
+        self.assertEqual(sorted(draw(rows, rule=V5).home_team), ['Home 1', 'Home 3', 'Home 4'])
+        self.assertEqual(len(draw(rows)), 4)  # lucky-picks-v4 as it was
+
+    def test_cagey_tier_picks_are_unaffected(self):
+        rows = [both(1, 1), backed(2, cagey=0.66), both(3, cagey=0.72),
+                backed(4, cagey=0.70, in_value=True)]  # on both lists: a cagey-tier pick
+        self.assertEqual(len(draw(rows, rule=V5)), 4)
+
+    def test_the_masters_own_picks_are_unaffected(self):
+        self.assertEqual(list(draw([fill(1, 1, cagey=0.66)], rule=V5).home_team), ['Home 1'])
+
+    def test_the_figure_is_the_one_the_masters_floor_reads(self):
+        low = {**fill(2, cagey=0.80), 'ranking_no_loss_probability': 0.70}
+        pinnacle = {**fill(3), 'cagey_no_loss_probability': None, 'ranking_no_loss_probability': 0.76}
+        missing = {**fill(4), 'cagey_no_loss_probability': None, 'ranking_no_loss_probability': None}
+        self.assertEqual(sorted(draw([both(1, 1), low, pinnacle, missing], rule=V5).home_team), ['Home 1', 'Home 3'])
+        live = ms.live_research_fill()
+        if live is not None:  # null only when the master's floor is rolled back
+            self.assertEqual(lp.load_config()['tiers']['outside_floor']['min_market_no_loss'], live)
+
+    def test_another_offer_in_the_match_can_still_stand(self):
+        rows = [both(1, 1), fill(2, cagey=0.70, line=0.25), fill(2, cagey=0.78, line=0.5)]
+        self.assertEqual(list(draw(rows, rule=V5).market), ['Asian Handicap Home +0.25', 'Asian Handicap Home +0.50'])
+
+    def test_a_run_may_fall_below_six_and_says_so(self):
+        rows = [both(1, 1), backed(2, 2), both(3), backed(4), fill(5, cagey=0.60), fill(6, cagey=0.55)]
+        frame, config = pd.DataFrame(rows), lp.load_config()
+        out = draw(rows, rule=V5)
+        info = lp.summary(out, frame, CLOCK, config, V5)
+        self.assertEqual((len(out), info['version'], info['tiers'][lp.FLOOR]), (4, V5, 0.75))
+        self.assertIn('only 4 qualifying picks', info['tiers']['short_reason'])
+        before = lp.summary(draw(rows), frame, CLOCK, config, V4)
+        self.assertEqual((before['version'], before['drawn']), (V4, 6))
+        self.assertNotIn(lp.FLOOR, before['tiers'])
+
+    def test_nothing_else_changes_where_no_pick_is_refused(self):
+        rows = [both(1, 1), backed(2, 2), *[fill(i, cagey=0.75 + i / 100) for i in range(3, 14)]]
+        old, new = draw(rows), draw(rows, rule=V5)
+        pd.testing.assert_frame_equal(old.drop(columns='lucky_version'), new.drop(columns='lucky_version'))
+
+
 class WeightTest(unittest.TestCase):
     def weights(self, rows):
         config = lp.load_config()
@@ -219,9 +265,10 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V4)
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V4)
-        self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': 'lucky-picks-v3'}, VERSION), 'lucky-picks-v3')
+        self.assertEqual(config['live'], V5)
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V5)
+        for earlier in (V4, 'lucky-picks-v3'):
+            self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
 
     def test_a_run_that_recorded_none_replays_as_before(self):
@@ -240,7 +287,11 @@ class RuleTest(unittest.TestCase):
             path = Path(tmp) / 'c.json'
             for change, message in (({'live': 'other'}, 'Unknown live'),
                                     ({'tiers': {**config['tiers'], 'version': 'lucky-picks-v3'}}, 'own version'),
-                                    ({'tiers': {**config['tiers'], 'max_weight_ratio': 0.5}}, 'weight cap')):
+                                    ({'tiers': {**config['tiers'], 'max_weight_ratio': 0.5}}, 'weight cap'),
+                                    ({'tiers': {**config['tiers'], 'outside_floor': {
+                                        'version': V4, 'min_market_no_loss': 0.75}}}, 'own version'),
+                                    ({'tiers': {**config['tiers'], 'outside_floor': {
+                                        'version': V5, 'min_market_no_loss': 75}}}, 'probability')):
                 path.write_text(json.dumps({**copy.deepcopy(config), **change}), encoding='utf-8')
                 with self.assertRaisesRegex(ValueError, message):
                     lp.load_config(path)
@@ -251,7 +302,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks'], {'version': V4})
+            self.assertEqual(run['lucky_picks'], {'version': V5})
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)
@@ -273,10 +324,11 @@ class RuleTest(unittest.TestCase):
 
     def test_the_weekly_review_draws_under_the_recorded_rule(self):
         import price_edge_tracking as pet
-        frame = pd.DataFrame([both(1, 1), backed(2, 2), fill(3), both(4)])
+        frame = pd.DataFrame([both(1, 1), backed(2, 2), fill(3, cagey=0.70), both(4)])
         metas = []
         with tempfile.TemporaryDirectory() as tmp:
-            for sha, summary in (('a' * 40, {'lucky_picks': {'version': V4}}), ('b' * 40, {})):
+            for sha, summary in (('a' * 40, {'lucky_picks': {'version': V4}}), ('b' * 40, {}),
+                                 ('c' * 40, {'lucky_picks': {'version': V5}})):
                 folder = Path(tmp) / 'performance' / 'snapshots' / sha[:16]
                 folder.mkdir(parents=True)
                 frame.to_csv(folder / ms.FILE, index=False)
@@ -284,9 +336,12 @@ class RuleTest(unittest.TestCase):
                 metas.append(({'git_commit_sha': sha, 'captured_at_utc': '2026-12-16T06:10:00Z',
                                'generated_at_utc': '2026-12-16T06:00:00Z', 'sha256': {ms.FILE: 'x'}}, [], []))
             tiered = pet.frozen_lucky_picks(Path(tmp), metas[:1])
-            plain = pet.frozen_lucky_picks(Path(tmp), metas[1:])
+            plain = pet.frozen_lucky_picks(Path(tmp), metas[1:2])
+            floored = pet.frozen_lucky_picks(Path(tmp), metas[2:])
         self.assertEqual(sorted(r['home_team'] for r in tiered), ['Home 1', 'Home 2', 'Home 3', 'Home 4'])
         self.assertEqual({r['lucky_version'] for r in tiered}, {V4})
+        self.assertEqual(sorted(r['home_team'] for r in floored), ['Home 1', 'Home 2', 'Home 4'])  # fill at 70%
+        self.assertEqual({r['lucky_version'] for r in floored}, {V5})
         self.assertEqual(sorted(r['home_team'] for r in plain), ['Home 1', 'Home 2'])
         self.assertNotIn('lucky_tier', plain[0])
 
@@ -308,7 +363,8 @@ class WorkbookTest(unittest.TestCase):
 
     def test_tier_and_score_beside_the_existing_columns(self):
         import master_readable
-        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.66)])
+        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
+                                           fill(4, cagey=0.66)])  # the last below the top-up floor
         self.assertEqual(headers, ['Draw order', 'Lucky tier', 'Score (market no-loss)', *master_readable.COLUMNS])
         self.assertEqual([r['Lucky tier'] for r in rows], list(lp.TIERS))
         self.assertAlmostEqual(float(rows[0]['Score (market no-loss)']), 0.81)
@@ -316,6 +372,7 @@ class WorkbookTest(unittest.TestCase):
         self.assertAlmostEqual(float(rows[0]['Research no-loss']), 0.81)
         self.assertEqual(rows[2]['Rank'], lp.OUTSIDE)
         self.assertTrue(any('only 3 qualifying picks' in c for c in cells))
+        self.assertTrue(any('a research-list pick only with a market no-loss of at least 75%' in c for c in cells))
 
     def test_six_picks_say_nothing_of_a_shortage(self):
         (_, rows), cells = self.tab([both(i, i) for i in range(1, 8)])
