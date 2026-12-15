@@ -23,6 +23,7 @@ format_football_output.ah_only_column):
   (research_no_loss_live.view_grid), shown only when it reproduces the block's margin distribution and Over 1.5;
   home/draw/away from the row's research_p_* (C6S2's); its no-loss on each AH line is C6S2's calibrated one
   (research_no_loss_live.calibrated_no_loss), as the master shows it. 'model' says which ('C6S2', 'C6 fallback').
+  A forecast frozen with an A2 block (15 Dec 2026) is shown the same way through A2 ('A2', 'A2 fallback').
 - The master's verdict on every Pinnacle offer in the run's decision rows: master_reconciliation.offer_row, the
   function the master builds its own rows with (classify: research and cagey no-loss, gap g, gap check, labels,
   market safety and price; execution and timing checks). The fixture's best offer is its master pick, else the
@@ -105,8 +106,8 @@ def research_view(row: Mapping, clock=None) -> Dict[str, Any]:
     version = context.get('version') or row.get('research_version')
     import research_no_loss_live as nll
     model = nll.view_model(nll.view_block(context))
-    if model == nll.MODEL_C6S2:
-        return _c6s2_view(row, context, version)
+    if model in nll.PRICED_MODELS:  # C6S2, or A2 since 15 Dec 2026
+        return _priced_view(row, context, version, model)
     p_1x2 = [number(row.get('research_p_' + k)) for k in ('home', 'draw', 'away')]  # C6's on a C6 fallback
     if None in p_1x2 and context.get('margin_distribution'):
         # A forecast saved without research columns: the outcome split enrich would have written.
@@ -141,30 +142,30 @@ def research_view(row: Mapping, clock=None) -> Dict[str, Any]:
     return out if model is None else {**out, 'model': model}
 
 
-def _c6s2_view(row: Mapping, context: Mapping, version) -> Dict[str, Any]:
-    """research_view for a forecast read through C6S2 (C6S2 everywhere): the blended grid, checked against the
-    block, with home/draw/away from the row's research_p_* (C6S2's, or derived from the block when absent)."""
+def _priced_view(row: Mapping, context: Mapping, version, model: str) -> Dict[str, Any]:
+    """research_view for a forecast read through C6S2 (C6S2 everywhere) or A2 (`model`): the view's grid, checked
+    against the block, with home/draw/away from the row's research_p_* (or derived from the block when absent)."""
     import research_no_loss_live as nll
     import team_research as tr
     found = nll.view_block(context)
     try:
         matrix = nll.view_grid(context)
     except (ValueError, TypeError, KeyError) as exc:
-        return {'reason': f'C6S2 research grid unavailable ({type(exc).__name__})'}
+        return {'reason': f'{model} research grid unavailable ({type(exc).__name__})'}
     if matrix is None:
-        return {'reason': 'C6 fit not frozen in this forecast; C6S2 research grid not rebuilt'}
+        return {'reason': f'C6 fit not frozen in this forecast; {model} research grid not rebuilt'}
     outputs = tr.grid_outputs(matrix)
     over = number(found.get('p_over_1_5'))
     if not _same_margins(outputs['margin_distribution'], found['margin_distribution']) or over is None \
             or abs(outputs['p_over_1_5'] - over) > REPRODUCE_TOLERANCE:
-        return {'reason': 'rebuilt C6S2 research grid does not reproduce the frozen forecast; not shown'}
+        return {'reason': f'rebuilt {model} research grid does not reproduce the frozen forecast; not shown'}
     p_1x2 = [number(row.get('research_p_' + k)) for k in ('home', 'draw', 'away')]
     if None in p_1x2:
         derived = tr.outcome_columns(found, '')
         p_1x2 = [number(derived[k]) for k in ('home', 'draw', 'away')]
     return {'matrix': np.asarray(matrix, float), 'margin_distribution': found['margin_distribution'],
             'p_1x2': p_1x2, 'version': version, 'frozen': bool(tr.decode(row.get('team_research_json'))),
-            'model': nll.MODEL_C6S2}
+            'model': model}
 
 
 class CageySettings:
@@ -304,10 +305,10 @@ def view_ah_no_loss(row: Mapping, research: Mapping, cagey: Mapping) -> List[Dic
     for side, line, price, opposite in quoted_ah_lines(row):
         r, c = settle(research, row, side, line), settle(cagey, row, side, line)
         r_no_loss = None if r is None else mr.no_loss(r)
-        if r_no_loss is not None and research.get('model') == 'C6S2':  # C6S2's calibrated no-loss, as the master
+        from research_no_loss_live import PRICED_MODELS, calibrated_no_loss
+        if r_no_loss is not None and research.get('model') in PRICED_MODELS:  # calibrated, as the master shows it
             from price_edge_shortlist import _ah_market
-            from research_no_loss_live import calibrated_no_loss
-            r_no_loss = calibrated_no_loss(r_no_loss, _ah_market(side, line), line)
+            r_no_loss = calibrated_no_loss(r_no_loss, _ah_market(side, line), line, research['model'])
         out.append({'side': side, 'line': line, 'label': ah_line_label(row, side, line), 'price': price,
                     'opposite': opposite, 'research': r_no_loss,
                     'cagey': None if c is None else mr.no_loss(c), 'cagey_mass': c})

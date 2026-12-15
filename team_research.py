@@ -841,7 +841,8 @@ def view_columns(context):
     """A forecast row's research view columns (C6S2 everywhere, 9 Dec 2026): for a context frozen under the research
     view "C6S2" (research_no_loss_live.view_block), research_p_* from C6S2's blended grid where the blend is usable,
     C6's outcome columns beside them in c6_research_p_* and research_model ('C6S2' or 'C6 fallback'); {} otherwise,
-    so forecasts made without the view keep exactly their columns."""
+    so forecasts made without the view keep exactly their columns. With an A2 block (15 Dec 2026) research_p_* come from
+    A2's grid, research_model 'A2' or 'A2 fallback'."""
     from research_no_loss_live import view_block, view_context, view_model
     view = view_block(context)
     if view is None:

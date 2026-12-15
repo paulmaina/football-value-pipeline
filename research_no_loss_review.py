@@ -25,6 +25,9 @@ research view (`research_view`), the master's research labels and gaps under C6S
 picks (the master file's own C6S2 columns beside its c6_* columns, both from master_reconciliation.classify), and the
 value list's advisory stakes (staking.stake_recommendations with the run's staking settings) on research_p_* against
 the same stakes on c6_research_p_*. Report only: no rule, nothing switches; no pick or rank depends on either.
+
+Runs made under A2 (the domestic research model since 15 Dec 2026) are left out of both parts: this rule judges C6S2,
+and research_a2_review.py compares A2 with C6S2 on its own runs.
 """
 from __future__ import annotations
 
@@ -236,6 +239,9 @@ def review(root, archive, observations, records, clock) -> dict:
         try:
             summary = json.loads(path.read_text(encoding='utf-8'))
         except ValueError:
+            continue
+        if (summary.get(SUMMARY_KEY) or {}).get('version') == nll.A2_VERSION:  # research_a2_review's runs
+            notes['A2 runs left out'] += 1
             continue
         if summary.get(VIEW_SUMMARY_KEY):  # C6S2 everywhere: the run's master and value list as stored
             view_runs.append((_snapshot_csv(folder / 'master_shortlist.csv'), _snapshot_csv(folder / 'shortlist.csv'),

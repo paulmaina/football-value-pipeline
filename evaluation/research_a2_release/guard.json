@@ -1,0 +1,143 @@
+{
+ "phase": "validation",
+ "rule": {
+  "slope": [
+   0.9,
+   1.1
+  ],
+  "max_overconfidence": 0.03,
+  "judged": [
+   "nine_leagues",
+   "eight_leagues"
+  ]
+ },
+ "holdout_fixtures_read": 0,
+ "build_commit": "f359d81d771efd8fae7e0c7a4ef911e4ff032d4d",
+ "scopes": {
+  "nine_leagues": {
+   "C6S2": {
+    "matches": 1563,
+    "events": 16233,
+    "slope": 0.8230831165230275,
+    "slope_interval_width": 0.2536118623223163,
+    "bands_checked": 22,
+    "clear_bands": [],
+    "picks": 1563,
+    "picks_delivered_minus_predicted": -0.014550976904061468,
+    "picks_interval_95": [
+     -0.03982582155166231,
+     0.009293292973619771
+    ]
+   },
+   "A2": {
+    "matches": 1563,
+    "events": 16233,
+    "slope": 0.9886312787090142,
+    "slope_interval_width": 0.29332798443658264,
+    "bands_checked": 20,
+    "clear_bands": [],
+    "picks": 1563,
+    "picks_delivered_minus_predicted": 0.0026805145575300193,
+    "picks_interval_95": [
+     -0.024062237044749194,
+     0.02839458583492078
+    ]
+   },
+   "verdict": {
+    "slope_inside": true,
+    "picks_within_3_points": true,
+    "passes": true
+   },
+   "judged": true
+  },
+  "eight_leagues": {
+   "C6S2": {
+    "matches": 1305,
+    "events": 13630,
+    "slope": 0.8429181293733804,
+    "slope_interval_width": 0.27624096391566527,
+    "bands_checked": 22,
+    "clear_bands": [
+     {
+      "line_band": -2,
+      "band_lower": 0.4,
+      "matches": 61,
+      "predicted": 0.460325661786038,
+      "delivered": 0.6582278481012658
+     }
+    ],
+    "picks": 1305,
+    "picks_delivered_minus_predicted": -0.014469705328811151,
+    "picks_interval_95": [
+     -0.03990227224252667,
+     0.011620008260823935
+    ]
+   },
+   "A2": {
+    "matches": 1305,
+    "events": 13630,
+    "slope": 1.0025124889253232,
+    "slope_interval_width": 0.31907895035787026,
+    "bands_checked": 20,
+    "clear_bands": [],
+    "picks": 1305,
+    "picks_delivered_minus_predicted": 0.0018647477656005575,
+    "picks_interval_95": [
+     -0.024908839463767558,
+     0.028637309906533584
+    ]
+   },
+   "verdict": {
+    "slope_inside": true,
+    "picks_within_3_points": true,
+    "passes": true
+   },
+   "judged": true
+  },
+  "championship": {
+   "C6S2": {
+    "matches": 258,
+    "events": 2603,
+    "slope": 0.7304729171408173,
+    "slope_interval_width": 0.6314049272233114,
+    "bands_checked": 9,
+    "clear_bands": [
+     {
+      "line_band": 1,
+      "band_lower": 0.7,
+      "matches": 130,
+      "predicted": 0.7545972524276535,
+      "delivered": 0.8650602409638555
+     }
+    ],
+    "picks": 258,
+    "picks_delivered_minus_predicted": -0.014962059871897387,
+    "picks_interval_95": [
+     -0.06090486028999563,
+     0.024684773560160824
+    ]
+   },
+   "A2": {
+    "matches": 258,
+    "events": 2603,
+    "slope": 0.9247716654724719,
+    "slope_interval_width": 0.7372817319132497,
+    "bands_checked": 8,
+    "clear_bands": [],
+    "picks": 258,
+    "picks_delivered_minus_predicted": 0.0068067768190336895,
+    "picks_interval_95": [
+     -0.042425114047727634,
+     0.0464227018773083
+    ]
+   },
+   "verdict": {
+    "slope_inside": true,
+    "picks_within_3_points": true,
+    "passes": true
+   },
+   "judged": false
+  }
+ },
+ "passes": true
+}

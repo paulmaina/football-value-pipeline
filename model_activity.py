@@ -361,6 +361,8 @@ def switch_state(master_config: Path | str, research_config: Path | str,
         state['research_no_loss_domestic'] = no_loss.get('domestic')
     if 'research_view' in research:  # the research view (C6S2 everywhere, since 9 Dec 2026; rolled back "C6")
         state['research_view'] = research['research_view']
+    if isinstance(research.get('research_model'), dict):  # A2 since 15 Dec 2026; rolled back "C6S2"
+        state['research_model_domestic'] = research['research_model'].get('domestic')
     if cagey_config is not None and Path(cagey_config).exists():
         data = load(cagey_config)
         cagey = data.get('cagey_correction_live')
@@ -385,6 +387,7 @@ SWITCH_NAMES = {
     'research_config_version': 'research_config.json version',
     'research_no_loss_domestic': 'research_config.json no_loss.domestic (domestic research no-loss model)',
     'research_view': 'research_config.json research_view (the domestic research model every reader uses)',
+    'research_model_domestic': 'research_config.json research_model.domestic (the domestic research model: A2 or C6S2)',
     'cagey_domestic': 'cagey_correction_config.json cagey_correction_live.domestic (domestic cagey correction)',
     'cagey_european': 'cagey_correction_config.json cagey_correction_live.european (UCL/UEL cagey correction)',
     'cagey_totals_line_fallback': 'cagey_correction_config.json totals_line_fallback (cagey fit on the main totals '
@@ -580,6 +583,21 @@ VALUE_RULE_RELEASES = {
 # The research no-loss model (research_config.json no_loss.domestic), logged once: by its release PR (SOURCE_RELEASE,
 # with the switch change) or, failing that, by the first forecast run whose summary records it (research_no_loss_model).
 NO_LOSS_MODEL_RELEASES = {
+    'a2-v1': {
+        'model': 'research model: A2 (domestic)', 'decided': '2026-12-15', 'before': 'c6s2-v1', 'after': 'a2-v1',
+        'details': ("A2 replaces C6S2 wherever the domestic leagues' research is read (research shortlist, the master's "
+                    "research fills, labels and gaps, Lucky_Picks through the master, the Heads-up research gap, the "
+                    "readable reports), in all nine domestic leagues with one pooled fit. A2 is C6S2's goal rates with "
+                    "the supremacy scaled by 0.896 (expected total kept) on the forecast's C6 grid and an Asian handicap "
+                    "no-loss step per line family and group, fitted on development only (PR #325, "
+                    "evaluation/research_calibration_fix/frozen_parameters.json). UCL and UEL stay on CE3n. Paul's direct "
+                    "release of 15 Dec 2026 with one guard on validation, no holdout read: calibration slope 0.989, no "
+                    "statistically clear band, picks at odds 1.20-2.00 delivered 0.3 points above predicted "
+                    "(evaluation/research_a2_release/guard.json). PR #333 found no clear gain over C6S2. Each forecast "
+                    "keeps C6S2's block inside A2's, and the weekly report compares the two on the same runs "
+                    "(research_a2_review; report only). Rolling back is setting research_config.json "
+                    'research_model.domestic to "C6S2" (new forecasts then byte-identical to before). Takes effect '
+                    'with the merge of its PR.')},
     'c6s2-v1': {
         'model': 'research no-loss model: C6S2 (Phase 12 B8)', 'decided': '2026-12-08', 'before': 'C6',
         'after': 'c6s2-v1',
@@ -686,6 +704,8 @@ def switch_settings_text(state: Mapping) -> str:
         text += f', domestic research no-loss model "{state["research_no_loss_domestic"]}"'
     if 'research_view' in state:
         text += f', research view "{state["research_view"]}"'
+    if 'research_model_domestic' in state:
+        text += f', domestic research model "{state["research_model_domestic"]}"'
     if 'master_fill_floor' in state:
         floor = state['master_fill_floor']
         text += f', master research-fill floor {"off" if floor is None else floor}'

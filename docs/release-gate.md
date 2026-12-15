@@ -118,7 +118,7 @@ holdout result says the candidate is not clearly worse. It does not say the cand
   `improvement_evidence.gain_clear_of_zero` from the pooled scope. Add `--cagey-candidates`,
   `--feature-candidates` or `--no-loss-candidates` when the candidate (or baseline) is one of those.
 - **Research no-loss candidates** (`evaluation_harness.NO_LOSS_CANDIDATES`, 15 Dec 2026): C6S2 (the live domestic
-  research model, frozen) and A2 (PR #325). Each is a grid plus a frozen AH no-loss calibration step per family and
+  research model until 15 Dec 2026, frozen) and A2 (PR #325; released directly that day, without a declaration). Each is a grid plus a frozen AH no-loss calibration step per family and
   C6S2 group. The gate's log loss (c) reads the grid. Calibration (a), the warnings (b) and picks (d) read the no-loss
   after the step (`gate_no_loss` on the calib rows). C6S2 may be named only in a v2-family declaration; a v1
   declaration never names it.

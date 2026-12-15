@@ -1079,8 +1079,8 @@ def cagey_tier_list(decisions: pd.DataFrame, labels: Optional[str] = TIER_LABELS
     picks = _tier_rank(decisions.loc[decisions.cagey_tier_decision == 'SHORTLISTED'])
     # The no-loss research rule's own columns stay on the value list, so the cagey file keeps its columns.
     from profit_shortlist import NO_LOSS_COLUMNS
-    from research_no_loss_live import NO_LOSS_MODEL_COLUMNS
-    picks = picks.drop(columns=[c for c in [*NO_LOSS_COLUMNS, *NO_LOSS_MODEL_COLUMNS] if c in picks])
+    from research_no_loss_live import A2_COLUMNS, NO_LOSS_MODEL_COLUMNS
+    picks = picks.drop(columns=[c for c in [*NO_LOSS_COLUMNS, *NO_LOSS_MODEL_COLUMNS, *A2_COLUMNS] if c in picks])
     columns = tier_output_columns(rule)
     result = picks.reindex(columns=list(dict.fromkeys([*columns, *picks.columns]))).reset_index(drop=True)
     if labels is not None:
@@ -1095,14 +1095,20 @@ def no_loss_model_summary(decisions: pd.DataFrame) -> dict:
     """The run summary's record of C6S2 (Phase 12 B8): its version and fixtures per group (blend, C6 fallback,
     unavailable). Written only when a forecast carried the block."""
     from performance_tracking import fixture_key
-    from research_no_loss_live import CALIBRATION_VERSION, PARAMETERS_SHA256, VERSION
+    from research_no_loss_live import (A2_CALIBRATION_VERSION, A2_COLUMNS, A2_PARAMETERS_SHA256, A2_VERSION,
+                                       CALIBRATION_VERSION, PARAMETERS_SHA256, VERSION)
     rows = decisions.loc[decisions['research_no_loss_group'].notna()]
     groups = {}
     for key, group in zip(rows.apply(fixture_key, axis=1) if len(rows) else [], rows['research_no_loss_group']):
         groups.setdefault(key, str(group))
     counts = pd.Series(list(groups.values()), dtype=object).value_counts()
+    by_group = {str(k): int(v) for k, v in sorted(counts.items())}
+    if A2_COLUMNS[0] in decisions:  # A2 (15 Dec 2026): the run's forecasts were frozen with A2 blocks
+        return {'version': A2_VERSION, 'calibration_version': A2_CALIBRATION_VERSION,
+                'parameters_sha256': A2_PARAMETERS_SHA256, 'fixtures_by_group': by_group,
+                'offers_priced_by_a2': int(decisions['research_no_loss_model'].eq(A2_VERSION).sum())}
     return {'version': VERSION, 'calibration_version': CALIBRATION_VERSION, 'parameters_sha256': PARAMETERS_SHA256,
-            'fixtures_by_group': {str(k): int(v) for k, v in sorted(counts.items())},
+            'fixtures_by_group': by_group,
             'offers_priced_by_c6s2': int(decisions['research_no_loss_model'].eq(VERSION).sum())}
 
 
@@ -1111,14 +1117,14 @@ def research_view_summary(decisions: pd.DataFrame) -> dict:
     offers per research_model (C6S2, C6 fallback). Written only when a forecast was frozen under the view; a replay
     reads the view from each forecast's own block, which is what this records."""
     from performance_tracking import fixture_key
-    from research_no_loss_live import VIEW_LIVE
+    from research_no_loss_live import A2, A2_COLUMNS, VIEW_LIVE
     rows = decisions.loc[decisions['research_model'].notna()]
     fixtures = {}
     for key, model in zip(rows.apply(fixture_key, axis=1) if len(rows) else [], rows['research_model']):
         fixtures.setdefault(key, set()).add(str(model))
     by_fixture = pd.Series([' + '.join(sorted(v)) for v in fixtures.values()], dtype=object).value_counts()
     by_offer = rows['research_model'].astype(str).value_counts()
-    return {'view': VIEW_LIVE, 'fixtures_by_model': {str(k): int(v) for k, v in sorted(by_fixture.items())},
+    return {'view': A2 if A2_COLUMNS[0] in decisions else VIEW_LIVE, 'fixtures_by_model': {str(k): int(v) for k, v in sorted(by_fixture.items())},
             'offers_by_model': {str(k): int(v) for k, v in sorted(by_offer.items())}}
 
 
@@ -1227,9 +1233,11 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
                    for item in decisions.to_dict('records')]
         for item in records:
             apply_market_exclusions(item, settings)
-        from research_no_loss_live import NO_LOSS_MODEL_COLUMNS, OFFER_VIEW_COLUMNS
+        from research_no_loss_live import A2_COLUMNS, NO_LOSS_MODEL_COLUMNS, OFFER_VIEW_COLUMNS
         # C6S2's columns only when a forecast carried its block, so runs before the release replay byte for byte.
         model_columns = NO_LOSS_MODEL_COLUMNS if any(NO_LOSS_MODEL_COLUMNS[0] in r for r in records) else []
+        if any(A2_COLUMNS[0] in r for r in records):  # only for forecasts frozen with an A2 block (15 Dec 2026)
+            model_columns = [*model_columns, *A2_COLUMNS]
         # The research view's columns (C6S2 everywhere, 9 Dec 2026) only when a forecast was frozen under it.
         view_columns = OFFER_VIEW_COLUMNS if any(OFFER_VIEW_COLUMNS[0] in r for r in records) else []
         decisions = pd.DataFrame(records, columns=list(dict.fromkeys([*decisions.columns, *PROFIT_COLUMNS,

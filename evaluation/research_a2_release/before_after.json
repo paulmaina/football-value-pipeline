@@ -1,0 +1,2283 @@
+{
+ "c6s2_replay_equals_c6s2": 18,
+ "eligible_no_loss": {
+  "mean_absolute_change": 0.015272955110060346,
+  "mean_after": 0.6653028444521976,
+  "mean_before": 0.6664929238319748,
+  "offers_after": 2210,
+  "offers_before": 2210,
+  "offers_in_both": 2210
+ },
+ "first_run": "2026-12-08T17:12:18.964042+00:00",
+ "fixtures_by_model": {
+  "A2": {
+   "A2": 709,
+   "A2 fallback": 8
+  },
+  "C6S2": {
+   "C6 fallback": 8,
+   "C6S2": 709
+  }
+ },
+ "last_run": "2026-12-14T16:00:13.411142+00:00",
+ "list_no_loss": {
+  "A2": {
+   "mean": 0.788358274177657,
+   "picks": 237
+  },
+  "C6S2": {
+   "mean": 0.8057554736351396,
+   "picks": 237
+  }
+ },
+ "lists": {
+  "lucky_picks": {
+   "added": 0,
+   "dropped": 0,
+   "kept": 108,
+   "picks_after": 108,
+   "picks_before": 108,
+   "runs_changed": 0
+  },
+  "master": {
+   "added": 0,
+   "dropped": 0,
+   "kept": 216,
+   "picks_after": 216,
+   "picks_before": 216,
+   "runs_changed": 0
+  },
+  "research_list": {
+   "added": 16,
+   "dropped": 16,
+   "kept": 284,
+   "picks_after": 300,
+   "picks_before": 300,
+   "runs_changed": 8
+  }
+ },
+ "master_gap_checks": {
+  "A2": {
+   "agree": 74,
+   "research_more_pessimistic": 99,
+   "research_too_optimistic": 43
+  },
+  "C6S2": {
+   "agree": 69,
+   "research_more_pessimistic": 87,
+   "research_too_optimistic": 60
+  }
+ },
+ "master_research_fills": {
+  "A2": 5,
+  "C6S2": 5
+ },
+ "per_run": [
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 1
+    },
+    "leagues": {
+     "UEFA Champions League": 9
+    },
+    "lucky_picks": [
+     "2026-12-08T20:00 Napoli v Club Brugge | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T20:00 Aston Villa v Paris Saint-Germain | Asian Handicap Away +0.00 +0.00",
+     "2026-12-08T20:00 AEK Athens v Galatasaray | Asian Handicap Home +1.00 +1.00",
+     "2026-12-08T20:00 Bayern Munich v Slavia Prague | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T20:00 Manchester United v RB Leipzig | Asian Handicap Home +0.50 +0.50",
+     "2026-12-08T17:45 Villarreal v Sabah FK | Asian Handicap Away +3.00 +3.00"
+    ],
+    "master": [
+     "2026-12-08T20:00 AEK Athens v Galatasaray | Asian Handicap Home +1.00 +1.00",
+     "2026-12-08T20:00 AS Roma v Sporting CP | Asian Handicap Away +2.00 +2.00",
+     "2026-12-08T20:00 Manchester United v RB Leipzig | Asian Handicap Home +0.50 +0.50",
+     "2026-12-08T17:45 Villarreal v Sabah FK | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T20:00 Bayern Munich v Slavia Prague | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T17:45 Viking FK v Feyenoord | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 Barcelona v Manchester City | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 Napoli v Club Brugge | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T20:00 Aston Villa v Paris Saint-Germain | Asian Handicap Away +0.00 +0.00"
+    ],
+    "master_gap_checks": {
+     "agree": 1,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-08T17:45 Viking FK v Feyenoord | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T17:45 Villarreal v Sabah FK | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T20:00 AEK Athens v Galatasaray | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 AS Roma v Sporting CP | Asian Handicap Away +2.00 +2.00",
+     "2026-12-08T20:00 Aston Villa v Paris Saint-Germain | Asian Handicap Home +1.00 +1.00",
+     "2026-12-08T20:00 Barcelona v Manchester City | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T20:00 Bayern Munich v Slavia Prague | Asian Handicap Home -1.50 -1.50",
+     "2026-12-08T20:00 Manchester United v RB Leipzig | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 Napoli v Club Brugge | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 1
+    },
+    "leagues": {
+     "UEFA Champions League": 9
+    },
+    "lucky_picks": [
+     "2026-12-08T20:00 Napoli v Club Brugge | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T20:00 Aston Villa v Paris Saint-Germain | Asian Handicap Away +0.00 +0.00",
+     "2026-12-08T20:00 AEK Athens v Galatasaray | Asian Handicap Home +1.00 +1.00",
+     "2026-12-08T20:00 Bayern Munich v Slavia Prague | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T20:00 Manchester United v RB Leipzig | Asian Handicap Home +0.50 +0.50",
+     "2026-12-08T17:45 Villarreal v Sabah FK | Asian Handicap Away +3.00 +3.00"
+    ],
+    "master": [
+     "2026-12-08T20:00 AEK Athens v Galatasaray | Asian Handicap Home +1.00 +1.00",
+     "2026-12-08T20:00 AS Roma v Sporting CP | Asian Handicap Away +2.00 +2.00",
+     "2026-12-08T20:00 Manchester United v RB Leipzig | Asian Handicap Home +0.50 +0.50",
+     "2026-12-08T17:45 Villarreal v Sabah FK | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T20:00 Bayern Munich v Slavia Prague | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T17:45 Viking FK v Feyenoord | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 Barcelona v Manchester City | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 Napoli v Club Brugge | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T20:00 Aston Villa v Paris Saint-Germain | Asian Handicap Away +0.00 +0.00"
+    ],
+    "master_gap_checks": {
+     "agree": 1,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-08T17:45 Viking FK v Feyenoord | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T17:45 Villarreal v Sabah FK | Asian Handicap Away +3.00 +3.00",
+     "2026-12-08T20:00 AEK Athens v Galatasaray | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 AS Roma v Sporting CP | Asian Handicap Away +2.00 +2.00",
+     "2026-12-08T20:00 Aston Villa v Paris Saint-Germain | Asian Handicap Home +1.00 +1.00",
+     "2026-12-08T20:00 Barcelona v Manchester City | Asian Handicap Home +0.00 +0.00",
+     "2026-12-08T20:00 Bayern Munich v Slavia Prague | Asian Handicap Home -1.50 -1.50",
+     "2026-12-08T20:00 Manchester United v RB Leipzig | Asian Handicap Away +1.00 +1.00",
+     "2026-12-08T20:00 Napoli v Club Brugge | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-08T17:12:18.964042+00:00",
+   "snapshot": "c3e4b1370dd55ea9"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 6
+    },
+    "leagues": {
+     "UEFA Champions League": 9
+    },
+    "lucky_picks": [
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master_gap_checks": {
+     "agree": 4,
+     "research_more_pessimistic": 3,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 6
+    },
+    "leagues": {
+     "UEFA Champions League": 9
+    },
+    "lucky_picks": [
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master_gap_checks": {
+     "agree": 4,
+     "research_more_pessimistic": 3,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-09T08:49:18.599687+00:00",
+   "snapshot": "f0cd67614c025a14"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 23
+    },
+    "leagues": {
+     "UEFA Champions League": 9
+    },
+    "lucky_picks": [
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Home +2.00 +2.00",
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 4,
+     "research_more_pessimistic": 3,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Home +2.00 +2.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.50 +1.50"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 23
+    },
+    "leagues": {
+     "UEFA Champions League": 9
+    },
+    "lucky_picks": [
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Home +2.00 +2.00",
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 4,
+     "research_more_pessimistic": 3,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-09T17:45 Real Betis v Como | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T17:45 \u0160K Slovan Bratislava v Shakhtar Donetsk | Asian Handicap Home +2.00 +2.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.50 +1.50"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-09T17:06:24.394380+00:00",
+   "snapshot": "a18fc1dd99a78e41"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 28
+    },
+    "leagues": {
+     "UEFA Champions League": 7,
+     "UEFA Europa League": 5
+    },
+    "lucky_picks": [
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 6,
+     "research_too_optimistic": 7
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.25 +1.25",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 28
+    },
+    "leagues": {
+     "UEFA Champions League": 7,
+     "UEFA Europa League": 5
+    },
+    "lucky_picks": [
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Away +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 6,
+     "research_too_optimistic": 7
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-09T20:00 Arsenal v Real Madrid | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 Borussia Dortmund v Inter Milan | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 LASK v Fenerbahce | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 Liverpool v Porto | Asian Handicap Home +0.00 +0.00",
+     "2026-12-09T20:00 PSV v Atletico Madrid | Asian Handicap Home +1.00 +1.00",
+     "2026-12-09T20:00 RC Lens v Bod\u00f8/Glimt | Asian Handicap Away +1.00 +1.00",
+     "2026-12-09T20:00 VfB Stuttgart v Lille | Asian Handicap Away +1.25 +1.25",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-09T19:29:33.915995+00:00",
+   "snapshot": "e68e6f0e2ea742c1"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 35
+    },
+    "leagues": {
+     "UEFA Europa League": 8
+    },
+    "lucky_picks": [
+     "2026-12-10T20:00 Bournemouth v Viktoria Plzen | Asian Handicap Home -1.00 -1.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00"
+    ],
+    "master": [
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T20:00 Bournemouth v Viktoria Plzen | Asian Handicap Home -1.00 -1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Away +3.50 +3.50"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 5,
+     "research_too_optimistic": 8
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Bayer Leverkusen v Besiktas JK | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 35
+    },
+    "leagues": {
+     "UEFA Europa League": 8
+    },
+    "lucky_picks": [
+     "2026-12-10T20:00 Bournemouth v Viktoria Plzen | Asian Handicap Home -1.00 -1.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00"
+    ],
+    "master": [
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T20:00 Bournemouth v Viktoria Plzen | Asian Handicap Home -1.00 -1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Away +3.50 +3.50"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 5,
+     "research_too_optimistic": 8
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Bayer Leverkusen v Besiktas JK | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-10T07:54:53.827383+00:00",
+   "snapshot": "d6da8063a4979303"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 42,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "UEFA Europa League": 8
+    },
+    "lucky_picks": [
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Real Sociedad v Torreense | Asian Handicap Away +3.00 +3.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Home -1.75 -1.75",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Home +0.50 +0.50"
+    ],
+    "master": [
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Home -1.75 -1.75",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T20:00 Real Sociedad v Torreense | Asian Handicap Away +3.00 +3.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 5,
+     "research_too_optimistic": 8
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Bayer Leverkusen v Besiktas JK | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 42
+    },
+    "leagues": {
+     "UEFA Europa League": 8
+    },
+    "lucky_picks": [
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Real Sociedad v Torreense | Asian Handicap Away +3.00 +3.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Home -1.75 -1.75",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Home +0.50 +0.50"
+    ],
+    "master": [
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -1.00 -1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Home -1.75 -1.75",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T20:00 Real Sociedad v Torreense | Asian Handicap Away +3.00 +3.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 5,
+     "research_too_optimistic": 8
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Bayer Leverkusen v Besiktas JK | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-10T13:49:14.560540+00:00",
+   "snapshot": "3ba1ef271b1a61ae"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 57,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Super Lig": 1,
+     "UEFA Europa League": 8
+    },
+    "lucky_picks": [
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -0.75 -0.75"
+    ],
+    "master": [
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -0.75 -0.75",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Home -1.75 -1.75"
+    ],
+    "master_gap_checks": {
+     "agree": 3,
+     "research_more_pessimistic": 2,
+     "research_too_optimistic": 10
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Bayer Leverkusen v Besiktas JK | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 57
+    },
+    "leagues": {
+     "Super Lig": 1,
+     "UEFA Europa League": 8
+    },
+    "lucky_picks": [
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -0.75 -0.75"
+    ],
+    "master": [
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T17:45 Ararat-Armenia v NEC Nijmegen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 PFC Levski Sofia v Lillestrom | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Lech Poznan v Ferencv\u00e1ros TC | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T20:00 AC Milan v Sunderland | Asian Handicap Home +0.50 +0.50",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.00 +0.00",
+     "2026-12-10T17:45 NK Celje v Olympiakos Piraeus | Asian Handicap Home +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Jagiellonia Bia\u0142ystok v Crystal Palace | Asian Handicap Away +0.00 +0.00",
+     "2026-12-10T17:45 Hapoel Be'er Sheva v Juventus | Asian Handicap Away -0.75 -0.75",
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Benfica v OFI Crete | Asian Handicap Home -1.75 -1.75"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 2,
+     "research_too_optimistic": 11
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-10T17:45 AZ Alkmaar v SK Sturm Graz | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T17:45 Anderlecht v TSG Hoffenheim | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Marseille v Celta Vigo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Omonoia FC v Celtic | Asian Handicap Home +1.00 +1.00",
+     "2026-12-10T17:45 Rennes v Dinamo Zagreb | Asian Handicap Home +0.25 +0.25",
+     "2026-12-10T20:00 Bayer Leverkusen v Besiktas JK | Asian Handicap Away +2.00 +2.00",
+     "2026-12-10T20:00 Lyon v Union Saint-Gilloise | Asian Handicap Away +1.00 +1.00",
+     "2026-12-10T20:00 Salzburg v Sparta Prague | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-10T17:13:26.005761+00:00",
+   "snapshot": "c3fb2df8fa072ff0"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 66,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Bundesliga": 1,
+     "La Liga": 1,
+     "Ligue 1": 1,
+     "Primeira Liga": 1,
+     "Serie A": 1,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 4
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Home +0.00 +0.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 66
+    },
+    "leagues": {
+     "Bundesliga": 1,
+     "La Liga": 1,
+     "Ligue 1": 1,
+     "Primeira Liga": 1,
+     "Serie A": 1,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 3,
+     "research_more_pessimistic": 3
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Home +0.00 +0.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-10T21:25:05.665231+00:00",
+   "snapshot": "d38d91313f6b04d9"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 66,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Bundesliga": 1,
+     "La Liga": 1,
+     "Ligue 1": 1,
+     "Primeira Liga": 1,
+     "Serie A": 1,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 4
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Home +0.00 +0.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Home +1.50 +1.50",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 66
+    },
+    "leagues": {
+     "Bundesliga": 1,
+     "La Liga": 1,
+     "Ligue 1": 1,
+     "Primeira Liga": 1,
+     "Serie A": 1,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Away +0.00 +0.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 4
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-11T17:00 \u00c7orum FK v Amed SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Home +0.00 +0.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Home +1.50 +1.50",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-11T08:14:40.384266+00:00",
+   "snapshot": "30f8a06c30d243c3"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 67,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Bundesliga": 6,
+     "Eredivisie": 2,
+     "La Liga": 4,
+     "Ligue 1": 2,
+     "Premier League": 4,
+     "Primeira Liga": 3,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 7,
+     "research_more_pessimistic": 8
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Home +0.00 +0.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Home +1.50 +1.50",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.25 +1.25",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 67
+    },
+    "leagues": {
+     "Bundesliga": 6,
+     "Eredivisie": 2,
+     "La Liga": 4,
+     "Ligue 1": 2,
+     "Premier League": 4,
+     "Primeira Liga": 3,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Away +0.00 +0.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 6,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-11T19:30 Hamburger SV v Schalke 04 | Asian Handicap Home +0.00 +0.00",
+     "2026-12-11T19:45 Auxerre v Toulouse | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T19:45 Udinese v Frosinone | Asian Handicap Home +1.00 +1.00",
+     "2026-12-11T20:00 Elche v Sevilla | Asian Handicap Home +1.50 +1.50",
+     "2026-12-11T20:15 Academico de Viseu v Arouca | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.25 +1.25",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Home -1.00 -1.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-11T18:30:20.161889+00:00",
+   "snapshot": "6972636724ba768b"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 66,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Bundesliga": 5,
+     "Eredivisie": 3,
+     "La Liga": 4,
+     "Ligue 1": 5,
+     "Premier League": 4,
+     "Primeira Liga": 2,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 6,
+     "research_more_pessimistic": 9
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.25 +1.25",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -1.50 -1.50",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Angers v Strasbourg | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 FC Zwolle v Excelsior | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 Real Betis v Real Racing Club de Santander | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 66
+    },
+    "leagues": {
+     "Bundesliga": 5,
+     "Eredivisie": 3,
+     "La Liga": 4,
+     "Ligue 1": 5,
+     "Premier League": 4,
+     "Primeira Liga": 2,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 5,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 3
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.25 +1.25",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Home -1.00 -1.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.50 +1.50",
+     "2026-12-12T19:45 Angers v Strasbourg | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 FC Zwolle v Excelsior | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 Real Betis v Real Racing Club de Santander | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-11T22:29:02.509261+00:00",
+   "snapshot": "0d89880978186fc3"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 66,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Bundesliga": 5,
+     "Eredivisie": 3,
+     "La Liga": 4,
+     "Ligue 1": 5,
+     "Premier League": 4,
+     "Primeira Liga": 2,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 6,
+     "research_more_pessimistic": 9
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.25 +1.25",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.50 +1.50",
+     "2026-12-12T19:45 Angers v Strasbourg | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 FC Zwolle v Excelsior | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 Real Betis v Real Racing Club de Santander | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 66
+    },
+    "leagues": {
+     "Bundesliga": 5,
+     "Eredivisie": 3,
+     "La Liga": 4,
+     "Ligue 1": 5,
+     "Premier League": 4,
+     "Primeira Liga": 2,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 5,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 3
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-12T10:30 Erzurum BB v Kasimpasa SK | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T13:00 Alanyaspor v Samsunspor | Asian Handicap Away +1.25 +1.25",
+     "2026-12-12T13:00 Levante v Alaves | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Home -1.00 -1.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Angers v Strasbourg | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 FC Zwolle v Excelsior | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 Real Betis v Real Racing Club de Santander | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-12T06:16:14.552344+00:00",
+   "snapshot": "c16f29e67dfd84c5"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 63,
+     "A2 fallback": 1
+    },
+    "leagues": {
+     "Bundesliga": 5,
+     "Eredivisie": 6,
+     "La Liga": 4,
+     "Ligue 1": 5,
+     "Premier League": 4,
+     "Primeira Liga": 2,
+     "Serie A": 4,
+     "Super Lig": 4
+    },
+    "lucky_picks": [
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 6,
+     "research_more_pessimistic": 8,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Angers v Strasbourg | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 FC Zwolle v Excelsior | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 Real Betis v Real Racing Club de Santander | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T11:15 PSV v Telstar | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T11:30 Lazio v AS Roma | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6 fallback": 1,
+     "C6S2": 63
+    },
+    "leagues": {
+     "Bundesliga": 5,
+     "Eredivisie": 6,
+     "La Liga": 4,
+     "Ligue 1": 5,
+     "Premier League": 4,
+     "Primeira Liga": 2,
+     "Serie A": 4,
+     "Super Lig": 4
+    },
+    "lucky_picks": [
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 6,
+     "research_more_pessimistic": 6,
+     "research_too_optimistic": 3
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-12T14:00 Cagliari v Venezia | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T14:30 1. FC K\u00f6ln v RB Leipzig | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T14:30 Borussia Dortmund v Augsburg | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T14:30 Paderborn v Elversberg | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T14:30 VfB Stuttgart v Union Berlin | Asian Handicap Home -1.00 -1.00",
+     "2026-12-12T15:00 Fulham v Brentford | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:00 Ipswich Town v Newcastle United | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T15:00 Liverpool v Leeds United | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:15 Villarreal v Rayo Vallecano | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T15:30 Estoril v Santa Clara | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T15:30 FC Utrecht v Fortuna Sittard | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T16:00 Eyupspor v Galatasaray | Asian Handicap Home +3.00 +3.00",
+     "2026-12-12T16:15 Paris Saint-Germain v Paris FC | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T17:00 Lecce v Sassuolo | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Borussia Monchengladbach v Eintracht Frankfurt | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T17:30 Malaga v Barcelona | Asian Handicap Away -2.00 -2.00",
+     "2026-12-12T17:30 Manchester City v Chelsea | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T17:45 Heerenveen v Go Ahead Eagles | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T18:00 CS Maritimo v Rio Ave | Asian Handicap Away +1.50 +1.50",
+     "2026-12-12T19:45 Angers v Strasbourg | Asian Handicap Away +0.00 +0.00",
+     "2026-12-12T19:45 Brest v Troyes | Asian Handicap Home +0.00 +0.00",
+     "2026-12-12T19:45 Como v Bologna | Asian Handicap Away +2.00 +2.00",
+     "2026-12-12T19:45 Le Havre v Le Mans | Asian Handicap Home +1.00 +1.00",
+     "2026-12-12T19:45 Nice v RC Lens | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 FC Zwolle v Excelsior | Asian Handicap Away +1.00 +1.00",
+     "2026-12-12T20:00 Real Betis v Real Racing Club de Santander | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T11:15 PSV v Telstar | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T11:30 Lazio v AS Roma | Asian Handicap Home +1.50 +1.50",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-12T13:33:10.820197+00:00",
+   "snapshot": "8900eb500c537fd3"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 38
+    },
+    "leagues": {
+     "Bundesliga": 3,
+     "Eredivisie": 5,
+     "La Liga": 4,
+     "Ligue 1": 3,
+     "Premier League": 5,
+     "Primeira Liga": 4,
+     "Serie A": 4,
+     "Super Lig": 4
+    },
+    "lucky_picks": [
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ],
+    "master_gap_checks": {
+     "agree": 7,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T11:15 PSV v Telstar | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T11:30 Lazio v AS Roma | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.50 +1.50",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Home +1.25 +1.25",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -0.75 -0.75",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T16:15 Rennes v AS Monaco | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:30 Coventry City v Aston Villa | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T16:30 TSG Hoffenheim v Bayern Munich | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Home +2.00 +2.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T18:00 Vit\u00f3ria SC v Alverca | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T18:30 Werder Bremen v Bayer Leverkusen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T19:00 Ajax v SC Cambuur | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T19:00 Crystal Palace v Manchester United | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:00 Real Madrid v CA Osasuna | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 38
+    },
+    "leagues": {
+     "Bundesliga": 3,
+     "Eredivisie": 5,
+     "La Liga": 4,
+     "Ligue 1": 3,
+     "Premier League": 5,
+     "Primeira Liga": 4,
+     "Serie A": 4,
+     "Super Lig": 4
+    },
+    "lucky_picks": [
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ],
+    "master_gap_checks": {
+     "agree": 7,
+     "research_more_pessimistic": 6,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T11:15 PSV v Telstar | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T11:30 Lazio v AS Roma | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Home +1.25 +1.25",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -0.75 -0.75",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T16:15 Rennes v AS Monaco | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:30 Coventry City v Aston Villa | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T16:30 TSG Hoffenheim v Bayern Munich | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Home +2.00 +2.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T18:00 Vit\u00f3ria SC v Alverca | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T18:30 Werder Bremen v Bayer Leverkusen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T19:00 Ajax v SC Cambuur | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T19:00 Crystal Palace v Manchester United | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:00 Real Madrid v CA Osasuna | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-12T21:06:12.790210+00:00",
+   "snapshot": "37c3deecbc91a74d"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 38
+    },
+    "leagues": {
+     "Bundesliga": 3,
+     "Eredivisie": 5,
+     "La Liga": 4,
+     "Ligue 1": 3,
+     "Premier League": 5,
+     "Primeira Liga": 4,
+     "Serie A": 4,
+     "Super Lig": 4
+    },
+    "lucky_picks": [
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 7,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T11:15 PSV v Telstar | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T11:30 Lazio v AS Roma | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.50 +1.50",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -0.75 -0.75",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T16:15 Rennes v AS Monaco | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:30 Coventry City v Aston Villa | Asian Handicap Home +1.50 +1.50",
+     "2026-12-13T16:30 TSG Hoffenheim v Bayern Munich | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T18:00 Vit\u00f3ria SC v Alverca | Asian Handicap Away +1.50 +1.50",
+     "2026-12-13T18:30 Werder Bremen v Bayer Leverkusen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T19:00 Ajax v SC Cambuur | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T19:00 Crystal Palace v Manchester United | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:00 Real Madrid v CA Osasuna | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 38
+    },
+    "leagues": {
+     "Bundesliga": 3,
+     "Eredivisie": 5,
+     "La Liga": 4,
+     "Ligue 1": 3,
+     "Premier League": 5,
+     "Primeira Liga": 4,
+     "Serie A": 4,
+     "Super Lig": 4
+    },
+    "lucky_picks": [
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Home +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 7,
+     "research_more_pessimistic": 5,
+     "research_too_optimistic": 3
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-13T10:30 Kocaelispor v Genclerbirligi SK | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T11:15 PSV v Telstar | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T11:30 Lazio v AS Roma | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T16:15 Rennes v AS Monaco | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:30 Coventry City v Aston Villa | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T16:30 TSG Hoffenheim v Bayern Munich | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T18:00 Vit\u00f3ria SC v Alverca | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T18:30 Werder Bremen v Bayer Leverkusen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T19:00 Ajax v SC Cambuur | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T19:00 Crystal Palace v Manchester United | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:00 Real Madrid v CA Osasuna | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-13T06:40:13.300802+00:00",
+   "snapshot": "d7a1372e37336aee"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 35
+    },
+    "leagues": {
+     "Bundesliga": 3,
+     "Eredivisie": 4,
+     "La Liga": 4,
+     "Ligue 1": 3,
+     "Premier League": 5,
+     "Primeira Liga": 4,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 7,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Home +1.25 +1.25",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T16:15 Rennes v AS Monaco | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:30 Coventry City v Aston Villa | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T16:30 TSG Hoffenheim v Bayern Munich | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T18:00 Vit\u00f3ria SC v Alverca | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T18:30 Werder Bremen v Bayer Leverkusen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T19:00 Ajax v SC Cambuur | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T19:00 Crystal Palace v Manchester United | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:00 Real Madrid v CA Osasuna | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 35
+    },
+    "leagues": {
+     "Bundesliga": 3,
+     "Eredivisie": 4,
+     "La Liga": 4,
+     "Ligue 1": 3,
+     "Premier League": 5,
+     "Primeira Liga": 4,
+     "Serie A": 3,
+     "Super Lig": 3
+    },
+    "lucky_picks": [
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00"
+    ],
+    "master": [
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master_gap_checks": {
+     "agree": 6,
+     "research_more_pessimistic": 7,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 1,
+    "research_list": [
+     "2026-12-13T13:00 Atletico Madrid v Valencia | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T13:00 Caykur Rizespor v Basaksehir | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:00 Goztepe v Torku Konyaspor | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T13:30 Groningen v Feyenoord | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T13:30 Willem II v ADO Den Haag | Asian Handicap Home +1.25 +1.25",
+     "2026-12-13T14:00 Arsenal v Bournemouth | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Brighton v Everton | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T14:00 Internazionale v Torino | Asian Handicap Home -1.00 -1.00",
+     "2026-12-13T14:00 Lorient v Lille | Asian Handicap Home +1.25 +1.25",
+     "2026-12-13T14:00 Sunderland v Nottingham Forest | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T14:30 FSV Mainz 05 v Freiburg | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:15 Deportivo La Coruna v Athletic Bilbao | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T15:30 Casa Pia v Nacional | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T15:30 Moreirense v Famalicao | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T15:45 AZ Alkmaar v NEC Nijmegen | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T16:00 Fenerbahce v Trabzonspor | Asian Handicap Home +0.00 +0.00",
+     "2026-12-13T16:15 Rennes v AS Monaco | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T16:30 Coventry City v Aston Villa | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T16:30 TSG Hoffenheim v Bayern Munich | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:00 Parma v Fiorentina | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T17:30 Real Sociedad v Getafe | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T18:00 Vit\u00f3ria SC v Alverca | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T18:30 Werder Bremen v Bayer Leverkusen | Asian Handicap Away +0.00 +0.00",
+     "2026-12-13T19:00 Ajax v SC Cambuur | Asian Handicap Away +2.00 +2.00",
+     "2026-12-13T19:00 Crystal Palace v Manchester United | Asian Handicap Home +1.00 +1.00",
+     "2026-12-13T19:45 Lyon v Marseille | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T19:45 Napoli v AC Milan | Asian Handicap Away +1.00 +1.00",
+     "2026-12-13T20:00 Real Madrid v CA Osasuna | Asian Handicap Away +3.00 +3.00",
+     "2026-12-13T20:30 Porto v CF Estrela | Asian Handicap Away +3.00 +3.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-13T12:25:22.033172+00:00",
+   "snapshot": "de9b00cde11abb38"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 6
+    },
+    "leagues": {
+     "La Liga": 1,
+     "Premier League": 1,
+     "Primeira Liga": 1,
+     "Serie A": 2,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master_gap_checks": {
+     "agree": 4,
+     "research_more_pessimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Home +2.25 +2.25",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Home -1.00 -1.00",
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Home +1.00 +1.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 6
+    },
+    "leagues": {
+     "La Liga": 1,
+     "Premier League": 1,
+     "Primeira Liga": 1,
+     "Serie A": 2,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00"
+    ],
+    "master": [
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 2,
+     "research_too_optimistic": 2
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Home +2.25 +2.25",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Home -1.00 -1.00",
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Home +1.00 +1.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-13T20:34:25.844123+00:00",
+   "snapshot": "a4f83a638b2d3f77"
+  },
+  {
+   "A2": {
+    "fixtures_by_model": {
+     "A2": 6
+    },
+    "leagues": {
+     "La Liga": 1,
+     "Premier League": 1,
+     "Primeira Liga": 1,
+     "Serie A": 2,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master": [
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master_gap_checks": {
+     "agree": 2,
+     "research_more_pessimistic": 3,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Home +2.00 +2.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Home -1.00 -1.00",
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Home +1.00 +1.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "C6S2": {
+    "fixtures_by_model": {
+     "C6S2": 6
+    },
+    "leagues": {
+     "La Liga": 1,
+     "Premier League": 1,
+     "Primeira Liga": 1,
+     "Serie A": 2,
+     "Super Lig": 1
+    },
+    "lucky_picks": [
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master": [
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Away +0.00 +0.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Away +2.00 +2.00",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ],
+    "master_gap_checks": {
+     "agree": 3,
+     "research_more_pessimistic": 2,
+     "research_too_optimistic": 1
+    },
+    "master_research_fills": 0,
+    "research_list": [
+     "2026-12-14T17:00 Gazi\u015fehir Gaziantep v Besiktas | Asian Handicap Home +2.00 +2.00",
+     "2026-12-14T17:30 Atalanta BC v Genoa | Asian Handicap Home +0.00 +0.00",
+     "2026-12-14T19:45 Juventus v Monza | Asian Handicap Home -1.00 -1.00",
+     "2026-12-14T20:00 Espanyol v Celta Vigo | Asian Handicap Away +1.00 +1.00",
+     "2026-12-14T20:00 Hull City v Tottenham Hotspur | Asian Handicap Home +1.50 +1.50",
+     "2026-12-14T20:15 Benfica v Braga | Asian Handicap Away +2.00 +2.00"
+    ]
+   },
+   "c6s2_replay_equals_c6s2": true,
+   "generated_at_utc": "2026-12-14T16:00:13.411142+00:00",
+   "snapshot": "1cae94bc4999b384"
+  }
+ ],
+ "research_fill_floor": 0.75,
+ "runs": 18
+}
