@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 423 graded picks with mean CLV -1.84% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-15T10:28:08.610593+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-15T12:25:16.210554+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.84% ± 0.36% (n=423). **Flat-stake profit per bet:** -1.23% ± 4.67% (n=863).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -248,14 +248,14 @@ By labels:
 
 ## Lucky_Picks (display only)
 
-Each run's six Lucky_Picks, graded as the master, from runs since 2026-12-09, each run under the rule it drew by (since 15 Dec 2026 lucky-picks-v4: research agreement first, by tier below; before it, six at random from the master). Display only: the master is unchanged.
+Each run's six Lucky_Picks, graded as the master, from runs since 2026-12-09, each run under the rule it drew by (since 15 Dec 2026 lucky-picks-v4 and v5: research agreement first, by tier below; before it, six at random from the master). Display only: the master is unchanged.
 
 | list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |
 |---|---|---|---|---|---|
 | Lucky_Picks | 59 | 79.7% | 69.5% | +1.65% ± 13.63% (n=59) | -1.48% ± 0.73% (n=57) |
 | master, same runs | 70 | 81.4% | 74.3% | +5.94% ± 12.49% (n=70) | -1.28% ± 0.59% (n=68) |
 
-### Lucky_Picks by tier (lucky-picks-v4, since 15 Dec 2026; report only)
+### Lucky_Picks by tier (lucky-picks-v4 and lucky-picks-v5, since 15 Dec 2026; report only)
 
 A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed). 0 graded "both agree" and 0 graded "cagey-backed" picks (review at 150 each).
 
