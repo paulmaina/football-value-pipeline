@@ -140,6 +140,30 @@ class RefitWorkflowTests(unittest.TestCase):
             self.assertEqual((item['key'], item['data']['outcome'], item['data']['origin']),
                              (f'refit:{fit}', ma.SKIPPED, '2026-11-16'))
 
+    def test_a_run_before_the_results_are_settled_stops_before_building(self):
+        # 14 Dec 2026, run 49231625222: started at 07:00 UTC, built both fits for 87 minutes, then was refused.
+        early, noon, late = (pd.Timestamp(f'2026-11-16 {hour}:00') for hour in ('07', '12', '18'))
+        for name, fit, domestic, european, builds in (
+                ('build_research_c6_fits', 'C6', early, late, False), ('build_research_c6_fits', 'C6', noon, early, True),
+                ('build_research_ce3n_fits', 'CE3n', early, late, False),
+                ('build_research_ce3n_fits', 'CE3n', late, early, False),
+                ('build_research_ce3n_fits', 'CE3n', noon, noon, True)):
+            with self.subTest(fit=fit, domestic=domestic, european=european):
+                b = script(name)
+                shared = getattr(b, 'c6b', b)
+                self.log.unlink(missing_ok=True)
+                with mock.patch.object(shared, 'results_known_through', return_value=domestic), \
+                        mock.patch.object(shared, 'live_seasons', return_value=['2627']), \
+                        mock.patch.object(b, 'european_known_through', return_value=european, create=True), \
+                        mock.patch.object(b, 'build', side_effect=RuntimeError('build reached')) as build, \
+                        self.assertRaisesRegex(*((RuntimeError, 'build reached') if builds else
+                                                 (ValueError, 'checked 12 hours after 2026-11-16'))):
+                    self.run_main(b, ['--scheduled', '--publish', '--today', '2026-11-16'])
+                self.assertEqual(build.called, builds)
+                item, = ma.read(self.log)
+                self.assertEqual((item['key'], item['data']['outcome']),
+                                 (f'refit:{fit}', ma.FAILED if builds else ma.SKIPPED))
+
     def test_an_unchanged_window_is_skipped_with_its_reason_in_its_own_commit(self):
         b = script('build_research_c6_fits')
         data = live_c6(['2026-11-02', '2026-11-16'])
