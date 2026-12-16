@@ -290,25 +290,26 @@ class WorkbookSheetTests(unittest.TestCase):
         import excel_book as xb
         import performance_report_layout as layout
         path = layout.write(root, root / 'readable' / layout.REPORT_NAME, {})
-        return ' | '.join(str(v) for v in xb.read_workbook(path)['cells']['CLV'].values())
+        return ' | '.join(str(v) for v in xb.read_workbook(path)['cells']['Technical'].values())
 
     def test_sheet_from_report_and_placeholder(self):
-        from performance_report_layout import clv_reading
+        from performance_report_technical import clv_reading
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.assertIn('No candidate CLV report yet', self.clv_sheet_text(root))
-            rows = [{**decision('Home win', 2.1, 'Pinnacle', evaluated=f'2026-10-1{i}T10:00:00+00:00',
+            rows = [{**decision('Asian Handicap Home -0.50', 2.1, 'Pinnacle', evaluated=f'2026-10-1{i}T10:00:00+00:00',
                                 market_probability=0.5, raw_dc_probability=0.55),
                      'home_team': f'Home{i}', 'kickoff_utc': f'2026-10-1{i}T16:30:00+00:00'} for i in range(3)]
-            observations = [observation(f'2026-10-1{i}T16:26:00+00:00', [quote('pinnacle', 'home', 2.0, 0.5)],
+            observations = [observation(f'2026-10-1{i}T16:26:00+00:00', [quote('pinnacle', 'Asian Handicap Home -0.50', 2.0),
+                                                                                quote('pinnacle', 'Asian Handicap Away +0.50', 1.9)],
                                         {**FIXTURE, 'home_team': f'Home{i}', 'kickoff_utc': f'2026-10-1{i}T16:30:00+00:00'})
                             for i in range(3)]
             write_root(root, observations, [rows])
             clv_report.build_report(root)
             text = self.clv_sheet_text(root)
             self.assertNotIn('No candidate CLV report yet', text)
-            for expected in ('All priced candidates', 'Shortlisted picks', 'By market and entry bookmaker', 'Pinnacle',
-                             'Small sample', 'Master picks since the start'):
+            for expected in ('Every priced Asian handicap candidate, by entry bookmaker', 'Pinnacle', 'Small sample',
+                             'Master, since start', 'Lucky_Picks, last 7 days'):
                 self.assertIn(expected, text)
         self.assertEqual([clv_reading(n, t) for n, t in ((10, 5), (40, 2.5), (40, -3), (40, 0.5), (40, None))],
                          ['Small sample', 'Positive (t >= 2)', 'Negative (t <= -2)',
@@ -363,5 +364,5 @@ class EvidenceRegressionTests(unittest.TestCase):
         self.assertEqual(repeated['independent_fixtures'], 6)
         self.assertAlmostEqual(original['standard_error'], repeated['standard_error'])
         self.assertAlmostEqual(original['t_stat'], repeated['t_stat'])
-        from performance_report_layout import clv_reading
+        from performance_report_technical import clv_reading
         self.assertEqual(clv_reading(repeated['independent_fixtures'], repeated['t_stat']), 'Small sample')

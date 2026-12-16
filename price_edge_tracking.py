@@ -1372,6 +1372,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     # Pinnacle's close on the same line (closing collector, then line history); its own files in
     # performance/clv_scoreboard/. Lucky_Picks and the master carry their Lucky groups for the Lucky section.
     lucky_tagged, master_tagged = lucky_review.tagged(lucky, new_master)
+    # The performance workbook's own totals (picks since its tracking start, and of the last 7 days): aggregates, like
+    # every group, so a pick inside a locked holdout is never shown by itself.
+    from performance_report_data import tag_closing_groups
+    lucky_tagged, master_tagged = tag_closing_groups(root, clock, lucky_tagged, master_tagged)
     scoreboard = clv_scoreboard_summary(root, archive, observations, {
         'master': master_tagged, 'cagey tier': tier, 'research list': graded, 'Lucky_Picks': lucky_tagged}, clock)
     summary = {

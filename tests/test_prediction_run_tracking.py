@@ -67,12 +67,12 @@ class PredictionRunTrackingTests(OfflineQuotePolicyTestCase):
             self.assertEqual(len(history),3)
             self.assertEqual(history.offered_decimal_odds.tolist(),[1.5,3.,1.8])
             self.assertEqual(metrics['shortlist_run_history']['total'],3)
-            # The workbook reports the master lists from their release on (no master run here); the run history
+            # The workbook starts with the first run after its tracking start (none here); the run history
             # stays in shortlist_run_history.csv and the Markdown report.
             book=read_workbook(root/'readable'/REPORT_NAME)
             self.assertNotIn('Run Tracking',book['sheets'])
-            self.assertIn('has not started yet',named_value(book,'master_tracking_start'))
-            self.assertEqual(named_value(book,'new_master_picks'),0)
+            self.assertIn('has not started yet',named_value(book,'tracking_start'))
+            self.assertEqual(named_value(book,'master_graded'),0)
             report=(root/'performance/README.md').read_text()
             self.assertIn('Latest selections by prediction run',report)
             self.assertIn('First-prediction reference',report)

@@ -59,9 +59,9 @@ class ConfigTest(unittest.TestCase):
         self.assertFalse(ms.recorded_ah_only(None))
 
     def test_the_performance_workbook_names_it(self):
-        import performance_report_layout as layout
+        from performance_report_technical import release_status
         with tempfile.TemporaryDirectory() as tmp, switched('previous'):
-            self.assertTrue(layout.release_status(Path(tmp), 'master').startswith(
+            self.assertTrue(release_status(Path(tmp), 'master').startswith(
                 'Live (previous master on Asian handicap lines only, the only master list; no shadow)'))
 
 

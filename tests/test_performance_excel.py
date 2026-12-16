@@ -4,12 +4,14 @@ import copy
 import tempfile
 from pathlib import Path
 import unittest
+from unittest import mock
 from zipfile import ZipFile
 
 import excel_book as xb
 from performance_excel import REPORT_NAME, export_existing, prepared_rows, summarize, write_workbook
 from performance_tracking import report, score_shortlist
-from excel_fixtures import post_release_root
+from excel_fixtures import post_release_root, workbook_config
+import performance_report_data
 
 
 def selection(key, status='WON', p=.8, odds=2.5, tier='STRICT'):
@@ -27,6 +29,10 @@ class ExcelReportTests(OfflineQuotePolicyTestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        config = workbook_config(self.root / 'performance_workbook_config.json')
+        patcher = mock.patch.object(performance_report_data, 'CONFIG', config)
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_ledger_win_rate_roi_and_brier_exclude_pending_and_missing_prices(self):
         rows = [selection('a'), selection('b', 'LOST', .7, 1.5),
@@ -89,7 +95,8 @@ class ExcelReportTests(OfflineQuotePolicyTestCase):
         health = json.loads((root / 'performance' / 'pipeline_health.json').read_text(encoding='utf-8'))
         health['forecast_freshness']['generated_at_utc'] = '2026-11-25T06:00:00+00:00'
         path = add_health_sheet(root, health)
-        self.assertIn('Wed 25 Nov 2026 09:00 EAT', xb.read_workbook(path)['cells']['Dashboard'].values())
+        technical = xb.read_workbook(path)['cells']['Technical'].values()
+        self.assertTrue(any(str(v).startswith('Wed 25 Nov 2026 09:00 EAT') for v in technical))
 
     def test_shortlist_brier_uses_reported_adjusted_probability(self):
         row = selection('a', p=.95)

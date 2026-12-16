@@ -61,19 +61,42 @@ league. The master tabs read the run bundle's raw master files: tier, cagey and
 research no-loss chances, the research gap, labels, a short inspection note for
 flagged picks, list overlap, quote time and a re-check reminder.
 
-`football_performance_report.xlsx` (`performance_report_layout.py`): Dashboard,
-Picks & Results, Weekly Trends, Breakdowns, Calibration, CLV, Model Monitoring and
-Guide. Master tracking starts afresh at the first forecast run after the new master
-went live (14 Nov 2026); earlier graded data stays in the repository but is not
-shown. The Dashboard puts the live and old master side by side, the rollback checks
-and data health (last forecast run, Odds API credits, warnings, training freshness).
-Model Monitoring shows the new master's rollback rule, research v5 vs v4, CE3n vs
-CE (research v6, UCL/UEL, by competition) and the home-favourite check. Each
-release's status comes from its live switch when the workbook is built
-(`master_shortlist_config.json` live, `research_config.json` live.domestic and
-live.european): "Live (...)" with the rollback check's state, or "monitoring data
-not available yet" with the reason, or "Rolled back to ..." with the date of the
-first forecast run after the switch.
+`football_performance_report.xlsx` (`performance_report_layout.py`) answers "how are
+the picks doing?" for the live master and Lucky_Picks, side by side, on Asian
+handicap picks only:
+
+| Sheet | What it shows |
+| --- | --- |
+| Dashboard | Per list: a one-line verdict ("Too early to judge (34 graded; needs about 150)"), graded picks, won / refunded / lost, no-loss rate against predicted, units and return per bet (1-unit stakes at the Pinnacle price), raw CLV and the current run of wins or losses, since tracking started and for the last 7 days; then how close each review (LUCKY PLUS-LINE, LUCKY TIER, HEADS-UP, CHAMPIONSHIP) is to being due |
+| Picks & Results | Every pick, newest kickoff first; the same bet at the same price on both lists is one row |
+| Losses | Every lost and half-lost pick with its goal margin and a plain reason, and the losses by reason and line group |
+| Weekly | Per week and list: graded, won / refunded / lost, units, return per bet, and a running-total chart |
+| Breakdowns | By line group, exact line, price, league, Lucky draw group, master tier and Heads-up, with 95% ranges; a group under 30 graded picks is grey and marked "too few to judge" |
+| My Bets | How to record the bets you place; your own private copy shows them (below) |
+| Technical | Calibration, closing prices, model monitoring, data health and model activity |
+| Guide | What the words mean |
+
+**Tracking start.** The workbook shows the picks of forecast runs from the first
+one generated at or after `tracking_from_utc` in `performance_workbook_config.json`
+(16 Dec 2026); until that run exists every sheet says tracking has not started.
+Earlier picks stay in the graded files, the weekly report and the studies. The same
+file holds the two thresholds (150 graded picks for a verdict, 30 for a group).
+
+**Raw CLV.** The review writes the totals of the picks shown here with the CLV
+scoreboard's other groups. A pick in a locked test period has no CLV of its own
+("in totals only"), as in every other report.
+
+**My Bets is private.** This workbook is committed to a public repository, so it
+never holds a placed bet (`workflow_checks.py reports` refuses one that does). With
+a ledger (`bet_ledger.py`, `docs/recommendation-and-bet-tracking.md`),
+`python performance_excel.py --my-bets` saves the same workbook with My Bets filled
+in to the git-ignored `football_output_v2/.football_bets/`.
+
+On the Technical sheet each release's status comes from its live switch when the
+workbook is built (`master_shortlist_config.json` live, `research_config.json`
+live.domestic and live.european): "Live (...)" with the rollback check's state, or
+"monitoring data not available yet" with the reason, or "Rolled back to ..." with
+the date of the first forecast run after the switch.
 
 The layout refreshes with the existing formatter and forward-review workflow.
 No new command, API request or dependency is required. Close the workbook in

@@ -1,7 +1,6 @@
 """The model activity log (model_activity.py): append-only writes, each writer's lines (refit workflow, forecast
-runs, weekly report, backfill), and its display in football_performance_report.xlsx (Model Activity tab, Dashboard
-items, Model Monitoring's CE3n-by-competition and UCL live check sections), with every existing sheet unchanged
-apart from these additions."""
+runs, weekly report, backfill), and its display on the Technical sheet of football_performance_report.xlsx (the
+summary, the log itself, CE3n by competition and the UCL live check)."""
 from __future__ import annotations
 
 import csv
@@ -20,12 +19,12 @@ import pandas as pd
 
 import excel_book as xb
 import model_activity as ma
+import performance_report_data as data
 import performance_report_layout as layout
 from excel_fixtures import post_release_root
-from test_performance_report_layout import CE3N, CE3N_EMPTY, table
+from test_performance_report_layout import CE3N, CE3N_EMPTY, sheet_xml, table_under
 
 REPO = Path(__file__).resolve().parents[1]
-GOLDEN = Path(__file__).with_name('fixtures') / 'performance_workbook_before_activity.json'
 NL = '\n'
 STATE = {'master_live': 'new', 'research_domestic': 'v5', 'research_european': 'v6',
          'master_config_version': 'master-profit-15-pinnacle-markets-v9',
@@ -522,15 +521,15 @@ class WorkbookCase(unittest.TestCase):
         self.root = post_release_root(Path(self.tmp.name) / 'out', ce3n=self.ce3n)
         if self.research_extra:
             path = self.root / 'performance' / 'research_v5_monitoring.json'
-            data = json.loads(path.read_text(encoding='utf-8'))
-            path.write_text(json.dumps({**data, **self.research_extra}), encoding='utf-8')
+            found = json.loads(path.read_text(encoding='utf-8'))
+            path.write_text(json.dumps({**found, **self.research_extra}), encoding='utf-8')
         configs = Path(self.tmp.name)
         master, research_cfg = configs / 'master_shortlist_config.json', configs / 'research_config.json'
         master.write_text(json.dumps({'version': STATE['master_config_version'], 'live': 'new'}), encoding='utf-8')
         research_cfg.write_text(json.dumps({'version': STATE['research_config_version'],
                                             'live': {'domestic': 'v5', 'european': 'v6'}}), encoding='utf-8')
         for name, path in (('MASTER_CONFIG', master), ('RESEARCH_CONFIG', research_cfg)):
-            patcher = mock.patch.object(layout, name, path)
+            patcher = mock.patch.object(data, name, path)
             patcher.start()
             self.addCleanup(patcher.stop)
         if self.activity:
@@ -555,11 +554,22 @@ class WorkbookCase(unittest.TestCase):
     def named(self, name):
         return xb.named_value(self.book, name)
 
+    def status(self, name):
+        """The summary cell's first line; its detail is on the lines below."""
+        return self.named(name).split(NL)[0]
+
+    @property
+    def technical(self):
+        return ' | '.join(str(v) for v in self.book['cells']['Technical'].values())
+
+    def log(self):
+        return table_under(self.book, 'Technical', 'Model activity, newest first')
+
 
 class ActivityTabTests(WorkbookCase):
     def test_newest_first_with_the_five_columns(self):
-        headers, rows = table(self.book, 'Model Activity')
-        self.assertEqual(headers, ['Date (EAT)', 'Event', 'Model or list', 'Outcome or status', 'Details'])
+        headers, rows = self.log()
+        self.assertEqual(headers, ['Outcome or status', 'Details', 'Date (EAT)', 'Event', 'Model or list'])
         self.assertEqual(len(rows), 6 + 2 + 1 + 3)  # backfilled releases/switches, refits, stale, review lines
         times = [r['Date (EAT)'] for r in rows]
         self.assertEqual(times, sorted(times, reverse=True))
@@ -572,9 +582,8 @@ class ActivityTabTests(WorkbookCase):
         self.assertAlmostEqual(c6['Date (EAT)'], xb.excel_time('2026-11-16T17:20:00Z'))
 
     def test_conditional_formatting_and_filters(self):
-        index = self.book['sheets'].index('Model Activity') + 1
+        xml = sheet_xml(self.path, self.book, 'Technical')
         with ZipFile(self.path) as archive:
-            xml = archive.read(f'xl/worksheets/sheet{index}.xml').decode('utf-8')
             tables = [archive.read(n).decode('utf-8') for n in archive.namelist() if n.startswith('xl/tables/')]
         for text in ('ROLLBACK TRIGGERED', 'COMPETITION WARNING', 'FAILED', 'STALE FIT WARNING STARTED',
                      'RELEASED', 'PUBLISHED'):
@@ -582,33 +591,30 @@ class ActivityTabTests(WorkbookCase):
         self.assertEqual(xml.count('<conditionalFormatting'), xml.count('</conditionalFormatting>'))
         self.assertTrue(any('Outcome or status' in t and 'autoFilter' in t for t in tables))
 
-    def test_dashboard_items(self):
-        self.assertEqual(self.named('last_c6_refit'), ma.PUBLISHED)
-        self.assertEqual(self.named('last_ce3n_refit'), 'FAILED: RuntimeError: push rejected')
-        self.assertEqual(self.named('stale_fit_warning'), 'ACTIVE: CE3n')
-        self.assertEqual(self.named('switch_settings'),
+    def test_summary(self):
+        self.assertEqual(self.status('last_c6_refit'), ma.PUBLISHED)
+        self.assertEqual(self.status('last_ce3n_refit'), 'FAILED: RuntimeError: push rejected')
+        self.assertEqual(self.status('stale_fit_warning'), 'ACTIVE: CE3n')
+        self.assertEqual(self.status('switch_settings'),
                          'master live "new", research domestic "v5", research UCL/UEL "v6", '
                          'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D", totals-line fallback on')
-        self.assertEqual(self.named('last_switch_change'), 'Sun 15 Nov 2026 14:44 EAT')
-        dash = json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False)
+        self.assertEqual(self.status('last_switch_change'), 'Sun 15 Nov 2026 14:44 EAT')
         for text in ('Research v6 (CE3n) rollback status', 'Live (research v6) - not yet eligible',
-                     'CE3n COMPETITION WARNING (UCL)', 'Last rollback check logged Mon 23 Nov 2026 10:30 EAT',
-                     'Model Activity'):
-            self.assertIn(text, dash)
+                     'CE3n COMPETITION WARNING (UCL)', 'Last rollback check logged Mon 23 Nov 2026 10:30 EAT'):
+            self.assertIn(text, self.technical)
 
 
 class NoActivityTests(WorkbookCase):
     activity = False
 
     def test_empty_log_is_not_assessed_never_none(self):
-        _, rows = table(self.book, 'Model Activity')
-        self.assertTrue(rows[0]['Date (EAT)'].startswith('No model activity recorded yet'))
-        self.assertEqual(self.named('last_c6_refit'), 'not assessed yet (no C6 refit in the activity log)')
-        self.assertEqual(self.named('last_ce3n_refit'), 'not assessed yet (no CE3n refit in the activity log)')
-        self.assertEqual(self.named('stale_fit_warning'), 'not assessed yet')
-        self.assertIn('C6: not assessed yet (no archived forecast run yet)',
-                      json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False))
-        self.assertEqual(self.named('last_switch_change'), 'not assessed yet (no switch state in the activity log)')
+        _, rows = self.log()
+        self.assertTrue(rows[0]['Outcome or status'].startswith('No model activity recorded yet'))
+        self.assertEqual(self.status('last_c6_refit'), 'not assessed yet (no C6 refit in the activity log)')
+        self.assertEqual(self.status('last_ce3n_refit'), 'not assessed yet (no CE3n refit in the activity log)')
+        self.assertEqual(self.status('stale_fit_warning'), 'not assessed yet')
+        self.assertIn('C6: not assessed yet (no archived forecast run yet)', self.technical)
+        self.assertEqual(self.status('last_switch_change'), 'not assessed yet (no switch state in the activity log)')
 
 
 class IncompleteActivityTests(WorkbookCase):
@@ -620,14 +626,14 @@ class IncompleteActivityTests(WorkbookCase):
             handle.write('{"torn":')
 
     def test_missing_kinds_are_not_assessed(self):
-        _, rows = table(self.book, 'Model Activity')
+        _, rows = self.log()
         self.assertEqual([r['Event'] for r in rows], [ma.RELEASE] * 3)
         self.assertTrue(self.named('last_c6_refit').startswith('not assessed yet'))
         self.assertTrue(self.named('last_switch_change').startswith('not assessed yet'))
-        self.assertEqual(self.named('switch_settings'),
+        self.assertEqual(self.status('switch_settings'),
                          'master live "new", research domestic "v5", research UCL/UEL "v6", '
                          'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D", totals-line fallback on')
-        self.assertIn('No rollback check logged yet.', json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False))
+        self.assertIn('No rollback check logged yet.', self.technical)
 
 
 class MissingCE3nFiguresTests(WorkbookCase):
@@ -637,23 +643,23 @@ class MissingCE3nFiguresTests(WorkbookCase):
 
     def test_competitions_rollback_and_ucl_check_are_not_assessed(self):
         why = 'performance/research_v5_monitoring.json has no "ce3n" entry yet'
-        self.assertEqual(self.named('competition_warnings'), f'not assessed yet ({why})')
+        self.assertEqual(self.status('competition_warnings'), f'not assessed yet ({why})')
         self.assertEqual(self.named('ce3n_competition_warning'), f'not assessed yet ({why})')
-        self.assertEqual(self.named('ucl_live_check'),
+        self.assertEqual(self.status('ucl_live_check'),
                          'not assessed yet (no forecast run with a UCL fixture under research v6 yet)')
-        dashboard = self.book['cells']['Dashboard']
-        self.assertIn(f'not assessed yet ({why})', dashboard.values())  # the v6 rollback status, not "none"
-        self.assertIn(f'not assessed yet ({why})', self.book['cells']['Model Monitoring'].values())
+        _, rows = table_under(self.book, 'Technical', 'Model activity summary')
+        v6 = next(r['What it shows'] for r in rows if r['Item'] == 'Research v6 (CE3n) rollback status')
+        self.assertTrue(v6.startswith(f'not assessed yet ({why})'), v6)  # not "none"
 
 
 class NoGradedEuropeanMatchesTests(WorkbookCase):
     ce3n = CE3N_EMPTY
 
     def test_zero_matches_is_not_assessed_not_none(self):
-        self.assertEqual(self.named('competition_warnings'), 'not assessed yet')
-        dash = json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False)
-        self.assertIn('UCL: not assessed yet (no graded UCL matches under research v6 yet); UEL: not assessed yet', dash)
-        self.assertIn('not assessed yet (no graded European (UCL/UEL) matches under research v6 yet)', dash)
+        self.assertEqual(self.status('competition_warnings'), 'not assessed yet')
+        self.assertIn('UCL: not assessed yet (no graded UCL matches under research v6 yet); UEL: not assessed yet',
+                      self.technical)
+        self.assertIn('not assessed yet (no graded European (UCL/UEL) matches under research v6 yet)', self.technical)
 
 
 class StaleFromLatestRunTests(WorkbookCase):
@@ -683,7 +689,7 @@ class StaleFromLatestRunTests(WorkbookCase):
             super().setUp()
 
     def test_stale_status(self):
-        self.assertEqual(self.named('stale_fit_warning'), self.expected)
+        self.assertEqual(self.status('stale_fit_warning'), self.expected)
 
 
 class StaleCheckedTests(StaleFromLatestRunTests):
@@ -693,7 +699,7 @@ class StaleCheckedTests(StaleFromLatestRunTests):
 
     def test_detail(self):
         self.assertIn('C6: none (1 forecasts of the run of Mon 23 Nov 2026 09:00 EAT used the current window from '
-                      '2026-11-16)', json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False))
+                      '2026-11-16)', self.technical)
 
 
 class StaleActiveTests(StaleFromLatestRunTests):
@@ -709,31 +715,26 @@ class MonitoringAdditionTests(WorkbookCase):
                                                    'problems': ['mapping: home side has no European training name']}]}}
 
     def competition_table(self):
-        cells = self.book['cells']['Model Monitoring']
-        row = next(int(a[1:]) for a, v in cells.items() if a.startswith('A')
-                   and v == 'CE3n vs CE by competition (research v6): UCL and UEL')
-        headers, rows = table(self.book, 'Model Monitoring', row + 1)
-        return headers, rows[:2]  # the note under the table follows the two competitions
+        return table_under(self.book, 'Technical', 'CE3n vs CE by competition (research v6): UCL and UEL', 2)
 
     def test_competition_table_warning_and_ucl_check(self):
         headers, rows = self.competition_table()
-        self.assertEqual(headers, ['Competition', 'Graded matches', 'Weeks', 'CE3n − CE log loss (AH all)',
+        self.assertEqual(headers, ['Competition', 'Warning', 'Graded matches', 'Weeks', 'CE3n − CE log loss',
                                    '95% interval', 'CE3n home slope', 'CE3n away slope', 'CE home slope',
-                                   'CE away slope', 'Warning'])
+                                   'CE away slope'])
         ucl, uel = rows
         self.assertEqual((ucl['Competition'], ucl['Graded matches'], ucl['Weeks']), ('UCL', 24, 2))
-        self.assertAlmostEqual(ucl['CE3n − CE log loss (AH all)'], 0.0031)
+        self.assertAlmostEqual(ucl['CE3n − CE log loss'], 0.0031)
         self.assertEqual(ucl['95% interval'], '+0.00040 to +0.00600')
         self.assertAlmostEqual(ucl['CE3n home slope'], 0.88)
-        self.assertEqual(ucl['CE3n away slope'], 'not computed yet')
+        self.assertEqual(ucl['CE3n away slope'], 'not computed')
         self.assertEqual(ucl['Warning'], 'CE3n COMPETITION WARNING (UCL)')
         self.assertEqual(uel['Warning'], 'none (16 graded UEL matches checked)')
         self.assertEqual(self.named('ce3n_competition_warning'), 'CE3n COMPETITION WARNING (UCL)')
         self.assertEqual(self.named('ucl_live_check_status'),
                          'FAILED: mapping: home side has no European training name')
-        self.assertEqual(self.named('ucl_live_check'), 'FAILED: mapping: home side has no European training name')
-        self.assertIn('failed: 8 UCL fixtures (mapping: home side has no European training name)',
-                      json.dumps(self.book['cells']['Model Monitoring'], ensure_ascii=False))
+        self.assertEqual(self.status('ucl_live_check'), 'FAILED: mapping: home side has no European training name')
+        self.assertIn('failed: 8 UCL fixtures (mapping: home side has no European training name)', self.technical)
 
 
 class RealShapedCE3nTests(MonitoringAdditionTests):
@@ -754,7 +755,7 @@ class RealShapedCE3nTests(MonitoringAdditionTests):
             self.assertEqual(row['Graded matches'], part['matches'])
             self.assertEqual(row['Graded matches'], 20)
             self.assertEqual(row['Weeks'], part['weeks'])
-            self.assertAlmostEqual(row['CE3n − CE log loss (AH all)'], part['ce3n_minus_ce_log_loss'])
+            self.assertAlmostEqual(row['CE3n − CE log loss'], part['ce3n_minus_ce_log_loss'])
             low, high = part['interval_95']
             self.assertEqual(row['95% interval'], f'{low:+.5f} to {high:+.5f}')
             for name in ('CE3n', 'CE'):
@@ -766,47 +767,6 @@ class RealShapedCE3nTests(MonitoringAdditionTests):
                                                               '(8 UCL fixtures)')
         self.assertEqual(self.named('ce3n_status'), 'Live (research v6) - not yet eligible (40 of 150 graded matches · '
                                                     'weeks met (4))')
-
-
-class ExistingSheetsUnchangedTests(WorkbookCase):
-    """Every sheet main's layout wrote (golden copy: tests/fixtures/performance_workbook_before_activity.json, made by
-    performance_report_layout.py at 710381de6 on the same synthetic root) is unchanged, cell for cell, apart from
-    the additions: the Dashboard's model-activity block (and the Sheets links below it), Model Monitoring's new
-    sections (and the link below them) and the Guide's new rows (and the link below them)."""
-
-    def addition_row(self, sheet):
-        cells = self.book['cells'][sheet]
-        marks = {'Dashboard': 'Model activity: refits, stale fits, rollback checks and switches',
-                 'Model Monitoring': 'CE3n vs CE by competition (research v6): UCL and UEL',
-                 'Guide': 'Model Activity'}
-        if sheet not in marks:
-            return None
-        return min(int(''.join(ch for ch in a if ch.isdigit())) for a, v in cells.items()
-                   if a.startswith('A') and v == marks[sheet])
-
-    def test_old_cells_names_and_sheet_order(self):
-        golden = json.loads(GOLDEN.read_text(encoding='utf-8'))
-        self.assertEqual([s for s in self.book['sheets'] if s != 'Model Activity'], golden['sheets'])
-        self.assertEqual(self.book['sheets'].index('Model Activity'), self.book['sheets'].index('Model Monitoring') + 1)
-        for name, ref in golden['names'].items():
-            self.assertEqual(self.book['names'][name], ref, name)
-        for sheet, cells in golden['cells'].items():
-            new = self.book['cells'][sheet]
-            start = self.addition_row(sheet)
-            moved = []
-            for address, value in cells.items():
-                row = int(''.join(ch for ch in address if ch.isdigit()))
-                if start is not None and row >= start:
-                    moved.append(value)
-                    continue
-                self.assertEqual(new.get(address), value, f'{sheet}!{address}')
-            later = [v for a, v in new.items() if int(''.join(ch for ch in a if ch.isdigit())) >= (start or 0)]
-            for value in moved:  # what was below the addition point is still there, further down
-                self.assertIn(value, later, f'{sheet}: {value!r}')
-            if sheet == 'Dashboard':
-                self.assertTrue(all(isinstance(v, str) for v in moved))  # only the Sheets links moved
-            if sheet in ('Model Monitoring', 'Guide'):
-                self.assertEqual(moved, ['← Dashboard'])
 
 
 class AppendOnlyCheckTests(unittest.TestCase):
@@ -843,7 +803,7 @@ class AppendOnlyCheckTests(unittest.TestCase):
 
 
 class LayoutDocumentedTests(unittest.TestCase):
-    def test_reports_check_expects_the_new_sheet(self):
+    def test_reports_check_expects_the_same_sheets(self):
         import workflow_checks
         self.assertEqual(workflow_checks.REPORT_SHEETS, layout.SHEETS)
 

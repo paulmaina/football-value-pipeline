@@ -229,10 +229,9 @@ class DailyHealthTests(OfflineQuotePolicyTestCase):
             self.assertEqual(health['experimental_reports'], {})
             book = read_workbook(root/'readable'/REPORT_NAME)
             contents = [v for cells in book['cells'].values() for v in cells.values()]
-            # Data health is folded into the Dashboard (the Pipeline Health sheet was removed in the redesign).
-            dashboard = list(book['cells']['Dashboard'].values())
-            self.assertIn('Data health (folded in from Pipeline Health)', dashboard)
-            self.assertIn('Last forecast generated', dashboard)
+            technical = list(book['cells']['Technical'].values())
+            self.assertIn('Data health', technical)
+            self.assertIn('Last forecast generated', technical)
             self.assertNotIn('Pipeline Health', book['sheets'])
             # Retired: the EV sensitivity table left the workbook with its experiment.
             self.assertNotIn('EV sensitivity results', contents)
