@@ -572,25 +572,52 @@ class ReviewTest(unittest.TestCase):
             self.assertIn('review at 150 in each group', found['message'])
 
     def test_a_due_review_compares_the_masters_groups(self):
-        info, plus = self.by_line(0, 0, master=self.master(150, 150, before=40))
+        info, plus = self.by_line(0, 0, master=self.master(190, 190, before=40))
         self.assertTrue(plus['due'])
         self.assertFalse(info['due'])  # the tier review is a separate one
         no_loss, profit = plus['differences']['no_loss'], plus['differences']['profit']
-        self.assertAlmostEqual(no_loss['difference'], 0.10)  # plus minus other: 90% against 80%
-        self.assertAlmostEqual(profit['difference'], 0.15)
-        self.assertTrue(no_loss['low'] <= no_loss['difference'] <= no_loss['high'])
+        # The new picks only: the 40 oldest of each group hold its losses (19 and 38), so none is left to lose.
+        self.assertAlmostEqual(no_loss['difference'], 0.0)
+        self.assertAlmostEqual(profit['difference'], 0.0)
+        self.assertEqual((no_loss['n_first'], no_loss['n_second']), (150, 150))
+        every = plus['master_line_groups_all']
+        self.assertAlmostEqual(every['plus']['no_loss_rate'], 0.9)
+        self.assertAlmostEqual(every['other']['no_loss_rate'], 0.8)
         text = lr.alert({lr.KEY: info})
         self.assertEqual(len(text), 2)
         self.assertIn('LUCKY PLUS-LINE REVIEW DUE', text[0])
-        self.assertIn('150 graded plus-line and 150 graded other-line picks, 40 and 40 of them from runs before '
-                      '16 Dec 2026', text[0])
-        self.assertIn('Plus minus other: no-loss rate +10.0 points (95% interval', text[0])
+        self.assertIn('150 graded plus-line and 150 graded other-line picks from runs since 16 Dec 2026', text[0])
+        self.assertIn('Plus minus other: no-loss rate +0.0 points (95% interval', text[0])
         self.assertIn('Nothing switches automatically', text[0])
         self.assertFalse(plus['automatic_production_change'])
 
+    def test_the_difference_is_plus_minus_other(self):
+        _, plus = self.by_line(0, 0, master=self.master(150, 150))
+        no_loss, profit = plus['differences']['no_loss'], plus['differences']['profit']
+        self.assertAlmostEqual(no_loss['difference'], 0.10)  # 90% against 80%
+        self.assertAlmostEqual(profit['difference'], 0.15)
+        self.assertTrue(no_loss['low'] <= no_loss['difference'] <= no_loss['high'])
+
+    def test_picks_from_before_the_change_never_trigger_it(self):
+        for plus, other in ((300, 300), (150, 300), (300, 150)):  # 149 or fewer new picks in one group at least
+            info, found = self.by_line(0, 0, master=self.master(plus, other, before=151))
+            self.assertFalse(found['due'])
+            self.assertEqual(lr.alert({lr.KEY: info}), [])
+            self.assertEqual({k: v['graded'] for k, v in found['master_line_groups'].items()},
+                             {'plus': max(0, plus - 151), 'other': max(0, other - 151)})
+            self.assertEqual({k: v['graded'] for k, v in found['master_line_groups_all'].items()},
+                             {'plus': plus, 'other': other})
+
+    def test_a_run_generated_at_the_change_counts(self):
+        rows = [{**r, 'snapshot_generated_utc': when} for r, when in
+                zip(self.master(2, 0)[:2], ('2026-12-15T23:59:59Z', '2026-12-16T00:00:00Z'))]
+        _, plus = self.by_line(0, 0, master=rows)
+        self.assertEqual(plus['master_line_groups']['plus']['graded'], 1)
+        self.assertEqual(plus['master_line_groups_all']['plus']['graded'], 2)
+
     def test_the_masters_picks_by_line_group_with_intervals(self):
         block = {'n': 9, 'mean': 0.012, 'low': -0.01, 'high': 0.03}
-        info, plus = self.by_line(10, 5, {'groups': {'master: plus lines': {'raw_clv': block}}},
+        info, plus = self.by_line(10, 5, {'groups': {'master since the change: plus lines': {'raw_clv': block}}},
                                   self.master(20, 10))
         groups = plus['master_line_groups']
         self.assertEqual({k: v['graded'] for k, v in groups.items()}, {'plus': 20, 'other': 10})  # no home win
@@ -601,14 +628,18 @@ class ReviewTest(unittest.TestCase):
         text = '\n'.join(lr.lines({lr.KEY: info}))
         self.assertRegex(text, r'\| plus \| 20 \| 20 \| 90\.0% \([\d.]+ to [\d.]+\) \| 80\.0% \(\+10\.0\) \| \+35\.0% '
                                r'\([-+][\d.]+ to [-+][\d.]+\) \| \+1\.2% \(-1\.0 to \+3\.0\), n=9 \|')
-        self.assertLess(text.index('Lucky line group'), text.index("master's picks | drawn"))
-        self.assertLess(text.index("master's picks | drawn"), text.index('Lucky draw group'))
+        heads = ['| Lucky line group |', "| master's picks since 2026-12-16 |",
+                 "| master's picks, all history (includes the picks the rule was chosen on) |", '| Lucky draw group |']
+        places = [text.index(h) for h in heads]
+        self.assertEqual(places, sorted(places))
 
     def test_a_master_pick_can_carry_both_tags(self):
         lucky = pd.DataFrame(self.graded(1, lp.BOTH_AGREE))
         _, master = lr.tagged(lucky, pd.DataFrame(self.master(1, 1)))
-        self.assertEqual(master[lr.GROUP].iloc[0], ('master: plus lines', lr.OTHERS))
-        self.assertEqual(master[lr.GROUP].iloc[1], ('master: other lines', lr.OTHERS))
+        self.assertEqual(master[lr.GROUP].iloc[0], 
+                         ('master: plus lines', 'master since the change: plus lines', lr.OTHERS))
+        self.assertEqual(master[lr.GROUP].iloc[1], 
+                         ('master: other lines', 'master since the change: other lines', lr.OTHERS))
         self.assertEqual(master[lr.GROUP].iloc[2], (lr.OTHERS,))  # a home win
 
     def test_line_and_draw_groups_beside_the_tier_table(self):
