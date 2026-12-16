@@ -1427,7 +1427,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'lucky_picks': lucky_summary(lucky, new_master),
         # Lucky_Picks by tier (since 15 Dec 2026) and by line group and draw group (lucky-picks-v6, since 16 Dec 2026);
         # report only: LUCKY TIER REVIEW DUE at 150 graded picks in each of the first two tiers, LUCKY PLUS-LINE REVIEW
-        # DUE at 150 graded plus-line picks.
+        # DUE once the master has 150 graded picks on plus lines and 150 on other lines.
         lucky_review.KEY: lucky_review.review(lucky_tagged, master_tagged, scoreboard),
         # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),

@@ -544,21 +544,35 @@ class ReviewTest(unittest.TestCase):
         self.assertIn('Nothing switches automatically', text)
         self.assertFalse(info['automatic_production_change'])
 
-    def by_line(self, plus, other, scoreboard=None):
+    def by_line(self, plus, other, scoreboard=None, master=()):
         """Graded v6 picks: `plus` in Tier 1 plus (one in ten lost), `other` in Tier 1 other (one in five lost)."""
         mark = lambda rows, line: [{**r, 'lucky_line_group': line, 'lucky_draw_group': f'Tier 1 {line}'} for r in rows]
         rows = (mark(self.graded(plus, lp.BOTH_AGREE, losses=plus // 10), 'plus')
                 + mark(self.graded(other, lp.BOTH_AGREE, 1000, losses=other // 5), 'other')
                 + self.graded(3, lp.CAGEY_BACKED, 2000))  # drawn under v4 or v5: in the tier table only
-        info = lr.review(*lr.tagged(pd.DataFrame(rows), pd.DataFrame()), scoreboard)
+        info = lr.review(*lr.tagged(pd.DataFrame(rows), pd.DataFrame(list(master))), scoreboard)
         return info, info['plus_lines']
 
-    def test_the_plus_line_review_is_due_at_150_graded_plus_picks(self):
-        info, plus = self.by_line(149, 200)
-        self.assertFalse(plus['due'])
-        self.assertIsNone(plus['differences'])
-        self.assertEqual(lr.alert({lr.KEY: info}), [])
-        info, plus = self.by_line(150, 50)
+    def master(self, plus, other, before=0):
+        """Graded master picks on +0.25 (one in ten lost) and AH 0 / -0.25 (one in five lost), the first `before` of
+        each from a run before the change, and five home wins, which are in neither group."""
+        rows = []
+        for n, start, lines_, losses in ((plus, 3000, (0.25,), plus // 10), (other, 4000, (0.0, -0.25), other // 5)):
+            for i, r in enumerate(self.graded(n, None, start, losses)):
+                rows.append({**r, 'market': f'Asian Handicap Home {lines_[i % len(lines_)]:+.2f}',
+                             'snapshot_generated_utc': f"2026-12-{'14' if i < before else '17'}T06:00:00Z"})
+        return rows + [{**r, 'market': 'Home win'} for r in self.graded(5, None, 5000)]
+
+    def test_the_plus_line_review_waits_for_150_master_picks_in_each_group(self):
+        for plus, other in ((149, 200), (200, 149), (0, 0)):
+            info, found = self.by_line(200, 200, master=self.master(plus, other))  # Lucky picks never trigger it
+            self.assertFalse(found['due'])
+            self.assertIsNone(found['differences'])
+            self.assertEqual(lr.alert({lr.KEY: info}), [])
+            self.assertIn('review at 150 in each group', found['message'])
+
+    def test_a_due_review_compares_the_masters_groups(self):
+        info, plus = self.by_line(0, 0, master=self.master(150, 150, before=40))
         self.assertTrue(plus['due'])
         self.assertFalse(info['due'])  # the tier review is a separate one
         no_loss, profit = plus['differences']['no_loss'], plus['differences']['profit']
@@ -566,15 +580,36 @@ class ReviewTest(unittest.TestCase):
         self.assertAlmostEqual(profit['difference'], 0.15)
         self.assertTrue(no_loss['low'] <= no_loss['difference'] <= no_loss['high'])
         text = lr.alert({lr.KEY: info})
+        self.assertEqual(len(text), 2)
         self.assertIn('LUCKY PLUS-LINE REVIEW DUE', text[0])
+        self.assertIn('150 graded plus-line and 150 graded other-line picks, 40 and 40 of them from runs before '
+                      '16 Dec 2026', text[0])
         self.assertIn('Plus minus other: no-loss rate +10.0 points (95% interval', text[0])
         self.assertIn('Nothing switches automatically', text[0])
         self.assertFalse(plus['automatic_production_change'])
 
-    def test_a_due_review_without_other_lines_says_so(self):
-        info, plus = self.by_line(150, 0)
-        self.assertTrue(plus['due'])
-        self.assertIn('nothing to compare', lr.alert({lr.KEY: info})[0])
+    def test_the_masters_picks_by_line_group_with_intervals(self):
+        block = {'n': 9, 'mean': 0.012, 'low': -0.01, 'high': 0.03}
+        info, plus = self.by_line(10, 5, {'groups': {'master: plus lines': {'raw_clv': block}}},
+                                  self.master(20, 10))
+        groups = plus['master_line_groups']
+        self.assertEqual({k: v['graded'] for k, v in groups.items()}, {'plus': 20, 'other': 10})  # no home win
+        self.assertEqual({k: v['picks'] for k, v in plus['line_groups'].items()}, {'plus': 10, 'other': 5})
+        rate = groups['plus']['no_loss']
+        self.assertTrue(rate['low'] <= rate['mean'] <= rate['high'])
+        self.assertAlmostEqual(rate['mean'], 0.9)
+        text = '\n'.join(lr.lines({lr.KEY: info}))
+        self.assertRegex(text, r'\| plus \| 20 \| 20 \| 90\.0% \([\d.]+ to [\d.]+\) \| 80\.0% \(\+10\.0\) \| \+35\.0% '
+                               r'\([-+][\d.]+ to [-+][\d.]+\) \| \+1\.2% \(-1\.0 to \+3\.0\), n=9 \|')
+        self.assertLess(text.index('Lucky line group'), text.index("master's picks | drawn"))
+        self.assertLess(text.index("master's picks | drawn"), text.index('Lucky draw group'))
+
+    def test_a_master_pick_can_carry_both_tags(self):
+        lucky = pd.DataFrame(self.graded(1, lp.BOTH_AGREE))
+        _, master = lr.tagged(lucky, pd.DataFrame(self.master(1, 1)))
+        self.assertEqual(master[lr.GROUP].iloc[0], ('master: plus lines', lr.OTHERS))
+        self.assertEqual(master[lr.GROUP].iloc[1], ('master: other lines', lr.OTHERS))
+        self.assertEqual(master[lr.GROUP].iloc[2], (lr.OTHERS,))  # a home win
 
     def test_line_and_draw_groups_beside_the_tier_table(self):
         block = {'n': 3, 'mean': 0.012, 'low': None, 'high': None}
