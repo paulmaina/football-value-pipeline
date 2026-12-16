@@ -23,8 +23,8 @@ only: no odds, market fits or published grid reach the fits.
 The scheduled refresh (.github/workflows/research-c6-fits.yml) runs every day and builds whenever the committed
 fit lacks the window holding today (since 23 Nov 2026; before, only on the fold origin's own UTC day, so a run
 GitHub started after midnight missed the 16 Nov 2026 window). It publishes only if the training cache was checked at least 12 hours after
-the origin (so the weekend's results are in), the new file keeps every earlier window and it holds the
-window opening today. Any failure leaves the committed fit in place, and live forecasts warn that their fit
+the origin (so the weekend's results are in; since 15 Dec 2026 this is checked before building), the new file
+keeps every earlier window and it holds the window opening today. Any failure leaves the committed fit in place, and live forecasts warn that their fit
 is stale until a refresh succeeds.
 """
 from __future__ import annotations
@@ -146,6 +146,20 @@ def results_known_through(cfg, status_path=None):
             raise ValueError(f'No training refresh status for {league} {season}')
         times.append(stamp)
     return min(times)
+
+
+def require_settled(origin, known_through, fit, data):
+    """Raise before a publishing build whose window `validate` would refuse: `windows_out` leaves out a window whose
+    results were not checked SETTLE after its origin. On 14 Dec 2026 a 07:00 UTC run built both fits for 87 minutes
+    before it was refused."""
+    if origin + SETTLE <= known_through:
+        return
+    reason = (f'{origin.date()} window not built: the {data} was not checked 12 hours after {origin.date()} yet '
+              f'(checked through {known_through:%Y-%m-%d %H:%M} UTC)')
+    write_summary([f'### Live {fit} research fits: {origin.date()} window NOT refreshed', '', f'- {reason}',
+                   '- The committed fit stays in place; live forecasts warn that it is stale until a refresh succeeds '
+                   '(the next daily run builds it once the results are in).'])
+    raise ValueError(reason)
 
 
 def windows_out(windows, publishable):
@@ -417,6 +431,8 @@ def _refresh(args, cfg, origin):
     cfg['seasons'] = live_seasons(args.cache, cfg)
     known = (pd.Timestamp(args.known_through).tz_localize(None) if args.known_through
              else results_known_through(cfg))
+    if args.publish:
+        require_settled(origin, known, 'C6', 'training cache for every league')
     data = build(args.cache, cfg, 'live', args.workers, known)
     previous = json.loads(c6.FITS.read_text(encoding='utf-8')) if c6.FITS.exists() else None
     if not getattr(args, 'rebuild_windows', False):

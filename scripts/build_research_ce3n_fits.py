@@ -493,6 +493,8 @@ def _refresh(args, cfg, origin):
         known = pd.Timestamp(args.known_through).tz_localize(None)
     else:
         known = min(c6b.results_known_through(cfg), european_known_through(args.cache))
+    if args.publish:
+        c6b.require_settled(origin, known, 'CE3n', 'training data for every league and competition')
     data = build(args.cache, cfg, 'live', args.workers, known)
     previous = json.loads(ce3n.FITS.read_text(encoding='utf-8')) if ce3n.FITS.exists() else None
     if not getattr(args, 'rebuild_windows', False):

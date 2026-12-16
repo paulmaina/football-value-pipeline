@@ -94,7 +94,7 @@ def publish(repo: Path, *, remote: str = "origin", branch: str = "main",
                 latest = git(repo, "rev-parse", "FETCH_HEAD").stdout.strip()
                 if latest == base:
                     raise RuntimeError("Report push failed without a concurrent update: " + result.stderr)
-                print("Main advanced; regenerating reports from the new head.")
+                print("Main advanced; regenerating reports from the new head.", flush=True)
             finally:
                 git(repo, "worktree", "remove", "--force", str(work))
     raise RuntimeError(f"Main kept advancing; report publishing stopped after {attempts} attempts")
