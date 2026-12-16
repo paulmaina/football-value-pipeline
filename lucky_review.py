@@ -9,14 +9,17 @@ ranked by), the flat-stake return per bet at the recorded Pinnacle price, and ra
 from the CLV scoreboard (clv_scoreboard `groups`).
 
 Once "both agree" and "cagey-backed" each have `graded_picks_per_tier` graded picks (lucky_picks_config.json
-tiers.review, 150), the report says LUCKY TIER REVIEW DUE at the top, with "both agree" minus "cagey-backed" in no-loss rate and in
-return and their 95% intervals (whole kickoff weeks resampled).
+tiers.review, 150), the report says LUCKY TIER REVIEW DUE at the top, with "both agree" minus "cagey-backed" in
+no-loss rate and in return and their 95% intervals (whole kickoff weeks resampled).
 
 The picks drawn under lucky-picks-v6 (the rows that carry lucky_line_group) are also graded, with the same figures, by
 line group ("plus": the backed team's line is +0.25 or above; "other": AH 0 and minus lines) and by draw group
-("Tier 1 plus" and so on). Once `graded_plus_picks` plus-line picks are graded (tiers.line_order.review, 150), the
-report says LUCKY PLUS-LINE REVIEW DUE at the top, with plus minus other in no-loss rate and in return and their
-intervals. Nothing reads any of it to decide and nothing switches automatically.
+("Tier 1 plus" and so on). Beside them stand all the master's graded Asian handicap picks by line group, with 95%
+intervals (earlier masters' home win, away win, 1X and X2 picks are in neither group). The master is not chosen by line
+group, so it decides when the review is due: once it has `graded_master_picks_per_group` graded picks in each group
+(tiers.line_order.review, 150), the report says LUCKY PLUS-LINE REVIEW DUE at the top, with the master's plus minus
+other in no-loss rate and in return and their intervals, and how many of those picks come from runs before the change
+(the evidence it was chosen on). Nothing reads any of it to decide and nothing switches automatically.
 """
 from __future__ import annotations
 
@@ -42,10 +45,15 @@ def _line_tag(line_group: str) -> str:
     return _tag(f'{line_group} lines')
 
 
+def _master_tag(line_group: str) -> str:
+    return f'master: {line_group} lines'
+
+
 def tagged(lucky: pd.DataFrame, master: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Copies of the graded Lucky_Picks and master picks with GROUP: a tiered Lucky pick's tier and, since
-    lucky-picks-v6, its line group and draw group; a master pick from a run since the first tiered one that is no
-    tiered Lucky pick's match, OTHERS; every other row None. The graded frames, and so their files, are unchanged."""
+    lucky-picks-v6, its line group and draw group; an Asian handicap master pick's line group, and OTHERS for a
+    master pick from a run since the first tiered one that is no tiered Lucky pick's match; every other row None. The
+    graded frames, and so their files, are unchanged."""
     from performance_tracking import fixture_key, utc
     lucky, master = lucky.copy(), master.copy()
     marks = (('lucky_tier', _tag), ('lucky_line_group', _line_tag), ('lucky_draw_group', _tag))
@@ -60,8 +68,11 @@ def tagged(lucky: pd.DataFrame, master: pd.DataFrame) -> Tuple[pd.DataFrame, pd.
     def other(row: Mapping) -> bool:
         generated = utc(row.get('snapshot_generated_utc'))
         return start is not None and generated is not None and generated >= start and fixture_key(row) not in drawn
-    master[GROUP] = pd.Series([(OTHERS,) if other(r) else None for r in master.to_dict('records')],
-                              index=master.index, dtype=object)
+
+    def master_tags(row: Mapping) -> Optional[tuple]:
+        line = lucky_picks.line_group(row)
+        return ((_master_tag(line),) if line else ()) + ((OTHERS,) if other(row) else ()) or None
+    master[GROUP] = pd.Series([master_tags(r) for r in master.to_dict('records')], index=master.index, dtype=object)
     return lucky, master
 
 
@@ -108,29 +119,41 @@ def review(lucky: pd.DataFrame, master: pd.DataFrame, scoreboard: Optional[Mappi
            'due': due, 'differences': differences, 'message': _message(groups, need, differences),
            'automatic_production_change': False}
     if config['tiers'].get('line_order'):
-        out['plus_lines'] = plus_review(graded_by, config['tiers']['line_order'])
+        order = config['tiers']['line_order']
+        rows = {name: part(master, _master_tag(name)) for name in lucky_picks.LINE_GROUPS}
+        out['plus_lines'] = {'version': order['version'],
+                             'line_groups': graded_by(lucky_picks.LINE_GROUPS, _line_tag)[1],
+                             'draw_groups': graded_by(order[lucky_picks.ORDER], _tag)[1],
+                             **plus_review(rows, {name: closes.get(_master_tag(name)) for name in rows}, order)}
     return out
 
 
-def plus_review(graded_by, order: Mapping) -> dict:
-    """The lucky-picks-v6 picks by line group and draw group, and plus minus other once enough plus picks are graded."""
-    need = int(order['review']['graded_plus_picks'])
+def plus_review(rows: Mapping[str, pd.DataFrame], closes: Mapping, order: Mapping) -> dict:
+    """The master's picks by line group with 95% intervals, and plus minus other once each group has enough graded."""
+    from clv_scoreboard import mean_block
+    from performance_tracking import utc
+    need, change = int(order['review']['graded_master_picks_per_group']), utc(order['review']['change_utc'])
+    graded = {name: _graded(found) for name, found in rows.items()}
+    groups = {}
+    for name, found in rows.items():
+        made = [utc(v) for v in found.loc[graded[name].index, 'snapshot_generated_utc']] if len(graded[name]) else []
+        groups[name] = {'picks': int(len(found)), **figures(found, ('ranking_no_loss_probability',)),
+                        'no_loss': mean_block(list(graded[name]['no_loss']), list(graded[name]['week'])),
+                        'return': mean_block(list(graded[name]['profit']), list(graded[name]['week'])),
+                        'graded_before_change': sum(m is not None and m < change for m in made),
+                        'closing': closes.get(name)}
     names = lucky_picks.LINE_GROUPS
-    rows, line_groups = graded_by(names, _line_tag)
-    due = line_groups[lucky_picks.PLUS]['graded'] >= need
-    plus, other = (_graded(rows[name]) for name in names)
-    differences = {c: difference(plus, other, c, names) for c in ('no_loss', 'profit')} if due else None
-    plus_n, other_n = (line_groups[name]['graded'] for name in names)
-    message = f'{plus_n} graded plus-line and {other_n} graded other-line picks'
-    if not due:
-        message += f' (review at {need} plus-line picks).'
-    elif differences['no_loss']['difference'] is None:
-        message += '. No other-line pick is graded, so there is nothing to compare. Nothing switches automatically.'
-    else:
-        message += f'. Plus minus other: {_differences_text(differences)} Nothing switches automatically.'
-    return {'version': order['version'], 'graded_plus_picks': need, 'line_groups': line_groups,
-            'draw_groups': graded_by(order[lucky_picks.ORDER], _tag)[1], 'due': due, 'differences': differences,
-            'message': message, 'automatic_production_change': False}
+    plus, other = (groups[name] for name in names)
+    due = plus['graded'] >= need and other['graded'] >= need
+    differences = ({c: difference(*(graded[name] for name in names), c, names) for c in ('no_loss', 'profit')}
+                   if due else None)
+    message = (f"The master has {plus['graded']} graded plus-line and {other['graded']} graded other-line picks, "
+               f"{plus['graded_before_change']} and {other['graded_before_change']} of them from runs before "
+               f'{change:%d %b %Y}, the evidence the rule was chosen on')
+    message += (f'. Plus minus other: {_differences_text(differences)} Nothing switches automatically.' if due else
+                f' (review at {need} in each group).')
+    return {'graded_master_picks_per_group': need, 'master_line_groups': groups, 'due': due,
+            'differences': differences, 'message': message, 'automatic_production_change': False}
 
 
 def _differences_text(differences: Mapping) -> str:
@@ -149,12 +172,15 @@ def _message(groups: Mapping, need: int, differences: Optional[Mapping]) -> str:
     return f'{counts}. "{FIRST}" minus "{SECOND}": {_differences_text(differences)} Nothing switches automatically.'
 
 
+def _spread(block: Mapping) -> str:
+    return '' if block['low'] is None else f" ({100 * block['low']:+.1f} to {100 * block['high']:+.1f})"
+
+
 def _clv(closing: Optional[Mapping], key: str) -> str:
     block = (closing or {}).get(key) or {}
     if block.get('mean') is None:
         return '—'
-    interval = '' if block['low'] is None else f" ({100 * block['low']:+.1f} to {100 * block['high']:+.1f})"
-    return f"{100 * block['mean']:+.1f}%{interval}, n={block['n']}"
+    return f"{100 * block['mean']:+.1f}%{_spread(block)}, n={block['n']}"
 
 
 def _table(first: str, groups: Mapping) -> List[str]:
@@ -166,6 +192,19 @@ def _table(first: str, groups: Mapping) -> List[str]:
         out.append(f"| {name} | {m['picks']} | {m['graded']} | {_rate(m['no_loss_rate'])} | "
                    f"{_rate(m['predicted_no_loss'])}{gap} | {ret} | {_clv(m['closing'], 'raw_clv')} | "
                    f"{_clv(m['closing'], 'clv')} |")
+    return out
+
+
+def _master_table(groups: Mapping) -> List[str]:
+    out = ["| master's picks | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | "
+           'return per bet (95% interval) | raw CLV (95% interval) |', '|---|---|---|---|---|---|---|']
+    for name, m in groups.items():
+        rate, ret = m['no_loss'], m['return']
+        spread = '' if rate['low'] is None else f" ({100 * rate['low']:.1f} to {100 * rate['high']:.1f})"
+        gap = '' if m['gap_points'] is None else f" ({m['gap_points']:+.1f})"
+        mean = '—' if ret['mean'] is None else f"{100 * ret['mean']:+.1f}%{_spread(ret)}"
+        out.append(f"| {name} | {m['picks']} | {m['graded']} | {_rate(rate['mean'])}{spread} | "
+                   f"{_rate(m['predicted_no_loss'])}{gap} | {mean} | {_clv(m['closing'], 'raw_clv')} |")
     return out
 
 
@@ -184,11 +223,14 @@ def lines(summary: Mapping) -> List[str]:
     if plus:
         out += ['',
                 f"### Lucky_Picks by line group and draw group ({plus['version']}, since 16 Dec 2026; report only)", '',
-                'Picks drawn under this rule only, with the same figures as the tier table. "plus": the backed team\'s '
+                'The Lucky tables hold picks drawn under this rule only, with the same figures as the tier table; the '
+                "master's table holds all its graded Asian handicap picks, which are not chosen by line group, and "
+                'decides when the review is due (intervals: whole kickoff weeks resampled). "plus": the backed team\'s '
                 'Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order '
                 'they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill". '
                 + (f'**{PLUS_REVIEW_DUE}**: ' if plus['due'] else '') + plus['message'], '',
-                *_table('line group', plus['line_groups']), '', *_table('draw group', plus['draw_groups'])]
+                *_table('Lucky line group', plus['line_groups']), '',
+                *_master_table(plus['master_line_groups']), '', *_table('Lucky draw group', plus['draw_groups'])]
     return out + ['']
 
 
