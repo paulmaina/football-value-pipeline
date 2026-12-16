@@ -107,6 +107,8 @@ correctness fixes, not a model or rule change, and it has not been through the r
 
 ## Not covered
 
+The first two points were closed on 16 Dec 2026: see `fotmob_check.md`.
+
 - **BBS covers five big leagues.** Championship, Eredivisie, Primeira Liga and Süper Lig have no such guard. They have
   no affected match today.
 - **Readers of the raw CSV keep the wrong date**: the evaluation harness and the C6 live fits. For the harness this

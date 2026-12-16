@@ -9,6 +9,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import warnings
 from collections import Counter, defaultdict
 from datetime import datetime
 from pathlib import Path
@@ -414,10 +415,18 @@ def combined_training_history(baseline, cache_dir, league, now, seasons_back):
 
     Never substitute an old exported primary score for a newer primary revision. A primary row that carries a
     postponed match's original date (``played_later``) is moved to the day it was played; its score, prices and
-    count stay the primary's, and ``primary_date`` keeps the date it came with.
+    count stay the primary's, and ``primary_date`` keeps the date it came with. In a league BBS does not cover,
+    the stored FotMob kickoff is the verifier instead (``result_dates``).
     """
     import pandas as pd
     from football_value_pipeline_v2_standalone import canonical_team_key, current_season_start_year
+    if league not in LEAGUES:
+        from result_dates import played_dates
+        try:
+            baseline = played_dates(baseline, league, cache_dir, now)
+        except (ValueError, KeyError, TypeError, OSError, AttributeError) as exc:
+            # An unreadable FotMob export never stops a forecast: the published dates stay.
+            warnings.warn(f'{league}: result dates not checked against FotMob ({type(exc).__name__}: {exc})')
     rows = read_combined(cache_dir, league, now.isoformat())
     if not rows:
         return baseline
@@ -496,6 +505,8 @@ def training_provenance(history):
             'note': 'Confirmed rows retain primary results; BBS-only verified additions extend score history.'}
     if statuses.eq('played_later').any():
         result['bbs_dates_corrected'] = int(statuses.eq('played_later').sum())
+    elif 'primary_date' in history and history['primary_date'].notna().any():
+        result['fotmob_dates_corrected'] = int(history['primary_date'].notna().sum())
     if 'api_football' in history.attrs:
         result['api_football'] = history.attrs['api_football']
     return result

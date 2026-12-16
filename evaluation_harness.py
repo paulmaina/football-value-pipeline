@@ -277,8 +277,8 @@ DECLARATION_FIELDS = ('candidate', 'baseline', 'primary_metric', 'draw_sensitive
                       'calibration_tolerance', 'declared_by', 'declared_at')
 # Everything that can change a score. The setup fingerprint hashes these files,
 # the config and every input CSV, so a frozen setup is evaluated once per candidate.
-SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benchmark.py', 'team_research.py',
-               'score_probability.py', 'football_value_pipeline_v2_standalone.py', 'market_implied.py',
+SETUP_FILES = ('evaluation_harness.py', 'research_backtest.py', 'historical_benchmark.py', 'result_dates.py',
+               'team_research.py', 'score_probability.py', 'football_value_pipeline_v2_standalone.py', 'market_implied.py',
                'narrow_margin.py', 'price_edge_cagey_shortlist.py', 'ah_close_backtest.py',
                'evaluation_harness_config.json', 'narrow_margin_models/cagey-correction-through-2425-v1.json',
                'research_low_score.py', 'understat_history.py', 'understat_team_aliases.json',
@@ -693,6 +693,8 @@ def evaluate_league(league, cache, cfg, include_holdout, keep=None, master_rows=
     data, sources, _ = hb.load_history(Path(cache), league, load_cfg)
     end = pd.Timestamp(cfg['end_exclusive'])
     records, folds, coverage, overrounds, calib, research = [], [], Counter(), [], [], []
+    if 'primary_date' in data:  # postponed matches moved to the day they were played (result_dates)
+        coverage[league + ':postponed_date_corrected'] += int(data.primary_date.notna().sum())
     # C8's Elo difference (and its variants'): ratings from the fold's training rows only
     with_elo = keep is None or 'C8' in keep or 'C9' in keep or bool(keep & set(RATE_VARIANTS))
     forward = cfg.get(FORWARD_RUN) is not None
@@ -2020,6 +2022,7 @@ def file_dates(path) -> pd.Series:
 def forward_end(cfg, cache, name=None) -> pd.Timestamp:
     """A forward period's end (exclusive): the day after the last match of its leagues in the cached files, and
     never later than the next forward period's start, so a run on one period never reads the next one's matches.
+    The published dates are read; each match's own period follows the day it was played (hb.load_history).
     Fixed by the data and the config, so nothing is chosen at scoring time; dates only are read."""
     forward = forward_period(cfg, name)
     last = max(file_dates(Path(cache) / f"{season}_{hb.CODES[league]}.csv").max()
@@ -3075,7 +3078,7 @@ EUROPEAN_SETUP_FILES = ('evaluation_harness.py', 'european_results.py', 'researc
                         'asian_handicap.py', 'evaluation_harness_config.json', 'docs/audits/europa-team-aliases.json',
                         'european_backfill.py', 'docs/audits/european-backfill-aliases.json',
                         'european_candidates.py', 'research_sharpen.py', 'understat_history.py',
-                        'understat_team_aliases.json', 'historical_benchmark.py', 'shot_features.py',
+                        'understat_team_aliases.json', 'historical_benchmark.py', 'result_dates.py', 'shot_features.py',
                         'docs/audits/european-domestic-aliases.json', 'docs/audits/european-reviewed-aliases.json',
                         'benchmark_promotion_rules.json')
 
