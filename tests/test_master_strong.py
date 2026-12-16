@@ -384,11 +384,12 @@ class StrongRollbackTest(StrongMasterLive, unittest.TestCase):
             self.assertFalse(tracking.strong_rollback(compared)['triggered'])
         self.assertEqual(tracking.strong_rollback({'status': 'WAITING'})['status'], 'WAITING')
 
-    def test_workbook_names_the_strong_master_live(self):
-        import performance_report_layout as layout
+    def test_workbook_shows_the_strong_master_when_live(self):
+        import performance_report_data as data
+        from performance_report_technical import release_status
         with tempfile.TemporaryDirectory() as tmp:
-            self.assertEqual(layout.list_names(Path(tmp))['strong'], 'Strong master (live)')
-            self.assertIn('strong-team master', layout.release_status(Path(tmp), 'master'))
+            self.assertEqual(data.graded_file(Path(tmp), 'master').name, 'master_shortlist_strong_picks.csv')
+            self.assertIn('strong-team master', release_status(Path(tmp), 'master'))
 
 
 class GradingTest(unittest.TestCase):

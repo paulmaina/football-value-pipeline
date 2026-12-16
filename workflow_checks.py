@@ -43,7 +43,7 @@ COVERAGE_FLOORS = {'asian_handicap.py':85, 'api_football_data.py':85, 'api_footb
     'match_scores.py':90, 'performance_tracking.py':85, 'turkey_results.py':90,
     'performance_excel.py':85, 'publish_performance.py':75, 'workflow_checks.py':80,
     'dc_decay_validation.py':85, 'market_blend_validation.py':90, 'refresh_training_data.py':70, 'format_football_output.py':60, 'ucl_training.py':90, 'quote_policy.py':95, 'pipeline_health.py':90, 'refresh_ucl_training.py':75, 'league_registry.py':90, 'historical_benchmark.py':85, 'publish_scheduled_forecasts.py':80, 'forecast_push.py':90, 'odds_api_usage.py':90, 'closing_odds.py':90,
-    'excel_book.py':90, 'predictions_workbook.py':90, 'performance_report_layout.py':90, 'model_activity.py':85, 'odds_provider.py':85,
+    'excel_book.py':90, 'predictions_workbook.py':90, 'performance_report_layout.py':90, 'performance_report_data.py':90, 'performance_report_technical.py':85, 'model_activity.py':85, 'odds_provider.py':85,
     'shortlist_replay.py':95, 'market_implied.py':95, 'market_implied_calibration.py':85, 'price_edge_shortlist.py':90, 'price_edge_tracking.py':90, 'narrow_margin.py':90, 'cagey_correction_report.py':90, 'price_edge_cagey_shortlist.py':95, 'staking.py':95, 'elo_ratings.py':95, 'clv_report.py':90, 'clv_scoreboard.py':90}
 
 
@@ -621,47 +621,62 @@ def expected_stats(rows):
         flat_stake_roi=sum(profit)/len(profit) if profit else None)
 
 
-REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Weekly Trends', 'Breakdowns', 'Calibration', 'CLV',
-                 'Model Monitoring', 'Model Activity', 'Guide')
-GRADED_MASTER_FILES = (('new', 'master_shortlist_picks.csv'), ('old', 'master_shortlist_old_picks.csv'))
+REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Technical', 'Guide')
+REPORT_LISTS = (('master', 'Master'), ('lucky', 'Lucky_Picks'))
+
+
+def report_tracking_start(root):
+    """The performance workbook's tracking start, worked out here from its setting: the first archived run generated
+    at or after performance_workbook_config.json tracking_from_utc."""
+    from excel_book import parse_utc
+    from performance_report_data import CONFIG
+    since = parse_utc(read_json(CONFIG).get('tracking_from_utc'))
+    starts = [parse_utc(read_json(path).get('generated_at_utc'))
+              for path in (root/'performance'/'snapshots').glob('*/selection_summary.json')
+              if not path.parent.name.startswith('.capture-')]
+    return min([s for s in starts if s is not None and since is not None and s >= since], default=None)
 
 
 def report_workbook_check(root, workbook):
-    """The performance workbook's sheets and its Dashboard headline, recounted here from the graded master files
-    since the master tracking start: the first archived run whose summary records the released new master."""
-    from excel_book import named_value, parse_utc, read_workbook
-    from master_shortlist import VERSION_NEW_LIVE
+    """The performance workbook: its sheets, the tracking start, each list's headline figures recounted here from the
+    graded files (Asian handicap picks of runs since the start), the same picks on Picks & Results, the losses, and no
+    placed bet in it (it is published; bet_ledger.py keeps those private)."""
+    from asian_handicap import SETTLED, parse_label
+    from excel_book import address, eat_text, named_value, parse_utc, read_workbook
+    from performance_report_data import graded_file
+    from performance_report_layout import HOW_TO, PICKS_TOP
     from performance_tracking import number, read_csv
     book = read_workbook(workbook)
     require(tuple(book['sheets']) == REPORT_SHEETS, 'Workbook sheets differ from the report layout')
-    starts = [parse_utc(read_json(path).get('generated_at_utc'))
-              for path in sorted((root/'performance'/'snapshots').glob('*/selection_summary.json'))
-              if not path.parent.name.startswith('.capture-')
-              and (read_json(path).get('master_shortlist') or {}).get('version') == VERSION_NEW_LIVE]
-    start = min([s for s in starts if s is not None], default=None)
-    shown = str(named_value(book, 'master_tracking_start') or '')
-    require(('not started' in shown) if start is None else ('started afresh' in shown), 'Workbook tracking start differs')
-    settled = ('WON', 'HALF_WON', 'REFUNDED', 'HALF_LOST', 'LOST')
-    from performance_report_layout import lists
-    shown = lists(root)  # live "previous" (28 Nov 2026): the live master alone
-    for which, name in GRADED_MASTER_FILES:
-        if which not in shown:
-            require(f'{which}_master_picks' not in book['names'],
-                    f'Workbook shows the {which} master, which is no longer compared')
-            continue
-        path = root/'performance'/'price_edge_v27'/name
+    start = report_tracking_start(root)
+    require(str(named_value(book, 'tracking_start') or '').startswith(
+        'Tracking has not started yet' if start is None else f'Tracking started on {eat_text(start)}.'),
+        'Workbook tracking start differs')
+    listed = [str(v) for a, v in book['cells']['Picks & Results'].items()
+              if re.fullmatch(r'D\d+', a) and int(a[1:]) > PICKS_TOP]
+    require(book['cells']['Picks & Results'].get(address(PICKS_TOP, 4)) == 'On list', 'Workbook picks sheet differs')
+    for which, name in REPORT_LISTS:
+        path = graded_file(root, which)
         rows = read_csv(path) if path.exists() and path.stat().st_size else []
         rows = [r for r in rows if start is not None and parse_utc(r.get('snapshot_generated_utc')) is not None
-                and parse_utc(r.get('snapshot_generated_utc')) >= start]
-        graded = [number(r.get('unit_profit')) for r in rows
-                  if r.get('result_status') in settled and number(r.get('unit_profit')) is not None]
-        close(named_value(book, f'{which}_master_picks'), len(rows), f'Workbook {which} master picks')
-        close(named_value(book, f'{which}_master_graded'), len(graded), f'Workbook {which} master graded')
-        shown_return = named_value(book, f'{which}_master_return')
+                and parse_utc(r.get('snapshot_generated_utc')) >= start
+                and parse_label(r.get('market') or r.get('market_to_bet')) is not None]
+        graded = [r for r in rows if r.get('result_status') in SETTLED and number(r.get('unit_profit')) is not None]
+        won, lost = (sum(r['result_status'] in states for r in graded)
+                     for states in (('WON', 'HALF_WON'), ('LOST', 'HALF_LOST')))
+        require(sum(name in value.split(' + ') for value in listed) == len(rows), f'Workbook {name} picks differ')
+        close(named_value(book, f'{which}_graded'), len(graded), f'Workbook {name} graded')
+        require(named_value(book, f'{which}_results') == f'{won} / {len(graded)-won-lost} / {lost}',
+                f'Workbook {name} results differ')
+        close(named_value(book, f'{which}_losses'), lost, f'Workbook {name} losses')
+        units = named_value(book, f'{which}_units')
         if graded:
-            close(shown_return, sum(graded), f'Workbook {which} master return')
+            close(units, sum(number(r['unit_profit']) for r in graded), f'Workbook {name} units')
         else:
-            require(isinstance(shown_return, str), f'Workbook {which} master return must be unavailable')
+            require(isinstance(units, str), f'Workbook {name} units must be unavailable')
+    bets = book['cells']['My Bets']
+    require({v for a, v in bets.items() if a.startswith('B')} <= {text for _, text in HOW_TO},
+            'The published workbook must not hold placed bets')
 
 
 def headline_check(root, metrics, selections):
@@ -900,8 +915,12 @@ def report_check(root):
         require('xl/workbook.xml' in z.namelist(),'Missing native workbook')
         for name in z.namelist():
             if name.endswith('.xml'):ET.fromstring(z.read(name))
-        require(len([n for n in z.namelist() if '/charts/chart' in n and n.endswith('.xml')])>=2,'Missing native report charts')
+        charts=len([n for n in z.namelist() if '/charts/chart' in n and n.endswith('.xml')])
     report_workbook_check(root, workbook)
+    from excel_book import named_value, read_workbook
+    book=read_workbook(workbook)
+    graded=sum(float(named_value(book,f'{which}_graded')) for which,_ in REPORT_LISTS)
+    require(charts>=2 if graded else charts==0,'Missing native report charts')  # drawn from the first graded week
     from model_activity import check as activity_check
     activity_check(root)  # the activity log only grows: every committed line kept byte for byte, ids unique
     require((performance/'README.md').is_file(),'Missing readable performance report')
@@ -927,9 +946,8 @@ def report_check(root):
         latest=history.get('days',{}).get(health_time.date().isoformat(),{})
         for field,value in metrics['shortlist'].items():close(latest.get('shortlist_performance',{}).get(field),value,'Daily health performance '+field)
         require(len(health_data.get('snapshot_capture_history',[]))==len(audit['snapshots']),'Health snapshot coverage mismatch')
-        from excel_book import read_workbook
-        dashboard=' '.join(str(v) for v in read_workbook(workbook)['cells']['Dashboard'].values())
-        require('Data health' in dashboard and 'Last forecast generated' in dashboard,'Missing data health on the workbook Dashboard')
+        technical=' '.join(str(v) for v in book['cells']['Technical'].values())
+        require('Data health' in technical and 'Last forecast generated' in technical,'Missing data health on the workbook Technical sheet')
     for league, info in health_data.get('training',{}).items():
         state=info.get('current_source_health',{}).get('status')
         if state and state not in ('CURRENT_WITHIN_PROVIDER_SCHEDULE', 'VERIFIED_WITHIN_24_HOURS'): warnings.append(league+' training/source health: '+state)

@@ -196,14 +196,12 @@ class TrackingTest(unittest.TestCase):
 
 class PerformanceWorkbookTest(unittest.TestCase):
     def test_one_list_under_previous(self):
-        import performance_report_layout as layout
+        import performance_report_data as data
+        from performance_report_technical import release_status
         with tempfile.TemporaryDirectory() as tmp, switched('previous'):
-            self.assertEqual(layout.lists(Path(tmp)), ('new',))
-            self.assertEqual(layout.list_names(Path(tmp)), {'new': 'Master (live)'})
-            self.assertTrue(layout.release_status(Path(tmp), 'master').startswith(
+            self.assertEqual(data.graded_file(Path(tmp), 'master').name, 'master_shortlist_picks.csv')
+            self.assertTrue(release_status(Path(tmp), 'master').startswith(
                 'Live (previous master on Asian handicap lines only, the only master list; no shadow)'))
-        with tempfile.TemporaryDirectory() as tmp, switched('strong'):
-            self.assertEqual(layout.lists(Path(tmp)), ('new', 'old'))
 
 
 class ActivityLogTest(unittest.TestCase):

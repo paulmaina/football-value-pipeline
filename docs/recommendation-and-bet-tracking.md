@@ -70,6 +70,18 @@ produces a visible invalid status and clears stale generated ROI, without
 changing the source ledger. These are user-reported executions, not broker-verified
 statements, and must not serve as proof of pre-registered model evaluation.
 
+To see your bets in Excel, run:
+
+```sh
+python performance_excel.py --my-bets
+```
+
+It grades the ledger with the results and closing prices already in the project (no
+request) and saves your own copy of the performance workbook, with its My Bets sheet
+filled in (stake, result, running balance per currency, return, and the pick each bet
+came from), as `.football_bets/football_performance_report.xlsx`. The published
+workbook in `readable/` never holds a placed bet.
+
 The entire `.football_bets/` directory is ignored by Git. Public pipeline reports
 show only whether a private ledger exists/is invalid; they do not copy stakes,
 ticket IDs or actual financial returns. On GitHub Actions there is no actual-bet

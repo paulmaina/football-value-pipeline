@@ -42,7 +42,12 @@ FONT = 'Calibri'
 KINDS = {
     'text': (None, 'left', False),
     'wrap': (None, 'left', True),
+    'center': (None, 'center', False),
+    'right_text': (None, 'right', False),
     'int': ('0', 'right', False),
+    'signed_int': ('+0;-0;0', 'right', False),
+    'money': ('#,##0.00', 'right', False),
+    'signed_money': ('+#,##0.00;-#,##0.00;0.00', 'right', False),
     'odds': ('0.00', 'right', False),
     'pct': ('0.0%', 'right', False),
     'signed_pct': ('+0.0%;-0.0%;0.0%', 'right', False),
@@ -60,13 +65,17 @@ SPECIAL = {
     'header': (1, 2, True, 'center'), 'label': (5, 0, True, 'left'), 'note': (3, 0, True, 'left'),
     'link': (6, 0, False, 'left'), 'good': (7, 5, True, 'left'), 'bad': (8, 6, True, 'left'),
     'warn': (9, 7, True, 'left'), 'info': (10, 8, True, 'left'),
+    # Dashboard cards (performance report): a list's panel heading, then a small caption over a large figure.
+    'panel': (11, 2, False, 'left'), 'card_label': (12, 3, False, 'center'), 'card': (13, 3, False, 'center'),
 }
 # Conditional-formatting looks (font colour, fill colour, bold).
 LOOKS = {
     'good': (GOOD, GOOD_FILL, True), 'bad': (BAD, BAD_FILL, True), 'warn': (WARN, WARN_FILL, True),
     'info': (INFO, INFO_FILL, True), 'good_font': (GOOD, None, True), 'bad_font': (BAD, None, True),
     'muted': (MUTED, None, False),
+    'half_good': (GOOD, 'F3FAF5', False), 'half_bad': (BAD, 'FDF4F4', False), 'few': ('98A2AD', 'F4F5F6', False),
 }
+EXTRA_FONT = 11  # fonts from this one on are written only when a sheet uses them
 MISSING = '—'
 
 
@@ -181,6 +190,7 @@ class Styles:
         self.index: Dict[Tuple, int] = {}
         self.dxfs: List[str] = []
         self.dxf_index: Dict[str, int] = {}
+        self.last_font = EXTRA_FONT - 1
 
     def _fmt(self, code: Optional[str]) -> int:
         if code is None:
@@ -210,6 +220,7 @@ class Styles:
 
     def special(self, name: str, kind: Optional[str] = None) -> int:
         font, fill, wrap, align = SPECIAL[name]
+        self.last_font = max(self.last_font, font)
         code = KINDS[kind][0] if kind else None
         if kind and KINDS[kind][1] == 'right' and name in ('label', 'good', 'bad', 'warn', 'info'):
             align = 'right'
@@ -239,7 +250,10 @@ class Styles:
             f'<font><b/><sz val="10"/><color rgb="FF{BAD}"/><name val="{FONT}"/><family val="2"/></font>',
             f'<font><b/><sz val="10"/><color rgb="FF{WARN}"/><name val="{FONT}"/><family val="2"/></font>',
             f'<font><b/><sz val="10"/><color rgb="FF{INFO}"/><name val="{FONT}"/><family val="2"/></font>',
-        ]
+            f'<font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="{FONT}"/><family val="2"/></font>',
+            f'<font><sz val="9"/><color rgb="FF{MUTED}"/><name val="{FONT}"/><family val="2"/></font>',
+            f'<font><b/><sz val="14"/><color rgb="FF{INK}"/><name val="{FONT}"/><family val="2"/></font>',
+        ][:self.last_font + 1]
         solid = lambda rgb: (f'<fill><patternFill patternType="solid"><fgColor rgb="FF{rgb}"/>'
                              f'<bgColor indexed="64"/></patternFill></fill>')
         fills = ['<fill><patternFill patternType="none"/></fill>', '<fill><patternFill patternType="gray125"/></fill>',
@@ -274,6 +288,7 @@ class Table:
     headers: List[str]
     rows: int  # data rows (at least one)
     columns: Dict[str, int] = field(default_factory=dict)  # header -> sheet column
+    filters: bool = True  # filter arrows in the header
 
     @property
     def bottom(self) -> int:
@@ -362,9 +377,10 @@ class Sheet:
     def table(self, top: int, headers: Sequence[str], rows: Sequence[Sequence[Any]], kinds: Sequence[str], *,
               left: int = 1, empty: str = 'Nothing to show', max_width: float = 48, min_width: float = 7,
               freeze_columns: Optional[int] = None, bold_first: bool = False,
-              widths: Optional[Dict[str, float]] = None) -> Table:
-        """A native Excel table with its own filter; banded rows; None cells shown as a dash. An empty table gets
-        one row with the reason in its first column, never silent blanks."""
+              widths: Optional[Dict[str, float]] = None, reasons: str = 'text', filters: bool = True) -> Table:
+        """A native Excel table with its own filter (unless `filters` is False); banded rows; None cells shown as a
+        dash. An empty table gets one row with the reason in its first column, never silent blanks. `reasons` is the
+        kind of a text or dash inside a number column ('right_text' lines it up with the numbers)."""
         headers = _unique([str(h) for h in headers])
         kinds = list(kinds)
         assert len(kinds) == len(headers), (len(kinds), len(headers))
@@ -384,7 +400,7 @@ class Sheet:
                 if value is None or (isinstance(value, float) and not math.isfinite(value)):
                     value = MISSING
                 if isinstance(value, str) and KINDS[use][1] == 'right':
-                    use = 'text'  # a reason or dash in a number column keeps the column's alignment simple
+                    use = reasons  # a reason or dash in a number column
                 if isinstance(value, bool):
                     value = 'yes' if value else 'no'
                 self.put(top + r, left + i, value, styles.cell(use, band, bold_first and i == 0))
@@ -402,7 +418,7 @@ class Sheet:
             header = min(len(h), 26) * (0.6 if len(h) > 12 else 1.0) + 2
             self.set_width(left + i, max(min_width, min(max_width, max(longest + 2, header))))
         table = Table(self.book.table_name(self.name), top, left, headers, len(body),
-                      {h: left + i for i, h in enumerate(headers)})
+                      {h: left + i for i, h in enumerate(headers)}, filters)
         self.tables.append(table)
         if freeze_columns is not None and self.freeze is None:
             self.freeze = (top, left - 1 + freeze_columns)
@@ -412,8 +428,12 @@ class Sheet:
     # conditional formatting
     def highlight(self, ref: str, look: str, rule: str, value: Any = None) -> None:
         """rule: 'contains' (any case) / 'contains_case' / 'equals' / 'begins' text, 'positive', 'negative', 'below'
-        value, 'above' value."""
+        value, 'above' value; 'gain' / 'loss': a number above / below zero, never a text cell (Excel ranks any text
+        above any number, so 'positive' also marks a reason such as "not graded yet")."""
         top_left = ref.split(':')[0]
+        if rule in ('gain', 'loss'):
+            self.formula_rule(ref, look, f"AND(ISNUMBER({top_left}),{top_left}{'>' if rule == 'gain' else '<'}0)")
+            return
         dxf = self.book.styles.dxf(look)
         if rule in ('positive', 'negative', 'below', 'above'):
             operator = {'positive': 'greaterThan', 'negative': 'lessThan', 'below': 'lessThan',
@@ -429,6 +449,12 @@ class Sheet:
                        'begins': f'LEFT({top_left},{len(str(value))})={literal}'}[rule]
             xml = f'<cfRule type="expression" dxfId="{dxf}" priority="{{p}}"><formula>{_xml(formula)}</formula></cfRule>'
         self.rules.append((ref, xml))
+
+    def formula_rule(self, ref: str, look: str, formula: str) -> None:
+        """Any condition, written for the top-left cell of `ref` (mixed references as Excel copies them)."""
+        dxf = self.book.styles.dxf(look)
+        self.rules.append((ref, f'<cfRule type="expression" dxfId="{dxf}" priority="{{p}}"><formula>{_xml(formula)}'
+                                '</formula></cfRule>'))
 
     def highlight_rows(self, table: 'Table', header: str, look: str, value: Any) -> None:
         """Every data row of `table` whose `header` cell equals `value` (text), across the whole row."""
@@ -665,7 +691,8 @@ def _table_xml(table: Table, table_id: int) -> str:
     columns = ''.join(f'<tableColumn id="{i}" name="{_xml(h)}"/>' for i, h in enumerate(table.headers, start=1))
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             f'<table xmlns="{MAIN}" id="{table_id}" name="{table.name}" displayName="{table.name}" '
-            f'ref="{table.ref()}" totalsRowShown="0"><autoFilter ref="{table.ref()}"/>'
+            f'ref="{table.ref()}" totalsRowShown="0">'
+            + (f'<autoFilter ref="{table.ref()}"/>' if table.filters else '') +
             f'<tableColumns count="{len(table.headers)}">{columns}</tableColumns>'
             '<tableStyleInfo name="TableStyleLight1" showFirstColumn="0" showLastColumn="0" showRowStripes="0" '
             'showColumnStripes="0"/></table>')

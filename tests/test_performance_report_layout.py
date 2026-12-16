@@ -1,8 +1,9 @@
-"""football_performance_report.xlsx: sheets, the fresh start of master tracking, headline figures, release statuses
-from the live switches (master, research v5, research v6 / CE3n) and the reports check, on a synthetic post-release
-run (tests/excel_fixtures.py)."""
-from pathlib import Path
+"""football_performance_report.xlsx: sheets, the tracking start, both lists' figures, losses, weeks, breakdowns, reviews,
+the private My Bets copy, the Technical sheet's release statuses from the live switches, and the reports check, on the
+synthetic output root of tests/excel_fixtures.py."""
 import json
+from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest import mock
@@ -11,18 +12,20 @@ from zipfile import ZipFile
 
 from offline_test_case import OfflineQuotePolicyTestCase
 import excel_book as xb
-import performance_report_layout as layout
+import excel_fixtures as fx
 from excel_fixtures import LATER, START, archive_research_run, post_release_root, snapshot
+import performance_report_data as data
+import performance_report_layout as layout
+import performance_report_technical as technical
 
 try:
     import openpyxl
 except ImportError:  # pragma: no cover - CI installs the dev requirements
     openpyxl = None
 
-SHEETS = ['Dashboard', 'Picks & Results', 'Weekly Trends', 'Breakdowns', 'Calibration', 'CLV', 'Model Monitoring',
-          'Model Activity', 'Guide']
-PICKS = ['Kickoff (EAT)', 'Match', 'List', 'League', 'Bet', 'Price', 'Tier', 'Predicted no-loss', 'Chance of profit',
-         'Labels and flags', 'Score', 'Result', 'Return (units)', 'CLV', 'Also on the other list']
+SHEETS = ['Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Technical', 'Guide']
+PICKS = ['Kickoff (EAT)', 'Match', 'League', 'On list', 'Bet', 'Line group', 'Lucky draw group', 'Master tier', 'Price',
+         'Predicted no-loss', 'Score', 'Result', 'Return (units)', 'Raw CLV']
 SLOPES = lambda n, home=None: {'graded_matches': n, 'domestic_used': 0, 'note': 'reported, not a trigger',
                                 'slopes': {'CE3n': {'home': home, 'away': None}, 'CE': {'home': None, 'away': None}}}
 # research_monitoring.ce3n_rollback_check's shape (PR #178)
@@ -42,7 +45,6 @@ CE3N_EMPTY = {**CE3N, 'matches': 0, 'weeks': 0, 'ce3n_minus_ce_log_loss': None, 
                                      'warning': False, 'calibration': SLOPES(0)} for c in ('UCL', 'UEL')}}
 CE3N_SECTION = 'CE3n vs CE (research v6, UCL/UEL): rollback trigger'
 V5_SECTION = 'Research v5 (C6) vs v4: rollback trigger (domestic leagues)'
-MASTER_SECTION = 'New master vs old master: rollback rule'
 
 
 def table(book, sheet, header_row=4):
@@ -58,8 +60,19 @@ def table(book, sheet, header_row=4):
     return headers, rows
 
 
-def sections(book, sheet):
-    """{section title: {first column: second column}} for the Item/Value and Check/Status tables of a sheet."""
+def row_of(book, sheet, text):
+    """The first row whose first cell starts with `text`."""
+    return min(int(a[1:]) for a, v in book['cells'][sheet].items() if re.fullmatch(r'A\d+', a) and str(v).startswith(text))
+
+
+def table_under(book, sheet, title, count=None):
+    """The table under a section heading; `count` rows when a note follows it directly."""
+    headers, rows = table(book, sheet, row_of(book, sheet, title) + 1)
+    return headers, rows[:count]
+
+
+def sections(book, sheet='Technical'):
+    """{section title: {first column: second column}} for the two-column tables of a sheet."""
     cells, out, current = book['cells'][sheet], {}, None
     last = max(int(''.join(ch for ch in a if ch.isdigit())) for a in cells)
     for r in range(1, last + 1):
@@ -72,10 +85,29 @@ def sections(book, sheet):
     return out
 
 
+def cards(book, left, top):
+    """{caption: figure} of one list's eight cards; left 'A' (master) or 'F' (Lucky_Picks), top 8 (since the start)
+    or 14 (the last 7 days)."""
+    cells, first = book['cells']['Dashboard'], ord(left)
+    return {cells[f'{chr(first + i % 4)}{top + 2 * (i // 4)}']: cells[f'{chr(first + i % 4)}{top + 1 + 2 * (i // 4)}']
+            for i in range(8)}
+
+
+def sheet_xml(path, book, sheet):
+    with ZipFile(path) as z:
+        return z.read(f"xl/worksheets/sheet{book['sheets'].index(sheet) + 1}.xml").decode('utf-8')
+
+
+def parts(path, folder):
+    with ZipFile(path) as z:
+        return [z.read(n).decode('utf-8') for n in z.namelist() if n.startswith(folder)]
+
+
 class ReportCase(OfflineQuotePolicyTestCase):
     ce3n = None
     released = True
-    switches = {'master': 'new', 'domestic': 'v5', 'european': 'v6'}
+    switches = {'master': 'previous', 'domestic': 'v5', 'european': 'v6'}
+    few, judge = 30, 150
 
     def arrange(self):
         """Extra archived runs or files before the workbook is written."""
@@ -91,153 +123,467 @@ class ReportCase(OfflineQuotePolicyTestCase):
             master.write_text(json.dumps({'live': self.switches['master']}), encoding='utf-8')
             research.write_text(json.dumps({'live': {k: self.switches[k] for k in ('domestic', 'european')}}),
                                 encoding='utf-8')
-        for name, path in (('MASTER_CONFIG', master), ('RESEARCH_CONFIG', research)):
-            patcher = mock.patch.object(layout, name, path)
+        config = fx.workbook_config(configs / 'performance_workbook_config.json', judge=self.judge, few=self.few)
+        for name, path in (('MASTER_CONFIG', master), ('RESEARCH_CONFIG', research), ('CONFIG', config)):
+            patcher = mock.patch.object(data, name, path)
             patcher.start()
             self.addCleanup(patcher.stop)
         self.arrange()
-        metrics = json.loads((self.root / 'performance' / 'metrics.json').read_text(encoding='utf-8'))
-        self.path = layout.write(self.root, self.root / 'readable' / layout.REPORT_NAME, metrics)
+        self.metrics = json.loads((self.root / 'performance' / 'metrics.json').read_text(encoding='utf-8'))
+        self.path = layout.write(self.root, self.root / 'readable' / layout.REPORT_NAME, self.metrics)
         self.book = xb.read_workbook(self.path)
 
     def named(self, name):
         return xb.named_value(self.book, name)
 
+    def text(self, sheet):
+        return ' | '.join(str(v) for v in self.book['cells'][sheet].values())
+
 
 class LayoutTests(ReportCase):
-    def test_sheets_in_order_and_removed_tabs_gone(self):
+    def test_sheets_in_order(self):
         self.assertEqual(self.book['sheets'], SHEETS)
-        for removed in ('Experiments', 'ROI Plan', 'Capture Details', 'Run Tracking', 'Predictions',
-                        'Pipeline Health', 'Selections', 'Metric Guide'):
-            self.assertNotIn(removed, self.book['sheets'])
+        self.assertEqual(tuple(SHEETS), layout.SHEETS)
 
-    def test_fresh_start_hides_picks_from_before_the_first_post_release_run(self):
-        self.assertEqual(layout.tracking_start(self.root), xb.parse_utc(START))
-        start = self.named('master_tracking_start')
-        self.assertIn('Master tracking started afresh on Mon 16 Nov 2026 12:00 EAT', start)
-        _, rows = table(self.book, 'Picks & Results')
-        self.assertNotIn('Old FC v Before United', [r['Match'] for r in rows])
-        self.assertEqual(len(rows), 6 + 3)
-        for sheet in SHEETS[:-1]:
-            if sheet not in ('Model Monitoring', 'Model Activity'):
-                self.assertIn('Master tracking from Mon 16 Nov 2026 12:00 EAT', self.book['cells'][sheet]['A2'], sheet)
+    def test_fresh_start_hides_earlier_picks_and_other_markets(self):
+        self.assertEqual(data.tracking_start(self.root), xb.parse_utc(START))
+        self.assertEqual(self.named('tracking_start'), 'Tracking started on Mon 16 Nov 2026 12:00 EAT. Earlier picks '
+                                                       'are not shown here.')
+        for sheet in SHEETS:
+            for gone in ('Old FC', 'Lazio', 'Double Chance', 'X2'):
+                self.assertNotIn(gone, self.text(sheet), sheet)
+        for sheet in SHEETS[1:5]:
+            self.assertIn('Tracking started on Mon 16 Nov 2026', self.book['cells'][sheet]['A2'], sheet)
 
-    def test_headline_figures_side_by_side(self):
-        _, rows = table(self.book, 'Dashboard', 7)
-        figures = {r['Measure']: (r['New master (live)'], r['Old master (shadow)']) for r in rows}
-        self.assertEqual(figures['Picks since the start'], (6, 3))
-        self.assertEqual(figures['Graded'], (5, 3))
-        self.assertEqual(figures['Not graded yet'], (1, 0))
-        self.assertEqual(figures['Wins (full or half)'], (2, 2))
-        self.assertAlmostEqual(figures['Win rate'][0], 2 / 5)
-        self.assertAlmostEqual(figures['No-loss rate (win, half win or refund)'][0], 3 / 5)
-        self.assertAlmostEqual(figures['Return (units)'][0], -1.17)
-        self.assertAlmostEqual(figures['Return (units)'][1], -0.45)
-        self.assertAlmostEqual(figures['Return per bet'][0], -1.17 / 5)
-        self.assertAlmostEqual(figures['Average odds (graded picks)'][0], (1.20 + 1.24 + 1.30 + 1.45 + 1.26) / 5)
-        self.assertEqual((self.named('new_master_picks'), self.named('new_master_graded')), (6, 5))
-        self.assertAlmostEqual(self.named('old_master_return'), -0.45)
-
-    def test_return_by_tier(self):
+    def test_dashboard_cards_side_by_side(self):
+        master, lucky = cards(self.book, 'A', 8), cards(self.book, 'F', 8)
         cells = self.book['cells']['Dashboard']
-        rows = {(cells.get(f'A{r}'), cells.get(f'B{r}')): [cells.get(f'{c}{r}') for c in 'CDEFGH'] for r in range(1, 80)}
-        safe = rows[('New master (live)', 'safe')]
-        self.assertEqual(safe[:2], [4, 3])
-        self.assertAlmostEqual(safe[4], 0.20 - 0.5 + 0.13)
-        self.assertEqual(rows[('New master (live)', 'risky fill')][:2], [1, 1])
-        self.assertEqual(rows[('Old master (shadow)', 'all picks (old rule has no tiers)')][:2], [3, 3])
+        self.assertEqual((cells['A5'], cells['F5']), ('Master', 'Lucky_Picks'))
+        self.assertEqual((master['Graded picks'], lucky['Graded picks']), (5, 3))
+        self.assertEqual(master['Won / refunded / lost'], '2 / 1 / 2')
+        self.assertEqual(lucky['Won / refunded / lost'], '2 / 0 / 1')
+        self.assertAlmostEqual(master['No-loss rate'], 3 / 5)
+        self.assertAlmostEqual(master['Predicted no-loss'], (.84 + .81 + .66 + .58 + .79) / 5)
+        self.assertAlmostEqual(master['Units won or lost'], -1.17)
+        self.assertAlmostEqual(master['Return per bet'], -1.17 / 5)
+        self.assertAlmostEqual(lucky['Units won or lost'], -0.4)
+        self.assertAlmostEqual(master['Raw CLV (4 picks)'], 0.012)
+        self.assertAlmostEqual(lucky['Raw CLV (2 picks)'], 0.005)
+        self.assertEqual((master['Current run'], lucky['Current run']), ('1 win', '1 win'))
+        self.assertEqual(cells['A6'], 'Too early to judge (5 graded; needs about 150). 1 waiting for a result')
+        self.assertEqual(cells['F6'], 'Too early to judge (3 graded; needs about 150)')
+        self.assertEqual([self.named(f'{w}_graded') for w in data.LISTS], [5, 3])
+        self.assertEqual([self.named(f'{w}_losses') for w in data.LISTS], [2, 1])
 
-    def test_picks_and_results_columns_results_and_reasons(self):
+    def test_dashboard_last_7_days(self):
+        master, lucky = cards(self.book, 'A', 14), cards(self.book, 'F', 14)
+        self.assertEqual((master['Graded picks'], lucky['Graded picks']), (1, 1))
+        self.assertAlmostEqual(master['Units won or lost'], 0.13)
+        self.assertAlmostEqual(lucky['Units won or lost'], 0.40)
+        self.assertAlmostEqual(master['Raw CLV (1 pick)'], -0.004)
+        self.assertEqual(lucky['Raw CLV'], xb.MISSING)  # no closing price in the period
+
+    def test_reviews_box(self):
+        cells = self.book['cells']['Dashboard']
+        rows = {cells.get(f'A{r}'): (cells.get(f'C{r}'), cells.get(f'F{r}')) for r in range(20, 26)}
+        self.assertEqual(rows['LUCKY PLUS-LINE'], ('30 of 150 master plus lines\n15 of 150 master other lines',
+                                                   '10% there'))
+        self.assertEqual(rows['LUCKY TIER'], ('12 of 150 both agree\n40 of 150 cagey-backed', '8% there'))
+        self.assertEqual(rows['HEADS-UP'], ('125 of 685 master picks', '18% there'))
+        self.assertEqual(rows['CHAMPIONSHIP'], ('51 of 50 master picks', 'DUE'))
+
+    def test_picks_newest_first_one_row_per_bet(self):
         headers, rows = table(self.book, 'Picks & Results')
+        rows.pop()  # the note under the table
         self.assertEqual(headers, PICKS)
-        by_match = {(r['Match'], r['List']): r for r in rows}
-        arsenal = by_match[('Arsenal v Chelsea', 'New master (live)')]
-        self.assertEqual((arsenal['Result'], arsenal['Score'], arsenal['Also on the other list']), ('Won', '2-1', 'yes'))
-        self.assertAlmostEqual(arsenal['Return (units)'], 0.2)
-        utrecht = by_match[('Utrecht v NEC', 'New master (live)')]
-        self.assertEqual((utrecht['Result'], utrecht['Score'], utrecht['Return (units)']),
-                         ('Not graded yet', 'not graded yet', 'not graded yet'))
-        self.assertEqual(by_match[('Genoa v AC Milan', 'New master (live)')]['CLV'], 'no near-kickoff quote')
-        self.assertEqual(by_match[('Rennes v Lille', 'New master (live)')]['Labels and flags'],
-                         'on value shortlist; on cagey tier')
-        self.assertEqual(by_match[('Freiburg v Union Berlin', 'New master (live)')]['Result'], 'Refund')
-        self.assertIn('research strongly disagrees', by_match[('Villarreal v Getafe', 'New master (live)')]['Labels and flags'])
+        self.assertEqual([r['Match'] for r in rows],
+                         ['Utrecht v NEC', 'Sevilla v Betis', 'Rennes v Lille', 'Freiburg v Union Berlin',
+                          'Genoa v AC Milan', 'Genoa v AC Milan', 'Villarreal v Getafe', 'Arsenal v Chelsea'])
+        kickoffs = [r['Kickoff (EAT)'] for r in rows]
+        self.assertEqual(kickoffs, sorted(kickoffs, reverse=True))
+        arsenal = rows[-1]
+        self.assertEqual([arsenal[h] for h in ('On list', 'Bet', 'Line group', 'Lucky draw group', 'Master tier', 'Score',
+                                               'Result')],
+                         ['Master + Lucky_Picks', 'Arsenal AH 0', 'other', 'Tier 1 other', 'safe', '2-1', 'Won'])
+        self.assertAlmostEqual(arsenal['Raw CLV'], 0.02)
+        self.assertAlmostEqual(arsenal['Kickoff (EAT)'], xb.excel_time(fx.ARSENAL[0]))
+        utrecht, sevilla = rows[0], rows[1]
+        self.assertEqual([utrecht[h] for h in ('Score', 'Result', 'Return (units)', 'Raw CLV', 'Lucky draw group')],
+                         ['no result yet', 'Not graded yet', 'not graded yet', 'not graded yet', 'not in Lucky_Picks'])
+        self.assertEqual((sevilla['Bet'], sevilla['Master tier'], sevilla['Raw CLV']),
+                         ('Sevilla +0.50', 'not in the master', 'no closing price'))
+        genoa = [r for r in rows if r['Match'] == 'Genoa v AC Milan']  # the same bet at two prices: a row each
+        self.assertEqual({(r['On list'], r['Price']) for r in genoa}, {('Master', 1.30), ('Lucky_Picks', 1.32)})
+        self.assertEqual({r['Raw CLV'] for r in genoa}, {'in totals only'})  # its match is not in the per-pick file
 
-    def test_weekly_trends_and_charts(self):
-        _, rows = table(self.book, 'Weekly Trends')
+    def test_losses_with_reasons_and_summary(self):
+        headers, rows = table(self.book, 'Losses', 5)
+        self.assertEqual(headers, ['Reason', 'Master: plus lines', 'Master: other lines', 'Master: all',
+                                   'Lucky_Picks: plus lines', 'Lucky_Picks: other lines', 'Lucky_Picks: all'])
+        counts = {r['Reason']: [r[h] for h in headers[1:]] for r in rows}
+        self.assertEqual(counts['blowout (opponent won by 2+)'], [1, 0, 1, 1, 0, 1])
+        self.assertEqual(counts['draw on a minus line'], [0, 1, 1, 0, 0, 0])
+        self.assertEqual(counts['All losses'], [1, 1, 2, 1, 0, 1])
+        self.assertNotIn('score not recorded', counts)
+        _, rows = table_under(self.book, 'Losses', 'The picks, newest first')
+        shown = [(r['Match'], r['Result'], r['Goal margin'], r['Why it lost'], r['On list']) for r in rows]
+        self.assertEqual(sorted(shown[:2]), [
+            ('Genoa v AC Milan', 'Lost', -2, 'blowout (opponent won by 2+)', 'Lucky_Picks'),
+            ('Genoa v AC Milan', 'Lost', -2, 'blowout (opponent won by 2+)', 'Master')])
+        self.assertEqual(shown[2:], [('Villarreal v Getafe', 'Half lost', 0, 'draw on a minus line', 'Master')])
+
+    def test_weekly_rows_and_charts(self):
+        _, rows = table(self.book, 'Weekly')
         self.assertEqual([r['Week'] for r in rows], ['2026-W47', '2026-W48'])
-        self.assertAlmostEqual(rows[-1]['New master (live): cumulative (units)'], -1.17)
-        self.assertAlmostEqual(rows[-1]['Old master (shadow): cumulative (units)'], -0.45)
-        with ZipFile(self.path) as z:
-            charts = [n for n in z.namelist() if n.startswith('xl/charts/chart')]
-        self.assertEqual(len(charts), 2)
+        first, last = rows
+        self.assertEqual(first['Master: won / refunded / lost'], '1 / 1 / 2')
+        self.assertAlmostEqual(first['Master: units'], -1.30)
+        self.assertAlmostEqual(first['Lucky_Picks: units'], -0.80)
+        self.assertAlmostEqual(last['Master: running total'], -1.17)
+        self.assertAlmostEqual(last['Lucky_Picks: running total'], -0.40)
+        self.assertAlmostEqual(last['Lucky_Picks: return per bet'], 0.40)
+        self.assertEqual(len(parts(self.path, 'xl/charts/chart')), 2)
 
-    def test_calibration_breakdowns_and_clv(self):
-        _, rows = table(self.book, 'Calibration')
-        self.assertEqual(len(rows), 2 * len(layout.BANDS))
-        band = next(r for r in rows if r['List'] == 'New master (live)' and r['Predicted no-loss band'] == '80%–85%')
-        self.assertEqual(band['Graded picks'], 2)
-        self.assertAlmostEqual(band['Actual no-loss rate'], 0.5)
-        self.assertEqual(band['Reading'], 'small sample (under 30)')
-        _, rows = table(self.book, 'Breakdowns')
-        dims = {(r['Breakdown'], r['Group'], r['List']) for r in rows}
-        for key in (('League', 'Premier League', 'New master (live)'), ('Market', 'Double chance', 'New master (live)'),
-                    ('Tier', 'risky fill', 'New master (live)'),
-                    ('Labels and flags', 'research strongly disagrees', 'New master (live)'),
-                    ('Labels and flags', 'negative market EV nomination', 'Old master (shadow)')):
-            self.assertIn(key, dims)
-        cells = self.book['cells']['CLV']
-        self.assertIn('No candidate CLV report yet', ' '.join(str(v) for v in cells.values()))
+    def test_breakdowns_under_30_are_greyed_and_not_judged(self):
+        titles = ['By line group', 'By exact line', 'By price', 'By league', 'By Lucky draw group', 'By master tier',
+                  'By Heads-up']
+        found = [v for a, v in self.book['cells']['Breakdowns'].items() if a.startswith('A') and v in titles]
+        self.assertEqual(found, titles)
+        plus, other = table_under(self.book, 'Breakdowns', 'By line group')[1]
+        self.assertEqual((plus['Line group'], other['Line group']), ('plus', 'other'))
+        self.assertEqual((plus['Master: graded'], other['Master: graded']), (3, 2))
+        self.assertAlmostEqual(plus['Master: lost'], 1 / 3)
+        self.assertAlmostEqual(plus['Master: predicted lost'], 1 - (.66 + .58 + .79) / 3)
+        self.assertAlmostEqual(plus['Master: return per bet'], (-1 + 0 + .13) / 3)
+        for title in titles:
+            headers, rows = table_under(self.book, 'Breakdowns', title)
+            for row in rows:
+                for header in headers:
+                    if header.endswith('range'):
+                        self.assertEqual(row[header], layout.TOO_FEW, (title, row))
+        xml = sheet_xml(self.path, self.book, 'Breakdowns')
+        self.assertIn('AND(ISNUMBER($B6),$B6&lt;30)', xml)  # the rule that greys a row's master half
+        self.assertIn('AND(ISNUMBER($H6),$H6&lt;30)', xml)  # and its Lucky_Picks half
+
+    def test_breakdown_groups(self):
+        groups = lambda title: [next(iter(r.values())) for r in table_under(self.book, 'Breakdowns', title)[1]]
+        self.assertEqual(groups('By exact line'), ['-0.25', '0', '+0.50', '+1.00', '+1.25'])
+        self.assertEqual(groups('By price'), ['1.20 to 1.35', '1.35 to 1.50', '1.50 to 1.75', '1.75 to 2.00'])
+        self.assertEqual(groups('By Lucky draw group'), list(layout.DRAW_GROUPS))
+        self.assertEqual(groups('By master tier'), ['safe', 'fill', 'risky fill'])
+        _, rows = table_under(self.book, 'Breakdowns', 'By Heads-up')
+        self.assertEqual({r['Heads-up']: r['Master: graded'] for r in rows},
+                         {'in favour': 1, 'against': 1, 'mixed': 1, 'nothing either way': 1, 'not recorded': 1})
+
+    def test_no_internal_names_on_the_front_sheets_or_guide(self):
+        internal = re.compile(r'\bv\d+(\.\d+)?\b|\bC6|\bCE3n|\bA2\b|D_pow2|-live-|_config', re.I)
+        for sheet in SHEETS:
+            if sheet != 'Technical':
+                self.assertIsNone(internal.search(self.text(sheet)), sheet)
+
+    def test_guide_explains_the_words_used(self):
+        words = {r['Word'] for r in table(self.book, 'Guide')[1]}
+        self.assertLessEqual({'No-loss', 'Plus line', 'AH 0', 'Refund', 'CLV', 'Draw group', 'Too few to judge'}, words)
 
     def test_no_silent_blank_in_any_table(self):
-        with ZipFile(self.path) as z:
-            tables = [z.read(n).decode() for n in z.namelist() if n.startswith('xl/tables/')]
-        import re
+        tables = parts(self.path, 'xl/tables/')
+        self.assertGreater(len(tables), 15)
+        clean = lambda s: re.sub('[^A-Za-z0-9_]', '_', s).strip('_')
         for xml in tables:
             ref = re.search(r'ref="([A-Z]+)(\d+):([A-Z]+)(\d+)"', xml)
-            sheet = next(s for s in self.book['sheets'] if f'T_{re.sub("[^A-Za-z0-9_]", "_", s).strip("_")}'
-                         in re.search(r'name="([^"]+)"', xml).group(1))
+            name = re.search(r'name="([^"]+)"', xml).group(1)
+            sheet = next(s for s in self.book['sheets'] if f'T_{clean(s)}' in name)
             cells = self.book['cells'][sheet]
-            left, top, right, bottom = ref.group(1), int(ref.group(2)), ref.group(3), int(ref.group(4))
             columns = [xb.column_letter(i) for i in range(1, 30)]
-            for r in range(top, bottom + 1):
-                for c in columns[columns.index(left):columns.index(right) + 1]:
+            for r in range(int(ref.group(2)), int(ref.group(4)) + 1):
+                for c in columns[columns.index(ref.group(1)):columns.index(ref.group(3)) + 1]:
                     self.assertNotIn(cells.get(f'{c}{r}'), (None, ''), f'{sheet}!{c}{r}')
 
-    def test_data_health_on_the_dashboard(self):
-        health = sections(self.book, 'Dashboard')['Data health (folded in from Pipeline Health)']
-        self.assertEqual(health['Odds API credits left'], '17712')
-        self.assertEqual(health['Last run that produced forecasts'], 'Mon 16 Nov 2026 12:00 EAT')
-        self.assertEqual(health['Last forecast generated'], 'Sat 21 Nov 2026 12:00 EAT')
-        self.assertEqual(health['Last report validation'], 'VERIFIED_WITH_WARNINGS')
-        warnings_ = sections(self.book, 'Dashboard')['Warnings']
-        self.assertEqual(warnings_.get('Last report validation'), 'UEL: example warning')
+    def test_only_the_lists_to_search_have_filters(self):
+        filtered = sorted(re.search(r' name="([^"]+)"', t).group(1) for t in parts(self.path, 'xl/tables/')
+                          if '<autoFilter' in t)
+        self.assertEqual([name.split('_')[1] for name in filtered], ['Losses', 'Picks', 'Technical'])
 
-    def test_statuses_come_from_the_live_switches(self):
-        monitoring = sections(self.book, 'Model Monitoring')
-        master = monitoring[MASTER_SECTION]
-        self.assertEqual(master['Status'], 'Live (new master) - Waiting: new master 6 of 150 graded matches · 2 of 3 weeks; old master 64 of 150 graded matches · weeks met (3)')
-        self.assertEqual(master['Release switch'], 'master_shortlist_config.json live = "new"')
-        self.assertEqual(master['Live list'], 'New master (live)')
-        self.assertEqual(master['Old master graded matches / weeks'], '64 / 3')
+    def test_technical_sheet_holds_calibration_closing_prices_and_data_health(self):
+        _, rows = table_under(self.book, 'Technical', 'Calibration:', len(technical.BANDS))
+        band = next(r for r in rows if r['Predicted no-loss band'] == '80%–85%')
+        self.assertEqual((band['Master: graded'], band['Lucky_Picks: graded']), (2, 1))
+        self.assertAlmostEqual(band['Master: actual'], 0.5)
+        self.assertIn('small sample (under 30)', band['Reading'])
+        _, rows = table_under(self.book, 'Technical', 'Closing-line value:', 4)
+        self.assertAlmostEqual(rows[0]['Raw CLV'], 0.012)
+        self.assertAlmostEqual(rows[0]['Margin-free CLV'], -0.008)
+        self.assertIn('No candidate CLV report yet', self.text('Technical'))
+        health = sections(self.book)['Data health']
+        self.assertTrue(health['Odds API credits left'].startswith('17712\n'))
+        self.assertTrue(health['Last run that produced forecasts'].startswith('Mon 16 Nov 2026 12:00 EAT'))
+        self.assertTrue(health['Last forecast generated'].startswith('Sat 21 Nov 2026 12:00 EAT'))
+        self.assertTrue(health['Last report validation'].startswith('VERIFIED_WITH_WARNINGS'))
+        self.assertEqual(sections(self.book)['Warnings'].get('Last report validation'), 'UEL: example warning')
+
+
+class EnoughPicksTests(ReportCase):
+    few, judge = 2, 5
+
+    def test_ranges_and_a_verdict_once_there_are_enough_picks(self):
+        _, rows = table_under(self.book, 'Breakdowns', 'By line group')
+        low, high = data.share_range(1, 3)
+        self.assertEqual(rows[0]['Master: lost range'], f'{low:.1%} to {high:.1%}')
+        self.assertRegex(rows[0]['Master: return range'], r'^-\d+\.\d% to \+\d+\.\d%$')
+        self.assertEqual(rows[1]['Lucky_Picks: lost range'], layout.TOO_FEW)  # one graded pick
+        cells = self.book['cells']['Dashboard']
+        self.assertTrue(cells['A6'].startswith('No clear profit or loss yet: -23.4% per bet over 5 graded picks; likely '
+                                               'between '), cells['A6'])
+        self.assertTrue(cells['F6'].startswith('Too early to judge (3 graded; needs about 5)'))
+
+
+class EmptyLossesTests(ReportCase):
+    def arrange(self):
+        fx.write_picks(self.root, 'master', [p for p in fx.MASTER_PICKS if p[7] == 'WON'])
+        fx.write_picks(self.root, 'lucky', [p for p in fx.LUCKY_PICKS if p[7] == 'WON'])
+
+    def test_no_loss_yet(self):
+        _, rows = table(self.book, 'Losses', 5)
+        self.assertEqual([r['Master: all'] for r in rows], [0] * len(rows))
+        self.assertEqual(rows[-1]['Reason'], 'All losses')
+        _, rows = table_under(self.book, 'Losses', 'The picks, newest first')
+        self.assertEqual(rows[0]['Match'], 'No losses yet since Mon 16 Nov 2026 12:00 EAT')
+        self.assertEqual((self.named('master_losses'), self.named('lucky_losses')), (0, 0))
+        import workflow_checks
+        workflow_checks.report_workbook_check(self.root, self.path)
+
+
+class NotStartedTests(ReportCase):
+    released = False
+
+    def test_before_the_first_run_nothing_is_shown_and_the_reason_is_given(self):
+        self.assertIsNone(data.tracking_start(self.root))
+        self.assertEqual(self.named('tracking_start'),
+                         'Tracking has not started yet. It begins with the first forecast run made after Sun 15 Nov 2026 '
+                         '03:00 EAT. Earlier picks are not shown here.')
+        for left in 'AF':
+            figures = cards(self.book, left, 8)
+            self.assertEqual((figures['Graded picks'], figures['Won / refunded / lost'], figures['Current run']),
+                             (0, '0 / 0 / 0', 'none yet'))
+            for caption in ('No-loss rate', 'Predicted no-loss', 'Units won or lost', 'Return per bet', 'Raw CLV'):
+                self.assertEqual(figures[caption], xb.MISSING)
+        self.assertEqual(self.book['cells']['Dashboard']['A6'], 'Nothing to judge yet (no graded picks; needs about 150)')
+        self.assertEqual(table(self.book, 'Picks & Results')[1][0]['Kickoff (EAT)'],
+                         'No picks yet: tracking has not started')
+        self.assertEqual(table(self.book, 'Weekly')[1][0]['Week'], 'No graded weeks yet: tracking has not started')
+        self.assertIn('No losses yet: tracking has not started', self.text('Losses'))
+        self.assertIn('The charts appear with the first graded week.', self.text('Weekly'))
+        self.assertEqual(parts(self.path, 'xl/charts/chart'), [])
+        self.assertNotIn('Arsenal v Chelsea', self.text('Picks & Results'))
+        import workflow_checks
+        workflow_checks.report_workbook_check(self.root, self.path)
+
+
+def placed(bet_id, fixture, odds, stake, **changes):
+    kickoff, league, home, away, market = fixture
+    return {'bet_id': bet_id, 'placed_at_utc': '2026-11-17T12:00:00+00:00', 'kickoff_utc': kickoff, 'league': league,
+            'home_team': home, 'away_team': away, 'market': market, 'bookmaker': 'Pinnacle', 'currency': 'KES',
+            'offered_decimal_odds': odds, 'stake': stake, 'per_stake_cost': 0, **changes}
+
+
+class MyBetsTests(ReportCase):
+    def ledger(self, rows):
+        import bet_ledger
+        bet_ledger.write(self.root / bet_ledger.INPUT, bet_ledger.validate(rows))
+
+    def grades(self, rows):
+        columns = ['bet_id', 'market', 'stake', 'offered_decimal_odds', 'final_score', 'result_status', 'cash_profit']
+        fx._write_csv(self.root / '.football_bets' / 'graded_bets.csv', columns, rows)
+
+    def private(self):
+        path = layout.write_private(self.root, self.metrics)
+        self.assertEqual(path, self.root / '.football_bets' / layout.REPORT_NAME)
+        return xb.read_workbook(path)
+
+    def test_without_a_ledger_the_sheet_explains_how_to_record_bets(self):
+        self.assertIn('1. Start your list', self.text('My Bets'))
+        self.assertIn('python bet_ledger.py init', self.text('My Bets'))
+        self.assertFalse((self.root / '.football_bets').exists())
+
+    def test_the_private_copy_holds_the_bets_and_the_published_one_never(self):
+        other = (*fx.SEVILLA[:4], 'Asian Handicap Home +0.25')
+        lone = ('2026-11-19T19:00:00+00:00', 'La Liga', 'Elche', 'Girona', 'Home win')
+        self.ledger([placed('b1', fx.ARSENAL, 1.2, 500), placed('b2', fx.GENOA, 1.3, 1000),
+                     placed('b3', other, 1.3, 200), placed('b4', lone, 2.5, 10, currency='USD')])
+        self.grades([['b1', fx.ARSENAL[4], 500, 1.2, '2-1', 'WON', 100],
+                     ['b2', fx.GENOA[4], 1000, 1.3, '2-0', 'LOST', -1000]])
+        path = layout.write(self.root, self.path, self.metrics)  # the review writes both
+        self.assertEqual(xb.read_workbook(path)['cells'], self.book['cells'])
+        book = xb.read_workbook(data.private_copy(self.root, layout.REPORT_NAME))
+        _, totals = table_under(book, 'My Bets', 'Totals')
+        self.assertEqual([list(r.values()) for r in totals], [
+            ['KES', 3, 2, 1500, -900, -0.6], ['USD', 1, 0, 0, 'none settled', 'none settled']])
+        _, rows = table_under(book, 'My Bets', 'Every bet, newest first')
+        self.assertEqual([r['Match'] for r in rows],
+                         ['Sevilla v Betis', 'Elche v Girona', 'Genoa v AC Milan', 'Arsenal v Chelsea'])
+        self.assertEqual([r['Running balance'] for r in rows], [-900, 0, -900, 100])
+        self.assertEqual([r['Recommended by'] for r in rows],
+                         ['Lucky_Picks (another bet)', 'not on either list', 'Master + Lucky_Picks',
+                          'Master + Lucky_Picks'])
+        self.assertEqual((rows[0]['Bet'], rows[0]['Recommended bet'], rows[0]['Recommended price']),
+                         ('Sevilla +0.25', 'Sevilla +0.50', 1.40))
+        self.assertEqual((rows[2]['Result'], rows[2]['Profit or loss'], rows[2]['Return']), ('Lost', -1000, -1))
+        self.assertEqual((rows[0]['Result'], rows[0]['Profit or loss']), ('Not graded yet', 'not settled'))
+
+    def test_the_check_refuses_a_published_workbook_with_bets(self):
+        import workflow_checks
+        self.ledger([placed('b1', fx.ARSENAL, 1.2, 500)])
+        path = layout.write_private(self.root, self.metrics)
+        with self.assertRaisesRegex(ValueError, 'must not hold placed bets'):
+            workflow_checks.report_workbook_check(self.root, path)
+
+    def test_an_empty_or_invalid_ledger_says_so(self):
+        self.ledger([])
+        self.assertIn('no bets recorded yet', ' '.join(map(str, self.private()['cells']['My Bets'].values())))
+        self.ledger([placed('b1', fx.ARSENAL, 1.2, 500)])
+        file = self.root / '.football_bets' / 'placed_bets.csv'
+        file.write_text(file.read_text(encoding='utf-8').replace('500', '-5'), encoding='utf-8')
+        self.assertIn("Your bet list can't be read", self.private()['cells']['My Bets']['A4'])
+
+    def test_a_bet_before_the_start_says_so(self):
+        self.ledger([placed('b1', fx.OLD_FC, 1.25, 100, placed_at_utc='2026-11-08T13:00:00+00:00')])
+        _, rows = table_under(self.private(), 'My Bets', 'Every bet, newest first')
+        self.assertEqual(rows[0]['Recommended by'], 'placed before tracking started')
+
+    def test_a_private_copy_open_in_excel_never_stops_the_review(self):
+        self.ledger([placed('b1', fx.ARSENAL, 1.2, 500)])
+        with mock.patch.object(layout, 'write_private', side_effect=PermissionError('close it in Excel')), \
+                self.assertWarnsRegex(UserWarning, 'close it in Excel'):
+            self.assertEqual(layout.write(self.root, self.path, self.metrics), self.path)
+
+    def test_the_command_grades_the_ledger_and_writes_only_the_private_copy(self):
+        import performance_excel
+        self.assertIsNone(performance_excel.write_my_bets(self.root))
+        with mock.patch('sys.stderr'), self.assertRaises(SystemExit):
+            performance_excel.main(['--root', str(self.root), '--my-bets'])
+        before = self.path.read_bytes()
+        self.ledger([placed('b1', fx.ARSENAL, 1.2, 500)])
+        with mock.patch('builtins.print') as shown, \
+                mock.patch('performance_tracking.now_utc', return_value=xb.parse_utc(fx.CLOCK)):
+            self.assertEqual(performance_excel.main(['--root', str(self.root), '--my-bets']), 0)
+        self.assertEqual(shown.call_args.args[0], data.private_copy(self.root, layout.REPORT_NAME))
+        self.assertTrue((self.root / '.football_bets' / 'graded_bets.csv').exists())
+        self.assertEqual(self.path.read_bytes(), before)
+
+
+class FigureTests(unittest.TestCase):
+    """performance_report_data's small calculations."""
+
+    def test_loss_reasons(self):
+        why = lambda score, side: data.loss_reason(data.goal_margin({'score': score, 'side': side}))
+        self.assertEqual(why('0-2', 'home'), 'blowout (opponent won by 2+)')
+        self.assertEqual(why('1-0', 'away'), 'narrow defeat (lost by 1)')
+        self.assertEqual(why('1-1', 'home'), 'draw on a minus line')
+        self.assertEqual(why('2-1', 'home'), 'won by too little for the minus line')
+        self.assertEqual(why(None, 'home'), 'score not recorded')
+
+    def test_current_run_passes_over_refunds(self):
+        rows = lambda *states: [{'status': s, 'profit': None if s == 'PENDING' else 0.0} for s in states]
+        self.assertEqual(data.current_run(rows('LOST', 'WON', 'REFUNDED', 'HALF_WON', 'PENDING')), '2 wins')
+        self.assertEqual(data.current_run(rows('WON', 'LOST')), '1 loss')
+        self.assertEqual(data.current_run(rows('HALF_LOST', 'LOST')), '2 losses')
+        self.assertEqual(data.current_run(rows('REFUNDED')), 'none yet')
+
+    def test_verdicts(self):
+        def st(profits):
+            return data.stats([{'profit': p, 'status': 'WON' if p > 0 else 'LOST', 'p_no_loss': .8} for p in profits])
+        self.assertEqual(data.verdict(st([.3] * 34), 150), ('Too early to judge (34 graded; needs about 150)', 'info'))
+        self.assertTrue(data.verdict(st([.3] * 9 + [-1]), 10)[0].startswith('No clear profit or loss yet: +17.0% per bet'))
+        good, look = data.verdict(st([.3] * 190 + [-1] * 10), 150)
+        self.assertTrue(good.startswith('Making money so far: +23.5% per bet over 200 graded picks'))
+        self.assertEqual(look, 'good')
+        self.assertEqual(data.verdict(st([.3, -1] * 100), 150)[1], 'bad')
+
+    def test_ranges(self):
+        low, high = data.share_range(2, 10)  # Wilson
+        self.assertAlmostEqual(low, 0.0566822, 5)
+        self.assertAlmostEqual(high, 0.5098375, 5)
+        self.assertIsNone(data.share_range(0, 0))
+        self.assertIsNone(data.mean_range([1.0]))
+        self.assertEqual(data.mean_range([.5, .5]), (.5, .5))
+
+    def test_odds_bands_cover_their_edges(self):
+        self.assertEqual([layout.odds_band(p) for p in (1.2, 1.349, 1.35, 1.5, 1.75, 2.0, 2.01, None)],
+                         ['1.20 to 1.35', '1.20 to 1.35', '1.35 to 1.50', '1.50 to 1.75', '1.75 to 2.00', '1.75 to 2.00',
+                          'other prices', 'other prices'])
+
+    def test_line_groups_are_lucky_picks_own(self):
+        import lucky_picks
+        self.assertEqual((data.PLUS, data.OTHER), (lucky_picks.PLUS, lucky_picks.OTHER))
+        groups = [lucky_picks.draw_group(tier, line) for tier in lucky_picks.TIERS for line in (data.PLUS, data.OTHER)]
+        self.assertEqual(sorted(groups), sorted(layout.DRAW_GROUPS))
+
+    def test_settings_are_checked_and_the_repository_file_is_valid(self):
+        self.assertEqual((data.settings()['judge'], data.settings()['few']), (150, 30))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'config.json'
+            self.assertIsNone(data.settings(fx.workbook_config(path, since=None))['from'])
+            for bad in ({'since': '2026-12-16T21:00:00'}, {'few': 0}, {'judge': True}):
+                with self.assertRaises(ValueError):
+                    data.settings(fx.workbook_config(path, **bad))
+
+
+class ClosingTagTests(ReportCase):
+    def test_only_the_picks_shown_join_the_workbooks_totals(self):
+        import pandas as pd
+        tracking = self.root / 'performance' / 'price_edge_v27'
+        master = pd.read_csv(tracking / 'master_shortlist_picks.csv')
+        master['clv_group'] = pd.Series([('its own group',)] + [None] * (len(master) - 1), dtype=object)
+        lucky = pd.read_csv(tracking / 'lucky_picks_picks.csv').assign(clv_group=None)
+        tagged_lucky, tagged = data.tag_closing_groups(self.root, xb.parse_utc(fx.CLOCK), lucky, master)
+        self.assertEqual(tagged.clv_group[0], ('its own group',))  # before the start
+        start, week = 'workbook master: since start', 'workbook master: last 7 days'
+        self.assertEqual(tagged.clv_group[1], (start,))
+        self.assertIsNone(tagged.clv_group[4])  # the double-chance pick
+        self.assertEqual([tagged.clv_group[i] for i in (6, 7)], [(start, week)] * 2)
+        self.assertEqual(tagged_lucky.clv_group[3], ('workbook lucky: since start', 'workbook lucky: last 7 days'))
+        self.assertIsNone(master.clv_group[1])  # the review's own frame is unchanged
+        with mock.patch.object(data, 'tracking_start', return_value=None):
+            self.assertIs(data.tag_closing_groups(self.root, None, lucky, master)[1], master)
+
+
+MASTER_SECTION = 'New master vs old master: rollback rule'
+
+
+class OneMasterTests(ReportCase):
+    def test_one_master_and_the_research_statuses(self):
+        monitoring = sections(self.book)
+        self.assertNotIn(MASTER_SECTION, monitoring)
+        self.assertTrue(self.named('master_rollback_status').startswith(
+            'Live (previous master on Asian handicap lines only, the only master list; no shadow)'))
+        self.assertEqual(monitoring['Master shortlist']['Release switch'], 'master_shortlist_config.json live = "previous"')
         research = monitoring[V5_SECTION]
         self.assertEqual(research['Status'], 'Live (research v5) - not yet eligible (12 of 150 graded matches · '
                                              '2 of 3 weeks)')
         self.assertEqual(research['Release switch'], 'research_config.json live.domestic = "v5"')
-        self.assertAlmostEqual(research['v5 − v4 research log loss (AH all lines)'], -0.0021)
+        self.assertEqual(research['v5 − v4 research log loss (AH all lines)'], '-0.00210')
         self.assertEqual(self.named('research_v5_status'), research['Status'])
-        self.assertEqual(self.named('master_rollback_status'), master['Status'])
-        self.assertNotIn('not released yet', json.dumps(self.book['cells']))
 
     def test_v6_live_without_its_monitoring_entry_says_why(self):
         status = ('Live (research v6) - monitoring data not available yet (performance/research_v5_monitoring.json '
                   'has no "ce3n" entry yet)')
-        ce3n = sections(self.book, 'Model Monitoring')[CE3N_SECTION]
+        ce3n = sections(self.book)[CE3N_SECTION]
         self.assertEqual(ce3n['Status'], status)
         self.assertEqual(ce3n['Release switch'], 'research_config.json live.european = "v6"')
         self.assertEqual(self.named('ce3n_status'), status)
-        self.assertEqual(sections(self.book, 'Dashboard')['Rollback status']['CE3n vs CE (research v6, UCL/UEL)'],
-                         status)
+
+
+class TwoMastersTests(ReportCase):
+    """The dormant comparison, should `live` go back to "new"."""
+    switches = {'master': 'new', 'domestic': 'v5', 'european': 'v6'}
+
+    def test_the_rollback_rule_is_shown(self):
+        master = sections(self.book)[MASTER_SECTION]
+        self.assertEqual(master['Status'], 'Live (new master) - Waiting: new master 6 of 150 graded matches · 2 of 3 '
+                                           'weeks; old master 64 of 150 graded matches · weeks met (3)')
+        self.assertEqual(master['Live list'], technical.MASTER_NAMES['new'])
+        self.assertEqual(master['Old master graded matches / weeks'], '64 / 3')
+        self.assertEqual(self.named('master_rollback_status'), master['Status'])
 
 
 class CE3nNoGradedMatchesTests(ReportCase):
@@ -246,7 +592,7 @@ class CE3nNoGradedMatchesTests(ReportCase):
     def test_v6_live_with_no_graded_european_match_yet(self):
         status = ('Live (research v6) - monitoring data not available yet (no graded European (UCL/UEL) matches '
                   'under research v6 yet)')
-        ce3n = sections(self.book, 'Model Monitoring')[CE3N_SECTION]
+        ce3n = sections(self.book)[CE3N_SECTION]
         self.assertEqual(ce3n['Status'], status)
         self.assertEqual(ce3n['Graded matches / weeks (UCL and UEL pooled)'], '0 / 0')
         self.assertEqual(ce3n['CE3n − CE research log loss (AH all lines)'], 'not computed yet')
@@ -260,27 +606,23 @@ class CE3nTests(ReportCase):
     ce3n = CE3N
 
     def test_ce3n_section_fills_in_from_its_figures(self):
-        ce3n = sections(self.book, 'Model Monitoring')[CE3N_SECTION]
+        ce3n = sections(self.book)[CE3N_SECTION]
         self.assertEqual(ce3n['Status'], 'Live (research v6) - not yet eligible (40 of 150 graded matches · 2 of 3 weeks)')
         self.assertEqual(ce3n['Graded matches / weeks (UCL and UEL pooled)'], '40 / 2')
-        self.assertAlmostEqual(ce3n['CE3n − CE research log loss (AH all lines)'], 0.0012)
+        self.assertEqual(ce3n['CE3n − CE research log loss (AH all lines)'], '+0.00120')
         self.assertEqual(ce3n['95% interval (weeks resampled)'], '-0.00100 to +0.00300')
         self.assertEqual(ce3n['Mean log loss'], 'CE 0.69010, CE3n 0.69130')
         self.assertTrue(ce3n['Calibration slopes (1 = calibrated)'].startswith('CE: not computed yet; CE3n: home 0.93'))
         self.assertIn('WARNING: interval entirely above zero before the pooled trigger is eligible', ce3n['UCL'])
         self.assertTrue(ce3n['UEL'].startswith('16 graded matches over 2 weeks; CE3n − CE -0.00160'))
         self.assertEqual(ce3n['Rule'], CE3N['rule'])
-        self.assertIn('40 graded matches over 2 weeks; CE3n − CE log loss +0.00120',
-                      json.dumps(self.book['cells']['Dashboard'], ensure_ascii=False))
 
 
 class CE3nTriggeredTests(ReportCase):
     ce3n = dict(CE3N, triggered=True, eligible=True, matches=160, weeks=4)
 
-    def test_a_trigger_shows_on_the_dashboard(self):
+    def test_a_trigger_is_shown(self):
         self.assertEqual(self.named('ce3n_status'), 'Live (research v6) - ROLLBACK TRIGGERED')
-        self.assertEqual(sections(self.book, 'Dashboard')['Rollback status']['CE3n vs CE (research v6, UCL/UEL)'],
-                         'Live (research v6) - ROLLBACK TRIGGERED')
 
 
 class CE3nEligibleTests(ReportCase):
@@ -305,7 +647,7 @@ V6_RUN, V4_RUN = '2026-11-18T09:00:00+00:00', '2026-11-25T09:00:00+00:00'
 
 class V6RolledBackTests(ReportCase):
     ce3n = CE3N
-    switches = {'master': 'new', 'domestic': 'v5', 'european': 'v4'}
+    switches = {'master': 'previous', 'domestic': 'v5', 'european': 'v4'}
 
     def arrange(self):
         archive_research_run(self.root, 'r1', V6_RUN, european='team-form-research-v6', domestic='team-form-research-v5')
@@ -314,14 +656,14 @@ class V6RolledBackTests(ReportCase):
     def test_rolled_back_to_ce_on_the_first_run_after_the_switch(self):
         status = 'Rolled back to CE (research v4) on Wed 25 Nov 2026 12:00 EAT (first forecast run after the switch)'
         self.assertEqual(self.named('ce3n_status'), status)
-        ce3n = sections(self.book, 'Model Monitoring')[CE3N_SECTION]
+        ce3n = sections(self.book)[CE3N_SECTION]
         self.assertEqual(ce3n['Release switch'], 'research_config.json live.european = "v4"')
         self.assertEqual(ce3n['Graded matches / weeks (UCL and UEL pooled)'], '40 / 2')  # figures still shown
         self.assertTrue(self.named('research_v5_status').startswith('Live (research v5)'))
 
 
 class V6RolledBackNoRunSinceTests(ReportCase):
-    switches = {'master': 'new', 'domestic': 'v5', 'european': 'v4'}
+    switches = {'master': 'previous', 'domestic': 'v5', 'european': 'v4'}
 
     def arrange(self):
         archive_research_run(self.root, 'r1', V6_RUN, european='team-form-research-v6', domestic='team-form-research-v5')
@@ -332,7 +674,7 @@ class V6RolledBackNoRunSinceTests(ReportCase):
 
 
 class V5RolledBackTests(ReportCase):
-    switches = {'master': 'new', 'domestic': 'v4', 'european': 'v6'}
+    switches = {'master': 'previous', 'domestic': 'v4', 'european': 'v6'}
 
     def arrange(self):
         archive_research_run(self.root, 'r1', V6_RUN, european='team-form-research-v6', domestic='team-form-research-v5')
@@ -353,13 +695,13 @@ class MasterRolledBackTests(ReportCase):
         snapshot(self.root, 'dddddddddddddddd', V4_RUN, 'master-profit-15-pinnacle-markets-v9')
 
     def test_rolled_back_to_the_old_master_and_relabelled(self):
-        master = sections(self.book, 'Model Monitoring')[MASTER_SECTION]
+        master = sections(self.book)[MASTER_SECTION]
         self.assertEqual(master['Status'], 'Rolled back to the old master on Wed 25 Nov 2026 12:00 EAT (first forecast '
                                            'run after the switch)')
-        self.assertEqual(master['Live list'], 'Old master (live) (the last review ran with the new master live; the '
-                                              'next review re-runs the rollback check)')
-        self.assertEqual(layout.list_names(self.root), {'new': 'New master (shadow)', 'old': 'Old master (live)'})
-        self.assertIn('Old master (live)', self.book['cells']['Dashboard'].values())
+        self.assertTrue(master['Live list'].startswith(technical.MASTER_NAMES['old'] + ' (the last review ran with the '
+                                                       'new master live'), master['Live list'])
+        self.assertEqual(data.graded_file(self.root, 'master').name, 'master_shortlist_old_picks.csv')
+        self.assertEqual(self.named('master_graded'), 1)  # its own graded picks
         self.assertEqual(self.named('master_rollback_status'), master['Status'])
 
 
@@ -371,11 +713,11 @@ class SwitchUnreadableTests(ReportCase):
                                                     'not be read (FileNotFoundError)')
         self.assertTrue(self.named('master_rollback_status').startswith('Release status unknown: '
                                                                         'master_shortlist_config.json live'))
-        self.assertEqual(layout.list_names(self.root)['new'], 'New master (live)')  # the review's record
+        self.assertEqual(data.live_list(self.root), 'new')  # the review's record
 
 
 class InvalidSwitchTests(ReportCase):
-    switches = {'master': 'new', 'domestic': 'v5', 'european': 'v7'}
+    switches = {'master': 'previous', 'domestic': 'v5', 'european': 'v7'}
 
     def test_an_unknown_value_is_named(self):
         self.assertEqual(self.named('ce3n_status'), 'Release status unknown: research_config.json live.european is '
@@ -388,33 +730,33 @@ class RealConfigTests(unittest.TestCase):
         team_research.configured_live)."""
         import master_shortlist
         import team_research
-        self.assertEqual(layout.switch('master')[0], master_shortlist.configured_live())
+        self.assertEqual(data.switch('master')[0], master_shortlist.configured_live())
         live = team_research.configured_live()
         expect = {team_research.VERSION: 'v5', team_research.CE3N_VERSION: 'v6', team_research.V4_VERSION: 'v4'}
-        self.assertEqual(layout.switch('v5')[0], expect[live['domestic']])
-        self.assertEqual(layout.switch('v6')[0], expect[live['european']])
-
-
-class NotStartedTests(ReportCase):
-    released = False
-
-    def test_before_the_first_post_release_run_nothing_is_shown_and_the_reason_is_given(self):
-        self.assertIsNone(layout.tracking_start(self.root))
-        self.assertIn('has not started yet', self.named('master_tracking_start'))
-        self.assertEqual((self.named('new_master_picks'), self.named('old_master_picks')), (0, 0))
-        self.assertEqual(self.named('new_master_return'), 'no graded picks yet')
-        _, rows = table(self.book, 'Picks & Results')
-        self.assertTrue(rows[0]['Kickoff (EAT)'].startswith('No picks yet: master tracking has not started'))
+        self.assertEqual(data.switch('v5')[0], expect[live['domestic']])
+        self.assertEqual(data.switch('v6')[0], expect[live['european']])
 
 
 class ReportsCheckTests(ReportCase):
-    def test_reports_check_recounts_the_dashboard_and_rejects_a_stale_workbook(self):
+    def test_reports_check_recounts_the_figures_and_rejects_a_stale_workbook(self):
         import workflow_checks
         workflow_checks.report_workbook_check(self.root, self.path)
-        picks = self.root / 'performance' / 'price_edge_v27' / 'master_shortlist_picks.csv'
-        lines = picks.read_text(encoding='utf-8').splitlines()
-        picks.write_text('\n'.join(lines + [lines[-1].replace('Utrecht', 'Ajax')]) + '\n', encoding='utf-8')
-        with self.assertRaisesRegex(ValueError, 'new master picks'):
+        extra = (LATER, 'safe', 'for', ('2026-11-25T19:30:00+00:00', 'Eredivisie', 'Ajax', 'Twente',
+                                        'Asian Handicap Home +0.50'), 1.3, .8, '1-0', 'WON', .3)
+        fx.write_picks(self.root, 'master', [*fx.MASTER_PICKS, extra])
+        with self.assertRaisesRegex(ValueError, 'Master picks differ'):
+            workflow_checks.report_workbook_check(self.root, self.path)
+        fx.write_picks(self.root, 'master', fx.MASTER_PICKS)
+        # a result corrected after the workbook was written
+        fx.write_picks(self.root, 'lucky', [(*p[:6], '2-2', 'REFUNDED', 0.0) if p[3] == fx.ARSENAL else p
+                                            for p in fx.LUCKY_PICKS])
+        with self.assertRaisesRegex(ValueError, 'Lucky_Picks results differ'):
+            workflow_checks.report_workbook_check(self.root, self.path)
+
+    def test_reports_check_requires_the_tracking_start_shown(self):
+        import workflow_checks
+        fx.workbook_config(data.CONFIG, since='2026-11-20T00:00:00Z')
+        with self.assertRaisesRegex(ValueError, 'tracking start differs'):
             workflow_checks.report_workbook_check(self.root, self.path)
 
     def test_reports_check_requires_the_layout(self):
@@ -428,18 +770,19 @@ class ReportsCheckTests(ReportCase):
 
 @unittest.skipIf(openpyxl is None, 'openpyxl is not installed')
 class OpenpyxlTests(ReportCase):
-    def test_reloads_cleanly_with_frozen_panes_formats_and_filters(self):
+    def test_reloads_cleanly_with_frozen_panes_and_formats(self):
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter('always')
             book = openpyxl.load_workbook(self.path)
         self.assertEqual([str(w.message) for w in caught], [])
         picks = book['Picks & Results']
         self.assertEqual(picks.freeze_panes, 'C5')
-        self.assertEqual(picks['F5'].number_format, '0.00')
-        self.assertEqual(picks['H5'].number_format, '0.0%')
-        self.assertEqual(picks['M5'].number_format, '+0.00;-0.00;0.00')
-        self.assertTrue(all(len(book[s].tables) >= 1 for s in book.sheetnames))
+        column = {h: xb.column_letter(i) for i, h in enumerate(PICKS, start=1)}
+        self.assertEqual(picks[column['Price'] + '8'].number_format, '0.00')
+        self.assertEqual(picks[column['Predicted no-loss'] + '8'].number_format, '0.0%')
+        self.assertEqual(picks[column['Return (units)'] + '8'].number_format, '+0.00;-0.00;0.00')
         self.assertTrue(picks.conditional_formatting)
+        self.assertTrue(all(book[s].freeze_panes for s in book.sheetnames if s != 'My Bets'))
 
 
 if __name__ == '__main__':

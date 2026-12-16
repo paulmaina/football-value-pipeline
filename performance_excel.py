@@ -16,7 +16,7 @@ import json
 import math
 from pathlib import Path
 
-from performance_report_layout import REPORT_NAME, write as write_layout
+from performance_report_layout import REPORT_NAME, write as write_layout, write_private
 
 
 def num(value):
@@ -122,10 +122,32 @@ def export_existing(root=Path('football_output_v2'), destination=None):
                           destination)
 
 
+def write_my_bets(root, clock=None):
+    """Grade the private placed-bet ledger with the results and closing prices already in the project (no request)
+    and save the private copy of the workbook with My Bets filled in. The published workbook is not touched."""
+    from bet_ledger import INPUT, review_private
+    from closing_odds import load_observations
+    from performance_tracking import now_utc
+    root, clock = Path(root), clock or now_utc()
+    if not (root / INPUT).exists():
+        return None
+    observations, _ = load_observations(root, clock)
+    review_private(root, observations, list(_read_json(root / 'performance' / 'verified_results.json').values()), clock)
+    return write_private(root, _read_json(root / 'performance' / 'metrics.json'))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path('football_output_v2'))
+    parser.add_argument('--my-bets', action='store_true',
+                        help='only save the private copy with your placed bets (bet_ledger.py)')
     args = parser.parse_args(argv)
+    if args.my_bets:
+        path = write_my_bets(args.root)
+        if path is None:
+            parser.error('No placed bets recorded yet: run python bet_ledger.py init first.')
+        print(path)
+        return 0
     path = export_existing(args.root)
     if path is None:
         parser.error('Run performance_tracking.py review first to generate verified grades.')
