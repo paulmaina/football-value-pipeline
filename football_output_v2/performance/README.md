@@ -389,11 +389,11 @@ Source refresh does not retrain stored forecasts. Days since the last match do n
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-Closing coverage: 209 of 213 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).
+Closing coverage: 204 of 208 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).
 
 **LINE HISTORY COVERAGE LOW**: 3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-16 were recorded (6%; alarm under 80%).
 
-CLV coverage (real Pinnacle closes): 1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 398 of 406 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).
+CLV coverage (real Pinnacle closes): 1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 388 of 396 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).
 
 Dependency versions at review: {"python": "3.14.10", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "3.14.7", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 

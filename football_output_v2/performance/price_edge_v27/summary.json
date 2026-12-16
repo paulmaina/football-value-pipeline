@@ -574,26 +574,26 @@
   },
   "closing_coverage": {
     "floor": 0.8,
-    "graded": 213,
+    "graded": 208,
     "lists": {
       "cagey tier": {
-        "graded": 143,
-        "share": 0.986013986013986,
-        "with_close": 141
+        "graded": 140,
+        "share": 0.9857142857142858,
+        "with_close": 138
       },
       "master": {
-        "graded": 70,
-        "share": 0.9714285714285714,
-        "with_close": 68
+        "graded": 68,
+        "share": 0.9705882352941176,
+        "with_close": 66
       }
     },
     "low": false,
-    "message": "209 of 213 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).",
-    "share": 0.9812206572769953,
+    "message": "204 of 208 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).",
+    "share": 0.9807692307692307,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-16T16:20:50.501746+00:00",
-    "with_close": 209
+    "window_end_utc": "2026-12-16T18:14:24.838647+00:00",
+    "with_close": 204
   },
   "clv": {
     "mean": -0.018442298167913606,
@@ -878,34 +878,34 @@
         "with_close": 1074
       },
       "last_days": {
-        "graded": 406,
+        "graded": 396,
         "lists": {
           "Lucky_Picks": {
-            "graded": 59,
-            "share": 0.9661016949152542,
-            "with_close": 57
+            "graded": 57,
+            "share": 0.9649122807017544,
+            "with_close": 55
           },
           "cagey tier": {
-            "graded": 143,
-            "share": 0.986013986013986,
-            "with_close": 141
+            "graded": 140,
+            "share": 0.9857142857142858,
+            "with_close": 138
           },
           "master": {
-            "graded": 70,
-            "share": 0.9714285714285714,
-            "with_close": 68
+            "graded": 68,
+            "share": 0.9705882352941176,
+            "with_close": 66
           },
           "research list": {
-            "graded": 134,
-            "share": 0.9850746268656716,
-            "with_close": 132
+            "graded": 131,
+            "share": 0.9847328244274809,
+            "with_close": 129
           }
         },
-        "share": 0.9802955665024631,
-        "with_close": 398
+        "share": 0.9797979797979798,
+        "with_close": 388
       },
-      "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 398 of 406 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-16T16:20:50.501746+00:00",
+      "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 388 of 396 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).",
+      "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -5030,7 +5030,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-16T16:20:50.501746+00:00",
+    "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -7203,7 +7203,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-16T16:20:50.501746+00:00",
+  "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
