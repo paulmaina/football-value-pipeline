@@ -15,6 +15,7 @@ import subprocess
 import numpy as np
 import pandas as pd
 import league_registry
+from result_dates import played_dates
 from scipy.optimize import brentq
 from scipy.stats import poisson
 
@@ -84,7 +85,10 @@ def validate_config(cfg):
     return cfg
 
 
-def load_history(cache, league, cfg):
+def load_history(cache, league, cfg, published_dates=False):
+    """The finished matches of cfg['seasons'] before cfg['test_end_exclusive']. A postponed match published under
+    its original date is on the day it was played (result_dates.played_dates), so every period, fold and holdout
+    lock reads its real date; `published_dates` keeps the file's own dates (result_dates' report)."""
     sources=[];frames=[];excluded=Counter()
     for season in cfg['seasons']:
         path=cache/f'{season}_{CODES[league]}.csv'
@@ -114,7 +118,9 @@ def load_history(cache, league, cfg):
             frame[field]=frame[field].astype(str).str.strip()
         if (frame.HomeTeam==frame.AwayTeam).any():raise ValueError('Self fixture')
         frames.append(frame)
-    data=pd.concat(frames,ignore_index=True,sort=False).sort_values(['Date','HomeTeam','AwayTeam']).reset_index(drop=True)
+    data=pd.concat(frames,ignore_index=True,sort=False)
+    if not published_dates:data=played_dates(data,league,cache)
+    data=data.sort_values(['Date','HomeTeam','AwayTeam']).reset_index(drop=True)
     if data.duplicated(['Date','HomeTeam','AwayTeam']).any():raise ValueError('Duplicate historical fixture')
     excluded['at_or_after_end']=int((data.Date>=pd.Timestamp(cfg['test_end_exclusive'])).sum())
     data=data.loc[data.Date<pd.Timestamp(cfg['test_end_exclusive'])].copy()

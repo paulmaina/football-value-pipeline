@@ -70,10 +70,13 @@ one; a reader that loses a race with that removal re-reads `latest.json` once.
   score, prices and count don't change, and it stays in the report as a `kickoff_date_conflict`. First
   case: Rayo Vallecano v Athletic Club, dated 10 Oct 2026, played 9 Dec 2026
   (`evaluation/postponed_match_date/report.md`);
+- the Championship, Eredivisie, Primeira Liga and Süper Lig, which BBS does not cover, use the stored FotMob
+  kickoff for that check instead (`result_dates.py`; same pairing, season and score; a one-day difference is
+  held; `evaluation/postponed_match_date/fotmob_check.md`);
 - unmapped teams, duplicate provider fixtures and every other date disagreement are held and reported.
 
 The run's diagnostics record what was used (`training_data_provenance`: confirmed rows, added
-results, conflicts, and `bbs_dates_corrected` when a date was moved). A corrupt CSV or checksum mismatch fails explicitly.
+results, conflicts, and `bbs_dates_corrected` or `fotmob_dates_corrected` when a date was moved). A corrupt CSV or checksum mismatch fails explicitly.
 
 ## Collection
 
