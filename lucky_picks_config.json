@@ -27,8 +27,8 @@
     "picks": 6,
     "rule": "A run whose master is the Asian-handicap-only master (its master file records master_version) draws six of the master's Asian handicap picks (all of them when it has fewer), highest draw key first, with the seed and the weights of the earlier rules; no group places and no filling from another market. Runs of earlier masters replay under lucky-picks-v1 or v2 (the picks and fill above)."
   },
-  "live": "lucky-picks-v5",
-  "live_note": "The rule a new run draws under on an Asian-handicap-only master: \"lucky-picks-v5\" (tiers below with tiers.outside_floor) or, rolling back, \"lucky-picks-v4\" (tiers without the floor) or \"lucky-picks-v3\" (asian_handicap_only above). Runs record it in their run summary (lucky_picks.version) and replay under the rule they recorded; a run that records none replays under v1, v2 or v3.",
+  "live": "lucky-picks-v6",
+  "live_note": "The rule a new run draws under on an Asian-handicap-only master: \"lucky-picks-v6\" (tiers below with tiers.outside_floor and tiers.line_order) or, rolling back, \"lucky-picks-v5\" (without the line groups), \"lucky-picks-v4\" (tiers without the floor) or \"lucky-picks-v3\" (asian_handicap_only above). Runs record it in their run summary (lucky_picks.version) and replay under the rule they recorded; a run that records none replays under v1, v2 or v3.",
   "tiers": {
     "decided": "Paul, 15 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks: research agreement tiers), a direct change: best picks with research agreement first, with randomness, always six. PR #338 found the research model adds no information beyond the cagey tier, so research decides the tier only and the cagey (market) no-loss the score.",
     "version": "lucky-picks-v4",
@@ -47,6 +47,17 @@
       "version": "lucky-picks-v5",
       "min_market_no_loss": 0.75,
       "rule": "lucky-picks-v4 with one change: an offer from outside the master that only the research list nominated needs a market no-loss on that line (the figure the master ranks by) of at least min_market_no_loss, the master's own research-fill floor (master_shortlist_config.json research_fill.min_market_no_loss); without one it cannot be drawn and its place may stay empty. Cagey-tier offers and the master's own picks are unaffected."
+    },
+    "line_order": {
+      "decided": "Paul, 16 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks: plus lines first), a direct, monitored change: graded master picks of 16 Nov to 14 Dec 2026 lost less often on plus lines than predicted, and than on other lines. Five weeks of one season, partly inside a forward holdout, so not a proven rule.",
+      "version": "lucky-picks-v6",
+      "status": "display only: up to six picks, plus lines first, then research agreement, the best by score drawn with some randomness; the master is unchanged",
+      "draw_order": ["Tier 1 plus", "Tier 2 plus", "Tier 1 other", "Tier 2 other", "Tier 3 plus", "Tier 3 other"],
+      "rule": "lucky-picks-v5 with each tier split by line group: plus (the backed team's Asian handicap line is +0.25 or above) or other (AH 0 and minus lines). Tier 1 is 'both agree', 2 'cagey-backed', 3 'research fill'. The draw groups are used in draw_order, the master's picks first, then the offers outside it: a group that fits the slots left is taken whole, otherwise the slots are drawn from its best (slots + extra_pool_picks) by score, so six from the best ten when the first group with picks has that many. A match outside the master keeps its offer in the earliest draw group. Score, weights and cap, the top-up floor, one pick per match and the seed are unchanged.",
+      "review": {
+        "graded_plus_picks": 150,
+        "note": "The weekly price-edge report says LUCKY PLUS-LINE REVIEW DUE once this many Lucky plus-line picks drawn under this rule are graded, with plus minus other in no-loss rate and return and their intervals. Nothing switches automatically."
+      }
     },
     "review": {
       "graded_picks_per_tier": 150,

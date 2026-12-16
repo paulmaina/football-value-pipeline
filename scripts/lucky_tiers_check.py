@@ -103,8 +103,9 @@ def replay(ref: Optional[str]) -> list:
                'drawn_under': sorted(set(text_frame(written)['lucky_version'])), 'picks': len(text_frame(written)),
                'byte_identical_to_the_run': new == written,
                'same_cells_as_the_run': same_cells(text_frame(new), text_frame(written))}
-        if before is not None and rule is None:
-            row['byte_identical_to_the_code_before'] = new == csv_bytes(before.draw(frame, generated))
+        if before is not None and (rule is None or hasattr(before, 'recorded')):  # the older code takes no rule
+            old = before.draw(frame, generated, **({'rule': rule} if rule else {}))
+            row['byte_identical_to_the_code_before'] = new == csv_bytes(old)
         rows.append(row)
     return rows
 

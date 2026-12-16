@@ -601,10 +601,12 @@ def findings(items: Sequence[Mapping]) -> dict:
 
 
 def group_figures(items: Sequence[Mapping]) -> dict:
-    """Figures per `clv_group`, for lists the review tagged with one (lucky_review: Lucky_Picks by tier and the
-    master's other picks); aggregates only, empty when nothing is tagged."""
-    names = sorted({i['clv_group'] for i in items if i.get('clv_group')})
-    return {name: figures([i for i in items if i.get('clv_group') == name]) for name in names}
+    """Figures per `clv_group`, for lists the review tagged with one or with a tuple of them (lucky_review:
+    Lucky_Picks by tier, line group and draw group, and the master's other picks); aggregates only, empty when nothing
+    is tagged."""
+    tags = lambda i: (i.get('clv_group'),) if isinstance(i.get('clv_group'), str) else i.get('clv_group') or ()
+    names = sorted({name for i in items for name in tags(i)})
+    return {name: figures([i for i in items if name in tags(i)]) for name in names}
 
 
 def summarize(items: Sequence[Mapping], lists: Sequence[str], clock: datetime) -> dict:

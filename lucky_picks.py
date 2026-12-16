@@ -40,11 +40,19 @@ rule in its run summary (`lucky_picks`), and every replay draws under the record
 records none replays under v1, v2 or v3 exactly as it was drawn.
 
 The top-up meets the master's research-fill floor (Paul, 15 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: the top-up
-meets the master's research-fill floor"): `lucky-picks-v5`, the live rule (config `live`; rolling back is
-"lucky-picks-v4" or "lucky-picks-v3"), is v4 except that an offer from outside the master which only the research list
-nominated needs a market no-loss on that line (master_reconciliation.market_no_loss, the figure the master's own floor
-reads) of at least the config's tiers.outside_floor.min_market_no_loss (0.75). Cagey-tier offers are unaffected, so a
-run may hold fewer than six.
+meets the master's research-fill floor"): `lucky-picks-v5` is v4 except that an offer from outside the
+master which only the research list nominated needs a market no-loss on that line (master_reconciliation.market_no_loss,
+the figure the master's own floor reads) of at least the config's tiers.outside_floor.min_market_no_loss (0.75).
+Cagey-tier offers are unaffected, so a run may hold fewer than six.
+
+Plus lines first, then research agreement (Paul, 16 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: plus lines first"):
+`lucky-picks-v6`, the live rule (config `live`; rolling back is "lucky-picks-v5", or an earlier rule), is v5 with the
+tiers split by line group: "plus" (the backed team's Asian handicap line is +0.25 or above) or "other" (AH 0 and minus
+lines). The draw groups are used in the config's tiers.line_order.draw_order: Tier 1 plus, Tier 2 plus, Tier 1 other,
+Tier 2 other, Tier 3 plus, Tier 3 other (Tier 1 "both agree", 2 "cagey-backed", 3 "research fill"), each taken whole or
+drawn from its best (slots + 4) by score exactly as a tier was: six from the best ten while the first group with picks
+has six or more. The master's picks first, then the top-up in the same order; a match outside the master keeps its offer
+in the earliest draw group. Scores, weights, the floor, one pick per match and the seed are v5's.
 
 Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places filled
 from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns) and
@@ -70,8 +78,11 @@ GROUPS = ('asian_handicap', 'other')
 SUMMARY_KEY = 'lucky_picks'  # the run summary's record of the rule the run drew under (since lucky-picks-v4)
 BOTH_AGREE, CAGEY_BACKED, RESEARCH_FILL = TIERS = ('both agree', 'cagey-backed', 'research fill')
 MASTER, OUTSIDE = 'master', 'outside the master'
-TIER_COLUMNS = ['lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from']  # after DRAW_COLUMNS, v4 and v5 only
-FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5 rule only (tiered_config)
+TIER_COLUMNS = ['lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from']  # after DRAW_COLUMNS, since v4
+PLUS, OTHER = LINE_GROUPS = ('plus', 'other')  # the backed team's line: +0.25 and above, or AH 0 and minus lines
+LINE_COLUMNS = ['lucky_line_group', 'lucky_draw_group']  # after TIER_COLUMNS, since v6
+ORDER = 'draw_order'  # in the tiers of a lucky-picks-v6 rule only (tiered_config)
+FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5 or v6 rule only (tiered_config)
 TOLERANCE = 1e-9
 
 
@@ -114,8 +125,14 @@ def load_config(path: Optional[Path] = None) -> dict:
                 raise ValueError('The Lucky_Picks with a top-up floor need their own version')
             if not 0 < float(floor['min_market_no_loss']) < 1:
                 raise ValueError('The Lucky_Picks top-up floor must be a probability')
-    if config.get('live') not in (None, (ah_only or {}).get('version'), (tiers or {}).get('version'),
-                                  ((tiers or {}).get('outside_floor') or {}).get('version')):
+        order = tiers.get('line_order')
+        if order is not None:
+            taken = (*earlier, tiers['version'], (floor or {}).get('version'))
+            if not order.get('version') or order['version'] in taken:
+                raise ValueError('The Lucky_Picks with line groups need their own version')
+            if sorted(order[ORDER]) != sorted(draw_group(t, g) for t in TIERS for g in LINE_GROUPS):
+                raise ValueError('The Lucky_Picks draw order must name every tier and line group once')
+    if config.get('live') not in (None, (ah_only or {}).get('version'), *tiered_versions(config)):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
 
@@ -143,22 +160,33 @@ def run_version(generated_at_utc, config: Mapping, master_version_: Optional[str
 
 
 def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str]) -> str:
-    """The rule a new run draws under: the config's `live` on an Asian-handicap-only master, else the earlier rules."""
-    if ah_only(master_version_, config) and config.get('live'):
+    """The rule a new run draws under: the config's `live` on an Asian-handicap-only master (or on one with no rows,
+    which records no version and has nothing to draw), else the earlier rules."""
+    if config.get('live') and (master_version_ is None or ah_only(master_version_, config)):
         return config['live']
     return run_version(generated_at_utc, config, master_version_)
 
 
+def tiered_versions(config: Mapping) -> List[str]:
+    """The tiered rules the config holds, oldest first: lucky-picks-v4, v5 and v6."""
+    tiers = config.get('tiers') or {}
+    parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {})
+    return [part['version'] for part in parts if part.get('version')]
+
+
 def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     """The config a tiered rule draws under: `tiers` as they stand for lucky-picks-v4, with the version and floor of
-    tiers.outside_floor for lucky-picks-v5; None for any other rule."""
+    tiers.outside_floor for lucky-picks-v5, and the version, status and draw order of tiers.line_order beside that
+    floor for lucky-picks-v6; None for any other rule."""
     tiers = config.get('tiers') or {}
-    floor = tiers.get('outside_floor') or {}
-    if rule is None or rule not in (tiers.get('version'), floor.get('version')):
+    floor, order = tiers.get('outside_floor') or {}, tiers.get('line_order') or {}
+    if rule is None or rule not in tiered_versions(config):
         return None
-    plain = {k: v for k, v in tiers.items() if k not in ('outside_floor', FLOOR)}
-    if rule == floor.get('version'):
+    plain = {k: v for k, v in tiers.items() if k not in ('outside_floor', 'line_order', FLOOR, ORDER)}
+    if rule in (floor.get('version'), order.get('version')) and floor:
         plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
+    if rule == order.get('version'):
+        plain.update({'version': rule, 'status': order['status'], ORDER: list(order[ORDER])})
     return {**config, 'tiers': plain}
 
 
@@ -249,6 +277,23 @@ def backed_side(row: Mapping) -> Optional[str]:
     return found[0] if found else None
 
 
+def line_group(row: Mapping) -> Optional[str]:
+    """"plus" when the backed team's Asian handicap line is +0.25 or above, "other" for AH 0 and minus lines."""
+    from asian_handicap import parse_label
+    found = parse_label(row.get('market'))
+    return None if found is None else PLUS if found[1] > 0 else OTHER
+
+
+def draw_group(tier_: str, line_group_: str) -> str:
+    """"Tier 2 plus": the tier's number (its place in TIERS) and the line group."""
+    return f'Tier {TIERS.index(tier_) + 1} {line_group_}'
+
+
+def _order_key(rule: Mapping) -> Tuple[str, Tuple[str, ...]]:
+    """(the field a rule draws in turn by, its values in order): tiers, or draw groups since lucky-picks-v6."""
+    return ('lucky_draw_group', tuple(rule[ORDER])) if rule.get(ORDER) else ('lucky_tier', TIERS)
+
+
 def score(row: Mapping) -> Optional[float]:
     """The pick's market no-loss: the cagey tier's on its line, else the figure the master ranks by (Pinnacle's
     margin-free where the cagey tier has no view). Never a research figure. Rounded to 9 decimals, so a draw repeated
@@ -280,13 +325,15 @@ def capped_weights(pool: List[dict], config: Mapping) -> List[float]:
 
 
 def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping) -> List[dict]:
-    """Up to `slots` of `rows`: each tier in turn, all of it when it fits, else a weighted draw from its best."""
+    """Up to `slots` of `rows`: each tier (each draw group, v6) in turn, all of it when it fits, else a weighted draw
+    from its best."""
     chosen: List[dict] = []
-    for name in TIERS:
+    field, names = _order_key(config['tiers'])
+    for name in names:
         need = slots - len(chosen)
         if need <= 0:
             break
-        pool = sorted((r for r in rows if r['lucky_tier'] == name), key=lambda r: (-r['lucky_score'], _identity(r)))
+        pool = sorted((r for r in rows if r[field] == name), key=lambda r: (-r['lucky_score'], _identity(r)))
         if len(pool) > need:
             pool = pool[:need + int(config['tiers']['extra_pool_picks'])]
         pool = [{**r, 'lucky_weight': w} for r, w in zip(pool, capped_weights(pool, config))]
@@ -298,8 +345,9 @@ def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping) ->
 def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[dict], List[dict]]:
     """(the master's picks, the picks outside it), each with its tier and score, one per match. Outside: offers either
     list nominated in a match the master has no pick in, Asian handicap, Pinnacle, odds in the window, with a market
-    no-loss (without one a pick has no score); under lucky-picks-v5 one only the research list nominated needs a market
-    no-loss at the master's research-fill floor. `config`: the rule's own (tiered_config)."""
+    no-loss (without one a pick has no score); since lucky-picks-v5 one only the research list nominated needs a market
+    no-loss at the master's research-fill floor; lucky-picks-v6 adds each pick's line and draw group. `config`: the
+    rule's own (tiered_config)."""
     import master_reconciliation as mr
     rule = config['tiers']
     if master is None or master.empty or 'new_master_decision' not in master.columns:
@@ -310,11 +358,19 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
         if _yes(row.get('in_value_shortlist')):
             research_sides.setdefault(_match(row), set()).add(backed_side(row))
 
+    field, names = _order_key(rule)
+
+    def marked(row: dict) -> dict:
+        row = {**row, 'lucky_tier': tier(row, research_sides, rule), 'lucky_score': score(row)}
+        if rule.get(ORDER):
+            row['lucky_line_group'] = line_group(row)
+            row['lucky_draw_group'] = draw_group(row['lucky_tier'], row['lucky_line_group'])
+        return row
+
     def best(offers: List[dict]) -> List[dict]:
         kept: Dict[str, dict] = {}
-        offers = [{**r, 'lucky_tier': tier(r, research_sides, rule), 'lucky_score': score(r)} for r in offers
-                  if backed_side(r) is not None]
-        order = lambda r: (TIERS.index(r['lucky_tier']), -r['lucky_score'], _identity(r))
+        offers = [marked(r) for r in offers if backed_side(r) is not None]
+        order = lambda r: (names.index(r[field]), -r['lucky_score'], _identity(r))
         for row in sorted((r for r in offers if r['lucky_score'] is not None), key=order):
             kept.setdefault(_match(row), row)
         return list(kept.values())
@@ -354,13 +410,15 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
          version: Optional[str] = None, rule: Optional[str] = None) -> pd.DataFrame:
     """The run's Lucky_Picks: the drawn master rows (every master column) with DRAW_COLUMNS, in draw order.
 
-    `rule`: the rule the run draws under (live_rule) or recorded (recorded()); the tiered rules (v4, v5) add
-    TIER_COLUMNS. None: a run that recorded none, drawn under v1, v2 or v3 as its clock and master say."""
+    `rule`: the rule the run draws under (live_rule) or recorded (recorded()); the tiered rules (since v4) add
+    TIER_COLUMNS, and v6 LINE_COLUMNS. None: a run that recorded none, drawn under v1, v2 or v3 as its clock and master
+    say."""
     import master_reconciliation as mr
     config = config or load_config()
     tiered = tiered_config(config, rule)
     if tiered is not None:
-        columns = [*(list(master.columns) if master is not None else []), *DRAW_COLUMNS, *TIER_COLUMNS]
+        columns = [*(list(master.columns) if master is not None else []), *DRAW_COLUMNS, *TIER_COLUMNS,
+                   *(LINE_COLUMNS if tiered['tiers'].get(ORDER) else [])]
         version = version or master_version(master)
         if generated_at_utc is None or version is None:
             return pd.DataFrame(columns=columns)
@@ -411,12 +469,18 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
 
 
 def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Mapping) -> dict:
-    """A tiered rule's section of the summary: each tier's picks available and drawn, inside and outside the master."""
+    """A tiered rule's section of the summary: each tier's (and, since v6, each draw group's and line group's) picks
+    available and drawn, inside and outside the master."""
     rule = config['tiers']
     count = lambda rows, name: sum(r['lucky_tier'] == name for r in rows)
     inside, outside = candidates(master, config)
     drawn = lucky.to_dict('records')
     wanted, available = int(rule['picks']), len(inside) + len(outside)
+    by = lambda field, names: {'master': {n: sum(r[field] == n for r in inside) for n in names},
+                               'outside_the_master': {n: sum(r[field] == n for r in outside) for n in names},
+                               'drawn': {n: sum(r[field] == n for r in drawn) for n in names}}
+    groups = {'draw_groups': by('lucky_draw_group', rule[ORDER]),
+              'line_groups': by('lucky_line_group', LINE_GROUPS)} if rule.get(ORDER) else {}
     return {'min_research_no_loss': rule['min_research_no_loss'],
             'max_points_below_cagey': rule['max_points_below_cagey'], 'max_weight_ratio': rule['max_weight_ratio'],
             **({FLOOR: rule[FLOOR]} if rule.get(FLOOR) is not None else {}),
@@ -424,7 +488,7 @@ def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Ma
             'outside_the_master': {name: count(outside, name) for name in TIERS},
             'drawn': {name: count(drawn, name) for name in TIERS},
             'drawn_outside_the_master': sum(r['lucky_from'] == OUTSIDE for r in drawn),
-            'qualifying_picks': available, 'short': len(drawn) < wanted,
+            **groups, 'qualifying_picks': available, 'short': len(drawn) < wanted,
             'short_reason': (f'only {available} qualifying picks across all lists in this run'
                              if len(drawn) < wanted else None)}
 
@@ -443,7 +507,9 @@ def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_ut
             pick.update(tier=row['lucky_tier'], score=row['lucky_score'], weight=row['lucky_weight'],
                         facts_for=facts_for(row, config), taken_from=row['lucky_from'],
                         cagey_no_loss=row.get('cagey_no_loss_probability'),
-                        research_no_loss=row.get('research_no_loss_probability'))
+                        research_no_loss=row.get('research_no_loss_probability'),
+                        **({'line_group': row['lucky_line_group'], 'draw_group': row['lucky_draw_group']}
+                           if config['tiers'].get(ORDER) else {}))
         return info
     picks = master_picks(master)
     weigh = weighted(generated_at_utc, config)

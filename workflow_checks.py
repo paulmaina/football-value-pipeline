@@ -68,7 +68,8 @@ def close(actual, expected, label):
 
 LUCKY_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'offered_decimal_odds', 'new_master_rank',
                 'lucky_draw_order', 'lucky_group', 'lucky_place', 'lucky_filled_from_other_group', 'lucky_seed',
-                'lucky_version', 'lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from')
+                'lucky_version', 'lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from', 'lucky_line_group',
+                'lucky_draw_group')
 
 
 def lucky_check(raw, master, summary):
