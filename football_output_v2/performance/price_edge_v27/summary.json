@@ -592,7 +592,7 @@
     "share": 0.9812206572769953,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-16T09:04:53.336366+00:00",
+    "window_end_utc": "2026-12-16T11:22:55.449851+00:00",
     "with_close": 209
   },
   "clv": {
@@ -905,7 +905,7 @@
         "with_close": 398
       },
       "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 398 of 406 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-16T09:04:53.336366+00:00",
+      "reviewed_at_utc": "2026-12-16T11:22:55.449851+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -972,7 +972,104 @@
         "moves_against_text": "Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -0.2% to +0.5%, 415 picks; the interval spans zero)."
       }
     },
-    "groups": {},
+    "groups": {
+      "master: other lines": {
+        "ah_overround": {
+          "high": 0.03621091715999725,
+          "low": 0.03085866940343609,
+          "mean": 0.03448111361319463,
+          "n": 59,
+          "weeks": 5
+        },
+        "close_share": 0.6781609195402298,
+        "close_sources": {
+          "closing collector": 59
+        },
+        "clv": {
+          "high": -0.008317786512337506,
+          "low": -0.0395660181285295,
+          "mean": -0.02449009383220179,
+          "n": 59,
+          "weeks": 5
+        },
+        "fixtures": 87,
+        "graded_picks": 87,
+        "in_locked_holdout": 74,
+        "line_history_measurable": 1,
+        "moved_against": 0,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.0,
+          "n": 1,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.6344100812363918,
+          "low": -1.6130598209923537,
+          "mean": -0.5506648544932552,
+          "n": 59,
+          "weeks": 5
+        },
+        "raw_clv": {
+          "high": 0.009617677994347767,
+          "low": -0.020879797912057716,
+          "mean": -0.0066254555490732996,
+          "n": 59,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 59
+      },
+      "master: plus lines": {
+        "ah_overround": {
+          "high": 0.034733935148671735,
+          "low": 0.0322545777317359,
+          "mean": 0.03390511412332874,
+          "n": 99,
+          "weeks": 5
+        },
+        "close_share": 0.7388059701492538,
+        "close_sources": {
+          "closing collector": 99
+        },
+        "clv": {
+          "high": -0.014227382178009569,
+          "low": -0.023995428273939634,
+          "mean": -0.017922533071163843,
+          "n": 99,
+          "weeks": 5
+        },
+        "fixtures": 134,
+        "graded_picks": 134,
+        "in_locked_holdout": 99,
+        "line_history_measurable": 6,
+        "moved_against": 2,
+        "moved_against_share": {
+          "high": null,
+          "low": null,
+          "mean": 0.3333333333333333,
+          "n": 6,
+          "weeks": 1
+        },
+        "probability_change_points": {
+          "high": 0.22121399758141083,
+          "low": -0.4799534742203186,
+          "mean": -0.03086119079257255,
+          "n": 99,
+          "weeks": 5
+        },
+        "raw_clv": {
+          "high": 0.0023562668467660406,
+          "low": -0.006614727099774898,
+          "mean": -0.0009562210262120607,
+          "n": 99,
+          "weeks": 5
+        },
+        "weeks": 5,
+        "with_close": 99
+      }
+    },
     "interval": "95%, whole kickoff weeks resampled; none under 3 weeks",
     "lead_bands": [
       "<2h",
@@ -4933,7 +5030,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-16T09:04:53.336366+00:00",
+    "reviewed_at_utc": "2026-12-16T11:22:55.449851+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -5425,7 +5522,7 @@
         }
       },
       "due": false,
-      "graded_plus_picks": 150,
+      "graded_master_picks_per_group": 150,
       "line_groups": {
         "other": {
           "closing": null,
@@ -5446,7 +5543,151 @@
           "return_per_bet": null
         }
       },
-      "message": "0 graded plus-line and 0 graded other-line picks (review at 150 plus-line picks).",
+      "master_line_groups": {
+        "other": {
+          "closing": {
+            "ah_overround": {
+              "high": 0.03621091715999725,
+              "low": 0.03085866940343609,
+              "mean": 0.03448111361319463,
+              "n": 59,
+              "weeks": 5
+            },
+            "close_share": 0.6781609195402298,
+            "close_sources": {
+              "closing collector": 59
+            },
+            "clv": {
+              "high": -0.008317786512337506,
+              "low": -0.0395660181285295,
+              "mean": -0.02449009383220179,
+              "n": 59,
+              "weeks": 5
+            },
+            "fixtures": 87,
+            "graded_picks": 87,
+            "in_locked_holdout": 74,
+            "line_history_measurable": 1,
+            "moved_against": 0,
+            "moved_against_share": {
+              "high": null,
+              "low": null,
+              "mean": 0.0,
+              "n": 1,
+              "weeks": 1
+            },
+            "probability_change_points": {
+              "high": 0.6344100812363918,
+              "low": -1.6130598209923537,
+              "mean": -0.5506648544932552,
+              "n": 59,
+              "weeks": 5
+            },
+            "raw_clv": {
+              "high": 0.009617677994347767,
+              "low": -0.020879797912057716,
+              "mean": -0.0066254555490732996,
+              "n": 59,
+              "weeks": 5
+            },
+            "weeks": 5,
+            "with_close": 59
+          },
+          "gap_points": -1.552393667565899,
+          "graded": 87,
+          "graded_before_change": 87,
+          "no_loss": {
+            "high": 0.8173913043478261,
+            "low": 0.627906976744186,
+            "mean": 0.7701149425287356,
+            "n": 87,
+            "weeks": 5
+          },
+          "no_loss_rate": 0.7701149425287356,
+          "picks": 87,
+          "predicted_no_loss": 0.7856388792043946,
+          "return": {
+            "high": -0.000535849056603769,
+            "low": -0.15273720930232557,
+            "mean": -0.04018850574712643,
+            "n": 87,
+            "weeks": 5
+          },
+          "return_per_bet": -0.04018850574712643
+        },
+        "plus": {
+          "closing": {
+            "ah_overround": {
+              "high": 0.034733935148671735,
+              "low": 0.0322545777317359,
+              "mean": 0.03390511412332874,
+              "n": 99,
+              "weeks": 5
+            },
+            "close_share": 0.7388059701492538,
+            "close_sources": {
+              "closing collector": 99
+            },
+            "clv": {
+              "high": -0.014227382178009569,
+              "low": -0.023995428273939634,
+              "mean": -0.017922533071163843,
+              "n": 99,
+              "weeks": 5
+            },
+            "fixtures": 134,
+            "graded_picks": 134,
+            "in_locked_holdout": 99,
+            "line_history_measurable": 6,
+            "moved_against": 2,
+            "moved_against_share": {
+              "high": null,
+              "low": null,
+              "mean": 0.3333333333333333,
+              "n": 6,
+              "weeks": 1
+            },
+            "probability_change_points": {
+              "high": 0.22121399758141083,
+              "low": -0.4799534742203186,
+              "mean": -0.03086119079257255,
+              "n": 99,
+              "weeks": 5
+            },
+            "raw_clv": {
+              "high": 0.0023562668467660406,
+              "low": -0.006614727099774898,
+              "mean": -0.0009562210262120607,
+              "n": 99,
+              "weeks": 5
+            },
+            "weeks": 5,
+            "with_close": 99
+          },
+          "gap_points": 8.064855072006793,
+          "graded": 134,
+          "graded_before_change": 134,
+          "no_loss": {
+            "high": 0.9304347826086956,
+            "low": 0.7948717948717948,
+            "mean": 0.8656716417910447,
+            "n": 134,
+            "weeks": 5
+          },
+          "no_loss_rate": 0.8656716417910447,
+          "picks": 135,
+          "predicted_no_loss": 0.7850230910709768,
+          "return": {
+            "high": 0.21399272727272725,
+            "low": 0.00952307692307693,
+            "mean": 0.1053429104477612,
+            "n": 134,
+            "weeks": 5
+          },
+          "return_per_bet": 0.1053429104477612
+        }
+      },
+      "message": "The master has 134 graded plus-line and 87 graded other-line picks, 134 and 87 of them from runs before 16 Dec 2026, the evidence the rule was chosen on (review at 150 in each group).",
       "version": "lucky-picks-v6"
     },
     "version": "lucky-picks-v4, lucky-picks-v5, lucky-picks-v6"
@@ -6915,7 +7156,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-16T09:04:53.336366+00:00",
+  "reviewed_at_utc": "2026-12-16T11:22:55.449851+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
