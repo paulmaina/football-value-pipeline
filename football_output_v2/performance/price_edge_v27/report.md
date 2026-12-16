@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 423 graded picks with mean CLV -1.84% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-16T11:22:55.449851+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-16T11:45:24.648972+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.84% ± 0.36% (n=423). **Flat-stake profit per bet:** -1.23% ± 4.67% (n=863).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -268,14 +268,19 @@ A test of whether picks both views back do better. "both agree": from the cagey 
 
 ### Lucky_Picks by line group and draw group (lucky-picks-v6, since 16 Dec 2026; report only)
 
-The Lucky tables hold picks drawn under this rule only, with the same figures as the tier table; the master's table holds all its graded Asian handicap picks, which are not chosen by line group, and decides when the review is due (intervals: whole kickoff weeks resampled). "plus": the backed team's Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill". The master has 134 graded plus-line and 87 graded other-line picks, 134 and 87 of them from runs before 16 Dec 2026, the evidence the rule was chosen on (review at 150 in each group).
+The Lucky tables hold picks drawn under this rule only, with the same figures as the tier table. The master's Asian handicap picks are not chosen by line group, so those from runs since the change decide when the review is due; the second master table includes the picks the rule was chosen on and never triggers it (intervals: whole kickoff weeks resampled). "plus": the backed team's Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill". The master has 0 graded plus-line and 0 graded other-line picks from runs since 16 Dec 2026 (review at 150 in each group).
 
 | Lucky line group | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
 | plus | 0 | 0 | — | — | — | — | — |
 | other | 0 | 0 | — | — | — | — | — |
 
-| master's picks | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) | raw CLV (95% interval) |
+| master's picks since 2026-12-16 | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) | raw CLV (95% interval) |
+|---|---|---|---|---|---|---|
+| plus | 0 | 0 | — | — | — | — |
+| other | 0 | 0 | — | — | — | — |
+
+| master's picks, all history (includes the picks the rule was chosen on) | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) | raw CLV (95% interval) |
 |---|---|---|---|---|---|---|
 | plus | 135 | 134 | 86.6% (79.5 to 93.0) | 78.5% (+8.1) | +10.5% (+1.0 to +21.4) | -0.1% (-0.7 to +0.2), n=99 |
 | other | 87 | 87 | 77.0% (62.8 to 81.7) | 78.6% (-1.6) | -4.0% (-15.3 to -0.1) | -0.7% (-2.1 to +1.0), n=59 |
