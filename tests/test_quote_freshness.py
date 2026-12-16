@@ -8,6 +8,7 @@ from unittest.mock import patch
 import pandas as pd
 
 from offline_test_case import OfflineQuotePolicyTestCase
+import quote_freshness
 from quote_freshness import quote_clock, quote_is_fresh, quote_utc
 from football_value_pipeline_v2_standalone import TheOddsAPI, LEAGUES, market_snapshot
 from conservative_bet_filter import MARKET_SPECS, _evaluate_market, build_conservative_shortlist
@@ -43,6 +44,23 @@ def extra(response):
             'football_value_pipeline_v2_standalone.datetime') as clock:
         clock.now.return_value = NOW
         return api.extra_markets_for_event(LEAGUES['EPL'], 'e')
+
+
+class StampReadingTests(OfflineQuotePolicyTestCase):
+    def test_a_dated_stamp_is_read_once_and_means_what_it_always_did(self):
+        for text in ('2026-12-15T10:00:00Z', '2026-12-15T10:00:00.123456+03:00', '2026-12-15 10:00:00', '2026-12-15',
+                     '2026-13-45', '2026-12-15 not a time'):
+            quote_freshness._dated_utc.cache_clear()
+            plain = quote_freshness._read_utc(text)
+            with patch.object(quote_freshness, '_read_utc', wraps=quote_freshness._read_utc) as read:
+                self.assertEqual([quote_utc(text), quote_utc(text)], [plain, plain], text)
+            self.assertEqual(read.call_count, 1, text)
+
+    def test_anything_whose_reading_could_depend_on_the_day_is_read_every_time(self):
+        for value in ('10:30', 'now', '', None, float('nan'), pd.Timestamp('2026-12-15', tz='UTC'), ['2026-12-15']):
+            with patch.object(quote_freshness, '_read_utc', return_value=None) as read:
+                quote_utc(value), quote_utc(value)
+            self.assertEqual(read.call_count, 2, repr(value))
 
 
 class FreshnessTests(OfflineQuotePolicyTestCase):

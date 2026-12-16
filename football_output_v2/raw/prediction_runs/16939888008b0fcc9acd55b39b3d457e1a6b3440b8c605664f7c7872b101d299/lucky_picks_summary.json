@@ -1,0 +1,27 @@
+{
+  "version": "lucky-picks-v2",
+  "status": "display only: six picks drawn at random from the run's master shortlist; the master is unchanged",
+  "generated_at_utc": "2026-12-16T01:33:26.859177+00:00",
+  "master_version": null,
+  "seed": null,
+  "seed_source": "sha256 of \"lucky-picks-v1|<generation clock, canonical UTC>|<master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 4,
+    "other": 2
+  },
+  "master_picks": 0,
+  "master_picks_by_group": {
+    "asian_handicap": 0,
+    "other": 0
+  },
+  "drawn": 0,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": []
+}

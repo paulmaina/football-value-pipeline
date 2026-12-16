@@ -1,6 +1,6 @@
 # La Liga — football model report
 
-Fixtures in this report: **1**.
+Fixtures in this report: **4**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -16,74 +16,122 @@ Fixtures in this report: **1**.
 
 ---
 
-## 2026-12-14 — Espanyol vs Celta Vigo
+## 2026-12-19 — CA Osasuna vs Villarreal CF
 
-**Fixture source:** The Odds API
+**Fixture source:** football-data.org
 
 ### The two views
 
-- **Research:** research v5, C6S2
-- **Cagey:** cagey D_pow2 (fit B)
+- **Research:** research v5, A2
+- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
-| --- | --- | --- | --- |
-| Espanyol -1.00 | 4.83 | 39.5% | 35.4% |
-| Espanyol -0.75 | 3.36 | 39.5% | 35.4% |
-| Espanyol -0.50 | 2.71 | 39.5% | 35.4% |
-| Espanyol -0.25 | 2.31 | 39.5% | 35.4% |
-| Espanyol +0.00 | 1.90 | 64.8% | 67.0% |
-| Espanyol +0.25 | 1.61 | 64.5% | 67.0% |
-| Espanyol +0.50 | 1.47 | 64.5% | 67.0% |
-| Espanyol +0.75 | 1.32 | 64.5% | 67.0% |
-| Espanyol +1.00 | 1.19 | 82.6% | 86.4% |
-| Celta Vigo -1.00 | 5.38 | 43.3% | 33.0% |
-| Celta Vigo -0.75 | 3.64 | 43.3% | 33.0% |
-| Celta Vigo -0.50 | 2.90 | 43.3% | 33.0% |
-| Celta Vigo -0.25 | 2.47 | 43.3% | 33.0% |
-| Celta Vigo +0.00 | 2.03 | 68.3% | 64.6% |
-| Celta Vigo +0.25 | 1.69 | 68.1% | 64.6% |
-| Celta Vigo +0.50 | 1.52 | 68.1% | 64.6% |
-| Celta Vigo +0.75 | 1.36 | 68.1% | 64.6% |
-| Celta Vigo +1.00 | 1.22 | 85.0% | 85.0% |
-
-_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+_No Pinnacle Asian handicap quotes in this forecast._
 
 ### On the lists
 
-- **Value shortlist:** yes: Asian Handicap Away +1.00 @ 1.22
-- **Cagey tier:** yes: Asian Handicap Away +1.00 @ 1.22 (safe, fair price)
-- **Master shortlist:** yes: rank 1 (safe), Asian Handicap Away +1.00 @ 1.22
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Home +1.00 | 1.19 | 82.6% | 86.4% | -3.8 | both agree (gap within ±4 points) | safe, fair price | none | eligible |
-| **best** Asian Handicap Away +1.00 | 1.22 | 85.0% | 85.0% | -0.0 | both agree (gap within ±4 points) | safe, fair price | both agree | eligible |
-| Asian Handicap Home +0.00 | 1.90 | 64.8% | 67.0% | -2.2 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Home +0.25 | 1.61 | 64.5% | 67.0% | -2.5 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Home +0.50 | 1.47 | 64.5% | 67.0% | -2.5 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Home +0.75 | 1.32 | 64.5% | 67.0% | -2.5 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Away +0.00 | 2.03 | 68.3% | 64.6% | +3.7 | both agree (gap within ±4 points) | in between, fair price | both agree | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away +0.25 | 1.69 | 68.1% | 64.6% | +3.5 | both agree (gap within ±4 points) | in between, fair price | both agree | eligible |
-| Asian Handicap Away +0.50 | 1.52 | 68.1% | 64.6% | +3.5 | both agree (gap within ±4 points) | in between, fair price | both agree | eligible |
-| Asian Handicap Away +0.75 | 1.36 | 68.1% | 64.6% | +3.5 | both agree (gap within ±4 points) | in between, fair price | both agree | eligible |
-| Asian Handicap Home -0.25 | 2.31 | 39.5% | 35.4% | +4.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -0.50 | 2.71 | 39.5% | 35.4% | +4.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -0.75 | 3.36 | 39.5% | 35.4% | +4.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -1.00 | 4.83 | 39.5% | 35.4% | +4.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -0.25 | 2.47 | 43.3% | 33.0% | +10.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -0.50 | 2.90 | 43.3% | 33.0% | +10.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -0.75 | 3.64 | 43.3% | 33.0% | +10.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -1.00 | 5.38 | 43.3% | 33.0% | +10.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-
-_Best offer: master pick (rank 1, safe). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+_No Pinnacle Asian handicap offer of this match in the run's decision rows._
 
 ### Safest Asian handicap (cagey tier)
 
-_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (18 lines checked)._
+_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+
+
+---
+
+## 2026-12-19 — FC Barcelona vs Real Sociedad de Fútbol
+
+**Fixture source:** football-data.org
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+_No Pinnacle Asian handicap quotes in this forecast._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+
+### Safest Asian handicap (cagey tier)
+
+_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+
+
+---
+
+## 2026-12-19 — Sevilla FC vs Real Racing Club de Santander
+
+**Fixture source:** football-data.org
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+_No Pinnacle Asian handicap quotes in this forecast._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+
+### Safest Asian handicap (cagey tier)
+
+_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+
+
+---
+
+## 2026-12-19 — Valencia CF vs RCD Espanyol de Barcelona
+
+**Fixture source:** football-data.org
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+_No Pinnacle Asian handicap quotes in this forecast._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+
+### Safest Asian handicap (cagey tier)
+
+_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
 
 
 ---

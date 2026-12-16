@@ -632,6 +632,8 @@ class WorkflowTest(unittest.TestCase):
         ce3n_step = names.index('Build, validate and publish the live CE3n fits')
         self.assertGreater(ce3n_step, c6_step)
         self.assertEqual(steps[ce3n_step]['if'], 'success() || failure()')  # runs even if the C6 refresh failed
+        # Both fits build in one job on a fit day: the slowest of each seen (42 and 57 minutes, Dec 2026), with room.
+        self.assertGreaterEqual(int(flow['jobs']['refresh']['timeout-minutes']), 1.25 * (42 + 57))
         self.assertIn('scripts/build_research_ce3n_fits.py $scheduled --publish', text)
         self.assertNotIn('--basis harness', text)
 

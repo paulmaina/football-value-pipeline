@@ -1,11 +1,16 @@
 from offline_test_case import OfflineQuotePolicyTestCase
+import inspect
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
+import yaml
+
 from publish_performance import SNAPSHOTS, git, merge_snapshots, publish
+
+REPO = Path(__file__).resolve().parents[1]
 
 
 class ActivityOnlyReviewTests(OfflineQuotePolicyTestCase):
@@ -96,6 +101,16 @@ if not marker.exists():
             # The original checkout, including pending captures, is untouched.
             self.assertFalse((event / 'newer.txt').exists())
             self.assertTrue(captured.exists())
+
+class ReviewTimeLimitTests(OfflineQuotePolicyTestCase):
+    def test_the_job_has_time_for_every_review_the_publisher_may_run(self):
+        # 14-15 Dec 2026: the slowest review with its validation took 18 minutes; three runs whose push lost a race
+        # were cancelled at 25 minutes in their second review.
+        flow = yaml.load((REPO / '.github/workflows/forward-performance.yml').read_text(encoding='utf-8'),
+                         Loader=yaml.BaseLoader)
+        reviews = inspect.signature(publish).parameters['attempts'].default
+        self.assertGreater(int(flow['jobs']['evaluate']['timeout-minutes']), 1.25 * 18 * reviews)
+
 
 class PublisherValidationTests(OfflineQuotePolicyTestCase):
     def test_failed_validation_blocks_push_and_retains_attempt_reports(self):

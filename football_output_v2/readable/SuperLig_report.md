@@ -1,6 +1,6 @@
 # Super Lig — football model report
 
-Fixtures in this report: **1**.
+Fixtures in this report: **2**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -16,74 +16,82 @@ Fixtures in this report: **1**.
 
 ---
 
-## 2026-12-14 — Gazişehir Gaziantep vs Besiktas
+## 2026-12-18 — Amed SK vs Goztepe
 
 **Fixture source:** The Odds API
 
 ### The two views
 
-- **Research:** research v5, C6S2
+- **Research:** research v5, A2
 - **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Gazişehir Gaziantep +0.00 | 4.67 | 46.1% | 35.6% |
-| Gazişehir Gaziantep +0.25 | 3.31 | 45.8% | 35.6% |
-| Gazişehir Gaziantep +0.50 | 2.69 | 45.8% | 35.6% |
-| Gazişehir Gaziantep +0.75 | 2.37 | 45.8% | 35.6% |
-| Gazişehir Gaziantep +1.00 | 2.06 | 65.9% | 59.7% |
-| Gazişehir Gaziantep +1.25 | 1.78 | 65.9% | 59.7% |
-| Gazişehir Gaziantep +1.50 | 1.61 | 65.9% | 59.7% |
-| Gazişehir Gaziantep +1.75 | 1.45 | 65.9% | 59.7% |
-| Gazişehir Gaziantep +2.00 | 1.30 | 81.4% | 77.7% |
-| Besiktas -2.00 | 3.73 | 41.8% | 40.3% |
-| Besiktas -1.75 | 2.88 | 41.8% | 40.3% |
-| Besiktas -1.50 | 2.43 | 41.8% | 40.3% |
-| Besiktas -1.25 | 2.14 | 41.8% | 40.3% |
-| Besiktas -1.00 | 1.85 | 62.2% | 64.4% |
-| Besiktas -0.75 | 1.65 | 62.2% | 64.4% |
-| Besiktas -0.50 | 1.52 | 62.2% | 64.4% |
-| Besiktas -0.25 | 1.36 | 62.2% | 64.4% |
-| Besiktas +0.00 | 1.22 | 81.3% | 84.1% |
+| Amed SK -0.25 | 1.96 | 60.8% | 42.5% |
+| Goztepe +0.25 | 1.89 | 50.8% | 57.5% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
-- **Value shortlist:** yes: Asian Handicap Home +2.00 @ 1.30
-- **Cagey tier:** yes: Asian Handicap Away +0.00 @ 1.22 (safe, fair price)
-- **Master shortlist:** yes: rank 2 (safe), Asian Handicap Away +0.00 @ 1.22
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **best** Asian Handicap Away +0.00 | 1.22 | 81.3% | 84.1% | -2.9 | both agree (gap within ±4 points) | safe, fair price | none | eligible |
-| Asian Handicap Home +2.00 | 1.30 | 81.4% | 77.7% | +3.6 | both agree (gap within ±4 points) | safe, below fair price | both agree | eligible |
-| Asian Handicap Away -0.25 | 1.36 | 62.2% | 64.4% | -2.3 | both agree (gap within ±4 points) | in between, below fair price | none | eligible |
-| Asian Handicap Away -0.50 | 1.52 | 62.2% | 64.4% | -2.3 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Away -0.75 | 1.65 | 62.2% | 64.4% | -2.3 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Away -1.00 | 1.85 | 62.2% | 64.4% | -2.3 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Home +1.00 | 2.06 | 65.9% | 59.7% | +6.2 | research too optimistic | in between, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home +1.25 | 1.78 | 65.9% | 59.7% | +6.2 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Home +1.50 | 1.61 | 65.9% | 59.7% | +6.2 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Home +1.75 | 1.45 | 65.9% | 59.7% | +6.2 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Away -1.25 | 2.14 | 41.8% | 40.3% | +1.5 | both agree (gap within ±4 points) | risky, fair price | none | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -1.50 | 2.43 | 41.8% | 40.3% | +1.5 | both agree (gap within ±4 points) | risky, fair price | none | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -1.75 | 2.88 | 41.8% | 40.3% | +1.5 | both agree (gap within ±4 points) | risky, fair price | none | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -2.00 | 3.73 | 41.8% | 40.3% | +1.5 | both agree (gap within ±4 points) | risky, fair price | none | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home +0.00 | 4.67 | 46.1% | 35.6% | +10.5 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home +0.25 | 3.31 | 45.8% | 35.6% | +10.2 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home +0.50 | 2.69 | 45.8% | 35.6% | +10.2 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home +0.75 | 2.37 | 45.8% | 35.6% | +10.2 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| **best** Asian Handicap Away +0.25 | 1.89 | 50.8% | 57.5% | -6.7 | research too pessimistic | in between, below fair price | none | eligible |
+| Asian Handicap Home -0.25 | 1.96 | 60.8% | 42.5% | +18.3 | research too optimistic | risky, below fair price | research too optimistic | eligible |
 
-_Best offer: master pick (rank 2, safe). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+_Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-Besiktas -2.00 at 3.73 (Pinnacle): cagey no-loss **40.3%**, research no-loss 41.8%, cagey expected value +1.1%.
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-18 — Kasimpasa SK vs Fenerbahce
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Kasimpasa SK +1.25 | 1.85 | 70.5% | 58.0% |
+| Fenerbahce -1.25 | 2.00 | 39.2% | 42.0% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home +1.25 | 1.85 | 70.5% | 58.0% | +12.6 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away -1.25 | 2.00 | 39.2% | 42.0% | -2.8 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---

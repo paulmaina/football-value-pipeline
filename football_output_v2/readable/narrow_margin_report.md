@@ -1,17 +1,29 @@
 # Narrow-margin report
 
-Run 2026-12-14T16:00:13.411142+00:00. Narrow = draw or one-goal win. P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. Quotes are the Pinnacle prices that fed the fit. Uncertain probabilities, not predictions or betting advice.
+Run 2026-12-16T01:33:26.859177+00:00. Narrow = draw or one-goal win. P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. Quotes are the Pinnacle prices that fed the fit. Uncertain probabilities, not predictions or betting advice.
 
 Out of domain = competition not in the training data (eight domestic leagues); treat those figures as less certain.
 
 | Kick-off (UTC) | League | Match | Pinnacle 1X2 | O/U 2.5 | Main AH (home) | P(narrow) | P(draw) | P(margin 3+) | Quintile | Quote age at kick-off (h) | Out of domain |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-14T20:00:00+00:00 | La Liga | Espanyol v Celta Vigo | 2.73 / 3.17 / 2.92 | 2.21 / 1.74 | +0.00 @ 1.90 / 2.03 | 71% | 32% | 9% | Q1 cagiest | 4.0 | no |
-| 2026-12-14T20:00:00+00:00 | Premier League | Hull City v Tottenham Hotspur | 4.56 / 3.60 / 1.88 | 2.00 / 1.91 | +0.50 @ 2.04 / 1.89 | 66% | 27% | 13% | Q3 | 4.0 | no |
-| 2026-12-14T17:30:00+00:00 | Serie A | Atalanta BC v Genoa | 1.84 / 3.95 / 4.28 | 1.66 / 2.33 | -0.50 @ 1.84 / 2.07 | 61% | 25% | 17% | Q4 | 1.5 | no |
-| 2026-12-14T17:00:00+00:00 | Super Lig | Gazişehir Gaziantep v Besiktas | 5.85 / 4.84 / 1.52 | 1.53 / 2.61 | +1.00 @ 2.06 / 1.85 | 54% | 20% | 24% | Q5 most open | 1.0 | no |
-| 2026-12-14T19:45:00+00:00 | Serie A | Juventus v Monza | 1.40 / 5.00 / 8.42 | 1.67 / 2.32 | -1.25 @ 1.89 / 2.04 | 53% | 19% | 24% | Q5 most open | 3.8 | no |
-| 2026-12-14T20:15:00+00:00 | Primeira Liga | Benfica v Braga | 1.39 / 5.41 / 7.50 | 1.48 / 2.74 | -1.25 @ 1.88 / 2.03 | 50% | 17% | 28% | Q5 most open | 4.3 | no |
+| 2026-12-18T17:00:00+00:00 | Super Lig | Amed SK v Goztepe | 2.25 / 3.56 / 3.10 | 1.82 / 2.03 | -0.25 @ 1.96 / 1.89 | 67% | 27% | 12% | Q3 | 63.5 | no |
 
-## Not scored (0)
+## Not scored (17)
 
+- 2026-12-18T17:00:00+00:00 Kasimpasa SK v Fenerbahce [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.464584; not shown
+- 2026-12-18T17:30:00+00:00 Frosinone v Lazio [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.432544; not shown
+- 2026-12-18T19:00:00+00:00 Telstar v Willem II [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.399469; not shown
+- 2026-12-18T19:30:00+00:00 Bayern Munich v Werder Bremen [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.581991; not shown
+- 2026-12-18T19:45:00+00:00 Lecce v Internazionale [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.564444; not shown
+- 2026-12-18T20:00:00+00:00 West Bromwich Albion v Sheffield United [MISMATCH]: recomputed no usable fit differs from monitoring P(2+) 0.315158; not shown
+- 2026-12-19T12:30:00+00:00 Brentford FC v Newcastle United FC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T13:00:00+00:00 Sevilla FC v Real Racing Club de Santander [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T15:00:00+00:00 AFC Bournemouth v Coventry City FC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T15:00:00+00:00 Leeds United FC v Fulham FC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T15:00:00+00:00 Manchester City FC v Hull City AFC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T15:15:00+00:00 Valencia CF v RCD Espanyol de Barcelona [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T17:30:00+00:00 Liverpool FC v Tottenham Hotspur FC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T17:30:00+00:00 CA Osasuna v Villarreal CF [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T18:00:00+00:00 FC Alverca v Gil Vicente FC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T20:00:00+00:00 FC Barcelona v Real Sociedad de Fútbol [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
+- 2026-12-19T20:30:00+00:00 FC Arouca v Casa Pia AC [UNUSABLE]: no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)
