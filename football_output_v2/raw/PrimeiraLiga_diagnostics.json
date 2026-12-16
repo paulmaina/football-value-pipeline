@@ -1,6 +1,6 @@
 {
   "league": "Primeira Liga",
-  "training_matches": 1646,
+  "training_matches": 1655,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,8 +10,8 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "7ed072422965803a8a3380c2a80166655c9d5175fe936f911845d7bf8ba68495",
-  "training_as_of_utc": "2026-12-14T15:59:47.820980+00:00",
+  "training_sha256": "df10a5686a751e77017ac9d2b5c76645c7cb6915669918eca75f9e2ab4149960",
+  "training_as_of_utc": "2026-12-16T01:32:54.430065+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-14",
+    "cutoff_date": "2026-12-16",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -43,31 +43,31 @@
       ],
       "max_goal_rate_ratio": 1.25
     },
-    "shot_matches": 1646,
-    "tune_start_date": "2025-12-15",
-    "audit_start_date": "2026-06-15",
-    "training_shot_matches": 1347,
-    "tuning_matches": 183,
-    "audit_matches": 111,
-    "audit_matchdays": 50,
+    "shot_matches": 1655,
+    "tune_start_date": "2025-12-17",
+    "audit_start_date": "2026-06-17",
+    "training_shot_matches": 1350,
+    "tuning_matches": 180,
+    "audit_matches": 120,
+    "audit_matchdays": 54,
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8614090057818704,
-    "audit_candidate_poisson_score": 0.8557640811473428,
-    "audit_gain": 0.005644924634527593,
-    "audit_gain_lower95": -0.002819971365035279,
+    "audit_baseline_poisson_score": 0.856765279470267,
+    "audit_candidate_poisson_score": 0.8516460990241026,
+    "audit_gain": 0.00511918044616444,
+    "audit_gain_lower95": -0.003376735261585447,
     "audit_baseline_briers": [
-      0.5369485939950813,
-      0.1928067342870459,
-      0.2298219246932371,
-      0.2553528309674074
+      0.5331129662926124,
+      0.18709144468367855,
+      0.2309507587063691,
+      0.25625695639843993
     ],
     "audit_candidate_briers": [
-      0.5400988927273677,
-      0.19175874099000728,
-      0.22737828994226994,
-      0.25329375097455614
+      0.5368149498416336,
+      0.18636439557217113,
+      0.22949177597313772,
+      0.2537893311097978
     ],
     "audit_brier_order": [
       "1x2",
@@ -81,11 +81,11 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-07",
+  "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1461.3867394050117,
-  "base": 0.09372370096054926,
-  "home_adv": 0.17670375451182585,
+  "objective": 1484.037823308056,
+  "base": 0.09701616612067056,
+  "home_adv": 0.17095050426571132,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -95,67 +95,74 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 1646,
+    "matches": 1655,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-07"
+    "last_match_date": "2026-12-14"
   },
   "training_data_health": {
-    "training_end": "2026-12-07",
-    "days_since_latest_result": 7,
+    "training_end": "2026-12-14",
+    "days_since_latest_result": 2,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
   "fixture_sources": [
-    "The Odds API"
+    "football-data.org"
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
+  "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 4,
+  "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
+  "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "1641837594",
-      "event_id": "1641837594",
-      "home_team": "Benfica",
-      "away_team": "Braga",
-      "kickoff_utc": "2026-12-14T20:15:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
+      "fixture_id": "fdorg:567388",
+      "event_id": null,
+      "home_team": "FC Alverca",
+      "away_team": "Gil Vicente FC",
+      "kickoff_utc": "2026-12-19T18:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:567391",
+      "event_id": null,
+      "home_team": "FC Arouca",
+      "away_team": "Casa Pia AC",
+      "kickoff_utc": "2026-12-19T20:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 0,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1
+    "NOT_ANCHORED_NO_PINNACLE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 1
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 1
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
