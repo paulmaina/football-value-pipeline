@@ -1,6 +1,6 @@
 # Bundesliga — football model report
 
-Fixtures in this report: **1**.
+Fixtures in this report: **5**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -29,8 +29,8 @@ Fixtures in this report: **1**.
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Bayern Munich -1.75 | 2.02 | 66.2% | 54.3% |
-| Werder Bremen +1.75 | 1.87 | 45.3% | 45.7% |
+| Bayern Munich -1.75 | 2.02 | 66.2% | 54.1% |
+| Werder Bremen +1.75 | 1.86 | 45.3% | 45.9% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -44,14 +44,174 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Home -1.75 | 2.02 | 66.2% | 54.3% | +11.9 | research too optimistic | in between, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away +1.75 | 1.87 | 45.3% | 45.7% | -0.5 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -1.75 | 2.02 | 66.2% | 54.1% | +12.1 | research too optimistic | in between, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +1.75 | 1.86 | 45.3% | 45.9% | -0.6 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-Bayern Munich -1.75 at 2.02 (Pinnacle): cagey no-loss **54.3%**, research no-loss 66.2%, cagey expected value +0.2%.
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-19 — Augsburg vs Paderborn
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Augsburg -1.00 | 2.00 | 61.2% | 59.9% |
+| Paderborn +1.00 | 1.89 | 68.0% | 61.4% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +1.00 | 1.89 | 68.0% | 61.4% | +6.6 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -1.00 | 2.00 | 61.2% | 59.9% | +1.3 | both agree (gap within ±4 points) | in between, fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-19 — Bayer Leverkusen vs Eintracht Frankfurt
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Bayer Leverkusen -1.25 | 1.93 | 51.1% | 46.9% |
+| Eintracht Frankfurt +1.25 | 1.97 | 60.1% | 53.1% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +1.25 | 1.97 | 60.1% | 53.1% | +7.0 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -1.25 | 1.93 | 51.1% | 46.9% | +4.2 | research too optimistic | risky, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+Bayer Leverkusen -1.25 at 1.93 (Pinnacle): cagey no-loss **46.9%**, research no-loss 51.1%, cagey expected value +0.5%.
+
+
+---
+
+## 2026-12-19 — Elversberg vs Hamburger SV
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Elversberg -0.75 | 2.06 | 66.7% | 53.2% |
+| Hamburger SV +0.75 | 1.84 | 44.7% | 46.8% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home -0.75 | 2.06 | 66.7% | 53.2% | +13.5 | research too optimistic | in between, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +0.75 | 1.84 | 44.7% | 46.8% | -2.1 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-19 — FSV Mainz 05 vs 1. FC Köln
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| FSV Mainz 05 -0.50 | 1.93 | 50.6% | 50.7% |
+| 1. FC Köln +0.50 | 1.98 | 60.6% | 49.3% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home -0.50 | 1.93 | 50.6% | 50.7% | -0.1 | both agree (gap within ±4 points) | in between, fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +0.50 | 1.98 | 60.6% | 49.3% | +11.3 | research too optimistic | risky, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---

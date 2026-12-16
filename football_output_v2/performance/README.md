@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 66 | 2448 | 0 | 325 | 0 | 0 |
+| 67 | 2483 | 0 | 346 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
