@@ -10,7 +10,7 @@
     "requests": "2.34.2",
     "scipy": "1.18.1"
   },
-  "generated_at_utc": "2026-12-16T01:33:26.859177+00:00",
+  "generated_at_utc": "2026-12-16T16:20:29.852085+00:00",
   "model_code_sha256": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
   "model_component_sha256": {
     "api_football_data.py": "9f5fc35eece98ca4fab897d12f2a1fcddc8005ae8d7e993d74cab94ec07c2cb5",
@@ -18,7 +18,7 @@
     "api_key_config.py": "8878b5b7ec9ead4ebcde8f330416f29e8ecef4f59e25e12be9f43481faf3cf68",
     "asian_handicap.py": "284a9e7d6fbbf41b0eb2c6a2da7b6e04351ab041232711e753eb7a4229239de6",
     "bbs_data.py": "845733fb713b105c255967267a523dea938a036a6a7202fc2c68def47ee9344c",
-    "bbs_integration.py": "1e1da00bc217f282ccfddab17c25577d0789b7381623a0373a3a28cca6e907d8",
+    "bbs_integration.py": "36882cebcae298455730f12eb25db791d62d9427d2124d190ae02d0e5f0cc3c0",
     "bbs_team_aliases.json": "b6f7f6feabab9f5cf10866b1018034b354f8a56b35bb5734b552fb59df617333",
     "bet365_pinnacle.py": "29c1e233fdf48673b404693148e9b301561bb984e0acd916f76fda58bb9d5276",
     "cagey_correction_config.json": "a8bb4958e8ef3bbe444a86680d36de25fb1d23f9bc1ad49b1c11de39602272b4",
@@ -30,7 +30,7 @@
     "elo_ratings.py": "e74edd69c0f90f6e22b0be61a2b88d6e4cea9cca60c88efeb579c7090ff9bc0d",
     "football_value_pipeline_v2_standalone.py": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
     "goal_market_validation.py": "2d5a3b8058fa981a05c1652f44dfedd56082fff29daab8ad71aac9f2912822f7",
-    "historical_benchmark.py": "05a05def03af17cf7d71c86dc44b875f680023d3e7b7d53a040e1c5222d3b474",
+    "historical_benchmark.py": "78e5d6097eeb5c5b3a1cd2b886b3afa9f1d82bdee53438726d4d309b73f056a5",
     "league_registry.py": "d284c093ece86946f83579fe5de69559d288d64dbec04f7551d746dda15107eb",
     "market_blend_validation.py": "1136fba8bdc85eaaed468ef3f8458781a366d1fcc7913e1057783b023692ea04",
     "market_implied.py": "ad69daeba8ff9caf7f88735d8d798bbed941033b048d4fea10a6a2b33e7320f9",
@@ -45,7 +45,7 @@
     "prediction_runs.py": "d935fe0b3a0683a15079257dc196132df3e45fad52c238a196b55dc688d55ca3",
     "price_edge_cagey_shortlist.py": "f5a1b8f0c7f44d91f86b03249f5cb3cc58b502d08bd6ee1f6225291976965c2e",
     "price_edge_shortlist.py": "da697a0d1448297058f0511bd33ddc03b8e9e9743c362f598a6e229ab1fc229f",
-    "quote_freshness.py": "b682731ba7c20bb30d885b726a299b62ef3695419ce612a5da1d4b67d75e47c6",
+    "quote_freshness.py": "e6bd16fca1195e839811f4010ec82bd852b03047ab6aa56ed0aecf34e24b962f",
     "quote_policy.py": "2ffe4679519a32c892c0a9ec3b41d4ce165f8cbac07cd9eb5f0641e02cbea6d7",
     "refresh_training_data.py": "756f6b5cc6d3d013b7abe8e98872d032f123968ecf893277b3a7164a9ca7b2ea",
     "score_probability.py": "c49cc8992a0e3d962f63a213aebd32d959e001d894689d3eea8a5816ca9fbc9e",
@@ -55,6 +55,6 @@
     "ucl_training.py": "1acf2d45aa2b85afda071d0871e24b2ca3f9b0f951959d6c60ca5ed97f379d47",
     "win_first_shortlist.py": "13a189d481338e75ee2f386a6de316df0ca9b73d8a96e8d5b9cdc3de91c59bb8"
   },
-  "predictions_sha256": "375e8f9a46d35c68b4a5cb489ccf324d869b7749cc881155cc9d7482f0c24af6",
+  "predictions_sha256": "2aeb0ab54036d2fac56d14b910391f08c17fdf77da1441f075ffce8e64071e76",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28"
 }

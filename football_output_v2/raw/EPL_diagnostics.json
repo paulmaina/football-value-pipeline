@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "cc14d0cf509e03c57e4eddfcfcb5d6eacdabad463f47180b3cc96abf190f7a27",
-  "training_as_of_utc": "2026-12-16T01:32:29.105451+00:00",
+  "training_sha256": "60b488a86e5595acfa1c313c094394fb2b96be232f825dcb288b8bd0d1428656",
+  "training_as_of_utc": "2026-12-16T16:19:10.199575+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 150,
-    "bbs_added_results": 10,
+    "bbs_added_results": 0,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1942.7231010396008,
-  "base": 0.21484057548714916,
-  "home_adv": 0.18219210260566557,
-  "rho": -0.07605836338340868,
+  "objective": 1940.9967465850762,
+  "base": 0.21483105651478016,
+  "home_adv": 0.18222994376044893,
+  "rho": -0.07606737793283137,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -121,11 +121,11 @@
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
   "fixture_sources": [
-    "football-data.org"
+    "The Odds API"
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 0,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -135,10 +135,10 @@
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "fdorg:560695",
-      "event_id": null,
-      "home_team": "Brentford FC",
-      "away_team": "Newcastle United FC",
+      "fixture_id": "1641783670",
+      "event_id": "1641783670",
+      "home_team": "Brentford",
+      "away_team": "Newcastle United",
       "kickoff_utc": "2026-12-19T12:30:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -148,10 +148,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:560698",
-      "event_id": null,
-      "home_team": "AFC Bournemouth",
-      "away_team": "Coventry City FC",
+      "fixture_id": "1641783673",
+      "event_id": "1641783673",
+      "home_team": "Bournemouth",
+      "away_team": "Coventry City",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -161,10 +161,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:560692",
-      "event_id": null,
-      "home_team": "Leeds United FC",
-      "away_team": "Fulham FC",
+      "fixture_id": "1641782017",
+      "event_id": "1641782017",
+      "home_team": "Leeds United",
+      "away_team": "Fulham",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -174,24 +174,11 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:560696",
-      "event_id": null,
-      "home_team": "Manchester City FC",
-      "away_team": "Hull City AFC",
+      "fixture_id": "1641783674",
+      "event_id": "1641783674",
+      "home_team": "Manchester City",
+      "away_team": "Hull City",
       "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "fdorg:560700",
-      "event_id": null,
-      "home_team": "Liverpool FC",
-      "away_team": "Tottenham Hotspur FC",
-      "kickoff_utc": "2026-12-19T17:30:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -205,14 +192,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_NO_PINNACLE": 5
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 5
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 5
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

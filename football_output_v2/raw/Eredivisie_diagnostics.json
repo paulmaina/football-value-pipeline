@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "43369271d53c8807d2dc0cd480f480530b142c05252b29df1c5830714ac7487c",
-  "training_as_of_utc": "2026-12-16T01:32:52.370557+00:00",
+  "training_as_of_utc": "2026-12-16T16:19:31.517832+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -82,10 +82,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1679.9535799298956,
-  "base": 0.2994057333038074,
-  "home_adv": 0.17064204916451553,
-  "rho": -0.05956507225021908,
+  "objective": 1678.4607327175302,
+  "base": 0.29941975281558136,
+  "home_adv": 0.17063587504691316,
+  "rho": -0.05961675626067222,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -113,7 +113,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -134,6 +134,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641842870",
+      "event_id": "1641842870",
+      "home_team": "Excelsior",
+      "away_team": "AZ Alkmaar",
+      "kickoff_utc": "2026-12-19T15:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -141,14 +154,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 1
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 1
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

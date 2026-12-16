@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "ffdc6fe6a8a533aa79a5597c25a3372d831d51b0593ad286f6f8d8d56207d496",
-  "training_as_of_utc": "2026-12-16T01:32:59.236958+00:00",
+  "training_as_of_utc": "2026-12-16T16:19:38.673526+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 2780.6652513897434,
-  "base": 0.1190652388130319,
-  "home_adv": 0.2304711492519446,
-  "rho": -0.015962378520189103,
+  "objective": 2778.1942140697065,
+  "base": 0.11892849786821523,
+  "home_adv": 0.23049272271823684,
+  "rho": -0.015918797362173484,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -110,7 +110,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
+  "live_odds_matched": 12,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -131,6 +131,149 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642131112",
+      "event_id": "1642131112",
+      "home_team": "Birmingham City",
+      "away_team": "West Ham United",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642122749",
+      "event_id": "1642122749",
+      "home_team": "Bristol City",
+      "away_team": "Cardiff City",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642113970",
+      "event_id": "1642113970",
+      "home_team": "Millwall",
+      "away_team": "Charlton Athletic",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642113969",
+      "event_id": "1642113969",
+      "home_team": "Swansea City",
+      "away_team": "Preston North End",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642131111",
+      "event_id": "1642131111",
+      "home_team": "Watford",
+      "away_team": "Bolton Wanderers",
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642146554",
+      "event_id": "1642146554",
+      "home_team": "Burnley",
+      "away_team": "Stoke City",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642148918",
+      "event_id": "1642148918",
+      "home_team": "Derby County",
+      "away_team": "Lincoln City",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642146553",
+      "event_id": "1642146553",
+      "home_team": "Middlesbrough",
+      "away_team": "Portsmouth",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642146552",
+      "event_id": "1642146552",
+      "home_team": "Norwich City",
+      "away_team": "Wolverhampton Wanderers",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642148917",
+      "event_id": "1642148917",
+      "home_team": "Southampton",
+      "away_team": "Blackburn Rovers",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642146551",
+      "event_id": "1642146551",
+      "home_team": "Wrexham",
+      "away_team": "Queens Park Rangers",
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -138,14 +281,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 11,
+    "ANCHORED_MAIN": 1
   },
-  "shot_features_applied_fixtures": 1,
+  "shot_features_applied_fixtures": 12,
   "goal_rate_features_used": {
-    "shot_features": 1
+    "shot_features": 12
   },
   "legacy_comparison_status": {
-    "None": 1
+    "None": 12
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
