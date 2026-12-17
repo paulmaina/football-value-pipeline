@@ -574,26 +574,26 @@
   },
   "closing_coverage": {
     "floor": 0.8,
-    "graded": 208,
+    "graded": 192,
     "lists": {
       "cagey tier": {
-        "graded": 140,
-        "share": 0.9857142857142858,
-        "with_close": 138
+        "graded": 131,
+        "share": 0.9847328244274809,
+        "with_close": 129
       },
       "master": {
-        "graded": 68,
-        "share": 0.9705882352941176,
-        "with_close": 66
+        "graded": 61,
+        "share": 0.9672131147540983,
+        "with_close": 59
       }
     },
     "low": false,
-    "message": "204 of 208 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).",
-    "share": 0.9807692307692307,
+    "message": "188 of 192 graded master and cagey picks kicking off in the 7 days to 2026-12-17 have a Pinnacle close (98%; floor 80%).",
+    "share": 0.9791666666666666,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-16T18:14:24.838647+00:00",
-    "with_close": 204
+    "window_end_utc": "2026-12-17T09:50:55.472430+00:00",
+    "with_close": 188
   },
   "clv": {
     "mean": -0.018442298167913606,
@@ -878,34 +878,34 @@
         "with_close": 1074
       },
       "last_days": {
-        "graded": 396,
+        "graded": 363,
         "lists": {
           "Lucky_Picks": {
-            "graded": 57,
-            "share": 0.9649122807017544,
-            "with_close": 55
+            "graded": 50,
+            "share": 0.98,
+            "with_close": 49
           },
           "cagey tier": {
-            "graded": 140,
-            "share": 0.9857142857142858,
-            "with_close": 138
-          },
-          "master": {
-            "graded": 68,
-            "share": 0.9705882352941176,
-            "with_close": 66
-          },
-          "research list": {
             "graded": 131,
             "share": 0.9847328244274809,
             "with_close": 129
+          },
+          "master": {
+            "graded": 61,
+            "share": 0.9672131147540983,
+            "with_close": 59
+          },
+          "research list": {
+            "graded": 121,
+            "share": 0.9834710743801653,
+            "with_close": 119
           }
         },
-        "share": 0.9797979797979798,
-        "with_close": 388
+        "share": 0.9807162534435262,
+        "with_close": 356
       },
-      "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 388 of 396 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
+      "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 356 of 363 graded picks kicking off in the 7 days to 2026-12-17 have a real Pinnacle close (98%).",
+      "reviewed_at_utc": "2026-12-17T09:50:55.472430+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -5030,7 +5030,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
+    "reviewed_at_utc": "2026-12-17T09:50:55.472430+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -5143,7 +5143,7 @@
     },
     "correction_review": false,
     "excluded_by_reason": {
-      "no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)": 43,
+      "no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line)": 39,
       "no usable market-implied fit (missing input: over_2_5)": 49
     },
     "fair_price_returns": {
@@ -5161,10 +5161,10 @@
       }
     },
     "fixtures": {
-      "eligible": 467,
-      "excluded": 92,
+      "eligible": 477,
+      "excluded": 88,
       "graded": 431,
-      "pending": 36
+      "pending": 46
     },
     "log_loss": {
       "2plus": {
@@ -7004,7 +7004,7 @@
     "only_c6s2": 0,
     "picks_in_both": 0,
     "runs": {
-      "runs": 2
+      "runs": 3
     },
     "version": "research-a2-review-v1"
   },
@@ -7138,7 +7138,7 @@
     },
     "rule": "After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to \"C6\".",
     "runs": {
-      "A2 runs left out": 2,
+      "A2 runs left out": 3,
       "runs": 18
     },
     "shortlist_no_loss_rate_c6s2_minus_c6": {
@@ -7188,7 +7188,7 @@
     "message": null,
     "rule": "After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.",
     "runs": {
-      "runs": 21
+      "runs": 22
     },
     "status": "collecting (99 of 150 graded fixtures, 2 of 3 weeks)",
     "switch_back": false,
@@ -7203,7 +7203,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
+  "reviewed_at_utc": "2026-12-17T09:50:55.472430+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
@@ -7239,7 +7239,7 @@
       "positive_share": 0.054820415879017016,
       "standard_error": 0.0010473047909545074
     },
-    "frozen": 6543,
+    "frozen": 6629,
     "return_at_capture_fair": {
       "mean": 0.00620020070411953,
       "n": 5823,
@@ -7252,7 +7252,7 @@
       "positive_share": 0.7503526093088858,
       "standard_error": 0.008885693602089897
     },
-    "with_offered_price": 6543
+    "with_offered_price": 6629
   },
   "totals_line_fallback_review": {
     "by_list": {

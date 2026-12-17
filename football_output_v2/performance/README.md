@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 67 | 2483 | 0 | 346 | 0 | 0 |
+| 68 | 2526 | 0 | 352 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -371,17 +371,17 @@ A missing, ambiguous or unverified result is **never called a win**.
 
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
-| Bundesliga | 2026-12-13 | 1649 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Championship | 2026-12-13 | 3012 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| EPL | 2026-12-14 | 2050 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Eredivisie | 2026-12-13 | 1672 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-14 | 2062 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Ligue1 | 2026-12-13 | 1806 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| PrimeiraLiga | 2026-12-14 | 1655 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SerieA | 2026-12-14 | 2050 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SuperLig | 2026-12-14 | 1885 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| UCL | 2026-12-09 | 611 | 7 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
-| UEL | 2026-12-10 | 768 | 6 | VERIFIED_WITHIN_24_HOURS |
+| Bundesliga | 2026-12-13 | 1649 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Championship | 2026-12-13 | 3012 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| EPL | 2026-12-14 | 2050 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Eredivisie | 2026-12-13 | 1672 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-14 | 2062 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Ligue1 | 2026-12-13 | 1806 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| PrimeiraLiga | 2026-12-14 | 1655 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SerieA | 2026-12-14 | 2050 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SuperLig | 2026-12-14 | 1885 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| UCL | 2026-12-09 | 611 | 8 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
+| UEL | 2026-12-10 | 768 | 7 | VERIFIED_WITHIN_24_HOURS |
 
 Latest shortlist audit: {"selected_quotes": 0, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 0, "bookmakers": {}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 0, "unknown_kickoff_count": 0}.
 
@@ -389,11 +389,11 @@ Source refresh does not retrain stored forecasts. Days since the last match do n
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-Closing coverage: 204 of 208 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).
+Closing coverage: 188 of 192 graded master and cagey picks kicking off in the 7 days to 2026-12-17 have a Pinnacle close (98%; floor 80%).
 
-**LINE HISTORY COVERAGE LOW**: 3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-16 were recorded (6%; alarm under 80%).
+**LINE HISTORY COVERAGE LOW**: 3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-17 were recorded (6%; alarm under 80%).
 
-CLV coverage (real Pinnacle closes): 1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 388 of 396 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).
+CLV coverage (real Pinnacle closes): 1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 356 of 363 graded picks kicking off in the 7 days to 2026-12-17 have a real Pinnacle close (98%).
 
 Dependency versions at review: {"python": "3.14.10", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "3.14.7", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 

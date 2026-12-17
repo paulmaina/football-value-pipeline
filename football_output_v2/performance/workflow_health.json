@@ -3,26 +3,26 @@
   "pipeline_health": {
     "closing_coverage": {
       "floor": 0.8,
-      "graded": 208,
+      "graded": 192,
       "lists": {
         "cagey tier": {
-          "graded": 140,
-          "share": 0.9857142857142858,
-          "with_close": 138
+          "graded": 131,
+          "share": 0.9847328244274809,
+          "with_close": 129
         },
         "master": {
-          "graded": 68,
-          "share": 0.9705882352941176,
-          "with_close": 66
+          "graded": 61,
+          "share": 0.9672131147540983,
+          "with_close": 59
         }
       },
       "low": false,
-      "message": "204 of 208 graded master and cagey picks kicking off in the 7 days to 2026-12-16 have a Pinnacle close (98%; floor 80%).",
-      "share": 0.9807692307692307,
+      "message": "188 of 192 graded master and cagey picks kicking off in the 7 days to 2026-12-17 have a Pinnacle close (98%; floor 80%).",
+      "share": 0.9791666666666666,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-16T18:14:24.838647+00:00",
-      "with_close": 204
+      "window_end_utc": "2026-12-17T09:50:55.472430+00:00",
+      "with_close": 188
     },
     "closing_odds": {
       "automatic_production_change": false,
@@ -56,7 +56,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 776,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
+      "reviewed_at_utc": "2026-12-17T09:50:55.472430+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -89,34 +89,34 @@
         "with_close": 1074
       },
       "last_days": {
-        "graded": 396,
+        "graded": 363,
         "lists": {
           "Lucky_Picks": {
-            "graded": 57,
-            "share": 0.9649122807017544,
-            "with_close": 55
+            "graded": 50,
+            "share": 0.98,
+            "with_close": 49
           },
           "cagey tier": {
-            "graded": 140,
-            "share": 0.9857142857142858,
-            "with_close": 138
-          },
-          "master": {
-            "graded": 68,
-            "share": 0.9705882352941176,
-            "with_close": 66
-          },
-          "research list": {
             "graded": 131,
             "share": 0.9847328244274809,
             "with_close": 129
+          },
+          "master": {
+            "graded": 61,
+            "share": 0.9672131147540983,
+            "with_close": 59
+          },
+          "research list": {
+            "graded": 121,
+            "share": 0.9834710743801653,
+            "with_close": 119
           }
         },
-        "share": 0.9797979797979798,
-        "with_close": 388
+        "share": 0.9807162534435262,
+        "with_close": 356
       },
-      "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 388 of 396 graded picks kicking off in the 7 days to 2026-12-16 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
+      "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 356 of 363 graded picks kicking off in the 7 days to 2026-12-17 have a real Pinnacle close (98%).",
+      "reviewed_at_utc": "2026-12-17T09:50:55.472430+00:00",
       "status": "OK",
       "version": "clv-scoreboard-v2",
       "window_days": 7
@@ -151,21 +151,21 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 1.8986073783333333,
-      "generated_at_utc": "2026-12-16T16:20:29.852085+00:00",
+      "age_hours": 0.008015160277777777,
+      "generated_at_utc": "2026-12-17T09:50:26.617853+00:00",
       "status": "WITHIN_24_HOURS",
-      "upcoming_fixture_count": 35
+      "upcoming_fixture_count": 43
     },
     "line_history_coverage": {
       "expected": 52,
       "floor": 0.8,
       "low": true,
-      "message": "3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-16 were recorded (6%; alarm under 80%).",
+      "message": "3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-17 were recorded (6%; alarm under 80%).",
       "recorded": 3,
       "share": 0.0577,
       "status": "LINE HISTORY COVERAGE LOW",
       "window_days": 7,
-      "window_end_utc": "2026-12-16T18:14:24Z",
+      "window_end_utc": "2026-12-17T09:50:55Z",
       "windows": 4,
       "windows_detail": [
         {
@@ -202,7 +202,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 0
     },
-    "reviewed_at_utc": "2026-12-16T18:14:24.838647+00:00",
+    "reviewed_at_utc": "2026-12-17T09:50:55.472430+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.219905,
@@ -78188,6 +78188,412 @@
           }
         },
         "policy": "48h-ah-price-edge-cagey-v28"
+      },
+      {
+        "captured_at_utc": "2026-12-17T09:50:50Z",
+        "commit": "57d6c447f7ee083c553c574b857ec98fa281f2a9",
+        "experiments": {},
+        "health": {
+          "captured_at_utc": "2026-12-17T09:50:50.321158+00:00",
+          "dependencies": {
+            "PyYAML": "6.0.5",
+            "coverage": "7.18.0",
+            "numpy": "2.5.5",
+            "pandas": "3.1.2",
+            "python": "3.14.10",
+            "python-dotenv": "1.2.4",
+            "rapidfuzz": "3.14.7",
+            "requests": "2.34.2",
+            "scipy": "1.18.1"
+          },
+          "execution_policy": {
+            "account_availability": "USER_ALLOWLIST",
+            "allowed_bookmakers": [
+              "Pinnacle"
+            ],
+            "asian_handicap_risk_tolerance": 0,
+            "exchange_policy": "EXCLUDED_UNTIL_COMMISSION_AND_LIQUIDITY_ADAPTER",
+            "min_adjusted_no_loss_probability": 0.75,
+            "per_stake_cost_bps": 0
+          },
+          "experiments": {},
+          "forecast_freshness": {
+            "age_hours": 0.006584251388888889,
+            "generated_at_utc": "2026-12-17T09:50:26.617853+00:00",
+            "status": "WITHIN_24_HOURS",
+            "upcoming_fixture_count": 43
+          },
+          "forecast_generated_at_utc": "2026-12-17T09:50:26.617853+00:00",
+          "forecast_runtime": {
+            "dependencies": {
+              "PyYAML": "6.0.5",
+              "coverage": "7.18.0",
+              "numpy": "2.5.5",
+              "pandas": "3.1.2",
+              "python": "3.14.10",
+              "python-dotenv": "1.2.4",
+              "rapidfuzz": "3.14.7",
+              "requests": "2.34.2",
+              "scipy": "1.18.1"
+            },
+            "generated_at_utc": "2026-12-17T09:50:26.617853+00:00",
+            "model_code_sha256": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
+            "model_component_sha256": {
+              "api_football_data.py": "9f5fc35eece98ca4fab897d12f2a1fcddc8005ae8d7e993d74cab94ec07c2cb5",
+              "api_football_integration.py": "c4c065b4a52d24a65a368a074aee936b3769ba700bb834575993bf70a48a1769",
+              "api_key_config.py": "8878b5b7ec9ead4ebcde8f330416f29e8ecef4f59e25e12be9f43481faf3cf68",
+              "asian_handicap.py": "284a9e7d6fbbf41b0eb2c6a2da7b6e04351ab041232711e753eb7a4229239de6",
+              "bbs_data.py": "845733fb713b105c255967267a523dea938a036a6a7202fc2c68def47ee9344c",
+              "bbs_integration.py": "36882cebcae298455730f12eb25db791d62d9427d2124d190ae02d0e5f0cc3c0",
+              "bbs_team_aliases.json": "b6f7f6feabab9f5cf10866b1018034b354f8a56b35bb5734b552fb59df617333",
+              "bet365_pinnacle.py": "29c1e233fdf48673b404693148e9b301561bb984e0acd916f76fda58bb9d5276",
+              "cagey_correction_config.json": "a8bb4958e8ef3bbe444a86680d36de25fb1d23f9bc1ad49b1c11de39602272b4",
+              "conservative_bet_filter.py": "a8c2a8f98b2bc25754665fa8ed5b2eb2efd90564071a6ea472be9e084514824d",
+              "corners_cards_shortlist.py": "0d3ef4717e16a2c0cdf8ba58515beb168c0cdaabdbb562b8323ed24c5393b873",
+              "count_markets.py": "d38d266ebcd55778361e6ec8fa2aee6d3742b21ffa767615245bba5e45088af2",
+              "dc_decay_validation.py": "26ca9299789c00051c20b974e22583035b45e8b0acd6d06145415b93b981b2a7",
+              "double_chance.py": "0c113db43dff86b4398afeee97898a51a33370695bccb2ba51a91361804ad1e8",
+              "elo_ratings.py": "e74edd69c0f90f6e22b0be61a2b88d6e4cea9cca60c88efeb579c7090ff9bc0d",
+              "football_value_pipeline_v2_standalone.py": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
+              "goal_market_validation.py": "2d5a3b8058fa981a05c1652f44dfedd56082fff29daab8ad71aac9f2912822f7",
+              "historical_benchmark.py": "78e5d6097eeb5c5b3a1cd2b886b3afa9f1d82bdee53438726d4d309b73f056a5",
+              "league_registry.py": "d284c093ece86946f83579fe5de69559d288d64dbec04f7551d746dda15107eb",
+              "market_blend_validation.py": "1136fba8bdc85eaaed468ef3f8458781a366d1fcc7913e1057783b023692ea04",
+              "market_implied.py": "ad69daeba8ff9caf7f88735d8d798bbed941033b048d4fea10a6a2b33e7320f9",
+              "match_scores.py": "1e39b0fd63354fa734e768d5a34e2ea6782b3590f2af7ba7989123b17a7eec1a",
+              "narrow_margin.py": "7e8b2dd4e5d6b0ee292bf27b6a0b7f9c42cbc11c6919fa985b6cd41b8050cbfe",
+              "narrow_margin_models/cagey-correction-through-2425-v1.json": "5f242ee6cec7f0f2d4c7233e8c4cc6bf0ac771786bb2f728da4aef3df69fd341",
+              "narrow_margin_models/cagey-correction-through-2425-v1.quintiles.json": "e75a3973eee6299fc126a0dfb893580e15b481e1b72308c2274d138e9bfaa680",
+              "narrow_margin_models/index.json": "6f168da2405d4d7858271601ff26947992d4cf362a120395f3cf2ae4375c4549",
+              "no_loss_corners_shortlist.py": "873b8f0aab9ecb2d9afac068833dc711d587140de38616e1c71dfde9bfeb46fe",
+              "odds_provider_health.py": "8554bc4e6f47957e0e996466308123ba98c9ad65cab2986bc2230832f64675e2",
+              "per_market_shortlist.py": "83debc1318f8a87649d225cf64cd6b299524d7dbfe20d2ad423c5a690a227bea",
+              "prediction_runs.py": "d935fe0b3a0683a15079257dc196132df3e45fad52c238a196b55dc688d55ca3",
+              "price_edge_cagey_shortlist.py": "f5a1b8f0c7f44d91f86b03249f5cb3cc58b502d08bd6ee1f6225291976965c2e",
+              "price_edge_shortlist.py": "da697a0d1448297058f0511bd33ddc03b8e9e9743c362f598a6e229ab1fc229f",
+              "quote_freshness.py": "e6bd16fca1195e839811f4010ec82bd852b03047ab6aa56ed0aecf34e24b962f",
+              "quote_policy.py": "2ffe4679519a32c892c0a9ec3b41d4ce165f8cbac07cd9eb5f0641e02cbea6d7",
+              "refresh_training_data.py": "756f6b5cc6d3d013b7abe8e98872d032f123968ecf893277b3a7164a9ca7b2ea",
+              "score_probability.py": "c49cc8992a0e3d962f63a213aebd32d959e001d894689d3eea8a5816ca9fbc9e",
+              "shortlist_quote_policy.json": "32c369f0a7f10f90643f5c643541fef97395d963881bc1ca34dfb236763413b0",
+              "shot_features.py": "1830632ad778773163efa32125ac313c32f678e3b4c0273d9840610f481a05cc",
+              "staking.py": "03e2aee69a7c86c60dcce20e44105373a263337b2af66bc880651f7ef5b4fd4e",
+              "ucl_training.py": "1acf2d45aa2b85afda071d0871e24b2ca3f9b0f951959d6c60ca5ed97f379d47",
+              "win_first_shortlist.py": "13a189d481338e75ee2f386a6de316df0ca9b73d8a96e8d5b9cdc3de91c59bb8"
+            },
+            "predictions_sha256": "d44f6f980b44ace027293714875cd257e373261e0f889c3f7bcce6fd208009b9",
+            "selection_policy_version": "48h-ah-price-edge-cagey-v28"
+          },
+          "pre_kickoff_forecasts": 43,
+          "quote_audit": {
+            "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS",
+            "bookmakers": {},
+            "costs_recorded": 0,
+            "exchange_quotes": 0,
+            "missing_quote_age": 0,
+            "past_kickoff_count": 0,
+            "quote_age_over_24h": 0,
+            "selected_quotes": 0,
+            "unknown_kickoff_count": 0,
+            "upcoming_kickoff_count": 0
+          },
+          "training": {
+            "Bundesliga": {
+              "api_football": {
+                "added_results": 2,
+                "ambiguous": 0,
+                "conflicts": 0,
+                "excluded_phase": 0,
+                "matched_results": 254,
+                "source": "api-football",
+                "status": "AVAILABLE",
+                "unmapped": 668,
+                "usage": "supplementary_cached_observations"
+              },
+              "days_since_latest_result": 4,
+              "diagnostics_sha256": "23930ec9a4a249aa178604ccb650bc58f1c1047b50a6c97fd245dfa0e39be90f",
+              "forecast_training_health": {
+                "days_since_latest_result": 4,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-13"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-13",
+              "training_matches": 1649
+            },
+            "Championship": {
+              "api_football": {
+                "status": "NOT_COLLECTED"
+              },
+              "days_since_latest_result": 4,
+              "diagnostics_sha256": "de530c909a5d88065835ea536d8c888ce077f423381a9de3115ebd774c5b9c2a",
+              "forecast_training_health": {
+                "days_since_latest_result": 4,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-13"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-13",
+              "training_matches": 3012
+            },
+            "EPL": {
+              "api_football": {
+                "added_results": 0,
+                "ambiguous": 0,
+                "conflicts": 0,
+                "excluded_phase": 0,
+                "matched_results": 1102,
+                "source": "api-football",
+                "status": "AVAILABLE",
+                "unmapped": 38,
+                "usage": "supplementary_cached_observations"
+              },
+              "days_since_latest_result": 3,
+              "diagnostics_sha256": "6bbd589a23a7770eae33a9691c2cffb7b887e0860466033a355501537c546ee2",
+              "forecast_training_health": {
+                "days_since_latest_result": 3,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-14"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-14",
+              "training_matches": 2050
+            },
+            "Eredivisie": {
+              "api_football": {
+                "status": "NOT_COLLECTED"
+              },
+              "days_since_latest_result": 4,
+              "diagnostics_sha256": "3797ebe99b9602a8882a7158c72fd42974ac028d83d484161de6e51329d56471",
+              "forecast_training_health": {
+                "days_since_latest_result": 4,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-13"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-13",
+              "training_matches": 1672
+            },
+            "LaLiga": {
+              "api_football": {
+                "added_results": 0,
+                "ambiguous": 0,
+                "conflicts": 0,
+                "excluded_phase": 0,
+                "matched_results": 574,
+                "source": "api-football",
+                "status": "AVAILABLE",
+                "unmapped": 566,
+                "usage": "supplementary_cached_observations"
+              },
+              "days_since_latest_result": 3,
+              "diagnostics_sha256": "d50c543319c93416a3735c33b02307b22609a368d23976c54b0d029121c219c4",
+              "forecast_training_health": {
+                "days_since_latest_result": 3,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-14"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-14",
+              "training_matches": 2062
+            },
+            "Ligue1": {
+              "api_football": {
+                "added_results": 2,
+                "ambiguous": 0,
+                "conflicts": 0,
+                "excluded_phase": 0,
+                "matched_results": 752,
+                "source": "api-football",
+                "status": "AVAILABLE",
+                "unmapped": 242,
+                "usage": "supplementary_cached_observations"
+              },
+              "days_since_latest_result": 4,
+              "diagnostics_sha256": "63b1f58944cdb4b360e601f040ddeee7b6ab1e24ed24ec6b3a241dfb3d0f41e6",
+              "forecast_training_health": {
+                "days_since_latest_result": 4,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-13"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-13",
+              "training_matches": 1806
+            },
+            "PrimeiraLiga": {
+              "api_football": {
+                "status": "NOT_COLLECTED"
+              },
+              "days_since_latest_result": 3,
+              "diagnostics_sha256": "8ce2557949cde416ed1aa6d6c83a66adbb9cd51bb0485b06ad98214a2a5aa686",
+              "forecast_training_health": {
+                "days_since_latest_result": 3,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-14"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-14",
+              "training_matches": 1655
+            },
+            "SerieA": {
+              "api_football": {
+                "added_results": 0,
+                "ambiguous": 0,
+                "conflicts": 0,
+                "excluded_phase": 0,
+                "matched_results": 918,
+                "source": "api-football",
+                "status": "AVAILABLE",
+                "unmapped": 223,
+                "usage": "supplementary_cached_observations"
+              },
+              "days_since_latest_result": 3,
+              "diagnostics_sha256": "203fe2dec36f09114e054b264e1022459ea5af5861d418c9e1c49da0efecfad9",
+              "forecast_training_health": {
+                "days_since_latest_result": 3,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-14"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-14",
+              "training_matches": 2050
+            },
+            "SuperLig": {
+              "api_football": {
+                "status": "NOT_COLLECTED"
+              },
+              "days_since_latest_result": 3,
+              "diagnostics_sha256": "89e8805b050e23aadbc49636c4b6a2cb98648386d55c57dcacfc8c9a9a585587",
+              "forecast_training_health": {
+                "days_since_latest_result": 3,
+                "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+                "training_end": "2026-12-14"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-14",
+              "training_matches": 1885
+            },
+            "UCL": {
+              "api_football": {
+                "added_results": 0,
+                "ambiguous": 0,
+                "conflicts": 1,
+                "excluded_phase": 460,
+                "matched_results": 139,
+                "source": "api-football",
+                "status": "AVAILABLE",
+                "unmapped": 78,
+                "usage": "supplementary_cached_observations"
+              },
+              "current_source_health": {
+                "added_matches": 0,
+                "cache_hash_verified": true,
+                "checked_at_utc": "2026-12-17T09:49:31.223436+00:00",
+                "completed_matches": 108,
+                "corrected_scores": 0,
+                "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+                "download_age_hours": 0.021971589444444446,
+                "download_status": "VERIFIED_LIVE",
+                "latest_completed_date": "2026-12-09",
+                "latest_completed_utc": "2026-12-09T20:00:00+00:00",
+                "next_fixture_utc": "2027-01-19T17:45:00+00:00",
+                "note": "Provider schedule comparison is not independent proof of complete coverage.",
+                "overdue_unfinished_match_ids": [],
+                "provider": "football-data.org",
+                "season_start": 2026,
+                "sha256": "622f4a4015ba42a10e43318f71363bff235af9652fe294ed705481738dc0f1db",
+                "source_schedule_matches": 144,
+                "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+                "training_end": "2026-12-09"
+              },
+              "days_since_latest_result": 8,
+              "diagnostics_sha256": "4db2e8d06f63131b19c0aa6629b50764713b92ba2feacfa052702afd1a9e602a",
+              "forecast_training_health": {
+                "added_matches": 0,
+                "cache_hash_verified": true,
+                "checked_at_utc": "2026-12-17T09:49:31.223436+00:00",
+                "completed_matches": 108,
+                "corrected_scores": 0,
+                "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+                "download_age_hours": 0.0,
+                "download_status": "VERIFIED_LIVE",
+                "last_refresh_error": null,
+                "last_refresh_error_reason": null,
+                "latest_completed_date": "2026-12-09",
+                "latest_completed_utc": "2026-12-09T20:00:00+00:00",
+                "next_fixture_utc": "2027-01-19T17:45:00+00:00",
+                "note": "Provider schedule comparison is not independent proof of complete coverage.",
+                "overdue_unfinished_match_ids": [],
+                "provider": "football-data.org",
+                "season_start": 2026,
+                "sha256": "622f4a4015ba42a10e43318f71363bff235af9652fe294ed705481738dc0f1db",
+                "source_schedule_matches": 144,
+                "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+                "training_end": "2026-12-09"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-09",
+              "training_matches": 611
+            },
+            "UEL": {
+              "api_football": {
+                "status": "NOT_COLLECTED"
+              },
+              "current_source_health": {
+                "official_source_health": {
+                  "2025": {
+                    "original_source_sha256": "d6f3819c7189cf41ed644ab2c1aa144448031564a9334a678413508ec72c083b",
+                    "recorded_at_utc": "2026-10-22T08:05:26.556956+00:00",
+                    "status": "REVIEWED_HISTORICAL_FACTS"
+                  }
+                },
+                "status": "VERIFIED_WITHIN_24_HOURS",
+                "verified_at_utc": "2026-12-17T05:56:33.037705+00:00"
+              },
+              "days_since_latest_result": 7,
+              "diagnostics_sha256": "8ebf60eb8df998ebc7103811f7187cfdb197904795688e97955a1281549fb460",
+              "forecast_training_health": {
+                "official_source_health": {
+                  "2025": {
+                    "original_source_sha256": "d6f3819c7189cf41ed644ab2c1aa144448031564a9334a678413508ec72c083b",
+                    "recorded_at_utc": "2026-10-22T08:05:26.556956+00:00",
+                    "status": "REVIEWED_HISTORICAL_FACTS"
+                  }
+                },
+                "refresh_warning": null,
+                "status": "VERIFIED_WITHIN_24_HOURS",
+                "training_end": "2026-12-10",
+                "verified_at_utc": "2026-12-17T05:56:33.037705+00:00"
+              },
+              "odds_provider_health": {
+                "state": "NOT_RECORDED"
+              },
+              "training_end": "2026-12-10",
+              "training_matches": 768
+            }
+          }
+        },
+        "policy": "48h-ah-price-edge-cagey-v28"
       }
     ],
     "training": {
@@ -78203,10 +78609,10 @@
           "unmapped": 668,
           "usage": "supplementary_cached_observations"
         },
-        "days_since_latest_result": 3,
-        "diagnostics_sha256": "9ef56e8e5fd8c570f12fba0fa275764b87b1cbe00d5035605e225881989d22be",
+        "days_since_latest_result": 4,
+        "diagnostics_sha256": "23930ec9a4a249aa178604ccb650bc58f1c1047b50a6c97fd245dfa0e39be90f",
         "forecast_training_health": {
-          "days_since_latest_result": 3,
+          "days_since_latest_result": 4,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-13"
         },
@@ -78220,10 +78626,10 @@
         "api_football": {
           "status": "NOT_COLLECTED"
         },
-        "days_since_latest_result": 3,
-        "diagnostics_sha256": "a43dd5fca521cfe46f71c311ec5712b7b38e592db928b2bb1c154209df903289",
+        "days_since_latest_result": 4,
+        "diagnostics_sha256": "de530c909a5d88065835ea536d8c888ce077f423381a9de3115ebd774c5b9c2a",
         "forecast_training_health": {
-          "days_since_latest_result": 3,
+          "days_since_latest_result": 4,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-13"
         },
@@ -78245,10 +78651,10 @@
           "unmapped": 38,
           "usage": "supplementary_cached_observations"
         },
-        "days_since_latest_result": 2,
-        "diagnostics_sha256": "2a662c4ed682ce286e8fd3cda084c5d5f9d64b8c37054254cbe58278009f7e53",
+        "days_since_latest_result": 3,
+        "diagnostics_sha256": "6bbd589a23a7770eae33a9691c2cffb7b887e0860466033a355501537c546ee2",
         "forecast_training_health": {
-          "days_since_latest_result": 2,
+          "days_since_latest_result": 3,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-14"
         },
@@ -78262,10 +78668,10 @@
         "api_football": {
           "status": "NOT_COLLECTED"
         },
-        "days_since_latest_result": 3,
-        "diagnostics_sha256": "dceb9324c140899983cf68aea591df5f08968b48458b499aed64e4d486c1dc81",
+        "days_since_latest_result": 4,
+        "diagnostics_sha256": "3797ebe99b9602a8882a7158c72fd42974ac028d83d484161de6e51329d56471",
         "forecast_training_health": {
-          "days_since_latest_result": 3,
+          "days_since_latest_result": 4,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-13"
         },
@@ -78287,10 +78693,10 @@
           "unmapped": 566,
           "usage": "supplementary_cached_observations"
         },
-        "days_since_latest_result": 2,
-        "diagnostics_sha256": "57aaf3a0c6a32f7dcd86ef86114eb53e7d47e57f48200addd1bb0bc0552db16c",
+        "days_since_latest_result": 3,
+        "diagnostics_sha256": "d50c543319c93416a3735c33b02307b22609a368d23976c54b0d029121c219c4",
         "forecast_training_health": {
-          "days_since_latest_result": 2,
+          "days_since_latest_result": 3,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-14"
         },
@@ -78312,10 +78718,10 @@
           "unmapped": 242,
           "usage": "supplementary_cached_observations"
         },
-        "days_since_latest_result": 3,
-        "diagnostics_sha256": "589d2abba39a681c160012b868e4757540583956cb76e0eace41da0846b176d8",
+        "days_since_latest_result": 4,
+        "diagnostics_sha256": "63b1f58944cdb4b360e601f040ddeee7b6ab1e24ed24ec6b3a241dfb3d0f41e6",
         "forecast_training_health": {
-          "days_since_latest_result": 3,
+          "days_since_latest_result": 4,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-13"
         },
@@ -78329,10 +78735,10 @@
         "api_football": {
           "status": "NOT_COLLECTED"
         },
-        "days_since_latest_result": 2,
-        "diagnostics_sha256": "cf2b5d09c646dde024424588143789217ab7bbaf6126f80ddae5b2c00b2a4c96",
+        "days_since_latest_result": 3,
+        "diagnostics_sha256": "8ce2557949cde416ed1aa6d6c83a66adbb9cd51bb0485b06ad98214a2a5aa686",
         "forecast_training_health": {
-          "days_since_latest_result": 2,
+          "days_since_latest_result": 3,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-14"
         },
@@ -78354,10 +78760,10 @@
           "unmapped": 223,
           "usage": "supplementary_cached_observations"
         },
-        "days_since_latest_result": 2,
-        "diagnostics_sha256": "356e6efec9daf33a55d7cec7e5bd0f134d8e8d9245ba96283563207de0633b6a",
+        "days_since_latest_result": 3,
+        "diagnostics_sha256": "203fe2dec36f09114e054b264e1022459ea5af5861d418c9e1c49da0efecfad9",
         "forecast_training_health": {
-          "days_since_latest_result": 2,
+          "days_since_latest_result": 3,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-14"
         },
@@ -78371,10 +78777,10 @@
         "api_football": {
           "status": "NOT_COLLECTED"
         },
-        "days_since_latest_result": 2,
-        "diagnostics_sha256": "7bac11370b68dd12cb137c3335df85226cf220692880eeb74b9428a6b18b2077",
+        "days_since_latest_result": 3,
+        "diagnostics_sha256": "89e8805b050e23aadbc49636c4b6a2cb98648386d55c57dcacfc8c9a9a585587",
         "forecast_training_health": {
-          "days_since_latest_result": 2,
+          "days_since_latest_result": 3,
           "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
           "training_end": "2026-12-14"
         },
@@ -78399,11 +78805,11 @@
         "current_source_health": {
           "added_matches": 0,
           "cache_hash_verified": true,
-          "checked_at_utc": "2026-12-16T16:19:29.613166+00:00",
+          "checked_at_utc": "2026-12-17T09:49:31.223436+00:00",
           "completed_matches": 108,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 1.915340411388889,
+          "download_age_hours": 0.023402498333333334,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-12-09",
           "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -78412,17 +78818,17 @@
           "overdue_unfinished_match_ids": [],
           "provider": "football-data.org",
           "season_start": 2026,
-          "sha256": "949d5015821bbf8980285e655c861e15b93ad765334961fd7a2013acabd6814d",
+          "sha256": "622f4a4015ba42a10e43318f71363bff235af9652fe294ed705481738dc0f1db",
           "source_schedule_matches": 144,
           "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
           "training_end": "2026-12-09"
         },
-        "days_since_latest_result": 7,
-        "diagnostics_sha256": "2b56ccad87445a33b444dc439753ab57f31070dea82e9dbb2f4246d668a08212",
+        "days_since_latest_result": 8,
+        "diagnostics_sha256": "4db2e8d06f63131b19c0aa6629b50764713b92ba2feacfa052702afd1a9e602a",
         "forecast_training_health": {
           "added_matches": 0,
           "cache_hash_verified": true,
-          "checked_at_utc": "2026-12-16T16:19:29.613166+00:00",
+          "checked_at_utc": "2026-12-17T09:49:31.223436+00:00",
           "completed_matches": 108,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
@@ -78437,7 +78843,7 @@
           "overdue_unfinished_match_ids": [],
           "provider": "football-data.org",
           "season_start": 2026,
-          "sha256": "949d5015821bbf8980285e655c861e15b93ad765334961fd7a2013acabd6814d",
+          "sha256": "622f4a4015ba42a10e43318f71363bff235af9652fe294ed705481738dc0f1db",
           "source_schedule_matches": 144,
           "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
           "training_end": "2026-12-09"
@@ -78461,10 +78867,10 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-16T18:14:24.838647+00:00"
+          "verified_at_utc": "2026-12-17T09:50:55.472430+00:00"
         },
-        "days_since_latest_result": 6,
-        "diagnostics_sha256": "082b8aee2197fb1bf2434a1e9fe0dbf72dee2ca695251ad96d8a4fbb5edfcde9",
+        "days_since_latest_result": 7,
+        "diagnostics_sha256": "8ebf60eb8df998ebc7103811f7187cfdb197904795688e97955a1281549fb460",
         "forecast_training_health": {
           "official_source_health": {
             "2025": {
@@ -78476,7 +78882,7 @@
           "refresh_warning": null,
           "status": "VERIFIED_WITHIN_24_HOURS",
           "training_end": "2026-12-10",
-          "verified_at_utc": "2026-12-16T09:13:38.891248+00:00"
+          "verified_at_utc": "2026-12-17T05:56:33.037705+00:00"
         },
         "odds_provider_health": {
           "state": "NOT_RECORDED"
@@ -78640,8 +79046,8 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-16T18:14:24Z",
-  "snapshots": 149,
+  "reviewed_at_utc": "2026-12-17T09:50:55Z",
+  "snapshots": 150,
   "shortlist": {
     "brier": 0.213831,
     "flat_stake_roi": -0.008307,

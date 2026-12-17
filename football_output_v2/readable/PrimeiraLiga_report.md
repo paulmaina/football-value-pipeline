@@ -16,18 +16,23 @@ Fixtures in this report: **2**.
 
 ---
 
-## 2026-12-19 — FC Alverca vs Gil Vicente FC
+## 2026-12-19 — Alverca vs Gil Vicente
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Alverca +0.00 | 1.89 | 70.0% | 66.3% |
+| Gil Vicente +0.00 | 1.97 | 64.2% | 64.7% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -37,27 +42,37 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home +0.00 | 1.89 | 70.0% | 66.3% | +3.8 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +0.00 | 1.97 | 64.2% | 64.7% | -0.5 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
 
-## 2026-12-19 — FC Arouca vs Casa Pia AC
+## 2026-12-19 — Arouca vs Casa Pia
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Arouca -0.50 | 1.83 | 54.1% | 52.5% |
+| Casa Pia +0.50 | 2.03 | 57.4% | 47.5% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -67,11 +82,16 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **best** Asian Handicap Home -0.50 | 1.83 | 54.1% | 52.5% | +1.5 | both agree (gap within ±4 points) | in between, below fair price | none | eligible |
+| Asian Handicap Away +0.50 | 2.03 | 57.4% | 47.5% | +9.9 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+
+_Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---

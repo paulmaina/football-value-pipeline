@@ -29,8 +29,8 @@ Fixtures in this report: **5**.
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Amed SK -0.25 | 1.96 | 60.8% | 42.5% |
-| Goztepe +0.25 | 1.89 | 50.8% | 57.5% |
+| Amed SK -0.25 | 1.97 | 60.8% | 42.5% |
+| Goztepe +0.25 | 1.90 | 50.8% | 57.5% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -44,8 +44,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **best** Asian Handicap Away +0.25 | 1.89 | 50.8% | 57.5% | -6.7 | research too pessimistic | in between, below fair price | none | eligible |
-| Asian Handicap Home -0.25 | 1.96 | 60.8% | 42.5% | +18.3 | research too optimistic | risky, below fair price | research too optimistic | eligible |
+| **best** Asian Handicap Away +0.25 | 1.90 | 50.8% | 57.5% | -6.7 | research too pessimistic | in between, below fair price | none | eligible |
+| Asian Handicap Home -0.25 | 1.97 | 60.8% | 42.5% | +18.3 | research too optimistic | risky, below fair price | research too optimistic | eligible |
 
 _Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -69,8 +69,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Kasimpasa SK +1.25 | 1.85 | 70.5% | 58.0% |
-| Fenerbahce -1.25 | 2.00 | 39.2% | 42.0% |
+| Kasimpasa SK +1.25 | 1.85 | 70.5% | 58.1% |
+| Fenerbahce -1.25 | 2.02 | 39.2% | 41.9% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -84,8 +84,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Home +1.25 | 1.85 | 70.5% | 58.0% | +12.6 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Away -1.25 | 2.00 | 39.2% | 42.0% | -2.8 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home +1.25 | 1.85 | 70.5% | 58.1% | +12.5 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away -1.25 | 2.02 | 39.2% | 41.9% | -2.7 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -149,8 +149,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Galatasaray -2.00 | 1.89 | 55.1% | 61.4% |
-| Alanyaspor +2.00 | 1.96 | 71.7% | 61.9% |
+| Galatasaray -2.00 | 1.89 | 55.1% | 61.5% |
+| Alanyaspor +2.00 | 1.95 | 71.7% | 61.8% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -164,8 +164,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Away +2.00 | 1.96 | 71.7% | 61.9% | +9.8 | research too optimistic | in between, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Home -2.00 | 1.89 | 55.1% | 61.4% | -6.3 | research too pessimistic | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +2.00 | 1.95 | 71.7% | 61.8% | +9.8 | research too optimistic | in between, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -2.00 | 1.89 | 55.1% | 61.5% | -6.4 | research too pessimistic | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 

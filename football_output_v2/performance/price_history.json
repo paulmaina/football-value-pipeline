@@ -126,12 +126,12 @@
     "expected": 52,
     "floor": 0.8,
     "low": true,
-    "message": "3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-16 were recorded (6%; alarm under 80%).",
+    "message": "3 of 52 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-17 were recorded (6%; alarm under 80%).",
     "recorded": 3,
     "share": 0.0577,
     "status": "LINE HISTORY COVERAGE LOW",
     "window_days": 7,
-    "window_end_utc": "2026-12-16T18:14:24Z",
+    "window_end_utc": "2026-12-17T09:50:55Z",
     "windows": 4,
     "windows_detail": [
       {
@@ -160,5 +160,5 @@
   "fixtures": 29,
   "ou_main_line_shifts": 0,
   "snapshots": 3,
-  "with_freeze_price": 23
+  "with_freeze_price": 29
 }
