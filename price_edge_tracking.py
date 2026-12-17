@@ -292,7 +292,8 @@ def frozen_lucky_picks(root: Path, archive) -> List[dict]:
             continue
         drawn = lucky_picks.draw(pd.read_csv(path, low_memory=False), meta['generated_at_utc'], config, rule=rule)
         rows += before_kickoff(meta, drawn.astype(object).where(drawn.notna(), None).to_dict('records'))
-    frozen = latest_per_fixture([r for meta, picks in lucky_sets.frozen(set_runs) for r in before_kickoff(meta, picks)])
+    listings = [(meta['generated_at_utc'], rows) for meta, rows, _ in archive] if set_runs else []
+    frozen = latest_per_fixture([r for meta, picks in lucky_sets.frozen(set_runs, listings, config) for r in before_kickoff(meta, picks)])
     kept = {fixture_key(r) for r in frozen}
     return [r for r in latest_per_fixture(rows) if fixture_key(r) not in kept] + frozen
 
