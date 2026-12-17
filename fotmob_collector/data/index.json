@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-17T09:47:29Z",
+  "updated_at_utc": "2026-12-17T11:55:02Z",
   "fixtures": {
     "fotmob:5781773": {
       "provider": "fotmob",
@@ -235589,6 +235589,25 @@
       "raw_path": "data/raw/fotmob/5837016.json",
       "raw_sha256": "29e0e95f7111fd2369a14405d435d5e4c312c5828efc9a526d363b90125853a2",
       "normalized_path": "data/normalized/fotmob/Championship/2026-2027/5837016.json.gz",
+      "missing_count": 5,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5904844": {
+      "provider": "fotmob",
+      "fixture_id": "5904844",
+      "match_name": "Konyaspor-vs-Eyüpspor_Sat, Dec 19, 2026, 10:30 UTC",
+      "league_id": "71",
+      "league_name": "Süper Lig",
+      "league_key": "SuperLig",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-19T10:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5904844",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-17T11:54:59Z",
+      "updated_at_utc": "2026-12-17T11:55:02Z",
+      "raw_path": "data/raw/fotmob/5904844.json",
+      "raw_sha256": "302badd739559440ff741757797ea5c5576c0e61c50d0b83ec05446ac0983fff",
+      "normalized_path": "data/normalized/fotmob/SuperLig/2026-2027/5904844.json.gz",
       "missing_count": 5,
       "schema_version": "1.2.0"
     }
