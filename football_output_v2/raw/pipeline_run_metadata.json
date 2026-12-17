@@ -4,13 +4,13 @@
     "coverage": "7.18.0",
     "numpy": "2.5.5",
     "pandas": "3.1.2",
-    "python": "3.14.11",
+    "python": "3.14.10",
     "python-dotenv": "1.2.4",
     "rapidfuzz": "4.0.0",
     "requests": "2.34.2",
     "scipy": "1.18.1"
   },
-  "generated_at_utc": "2026-12-17T11:57:56.261843+00:00",
+  "generated_at_utc": "2026-12-17T13:09:21.027972+00:00",
   "model_code_sha256": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
   "model_component_sha256": {
     "api_football_data.py": "9f5fc35eece98ca4fab897d12f2a1fcddc8005ae8d7e993d74cab94ec07c2cb5",
@@ -42,7 +42,7 @@
     "no_loss_corners_shortlist.py": "873b8f0aab9ecb2d9afac068833dc711d587140de38616e1c71dfde9bfeb46fe",
     "odds_provider_health.py": "8554bc4e6f47957e0e996466308123ba98c9ad65cab2986bc2230832f64675e2",
     "per_market_shortlist.py": "83debc1318f8a87649d225cf64cd6b299524d7dbfe20d2ad423c5a690a227bea",
-    "prediction_runs.py": "d935fe0b3a0683a15079257dc196132df3e45fad52c238a196b55dc688d55ca3",
+    "prediction_runs.py": "e9be1c4142e277a486c7ac757b81e5b394e5b368312183dacd27401773654c97",
     "price_edge_cagey_shortlist.py": "f5a1b8f0c7f44d91f86b03249f5cb3cc58b502d08bd6ee1f6225291976965c2e",
     "price_edge_shortlist.py": "da697a0d1448297058f0511bd33ddc03b8e9e9743c362f598a6e229ab1fc229f",
     "quote_freshness.py": "e6bd16fca1195e839811f4010ec82bd852b03047ab6aa56ed0aecf34e24b962f",
@@ -55,6 +55,6 @@
     "ucl_training.py": "1acf2d45aa2b85afda071d0871e24b2ca3f9b0f951959d6c60ca5ed97f379d47",
     "win_first_shortlist.py": "13a189d481338e75ee2f386a6de316df0ca9b73d8a96e8d5b9cdc3de91c59bb8"
   },
-  "predictions_sha256": "7a8ea3a61a7c9c37aeb69f72b4021406697a77a0741760ed3cadcf80194ed09f",
+  "predictions_sha256": "724748dc5a49bb5884a0ffab170f537c7f47bb734359eb25ec3445765d83d1fd",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28"
 }
