@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 import championship_review
+import lucky_multibet
 import lucky_review
 import research_a2_review
 import research_fill_review
@@ -259,30 +260,41 @@ def frozen_lucky_picks(root: Path, archive) -> List[dict]:
     (lucky_picks_config.json graded_from_utc): drawn again from the run's archived master_shortlist.csv with the run's
     own seed under the rule its archived summary records (lucky_picks.draw: the same six the run wrote, which the
     reports check confirms on every run), then graded exactly as the master: pre-kickoff captures only, the newest
-    generation's pick per fixture."""
+    generation's pick per fixture. Since lucky-picks-v7 (17 Dec 2026) the runs of one Lucky set count once: its last
+    picks before the lock, as its run recorded them (lucky_sets.frozen), never a later run's or a dropped one; a match
+    in such a set keeps that pick."""
     import lucky_picks
+    import lucky_sets
     from master_shortlist import FILE as MASTER_FILE
-    from performance_tracking import load_json, utc
+    from performance_tracking import fixture_key, load_json, utc
     config = lucky_picks.load_config()
     start = utc(config['graded_from_utc'])
-    rows = []
+    rows, set_runs = [], []
+
+    def before_kickoff(meta, picks: List[dict]) -> List[dict]:
+        made = max(utc(meta['captured_at_utc']), utc(meta['generated_at_utc']))
+        kickoffs = [utc(row.get('kickoff_utc')) for row in picks]
+        return [{**row, 'snapshot_commit': meta['git_commit_sha'], 'snapshot_captured_utc': meta['captured_at_utc'],
+                 'snapshot_generated_utc': meta['generated_at_utc']} for row, kick in zip(picks, kickoffs)
+                if kick is not None and made <= kick - timedelta(minutes=MIN_LEAD_MINUTES)]
+
     for meta, _, _ in sorted(archive, key=lambda item: item[0]['captured_at_utc']):
         path = Path(root) / 'performance' / 'snapshots' / meta['git_commit_sha'][:16] / MASTER_FILE
         if MASTER_FILE not in meta.get('sha256', {}) or not path.exists():
             continue
-        captured, generated = utc(meta['captured_at_utc']), utc(meta['generated_at_utc'])
+        generated = utc(meta['generated_at_utc'])
         if generated is None or generated < start:
             continue
-        rule = lucky_picks.recorded(load_json(path.with_name('selection_summary.json'), {}))
+        summary = load_json(path.with_name('selection_summary.json'), {})
+        rule = lucky_picks.recorded(summary)
+        if lucky_picks.in_sets(rule, config):
+            set_runs.append((meta, summary[lucky_picks.SUMMARY_KEY]))
+            continue
         drawn = lucky_picks.draw(pd.read_csv(path, low_memory=False), meta['generated_at_utc'], config, rule=rule)
-        for row in drawn.astype(object).where(drawn.notna(), None).to_dict('records'):
-            kick = utc(row.get('kickoff_utc'))
-            if kick is None or max(captured, generated) > kick - timedelta(minutes=MIN_LEAD_MINUTES):
-                continue
-            rows.append({**row, 'snapshot_commit': meta['git_commit_sha'],
-                         'snapshot_captured_utc': meta['captured_at_utc'],
-                         'snapshot_generated_utc': meta['generated_at_utc']})
-    return latest_per_fixture(rows)
+        rows += before_kickoff(meta, drawn.astype(object).where(drawn.notna(), None).to_dict('records'))
+    frozen = latest_per_fixture([r for meta, picks in lucky_sets.frozen(set_runs) for r in before_kickoff(meta, picks)])
+    kept = {fixture_key(r) for r in frozen}
+    return [r for r in latest_per_fixture(rows) if fixture_key(r) not in kept] + frozen
 
 
 NO_LOSS_STATUSES, WIN_STATUSES = ('WON', 'HALF_WON', 'REFUNDED'), ('WON', 'HALF_WON')
@@ -322,8 +334,9 @@ def lucky_report(summary: dict) -> List[str]:
     rate = lambda v: '—' if v is None else f'{100 * v:.1f}%'
     lines = ['## Lucky_Picks (display only)', '',
              f"Each run's six Lucky_Picks, graded as the master, from runs since {info['graded_from_utc'][:10]}, each "
-             'run under the rule it drew by (since 16 Dec 2026 lucky-picks-v6: plus lines first, then research '
-             'agreement; v4 and v5 of 15 Dec: research agreement first; before them, six at random from the master).'
+             'run under the rule it drew by (since 17 Dec 2026 lucky-picks-v7: one set per betting round, graded once, '
+             'as it stood before its first kickoff; v6 of 16 Dec: plus lines first, then research agreement; v4 and v5 '
+             'of 15 Dec: research agreement first; before them, six at random from the master).'
              ' Display only: the master is unchanged.', '',
              '| list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |',
              '|---|---|---|---|---|---|']
@@ -331,7 +344,7 @@ def lucky_report(summary: dict) -> List[str]:
         m = info[key]
         lines.append(f"| {name} | {m['settled']} | {rate(m['no_loss_rate'])} | {rate(m['win_rate'])} | "
                      f"{_fmt(m['profit'])} | {_fmt(m['clv'])} |")
-    return lines + ['', *lucky_review.lines(summary)]
+    return lines + ['', *lucky_multibet.lines(summary), *lucky_review.lines(summary)]
 
 
 def frozen_strong_master_picks(root: Path, archive) -> List[dict]:
@@ -1429,6 +1442,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'master_heads_up_review': master_heads_up.review(new_master),
         # Lucky_Picks (since 7 Dec 2026; display only): graded beside the master over the same runs.
         'lucky_picks': lucky_summary(lucky, new_master),
+        # Each Lucky set as one multibet beside its picks as singles (since 17 Dec 2026; report only).
+        lucky_multibet.KEY: lucky_multibet.review(lucky.to_dict('records') if len(lucky) else [], clock),
         # Lucky_Picks by tier (since 15 Dec 2026) and by line group and draw group (lucky-picks-v6, since 16 Dec 2026);
         # report only: LUCKY TIER REVIEW DUE at 150 graded picks in each of the first two tiers, LUCKY PLUS-LINE REVIEW
         # DUE once the master has 150 graded picks on plus lines and 150 on other lines from runs since the change.

@@ -46,17 +46,22 @@ the figure the master's own floor reads) of at least the config's tiers.outside_
 Cagey-tier offers are unaffected, so a run may hold fewer than six.
 
 Plus lines first, then research agreement (Paul, 16 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: plus lines first"):
-`lucky-picks-v6`, the live rule (config `live`; rolling back is "lucky-picks-v5", or an earlier rule), is v5 with the
-tiers split by line group: "plus" (the backed team's Asian handicap line is +0.25 or above) or "other" (AH 0 and minus
-lines). The draw groups are used in the config's tiers.line_order.draw_order: Tier 1 plus, Tier 2 plus, Tier 1 other,
-Tier 2 other, Tier 3 plus, Tier 3 other (Tier 1 "both agree", 2 "cagey-backed", 3 "research fill"), each taken whole or
-drawn from its best (slots + 4) by score exactly as a tier was: six from the best ten while the first group with picks
-has six or more. The master's picks first, then the top-up in the same order; a match outside the master keeps its offer
-in the earliest draw group. Scores, weights, the floor, one pick per match and the seed are v5's.
+`lucky-picks-v6` is v5 with the tiers split by line group: "plus" (the backed team's Asian handicap line is +0.25 or
+above) or "other" (AH 0 and minus lines). The draw groups are used in the config's tiers.line_order.draw_order: Tier 1
+plus, Tier 2 plus, Tier 1 other, Tier 2 other, Tier 3 plus, Tier 3 other (Tier 1 "both agree", 2 "cagey-backed", 3
+"research fill"), each taken whole or drawn from its best (slots + 4) by score exactly as a tier was: six from the best
+ten while the first group with picks has six or more. The master's picks first, then the top-up in the same order; a
+match outside the master keeps its offer in the earliest draw group. Scores, weights, the floor, one pick per match and
+the seed are v5's.
 
-Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places filled
-from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns) and
-raw/lucky_picks_summary.json; both are frozen in the run bundle, and the reports check draws again from the run's
+One set per betting round (Paul, 17 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: one set per betting round"):
+`lucky-picks-v7`, the live rule (config `live`; rolling back is "lucky-picks-v6", or an earlier rule), draws exactly as
+v6 does, but with the seed of its Lucky set instead of the run's, and the set is locked from its first kickoff until its
+last match has finished. lucky_sets.py holds the sets: when one starts, the seed, the lock, what changed and why.
+
+Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places
+filled from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns)
+and raw/lucky_picks_summary.json; both are frozen in the run bundle, and the reports check draws again from the run's
 master file and requires the same six.
 """
 from __future__ import annotations
@@ -65,7 +70,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from typing import Dict, List, Mapping, Optional, Tuple
+from typing import Callable, Dict, List, Mapping, Optional, Tuple
 
 import pandas as pd
 
@@ -81,8 +86,9 @@ MASTER, OUTSIDE = 'master', 'outside the master'
 TIER_COLUMNS = ['lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from']  # after DRAW_COLUMNS, since v4
 PLUS, OTHER = LINE_GROUPS = ('plus', 'other')  # the backed team's line: +0.25 and above, or AH 0 and minus lines
 LINE_COLUMNS = ['lucky_line_group', 'lucky_draw_group']  # after TIER_COLUMNS, since v6
-ORDER = 'draw_order'  # in the tiers of a lucky-picks-v6 rule only (tiered_config)
-FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5 or v6 rule only (tiered_config)
+ORDER = 'draw_order'  # in the tiers of a lucky-picks-v6 or v7 rule only (tiered_config)
+FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5, v6 or v7 rule only (tiered_config)
+SET = 'set'  # in the tiers of a lucky-picks-v7 rule only (tiered_config): its lucky_sets.py settings
 TOLERANCE = 1e-9
 
 
@@ -132,6 +138,13 @@ def load_config(path: Optional[Path] = None) -> dict:
                 raise ValueError('The Lucky_Picks with line groups need their own version')
             if sorted(order[ORDER]) != sorted(draw_group(t, g) for t in TIERS for g in LINE_GROUPS):
                 raise ValueError('The Lucky_Picks draw order must name every tier and line group once')
+        sets = tiers.get('lucky_set')
+        if sets is not None:
+            if order is None or not sets.get('version') or sets['version'] in (*taken, order['version']):
+                raise ValueError('The Lucky_Picks sets need their own version beside the line groups')
+            if float(sets['match_minutes']) < 90 or float(sets['lock_minutes_before_kickoff']) < 0 or float(
+                    sets['postponed_after_hours']) <= 0:
+                raise ValueError('The Lucky_Picks set times must be a full match, a lock and a postponement limit')
     if config.get('live') not in (None, (ah_only or {}).get('version'), *tiered_versions(config)):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
@@ -168,26 +181,38 @@ def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str])
 
 
 def tiered_versions(config: Mapping) -> List[str]:
-    """The tiered rules the config holds, oldest first: lucky-picks-v4, v5 and v6."""
+    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v7."""
     tiers = config.get('tiers') or {}
-    parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {})
+    parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {},
+             tiers.get('lucky_set') or {})
     return [part['version'] for part in parts if part.get('version')]
 
 
 def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     """The config a tiered rule draws under: `tiers` as they stand for lucky-picks-v4, with the version and floor of
     tiers.outside_floor for lucky-picks-v5, and the version, status and draw order of tiers.line_order beside that
-    floor for lucky-picks-v6; None for any other rule."""
+    floor for lucky-picks-v6; lucky-picks-v7 is v6 with the settings of tiers.lucky_set (SET); None for any other
+    rule."""
     tiers = config.get('tiers') or {}
     floor, order = tiers.get('outside_floor') or {}, tiers.get('line_order') or {}
+    sets = tiers.get('lucky_set') or {}
     if rule is None or rule not in tiered_versions(config):
         return None
-    plain = {k: v for k, v in tiers.items() if k not in ('outside_floor', 'line_order', FLOOR, ORDER)}
-    if rule in (floor.get('version'), order.get('version')) and floor:
+    plain = {k: v for k, v in tiers.items() if k not in ('outside_floor', 'line_order', 'lucky_set', FLOOR, ORDER, SET)}
+    if rule in (floor.get('version'), order.get('version'), sets.get('version')) and floor:
         plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
-    if rule == order.get('version'):
+    if rule in (order.get('version'), sets.get('version')) and order:
         plain.update({'version': rule, 'status': order['status'], ORDER: list(order[ORDER])})
+    if rule == sets.get('version'):
+        plain.update({'status': sets['status'], SET: {k: sets[k] for k in (
+            'lock_minutes_before_kickoff', 'match_minutes', 'postponed_after_hours')}})
     return {**config, 'tiers': plain}
+
+
+def in_sets(rule: Optional[str], config: Mapping) -> bool:
+    """Whether a rule draws one set per betting round (lucky-picks-v7, lucky_sets.py)."""
+    version = ((config.get('tiers') or {}).get('lucky_set') or {}).get('version')
+    return version is not None and rule == version
 
 
 def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
@@ -229,8 +254,8 @@ def weight(row: Mapping, config: Mapping) -> float:
     return 1.0 + float(weights.get('per_fact') or 0) * len(facts_for(row, config))
 
 
-def draw_key(run_seed: str, row: Mapping, w: float = 1.0) -> float:
-    digest = hashlib.sha256(f'{run_seed}|{_identity(row)}'.encode('utf-8')).hexdigest()
+def draw_key(run_seed: str, row: Mapping, w: float = 1.0, identity: Callable[[Mapping], str] = _identity) -> float:
+    digest = hashlib.sha256(f'{run_seed}|{identity(row)}'.encode('utf-8')).hexdigest()
     u = (int(digest[:15], 16) + 0.5) / 16 ** 15  # in (0, 1)
     return u ** (1.0 / w)
 
@@ -324,7 +349,8 @@ def capped_weights(pool: List[dict], config: Mapping) -> List[float]:
     return [round(min(w, top), 9) for w in raw]
 
 
-def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping) -> List[dict]:
+def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping,
+                identity: Callable[[Mapping], str] = _identity) -> List[dict]:
     """Up to `slots` of `rows`: each tier (each draw group, v6) in turn, all of it when it fits, else a weighted draw
     from its best."""
     chosen: List[dict] = []
@@ -333,12 +359,12 @@ def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping) ->
         need = slots - len(chosen)
         if need <= 0:
             break
-        pool = sorted((r for r in rows if r[field] == name), key=lambda r: (-r['lucky_score'], _identity(r)))
+        pool = sorted((r for r in rows if r[field] == name), key=lambda r: (-r['lucky_score'], identity(r)))
         if len(pool) > need:
             pool = pool[:need + int(config['tiers']['extra_pool_picks'])]
         pool = [{**r, 'lucky_weight': w} for r, w in zip(pool, capped_weights(pool, config))]
-        pool = [{**r, 'lucky_draw_key': draw_key(run_seed, r, r['lucky_weight'])} for r in pool]
-        chosen += sorted(pool, key=lambda r: (-r['lucky_draw_key'], _identity(r)))[:need]
+        pool = [{**r, 'lucky_draw_key': draw_key(run_seed, r, r['lucky_weight'], identity)} for r in pool]
+        chosen += sorted(pool, key=lambda r: (-r['lucky_draw_key'], identity(r)))[:need]
     return chosen
 
 
@@ -394,12 +420,15 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
     return inside, outside
 
 
-def tiered_draw(master: Optional[pd.DataFrame], run_seed: str, config: Mapping) -> List[dict]:
-    """A tiered rule's picks in draw order: the master's, then (master under six picks) those outside it."""
+def tiered_draw(master: Optional[pd.DataFrame], run_seed: str, config: Mapping,
+                identity: Callable[[Mapping], str] = _identity) -> List[dict]:
+    """A tiered rule's picks in draw order: the master's, then (master under six picks) those outside it. `identity`:
+    the offer's name in its draw key (a Lucky set keeps one per match however a run spells the teams)."""
     inside, outside = candidates(master, config)
     slots = int(config['tiers']['picks'])
-    chosen = [{**r, 'lucky_from': MASTER} for r in _tier_stage(inside, slots, run_seed, config)]
-    chosen += [{**r, 'lucky_from': OUTSIDE} for r in _tier_stage(outside, slots - len(chosen), run_seed, config)]
+    chosen = [{**r, 'lucky_from': MASTER} for r in _tier_stage(inside, slots, run_seed, config, identity)]
+    chosen += [{**r, 'lucky_from': OUTSIDE}
+               for r in _tier_stage(outside, slots - len(chosen), run_seed, config, identity)]
     return [{**row, 'lucky_draw_order': order, 'lucky_group': GROUPS[0], 'lucky_place': GROUPS[0],
              'lucky_filled_from_other_group': False, 'lucky_seed': run_seed,
              'lucky_version': config['tiers']['version']}
@@ -407,11 +436,14 @@ def tiered_draw(master: Optional[pd.DataFrame], run_seed: str, config: Mapping) 
 
 
 def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapping] = None,
-         version: Optional[str] = None, rule: Optional[str] = None) -> pd.DataFrame:
+         version: Optional[str] = None, rule: Optional[str] = None, run_seed: Optional[str] = None,
+         identity: Callable[[Mapping], str] = _identity) -> pd.DataFrame:
     """The run's Lucky_Picks: the drawn master rows (every master column) with DRAW_COLUMNS, in draw order.
 
     `rule`: the rule the run draws under (live_rule) or recorded (recorded()); the tiered rules (since v4) add
-    TIER_COLUMNS, and v6 LINE_COLUMNS. None: a run that recorded none, drawn under v1, v2 or v3 as its clock and master
+    TIER_COLUMNS, and v6 and v7 LINE_COLUMNS. `run_seed`, `identity`: a Lucky set's (lucky_sets.py), only for
+    lucky-picks-v7; without a seed the run starts its own set. None: a run that recorded none, drawn under v1, v2 or
+    v3 as its clock and master
     say."""
     import master_reconciliation as mr
     config = config or load_config()
@@ -422,7 +454,11 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
         version = version or master_version(master)
         if generated_at_utc is None or version is None:
             return pd.DataFrame(columns=columns)
-        return pd.DataFrame(tiered_draw(master, seed(generated_at_utc, version), tiered), columns=columns)
+        if run_seed is None:
+            import lucky_sets
+            run_seed = (lucky_sets.seed(generated_at_utc, version) if in_sets(rule, config)
+                        else seed(generated_at_utc, version))
+        return pd.DataFrame(tiered_draw(master, run_seed, tiered, identity), columns=columns)
     known = version or master_version(master)
     if rule is not None and known is not None and rule != run_version(generated_at_utc, config, known):
         raise ValueError(f'Lucky_Picks rule {rule} does not match the run')
@@ -536,14 +572,21 @@ def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_ut
                       for r in lucky.astype(object).where(lucky.notna(), None).to_dict('records')]}
 
 
-def write(master: Optional[pd.DataFrame], out_dir, generated_at_utc) -> pd.DataFrame:
-    """Write raw/lucky_picks.csv and its summary from the run's master frame under the live rule (display only)."""
+def write(master: Optional[pd.DataFrame], out_dir, generated_at_utc, record: Optional[Mapping] = None) -> pd.DataFrame:
+    """Write raw/lucky_picks.csv and its summary from the run's master frame under the live rule (display only).
+    `record`: the run's Lucky set (lucky_sets.advance), only under lucky-picks-v7; without one the run starts a set."""
     config = load_config()
     rule = live_rule(generated_at_utc, config, master_version(master))
-    lucky = draw(master, generated_at_utc, config, rule=rule)
+    if in_sets(rule, config):
+        import lucky_sets
+        record = record or lucky_sets.advance(master, generated_at_utc, config)
+        lucky, info = lucky_sets.frame(record, master), lucky_sets.summary(record, master, config)
+    else:
+        lucky = draw(master, generated_at_utc, config, rule=rule)
+        info = summary(lucky, master, generated_at_utc, config, rule)
     out = Path(out_dir)
     lucky.to_csv(out / FILE, index=False)
-    info = json.loads(json.dumps(summary(lucky, master, generated_at_utc, config, rule), default=str))
+    info = json.loads(json.dumps(info, default=str))
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
     return lucky
 

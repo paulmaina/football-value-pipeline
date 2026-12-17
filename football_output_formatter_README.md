@@ -67,10 +67,10 @@ handicap picks only:
 
 | Sheet | What it shows |
 | --- | --- |
-| Dashboard | Per list: a one-line verdict ("Too early to judge (34 graded; needs about 150)"), graded picks, won / refunded / lost, no-loss rate against predicted, units and return per bet (1-unit stakes at the Pinnacle price), raw CLV and the current run of wins or losses, since tracking started and for the last 7 days; then how close each review (LUCKY PLUS-LINE, LUCKY TIER, HEADS-UP, CHAMPIONSHIP) is to being due |
+| Dashboard | Per list: a one-line verdict ("Too early to judge (34 graded; needs about 150)"), graded picks, won / refunded / lost, no-loss rate against predicted, units and return per bet (1-unit stakes at the Pinnacle price), raw CLV and the current run of wins or losses, since tracking started and for the last 7 days; each Lucky set as one multibet beside the same picks as singles; then how close each review (LUCKY PLUS-LINE, LUCKY TIER, HEADS-UP, CHAMPIONSHIP) is to being due |
 | Picks & Results | Every pick, newest kickoff first; the same bet at the same price on both lists is one row |
 | Losses | Every lost and half-lost pick with its goal margin and a plain reason, and the losses by reason and line group |
-| Weekly | Per week and list: graded, won / refunded / lost, units, return per bet, and a running-total chart |
+| Weekly | Per week and list: graded, won / refunded / lost, units, return per bet, and a running-total chart; then each Lucky set as one multibet beside its picks as singles |
 | Breakdowns | By line group, exact line, price, league, Lucky draw group, master tier and Heads-up, with 95% ranges; a group under 30 graded picks is grey and marked "too few to judge" |
 | My Bets | How to record the bets you place; your own private copy shows them (below) |
 | Technical | Calibration, closing prices, model monitoring, data health and model activity |

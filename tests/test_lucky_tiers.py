@@ -20,7 +20,7 @@ import master_shortlist as ms
 
 CLOCK = '2026-12-16T06:00:00+00:00'
 VERSION = ms.VERSION_AH_LIVE
-V4, V5, V6 = 'lucky-picks-v4', 'lucky-picks-v5', 'lucky-picks-v6'
+V4, V5, V6, V7 = 'lucky-picks-v4', 'lucky-picks-v5', 'lucky-picks-v6', 'lucky-picks-v7'
 DRAW_ORDER = ['Tier 1 plus', 'Tier 2 plus', 'Tier 1 other', 'Tier 2 other', 'Tier 3 plus', 'Tier 3 other']
 
 
@@ -363,10 +363,10 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V6)
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V6)
-        self.assertEqual(lp.live_rule(CLOCK, config, None), V6)  # a master with no rows records no version
-        for earlier in (V5, V4, 'lucky-picks-v3'):
+        self.assertEqual(config['live'], V7)
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V7)
+        self.assertEqual(lp.live_rule(CLOCK, config, None), V7)  # a master with no rows records no version
+        for earlier in (V6, V5, V4, 'lucky-picks-v3'):
             self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
 
@@ -405,7 +405,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks'], {'version': V6})
+            self.assertEqual(run['lucky_picks']['version'], V7)
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)
@@ -420,17 +420,22 @@ class RuleTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'Lucky_Picks differ'):
                     workflow_checks.lucky_check(tmp, written, run)
 
-    def test_a_run_drawn_under_v5_still_passes_the_reports_check(self):
+    def test_a_run_drawn_under_v5_or_v6_still_passes_the_reports_check(self):
+        for rule in (V5, V6):
+            with self.subTest(rule=rule):
+                self.drawn_under(rule)
+
+    def drawn_under(self, rule):
         import workflow_checks
         frame = pd.DataFrame([both(i, i, line=0.25 * (i % 3)) for i in range(1, 10)])
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp, \
-                mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': V5}):
+                mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': rule}):
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks'], {'version': V5})
+            self.assertEqual(run['lucky_picks'], {'version': rule})
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
-            with mock.patch.object(lp, 'load_config', return_value=lp.load_config.return_value | {'live': V6}):
+            with mock.patch.object(lp, 'load_config', return_value=lp.load_config.return_value | {'live': V7}):
                 workflow_checks.lucky_check(tmp, written, run)
 
     def test_a_failed_draw_records_nothing(self):
@@ -485,7 +490,7 @@ class WorkbookTest(unittest.TestCase):
         (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
                                            fill(4, cagey=0.66)])  # the last below the top-up floor
         self.assertEqual(headers, ['Draw order', 'Lucky tier', 'Line group', 'Draw group', 'Score (market no-loss)',
-                                   *master_readable.COLUMNS])
+                                   'Flag', 'Changed since (first run of this set)', *master_readable.COLUMNS])
         self.assertEqual([(r['Line group'], r['Draw group']) for r in rows],
                          [('plus', f'Tier {n} plus') for n in (1, 2, 3)])
         self.assertTrue(any('plus lines first' in c for c in cells))

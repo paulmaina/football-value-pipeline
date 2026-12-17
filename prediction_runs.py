@@ -4,6 +4,7 @@ Local save times are not independent forward-capture evidence. Cloud capture
 still uses its actual receipt time, including for runs uploaded together.
 """
 from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
 import hashlib
 import errno
@@ -333,6 +334,16 @@ def _release_lock(lock):
             return
 
 
+# While a run is staged: (the run it follows, the output folder that holds raw/ and performance/).
+_PREVIOUS = ContextVar('previous_prediction_run', default=None)
+
+
+def previous_run():
+    """The staged run's predecessor, for what one run carries over from the last (the Lucky set, lucky_sets.py); None
+    outside stage_run."""
+    return _PREVIOUS.get()
+
+
 @contextmanager
 def stage_run(raw, *, seed=False, validation_cache=True):
     """Serialize writers; failed fits never modify the published generation.
@@ -357,7 +368,11 @@ def stage_run(raw, *, seed=False, validation_cache=True):
                 if source.is_file() and (seed or validation) and (validation_cache or not validation):
                     if source.name not in (POINTER, MANIFEST, LOCK_GUARD):
                         shutil.copyfile(source, staging/source.name)
-            yield staging
+            token = _PREVIOUS.set((previous, raw.parent))
+            try:
+                yield staging
+            finally:
+                _PREVIOUS.reset(token)
     finally:
         release_lock(lock)
 

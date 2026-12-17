@@ -385,6 +385,24 @@ def loss_reason(margin: Optional[int]) -> str:
     return REASONS[0] if margin <= -2 else REASONS[1] if margin == -1 else REASONS[2] if margin == 0 else REASONS[3]
 
 
+# --- the Lucky multibet ---------------------------------------------------------------------------------------------
+
+def multibet(root: Path, start: Optional[datetime]) -> dict:
+    """The weekly review's Lucky multibet section (lucky_multibet.py) for the sets this workbook tracks, with the running
+    totals and totals counted over those sets only."""
+    import lucky_multibet
+    info = load(root, TRACKING / 'summary.json').get(lucky_multibet.KEY) or {}
+    entries, multi, singles = [], 0.0, 0.0
+    for e in info.get('sets') or []:
+        made = xb.parse_utc(e.get('run_generated_utc'))
+        if start is None or made is None or made < start:
+            continue
+        multi, singles = multi + (e.get('multibet_return') or 0.0), singles + (e.get('singles_return') or 0.0)
+        entries.append({**e, 'multibet_running': multi, 'singles_running': singles})
+    found = {'sets': entries, 'totals': lucky_multibet.totals(entries)}
+    return {**found, 'line': lucky_multibet.headline(found) if entries else 'Lucky multibet: no set yet.'}
+
+
 # --- review flags --------------------------------------------------------------------------------------------------
 
 def reviews(root: Path) -> List[dict]:

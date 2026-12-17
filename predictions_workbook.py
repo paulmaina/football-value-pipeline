@@ -3,7 +3,8 @@
 Since 28 Nov 2026 (live "previous": the previous master is the only master list, no shadow): tabs, in order, Master
 shortlist (the readable master's columns, master_readable.COLUMNS, times in UTC), Lucky_Picks (since 7 Dec 2026:
 the run's frozen raw/lucky_picks.csv: draw order, Lucky tier and score (since 15 Dec 2026), line group and draw group
-(since 16 Dec 2026), then the master's columns; only runs that wrote it), Value shortlist, Cagey tier, then one tab per league with fixtures. Runs before that keep
+(since 16 Dec 2026), flag and what changed since the set's previous run (since 17 Dec 2026), then the master's columns;
+only runs that wrote it), Value shortlist, Cagey tier, then one tab per league with fixtures. Runs before that keep
 their layout: Master shortlist, the shadow master with the same columns, Value shortlist, Cagey tier, then one tab per
 league with fixtures. Only the columns used to choose or review a bet are shown; every tab's title line
 names the CSV that keeps the full columns. Kickoff and quote times are in Nairobi time (EAT, UTC+3). Blank inputs
@@ -460,8 +461,47 @@ def lucky_tiered(files: MasterFiles) -> bool:
 
 
 def lucky_lined(files: MasterFiles) -> bool:
-    """The run drew under lucky-picks-v6: its file carries each pick's line group and draw group too."""
+    """The run drew under lucky-picks-v6 or later: its file carries each pick's line group and draw group too."""
     return lucky_tiered(files) and 'lucky_draw_group' in files.lucky.columns
+
+
+def lucky_set(files: MasterFiles) -> Optional[dict]:
+    """The run's Lucky set (lucky-picks-v7): {'status', 'start', 'locks', 'ends', 'since'} from its file, times as UTC
+    stamps or None; None for an earlier rule, an empty dict for a run without a pick."""
+    if files.lucky is None or 'lucky_set_status' not in files.lucky.columns:
+        return None
+    if files.lucky.empty:
+        return {}
+    first = files.lucky.iloc[0]
+
+    def stamp(name: str) -> Optional[pd.Timestamp]:  # a blank cell may be read as '' or NaN
+        found = pd.to_datetime(first[name], utc=True)
+        return None if pd.isna(found) else found
+
+    return {'status': first['lucky_set_status'], 'start': stamp('lucky_set_start_utc'),
+            'locks': stamp('lucky_set_locks_utc'), 'ends': stamp('lucky_set_ends_utc'),
+            'since': stamp('lucky_changed_since_utc')}
+
+
+def lucky_changed_header(found: Mapping) -> str:
+    """The "Changed since <time>" column's name: the set's previous run, or why there is none to compare with."""
+    if found.get('since') is not None:
+        return f"Changed since {found['since']:%d %b %H:%M} UTC"
+    return 'Changed since the lock' if found.get('status') == 'locked' else 'Changed since (first run of this set)'
+
+
+def lucky_set_text(found: Mapping) -> str:
+    """The set's state in a sentence or two."""
+    import lucky_sets
+    if not found:
+        return 'One set per betting round; no set is running'
+    at = lambda stamp: f'{stamp:%d %b %H:%M} UTC ({stamp.tz_convert(lucky_sets.EAT):%H:%M} EAT)'
+    if found['status'] == 'locked':
+        return (f"LOCKED since {at(found['locks'])}, unchanged until its last match has finished (about "
+                f"{at(found['ends'])}). A postponed match is flagged, not replaced")
+    return (f"One set per betting round, started {at(found['start'])}. It locks at {at(found['locks'])}, 20 minutes "
+            'before its first kickoff; until then only a real change (price, line, Heads-up, a new match or a '
+            'postponement) moves a pick')
 
 
 def lucky_rows(files: MasterFiles) -> List[List[Any]]:
@@ -476,18 +516,21 @@ def lucky_rows(files: MasterFiles) -> List[List[Any]]:
     if not lucky_tiered(files):
         return [[xb.number(r.get('lucky_draw_order')), *row] for r, row in zip(records, readable_rows(records))]
     import lucky_picks
+    found = lucky_set(files)
+    compared = bool(found) and (found['since'] is not None or found['status'] == 'locked')
     rows = []
     for r, row in zip(records, readable_rows(records)):
         if r.get('lucky_from') == lucky_picks.OUTSIDE:
             row[0] = row[1] = lucky_picks.OUTSIDE  # Rank and master tier
         groups = [r.get('lucky_line_group'), r.get('lucky_draw_group')] if lucky_lined(files) else []
+        state = [] if found is None else [r.get('lucky_flag') or '', r.get('lucky_change') or ('no' if compared else '')]
         rows.append([xb.number(r.get('lucky_draw_order')), r.get('lucky_tier'), *groups,
-                     _number_or(r.get('lucky_score'), 'not recorded'), *row])
+                     _number_or(r.get('lucky_score'), 'not recorded'), *state, *row])
     return rows
 
 
 def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
-    """(title, description) of a lucky-picks-v4, v5 or v6 tab, with the count when fewer than six picks qualified."""
+    """(title, description) of a lucky-picks-v4 to v7 tab, with the count when fewer than six picks qualified."""
     import lucky_picks
     drawn_under = next(iter(files.lucky.lucky_version.dropna()), None) if 'lucky_version' in files.lucky else None
     rule = (lucky_picks.tiered_config(config, drawn_under or config.get('live')) or config)['tiers']
@@ -541,18 +584,25 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     title = "Lucky_Picks: six picks drawn at random from this run's master shortlist"
     empty = 'No master picks in this run, so no Lucky_Picks.'
     tiered = lucky_tiered(files)
-    if tiered:  # lucky-picks-v4 to v6 (research agreement tiers, 15 Dec 2026; line groups, 16 Dec 2026)
+    found = lucky_set(files)
+    if tiered:  # lucky-picks-v4 to v7 (research agreement tiers, 15 Dec 2026; line groups, 16 Dec; sets, 17 Dec)
         title, which = lucky_tiers_text(files, config)
         empty = 'No qualifying pick on any list in this run, so no Lucky_Picks.'
+    if found:  # whether the set can still change comes first
+        title = title.replace('Lucky_Picks:', f"Lucky_Picks ({str(found['status']).upper()}):").replace(
+            'in this run)', 'in this set)')
     s.title(title,
-            f"Run {run}. Display only: {which}. The draw is seeded from the run, so this run always shows the same "
-            f"{'picks' if tiered else 'six'}. The master is unchanged. Times in UTC. Re-check every price at Pinnacle "
-            'before betting. Full columns: raw/lucky_picks.csv.', span=12)
+            f'Run {run}. ' + ('' if found is None else f'{lucky_set_text(found)}. ') + f'Display only: {which}. '
+            + (f"The draw is seeded from the run, so this run always shows the same {'picks' if tiered else 'six'}. "
+               if found is None else '')
+            + 'The master is unchanged. Times in UTC. Re-check every price at Pinnacle before betting. Full columns: '
+              'raw/lucky_picks.csv.', span=12)
     groups = ['Line group', 'Draw group'] if lucky_lined(files) else []
     if groups:
-        s.heights[2] = 108  # the whole rule: title() stops at four lines
-    added = ['Lucky tier', *groups, 'Score (market no-loss)'] if tiered else []
-    kinds = ['int', *(['text', *['text' for _ in groups], 'pct'] if tiered else []),
+        s.heights[2] = 108 if found is None else 124  # the whole rule: title() stops at four lines
+    sets = [] if found is None else ['Flag', lucky_changed_header(found)]
+    added = ['Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
+    kinds = ['int', *(['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]] if tiered else []),
              *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
     columns = ['Draw order', *added, *mrd.COLUMNS]
     for name in ('Labels', 'Heads-up'):
@@ -561,8 +611,14 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     table = s.table(4, columns, lucky_rows(files), kinds, freeze_columns=7 + len(added), empty=empty,
                     widths={**({'Lucky tier': 15, 'Score (market no-loss)': 12} if tiered else {}),
                             **({'Draw order': 7, 'Line group': 8, 'Draw group': 12} if groups else {}),
+                            **dict(zip(sets, (24, 44))),
                             'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
                             'Tier (safe / fill / risky fill)': 14, 'Heads-up': 60})
+    if sets and not (files.lucky is None or files.lucky.empty):
+        s.highlight(table.column_range('Flag'), 'bad', 'contains', 'Not replaced')
+        s.highlight(table.column_range('Flag'), 'warn', 'begins', 'Kickoff moved')
+        for word in ('Replaces', 'Fills'):
+            s.highlight(table.column_range(sets[1]), 'warn', 'begins', word)
     if tiered:
         for look, name in LUCKY_TIER_FILLS:
             s.highlight(table.column_range('Lucky tier'), look, 'equals', name)

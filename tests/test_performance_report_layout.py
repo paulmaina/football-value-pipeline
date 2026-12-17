@@ -185,7 +185,7 @@ class LayoutTests(ReportCase):
 
     def test_reviews_box(self):
         cells = self.book['cells']['Dashboard']
-        rows = {cells.get(f'A{r}'): (cells.get(f'C{r}'), cells.get(f'F{r}')) for r in range(20, 26)}
+        rows = {cells.get(f'A{r}'): (cells.get(f'C{r}'), cells.get(f'F{r}')) for r in range(23, 29)}
         self.assertEqual(rows['LUCKY PLUS-LINE'], ('30 of 150 master plus lines\n15 of 150 master other lines',
                                                    '10% there'))
         self.assertEqual(rows['LUCKY TIER'], ('12 of 150 both agree\n40 of 150 cagey-backed', '8% there'))

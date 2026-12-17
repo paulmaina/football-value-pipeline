@@ -1,8 +1,9 @@
 """Lucky_Picks by tier, line group and draw group in the weekly price-edge report (Paul, 15 and 16 Dec 2026;
 docs/plan.md Decisions, "Lucky_Picks: research agreement tiers" and "Lucky_Picks: plus lines first"), report only.
 
-The graded Lucky picks of runs drawn under lucky-picks-v4, v5 or v6 (the rows that carry lucky_tier; earlier runs never
-do; the tiers are the same under all three, so their picks are graded together), per tier ("both agree",
+The graded Lucky picks of runs drawn under lucky-picks-v4 to v7 (the rows that carry lucky_tier; earlier runs never do;
+the tiers are the same under all four, so their picks are graded together; since v7 each Lucky set's frozen picks),
+per tier ("both agree",
 "cagey-backed", "research fill"), beside the master's other picks since the first such run: graded picks, the no-loss
 hit rate (won, half won or refunded) against the predicted no-loss (the pick's score; the master's: the no-loss it
 ranked by), the flat-stake return per bet at the recorded Pinnacle price, and raw and margin-free closing-line value
@@ -12,11 +13,11 @@ Once "both agree" and "cagey-backed" each have `graded_picks_per_tier` graded pi
 tiers.review, 150), the report says LUCKY TIER REVIEW DUE at the top, with "both agree" minus "cagey-backed" in
 no-loss rate and in return and their 95% intervals (whole kickoff weeks resampled).
 
-The picks drawn under lucky-picks-v6 (the rows that carry lucky_line_group) are also graded, with the same figures, by
-line group ("plus": the backed team's line is +0.25 or above; "other": AH 0 and minus lines) and by draw group
-("Tier 1 plus" and so on). Beside them stand the master's graded Asian handicap picks by line group, with 95% intervals,
-in two tables: picks of runs generated since the change (tiers.line_order.review.change_utc), and all of them, labelled
-"includes the picks the rule was chosen on" (earlier masters' home win, away win, 1X and X2 picks are in neither group).
+The picks drawn under lucky-picks-v6 or v7 (the rows that carry lucky_line_group) are also graded, with the same
+figures, by line group ("plus": the backed team's line is +0.25 or above; "other": AH 0 and minus lines) and by
+draw group ("Tier 1 plus" and so on). Beside them stand the master's graded Asian handicap picks by line group, with 95%
+intervals, in two tables: picks of runs generated since the change (tiers.line_order.review.change_utc), and all of them,
+labelled "includes the picks the rule was chosen on" (earlier masters' home win, away win, 1X and X2 picks are in neither group).
 The master is not chosen by line group, so its new picks decide when the review is due: once they number
 `graded_master_picks_per_group` (150) graded in each group, the report says LUCKY PLUS-LINE REVIEW DUE at the top, with
 their plus minus other in no-loss rate and in return and the intervals. The all-history table never triggers it.
@@ -242,7 +243,8 @@ def lines(summary: Mapping) -> List[str]:
     if plus:
         out += ['',
                 f"### Lucky_Picks by line group and draw group ({plus['version']}, since 16 Dec 2026; report only)", '',
-                'The Lucky tables hold picks drawn under this rule only, with the same figures as the tier table. The '
+                'The Lucky tables hold picks drawn in this order only (one set per betting round since 17 Dec 2026), '
+                'with the same figures as the tier table. The '
                 "master's Asian handicap picks are not chosen by line group, so those from runs since the change decide "
                 f'when the review is due; the second master table {ALL_HISTORY} and never triggers it (intervals: whole '
                 'kickoff weeks resampled). "plus": the backed team\'s '
