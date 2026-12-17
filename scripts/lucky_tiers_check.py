@@ -143,7 +143,7 @@ def rebuilt_master(sha: str, rules: dict) -> dict:
             frame, _ = ms.previous_live(decisions, generated, predictions, summary.get('cagey_model_version'),
                                         ms.cagey_settings(summary), master_heads_up.recorded(summary), None,
                                         ah_only=True, research_fill=ms.live_research_fill())
-    return {'note': 'rebuilt', 'summary': summary, 'frame': frame}
+    return {'note': 'rebuilt', 'summary': summary, 'frame': frame, 'decisions': decisions, 'predictions': predictions}
 
 
 def rebuild(sha: str, rules: dict) -> dict:

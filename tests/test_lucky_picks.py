@@ -1,6 +1,6 @@
 """Lucky_Picks (Paul, 7 Dec 2026; docs/plan.md Phase 11 step 3): six picks drawn at random from the run's master only,
 4 Asian handicap and 2 home win / away win / 1X / X2, seeded from the run; display only. The live rule since 15 Dec
-2026, lucky-picks-v4 to v6, is in tests/test_lucky_tiers.py."""
+2026, lucky-picks-v4 to v6, is in tests/test_lucky_tiers.py, and the Lucky sets of v7 in tests/test_lucky_sets.py."""
 from __future__ import annotations
 
 import json
@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 import lucky_picks as lp
+import lucky_sets
 
 CLOCK = '2026-12-06T14:42:42.784977+00:00'
 VERSION = 'master-new-fill-rule-v4-live-v18'
@@ -242,14 +243,15 @@ class RefreshTest(unittest.TestCase):
         without, run_without = self.refresh(write=lambda *a, **k: None)
         self.assertEqual({k: v for k, v in files.items() if k not in (lp.FILE, lp.SUMMARY_FILE)}, without)
         self.assertEqual(run, run_without)
-        self.assertEqual(run[lp.SUMMARY_KEY], {'version': 'lucky-picks-v6'})  # the rule the run drew under
+        record = run[lp.SUMMARY_KEY]  # the rule the run drew under, with its Lucky set
+        self.assertEqual((record['version'], record['status']), ('lucky-picks-v7', 'open'))
         master = pd.read_csv(io.BytesIO(files[ms.FILE]), low_memory=False)
         lucky = pd.read_csv(io.BytesIO(files[lp.FILE]), low_memory=False)
         ranked = master.loc[master.new_master_decision.eq('SHORTLISTED')]
         self.assertEqual(len(lucky), min(6, len(ranked)))
         self.assertTrue(set(zip(lucky.home_team, lucky.market)) <= set(zip(ranked.home_team, ranked.market)))
         info = json.loads(files[lp.SUMMARY_FILE])
-        self.assertEqual(info['seed'], lp.seed(run['generated_at_utc'], ms.VERSION_AH_LIVE))  # the live master
+        self.assertEqual(info['seed'], lucky_sets.seed(run['generated_at_utc'], ms.VERSION_AH_LIVE))  # the live master
         # The reports check: drawn again from the written master, the same picks.
         import workflow_checks
         with tempfile.TemporaryDirectory() as tmp:

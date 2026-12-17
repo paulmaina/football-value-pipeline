@@ -859,15 +859,18 @@ def refresh(decisions: pd.DataFrame, out_dir, run_summary: Mapping, predictions:
     from price_edge_shortlist import recorded_totals_fallback, totals_fallback_scope
     with totals_fallback_scope(recorded_totals_fallback(run_summary)):  # the run's switch, for every fit rebuilt here
         frame = _refresh(decisions, out_dir, run_summary, predictions, POLICY)
-    lucky(frame, out_dir, run_summary)
+    lucky(frame, out_dir, run_summary, decisions, predictions)
     return frame
 
 
-def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping) -> None:
+def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping, decisions: Optional[pd.DataFrame] = None,
+          predictions: Optional[pd.DataFrame] = None) -> None:
     """Lucky_Picks (Paul, 7 Dec 2026; display only): six picks drawn from the master just written (lucky_picks.py),
     written beside it as raw/lucky_picks.csv and its summary. Only a new-schema master (master-new-fill-rule-v4, live
     or with the market ratio) has them; otherwise any copy seeded from an earlier run is removed. The run summary
-    records the rule the run drew under (lucky_picks.SUMMARY_KEY, since 15 Dec 2026), which every replay reads. It
+    records the rule the run drew under (lucky_picks.SUMMARY_KEY, since 15 Dec 2026), which every replay reads,
+    and since lucky-picks-v7 (17 Dec 2026) its whole Lucky set, carried on from the run before (lucky_sets.advance;
+    `decisions` and `predictions` only name why a pick changed and which match was postponed). It
     never changes the master or any decision, and a failure only warns and removes its own files."""
     import warnings
     import lucky_picks
@@ -877,9 +880,20 @@ def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping) -> None:
             lucky_picks.remove(out_dir)
         else:
             generated = run_summary.get('generated_at_utc')
-            lucky_picks.write(frame, out_dir, generated)
-            run_summary[lucky_picks.SUMMARY_KEY] = {'version': lucky_picks.live_rule(
-                generated, lucky_picks.load_config(), lucky_picks.master_version(frame))}
+            config = lucky_picks.load_config()
+            rule = lucky_picks.live_rule(generated, config, lucky_picks.master_version(frame))
+            if lucky_picks.in_sets(rule, config):
+                import lucky_sets
+                import shortlist_window
+                record = lucky_sets.advance(
+                    frame, generated, config, decisions=decisions, predictions=predictions,
+                    hours=run_summary.get('shortlist_lookahead_hours') or shortlist_window.DEFAULT_HOURS,
+                    **lucky_sets.live_context())
+                lucky_picks.write(frame, out_dir, generated, record)
+            else:
+                record = {'version': rule}
+                lucky_picks.write(frame, out_dir, generated)
+            run_summary[lucky_picks.SUMMARY_KEY] = record
     except Exception as exc:  # display only: never break or alter the run
         warnings.warn(f'Lucky_Picks skipped ({type(exc).__name__}: {exc})')
         try:

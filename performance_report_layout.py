@@ -188,8 +188,11 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
         for name, row, offset in (('graded', 9, 0), ('results', 9, 1), ('units', 11, 0)):
             book.define(f'{which}_{name}', s, row, left + offset)
     s.set_width(5, 3)
-    s.section(19, 'Reviews: how close each question is to an answer', SPAN)
-    row = review_rows(s, ctx, 20) + 1
+    s.section(19, 'All of a Lucky set as one multibet', SPAN)
+    s.note(20, data.multibet(ctx.root, ctx.start)['line'] + ' Set by set: the Weekly sheet.', SPAN, 'info')
+    book.define('lucky_multibet', s, 20, 1)
+    s.section(22, 'Reviews: how close each question is to an answer', SPAN)
+    row = review_rows(s, ctx, 23) + 1
     s.note(row, 'These counts are the weekly review\'s own and can include picks from before tracking started here. '
                 'Nothing changes automatically when a review is due.', SPAN)
     s.section(row + 2, 'Sheets', SPAN)
@@ -309,7 +312,28 @@ def weekly_sheet(book: xb.Book, ctx: Context) -> None:
                              [(NAMES[w], table.columns[f'{NAMES[w]}: {part}']) for w in LISTS],
                              (left, row, right, row + 18), '0.00'))
         row += 21
-    nav(s, row)
+    nav(s, multibet_table(s, ctx, row) + 2)
+
+
+def multibet_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
+    """Each Lucky set as one multibet beside its picks as singles, newest first; the last row used."""
+    from lucky_multibet import SETTLED
+    sheet.section(row, 'Each Lucky set as one multibet, beside the same picks as singles', 10)
+    rows = []
+    for e in reversed(data.multibet(ctx.root, ctx.start)['sets']):
+        done, wait = e['state'] == SETTLED, 'not settled'
+        rows.append([xb.excel_time(e['first_kickoff_utc']), e['legs'],
+                     ('Yes' if e['no_loss'] else 'No') if done else e['state'],
+                     or_text(e['combined_odds'], wait), or_text(e['multibet_return'], wait),
+                     or_text(e['singles_return'], wait), e['multibet_running'], e['singles_running']])
+    table = sheet.table(row + 1, ['First kickoff (EAT)', 'Picks', 'No losing leg', 'Combined odds',
+                                  'Multibet (units)', 'Singles (units)', 'Multibet: running total',
+                                  'Singles: running total'], rows,
+                        ['datetime', 'int', 'center', 'odds', 'units', 'units', 'units', 'units'], reasons=REASONS,
+                        filters=False, empty=ctx.empty('Lucky sets'))
+    for header in ('Multibet (units)', 'Singles (units)', 'Multibet: running total', 'Singles: running total'):
+        colour_numbers(sheet, table.column_range(header))
+    return table.bottom
 
 
 # --- Breakdowns --------------------------------------------------------------------------------------------------
@@ -485,7 +509,13 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
     return [
         ('Master', 'The main list: up to 15 Asian handicap picks from each forecast run, at Pinnacle prices.'),
         ('Lucky_Picks', 'Up to six picks drawn from the best of the same run, with some luck in the draw.'),
-        ('One pick per match', 'Each list counts a match once: the pick of its last run before kickoff.'),
+        ('Lucky set', 'The Lucky_Picks of one betting round. The set is fixed 20 minutes before its first kickoff and '
+                      'stays the same until its last match has finished. Only those picks are counted.'),
+        ('Lucky multibet', 'All picks of a Lucky set on one 1-unit bet, at the recorded prices. One lost leg loses it; a '
+                           'half-lost leg halves it; a refunded leg counts at 1.00. The same picks as singles stake 1 '
+                           'unit each.'),
+        ('One pick per match', 'Each list counts a match once: for the master, the pick of its last run before kickoff; '
+                               'for Lucky_Picks, the pick in its set.'),
         ('Asian handicap line', "Goals added to the backed team's score before the bet is settled. Arsenal -0.50 must "
                                 'win; Arsenal +1.00 loses only by two goals or more.'),
         ('Plus line', 'The backed team starts at least a quarter of a goal ahead: +0.25, +0.50, +1.00 and so on.'),

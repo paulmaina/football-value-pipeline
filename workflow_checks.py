@@ -70,13 +70,17 @@ LUCKY_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'of
                 'lucky_draw_order', 'lucky_group', 'lucky_place', 'lucky_filled_from_other_group', 'lucky_seed',
                 'lucky_version', 'lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from', 'lucky_line_group',
                 'lucky_draw_group')
+LUCKY_SET_FIELDS = ('lucky_set_start_utc', 'lucky_set_status', 'lucky_set_locks_utc', 'lucky_set_ends_utc',
+                    'lucky_changed_since_utc', 'lucky_change', 'lucky_flag')  # since lucky-picks-v7
 
 
 def lucky_check(raw, master, summary):
     """Lucky_Picks (Paul, 7 Dec 2026; display only): a run generated since lucky_picks_config.json graded_from_utc
     must have written raw/lucky_picks.csv, and any run that wrote it must give the same six, in the same draw order,
     when drawn again from its written master file with its own seed (lucky_picks.draw) under the rule its summary
-    records (lucky_picks.recorded; none recorded: the rules before 15 Dec 2026)."""
+    records (lucky_picks.recorded; none recorded: the rules before 15 Dec 2026). Since lucky-picks-v7 (17 Dec 2026)
+    the summary records the run's Lucky set: the file must hold its picks, and the record must be what its times and
+    the run master call for (lucky_sets.check)."""
     import io
     import pandas as pd
     import lucky_picks
@@ -91,11 +95,20 @@ def lucky_check(raw, master, summary):
         actual = pd.read_csv(path, low_memory=False)
     except pd.errors.EmptyDataError:
         actual = pd.DataFrame(columns=list(LUCKY_FIELDS))
-    expected = lucky_picks.draw(master, summary.get('generated_at_utc'), config, rule=lucky_picks.recorded(summary))
+    rule, fields = lucky_picks.recorded(summary), LUCKY_FIELDS
+    if lucky_picks.in_sets(rule, config):
+        import lucky_sets
+        record = summary[lucky_picks.SUMMARY_KEY]
+        require(utc(record['generated_at_utc']) == generated, 'Lucky_Picks set record belongs to another run')
+        wrong = lucky_sets.check(record, master, config)
+        require(not wrong, f"Lucky_Picks set differs from its rule: {'; '.join(wrong)}")
+        expected, fields = lucky_sets.frame(record, master), LUCKY_FIELDS + LUCKY_SET_FIELDS
+    else:
+        expected = lucky_picks.draw(master, summary.get('generated_at_utc'), config, rule=rule)
     if len(expected):  # compared as written and read back, as the run's file was
         expected = pd.read_csv(io.StringIO(expected.to_csv(index=False)), low_memory=False)
     norm = lambda frame: [tuple('' if pd.isna(v) else str(v) for v in row)
-                          for row in frame.reindex(columns=list(LUCKY_FIELDS)).astype(object).itertuples(index=False)]
+                          for row in frame.reindex(columns=list(fields)).astype(object).itertuples(index=False)]
     require(norm(actual) == norm(expected), 'Lucky_Picks differ from the seeded draw on the run master')
 
 
