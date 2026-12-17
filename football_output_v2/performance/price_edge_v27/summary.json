@@ -592,7 +592,7 @@
     "share": 0.9791666666666666,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-17T11:58:25.807387+00:00",
+    "window_end_utc": "2026-12-17T12:13:14.436563+00:00",
     "with_close": 188
   },
   "clv": {
@@ -905,7 +905,7 @@
         "with_close": 356
       },
       "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 356 of 363 graded picks kicking off in the 7 days to 2026-12-17 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-17T11:58:25.807387+00:00",
+      "reviewed_at_utc": "2026-12-17T12:13:14.436563+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -5030,7 +5030,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-17T11:58:25.807387+00:00",
+    "reviewed_at_utc": "2026-12-17T12:13:14.436563+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -5340,6 +5340,20 @@
     }
   },
   "live_master_list": "previous",
+  "lucky_multibet": {
+    "automatic_production_change": false,
+    "sets": [],
+    "totals": {
+      "multibet_per_unit": null,
+      "multibet_units": 0,
+      "no_loss_sets": 0,
+      "sets": 0,
+      "settled": 0,
+      "singles_per_unit": null,
+      "singles_picks": 0,
+      "singles_units": 0
+    }
+  },
   "lucky_picks": {
     "by_group": {
       "asian_handicap": {
@@ -5737,7 +5751,7 @@
       "message": "The master has 0 graded plus-line and 0 graded other-line picks from runs since 16 Dec 2026 (review at 150 in each group).",
       "version": "lucky-picks-v6"
     },
-    "version": "lucky-picks-v4, lucky-picks-v5, lucky-picks-v6"
+    "version": "lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7"
   },
   "master_heads_up_review": {
     "bar": {
@@ -7203,7 +7217,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-17T11:58:25.807387+00:00",
+  "reviewed_at_utc": "2026-12-17T12:13:14.436563+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {

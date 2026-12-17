@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 423 graded picks with mean CLV -1.84% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-17T11:58:25.807387+00:00. Frozen v27 picks: 868.
+Reviewed 2026-12-17T12:13:14.436563+00:00. Frozen v27 picks: 868.
 
 **Mean CLV vs Pinnacle close:** -1.84% ± 0.36% (n=423). **Flat-stake profit per bet:** -1.23% ± 4.67% (n=863).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -248,14 +248,14 @@ By labels:
 
 ## Lucky_Picks (display only)
 
-Each run's six Lucky_Picks, graded as the master, from runs since 2026-12-09, each run under the rule it drew by (since 16 Dec 2026 lucky-picks-v6: plus lines first, then research agreement; v4 and v5 of 15 Dec: research agreement first; before them, six at random from the master). Display only: the master is unchanged.
+Each run's six Lucky_Picks, graded as the master, from runs since 2026-12-09, each run under the rule it drew by (since 17 Dec 2026 lucky-picks-v7: one set per betting round, graded once, as it stood before its first kickoff; v6 of 16 Dec: plus lines first, then research agreement; v4 and v5 of 15 Dec: research agreement first; before them, six at random from the master). Display only: the master is unchanged.
 
 | list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |
 |---|---|---|---|---|---|
 | Lucky_Picks | 59 | 79.7% | 69.5% | +1.65% ± 13.63% (n=59) | -1.48% ± 0.73% (n=57) |
 | master, same runs | 70 | 81.4% | 74.3% | +5.94% ± 12.49% (n=70) | -1.28% ± 0.59% (n=68) |
 
-### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, since 15 Dec 2026; report only)
+### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, since 15 Dec 2026; report only)
 
 A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed). 0 graded "both agree" and 0 graded "cagey-backed" picks (review at 150 each).
 
@@ -268,7 +268,7 @@ A test of whether picks both views back do better. "both agree": from the cagey 
 
 ### Lucky_Picks by line group and draw group (lucky-picks-v6, since 16 Dec 2026; report only)
 
-The Lucky tables hold picks drawn under this rule only, with the same figures as the tier table. The master's Asian handicap picks are not chosen by line group, so those from runs since the change decide when the review is due; the second master table includes the picks the rule was chosen on and never triggers it (intervals: whole kickoff weeks resampled). "plus": the backed team's Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill". The master has 0 graded plus-line and 0 graded other-line picks from runs since 16 Dec 2026 (review at 150 in each group).
+The Lucky tables hold picks drawn in this order only (one set per betting round since 17 Dec 2026), with the same figures as the tier table. The master's Asian handicap picks are not chosen by line group, so those from runs since the change decide when the review is due; the second master table includes the picks the rule was chosen on and never triggers it (intervals: whole kickoff weeks resampled). "plus": the backed team's Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill". The master has 0 graded plus-line and 0 graded other-line picks from runs since 16 Dec 2026 (review at 150 in each group).
 
 | Lucky line group | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
