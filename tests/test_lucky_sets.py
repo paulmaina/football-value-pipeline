@@ -4,7 +4,7 @@ stood before the lock, and the Lucky multibet. Fixtures only."""
 from __future__ import annotations
 
 import copy
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import tempfile
 import unittest
@@ -218,6 +218,11 @@ class LockedTest(unittest.TestCase):
             self.assertEqual(ls.finished_at(rows, stamp + minute, config, {}, result), stamp)
             self.assertIsNone(ls.finished_at(rows, stamp + minute, config))
             self.assertIsNone(ls.finished_at(rows, stamp - minute, config, {}, result))
+            # A run after the 135 minutes records the earlier result; without one, the 135 minutes.
+            self.assertEqual(ls.finished_at(rows, self.ends + minute, config, {}, result), stamp)
+            self.assertEqual(ls.finished_at(rows, self.ends + minute, config), self.ends)
+            late = [{'first_verified_at_utc': (self.ends + minute).isoformat()}]
+            self.assertEqual(ls.finished_at(rows, self.ends + 2 * minute, config, {}, late), self.ends)
 
     def test_a_postponed_pick_is_flagged_not_replaced(self):
         pick = next(r for r in self.first['picks'] if r['kickoff_utc'] != self.kickoffs[0])
@@ -372,6 +377,69 @@ class GradingTest(unittest.TestCase):
         self.assertEqual([r['home_team'] for r in rows if r['lucky_void']], [voided])
         frozen = {r['home_team'] for r in rows}
         self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {V7})
+
+
+class PostponedGradingTest(unittest.TestCase):
+    """A postponement counts in the grading however few runs followed the lock."""
+
+    def setUp(self):
+        self.first = advance(offers(9))
+        self.gone = sorted(self.first['picks'], key=lambda r: r['kickoff_utc'])[2]
+        self.later = [offer(i, kickoff='2026-12-20T15:00:00+00:00') for i in range(30, 42)]
+        self.after = ls.clock(self.first['set']['ends_utc']) + pd.Timedelta(hours=1)
+        self.moved = listed(offers(9), **{number(self.gone): '2026-12-21T19:00:00+00:00'})
+
+    def void(self, records, listings=()):
+        found = ls.frozen([({}, r) for r in records], listings)
+        rows = next(rows for _, rows in found if rows[0]['lucky_set_start_utc'] == RUN1)
+        return [r['home_team'] for r in rows if r['lucky_void']]
+
+    def test_the_first_run_after_the_set_carries_its_flags(self):
+        new = advance(self.later, self.after, self.first, predictions=self.moved)
+        self.assertEqual((new['status'], new['flags']), ('open', {}))
+        self.assertNotEqual(new['set']['start_utc'], RUN1)
+        self.assertEqual(len(new['previous']['flags']), 1)
+        self.assertEqual(self.void([self.first, new]), [self.gone['home_team']])
+        nothing = ls.advance(None, self.after, None, self.first, pd.DataFrame(offers(1)), self.moved)
+        self.assertIsNone(nothing['set'])  # no new set: the flags are still read
+        self.assertEqual(self.void([self.first, nothing]), [self.gone['home_team']])
+
+    def test_a_flag_seen_while_locked_outlives_the_set(self):
+        locked = advance(self.later, self.first['set']['locks_utc'], self.first, predictions=self.moved)
+        new = advance(self.later, self.after, locked)  # this run no longer lists the match
+        self.assertEqual(new['previous']['flags'], locked['flags'])
+        self.assertEqual(self.void([self.first, new]), [self.gone['home_team']])
+
+    def test_a_match_listed_again_weeks_later_is_recovered_from_the_archive(self):
+        new = advance(self.later, self.after, self.first)
+        self.assertEqual(self.void([self.first, new]), [])
+        again = [{**self.gone, 'home_team': self.gone['home_team'] + ' FC', 'kickoff_utc': '2027-01-20T19:00:00+00:00'}]
+        self.assertEqual(self.void([self.first, new], [('2027-01-19T06:00:00Z', again)]), [self.gone['home_team']])
+        self.assertEqual(self.void([self.first, new], [('2026-12-18T06:00:00Z', again)]), [])  # before the draw
+        self.assertEqual(self.void([self.first, new], [(RUN2, offers(9))]), [])  # at its own time
+
+    def test_the_leg_is_refunded_after_24_hours_through_the_weekly_grading(self):
+        import price_edge_tracking as pet
+        new = advance(self.later, self.after, self.first, predictions=self.moved)
+        archive = []
+        with tempfile.TemporaryDirectory() as tmp:
+            for sha, record in (('a', self.first), ('b', new)):
+                folder = Path(tmp) / 'performance' / 'snapshots' / (sha * 16)
+                folder.mkdir(parents=True)
+                pd.DataFrame(offers()).to_csv(folder / ms.FILE, index=False)
+                (folder / 'selection_summary.json').write_text(json.dumps({'lucky_picks': record}), encoding='utf-8')
+                made = record['generated_at_utc']
+                archive.append(({'git_commit_sha': sha * 40, 'captured_at_utc': made, 'generated_at_utc': made,
+                                 'sha256': {ms.FILE: 'x'}}, [], []))
+            rows = pet.frozen_lucky_picks(Path(tmp), archive)
+        rows = [{**r, **({} if r['home_team'] == self.gone['home_team'] else
+                         {'result_status': 'WON', 'unit_profit': 0.5})} for r in rows if r['lucky_set_start_utc'] == RUN1]
+        kickoff = ls.clock(self.gone['kickoff_utc']).to_pydatetime()
+        early, due = (lm.sets(rows, kickoff + timedelta(hours=h))[0] for h in (23, 24))
+        self.assertEqual((early['state'], due['state'], due['refunded']), (lm.WAITING, lm.SETTLED, 1))
+        self.assertAlmostEqual(due['multibet_return'], 1.5 ** 5 - 1)
+        played = [{**r, 'result_status': 'LOST', 'unit_profit': -1.0} if r['lucky_void'] else r for r in rows]
+        self.assertFalse(lm.sets(played, CLOCK)[0]['no_loss'])  # a verified result always wins
 
 
 def leg(i, status, profit, odds=2.0, start=RUN1, **extra):

@@ -174,11 +174,10 @@ def finished_at(rows: Sequence[Mapping], now: pd.Timestamp, config: Mapping, fla
     done, length, results = [], pd.Timedelta(minutes=float(settings(config)['match_minutes'])), list(results)
     for row in rows:
         kickoff = _played(row, flags)
-        end = kickoff + length
+        known = _result_at(row, now, results, kickoff)
+        end = kickoff + length if known is None else min(known, kickoff + length)
         if end > now:
-            end = _result_at(row, now, results, kickoff)
-            if end is None:
-                return None
+            return None
         done.append(end)
     return max(done)
 
@@ -392,6 +391,7 @@ def advance(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[M
                               'start_utc': current['start_utc'], 'locks_utc': current['locks_utc'],
                               'finished_utc': text(ended) if ended is not None else None}
         if ended is not None:
+            record['previous']['flags'] = flags  # the grading reads them when no run fell inside the lock
             current, flags = None, {}
         elif locked:
             current['ends_utc'] = text(ends_at(was['picks'], config, flags))
@@ -508,26 +508,50 @@ def live_context() -> dict:
 
 # --- grading -----------------------------------------------------------------------------------------------------------
 
-def frozen(runs: Iterable[Tuple[Mapping, Mapping]]) -> List[Tuple[Mapping, List[dict]]]:
+def relisted(listings: Iterable[Tuple[Any, Iterable[Mapping]]]) -> Dict[tuple, List[Tuple[pd.Timestamp, pd.Timestamp]]]:
+    """(league, home, away) -> [(run's clock, kickoff)] over (generation clock, forecast rows) per archived run."""
+    out: Dict[tuple, List[Tuple[pd.Timestamp, pd.Timestamp]]] = {}
+    for made, rows in listings:
+        for row in rows:
+            if row.get('kickoff_utc'):
+                out.setdefault((row['league'], *_clubs(row)), []).append((clock(made), clock(row['kickoff_utc'])))
+    return out
+
+
+def _postponed_later(row: Mapping, drawn: pd.Timestamp, seen: Mapping, limit: pd.Timedelta) -> bool:
+    """Whether the latest run since the draw that lists the pick's match has it more than `limit` later."""
+    later = [(made, at) for made, at in seen.get((row['league'], *_clubs(row)), ()) if made > drawn]
+    return bool(later) and max(later)[1] - clock(row['kickoff_utc']) > limit
+
+
+def frozen(runs: Iterable[Tuple[Mapping, Mapping]], listings: Iterable[Tuple[Any, Iterable[Mapping]]] = (),
+           config: Optional[Mapping] = None) -> List[Tuple[Mapping, List[dict]]]:
     """Each set's last picks before its lock: [(that run's metadata, the rows)], from (metadata, record) per archived
-    run. A pick dropped before the lock is in no set; a set still open gives the picks it has now. Flags come from
-    the set's latest locked run."""
+    run. A pick dropped before the lock is in no set; a set still open gives the picks it has now. Flags come from the
+    last run that saw the set locked or finished. `listings`: (generation clock, forecast rows) per archived run; a match
+    they list again later is void too, however few runs followed the lock. Void only ever decides a pick that has no
+    verified result (lucky_multibet), so two clubs meeting twice does no harm."""
+    seen = relisted(listings)
+    limit = pd.Timedelta(hours=float(settings(config or lp.load_config())['postponed_after_hours']))
     last: Dict[str, Tuple[Mapping, Mapping]] = {}
     flags: Dict[str, Tuple[pd.Timestamp, Mapping]] = {}
     for meta, record in runs:
         start, now = (record.get('set') or {}).get('start_utc'), clock(record['generated_at_utc'])
-        if start is None:
+        before = record.get('previous') or {}
+        for of, found in ((start if record['status'] == LOCKED else None, record.get('flags')),
+                          (before.get('start_utc') if 'flags' in before else None, before.get('flags'))):
+            if of is not None and (of not in flags or now >= flags[of][0]):
+                flags[of] = (now, found or {})
+        if start is None or record['status'] == LOCKED:
             continue
-        if record['status'] == LOCKED:
-            if start not in flags or now >= flags[start][0]:
-                flags[start] = (now, record.get('flags') or {})
-        elif start not in last or now > clock(last[start][1]['generated_at_utc']):
+        if start not in last or now > clock(last[start][1]['generated_at_utc']):
             last[start] = (meta, record)
     out = []
     for start, (meta, record) in sorted(last.items()):
         if record['picks']:
-            known = flags.get(start, (None, {}))[1]
+            known, drawn = flags.get(start, (None, {}))[1], clock(record['generated_at_utc'])
             out.append((meta, [{**r, 'lucky_flag': (known.get(_flag_key(r)) or {}).get('text'),
-                                'lucky_void': (known.get(_flag_key(r)) or {}).get('kind') == POSTPONED,
+                                'lucky_void': (known.get(_flag_key(r)) or {}).get('kind') == POSTPONED
+                                or _postponed_later(r, drawn, seen, limit),
                                 'lucky_set_picks': len(record['picks'])} for r in record['picks']]))
     return out
