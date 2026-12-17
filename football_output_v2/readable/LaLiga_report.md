@@ -1,6 +1,6 @@
 # La Liga — football model report
 
-Fixtures in this report: **4**.
+Fixtures in this report: **5**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -166,6 +166,46 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Asian Handicap Away +0.25 | 2.09 | 64.5% | 54.5% | +10.0 | research too optimistic | in between, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 | Asian Handicap Home -0.25 | 1.83 | 46.2% | 45.5% | +0.7 | both agree (gap within ±4 points) | risky, fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-20 — Rayo Vallecano vs Malaga
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Rayo Vallecano -1.00 | 2.02 | 63.6% | 61.3% |
+| Malaga +1.00 | 1.89 | 65.8% | 64.3% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +1.00 | 1.89 | 65.8% | 64.3% | +1.5 | both agree (gap within ±4 points) | in between, fair price | both agree | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -1.00 | 2.02 | 63.6% | 61.3% | +2.3 | both agree (gap within ±4 points) | in between, below fair price | none | offered odds outside (1.15, 2.00] |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
