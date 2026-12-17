@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "df10a5686a751e77017ac9d2b5c76645c7cb6915669918eca75f9e2ab4149960",
-  "training_as_of_utc": "2026-12-16T16:19:33.534244+00:00",
+  "training_as_of_utc": "2026-12-17T09:49:36.016344+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-16",
+    "cutoff_date": "2026-12-17",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,8 +44,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1655,
-    "tune_start_date": "2025-12-17",
-    "audit_start_date": "2026-06-17",
+    "tune_start_date": "2025-12-18",
+    "audit_start_date": "2026-06-18",
     "training_shot_matches": 1350,
     "tuning_matches": 180,
     "audit_matches": 120,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.856765279470267,
-    "audit_candidate_poisson_score": 0.8516460990241026,
-    "audit_gain": 0.00511918044616444,
-    "audit_gain_lower95": -0.003376735261585447,
+    "audit_baseline_poisson_score": 0.8574043347462236,
+    "audit_candidate_poisson_score": 0.8522202094327146,
+    "audit_gain": 0.00518412531350898,
+    "audit_gain_lower95": -0.003320559940827398,
     "audit_baseline_briers": [
-      0.5331129662926124,
-      0.18709144468367855,
-      0.2309507587063691,
-      0.25625695639843993
+      0.5335545813643818,
+      0.1871325845303023,
+      0.23120940437710788,
+      0.2562427766704679
     ],
     "audit_candidate_briers": [
-      0.5368149498416336,
-      0.18636439557217113,
-      0.22949177597313772,
-      0.2537893311097978
+      0.537231679622075,
+      0.18638836448424367,
+      0.22967551861774388,
+      0.2537705631967026
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1482.7191628709263,
-  "base": 0.09705141469984867,
-  "home_adv": 0.17095089190929152,
+  "objective": 1481.1590192627361,
+  "base": 0.09709267239092498,
+  "home_adv": 0.1709201208715832,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -104,17 +104,17 @@
   },
   "training_data_health": {
     "training_end": "2026-12-14",
-    "days_since_latest_result": 2,
+    "days_since_latest_result": 3,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
   "fixture_sources": [
-    "football-data.org"
+    "The Odds API"
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 0,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -124,10 +124,10 @@
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "fdorg:567388",
-      "event_id": null,
-      "home_team": "FC Alverca",
-      "away_team": "Gil Vicente FC",
+      "fixture_id": "1642095574",
+      "event_id": "1642095574",
+      "home_team": "Alverca",
+      "away_team": "Gil Vicente",
       "kickoff_utc": "2026-12-19T18:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -137,10 +137,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:567391",
-      "event_id": null,
-      "home_team": "FC Arouca",
-      "away_team": "Casa Pia AC",
+      "fixture_id": "1642100540",
+      "event_id": "1642100540",
+      "home_team": "Arouca",
+      "away_team": "Casa Pia",
       "kickoff_utc": "2026-12-19T20:30:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -155,7 +155,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_NO_PINNACLE": 2
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

@@ -10,13 +10,14 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "347a70f97cd09e7efdb2bc01d9a5a1fd39ee629a1cfe9c5ded784328e599b01a",
-  "training_as_of_utc": "2026-12-16T16:19:15.322744+00:00",
+  "training_sha256": "195d79523a26d8f59f7232a9231628ed20359b6082a4e99b006f0e156fc3e31c",
+  "training_as_of_utc": "2026-12-17T09:49:14.263052+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 161,
     "bbs_added_results": 0,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
+    "bbs_dates_corrected": 1,
     "api_football": {
       "status": "AVAILABLE",
       "matched_results": 574,
@@ -34,7 +35,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-16",
+    "cutoff_date": "2026-12-17",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +56,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2062,
-    "tune_start_date": "2025-12-17",
-    "audit_start_date": "2026-06-17",
+    "tune_start_date": "2025-12-18",
+    "audit_start_date": "2026-06-18",
     "training_shot_matches": 1681,
     "tuning_matches": 219,
     "audit_matches": 151,
-    "audit_matchdays": 66,
+    "audit_matchdays": 67,
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7675149091302313,
-    "audit_candidate_poisson_score": 0.7722448796992035,
-    "audit_gain": -0.004729970568972175,
-    "audit_gain_lower95": -0.01393124082308349,
+    "audit_baseline_poisson_score": 0.7673390199953938,
+    "audit_candidate_poisson_score": 0.7722437637878121,
+    "audit_gain": -0.004904743792418342,
+    "audit_gain_lower95": -0.014333734969537621,
     "audit_baseline_briers": [
-      0.5638185088273053,
-      0.17141371408071307,
-      0.21074844472687532,
-      0.24883917980927392
+      0.5641181560003451,
+      0.17121463199238188,
+      0.21051153040893258,
+      0.2490737972887017
     ],
     "audit_candidate_briers": [
-      0.5707312673285689,
-      0.16924192010667907,
-      0.21167322616614928,
-      0.24603998061391785
+      0.5710729854872874,
+      0.16910059216553605,
+      0.21148389624236202,
+      0.24620736436587623
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +95,10 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1899.10526939424,
-  "base": 0.11709887579484907,
-  "home_adv": 0.25220709778760075,
-  "rho": -0.042293212881803356,
+  "objective": 1897.6176265384986,
+  "base": 0.11743244365235213,
+  "home_adv": 0.2517076532660516,
+  "rho": -0.04222473985981002,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -115,7 +116,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-14",
-    "days_since_latest_result": 2,
+    "days_since_latest_result": 3,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -125,7 +126,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 2,
+  "live_odds_matched": 4,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -159,6 +160,32 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641782026",
+      "event_id": "1641782026",
+      "home_team": "CA Osasuna",
+      "away_team": "Villarreal",
+      "kickoff_utc": "2026-12-19T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641795263",
+      "event_id": "1641795263",
+      "home_team": "Barcelona",
+      "away_team": "Real Sociedad",
+      "kickoff_utc": "2026-12-19T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -166,14 +193,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 2
+    "none": 4
   },
   "legacy_comparison_status": {
-    "None": 2
+    "None": 4
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
