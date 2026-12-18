@@ -168904,13 +168904,25 @@
     "chance_of_positive_return": "0.7118574831802822",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.4975,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "b65a4d8211eb98600c1f41633a8e75b4b029421c87cc89ed9df057dfeb54cd72",
+        "observed_at_utc": "2026-12-18T16:54:38.750758+00:00",
+        "offered_price_clv": -0.0802003338898164,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 321.249242,
+        "selection": "Asian Handicap Home +2.00",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-18T16:54:38+00:00"
       }
     },
     "corrected_cagey_score": "0.47735591422464174",
@@ -169540,13 +169552,25 @@
     "chance_of_positive_return": "0.5604144310738332",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.6098,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "d3c8c1f0b8c73de5b51da7e04baf7d9779ff2e646e9fbb7b66cd7604f38ea829",
+        "observed_at_utc": "2026-12-18T16:54:38.667226+00:00",
+        "offered_price_clv": 0.08131444899987583,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 321.332774,
+        "selection": "Asian Handicap Home +0.00",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-18T16:54:38+00:00"
       }
     },
     "corrected_cagey_score": "0.3267050759580303",
