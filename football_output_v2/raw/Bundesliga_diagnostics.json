@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "61e9d324ba080280755ae7296b9db543b97f322d466bdd8bdb260a7e808037fb",
-  "training_as_of_utc": "2026-12-18T16:24:47.033104+00:00",
+  "training_as_of_utc": "2026-12-18T22:15:19.645881+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 117,
     "bbs_added_results": 0,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7318405935418237,
-    "audit_candidate_poisson_score": 0.7172041494321019,
-    "audit_gain": 0.014636444109721869,
-    "audit_gain_lower95": -2.69609796289209e-05,
+    "audit_baseline_poisson_score": 0.7318562681356375,
+    "audit_candidate_poisson_score": 0.7172130911770283,
+    "audit_gain": 0.014643176958609283,
+    "audit_gain_lower95": -2.2234145544016195e-05,
     "audit_baseline_briers": [
-      0.5942059670561252,
-      0.14915097411390774,
-      0.2767934470939014,
-      0.2338446052289154
+      0.5942069695626948,
+      0.14915707830209257,
+      0.27680222101721164,
+      0.23384796326001164
     ],
     "audit_candidate_briers": [
-      0.5907244633254323,
-      0.14705511959328335,
-      0.27243042286746955,
-      0.23310086255111326
+      0.5907244583914553,
+      0.147059206637373,
+      0.27243742010609406,
+      0.2331025848583646
     ],
     "audit_brier_order": [
       "1x2",
@@ -92,10 +92,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1639.9794036440105,
-  "base": 0.25927106816713474,
-  "home_adv": 0.23322640217914337,
-  "rho": -0.07701987460400476,
+  "objective": 1639.403098630363,
+  "base": 0.2592291946705107,
+  "home_adv": 0.23313262675036675,
+  "rho": -0.07703320448180496,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -123,34 +123,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 9,
+  "live_odds_matched": 8,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 6,
+  "additional_event_odds_calls_used_before_this_league": 9,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1641836152",
-      "event_id": "1641836152",
-      "home_team": "Bayern Munich",
-      "away_team": "Werder Bremen",
-      "kickoff_utc": "2026-12-18T19:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
     {
       "fixture_id": "1641834770",
       "event_id": "1641834770",
@@ -233,10 +214,16 @@
       "home_team": "RB Leipzig",
       "away_team": "Borussia Dortmund",
       "kickoff_utc": "2026-12-19T17:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -285,15 +272,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 5,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 6,
-    "ANCHORED_ALTERNATE": 3
+    "ANCHORED_ALTERNATE": 4,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 9
+    "none": 8
   },
   "legacy_comparison_status": {
-    "None": 9
+    "None": 8
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

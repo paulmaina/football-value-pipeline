@@ -1,7 +1,7 @@
 {
   "version": "lucky-picks-v7",
   "status": "display only: one set of up to six picks per betting round, drawn as lucky-picks-v6 with one seed for the whole set, locked from its first kickoff until its last match has finished; the master is unchanged",
-  "generated_at_utc": "2026-12-18T16:26:25.943558+00:00",
+  "generated_at_utc": "2026-12-18T22:17:24.446383+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "5f3c225f4a33cc0c7b14d7c25ac60253208323370d612b4f0b7cacc2a09a96a5",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
@@ -158,84 +158,16 @@
       "draw_group": "Tier 2 plus"
     }
   ],
-  "tiers": {
-    "min_research_no_loss": 0.7,
-    "max_points_below_cagey": 8,
-    "max_weight_ratio": 3,
-    "min_outside_market_no_loss": 0.75,
-    "master": {
-      "both agree": 7,
-      "cagey-backed": 8,
-      "research fill": 0
-    },
-    "outside_the_master": {
-      "both agree": 10,
-      "cagey-backed": 8,
-      "research fill": 0
-    },
-    "drawn": {
-      "both agree": 4,
-      "cagey-backed": 2,
-      "research fill": 0
-    },
-    "drawn_outside_the_master": 0,
-    "draw_groups": {
-      "master": {
-        "Tier 1 plus": 4,
-        "Tier 2 plus": 4,
-        "Tier 1 other": 3,
-        "Tier 2 other": 4,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0
-      },
-      "outside_the_master": {
-        "Tier 1 plus": 6,
-        "Tier 2 plus": 2,
-        "Tier 1 other": 4,
-        "Tier 2 other": 6,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0
-      },
-      "drawn": {
-        "Tier 1 plus": 4,
-        "Tier 2 plus": 2,
-        "Tier 1 other": 0,
-        "Tier 2 other": 0,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0
-      }
-    },
-    "line_groups": {
-      "master": {
-        "plus": 8,
-        "other": 7
-      },
-      "outside_the_master": {
-        "plus": 8,
-        "other": 10
-      },
-      "drawn": {
-        "plus": 6,
-        "other": 0
-      }
-    },
-    "qualifying_picks": 33,
-    "short": false,
-    "short_reason": null
-  },
   "lucky_set": {
-    "generated_at_utc": "2026-12-18T16:26:25.943558+00:00",
+    "generated_at_utc": "2026-12-18T22:17:24.446383+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-18T11:40:58.840927+00:00",
+      "generated_at_utc": "2026-12-18T16:26:25.943558+00:00",
       "status": "open",
       "start_utc": "2026-12-18T07:06:43.744067+00:00",
-      "locks_utc": "2026-12-18T16:40:00+00:00",
+      "locks_utc": "2026-12-18T19:40:00+00:00",
       "finished_utc": null
     },
-    "status": "open",
-    "drawn_utc": "2026-12-18T16:26:25.943558+00:00",
-    "flags": {},
-    "changed_since_utc": "2026-12-18T11:40:58.840927+00:00",
+    "status": "locked",
     "set": {
       "start_utc": "2026-12-18T07:06:43.744067+00:00",
       "seed_date_eat": "2026-12-18",
@@ -245,37 +177,9 @@
       "locks_utc": "2026-12-18T19:40:00+00:00",
       "ends_utc": "2026-12-19T17:30:00+00:00"
     },
-    "changes": [
-      {
-        "out": "Frosinone v Lazio, Home +1.00",
-        "in": "Valencia v Espanyol, Away +1.00",
-        "reason": "new match in the window",
-        "text": "Replaces Frosinone v Lazio, Home +1.00: a new match entered the window"
-      },
-      {
-        "out": "Kasimpasa SK v Fenerbahce, Home +2.00",
-        "in": "Birmingham City v West Ham United, Away +1.00",
-        "reason": "new match in the window",
-        "text": "Replaces Kasimpasa SK v Fenerbahce, Home +2.00: a new match entered the window"
-      },
-      {
-        "out": "Torku Konyaspor v Eyupspor, Away +2.00",
-        "in": "Watford v Bolton Wanderers, Away +1.00",
-        "reason": "new match in the window",
-        "text": "Replaces Torku Konyaspor v Eyupspor, Away +2.00: a new match entered the window"
-      },
-      {
-        "out": "Telstar v Willem II, Home +0.00",
-        "in": "Burnley v Stoke City, Home +1.00",
-        "reason": "new match in the window",
-        "text": "Replaces Telstar v Willem II, Home +0.00: a new match entered the window"
-      },
-      {
-        "out": "Bayern Munich v Werder Bremen, Home -1.00",
-        "in": "Bristol City v Cardiff City, Away +1.00",
-        "reason": "new match in the window",
-        "text": "Replaces Bayern Munich v Werder Bremen, Home -1.00: a new match entered the window"
-      }
-    ]
+    "drawn_utc": "2026-12-18T16:26:25.943558+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "changes": []
   }
 }

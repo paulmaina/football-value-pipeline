@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "ffdc6fe6a8a533aa79a5597c25a3372d831d51b0593ad286f6f8d8d56207d496",
-  "training_as_of_utc": "2026-12-18T16:25:17.201643+00:00",
+  "training_as_of_utc": "2026-12-18T22:15:58.971469+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9536910837238499,
-    "audit_candidate_poisson_score": 0.9341018942419023,
-    "audit_gain": 0.019589189481947655,
-    "audit_gain_lower95": 0.013495856023747069,
+    "audit_baseline_poisson_score": 0.9536933427525387,
+    "audit_candidate_poisson_score": 0.9341023114177344,
+    "audit_gain": 0.019591031334804332,
+    "audit_gain_lower95": 0.013499931740041644,
     "audit_baseline_briers": [
-      0.6714772195209368,
-      0.19172450853230463,
-      0.23267677636663997,
-      0.25640965235768814
+      0.6714796286386665,
+      0.1917242141256615,
+      0.23267809832204092,
+      0.25640729394429607
     ],
     "audit_candidate_briers": [
-      0.6604236587457972,
-      0.18915806588062517,
-      0.22725241007278943,
-      0.2528452587098279
+      0.6604249862525282,
+      0.18915785580331673,
+      0.22725278861535447,
+      0.2528436446616593
     ],
     "audit_brier_order": [
       "1x2",
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 2770.16732099998,
-  "base": 0.11908715794905138,
-  "home_adv": 0.2304976957420433,
-  "rho": -0.01591922089336431,
+  "objective": 2769.1933909315017,
+  "base": 0.11902888650602143,
+  "home_adv": 0.23046942793905703,
+  "rho": -0.01590081076978006,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -110,34 +110,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 12,
+  "live_odds_matched": 11,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 21,
+  "additional_event_odds_calls_used_before_this_league": 25,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 12,
+  "over_1_5_in_window_quote_fixtures": 11,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1642095560",
-      "event_id": "1642095560",
-      "home_team": "West Bromwich Albion",
-      "away_team": "Sheffield United",
-      "kickoff_utc": "2026-12-18T20:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1642131112",
       "event_id": "1642131112",
@@ -348,20 +329,20 @@
       "over_1_5_bookmakers": 1
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 12,
+  "additional_odds_in_window_linked_fixtures": 11,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 12,
+  "additional_event_odds_calls_this_league": 11,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 11,
+    "ANCHORED_ALTERNATE": 10,
     "ANCHORED_MAIN": 1
   },
-  "shot_features_applied_fixtures": 12,
+  "shot_features_applied_fixtures": 11,
   "goal_rate_features_used": {
-    "shot_features": 12
+    "shot_features": 11
   },
   "legacy_comparison_status": {
-    "None": 12
+    "None": 11
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
