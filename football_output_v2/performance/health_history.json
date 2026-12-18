@@ -59917,7 +59917,7 @@
         "share": 0.9797297297297297,
         "status": "OK",
         "window_days": 7,
-        "window_end_utc": "2026-12-18T07:07:32.807025+00:00",
+        "window_end_utc": "2026-12-18T11:41:47.967205+00:00",
         "with_close": 145
       },
       "closing_odds": {
@@ -59928,7 +59928,7 @@
             "mean_fair_close_ev": -0.019197941154740654,
             "mean_same_book_offered_price_clv": 0.019371207678824987,
             "missing_selections": 914,
-            "pending_selections": 7,
+            "pending_selections": 8,
             "positive_fair_close_ev": 11
           },
           "bet365": {
@@ -59936,7 +59936,7 @@
             "mean_fair_close_ev": null,
             "mean_same_book_offered_price_clv": null,
             "missing_selections": 951,
-            "pending_selections": 7,
+            "pending_selections": 8,
             "positive_fair_close_ev": 0
           },
           "pinnacle": {
@@ -59944,15 +59944,15 @@
             "mean_fair_close_ev": -0.017951304427226297,
             "mean_same_book_offered_price_clv": 0.0007181905927182049,
             "missing_selections": 469,
-            "pending_selections": 7,
+            "pending_selections": 8,
             "positive_fair_close_ev": 62
           }
         },
-        "frozen_selections": 958,
+        "frozen_selections": 959,
         "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
         "observations": 776,
         "rejected_files": [],
-        "reviewed_at_utc": "2026-12-18T07:07:32.807025+00:00",
+        "reviewed_at_utc": "2026-12-18T11:41:47.967205+00:00",
         "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
         "version": "local-closing-quotes-v4"
       },
@@ -60012,7 +60012,7 @@
           "with_close": 289
         },
         "message": "1074 of 1896 graded picks on the four lists have a real Pinnacle close (57%). 289 of 295 graded picks kicking off in the 7 days to 2026-12-18 have a real Pinnacle close (98%).",
-        "reviewed_at_utc": "2026-12-18T07:07:32.807025+00:00",
+        "reviewed_at_utc": "2026-12-18T11:41:47.967205+00:00",
         "status": "OK",
         "version": "clv-scoreboard-v2",
         "window_days": 7
@@ -60022,7 +60022,7 @@
         "coverage": "7.18.0",
         "numpy": "2.5.5",
         "pandas": "3.1.2",
-        "python": "3.14.10",
+        "python": "3.14.11",
         "python-dotenv": "1.2.4",
         "rapidfuzz": "4.0.1",
         "requests": "2.34.2",
@@ -60046,10 +60046,10 @@
       },
       "experiment_capture_counts": {},
       "forecast_freshness": {
-        "age_hours": 0.013628599444444445,
-        "generated_at_utc": "2026-12-18T07:06:43.744067+00:00",
+        "age_hours": 0.013646188333333333,
+        "generated_at_utc": "2026-12-18T11:40:58.840927+00:00",
         "status": "WITHIN_24_HOURS",
-        "upcoming_fixture_count": 71
+        "upcoming_fixture_count": 70
       },
       "line_history_coverage": {
         "expected": 52,
@@ -60060,7 +60060,7 @@
         "share": 0.0577,
         "status": "LINE HISTORY COVERAGE LOW",
         "window_days": 7,
-        "window_end_utc": "2026-12-18T07:07:32Z",
+        "window_end_utc": "2026-12-18T11:41:47Z",
         "windows": 4,
         "windows_detail": [
           {
@@ -60099,7 +60099,7 @@
         "unknown_kickoff_count": 0,
         "upcoming_kickoff_count": 7
       },
-      "reviewed_at_utc": "2026-12-18T07:07:32.807025+00:00",
+      "reviewed_at_utc": "2026-12-18T11:41:47.967205+00:00",
       "selection_policy_groups": {
         "48h-ah-price-edge-cagey-v28": {
           "brier": 0.219905,
@@ -60109,11 +60109,11 @@
           "half_wins": 48,
           "losses": 268,
           "no_loss_rate": 0.689455,
-          "pending": 12,
+          "pending": 13,
           "profit_per_unit_staked": -10.5732,
           "refunds": 18,
           "settled_with_odds": 863,
-          "total": 875,
+          "total": 876,
           "win_rate": 0.668598,
           "wins": 577
         },
@@ -60294,11 +60294,11 @@
         "half_wins": 50,
         "losses": 287,
         "no_loss_rate": 0.696617,
-        "pending": 12,
+        "pending": 13,
         "profit_per_unit_staked": -7.8582,
         "refunds": 21,
         "settled_with_odds": 946,
-        "total": 958,
+        "total": 959,
         "win_rate": 0.674419,
         "wins": 638
       },
@@ -60316,7 +60316,7 @@
             "usage": "supplementary_cached_observations"
           },
           "days_since_latest_result": 5,
-          "diagnostics_sha256": "b46eebcc8088dc26c0ba6e34065b8d42c11012cb43fbda4fcf56e4392eb634d0",
+          "diagnostics_sha256": "7ee00596a8acb2fef6793e9f9723322bd7aadee3070be5aaec114cbb113cd85e",
           "forecast_training_health": {
             "days_since_latest_result": 5,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60333,7 +60333,7 @@
             "status": "NOT_COLLECTED"
           },
           "days_since_latest_result": 5,
-          "diagnostics_sha256": "2f8e31107e5cb016d783965a8780631e1e7154b3b3012daaf0eeebc8b52e1d50",
+          "diagnostics_sha256": "a8e60f1c67055cb5c07a22eebd2dadffe4320a5dd2d958d137600a00eadd2e0f",
           "forecast_training_health": {
             "days_since_latest_result": 5,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60358,7 +60358,7 @@
             "usage": "supplementary_cached_observations"
           },
           "days_since_latest_result": 4,
-          "diagnostics_sha256": "736e78e8dfe927795a0fd1d97a3c0e96daf6e6fba8e7cd6c26460499c7990860",
+          "diagnostics_sha256": "1f7197ebd241bca481812d0925b6a1f67e25479efc3f48769a60b0c2e7bdc41b",
           "forecast_training_health": {
             "days_since_latest_result": 4,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60375,7 +60375,7 @@
             "status": "NOT_COLLECTED"
           },
           "days_since_latest_result": 5,
-          "diagnostics_sha256": "a9417dcf27850a73ad817849137d5b3614d7a2e7887eba19aa68ab88f7af822d",
+          "diagnostics_sha256": "518b91c5140198cf916f48fbbb67c94c712a353013e8a46b23b7a14b0a747030",
           "forecast_training_health": {
             "days_since_latest_result": 5,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60400,7 +60400,7 @@
             "usage": "supplementary_cached_observations"
           },
           "days_since_latest_result": 4,
-          "diagnostics_sha256": "69b177978f4114455d4b80c9e93423d9489e517dd2fe88b0d4af381e5bda1cb7",
+          "diagnostics_sha256": "1f1322d0d77d0a0396f6b8fc1b4c0ab54db93c80d0e6df4312bfb7ad8114c8e0",
           "forecast_training_health": {
             "days_since_latest_result": 4,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60425,7 +60425,7 @@
             "usage": "supplementary_cached_observations"
           },
           "days_since_latest_result": 5,
-          "diagnostics_sha256": "7c8a411f6e02c22314f5dca5ff3a7b543efeb58f1916add910756e3eec7b41ff",
+          "diagnostics_sha256": "120bf3d7d136e96a686677e386863a23fafccb721aed2bb1bbd4e01676202fe2",
           "forecast_training_health": {
             "days_since_latest_result": 5,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60442,7 +60442,7 @@
             "status": "NOT_COLLECTED"
           },
           "days_since_latest_result": 4,
-          "diagnostics_sha256": "7a7a8663ee05fcfad9801fede66f3a5b27b1cb7c442481e00afa5f71636316a6",
+          "diagnostics_sha256": "9d062b11407037dcd5de2f7cfaab2d201a3536f7693b868faec56f0b8ba17ec4",
           "forecast_training_health": {
             "days_since_latest_result": 4,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60467,7 +60467,7 @@
             "usage": "supplementary_cached_observations"
           },
           "days_since_latest_result": 4,
-          "diagnostics_sha256": "84db23e79a5dbe3354aeaf3ad837d0c5031f4367d44659e56462fa21e66dcf35",
+          "diagnostics_sha256": "73cbd59bd91b04617a01403f505a076d9ebfb57934731b35a45ca93ef9341ce9",
           "forecast_training_health": {
             "days_since_latest_result": 4,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60484,7 +60484,7 @@
             "status": "NOT_COLLECTED"
           },
           "days_since_latest_result": 4,
-          "diagnostics_sha256": "0da6f2b65ead0f996d3a1d9a18da8beaa2a662d868adbda820054a7f66b0133b",
+          "diagnostics_sha256": "aca6916a6f5e499ed069efeec78d04f6344947a7ba5ca4bb1ef226266022d2ff",
           "forecast_training_health": {
             "days_since_latest_result": 4,
             "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
@@ -60511,11 +60511,11 @@
           "current_source_health": {
             "added_matches": 0,
             "cache_hash_verified": true,
-            "checked_at_utc": "2026-12-18T07:05:20.081621+00:00",
+            "checked_at_utc": "2026-12-18T11:39:42.831925+00:00",
             "completed_matches": 108,
             "corrected_scores": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-            "download_age_hours": 0.03686816777777778,
+            "download_age_hours": 0.0347598,
             "download_status": "VERIFIED_LIVE",
             "latest_completed_date": "2026-12-09",
             "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -60530,11 +60530,11 @@
             "training_end": "2026-12-09"
           },
           "days_since_latest_result": 9,
-          "diagnostics_sha256": "2df9b9016ec7cc32e332ee1198e1941c263e950a2ee235c32e2fccee7fd6723d",
+          "diagnostics_sha256": "6f09e9ea1ab193c98fcfe7294262e188f9dbb2d9d4166cb79959063937a7e57d",
           "forecast_training_health": {
             "added_matches": 0,
             "cache_hash_verified": true,
-            "checked_at_utc": "2026-12-18T07:05:20.081621+00:00",
+            "checked_at_utc": "2026-12-18T11:39:42.831925+00:00",
             "completed_matches": 108,
             "corrected_scores": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
@@ -60573,10 +60573,10 @@
               }
             },
             "status": "VERIFIED_WITHIN_24_HOURS",
-            "verified_at_utc": "2026-12-18T07:07:32.807025+00:00"
+            "verified_at_utc": "2026-12-18T11:41:47.967205+00:00"
           },
           "days_since_latest_result": 8,
-          "diagnostics_sha256": "11e4a81c808b347ca69cc1bba345975aa19f6c3812d0082a98dc51738262b4a3",
+          "diagnostics_sha256": "be04f8d6c8957af4d0b307431f81ca61fc3f1dd00d02d43ada978a2343158e31",
           "forecast_training_health": {
             "official_source_health": {
               "2025": {
@@ -60742,11 +60742,11 @@
           "half_wins": 0,
           "losses": 3,
           "no_loss_rate": 0.727273,
-          "pending": 7,
+          "pending": 8,
           "profit_per_unit_staked": 0.2486,
           "refunds": 1,
           "settled_with_odds": 11,
-          "total": 18,
+          "total": 19,
           "win_rate": 0.636364,
           "wins": 7
         }

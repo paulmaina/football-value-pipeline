@@ -51,11 +51,11 @@
     "half_wins": 51,
     "losses": 120,
     "no_loss_rate": 0.770554,
-    "pending": 10,
+    "pending": 11,
     "profit_per_unit_staked": 16.9678,
     "refunds": 17,
     "settled_with_odds": 523,
-    "total": 533,
+    "total": 534,
     "win_rate": 0.73805,
     "wins": 386
   },
@@ -197,11 +197,11 @@
         "half_wins": 3,
         "losses": 23,
         "no_loss_rate": 0.744444,
-        "pending": 2,
+        "pending": 3,
         "profit_per_unit_staked": 10.4078,
         "refunds": 1,
         "settled_with_odds": 90,
-        "total": 92,
+        "total": 93,
         "win_rate": 0.733333,
         "wins": 66
       },
@@ -375,11 +375,11 @@
         "half_wins": 0,
         "losses": 3,
         "no_loss_rate": 0.85,
-        "pending": 0,
+        "pending": 1,
         "profit_per_unit_staked": 1.5309,
         "refunds": 5,
         "settled_with_odds": 20,
-        "total": 20,
+        "total": 21,
         "win_rate": 0.6,
         "wins": 12
       },
@@ -1273,11 +1273,11 @@
         "half_wins": 48,
         "losses": 268,
         "no_loss_rate": 0.689455,
-        "pending": 12,
+        "pending": 13,
         "profit_per_unit_staked": -10.5732,
         "refunds": 18,
         "settled_with_odds": 863,
-        "total": 875,
+        "total": 876,
         "win_rate": 0.668598,
         "wins": 577
       },
@@ -2675,6 +2675,22 @@
         "half_wins": 0,
         "losses": 0,
         "no_loss_rate": null,
+        "pending": 1,
+        "profit_per_unit_staked": null,
+        "refunds": 0,
+        "settled_with_odds": 0,
+        "total": 1,
+        "win_rate": null,
+        "wins": 0
+      },
+      "2026-12-18T11:40:58.840927+00:00": {
+        "brier": null,
+        "flat_stake_roi": null,
+        "graded": 0,
+        "half_losses": 0,
+        "half_wins": 0,
+        "losses": 0,
+        "no_loss_rate": null,
         "pending": 7,
         "profit_per_unit_staked": null,
         "refunds": 0,
@@ -2705,11 +2721,11 @@
         "half_wins": 50,
         "losses": 278,
         "no_loss_rate": 0.696838,
-        "pending": 12,
+        "pending": 13,
         "profit_per_unit_staked": -5.2482,
         "refunds": 21,
         "settled_with_odds": 917,
-        "total": 929,
+        "total": 930,
         "win_rate": 0.673937,
         "wins": 618
       }
@@ -2859,11 +2875,11 @@
         "half_wins": 0,
         "losses": 3,
         "no_loss_rate": 0.727273,
-        "pending": 7,
+        "pending": 8,
         "profit_per_unit_staked": 0.2486,
         "refunds": 1,
         "settled_with_odds": 11,
-        "total": 18,
+        "total": 19,
         "win_rate": 0.636364,
         "wins": 7
       }
@@ -3288,7 +3304,7 @@
       "2026-W51": {
         "clv_available": true,
         "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-        "fixtures_with_picks": 13,
+        "fixtures_with_picks": 14,
         "per_fixture": {
           "clv": {
             "independent_fixtures": 6,
@@ -3329,12 +3345,12 @@
             "t_stat": 0.08514418735318263
           }
         },
-        "picks": 18
+        "picks": 19
       }
     },
     "clv_available": true,
     "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-    "fixtures_with_picks": 533,
+    "fixtures_with_picks": 534,
     "per_fixture": {
       "clv": {
         "independent_fixtures": 310,
@@ -3375,16 +3391,16 @@
         "t_stat": -0.37830330359972936
       }
     },
-    "picks": 958
+    "picks": 959
   },
   "pending_reason_counts": {
-    "PENDING_KICKOFF_OR_FINAL_SCORE": 7,
+    "PENDING_KICKOFF_OR_FINAL_SCORE": 8,
     "UNVERIFIED_FIXTURE_OR_RESULT": 5
   },
   "prediction_1x2_multiclass_brier": 0.572531,
   "prediction_fixtures_graded": 748,
   "provider_errors": {},
-  "reviewed_at_utc": "2026-12-18T07:07:32Z",
+  "reviewed_at_utc": "2026-12-18T11:41:47Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
@@ -5301,6 +5317,22 @@
       "total": 7,
       "win_rate": null,
       "wins": 0
+    },
+    "2026-12-18T11:40:58.840927+00:00": {
+      "brier": null,
+      "flat_stake_roi": null,
+      "graded": 0,
+      "half_losses": 0,
+      "half_wins": 0,
+      "losses": 0,
+      "no_loss_rate": null,
+      "pending": 7,
+      "profit_per_unit_staked": null,
+      "refunds": 0,
+      "settled_with_odds": 0,
+      "total": 7,
+      "win_rate": null,
+      "wins": 0
     }
   },
   "run_provenance": {
@@ -5819,6 +5851,10 @@
     "2026-12-18T07:06:43.744067+00:00": {
       "first_snapshot_commit": "d2c3213283c3fdc88f6655b7de9d369344c96f81",
       "generated_at_utc": "2026-12-18T07:06:43.744067+00:00"
+    },
+    "2026-12-18T11:40:58.840927+00:00": {
+      "first_snapshot_commit": "088dc68b7dd4dca8fc261bd5795e0a719410e415",
+      "generated_at_utc": "2026-12-18T11:40:58.840927+00:00"
     }
   },
   "shortlist": {
@@ -5829,11 +5865,11 @@
     "half_wins": 50,
     "losses": 287,
     "no_loss_rate": 0.696617,
-    "pending": 12,
+    "pending": 13,
     "profit_per_unit_staked": -7.8582,
     "refunds": 21,
     "settled_with_odds": 946,
-    "total": 958,
+    "total": 959,
     "win_rate": 0.674419,
     "wins": 638
   },
@@ -5845,17 +5881,17 @@
     "half_wins": 156,
     "losses": 847,
     "no_loss_rate": 0.713173,
-    "pending": 26,
+    "pending": 33,
     "profit_per_unit_staked": 26.2392,
     "refunds": 71,
     "settled_with_odds": 2953,
-    "total": 2979,
+    "total": 2986,
     "win_rate": 0.68913,
     "wins": 2035
   },
   "source": "football-data.org v4 FINISHED regulation-time scorelines; Europa: corroborated Cornerflick / Fixture Download league-phase scores",
   "status": "PARTIALLY_GRADED",
-  "tracked_prediction_runs": 129,
+  "tracked_prediction_runs": 130,
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
-  "unique_shortlisted_fixtures": 533
+  "unique_shortlisted_fixtures": 534
 }
