@@ -12,10 +12,10 @@
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 380,
-      "domestic_records": 2761,
+      "domestic_records": 2832,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 72
+      "runs": 73
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -120,9 +120,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.6046511627906976,
-      "fixtures": 46,
+      "fixtures": 47,
       "graded": 43,
-      "picks": 63,
+      "picks": 64,
       "v4_predicted_home_win": 0.5592229155750778,
       "v5_predicted_home_win": 0.5671805053410345
     },
@@ -145,9 +145,9 @@
       },
       "Super Lig": {
         "actual_home_win": 0.7368421052631579,
-        "fixtures": 20,
+        "fixtures": 21,
         "graded": 19,
-        "picks": 29,
+        "picks": 30,
         "v4_predicted_home_win": 0.5814683252838077,
         "v5_predicted_home_win": 0.5934870956908608
       }
@@ -323,8 +323,8 @@
           "Asian Handicap Home +0.00"
         ],
         "picks": 1,
-        "v4_p_home": 0.6138552579437572,
-        "v5_p_home": 0.623296785760987
+        "v4_p_home": 0.613823942368109,
+        "v5_p_home": 0.6232669351452406
       },
       {
         "fixture": "SC Telstar v FC Zwolle",
@@ -550,8 +550,8 @@
           "Asian Handicap Home +0.00"
         ],
         "picks": 1,
-        "v4_p_home": 0.5643621374822807,
-        "v5_p_home": 0.5604144310738332
+        "v4_p_home": 0.5643727725634395,
+        "v5_p_home": 0.5604248219599935
       },
       {
         "fixture": "Basaksehir v Çorum FK",
@@ -566,6 +566,19 @@
         "picks": 2,
         "v4_p_home": 0.5544094744029388,
         "v5_p_home": 0.5655573359549193
+      },
+      {
+        "fixture": "Basaksehir v Erzurum BB",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-19T13:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.6813327129074235,
+        "v5_p_home": 0.6647076161169572
       },
       {
         "fixture": "Basaksehir v Fenerbahce",
