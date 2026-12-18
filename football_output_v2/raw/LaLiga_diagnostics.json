@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "195d79523a26d8f59f7232a9231628ed20359b6082a4e99b006f0e156fc3e31c",
-  "training_as_of_utc": "2026-12-17T13:07:44.496898+00:00",
+  "training_as_of_utc": "2026-12-18T07:04:59.522808+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 161,
     "bbs_added_results": 0,
@@ -35,7 +35,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-17",
+    "cutoff_date": "2026-12-18",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -56,8 +56,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2062,
-    "tune_start_date": "2025-12-18",
-    "audit_start_date": "2026-06-18",
+    "tune_start_date": "2025-12-19",
+    "audit_start_date": "2026-06-19",
     "training_shot_matches": 1681,
     "tuning_matches": 219,
     "audit_matches": 151,
@@ -65,21 +65,21 @@
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7673390199953938,
-    "audit_candidate_poisson_score": 0.7722437637878121,
-    "audit_gain": -0.004904743792418342,
-    "audit_gain_lower95": -0.014333734969537621,
+    "audit_baseline_poisson_score": 0.767304280176799,
+    "audit_candidate_poisson_score": 0.7722259168014343,
+    "audit_gain": -0.004921636624635295,
+    "audit_gain_lower95": -0.014355356174192889,
     "audit_baseline_briers": [
-      0.5641181560003451,
-      0.17121463199238188,
-      0.21051153040893258,
-      0.2490737972887017
+      0.5641256255346615,
+      0.17120234795013223,
+      0.21050209488557278,
+      0.24904546425565685
     ],
     "audit_candidate_briers": [
-      0.5710729854872874,
-      0.16910059216553605,
-      0.21148389624236202,
-      0.24620736436587623
+      0.571085813173234,
+      0.1690896855573544,
+      0.2114777540551734,
+      0.24617918136672545
     ],
     "audit_brier_order": [
       "1x2",
@@ -95,10 +95,10 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1897.2399818550239,
-  "base": 0.11739936119525318,
-  "home_adv": 0.2517318529448684,
-  "rho": -0.04226626233175526,
+  "objective": 1895.191870441775,
+  "base": 0.11742847107089285,
+  "home_adv": 0.25169332061839683,
+  "rho": -0.04221145120866246,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -116,7 +116,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-14",
-    "days_since_latest_result": 3,
+    "days_since_latest_result": 4,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -126,7 +126,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 5,
+  "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -199,6 +199,58 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641832771",
+      "event_id": "1641832771",
+      "home_team": "Celta Vigo",
+      "away_team": "Atletico Madrid",
+      "kickoff_utc": "2026-12-20T15:15:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641836155",
+      "event_id": "1641836155",
+      "home_team": "Alaves",
+      "away_team": "Elche",
+      "kickoff_utc": "2026-12-20T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641797940",
+      "event_id": "1641797940",
+      "home_team": "Getafe",
+      "away_team": "Levante",
+      "kickoff_utc": "2026-12-20T17:30:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641837542",
+      "event_id": "1641837542",
+      "home_team": "Deportivo La Coruna",
+      "away_team": "Real Madrid",
+      "kickoff_utc": "2026-12-20T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -206,14 +258,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 5
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 7,
+    "ANCHORED_MAIN": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 5
+    "none": 9
   },
   "legacy_comparison_status": {
-    "None": 5
+    "None": 9
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

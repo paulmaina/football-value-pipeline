@@ -1,19 +1,19 @@
 {
   "version": "lucky-picks-v7",
   "status": "display only: one set of up to six picks per betting round, drawn as lucky-picks-v6 with one seed for the whole set, locked from its first kickoff until its last match has finished; the master is unchanged",
-  "generated_at_utc": "2026-12-17T13:09:21.027972+00:00",
-  "master_version": null,
-  "seed": null,
+  "generated_at_utc": "2026-12-18T07:06:43.744067+00:00",
+  "master_version": "master-asian-handicap-only-v1-live-v20",
+  "seed": "5f3c225f4a33cc0c7b14d7c25ac60253208323370d612b4f0b7cacc2a09a96a5",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
   "picks_wanted": {
     "asian_handicap": 6
   },
-  "master_picks": 0,
+  "master_picks": 7,
   "master_picks_by_group": {
-    "asian_handicap": 0,
+    "asian_handicap": 7,
     "other": 0
   },
-  "drawn": 0,
+  "drawn": 6,
   "filled_from_other_group": 0,
   "weights": {
     "facts_for": [
@@ -22,15 +22,152 @@
     ],
     "per_fact": 1
   },
-  "picks": [],
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 6.0,
+      "kickoff_utc": "2026-12-18T17:30:00+00:00",
+      "league": "Serie A",
+      "home_team": "Frosinone",
+      "away_team": "Lazio",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.4444,
+      "weight": 0.717499735,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.717499735,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7174997352609237,
+      "research_no_loss": 0.765301081206108,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus"
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-18T17:00:00+00:00",
+      "league": "Super Lig",
+      "home_team": "Kasimpasa SK",
+      "away_team": "Fenerbahce",
+      "market": "Asian Handicap Home +2.00",
+      "offered_decimal_odds": 1.3774,
+      "weight": 1.509808328,
+      "facts_for": [
+        "referee"
+      ],
+      "tier": "both agree",
+      "score": 0.754904164,
+      "taken_from": "master",
+      "cagey_no_loss": 0.754904164427525,
+      "research_no_loss": 0.8292287397595832,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus"
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 1.0,
+      "kickoff_utc": "2026-12-18T17:00:00+00:00",
+      "league": "Super Lig",
+      "home_team": "Amed SK",
+      "away_team": "Goztepe",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2933,
+      "weight": 1.61868481,
+      "facts_for": [
+        "referee"
+      ],
+      "tier": "cagey-backed",
+      "score": 0.809342405,
+      "taken_from": "master",
+      "cagey_no_loss": 0.809342405271243,
+      "research_no_loss": 0.6707832741845174,
+      "line_group": "plus",
+      "draw_group": "Tier 2 plus"
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 3.0,
+      "kickoff_utc": "2026-12-18T20:00:00+00:00",
+      "league": "Championship",
+      "home_team": "West Bromwich Albion",
+      "away_team": "Sheffield United",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.3571,
+      "weight": 0.794403661,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.794403661,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7944036610330103,
+      "research_no_loss": 0.7388648243171086,
+      "line_group": "plus",
+      "draw_group": "Tier 2 plus"
+    },
+    {
+      "draw_order": 5,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-18T19:00:00+00:00",
+      "league": "Eredivisie",
+      "home_team": "Telstar",
+      "away_team": "Willem II",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.3344,
+      "weight": 0.794949541,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.794949541,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7949495414986427,
+      "research_no_loss": 0.823889742200612,
+      "line_group": "other",
+      "draw_group": "Tier 1 other"
+    },
+    {
+      "draw_order": 6,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-18T19:30:00+00:00",
+      "league": "Bundesliga",
+      "home_team": "Bayern Munich",
+      "away_team": "Werder Bremen",
+      "market": "Asian Handicap Home -1.00",
+      "offered_decimal_odds": 1.4651,
+      "weight": 0.736263249,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.736263249,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7362632491212031,
+      "research_no_loss": 0.796842443675782,
+      "line_group": "other",
+      "draw_group": "Tier 1 other"
+    }
+  ],
   "tiers": {
     "min_research_no_loss": 0.7,
     "max_points_below_cagey": 8,
     "max_weight_ratio": 3,
     "min_outside_market_no_loss": 0.75,
     "master": {
-      "both agree": 0,
-      "cagey-backed": 0,
+      "both agree": 4,
+      "cagey-backed": 3,
       "research fill": 0
     },
     "outside_the_master": {
@@ -39,17 +176,17 @@
       "research fill": 0
     },
     "drawn": {
-      "both agree": 0,
-      "cagey-backed": 0,
+      "both agree": 4,
+      "cagey-backed": 2,
       "research fill": 0
     },
     "drawn_outside_the_master": 0,
     "draw_groups": {
       "master": {
-        "Tier 1 plus": 0,
-        "Tier 2 plus": 0,
-        "Tier 1 other": 0,
-        "Tier 2 other": 0,
+        "Tier 1 plus": 2,
+        "Tier 2 plus": 2,
+        "Tier 1 other": 2,
+        "Tier 2 other": 1,
         "Tier 3 plus": 0,
         "Tier 3 other": 0
       },
@@ -62,9 +199,9 @@
         "Tier 3 other": 0
       },
       "drawn": {
-        "Tier 1 plus": 0,
-        "Tier 2 plus": 0,
-        "Tier 1 other": 0,
+        "Tier 1 plus": 2,
+        "Tier 2 plus": 2,
+        "Tier 1 other": 2,
         "Tier 2 other": 0,
         "Tier 3 plus": 0,
         "Tier 3 other": 0
@@ -72,29 +209,37 @@
     },
     "line_groups": {
       "master": {
-        "plus": 0,
-        "other": 0
+        "plus": 4,
+        "other": 3
       },
       "outside_the_master": {
         "plus": 0,
         "other": 0
       },
       "drawn": {
-        "plus": 0,
-        "other": 0
+        "plus": 4,
+        "other": 2
       }
     },
-    "qualifying_picks": 0,
-    "short": true,
-    "short_reason": "only 0 qualifying picks across all lists in this run"
+    "qualifying_picks": 7,
+    "short": false,
+    "short_reason": null
   },
   "lucky_set": {
-    "generated_at_utc": "2026-12-17T13:09:21.027972+00:00",
-    "status": "empty",
-    "drawn_utc": "2026-12-17T13:09:21.027972+00:00",
+    "generated_at_utc": "2026-12-18T07:06:43.744067+00:00",
+    "status": "open",
+    "drawn_utc": "2026-12-18T07:06:43.744067+00:00",
     "flags": {},
     "changed_since_utc": null,
-    "set": null,
+    "set": {
+      "start_utc": "2026-12-18T07:06:43.744067+00:00",
+      "seed_date_eat": "2026-12-18",
+      "master_version": "master-asian-handicap-only-v1-live-v20",
+      "seed": "5f3c225f4a33cc0c7b14d7c25ac60253208323370d612b4f0b7cacc2a09a96a5",
+      "first_kickoff_utc": "2026-12-18T17:00:00+00:00",
+      "locks_utc": "2026-12-18T16:40:00+00:00",
+      "ends_utc": "2026-12-18T22:15:00+00:00"
+    },
     "changes": []
   }
 }

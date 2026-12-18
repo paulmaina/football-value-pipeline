@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "ffdc6fe6a8a533aa79a5597c25a3372d831d51b0593ad286f6f8d8d56207d496",
-  "training_as_of_utc": "2026-12-17T13:08:19.970355+00:00",
+  "training_as_of_utc": "2026-12-18T07:05:33.223338+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "VALIDATED",
-    "cutoff_date": "2026-12-17",
+    "cutoff_date": "2026-12-18",
     "selected_weight": 0.3,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -44,8 +44,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 3011,
-    "tune_start_date": "2025-12-18",
-    "audit_start_date": "2026-06-18",
+    "tune_start_date": "2025-12-19",
+    "audit_start_date": "2026-06-19",
     "training_shot_matches": 2457,
     "tuning_matches": 302,
     "audit_matches": 233,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9536950194052927,
-    "audit_candidate_poisson_score": 0.9341051002477302,
-    "audit_gain": 0.019589919157562474,
-    "audit_gain_lower95": 0.013497030001964186,
+    "audit_baseline_poisson_score": 0.9536910837238499,
+    "audit_candidate_poisson_score": 0.9341018942419023,
+    "audit_gain": 0.019589189481947655,
+    "audit_gain_lower95": 0.013495856023747069,
     "audit_baseline_briers": [
-      0.6714792057003376,
-      0.19172661814883957,
-      0.232672413254105,
-      0.2564142533547254
+      0.6714772195209368,
+      0.19172450853230463,
+      0.23267677636663997,
+      0.25640965235768814
     ],
     "audit_candidate_briers": [
-      0.6604264963537487,
-      0.1891599194763112,
-      0.22724932603780076,
-      0.2528492125025888
+      0.6604236587457972,
+      0.18915806588062517,
+      0.22725241007278943,
+      0.2528452587098279
     ],
     "audit_brier_order": [
       "1x2",
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 2774.7179377814805,
-  "base": 0.1190007141874613,
-  "home_adv": 0.230490537665358,
-  "rho": -0.015885636676034293,
+  "objective": 2771.7224999406403,
+  "base": 0.11908713021938969,
+  "home_adv": 0.23049499405688467,
+  "rho": -0.015958704203670262,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -100,7 +100,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-13",
-    "days_since_latest_result": 4,
+    "days_since_latest_result": 5,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -113,10 +113,10 @@
   "live_odds_matched": 12,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 0,
+  "additional_event_odds_calls_used_before_this_league": 6,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 0,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
@@ -125,12 +125,18 @@
       "home_team": "West Bromwich Albion",
       "away_team": "Sheffield United",
       "kickoff_utc": "2026-12-18T20:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1642131112",
@@ -276,13 +282,14 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 0,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 11,
-    "ANCHORED_MAIN": 1
+    "ANCHORED_ALTERNATE": 1,
+    "ANCHORED_MAIN": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 9
   },
   "shot_features_applied_fixtures": 12,
   "goal_rate_features_used": {
