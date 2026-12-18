@@ -11,11 +11,11 @@
     "d_pow2_minus_d_log_loss": 0.0027135256693936603,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 357,
-      "domestic_records": 2620,
+      "domestic_fixtures": 380,
+      "domestic_records": 2691,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 70
+      "runs": 71
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -120,18 +120,18 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.6046511627906976,
-      "fixtures": 44,
+      "fixtures": 46,
       "graded": 43,
-      "picks": 61,
+      "picks": 63,
       "v4_predicted_home_win": 0.5592229155750778,
       "v5_predicted_home_win": 0.5671805053410345
     },
     "by_league": {
       "Eredivisie": {
         "actual_home_win": 0.5,
-        "fixtures": 15,
+        "fixtures": 16,
         "graded": 14,
-        "picks": 19,
+        "picks": 20,
         "v4_predicted_home_win": 0.5679281848019523,
         "v5_predicted_home_win": 0.576090474714953
       },
@@ -145,9 +145,9 @@
       },
       "Super Lig": {
         "actual_home_win": 0.7368421052631579,
-        "fixtures": 19,
+        "fixtures": 20,
         "graded": 19,
-        "picks": 28,
+        "picks": 29,
         "v4_predicted_home_win": 0.5814683252838077,
         "v5_predicted_home_win": 0.5934870956908608
       }
@@ -312,6 +312,19 @@
         "picks": 1,
         "v4_p_home": 0.7579086741348449,
         "v5_p_home": 0.7757542044913939
+      },
+      {
+        "fixture": "Telstar v Willem II",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-18T19:00:00+00:00",
+        "league": "Eredivisie",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.6138392579350396,
+        "v5_p_home": 0.6232822436741572
       },
       {
         "fixture": "SC Telstar v FC Zwolle",
@@ -526,6 +539,19 @@
         "picks": 2,
         "v4_p_home": 0.7504549550685575,
         "v5_p_home": 0.7669838840165893
+      },
+      {
+        "fixture": "Amed SK v Goztepe",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-18T17:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.5643621374822807,
+        "v5_p_home": 0.5604144310738332
       },
       {
         "fixture": "Basaksehir v Çorum FK",

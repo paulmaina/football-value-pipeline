@@ -1,6 +1,6 @@
 # Eredivisie — football model report
 
-Fixtures in this report: **5**.
+Fixtures in this report: **9**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -29,29 +29,61 @@ Fixtures in this report: **5**.
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Telstar -0.75 | 1.97 | 65.4% | 55.1% |
-| Willem II +0.75 | 1.90 | 46.1% | 44.9% |
+| Telstar -1.75 | 3.70 | 47.3% | 30.7% |
+| Telstar -1.50 | 3.00 | 47.3% | 30.7% |
+| Telstar -1.25 | 2.67 | 47.3% | 30.7% |
+| Telstar -1.00 | 2.33 | 65.4% | 55.1% |
+| Telstar -0.75 | 1.98 | 65.4% | 55.1% |
+| Telstar -0.50 | 1.76 | 65.4% | 55.1% |
+| Telstar -0.25 | 1.55 | 65.4% | 55.1% |
+| Telstar +0.00 | 1.33 | 82.4% | 79.5% |
+| Telstar +0.25 | 1.27 | 81.0% | 79.5% |
+| Willem II -0.25 | 4.02 | 26.2% | 20.5% |
+| Willem II +0.00 | 3.49 | 46.7% | 44.9% |
+| Willem II +0.25 | 2.59 | 46.1% | 44.9% |
+| Willem II +0.50 | 2.16 | 46.1% | 44.9% |
+| Willem II +0.75 | 1.93 | 46.1% | 44.9% |
+| Willem II +1.00 | 1.67 | 63.6% | 69.3% |
+| Willem II +1.25 | 1.52 | 63.6% | 69.3% |
+| Willem II +1.50 | 1.42 | 63.6% | 69.3% |
+| Willem II +1.75 | 1.31 | 63.6% | 69.3% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
+- **Value shortlist:** yes: Asian Handicap Home +0.00 @ 1.33
+- **Cagey tier:** yes: Asian Handicap Home +0.00 @ 1.33 (safe, below fair price)
+- **Master shortlist:** yes: rank 2 (safe), Asian Handicap Home +0.00 @ 1.33
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Home -0.75 | 1.97 | 65.4% | 55.1% | +10.3 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Away +0.75 | 1.90 | 46.1% | 44.9% | +1.2 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| **best** Asian Handicap Home +0.00 | 1.33 | 82.4% | 79.5% | +2.9 | both agree (gap within ±4 points) | safe, below fair price | both agree | eligible |
+| Asian Handicap Home +0.25 | 1.27 | 81.0% | 79.5% | +1.5 | both agree (gap within ±4 points) | safe, fair price | both agree | eligible |
+| Asian Handicap Away +1.00 | 1.67 | 63.6% | 69.3% | -5.7 | research too pessimistic | in between, fair price | none | eligible |
+| Asian Handicap Away +1.25 | 1.52 | 63.6% | 69.3% | -5.7 | research too pessimistic | in between, fair price | none | eligible |
+| Asian Handicap Away +1.50 | 1.42 | 63.6% | 69.3% | -5.7 | research too pessimistic | in between, fair price | none | eligible |
+| Asian Handicap Away +1.75 | 1.31 | 63.6% | 69.3% | -5.7 | research too pessimistic | in between, fair price | none | eligible |
+| Asian Handicap Home -0.75 | 1.98 | 65.4% | 55.1% | +10.3 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Home -1.00 | 2.33 | 65.4% | 55.1% | +10.3 | research too optimistic | in between, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -0.25 | 1.55 | 65.4% | 55.1% | +10.3 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Home -0.50 | 1.76 | 65.4% | 55.1% | +10.3 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Away +0.00 | 3.49 | 46.7% | 44.9% | +1.8 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +0.25 | 2.59 | 46.1% | 44.9% | +1.2 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +0.50 | 2.16 | 46.1% | 44.9% | +1.2 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +0.75 | 1.93 | 46.1% | 44.9% | +1.2 | both agree (gap within ±4 points) | risky, fair price | none | eligible |
+| Asian Handicap Home -1.25 | 2.67 | 47.3% | 30.7% | +16.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -1.50 | 3.00 | 47.3% | 30.7% | +16.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -1.75 | 3.70 | 47.3% | 30.7% | +16.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away -0.25 | 4.02 | 26.2% | 20.5% | +5.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 
-_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+_Best offer: master pick (rank 2, safe). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (18 lines checked)._
 
 
 ---
@@ -69,8 +101,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Excelsior +0.75 | 1.89 | 44.4% | 44.9% |
-| AZ Alkmaar -0.75 | 1.96 | 67.0% | 55.1% |
+| Excelsior +0.75 | 1.85 | 44.4% | 46.0% |
+| AZ Alkmaar -0.75 | 2.02 | 67.0% | 54.0% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -84,8 +116,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Away -0.75 | 1.96 | 67.0% | 55.1% | +11.9 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Home +0.75 | 1.89 | 44.4% | 44.9% | -0.5 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away -0.75 | 2.02 | 67.0% | 54.0% | +13.0 | research too optimistic | in between, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home +0.75 | 1.85 | 44.4% | 46.0% | -1.6 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -149,8 +181,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Fortuna Sittard +0.00 | 1.96 | 65.5% | 62.6% |
-| Sparta Rotterdam +0.00 | 1.89 | 66.5% | 63.8% |
+| Fortuna Sittard +0.00 | 1.97 | 65.5% | 62.6% |
+| Sparta Rotterdam +0.00 | 1.90 | 66.5% | 63.8% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -164,8 +196,88 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Away +0.00 | 1.89 | 66.5% | 63.8% | +2.7 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Home +0.00 | 1.96 | 65.5% | 62.6% | +2.9 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +0.00 | 1.90 | 66.5% | 63.8% | +2.7 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home +0.00 | 1.97 | 65.5% | 62.6% | +2.9 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-20 — Feyenoord vs FC Twente Enschede
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Feyenoord -0.25 | 1.90 | 48.5% | 44.6% |
+| FC Twente Enschede +0.25 | 1.95 | 62.5% | 55.4% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +0.25 | 1.95 | 62.5% | 55.4% | +7.1 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -0.25 | 1.90 | 48.5% | 44.6% | +3.9 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-20 — Go Ahead Eagles vs Ajax
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Go Ahead Eagles +1.00 | 1.88 | 74.0% | 61.1% |
+| Ajax -1.00 | 1.98 | 52.6% | 60.2% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home +1.00 | 1.88 | 74.0% | 61.1% | +12.9 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away -1.00 | 1.98 | 52.6% | 60.2% | -7.6 | research too pessimistic | in between, fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -189,8 +301,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| NEC Nijmegen -1.25 | 1.93 | 48.7% | 44.7% |
-| ADO Den Haag +1.25 | 1.92 | 62.3% | 55.3% |
+| NEC Nijmegen -1.25 | 1.95 | 49.3% | 44.4% |
+| ADO Den Haag +1.25 | 1.90 | 61.8% | 55.6% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -204,8 +316,88 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Away +1.25 | 1.92 | 62.3% | 55.3% | +7.0 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Home -1.25 | 1.93 | 48.7% | 44.7% | +4.0 | research too optimistic | risky, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +1.25 | 1.90 | 61.8% | 55.6% | +6.2 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -1.25 | 1.95 | 49.3% | 44.4% | +4.9 | research too optimistic | risky, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-20 — PSV vs FC Zwolle
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| PSV -2.50 | 1.92 | 47.0% | 49.5% |
+| FC Zwolle +2.50 | 1.92 | 63.9% | 50.5% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +2.50 | 1.92 | 63.9% | 50.5% | +13.3 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -2.50 | 1.92 | 47.0% | 49.5% | -2.5 | both agree (gap within ±4 points) | risky, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+
+### Safest Asian handicap (cagey tier)
+
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
+
+
+---
+
+## 2026-12-20 — SC Cambuur vs Groningen
+
+**Fixture source:** The Odds API
+
+### The two views
+
+- **Research:** research v5, A2
+- **Cagey:** cagey D_pow2 (fit B)
+
+### No-loss on the quoted Pinnacle Asian handicap lines
+
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| SC Cambuur +0.00 | 1.98 | 62.3% | 61.6% |
+| Groningen +0.00 | 1.88 | 66.9% | 63.8% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
+
+### On the lists
+
+- **Value shortlist:** no
+- **Cagey tier:** no
+- **Master shortlist:** no
+
+### The master's verdict on every Pinnacle Asian handicap offer
+
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +0.00 | 1.88 | 66.9% | 63.8% | +3.1 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home +0.00 | 1.98 | 62.3% | 61.6% | +0.7 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
