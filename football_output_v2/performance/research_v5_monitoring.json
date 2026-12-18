@@ -1,32 +1,33 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 241,
+      "matches_scored": 243,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
+      "not_replayed:rebuilt D_pow2 differs from the frozen run": 2,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0027135256693936603,
+    "d_pow2_minus_d_log_loss": 0.0026514764533929346,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 380,
-      "domestic_records": 2832,
+      "domestic_fixtures": 385,
+      "domestic_records": 2901,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 73
+      "runs": 74
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -0.00026057019825398333,
-      0.006796195080019442
+      -0.000495829713825032,
+      0.006193341487795499
     ],
     "log_loss": {
-      "D": 0.9099264100164047,
-      "D_pow2": 0.9126399356857985
+      "D": 0.9094018622546618,
+      "D_pow2": 0.9120533387080547
     },
-    "matches": 241,
+    "matches": 243,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 5
@@ -40,19 +41,19 @@
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 0.4639165209739131,
-              "home": 0.27625121856384355
+              "away": 0.46391652097391334,
+              "home": 0.27625121856384344
             },
             "CE3n": {
               "away": 0.4572935016118095,
-              "home": 0.41809583567830777
+              "home": 0.4180958356783078
             }
           }
         },
         "ce3n_minus_ce_log_loss": -0.04766456187895104,
         "interval_95": [
-          -0.10523148978926776,
-          0.009902366031365677
+          -0.10523148978926773,
+          0.009902366031365671
         ],
         "matches": 36,
         "warning": false,
@@ -70,7 +71,7 @@
             },
             "CE3n": {
               "away": 0.9860707779092723,
-              "home": 0.4900231910284007
+              "home": 0.49002319102840075
             }
           }
         },
@@ -91,7 +92,7 @@
       "slopes": {
         "CE": {
           "away": 0.7352393918160667,
-          "home": 0.40414912483117155
+          "home": 0.40414912483117144
         },
         "CE3n": {
           "away": 0.7539527511569188,
@@ -99,14 +100,14 @@
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.022111457942316202,
+    "ce3n_minus_ce_log_loss": -0.0221114579423162,
     "coverage": {
       "matches_scored": 72
     },
     "eligible": false,
     "interval_95": [
-      -0.05431836744005905,
-      0.010095451555426646
+      -0.054318367440059044,
+      0.010095451555426642
     ],
     "log_loss": {
       "CE": 1.0501033727471245,
@@ -119,27 +120,27 @@
   },
   "home_favourites": {
     "all": {
-      "actual_home_win": 0.6046511627906976,
-      "fixtures": 47,
-      "graded": 43,
-      "picks": 64,
-      "v4_predicted_home_win": 0.5592229155750778,
-      "v5_predicted_home_win": 0.5671805053410345
+      "actual_home_win": 0.6136363636363636,
+      "fixtures": 48,
+      "graded": 44,
+      "picks": 65,
+      "v4_predicted_home_win": 0.5604638480021921,
+      "v5_predicted_home_win": 0.5684551969274937
     },
     "by_league": {
       "Eredivisie": {
-        "actual_home_win": 0.5,
+        "actual_home_win": 0.5333333333333333,
         "fixtures": 16,
-        "graded": 14,
+        "graded": 15,
         "picks": 20,
-        "v4_predicted_home_win": 0.5679281848019523,
-        "v5_predicted_home_win": 0.576090474714953
+        "v4_predicted_home_win": 0.5709879019730294,
+        "v5_predicted_home_win": 0.5792355720769721
       },
       "Primeira Liga": {
         "actual_home_win": 0.5,
-        "fixtures": 10,
+        "fixtures": 11,
         "graded": 10,
-        "picks": 14,
+        "picks": 15,
         "v4_predicted_home_win": 0.504769260210867,
         "v5_predicted_home_win": 0.5047240265528787
       },
@@ -315,8 +316,8 @@
       },
       {
         "fixture": "Telstar v Willem II",
-        "graded": false,
-        "home_won": null,
+        "graded": true,
+        "home_won": true,
         "kickoff_utc": "2026-12-18T19:00:00+00:00",
         "league": "Eredivisie",
         "markets": [
@@ -403,6 +404,19 @@
         "picks": 1,
         "v4_p_home": 0.4066250758141985,
         "v5_p_home": 0.4049506561671965
+      },
+      {
+        "fixture": "Arouca v Casa Pia",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-19T20:30:00+00:00",
+        "league": "Primeira Liga",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.46550891790646537,
+        "v5_p_home": 0.47074136931099936
       },
       {
         "fixture": "Arouca v Rio Ave",
@@ -577,8 +591,8 @@
           "Asian Handicap Home +0.00"
         ],
         "picks": 1,
-        "v4_p_home": 0.6813327129074235,
-        "v5_p_home": 0.6647076161169572
+        "v4_p_home": 0.6813416320400908,
+        "v5_p_home": 0.6647156349646174
       },
       {
         "fixture": "Basaksehir v Fenerbahce",
@@ -790,24 +804,24 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 294,
+      "matches_scored": 298,
       "no_in_scope_ah_offer": 5,
       "offer_excluded:older than 24h before kickoff": 16,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
     },
     "eligible": true,
     "interval_95": [
-      -0.002404911318184422,
-      0.013130427122561785
+      -0.0028912653773693585,
+      0.013116149291739427
     ],
     "log_loss": {
-      "v4": 0.9370253683580407,
-      "v5": 0.9414399475742454
+      "v4": 0.9373052486347914,
+      "v5": 0.941415307156831
     },
-    "matches": 294,
+    "matches": 298,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.004414579216204704,
+    "v5_minus_v4_log_loss": 0.004110058522039636,
     "weeks": 5
   },
   "ucl_live_check": {
