@@ -168,7 +168,8 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
 
 
 def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False, ratio: bool = False,
-                 fotmob: bool = False, view: bool = False, research_fill: bool = False) -> List[str]:
+                 fotmob: bool = False, view: bool = False, research_fill: bool = False,
+                 home_preference: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
     decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
@@ -178,7 +179,9 @@ def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = Fal
     the heads-up inputs include the FotMob facts (Phase 10 step 5, since 7 Dec 2026): master_heads_up.FOTMOB_COLUMNS
     last. `view`: the decision rows were priced through the research view (C6S2 everywhere, 9 Dec 2026):
     master_reconciliation.VIEW_COLUMNS after the rule's (and the ratio's) columns. `research_fill`: the run recorded
-    the research-fill floor (since 15 Dec 2026): master_reconciliation.RESEARCH_FILL_COLUMN last of all."""
+    the research-fill floor (since 15 Dec 2026): master_reconciliation.RESEARCH_FILL_COLUMN last. `home_preference`:
+    the run recorded the home preference (since 19 Dec 2026): master_reconciliation.HOME_PREFERENCE_COLUMNS last of
+    all."""
     import master_reconciliation as mr
     import master_inspection
     import master_heads_up
@@ -186,7 +189,8 @@ def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = Fal
             + (list(master_heads_up.COLUMNS) if heads_up else [])
             + (list(master_heads_up.ABSENCE_COLUMNS) if heads_up and absences else [])
             + (list(master_heads_up.FOTMOB_COLUMNS) if heads_up and fotmob else [])
-            + ([mr.RESEARCH_FILL_COLUMN] if research_fill else []))
+            + ([mr.RESEARCH_FILL_COLUMN] if research_fill else [])
+            + (list(mr.HOME_PREFERENCE_COLUMNS) if home_preference else []))
 
 
 def _renamed(value):
@@ -286,6 +290,49 @@ def recorded_research_fill(info: Optional[Mapping]) -> Optional[float]:
     """The research-fill floor a run recorded in its master summary (research_fill), or None: the run ran without it."""
     section = (info or {}).get('research_fill')
     return None if not section else float(section['min_market_no_loss'])
+
+
+def home_preference(config: Optional[Mapping] = None) -> Optional[float]:
+    """The live home preference (master_shortlist_config.json home_preference.max_no_loss_behind; Paul, 19 Dec 2026):
+    a home-side pick goes ahead of an away-side one whose market no-loss is at most this much higher
+    (master_reconciliation.select). None (null or no block): no preference, the master exactly as before (the
+    rollback)."""
+    block = (load_config() if config is None else config).get('home_preference')
+    if block is None:
+        return None
+    if not isinstance(block, dict) or 'max_no_loss_behind' not in block:
+        raise ValueError('master_shortlist_config.json: home_preference needs max_no_loss_behind (a number, or null)')
+    margin = block['max_no_loss_behind']
+    if margin is None:
+        return None
+    if isinstance(margin, bool) or not isinstance(margin, (int, float)) or not 0 <= float(margin) < 1:
+        raise ValueError('master_shortlist_config.json: home_preference.max_no_loss_behind must be from 0 to below 1')
+    return float(margin)
+
+
+_HOME_SCOPE: List[Optional[float]] = []
+
+
+@contextlib.contextmanager
+def home_preference_scope(margin: Optional[float]):
+    """Replays through refresh(): the home preference a run recorded (recorded_home_preference; None: none) in place
+    of the live config's."""
+    _HOME_SCOPE.append(margin)
+    try:
+        yield
+    finally:
+        _HOME_SCOPE.pop()
+
+
+def live_home_preference() -> Optional[float]:
+    """The home preference the live master applies: a replay's home_preference_scope, else the live config's."""
+    return _HOME_SCOPE[-1] if _HOME_SCOPE else home_preference()
+
+
+def recorded_home_preference(info: Optional[Mapping]) -> Optional[float]:
+    """The home preference a run recorded in its master summary (home_preference), or None: the run ran without it."""
+    section = (info or {}).get('home_preference')
+    return None if not section else float(section['max_no_loss_behind'])
 
 
 def recorded_ratio(info: Optional[Mapping]) -> Optional[dict]:
@@ -633,7 +680,8 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
                           all(c in expected.columns for c in mr.RATIO_COLUMNS),
                           all(c in expected.columns for c in master_heads_up.FOTMOB_COLUMNS),
                           all(c in expected.columns for c in mr.VIEW_COLUMNS),
-                          mr.RESEARCH_FILL_COLUMN in expected.columns)
+                          mr.RESEARCH_FILL_COLUMN in expected.columns,
+                          all(c in expected.columns for c in mr.HOME_PREFERENCE_COLUMNS))
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -706,7 +754,7 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
              predictions: Optional[pd.DataFrame] = None, cagey_model_version: Optional[str] = None,
              cagey: Optional[Mapping] = None, *, version: str = VERSION_NEW_LIVE, status: str = LIVE_STATUS,
              note: str = LIVE_NOTE, ratio: Optional[Mapping] = None, ah_only: bool = False,
-             research_fill: Optional[float] = None):
+             research_fill: Optional[float] = None, home: Optional[float] = None):
     """The live master under the release: (frame, summary). Exactly the new master's shadow output (the rule's
     reconcile and summary on the same inputs) with VERSION_NEW_LIVE in place of the rule version and the live status
     and note; the overlap columns compare with the old master and are named after it (LIVE_RENAMES). Each pick the
@@ -716,10 +764,10 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
     import master_inspection
     config = mr.load_config()
     frame = mr.reconcile(decisions, old_master, config, predictions, generated_at_utc, version=version, ratio=ratio,
-                         ah_only=ah_only, research_fill_floor=research_fill)
+                         ah_only=ah_only, research_fill_floor=research_fill, home_margin=home)
     frame = mr.stable_order(frame)  # platform-independent row order (ties in theory no longer follow float noise)
     info = _renamed(mr.summary(frame, old_master, config, generated_at_utc, ratio=ratio, ah_only=ah_only,
-                               research_fill_floor=research_fill))
+                               research_fill_floor=research_fill, home_margin=home))
     clock = mr.run_clock(mr._records(decisions), generated_at_utc)
     frame, details = master_inspection.annotate(frame, predictions, clock, config, cagey_model_version, cagey)
     by_rank = {frame.at[i, 'new_master_rank']: d for i, d in details.items()}
@@ -732,7 +780,7 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
 def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: Optional[pd.DataFrame] = None,
                   cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None,
                   heads_up: Optional[Mapping] = None, ratio: Optional[Mapping] = None, ah_only: bool = False,
-                  research_fill: Optional[float] = None):
+                  research_fill: Optional[float] = None, home: Optional[float] = None):
     """The live master under live "previous": (frame, summary). Exactly new_live with no old master (the rule's
     reconcile, ranks, tiers, labels and inspection details on the same inputs), recorded as VERSION_PREVIOUS_LIVE with
     the rule in 'rule'. The summary carries no overlap section: no other list runs.
@@ -750,7 +798,11 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     `research_fill` (the research-fill floor, live since 15 Dec 2026: research_fill_floor(); recorded_research_fill()
     in a replay): research-only nominations below it are withdrawn, master_reconciliation.RESEARCH_FILL_COLUMN is
     appended last and the summary gets research_fill; the version is unchanged. None: exactly
-    the output without it."""
+    the output without it.
+    `home` (the home preference, live since 19 Dec 2026: home_preference(); recorded_home_preference() in a replay):
+    step 1 prefers home-side picks within it (master_reconciliation.select), master_reconciliation.HOME_PREFERENCE_COLUMNS
+    are appended last of all and the summary gets home_preference; the version is unchanged. None: exactly the output
+    without it."""
     import master_reconciliation as mr
     import master_heads_up
     if ah_only:
@@ -761,7 +813,7 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
         version, status = VERSION_RATIO_LIVE, RATIO_LIVE_STATUS
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
                            version=version, status=status, note=PREVIOUS_LIVE_NOTE, ratio=ratio, ah_only=ah_only,
-                           research_fill=research_fill)
+                           research_fill=research_fill, home=home)
     info.pop(SUMMARY_RENAMES['overlap_with_live_master'], None)
     for pick in info.get('top_picks') or []:
         pick.pop('in_old_master', None)
@@ -772,6 +824,10 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
         info['heads_up'] = json.loads(json.dumps(master_heads_up.summary(frame), default=str))
     if research_fill is not None:  # last, after the Heads-up: only runs made under the floor have it
         frame[mr.RESEARCH_FILL_COLUMN] = float(research_fill)
+    if home is not None:  # last of all: only runs made under the home preference have them
+        preferred = frame.pop(mr.HOME_PREFERRED_COLUMN)
+        frame[mr.HOME_PREFERENCE_COLUMN] = float(home)
+        frame[mr.HOME_PREFERRED_COLUMN] = preferred
     return frame, info
 
 
@@ -794,7 +850,7 @@ def previous_release(decisions: pd.DataFrame, out_dir, run_summary: Mapping,
     frame, info = previous_live(decisions, run_summary.get('generated_at_utc'), predictions,
                                 run_summary.get('cagey_model_version'), cagey_settings(run_summary),
                                 master_heads_up.recorded(run_summary), ah_only=True,
-                                research_fill=live_research_fill())
+                                research_fill=live_research_fill(), home=live_home_preference())
     frame.to_csv(out / FILE, index=False)
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2, default=str) + '\n', encoding='utf-8')
     run_summary['master_shortlist'] = info
