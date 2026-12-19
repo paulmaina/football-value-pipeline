@@ -1,9 +1,9 @@
 {
-  "already_complete_fixtures": 3,
-  "checked_at_utc": "2026-12-19T14:25:14.309369+00:00",
+  "already_complete_fixtures": 7,
+  "checked_at_utc": "2026-12-19T14:55:18.571351+00:00",
   "coverage_checks": [
     {
-      "event_id": "1641834770",
+      "event_id": "1642148917",
       "missing_required_quotes": [
         {
           "bookmaker": "pinnacle",
@@ -20,17 +20,44 @@
       "returned_bookmakers": [
         "pinnacle"
       ]
+    },
+    {
+      "event_id": "1641783674",
+      "missing_required_quotes": [
+        {
+          "bookmaker": "pinnacle",
+          "selection": "Asian Handicap Away +3.00"
+        },
+        {
+          "bookmaker": "pinnacle",
+          "selection": "Asian Handicap Home -0.75"
+        },
+        {
+          "bookmaker": "pinnacle",
+          "selection": "Asian Handicap Home -1.00"
+        }
+      ],
+      "requested_markets": [
+        "alternate_spreads",
+        "draw_no_bet",
+        "h2h",
+        "spreads",
+        "totals"
+      ],
+      "returned_bookmakers": [
+        "pinnacle"
+      ]
     }
   ],
   "daily_request_cap": 100,
-  "daily_requests": 25,
-  "eligible_fixtures": 4,
+  "daily_requests": 45,
+  "eligible_fixtures": 9,
   "errors": [],
   "reason": "CHECKED_ELIGIBLE_FIXTURES",
-  "request_limit": 8,
-  "requests": 1,
-  "reservation_allowance": 12,
-  "reservation_id": "actions-50479285035-1-4",
-  "reservation_used": 5,
-  "written": 1
+  "request_limit": 18,
+  "requests": 2,
+  "reservation_allowance": 27,
+  "reservation_id": "actions-50479285035-1-5",
+  "reservation_used": 11,
+  "written": 2
 }
