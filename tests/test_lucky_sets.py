@@ -19,7 +19,7 @@ import lucky_sets as ls
 import master_shortlist as ms
 
 VERSION = ms.VERSION_AH_LIVE
-V6, V7 = 'lucky-picks-v6', 'lucky-picks-v7'
+V6, V7, V8 = 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8'
 RUN1, RUN2 = '2026-12-19T06:00:00+00:00', '2026-12-19T09:30:00+00:00'  # first kickoff 12:00, last 20:00
 NEXT = '2026-12-19T22:16:00+00:00'  # one minute after 20:00 + 2 h 15 min
 
@@ -376,7 +376,7 @@ class GradingTest(unittest.TestCase):
         self.assertEqual({r['snapshot_generated_utc'] for r in rows}, {RUN2})
         self.assertEqual([r['home_team'] for r in rows if r['lucky_void']], [voided])
         frozen = {r['home_team'] for r in rows}
-        self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {V7})
+        self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {V8})  # the live set rule
 
 
 class PostponedGradingTest(unittest.TestCase):

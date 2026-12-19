@@ -163,17 +163,17 @@ class LuckyTest(unittest.TestCase):
         self.assertEqual(v7, v8)
         self.assertTrue(lp.in_sets(V8, self.config) and lp.in_sets(V7, self.config))
 
-    def test_the_live_rule_stays_where_paul_set_it(self):
-        self.assertEqual(self.config['live'], V7)
-        self.assertEqual(lucky_sets.set_version(self.config), V7)
-        self.assertEqual(lucky_sets.set_version({**self.config, 'live': V8}), V8)
+    def test_v8_is_live_and_new_sets_follow_it(self):
+        self.assertEqual(self.config['live'], V8)  # Paul, 19 Dec 2026: switched in the release
+        self.assertEqual(lucky_sets.set_version(self.config), V8)
+        self.assertEqual(lucky_sets.set_version({**self.config, 'live': V7}), V7)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': 'lucky-picks-v6'}), V7)
 
     def test_a_set_of_another_rule_starts_a_new_set(self):
         previous = {'version': V7, 'set': {'locks_utc': '2026-12-20T14:40:00+00:00'}, 'picks': [{}]}
         now = lucky_sets.clock(CLOCK)
-        self.assertIsNotNone(lucky_sets.usable(previous, now, self.config))
-        self.assertIsNone(lucky_sets.usable(previous, now, {**self.config, 'live': V8}))
+        self.assertIsNotNone(lucky_sets.usable(previous, now, {**self.config, 'live': V7}))
+        self.assertIsNone(lucky_sets.usable(previous, now, self.config))
 
     def test_home_order_prefers_home_within_the_margin_only_under_v8(self):
         rows = [{**lucky_offer(1, 'Away', 0.85), 'lucky_score': 0.85}, {**lucky_offer(2, 'Home', 0.83), 'lucky_score': 0.83},
