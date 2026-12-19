@@ -307,8 +307,28 @@ def _best_per_match(rows, match_key, key, eligible) -> Dict[object, Dict[str, ob
     return best
 
 
+def home_side(row: Mapping) -> bool:
+    """Whether an offer backs the home team on an Asian handicap line (any line, plus or minus; AH 0 included)."""
+    from asian_handicap import parse_label
+    found = parse_label(row.get('market'))
+    return found is not None and found[0] == 'home'
+
+
+def _home_key(margin: float):
+    """Step 1's order under the home preference (Paul, 19 Dec 2026): a home-side offer ranks as if its no-loss chance
+    were `margin` higher, against away-side offers only (two home offers, or two away offers, still compare by their
+    own chances, because both or neither get the margin); at an exact tie the home offer goes first, so "within the
+    margin" includes it. Then the usual tie keys (_tie_key)."""
+    def key(row: Mapping) -> tuple:
+        chance, home = _number(row.get('ranking_no_loss_probability')), home_side(row)
+        lead = -round(chance + (margin if home else 0.), 9) if chance is not None else math.inf
+        return (lead, 0 if home else 1, *_tie_key(row)[1:])
+    return key
+
+
 def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match', prefix: str = 'new_master',
-           fill: bool = True, fill_min_no_loss: float = 0.5) -> List[Dict[str, object]]:
+           fill: bool = True, fill_min_no_loss: float = 0.5,
+           home_margin: Optional[float] = None) -> List[Dict[str, object]]:
     """The fill rule (config `fill`), one pick per match, at most `target` matches; labels and flags never read.
 
     Every step draws only from nominated rows (`<prefix>_nominated`, default True; rule v4). Step 1 (#172): among
@@ -319,6 +339,12 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
     only if still short, step 3, each remaining match's offer with the highest chance of profit (risky fill). Rows
     with `<prefix>_executable` False are never picked. With `fill` False this is exactly #172's selection.
 
+    `home_margin` (the home preference, since 19 Dec 2026; None: exactly as before): in step 1 only, both when each
+    match's offer is chosen and when the matches are ranked, a home-side Asian handicap offer goes ahead of an
+    away-side one whose no-loss chance is at most `home_margin` higher (_home_key). Only safe offers take part, so a
+    home offer still has to pass every check; away offers keep every place no home offer takes. Steps 2 and 3 (ranked
+    by the chance of profit) are unchanged.
+
     Mutates and returns `rows`, adding <prefix>_rank, _tier, _step (the step a row is its match's candidate in),
     _decision and _reason; step-3 picks get risky_fill True and the 'risky fill' label."""
     group, rank, decision, reason, tier, step = (f'{prefix}_{k}' for k in
@@ -327,8 +353,10 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
     nominated = lambda r: r.get(f'{prefix}_nominated', True) is not False
     for row in rows:
         row.update({rank: None, tier: None, step: None})
-    first = _best_per_match(rows, match_key, _tie_key, lambda r: executable(r) and nominated(r) and r[group] in RANKED)
-    steps = [(1, sorted(first.values(), key=_tie_key))]
+    first_key = _tie_key if home_margin is None else _home_key(float(home_margin))
+    first = _best_per_match(rows, match_key, first_key,
+                            lambda r: executable(r) and nominated(r) and r[group] in RANKED)
+    steps = [(1, sorted(first.values(), key=first_key))]
     if fill:
         taken = set(first)
         has_view = lambda r: (executable(r) and nominated(r) and r[match_key] not in taken
@@ -834,11 +862,59 @@ def research_fill_summary(frame: pd.DataFrame, floor: float) -> Dict[str, object
             'refused_offers': int(reasons.eq(RESEARCH_FILL_REASON).sum()), 'research_fills': int(fills)}
 
 
+# ---------------------------------------------------------------------------
+# Home preference (Paul, 19 Dec 2026, a direct change; docs/plan.md Decisions, "Home preference"): a home-side pick
+# takes an away-side pick's place when it passes every existing check (step 1: safe, nominated, executable) and its
+# market no-loss chance is no more than `max_no_loss_behind` (0.02, 2 points) below the away pick's. It applies to
+# every Asian handicap line, plus and minus, to each match's choice of offer and to the ranking of the matches, in
+# every league and in UCL/UEL ties. It is not forced: a safer away pick keeps its place, and away picks fill every
+# place home picks don't take. Runs record it (summary home_preference, HOME_PREFERENCE_COLUMNS last) and replay under
+# it (master_shortlist.recorded_home_preference); none recorded: no preference, so earlier runs replay byte for byte.
+# ---------------------------------------------------------------------------
+
+HOME_PREFERENCE_VERSION = 'master-home-preference-v1'
+HOME_PREFERENCE_COLUMN, HOME_PREFERRED_COLUMN = 'new_master_home_preference', 'new_master_home_preferred'
+HOME_PREFERENCE_COLUMNS = [HOME_PREFERENCE_COLUMN, HOME_PREFERRED_COLUMN]
+
+
+def _pick_keys(rows: List[Dict[str, object]], prefix: str = 'new_master') -> set:
+    return {(row['_match'], _offer_key(row)) for row in rows if row.get(f'{prefix}_decision') == 'SHORTLISTED'}
+
+
+def mark_home_preferred(rows: List[Dict[str, object]], without: List[Dict[str, object]],
+                        prefix: str = 'new_master') -> int:
+    """HOME_PREFERRED_COLUMN on every row: True on a pick that is on the list only because of the home preference
+    (`without`: the same rows selected without it), False on every other row; returns how many. Mutates `rows`."""
+    before = _pick_keys(without, prefix)
+    moved = 0
+    for row in rows:
+        row[HOME_PREFERRED_COLUMN] = bool(row.get(f'{prefix}_decision') == 'SHORTLISTED'
+                                          and (row['_match'], _offer_key(row)) not in before)
+        moved += row[HOME_PREFERRED_COLUMN]
+    return moved
+
+
+def home_preference_summary(frame: pd.DataFrame, margin: float) -> Dict[str, object]:
+    """The home-preference section of a run's master summary."""
+    ranked = frame.loc[frame.new_master_decision.eq('SHORTLISTED')] if 'new_master_decision' in frame else frame
+    records = ranked.astype(object).where(ranked.notna(), None).to_dict('records')
+    home = sum(home_side(r) for r in records)
+    preferred = (int(ranked[HOME_PREFERRED_COLUMN].eq(True).sum()) if HOME_PREFERRED_COLUMN in ranked else 0)
+    return {'version': HOME_PREFERENCE_VERSION, 'max_no_loss_behind': float(margin),
+            'rule': 'A home-side Asian handicap pick (any line, plus or minus) goes ahead of an away-side pick when it '
+                    'passes every existing check and its market no-loss (the figure the master ranks by) is at most '
+                    f'{100 * float(margin):g} points below the away pick\'s, both for each match\'s choice of offer '
+                    'and for the ranking of the matches; otherwise the safer pick keeps its place, and away picks '
+                    'fill every place home picks do not take. Fill steps 2 and 3 are unchanged.',
+            'home_picks': int(home), 'away_picks': int(len(records) - home), 'picks_by_preference': preferred}
+
+
 def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = None,
               config: Optional[Mapping] = None, predictions: Optional[pd.DataFrame] = None,
               generated_at_utc=None, version: Optional[str] = None,
               ratio: Optional[Mapping] = None, ah_only: bool = False,
-              research_fill_floor: Optional[float] = None) -> pd.DataFrame:
+              research_fill_floor: Optional[float] = None,
+              home_margin: Optional[float] = None) -> pd.DataFrame:
     """The new master of one run: every nominated offer with both views, its timing check, gap check, group, tier
     and decision.
 
@@ -854,6 +930,8 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     line is not executable (AH_ONLY_REASON) before select() runs; columns unchanged.
     `research_fill_floor` (since 15 Dec 2026): research-only nominations below the floor are withdrawn before select()
     (research_fill); columns unchanged (the live master appends RESEARCH_FILL_COLUMN last). None: exactly as before.
+    `home_margin` (the home preference, since 19 Dec 2026): select() with it, and HOME_PREFERRED_COLUMN last (the
+    live master then appends HOME_PREFERENCE_COLUMNS last of all). None: exactly as before.
     """
     if ratio is not None and ah_only:
         raise ValueError('The market ratio and the Asian-handicap-only master exclude each other')
@@ -866,11 +944,21 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
         asian_handicap_only(rows)
     if research_fill_floor is not None:
         research_fill(rows, float(research_fill_floor))
+    if home_margin is not None and ratio is not None:
+        raise ValueError('The home preference runs on the fill rule, not the market ratio')
     if ratio is None:
-        select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
+        without = [dict(row) for row in rows] if home_margin is not None else None
+        select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']),
+               home_margin=home_margin)
+        if without is not None:
+            select(without, int(config['target_fixtures']),
+                   fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
+            mark_home_preferred(rows, without)
     else:
         select_ratio(rows, ratio, fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
     wanted = columns_for(has_fit_columns(decisions), ratio is not None, has_view_columns(decisions))
+    if home_margin is not None:
+        wanted = [*wanted, HOME_PREFERRED_COLUMN]
     frame = pd.DataFrame(rows, columns=[*wanted, '_match'])
     frame['new_master_version'] = version or config['version']
     frame = overlap(frame, live_master)
@@ -933,7 +1021,8 @@ INSPECTION_FIELDS = ('new_master_rank', 'kickoff_utc', 'league', 'home_team', 'a
 def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, config: Optional[Mapping] = None,
             generated_at_utc: Optional[str] = None, top: int = 15,
             ratio: Optional[Mapping] = None, ah_only: bool = False,
-            research_fill_floor: Optional[float] = None) -> Dict[str, object]:
+            research_fill_floor: Optional[float] = None,
+            home_margin: Optional[float] = None) -> Dict[str, object]:
     """Counts of included and left-out offers, labels and flags, the "For inspection" section (ranked picks the
     research view strongly disputes, with p_r, p_c and g) and overlap with the live master. Counts are over the
     executable (Pinnacle, native market, odds window) offers; others are counted apart. `ratio` (the market ratio's
@@ -1025,6 +1114,8 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
         out['asian_handicap_only'] = ah_only_summary(frame)
     if research_fill_floor is not None:
         out['research_fill'] = research_fill_summary(frame, float(research_fill_floor))
+    if home_margin is not None:
+        out['home_preference'] = home_preference_summary(frame, float(home_margin))
     return out
 
 

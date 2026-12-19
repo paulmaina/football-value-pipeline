@@ -27,8 +27,8 @@
     "picks": 6,
     "rule": "A run whose master is the Asian-handicap-only master (its master file records master_version) draws six of the master's Asian handicap picks (all of them when it has fewer), highest draw key first, with the seed and the weights of the earlier rules; no group places and no filling from another market. Runs of earlier masters replay under lucky-picks-v1 or v2 (the picks and fill above)."
   },
-  "live": "lucky-picks-v6",
-  "live_note": "The rule a new run draws under on an Asian-handicap-only master: \"lucky-picks-v7\" (tiers below with tiers.outside_floor, tiers.line_order and tiers.lucky_set) or, rolling back, \"lucky-picks-v6\" (a new draw every run), \"lucky-picks-v5\" (without the line groups), \"lucky-picks-v4\" (tiers without the floor) or \"lucky-picks-v3\" (asian_handicap_only above). Runs record it in their run summary (lucky_picks.version) and replay under the rule they recorded; a run that records none replays under v1, v2 or v3.",
+  "live": "lucky-picks-v8",
+  "live_note": "The rule a new run draws under on an Asian-handicap-only master: \"lucky-picks-v8\" (v7 with tiers.home_preference: home picks preferred within 2 points; switching to it starts a new set), \"lucky-picks-v7\" (tiers below with tiers.outside_floor, tiers.line_order and tiers.lucky_set) or, rolling back, \"lucky-picks-v6\" (a new draw every run), \"lucky-picks-v5\" (without the line groups), \"lucky-picks-v4\" (tiers without the floor) or \"lucky-picks-v3\" (asian_handicap_only above). Runs record it in their run summary (lucky_picks.version) and replay under the rule they recorded; a run that records none replays under v1, v2 or v3.",
   "tiers": {
     "decided": "Paul, 15 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks: research agreement tiers), a direct change: best picks with research agreement first, with randomness, always six. PR #338 found the research model adds no information beyond the cagey tier, so research decides the tier only and the cagey (market) no-loss the score.",
     "version": "lucky-picks-v4",
@@ -68,6 +68,13 @@
       "match_minutes": 135,
       "postponed_after_hours": 12,
       "rule": "lucky-picks-v6 with one seed per set: sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<that run's generation clock, canonical UTC>|<that run's master version>\". A set starts at the first run, with a pick to draw, after every match of the previous set has finished (kickoff + match_minutes, or its recorded full-time result if earlier). Runs before lock_minutes_before_kickoff ahead of the set's first kickoff draw again with the same seed, so only a real change moves a pick, and the reason is recorded. From then until its last match has finished the set is shown unchanged; a pick whose match moved by more than postponed_after_hours, or left the fixture list before its kickoff, is flagged and not replaced. Graded: each set's last six before the lock."
+    },
+    "home_preference": {
+      "decided": "Paul, 19 Dec 2026 (docs/plan.md, Decisions: Home preference), a direct change: home picks preferred when they are available and safe, not forced, within 2 points of no-loss, on every Asian handicap line, plus and minus, UCL/UEL included. The master gets the same rule (master_shortlist_config.json home_preference).",
+      "version": "lucky-picks-v8",
+      "status": "display only: one set of up to six picks per betting round, drawn as lucky-picks-v7 with home picks preferred within each draw group when their score is within max_no_loss_behind of an away pick's; the master is unchanged by Lucky_Picks",
+      "max_no_loss_behind": 0.02,
+      "rule": "lucky-picks-v7 with one change: inside each draw group a home-side pick goes ahead of an away-side pick whose score (the market no-loss) is at most max_no_loss_behind higher, both when the group's best (slots + extra_pool_picks) are chosen for its draw and when a match outside the master keeps one offer. Any Asian handicap line, plus or minus. Draw groups and their order, the draw inside a pool, the weights, the top-up floor, the sets and the seed are v7's, so a safer away pick keeps its place and away picks fill whatever home picks leave. Switching live from v7 to v8 starts a new set at the next run (a set records its rule)."
     },
     "review": {
       "graded_picks_per_tier": 150,

@@ -244,7 +244,8 @@ class RefreshTest(unittest.TestCase):
         self.assertEqual({k: v for k, v in files.items() if k not in (lp.FILE, lp.SUMMARY_FILE)}, without)
         self.assertEqual(run, run_without)
         record = run[lp.SUMMARY_KEY]  # the rule the run drew under, with its Lucky set
-        self.assertEqual((record['version'], record['status']), ('lucky-picks-v7', 'open'))
+        # the live set rule since 19 Dec 2026: lucky-picks-v8 (the home preference)
+        self.assertEqual((record['version'], record['status']), ('lucky-picks-v8', 'open'))
         master = pd.read_csv(io.BytesIO(files[ms.FILE]), low_memory=False)
         lucky = pd.read_csv(io.BytesIO(files[lp.FILE]), low_memory=False)
         ranked = master.loc[master.new_master_decision.eq('SHORTLISTED')]

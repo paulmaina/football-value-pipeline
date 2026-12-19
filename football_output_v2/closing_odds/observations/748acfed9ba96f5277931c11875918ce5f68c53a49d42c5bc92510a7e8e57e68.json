@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Erzurum BB",
+    "home_team": "Basaksehir",
+    "kickoff_utc": "2026-12-19T13:00:00+00:00",
+    "league": "Super Lig",
+    "odds_event_id": "1641415914"
+  },
+  "observed_at_utc": "2026-12-19T12:54:20.069124+00:00",
+  "payload": {
+    "away_team": "Erzurum BB",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-19T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Basaksehir",
+                "price": 1.6369
+              },
+              {
+                "name": "Erzurum BB",
+                "price": 5.34
+              },
+              {
+                "name": "Draw",
+                "price": 4.23
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-19T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Basaksehir",
+                "point": -1.0,
+                "price": 2.09
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.0,
+                "price": 1.8333
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-19T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Basaksehir",
+                "point": -2.0,
+                "price": 4.34
+              },
+              {
+                "name": "Basaksehir",
+                "point": -1.75,
+                "price": 3.27
+              },
+              {
+                "name": "Basaksehir",
+                "point": -1.5,
+                "price": 2.72
+              },
+              {
+                "name": "Basaksehir",
+                "point": -1.25,
+                "price": 2.41
+              },
+              {
+                "name": "Basaksehir",
+                "point": -0.75,
+                "price": 1.8
+              },
+              {
+                "name": "Basaksehir",
+                "point": -0.5,
+                "price": 1.6329
+              },
+              {
+                "name": "Basaksehir",
+                "point": -0.25,
+                "price": 1.4425
+              },
+              {
+                "name": "Basaksehir",
+                "point": 0.0,
+                "price": 1.2625
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 2.0,
+                "price": 1.2427
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.75,
+                "price": 1.369
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.5,
+                "price": 1.5051
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 1.25,
+                "price": 1.6289
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 0.75,
+                "price": 2.11
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 0.5,
+                "price": 2.39
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 0.25,
+                "price": 2.92
+              },
+              {
+                "name": "Erzurum BB",
+                "point": 0.0,
+                "price": 4.11
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-19T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.9259
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 1.9615
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-19T13:00:00Z",
+    "home_team": "Basaksehir",
+    "id": "1641415914",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_turkey_super_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6369,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.599870714691949,
+      "selection": "home",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.23,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2241202126292176,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.34,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.17600907267883345,
+      "selection": "away",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8333,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.09,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.39,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5051,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.369,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2427,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.34,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.72,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6329,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4425,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2625,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-19T12:54:19+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
