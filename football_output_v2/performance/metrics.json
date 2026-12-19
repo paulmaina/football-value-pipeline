@@ -2683,7 +2683,7 @@
         "win_rate": 0.6,
         "wins": 3
       },
-      "2026-12-19T07:25:41.689965+00:00": {
+      "2026-12-19T08:10:46.466940+00:00": {
         "brier": null,
         "flat_stake_roi": null,
         "graded": 0,
@@ -3400,7 +3400,7 @@
   "prediction_1x2_multiclass_brier": 0.570501,
   "prediction_fixtures_graded": 753,
   "provider_errors": {},
-  "reviewed_at_utc": "2026-12-19T07:27:14Z",
+  "reviewed_at_utc": "2026-12-19T08:12:19Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
@@ -5381,6 +5381,22 @@
       "total": 36,
       "win_rate": null,
       "wins": 0
+    },
+    "2026-12-19T08:10:46.466940+00:00": {
+      "brier": null,
+      "flat_stake_roi": null,
+      "graded": 0,
+      "half_losses": 0,
+      "half_wins": 0,
+      "losses": 0,
+      "no_loss_rate": null,
+      "pending": 36,
+      "profit_per_unit_staked": null,
+      "refunds": 0,
+      "settled_with_odds": 0,
+      "total": 36,
+      "win_rate": null,
+      "wins": 0
     }
   },
   "run_provenance": {
@@ -5915,6 +5931,10 @@
     "2026-12-19T07:25:41.689965+00:00": {
       "first_snapshot_commit": "bce9fd87b63110eb6e98bcce3c36dd4d524c56d2",
       "generated_at_utc": "2026-12-19T07:25:41.689965+00:00"
+    },
+    "2026-12-19T08:10:46.466940+00:00": {
+      "first_snapshot_commit": "372ca5a96b4a8983e9866fbe2b1156e75b3f983e",
+      "generated_at_utc": "2026-12-19T08:10:46.466940+00:00"
     }
   },
   "shortlist": {
@@ -5941,17 +5961,17 @@
     "half_wins": 156,
     "losses": 853,
     "no_loss_rate": 0.712601,
-    "pending": 123,
+    "pending": 159,
     "profit_per_unit_staked": 24.0601,
     "refunds": 71,
     "settled_with_odds": 2968,
-    "total": 3091,
+    "total": 3127,
     "win_rate": 0.688679,
     "wins": 2044
   },
   "source": "football-data.org v4 FINISHED regulation-time scorelines; Europa: corroborated Cornerflick / Fixture Download league-phase scores",
   "status": "PARTIALLY_GRADED",
-  "tracked_prediction_runs": 133,
+  "tracked_prediction_runs": 134,
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "unique_shortlisted_fixtures": 569
 }
