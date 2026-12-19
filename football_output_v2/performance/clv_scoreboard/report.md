@@ -1,25 +1,25 @@
 # Closing-line value scoreboard
 
-Reviewed 2026-12-18T22:18:59.102150+00:00 (clv-scoreboard-v2).
+Reviewed 2026-12-19T07:27:14.125456+00:00 (clv-scoreboard-v2).
 
-Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. Every table shows both bases: raw (price taken against the raw close) and margin-free (price taken against the close with the margin removed), with Pinnacle's mean AH overround at close for the same picks. Raw CLV = price taken / Pinnacle's raw closing price for the same selection - 1: below zero, the price drifted against the pick after its forecast run (the margin is in both prices). Margin-free CLV = price taken x Pinnacle margin-free close probability - 1 (power method): the margin counts against the pick. AH overround = 1/home + 1/away - 1 on the closing AH pair. Lead time = hours from the pick's forecast run to kickoff. Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 3 weeks. 1087 of 1909 graded picks on the four lists have a real Pinnacle close (57%). 274 of 280 graded picks kicking off in the 7 days to 2026-12-18 have a real Pinnacle close (98%).
+Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. Every table shows both bases: raw (price taken against the raw close) and margin-free (price taken against the close with the margin removed), with Pinnacle's mean AH overround at close for the same picks. Raw CLV = price taken / Pinnacle's raw closing price for the same selection - 1: below zero, the price drifted against the pick after its forecast run (the margin is in both prices). Margin-free CLV = price taken x Pinnacle margin-free close probability - 1 (power method): the margin counts against the pick. AH overround = 1/home + 1/away - 1 on the closing AH pair. Lead time = hours from the pick's forecast run to kickoff. Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 3 weeks. 1090 of 1912 graded picks on the four lists have a real Pinnacle close (57%). 277 of 283 graded picks kicking off in the 7 days to 2026-12-19 have a real Pinnacle close (98%).
 
 ### Do prices move against the picks after the forecast?
 
 Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with lead time: raw CLV of picks taken 8h+ before kickoff minus those taken <2h before, entirely below zero.
 
-- master: Not clearly: no clear move either way (raw CLV -0.2%, 95% interval -0.7% to +0.3%, 203 picks; the interval spans zero). Lead time: Yes: it grows with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -1.5%, 95% interval -3.6% to -0.5%; 30 and 72 picks).
-- cagey tier: Not clearly: no clear move either way (raw CLV -0.1%, 95% interval -0.7% to +0.6%, 389 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -0.9%, 95% interval -2.9% to +2.7%; 25 and 153 picks; the interval spans zero).
-- research list: Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -0.2% to +0.6%, 419 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -0.1%, 95% interval -1.5% to +2.2%; 31 and 167 picks; the interval spans zero).
+- master: Not clearly: no clear move either way (raw CLV -0.1%, 95% interval -0.7% to +0.6%, 204 picks; the interval spans zero). Lead time: Yes: it grows with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -1.5%, 95% interval -3.6% to -0.5%; 30 and 72 picks).
+- cagey tier: Not clearly: no clear move either way (raw CLV +0.0%, 95% interval -0.6% to +0.7%, 390 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -0.9%, 95% interval -2.9% to +2.7%; 25 and 153 picks; the interval spans zero).
+- research list: Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -0.2% to +0.6%, 420 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -0.1%, 95% interval -1.5% to +2.2%; 31 and 167 picks; the interval spans zero).
 - Lucky_Picks: Not answerable yet: raw CLV +0.2% over 58 picks in 2 kickoff week(s), fewer than 3 for an interval. Lead time: Not answerable yet: 8h+ minus <2h is +0.0% (25 and 16 picks), fewer than 3 kickoff weeks for an interval.
 
 ### By list
 
 | List | Graded picks | Fixtures | Weeks | With a close | Close sources | Raw CLV (n) | 95% interval | Margin-free CLV (n) | 95% interval | Pinnacle AH overround at close (n) | Probability change, points (n) | 95% interval | Moved against before kickoff (line history) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| master | 284 | 284 | 5 | 203 (71%) | closing collector 195, closing collector, 1X2 (same settlement) 8 | -0.2% (203) | -0.7% to +0.3% | -2.0% (203) | -2.5% to -1.5% | 3.38% (195) | -0.22 (203) | -0.6 to +0.2 | 4 of 12 (33%; —) |
-| cagey tier | 698 | 404 | 6 | 399 (57%) | closing collector 377, closing collector, 1X2 (same settlement) 22 | -0.1% (389) | -0.7% to +0.6% | -2.0% (399) | -2.5% to -1.3% | 3.26% (366) | -0.18 (388) | -0.5 to +0.1 | 4 of 14 (29%; —) |
-| research list | 867 | 444 | 6 | 427 (49%) | closing collector 405, closing collector, 1X2 (same settlement) 22 | +0.2% (419) | -0.2% to +0.6% | -1.8% (427) | -2.2% to -1.5% | 3.08% (388) | +0.00 (410) | -0.3 to +0.3 | 4 of 16 (25%; —) |
+| master | 285 | 285 | 5 | 204 (72%) | closing collector 196, closing collector, 1X2 (same settlement) 8 | -0.1% (204) | -0.7% to +0.6% | -1.9% (204) | -2.5% to -1.2% | 3.39% (196) | -0.18 (204) | -0.6 to +0.3 | 4 of 13 (31%; —) |
+| cagey tier | 699 | 405 | 6 | 400 (57%) | closing collector 378, closing collector, 1X2 (same settlement) 22 | +0.0% (390) | -0.6% to +0.7% | -1.9% (400) | -2.5% to -1.2% | 3.26% (367) | -0.16 (389) | -0.5 to +0.2 | 4 of 15 (27%; —) |
+| research list | 868 | 445 | 6 | 428 (49%) | closing collector 405, closing collector, 1X2 (same settlement) 23 | +0.2% (420) | -0.2% to +0.6% | -1.8% (428) | -2.2% to -1.4% | 3.08% (388) | +0.01 (411) | -0.3 to +0.3 | 4 of 17 (24%; —) |
 | Lucky_Picks | 60 | 60 | 2 | 58 (97%) | closing collector 56, closing collector, 1X2 (same settlement) 2 | +0.2% (58) | — | -1.5% (58) | — | 3.41% (56) | +0.14 (58) | — | 7 of 18 (39%; —) |
 
 ### By lead time (hours from the forecast run to kickoff)
@@ -28,14 +28,14 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | master | <2h | 91 | 5 | 72 (79%) | +0.3% (72) | -0.5% to +1.7% | -1.5% (72) | -2.3% to -0.1% | 3.41% (68) |
 | master | 2-4h | 81 | 5 | 61 (75%) | -0.4% (61) | -1.3% to +0.4% | -2.2% (61) | -3.0% to -1.4% | 3.37% (59) |
-| master | 4-8h | 54 | 5 | 40 (74%) | +0.0% (40) | -0.6% to +0.9% | -1.8% (40) | -2.5% to -0.8% | 3.42% (38) |
+| master | 4-8h | 55 | 5 | 41 (75%) | +0.3% (41) | -0.5% to +1.9% | -1.5% (41) | -2.3% to +0.1% | 3.42% (39) |
 | master | 8h+ | 58 | 5 | 30 (52%) | -1.2% (30) | -2.0% to -0.4% | -2.9% (30) | -3.7% to -2.1% | 3.32% (30) |
 | cagey tier | <2h | 213 | 6 | 156 (73%) | +0.5% (153) | -0.5% to +2.0% | -1.4% (156) | -2.4% to +0.1% | 3.27% (149) |
-| cagey tier | 2-4h | 217 | 6 | 106 (49%) | -0.7% (105) | -1.0% to +0.2% | -2.6% (106) | -2.9% to -1.7% | 3.33% (100) |
+| cagey tier | 2-4h | 218 | 6 | 107 (49%) | -0.6% (106) | -1.0% to +0.8% | -2.5% (107) | -2.9% to -1.1% | 3.34% (101) |
 | cagey tier | 4-8h | 173 | 5 | 109 (63%) | -0.1% (106) | -0.8% to +0.5% | -2.0% (109) | -2.8% to -1.4% | 3.23% (95) |
 | cagey tier | 8h+ | 95 | 5 | 28 (29%) | -0.4% (25) | -1.0% to +2.4% | -2.2% (28) | -2.7% to +0.4% | 3.04% (22) |
 | research list | <2h | 259 | 6 | 169 (65%) | +0.4% (167) | +0.0% to +0.8% | -1.6% (169) | -1.9% to -1.3% | 3.04% (159) |
-| research list | 2-4h | 255 | 6 | 119 (47%) | -0.4% (118) | -0.8% to +0.1% | -2.4% (119) | -2.8% to -1.9% | 3.22% (111) |
+| research list | 2-4h | 256 | 6 | 120 (47%) | -0.3% (119) | -0.8% to +0.2% | -2.3% (120) | -2.8% to -1.9% | 3.22% (111) |
 | research list | 4-8h | 226 | 6 | 105 (46%) | +0.4% (103) | -0.6% to +1.0% | -1.6% (105) | -2.6% to -1.0% | 3.03% (89) |
 | research list | 8h+ | 127 | 6 | 34 (27%) | +0.4% (31) | -1.0% to +2.5% | -1.9% (34) | -3.1% to +0.2% | 2.88% (29) |
 | Lucky_Picks | <2h | 17 | 2 | 16 (94%) | +0.5% (16) | — | -1.2% (16) | — | 3.39% (15) |
@@ -49,15 +49,15 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | master | plus lines | 136 | 5 | 101 (74%) | -0.1% (101) | -0.6% to +0.3% | -1.8% (101) | -2.3% to -1.4% | 3.39% (101) |
 | master | AH 0 | 66 | 5 | 45 (68%) | -0.5% (45) | -1.7% to +0.2% | -2.2% (45) | -3.4% to -1.4% | 3.30% (45) |
-| master | minus lines | 82 | 5 | 57 (70%) | -0.2% (57) | -2.0% to +0.8% | -2.2% (57) | -4.0% to -1.3% | 3.45% (49) |
+| master | minus lines | 83 | 5 | 58 (70%) | +0.0% (58) | -1.4% to +1.6% | -2.0% (58) | -3.4% to -0.4% | 3.45% (50) |
 | master | other markets | 0 | 0 | 0 (—) | — | — | — | — | — |
 | cagey tier | plus lines | 280 | 6 | 162 (58%) | +0.1% (155) | -0.4% to +0.6% | -1.6% (162) | -2.1% to -1.1% | 3.41% (155) |
 | cagey tier | AH 0 | 109 | 6 | 73 (67%) | +0.0% (73) | -1.2% to +1.0% | -1.8% (73) | -2.9% to -0.7% | 3.21% (73) |
-| cagey tier | minus lines | 253 | 6 | 153 (60%) | -0.3% (153) | -1.2% to +1.2% | -2.3% (153) | -3.3% to -0.8% | 3.12% (138) |
+| cagey tier | minus lines | 254 | 6 | 154 (61%) | -0.2% (154) | -1.1% to +1.4% | -2.3% (154) | -3.2% to -0.5% | 3.13% (139) |
 | cagey tier | other markets | 56 | 1 | 11 (20%) | -0.2% (8) | — | -2.9% (11) | — | — |
 | research list | plus lines | 404 | 6 | 212 (52%) | -0.1% (208) | -0.9% to +0.3% | -2.0% (212) | -2.8% to -1.5% | 3.25% (208) |
 | research list | AH 0 | 35 | 5 | 30 (86%) | +0.7% (30) | -0.1% to +3.1% | -1.2% (30) | -2.0% to +1.3% | 2.96% (30) |
-| research list | minus lines | 309 | 6 | 168 (54%) | +0.5% (168) | -0.2% to +1.7% | -1.6% (168) | -2.3% to -0.4% | 2.87% (150) |
+| research list | minus lines | 310 | 6 | 169 (55%) | +0.5% (169) | -0.2% to +1.7% | -1.5% (169) | -2.3% to -0.4% | 2.87% (150) |
 | research list | other markets | 119 | 1 | 17 (14%) | -0.1% (13) | — | -2.8% (17) | — | — |
 | Lucky_Picks | plus lines | 29 | 2 | 28 (97%) | +0.1% (28) | — | -1.5% (28) | — | 3.42% (28) |
 | Lucky_Picks | AH 0 | 18 | 2 | 17 (94%) | +0.6% (17) | — | -1.1% (17) | — | 3.42% (17) |
@@ -70,7 +70,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | master | Premier League | 39 | 39 | 5 | 21 (54%) | closing collector 21 | +0.0% (21) | -1.1% to +1.6% | -1.7% (21) | -2.7% to -0.0% | 3.08% (21) | -0.02 (21) | -0.8 to +1.2 | — |
 | master | La Liga | 36 | 36 | 5 | 25 (69%) | closing collector 24, closing collector, 1X2 (same settlement) 1 | -0.2% (25) | -1.3% to +1.0% | -1.8% (25) | -3.0% to -0.6% | 3.11% (24) | -0.22 (25) | -0.9 to +0.5 | 0 of 2 (0%; —) |
-| master | Bundesliga | 23 | 23 | 4 | 14 (61%) | closing collector 13, closing collector, 1X2 (same settlement) 1 | +0.2% (14) | -1.0% to +2.6% | -1.5% (14) | -2.6% to +0.3% | 3.17% (13) | +0.04 (14) | -0.9 to +1.8 | 1 of 1 (100%; —) |
+| master | Bundesliga | 24 | 24 | 5 | 15 (62%) | closing collector 14, closing collector, 1X2 (same settlement) 1 | +1.0% (15) | -0.7% to +5.1% | -0.8% (15) | -2.3% to +3.2% | 3.20% (14) | +0.56 (15) | -0.7 to +3.4 | 1 of 2 (50%; —) |
 | master | Serie A | 31 | 31 | 5 | 24 (77%) | closing collector 23, closing collector, 1X2 (same settlement) 1 | +0.0% (24) | -1.3% to +1.2% | -1.7% (24) | -3.0% to -0.6% | 3.07% (23) | -0.07 (24) | -1.1 to +0.8 | 1 of 3 (33%; —) |
 | master | Ligue 1 | 23 | 23 | 4 | 19 (83%) | closing collector 19 | -1.3% (19) | -2.5% to -0.6% | -3.0% (19) | -4.2% to -2.3% | 3.26% (19) | -1.02 (19) | -1.8 to -0.5 | 0 of 1 (0%; —) |
 | master | UEFA Champions League | 33 | 33 | 2 | 27 (82%) | closing collector 25, closing collector, 1X2 (same settlement) 2 | +0.1% (27) | — | -1.8% (27) | — | 3.56% (25) | -0.09 (27) | — | — |
@@ -81,7 +81,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 | master | Championship | 1 | 1 | 1 | 1 (100%) | closing collector 1 | -0.5% (1) | — | -2.3% (1) | — | 3.63% (1) | -0.41 (1) | — | 1 of 1 (100%; —) |
 | cagey tier | Premier League | 106 | 57 | 6 | 50 (47%) | closing collector 46, closing collector, 1X2 (same settlement) 4 | +0.8% (46) | +0.1% to +1.4% | -1.0% (50) | -1.6% to -0.4% | 2.94% (46) | +0.31 (50) | -0.2 to +0.7 | — |
 | cagey tier | La Liga | 86 | 47 | 6 | 49 (57%) | closing collector 49 | -0.2% (49) | -0.9% to +1.1% | -2.0% (49) | -2.7% to -0.7% | 3.05% (48) | -0.52 (48) | -0.7 to -0.1 | 2 of 3 (67%; —) |
-| cagey tier | Bundesliga | 63 | 35 | 5 | 28 (44%) | closing collector 26, closing collector, 1X2 (same settlement) 2 | -0.6% (27) | -3.2% to +0.7% | -2.5% (28) | -4.9% to -1.2% | 3.08% (25) | -0.49 (27) | -2.2 to +0.4 | 0 of 1 (0%; —) |
+| cagey tier | Bundesliga | 64 | 36 | 6 | 29 (45%) | closing collector 27, closing collector, 1X2 (same settlement) 2 | -0.2% (28) | -2.6% to +2.1% | -2.1% (29) | -4.4% to +0.2% | 3.10% (26) | -0.22 (28) | -1.9 to +1.6 | 0 of 2 (0%; —) |
 | cagey tier | Serie A | 84 | 46 | 6 | 47 (56%) | closing collector 43, closing collector, 1X2 (same settlement) 4 | +0.5% (47) | -0.2% to +1.1% | -1.2% (47) | -2.0% to -0.7% | 2.93% (41) | +0.36 (45) | -0.2 to +0.8 | 0 of 3 (0%; —) |
 | cagey tier | Ligue 1 | 64 | 39 | 5 | 40 (62%) | closing collector 39, closing collector, 1X2 (same settlement) 1 | -0.3% (40) | -1.2% to +0.3% | -2.1% (40) | -3.2% to -1.4% | 2.98% (37) | -0.16 (38) | -0.8 to +0.4 | 0 of 2 (0%; —) |
 | cagey tier | UEFA Champions League | 43 | 30 | 3 | 34 (79%) | closing collector 32, closing collector, 1X2 (same settlement) 2 | +0.1% (34) | — | -1.9% (34) | — | 3.41% (32) | -0.13 (34) | — | — |
@@ -92,7 +92,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 | cagey tier | Championship | 1 | 1 | 1 | 1 (100%) | closing collector 1 | -0.5% (1) | — | -2.3% (1) | — | 3.63% (1) | -0.41 (1) | — | 1 of 1 (100%; —) |
 | research list | Premier League | 120 | 59 | 6 | 56 (47%) | closing collector 53, closing collector, 1X2 (same settlement) 3 | +0.6% (53) | +0.2% to +0.9% | -1.3% (56) | -1.7% to -0.9% | 2.79% (51) | +0.20 (54) | -0.0 to +0.4 | 1 of 1 (100%; —) |
 | research list | La Liga | 104 | 52 | 6 | 55 (53%) | closing collector 54, closing collector, 1X2 (same settlement) 1 | +0.1% (55) | -0.5% to +0.8% | -1.8% (55) | -2.4% to -1.0% | 2.87% (51) | -0.10 (52) | -0.6 to +0.4 | 1 of 3 (33%; —) |
-| research list | Bundesliga | 85 | 45 | 5 | 39 (46%) | closing collector 37, closing collector, 1X2 (same settlement) 2 | +0.5% (38) | -0.2% to +1.6% | -1.6% (39) | -2.3% to -0.7% | 2.80% (36) | +0.21 (38) | -0.3 to +1.0 | 0 of 1 (0%; —) |
+| research list | Bundesliga | 86 | 46 | 6 | 40 (47%) | closing collector 37, closing collector, 1X2 (same settlement) 3 | +0.6% (39) | -0.1% to +1.9% | -1.5% (40) | -2.2% to -0.3% | 2.80% (36) | +0.31 (39) | -0.2 to +1.3 | 0 of 2 (0%; —) |
 | research list | Serie A | 101 | 51 | 6 | 53 (52%) | closing collector 50, closing collector, 1X2 (same settlement) 3 | +0.2% (53) | -0.6% to +0.9% | -1.7% (53) | -2.5% to -0.9% | 2.89% (48) | +0.07 (51) | -0.5 to +0.7 | 0 of 3 (0%; —) |
 | research list | Ligue 1 | 81 | 45 | 5 | 49 (60%) | closing collector 48, closing collector, 1X2 (same settlement) 1 | +0.0% (49) | -1.6% to +1.1% | -1.9% (49) | -3.7% to -0.7% | 2.97% (46) | +0.12 (47) | -1.0 to +0.8 | 0 of 2 (0%; —) |
 | research list | UEFA Champions League | 64 | 41 | 3 | 49 (77%) | closing collector 43, closing collector, 1X2 (same settlement) 6 | +0.5% (49) | -1.1% to +7.2% | -1.6% (49) | -3.3% to +5.5% | 3.38% (43) | -0.11 (49) | -0.9 to +1.0 | — |
@@ -120,4 +120,4 @@ Picks without a close, by reason:
 - research list: no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick) (440)
 - Lucky_Picks: no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick) (2)
 
-Locked holdouts: master: cagey refit forward holdout 49, forward holdout 108, forward holdout 2 112; cagey tier: cagey refit forward holdout 105, forward holdout 353, forward holdout 2 237; research list: cagey refit forward holdout 112, forward holdout 466, forward holdout 2 248; Lucky_Picks: cagey refit forward holdout 38, forward holdout 2 38. Picks inside a locked holdout are counted in these aggregates only (not in picks.csv); no model or rule decision reads this scoreboard.
+Locked holdouts: master: cagey refit forward holdout 50, forward holdout 108, forward holdout 2 113; cagey tier: cagey refit forward holdout 106, forward holdout 353, forward holdout 2 238; research list: cagey refit forward holdout 113, forward holdout 466, forward holdout 2 249; Lucky_Picks: cagey refit forward holdout 38, forward holdout 2 38. Picks inside a locked holdout are counted in these aggregates only (not in picks.csv); no model or rule decision reads this scoreboard.
