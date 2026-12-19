@@ -585,8 +585,9 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
     if safety:
         text += (f". Since 19 Dec 2026: a pick whose Pinnacle price drifted against it by "
                  f"{float(safety['max_price_move_against']):g} point or more since it opened is left out; "
-                 f"\"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) is drawn first and \"{lucky_picks.FILL}\" "
-                 f"(score below {float(safety['min_safe_score']):.0%}) last; the picks are dealt at random into bets of "
+                 f"\"{lucky_picks.FILL}\" (score below {float(safety['min_safe_score']):.0%}, whatever research says) is "
+                 f"drawn last and, of the rest, \"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) "
+                 "first; the picks are dealt at random into bets of "
                  f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
     if drawn < wanted:
         text += f'. Only {drawn} of {wanted}: no other pick on any list qualified'
