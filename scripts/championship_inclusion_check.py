@@ -69,7 +69,10 @@ def build(predictions: pd.DataFrame, summary: dict, settings: dict, settings_are
         # recorded (none before it); today's settings the live one.
         floor = (ms.recorded_research_fill(summary.get('master_shortlist')) if settings_are_recorded
                  else ms.research_fill_floor())
-        with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor):
+        # The home preference (19 Dec 2026), the same way: the run's recorded one (none before it), else the live one.
+        home = (ms.recorded_home_preference(summary.get('master_shortlist')) if settings_are_recorded
+                else ms.home_preference())
+        with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor), ms.home_preference_scope(home):
             frame = ms.refresh(decisions, tmp, run, predictions)
             master = (Path(tmp) / ms.FILE).read_bytes() if (Path(tmp) / ms.FILE).exists() else None
             lucky_path = Path(tmp) / 'lucky_picks.csv'
