@@ -201,6 +201,20 @@ class LuckyRuleTest(unittest.TestCase):
         self.assertEqual([(r['home_team'], r['lucky_draw_group']) for r in short],
                          [('Home 1', 'Tier 1 plus'), ('Home 21', lp.FILL)])
 
+    def test_the_safe_score_comes_before_research_agreement(self):
+        # PR #352 review: a research-backed pick below 0.75 must not go ahead of a safe pick that research does not
+        # back; it goes to "Fill" whatever research says.
+        low, safe, backed = (lucky_offer(1, 0.70, rank=1, both_agree=True), lucky_offer(2, 0.85, rank=2),
+                             lucky_offer(3, 0.80, rank=3, both_agree=True))
+        rule = self.v9['tiers']
+        groups = {r['home_team']: r['lucky_draw_group']
+                  for r in lp.candidates(pd.DataFrame([low, safe, backed]), self.v9)[0]}
+        self.assertEqual(groups, {'Home 1': lp.FILL, 'Home 2': 'Tier 1 plus', 'Home 3': lp.RESEARCH_BACKED})
+        out = [r['home_team'] for r in self.draw([low, safe, backed])]
+        self.assertEqual(out, ['Home 3', 'Home 2', 'Home 1'])  # 0.80 and 0.85 are considered before 0.70
+        self.assertEqual(lp.safety_group({**low, 'lucky_score': 0.75, 'lucky_tier': lp.BOTH_AGREE,
+                                          'lucky_line_group': lp.PLUS}, rule), lp.RESEARCH_BACKED)  # exactly 0.75 counts
+
     def test_the_draw_inside_a_group_stays_random(self):
         rows = [lucky_offer(i, 0.90 - i / 1000, rank=i + 1) for i in range(14)]  # one group, more than nine
         drawn = lambda seed: {r['home_team'] for r in lp.draw(pd.DataFrame(rows), CLOCK, self.config, rule=V9,

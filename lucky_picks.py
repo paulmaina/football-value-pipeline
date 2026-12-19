@@ -78,9 +78,9 @@ Safety changes (Paul, 19 Dec 2026; docs/plan.md Decisions, "Safety changes"): `l
                    points (price_move: the master's new_master_price_move_points, else the Heads-up's
                    heads_up_price_move_points, both from the line history's opening price) is never drawn, from the
                    master or outside it. A pick with no recorded move is kept.
-  safest first     draw groups "Research-backed" first (the master's both_agree: research within 5 points of the
-                   cagey tier with a positive research edge), then v8's groups holding only safe picks (score at least
-                   tiers.safety.min_safe_score, the master's own step-1 bar), then "Fill" (every pick below it).
+  safest first     every pick below tiers.safety.min_safe_score (the master's own step-1 bar) goes to "Fill", last,
+                   whatever research says; of the rest, "Research-backed" first (the master's both_agree: research
+                   within 5 points of the cagey tier with a positive research edge), then v8's groups.
 Scores, the weights and their cap, the top-up floor, one pick per match, the home preference, the sets and the seed are
 v8's, so the draw inside each group stays random.
 
@@ -402,12 +402,13 @@ def drifted(row: Mapping, rule: Mapping) -> bool:
 
 
 def safety_group(row: Mapping, rule: Mapping) -> str:
-    """lucky-picks-v9's draw group: "Research-backed" first, else the v8 group for a safe pick (score at least
-    min_safe_score), else "Fill"."""
-    if research_backed(row):
-        return RESEARCH_BACKED
+    """lucky-picks-v9's draw group: "Fill" for a pick below min_safe_score, whatever research says; otherwise
+    "Research-backed" for a research-backed pick, else its v8 group. The floor comes first, so research agreement never
+    lifts a pick below it ahead of a safe one."""
     if row['lucky_score'] is not None and row['lucky_score'] + TOLERANCE < float(rule[SAFETY]['min_safe_score']):
         return FILL
+    if research_backed(row):
+        return RESEARCH_BACKED
     return draw_group(row['lucky_tier'], row['lucky_line_group'])
 
 
