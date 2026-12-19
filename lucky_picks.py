@@ -68,6 +68,22 @@ away pick keeps its place and away picks fill whatever home picks leave. The mas
 (master_shortlist_config.json home_preference) already chooses each master pick's side; this applies the same rule
 to Lucky's own choices.
 
+Safety changes (Paul, 19 Dec 2026; docs/plan.md Decisions, "Safety changes"): `lucky-picks-v9`, the live rule, is v8
+(sets and home preference included) with four changes, all aimed at fewer lost bets, and the weighted random draw kept:
+  nine picks       three trebles need nine (the config's tiers.safety.picks); fewer when fewer qualify.
+  three trebles    the set's picks are dealt into bets of three legs (tiers.safety.bet_legs) in a random order seeded
+                   from the set (bets()): lucky_bet says which bet a pick is in, lucky_bet_legs how many legs that bet
+                   has; with fewer than nine picks the last bet is a double or a single.
+  price drift      a pick whose Pinnacle price drifted against it by at least tiers.safety.max_price_move_against
+                   points (price_move: the master's new_master_price_move_points, else the Heads-up's
+                   heads_up_price_move_points, both from the line history's opening price) is never drawn, from the
+                   master or outside it. A pick with no recorded move is kept.
+  safest first     draw groups "Research-backed" first (the master's both_agree: research within 5 points of the
+                   cagey tier with a positive research edge), then v8's groups holding only safe picks (score at least
+                   tiers.safety.min_safe_score, the master's own step-1 bar), then "Fill" (every pick below it).
+Scores, the weights and their cap, the top-up floor, one pick per match, the home preference, the sets and the seed are
+v8's, so the draw inside each group stays random.
+
 Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places
 filled from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns)
 and raw/lucky_picks_summary.json; both are frozen in the run bundle, and the reports check draws again from the run's
@@ -98,7 +114,10 @@ LINE_COLUMNS = ['lucky_line_group', 'lucky_draw_group']  # after TIER_COLUMNS, s
 ORDER = 'draw_order'  # in the tiers of a lucky-picks-v6 or v7 rule only (tiered_config)
 FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5, v6 or v7 rule only (tiered_config)
 SET = 'set'  # in the tiers of a lucky-picks-v7 or v8 rule only (tiered_config): its lucky_sets.py settings
-HOME = 'home_margin'  # in the tiers of a lucky-picks-v8 rule only (tiered_config): tiers.home_preference's margin
+HOME = 'home_margin'  # in the tiers of a lucky-picks-v8 or v9 rule only (tiered_config): tiers.home_preference's margin
+SAFETY = 'safety_rule'  # in the tiers of a lucky-picks-v9 rule only (tiered_config): tiers.safety's settings
+RESEARCH_BACKED, FILL = 'Research-backed', 'Fill'  # lucky-picks-v9's draw groups beside the tier and line groups
+SAFETY_COLUMNS = ['lucky_price_move_points', 'lucky_bet', 'lucky_bet_legs']  # after LINE_COLUMNS, since v9
 TOLERANCE = 1e-9
 
 
@@ -163,6 +182,18 @@ def load_config(path: Optional[Path] = None) -> dict:
             margin = home.get('max_no_loss_behind')
             if isinstance(margin, bool) or not isinstance(margin, (int, float)) or not 0 <= float(margin) < 1:
                 raise ValueError('The Lucky_Picks home preference must be a no-loss margin from 0 to below 1')
+        safety = tiers.get('safety')
+        if safety is not None:
+            if home is None or not safety.get('version') or safety['version'] in (
+                    *taken, order['version'], sets['version'], home['version']):
+                raise ValueError('The Lucky_Picks safety changes need their own version beside the home preference')
+            if int(safety['picks']) < 1 or int(safety['bet_legs']) < 1:
+                raise ValueError('The Lucky_Picks safety changes need at least one pick and one leg per bet')
+            if not 0 < float(safety['max_price_move_against']) < 100 or not 0 < float(safety['min_safe_score']) < 1:
+                raise ValueError('The Lucky_Picks price-drift limit must be in points and the safe score a probability')
+            groups = [RESEARCH_BACKED, *(draw_group(t, g) for t in TIERS for g in LINE_GROUPS), FILL]
+            if sorted(safety[ORDER]) != sorted(groups):
+                raise ValueError('The Lucky_Picks safety draw order must name every draw group once')
     if config.get('live') not in (None, (ah_only or {}).get('version'), *tiered_versions(config)):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
@@ -199,10 +230,10 @@ def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str])
 
 
 def tiered_versions(config: Mapping) -> List[str]:
-    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v8."""
+    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v9."""
     tiers = config.get('tiers') or {}
     parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {},
-             tiers.get('lucky_set') or {}, tiers.get('home_preference') or {})
+             tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}, tiers.get('safety') or {})
     return [part['version'] for part in parts if part.get('version')]
 
 
@@ -210,15 +241,18 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     """The config a tiered rule draws under: `tiers` as they stand for lucky-picks-v4, with the version and floor of
     tiers.outside_floor for lucky-picks-v5, and the version, status and draw order of tiers.line_order beside that
     floor for lucky-picks-v6; lucky-picks-v7 is v6 with the settings of tiers.lucky_set (SET); lucky-picks-v8 is v7
-    with tiers.home_preference's margin (HOME); None for any other rule."""
+    with tiers.home_preference's margin (HOME); lucky-picks-v9 is v8 with tiers.safety's picks, draw order and
+    settings (SAFETY); None for any other rule."""
     tiers = config.get('tiers') or {}
     floor, order = tiers.get('outside_floor') or {}, tiers.get('line_order') or {}
     sets, home = tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}
+    safety = tiers.get('safety') or {}
     if rule is None or rule not in tiered_versions(config):
         return None
     plain = {k: v for k, v in tiers.items()
-             if k not in ('outside_floor', 'line_order', 'lucky_set', 'home_preference', FLOOR, ORDER, SET, HOME)}
-    later = (sets.get('version'), home.get('version'))
+             if k not in ('outside_floor', 'line_order', 'lucky_set', 'home_preference', 'safety', FLOOR, ORDER, SET,
+                          HOME, SAFETY)}
+    later = (sets.get('version'), home.get('version'), safety.get('version'))
     if rule in (floor.get('version'), order.get('version'), *later) and floor:
         plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
     if rule in (order.get('version'), *later) and order:
@@ -226,18 +260,22 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     if rule in later and sets:
         plain.update({'status': sets['status'], SET: {k: sets[k] for k in (
             'lock_minutes_before_kickoff', 'match_minutes', 'postponed_after_hours')}})
-    if rule == home.get('version'):
+    if rule in (home.get('version'), safety.get('version')) and home:
         plain.update({'status': home['status'], HOME: float(home['max_no_loss_behind'])})
+    if rule == safety.get('version'):
+        plain.update({'status': safety['status'], 'picks': int(safety['picks']), ORDER: list(safety[ORDER]),
+                      SAFETY: {k: safety[k] for k in ('bet_legs', 'max_price_move_against', 'min_safe_score')}})
     return {**config, 'tiers': plain}
 
 
 def in_sets(rule: Optional[str], config: Mapping) -> bool:
-    """Whether a rule draws one set per betting round (lucky-picks-v7 and v8, lucky_sets.py)."""
+    """Whether a rule draws one set per betting round (lucky-picks-v7, v8 and v9, lucky_sets.py)."""
     tiers = config.get('tiers') or {}
     version = (tiers.get('lucky_set') or {}).get('version')
     if version is None or rule is None:
         return False
-    return rule in (version, (tiers.get('home_preference') or {}).get('version'))
+    return rule in (version, (tiers.get('home_preference') or {}).get('version'),
+                    (tiers.get('safety') or {}).get('version'))
 
 
 def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
@@ -339,6 +377,55 @@ def draw_group(tier_: str, line_group_: str) -> str:
     return f'Tier {TIERS.index(tier_) + 1} {line_group_}'
 
 
+def research_backed(row: Mapping) -> bool:
+    """A research-backed pick (lucky-picks-v9): the master's both_agree, research within 5 points of the cagey tier on
+    the same line with a positive research edge."""
+    return _yes(row.get('both_agree'))
+
+
+def price_move(row: Mapping) -> Optional[float]:
+    """The points the pick's Pinnacle price moved since its earliest recorded price (negative: against it): the
+    master's new_master_price_move_points (every nominated offer, since the price-drift skip), else the Heads-up's
+    heads_up_price_move_points (ranked master picks); None when neither is recorded."""
+    for column in ('new_master_price_move_points', 'heads_up_price_move_points'):
+        value = _number(row.get(column))
+        if value is not None:
+            return value
+    return None
+
+
+def drifted(row: Mapping, rule: Mapping) -> bool:
+    """Whether lucky-picks-v9 skips the pick: its price drifted against it by at least max_price_move_against points."""
+    safety = rule.get(SAFETY)
+    move = price_move(row)
+    return safety is not None and move is not None and move <= -float(safety['max_price_move_against']) + TOLERANCE
+
+
+def safety_group(row: Mapping, rule: Mapping) -> str:
+    """lucky-picks-v9's draw group: "Research-backed" first, else the v8 group for a safe pick (score at least
+    min_safe_score), else "Fill"."""
+    if research_backed(row):
+        return RESEARCH_BACKED
+    if row['lucky_score'] is not None and row['lucky_score'] + TOLERANCE < float(rule[SAFETY]['min_safe_score']):
+        return FILL
+    return draw_group(row['lucky_tier'], row['lucky_line_group'])
+
+
+def bet_key(run_seed: str, row: Mapping, identity: Callable[[Mapping], str] = _identity) -> str:
+    """The pick's place in the random order the set's picks are dealt into bets (lucky-picks-v9)."""
+    return hashlib.sha256(f'{run_seed}|bet|{identity(row)}'.encode('utf-8')).hexdigest()
+
+
+def bets(rows: List[dict], run_seed: str, legs: int, identity: Callable[[Mapping], str] = _identity) -> List[dict]:
+    """The picks with lucky_bet (1, 2, 3, ...) and lucky_bet_legs: dealt `legs` to a bet in the random order of
+    bet_key, so nine picks make three trebles and a short set ends with a double or a single. The bets follow the
+    picks: the same picks under the same seed always make the same bets."""
+    order = sorted(range(len(rows)), key=lambda i: (bet_key(run_seed, rows[i], identity), identity(rows[i])))
+    number = {i: position // legs + 1 for position, i in enumerate(order)}
+    size = {n: sum(1 for m in number.values() if m == n) for n in set(number.values())}
+    return [{**row, 'lucky_bet': number[i], 'lucky_bet_legs': size[number[i]]} for i, row in enumerate(rows)]
+
+
 def _order_key(rule: Mapping) -> Tuple[str, Tuple[str, ...]]:
     """(the field a rule draws in turn by, its values in order): tiers, or draw groups since lucky-picks-v6."""
     return ('lucky_draw_group', tuple(rule[ORDER])) if rule.get(ORDER) else ('lucky_tier', TIERS)
@@ -411,8 +498,9 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
     """(the master's picks, the picks outside it), each with its tier and score, one per match. Outside: offers either
     list nominated in a match the master has no pick in, Asian handicap, Pinnacle, odds in the window, with a market
     no-loss (without one a pick has no score); since lucky-picks-v5 one only the research list nominated needs a market
-    no-loss at the master's research-fill floor; lucky-picks-v6 adds each pick's line and draw group. `config`: the
-    rule's own (tiered_config)."""
+    no-loss at the master's research-fill floor; lucky-picks-v6 adds each pick's line and draw group; lucky-picks-v9
+    leaves out picks whose price drifted against them (drifted) and puts research-backed picks first and picks below
+    the safe score last (safety_group). `config`: the rule's own (tiered_config)."""
     import master_reconciliation as mr
     rule = config['tiers']
     if master is None or master.empty or 'new_master_decision' not in master.columns:
@@ -430,11 +518,14 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
         if rule.get(ORDER):
             row['lucky_line_group'] = line_group(row)
             row['lucky_draw_group'] = draw_group(row['lucky_tier'], row['lucky_line_group'])
+        if rule.get(SAFETY):
+            row['lucky_draw_group'] = safety_group(row, rule)
+            row['lucky_price_move_points'] = price_move(row)
         return row
 
     def best(offers: List[dict]) -> List[dict]:
         kept: Dict[str, dict] = {}
-        offers = [marked(r) for r in offers if backed_side(r) is not None]
+        offers = [marked(r) for r in offers if backed_side(r) is not None and not drifted(r, rule)]
         within = home_order(rule)
         order = lambda r: (names.index(r[field]), *within(r))
         for row in sorted((r for r in offers if r['lucky_score'] is not None), key=order):
@@ -469,6 +560,8 @@ def tiered_draw(master: Optional[pd.DataFrame], run_seed: str, config: Mapping,
     chosen = [{**r, 'lucky_from': MASTER} for r in _tier_stage(inside, slots, run_seed, config, identity)]
     chosen += [{**r, 'lucky_from': OUTSIDE}
                for r in _tier_stage(outside, slots - len(chosen), run_seed, config, identity)]
+    if config['tiers'].get(SAFETY):  # lucky-picks-v9: the picks dealt into trebles
+        chosen = bets(chosen, run_seed, int(config['tiers'][SAFETY]['bet_legs']), identity)
     return [{**row, 'lucky_draw_order': order, 'lucky_group': GROUPS[0], 'lucky_place': GROUPS[0],
              'lucky_filled_from_other_group': False, 'lucky_seed': run_seed,
              'lucky_version': config['tiers']['version']}
@@ -490,7 +583,8 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
     tiered = tiered_config(config, rule)
     if tiered is not None:
         columns = [*(list(master.columns) if master is not None else []), *DRAW_COLUMNS, *TIER_COLUMNS,
-                   *(LINE_COLUMNS if tiered['tiers'].get(ORDER) else [])]
+                   *(LINE_COLUMNS if tiered['tiers'].get(ORDER) else []),
+                   *(SAFETY_COLUMNS if tiered['tiers'].get(SAFETY) else [])]
         version = version or master_version(master)
         if generated_at_utc is None or version is None:
             return pd.DataFrame(columns=columns)
@@ -544,6 +638,14 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
     return pd.DataFrame(out, columns=columns)
 
 
+def drift_skipped(master: Optional[pd.DataFrame], rule: Mapping) -> int:
+    """How many offers either list nominated in the run's master file lucky-picks-v9 leaves out for price drift."""
+    if master is None or master.empty:
+        return 0
+    rows = master.astype(object).where(master.notna(), None).to_dict('records')
+    return sum(drifted(r, rule) for r in rows if _yes(r.get('in_cagey_tier')) or _yes(r.get('in_value_shortlist')))
+
+
 def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Mapping) -> dict:
     """A tiered rule's section of the summary: each tier's (and, since v6, each draw group's and line group's) picks
     available and drawn, inside and outside the master."""
@@ -557,6 +659,10 @@ def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Ma
                                'drawn': {n: sum(r[field] == n for r in drawn) for n in names}}
     groups = {'draw_groups': by('lucky_draw_group', rule[ORDER]),
               'line_groups': by('lucky_line_group', LINE_GROUPS)} if rule.get(ORDER) else {}
+    if rule.get(SAFETY):
+        groups.update(skipped_price_drift=drift_skipped(master, rule),
+                      bets=[{'bet': n, 'legs': sum(r['lucky_bet'] == n for r in drawn)}
+                            for n in sorted({r['lucky_bet'] for r in drawn})])
     return {'min_research_no_loss': rule['min_research_no_loss'],
             'max_points_below_cagey': rule['max_points_below_cagey'], 'max_weight_ratio': rule['max_weight_ratio'],
             **({FLOOR: rule[FLOOR]} if rule.get(FLOOR) is not None else {}),
@@ -585,7 +691,9 @@ def summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], generated_at_ut
                         cagey_no_loss=row.get('cagey_no_loss_probability'),
                         research_no_loss=row.get('research_no_loss_probability'),
                         **({'line_group': row['lucky_line_group'], 'draw_group': row['lucky_draw_group']}
-                           if config['tiers'].get(ORDER) else {}))
+                           if config['tiers'].get(ORDER) else {}),
+                        **({'price_move_points': row['lucky_price_move_points'], 'bet': row['lucky_bet'],
+                            'bet_legs': row['lucky_bet_legs']} if config['tiers'].get(SAFETY) else {}))
         return info
     picks = master_picks(master)
     weigh = weighted(generated_at_utc, config)
