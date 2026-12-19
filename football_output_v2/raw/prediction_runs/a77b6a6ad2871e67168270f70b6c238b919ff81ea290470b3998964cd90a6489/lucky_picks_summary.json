@@ -1,0 +1,245 @@
+{
+  "version": "lucky-picks-v7",
+  "status": "display only: one set of up to six picks per betting round, drawn as lucky-picks-v6 with one seed for the whole set, locked from its first kickoff until its last match has finished; the master is unchanged",
+  "generated_at_utc": "2026-12-19T09:25:43.425674+00:00",
+  "master_version": "master-asian-handicap-only-v1-live-v20",
+  "seed": "0fa5690e7b3ad5b921b0a967a644a2f7a5dccbd5c42b84f201ef45fb5f085db7",
+  "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 6
+  },
+  "master_picks": 15,
+  "master_picks_by_group": {
+    "asian_handicap": 15,
+    "other": 0
+  },
+  "drawn": 6,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 9.0,
+      "kickoff_utc": "2026-12-19T18:00:00+00:00",
+      "league": "Primeira Liga",
+      "home_team": "Alverca",
+      "away_team": "Gil Vicente",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2513,
+      "weight": 1.6734308,
+      "facts_for": [
+        "xi_value"
+      ],
+      "tier": "both agree",
+      "score": 0.8367154,
+      "taken_from": "master",
+      "cagey_no_loss": 0.836715399740001,
+      "research_no_loss": 0.7928314701624828,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus"
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-19T17:45:00+00:00",
+      "league": "Eredivisie",
+      "home_team": "Fortuna Sittard",
+      "away_team": "Sparta Rotterdam",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2075,
+      "weight": 1.689863686,
+      "facts_for": [
+        "xi_value"
+      ],
+      "tier": "both agree",
+      "score": 0.844931843,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8449318429404037,
+      "research_no_loss": 0.7965878968071025,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus"
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 5.0,
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "league": "Championship",
+      "home_team": "Burnley",
+      "away_team": "Stoke City",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2237,
+      "weight": 0.842166417,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.842166417,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8421664168144827,
+      "research_no_loss": 0.8525364021276701,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus"
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "league": "Championship",
+      "home_team": "Birmingham City",
+      "away_team": "West Ham United",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2083,
+      "weight": 0.849310575,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.849310575,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8493105748815366,
+      "research_no_loss": 0.8013579034975264,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus"
+    },
+    {
+      "draw_order": 5,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 11.0,
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "league": "Championship",
+      "home_team": "Derby County",
+      "away_team": "Lincoln City",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.2597,
+      "weight": 0.832112804,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.832112804,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8321128039692683,
+      "research_no_loss": 0.7211130435855323,
+      "line_group": "plus",
+      "draw_group": "Tier 2 plus"
+    },
+    {
+      "draw_order": 6,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 10.0,
+      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "league": "Championship",
+      "home_team": "Wrexham",
+      "away_team": "Queens Park Rangers",
+      "market": "Asian Handicap Away +1.25",
+      "offered_decimal_odds": 1.2257,
+      "weight": 0.833722336,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.833722336,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8337223363072004,
+      "research_no_loss": 0.7493374943749493,
+      "line_group": "plus",
+      "draw_group": "Tier 2 plus"
+    }
+  ],
+  "tiers": {
+    "min_research_no_loss": 0.7,
+    "max_points_below_cagey": 8,
+    "max_weight_ratio": 3,
+    "min_outside_market_no_loss": 0.75,
+    "master": {
+      "both agree": 5,
+      "cagey-backed": 10,
+      "research fill": 0
+    },
+    "outside_the_master": {
+      "both agree": 15,
+      "cagey-backed": 6,
+      "research fill": 0
+    },
+    "drawn": {
+      "both agree": 4,
+      "cagey-backed": 2,
+      "research fill": 0
+    },
+    "drawn_outside_the_master": 0,
+    "draw_groups": {
+      "master": {
+        "Tier 1 plus": 4,
+        "Tier 2 plus": 5,
+        "Tier 1 other": 1,
+        "Tier 2 other": 5,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0
+      },
+      "outside_the_master": {
+        "Tier 1 plus": 12,
+        "Tier 2 plus": 3,
+        "Tier 1 other": 3,
+        "Tier 2 other": 3,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0
+      },
+      "drawn": {
+        "Tier 1 plus": 4,
+        "Tier 2 plus": 2,
+        "Tier 1 other": 0,
+        "Tier 2 other": 0,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0
+      }
+    },
+    "line_groups": {
+      "master": {
+        "plus": 9,
+        "other": 6
+      },
+      "outside_the_master": {
+        "plus": 15,
+        "other": 6
+      },
+      "drawn": {
+        "plus": 6,
+        "other": 0
+      }
+    },
+    "qualifying_picks": 36,
+    "short": false,
+    "short_reason": null
+  },
+  "lucky_set": {
+    "generated_at_utc": "2026-12-19T09:25:43.425674+00:00",
+    "status": "open",
+    "drawn_utc": "2026-12-19T09:25:43.425674+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "set": {
+      "start_utc": "2026-12-19T09:25:43.425674+00:00",
+      "seed_date_eat": "2026-12-19",
+      "master_version": "master-asian-handicap-only-v1-live-v20",
+      "seed": "0fa5690e7b3ad5b921b0a967a644a2f7a5dccbd5c42b84f201ef45fb5f085db7",
+      "first_kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "locks_utc": "2026-12-19T12:10:00+00:00",
+      "ends_utc": "2026-12-19T20:15:00+00:00"
+    },
+    "changes": []
+  }
+}

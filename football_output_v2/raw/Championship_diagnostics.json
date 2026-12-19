@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "ffdc6fe6a8a533aa79a5597c25a3372d831d51b0593ad286f6f8d8d56207d496",
-  "training_as_of_utc": "2026-12-19T08:09:35.919257+00:00",
+  "training_as_of_utc": "2026-12-19T09:24:45.944276+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9605766712159434,
-    "audit_candidate_poisson_score": 0.9405960227939275,
-    "audit_gain": 0.019980648422015856,
-    "audit_gain_lower95": 0.013854957932542192,
+    "audit_baseline_poisson_score": 0.9605788668467968,
+    "audit_candidate_poisson_score": 0.9405982851562107,
+    "audit_gain": 0.01998058169058614,
+    "audit_gain_lower95": 0.0138535088208225,
     "audit_baseline_briers": [
-      0.6717577423176817,
-      0.19235255714993946,
-      0.23310092685704367,
-      0.2548078832195429
+      0.6717532225081213,
+      0.19235669602735125,
+      0.2331036161991978,
+      0.2548114437264827
     ],
     "audit_candidate_briers": [
-      0.6609130529872308,
-      0.18976351686619897,
-      0.2273716541720284,
-      0.2515498854608574
+      0.660910000686322,
+      0.18976708469446987,
+      0.22737334923465485,
+      0.25155282915567007
     ],
     "audit_brier_order": [
       "1x2",
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 2767.545632350888,
-  "base": 0.11901499794689305,
-  "home_adv": 0.23051392618154878,
-  "rho": -0.015921032808595907,
+  "objective": 2767.3370358708285,
+  "base": 0.11904472115849096,
+  "home_adv": 0.23047233071512027,
+  "rho": -0.015927132333922345,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -334,8 +334,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 11,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 3,
-    "ANCHORED_ALTERNATE": 8
+    "ANCHORED_MAIN": 4,
+    "ANCHORED_ALTERNATE": 7
   },
   "shot_features_applied_fixtures": 11,
   "goal_rate_features_used": {
