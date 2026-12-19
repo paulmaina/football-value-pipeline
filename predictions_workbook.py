@@ -579,9 +579,11 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                'A plus line is +0.25 or above for the backed team, "other" AH 0 and minus lines. Draw groups in order: '
                f"{', '.join(order)}")
             + ', each drawn from its best picks by score, weighted by score and two Heads-up facts '
-            f"(no pick more than {rule['max_weight_ratio']} times another); a master under {wanted} picks is topped up "
-            'from the cagey tier and research list'
-            + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}'))
+            f"(no pick more than {rule['max_weight_ratio']} times another); "
+            + (f"only the master's picks, never topped up from the cagey tier or research list"
+               if (safety or {}).get('master_only') else
+               f'a master under {wanted} picks is topped up from the cagey tier and research list'
+               + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}')))
     if safety:
         text += (f". Since 19 Dec 2026: a pick whose Pinnacle price drifted against it by "
                  f"{float(safety['max_price_move_against']):g} point or more since it opened is left out; "
@@ -590,7 +592,8 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                  "first; the picks are dealt at random into bets of "
                  f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
     if drawn < wanted:
-        text += f'. Only {drawn} of {wanted}: no other pick on any list qualified'
+        text += (f". Only {drawn} of {wanted}: no other master pick qualified" if (safety or {}).get('master_only')
+                 else f'. Only {drawn} of {wanted}: no other pick on any list qualified')
     return title, text
 
 
