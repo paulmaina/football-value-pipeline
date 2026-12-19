@@ -548,9 +548,37 @@ def lucky_rows(files: MasterFiles) -> List[List[Any]]:
             row[0] = row[1] = lucky_picks.OUTSIDE  # Rank and master tier
         groups = [r.get('lucky_line_group'), r.get('lucky_draw_group')] if lucky_lined(files) else []
         state = [] if found is None else [r.get('lucky_flag') or '', r.get('lucky_change') or ('no' if compared else '')]
-        bet = [bet_name(r)] if lucky_bets(files) else []
-        rows.append([xb.number(r.get('lucky_draw_order')), *bet, r.get('lucky_tier'), *groups,
+        rows.append([xb.number(r.get('lucky_draw_order')), r.get('lucky_tier'), *groups,
                      _number_or(r.get('lucky_score'), 'not recorded'), *state, *row])
+    return rows
+
+
+# lucky-picks-v9 (Paul, 19 Dec 2026: "remove unnecessary columns"): only what placing and following the bets needs;
+# everything else stays in raw/lucky_picks.csv, which grading, the weekly report and the replay checks read.
+LUCKY_BET_FIELDS = (('Kickoff (UTC)', 'kickoff_utc', 'datetime'), ('League', 'league', 'text'),
+                    ('Home', 'home_team', 'text'), ('Away', 'away_team', 'text'),
+                    ('Market to bet', 'market_to_bet', 'text'), ('Price', 'offered_decimal_odds', 'odds'))
+
+
+def lucky_bet_rows(files: MasterFiles) -> List[List[Any]]:
+    """A lucky-picks-v9 set's picks bet by bet (then by kickoff): the bet, the match and the bet to place, its price,
+    the score and draw group, the Heads-up, and the set's flag and change columns."""
+    lucky = files.lucky
+    if lucky is None or lucky.empty:
+        return []
+    records = lucky.astype(object).where(lucky.notna(), None).to_dict('records')
+    order = lambda r: (_int_or_none(r.get('lucky_bet')) or 0, str(r.get('kickoff_utc') or ''),
+                       _int_or_none(r.get('lucky_draw_order')) or 0)
+    found = lucky_set(files)
+    compared = bool(found) and (found['since'] is not None or found['status'] == 'locked')
+    rows = []
+    for r in sorted(records, key=order):
+        state = [] if found is None else [r.get('lucky_flag') or '', r.get('lucky_change') or ('no' if compared else '')]
+        rows.append([bet_name(r), _utc_time(r.get('kickoff_utc')) or 'not recorded',
+                     *(r.get(column) for _, column, _ in LUCKY_BET_FIELDS[1:5]),
+                     _number_or(r.get('offered_decimal_odds'), 'not recorded'),
+                     _number_or(r.get('lucky_score'), 'not recorded'), r.get('lucky_draw_group'),
+                     r.get('heads_up') or '', *state])
     return rows
 
 
@@ -640,10 +668,24 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     if groups:
         s.heights[2] = 108 if found is None else 124  # the whole rule: title() stops at four lines
     sets = [] if found is None else ['Flag', lucky_changed_header(found)]
-    bet = ['Bet'] if lucky_bets(files) else []
-    added = [*bet, 'Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
-    kinds = ['int', *(['text' for _ in bet] + ['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]]
-                      if tiered else []),
+    if lucky_bets(files):  # lucky-picks-v9: the bets only, grouped by treble (Paul, 19 Dec 2026)
+        columns = ['Bet', *(name for name, _, _ in LUCKY_BET_FIELDS), 'Score (market no-loss)', 'Draw group',
+                   'Heads-up', *sets]
+        kinds = ['text', *(kind for _, _, kind in LUCKY_BET_FIELDS), 'pct', 'text', 'wrap', *['wrap' for _ in sets]]
+        table = s.table(4, columns, lucky_bet_rows(files), kinds, freeze_columns=4, empty=empty,
+                        widths={'Bet': 10, 'Market to bet': 26, 'Score (market no-loss)': 12, 'Draw group': 15,
+                                'Heads-up': 60, **dict(zip(sets, (24, 44)))})
+        if sets and not files.lucky.empty:
+            s.highlight(table.column_range('Flag'), 'bad', 'contains', 'Not replaced')
+            s.highlight(table.column_range('Flag'), 'warn', 'begins', 'Kickoff moved')
+            for word in ('Replaces', 'Fills'):
+                s.highlight(table.column_range(sets[1]), 'warn', 'begins', word)
+        heads_up = table.column_range('Heads-up')
+        for look, word in HEADS_UP_FILLS:
+            s.highlight(heads_up, look, 'begins', word)
+        return
+    added = ['Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
+    kinds = ['int', *(['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]] if tiered else []),
              *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
     columns = ['Draw order', *added, *mrd.COLUMNS]
     for name in ('Labels', 'Heads-up'):
@@ -651,8 +693,7 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     kinds[-1] = 'wrap'
     table = s.table(4, columns, lucky_rows(files), kinds, freeze_columns=7 + len(added), empty=empty,
                     widths={**({'Lucky tier': 15, 'Score (market no-loss)': 12} if tiered else {}),
-                            **({'Draw order': 7, 'Line group': 8, 'Draw group': 15 if bet else 12} if groups else {}),
-                            **({'Bet': 10} if bet else {}),
+                            **({'Draw order': 7, 'Line group': 8, 'Draw group': 12} if groups else {}),
                             **dict(zip(sets, (24, 44))),
                             'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
                             'Tier (safe / fill / risky fill)': 14, 'Heads-up': 60})
