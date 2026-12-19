@@ -27,7 +27,7 @@
     "picks": 6,
     "rule": "A run whose master is the Asian-handicap-only master (its master file records master_version) draws six of the master's Asian handicap picks (all of them when it has fewer), highest draw key first, with the seed and the weights of the earlier rules; no group places and no filling from another market. Runs of earlier masters replay under lucky-picks-v1 or v2 (the picks and fill above)."
   },
-  "live": "lucky-picks-v7",
+  "live": "lucky-picks-v6",
   "live_note": "The rule a new run draws under on an Asian-handicap-only master: \"lucky-picks-v7\" (tiers below with tiers.outside_floor, tiers.line_order and tiers.lucky_set) or, rolling back, \"lucky-picks-v6\" (a new draw every run), \"lucky-picks-v5\" (without the line groups), \"lucky-picks-v4\" (tiers without the floor) or \"lucky-picks-v3\" (asian_handicap_only above). Runs record it in their run summary (lucky_picks.version) and replay under the rule they recorded; a run that records none replays under v1, v2 or v3.",
   "tiers": {
     "decided": "Paul, 15 Dec 2026 (docs/plan.md, Decisions: Lucky_Picks: research agreement tiers), a direct change: best picks with research agreement first, with randomness, always six. PR #338 found the research model adds no information beyond the cagey tier, so research decides the tier only and the cagey (market) no-loss the score.",
