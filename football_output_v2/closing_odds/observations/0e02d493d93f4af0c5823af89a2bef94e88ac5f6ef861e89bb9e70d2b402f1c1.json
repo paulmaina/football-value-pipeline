@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Borussia Dortmund",
+    "home_team": "RB Leipzig",
+    "kickoff_utc": "2026-12-19T17:30:00+00:00",
+    "league": "Bundesliga",
+    "odds_event_id": "1641837528"
+  },
+  "observed_at_utc": "2026-12-19T17:24:57.027838+00:00",
+  "payload": {
+    "away_team": "Borussia Dortmund",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-19T17:24:57Z",
+            "outcomes": [
+              {
+                "name": "RB Leipzig",
+                "price": 1.8696
+              },
+              {
+                "name": "Borussia Dortmund",
+                "price": 3.71
+              },
+              {
+                "name": "Draw",
+                "price": 4.43
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-19T17:24:57Z",
+            "outcomes": [
+              {
+                "name": "RB Leipzig",
+                "point": -0.5,
+                "price": 1.8696
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 0.5,
+                "price": 2.03
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-19T17:24:57Z",
+            "outcomes": [
+              {
+                "name": "RB Leipzig",
+                "point": -1.75,
+                "price": 3.64
+              },
+              {
+                "name": "RB Leipzig",
+                "point": -1.5,
+                "price": 3.01
+              },
+              {
+                "name": "RB Leipzig",
+                "point": -1.25,
+                "price": 2.73
+              },
+              {
+                "name": "RB Leipzig",
+                "point": -1.0,
+                "price": 2.43
+              },
+              {
+                "name": "RB Leipzig",
+                "point": -0.75,
+                "price": 2.1
+              },
+              {
+                "name": "RB Leipzig",
+                "point": -0.25,
+                "price": 1.6667
+              },
+              {
+                "name": "RB Leipzig",
+                "point": 0.0,
+                "price": 1.4587
+              },
+              {
+                "name": "RB Leipzig",
+                "point": 0.25,
+                "price": 1.3759
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 1.75,
+                "price": 1.3226
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 1.5,
+                "price": 1.4292
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 1.25,
+                "price": 1.5155
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 1.0,
+                "price": 1.625
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 0.75,
+                "price": 1.8403
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 0.25,
+                "price": 2.34
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": 0.0,
+                "price": 2.89
+              },
+              {
+                "name": "Borussia Dortmund",
+                "point": -0.25,
+                "price": 3.28
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-19T17:24:57Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 4.0,
+                "price": 2.04
+              },
+              {
+                "name": "Under",
+                "point": 4.0,
+                "price": 1.8333
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-19T17:30:00Z",
+    "home_team": "RB Leipzig",
+    "id": "1641837528",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_germany_bundesliga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5249438316498974,
+      "selection": "home",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.43,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2158924511057416,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.71,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2591637172443609,
+      "selection": "away",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.03,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.28,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.89,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.34,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8403,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.625,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5155,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4292,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3226,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.64,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6667,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4587,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3759,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-19T17:24:57+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
