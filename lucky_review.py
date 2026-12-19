@@ -1,8 +1,8 @@
 """Lucky_Picks by tier, line group and draw group in the weekly price-edge report (Paul, 15 and 16 Dec 2026;
 docs/plan.md Decisions, "Lucky_Picks: research agreement tiers" and "Lucky_Picks: plus lines first"), report only.
 
-The graded Lucky picks of runs drawn under lucky-picks-v4 to v7 (the rows that carry lucky_tier; earlier runs never do;
-the tiers are the same under all four, so their picks are graded together; since v7 each Lucky set's frozen picks),
+The graded Lucky picks of runs drawn under lucky-picks-v4 to v8 (the rows that carry lucky_tier; earlier runs never do;
+the tiers are the same under all five, so their picks are graded together; since v7 each Lucky set's frozen picks),
 per tier ("both agree",
 "cagey-backed", "research fill"), beside the master's other picks since the first such run: graded picks, the no-loss
 hit rate (won, half won or refunded) against the predicted no-loss (the pick's score; the master's: the no-loss it

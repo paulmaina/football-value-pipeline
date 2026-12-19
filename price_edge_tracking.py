@@ -42,6 +42,7 @@ import numpy as np
 import pandas as pd
 
 import championship_review
+import home_away_review
 import lucky_multibet
 import lucky_review
 import research_a2_review
@@ -1449,6 +1450,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # report only: LUCKY TIER REVIEW DUE at 150 graded picks in each of the first two tiers, LUCKY PLUS-LINE REVIEW
         # DUE once the master has 150 graded picks on plus lines and 150 on other lines from runs since the change.
         lucky_review.KEY: lucky_review.review(lucky_tagged, master_tagged, scoreboard),
+        # Home against away picks of the master and Lucky_Picks (since 19 Dec 2026, beside the home preference; report
+        # only): whether preferring home picks helps.
+        home_away_review.KEY: home_away_review.review(lucky, new_master),
         # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
         # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
@@ -1823,6 +1827,7 @@ def report(summary: dict) -> str:
         lines.append('')
     lines += previous_master_report(summary)
     lines += lucky_report(summary)
+    lines += home_away_review.lines(summary)
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))

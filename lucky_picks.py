@@ -59,6 +59,15 @@ One set per betting round (Paul, 17 Dec 2026; docs/plan.md Decisions, "Lucky_Pic
 v6 does, but with the seed of its Lucky set instead of the run's, and the set is locked from its first kickoff until its
 last match has finished. lucky_sets.py holds the sets: when one starts, the seed, the lock, what changed and why.
 
+Home picks preferred (Paul, 19 Dec 2026; docs/plan.md Decisions, "Home preference"): `lucky-picks-v8` is v7 (sets
+included) with one change. Inside each draw group, a home-side pick goes ahead of an away-side pick whose score is at
+most the config's tiers.home_preference.max_no_loss_behind (0.02) higher, both when a group's best (slots + 4) are
+chosen for its draw and when a match outside the master keeps one offer (home_order). Any line, plus or minus. The draw
+groups, their order, the draw inside a pool, the weights and the seed are v7's, so a home pick is never forced: a safer
+away pick keeps its place and away picks fill whatever home picks leave. The master's own home preference
+(master_shortlist_config.json home_preference) already chooses each master pick's side; this applies the same rule
+to Lucky's own choices.
+
 Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places
 filled from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns)
 and raw/lucky_picks_summary.json; both are frozen in the run bundle, and the reports check draws again from the run's
@@ -88,7 +97,8 @@ PLUS, OTHER = LINE_GROUPS = ('plus', 'other')  # the backed team's line: +0.25 a
 LINE_COLUMNS = ['lucky_line_group', 'lucky_draw_group']  # after TIER_COLUMNS, since v6
 ORDER = 'draw_order'  # in the tiers of a lucky-picks-v6 or v7 rule only (tiered_config)
 FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5, v6 or v7 rule only (tiered_config)
-SET = 'set'  # in the tiers of a lucky-picks-v7 rule only (tiered_config): its lucky_sets.py settings
+SET = 'set'  # in the tiers of a lucky-picks-v7 or v8 rule only (tiered_config): its lucky_sets.py settings
+HOME = 'home_margin'  # in the tiers of a lucky-picks-v8 rule only (tiered_config): tiers.home_preference's margin
 TOLERANCE = 1e-9
 
 
@@ -145,6 +155,14 @@ def load_config(path: Optional[Path] = None) -> dict:
             if float(sets['match_minutes']) < 90 or float(sets['lock_minutes_before_kickoff']) < 0 or float(
                     sets['postponed_after_hours']) <= 0:
                 raise ValueError('The Lucky_Picks set times must be a full match, a lock and a postponement limit')
+        home = tiers.get('home_preference')
+        if home is not None:
+            if sets is None or not home.get('version') or home['version'] in (*taken, order['version'],
+                                                                             sets['version']):
+                raise ValueError('The Lucky_Picks home preference needs its own version beside the sets')
+            margin = home.get('max_no_loss_behind')
+            if isinstance(margin, bool) or not isinstance(margin, (int, float)) or not 0 <= float(margin) < 1:
+                raise ValueError('The Lucky_Picks home preference must be a no-loss margin from 0 to below 1')
     if config.get('live') not in (None, (ah_only or {}).get('version'), *tiered_versions(config)):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
@@ -181,38 +199,45 @@ def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str])
 
 
 def tiered_versions(config: Mapping) -> List[str]:
-    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v7."""
+    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v8."""
     tiers = config.get('tiers') or {}
     parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {},
-             tiers.get('lucky_set') or {})
+             tiers.get('lucky_set') or {}, tiers.get('home_preference') or {})
     return [part['version'] for part in parts if part.get('version')]
 
 
 def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     """The config a tiered rule draws under: `tiers` as they stand for lucky-picks-v4, with the version and floor of
     tiers.outside_floor for lucky-picks-v5, and the version, status and draw order of tiers.line_order beside that
-    floor for lucky-picks-v6; lucky-picks-v7 is v6 with the settings of tiers.lucky_set (SET); None for any other
-    rule."""
+    floor for lucky-picks-v6; lucky-picks-v7 is v6 with the settings of tiers.lucky_set (SET); lucky-picks-v8 is v7
+    with tiers.home_preference's margin (HOME); None for any other rule."""
     tiers = config.get('tiers') or {}
     floor, order = tiers.get('outside_floor') or {}, tiers.get('line_order') or {}
-    sets = tiers.get('lucky_set') or {}
+    sets, home = tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}
     if rule is None or rule not in tiered_versions(config):
         return None
-    plain = {k: v for k, v in tiers.items() if k not in ('outside_floor', 'line_order', 'lucky_set', FLOOR, ORDER, SET)}
-    if rule in (floor.get('version'), order.get('version'), sets.get('version')) and floor:
+    plain = {k: v for k, v in tiers.items()
+             if k not in ('outside_floor', 'line_order', 'lucky_set', 'home_preference', FLOOR, ORDER, SET, HOME)}
+    later = (sets.get('version'), home.get('version'))
+    if rule in (floor.get('version'), order.get('version'), *later) and floor:
         plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
-    if rule in (order.get('version'), sets.get('version')) and order:
+    if rule in (order.get('version'), *later) and order:
         plain.update({'version': rule, 'status': order['status'], ORDER: list(order[ORDER])})
-    if rule == sets.get('version'):
+    if rule in later and sets:
         plain.update({'status': sets['status'], SET: {k: sets[k] for k in (
             'lock_minutes_before_kickoff', 'match_minutes', 'postponed_after_hours')}})
+    if rule == home.get('version'):
+        plain.update({'status': home['status'], HOME: float(home['max_no_loss_behind'])})
     return {**config, 'tiers': plain}
 
 
 def in_sets(rule: Optional[str], config: Mapping) -> bool:
-    """Whether a rule draws one set per betting round (lucky-picks-v7, lucky_sets.py)."""
-    version = ((config.get('tiers') or {}).get('lucky_set') or {}).get('version')
-    return version is not None and rule == version
+    """Whether a rule draws one set per betting round (lucky-picks-v7 and v8, lucky_sets.py)."""
+    tiers = config.get('tiers') or {}
+    version = (tiers.get('lucky_set') or {}).get('version')
+    if version is None or rule is None:
+        return False
+    return rule in (version, (tiers.get('home_preference') or {}).get('version'))
 
 
 def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
@@ -319,6 +344,20 @@ def _order_key(rule: Mapping) -> Tuple[str, Tuple[str, ...]]:
     return ('lucky_draw_group', tuple(rule[ORDER])) if rule.get(ORDER) else ('lucky_tier', TIERS)
 
 
+def home_order(rule: Mapping, identity: Callable[[Mapping], str] = _identity) -> Callable[[Mapping], tuple]:
+    """Best first by score; under lucky-picks-v8 (HOME in the rule) a home-side pick ranks as if its score were the
+    margin higher, against away-side picks only (two home picks, or two away picks, still compare by their own scores),
+    and goes first at an exact tie, so "within the margin" includes it."""
+    margin = rule.get(HOME)
+    if margin is None:
+        return lambda r: (-r['lucky_score'], identity(r))
+
+    def key(row: Mapping) -> tuple:
+        home = backed_side(row) == 'home'
+        return (-round(row['lucky_score'] + (float(margin) if home else 0.), 9), 0 if home else 1, identity(row))
+    return key
+
+
 def score(row: Mapping) -> Optional[float]:
     """The pick's market no-loss: the cagey tier's on its line, else the figure the master ranks by (Pinnacle's
     margin-free where the cagey tier has no view). Never a research figure. Rounded to 9 decimals, so a draw repeated
@@ -359,7 +398,7 @@ def _tier_stage(rows: List[dict], slots: int, run_seed: str, config: Mapping,
         need = slots - len(chosen)
         if need <= 0:
             break
-        pool = sorted((r for r in rows if r[field] == name), key=lambda r: (-r['lucky_score'], identity(r)))
+        pool = sorted((r for r in rows if r[field] == name), key=home_order(config['tiers'], identity))
         if len(pool) > need:
             pool = pool[:need + int(config['tiers']['extra_pool_picks'])]
         pool = [{**r, 'lucky_weight': w} for r, w in zip(pool, capped_weights(pool, config))]
@@ -396,7 +435,8 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
     def best(offers: List[dict]) -> List[dict]:
         kept: Dict[str, dict] = {}
         offers = [marked(r) for r in offers if backed_side(r) is not None]
-        order = lambda r: (names.index(r[field]), -r['lucky_score'], _identity(r))
+        within = home_order(rule)
+        order = lambda r: (names.index(r[field]), *within(r))
         for row in sorted((r for r in offers if r['lucky_score'] is not None), key=order):
             kept.setdefault(_match(row), row)
         return list(kept.values())

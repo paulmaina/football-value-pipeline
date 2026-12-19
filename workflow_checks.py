@@ -394,7 +394,8 @@ def _raw_check(raw):
                     master_heads_up.recorded(summary),  # the run's frozen heads-up inputs (display only)
                     master_shortlist.recorded_ratio(live_info),  # the market ratio, only if the run recorded it
                     ah_only=master_shortlist.recorded_ah_only(live_info),  # Asian handicap lines only (14 Dec 2026)
-                    research_fill=master_shortlist.recorded_research_fill(live_info))  # research-fill floor (15 Dec)
+                    research_fill=master_shortlist.recorded_research_fill(live_info),  # research-fill floor (15 Dec)
+                    home=master_shortlist.recorded_home_preference(live_info))  # home preference (19 Dec)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:

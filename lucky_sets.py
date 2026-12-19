@@ -54,12 +54,20 @@ def text(stamp: pd.Timestamp) -> str:
 
 
 def settings(config: Mapping) -> dict:
-    """The live v7 settings (lucky_picks_config.json tiers.lucky_set)."""
+    """The set settings (lucky_picks_config.json tiers.lucky_set), the same under lucky-picks-v7 and v8."""
     return config['tiers']['lucky_set']
 
 
+def set_version(config: Mapping) -> str:
+    """The rule new sets are drawn under: the config's `live` when it is a set rule (lucky-picks-v7, or v8 with the
+    home preference, since 19 Dec 2026), else lucky-picks-v7. A set records it, and a record of another rule starts a
+    new set (usable)."""
+    live = config.get('live')
+    return live if lp.in_sets(live, config) else settings(config)['version']
+
+
 def rule_config(config: Mapping) -> dict:
-    return lp.tiered_config(config, settings(config)['version'])
+    return lp.tiered_config(config, set_version(config))
 
 
 def eat_date(value) -> str:
@@ -362,7 +370,7 @@ def plain(value: Any) -> Any:
 
 def usable(previous: Optional[Mapping], now: pd.Timestamp, config: Mapping) -> Optional[dict]:
     """The previous run's record when it belongs to a set that has picks, or emptied and is not yet due to lock."""
-    if (previous or {}).get('version') != settings(config)['version'] or not (previous.get('set') or {}).get(
+    if (previous or {}).get('version') != set_version(config) or not (previous.get('set') or {}).get(
             'locks_utc'):
         return None
     if not previous.get('picks') and now >= clock(previous['set']['locks_utc']):
@@ -375,7 +383,7 @@ def advance(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[M
             predictions: Optional[pd.DataFrame] = None, results: Iterable[Mapping] = (), hours: float = 24) -> dict:
     """This run's record: the set's status and picks, from the previous run's record and this run's master."""
     config = config or lp.load_config()
-    version, now = settings(config)['version'], clock(generated_at_utc)
+    version, now = set_version(config), clock(generated_at_utc)
     was = usable(previous, now, config)
     if decisions is not None and not len(decisions):
         predictions = None  # a run without a single offer lists its fixtures from a shorter source
