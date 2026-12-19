@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Hamburger SV",
+    "home_team": "Elversberg",
+    "kickoff_utc": "2026-12-19T14:30:00+00:00",
+    "league": "Bundesliga",
+    "odds_event_id": "1641834771"
+  },
+  "observed_at_utc": "2026-12-19T14:24:35.974867+00:00",
+  "payload": {
+    "away_team": "Hamburger SV",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-19T14:24:35Z",
+            "outcomes": [
+              {
+                "name": "Elversberg",
+                "price": 1.6944
+              },
+              {
+                "name": "Hamburger SV",
+                "price": 4.97
+              },
+              {
+                "name": "Draw",
+                "price": 4.19
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-19T14:24:35Z",
+            "outcomes": [
+              {
+                "name": "Elversberg",
+                "point": -0.75,
+                "price": 1.8772
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 0.75,
+                "price": 2.06
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-19T14:24:35Z",
+            "outcomes": [
+              {
+                "name": "Elversberg",
+                "point": -1.75,
+                "price": 3.32
+              },
+              {
+                "name": "Elversberg",
+                "point": -1.5,
+                "price": 2.74
+              },
+              {
+                "name": "Elversberg",
+                "point": -1.25,
+                "price": 2.45
+              },
+              {
+                "name": "Elversberg",
+                "point": -1.0,
+                "price": 2.14
+              },
+              {
+                "name": "Elversberg",
+                "point": -0.5,
+                "price": 1.6897
+              },
+              {
+                "name": "Elversberg",
+                "point": -0.25,
+                "price": 1.495
+              },
+              {
+                "name": "Elversberg",
+                "point": 0.0,
+                "price": 1.2994
+              },
+              {
+                "name": "Elversberg",
+                "point": 0.25,
+                "price": 1.2475
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 1.75,
+                "price": 1.369
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 1.5,
+                "price": 1.4975
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 1.25,
+                "price": 1.6135
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 1.0,
+                "price": 1.7874
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 0.5,
+                "price": 2.3
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 0.25,
+                "price": 2.79
+              },
+              {
+                "name": "Hamburger SV",
+                "point": 0.0,
+                "price": 3.82
+              },
+              {
+                "name": "Hamburger SV",
+                "point": -0.25,
+                "price": 4.37
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-19T14:24:35Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8475
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 2.04
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-19T14:30:00Z",
+    "home_team": "Elversberg",
+    "id": "1641834771",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_germany_bundesliga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6944,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5804940982734315,
+      "selection": "home",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.19,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.22817162712013003,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.97,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.19133427460643856,
+      "selection": "away",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8772,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.37,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.79,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7874,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6135,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4975,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.369,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.74,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.45,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6897,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.495,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2994,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2475,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-19T14:24:35+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
