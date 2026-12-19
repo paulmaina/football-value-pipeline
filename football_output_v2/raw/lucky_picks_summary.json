@@ -1,7 +1,7 @@
 {
   "version": "lucky-picks-v7",
   "status": "display only: one set of up to six picks per betting round, drawn as lucky-picks-v6 with one seed for the whole set, locked from its first kickoff until its last match has finished; the master is unchanged",
-  "generated_at_utc": "2026-12-18T22:17:24.446383+00:00",
+  "generated_at_utc": "2026-12-19T07:25:41.689965+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "5f3c225f4a33cc0c7b14d7c25ac60253208323370d612b4f0b7cacc2a09a96a5",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
@@ -159,10 +159,10 @@
     }
   ],
   "lucky_set": {
-    "generated_at_utc": "2026-12-18T22:17:24.446383+00:00",
+    "generated_at_utc": "2026-12-19T07:25:41.689965+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-18T16:26:25.943558+00:00",
-      "status": "open",
+      "generated_at_utc": "2026-12-18T22:17:24.446383+00:00",
+      "status": "locked",
       "start_utc": "2026-12-18T07:06:43.744067+00:00",
       "locks_utc": "2026-12-18T19:40:00+00:00",
       "finished_utc": null

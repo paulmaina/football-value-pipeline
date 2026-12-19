@@ -1,6 +1,6 @@
 {
   "league": "Bundesliga",
-  "training_matches": 1649,
+  "training_matches": 1650,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "61e9d324ba080280755ae7296b9db543b97f322d466bdd8bdb260a7e808037fb",
-  "training_as_of_utc": "2026-12-18T22:15:19.645881+00:00",
+  "training_sha256": "5fd28932f6f9fb82c6874da17db662b3b9ea4218f40af2c1ee2d32e9b3b5ed5c",
+  "training_as_of_utc": "2026-12-19T07:23:46.857887+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 117,
-    "bbs_added_results": 0,
+    "bbs_confirmed_rows": 118,
+    "bbs_added_results": 1,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-18",
+    "cutoff_date": "2026-12-19",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1646,
-    "tune_start_date": "2025-12-19",
-    "audit_start_date": "2026-06-19",
-    "training_shot_matches": 1349,
-    "tuning_matches": 180,
+    "tune_start_date": "2025-12-20",
+    "audit_start_date": "2026-06-20",
+    "training_shot_matches": 1350,
+    "tuning_matches": 179,
     "audit_matches": 109,
     "audit_matchdays": 39,
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7318562681356375,
-    "audit_candidate_poisson_score": 0.7172130911770283,
-    "audit_gain": 0.014643176958609283,
-    "audit_gain_lower95": -2.2234145544016195e-05,
+    "audit_baseline_poisson_score": 0.7268134347382436,
+    "audit_candidate_poisson_score": 0.7133535774278014,
+    "audit_gain": 0.013459857310442191,
+    "audit_gain_lower95": -0.0014637816654853877,
     "audit_baseline_briers": [
-      0.5942069695626948,
-      0.14915707830209257,
-      0.27680222101721164,
-      0.23384796326001164
+      0.5942125291251913,
+      0.14678124397202347,
+      0.27369529117374547,
+      0.2314370134826046
     ],
     "audit_candidate_briers": [
-      0.5907244583914553,
-      0.147059206637373,
-      0.27243742010609406,
-      0.2331025848583646
+      0.5906683473750209,
+      0.14532873022538487,
+      0.2699438242627184,
+      0.23129015628329175
     ],
     "audit_brier_order": [
       "1x2",
@@ -90,12 +90,12 @@
       "bootstrap_lower95_not_positive"
     ]
   },
-  "training_end": "2026-12-13",
+  "training_end": "2026-12-18",
   "fit_success": true,
-  "objective": 1639.403098630363,
-  "base": 0.2592291946705107,
-  "home_adv": 0.23313262675036675,
-  "rho": -0.07703320448180496,
+  "objective": 1641.0396174928728,
+  "base": 0.25889455151656343,
+  "home_adv": 0.23289924439037976,
+  "rho": -0.0771752053060526,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -104,16 +104,16 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 1649,
+    "matches": 1650,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-13"
+    "last_match_date": "2026-12-18"
   },
   "training_data_health": {
-    "training_end": "2026-12-13",
-    "days_since_latest_result": 5,
+    "training_end": "2026-12-18",
+    "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -272,8 +272,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 5,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4
+    "ANCHORED_ALTERNATE": 3,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 5
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
