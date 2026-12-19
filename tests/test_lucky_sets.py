@@ -340,14 +340,15 @@ class RunTest(unittest.TestCase):
         rest = [r for r in offers() if r['home_team'] != first['picks'][0]['home_team']]
         second = advance(rest, RUN2, first, predictions=listed(offers()))
         headers, rows, _ = self.tab(second)
-        changed = [r['Changed since 19 Dec 06:00 UTC'] for r in rows]
-        self.assertEqual(changed, [r['lucky_change'] or 'no' for r in second['picks']])
+        changed = {r['Home']: r['Changed since 19 Dec 06:00 UTC'] for r in rows}  # v9 lists the picks bet by bet
+        self.assertEqual(changed, {r['home_team']: r['lucky_change'] or 'no' for r in second['picks']})
+        changed = list(changed.values())
         self.assertTrue(any(c.startswith('Replaces') for c in changed))
         gone = second['picks'][1]['home_team']
         locked = advance(offers(), second['set']['locks_utc'], second, predictions=listed(offers(), drop=(gone,)))
         headers, rows, text = self.tab(locked)
         self.assertIn('Lucky_Picks (LOCKED):', text)
-        self.assertIn('Not replaced', rows[1]['Flag'])
+        self.assertIn('Not replaced', next(r['Flag'] for r in rows if r['Home'] == gone))
         self.assertEqual({r['Changed since the lock'] for r in rows}, {'no'})
 
 

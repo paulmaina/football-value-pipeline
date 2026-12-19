@@ -505,14 +505,16 @@ class WorkbookTest(unittest.TestCase):
         self.assertTrue(any('a research-list pick only with a market no-loss of at least 75%' in c for c in cells))
 
     def test_v9_shows_the_trebles_and_the_masters_picks_only(self):
-        import master_readable
         (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76)])
-        # lucky-picks-v9 (19 Dec 2026) adds the treble each pick is in after the draw order
-        self.assertEqual(headers, ['Draw order', 'Bet', 'Lucky tier', 'Line group', 'Draw group',
-                                   'Score (market no-loss)', 'Flag', 'Changed since (first run of this set)',
-                                   *master_readable.COLUMNS])
-        self.assertEqual([r['Lucky tier'] for r in rows], [lp.BOTH_AGREE, lp.CAGEY_BACKED])  # no top-up
+        # lucky-picks-v9 (19 Dec 2026): only the columns that placing and following the bets need, bet by bet
+        self.assertEqual(headers, ['Bet', 'Kickoff (UTC)', 'League', 'Home', 'Away', 'Market to bet', 'Price',
+                                   'Score (market no-loss)', 'Draw group', 'Heads-up', 'Flag',
+                                   'Changed since (first run of this set)'])
+        self.assertFalse(set(headers) & {'Rank', 'Labels', 'Research no-loss', 'Lucky tier', 'Draw order'})
+        self.assertEqual(sorted(r['Home'] for r in rows), ['Home 1', 'Home 2'])  # no top-up from outside the master
         self.assertEqual([r['Bet'] for r in rows], ['Double 1'] * 2)
+        self.assertEqual({r['Draw group'] for r in rows}, {'Tier 1 plus', 'Tier 2 plus'})
+        self.assertAlmostEqual(float(rows[[r['Home'] for r in rows].index('Home 1')]['Score (market no-loss)']), 0.81)
         self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))
         self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
         self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))
