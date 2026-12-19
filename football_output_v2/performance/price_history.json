@@ -1,15 +1,15 @@
 {
-  "ah_main_line_shifts": 48,
+  "ah_main_line_shifts": 53,
   "biggest_moves": [
     {
       "away_team": "Borussia Dortmund",
       "home_team": "RB Leipzig",
       "kickoff_utc": "2026-12-19T17:30:00Z",
-      "latest_price": 2.32,
+      "latest_price": 2.33,
       "line": "-1",
       "market": "AH",
-      "move_recent_points": 3.551,
-      "move_since_open_points": 14.519,
+      "move_recent_points": -2.111,
+      "move_since_open_points": 14.433,
       "opening_price": 3.32,
       "selection": "home"
     },
@@ -20,8 +20,8 @@
       "latest_price": 1.6757,
       "line": "-1",
       "market": "AH",
-      "move_recent_points": -3.551,
-      "move_since_open_points": -14.519,
+      "move_recent_points": 2.111,
+      "move_since_open_points": -14.433,
       "opening_price": 1.3367,
       "selection": "away"
     },
@@ -29,11 +29,11 @@
       "away_team": "Borussia Dortmund",
       "home_team": "RB Leipzig",
       "kickoff_utc": "2026-12-19T17:30:00Z",
-      "latest_price": 1.431,
+      "latest_price": 1.4367,
       "line": "0",
       "market": "AH",
-      "move_recent_points": 3.123,
-      "move_since_open_points": 13.611,
+      "move_recent_points": -3.399,
+      "move_since_open_points": 13.352,
       "opening_price": 1.7519,
       "selection": "home"
     },
@@ -41,11 +41,11 @@
       "away_team": "Borussia Dortmund",
       "home_team": "RB Leipzig",
       "kickoff_utc": "2026-12-19T17:30:00Z",
-      "latest_price": 3.0,
+      "latest_price": 2.98,
       "line": "0",
       "market": "AH",
-      "move_recent_points": -3.123,
-      "move_since_open_points": -13.611,
+      "move_recent_points": 3.399,
+      "move_since_open_points": -13.352,
       "opening_price": 2.11,
       "selection": "away"
     },
@@ -53,11 +53,11 @@
       "away_team": "Borussia Dortmund",
       "home_team": "RB Leipzig",
       "kickoff_utc": "2026-12-19T17:30:00Z",
-      "latest_price": 2.03,
+      "latest_price": 2.04,
       "line": "-0.75",
       "market": "AH",
-      "move_recent_points": 3.07,
-      "move_since_open_points": 13.235,
+      "move_recent_points": -2.402,
+      "move_since_open_points": 13.116,
       "opening_price": 2.66,
       "selection": "home"
     },
@@ -68,33 +68,9 @@
       "latest_price": 1.8929,
       "line": "-0.75",
       "market": "AH",
-      "move_recent_points": -3.07,
-      "move_since_open_points": -13.235,
+      "move_recent_points": 2.402,
+      "move_since_open_points": -13.116,
       "opening_price": 1.4926,
-      "selection": "away"
-    },
-    {
-      "away_team": "Borussia Dortmund",
-      "home_team": "RB Leipzig",
-      "kickoff_utc": "2026-12-19T17:30:00Z",
-      "latest_price": 1.6289,
-      "line": "-0.25",
-      "market": "AH",
-      "move_recent_points": 2.941,
-      "move_since_open_points": 12.854,
-      "opening_price": 2.03,
-      "selection": "home"
-    },
-    {
-      "away_team": "Borussia Dortmund",
-      "home_team": "RB Leipzig",
-      "kickoff_utc": "2026-12-19T17:30:00Z",
-      "latest_price": 2.42,
-      "line": "-0.25",
-      "market": "AH",
-      "move_recent_points": -2.941,
-      "move_since_open_points": -12.854,
-      "opening_price": 1.8333,
       "selection": "away"
     },
     {
@@ -104,7 +80,7 @@
       "latest_price": 2.61,
       "line": "-1.25",
       "market": "AH",
-      "move_recent_points": 3.302,
+      "move_recent_points": -1.57,
       "move_since_open_points": 12.743,
       "opening_price": 3.68,
       "selection": "home"
@@ -116,9 +92,33 @@
       "latest_price": 1.5525,
       "line": "-1.25",
       "market": "AH",
-      "move_recent_points": -3.302,
+      "move_recent_points": 1.57,
       "move_since_open_points": -12.743,
       "opening_price": 1.2857,
+      "selection": "away"
+    },
+    {
+      "away_team": "Borussia Dortmund",
+      "home_team": "RB Leipzig",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "latest_price": 1.6329,
+      "line": "-0.25",
+      "market": "AH",
+      "move_recent_points": -2.739,
+      "move_since_open_points": 12.692,
+      "opening_price": 2.03,
+      "selection": "home"
+    },
+    {
+      "away_team": "Borussia Dortmund",
+      "home_team": "RB Leipzig",
+      "kickoff_utc": "2026-12-19T17:30:00Z",
+      "latest_price": 2.41,
+      "line": "-0.25",
+      "market": "AH",
+      "move_recent_points": 2.739,
+      "move_since_open_points": -12.692,
+      "opening_price": 1.8333,
       "selection": "away"
     }
   ],
@@ -131,7 +131,7 @@
     "share": 0.2131,
     "status": "LINE HISTORY COVERAGE LOW",
     "window_days": 7,
-    "window_end_utc": "2026-12-19T10:58:14Z",
+    "window_end_utc": "2026-12-19T13:30:11Z",
     "windows": 4,
     "windows_detail": [
       {
@@ -158,7 +158,7 @@
   },
   "drops": 0,
   "fixtures": 77,
-  "ou_main_line_shifts": 50,
-  "snapshots": 23,
+  "ou_main_line_shifts": 58,
+  "snapshots": 26,
   "with_freeze_price": 77
 }

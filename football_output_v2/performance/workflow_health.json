@@ -3,26 +3,26 @@
   "pipeline_health": {
     "closing_coverage": {
       "floor": 0.8,
-      "graded": 142,
+      "graded": 138,
       "lists": {
         "cagey tier": {
-          "graded": 98,
-          "share": 0.9897959183673469,
-          "with_close": 97
+          "graded": 96,
+          "share": 0.9895833333333334,
+          "with_close": 95
         },
         "master": {
-          "graded": 44,
-          "share": 0.9545454545454546,
-          "with_close": 42
+          "graded": 42,
+          "share": 0.9523809523809523,
+          "with_close": 40
         }
       },
       "low": false,
-      "message": "139 of 142 graded master and cagey picks kicking off in the 7 days to 2026-12-19 have a Pinnacle close (98%; floor 80%).",
-      "share": 0.9788732394366197,
+      "message": "135 of 138 graded master and cagey picks kicking off in the 7 days to 2026-12-19 have a Pinnacle close (98%; floor 80%).",
+      "share": 0.9782608695652174,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-19T10:58:14.363021+00:00",
-      "with_close": 139
+      "window_end_utc": "2026-12-19T13:30:11.905403+00:00",
+      "with_close": 135
     },
     "closing_odds": {
       "automatic_production_change": false,
@@ -31,32 +31,32 @@
           "covered_selections": 37,
           "mean_fair_close_ev": -0.019197941154740654,
           "mean_same_book_offered_price_clv": 0.019371207678824987,
-          "missing_selections": 922,
-          "pending_selections": 36,
+          "missing_selections": 930,
+          "pending_selections": 28,
           "positive_fair_close_ev": 11
         },
         "bet365": {
           "covered_selections": 0,
           "mean_fair_close_ev": null,
           "mean_same_book_offered_price_clv": null,
-          "missing_selections": 959,
-          "pending_selections": 36,
+          "missing_selections": 967,
+          "pending_selections": 28,
           "positive_fair_close_ev": 0
         },
         "pinnacle": {
-          "covered_selections": 489,
+          "covered_selections": 497,
           "mean_fair_close_ev": -0.017951304427226297,
-          "mean_same_book_offered_price_clv": 0.0011231736276867037,
+          "mean_same_book_offered_price_clv": 0.0007001237844253159,
           "missing_selections": 470,
-          "pending_selections": 36,
+          "pending_selections": 28,
           "positive_fair_close_ev": 62
         }
       },
       "frozen_selections": 995,
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
-      "observations": 785,
+      "observations": 795,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-19T10:58:14.363021+00:00",
+      "reviewed_at_utc": "2026-12-19T13:30:11.905403+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -89,34 +89,34 @@
         "with_close": 1090
       },
       "last_days": {
-        "graded": 280,
+        "graded": 272,
         "lists": {
           "Lucky_Picks": {
-            "graded": 33,
-            "share": 0.9696969696969697,
-            "with_close": 32
+            "graded": 31,
+            "share": 0.967741935483871,
+            "with_close": 30
           },
           "cagey tier": {
-            "graded": 98,
-            "share": 0.9897959183673469,
-            "with_close": 97
+            "graded": 96,
+            "share": 0.9895833333333334,
+            "with_close": 95
           },
           "master": {
-            "graded": 44,
-            "share": 0.9545454545454546,
-            "with_close": 42
+            "graded": 42,
+            "share": 0.9523809523809523,
+            "with_close": 40
           },
           "research list": {
-            "graded": 105,
-            "share": 0.9809523809523809,
-            "with_close": 103
+            "graded": 103,
+            "share": 0.9805825242718447,
+            "with_close": 101
           }
         },
-        "share": 0.9785714285714285,
-        "with_close": 274
+        "share": 0.9779411764705882,
+        "with_close": 266
       },
-      "message": "1090 of 1912 graded picks on the four lists have a real Pinnacle close (57%). 274 of 280 graded picks kicking off in the 7 days to 2026-12-19 have a real Pinnacle close (98%).",
-      "reviewed_at_utc": "2026-12-19T10:58:14.363021+00:00",
+      "message": "1090 of 1912 graded picks on the four lists have a real Pinnacle close (57%). 266 of 272 graded picks kicking off in the 7 days to 2026-12-19 have a real Pinnacle close (98%).",
+      "reviewed_at_utc": "2026-12-19T13:30:11.905403+00:00",
       "status": "OK",
       "version": "clv-scoreboard-v2",
       "window_days": 7
@@ -151,10 +151,10 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 0.025314411944444445,
+      "age_hours": 2.557965073611111,
       "generated_at_utc": "2026-12-19T10:56:43.231138+00:00",
       "status": "WITHIN_24_HOURS",
-      "upcoming_fixture_count": 68
+      "upcoming_fixture_count": 60
     },
     "line_history_coverage": {
       "expected": 61,
@@ -165,7 +165,7 @@
       "share": 0.2131,
       "status": "LINE HISTORY COVERAGE LOW",
       "window_days": 7,
-      "window_end_utc": "2026-12-19T10:58:14Z",
+      "window_end_utc": "2026-12-19T13:30:11Z",
       "windows": 4,
       "windows_detail": [
         {
@@ -198,13 +198,13 @@
       "costs_recorded": 36,
       "exchange_quotes": 0,
       "missing_quote_age": 36,
-      "past_kickoff_count": 0,
+      "past_kickoff_count": 8,
       "quote_age_over_24h": 0,
       "selected_quotes": 36,
       "unknown_kickoff_count": 0,
-      "upcoming_kickoff_count": 36
+      "upcoming_kickoff_count": 28
     },
-    "reviewed_at_utc": "2026-12-19T10:58:14.363021+00:00",
+    "reviewed_at_utc": "2026-12-19T13:30:11.905403+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.220099,
@@ -82887,7 +82887,7 @@
           "completed_matches": 108,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 0.04830564083333333,
+          "download_age_hours": 2.5809563024999997,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-12-09",
           "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -82945,7 +82945,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-19T10:58:14.363021+00:00"
+          "verified_at_utc": "2026-12-19T13:30:11.905403+00:00"
         },
         "days_since_latest_result": 9,
         "diagnostics_sha256": "14d517c7b69505c76787de6c3dc2e9b6b53fd5fb2514dd460135727fe7acda08",
@@ -83124,7 +83124,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-19T10:58:14Z",
+  "reviewed_at_utc": "2026-12-19T13:30:11Z",
   "snapshots": 160,
   "shortlist": {
     "brier": 0.21404,
