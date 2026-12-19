@@ -465,6 +465,30 @@ def lucky_lined(files: MasterFiles) -> bool:
     return lucky_tiered(files) and 'lucky_draw_group' in files.lucky.columns
 
 
+def lucky_bets(files: MasterFiles) -> bool:
+    """The run drew under lucky-picks-v9 or later: its file says which treble each pick is in."""
+    return lucky_lined(files) and 'lucky_bet' in files.lucky.columns
+
+
+BET_NAMES = {1: 'Single', 2: 'Double', 3: 'Treble'}
+
+
+def bet_name(row: Mapping) -> str:
+    """"Treble 2": the bet's kind by its legs and its number (lucky-picks-v9)."""
+    number, legs = _int_or_none(row.get('lucky_bet')), _int_or_none(row.get('lucky_bet_legs'))
+    if number is None:
+        return ''
+    return f"{BET_NAMES.get(legs, f'{legs}-fold')} {number}"
+
+
+def _int_or_none(value) -> Optional[int]:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return int(number) if number == number else None
+
+
 def lucky_set(files: MasterFiles) -> Optional[dict]:
     """The run's Lucky set (lucky-picks-v7): {'status', 'start', 'locks', 'ends', 'since'} from its file, times as UTC
     stamps or None; None for an earlier rule, an empty dict for a run without a pick."""
@@ -524,7 +548,8 @@ def lucky_rows(files: MasterFiles) -> List[List[Any]]:
             row[0] = row[1] = lucky_picks.OUTSIDE  # Rank and master tier
         groups = [r.get('lucky_line_group'), r.get('lucky_draw_group')] if lucky_lined(files) else []
         state = [] if found is None else [r.get('lucky_flag') or '', r.get('lucky_change') or ('no' if compared else '')]
-        rows.append([xb.number(r.get('lucky_draw_order')), r.get('lucky_tier'), *groups,
+        bet = [bet_name(r)] if lucky_bets(files) else []
+        rows.append([xb.number(r.get('lucky_draw_order')), *bet, r.get('lucky_tier'), *groups,
                      _number_or(r.get('lucky_score'), 'not recorded'), *state, *row])
     return rows
 
@@ -536,8 +561,12 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
     rule = (lucky_picks.tiered_config(config, drawn_under or config.get('live')) or config)['tiers']
     floor, order = rule.get(lucky_picks.FLOOR), rule.get(lucky_picks.ORDER)
     drawn, wanted = len(files.lucky), int(rule['picks'])
+    safety = rule.get(lucky_picks.SAFETY)
     title = (f"Lucky_Picks: the best picks, {'plus lines first, then ' if order else ''}research agreement"
              f"{'' if order else ' first'}, with some randomness")
+    if safety:  # lucky-picks-v9 (safety changes, 19 Dec 2026)
+        title = (f"Lucky_Picks: up to {wanted} picks in {-(-wanted // int(safety['bet_legs']))} random trebles, "
+                 'research-backed first, no drifting prices')
     if drawn < wanted:
         title += f' (only {drawn} qualifying pick{"" if drawn == 1 else "s"} in this run)'
     name = (lambda tier: f'Tier {lucky_picks.TIERS.index(tier) + 1} "{tier}"') if order else (lambda tier: f'"{tier}"')
@@ -553,6 +582,12 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
             f"(no pick more than {rule['max_weight_ratio']} times another); a master under {wanted} picks is topped up "
             'from the cagey tier and research list'
             + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}'))
+    if safety:
+        text += (f". Since 19 Dec 2026: a pick whose Pinnacle price drifted against it by "
+                 f"{float(safety['max_price_move_against']):g} point or more since it opened is left out; "
+                 f"\"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) is drawn first and \"{lucky_picks.FILL}\" "
+                 f"(score below {float(safety['min_safe_score']):.0%}) last; the picks are dealt at random into bets of "
+                 f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
     if drawn < wanted:
         text += f'. Only {drawn} of {wanted}: no other pick on any list qualified'
     return title, text
@@ -601,8 +636,10 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     if groups:
         s.heights[2] = 108 if found is None else 124  # the whole rule: title() stops at four lines
     sets = [] if found is None else ['Flag', lucky_changed_header(found)]
-    added = ['Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
-    kinds = ['int', *(['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]] if tiered else []),
+    bet = ['Bet'] if lucky_bets(files) else []
+    added = [*bet, 'Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
+    kinds = ['int', *(['text' for _ in bet] + ['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]]
+                      if tiered else []),
              *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]
     columns = ['Draw order', *added, *mrd.COLUMNS]
     for name in ('Labels', 'Heads-up'):
@@ -610,7 +647,8 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     kinds[-1] = 'wrap'
     table = s.table(4, columns, lucky_rows(files), kinds, freeze_columns=7 + len(added), empty=empty,
                     widths={**({'Lucky tier': 15, 'Score (market no-loss)': 12} if tiered else {}),
-                            **({'Draw order': 7, 'Line group': 8, 'Draw group': 12} if groups else {}),
+                            **({'Draw order': 7, 'Line group': 8, 'Draw group': 15 if bet else 12} if groups else {}),
+                            **({'Bet': 10} if bet else {}),
                             **dict(zip(sets, (24, 44))),
                             'Labels': 30, 'Research disagreement': 50, 'Market to bet': 26,
                             'Tier (safe / fill / risky fill)': 14, 'Heads-up': 60})

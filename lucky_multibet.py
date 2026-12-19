@@ -6,6 +6,10 @@ A leg multiplies the stake as the bookmaker would settle it at the recorded Pinn
 is settled when every leg is graded. A leg flagged as postponed that still has no verified result a day after its
 kickoff counts as refunded. A set with a pick archived too late to prove it was made before kickoff is never settled
 here. Nothing reads any of it to decide. Standard library only.
+
+Lucky trebles (Paul, 19 Dec 2026; docs/plan.md Decisions, "Safety changes"; lucky-picks-v9): Paul bets each set as
+three trebles dealt at random from its picks (lucky_bet), so each bet is settled the same way, one unit each, beside the
+set's multibet above (bets()).
 """
 from __future__ import annotations
 
@@ -93,14 +97,54 @@ def totals(entries: Sequence[Mapping]) -> dict:
             'singles_per_unit': singles / picks if picks else None}
 
 
+def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
+    """One entry per Lucky bet (lucky-picks-v9's trebles, a short set's last bet a double or a single): the legs of a
+    set that share lucky_bet, oldest set first. Rows without a bet (drawn before v9) are left out."""
+    grouped: Dict[tuple, List[Mapping]] = {}
+    for row in rows:
+        start, bet = row.get('lucky_set_start_utc'), _number(row.get('lucky_bet'))
+        if isinstance(start, str) and start and bet is not None:
+            grouped.setdefault((start, int(bet)), []).append(row)
+    out = []
+    for (start, bet), legs in sorted(grouped.items(), key=lambda item: (_utc(item[0][0]), item[0][1])):
+        prices, statuses = [_number(r.get('offered_decimal_odds')) for r in legs], [_status(r, clock) for r in legs]
+        wanted = int(_number(legs[0].get('lucky_bet_legs')) or len(legs))
+        state = (TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED)
+        entry = {'set_start_utc': start, 'bet': bet, 'legs': wanted, 'state': state,
+                 'graded_legs': sum(s is not None for s in statuses), 'no_loss': None, 'combined_odds': None,
+                 'return': None}
+        if state == SETTLED:
+            entry.update(no_loss=all(s in NO_LOSS for s in statuses),
+                         combined_odds=math.prod(1.0 if s == 'REFUNDED' else p for s, p in zip(statuses, prices)),
+                         **{'return': math.prod(multiplier(s, p) for s, p in zip(statuses, prices)) - 1.0})
+        out.append(entry)
+    return out
+
+
+def bet_totals(entries: Sequence[Mapping]) -> dict:
+    """Running totals over the settled bets, 1 unit per bet."""
+    settled = [e for e in entries if e['state'] == SETTLED]
+    units = sum(e['return'] for e in settled)
+    return {'bets': len(entries), 'settled': len(settled), 'no_loss_bets': sum(bool(e['no_loss']) for e in settled),
+            'units': units, 'per_unit': units / len(settled) if settled else None}
+
+
 def review(rows: Sequence[Mapping], clock: datetime) -> dict:
-    """The weekly summary's section: every set, with the running totals after it, and the totals."""
+    """The weekly summary's section: every set, with the running totals after it, and the totals; since
+    lucky-picks-v9 also every bet (bets()), with its running total."""
     entries, multibet, singles = sets(rows, clock), 0.0, 0.0
     for entry in entries:
         multibet += entry['multibet_return'] or 0.0
         singles += entry['singles_return'] or 0.0
         entry.update(multibet_running=multibet, singles_running=singles)
-    return {'sets': entries, 'totals': totals(entries), 'automatic_production_change': False}
+    out = {'sets': entries, 'totals': totals(entries), 'automatic_production_change': False}
+    placed, running = bets(rows, clock), 0.0
+    for entry in placed:
+        running += entry['return'] or 0.0
+        entry['running'] = running
+    if placed:  # only once a set was drawn under lucky-picks-v9, so earlier weeks' summaries are unchanged
+        out.update(bets=placed, bet_totals=bet_totals(placed))
+    return out
 
 
 def headline(info: Mapping) -> str:
@@ -114,6 +158,37 @@ def headline(info: Mapping) -> str:
             f"({t['multibet_per_unit']:+.1%} per unit staked). The same {t['singles_picks']} picks as singles: "
             f"{t['singles_units']:+.2f} units ({t['singles_per_unit']:+.1%} per unit staked)."
             + (f' {waiting} more not settled.' if waiting else ''))
+
+
+def bet_headline(info: Mapping) -> str:
+    """One line: bets without a lost leg and their units."""
+    t = info['bet_totals']
+    waiting = t['bets'] - t['settled']
+    if not t['settled']:
+        return f"Lucky trebles: no bet settled yet ({waiting} waiting)."
+    return (f"Lucky trebles: {t['no_loss_bets']} of {t['settled']} settled bet{'' if t['settled'] == 1 else 's'} "
+            f"without a losing leg; {t['units']:+.2f} units at 1 unit per bet ({t['per_unit']:+.1%} per unit staked)."
+            + (f' {waiting} more not settled.' if waiting else ''))
+
+
+def bet_lines(info: Mapping) -> List[str]:
+    """The Lucky trebles table (lucky-picks-v9), newest set first."""
+    if not info.get('bets'):
+        return []
+    out = ['### Lucky trebles (lucky-picks-v9, since 19 Dec 2026; report only)', '',
+           "Each set's picks dealt at random into trebles (a short set's last bet a double or a single), 1 unit per bet "
+           'at the recorded Pinnacle prices, settled like the multibet above.', '', f'**{bet_headline(info)}**', '',
+           '| set (first run, UTC) | bet | legs | no losing leg | combined odds | return | running |',
+           '|---|---|---|---|---|---|---|']
+    for e in reversed(info['bets'][-3 * TABLE_SETS:]):
+        start = str(e['set_start_utc'])[:16].replace('T', ' ')
+        if e['state'] != SETTLED:
+            out.append(f"| {start} | {e['bet']} | {e['legs']} | {e['state']} ({e['graded_legs']} graded) | — | — | "
+                       f"{e['running']:+.2f} |")
+            continue
+        out.append(f"| {start} | {e['bet']} | {e['legs']} | {'yes' if e['no_loss'] else 'no'} | "
+                   f"{e['combined_odds']:.2f} | {e['return']:+.2f} | {e['running']:+.2f} |")
+    return out + ['']
 
 
 def lines(summary: Mapping) -> List[str]:
@@ -136,4 +211,4 @@ def lines(summary: Mapping) -> List[str]:
         out.append(f"| {start} | {e['legs']} | {'yes' if e['no_loss'] else 'no'} | {e['combined_odds']:.2f} | "
                    f"{e['multibet_return']:+.2f} | {e['singles_return']:+.2f} | {e['multibet_running']:+.2f} | "
                    f"{e['singles_running']:+.2f} |")
-    return out + ['']
+    return out + ['', *bet_lines(info)]

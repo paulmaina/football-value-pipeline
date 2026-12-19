@@ -140,7 +140,9 @@ def review(lucky: pd.DataFrame, master: pd.DataFrame, scoreboard: Optional[Mappi
         split = lambda tag: {name: (part(master, tag(name)), closes.get(tag(name))) for name in lucky_picks.LINE_GROUPS}
         out['plus_lines'] = {'version': order['version'],
                              'line_groups': graded_by(lucky_picks.LINE_GROUPS, _line_tag)[1],
-                             'draw_groups': graded_by(order[lucky_picks.ORDER], _tag)[1],
+                             # lucky-picks-v9's draw order adds "Research-backed" and "Fill" to v6's groups
+                             'draw_groups': graded_by((config['tiers'].get('safety') or order)[lucky_picks.ORDER],
+                                                      _tag)[1],
                              **plus_review(split(_new_tag), split(_master_tag), order)}
     return out
 
