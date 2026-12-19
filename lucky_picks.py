@@ -55,11 +55,11 @@ match outside the master keeps its offer in the earliest draw group. Scores, wei
 the seed are v5's.
 
 One set per betting round (Paul, 17 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: one set per betting round"):
-`lucky-picks-v7`, the live rule (config `live`; rolling back is "lucky-picks-v6", or an earlier rule), draws exactly as
+`lucky-picks-v7` (config `live` until 19 Dec 2026; rolling back to it from v8, or to v6 or an earlier rule) draws exactly as
 v6 does, but with the seed of its Lucky set instead of the run's, and the set is locked from its first kickoff until its
 last match has finished. lucky_sets.py holds the sets: when one starts, the seed, the lock, what changed and why.
 
-Home picks preferred (Paul, 19 Dec 2026; docs/plan.md Decisions, "Home preference"): `lucky-picks-v8` is v7 (sets
+Home picks preferred (Paul, 19 Dec 2026; docs/plan.md Decisions, "Home preference"): `lucky-picks-v8`, the live rule, is v7 (sets
 included) with one change. Inside each draw group, a home-side pick goes ahead of an away-side pick whose score is at
 most the config's tiers.home_preference.max_no_loss_behind (0.02) higher, both when a group's best (slots + 4) are
 chosen for its draw and when a match outside the master keeps one offer (home_order). Any line, plus or minus. The draw
