@@ -70,19 +70,21 @@ to Lucky's own choices.
 
 Safety changes (Paul, 19 Dec 2026; docs/plan.md Decisions, "Safety changes"): `lucky-picks-v9`, the live rule, is v8
 (sets and home preference included) with four changes, all aimed at fewer lost bets, and the weighted random draw kept:
-  nine picks       three trebles need nine (the config's tiers.safety.picks); fewer when fewer qualify.
+  nine picks       three trebles need nine (the config's tiers.safety.picks), from the run's master shortlist only
+                   (tiers.safety.master_only: never topped up from the cagey tier or the research list, Paul, 19 Dec
+                   2026); fewer when the master has fewer that qualify.
   three trebles    the set's picks are dealt into bets of three legs (tiers.safety.bet_legs) in a random order seeded
                    from the set (bets()): lucky_bet says which bet a pick is in, lucky_bet_legs how many legs that bet
                    has; with fewer than nine picks the last bet is a double or a single.
   price drift      a pick whose Pinnacle price drifted against it by at least tiers.safety.max_price_move_against
                    points (price_move: the master's new_master_price_move_points, else the Heads-up's
-                   heads_up_price_move_points, both from the line history's opening price) is never drawn, from the
-                   master or outside it. A pick with no recorded move is kept.
+                   heads_up_price_move_points, both from the line history's opening price) is never drawn. A pick with
+                   no recorded move is kept.
   safest first     every pick below tiers.safety.min_safe_score (the master's own step-1 bar) goes to "Fill", last,
                    whatever research says; of the rest, "Research-backed" first (the master's both_agree: research
                    within 5 points of the cagey tier with a positive research edge), then v8's groups.
-Scores, the weights and their cap, the top-up floor, one pick per match, the home preference, the sets and the seed are
-v8's, so the draw inside each group stays random.
+Scores, the weights and their cap, one pick per match, the home preference, the sets and the seed are v8's, so the
+draw inside each group stays random; with no top-up, v8's top-up floor has nothing to apply to.
 
 Draw order (v1, v2): the group draws first (Asian handicap places, then the other group's, each by key), then any places
 filled from the other group (by key). The run writes raw/lucky_picks.csv (the master's columns plus the draw columns)
@@ -191,6 +193,8 @@ def load_config(path: Optional[Path] = None) -> dict:
                 raise ValueError('The Lucky_Picks safety changes need at least one pick and one leg per bet')
             if not 0 < float(safety['max_price_move_against']) < 100 or not 0 < float(safety['min_safe_score']) < 1:
                 raise ValueError('The Lucky_Picks price-drift limit must be in points and the safe score a probability')
+            if not isinstance(safety.get('master_only'), bool):
+                raise ValueError('The Lucky_Picks safety changes must say whether picks come from the master only')
             groups = [RESEARCH_BACKED, *(draw_group(t, g) for t in TIERS for g in LINE_GROUPS), FILL]
             if sorted(safety[ORDER]) != sorted(groups):
                 raise ValueError('The Lucky_Picks safety draw order must name every draw group once')
@@ -264,7 +268,8 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
         plain.update({'status': home['status'], HOME: float(home['max_no_loss_behind'])})
     if rule == safety.get('version'):
         plain.update({'status': safety['status'], 'picks': int(safety['picks']), ORDER: list(safety[ORDER]),
-                      SAFETY: {k: safety[k] for k in ('bet_legs', 'max_price_move_against', 'min_safe_score')}})
+                      SAFETY: {k: safety[k] for k in ('bet_legs', 'max_price_move_against', 'min_safe_score',
+                                                      'master_only')}})
     return {**config, 'tiers': plain}
 
 
@@ -546,6 +551,8 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
                 and float(rule['min_odds_exclusive']) < odds <= float(rule['max_odds_inclusive']) and meets_floor(row))
 
     inside = best(master_picks(master))
+    if (rule.get(SAFETY) or {}).get('master_only'):  # lucky-picks-v9: the master's picks only, never a top-up
+        return inside, []
     taken = {_match(r) for r in master_picks(master)}
     outside = best([r for r in rows if r.get('new_master_decision') != 'SHORTLISTED' and _match(r) not in taken
                     and qualifies(r)])
@@ -640,9 +647,12 @@ def draw(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapp
 
 
 def drift_skipped(master: Optional[pd.DataFrame], rule: Mapping) -> int:
-    """How many offers either list nominated in the run's master file lucky-picks-v9 leaves out for price drift."""
+    """How many offers lucky-picks-v9 could have drawn it leaves out for price drift: the master's picks (master_only),
+    else every offer either list nominated in the run's master file."""
     if master is None or master.empty:
         return 0
+    if (rule.get(SAFETY) or {}).get('master_only'):
+        return sum(drifted(r, rule) for r in master_picks(master))
     rows = master.astype(object).where(master.notna(), None).to_dict('records')
     return sum(drifted(r, rule) for r in rows if _yes(r.get('in_cagey_tier')) or _yes(r.get('in_value_shortlist')))
 

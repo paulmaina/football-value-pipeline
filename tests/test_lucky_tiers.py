@@ -488,17 +488,14 @@ class WorkbookTest(unittest.TestCase):
 
     def test_tier_and_score_beside_the_existing_columns(self):
         import master_readable
-        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
-                                           fill(4, cagey=0.66)])  # the last below the top-up floor
-        # lucky-picks-v9 (19 Dec 2026) adds the treble each pick is in after the draw order
-        self.assertEqual(headers, ['Draw order', 'Bet', 'Lucky tier', 'Line group', 'Draw group',
-                                   'Score (market no-loss)', 'Flag', 'Changed since (first run of this set)',
-                                   *master_readable.COLUMNS])
+        with mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': V8}):  # the top-up's tab
+            (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
+                                               fill(4, cagey=0.66)])  # the last below the top-up floor
+        self.assertEqual(headers, ['Draw order', 'Lucky tier', 'Line group', 'Draw group', 'Score (market no-loss)',
+                                   'Flag', 'Changed since (first run of this set)', *master_readable.COLUMNS])
         self.assertEqual([(r['Line group'], r['Draw group']) for r in rows],
                          [('plus', f'Tier {n} plus') for n in (1, 2, 3)])
-        self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))  # lucky-picks-v9's title
-        self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
-        self.assertEqual([r['Bet'] for r in rows], ['Treble 1'] * 3)
+        self.assertTrue(any('plus lines first' in c for c in cells))
         self.assertEqual([r['Lucky tier'] for r in rows], list(lp.TIERS))
         self.assertAlmostEqual(float(rows[0]['Score (market no-loss)']), 0.81)
         self.assertAlmostEqual(float(rows[0]['Cagey no-loss']), 0.81)
@@ -506,6 +503,20 @@ class WorkbookTest(unittest.TestCase):
         self.assertEqual(rows[2]['Rank'], lp.OUTSIDE)
         self.assertTrue(any('only 3 qualifying picks' in c for c in cells))
         self.assertTrue(any('a research-list pick only with a market no-loss of at least 75%' in c for c in cells))
+
+    def test_v9_shows_the_trebles_and_the_masters_picks_only(self):
+        import master_readable
+        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76)])
+        # lucky-picks-v9 (19 Dec 2026) adds the treble each pick is in after the draw order
+        self.assertEqual(headers, ['Draw order', 'Bet', 'Lucky tier', 'Line group', 'Draw group',
+                                   'Score (market no-loss)', 'Flag', 'Changed since (first run of this set)',
+                                   *master_readable.COLUMNS])
+        self.assertEqual([r['Lucky tier'] for r in rows], [lp.BOTH_AGREE, lp.CAGEY_BACKED])  # no top-up
+        self.assertEqual([r['Bet'] for r in rows], ['Double 1'] * 2)
+        self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))
+        self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
+        self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))
+        self.assertTrue(any('Only 2 of 9: no other master pick qualified' in c for c in cells))
 
     def test_a_run_drawn_under_v5_keeps_its_tab(self):
         with mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': V5}):

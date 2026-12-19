@@ -154,7 +154,8 @@ class LuckyRuleTest(unittest.TestCase):
         v9, v8 = self.v9['tiers'], lp.tiered_config(self.config, V8)['tiers']
         self.assertEqual((v9['picks'], v8['picks']), (9, 6))
         self.assertNotIn(lp.SAFETY, v8)
-        self.assertEqual(v9[lp.SAFETY], {'bet_legs': 3, 'max_price_move_against': 1.0, 'min_safe_score': 0.75})
+        self.assertEqual(v9[lp.SAFETY], {'bet_legs': 3, 'max_price_move_against': 1.0, 'min_safe_score': 0.75,
+                                         'master_only': True})
         self.assertEqual(v9[lp.HOME], 0.02)  # v8's home preference is kept
         self.assertEqual(v9[lp.ORDER][0], lp.RESEARCH_BACKED)
         self.assertEqual(v9[lp.ORDER][-1], lp.FILL)
@@ -181,14 +182,25 @@ class LuckyRuleTest(unittest.TestCase):
             orders.add(tuple(r['lucky_bet'] for r in sorted(out, key=lambda r: r['home_team'])))
         self.assertGreater(len(orders), 1)
 
-    def test_a_drifting_pick_is_never_drawn_from_the_master_or_outside_it(self):
+    def test_a_drifting_pick_is_never_drawn(self):
         rows = [lucky_offer(0, 0.90, rank=1, move=-1.0), lucky_offer(1, 0.85, rank=2, move=-0.5),
                 lucky_offer(2, 0.84, move=-3.0), lucky_offer(3, 0.83, move=None),
                 lucky_offer(4, 0.82, rank=3, heads_up_price_move_points=-2.0, **{mr.PRICE_MOVE_COLUMN: None})]
-        drawn = {r['home_team'] for r in self.draw(rows)}
-        self.assertEqual(drawn, {'Home 1', 'Home 3'})
-        self.assertEqual(lp.drift_skipped(pd.DataFrame(rows), self.v9['tiers']), 3)
+        self.assertEqual({r['home_team'] for r in self.draw(rows)}, {'Home 1'})
+        self.assertEqual(lp.drift_skipped(pd.DataFrame(rows), self.v9['tiers']), 2)  # the master's picks only
         self.assertEqual({r['home_team'] for r in self.draw(rows, V8)}, {f'Home {i}' for i in range(5)})  # v8: all
+
+    def test_only_the_masters_picks_never_a_top_up(self):
+        # Paul, 19 Dec 2026: every Lucky pick comes from the master shortlist, never straight from the cagey tier or
+        # the research list, so a master with three qualifying picks gives three.
+        rows = [*(lucky_offer(i, 0.85, rank=i + 1) for i in range(3)),
+                *(lucky_offer(i, 0.95, in_value_shortlist=True) for i in range(10, 20))]
+        frame = pd.DataFrame(rows)
+        self.assertEqual(lp.candidates(frame, self.v9)[1], [])
+        out = self.draw(rows)
+        self.assertEqual(sorted(r['home_team'] for r in out), ['Home 0', 'Home 1', 'Home 2'])
+        self.assertEqual({r['lucky_from'] for r in out}, {lp.MASTER})
+        self.assertEqual(len(self.draw(rows, V8)), 6)  # v8 topped up from outside the master
 
     def test_research_backed_first_then_safe_groups_then_fill(self):
         rows = [*(lucky_offer(i, 0.95, rank=i + 1) for i in range(9)),  # nine safe picks would fill the set
@@ -234,7 +246,7 @@ class LuckyRuleTest(unittest.TestCase):
 
     def test_v9_needs_its_own_version_and_sound_settings(self):
         for change in ({'version': V8}, {'picks': 0}, {'bet_legs': 0}, {'max_price_move_against': 0},
-                       {'min_safe_score': 1.2}, {'draw_order': ['Tier 1 plus']}):
+                       {'min_safe_score': 1.2}, {'draw_order': ['Tier 1 plus']}, {'master_only': 'yes'}):
             bad = copy.deepcopy(self.config)
             bad['tiers']['safety'].update(change)
             with self.subTest(change=change), self.assertRaises(ValueError):
