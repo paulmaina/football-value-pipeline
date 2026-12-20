@@ -443,15 +443,15 @@
       "standard_error": 0.022779293095378256
     }
   },
-  "cagey_tier_active_rule": "no-loss-market-reference-120-200-v6",
+  "cagey_tier_active_rule": "no-loss-market-reference-120-150-v7",
   "cagey_tier_picks": 769,
   "cagey_tier_review": false,
-  "cagey_tier_review_rule": ">= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false",
+  "cagey_tier_review_rule": ">= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-150-v7) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false",
   "cagey_tier_roi": {
-    "mean": 0.1890625,
-    "n": 8,
-    "positive_share": 0.875,
-    "standard_error": 0.1710302196955472
+    "mean": null,
+    "n": 0,
+    "positive_share": null,
+    "standard_error": null
   },
   "cagey_tier_roi_by_rule": {
     "narrow-63-flagged-v2": {
@@ -592,7 +592,7 @@
     "share": 0.9037037037037037,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-20T08:40:36.986605+00:00",
+    "window_end_utc": "2026-12-20T10:02:41.887431+00:00",
     "with_close": 122
   },
   "clv": {
@@ -905,7 +905,7 @@
         "with_close": 247
       },
       "message": "1170 of 2003 graded picks on the four lists have a real Pinnacle close (58%). 247 of 262 graded picks kicking off in the 7 days to 2026-12-20 have a real Pinnacle close (94%).",
-      "reviewed_at_utc": "2026-12-20T08:40:36.986605+00:00",
+      "reviewed_at_utc": "2026-12-20T10:02:41.887431+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -5635,7 +5635,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-20T08:40:36.986605+00:00",
+    "reviewed_at_utc": "2026-12-20T10:02:41.887431+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -7286,7 +7286,7 @@
       "message": "The master has 12 graded plus-line and 8 graded other-line picks from runs since 16 Dec 2026 (review at 150 in each group).",
       "version": "lucky-picks-v6"
     },
-    "version": "lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9"
+    "version": "lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9, lucky-picks-v10"
   },
   "master_heads_up_review": {
     "bar": {
@@ -8667,6 +8667,46 @@
       "return_per_bet": 0.24570000000000003
     }
   },
+  "research_gap_review": {
+    "automatic_production_change": false,
+    "master_matches": {
+      "gap_points": null,
+      "graded": 0,
+      "no_loss_rate": null,
+      "picks": 0,
+      "predicted_no_loss": null,
+      "return_per_bet": null,
+      "waiting": 0
+    },
+    "master_picks": {
+      "gap_points": null,
+      "graded": 0,
+      "no_loss_rate": null,
+      "picks": 0,
+      "predicted_no_loss": null,
+      "return_per_bet": null,
+      "waiting": 0
+    },
+    "skipped": {
+      "gap_points": null,
+      "graded": 0,
+      "mean_move_points": null,
+      "no_loss_rate": null,
+      "picks": 0,
+      "predicted_no_loss": null,
+      "return_per_bet": null,
+      "waiting": 0
+    },
+    "skipped_matches": {
+      "gap_points": null,
+      "graded": 0,
+      "no_loss_rate": null,
+      "picks": 0,
+      "predicted_no_loss": null,
+      "return_per_bet": null,
+      "waiting": 0
+    }
+  },
   "research_no_loss_review": {
     "c6_replayed": {
       "average_odds": 1.4904074829931973,
@@ -8835,7 +8875,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-20T08:40:36.986605+00:00",
+  "reviewed_at_utc": "2026-12-20T10:02:41.887431+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {

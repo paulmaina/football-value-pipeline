@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 463 graded picks with mean CLV -1.82% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-20T08:40:36.986605+00:00. Frozen v27 picks: 939.
+Reviewed 2026-12-20T10:02:41.887431+00:00. Frozen v27 picks: 939.
 
 **Mean CLV vs Pinnacle close:** -1.82% ± 0.34% (n=463). **Flat-stake profit per bet:** -1.42% ± 4.54% (n=901).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -280,7 +280,7 @@ Each set's picks dealt at random into trebles (a short set's last bet a double o
 | 2026-12-20 08:39 | 2 | 3 | waiting for results (0 graded) | — | — | +0.00 |
 | 2026-12-20 08:39 | 1 | 3 | waiting for results (0 graded) | — | — | +0.00 |
 
-### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9, since 15 Dec 2026; report only)
+### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9, lucky-picks-v10, since 15 Dec 2026; report only)
 
 A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed). 7 graded "both agree" and 4 graded "cagey-backed" picks (review at 150 each).
 
@@ -376,7 +376,7 @@ Research may fill a master slot only when the market no-loss on that line is at 
 
 ## Master picks skipped for price drift (since 19 Dec 2026; report only)
 
-Offers the master withdrew because Pinnacle's margin-free chance moved a point or more against the bet since its earliest recorded price (master_shortlist_config.json price_drift; Lucky_Picks draws from the master only, so they are out of it too), one per match and line from the newest run that withdrew it, beside the master's picks of runs made under the skip. Judge the skip by the match-level rows: one observation per fixture in both groups (a skipped match has no master pick and counts once, by its skipped offer with the highest predicted no-loss). The offer-level rows count every skipped line, for auditing. Predicted is the no-loss the master ranked by (gap in points); return is flat stake at the recorded Pinnacle price; waiting: no verified result yet. Nothing switches automatically.
+Offers the master withdrew because Pinnacle's margin-free chance moved half a point or more (a point or more on 19-20 Dec 2026) against the bet since its earliest recorded price (master_shortlist_config.json price_drift; Lucky_Picks draws from the master only, so they are out of it too), one per match and line from the newest run that withdrew it, beside the master's picks of runs made under the skip. Judge the skip by the match-level rows: one observation per fixture in both groups (a skipped match has no master pick and counts once, by its skipped offer with the highest predicted no-loss). The offer-level rows count every skipped line, for auditing. Predicted is the no-loss the master ranked by (gap in points); return is flat stake at the recorded Pinnacle price; waiting: no verified result yet. Nothing switches automatically.
 
 | picks | count | graded | waiting | no-loss hit rate | predicted (gap) | return per bet |
 |---|---|---|---|---|---|---|
@@ -690,14 +690,14 @@ Grading fact: selection-to-close movement:
 ## Both tiers (value and cagey)
 
 Cagey-tier picks frozen: 769; CLV -1.93% ± 0.36% (n=434); realised profit per bet +0.56% ± 4.46% (n=732). Correction-only value picks: CLV n/a (0).
-Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends cagey_correction_enabled = false; >= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-200-v6) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false.
+Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends cagey_correction_enabled = false; >= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-150-v7) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false.
 
 ### Cagey-tier realised profit per bet by rule
 
 | rule | all picks | value-priced | below fair |
 |---|---|---|---|
 | narrow-63-flagged-v2 | +14.29% ± 11.83% (n=7) | +0.00% (n=2) | +20.00% ± 13.57% (n=5) |
-| no-loss-market-reference-120-200-v6 (active) | -0.68% ± 5.61% (n=476) | +18.91% ± 33.52% (n=8) | -1.01% ± 5.67% (n=468) |
+| no-loss-market-reference-120-200-v6 | -0.68% ± 5.61% (n=476) | +18.91% ± 33.52% (n=8) | -1.01% ± 5.67% (n=468) |
 | no-loss-market-reference-v5 | +2.54% ± 7.57% (n=249) | +23.00% ± 33.26% (n=13) | +1.41% ± 7.76% (n=236) |
 
 Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
