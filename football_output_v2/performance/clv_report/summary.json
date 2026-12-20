@@ -1,38 +1,38 @@
 {
   "version": "candidate-clv-v2-validated-fixture-clustered",
-  "generated_at_utc": "2026-12-20T10:02:41.887431+00:00",
+  "generated_at_utc": "2026-12-20T11:01:10.097853+00:00",
   "status": "OK",
-  "candidates": 8261,
-  "fixtures": 512,
+  "candidates": 8281,
+  "fixtures": 513,
   "uncertainty_method": "fixture-cluster-robust",
   "rejected_observation_files": [],
-  "entry_files": 181,
+  "entry_files": 182,
   "overall_pinnacle_fair": {
-    "n": 8261,
-    "independent_fixtures": 512,
-    "mean": -0.03677417058092807,
-    "median": -0.029515784058585237,
-    "positive_share": 0.2368962595327442,
-    "standard_error": 0.0006069191700836905,
-    "t_stat": -60.59154561859882
+    "n": 8281,
+    "independent_fixtures": 513,
+    "mean": -0.03678840798835688,
+    "median": -0.029502831317524514,
+    "positive_share": 0.23632411544499457,
+    "standard_error": 0.0006055662385382026,
+    "t_stat": -60.75042769418865
   },
   "overall_same_book": {
-    "n": 7287,
-    "independent_fixtures": 506,
-    "mean": 0.0010224446326590707,
+    "n": 7307,
+    "independent_fixtures": 507,
+    "mean": 0.0010130450139734198,
     "median": 0.0,
-    "positive_share": 0.4641141759297379,
-    "standard_error": 0.0004431559201287637,
-    "t_stat": 2.307189380121535
+    "positive_share": 0.4639386889284248,
+    "standard_error": 0.0004419920029952831,
+    "t_stat": 2.2919985137926373
   },
   "shortlisted_pinnacle_fair": {
-    "n": 522,
-    "independent_fixtures": 345,
-    "mean": -0.01886540148671472,
-    "median": -0.017241198534080737,
-    "positive_share": 0.2567049808429119,
-    "standard_error": 0.0016915926613389409,
-    "t_stat": -11.15244935608922
+    "n": 523,
+    "independent_fixtures": 346,
+    "mean": -0.01885090586325585,
+    "median": -0.017213894866233037,
+    "positive_share": 0.25621414913957935,
+    "standard_error": 0.0016884167179774428,
+    "t_stat": -11.16484198630619
   },
   "market_move_towards_model": {
     "n": 173,

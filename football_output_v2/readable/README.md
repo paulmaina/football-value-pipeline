@@ -94,7 +94,7 @@ uses Pinnacle's margin-free price as a stand-in, marked as such.
 rule would choose for it (safe first, then chance of profit), marked "not on the master".
 
 **Master check** — whether the offer passes the master's execution rule (Pinnacle, the live
-master's odds window: above 1.20 up to 2.00 since 24 Nov 2026, above 1.15 before; native
+master's odds window: above 1.20 up to 1.50 since 20 Dec 2026, up to 2.00 from 24 Nov 2026, above 1.15 before; native
 markets) and quote timing checks.
 
 **Fair odds** — 1 / probability. These do not include a bookmaker margin.
