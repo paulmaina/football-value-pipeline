@@ -42,7 +42,8 @@ class NoOverShortlistTests(OfflineQuotePolicyTestCase):
 
     def test_live_config_excludes_over_and_master_has_explicit_version(self):
         # Asian handicap only since 14 Dec 2026 (tests/test_asian_handicap_only.py): home/away win, 1X and X2 too.
-        self.assertEqual(v28.load_settings()['excluded_markets'],
+        # Minus quarter and half lines too since 20 Dec 2026 (tests/test_minus_split_lines.py)
+        self.assertEqual([m for m in v28.load_settings()['excluded_markets'] if not m.startswith('Asian Handicap ')],
                          ['Away win', 'Double Chance 12', 'Double Chance 1X', 'Double Chance X2', 'Draw No Bet Away',
                           'Draw No Bet Home', 'Home win', 'Over 1.5'])
         self.assertEqual(master.configured_version(),master.VERSION_PINNACLE_MARKETS)

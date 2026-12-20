@@ -138,10 +138,10 @@ class LuckyCapTest(unittest.TestCase):
         return lp.draw(pd.DataFrame(rows), CLOCK, self.config, rule=rule, run_seed=SEED).to_dict('records')
 
     def test_v10_is_v9_with_the_window(self):
-        self.assertEqual(self.config['live'], V10)
-        self.assertEqual(lp.tiered_versions(self.config)[-2:], [V9, V10])
+        # live 20 Dec 2026 until lucky-picks-v11 (research-confirmed picks first) the same day
+        self.assertEqual(lp.tiered_versions(self.config)[-3:-1], [V9, V10])
         self.assertTrue(lp.in_sets(V10, self.config))
-        self.assertEqual(ls.set_version(self.config), V10)
+        self.assertEqual(ls.set_version({**self.config, 'live': V10}), V10)
         v9, v10 = (copy.deepcopy(lp.tiered_config(self.config, rule)['tiers']) for rule in (V9, V10))
         self.assertEqual((v10['min_odds_exclusive'], v10['max_odds_inclusive']), (1.2, 1.5))
         self.assertEqual((v9['min_odds_exclusive'], v9['max_odds_inclusive']), (1.2, 2.0))

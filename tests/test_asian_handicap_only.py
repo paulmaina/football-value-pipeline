@@ -31,8 +31,11 @@ REPO = Path(__file__).resolve().parents[1]
 class ConfigTest(unittest.TestCase):
     def test_both_lists_exclude_every_market_but_asian_handicap(self):
         excluded = v28.load_settings()['excluded_markets']
+        # Minus quarter and half lines too since 20 Dec 2026 (tests/test_minus_split_lines.py)
+        minus = [f'Asian Handicap {side} {line:+.2f}' for side in ('Home', 'Away')
+                 for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75)]
         self.assertEqual(excluded, sorted(['Double Chance 12', 'Draw No Bet Away', 'Draw No Bet Home', 'Over 1.5',
-                                           *NON_AH]))
+                                           *NON_AH, *minus]))
         self.assertEqual(v28.excluded_groups(excluded), [v28.GROUP_WIN, v28.GROUP_DC, v28.GROUP_OVER_1_5])
         # Runs before it excluded fewer markets and keep exactly their groups.
         self.assertEqual(v28.excluded_groups(['Double Chance 12', 'Draw No Bet Away', 'Draw No Bet Home',
@@ -73,8 +76,10 @@ class ListsTest(OfflineQuotePolicyTestCase):
         settings = {**SETTINGS, 'cagey_tier_rule': v28.TIER_RULE_MARKET_BASIS}
         row = sample()
         before, old_decisions, old_summary = run(row, settings={**settings, 'excluded_markets': ['Over 1.5']})
-        after, decisions, summary = run(row, settings={**settings, 'excluded_markets': v28.load_settings()[
-            'excluded_markets']})
+        # The live exclusions without the minus quarter and half lines of 20 Dec 2026, which change Asian handicap
+        # nominations on purpose (tests/test_minus_split_lines.py).
+        after, decisions, summary = run(row, settings={**settings, 'excluded_markets': [
+            m for m in v28.load_settings()['excluded_markets'] if not m.startswith('Asian Handicap ')]})
         nominated = lambda d: d.loc[d.decision.eq('SHORTLISTED') | d.cagey_tier_decision.eq('SHORTLISTED')]
         self.assertTrue(nominated(old_decisions).market.isin(NON_AH).any())  # the fixture has non-AH nominations
         self.assertTrue(nominated(decisions).market.str.startswith('Asian Handicap ').all())

@@ -32,8 +32,11 @@ def run(data, cost=0, settings=None):
 class ReferenceSizingTests(OfflineQuotePolicyTestCase):
     def setUp(self):
         super().setUp()
-        historical = {**v28.load_settings(), 'value_rule': v28.VALUE_RULE_PER_MARKET,
-                      'cagey_tier_rule': v28.TIER_RULE_NARROW}
+        live = v28.load_settings()
+        # Historical rules, so the exclusions before the minus quarter and half lines left out on 20 Dec 2026: the
+        # 'minus' case is an AH -0.75 pick.
+        historical = {**live, 'value_rule': v28.VALUE_RULE_PER_MARKET, 'cagey_tier_rule': v28.TIER_RULE_NARROW,
+                      'excluded_markets': [m for m in live['excluded_markets'] if not m.startswith('Asian Handicap ')]}
         self.addCleanup(patch.stopall)
         patch.object(v28, 'load_settings', return_value=historical).start()
 
