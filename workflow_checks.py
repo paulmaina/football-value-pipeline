@@ -396,7 +396,8 @@ def _raw_check(raw):
                     ah_only=master_shortlist.recorded_ah_only(live_info),  # Asian handicap lines only (14 Dec 2026)
                     research_fill=master_shortlist.recorded_research_fill(live_info),  # research-fill floor (15 Dec)
                     home=master_shortlist.recorded_home_preference(live_info),  # home preference (19 Dec)
-                    price_drift=master_shortlist.recorded_price_drift(live_info))  # price-drift skip (19 Dec)
+                    price_drift=master_shortlist.recorded_price_drift(live_info),  # price-drift skip (19 Dec)
+                    research_gap=master_shortlist.recorded_research_gap(live_info))  # research-gap skip (20 Dec)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:
