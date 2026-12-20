@@ -377,7 +377,8 @@ class GradingTest(unittest.TestCase):
         self.assertEqual({r['snapshot_generated_utc'] for r in rows}, {RUN2})
         self.assertEqual([r['home_team'] for r in rows if r['lucky_void']], [voided])
         frozen = {r['home_team'] for r in rows}
-        self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {V9})  # the live set rule
+        live = lp.load_config()['live']
+        self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {live})  # the live set rule
 
 
 class PostponedGradingTest(unittest.TestCase):

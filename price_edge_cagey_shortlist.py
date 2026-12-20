@@ -97,6 +97,7 @@ TIER_RULE_VALUE = 'value-v1'
 TIER_RULE_NARROW = 'narrow-63-flagged-v2'
 from cagey_tier_v3 import RULE as TIER_RULE_EXPANDED, RULE_NO_GATE as TIER_RULE_NO_GATE, RULE_MARKET_BASIS as TIER_RULE_MARKET_BASIS, EXPANDED_RULES
 from cagey_tier_v3 import RULE_MARKET_BASIS_120 as TIER_RULE_MARKET_BASIS_120, MARKET_BASIS_RULES as TIER_MARKET_BASIS_RULES
+from cagey_tier_v3 import RULE_MARKET_BASIS_150 as TIER_RULE_MARKET_BASIS_150
 TIER_RULES = (TIER_RULE_VALUE, TIER_RULE_NARROW, *EXPANDED_RULES)
 # Value-tier selection rules. A run records the rule it used; runs that record none used VALUE_RULE_ONE.
 VALUE_RULE_ONE = 'one-per-fixture-v1'
@@ -108,7 +109,10 @@ VALUE_RULE_LOCAL_RESEARCH_120 = 'local-research-profit-120-200-dc12-v3'
 # v3's eligibility ranked by the research no-loss probability, without Over 1.5 and Double Chance 12 (Paul, 7 Dec 2026;
 # docs/plan.md Phase 12 Part A; profit_shortlist.RULE_NO_LOSS).
 VALUE_RULE_LOCAL_NO_LOSS = 'local-research-no-loss-120-200-v1'
-LOCAL_RESEARCH_RULES = (VALUE_RULE_LOCAL_RESEARCH, VALUE_RULE_LOCAL_RESEARCH_120, VALUE_RULE_LOCAL_NO_LOSS)
+# The same with the odds ceiling lowered to 1.50 (Paul, 20 Dec 2026; profit_shortlist.RULE_NO_LOSS_150).
+VALUE_RULE_LOCAL_NO_LOSS_150 = 'local-research-no-loss-120-150-v2'
+LOCAL_RESEARCH_RULES = (VALUE_RULE_LOCAL_RESEARCH, VALUE_RULE_LOCAL_RESEARCH_120, VALUE_RULE_LOCAL_NO_LOSS,
+                        VALUE_RULE_LOCAL_NO_LOSS_150)
 PROFIT_RULES = (VALUE_RULE_PROFIT, *LOCAL_RESEARCH_RULES)
 VALUE_RULES = (VALUE_RULE_ONE, VALUE_RULE_PER_MARKET, *PROFIT_RULES)
 # Quote timing rules. skew-5min-v1 (runs that record none): a quote may be stamped up to 5 minutes after the
@@ -1323,14 +1327,14 @@ def _build_shortlist(predictions, as_of, market_reliability, execution_policy, s
             summary['value_market_groups'] = [g for g in summary.get('value_market_groups', []) if g != GROUP_OVER_1_5]
             summary['value_market_group_counts'].pop(GROUP_OVER_1_5, None)
     if value_rule(settings) in LOCAL_RESEARCH_RULES:
-        from profit_shortlist import ODDS_FLOOR
+        from profit_shortlist import ODDS_FLOOR, odds_ceiling
         from profit_shortlist import NO_LOSS_RULES, no_loss_market
-        floor = ODDS_FLOOR[value_rule(settings)]
+        floor, ceiling = ODDS_FLOOR[value_rule(settings)], odds_ceiling(value_rule(settings))
         no_loss = value_rule(settings) in NO_LOSS_RULES
-        summary.update(min_offered_odds_exclusive=floor, max_offered_odds=2.0,
+        summary.update(min_offered_odds_exclusive=floor, max_offered_odds=ceiling,
             eligible_markets=[m for m in summary['eligible_markets'] if no_loss_market({'market': m})] if no_loss
             else [*summary['eligible_markets'], 'Double Chance 12'],
-            asian_handicap_selection=f'Highest {"research no-loss" if no_loss else "positive-net-return"} probability among available quoted AH lines within ({floor:.2f}, 2.00]; one per fixture/group',
+            asian_handicap_selection=f'Highest {"research no-loss" if no_loss else "positive-net-return"} probability among available quoted AH lines within ({floor:.2f}, {ceiling:.2f}]; one per fixture/group',
             training_rule='Verified local competition history plus pre-cutoff free-source research; refresh failure retains valid cache with a warning',
             model_role='Researched settlement probabilities select and rank the main shortlist',
             warning='Research probabilities are model estimates and have not passed a forward calibration gate. Negative expected return remains eligible and flagged.')

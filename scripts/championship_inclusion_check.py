@@ -78,8 +78,11 @@ def build(predictions: pd.DataFrame, summary: dict, settings: dict, settings_are
         # The research-gap skip (20 Dec 2026), the same way.
         gap = (ms.recorded_research_gap(summary.get('master_shortlist')) if settings_are_recorded
                else ms.research_gap_points())
+        # The master's odds window (20 Dec 2026), the same way.
+        window = (ms.recorded_odds_window(summary.get('master_shortlist')) if settings_are_recorded
+                  else ms.odds_window())
         with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor), ms.home_preference_scope(home), \
-                ms.price_drift_scope(drift), ms.research_gap_scope(gap):
+                ms.price_drift_scope(drift), ms.research_gap_scope(gap), ms.odds_window_scope(window):
             frame = ms.refresh(decisions, tmp, run, predictions)
             master = (Path(tmp) / ms.FILE).read_bytes() if (Path(tmp) / ms.FILE).exists() else None
             lucky_path = Path(tmp) / 'lucky_picks.csv'

@@ -20,11 +20,21 @@ RULE_V3 = 'local-research-profit-120-200-dc12-v3'
 # No-loss first (Paul, 7 Dec 2026; docs/plan.md Phase 12 Part A): v3's eligibility, ranked by the research no-loss
 # probability; home win, away win, 1X, X2 and Asian handicap only (no Over 1.5, no Double Chance 12). v3 stays for replay.
 RULE_NO_LOSS = 'local-research-no-loss-120-200-v1'
-NO_LOSS_RULES = (RULE_NO_LOSS,)
-LOCAL_RULES = (RULE_V2, RULE_V3, RULE_NO_LOSS)
+# The no-loss rule with the odds ceiling lowered from 2.00 to 1.50 (Paul, 20 Dec 2026; docs/plan.md Decisions, "Odds
+# capped at 1.50"). v1 stays for replay.
+RULE_NO_LOSS_150 = 'local-research-no-loss-120-150-v2'
+NO_LOSS_RULES = (RULE_NO_LOSS, RULE_NO_LOSS_150)
+LOCAL_RULES = (RULE_V2, RULE_V3, RULE_NO_LOSS, RULE_NO_LOSS_150)
 RULES = (RULE, *LOCAL_RULES)
-# Offered odds must be above the floor and at most 2.00 (local-research rules).
-ODDS_FLOOR = {RULE_V2: 1.15, RULE_V3: 1.20, RULE_NO_LOSS: 1.20}
+# Offered odds must be above the floor and at most the ceiling (local-research rules): 2.00 unless ODDS_CEILING says.
+ODDS_FLOOR = {RULE_V2: 1.15, RULE_V3: 1.20, RULE_NO_LOSS: 1.20, RULE_NO_LOSS_150: 1.20}
+ODDS_CEILING = {RULE_NO_LOSS_150: 1.50}
+DEFAULT_ODDS_CEILING = 2.0
+
+
+def odds_ceiling(rule) -> float:
+    """The highest offered odds a local-research rule takes (inclusive)."""
+    return ODDS_CEILING.get(rule, DEFAULT_ODDS_CEILING)
 # The markets the no-loss rule may nominate: these labels and every 'Asian Handicap <side> <line>' label.
 NO_LOSS_MARKETS = ('Home win', 'Away win', 'Double Chance 1X', 'Double Chance X2')
 NO_LOSS_MARKET_REASON = 'market not eligible under the no-loss research rule'
@@ -119,7 +129,7 @@ def annotate(row, item, now, cost, rule=RULE):
     from price_edge_shortlist import MAX_ODDS, MIN_MINUTES
     if rule not in RULES:
         raise ValueError('Unknown researched shortlist rule')
-    maximum = 2.0 if rule in LOCAL_RULES else MAX_ODDS
+    maximum = odds_ceiling(rule) if rule in LOCAL_RULES else MAX_ODDS
     item.update(price_edge_decision=item.get('decision'), price_edge_rejection_reasons=item.get('rejection_reasons'))
     evidence, warnings = context(row, now)
     item.update(value_market_group=__import__('price_edge_cagey_shortlist').market_group(item, rule=rule),

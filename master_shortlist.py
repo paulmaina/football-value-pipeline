@@ -255,6 +255,49 @@ def recorded_ah_only(info: Optional[Mapping]) -> bool:
     return (info or {}).get('version') == VERSION_AH_LIVE
 
 
+def odds_window(config: Optional[Mapping] = None) -> Optional[dict]:
+    """The live master's odds window (master_shortlist_config.json odds_window; Paul, 20 Dec 2026): an offer is
+    executable only at odds above min_odds_exclusive and at most max_odds_inclusive, in place of
+    master_reconciliation_config.json execution's. None (null or no block): the master exactly as before (the
+    rollback)."""
+    block = (load_config() if config is None else config).get('odds_window')
+    if block is None:
+        return None
+    if not isinstance(block, dict) or not {'min_odds_exclusive', 'max_odds_inclusive'} <= set(block):
+        raise ValueError('master_shortlist_config.json: odds_window needs min_odds_exclusive and max_odds_inclusive')
+    low, high = block['min_odds_exclusive'], block['max_odds_inclusive']
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (low, high)) or not 1 <= low < high:
+        raise ValueError('master_shortlist_config.json: odds_window must be odds with min_odds_exclusive below '
+                         'max_odds_inclusive')
+    return {'min_odds_exclusive': float(low), 'max_odds_inclusive': float(high)}
+
+
+_WINDOW_SCOPE: List[Optional[dict]] = []
+
+
+@contextlib.contextmanager
+def odds_window_scope(window: Optional[Mapping]):
+    """Replays through refresh(): the odds window a run recorded (recorded_odds_window; None: none) in place of the
+    live config's."""
+    _WINDOW_SCOPE.append(None if window is None else dict(window))
+    try:
+        yield
+    finally:
+        _WINDOW_SCOPE.pop()
+
+
+def live_odds_window() -> Optional[dict]:
+    """The odds window the live master applies: a replay's odds_window_scope, else the live config's."""
+    return _WINDOW_SCOPE[-1] if _WINDOW_SCOPE else odds_window()
+
+
+def recorded_odds_window(info: Optional[Mapping]) -> Optional[dict]:
+    """The odds window a run recorded in its master summary (odds_window), or None: the run used
+    master_reconciliation_config.json execution's."""
+    section = (info or {}).get('odds_window')
+    return None if not section else {k: float(section[k]) for k in ('min_odds_exclusive', 'max_odds_inclusive')}
+
+
 def research_fill_floor(config: Optional[Mapping] = None) -> Optional[float]:
     """The live research-fill floor (master_shortlist_config.json research_fill.min_market_no_loss; Paul, 15 Dec 2026):
     research may fill a master slot only when the market no-loss on that line is at least it. None (null or no block):
@@ -850,7 +893,7 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
              note: str = LIVE_NOTE, ratio: Optional[Mapping] = None, ah_only: bool = False,
              research_fill: Optional[float] = None, home: Optional[float] = None,
              price_drift: Optional[float] = None, heads_up: Optional[Mapping] = None,
-             research_gap: Optional[float] = None):
+             research_gap: Optional[float] = None, odds_window: Optional[Mapping] = None):
     """The live master under the release: (frame, summary). Exactly the new master's shadow output (the rule's
     reconcile and summary on the same inputs) with VERSION_NEW_LIVE in place of the rule version and the live status
     and note; the overlap columns compare with the old master and are named after it (LIVE_RENAMES). Each pick the
@@ -858,7 +901,7 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
     the summary's "For inspection" section; no pick, rank or decision depends on them."""
     import master_reconciliation as mr
     import master_inspection
-    config = mr.load_config()
+    config = mr.with_odds_window(mr.load_config(), odds_window)
     frame = mr.reconcile(decisions, old_master, config, predictions, generated_at_utc, version=version, ratio=ratio,
                          ah_only=ah_only, research_fill_floor=research_fill, home_margin=home,
                          price_drift_limit=price_drift, heads_up=heads_up, research_gap_points=research_gap)
@@ -879,7 +922,8 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
                   cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None,
                   heads_up: Optional[Mapping] = None, ratio: Optional[Mapping] = None, ah_only: bool = False,
                   research_fill: Optional[float] = None, home: Optional[float] = None,
-                  price_drift: Optional[float] = None, research_gap: Optional[float] = None):
+                  price_drift: Optional[float] = None, research_gap: Optional[float] = None,
+                  odds_window: Optional[Mapping] = None):
     """The live master under live "previous": (frame, summary). Exactly new_live with no old master (the rule's
     reconcile, ranks, tiers, labels and inspection details on the same inputs), recorded as VERSION_PREVIOUS_LIVE with
     the rule in 'rule'. The summary carries no overlap section: no other list runs.
@@ -910,7 +954,11 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     replay): nominations the research view rates at least it points above the cagey tier while the cagey tier is above
     Pinnacle are withdrawn before selection (master_reconciliation.research_gap), master_reconciliation.
     RESEARCH_GAP_COLUMN is appended after everything and the summary gets research_gap; the version is unchanged.
-    None: exactly the output without it."""
+    None: exactly the output without it.
+    `odds_window` (the master's odds window, live since 20 Dec 2026: odds_window(); recorded_odds_window() in a
+    replay): offers outside it are not executable (master_reconciliation.with_odds_window) and the summary gets
+    odds_window; the version and columns are unchanged. None: exactly the output without it
+    (master_reconciliation_config.json execution's window)."""
     import master_reconciliation as mr
     import master_heads_up
     if ah_only:
@@ -922,12 +970,14 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
                            version=version, status=status, note=PREVIOUS_LIVE_NOTE, ratio=ratio, ah_only=ah_only,
                            research_fill=research_fill, home=home, price_drift=price_drift, heads_up=heads_up,
-                           research_gap=research_gap)
+                           research_gap=research_gap, odds_window=odds_window)
     info.pop(SUMMARY_RENAMES['overlap_with_live_master'], None)
     for pick in info.get('top_picks') or []:
         pick.pop('in_old_master', None)
         pick.pop('old_master_same_offer', None)
     info['rule'] = mr.VERSION
+    if odds_window is not None:  # the master's odds window (20 Dec 2026): only runs made under it record it
+        info['odds_window'] = {'version': mr.ODDS_WINDOW_VERSION, **mr.window_bounds(odds_window)}
     if heads_up is not None:
         frame = master_heads_up.annotate(frame, heads_up)
         info['heads_up'] = json.loads(json.dumps(master_heads_up.summary(frame), default=str))
@@ -966,7 +1016,8 @@ def previous_release(decisions: pd.DataFrame, out_dir, run_summary: Mapping,
                                 run_summary.get('cagey_model_version'), cagey_settings(run_summary),
                                 master_heads_up.recorded(run_summary), ah_only=True,
                                 research_fill=live_research_fill(), home=live_home_preference(),
-                                price_drift=live_price_drift(), research_gap=live_research_gap())
+                                price_drift=live_price_drift(), research_gap=live_research_gap(),
+                                odds_window=live_odds_window())
     frame.to_csv(out / FILE, index=False)
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2, default=str) + '\n', encoding='utf-8')
     run_summary['master_shortlist'] = info

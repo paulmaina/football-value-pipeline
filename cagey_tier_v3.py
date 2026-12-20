@@ -9,16 +9,25 @@ RULE_NO_GATE = 'corrected-no-loss-per-market-v4'
 RULE_MARKET_BASIS = 'no-loss-market-reference-v5'
 # v5 with the odds floor raised from 1.15 to 1.20 (Paul, 24 Nov 2026; docs/plan.md Phase 4d, Part 1). v5 stays for replay.
 RULE_MARKET_BASIS_120 = 'no-loss-market-reference-120-200-v6'
-MARKET_BASIS_RULES = (RULE_MARKET_BASIS, RULE_MARKET_BASIS_120)
+# v6 with the odds ceiling lowered from 2.00 to 1.50 (Paul, 20 Dec 2026; docs/plan.md Decisions, "Odds capped at
+# 1.50"). v6 stays for replay.
+RULE_MARKET_BASIS_150 = 'no-loss-market-reference-120-150-v7'
+MARKET_BASIS_RULES = (RULE_MARKET_BASIS, RULE_MARKET_BASIS_120, RULE_MARKET_BASIS_150)
 EXPANDED_RULES = (RULE, RULE_NO_GATE, *MARKET_BASIS_RULES)
-# Offered odds must be above the floor and at most 2.00. Rules v3-v5 use 1.15.
-ODDS_FLOOR = {RULE_MARKET_BASIS_120: 1.20}
+# Offered odds must be above the floor and at most the ceiling. Rules v3-v5 use 1.15 and every rule before v7 2.00.
+ODDS_FLOOR = {RULE_MARKET_BASIS_120: 1.20, RULE_MARKET_BASIS_150: 1.20}
 DEFAULT_ODDS_FLOOR = 1.15
 MAX_ODDS = 2.0
+ODDS_CEILING = {RULE_MARKET_BASIS_150: 1.50}
 
 
 def odds_floor(rule) -> float:
     return ODDS_FLOOR.get(rule, DEFAULT_ODDS_FLOOR)
+
+
+def odds_ceiling(rule) -> float:
+    """The highest offered odds a cagey rule takes (inclusive): MAX_ODDS unless ODDS_CEILING says."""
+    return ODDS_CEILING.get(rule, MAX_ODDS)
 BASIS = 'pinnacle_cagey_corrected_matrix_v1'
 MIN_NARROW = .67
 COLUMNS = ['cagey_tier_rule', 'cagey_market_group', 'cagey_probability_basis']
@@ -56,8 +65,10 @@ def columns(rule):
     return list(COLUMNS)
 
 
-def annotate(item, context, row, now, policy, cost, rule=RULE, pin=None, method='proportional', min_odds=None):
-    """`min_odds` (exclusive floor) defaults to the rule's own (odds_floor); the market-basis rules pass theirs."""
+def annotate(item, context, row, now, policy, cost, rule=RULE, pin=None, method='proportional', min_odds=None,
+             max_odds=None):
+    """`min_odds` (exclusive floor) and `max_odds` (inclusive ceiling) default to the rule's own (odds_floor,
+    odds_ceiling); the market-basis rules pass theirs."""
     if rule in MARKET_BASIS_RULES:
         from cagey_market_basis import annotate as market_annotate
         return market_annotate(item,context,row,now,policy,cost,pin,method=method,rule=rule)
@@ -81,8 +92,9 @@ def annotate(item, context, row, now, policy, cost, rule=RULE, pin=None, method=
         reasons.append(shortlist_window.rejection_reason())
     price = number(item.get('offered_decimal_odds'))
     floor = odds_floor(rule) if min_odds is None else min_odds
-    if price is None or not floor < price <= MAX_ODDS:
-        reasons.append(f'cagey offered odds outside ({floor:.2f}, {MAX_ODDS:.2f}]')
+    ceiling = odds_ceiling(rule) if max_odds is None else max_odds
+    if price is None or not floor < price <= ceiling:
+        reasons.append(f'cagey offered odds outside ({floor:.2f}, {ceiling:.2f}]')
     if not usable_bookmaker(item.get('bookmaker'), policy):
         reasons.append('bookmaker unavailable')
     if offer is None or not quote_is_fresh(offer, now) or offer > now or (kick is not None and offer >= kick):
@@ -159,7 +171,7 @@ def select(decisions, selected, rule=RULE):
         result.update(probability_basis='market_specific_pinnacle_v1',
                       probability_basis_by_market={'Over 1.5':UNCORRECTED,'other_markets':BASIS},
                       rule='No narrow gate; per-market-source no-loss then expected return then odds; Over 1.5 uses uncorrected Pinnacle grid; binary price guard uses independent Pinnacle prices; narrow support is informational')
-    if rule == RULE_MARKET_BASIS_120:
-        result.update(min_offered_odds_exclusive=odds_floor(rule), max_offered_odds=MAX_ODDS)
-        result['rule'] += f'; odds ({odds_floor(rule):.2f}, {MAX_ODDS:.2f}]'
+    if rule in (RULE_MARKET_BASIS_120, RULE_MARKET_BASIS_150):
+        result.update(min_offered_odds_exclusive=odds_floor(rule), max_offered_odds=odds_ceiling(rule))
+        result['rule'] += f'; odds ({odds_floor(rule):.2f}, {odds_ceiling(rule):.2f}]'
     return result

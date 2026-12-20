@@ -704,6 +704,25 @@ def timing(row: Mapping, clock, forecast: Optional[Mapping], source: Optional[st
     return None
 
 
+# The master's odds window (Paul, 20 Dec 2026; docs/plan.md Decisions, "Odds capped at 1.50"; master_shortlist_config.json
+# odds_window): in place of execution's 1.15 to 2.00. Runs record it in their master summary (odds_window) and replay
+# under it (master_shortlist.recorded_odds_window); none recorded: execution's window, so earlier runs replay byte for
+# byte.
+ODDS_WINDOW_VERSION = 'master-odds-window-v1'
+
+
+def window_bounds(window: Mapping) -> Dict[str, float]:
+    return {k: float(window[k]) for k in ('min_odds_exclusive', 'max_odds_inclusive')}
+
+
+def with_odds_window(config: Mapping, window: Optional[Mapping]) -> Mapping:
+    """The rule's config with `window` (min_odds_exclusive, max_odds_inclusive) as its execution window; `config`
+    itself when there is none."""
+    if window is None:
+        return config
+    return {**config, 'execution': {**config['execution'], **window_bounds(window)}}
+
+
 def executable(row: Mapping, config: Mapping) -> Optional[str]:
     """None when the offer meets the live master's execution rule, else the reason."""
     from master_selection_pinnacle_markets import allowed
