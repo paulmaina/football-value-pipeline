@@ -47,7 +47,7 @@ class ProductionCageyRowsTest(unittest.TestCase):
         cls.legacy = v28.cagey_tier_list(cls.decisions, None)
 
     def test_production_rule_and_research_value_rule_are_exercised(self):
-        self.assertEqual(self.summary['cagey_tier']['rule_version'], v28.TIER_RULE_MARKET_BASIS_120)
+        self.assertEqual(self.summary['cagey_tier']['rule_version'], v28.TIER_RULE_MARKET_BASIS_150)  # 1.50 cap
         self.assertIn(self.summary['value_rule'], v28.PROFIT_RULES)
         # One pick per fixture and market group; since 14 Dec 2026 Asian handicap lines only, so one here.
         self.assertEqual(len(self.picks), 1)

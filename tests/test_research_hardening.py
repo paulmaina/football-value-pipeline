@@ -180,10 +180,12 @@ class ResearchHardeningTests(OfflineQuotePolicyTestCase):
         from shortlist_schema import readable
         from format_football_output import pct,decimal,signed_pct
         GROUP_NAMES={"asian_handicap":"Asian handicap","match_winner":"Match winner","double_chance":"Double chance"}
+        from master_switch import pre_cap
         r=row()
         with tempfile.TemporaryDirectory() as tmp,patch.object(tr,'collect_fixture',return_value={}):
             forecasts=tr.enrich(pd.DataFrame([r]),tmp,fetch=False,clock=lambda:NOW)
-        value,decisions,_=v28.build_shortlist(forecasts,NOW)
+        with pre_cap():  # the fixture's offers are above 1.50; the reports are what this test is about
+            value,decisions,_=v28.build_shortlist(forecasts,NOW)
         cagey=v28.cagey_tier_list(decisions)
         for frame in (value,cagey):
             self.assertGreater(len(frame),0)
