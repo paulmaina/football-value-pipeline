@@ -511,3 +511,109 @@ class MultibetTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RuleChangeTest(unittest.TestCase):
+    """20 Dec 2026 fix: a new Lucky rule, or a run in between under a rule without sets, never starts a second set in
+    the same betting round (each rule change from lucky-picks-v8 to v12 had done so, and those sets never settled)."""
+
+    def setUp(self):
+        self.live = lp.load_config()
+        self.older = {**self.live, 'live': V9}
+        self.first = ls.advance(pd.DataFrame(offers()), RUN1, self.older, None, pd.DataFrame(offers()),
+                                listed(offers()))
+
+    def test_an_open_set_is_drawn_again_under_the_new_rule_with_its_own_seed(self):
+        self.assertEqual(self.first['version'], V9)
+        now = advance(offers(), RUN2, self.first)
+        self.assertEqual(now['version'], self.live['live'])
+        self.assertEqual((now['status'], now['set']['start_utc'], now['set']['seed']),
+                         ('open', RUN1, self.first['set']['seed']))
+        self.assertEqual(now['previous']['start_utc'], RUN1)
+        self.assertEqual(ls.check(now, pd.DataFrame(offers()), self.live), [])
+
+    def test_a_locked_set_keeps_its_picks_and_its_rule_until_it_ends(self):
+        locks, ends = (self.first['set'][k] for k in ('locks_utc', 'ends_utc'))
+        locked = advance(offers(), locks, self.first)
+        self.assertEqual((locked['status'], locked['version'], locked['set']['start_utc']), ('locked', V9, RUN1))
+        self.assertEqual(names(locked), names(self.first))
+        self.assertEqual(ls.check(locked, pd.DataFrame(offers()), self.live), [])
+        later = [offer(i, kickoff='2026-12-20T15:00:00+00:00') for i in range(30, 42)]
+        new = advance(later, ends, locked)
+        self.assertEqual((new['version'], new['set']['start_utc']), (self.live['live'], ls.clock(ends).isoformat()))
+
+    def test_a_run_under_a_rule_without_sets_carries_the_set_on(self):
+        between = {'version': V6, **ls.carry(self.first)}
+        self.assertEqual(ls.carry(between), {ls.CARRIED: self.first})  # carried on again, never nested
+        self.assertEqual(ls.carry({'version': V6}), {})
+        now = advance(offers(), RUN2, between)
+        self.assertEqual((now['set']['start_utc'], now['set']['seed']), (RUN1, self.first['set']['seed']))
+
+    def test_the_run_writes_what_it_carries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            frame, run = pd.DataFrame(offers()), {'generated_at_utc': RUN2}
+            with mock.patch.object(ls, 'live_context', return_value={'previous': self.first, 'results': []}), \
+                    mock.patch.object(lp, 'live_rule', return_value=V6):
+                ms.lucky(frame, tmp, run, frame, listed(offers()))
+        self.assertEqual(run['lucky_picks'], {'version': V6, ls.CARRIED: self.first})
+
+
+class SetGradingTest(unittest.TestCase):
+    """Each set settles on its own legs; a set replaced before its lock is marked and never settled."""
+
+    def archive(self, tmp, records):
+        out = []
+        for sha, record in zip('abcdefgh', records):
+            folder = Path(tmp) / 'performance' / 'snapshots' / (sha * 16)
+            folder.mkdir(parents=True)
+            pd.DataFrame(offers()).to_csv(folder / ms.FILE, index=False)
+            (folder / 'selection_summary.json').write_text(json.dumps({'lucky_picks': record}), encoding='utf-8')
+            made = record['generated_at_utc']
+            out.append(({'git_commit_sha': sha * 40, 'captured_at_utc': made, 'generated_at_utc': made,
+                         'sha256': {ms.FILE: 'x'}}, [], []))
+        return out
+
+    def graded(self, rows):
+        return [{**r, 'result_status': 'WON', 'unit_profit': float(r['offered_decimal_odds']) - 1} for r in rows]
+
+    def test_a_set_replaced_before_its_lock_is_marked_and_left_out_of_the_picks(self):
+        import price_edge_tracking as pet
+        first = advance(offers())
+        second = advance(offers(m2=no_loss(0.9)), RUN2)  # a new set before the first one's lock (the old bug)
+        with tempfile.TemporaryDirectory() as tmp:
+            picks, set_rows = pet.frozen_lucky(Path(tmp), self.archive(tmp, [first, second]))
+        replaced = {r['lucky_set_start_utc']: r[ls.REPLACED] for r in set_rows}
+        self.assertEqual(replaced, {RUN1: True, RUN2: False})
+        self.assertEqual({r['lucky_set_start_utc'] for r in picks}, {RUN2})
+        found = {e['set_start_utc']: e['state'] for e in lm.review(self.graded(set_rows), CLOCK)['sets']}
+        self.assertEqual(found, {RUN1: lm.REPLACED, RUN2: lm.SETTLED})
+
+    def test_two_sets_that_took_the_same_match_each_settle_it(self):
+        import price_edge_tracking as pet
+        first = advance(offers(9))  # kickoffs 12:00 to 20:00
+        locked = advance(offers(9), first['set']['locks_utc'], first, predictions=listed(offers(9)))
+        later = [r for r in offers(9) if r['kickoff_utc'] >= '2026-12-19T15'] + [
+            offer(i, kickoff='2026-12-19T21:00:00+00:00') for i in range(30, 33)]
+        second = advance(later, '2026-12-19T13:00:00+00:00')  # started while the first was running (the old bug)
+        shared = set(names(first)) & set(names(second))
+        self.assertTrue(shared)
+        with tempfile.TemporaryDirectory() as tmp:
+            picks, set_rows = pet.frozen_lucky(Path(tmp), self.archive(tmp, [first, locked, second]))
+        count = lambda rows, start: sum(r['lucky_set_start_utc'] == start for r in rows)
+        self.assertEqual((count(set_rows, RUN1), count(set_rows, second['set']['start_utc'])),
+                         (len(first['picks']), len(second['picks'])))
+        self.assertEqual(len(picks), len({(r['home_team'], r['kickoff_utc']) for r in picks}))  # each pick once
+        self.assertLess(count(picks, RUN1), len(first['picks']))  # the picks still keep the newest generation's
+        info = lm.review(self.graded(set_rows), CLOCK)
+        self.assertEqual([e['state'] for e in info['sets']], [lm.SETTLED, lm.SETTLED])
+
+    def test_the_headline_says_what_waits_and_what_never_settles(self):
+        rows = [*[leg(i, 'WON', 1.0) for i in range(3)], *[leg(i, None, None, start=NEXT) for i in range(3)],
+                *[leg(i, 'WON', 1.0, start='2026-12-20T08:00:00+00:00', lucky_set_replaced=True) for i in range(3)]]
+        info = lm.review(rows, CLOCK)
+        self.assertEqual((info['totals']['waiting'], info['totals']['never_settled']), (1, 1))
+        text = '\n'.join(lm.lines({lm.KEY: info}))
+        self.assertIn('1 more not settled. 1 set will never settle (replaced by a newer set before the lock', text)
+        self.assertIn(lm.REPLACED, text)
+        old = {**info, 'totals': {k: v for k, v in info['totals'].items() if k not in ('waiting', 'never_settled')}}
+        self.assertIn('2 more not settled.', lm.headline(old))  # totals written before the fix

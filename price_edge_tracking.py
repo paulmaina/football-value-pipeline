@@ -36,7 +36,7 @@ from __future__ import annotations
 import math
 from datetime import timedelta
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -273,13 +273,29 @@ def frozen_gap_skipped_picks(root: Path, archive) -> List[dict]:
 
 
 def frozen_lucky_picks(root: Path, archive) -> List[dict]:
-    """Lucky_Picks (Paul, 7 Dec 2026; display only) of every archived run since they were released
+    """Every graded Lucky pick once (frozen_lucky)."""
+    return frozen_lucky(root, archive)[0]
+
+
+def frozen_lucky_sets(root: Path, archive) -> List[dict]:
+    """Every Lucky set's frozen picks (frozen_lucky)."""
+    return frozen_lucky(root, archive)[1]
+
+
+def frozen_lucky(root: Path, archive) -> Tuple[List[dict], List[dict]]:
+    """(picks, set rows). Lucky_Picks (Paul, 7 Dec 2026; display only) of every archived run since they were released
     (lucky_picks_config.json graded_from_utc): drawn again from the run's archived master_shortlist.csv with the run's
     own seed under the rule its archived summary records (lucky_picks.draw: the same six the run wrote, which the
     reports check confirms on every run), then graded exactly as the master: pre-kickoff captures only, the newest
     generation's pick per fixture. Since lucky-picks-v7 (17 Dec 2026) the runs of one Lucky set count once: its last
     picks before the lock, as its run recorded them (lucky_sets.frozen), never a later run's or a dropped one; a match
-    in such a set keeps that pick."""
+    in such a set keeps that pick. A set replaced by another before its lock was dropped before the lock: its picks are
+    not Lucky picks.
+
+    The set rows are each set's own picks, every set in full, for the Lucky multibet and trebles (lucky_multibet): two
+    sets that took the same match (only ever before the 20 Dec 2026 fix, lucky_sets) each keep their leg, where the
+    picks keep the newest generation's once (latest_per_fixture), which had left the older set short of a leg so it
+    never settled."""
     import lucky_picks
     import lucky_sets
     from master_shortlist import FILE as MASTER_FILE
@@ -310,9 +326,10 @@ def frozen_lucky_picks(root: Path, archive) -> List[dict]:
         drawn = lucky_picks.draw(pd.read_csv(path, low_memory=False), meta['generated_at_utc'], config, rule=rule)
         rows += before_kickoff(meta, drawn.astype(object).where(drawn.notna(), None).to_dict('records'))
     listings = [(meta['generated_at_utc'], rows) for meta, rows, _ in archive] if set_runs else []
-    frozen = latest_per_fixture([r for meta, picks in lucky_sets.frozen(set_runs, listings, config) for r in before_kickoff(meta, picks)])
+    set_rows = [r for meta, picks in lucky_sets.frozen(set_runs, listings, config) for r in before_kickoff(meta, picks)]
+    frozen = latest_per_fixture([r for r in set_rows if not r[lucky_sets.REPLACED]])
     kept = {fixture_key(r) for r in frozen}
-    return [r for r in latest_per_fixture(rows) if fixture_key(r) not in kept] + frozen
+    return [r for r in latest_per_fixture(rows) if fixture_key(r) not in kept] + frozen, set_rows
 
 
 NO_LOSS_STATUSES, WIN_STATUSES = ('WON', 'HALF_WON', 'REFUNDED'), ('WON', 'HALF_WON')
@@ -1376,7 +1393,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     tagged = grade(bind_event_ids(frozen_candidates(root, archive), archive), observations, records, clock)
     tier = grade(bind_event_ids(frozen_tier_picks(root, archive), archive), observations, records, clock)
     new_master = grade(bind_event_ids(frozen_new_master_picks(root, archive), archive), observations, records, clock)
-    lucky = grade(bind_event_ids(frozen_lucky_picks(root, archive), archive), observations, records, clock)
+    lucky_rows, lucky_set_rows = frozen_lucky(root, archive)
+    lucky = grade(bind_event_ids(lucky_rows, archive), observations, records, clock)
+    lucky_sets_graded = grade(bind_event_ids(lucky_set_rows, archive), observations, records, clock)
     drift_skipped = grade(bind_event_ids(frozen_drift_skipped_picks(root, archive), archive), observations, records,
                           clock)
     gap_skipped = grade(bind_event_ids(frozen_gap_skipped_picks(root, archive), archive), observations, records, clock)
@@ -1464,7 +1483,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # Lucky_Picks (since 7 Dec 2026; display only): graded beside the master over the same runs.
         'lucky_picks': lucky_summary(lucky, new_master),
         # Each Lucky set as one multibet beside its picks as singles (since 17 Dec 2026; report only).
-        lucky_multibet.KEY: lucky_multibet.review(lucky.to_dict('records') if len(lucky) else [], clock),
+        lucky_multibet.KEY: lucky_multibet.review(
+            lucky_sets_graded.to_dict('records') if len(lucky_sets_graded) else [], clock),
         # Lucky_Picks by tier (since 15 Dec 2026) and by line group and draw group (lucky-picks-v6, since 16 Dec 2026);
         # report only: LUCKY TIER REVIEW DUE at 150 graded picks in each of the first two tiers, LUCKY PLUS-LINE REVIEW
         # DUE once the master has 150 graded picks on plus lines and 150 on other lines from runs since the change.

@@ -1093,7 +1093,8 @@ def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping, decision
     or with the market ratio) has them; otherwise any copy seeded from an earlier run is removed. The run summary
     records the rule the run drew under (lucky_picks.SUMMARY_KEY, since 15 Dec 2026), which every replay reads,
     and since lucky-picks-v7 (17 Dec 2026) its whole Lucky set, carried on from the run before (lucky_sets.advance;
-    `decisions` and `predictions` only name why a pick changed and which match was postponed). It
+    `decisions` and `predictions` only name why a pick changed and which match was postponed; a run that draws under a
+    rule without sets carries the set on, lucky_sets.carry). It
     never changes the master or any decision, and a failure only warns and removes its own files."""
     import warnings
     import lucky_picks
@@ -1115,6 +1116,9 @@ def lucky(frame: Optional[pd.DataFrame], out_dir, run_summary: Mapping, decision
                 lucky_picks.write(frame, out_dir, generated, record)
             else:
                 record = {'version': rule}
+                if lucky_picks.in_sets(config.get('live'), config):  # keep a running set going past this run
+                    import lucky_sets
+                    record.update(lucky_sets.carry(lucky_sets.live_context().get('previous')))
                 lucky_picks.write(frame, out_dir, generated)
             run_summary[lucky_picks.SUMMARY_KEY] = record
     except Exception as exc:  # display only: never break or alter the run

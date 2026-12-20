@@ -172,11 +172,13 @@ class LuckyTest(unittest.TestCase):
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': V7}), V7)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': 'lucky-picks-v6'}), V7)
 
-    def test_a_set_of_another_rule_starts_a_new_set(self):
+    def test_a_set_of_another_set_rule_carries_on(self):
+        # 20 Dec 2026 fix: a new rule no longer starts a set of its own while one is running (lucky_sets.advance).
         previous = {'version': V7, 'set': {'locks_utc': '2026-12-20T14:40:00+00:00'}, 'picks': [{}]}
         now = lucky_sets.clock(CLOCK)
         self.assertIsNotNone(lucky_sets.usable(previous, now, {**self.config, 'live': V7}))
-        self.assertIsNone(lucky_sets.usable(previous, now, self.config))
+        self.assertIsNotNone(lucky_sets.usable(previous, now, self.config))
+        self.assertIsNone(lucky_sets.usable({**previous, 'version': 'lucky-picks-v6'}, now, self.config))
 
     def test_home_order_prefers_home_within_the_margin_only_under_v8(self):
         rows = [{**lucky_offer(1, 'Away', 0.85), 'lucky_score': 0.85}, {**lucky_offer(2, 'Home', 0.83), 'lucky_score': 0.83},
