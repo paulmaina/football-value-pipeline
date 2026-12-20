@@ -52,6 +52,11 @@ def confirmed(frame: pd.DataFrame) -> pd.Series:
     return gap.gt(BAND[0]) & gap.lt(BAND[1])
 
 
+def both_agree(frame: pd.DataFrame) -> pd.Series:
+    """The master's both_agree (lucky-picks-v12's "Research-backed" group)."""
+    return frame.both_agree.astype(str).str.lower().eq('true')
+
+
 def figures(rows: pd.DataFrame) -> Dict[str, object]:
     n = len(rows)
     lost = int(rows.profit.lt(0).sum())
@@ -76,7 +81,21 @@ def evidence() -> Dict[str, object]:
                               for name, frame in lists.items()},
         'research_confirmed': {name: split(frame, confirmed(frame), ('confirmed', 'other'))
                                for name, frame in lists.items() if name != 'value list'},
+        # lucky-picks-v12 (20 Dec 2026): both agree first, then the rest of the band
+        'both_agree_then_band': tiered(lists['master']),
     }
+
+
+def tiered(frame: pd.DataFrame) -> Dict[str, Dict[str, object]]:
+    """The master's picks in lucky-picks-v12's groups, by period: both agree, the rest of the band, neither."""
+    agree, band = both_agree(frame), confirmed(frame)
+    out = {}
+    for period in ('early', 'late', 'all'):
+        rows = frame if period == 'all' else frame.loc[frame.period.eq(period)]
+        a, b = agree.loc[rows.index], band.loc[rows.index]
+        out[period] = {'both agree': figures(rows.loc[a]), 'other research-confirmed': figures(rows.loc[b & ~a]),
+                       'neither': figures(rows.loc[~a & ~b])}
+    return out
 
 
 def line(label: str, cell: Mapping[str, object]) -> str:
@@ -90,9 +109,11 @@ def markdown(result: Mapping[str, object]) -> str:
            f"Asian handicap picks at odds up to {result['max_odds']:.2f}, every graded kickoff, "
            f"graded in `{result['source']}`. Early = kickoff before {result['split_at']}. Report only.", '']
     for title, key in (('Minus quarter and half lines (-0.25, -0.5, -0.75 ...)', 'minus_split_lines'),
-                       ('Research 0 to 4 points above the cagey tier', 'research_confirmed')):
+                       ('Research 0 to 4 points above the cagey tier', 'research_confirmed'),
+                       ('Both agree, then the rest of the band (master)', 'both_agree_then_band')):
         out += [f'## {title}', '']
-        for name, periods in result[key].items():
+        sections = result[key] if key != 'both_agree_then_band' else {'master': result[key]}
+        for name, periods in sections.items():
             out.append(f'### {name}')
             for period, cells in periods.items():
                 out += [line(f'{period}, {label}', cell) for label, cell in cells.items()]

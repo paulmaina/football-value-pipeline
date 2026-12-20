@@ -620,7 +620,11 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                  "first; the picks are dealt at random into bets of "
                  f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
     band = rule.get(lucky_picks.CONFIRMED)
-    if band is not None:  # lucky-picks-v11 (research-confirmed picks first, 20 Dec 2026)
+    if band is not None and rule.get(lucky_picks.TIERED):  # lucky-picks-v12 (both agree, then confirmed, 20 Dec 2026)
+        text += (f'. Since 20 Dec 2026: "{lucky_picks.RESEARCH_CONFIRMED}" comes after "{lucky_picks.RESEARCH_BACKED}" '
+                 f"and holds the other picks whose research no-loss is more than {float(band[0]):g} and less than "
+                 f"{float(band[1]):g} points above the cagey no-loss")
+    elif band is not None:  # lucky-picks-v11 (research-confirmed picks first, 20 Dec 2026)
         text += (f'. Since 20 Dec 2026: "{lucky_picks.RESEARCH_BACKED}" holds the picks whose research no-loss is more '
                  f"than {float(band[0]):g} and less than {float(band[1]):g} points above the cagey no-loss")
     if drawn < wanted:

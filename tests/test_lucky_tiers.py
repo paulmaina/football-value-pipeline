@@ -22,7 +22,7 @@ CLOCK = '2026-12-16T06:00:00+00:00'
 VERSION = ms.VERSION_AH_LIVE
 V4, V5, V6, V7, V8 = 'lucky-picks-v4', 'lucky-picks-v5', 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8'
 V9 = 'lucky-picks-v9'
-V10, V11 = 'lucky-picks-v10', 'lucky-picks-v11'
+V10, V11, V12 = 'lucky-picks-v10', 'lucky-picks-v11', 'lucky-picks-v12'
 DRAW_ORDER = ['Tier 1 plus', 'Tier 2 plus', 'Tier 1 other', 'Tier 2 other', 'Tier 3 plus', 'Tier 3 other']
 
 
@@ -365,9 +365,9 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V11)  # research-confirmed first (Paul, 20 Dec 2026), after the odds cap (v10)
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V11)
-        self.assertEqual(lp.live_rule(CLOCK, config, None), V11)  # a master with no rows records no version
+        self.assertEqual(config['live'], V12)  # both agree, then research-confirmed (Paul, 20 Dec 2026), after v11
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V12)
+        self.assertEqual(lp.live_rule(CLOCK, config, None), V12)  # a master with no rows records no version
         for earlier in (V7, V6, V5, V4, 'lucky-picks-v3'):
             self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
@@ -407,7 +407,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks']['version'], V11)  # the live rule since 20 Dec 2026 (research-confirmed)
+            self.assertEqual(run['lucky_picks']['version'], V12)  # the live rule since 20 Dec 2026 (both agree first)
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)
@@ -517,7 +517,8 @@ class WorkbookTest(unittest.TestCase):
         self.assertEqual({r['Draw group'] for r in rows}, {'Tier 1 plus', 'Tier 2 plus'})
         self.assertAlmostEqual(float(rows[[r['Home'] for r in rows].index('Home 1')]['Score (market no-loss)']), 0.81)
         self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))
-        self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
+        # lucky-picks-v12 (20 Dec 2026), the live rule: the rest of the research-confirmed band second
+        self.assertTrue(any('Draw groups in order: Research-backed, Research-confirmed, Tier 1 plus' in c for c in cells))
         self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))
         self.assertTrue(any('Only 2 of 9: no other master pick qualified' in c for c in cells))
 

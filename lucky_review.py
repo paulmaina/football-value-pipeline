@@ -27,6 +27,9 @@ lucky-picks-v11 (Paul, 20 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: resear
 drawn under it are also graded in two groups of their own, "research-confirmed" (its "Research-backed" draw group:
 research 0 to 4 points above the cagey tier) and its other draw groups, with lost bets and return per bet, so the band
 can be judged apart from v9 and v10's "Research-backed" (the master's both_agree), which the draw-group table mixes in.
+lucky-picks-v12 (Paul, 20 Dec 2026; "Lucky_Picks: both agree, then research-confirmed") gets its own table the same
+way: its "Research-backed" group (the master's both_agree), its "Research-confirmed" group (the rest of the band) and
+its other draw groups.
 """
 from __future__ import annotations
 
@@ -44,6 +47,8 @@ OTHERS = "master's other picks"
 ALL_HISTORY = 'includes the picks the rule was chosen on'
 FIRST, SECOND = lucky_picks.BOTH_AGREE, lucky_picks.CAGEY_BACKED
 CONFIRMED_GROUPS = ('Lucky v11: research-confirmed', 'Lucky v11: other draw groups')  # lucky-picks-v11's own table
+TIERED_GROUPS = ('Lucky v12: both agree', 'Lucky v12: other research-confirmed',
+                 'Lucky v12: other draw groups')  # lucky-picks-v12's own table
 
 
 def _tag(name: str) -> str:
@@ -73,6 +78,20 @@ def _confirmed_version(config: Mapping) -> Optional[str]:
     return (config['tiers'].get('research_confirmed') or {}).get('version')
 
 
+def _tiered_version(config: Mapping) -> Optional[str]:
+    """The rule that draws both_agree first, then the rest of the band (lucky-picks-v12), if the config has it."""
+    return (config['tiers'].get('research_tiered') or {}).get('version')
+
+
+def tiered_tag(row: Mapping, version: Optional[str]) -> Optional[str]:
+    """A Lucky pick drawn under `version` (lucky-picks-v12): its TIERED_GROUPS name by the group it was drawn in;
+    None for any other pick."""
+    if version is None or row.get('lucky_version') != version or not isinstance(row.get('lucky_draw_group'), str):
+        return None
+    return {lucky_picks.RESEARCH_BACKED: TIERED_GROUPS[0],
+            lucky_picks.RESEARCH_CONFIRMED: TIERED_GROUPS[1]}.get(row['lucky_draw_group'], TIERED_GROUPS[2])
+
+
 def confirmed_tag(row: Mapping, version: Optional[str]) -> Optional[str]:
     """A Lucky pick drawn under `version` (lucky-picks-v11): CONFIRMED_GROUPS[0] when it was drawn as
     "Research-backed", else CONFIRMED_GROUPS[1]; None for any other pick."""
@@ -89,9 +108,11 @@ def tagged(lucky: pd.DataFrame, master: pd.DataFrame) -> Tuple[pd.DataFrame, pd.
     from performance_tracking import fixture_key, utc
     lucky, master = lucky.copy(), master.copy()
     marks = (('lucky_tier', _tag), ('lucky_line_group', _line_tag), ('lucky_draw_group', _tag))
-    version = _confirmed_version(lucky_picks.load_config())
+    config = lucky_picks.load_config()
+    version, tiered_ = _confirmed_version(config), _tiered_version(config)
     tags = [tuple(tag(row[column]) for column, tag in marks if isinstance(row.get(column), str) and row[column])
-            + tuple(t for t in (confirmed_tag(row, version),) if t) for row in lucky.to_dict('records')]
+            + tuple(t for t in (confirmed_tag(row, version), tiered_tag(row, tiered_)) if t)
+            for row in lucky.to_dict('records')]
     lucky[GROUP] = pd.Series([t or None for t in tags], index=lucky.index, dtype=object)
     picks = lucky.loc[lucky[GROUP].notna()].to_dict('records')
     starts = [utc(r.get('snapshot_generated_utc')) for r in picks]
@@ -164,14 +185,16 @@ def review(lucky: pd.DataFrame, master: pd.DataFrame, scoreboard: Optional[Mappi
                              'draw_groups': graded_by((config['tiers'].get('safety') or order)[lucky_picks.ORDER],
                                                       _tag)[1],
                              **plus_review(split(_new_tag), split(_master_tag), order)}
+    def with_lost(names) -> dict:
+        found = {name: part(lucky, name) for name in names}
+        return {name: {'picks': int(len(rows_)), 'lost': int((_graded(rows_)['no_loss'] == 0).sum()),
+                       **figures(rows_, ('lucky_score',)), 'closing': closes.get(name)} for name, rows_ in found.items()}
     version = _confirmed_version(config)
     if version:  # lucky-picks-v11 (20 Dec 2026): the research-confirmed group apart, with lost bets
-        found = {name: part(lucky, name) for name in CONFIRMED_GROUPS}
-        out['research_confirmed'] = {
-            'version': version,
-            'groups': {name: {'picks': int(len(rows_)), 'lost': int((_graded(rows_)['no_loss'] == 0).sum()),
-                              **figures(rows_, ('lucky_score',)), 'closing': closes.get(name)}
-                       for name, rows_ in found.items()}}
+        out['research_confirmed'] = {'version': version, 'groups': with_lost(CONFIRMED_GROUPS)}
+    tiered_ = _tiered_version(config)
+    if tiered_:  # lucky-picks-v12 (20 Dec 2026): both agree, the rest of the band and the other groups apart
+        out['research_tiered'] = {'version': tiered_, 'groups': with_lost(TIERED_GROUPS)}
     return out
 
 
@@ -304,6 +327,13 @@ def lines(summary: Mapping) -> List[str]:
                 "table above mixes this group with the earlier rules' \"Research-backed\" (research and the cagey tier "
                 'agree); this one does not. The band rests mostly on picks from before A2 became the research model '
                 '(15 Dec 2026), so this is where to see whether it holds.', '', *_lost_table(confirmed['groups'])]
+    tiered = info.get('research_tiered')
+    if tiered:
+        out += ['', f"### Lucky_Picks both agree, then research-confirmed ({tiered['version']}, since 20 Dec 2026; "
+                'report only)', '', 'Picks drawn under this rule only. "both agree": its "Research-backed" draw group '
+                "(the master's both_agree), drawn first; \"other research-confirmed\": the rest of the band (research "
+                "more than 0 and less than 4 points above the cagey tier's), drawn second; the last row is every other "
+                'draw group of the same rule. Lost: lost or half lost.', '', *_lost_table(tiered['groups'])]
     return out + ['']
 
 

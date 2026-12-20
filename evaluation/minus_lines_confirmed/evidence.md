@@ -46,3 +46,16 @@ Asian handicap picks at odds up to 1.50, every graded kickoff, graded in `footba
 - all, confirmed: 10 of 82 lost (12%), return per bet +10.0%
 - all, other: 58 of 324 lost (18%), return per bet +2.8%
 
+## Both agree, then the rest of the band (master)
+
+### master
+- early, both agree: 1 of 9 lost (11%), return per bet +15.4%
+- early, other research-confirmed: 2 of 16 lost (12%), return per bet +5.8%
+- early, neither: 15 of 66 lost (23%), return per bet -4.0%
+- late, both agree: 0 of 20 lost (0%), return per bet +27.9%
+- late, other research-confirmed: 1 of 12 lost (8%), return per bet +16.0%
+- late, neither: 17 of 107 lost (16%), return per bet +4.2%
+- all, both agree: 1 of 29 lost (3%), return per bet +24.1%
+- all, other research-confirmed: 3 of 28 lost (11%), return per bet +10.2%
+- all, neither: 32 of 173 lost (18%), return per bet +1.0%
+
