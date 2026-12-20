@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Malaga",
+    "home_team": "Rayo Vallecano",
+    "kickoff_utc": "2026-12-20T13:00:00+00:00",
+    "league": "La Liga",
+    "odds_event_id": "1641819735"
+  },
+  "observed_at_utc": "2026-12-20T12:54:19.133782+00:00",
+  "payload": {
+    "away_team": "Malaga",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-20T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Rayo Vallecano",
+                "price": 1.5405
+              },
+              {
+                "name": "Malaga",
+                "price": 6.25
+              },
+              {
+                "name": "Draw",
+                "price": 4.6
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-20T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Rayo Vallecano",
+                "point": -1.0,
+                "price": 1.8547
+              },
+              {
+                "name": "Malaga",
+                "point": 1.0,
+                "price": 2.08
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-20T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Rayo Vallecano",
+                "point": -2.0,
+                "price": 3.7
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": -1.75,
+                "price": 2.85
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": -1.5,
+                "price": 2.41
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": -1.25,
+                "price": 2.13
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": -0.75,
+                "price": 1.6452
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": -0.5,
+                "price": 1.5236
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": -0.25,
+                "price": 1.361
+              },
+              {
+                "name": "Rayo Vallecano",
+                "point": 0.0,
+                "price": 1.2075
+              },
+              {
+                "name": "Malaga",
+                "point": 2.0,
+                "price": 1.3145
+              },
+              {
+                "name": "Malaga",
+                "point": 1.75,
+                "price": 1.4695
+              },
+              {
+                "name": "Malaga",
+                "point": 1.5,
+                "price": 1.6329
+              },
+              {
+                "name": "Malaga",
+                "point": 1.25,
+                "price": 1.8
+              },
+              {
+                "name": "Malaga",
+                "point": 0.75,
+                "price": 2.38
+              },
+              {
+                "name": "Malaga",
+                "point": 0.5,
+                "price": 2.7
+              },
+              {
+                "name": "Malaga",
+                "point": 0.25,
+                "price": 3.37
+              },
+              {
+                "name": "Malaga",
+                "point": 0.0,
+                "price": 4.95
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-20T12:54:19Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 2.01
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 1.8772
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-20T13:00:00Z",
+    "home_team": "Rayo Vallecano",
+    "id": "1641819735",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_spain_la_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5405,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.6408162952992792,
+      "selection": "home",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.6,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2077055399544624,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 6.25,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.15147816474625844,
+      "selection": "away",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8547,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.95,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.37,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6329,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4695,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3145,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.85,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.13,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6452,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5236,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.361,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2075,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-20T12:54:19+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
