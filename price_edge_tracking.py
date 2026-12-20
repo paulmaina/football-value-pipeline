@@ -44,6 +44,7 @@ import pandas as pd
 import championship_review
 import home_away_review
 import calibration_review
+import rule_freeze
 import lucky_multibet
 import lucky_review
 import price_drift_review
@@ -1496,6 +1497,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # The research-gap skip (20 Dec 2026, a direct change; report only): its left-out picks, apart from the drift's.
         price_drift_review.GAP_KEY: price_drift_review.review(gap_skipped, new_master,
                                                               price_drift_review.mr.RESEARCH_GAP_COLUMN),
+        # Rule freeze and rule scorecard (Paul, 20 Dec 2026; report only): RULE REVIEW DUE at 150 graded frozen-version
+        # Lucky picks or on the review date, and each live rule on the picks since it went live.
+        rule_freeze.KEY: rule_freeze.review(lucky, new_master, drift_skipped, gap_skipped, clock),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'clv_scoreboard': scoreboard,
@@ -1807,6 +1811,7 @@ def report(summary: dict) -> str:
         lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
     lines += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
     lines += lucky_review.alert(summary)  # report only: whether the tiers and line groups stay is Paul's decision
+    lines += rule_freeze.alert(summary)  # report only: the review and any change are Paul's decision
     coverage = summary.get('closing_coverage') or {}
     if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
         lines += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "
@@ -1859,6 +1864,7 @@ def report(summary: dict) -> str:
     lines += lucky_report(summary)
     lines += home_away_review.lines(summary)
     lines += calibration_review.lines(summary)
+    lines += rule_freeze.lines(summary)
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += price_drift_review.lines(summary)

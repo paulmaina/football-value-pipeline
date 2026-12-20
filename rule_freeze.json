@@ -1,0 +1,51 @@
+{
+  "version": "rule-freeze-v1",
+  "decided": "Paul, 20 Dec 2026 (docs/plan.md, Decisions: Rule freeze and rule scorecard): after the pipeline audit found the picks still lose about 2% a bet to Pinnacle's close and that the rules changed many times in a week, all judged on the same picks of 20 Nov to 20 Dec 2026, the selection rules stay as they are until the review below, so each rule can be judged on new picks only. Report only: nothing reads this file to decide and nothing switches automatically.",
+  "frozen_from_utc": "2026-12-20T19:30:00Z",
+  "lucky_version": "lucky-picks-v12",
+  "master_version": "master-asian-handicap-only-v1-live-v20",
+  "review_graded_lucky_picks": 150,
+  "review_by": "2027-01-17",
+  "frozen_settings": {
+    "lucky_live": "lucky-picks-v12",
+    "master_live": "previous",
+    "odds_window": [
+      1.2,
+      1.5
+    ],
+    "research_fill_min_market_no_loss": 0.75,
+    "home_preference_max_no_loss_behind": 0.02,
+    "price_drift_max_points_against": 0.5,
+    "research_gap_min_points_above_cagey": 4.0,
+    "value_rule": "local-research-no-loss-120-150-v2",
+    "cagey_tier_rule": "no-loss-market-reference-120-150-v7",
+    "excluded_markets": [
+      "Asian Handicap Away -0.25",
+      "Asian Handicap Away -0.50",
+      "Asian Handicap Away -0.75",
+      "Asian Handicap Away -1.25",
+      "Asian Handicap Away -1.50",
+      "Asian Handicap Away -1.75",
+      "Asian Handicap Away -2.25",
+      "Asian Handicap Away -2.50",
+      "Asian Handicap Away -2.75",
+      "Asian Handicap Home -0.25",
+      "Asian Handicap Home -0.50",
+      "Asian Handicap Home -0.75",
+      "Asian Handicap Home -1.25",
+      "Asian Handicap Home -1.50",
+      "Asian Handicap Home -1.75",
+      "Asian Handicap Home -2.25",
+      "Asian Handicap Home -2.50",
+      "Asian Handicap Home -2.75",
+      "Away win",
+      "Double Chance 12",
+      "Double Chance 1X",
+      "Double Chance X2",
+      "Draw No Bet Away",
+      "Draw No Bet Home",
+      "Home win",
+      "Over 1.5"
+    ]
+  }
+}
