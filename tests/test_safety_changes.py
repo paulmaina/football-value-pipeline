@@ -337,35 +337,57 @@ class DriftSkipReviewTest(unittest.TestCase):
         newest = next(r for r in frozen if r['market'] == self.PLUS)
         self.assertEqual((newest['snapshot_generated_utc'], newest['offered_decimal_odds']), (self.LATE, 1.36))
 
-    def test_figures_beside_the_masters_picks_of_runs_under_the_skip_and_the_weekly_report(self):
+    @staticmethod
+    def graded(match, status, profit, chance, market=None, **extra):
+        return {'league': 'Ligue 1', 'home_team': f'Home {match}', 'away_team': f'Away {match}',
+                'kickoff_utc': '2026-12-21T19:00:00+00:00', 'market': market or 'Asian Handicap Home +0.50',
+                'result_status': status, 'unit_profit': profit, 'ranking_no_loss_probability': chance, **extra}
+
+    def test_offer_and_match_level_figures_and_the_weekly_report(self):
         import price_drift_review as pdr
         import price_edge_tracking as pet
+        g = self.graded
         skipped = pd.DataFrame([
-            {'result_status': 'LOST', 'unit_profit': -1.0, 'ranking_no_loss_probability': 0.80,
-             mr.PRICE_MOVE_COLUMN: -1.5},
-            {'result_status': 'WON', 'unit_profit': 0.4, 'ranking_no_loss_probability': 0.78,
-             mr.PRICE_MOVE_COLUMN: -2.5},
-            {'result_status': 'PENDING_KICKOFF_OR_FINAL_SCORE', 'unit_profit': None,
-             'ranking_no_loss_probability': 0.77, mr.PRICE_MOVE_COLUMN: -1.0}])
+            g(1, 'LOST', -1.0, 0.80, **{mr.PRICE_MOVE_COLUMN: -1.5}),
+            # a second line on match 1, lower no-loss: another offer, the same match
+            g(1, 'LOST', -1.0, 0.70, 'Asian Handicap Home +1.00', **{mr.PRICE_MOVE_COLUMN: -1.2}),
+            g(2, 'WON', 0.4, 0.78, **{mr.PRICE_MOVE_COLUMN: -2.5}),
+            g(3, 'PENDING_KICKOFF_OR_FINAL_SCORE', None, 0.77, **{mr.PRICE_MOVE_COLUMN: -1.0}),
+            # the master bet match 4 on another line: an offer, never a skipped match
+            g(4, 'WON', 0.3, 0.60, 'Asian Handicap Away +0.25', **{mr.PRICE_MOVE_COLUMN: -1.1})])
         master = pd.DataFrame([
-            {'result_status': 'WON', 'unit_profit': 0.3, 'ranking_no_loss_probability': 0.85,
-             mr.PRICE_DRIFT_COLUMN: 1.0},
-            {'result_status': 'LOST', 'unit_profit': -1.0, 'ranking_no_loss_probability': 0.85,
-             mr.PRICE_DRIFT_COLUMN: None}])  # a run before the skip: left out
+            g(4, 'WON', 0.3, 0.85, **{mr.PRICE_DRIFT_COLUMN: 1.0}),
+            g(5, 'LOST', -1.0, 0.85, **{mr.PRICE_DRIFT_COLUMN: None})])  # a run before the skip: left out
         info = pdr.review(skipped, master)
-        self.assertEqual((info['skipped']['picks'], info['skipped']['graded'], info['skipped']['waiting']), (3, 2, 1))
-        self.assertAlmostEqual(info['skipped']['no_loss_rate'], 0.5)
-        self.assertAlmostEqual(info['skipped']['return_per_bet'], -0.3)
-        self.assertAlmostEqual(info['skipped']['mean_move_points'], -5.0 / 3)
-        self.assertEqual((info['master_picks']['picks'], info['master_picks']['no_loss_rate']), (1, 1.0))
+        offers, matches = info['skipped'], info['skipped_matches']
+        self.assertEqual((offers['picks'], offers['graded'], offers['waiting']), (5, 4, 1))
+        self.assertAlmostEqual(offers['no_loss_rate'], 0.5)
+        self.assertEqual((matches['picks'], matches['graded'], matches['waiting']), (3, 2, 1))
+        self.assertAlmostEqual(matches['no_loss_rate'], 0.5)
+        self.assertAlmostEqual(matches['predicted_no_loss'], 0.79)  # match 1 by its 0.80 offer
+        self.assertAlmostEqual(matches['return_per_bet'], -0.3)
+        self.assertAlmostEqual(offers['mean_move_points'], -7.3 / 5)
+        self.assertEqual((info['master_picks']['picks'], info['master_matches']['picks']), (1, 1))
+        self.assertEqual(info['master_matches']['no_loss_rate'], 1.0)
         self.assertFalse(info['automatic_production_change'])
         text = pet.report({**self.summary(), pdr.KEY: info})
         self.assertIn('## Master picks skipped for price drift (since 19 Dec 2026; report only)', text)
-        self.assertIn('| skipped for price drift | 3 | 2 | 1 | 50.0% |', text)
+        self.assertIn('Judge the skip by the match-level rows', text)
+        self.assertIn('| match level: skipped matches | 3 | 2 | 1 | 50.0% |', text)
+        self.assertIn('| offer level: skipped offers | 5 | 4 | 1 | 50.0% |', text)
+        self.assertLess(text.index('match level: skipped matches'), text.index('offer level: skipped offers'))
         none = pdr.review(pd.DataFrame(), pd.DataFrame())
-        self.assertEqual((none['skipped']['picks'], none['skipped']['waiting']), (0, 0))
-        self.assertNotIn('skipped for price drift', pet.report({**self.summary(), pdr.KEY: none}))
+        self.assertEqual((none['skipped']['picks'], none['skipped_matches']['waiting']), (0, 0))
+        self.assertNotIn('skipped offers', pet.report({**self.summary(), pdr.KEY: none}))
         self.assertEqual(pdr.lines({}), [])
+
+    def test_one_per_match_keeps_the_highest_no_loss_whatever_the_order(self):
+        import price_drift_review as pdr
+        rows = [{'f': 1, 'p': 0.70, 'market': 'a'}, {'f': 1, 'p': None, 'market': 'b'}, {'f': 1, 'p': 0.80, 'market': 'c'},
+                {'f': 2, 'p': 0.90, 'market': 'd'}, {'f': 3, 'p': 0.75, 'market': 'e'}]
+        for order in (rows, rows[::-1]):
+            kept = pdr.one_per_match(order, lambda r: r['f'], lambda r: r['p'], taken={2})
+            self.assertEqual(sorted(r['market'] for r in kept), ['c', 'e'])
 
     @staticmethod
     def summary():

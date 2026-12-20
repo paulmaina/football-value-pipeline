@@ -466,23 +466,43 @@ def skipped(root: Path, start: Optional[datetime]) -> List[dict]:
     return sorted(rows, key=lambda p: p['fixture'][3], reverse=True)
 
 
+def skipped_matches(found: Sequence[dict], master: Sequence[dict]) -> Tuple[List[dict], List[dict]]:
+    """The match-level groups, one observation per fixture in both (price_drift_review.one_per_match): matches with a
+    skipped offer and no master pick, each counted once by its skipped offer with the highest predicted no-loss; and the
+    master's picks of runs made under the skip."""
+    from price_drift_review import one_per_match
+    key, chance = (lambda p: p['fixture']), (lambda p: p['p_no_loss'])
+    picked = {p['fixture'] for p in master}
+    return (one_per_match(found, key, chance, picked),
+            one_per_match([p for p in master if p['under_skip']], key, chance))
+
+
+def _summary(st: Mapping, noun: str) -> str:
+    text = f"{st['picks']} {noun}{'' if st['picks'] == 1 else 'es' if noun.endswith('ch') else 's'}"
+    if not st['graded']:
+        return text + ', none graded yet'
+    return (f"{text}, {st['graded']} graded: {st['won']} won, {st['refunded']} refunded, {st['lost']} lost "
+            f"(no-loss rate {st['no_loss']:.1%}), {st['units']:+.2f} units at 1 unit each ({st['per_bet']:+.1%} per "
+            'bet)')
+
+
 def skipped_line(found: Sequence[dict], master: Sequence[dict]) -> str:
-    """One line: how the skipped picks did, beside the master's picks of runs made under the skip."""
+    """How the skipped picks did: first match by match beside the master's picks of the same runs (one observation per
+    fixture in both, the comparison to judge the skip by), then offer by offer (every skipped line, for auditing)."""
     if not found:
         return 'No pick has been skipped for a price move yet.'
-    st, kept = stats(found), stats([p for p in master if p['under_skip']])
-    text = f"{st['picks']} pick{'' if st['picks'] == 1 else 's'} skipped because the price moved against the bet. "
-    if st['graded']:
-        text += (f"{st['graded']} graded: {st['won']} won, {st['refunded']} refunded, {st['lost']} lost "
-                 f"(no-loss rate {st['no_loss']:.1%}); {st['units']:+.2f} units at 1 unit each "
-                 f"({st['per_bet']:+.1%} per bet).")
-    else:
-        text += 'None graded yet.'
+    skipped_, kept = skipped_matches(found, master)
+    st, offers, own = stats(skipped_), stats(found), stats(kept)
+    text = ('Match by match (one pick per match; a match the master still bet on another line is not counted): '
+            + _summary(st, 'skipped match') + '.')
     if st['waiting']:
         text += f" {st['waiting']} waiting for a result."
-    if kept['graded']:
-        text += (f" The master's own picks over the same runs: no-loss rate {kept['no_loss']:.1%}, "
-                 f"{kept['per_bet']:+.1%} per bet over {kept['graded']} graded.")
+    if own['graded']:
+        text += (f" The master's own picks over the same runs: no-loss rate {own['no_loss']:.1%}, "
+                 f"{own['per_bet']:+.1%} per bet over {own['graded']} graded match{'' if own['graded'] == 1 else 'es'}.")
+    text += ' Offer by offer: ' + _summary(offers, 'skipped offer') + '.'
+    if offers['waiting']:
+        text += f" {offers['waiting']} waiting for a result."
     return text
 
 

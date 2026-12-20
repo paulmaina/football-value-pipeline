@@ -11,10 +11,16 @@ it, unless the master picked that same bet on that match in any run (it is then 
 They are graded exactly as the master's picks (price_edge_tracking.grade, the same results and prices), so a match
 without a verified result stays ungraded and is counted as waiting. Nothing reads any of this to decide; rolling the
 skip back is price_drift.max_points_against null.
+
+Two levels (the PR #353 review, 20 Dec 2026): offer by offer, every skipped line, for auditing the skip; and match by
+match, the comparison to judge it by, one observation per fixture in both groups (one_per_match): a skipped match is a
+fixture with a skipped offer and no master pick (a match the master still bet on another line is not skipped), counted
+once by its skipped offer with the highest no-loss the master ranks by; the master's side is its picks of runs made under
+the skip, one per fixture.
 """
 from __future__ import annotations
 
-from typing import Iterable, List, Mapping
+from typing import Any, Callable, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 import pandas as pd
 
@@ -50,6 +56,50 @@ def frozen_rows(rows: Iterable[Mapping]) -> List[dict]:
     return list(frozen.values())
 
 
+def one_per_match(rows: Sequence[Mapping], key: Callable[[Mapping], Any],
+                  chance: Callable[[Mapping], Optional[float]], taken: Iterable[Any] = ()) -> List[Mapping]:
+    """One row per fixture (`key`), fixtures in `taken` left out: the row with the highest `chance` (a missing one
+    last), then the newest run, then the market, so the choice never depends on row order."""
+    taken, best = set(taken), {}
+    order = lambda r: (chance(r) is not None, chance(r) or 0.0, str(r.get('snapshot_generated_utc') or ''),
+                       str(r.get('market') or r.get('market_to_bet') or ''))
+    for row in rows:
+        k = key(row)
+        if k in taken:
+            continue
+        if k not in best or order(row) > order(best[k]):
+            best[k] = row
+    return list(best.values())
+
+
+def _chance(row: Mapping) -> Optional[float]:
+    for column in PREDICTED:
+        try:
+            value = float(row.get(column))
+        except (TypeError, ValueError):
+            continue
+        if value == value:
+            return value
+    return None
+
+
+def _fixture(row: Mapping) -> str:
+    from performance_tracking import fixture_key
+    return fixture_key(row)
+
+
+def matches(skipped: pd.DataFrame, master: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    """The match-level groups: skipped matches (one row per fixture with a skipped offer and no master pick) and the
+    master's picks of runs made under the skip (one row per fixture)."""
+    def frame(rows: List[Mapping], like: pd.DataFrame) -> pd.DataFrame:
+        return pd.DataFrame(rows, columns=like.columns) if rows else like.iloc[0:0]
+    kept = under_skip(master)
+    records = lambda f: f.astype(object).where(f.notna(), None).to_dict('records') if len(f) else []
+    picked = {_fixture(r) for r in records(master)}
+    return (frame(one_per_match(records(skipped), _fixture, _chance, picked), skipped),
+            frame(one_per_match(records(kept), _fixture, _chance), kept))
+
+
 def under_skip(master: pd.DataFrame) -> pd.DataFrame:
     """The master's graded picks from runs made under the skip (their rows record its limit)."""
     if not len(master) or mr.PRICE_DRIFT_COLUMN not in master:
@@ -58,12 +108,16 @@ def under_skip(master: pd.DataFrame) -> pd.DataFrame:
 
 
 def review(skipped: pd.DataFrame, master: pd.DataFrame) -> dict:
-    """Skipped picks beside the master's picks of the same period: picks, graded, waiting, the no-loss hit rate against
-    the no-loss the master ranked by, and the flat-stake return per bet at the recorded Pinnacle price."""
+    """Skipped picks beside the master's picks of the same period, offer by offer (skipped, master_picks) and match by
+    match (skipped_matches, master_matches: one observation per fixture in both): picks, graded, waiting, the no-loss
+    hit rate against the no-loss the master ranked by, and the flat-stake return per bet at the recorded Pinnacle
+    price."""
     kept = under_skip(master)
     moves = pd.to_numeric(skipped.get(mr.PRICE_MOVE_COLUMN, pd.Series(dtype=float)), errors='coerce').dropna()
+    skipped_matches, master_matches = matches(skipped, master)
     out = {}
-    for name, frame in (('skipped', skipped), ('master_picks', kept)):
+    for name, frame in (('skipped', skipped), ('master_picks', kept), ('skipped_matches', skipped_matches),
+                        ('master_matches', master_matches)):
         found = figures(frame, PREDICTED)
         out[name] = {'picks': int(len(frame)), **found, 'waiting': int(len(frame)) - found['graded']}
     out['skipped']['mean_move_points'] = float(moves.mean()) if len(moves) else None
@@ -89,9 +143,14 @@ def lines(summary: Mapping) -> List[str]:
             "Offers the master withdrew because Pinnacle's margin-free chance moved a point or more against the bet "
             "since its earliest recorded price (master_shortlist_config.json price_drift; Lucky_Picks draws from the "
             'master only, so they are out of it too), one per match and line from the newest run that withdrew it, '
-            "beside the master's picks of runs made under the skip. Predicted is the no-loss the master ranked by "
-            '(gap in points); return is flat stake at the recorded Pinnacle price; waiting: no verified result yet. '
-            'Nothing switches automatically.', '',
+            "beside the master's picks of runs made under the skip. Judge the skip by the match-level rows: one "
+            'observation per fixture in both groups (a skipped match has no master pick and counts once, by its '
+            'skipped offer with the highest predicted no-loss). The offer-level rows count every skipped line, for '
+            'auditing. Predicted is the no-loss the master ranked by (gap in points); return is flat stake at the '
+            'recorded Pinnacle price; waiting: no verified result yet. Nothing switches automatically.', '',
             '| picks | count | graded | waiting | no-loss hit rate | predicted (gap) | return per bet |',
             '|---|---|---|---|---|---|---|',
-            _row('skipped for price drift', info['skipped']), _row('master picks', info['master_picks']), '']
+            *([_row('match level: skipped matches', info['skipped_matches']),
+               _row('match level: master picks', info['master_matches'])] if 'skipped_matches' in info else []),
+            _row('offer level: skipped offers', info['skipped']), _row('offer level: master picks', info['master_picks']),
+            '']
