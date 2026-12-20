@@ -37,6 +37,13 @@ def _number(value: Any) -> Optional[float]:
     return number if math.isfinite(number) else None
 
 
+def _plain(value: Any) -> Any:
+    """A value fit for the summary's JSON: a missing number from a pandas frame (NaN, or an infinity) as None. A
+    frame with graded and waiting picks reads a waiting pick's empty text column as NaN, which the reports check
+    rejects (workflow_checks.read_json)."""
+    return None if isinstance(value, float) and not math.isfinite(value) else value
+
+
 def _utc(value: Any) -> Optional[datetime]:
     try:
         stamp = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
@@ -74,7 +81,7 @@ def sets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
         prices, statuses = [_number(r.get('offered_decimal_odds')) for r in legs], [_status(r, clock) for r in legs]
         wanted = int(_number(legs[0].get('lucky_set_picks')) or len(legs))
         state = (TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED)
-        entry = {'set_start_utc': start, 'run_generated_utc': legs[0].get('snapshot_generated_utc'),
+        entry = {'set_start_utc': start, 'run_generated_utc': _plain(legs[0].get('snapshot_generated_utc')),
                  'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs), 'legs': wanted, 'state': state,
                  'graded_legs': sum(s is not None for s in statuses), 'no_loss': None, 'combined_odds': None,
                  'multibet_return': None, 'singles_return': None}
@@ -115,10 +122,10 @@ def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
         wanted = int(_number(legs[0].get('lucky_bet_legs')) or len(legs))
         state = (TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED)
         entry = {'set_start_utc': start, 'bet': bet, 'legs': wanted, 'state': state,
-                 'run_generated_utc': legs[0].get('snapshot_generated_utc'),
+                 'run_generated_utc': _plain(legs[0].get('snapshot_generated_utc')),
                  'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs),
                  'graded_legs': sum(s is not None for s in statuses), 'no_loss': None, 'combined_odds': None,
-                 'return': None, 'picks': [{k: r.get(k) for k in BET_PICK_FIELDS} for r in legs]}
+                 'return': None, 'picks': [{k: _plain(r.get(k)) for k in BET_PICK_FIELDS} for r in legs]}
         if state == SETTLED:
             entry.update(no_loss=all(s in NO_LOSS for s in statuses),
                          combined_odds=math.prod(1.0 if s == 'REFUNDED' else p for s, p in zip(statuses, prices)),
