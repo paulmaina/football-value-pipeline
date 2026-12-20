@@ -54,6 +54,9 @@ class Context:
         closes = data.pick_closes(self.root)
         self.by_list = {which: data.picks(self.root, which, self.start, closes) for which in LISTS}
         self.rows = data.merged(self.by_list)
+        self.trebles = data.trebles(self.root, self.start)
+        self.earlier_sets = data.multibet(self.root, self.start)
+        self.skipped = data.skipped(self.root, self.start)
 
     @property
     def tracking_text(self) -> str:
@@ -188,11 +191,16 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
         for name, row, offset in (('graded', 9, 0), ('results', 9, 1), ('units', 11, 0)):
             book.define(f'{which}_{name}', s, row, left + offset)
     s.set_width(5, 3)
-    s.section(19, 'All of a Lucky set as one multibet', SPAN)
-    s.note(20, data.multibet(ctx.root, ctx.start)['line'] + ' Set by set: the Weekly sheet.', SPAN, 'info')
-    book.define('lucky_multibet', s, 20, 1)
-    s.section(22, 'Reviews: how close each question is to an answer', SPAN)
-    row = review_rows(s, ctx, 23) + 1
+    s.section(19, 'Lucky_Picks as three trebles', SPAN)
+    earlier = (" Sets drawn before the trebles, each as one multibet: "
+               + ctx.earlier_sets['line'].removeprefix('Lucky multibet: ') if ctx.earlier_sets['sets'] else '')
+    s.note(20, ctx.trebles['line'] + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
+    book.define('lucky_trebles', s, 20, 1)
+    s.section(22, 'Picks skipped because the price moved against them', SPAN)
+    s.note(23, data.skipped_line(ctx.skipped, ctx.by_list['master']) + ' Pick by pick: the Weekly sheet.', SPAN, 'info')
+    book.define('skipped_picks', s, 23, 1)
+    s.section(25, 'Reviews: how close each question is to an answer', SPAN)
+    row = review_rows(s, ctx, 26) + 1
     s.note(row, 'These counts are the weekly review\'s own and can include picks from before tracking started here. '
                 'Nothing changes automatically when a review is due.', SPAN)
     s.section(row + 2, 'Sheets', SPAN)
@@ -312,15 +320,59 @@ def weekly_sheet(book: xb.Book, ctx: Context) -> None:
                              [(NAMES[w], table.columns[f'{NAMES[w]}: {part}']) for w in LISTS],
                              (left, row, right, row + 18), '0.00'))
         row += 21
-    nav(s, multibet_table(s, ctx, row) + 2)
+    row = trebles_table(s, ctx, row) + 2
+    if ctx.earlier_sets['sets']:
+        row = multibet_table(s, ctx, row) + 2
+    nav(s, skipped_table(s, ctx, row) + 2)
+
+
+def trebles_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
+    """Each Lucky bet (three trebles per set, a short set's last bet a double or a single), newest first; the last row
+    used."""
+    from lucky_multibet import SETTLED
+    sheet.section(row, 'Lucky_Picks trebles, bet by bet (1 unit each)', 10)
+    rows = []
+    for e in reversed(ctx.trebles['bets']):
+        done, wait = e['state'] == SETTLED, 'not settled'
+        first = e.get('first_kickoff_utc')
+        rows.append([xb.excel_time(first) if first else 'not recorded', f"{data.bet_name(e['legs'])} {e['bet']}",
+                     data.bet_legs(e), ('Yes' if e['no_loss'] else 'No') if done else e['state'],
+                     or_text(e['combined_odds'], wait), or_text(e['return'], wait), e['running']])
+    table = sheet.table(row + 1, ['First kickoff (EAT)', 'Bet', 'Picks', 'No losing leg', 'Combined odds',
+                                  'Return (units)', 'Running total'], rows,
+                        ['datetime', 'text', 'wrap', 'center', 'odds', 'units', 'units'], reasons=REASONS,
+                        filters=False, empty=ctx.empty('Lucky trebles'),
+                        widths={'First kickoff (EAT)': 20, 'Bet': 12, 'Picks': 70, 'No losing leg': 16})
+    for header in ('Return (units)', 'Running total'):
+        colour_numbers(sheet, table.column_range(header))
+    return table.bottom
+
+
+def skipped_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
+    """The picks the price-drift skip left out, newest first, with how they did; the last row used."""
+    sheet.section(row, 'Picks skipped because the price moved against them', 10)
+    sheet.note(row + 1, data.skipped_line(ctx.skipped, ctx.by_list['master']), 10)
+    rows = [[xb.excel_time(p['kickoff']) if p['kickoff'] else 'not recorded', p['match'], p['league'], p['bet'],
+             or_text(p['price'], 'no price'), or_text(p['move'], 'not recorded'), or_text(p['p_no_loss'], 'not recorded'),
+             p['score'] or 'no result yet', data.outcome(p['status']), or_text(p['profit'], 'not graded yet')]
+            for p in ctx.skipped]
+    table = sheet.table(row + 2, ['Kickoff (EAT)', 'Match', 'League', 'Bet', 'Price', 'Price move (points)',
+                                  'Predicted no-loss', 'Score', 'Result', 'Return if bet (units)'], rows,
+                        ['datetime', 'text', 'text', 'text', 'odds', 'points', 'pct', 'center', 'center',
+                         'units'], reasons=REASONS, filters=False, empty=ctx.empty('skipped picks'),
+                        widths={'Match': 40, 'League': 20, 'Bet': 26, 'Price move (points)': 14})
+    colour_results(sheet, table.column_range('Result'))
+    colour_numbers(sheet, table.column_range('Return if bet (units)'))
+    return table.bottom
 
 
 def multibet_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
-    """Each Lucky set as one multibet beside its picks as singles, newest first; the last row used."""
+    """Each Lucky set drawn before the trebles as one multibet beside its picks as singles, newest first; the last row
+    used."""
     from lucky_multibet import SETTLED
-    sheet.section(row, 'Each Lucky set as one multibet, beside the same picks as singles', 10)
+    sheet.section(row, 'Lucky sets before the trebles: each set as one multibet, beside the same picks as singles', 10)
     rows = []
-    for e in reversed(data.multibet(ctx.root, ctx.start)['sets']):
+    for e in reversed(ctx.earlier_sets['sets']):
         done, wait = e['state'] == SETTLED, 'not settled'
         rows.append([xb.excel_time(e['first_kickoff_utc']), e['legs'],
                      ('Yes' if e['no_loss'] else 'No') if done else e['state'],
@@ -508,12 +560,22 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
     few, judge = ctx.settings['few'], ctx.settings['judge']
     return [
         ('Master', 'The main list: up to 15 Asian handicap picks from each forecast run, at Pinnacle prices.'),
-        ('Lucky_Picks', 'Up to six picks drawn from the best of the same run, with some luck in the draw.'),
+        ('Lucky_Picks', "Up to nine picks drawn from the master's picks of the same run, with some luck in the draw, and "
+                        'dealt at random into three trebles.'),
         ('Lucky set', 'The Lucky_Picks of one betting round. The set is fixed 20 minutes before its first kickoff and '
                       'stays the same until its last match has finished. Only those picks are counted.'),
-        ('Lucky multibet', 'All picks of a Lucky set on one 1-unit bet, at the recorded prices. One lost leg loses it; a '
-                           'half-lost leg halves it; a refunded leg counts at 1.00. The same picks as singles stake 1 '
-                           'unit each.'),
+        ('Lucky trebles', "A Lucky set's picks dealt at random into bets of three, each staked 1 unit at the recorded "
+                          "prices; when a set is short, its last bet is a double or a single. One lost leg loses the "
+                          'bet; a half-won leg pays half its price; a half-lost leg halves it; a refunded leg counts at '
+                          '1.00.'),
+        ('Lucky multibet', 'How Lucky sets drawn before the trebles are shown: all picks of a set on one 1-unit bet, '
+                           'settled the same way, beside the same picks as singles at 1 unit each.'),
+        ('Skipped (price moved)', "A pick left out of the master, and so of Lucky_Picks, because Pinnacle's chance for "
+                                  'the bet fell by a point or more between its earliest recorded price and the run. '
+                                  'Its result shows whether the skip is paying off: "Return if bet" is what 1 unit on '
+                                  'it would have made.'),
+        ('Price move (points)', "How far Pinnacle's chance for the bet moved, in percentage points, from its earliest "
+                                'recorded price to the run. Below zero: against the bet.'),
         ('One pick per match', 'Each list counts a match once: for the master, the pick of its last run before kickoff; '
                                'for Lucky_Picks, the pick in its set.'),
         ('Asian handicap line', "Goals added to the backed team's score before the bet is settled. Arsenal -0.50 must "
@@ -533,8 +595,11 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
         ('CLV', "Closing-line value: the price taken against Pinnacle's last price before kickoff. Above zero, the "
                 'price was better than the final one. Over many picks it shows skill sooner than results do.'),
         ('In totals only', 'Matches inside a locked test period show no CLV of their own; they count in the totals.'),
-        ('Draw group', 'The order Lucky_Picks draws from. Tier 1: both of our views like the pick. Tier 2: the market '
-                       'view likes it. Tier 3: the research view brought it in. "Plus" and "other" are the line groups.'),
+        ('Draw group', 'The order Lucky_Picks draws from. Research-backed (since the trebles): both of our views back a '
+                       'pick with at least a 75% chance of no loss; drawn first. Tier 1: both of our views like the '
+                       'pick. Tier 2: the market view likes it. Tier 3: the research view brought it in. Fill (since '
+                       'the trebles): under a 75% chance of no loss; drawn last. "Plus" and "other" are the line '
+                       'groups.'),
         ('Master tier', 'Safe: at least a 75% chance of no loss. Fill: added to complete the list. Risky fill: added '
                         'with a lower chance.'),
         ('Heads-up', 'Facts collected before kickoff (rest, injuries, price moves): in favour, against, mixed, or '
