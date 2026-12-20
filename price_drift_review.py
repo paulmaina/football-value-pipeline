@@ -140,7 +140,8 @@ def lines(summary: Mapping) -> List[str]:
     if not info or not (info['skipped']['picks'] or info['master_picks']['picks']):
         return []
     return ['## Master picks skipped for price drift (since 19 Dec 2026; report only)', '',
-            "Offers the master withdrew because Pinnacle's margin-free chance moved a point or more against the bet "
+            "Offers the master withdrew because Pinnacle's margin-free chance moved half a point or more (a point or more on "
+            "19-20 Dec 2026) against the bet "
             "since its earliest recorded price (master_shortlist_config.json price_drift; Lucky_Picks draws from the "
             'master only, so they are out of it too), one per match and line from the newest run that withdrew it, '
             "beside the master's picks of runs made under the skip. Judge the skip by the match-level rows: one "

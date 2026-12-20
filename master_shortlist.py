@@ -169,7 +169,8 @@ SUMMARY_RENAMES = {'overlap_with_live_master': 'overlap_with_old_master', 'live_
 
 def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = False, ratio: bool = False,
                  fotmob: bool = False, view: bool = False, research_fill: bool = False,
-                 home_preference: bool = False, price_drift: bool = False) -> List[str]:
+                 home_preference: bool = False, price_drift: bool = False,
+                 research_gap: bool = False) -> List[str]:
     """The live (released) new master file's columns: the rule's, with the overlap columns renamed, then the
     inspection details of flagged picks (master_inspection.COLUMNS; empty on every other row). `fit`: the run's
     decision rows carry fit_totals_line (master_reconciliation.columns_for). `heads_up`: the run recorded heads-up
@@ -182,7 +183,8 @@ def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = Fal
     the research-fill floor (since 15 Dec 2026): master_reconciliation.RESEARCH_FILL_COLUMN last. `home_preference`:
     the run recorded the home preference (since 19 Dec 2026): master_reconciliation.HOME_PREFERENCE_COLUMNS last of
     all. `price_drift`: the run recorded the price-drift skip (since 19 Dec 2026): master_reconciliation.
-    PRICE_DRIFT_COLUMNS after everything."""
+    PRICE_DRIFT_COLUMNS after everything. `research_gap`: the run recorded the research-gap skip (since 20 Dec 2026):
+    master_reconciliation.RESEARCH_GAP_COLUMN after those."""
     import master_reconciliation as mr
     import master_inspection
     import master_heads_up
@@ -192,7 +194,8 @@ def live_columns(fit: bool = False, heads_up: bool = False, absences: bool = Fal
             + (list(master_heads_up.FOTMOB_COLUMNS) if heads_up and fotmob else [])
             + ([mr.RESEARCH_FILL_COLUMN] if research_fill else [])
             + (list(mr.HOME_PREFERENCE_COLUMNS) if home_preference else [])
-            + (list(mr.PRICE_DRIFT_COLUMNS) if price_drift else []))
+            + (list(mr.PRICE_DRIFT_COLUMNS) if price_drift else [])
+            + ([mr.RESEARCH_GAP_COLUMN] if research_gap else []))
 
 
 def _renamed(value):
@@ -378,6 +381,50 @@ def recorded_price_drift(info: Optional[Mapping]) -> Optional[float]:
     """The price-drift skip a run recorded in its master summary (price_drift), or None: the run ran without it."""
     section = (info or {}).get('price_drift')
     return None if not section else float(section['max_points_against'])
+
+
+def research_gap_points(config: Optional[Mapping] = None) -> Optional[float]:
+    """The live research-gap skip (master_shortlist_config.json research_gap.min_points_above_cagey; Paul, 20 Dec
+    2026): a nomination whose research no-loss is at least this many points above the cagey tier's, while the cagey
+    tier's is above Pinnacle's margin-free one, is withdrawn before the master is chosen (master_reconciliation.
+    research_gap). None (null or no block): no skip, the master exactly as before (the rollback)."""
+    block = (load_config() if config is None else config).get('research_gap')
+    if block is None:
+        return None
+    if not isinstance(block, dict) or 'min_points_above_cagey' not in block:
+        raise ValueError('master_shortlist_config.json: research_gap needs min_points_above_cagey (a number, or null)')
+    points = block['min_points_above_cagey']
+    if points is None:
+        return None
+    if isinstance(points, bool) or not isinstance(points, (int, float)) or not 0 < float(points) < 100:
+        raise ValueError('master_shortlist_config.json: research_gap.min_points_above_cagey must be above 0 and below '
+                         '100')
+    return float(points)
+
+
+_GAP_SCOPE: List[Optional[float]] = []
+
+
+@contextlib.contextmanager
+def research_gap_scope(points: Optional[float]):
+    """Replays through refresh(): the research-gap skip a run recorded (recorded_research_gap; None: none) in place
+    of the live config's."""
+    _GAP_SCOPE.append(points)
+    try:
+        yield
+    finally:
+        _GAP_SCOPE.pop()
+
+
+def live_research_gap() -> Optional[float]:
+    """The research-gap skip the live master applies: a replay's research_gap_scope, else the live config's."""
+    return _GAP_SCOPE[-1] if _GAP_SCOPE else research_gap_points()
+
+
+def recorded_research_gap(info: Optional[Mapping]) -> Optional[float]:
+    """The research-gap skip a run recorded in its master summary (research_gap), or None: the run ran without it."""
+    section = (info or {}).get('research_gap')
+    return None if not section else float(section['min_points_above_cagey'])
 
 
 def recorded_ratio(info: Optional[Mapping]) -> Optional[dict]:
@@ -727,7 +774,8 @@ def matches_new(frame: pd.DataFrame, expected: pd.DataFrame) -> bool:
                           all(c in expected.columns for c in mr.VIEW_COLUMNS),
                           mr.RESEARCH_FILL_COLUMN in expected.columns,
                           all(c in expected.columns for c in mr.HOME_PREFERENCE_COLUMNS),
-                          all(c in expected.columns for c in mr.PRICE_DRIFT_COLUMNS))
+                          all(c in expected.columns for c in mr.PRICE_DRIFT_COLUMNS),
+                          mr.RESEARCH_GAP_COLUMN in expected.columns)
     if list(frame.columns) != wanted:
         return False
     left, right = _as_csv(frame), _as_csv(expected.reindex(columns=wanted))
@@ -801,7 +849,8 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
              cagey: Optional[Mapping] = None, *, version: str = VERSION_NEW_LIVE, status: str = LIVE_STATUS,
              note: str = LIVE_NOTE, ratio: Optional[Mapping] = None, ah_only: bool = False,
              research_fill: Optional[float] = None, home: Optional[float] = None,
-             price_drift: Optional[float] = None, heads_up: Optional[Mapping] = None):
+             price_drift: Optional[float] = None, heads_up: Optional[Mapping] = None,
+             research_gap: Optional[float] = None):
     """The live master under the release: (frame, summary). Exactly the new master's shadow output (the rule's
     reconcile and summary on the same inputs) with VERSION_NEW_LIVE in place of the rule version and the live status
     and note; the overlap columns compare with the old master and are named after it (LIVE_RENAMES). Each pick the
@@ -812,11 +861,11 @@ def new_live(decisions: pd.DataFrame, old_master: Optional[pd.DataFrame], genera
     config = mr.load_config()
     frame = mr.reconcile(decisions, old_master, config, predictions, generated_at_utc, version=version, ratio=ratio,
                          ah_only=ah_only, research_fill_floor=research_fill, home_margin=home,
-                         price_drift_limit=price_drift, heads_up=heads_up)
+                         price_drift_limit=price_drift, heads_up=heads_up, research_gap_points=research_gap)
     frame = mr.stable_order(frame)  # platform-independent row order (ties in theory no longer follow float noise)
     info = _renamed(mr.summary(frame, old_master, config, generated_at_utc, ratio=ratio, ah_only=ah_only,
                                research_fill_floor=research_fill, home_margin=home,
-                               price_drift_limit=price_drift))
+                               price_drift_limit=price_drift, research_gap_points=research_gap))
     clock = mr.run_clock(mr._records(decisions), generated_at_utc)
     frame, details = master_inspection.annotate(frame, predictions, clock, config, cagey_model_version, cagey)
     by_rank = {frame.at[i, 'new_master_rank']: d for i, d in details.items()}
@@ -830,7 +879,7 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
                   cagey_model_version: Optional[str] = None, cagey: Optional[Mapping] = None,
                   heads_up: Optional[Mapping] = None, ratio: Optional[Mapping] = None, ah_only: bool = False,
                   research_fill: Optional[float] = None, home: Optional[float] = None,
-                  price_drift: Optional[float] = None):
+                  price_drift: Optional[float] = None, research_gap: Optional[float] = None):
     """The live master under live "previous": (frame, summary). Exactly new_live with no old master (the rule's
     reconcile, ranks, tiers, labels and inspection details on the same inputs), recorded as VERSION_PREVIOUS_LIVE with
     the rule in 'rule'. The summary carries no overlap section: no other list runs.
@@ -856,7 +905,12 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
     `price_drift` (the price-drift skip, live since 19 Dec 2026: price_drift_limit(); recorded_price_drift() in a
     replay): nominations whose price drifted against the bet by at least it, as `heads_up` recorded, are withdrawn
     before selection (master_reconciliation.price_drift), master_reconciliation.PRICE_DRIFT_COLUMNS are appended after
-    everything and the summary gets price_drift; the version is unchanged. None: exactly the output without it."""
+    everything and the summary gets price_drift; the version is unchanged. None: exactly the output without it.
+    `research_gap` (the research-gap skip, live since 20 Dec 2026: research_gap_points(); recorded_research_gap() in a
+    replay): nominations the research view rates at least it points above the cagey tier while the cagey tier is above
+    Pinnacle are withdrawn before selection (master_reconciliation.research_gap), master_reconciliation.
+    RESEARCH_GAP_COLUMN is appended after everything and the summary gets research_gap; the version is unchanged.
+    None: exactly the output without it."""
     import master_reconciliation as mr
     import master_heads_up
     if ah_only:
@@ -867,7 +921,8 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
         version, status = VERSION_RATIO_LIVE, RATIO_LIVE_STATUS
     frame, info = new_live(decisions, None, generated_at_utc, predictions, cagey_model_version, cagey,
                            version=version, status=status, note=PREVIOUS_LIVE_NOTE, ratio=ratio, ah_only=ah_only,
-                           research_fill=research_fill, home=home, price_drift=price_drift, heads_up=heads_up)
+                           research_fill=research_fill, home=home, price_drift=price_drift, heads_up=heads_up,
+                           research_gap=research_gap)
     info.pop(SUMMARY_RENAMES['overlap_with_live_master'], None)
     for pick in info.get('top_picks') or []:
         pick.pop('in_old_master', None)
@@ -886,6 +941,8 @@ def previous_live(decisions: pd.DataFrame, generated_at_utc=None, predictions: O
         moves = frame.pop(mr.PRICE_MOVE_COLUMN)
         frame[mr.PRICE_MOVE_COLUMN] = moves
         frame[mr.PRICE_DRIFT_COLUMN] = float(price_drift)
+    if research_gap is not None:  # after everything: only runs made under the research-gap skip have it
+        frame[mr.RESEARCH_GAP_COLUMN] = float(research_gap)
     return frame, info
 
 
@@ -909,7 +966,7 @@ def previous_release(decisions: pd.DataFrame, out_dir, run_summary: Mapping,
                                 run_summary.get('cagey_model_version'), cagey_settings(run_summary),
                                 master_heads_up.recorded(run_summary), ah_only=True,
                                 research_fill=live_research_fill(), home=live_home_preference(),
-                                price_drift=live_price_drift())
+                                price_drift=live_price_drift(), research_gap=live_research_gap())
     frame.to_csv(out / FILE, index=False)
     (out / SUMMARY_FILE).write_text(json.dumps(info, indent=2, default=str) + '\n', encoding='utf-8')
     run_summary['master_shortlist'] = info

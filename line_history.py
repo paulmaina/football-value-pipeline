@@ -3,9 +3,10 @@ skip's input since 19 Dec 2026).
 
 Its readers are the weekly report's "Price history" section and the master Heads-up's price movement, which prefers the
 recorded opening price and falls back to archived forecast snapshots as before. The run freezes that movement for every
-nominated offer before the master is chosen, and the master and Lucky_Picks skip an offer that drifted against the bet
-by a point or more (master_shortlist_config.json price_drift, lucky-picks-v9; docs/plan.md Decisions, "Safety
-changes"). Nothing else that decides a forecast, a list, a rank, a label or a grade reads it.
+nominated offer before the master is chosen, and the master skips an offer that drifted against the bet by half a
+point or more (a point or more on 19-20 Dec 2026; master_shortlist_config.json price_drift), Lucky_Picks by a point or
+more (lucky-picks-v9; docs/plan.md Decisions, "Safety changes" and "Research-gap skip and a half-point price-drift
+skip"). Nothing else that decides a forecast, a list, a rank, a label or a grade reads it.
 
 One run (`record`, `.github/workflows/line-history.yml`):
 

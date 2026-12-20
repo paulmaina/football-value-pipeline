@@ -581,7 +581,8 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
         ('Lucky multibet', 'How Lucky sets drawn before the trebles are shown: all picks of a set on one 1-unit bet, '
                            'settled the same way, beside the same picks as singles at 1 unit each.'),
         ('Skipped (price moved)', "A pick left out of the master, and so of Lucky_Picks, because Pinnacle's chance for "
-                                  'the bet fell by a point or more between its earliest recorded price and the run. '
+                                  'the bet fell by half a point or more (a point or more on 19-20 Dec 2026) between its earliest recorded '
+                                  'price and the run. '
                                   'Its result shows whether the skip is paying off: "Return if bet" is what 1 unit on '
                                   'it would have made.'),
         ('Match by match, offer by offer', 'Skipped picks are counted two ways. Match by match is the fair comparison: '

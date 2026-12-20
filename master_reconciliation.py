@@ -389,6 +389,7 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
             row.update({decision: 'NOT_EXECUTABLE', reason: row.get(reason) or 'not executable'})
         elif not nominated(row):  # never picked (rule v4: every step uses the nominations only)
             row.update({decision: 'NOT_SELECTED', reason: PRICE_DRIFT_REASON if row.get(_DRIFT_REFUSED)
+                        else RESEARCH_GAP_REASON if row.get(_GAP_REFUSED)
                         else RESEARCH_FILL_REASON if row.get(_FILL_REFUSED) else 'not nominated by either list'})
         elif row[group] in RANKED:
             row.update({decision: 'NOT_SELECTED', reason: 'another offer chosen for this match'})
@@ -913,10 +914,10 @@ def home_preference_summary(frame: pd.DataFrame, margin: float) -> Dict[str, obj
 # ---------------------------------------------------------------------------
 # Price-drift skip (Paul, 19 Dec 2026, a direct change; docs/plan.md Decisions, "Safety changes"): a nomination from
 # either list (cagey tier or research list) is withdrawn before select() when its Pinnacle margin-free chance moved
-# against the bet by at least `max_points_against` (1 point) between its earliest recorded price and this run's
-# selection: the line history's opening price (line_history.py), else the earliest archived forecast snapshot, as the
-# Heads-up's price fact reads it (master_heads_up.price_move from the run's frozen heads-up inputs, which hold every
-# nominated offer). An offer without both prices is never withdrawn. Graded master picks of 30 Nov to 18 Dec 2026 that
+# against the bet by at least `max_points_against` (0.5 point since 20 Dec 2026, 1 point before) between its earliest
+# recorded price and this run's selection: the line history's opening price (line_history.py), else the earliest
+# archived forecast snapshot, as the Heads-up's price fact reads it (master_heads_up.price_move from the run's frozen
+# heads-up inputs, which hold every nominated offer). An offer without both prices is never withdrawn. Graded master picks of 30 Nov to 18 Dec 2026 that
 # had drifted against by a point or more lost 31% of the time, the rest 11%, in both halves of the period. Runs record
 # it (summary price_drift, PRICE_DRIFT_COLUMNS last of all: each nominated offer's move, and the limit) and replay
 # under it (master_shortlist.recorded_price_drift); none recorded: no skip, so earlier runs replay byte for byte.
@@ -965,13 +966,63 @@ def price_drift_summary(frame: pd.DataFrame, limit: float) -> Dict[str, object]:
             'offers_with_a_price_move': int(moves.notna().sum()),
             'offers_without_a_price_move': int(moves.isna().sum())}
 
+
+# ---------------------------------------------------------------------------
+# Research-gap skip (Paul, 20 Dec 2026, a direct change; docs/plan.md Decisions, "Research-gap skip and a half-point
+# price-drift skip"): a nomination from either list is withdrawn before select() when the research view rates its
+# line at least `min_points_above_cagey` (4) points safer than the cagey tier (gap_points, the same gap as the
+# 'research too optimistic' label) while the cagey tier rates it safer than Pinnacle's margin-free price
+# (cagey_no_loss_probability above pinnacle_no_loss_probability). An offer without all three figures is kept. Master
+# picks of 20 Nov to 19 Dec 2026 like this lost 13 of 40 (7 of 21 before 5 Dec, 6 of 19 from 5 Dec), the rest about
+# 1 in 7. Runs record it (summary research_gap, RESEARCH_GAP_COLUMN after everything) and replay under it
+# (master_shortlist.recorded_research_gap); none recorded: no skip, so earlier runs replay byte for byte.
+# ---------------------------------------------------------------------------
+
+RESEARCH_GAP_VERSION = 'master-research-gap-skip-v1'
+RESEARCH_GAP_REASON = ('research view far above the cagey tier while the cagey tier is above Pinnacle '
+                       '(research-gap skip)')
+RESEARCH_GAP_COLUMN = 'new_master_research_gap_limit'
+_GAP_REFUSED = '_research_gap_refused'
+
+
+def research_gap_flagged(row: Mapping, min_points: float) -> bool:
+    """Whether the research-gap skip withdraws the offer: research at least `min_points` points above the cagey tier
+    (gap_points) and the cagey no-loss above Pinnacle's margin-free one on the same line; False without all three."""
+    gap = _number(row.get('gap_points'))
+    cagey, pinnacle = _number(row.get('cagey_no_loss_probability')), _number(row.get('pinnacle_no_loss_probability'))
+    return (gap is not None and cagey is not None and pinnacle is not None
+            and gap + TOLERANCE >= float(min_points) and cagey > pinnacle + TOLERANCE)
+
+
+def research_gap(rows: List[Dict[str, object]], min_points: float, prefix: str = 'new_master') -> int:
+    """Withdraw the nomination of every offer research_gap_flagged; returns how many. Mutates `rows`."""
+    refused = 0
+    for row in rows:
+        if row.get(f'{prefix}_nominated', True) is False or not research_gap_flagged(row, min_points):
+            continue
+        row.update({f'{prefix}_nominated': False, _GAP_REFUSED: True})
+        refused += 1
+    return refused
+
+
+def research_gap_summary(frame: pd.DataFrame, min_points: float) -> Dict[str, object]:
+    """The research-gap section of a run's master summary."""
+    reasons = frame.new_master_reason if 'new_master_reason' in frame else pd.Series(dtype=object)
+    return {'version': RESEARCH_GAP_VERSION, 'min_points_above_cagey': float(min_points),
+            'rule': 'A nomination from either list is withdrawn before the master is chosen when the research view '
+                    f'rates its line at least {float(min_points):g} points safer than the cagey tier while the cagey '
+                    'tier rates it safer than Pinnacle\'s margin-free price; an offer without all three figures is '
+                    'kept.',
+            'refused_offers': int(reasons.eq(RESEARCH_GAP_REASON).sum())}
+
+
 def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = None,
               config: Optional[Mapping] = None, predictions: Optional[pd.DataFrame] = None,
               generated_at_utc=None, version: Optional[str] = None,
               ratio: Optional[Mapping] = None, ah_only: bool = False,
               research_fill_floor: Optional[float] = None,
               home_margin: Optional[float] = None, price_drift_limit: Optional[float] = None,
-              heads_up: Optional[Mapping] = None) -> pd.DataFrame:
+              heads_up: Optional[Mapping] = None, research_gap_points: Optional[float] = None) -> pd.DataFrame:
     """The new master of one run: every nominated offer with both views, its timing check, gap check, group, tier
     and decision.
 
@@ -992,6 +1043,9 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     `price_drift_limit` (the price-drift skip, since 19 Dec 2026) with `heads_up` (the run's frozen heads-up inputs):
     nominations that drifted against the bet by at least the limit are withdrawn before select() (price_drift), and
     PRICE_MOVE_COLUMN last (the live master then appends PRICE_DRIFT_COLUMNS after everything). None: exactly as before.
+    `research_gap_points` (the research-gap skip, since 20 Dec 2026): nominations research_gap_flagged are withdrawn
+    before select() (research_gap), after the price-drift skip; columns unchanged (the live master appends
+    RESEARCH_GAP_COLUMN after everything). None: exactly as before.
     """
     if ratio is not None and ah_only:
         raise ValueError('The market ratio and the Asian-handicap-only master exclude each other')
@@ -1006,6 +1060,8 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
         research_fill(rows, float(research_fill_floor))
     if price_drift_limit is not None:
         price_drift(rows, float(price_drift_limit), heads_up)
+    if research_gap_points is not None:
+        research_gap(rows, float(research_gap_points))
     if home_margin is not None and ratio is not None:
         raise ValueError('The home preference runs on the fill rule, not the market ratio')
     if ratio is None:
@@ -1086,7 +1142,8 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
             generated_at_utc: Optional[str] = None, top: int = 15,
             ratio: Optional[Mapping] = None, ah_only: bool = False,
             research_fill_floor: Optional[float] = None,
-            home_margin: Optional[float] = None, price_drift_limit: Optional[float] = None) -> Dict[str, object]:
+            home_margin: Optional[float] = None, price_drift_limit: Optional[float] = None,
+            research_gap_points: Optional[float] = None) -> Dict[str, object]:
     """Counts of included and left-out offers, labels and flags, the "For inspection" section (ranked picks the
     research view strongly disputes, with p_r, p_c and g) and overlap with the live master. Counts are over the
     executable (Pinnacle, native market, odds window) offers; others are counted apart. `ratio` (the market ratio's
@@ -1182,6 +1239,8 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
         out['home_preference'] = home_preference_summary(frame, float(home_margin))
     if price_drift_limit is not None:
         out['price_drift'] = price_drift_summary(frame, float(price_drift_limit))
+    if research_gap_points is not None:
+        out['research_gap'] = research_gap_summary(frame, float(research_gap_points))
     return out
 
 

@@ -101,10 +101,11 @@ class MasterDriftTest(unittest.TestCase):
 
 
 class MasterConfigTest(unittest.TestCase):
-    def test_live_at_one_point_and_rolls_back_to_null(self):
-        self.assertEqual(ms.price_drift_limit(), 1.0)
+    def test_live_at_half_a_point_and_rolls_back_to_null(self):
+        self.assertEqual(ms.price_drift_limit(), 0.5)  # 1 point on 19-20 Dec 2026 (Paul tightened it on 20 Dec)
         block = ms.load_config()['price_drift']
         self.assertIn('Paul, 19 Dec 2026', block['decided'])
+        self.assertIn('Paul, 20 Dec 2026', block['decided'])
         self.assertIn('null', block['note'])
         self.assertIsNone(ms.price_drift_limit({'price_drift': {'max_points_against': None}}))
         self.assertIsNone(ms.price_drift_limit({}))
@@ -117,10 +118,12 @@ class MasterConfigTest(unittest.TestCase):
     def test_runs_record_it_replay_under_it_and_earlier_runs_none(self):
         self.assertEqual(ms.recorded_price_drift({'price_drift': {'max_points_against': 1.0}}), 1.0)
         self.assertIsNone(ms.recorded_price_drift({'version': ms.VERSION_AH_LIVE}))
-        self.assertEqual(ms.live_price_drift(), 1.0)
+        self.assertEqual(ms.live_price_drift(), 0.5)
         with ms.price_drift_scope(None):
             self.assertIsNone(ms.live_price_drift())
-        self.assertEqual(ms.live_price_drift(), 1.0)
+        with ms.price_drift_scope(1.0):  # a run of 19-20 Dec 2026 replays under the point it recorded
+            self.assertEqual(ms.live_price_drift(), 1.0)
+        self.assertEqual(ms.live_price_drift(), 0.5)
 
     def test_its_columns_come_after_everything_only_for_runs_made_under_it(self):
         self.assertEqual(ms.live_columns(research_fill=True, home_preference=True, price_drift=True)[-5:],
