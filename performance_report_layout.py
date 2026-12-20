@@ -611,8 +611,8 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                 'price was better than the final one. Over many picks it shows skill sooner than results do.'),
         ('In totals only', 'Matches inside a locked test period show no CLV of their own; they count in the totals.'),
         ('Draw group', 'The order Lucky_Picks draws from. Research-backed (since the trebles): both of our views back a '
-                       'pick with at least a 75% chance of no loss; since 20 Dec 2026, our research view sits 0 to 4 '
-                       'points above the market view on it; drawn first. Tier 1: both of our views like the '
+                       'pick with at least a 75% chance of no loss; drawn first. Research-confirmed (since 20 Dec 2026): '
+                       'our research view sits 0 to 4 points above the market view on the pick; drawn second. Tier 1: both of our views like the '
                        'pick. Tier 2: the market view likes it. Tier 3: the research view brought it in. Fill (since '
                        'the trebles): under a 75% chance of no loss; drawn last. "Plus" and "other" are the line '
                        'groups.'),

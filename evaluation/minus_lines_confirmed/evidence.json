@@ -225,5 +225,67 @@
         }
       }
     }
+  },
+  "both_agree_then_band": {
+    "early": {
+      "both agree": {
+        "picks": 9,
+        "lost": 1,
+        "lost_share": 0.111,
+        "return_per_bet": 0.154
+      },
+      "other research-confirmed": {
+        "picks": 16,
+        "lost": 2,
+        "lost_share": 0.125,
+        "return_per_bet": 0.058
+      },
+      "neither": {
+        "picks": 66,
+        "lost": 15,
+        "lost_share": 0.227,
+        "return_per_bet": -0.04
+      }
+    },
+    "late": {
+      "both agree": {
+        "picks": 20,
+        "lost": 0,
+        "lost_share": 0.0,
+        "return_per_bet": 0.279
+      },
+      "other research-confirmed": {
+        "picks": 12,
+        "lost": 1,
+        "lost_share": 0.083,
+        "return_per_bet": 0.16
+      },
+      "neither": {
+        "picks": 107,
+        "lost": 17,
+        "lost_share": 0.159,
+        "return_per_bet": 0.042
+      }
+    },
+    "all": {
+      "both agree": {
+        "picks": 29,
+        "lost": 1,
+        "lost_share": 0.034,
+        "return_per_bet": 0.241
+      },
+      "other research-confirmed": {
+        "picks": 28,
+        "lost": 3,
+        "lost_share": 0.107,
+        "return_per_bet": 0.102
+      },
+      "neither": {
+        "picks": 173,
+        "lost": 32,
+        "lost_share": 0.185,
+        "return_per_bet": 0.01
+      }
+    }
   }
 }

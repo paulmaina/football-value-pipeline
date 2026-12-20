@@ -74,11 +74,11 @@ class ConfirmedFirstTest(unittest.TestCase):
     def draw(self, rows, rule=V11):
         return lp.draw(pd.DataFrame(rows), CLOCK, self.config, rule=rule, run_seed=SEED).to_dict('records')
 
-    def test_v11_is_live_and_is_v10_with_the_band(self):
-        self.assertEqual(self.config['live'], V11)
-        self.assertEqual(lp.tiered_versions(self.config)[-2:], [V10, V11])
+    def test_v11_is_v10_with_the_band(self):
+        # live 20 Dec 2026 until lucky-picks-v12 (both agree, then research-confirmed) the same day
+        self.assertEqual(lp.tiered_versions(self.config)[-3:-1], [V10, V11])
         self.assertTrue(lp.in_sets(V11, self.config))
-        self.assertEqual(ls.set_version(self.config), V11)
+        self.assertEqual(ls.set_version({**self.config, 'live': V11}), V11)
         v10, v11 = (copy.deepcopy(lp.tiered_config(self.config, rule)['tiers']) for rule in (V10, V11))
         self.assertEqual(v11.pop(lp.CONFIRMED), (0.0, 4.0))
         self.assertNotIn(lp.CONFIRMED, v10)

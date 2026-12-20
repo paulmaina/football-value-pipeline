@@ -153,7 +153,7 @@ class LuckyRuleTest(unittest.TestCase):
     def test_v9_follows_v8_and_draws_in_sets(self):
         # live 19-20 Dec 2026; lucky-picks-v10 (the odds cap) is v9 with a lower odds window, v11 v10 with
         # research-confirmed picks first
-        self.assertEqual(lp.tiered_versions(self.config)[-4:-2], [V8, V9])
+        self.assertEqual(lp.tiered_versions(self.config)[-5:-3], [V8, V9])
         self.assertTrue(lp.in_sets(V9, self.config))
         v9, v8 = self.v9['tiers'], lp.tiered_config(self.config, V8)['tiers']
         self.assertEqual((v9['picks'], v8['picks']), (9, 6))

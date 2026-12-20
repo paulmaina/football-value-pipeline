@@ -154,8 +154,8 @@ class LuckyTest(unittest.TestCase):
         self.config = lp.load_config()
 
     def test_v8_is_v7_with_the_margin(self):
-        # lucky-picks-v9 (safety changes), v10 (odds cap) and v11 (research-confirmed first) follow
-        self.assertEqual(lp.tiered_versions(self.config)[-5:-3], [V7, V8])
+        # lucky-picks-v9 (safety changes), v10 (odds cap), v11 (research-confirmed first) and v12 follow
+        self.assertEqual(lp.tiered_versions(self.config)[-6:-4], [V7, V8])
         v7, v8 = (lp.tiered_config(self.config, rule)['tiers'] for rule in (V7, V8))
         self.assertEqual(v8.pop(lp.HOME), 0.02)
         self.assertNotIn(lp.HOME, v7)
@@ -167,7 +167,7 @@ class LuckyTest(unittest.TestCase):
     def test_v8_and_its_successor_start_new_sets(self):
         # Paul, 19 Dec 2026: v8 was switched live in its release, then v9 (the safety changes) the same day, then
         # v10 (the odds cap) on 20 Dec 2026.
-        self.assertEqual(self.config['live'], 'lucky-picks-v11')  # v11 (research-confirmed first) since 20 Dec 2026
+        self.assertEqual(self.config['live'], 'lucky-picks-v12')  # v12 (both agree, then confirmed) since 20 Dec 2026
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': V8}), V8)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': V7}), V7)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': 'lucky-picks-v6'}), V7)
