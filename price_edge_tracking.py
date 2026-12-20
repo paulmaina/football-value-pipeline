@@ -43,6 +43,7 @@ import pandas as pd
 
 import championship_review
 import home_away_review
+import calibration_review
 import lucky_multibet
 import lucky_review
 import price_drift_review
@@ -1470,6 +1471,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # Home against away picks of the master and Lucky_Picks (since 19 Dec 2026, beside the home preference; report
         # only): whether preferring home picks helps.
         home_away_review.KEY: home_away_review.review(lucky, new_master),
+        # No-loss calibration of the market and research ratings on graded Asian handicap picks (since 20 Dec 2026;
+        # report only): whether the ratings match the results and rank picks, A2's research rating watched apart.
+        calibration_review.KEY: calibration_review.review({'master': new_master, 'cagey tier': tier,
+                                                           'research list': graded}),
         # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
         'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
         # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
@@ -1853,6 +1858,7 @@ def report(summary: dict) -> str:
     lines += previous_master_report(summary)
     lines += lucky_report(summary)
     lines += home_away_review.lines(summary)
+    lines += calibration_review.lines(summary)
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += price_drift_review.lines(summary)
