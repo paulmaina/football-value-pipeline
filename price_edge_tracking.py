@@ -44,6 +44,7 @@ import pandas as pd
 import championship_review
 import home_away_review
 import calibration_review
+import ungraded_review
 import lucky_multibet
 import lucky_review
 import price_drift_review
@@ -1496,6 +1497,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # The research-gap skip (20 Dec 2026, a direct change; report only): its left-out picks, apart from the drift's.
         price_drift_review.GAP_KEY: price_drift_review.review(gap_skipped, new_master,
                                                               price_drift_review.mr.RESEARCH_GAP_COLUMN),
+        # Picks still ungraded 48 hours after kickoff (20 Dec 2026; report only): PICKS UNGRADED 48 HOURS AFTER KICKOFF.
+        ungraded_review.KEY: ungraded_review.review({'master': new_master, 'cagey tier': tier, 'research list': graded,
+                                                     'Lucky_Picks': lucky}, clock, _lookback_days()),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'clv_scoreboard': scoreboard,
@@ -1525,6 +1529,11 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     monitoring.to_csv(dest / 'correction_monitoring.csv', index=False)
     (dest / 'report.md').write_text(report(summary), encoding='utf-8')
     return summary
+
+
+def _lookback_days() -> int:
+    from performance_tracking import MAX_RESULTS_LOOKBACK_DAYS
+    return MAX_RESULTS_LOOKBACK_DAYS
 
 
 def comparison_summary(root: Path, archive, new_master: pd.DataFrame, master: pd.DataFrame, strong: pd.DataFrame,
@@ -1807,6 +1816,7 @@ def report(summary: dict) -> str:
         lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
     lines += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
     lines += lucky_review.alert(summary)  # report only: whether the tiers and line groups stay is Paul's decision
+    lines += ungraded_review.alert(summary)  # report only: missing results stay missing until a source has them
     coverage = summary.get('closing_coverage') or {}
     if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
         lines += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "
@@ -1859,6 +1869,7 @@ def report(summary: dict) -> str:
     lines += lucky_report(summary)
     lines += home_away_review.lines(summary)
     lines += calibration_review.lines(summary)
+    lines += ungraded_review.lines(summary)
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += price_drift_review.lines(summary)

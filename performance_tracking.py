@@ -833,8 +833,14 @@ def collect_results(eligible: list[dict], *, root: Path, token: str,
                 from europa_training import results
                 fetched = results(root.parent/".football_cache", clock)
             elif code == 'T1':
-                from turkey_results import fetch_results
-                fetched = fetch_results(root, dates, clock, session=session)
+                from turkey_results import fetch_results, fotmob_results
+                try:
+                    fetched = fetch_results(root, dates, clock, session=session)
+                except (requests.RequestException, RuntimeError, ValueError) as exc:
+                    errors[league] = str(exc).split("?")[0][:180]
+                    fetched = []
+                # FotMob's stored match for a date the CSV does not list yet (turkey_results module docstring).
+                fetched = fetched + fotmob_results(root, dates, clock, known={r['match_id'] for r in fetched})
             elif not token:
                 continue
             else:
@@ -846,6 +852,9 @@ def collect_results(eligible: list[dict], *, root: Path, token: str,
             continue
         for rec in fetched:
             key = f"{code}:{rec['match_id']}"
+            if code == 'T1' and rec.get('source') != old.get(key, rec).get('source') \
+                    and rec.get('source') != 'football-data.co.uk/T1':
+                continue  # a FotMob fallback record never replaces the CSV's
             if key not in old:
                 old[key] = {**rec, "first_verified_at_utc": iso(clock)}
             elif any(old[key].get(k) != v for k, v in rec.items()):

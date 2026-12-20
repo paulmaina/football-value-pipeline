@@ -11,3 +11,7 @@ Once a result matches, the existing settlement logic updates selections, run his
 Source publication is not immediate. A missing result stays pending until a later download includes it. The existing 60-day lookback applies; no historical predictions are fabricated or backdated. A UTC/source date disagreement requires review rather than an automatic date adjustment.
 
 Offline regression tests exercise archived forecast → keyless result download → alias/date matching → grading → Excel → report validation, plus provider failures, score corrections, ambiguous fixtures and corrupted evidence. A successful synthetic test is not a live post-deployment grading claim.
+
+## FotMob fallback (20 Dec 2026)
+
+Football-Data.co.uk publishes the T1 CSV days late. For an archived Turkish forecast whose match the CSV does not list yet, the review takes the FotMob collector's stored match (`fotmob_collector/data/normalized/fotmob/SuperLig/<season>/`) when it is finished, full time and not cancelled, its kickoff's UTC date is the forecast's, and both FotMob team IDs map to pipeline names in `fotmob_collector/fotmob_team_aliases.json`. No request is made and no name is matched. The fields used are retained as their own evidence bytes under `performance/result_sources/T1-fotmob/<season-start>/<sha256>.json` and replayed by the review and report validator. The record has the CSV's identity, so the CSV's record replaces it once published, and a FotMob record never replaces a CSV record.
