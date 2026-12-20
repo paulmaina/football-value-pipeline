@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Borussia Monchengladbach",
+    "home_team": "Schalke 04",
+    "kickoff_utc": "2026-12-20T18:30:00+00:00",
+    "league": "Bundesliga",
+    "odds_event_id": "1641837532"
+  },
+  "observed_at_utc": "2026-12-20T18:24:24.537785+00:00",
+  "payload": {
+    "away_team": "Borussia Monchengladbach",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-20T18:24:24Z",
+            "outcomes": [
+              {
+                "name": "Schalke 04",
+                "price": 2.43
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "price": 2.95
+              },
+              {
+                "name": "Draw",
+                "price": 3.64
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-20T18:24:24Z",
+            "outcomes": [
+              {
+                "name": "Schalke 04",
+                "point": -0.25,
+                "price": 2.11
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": 0.25,
+                "price": 1.8333
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-20T18:24:24Z",
+            "outcomes": [
+              {
+                "name": "Schalke 04",
+                "point": -1.25,
+                "price": 4.21
+              },
+              {
+                "name": "Schalke 04",
+                "point": -1.0,
+                "price": 3.76
+              },
+              {
+                "name": "Schalke 04",
+                "point": -0.75,
+                "price": 2.88
+              },
+              {
+                "name": "Schalke 04",
+                "point": -0.5,
+                "price": 2.42
+              },
+              {
+                "name": "Schalke 04",
+                "point": 0.0,
+                "price": 1.7752
+              },
+              {
+                "name": "Schalke 04",
+                "point": 0.25,
+                "price": 1.5747
+              },
+              {
+                "name": "Schalke 04",
+                "point": 0.5,
+                "price": 1.4505
+              },
+              {
+                "name": "Schalke 04",
+                "point": 0.75,
+                "price": 1.3247
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": 1.25,
+                "price": 1.2604
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": 1.0,
+                "price": 1.3067
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": 0.75,
+                "price": 1.4695
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": 0.5,
+                "price": 1.6329
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": 0.0,
+                "price": 2.16
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": -0.25,
+                "price": 2.55
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": -0.5,
+                "price": 2.92
+              },
+              {
+                "name": "Borussia Monchengladbach",
+                "point": -0.75,
+                "price": 3.62
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-20T18:24:24Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 2.07
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 1.8475
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-20T18:30:00Z",
+    "home_team": "Schalke 04",
+    "id": "1641837532",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_germany_bundesliga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.43,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.4030221502841456,
+      "selection": "home",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.64,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.26650678892066154,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.95,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.33047106079519295,
+      "selection": "away",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8333,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.62,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.55,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.16,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6329,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4695,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3067,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2604,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.76,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.88,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.42,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7752,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5747,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4505,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3247,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-20T18:24:24+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
