@@ -1518,8 +1518,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         price_drift_review.GAP_KEY: price_drift_review.review(gap_skipped, new_master,
                                                               price_drift_review.mr.RESEARCH_GAP_COLUMN),
         # Picks still ungraded 48 hours after kickoff (20 Dec 2026; report only): PICKS UNGRADED 48 HOURS AFTER KICKOFF.
+        # Postponed and moved matches are named from the FotMob collector's stored fixture list and leave the alert.
         ungraded_review.KEY: ungraded_review.review({'master': new_master, 'cagey tier': tier, 'research list': graded,
-                                                     'Lucky_Picks': lucky}, clock, _lookback_days()),
+                                                     'Lucky_Picks': lucky}, clock, _lookback_days(),
+                                                    ungraded_review.fotmob_schedule(root)),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'clv_scoreboard': scoreboard,
