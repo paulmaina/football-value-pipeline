@@ -19,7 +19,7 @@ import lucky_sets as ls
 import master_shortlist as ms
 
 VERSION = ms.VERSION_AH_LIVE
-V6, V7, V8 = 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8'
+V6, V7, V8, V9 = 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8', 'lucky-picks-v9'
 RUN1, RUN2 = '2026-12-19T06:00:00+00:00', '2026-12-19T09:30:00+00:00'  # first kickoff 12:00, last 20:00
 NEXT = '2026-12-19T22:16:00+00:00'  # one minute after 20:00 + 2 h 15 min
 
@@ -92,9 +92,9 @@ class RuleTest(unittest.TestCase):
 
 
 class OpenTest(unittest.TestCase):
-    def test_the_same_inputs_give_the_same_six_whatever_the_run(self):
+    def test_the_same_inputs_give_the_same_picks_whatever_the_run(self):
         first = record = advance(offers())
-        self.assertEqual((first['status'], len(first['picks'])), ('open', 6))
+        self.assertEqual((first['status'], len(first['picks'])), ('open', 9))  # lucky-picks-v9: nine, three trebles
         for clock in ('2026-12-19T07:00:00Z', '2026-12-19T08:15:00Z', RUN2):
             record = advance(list(reversed(offers())), clock, record)
             self.assertEqual(names(record), names(first))
@@ -137,7 +137,7 @@ class OpenTest(unittest.TestCase):
             self.without, predictions=lambda m: listed(offers(), **{m: '2027-01-20T19:00:00+00:00'}))
         self.assertIn('match moved or postponed', reasons)
         self.assertIn('moved to 20 Jan 19:00 UTC', text)
-        self.assertEqual(len(after['picks']), 6)
+        self.assertEqual(len(after['picks']), 9)
 
     def test_a_price_move_that_changes_the_ranking(self):
         first = advance(offers(14))
@@ -340,14 +340,15 @@ class RunTest(unittest.TestCase):
         rest = [r for r in offers() if r['home_team'] != first['picks'][0]['home_team']]
         second = advance(rest, RUN2, first, predictions=listed(offers()))
         headers, rows, _ = self.tab(second)
-        changed = [r['Changed since 19 Dec 06:00 UTC'] for r in rows]
-        self.assertEqual(changed, [r['lucky_change'] or 'no' for r in second['picks']])
+        changed = {r['Home']: r['Changed since 19 Dec 06:00 UTC'] for r in rows}  # v9 lists the picks bet by bet
+        self.assertEqual(changed, {r['home_team']: r['lucky_change'] or 'no' for r in second['picks']})
+        changed = list(changed.values())
         self.assertTrue(any(c.startswith('Replaces') for c in changed))
         gone = second['picks'][1]['home_team']
         locked = advance(offers(), second['set']['locks_utc'], second, predictions=listed(offers(), drop=(gone,)))
         headers, rows, text = self.tab(locked)
         self.assertIn('Lucky_Picks (LOCKED):', text)
-        self.assertIn('Not replaced', rows[1]['Flag'])
+        self.assertIn('Not replaced', next(r['Flag'] for r in rows if r['Home'] == gone))
         self.assertEqual({r['Changed since the lock'] for r in rows}, {'no'})
 
 
@@ -376,7 +377,7 @@ class GradingTest(unittest.TestCase):
         self.assertEqual({r['snapshot_generated_utc'] for r in rows}, {RUN2})
         self.assertEqual([r['home_team'] for r in rows if r['lucky_void']], [voided])
         frozen = {r['home_team'] for r in rows}
-        self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {V8})  # the live set rule
+        self.assertEqual({r['lucky_version'] for r in mixed if r['home_team'] in frozen}, {V9})  # the live set rule
 
 
 class PostponedGradingTest(unittest.TestCase):
@@ -437,7 +438,7 @@ class PostponedGradingTest(unittest.TestCase):
         kickoff = ls.clock(self.gone['kickoff_utc']).to_pydatetime()
         early, due = (lm.sets(rows, kickoff + timedelta(hours=h))[0] for h in (23, 24))
         self.assertEqual((early['state'], due['state'], due['refunded']), (lm.WAITING, lm.SETTLED, 1))
-        self.assertAlmostEqual(due['multibet_return'], 1.5 ** 5 - 1)
+        self.assertAlmostEqual(due['multibet_return'], 1.5 ** 8 - 1)  # nine legs under lucky-picks-v9, one refunded
         played = [{**r, 'result_status': 'LOST', 'unit_profit': -1.0} if r['lucky_void'] else r for r in rows]
         self.assertFalse(lm.sets(played, CLOCK)[0]['no_loss'])  # a verified result always wins
 

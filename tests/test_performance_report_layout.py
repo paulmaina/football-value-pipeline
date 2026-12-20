@@ -185,7 +185,8 @@ class LayoutTests(ReportCase):
 
     def test_reviews_box(self):
         cells = self.book['cells']['Dashboard']
-        rows = {cells.get(f'A{r}'): (cells.get(f'C{r}'), cells.get(f'F{r}')) for r in range(23, 29)}
+        top = row_of(self.book, 'Dashboard', 'Reviews:')
+        rows = {cells.get(f'A{r}'): (cells.get(f'C{r}'), cells.get(f'F{r}')) for r in range(top + 1, top + 7)}
         self.assertEqual(rows['LUCKY PLUS-LINE'], ('30 of 150 master plus lines\n15 of 150 master other lines',
                                                    '10% there'))
         self.assertEqual(rows['LUCKY TIER'], ('12 of 150 both agree\n40 of 150 cagey-backed', '8% there'))
@@ -767,6 +768,122 @@ class ReportsCheckTests(ReportCase):
         with self.assertRaisesRegex(ValueError, 'sheets differ'):
             workflow_checks.report_workbook_check(self.root, self.path)
 
+
+class TreblesAndSkippedTests(ReportCase):
+    """Lucky_Picks as trebles (lucky-picks-v9) with an earlier set still shown as one multibet, and the picks the
+    price-drift skip left out beside the master's picks of the same runs."""
+    SET = '2026-11-21T09:00:00+00:00'  # a v9 set, first run LATER
+    EARLIER = '2026-11-16T09:00:00+00:00'  # a set drawn before the trebles, first run START
+    SKIPPED_COLUMNS = [*fx.MASTER_COLUMNS, 'new_master_reason', 'new_master_price_move_points',
+                       'new_master_price_drift_limit']
+
+    @staticmethod
+    def leg(fixture, price, status, profit, start, generated, bet=None, legs=None, picks=3):
+        kickoff, league, home, away, market = fixture
+        return {'lucky_set_start_utc': start, 'lucky_set_picks': picks, 'snapshot_generated_utc': generated,
+                'kickoff_utc': kickoff, 'league': league, 'home_team': home, 'away_team': away, 'market': market,
+                'offered_decimal_odds': price, 'result_status': status, 'unit_profit': profit,
+                **({'lucky_bet': bet, 'lucky_bet_legs': legs} if bet is not None else {})}
+
+    def arrange(self):
+        import lucky_multibet as lm
+        game = lambda day, home, away, line: (f'2026-11-{day}T19:00:00+00:00', 'La Liga', home, away,
+                                              f'Asian Handicap Home {line}')
+        rows = [self.leg(game(17, 'Alaves', 'Osasuna', '+0.50'), 1.5, 'WON', 0.5, self.EARLIER, START),
+                self.leg(game(17, 'Celta Vigo', 'Getafe', '+1.00'), 1.4, 'LOST', -1.0, self.EARLIER, START),
+                self.leg(game(17, 'Girona', 'Mallorca', '+0.25'), 1.6, 'WON', 0.6, self.EARLIER, START),
+                # the v9 set: a treble that won, and a double still waiting for one result
+                *[self.leg(game(23, h, a, '+0.50'), 1.5, 'WON', 0.5, self.SET, LATER, 1, 3, 5)
+                  for h, a in (('Sevilla', 'Betis'), ('Valencia', 'Elche'), ('Espanyol', 'Leganes'))],
+                self.leg(game(24, 'Cadiz', 'Granada', '-0.25'), 1.8, 'HALF_LOST', -0.5, self.SET, LATER, 2, 2, 5),
+                self.leg(game(25, 'Eibar', 'Huesca', '+0.00'), 1.7, '', '', self.SET, LATER, 2, 2, 5)]
+        tracking = self.root / 'performance' / data.TRACKING
+        summary = json.loads((tracking / 'summary.json').read_text(encoding='utf-8'))
+        summary[lm.KEY] = lm.review(rows, xb.parse_utc(fx.CLOCK))
+        (tracking / 'summary.json').write_text(json.dumps(summary), encoding='utf-8')
+        reason = 'price drifted against the bet since its earliest recorded price (price-drift skip)'
+        skipped = [  # (rank, tier, heads-up, fixture, odds, no-loss, generated, score, status, profit, move)
+            ['', '', '', '2026-11-22T19:00:00+00:00', 'Ligue 1', 'Nice', 'Lens', 'Asian Handicap Home +0.50', 'Pinnacle',
+             1.35, 0.78, LATER, '0-2', 'LOST', -1.0, '', reason, -1.4, 1.0],
+            ['', '', '', '2026-11-23T19:00:00+00:00', 'Ligue 1', 'Brest', 'Lorient', 'Asian Handicap Away +1.00',
+             'Pinnacle', 1.30, 0.80, LATER, '1-1', 'WON', 0.30, '', reason, -2.0, 1.0],
+            ['', '', '', '2026-11-27T19:00:00+00:00', 'Ligue 1', 'Metz', 'Nantes', 'Asian Handicap Home +0.25',
+             'Pinnacle', 1.40, 0.77, LATER, '', 'PENDING_KICKOFF_OR_FINAL_SCORE', '', '', reason, -1.1, 1.0],
+            # a second line on Nice v Lens with a lower predicted no-loss: an offer, not another match
+            ['', '', '', '2026-11-22T19:00:00+00:00', 'Ligue 1', 'Nice', 'Lens', 'Asian Handicap Home +1.00', 'Pinnacle',
+             1.20, 0.70, LATER, '0-2', 'LOST', -1.0, '', reason, -1.2, 1.0],
+            # a line on a match the master bet on another line: an offer, never a skipped match
+            ['', '', '', '2026-11-24T19:00:00+00:00', 'Ligue 1', 'Rennes', 'Lille', 'Asian Handicap Home -0.25',
+             'Pinnacle', 1.30, 0.60, LATER, '2-1', 'WON', 0.30, '', reason, -1.3, 1.0],
+            ['', '', '', '2026-11-12T19:00:00+00:00', 'Ligue 1', 'Old', 'Before', 'Asian Handicap Home +0.50',
+             'Pinnacle', 1.40, 0.77, fx.PRE_RELEASE, '1-0', 'WON', 0.40, '', reason, -1.1, 1.0]]  # before the start
+        fx._write_csv(tracking / 'master_drift_skipped_picks.csv', self.SKIPPED_COLUMNS, skipped)
+        # the master's picks of the later run were made under the skip
+        master = [[*row, '', '', 1.0 if row[11] == LATER else '']
+                  for row in fx.graded_rows(fx.MASTER_PICKS, 2, __import__('master_shortlist').VERSION_NEW_LIVE)]
+        fx._write_csv(tracking / 'master_shortlist_picks.csv', [*fx.MASTER_COLUMNS, *self.SKIPPED_COLUMNS[-3:]],
+                      master)
+
+    def test_the_dashboard_shows_the_trebles_and_the_earlier_set(self):
+        line = self.named('lucky_trebles')
+        self.assertTrue(line.startswith('Lucky trebles: 1 of 1 settled bet without a losing leg; +2.38 units'), line)
+        self.assertIn('1 more not settled', line)
+        self.assertIn('Sets drawn before the trebles, each as one multibet: 0 of 1 settled set without a losing leg',
+                      line)
+        self.assertNotIn('All of a Lucky set as one multibet', self.text('Dashboard'))
+
+    def test_the_weekly_sheet_lists_each_bet_with_its_picks(self):
+        headers, rows = table_under(self.book, 'Weekly', 'Lucky_Picks trebles, bet by bet')
+        self.assertEqual(headers, ['First kickoff (EAT)', 'Bet', 'Picks', 'No losing leg', 'Combined odds',
+                                   'Return (units)', 'Running total'])
+        double, treble = rows
+        self.assertEqual((double['Bet'], double['No losing leg'], double['Return (units)']),
+                         ('Double 2', 'waiting for results', 'not settled'))
+        self.assertEqual((treble['Bet'], treble['No losing leg']), ('Treble 1', 'Yes'))
+        self.assertAlmostEqual(treble['Combined odds'], 1.5 ** 3)
+        self.assertAlmostEqual(treble['Running total'], 1.5 ** 3 - 1)
+        self.assertEqual(treble['Picks'].split('\n')[0], 'Sevilla +0.50 @ 1.50 (Sevilla v Betis): Won')
+        self.assertIn('Eibar AH 0 @ 1.70 (Eibar v Huesca): Not graded yet', double['Picks'])
+        _, earlier = table_under(self.book, 'Weekly', 'Lucky sets before the trebles')
+        self.assertEqual([(r['Picks'], r['No losing leg']) for r in earlier], [(3, 'No')])
+        self.assertAlmostEqual(earlier[0]['Multibet (units)'], -1.0)
+
+    def test_the_skipped_picks_and_how_they_did(self):
+        line = self.named('skipped_picks')
+        # match by match: one pick per match on both sides; Rennes v Lille was bet by the master, Nice v Lens counts once
+        self.assertEqual(line, 'Match by match (one pick per match; a match the master still bet on another line is '
+                               'not counted): 3 skipped matches, 2 graded: 1 won, 0 refunded, 1 lost (no-loss rate '
+                               '50.0%), -0.70 units at 1 unit each (-35.0% per bet). 1 waiting for a result. The '
+                               "master's own picks over the same runs: no-loss rate 100.0%, +13.0% per bet over 1 "
+                               'graded match. Offer by offer: 5 skipped offers, 4 graded: 2 won, 0 refunded, 2 lost '
+                               '(no-loss rate 50.0%), -1.40 units at 1 unit each (-35.0% per bet). 1 waiting for a '
+                               'result. Every skipped offer: the Weekly sheet.')
+        _, rows = table(self.book, 'Weekly', row_of(self.book, 'Weekly', 'Picks skipped because the price moved') + 2)
+        self.assertEqual([(r['Match'], r['Bet']) for r in rows],
+                         [('Metz v Nantes', 'Metz +0.25'), ('Rennes v Lille', 'Rennes -0.25'),
+                          ('Brest v Lorient', 'Lorient +1.00'), ('Nice v Lens', 'Nice +0.50'),
+                          ('Nice v Lens', 'Nice +1.00')])
+        self.assertEqual([r['Result'] for r in rows], ['Not graded yet', 'Won', 'Won', 'Lost', 'Lost'])
+        self.assertEqual([r['Price move (points)'] for r in rows], [-1.1, -1.3, -2.0, -1.4, -1.2])
+        self.assertEqual([r['Counted match by match'] for r in rows],
+                         ['yes', 'no: the master bet this match', 'yes', 'yes', 'no: another line counts for this match'])
+        self.assertEqual(rows[0]['Return if bet (units)'], 'not graded yet')
+        self.assertNotIn('Old v Before', self.text('Weekly'))
+
+    def test_the_guide_explains_the_new_words(self):
+        words = {row['Word'] for row in table(self.book, 'Guide')[1]}
+        self.assertLessEqual({'Lucky trebles', 'Lucky multibet', 'Skipped (price moved)', 'Price move (points)',
+                              'Match by match, offer by offer'}, words)
+
+
+class BeforeAnyTrebleTests(ReportCase):
+    def test_nothing_yet_is_said_plainly(self):
+        self.assertEqual(self.named('lucky_trebles'), 'Lucky trebles: no treble yet. Bet by bet: the Weekly sheet.')
+        self.assertEqual(self.named('skipped_picks'), 'No pick has been skipped for a price move yet. Every skipped '
+                                                      'offer: the Weekly sheet.')
+        _, rows = table_under(self.book, 'Weekly', 'Lucky_Picks trebles, bet by bet')
+        self.assertEqual(rows[0]['First kickoff (EAT)'], 'No Lucky trebles yet since Mon 16 Nov 2026 12:00 EAT')
+        self.assertNotIn('Lucky sets before the trebles', self.text('Weekly'))
 
 @unittest.skipIf(openpyxl is None, 'openpyxl is not installed')
 class OpenpyxlTests(ReportCase):

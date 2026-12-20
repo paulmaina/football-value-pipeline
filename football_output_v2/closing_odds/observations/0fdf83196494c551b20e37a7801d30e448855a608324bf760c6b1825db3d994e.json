@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Como",
+    "home_team": "AC Milan",
+    "kickoff_utc": "2026-12-19T17:00:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1641782027"
+  },
+  "observed_at_utc": "2026-12-19T16:54:48.968546+00:00",
+  "payload": {
+    "away_team": "Como",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-19T16:54:48Z",
+            "outcomes": [
+              {
+                "name": "AC Milan",
+                "price": 2.71
+              },
+              {
+                "name": "Como",
+                "price": 2.71
+              },
+              {
+                "name": "Draw",
+                "price": 3.5
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-19T16:54:48Z",
+            "outcomes": [
+              {
+                "name": "AC Milan",
+                "point": 0.0,
+                "price": 1.9615
+              },
+              {
+                "name": "Como",
+                "point": 0.0,
+                "price": 1.9615
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-19T16:54:48Z",
+            "outcomes": [
+              {
+                "name": "AC Milan",
+                "point": -1.0,
+                "price": 4.48
+              },
+              {
+                "name": "AC Milan",
+                "point": -0.75,
+                "price": 3.27
+              },
+              {
+                "name": "AC Milan",
+                "point": -0.5,
+                "price": 2.69
+              },
+              {
+                "name": "AC Milan",
+                "point": -0.25,
+                "price": 2.33
+              },
+              {
+                "name": "AC Milan",
+                "point": 0.25,
+                "price": 1.6803
+              },
+              {
+                "name": "AC Milan",
+                "point": 0.5,
+                "price": 1.5263
+              },
+              {
+                "name": "AC Milan",
+                "point": 0.75,
+                "price": 1.3774
+              },
+              {
+                "name": "AC Milan",
+                "point": 1.0,
+                "price": 1.2364
+              },
+              {
+                "name": "Como",
+                "point": 1.0,
+                "price": 1.2387
+              },
+              {
+                "name": "Como",
+                "point": 0.75,
+                "price": 1.3774
+              },
+              {
+                "name": "Como",
+                "point": 0.5,
+                "price": 1.5263
+              },
+              {
+                "name": "Como",
+                "point": 0.25,
+                "price": 1.6803
+              },
+              {
+                "name": "Como",
+                "point": -0.25,
+                "price": 2.33
+              },
+              {
+                "name": "Como",
+                "point": -0.5,
+                "price": 2.69
+              },
+              {
+                "name": "Como",
+                "point": -0.75,
+                "price": 3.28
+              },
+              {
+                "name": "Como",
+                "point": -1.0,
+                "price": 4.51
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-19T16:54:48Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.9434
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 1.9615
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-19T17:00:00Z",
+    "home_team": "AC Milan",
+    "id": "1641782027",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.71,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.36101726671957424,
+      "selection": "home",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.5,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.27796546656085147,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.71,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.36101726671957424,
+      "selection": "away",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.51,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.28,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.69,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6803,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5263,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3774,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2387,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.48,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.69,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6803,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5263,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3774,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2364,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-19T16:54:48+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

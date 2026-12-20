@@ -1,6 +1,6 @@
 {
   "league": "Premier League",
-  "training_matches": 2050,
+  "training_matches": 2055,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "60b488a86e5595acfa1c313c094394fb2b96be232f825dcb288b8bd0d1428656",
-  "training_as_of_utc": "2026-12-19T10:54:42.056519+00:00",
+  "training_sha256": "7005bf9ebe987205572f202e7c39ac21939a0369fd5a091ba8bcea1321492988",
+  "training_as_of_utc": "2026-12-20T08:38:13.555989+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 150,
-    "bbs_added_results": 0,
+    "bbs_confirmed_rows": 155,
+    "bbs_added_results": 5,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-19",
+    "cutoff_date": "2026-12-20",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2049,
-    "tune_start_date": "2025-12-20",
-    "audit_start_date": "2026-06-20",
-    "training_shot_matches": 1679,
-    "tuning_matches": 220,
-    "audit_matches": 145,
+    "tune_start_date": "2025-12-21",
+    "audit_start_date": "2026-06-21",
+    "training_shot_matches": 1687,
+    "tuning_matches": 212,
+    "audit_matches": 144,
     "audit_matchdays": 45,
-    "selected_shrinkage": 5.0,
+    "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.929330922812377,
-    "audit_candidate_poisson_score": 0.9203856067633861,
-    "audit_gain": 0.008945316048990848,
-    "audit_gain_lower95": -0.0013821552020671774,
+    "audit_baseline_poisson_score": 0.9194690158765861,
+    "audit_candidate_poisson_score": 0.9112010656312061,
+    "audit_gain": 0.008267950245380074,
+    "audit_gain_lower95": -0.0017149855809045712,
     "audit_baseline_briers": [
-      0.6301487114791259,
-      0.16116804305314048,
-      0.23489274382708678,
-      0.27066525074767656
+      0.6289202374980092,
+      0.15802803740139929,
+      0.23158155027961072,
+      0.26593935151907644
     ],
     "audit_candidate_briers": [
-      0.6323133245941104,
-      0.15909483928695062,
-      0.23307941713528507,
-      0.2662466552698465
+      0.6300655135754154,
+      0.1563723794893752,
+      0.22966678714720132,
+      0.2616162811686087
     ],
     "audit_brier_order": [
       "1x2",
@@ -92,12 +92,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-14",
+  "training_end": "2026-12-19",
   "fit_success": true,
-  "objective": 1933.2365117965276,
-  "base": 0.21478509039543892,
-  "home_adv": 0.18217935725373863,
-  "rho": -0.07603975364270599,
+  "objective": 1945.5516194720872,
+  "base": 0.2161837073302245,
+  "home_adv": 0.18030084621366776,
+  "rho": -0.07901232994142089,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -106,16 +106,16 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 29,
-    "matches": 2050,
+    "matches": 2055,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-14"
+    "last_match_date": "2026-12-19"
   },
   "training_data_health": {
-    "training_end": "2026-12-14",
-    "days_since_latest_result": 5,
+    "training_end": "2026-12-19",
+    "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -125,21 +125,21 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 10,
+  "live_odds_matched": 5,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
+  "over_1_5_in_window_quote_fixtures": 2,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "1641783670",
-      "event_id": "1641783670",
-      "home_team": "Brentford",
-      "away_team": "Newcastle United",
-      "kickoff_utc": "2026-12-19T12:30:00+00:00",
+      "fixture_id": "1641791272",
+      "event_id": "1641791272",
+      "home_team": "Brighton",
+      "away_team": "Ipswich Town",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -154,30 +154,11 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "1641783673",
-      "event_id": "1641783673",
-      "home_team": "Bournemouth",
-      "away_team": "Coventry City",
-      "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641782017",
-      "event_id": "1641782017",
-      "home_team": "Leeds United",
-      "away_team": "Fulham",
-      "kickoff_utc": "2026-12-19T15:00:00+00:00",
+      "fixture_id": "1641782016",
+      "event_id": "1641782016",
+      "home_team": "Nottingham Forest",
+      "away_team": "Everton",
+      "kickoff_utc": "2026-12-20T14:00:00+00:00",
       "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -192,81 +173,23 @@
       "over_1_5_bookmakers": 1
     },
     {
-      "fixture_id": "1641783674",
-      "event_id": "1641783674",
-      "home_team": "Manchester City",
-      "away_team": "Hull City",
-      "kickoff_utc": "2026-12-19T15:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641783671",
-      "event_id": "1641783671",
-      "home_team": "Liverpool",
-      "away_team": "Tottenham Hotspur",
-      "kickoff_utc": "2026-12-19T17:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641791272",
-      "event_id": "1641791272",
-      "home_team": "Brighton",
-      "away_team": "Ipswich Town",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641782016",
-      "event_id": "1641782016",
-      "home_team": "Nottingham Forest",
-      "away_team": "Everton",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
       "fixture_id": "1641791271",
       "event_id": "1641791271",
       "home_team": "Sunderland",
       "away_team": "Crystal Palace",
       "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1641783672",
@@ -274,10 +197,16 @@
       "home_team": "Arsenal",
       "away_team": "Manchester United",
       "kickoff_utc": "2026-12-20T16:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -295,21 +224,20 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 5,
+  "additional_odds_in_window_linked_fixtures": 4,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 5,
+  "additional_event_odds_calls_this_league": 4,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 5,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
-    "ANCHORED_MAIN": 1
+    "ANCHORED_ALTERNATE": 4,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 10
+    "none": 5
   },
   "legacy_comparison_status": {
-    "None": 10
+    "None": 5
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

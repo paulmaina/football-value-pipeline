@@ -69,7 +69,7 @@ def close(actual, expected, label):
 LUCKY_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'offered_decimal_odds', 'new_master_rank',
                 'lucky_draw_order', 'lucky_group', 'lucky_place', 'lucky_filled_from_other_group', 'lucky_seed',
                 'lucky_version', 'lucky_tier', 'lucky_score', 'lucky_weight', 'lucky_from', 'lucky_line_group',
-                'lucky_draw_group')
+                'lucky_draw_group', 'lucky_bet', 'lucky_bet_legs')  # the last two since lucky-picks-v9
 LUCKY_SET_FIELDS = ('lucky_set_start_utc', 'lucky_set_status', 'lucky_set_locks_utc', 'lucky_set_ends_utc',
                     'lucky_changed_since_utc', 'lucky_change', 'lucky_flag')  # since lucky-picks-v7
 
@@ -395,7 +395,9 @@ def _raw_check(raw):
                     master_shortlist.recorded_ratio(live_info),  # the market ratio, only if the run recorded it
                     ah_only=master_shortlist.recorded_ah_only(live_info),  # Asian handicap lines only (14 Dec 2026)
                     research_fill=master_shortlist.recorded_research_fill(live_info),  # research-fill floor (15 Dec)
-                    home=master_shortlist.recorded_home_preference(live_info))  # home preference (19 Dec)
+                    home=master_shortlist.recorded_home_preference(live_info),  # home preference (19 Dec)
+                    price_drift=master_shortlist.recorded_price_drift(live_info),  # price-drift skip (19 Dec)
+                    research_gap=master_shortlist.recorded_research_gap(live_info))  # research-gap skip (20 Dec)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:

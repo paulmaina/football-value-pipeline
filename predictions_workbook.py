@@ -465,6 +465,30 @@ def lucky_lined(files: MasterFiles) -> bool:
     return lucky_tiered(files) and 'lucky_draw_group' in files.lucky.columns
 
 
+def lucky_bets(files: MasterFiles) -> bool:
+    """The run drew under lucky-picks-v9 or later: its file says which treble each pick is in."""
+    return lucky_lined(files) and 'lucky_bet' in files.lucky.columns
+
+
+BET_NAMES = {1: 'Single', 2: 'Double', 3: 'Treble'}
+
+
+def bet_name(row: Mapping) -> str:
+    """"Treble 2": the bet's kind by its legs and its number (lucky-picks-v9)."""
+    number, legs = _int_or_none(row.get('lucky_bet')), _int_or_none(row.get('lucky_bet_legs'))
+    if number is None:
+        return ''
+    return f"{BET_NAMES.get(legs, f'{legs}-fold')} {number}"
+
+
+def _int_or_none(value) -> Optional[int]:
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    return int(number) if number == number else None
+
+
 def lucky_set(files: MasterFiles) -> Optional[dict]:
     """The run's Lucky set (lucky-picks-v7): {'status', 'start', 'locks', 'ends', 'since'} from its file, times as UTC
     stamps or None; None for an earlier rule, an empty dict for a run without a pick."""
@@ -529,6 +553,35 @@ def lucky_rows(files: MasterFiles) -> List[List[Any]]:
     return rows
 
 
+# lucky-picks-v9 (Paul, 19 Dec 2026: "remove unnecessary columns"): only what placing and following the bets needs;
+# everything else stays in raw/lucky_picks.csv, which grading, the weekly report and the replay checks read.
+LUCKY_BET_FIELDS = (('Kickoff (UTC)', 'kickoff_utc', 'datetime'), ('League', 'league', 'text'),
+                    ('Home', 'home_team', 'text'), ('Away', 'away_team', 'text'),
+                    ('Market to bet', 'market_to_bet', 'text'), ('Price', 'offered_decimal_odds', 'odds'))
+
+
+def lucky_bet_rows(files: MasterFiles) -> List[List[Any]]:
+    """A lucky-picks-v9 set's picks bet by bet (then by kickoff): the bet, the match and the bet to place, its price,
+    the score and draw group, the Heads-up, and the set's flag and change columns."""
+    lucky = files.lucky
+    if lucky is None or lucky.empty:
+        return []
+    records = lucky.astype(object).where(lucky.notna(), None).to_dict('records')
+    order = lambda r: (_int_or_none(r.get('lucky_bet')) or 0, str(r.get('kickoff_utc') or ''),
+                       _int_or_none(r.get('lucky_draw_order')) or 0)
+    found = lucky_set(files)
+    compared = bool(found) and (found['since'] is not None or found['status'] == 'locked')
+    rows = []
+    for r in sorted(records, key=order):
+        state = [] if found is None else [r.get('lucky_flag') or '', r.get('lucky_change') or ('no' if compared else '')]
+        rows.append([bet_name(r), _utc_time(r.get('kickoff_utc')) or 'not recorded',
+                     *(r.get(column) for _, column, _ in LUCKY_BET_FIELDS[1:5]),
+                     _number_or(r.get('offered_decimal_odds'), 'not recorded'),
+                     _number_or(r.get('lucky_score'), 'not recorded'), r.get('lucky_draw_group'),
+                     r.get('heads_up') or '', *state])
+    return rows
+
+
 def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
     """(title, description) of a lucky-picks-v4 to v7 tab, with the count when fewer than six picks qualified."""
     import lucky_picks
@@ -536,8 +589,12 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
     rule = (lucky_picks.tiered_config(config, drawn_under or config.get('live')) or config)['tiers']
     floor, order = rule.get(lucky_picks.FLOOR), rule.get(lucky_picks.ORDER)
     drawn, wanted = len(files.lucky), int(rule['picks'])
+    safety = rule.get(lucky_picks.SAFETY)
     title = (f"Lucky_Picks: the best picks, {'plus lines first, then ' if order else ''}research agreement"
              f"{'' if order else ' first'}, with some randomness")
+    if safety:  # lucky-picks-v9 (safety changes, 19 Dec 2026)
+        title = (f"Lucky_Picks: up to {wanted} picks in {-(-wanted // int(safety['bet_legs']))} random trebles, "
+                 'research-backed first, no drifting prices')
     if drawn < wanted:
         title += f' (only {drawn} qualifying pick{"" if drawn == 1 else "s"} in this run)'
     name = (lambda tier: f'Tier {lucky_picks.TIERS.index(tier) + 1} "{tier}"') if order else (lambda tier: f'"{tier}"')
@@ -550,11 +607,21 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                'A plus line is +0.25 or above for the backed team, "other" AH 0 and minus lines. Draw groups in order: '
                f"{', '.join(order)}")
             + ', each drawn from its best picks by score, weighted by score and two Heads-up facts '
-            f"(no pick more than {rule['max_weight_ratio']} times another); a master under {wanted} picks is topped up "
-            'from the cagey tier and research list'
-            + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}'))
+            f"(no pick more than {rule['max_weight_ratio']} times another); "
+            + (f"only the master's picks, never topped up from the cagey tier or research list"
+               if (safety or {}).get('master_only') else
+               f'a master under {wanted} picks is topped up from the cagey tier and research list'
+               + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}')))
+    if safety:
+        text += (f". Since 19 Dec 2026: a pick whose Pinnacle price drifted against it by "
+                 f"{float(safety['max_price_move_against']):g} point or more since it opened is left out; "
+                 f"\"{lucky_picks.FILL}\" (score below {float(safety['min_safe_score']):.0%}, whatever research says) is "
+                 f"drawn last and, of the rest, \"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) "
+                 "first; the picks are dealt at random into bets of "
+                 f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
     if drawn < wanted:
-        text += f'. Only {drawn} of {wanted}: no other pick on any list qualified'
+        text += (f". Only {drawn} of {wanted}: no other master pick qualified" if (safety or {}).get('master_only')
+                 else f'. Only {drawn} of {wanted}: no other pick on any list qualified')
     return title, text
 
 
@@ -601,6 +668,22 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     if groups:
         s.heights[2] = 108 if found is None else 124  # the whole rule: title() stops at four lines
     sets = [] if found is None else ['Flag', lucky_changed_header(found)]
+    if lucky_bets(files):  # lucky-picks-v9: the bets only, grouped by treble (Paul, 19 Dec 2026)
+        columns = ['Bet', *(name for name, _, _ in LUCKY_BET_FIELDS), 'Score (market no-loss)', 'Draw group',
+                   'Heads-up', *sets]
+        kinds = ['text', *(kind for _, _, kind in LUCKY_BET_FIELDS), 'pct', 'text', 'wrap', *['wrap' for _ in sets]]
+        table = s.table(4, columns, lucky_bet_rows(files), kinds, freeze_columns=4, empty=empty,
+                        widths={'Bet': 10, 'Market to bet': 26, 'Score (market no-loss)': 12, 'Draw group': 15,
+                                'Heads-up': 60, **dict(zip(sets, (24, 44)))})
+        if sets and not files.lucky.empty:
+            s.highlight(table.column_range('Flag'), 'bad', 'contains', 'Not replaced')
+            s.highlight(table.column_range('Flag'), 'warn', 'begins', 'Kickoff moved')
+            for word in ('Replaces', 'Fills'):
+                s.highlight(table.column_range(sets[1]), 'warn', 'begins', word)
+        heads_up = table.column_range('Heads-up')
+        for look, word in HEADS_UP_FILLS:
+            s.highlight(heads_up, look, 'begins', word)
+        return
     added = ['Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
     kinds = ['int', *(['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]] if tiered else []),
              *[PREVIOUS_KINDS[kind] for _, _, kind in mrd.FIELDS]]

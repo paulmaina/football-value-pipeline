@@ -54,13 +54,13 @@ def text(stamp: pd.Timestamp) -> str:
 
 
 def settings(config: Mapping) -> dict:
-    """The set settings (lucky_picks_config.json tiers.lucky_set), the same under lucky-picks-v7 and v8."""
+    """The set settings (lucky_picks_config.json tiers.lucky_set), the same under lucky-picks-v7, v8 and v9."""
     return config['tiers']['lucky_set']
 
 
 def set_version(config: Mapping) -> str:
-    """The rule new sets are drawn under: the config's `live` when it is a set rule (lucky-picks-v7, or v8 with the
-    home preference, since 19 Dec 2026), else lucky-picks-v7. A set records it, and a record of another rule starts a
+    """The rule new sets are drawn under: the config's `live` when it is a set rule (lucky-picks-v7, v8 with the
+    home preference, or v9 with the safety changes, both 19 Dec 2026), else lucky-picks-v7. A set records it, and a record of another rule starts a
     new set (usable)."""
     live = config.get('live')
     return live if lp.in_sets(live, config) else settings(config)['version']
@@ -448,8 +448,10 @@ def frame(record: Mapping, master: Optional[pd.DataFrame]) -> pd.DataFrame:
     rows = record.get('picks') or []
     if rows:
         return pd.DataFrame(rows, columns=list(rows[0]))
+    rule = lp.tiered_config(lp.load_config(), record.get('version')) or {}
+    extra = lp.SAFETY_COLUMNS if (rule.get('tiers') or {}).get(lp.SAFETY) else []  # lucky-picks-v9
     return pd.DataFrame(columns=[*(list(master.columns) if master is not None else []), *lp.DRAW_COLUMNS,
-                                 *lp.TIER_COLUMNS, *lp.LINE_COLUMNS, *COLUMNS])
+                                 *lp.TIER_COLUMNS, *lp.LINE_COLUMNS, *extra, *COLUMNS])
 
 
 def summary(record: Mapping, master: Optional[pd.DataFrame], config: Mapping) -> dict:
@@ -491,7 +493,8 @@ def check(record: Mapping, master: Optional[pd.DataFrame], config: Optional[Mapp
         master, record['generated_at_utc'], config, version=version, rule=record['version'],
         run_seed=(set_ or {}).get('seed') or seed(now, version),
         identity=Matches(record['matches']).key).to_dict('records')
-    picked = lambda rows: [(lp._identity(r), r['lucky_draw_group'], float(r['lucky_score'])) for r in rows]
+    picked = lambda rows: [(lp._identity(r), r['lucky_draw_group'], float(r['lucky_score']), r.get('lucky_bet'))
+                           for r in rows]  # lucky_bet: lucky-picks-v9's trebles, None before
     if picked(again) != picked(record['picks']):
         wrong.append('the picks are not the set\'s draw on the run master')
     return wrong

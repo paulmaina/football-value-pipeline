@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Coventry City",
+    "home_team": "Bournemouth",
+    "kickoff_utc": "2026-12-19T15:00:00+00:00",
+    "league": "Premier League",
+    "odds_event_id": "1641783673"
+  },
+  "observed_at_utc": "2026-12-19T14:54:40.037903+00:00",
+  "payload": {
+    "away_team": "Coventry City",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-19T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Bournemouth",
+                "price": 1.4167
+              },
+              {
+                "name": "Coventry City",
+                "price": 7.9
+              },
+              {
+                "name": "Draw",
+                "price": 5.05
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-19T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Bournemouth",
+                "point": -1.25,
+                "price": 1.8696
+              },
+              {
+                "name": "Coventry City",
+                "point": 1.25,
+                "price": 2.06
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-19T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Bournemouth",
+                "point": -2.25,
+                "price": 3.36
+              },
+              {
+                "name": "Bournemouth",
+                "point": -2.0,
+                "price": 2.98
+              },
+              {
+                "name": "Bournemouth",
+                "point": -1.75,
+                "price": 2.42
+              },
+              {
+                "name": "Bournemouth",
+                "point": -1.5,
+                "price": 2.1
+              },
+              {
+                "name": "Bournemouth",
+                "point": -1.0,
+                "price": 1.6173
+              },
+              {
+                "name": "Bournemouth",
+                "point": -0.75,
+                "price": 1.4926
+              },
+              {
+                "name": "Bournemouth",
+                "point": -0.5,
+                "price": 1.4016
+              },
+              {
+                "name": "Bournemouth",
+                "point": -0.25,
+                "price": 1.2732
+              },
+              {
+                "name": "Coventry City",
+                "point": 2.25,
+                "price": 1.3623
+              },
+              {
+                "name": "Coventry City",
+                "point": 2.0,
+                "price": 1.4367
+              },
+              {
+                "name": "Coventry City",
+                "point": 1.75,
+                "price": 1.6289
+              },
+              {
+                "name": "Coventry City",
+                "point": 1.5,
+                "price": 1.813
+              },
+              {
+                "name": "Coventry City",
+                "point": 1.0,
+                "price": 2.44
+              },
+              {
+                "name": "Coventry City",
+                "point": 0.75,
+                "price": 2.8
+              },
+              {
+                "name": "Coventry City",
+                "point": 0.5,
+                "price": 3.14
+              },
+              {
+                "name": "Coventry City",
+                "point": 0.25,
+                "price": 4.08
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-19T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.0,
+                "price": 1.8696
+              },
+              {
+                "name": "Under",
+                "point": 3.0,
+                "price": 2.05
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-19T15:00:00Z",
+    "home_team": "Bournemouth",
+    "id": "1641783673",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_epl"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4167,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.6966437914224272,
+      "selection": "home",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.05,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.18627587321887085,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 7.9,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.117080335358702,
+      "selection": "away",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.813,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4367,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3623,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.36,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.98,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.42,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6173,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4926,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4016,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2732,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-19T14:54:39+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}

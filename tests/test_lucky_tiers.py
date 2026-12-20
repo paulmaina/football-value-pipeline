@@ -21,6 +21,7 @@ import master_shortlist as ms
 CLOCK = '2026-12-16T06:00:00+00:00'
 VERSION = ms.VERSION_AH_LIVE
 V4, V5, V6, V7, V8 = 'lucky-picks-v4', 'lucky-picks-v5', 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8'
+V9 = 'lucky-picks-v9'
 DRAW_ORDER = ['Tier 1 plus', 'Tier 2 plus', 'Tier 1 other', 'Tier 2 other', 'Tier 3 plus', 'Tier 3 other']
 
 
@@ -363,9 +364,9 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V8)  # the home preference (Paul, 19 Dec 2026)
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V8)
-        self.assertEqual(lp.live_rule(CLOCK, config, None), V8)  # a master with no rows records no version
+        self.assertEqual(config['live'], V9)  # the safety changes (Paul, 19 Dec 2026)
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V9)
+        self.assertEqual(lp.live_rule(CLOCK, config, None), V9)  # a master with no rows records no version
         for earlier in (V7, V6, V5, V4, 'lucky-picks-v3'):
             self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
@@ -378,7 +379,7 @@ class RuleTest(unittest.TestCase):
         self.assertIsNone(lp.recorded({}))
         self.assertIsNone(lp.recorded({'lucky_picks': None}))
         with self.assertRaisesRegex(ValueError, 'does not match'):
-            lp.draw(frame, CLOCK, rule='lucky-picks-v9')
+            lp.draw(frame, CLOCK, rule='lucky-picks-v99')
 
     def test_config_is_checked(self):
         config = lp.load_config()
@@ -405,7 +406,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks']['version'], V8)  # the live rule since 19 Dec 2026
+            self.assertEqual(run['lucky_picks']['version'], V9)  # the live rule since 19 Dec 2026 (safety changes)
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)
@@ -487,8 +488,9 @@ class WorkbookTest(unittest.TestCase):
 
     def test_tier_and_score_beside_the_existing_columns(self):
         import master_readable
-        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
-                                           fill(4, cagey=0.66)])  # the last below the top-up floor
+        with mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': V8}):  # the top-up's tab
+            (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
+                                               fill(4, cagey=0.66)])  # the last below the top-up floor
         self.assertEqual(headers, ['Draw order', 'Lucky tier', 'Line group', 'Draw group', 'Score (market no-loss)',
                                    'Flag', 'Changed since (first run of this set)', *master_readable.COLUMNS])
         self.assertEqual([(r['Line group'], r['Draw group']) for r in rows],
@@ -502,6 +504,22 @@ class WorkbookTest(unittest.TestCase):
         self.assertTrue(any('only 3 qualifying picks' in c for c in cells))
         self.assertTrue(any('a research-list pick only with a market no-loss of at least 75%' in c for c in cells))
 
+    def test_v9_shows_the_trebles_and_the_masters_picks_only(self):
+        (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76)])
+        # lucky-picks-v9 (19 Dec 2026): only the columns that placing and following the bets need, bet by bet
+        self.assertEqual(headers, ['Bet', 'Kickoff (UTC)', 'League', 'Home', 'Away', 'Market to bet', 'Price',
+                                   'Score (market no-loss)', 'Draw group', 'Heads-up', 'Flag',
+                                   'Changed since (first run of this set)'])
+        self.assertFalse(set(headers) & {'Rank', 'Labels', 'Research no-loss', 'Lucky tier', 'Draw order'})
+        self.assertEqual(sorted(r['Home'] for r in rows), ['Home 1', 'Home 2'])  # no top-up from outside the master
+        self.assertEqual([r['Bet'] for r in rows], ['Double 1'] * 2)
+        self.assertEqual({r['Draw group'] for r in rows}, {'Tier 1 plus', 'Tier 2 plus'})
+        self.assertAlmostEqual(float(rows[[r['Home'] for r in rows].index('Home 1')]['Score (market no-loss)']), 0.81)
+        self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))
+        self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
+        self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))
+        self.assertTrue(any('Only 2 of 9: no other master pick qualified' in c for c in cells))
+
     def test_a_run_drawn_under_v5_keeps_its_tab(self):
         with mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': V5}):
             (headers, _), cells = self.tab([both(1, 1), backed(2, 2)])
@@ -509,9 +527,9 @@ class WorkbookTest(unittest.TestCase):
         self.assertNotIn('Draw group', headers)
         self.assertFalse(any('plus line' in c for c in cells))
 
-    def test_six_picks_say_nothing_of_a_shortage(self):
-        (_, rows), cells = self.tab([both(i, i) for i in range(1, 8)])
-        self.assertEqual(len(rows), 6)
+    def test_a_full_set_says_nothing_of_a_shortage(self):
+        (_, rows), cells = self.tab([both(i, i) for i in range(1, 11)])
+        self.assertEqual(len(rows), 9)  # lucky-picks-v9: nine picks, three trebles
         self.assertFalse(any('qualifying pick' in c for c in cells))
 
 
@@ -653,7 +671,7 @@ class ReviewTest(unittest.TestCase):
         info, plus = self.by_line(10, 5, {'groups': {'Lucky: plus lines': closes, 'Lucky: Tier 1 plus': closes}})
         self.assertEqual(info['groups'][lp.BOTH_AGREE]['picks'], 15)
         self.assertEqual({k: v['picks'] for k, v in plus['line_groups'].items()}, {'plus': 10, 'other': 5})
-        self.assertEqual(list(plus['draw_groups']), DRAW_ORDER)
+        self.assertEqual(list(plus['draw_groups']), [lp.RESEARCH_BACKED, *DRAW_ORDER, lp.FILL])  # lucky-picks-v9's
         text = '\n'.join(lr.lines({lr.KEY: info}))
         figures = '| 10 | 10 | 90.0% | 80.0% (+10.0) | +35.0% | +1.2%, n=3 | -2.0%, n=3 |'
         self.assertIn(f'| plus {figures}', text)

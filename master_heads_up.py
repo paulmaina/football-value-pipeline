@@ -495,6 +495,17 @@ def recorded_openings(keys, clock, directory: Optional[Path] = None, days: int =
         return {}
 
 
+def price_move(row: Mapping, inputs: Optional[Mapping]) -> Optional[float]:
+    """Points the offer's Pinnacle margin-free chance moved from its earliest recorded price (the line history's
+    opening, else the earliest archived snapshot) to this run's selection, from the run's frozen inputs: negative when
+    the price drifted against the bet, positive when it moved towards it; None when either price is missing. The same
+    figure as heads_up_price_move_points, for every offer either list nominated (the inputs hold them all), so the
+    master's and Lucky_Picks' price-drift skip (since 19 Dec 2026) can read it before a pick is chosen."""
+    offer = ((inputs or {}).get('offers') or {}).get(offer_key(row)) or {}
+    now, then = _number(offer.get('selection_fair')), _number(offer.get('earliest_fair'))
+    return None if now is None or then is None else 100 * (now - then)
+
+
 def offer_key(row: Mapping) -> str:
     from performance_tracking import fixture_key
     line = _number(row.get('handicap_line'))

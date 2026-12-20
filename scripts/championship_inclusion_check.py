@@ -72,7 +72,14 @@ def build(predictions: pd.DataFrame, summary: dict, settings: dict, settings_are
         # The home preference (19 Dec 2026), the same way: the run's recorded one (none before it), else the live one.
         home = (ms.recorded_home_preference(summary.get('master_shortlist')) if settings_are_recorded
                 else ms.home_preference())
-        with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor), ms.home_preference_scope(home):
+        # The price-drift skip (19 Dec 2026), the same way.
+        drift = (ms.recorded_price_drift(summary.get('master_shortlist')) if settings_are_recorded
+                 else ms.price_drift_limit())
+        # The research-gap skip (20 Dec 2026), the same way.
+        gap = (ms.recorded_research_gap(summary.get('master_shortlist')) if settings_are_recorded
+               else ms.research_gap_points())
+        with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor), ms.home_preference_scope(home), \
+                ms.price_drift_scope(drift), ms.research_gap_scope(gap):
             frame = ms.refresh(decisions, tmp, run, predictions)
             master = (Path(tmp) / ms.FILE).read_bytes() if (Path(tmp) / ms.FILE).exists() else None
             lucky_path = Path(tmp) / 'lucky_picks.csv'
@@ -195,6 +202,20 @@ def same_but_identity(a: pd.DataFrame, b: pd.DataFrame, league: str) -> bool:
     return a[keep].reset_index(drop=True).astype(str).equals(b[keep].reset_index(drop=True).astype(str))
 
 
+def relabelled_inputs(summary: dict, league: str) -> dict:
+    """The run summary with its frozen Heads-up inputs keyed under "Championship" for `league`'s fixtures, so the
+    relabelled run reads the same price moves (the price-drift skip, 19 Dec 2026) as the original."""
+    out = copy.deepcopy(summary)
+    inputs = out.get('master_heads_up')
+    if isinstance(inputs, dict):
+        prefix = f'{league}|'
+        for part in ('offers', 'fixtures'):
+            if isinstance(inputs.get(part), dict):
+                inputs[part] = {(f'{LEAGUE}|{k[len(prefix):]}' if k.startswith(prefix) else k): v
+                                for k, v in inputs[part].items()}
+    return out
+
+
 def same_rules(predictions: pd.DataFrame, summary: dict, today: dict) -> dict:
     """Stand-in for a Championship fixture while none is forecast: the league of the run's best-ranked domestic master
     pick is relabelled "Championship" and the run rebuilt. Under today's settings its decision rows, value shortlist,
@@ -214,8 +235,9 @@ def same_rules(predictions: pd.DataFrame, summary: dict, today: dict) -> dict:
     moved = predictions.copy()
     mask = moved['league'].eq(league)
     moved.loc[mask, 'league'] = LEAGUE
-    after = build(moved, summary, today, False)
-    before = build(moved, summary, {**today, 'excluded_leagues': [LEAGUE]}, False)
+    relabelled = relabelled_inputs(summary, league)
+    after = build(moved, relabelled, today, False)
+    before = build(moved, relabelled, {**today, 'excluded_leagues': [LEAGUE]}, False)
     rows = lambda f: int(f['league'].eq(LEAGUE).sum()) if f is not None and len(f) and 'league' in f else 0
     out = {'league': league, 'relabelled_forecasts': int(mask.sum()), 'lists': {}}
     for i, name in ((1, 'decision rows'), (0, 'value shortlist'), (2, 'cagey tier'), (3, 'master (every candidate)')):

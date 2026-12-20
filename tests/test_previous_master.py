@@ -70,11 +70,15 @@ class PreviousReleaseTest(unittest.TestCase):
         self.assertEqual(files, sorted([master_shortlist.FILE, master_shortlist.SUMMARY_FILE,
                                         lucky_picks.FILE, lucky_picks.SUMMARY_FILE]))
         # fit_totals_line follows the run's decision rows (runs that record the totals-line fallback switch).
-        # The research-fill floor (15 Dec 2026) adds its column, then the home preference (19 Dec 2026) its two last.
+        # The research-fill floor (15 Dec 2026) adds its column, then the home preference (19 Dec 2026) its two and the
+        # price-drift skip (19 Dec 2026) its two, and the research-gap skip (20 Dec 2026) its one last of all.
         self.assertEqual(list(live.columns), master_shortlist.live_columns(mr.has_fit_columns(decisions),
-                                                                           research_fill=True, home_preference=True))
+                                                                           research_fill=True, home_preference=True,
+                                                                           price_drift=True, research_gap=True))
         self.assertTrue(live[mr.RESEARCH_FILL_COLUMN].eq(0.75).all())
         self.assertTrue(live[mr.HOME_PREFERENCE_COLUMN].eq(0.02).all())
+        self.assertTrue(live[mr.PRICE_DRIFT_COLUMN].eq(0.5).all())
+        self.assertTrue(live[mr.RESEARCH_GAP_COLUMN].eq(4.0).all())
         # Since 14 Dec 2026 the previous master runs on Asian handicap lines only (VERSION_AH_LIVE).
         self.assertTrue(live.new_master_version.eq(master_shortlist.VERSION_AH_LIVE).all())
         info = run['master_shortlist']
@@ -85,6 +89,10 @@ class PreviousReleaseTest(unittest.TestCase):
                          (mr.RESEARCH_FILL_VERSION, 0.75))
         self.assertEqual((info['home_preference']['version'], info['home_preference']['max_no_loss_behind']),
                          (mr.HOME_PREFERENCE_VERSION, 0.02))
+        self.assertEqual((info['price_drift']['version'], info['price_drift']['max_points_against']),
+                         (mr.PRICE_DRIFT_VERSION, 0.5))
+        self.assertEqual((info['research_gap']['version'], info['research_gap']['min_points_above_cagey']),
+                         (mr.RESEARCH_GAP_VERSION, 4.0))
         self.assertNotIn('overlap_with_old_master', info)
         self.assertNotIn(master_shortlist.OLD_SUMMARY_KEY, run)
         self.assertNotIn(master_shortlist.RELEASE_STATUS_KEY, run)
@@ -100,7 +108,9 @@ class PreviousReleaseTest(unittest.TestCase):
             shadow.mkdir()
             mr.reconcile(decisions, None, mr.load_config(), predictions, run['generated_at_utc'], ah_only=True,
                          research_fill_floor=master_shortlist.research_fill_floor(),
-                         home_margin=master_shortlist.home_preference()).to_csv(shadow / 'baseline.csv', index=False)
+                         home_margin=master_shortlist.home_preference(),
+                         research_gap_points=master_shortlist.research_gap_points()).to_csv(shadow / 'baseline.csv',
+                                                                                            index=False)
             baseline = pd.read_csv(shadow / 'baseline.csv')
         named = live.rename(columns={v: k for k, v in master_shortlist.LIVE_RENAMES.items()})
         columns = [c for c in baseline.columns if c != 'new_master_version']
