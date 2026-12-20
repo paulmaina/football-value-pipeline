@@ -18,6 +18,14 @@ draw key for the whole set, and nothing but a real change can move a pick:
 The whole state is one record in the run summary (lucky_picks.SUMMARY_KEY): the next run reads it from the run it
 follows (prediction_runs.previous_run), the reports check draws the run again from it, and the weekly review grades
 each set's last six before the lock from it (frozen()). Nothing else reads it.
+
+A new Lucky rule never starts a set of its own (20 Dec 2026, a fix: each rule change from lucky-picks-v8 to v12 had
+started a new set while the last one was still running, so one betting round held up to three sets and the weekly
+review could not settle them). An open set is drawn again under the new rule with its own seed; a locked set keeps the
+picks and the rule it was drawn under until its last match has finished. A run whose master drew under a rule without
+sets carries the set record on (carry()), so the run after it continues the set. Grading counts each set once, as it
+stood at its lock: a set that another set replaced before its lock (only ever the runs before this fix) is marked so
+and never settled (frozen()).
 """
 from __future__ import annotations
 
@@ -38,6 +46,8 @@ OPEN, LOCKED, EMPTY = 'open', 'locked', 'empty'
 COLUMNS = ['lucky_set_start_utc', 'lucky_set_status', 'lucky_set_locks_utc', 'lucky_set_ends_utc',
            'lucky_changed_since_utc', 'lucky_change', 'lucky_flag']  # after lucky_picks.LINE_COLUMNS, since v7
 POSTPONED, MOVED = 'postponed', 'moved'
+CARRIED = 'carried'  # a record under a rule without sets: the set record it carries on (carry())
+REPLACED = 'lucky_set_replaced'  # a graded row's set was replaced by another set before its lock (frozen())
 # Why a pick changed (record['changes'][n]['reason']).
 REASONS = ('price move', 'safer line', 'price outside the window', 'line no longer offered', 'Heads-up weight change',
            'new match in the window', 'match moved or postponed')
@@ -60,8 +70,8 @@ def settings(config: Mapping) -> dict:
 
 def set_version(config: Mapping) -> str:
     """The rule new sets are drawn under: the config's `live` when it is a set rule (lucky-picks-v7, v8 with the
-    home preference, or v9 with the safety changes, both 19 Dec 2026), else lucky-picks-v7. A set records it, and a record of another rule starts a
-    new set (usable)."""
+    home preference, or v9 with the safety changes, both 19 Dec 2026), else lucky-picks-v7. A run records the rule its
+    picks were drawn under; a set drawn under another set rule carries on (usable, advance)."""
     live = config.get('live')
     return live if lp.in_sets(live, config) else settings(config)['version']
 
@@ -368,10 +378,19 @@ def plain(value: Any) -> Any:
     return value.item() if hasattr(value, 'item') else value
 
 
+def carry(previous: Optional[Mapping]) -> dict:
+    """What a run under a rule without sets (its master not on Asian handicap lines only, so it drew under an earlier
+    rule) keeps of the Lucky set before it, so the run after it continues that set: {CARRIED: the set record}, the one
+    the previous run carried if it carried one; {} when there was none."""
+    previous = (previous or {}).get(CARRIED) or previous
+    return {CARRIED: dict(previous)} if previous and 'set' in previous else {}
+
+
 def usable(previous: Optional[Mapping], now: pd.Timestamp, config: Mapping) -> Optional[dict]:
-    """The previous run's record when it belongs to a set that has picks, or emptied and is not yet due to lock."""
-    if (previous or {}).get('version') != set_version(config) or not (previous.get('set') or {}).get(
-            'locks_utc'):
+    """The previous run's record (or the one it carried on, carry()) when it belongs to a set that has picks, or emptied
+    and is not yet due to lock, under any set rule: a new rule continues the set (advance)."""
+    previous = (previous or {}).get(CARRIED) or previous
+    if not lp.in_sets((previous or {}).get('version'), config) or not (previous.get('set') or {}).get('locks_utc'):
         return None
     if not previous.get('picks') and now >= clock(previous['set']['locks_utc']):
         return None
@@ -381,7 +400,9 @@ def usable(previous: Optional[Mapping], now: pd.Timestamp, config: Mapping) -> O
 def advance(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[Mapping] = None,
             previous: Optional[Mapping] = None, decisions: Optional[pd.DataFrame] = None,
             predictions: Optional[pd.DataFrame] = None, results: Iterable[Mapping] = (), hours: float = 24) -> dict:
-    """This run's record: the set's status and picks, from the previous run's record and this run's master."""
+    """This run's record: the set's status and picks, from the previous run's record and this run's master. An open
+    set is drawn under the live rule, whichever rule its earlier runs drew under; a locked one keeps its picks and
+    records the rule they were drawn under."""
     config = config or lp.load_config()
     version, now = set_version(config), clock(generated_at_utc)
     was = usable(previous, now, config)
@@ -403,7 +424,8 @@ def advance(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[M
             current, flags = None, {}
         elif locked:
             current['ends_utc'] = text(ends_at(was['picks'], config, flags))
-            return {**record, 'status': LOCKED, 'set': current, 'drawn_utc': was['drawn_utc'], 'flags': flags,
+            return {**record, 'version': was['version'], 'status': LOCKED, 'set': current,
+                    'drawn_utc': was['drawn_utc'], 'flags': flags,
                     'changed_since_utc': None, 'changes': [], 'candidates': [],
                     'matches': was['matches'],
                     'picks': [_row(r, current, LOCKED, None, None, flags) for r in was['picks']]}
@@ -541,7 +563,9 @@ def frozen(runs: Iterable[Tuple[Mapping, Mapping]], listings: Iterable[Tuple[Any
     run. A pick dropped before the lock is in no set; a set still open gives the picks it has now. Flags come from the
     last run that saw the set locked or finished. `listings`: (generation clock, forecast rows) per archived run; a match
     they list again later is void too, however few runs followed the lock. Void only ever decides a pick that has no
-    verified result (lucky_multibet), so two clubs meeting twice does no harm."""
+    verified result (lucky_multibet), so two clubs meeting twice does no harm. Every row says how many picks its set
+    had (lucky_set_picks) and whether another set replaced it before its lock (REPLACED: another set started between its
+    first run and its lock, which one set per betting round rules out; the rows stay so the review can say so)."""
     seen = relisted(listings)
     limit = pd.Timedelta(hours=float(settings(config or lp.load_config())['postponed_after_hours']))
     last: Dict[str, Tuple[Mapping, Mapping]] = {}
@@ -557,12 +581,14 @@ def frozen(runs: Iterable[Tuple[Mapping, Mapping]], listings: Iterable[Tuple[Any
             continue
         if start not in last or now > clock(last[start][1]['generated_at_utc']):
             last[start] = (meta, record)
-    out = []
+    starts, out = [clock(s) for s in last], []
     for start, (meta, record) in sorted(last.items()):
         if record['picks']:
+            locks = clock(record['set']['locks_utc'])
+            replaced = any(clock(start) < other < locks for other in starts)
             known, drawn = flags.get(start, (None, {}))[1], clock(record['generated_at_utc'])
             out.append((meta, [{**r, 'lucky_flag': (known.get(_flag_key(r)) or {}).get('text'),
                                 'lucky_void': (known.get(_flag_key(r)) or {}).get('kind') == POSTPONED
                                 or _postponed_later(r, drawn, seen, limit),
-                                'lucky_set_picks': len(record['picks'])} for r in record['picks']]))
+                                'lucky_set_picks': len(record['picks']), REPLACED: replaced} for r in record['picks']]))
     return out

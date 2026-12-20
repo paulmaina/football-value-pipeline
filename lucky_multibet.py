@@ -5,7 +5,10 @@ A leg multiplies the stake as the bookmaker would settle it at the recorded Pinn
 (1 + o) / 2, refunded 1, half lost 0.5, lost 0. So a lost leg loses the multibet and a half-lost one halves it. A set
 is settled when every leg is graded. A leg flagged as postponed that still has no verified result a day after its
 kickoff counts as refunded. A set with a pick archived too late to prove it was made before kickoff is never settled
-here. Nothing reads any of it to decide. Standard library only.
+here, and neither is a set another set replaced before its lock (lucky_sets.frozen; only ever the runs before the
+20 Dec 2026 fix): neither was the set as it stood at its lock. Each set is graded on its own legs, so two sets that
+took the same match each settle it (price_edge_tracking.frozen_lucky). Nothing reads any of it to decide. Standard
+library only.
 
 Lucky trebles (Paul, 19 Dec 2026; docs/plan.md Decisions, "Safety changes"; lucky-picks-v9): Paul bets each set as
 three trebles dealt at random from its picks (lucky_bet), so each bet is settled the same way, one unit each, beside the
@@ -23,6 +26,8 @@ SHARES = {'WON': (0.0, 1.0), 'HALF_WON': (0.5, 0.5), 'REFUNDED': (1.0, 0.0), 'HA
 NO_LOSS = ('WON', 'HALF_WON', 'REFUNDED')
 VOID_AFTER = timedelta(hours=24)
 SETTLED, WAITING, TOO_LATE = 'settled', 'waiting for results', 'a pick was archived too late to count'
+REPLACED = 'replaced by a newer set before its lock'
+NEVER = (TOO_LATE, REPLACED)  # never settled
 TABLE_SETS = 20  # the weekly report lists this many sets, newest first; the totals count them all
 # What each bet keeps of its legs, so the performance workbook can show which picks make up each treble.
 BET_PICK_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'offered_decimal_odds',
@@ -68,6 +73,12 @@ def _status(row: Mapping, clock: datetime) -> Optional[str]:
     return None
 
 
+def _state(legs: Sequence[Mapping], wanted: int, prices: Sequence, statuses: Sequence) -> str:
+    if any(str(r.get('lucky_set_replaced')) == 'True' for r in legs):
+        return REPLACED
+    return TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED
+
+
 def sets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
     """One entry per Lucky set from the graded Lucky picks (rows without a set, drawn before v7, are left out), oldest
     first."""
@@ -80,7 +91,7 @@ def sets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
     for start, legs in sorted(grouped.items(), key=lambda item: _utc(item[0])):
         prices, statuses = [_number(r.get('offered_decimal_odds')) for r in legs], [_status(r, clock) for r in legs]
         wanted = int(_number(legs[0].get('lucky_set_picks')) or len(legs))
-        state = (TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED)
+        state = _state(legs, wanted, prices, statuses)
         entry = {'set_start_utc': start, 'run_generated_utc': _plain(legs[0].get('snapshot_generated_utc')),
                  'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs), 'legs': wanted, 'state': state,
                  'graded_legs': sum(s is not None for s in statuses), 'no_loss': None, 'combined_odds': None,
@@ -96,12 +107,18 @@ def sets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
     return out
 
 
+def _unsettled(entries: Sequence[Mapping]) -> dict:
+    return {'waiting': sum(e['state'] == WAITING for e in entries),
+            'never_settled': sum(e['state'] in NEVER for e in entries)}
+
+
 def totals(entries: Sequence[Mapping]) -> dict:
     """Running totals over the settled sets: the multibet stakes 1 unit per set, the singles 1 unit per pick."""
     settled = [e for e in entries if e['state'] == SETTLED]
     picks = sum(e['legs'] for e in settled)
     multibet, singles = sum(e['multibet_return'] for e in settled), sum(e['singles_return'] for e in settled)
     return {'sets': len(entries), 'settled': len(settled), 'no_loss_sets': sum(bool(e['no_loss']) for e in settled),
+            **_unsettled(entries),
             'multibet_units': multibet, 'singles_picks': picks, 'singles_units': singles,
             'multibet_per_unit': multibet / len(settled) if settled else None,
             'singles_per_unit': singles / picks if picks else None}
@@ -120,7 +137,7 @@ def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
     for (start, bet), legs in sorted(grouped.items(), key=lambda item: (_utc(item[0][0]), item[0][1])):
         prices, statuses = [_number(r.get('offered_decimal_odds')) for r in legs], [_status(r, clock) for r in legs]
         wanted = int(_number(legs[0].get('lucky_bet_legs')) or len(legs))
-        state = (TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED)
+        state = _state(legs, wanted, prices, statuses)
         entry = {'set_start_utc': start, 'bet': bet, 'legs': wanted, 'state': state,
                  'run_generated_utc': _plain(legs[0].get('snapshot_generated_utc')),
                  'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs),
@@ -139,6 +156,7 @@ def bet_totals(entries: Sequence[Mapping]) -> dict:
     settled = [e for e in entries if e['state'] == SETTLED]
     units = sum(e['return'] for e in settled)
     return {'bets': len(entries), 'settled': len(settled), 'no_loss_bets': sum(bool(e['no_loss']) for e in settled),
+            **_unsettled(entries),
             'units': units, 'per_unit': units / len(settled) if settled else None}
 
 
@@ -160,28 +178,38 @@ def review(rows: Sequence[Mapping], clock: datetime) -> dict:
     return out
 
 
+def _never(count: int, what: str) -> str:
+    return (f" {count} {what}{'' if count == 1 else 's'} will never settle (replaced by a newer set before the lock, "
+            'or a pick archived too late).' if count else '')
+
+
+def _waiting(t: Mapping, total: str) -> int:
+    """Totals written before the 20 Dec 2026 fix have no waiting count: everything not settled waited."""
+    return t['waiting'] if 'waiting' in t else t[total] - t['settled']
+
+
 def headline(info: Mapping) -> str:
     """One line: sets without a lost leg, the multibet's units and the same picks' as singles."""
     t = info['totals']
-    waiting = t['sets'] - t['settled']
+    waiting, never = _waiting(t, 'sets'), _never(t.get('never_settled', 0), 'set')
     if not t['settled']:
-        return f"Lucky multibet: no set settled yet ({waiting} waiting)."
+        return f"Lucky multibet: no set settled yet ({waiting} waiting).{never}"
     return (f"Lucky multibet: {t['no_loss_sets']} of {t['settled']} settled set{'' if t['settled'] == 1 else 's'} "
             f"without a losing leg; {t['multibet_units']:+.2f} units at 1 unit per multibet "
             f"({t['multibet_per_unit']:+.1%} per unit staked). The same {t['singles_picks']} picks as singles: "
             f"{t['singles_units']:+.2f} units ({t['singles_per_unit']:+.1%} per unit staked)."
-            + (f' {waiting} more not settled.' if waiting else ''))
+            + (f' {waiting} more not settled.' if waiting else '') + never)
 
 
 def bet_headline(info: Mapping) -> str:
     """One line: bets without a lost leg and their units."""
     t = info['bet_totals']
-    waiting = t['bets'] - t['settled']
+    waiting, never = _waiting(t, 'bets'), _never(t.get('never_settled', 0), 'bet')
     if not t['settled']:
-        return f"Lucky trebles: no bet settled yet ({waiting} waiting)."
+        return f"Lucky trebles: no bet settled yet ({waiting} waiting).{never}"
     return (f"Lucky trebles: {t['no_loss_bets']} of {t['settled']} settled bet{'' if t['settled'] == 1 else 's'} "
             f"without a losing leg; {t['units']:+.2f} units at 1 unit per bet ({t['per_unit']:+.1%} per unit staked)."
-            + (f' {waiting} more not settled.' if waiting else ''))
+            + (f' {waiting} more not settled.' if waiting else '') + never)
 
 
 def bet_lines(info: Mapping) -> List[str]:
