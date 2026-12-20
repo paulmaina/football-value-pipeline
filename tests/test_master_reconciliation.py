@@ -36,7 +36,7 @@ MARGIN = 0.026955172735899154
 TOL = 1e-9
 
 
-from master_switch import PRE_AH_ONLY_EXCLUSIONS  # noqa: E402
+from master_switch import PRE_AH_ONLY_EXCLUSIONS, PRE_CAP_RULES  # noqa: E402
 
 
 def production_run(row=None):
@@ -44,10 +44,12 @@ def production_run(row=None):
     these assertions were written for: D everywhere, the rule before the D_pow2 release (its effect on the master is
     in tests/test_cagey_dpow2_release.py and evaluation/cagey_dpow2_release/), and the markets both lists could
     nominate before the Asian-handicap-only pipeline (14 Dec 2026; its effect is in tests/test_asian_handicap_only.py),
-    so the frozen Home win offer is still nominated."""
+    so the frozen Home win offer is still nominated, at the lists' odds window before the 1.50 cap (20 Dec 2026; its
+    effect is in tests/test_odds_cap.py), so the Home win at 1.88 is too."""
     predictions = pd.DataFrame([row or FROZEN['row']])
     settings = {k: v for k, v in v28.load_settings().items() if k not in ('cagey_correction_live', 'cagey_corrections')}
     settings['excluded_markets'] = list(PRE_AH_ONLY_EXCLUSIONS)
+    settings.update(PRE_CAP_RULES)
     _, decisions, summary = v28.build_shortlist(predictions, FROZEN['snapshot_generated_utc'], execution_policy=POLICY,
                                                 settings=settings, model=nm.production_model())
     summary['quote_execution_policy'] = POLICY

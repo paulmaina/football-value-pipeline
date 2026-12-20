@@ -113,9 +113,9 @@ class LiveCageyResearchPerturbationTest(unittest.TestCase):
 
     def test_the_frozen_row_exercises_the_production_cagey_rule(self):
         _, decisions, picks, summary = self.base
-        # The live cagey rule (v6 since 24 Nov 2026: v5 with the odds floor at 1.20).
-        self.assertEqual(summary['cagey_tier']['rule_version'], v28.TIER_RULE_MARKET_BASIS_120)
-        self.assertEqual(v28.load_settings()['cagey_tier_rule'], v28.TIER_RULE_MARKET_BASIS_120)
+        # The live cagey rule (v7 since 20 Dec 2026: v6 with the odds ceiling at 1.50; v6 was v5 with the floor at 1.20).
+        self.assertEqual(summary['cagey_tier']['rule_version'], v28.TIER_RULE_MARKET_BASIS_150)
+        self.assertEqual(v28.load_settings()['cagey_tier_rule'], v28.TIER_RULE_MARKET_BASIS_150)
         self.assertEqual(len(picks), 1)  # Asian handicap lines only since 14 Dec 2026: one group per fixture
         self.assertGreater(decisions.cagey_tier_decision.eq('NOT_SELECTED').sum(), 0)
         self.assertTrue(decisions.cagey_no_loss_probability.notna().all())

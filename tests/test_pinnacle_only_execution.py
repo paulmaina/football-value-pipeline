@@ -11,7 +11,7 @@ import master_shortlist as master
 from test_cagey_tier_v3 import sample
 from test_local_research_v2 import row_with_evidence
 from test_price_edge_shortlist import NOW, ah_pair, offer
-from master_switch import pre_ah_only_settings
+from master_switch import PRE_CAP_RULES, pre_ah_only_settings, pre_cap
 
 PIN={'allowed_bookmakers':['Pinnacle'],'per_stake_cost_bps':0}
 OLD={'allowed_bookmakers':['Pinnacle','1xBet'],'per_stake_cost_bps':0}
@@ -48,11 +48,12 @@ class PinnacleOnlyTests(OfflineQuotePolicyTestCase):
         after_boundary = dict(sample(), home_team='Later FC',
                               kickoff_utc=(edge + pd.Timedelta(seconds=1)).isoformat())
         predictions = pd.DataFrame([on_boundary, after_boundary])
-        value, decisions, summary = v28.build_shortlist(predictions, NOW, execution_policy=PIN)
-        self.assertEqual(summary['shortlist_lookahead_hours'], 24)
-        self.assertEqual(summary['shortlist_window_end_utc'], edge.isoformat())
-        with tempfile.TemporaryDirectory() as tmp:
-            top = master.write(decisions, tmp, summary, predictions)
+        with pre_cap():  # the fixture's offers are above 1.50; the kickoff window is what this test is about
+            value, decisions, summary = v28.build_shortlist(predictions, NOW, execution_policy=PIN)
+            self.assertEqual(summary['shortlist_lookahead_hours'], 24)
+            self.assertEqual(summary['shortlist_window_end_utc'], edge.isoformat())
+            with tempfile.TemporaryDirectory() as tmp:
+                top = master.write(decisions, tmp, summary, predictions)
         for frame in (value, v28.cagey_tier_list(decisions), top):
             self.assertEqual(set(frame.home_team), {on_boundary['home_team']})
         self.assertIn('kickoff 20 minutes–24 hours', summary['master_shortlist']['rule'])
@@ -73,7 +74,8 @@ class PinnacleOnlyTests(OfflineQuotePolicyTestCase):
         row['kickoff_utc'] = (NOW + pd.Timedelta(hours=25)).isoformat()
         predictions=pd.DataFrame([row])
         # Explicit archived settings without a horizon retain the former default.
-        value,decisions,info=v28.build_shortlist(predictions,NOW,execution_policy=OLD,settings=pre_ah_only_settings())
+        value,decisions,info=v28.build_shortlist(predictions,NOW,execution_policy=OLD,
+                                                 settings={**pre_ah_only_settings(),**PRE_CAP_RULES})
         self.assertEqual(info['shortlist_lookahead_hours'],48)
         self.assertTrue(value.bookmaker.eq('1xBet').any())
         with tempfile.TemporaryDirectory() as tmp,qp.policy_scope(PIN):
@@ -82,7 +84,8 @@ class PinnacleOnlyTests(OfflineQuotePolicyTestCase):
             value.to_csv(raw/'conservative_bet_shortlist.csv',index=False)
             decisions.to_csv(raw/'conservative_bet_rejections.csv',index=False)
             v28.cagey_tier_list(decisions).to_csv(raw/v28.TIER_FILE,index=False)
-            top=master.write(decisions,raw,info,predictions,version=master.VERSION_CONTEXT)
+            with master.odds_window_scope(None):  # an archived run from before the 1.50 cap
+                top=master.write(decisions,raw,info,predictions,version=master.VERSION_CONTEXT)
             self.assertTrue(top.bookmaker.eq('1xBet').any())
             (raw/'conservative_bet_summary.json').write_text(json.dumps(info),encoding='utf-8')
             write_generation_metadata(raw,info)

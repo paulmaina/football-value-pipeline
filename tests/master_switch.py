@@ -18,6 +18,26 @@ import master_shortlist as ms
 PRE_AH_ONLY_EXCLUSIONS = ('Double Chance 12', 'Draw No Bet Away', 'Draw No Bet Home', 'Over 1.5')
 
 
+# The lists' rules before the odds cap at 1.50 (20 Dec 2026): tests about other behaviour on offers priced above 1.50
+# pin these, and the master's own window before it (none: master_reconciliation_config.json execution's).
+PRE_CAP_RULES = {'value_rule': 'local-research-no-loss-120-200-v1', 'cagey_tier_rule': 'no-loss-market-reference-120-200-v6'}
+
+
+def pre_cap_settings() -> dict:
+    """The live cagey/value settings with the lists' rules as they were before the 1.50 cap."""
+    import price_edge_cagey_shortlist as v28
+    return {**v28.load_settings(), **PRE_CAP_RULES}
+
+
+@contextlib.contextmanager
+def pre_cap():
+    """The live configs with the lists' rules and the master's odds window as they were before the 1.50 cap."""
+    import price_edge_cagey_shortlist as v28
+    settings = pre_cap_settings()
+    with mock.patch.object(v28, 'load_settings', return_value=settings), ms.odds_window_scope(None):
+        yield
+
+
 def pre_ah_only_settings() -> dict:
     """The live cagey/value settings with the exclusions as they were before 14 Dec 2026."""
     import price_edge_cagey_shortlist as v28
