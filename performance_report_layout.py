@@ -197,7 +197,8 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
     s.note(20, ctx.trebles['line'] + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
     book.define('lucky_trebles', s, 20, 1)
     s.section(22, 'Picks skipped because the price moved against them', SPAN)
-    s.note(23, data.skipped_line(ctx.skipped, ctx.by_list['master']) + ' Pick by pick: the Weekly sheet.', SPAN, 'info')
+    s.note(23, data.skipped_line(ctx.skipped, ctx.by_list['master']) + ' Every skipped offer: the Weekly sheet.', SPAN,
+           'info')
     book.define('skipped_picks', s, 23, 1)
     s.section(25, 'Reviews: how close each question is to an answer', SPAN)
     row = review_rows(s, ctx, 26) + 1
@@ -349,18 +350,27 @@ def trebles_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
 
 
 def skipped_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
-    """The picks the price-drift skip left out, newest first, with how they did; the last row used."""
+    """Every offer the price-drift skip left out, newest first, with how it did and whether it is the one its match is
+    counted by in the match-by-match comparison; the last row used."""
     sheet.section(row, 'Picks skipped because the price moved against them', 10)
     sheet.note(row + 1, data.skipped_line(ctx.skipped, ctx.by_list['master']), 10)
+    counted = {id(p) for p in data.skipped_matches(ctx.skipped, ctx.by_list['master'])[0]}
+    picked = {p['fixture'] for p in ctx.by_list['master']}
+
+    def match_count(p: Mapping) -> str:
+        return ('yes' if id(p) in counted else 'no: the master bet this match' if p['fixture'] in picked
+                else 'no: another line counts for this match')
     rows = [[xb.excel_time(p['kickoff']) if p['kickoff'] else 'not recorded', p['match'], p['league'], p['bet'],
              or_text(p['price'], 'no price'), or_text(p['move'], 'not recorded'), or_text(p['p_no_loss'], 'not recorded'),
-             p['score'] or 'no result yet', data.outcome(p['status']), or_text(p['profit'], 'not graded yet')]
-            for p in ctx.skipped]
+             p['score'] or 'no result yet', data.outcome(p['status']), or_text(p['profit'], 'not graded yet'),
+             match_count(p)] for p in ctx.skipped]
     table = sheet.table(row + 2, ['Kickoff (EAT)', 'Match', 'League', 'Bet', 'Price', 'Price move (points)',
-                                  'Predicted no-loss', 'Score', 'Result', 'Return if bet (units)'], rows,
+                                  'Predicted no-loss', 'Score', 'Result', 'Return if bet (units)',
+                                  'Counted match by match'], rows,
                         ['datetime', 'text', 'text', 'text', 'odds', 'points', 'pct', 'center', 'center',
-                         'units'], reasons=REASONS, filters=False, empty=ctx.empty('skipped picks'),
-                        widths={'Match': 40, 'League': 20, 'Bet': 26, 'Price move (points)': 14})
+                         'units', 'text'], reasons=REASONS, filters=False, empty=ctx.empty('skipped picks'),
+                        widths={'Match': 40, 'League': 20, 'Bet': 26, 'Price move (points)': 14,
+                                'Counted match by match': 34})
     colour_results(sheet, table.column_range('Result'))
     colour_numbers(sheet, table.column_range('Return if bet (units)'))
     return table.bottom
@@ -574,6 +584,10 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                                   'the bet fell by a point or more between its earliest recorded price and the run. '
                                   'Its result shows whether the skip is paying off: "Return if bet" is what 1 unit on '
                                   'it would have made.'),
+        ('Match by match, offer by offer', 'Skipped picks are counted two ways. Match by match is the fair comparison: '
+                                           'one pick per match on both sides, and a match the master still bet on '
+                                           'another line is not counted as skipped. Offer by offer counts every '
+                                           'skipped line, so one match can appear more than once.'),
         ('Price move (points)', "How far Pinnacle's chance for the bet moved, in percentage points, from its earliest "
                                 'recorded price to the run. Below zero: against the bet.'),
         ('One pick per match', 'Each list counts a match once: for the master, the pick of its last run before kickoff; '

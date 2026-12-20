@@ -809,6 +809,12 @@ class TreblesAndSkippedTests(ReportCase):
              'Pinnacle', 1.30, 0.80, LATER, '1-1', 'WON', 0.30, '', reason, -2.0, 1.0],
             ['', '', '', '2026-11-27T19:00:00+00:00', 'Ligue 1', 'Metz', 'Nantes', 'Asian Handicap Home +0.25',
              'Pinnacle', 1.40, 0.77, LATER, '', 'PENDING_KICKOFF_OR_FINAL_SCORE', '', '', reason, -1.1, 1.0],
+            # a second line on Nice v Lens with a lower predicted no-loss: an offer, not another match
+            ['', '', '', '2026-11-22T19:00:00+00:00', 'Ligue 1', 'Nice', 'Lens', 'Asian Handicap Home +1.00', 'Pinnacle',
+             1.20, 0.70, LATER, '0-2', 'LOST', -1.0, '', reason, -1.2, 1.0],
+            # a line on a match the master bet on another line: an offer, never a skipped match
+            ['', '', '', '2026-11-24T19:00:00+00:00', 'Ligue 1', 'Rennes', 'Lille', 'Asian Handicap Home -0.25',
+             'Pinnacle', 1.30, 0.60, LATER, '2-1', 'WON', 0.30, '', reason, -1.3, 1.0],
             ['', '', '', '2026-11-12T19:00:00+00:00', 'Ligue 1', 'Old', 'Before', 'Asian Handicap Home +0.50',
              'Pinnacle', 1.40, 0.77, fx.PRE_RELEASE, '1-0', 'WON', 0.40, '', reason, -1.1, 1.0]]  # before the start
         fx._write_csv(tracking / 'master_drift_skipped_picks.csv', self.SKIPPED_COLUMNS, skipped)
@@ -844,28 +850,37 @@ class TreblesAndSkippedTests(ReportCase):
 
     def test_the_skipped_picks_and_how_they_did(self):
         line = self.named('skipped_picks')
-        self.assertTrue(line.startswith('3 picks skipped because the price moved against the bet. 2 graded: 1 won, '
-                                        '0 refunded, 1 lost (no-loss rate 50.0%); -0.70 units at 1 unit each'), line)
-        self.assertIn('1 waiting for a result.', line)
-        self.assertIn("The master's own picks over the same runs: no-loss rate 100.0%, +13.0% per bet over 1 graded.",
-                      line)
+        # match by match: one pick per match on both sides; Rennes v Lille was bet by the master, Nice v Lens counts once
+        self.assertEqual(line, 'Match by match (one pick per match; a match the master still bet on another line is '
+                               'not counted): 3 skipped matches, 2 graded: 1 won, 0 refunded, 1 lost (no-loss rate '
+                               '50.0%), -0.70 units at 1 unit each (-35.0% per bet). 1 waiting for a result. The '
+                               "master's own picks over the same runs: no-loss rate 100.0%, +13.0% per bet over 1 "
+                               'graded match. Offer by offer: 5 skipped offers, 4 graded: 2 won, 0 refunded, 2 lost '
+                               '(no-loss rate 50.0%), -1.40 units at 1 unit each (-35.0% per bet). 1 waiting for a '
+                               'result. Every skipped offer: the Weekly sheet.')
         _, rows = table(self.book, 'Weekly', row_of(self.book, 'Weekly', 'Picks skipped because the price moved') + 2)
-        self.assertEqual([r['Match'] for r in rows], ['Metz v Nantes', 'Brest v Lorient', 'Nice v Lens'])
-        self.assertEqual([r['Result'] for r in rows], ['Not graded yet', 'Won', 'Lost'])
-        self.assertEqual([r['Price move (points)'] for r in rows], [-1.1, -2.0, -1.4])
+        self.assertEqual([(r['Match'], r['Bet']) for r in rows],
+                         [('Metz v Nantes', 'Metz +0.25'), ('Rennes v Lille', 'Rennes -0.25'),
+                          ('Brest v Lorient', 'Lorient +1.00'), ('Nice v Lens', 'Nice +0.50'),
+                          ('Nice v Lens', 'Nice +1.00')])
+        self.assertEqual([r['Result'] for r in rows], ['Not graded yet', 'Won', 'Won', 'Lost', 'Lost'])
+        self.assertEqual([r['Price move (points)'] for r in rows], [-1.1, -1.3, -2.0, -1.4, -1.2])
+        self.assertEqual([r['Counted match by match'] for r in rows],
+                         ['yes', 'no: the master bet this match', 'yes', 'yes', 'no: another line counts for this match'])
         self.assertEqual(rows[0]['Return if bet (units)'], 'not graded yet')
         self.assertNotIn('Old v Before', self.text('Weekly'))
 
     def test_the_guide_explains_the_new_words(self):
         words = {row['Word'] for row in table(self.book, 'Guide')[1]}
-        self.assertLessEqual({'Lucky trebles', 'Lucky multibet', 'Skipped (price moved)', 'Price move (points)'}, words)
+        self.assertLessEqual({'Lucky trebles', 'Lucky multibet', 'Skipped (price moved)', 'Price move (points)',
+                              'Match by match, offer by offer'}, words)
 
 
 class BeforeAnyTrebleTests(ReportCase):
     def test_nothing_yet_is_said_plainly(self):
         self.assertEqual(self.named('lucky_trebles'), 'Lucky trebles: no treble yet. Bet by bet: the Weekly sheet.')
-        self.assertEqual(self.named('skipped_picks'), 'No pick has been skipped for a price move yet. Pick by pick: '
-                                                      'the Weekly sheet.')
+        self.assertEqual(self.named('skipped_picks'), 'No pick has been skipped for a price move yet. Every skipped '
+                                                      'offer: the Weekly sheet.')
         _, rows = table_under(self.book, 'Weekly', 'Lucky_Picks trebles, bet by bet')
         self.assertEqual(rows[0]['First kickoff (EAT)'], 'No Lucky trebles yet since Mon 16 Nov 2026 12:00 EAT')
         self.assertNotIn('Lucky sets before the trebles', self.text('Weekly'))
