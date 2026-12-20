@@ -125,20 +125,15 @@
   "coverage": {
     "expected": 61,
     "floor": 0.8,
-    "low": true,
-    "message": "31 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-20 were recorded (51%; alarm under 80%).",
-    "recorded": 31,
-    "share": 0.5082,
-    "status": "LINE HISTORY COVERAGE LOW",
+    "low": false,
+    "message": "49 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-20 were recorded (80%; alarm under 80%).",
+    "recorded": 49,
+    "share": 0.8033,
+    "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-20T20:22:44Z",
+    "window_end_utc": "2026-12-20T20:48:59Z",
     "windows": 4,
     "windows_detail": [
-      {
-        "day": "2026-12-13",
-        "expected": 19,
-        "recorded": 1
-      },
       {
         "day": "2026-12-14",
         "expected": 12,
@@ -151,6 +146,11 @@
       },
       {
         "day": "2026-12-19",
+        "expected": 19,
+        "recorded": 19
+      },
+      {
+        "day": "2026-12-20",
         "expected": 19,
         "recorded": 19
       }
