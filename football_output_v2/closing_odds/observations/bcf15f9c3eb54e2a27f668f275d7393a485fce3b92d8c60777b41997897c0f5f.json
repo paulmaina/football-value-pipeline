@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "ADO Den Haag",
+    "home_team": "NEC Nijmegen",
+    "kickoff_utc": "2026-12-20T11:15:00+00:00",
+    "league": "Eredivisie",
+    "odds_event_id": "1641846070"
+  },
+  "observed_at_utc": "2026-12-20T11:09:07.066831+00:00",
+  "payload": {
+    "away_team": "ADO Den Haag",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-20T11:09:07Z",
+            "outcomes": [
+              {
+                "name": "NEC Nijmegen",
+                "price": 1.5291
+              },
+              {
+                "name": "ADO Den Haag",
+                "price": 5.71
+              },
+              {
+                "name": "Draw",
+                "price": 4.87
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-20T11:09:07Z",
+            "outcomes": [
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.0,
+                "price": 1.8403
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 1.0,
+                "price": 2.08
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-20T11:09:07Z",
+            "outcomes": [
+              {
+                "name": "NEC Nijmegen",
+                "point": -2.0,
+                "price": 3.46
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.75,
+                "price": 2.75
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.5,
+                "price": 2.36
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -1.25,
+                "price": 2.1
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -0.75,
+                "price": 1.6452
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -0.5,
+                "price": 1.5208
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": -0.25,
+                "price": 1.3704
+              },
+              {
+                "name": "NEC Nijmegen",
+                "point": 0.0,
+                "price": 1.2257
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 2.0,
+                "price": 1.3378
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 1.75,
+                "price": 1.4878
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 1.5,
+                "price": 1.6452
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 1.25,
+                "price": 1.813
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 0.75,
+                "price": 2.38
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 0.5,
+                "price": 2.67
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 0.25,
+                "price": 3.27
+              },
+              {
+                "name": "ADO Den Haag",
+                "point": 0.0,
+                "price": 4.56
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-20T11:09:07Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.5,
+                "price": 1.9804
+              },
+              {
+                "name": "Under",
+                "point": 3.5,
+                "price": 1.9009
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-20T11:15:00Z",
+    "home_team": "NEC Nijmegen",
+    "id": "1641846070",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_netherlands_eredivisie"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5291,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.6432660181156074,
+      "selection": "home",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.87,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.19307679925802937,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.71,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.16365718262636336,
+      "selection": "away",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8403,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.56,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.67,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.38,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.813,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6452,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4878,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3378,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.46,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.75,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.36,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6452,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5208,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3704,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2257,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9804,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.4892864753174199,
+      "selection": "over_3_5",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9009,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.51071352468258,
+      "selection": "under_3_5",
+      "updated_at_utc": "2026-12-20T11:09:07+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
