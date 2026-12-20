@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "411208a731426e288c3886f8a034a118559fe8e9c7b33999b92fb44eb261f9e1",
-  "training_as_of_utc": "2026-12-20T08:38:33.369372+00:00",
+  "training_as_of_utc": "2026-12-20T10:58:42.477632+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 155,
     "bbs_added_results": 5,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7970229438387022,
-    "audit_candidate_poisson_score": 0.7982564467247814,
-    "audit_gain": -0.001233502886079152,
-    "audit_gain_lower95": -0.00483613395379504,
+    "audit_baseline_poisson_score": 0.7970167601343281,
+    "audit_candidate_poisson_score": 0.7982521959976383,
+    "audit_gain": -0.001235435863310208,
+    "audit_gain_lower95": -0.00483676605857892,
     "audit_baseline_briers": [
-      0.5485792794317176,
-      0.15729329585662075,
-      0.20382013267399737,
-      0.23992190480822734
+      0.5485817786085213,
+      0.1572890339675085,
+      0.20381748640877398,
+      0.23992024701090656
     ],
     "audit_candidate_briers": [
-      0.551501239454627,
-      0.15618739200901066,
-      0.20447159030850892,
-      0.24098677033460617
+      0.5515040590165863,
+      0.15618389905151273,
+      0.20446955463331928,
+      0.2409855099944622
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-19",
   "fit_success": true,
-  "objective": 1869.705814978272,
-  "base": 0.14590526261311706,
-  "home_adv": 0.131560650182713,
-  "rho": -0.009967089617618321,
+  "objective": 1869.4431000362124,
+  "base": 0.14589517963623477,
+  "home_adv": 0.13157053315777725,
+  "rho": -0.009924677645901131,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -131,7 +131,7 @@
   "additional_event_odds_calls_used_before_this_league": 12,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 3,
+  "over_1_5_in_window_quote_fixtures": 2,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
@@ -150,8 +150,8 @@
       ],
       "asian_handicap_status": "QUOTES_AVAILABLE",
       "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     },
     {
       "fixture_id": "1641819768",
@@ -235,8 +235,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 5,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 2,
-    "ANCHORED_ALTERNATE": 3
+    "ANCHORED_ALTERNATE": 4,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

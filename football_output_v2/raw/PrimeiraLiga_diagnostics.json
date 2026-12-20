@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "df10a5686a751e77017ac9d2b5c76645c7cb6915669918eca75f9e2ab4149960",
-  "training_as_of_utc": "2026-12-20T08:38:51.627892+00:00",
+  "training_as_of_utc": "2026-12-20T10:59:04.304472+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8567655137385821,
-    "audit_candidate_poisson_score": 0.8515127049371375,
-    "audit_gain": 0.005252808801444631,
-    "audit_gain_lower95": -0.0032382963736843962,
+    "audit_baseline_poisson_score": 0.8567655137332315,
+    "audit_candidate_poisson_score": 0.8515127049341217,
+    "audit_gain": 0.0052528087991098316,
+    "audit_gain_lower95": -0.0032382963755920708,
     "audit_baseline_briers": [
-      0.5337055546544694,
-      0.18778022093408434,
-      0.23235142157261215,
-      0.25529453010563335
+      0.5337055546525363,
+      0.18778022093396907,
+      0.2323514215699264,
+      0.2552945301063624
     ],
     "audit_candidate_briers": [
-      0.537060321851982,
-      0.1870422728477692,
-      0.23076056316442986,
-      0.2531133537802611
+      0.537060321851629,
+      0.18704227284744765,
+      0.23076056316248011,
+      0.2531133537812072
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1474.8622263756745,
-  "base": 0.0970359126198266,
-  "home_adv": 0.17093601551581805,
+  "objective": 1474.654911377052,
+  "base": 0.09702679084800647,
+  "home_adv": 0.17094789341092415,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -128,7 +128,7 @@
       "away_best_score": 100.0
     }
   ],
-  "additional_event_odds_calls_used_before_this_league": 22,
+  "additional_event_odds_calls_used_before_this_league": 21,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 3,

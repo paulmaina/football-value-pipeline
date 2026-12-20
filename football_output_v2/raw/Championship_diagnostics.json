@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "ffdc6fe6a8a533aa79a5597c25a3372d831d51b0593ad286f6f8d8d56207d496",
-  "training_as_of_utc": "2026-12-20T08:39:00.262705+00:00",
+  "training_as_of_utc": "2026-12-20T10:59:14.007785+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9617195666084984,
-    "audit_candidate_poisson_score": 0.9403760619810942,
-    "audit_gain": 0.021343504627404197,
-    "audit_gain_lower95": 0.01387345823096382,
+    "audit_baseline_poisson_score": 0.9617137447944538,
+    "audit_candidate_poisson_score": 0.9403727160262919,
+    "audit_gain": 0.021341028768161907,
+    "audit_gain_lower95": 0.013870872328266814,
     "audit_baseline_briers": [
-      0.6721641117279107,
-      0.19091934073261646,
-      0.23334504880298984,
-      0.25803523814582413
+      0.6721655585366217,
+      0.19091742732425115,
+      0.23334248024508317,
+      0.25803422640200974
     ],
     "audit_candidate_briers": [
-      0.6612312284222267,
-      0.18784958643788766,
-      0.22786880513709715,
-      0.25362332433726736
+      0.661232169741251,
+      0.18784812828592173,
+      0.227867089766231,
+      0.25362274928718015
     ],
     "audit_brier_order": [
       "1x2",
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 2763.471029994168,
-  "base": 0.1189476472960928,
-  "home_adv": 0.23051825628052694,
-  "rho": -0.01589178618131842,
+  "objective": 2763.0824816296513,
+  "base": 0.11916616267046906,
+  "home_adv": 0.23049776309489345,
+  "rho": -0.015922352139599475,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -111,7 +111,7 @@
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 28,
+  "additional_event_odds_calls_used_before_this_league": 26,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
