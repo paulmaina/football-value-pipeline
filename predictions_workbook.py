@@ -672,7 +672,8 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
         columns = ['Bet', *(name for name, _, _ in LUCKY_BET_FIELDS), 'Score (market no-loss)', 'Draw group',
                    'Heads-up', *sets]
         kinds = ['text', *(kind for _, _, kind in LUCKY_BET_FIELDS), 'pct', 'text', 'wrap', *['wrap' for _ in sets]]
-        table = s.table(4, columns, lucky_bet_rows(files), kinds, freeze_columns=4, empty=empty,
+        # the bet and the whole match stay in view: frozen through Away (Paul, 20 Dec 2026; was through Home)
+        table = s.table(4, columns, lucky_bet_rows(files), kinds, freeze_columns=columns.index('Away') + 1, empty=empty,
                         widths={'Bet': 10, 'Market to bet': 26, 'Score (market no-loss)': 12, 'Draw group': 15,
                                 'Heads-up': 60, **dict(zip(sets, (24, 44)))})
         if sets and not files.lucky.empty:
