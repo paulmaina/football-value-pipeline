@@ -183523,13 +183523,25 @@
     "chance_of_positive_return": "0.6776977528140857",
     "closing": {
       "1xbet": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "bet365": {
-        "status": "PENDING_KICKOFF"
+        "status": "MISSING_VALID_PRE_KICKOFF_QUOTE"
       },
       "pinnacle": {
-        "status": "PENDING_KICKOFF"
+        "bookmaker": "pinnacle",
+        "decimal_odds": 1.2364,
+        "devig_method": "split_settlement_fair_probability_unavailable",
+        "fair_close_ev": null,
+        "fair_probability": null,
+        "observation_sha256": "2e25d508f31d5e1ce954d9022dc0e6a56a036ea3505b127e00b8b2cbca0a8b10",
+        "observed_at_utc": "2026-12-20T15:24:47.307780+00:00",
+        "offered_price_clv": -0.008249757360077603,
+        "official_close_verified": false,
+        "seconds_before_kickoff": 312.69222,
+        "selection": "Asian Handicap Away +1.00",
+        "status": "OBSERVED_NEAR_CLOSE",
+        "updated_at_utc": "2026-12-20T15:24:47+00:00"
       }
     },
     "corrected_cagey_score": "0.2577500159755844",
