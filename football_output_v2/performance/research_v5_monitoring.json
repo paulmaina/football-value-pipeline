@@ -1,32 +1,32 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 277,
+      "matches_scored": 279,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0024767975914057358,
+    "d_pow2_minus_d_log_loss": 0.0024673899421193157,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 385,
-      "domestic_records": 3176,
+      "domestic_fixtures": 386,
+      "domestic_records": 3210,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 78
+      "runs": 79
     },
     "graded_fallbacks": 0,
     "interval_95": [
       -0.00021828885519625934,
-      0.005582317919589004
+      0.005531563335490006
     ],
     "log_loss": {
-      "D": 0.9080432672371724,
-      "D_pow2": 0.9105200648285781
+      "D": 0.9072651320926178,
+      "D_pow2": 0.9097325220347372
     },
-    "matches": 277,
+    "matches": 279,
     "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
     "triggered": false,
     "weeks": 5
@@ -120,9 +120,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.6,
-      "fixtures": 49,
+      "fixtures": 50,
       "graded": 45,
-      "picks": 66,
+      "picks": 67,
       "v4_predicted_home_win": 0.5583534901398159,
       "v5_predicted_home_win": 0.5662835244907473
     },
@@ -145,9 +145,9 @@
       },
       "Super Lig": {
         "actual_home_win": 0.7368421052631579,
-        "fixtures": 22,
+        "fixtures": 23,
         "graded": 19,
-        "picks": 31,
+        "picks": 32,
         "v4_predicted_home_win": 0.5814683252838077,
         "v5_predicted_home_win": 0.5934870956908608
       }
@@ -684,8 +684,8 @@
           "Asian Handicap Home +1.00"
         ],
         "picks": 1,
-        "v4_p_home": 0.42839214798979,
-        "v5_p_home": 0.3703142426572652
+        "v4_p_home": 0.42838310857804407,
+        "v5_p_home": 0.3703053090130109
       },
       {
         "fixture": "Genclerbirligi SK v Eyupspor",
@@ -755,6 +755,19 @@
         "v5_p_home": 0.6222382154000983
       },
       {
+        "fixture": "Samsunspor v Gazişehir Gaziantep",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-20T13:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.5473709127018122,
+        "v5_p_home": 0.4821077626189386
+      },
+      {
         "fixture": "Samsunspor v Genclerbirligi SK",
         "graded": true,
         "home_won": true,
@@ -816,24 +829,24 @@
   },
   "rollback": {
     "coverage": {
-      "matches_scored": 330,
+      "matches_scored": 332,
       "no_in_scope_ah_offer": 5,
       "offer_excluded:older than 24h before kickoff": 16,
       "offer_out_of_scope:pinnacle draw_no_bet": 4
     },
     "eligible": true,
     "interval_95": [
-      -0.006499393076054037,
-      0.01127006593533246
+      -0.006567104896544757,
+      0.011120852342810527
     ],
     "log_loss": {
-      "v4": 0.9351125544097959,
-      "v5": 0.9373509413720296
+      "v4": 0.9345335698570569,
+      "v5": 0.9366843419479327
     },
-    "matches": 330,
+    "matches": 332,
     "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
     "triggered": false,
-    "v5_minus_v4_log_loss": 0.0022383869622335678,
+    "v5_minus_v4_log_loss": 0.002150772090875937,
     "weeks": 5
   },
   "ucl_live_check": {
