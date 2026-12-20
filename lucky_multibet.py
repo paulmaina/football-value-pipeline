@@ -24,6 +24,9 @@ NO_LOSS = ('WON', 'HALF_WON', 'REFUNDED')
 VOID_AFTER = timedelta(hours=24)
 SETTLED, WAITING, TOO_LATE = 'settled', 'waiting for results', 'a pick was archived too late to count'
 TABLE_SETS = 20  # the weekly report lists this many sets, newest first; the totals count them all
+# What each bet keeps of its legs, so the performance workbook can show which picks make up each treble.
+BET_PICK_FIELDS = ('kickoff_utc', 'league', 'home_team', 'away_team', 'market', 'offered_decimal_odds',
+                   'result_status')
 
 
 def _number(value: Any) -> Optional[float]:
@@ -99,7 +102,8 @@ def totals(entries: Sequence[Mapping]) -> dict:
 
 def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
     """One entry per Lucky bet (lucky-picks-v9's trebles, a short set's last bet a double or a single): the legs of a
-    set that share lucky_bet, oldest set first. Rows without a bet (drawn before v9) are left out."""
+    set that share lucky_bet, oldest set first, with the set's run, its first kickoff and its legs (BET_PICK_FIELDS)
+    for the performance workbook. Rows without a bet (drawn before v9) are left out."""
     grouped: Dict[tuple, List[Mapping]] = {}
     for row in rows:
         start, bet = row.get('lucky_set_start_utc'), _number(row.get('lucky_bet'))
@@ -111,8 +115,10 @@ def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
         wanted = int(_number(legs[0].get('lucky_bet_legs')) or len(legs))
         state = (TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED)
         entry = {'set_start_utc': start, 'bet': bet, 'legs': wanted, 'state': state,
+                 'run_generated_utc': legs[0].get('snapshot_generated_utc'),
+                 'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs),
                  'graded_legs': sum(s is not None for s in statuses), 'no_loss': None, 'combined_odds': None,
-                 'return': None}
+                 'return': None, 'picks': [{k: r.get(k) for k in BET_PICK_FIELDS} for r in legs]}
         if state == SETTLED:
             entry.update(no_loss=all(s in NO_LOSS for s in statuses),
                          combined_odds=math.prod(1.0 if s == 'REFUNDED' else p for s, p in zip(statuses, prices)),

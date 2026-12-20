@@ -8,6 +8,13 @@ study. Two lists, Asian handicap picks only:
   master   performance/price_edge_v27/master_shortlist_picks.csv   (the live master's graded picks)
   lucky    performance/price_edge_v27/lucky_picks_picks.csv
 
+Beside them, the picks the price-drift skip left out (since 19 Dec 2026), graded by the review the same way:
+
+  skipped  performance/price_edge_v27/master_drift_skipped_picks.csv   (price_drift_review.py)
+
+Lucky_Picks are bet as trebles since 19 Dec 2026 (lucky-picks-v9): the workbook shows each treble from the review's
+Lucky section (lucky_multibet.bets); sets drawn before then stay readable as one multibet each.
+
 Closing-line value is the CLV scoreboard's raw basis (price taken / Pinnacle's closing price - 1). Its per-pick file
 leaves out picks inside a locked holdout, so those are counted in totals only, as everywhere else: the review tags the
 picks this workbook shows (tag_closing_groups) and the scoreboard writes their totals beside its other groups.
@@ -34,6 +41,7 @@ NAMES = {'master': 'Master', 'lucky': 'Lucky_Picks'}
 MASTER_FILES = {'previous': 'master_shortlist_picks.csv', 'new': 'master_shortlist_picks.csv',
                 'strong': 'master_shortlist_strong_picks.csv', 'old': 'master_shortlist_old_picks.csv'}
 LUCKY_FILE = 'lucky_picks_picks.csv'
+SKIPPED = 'skipped'  # the price-drift skip's left-out picks (price_drift_review.GRADED_FILE); not one of LISTS
 # The release switches; None reads the pipeline's own (master_shortlist.CONFIG, team_research.RESEARCH_CONFIG).
 MASTER_CONFIG: Optional[Path] = None
 RESEARCH_CONFIG: Optional[Path] = None
@@ -125,6 +133,9 @@ def live_list(root: Path) -> str:
 
 
 def graded_file(root: Path, which: str) -> Path:
+    if which == SKIPPED:
+        from price_drift_review import GRADED_FILE
+        return Path(root) / 'performance' / TRACKING / GRADED_FILE
     name = LUCKY_FILE if which == 'lucky' else MASTER_FILES[live_list(root)]
     return Path(root) / 'performance' / TRACKING / name
 
@@ -258,7 +269,8 @@ def _first(row: Mapping, columns: Iterable[str]) -> Optional[float]:
 
 
 def picks(root: Path, which: str, start: Optional[datetime], closes: Optional[dict] = None) -> List[dict]:
-    """One display record per graded-file row of a list that the workbook shows, in kickoff order."""
+    """One display record per graded-file row of a list that the workbook shows (or of the skipped picks, SKIPPED), in
+    kickoff order."""
     from asian_handicap import parse_label
     closes = pick_closes(root) if closes is None else closes
     columns = (('lucky_score', 'ranking_no_loss_probability') if which == 'lucky' else
@@ -281,7 +293,11 @@ def picks(root: Path, which: str, start: Optional[datetime], closes: Optional[di
             'tier': _text(row.get('new_master_tier')), 'draw_group': _text(row.get('lucky_draw_group')),
             'heads_up': _text(row.get('heads_up_direction')), 'score': _text(row.get('final_score'), '') or None,
             'status': status if profit is not None else 'NOT_GRADED' if status in RESULTS else status, 'profit': profit,
-            'raw_clv': NOT_GRADED.lower() if profit is None else closes.get((which, *offer), TOTALS_ONLY)})
+            'raw_clv': NOT_GRADED.lower() if profit is None else closes.get((which, *offer), TOTALS_ONLY),
+            # The price-drift skip (since 19 Dec 2026): the offer's move in points (negative: against the bet) and
+            # whether its run made the master under the skip.
+            'move': xb.number(row.get('new_master_price_move_points')),
+            'under_skip': xb.number(row.get('new_master_price_drift_limit')) is not None})
     return sorted(out, key=lambda p: (p['fixture'][3] or '9999', p['match'], p['bet']))
 
 
@@ -388,19 +404,86 @@ def loss_reason(margin: Optional[int]) -> str:
 # --- the Lucky multibet ---------------------------------------------------------------------------------------------
 
 def multibet(root: Path, start: Optional[datetime]) -> dict:
-    """The weekly review's Lucky multibet section (lucky_multibet.py) for the sets this workbook tracks, with the running
-    totals and totals counted over those sets only."""
+    """The weekly review's Lucky multibet section (lucky_multibet.py) for the sets this workbook tracks that were drawn
+    before the trebles (lucky-picks-v9 sets are bet as trebles: trebles()), with the running totals and totals counted
+    over those sets only."""
     import lucky_multibet
     info = load(root, TRACKING / 'summary.json').get(lucky_multibet.KEY) or {}
+    dealt = {e.get('set_start_utc') for e in info.get('bets') or []}
     entries, multi, singles = [], 0.0, 0.0
     for e in info.get('sets') or []:
         made = xb.parse_utc(e.get('run_generated_utc'))
-        if start is None or made is None or made < start:
+        if start is None or made is None or made < start or e.get('set_start_utc') in dealt:
             continue
         multi, singles = multi + (e.get('multibet_return') or 0.0), singles + (e.get('singles_return') or 0.0)
         entries.append({**e, 'multibet_running': multi, 'singles_running': singles})
     found = {'sets': entries, 'totals': lucky_multibet.totals(entries)}
     return {**found, 'line': lucky_multibet.headline(found) if entries else 'Lucky multibet: no set yet.'}
+
+
+def trebles(root: Path, start: Optional[datetime]) -> dict:
+    """The weekly review's Lucky trebles (lucky_multibet.bets: each lucky-picks-v9 set dealt into trebles, a short
+    set's last bet a double or a single) for the sets this workbook tracks, oldest first, with the running total and
+    totals counted over those bets only."""
+    import lucky_multibet
+    info = load(root, TRACKING / 'summary.json').get(lucky_multibet.KEY) or {}
+    runs = {e.get('set_start_utc'): e.get('run_generated_utc') for e in info.get('sets') or []}
+    entries, running = [], 0.0
+    for e in info.get('bets') or []:
+        made = xb.parse_utc(e.get('run_generated_utc') or runs.get(e.get('set_start_utc')))
+        if start is None or made is None or made < start:
+            continue
+        running += e.get('return') or 0.0
+        entries.append({**e, 'running': running})
+    found = {'bets': entries, 'bet_totals': lucky_multibet.bet_totals(entries)}
+    return {**found, 'line': lucky_multibet.bet_headline(found) if entries else 'Lucky trebles: no treble yet.'}
+
+
+def bet_name(legs: int) -> str:
+    return {1: 'Single', 2: 'Double', 3: 'Treble'}.get(legs, f'{legs}-fold')
+
+
+def bet_legs(entry: Mapping) -> str:
+    """The picks of one Lucky bet, one per line: 'Celta Vigo +1.00 @ 1.45 (Celta Vigo v Getafe): Won'."""
+    from asian_handicap import parse_label
+    out = []
+    for leg in entry.get('picks') or []:
+        home, away = _text(leg.get('home_team')), _text(leg.get('away_team'))
+        parsed = parse_label(leg.get('market'))
+        bet = bet_text(home, away, *parsed) if parsed is not None else _text(leg.get('market'))
+        price = xb.number(leg.get('offered_decimal_odds'))
+        out.append(f"{bet}{'' if price is None else f' @ {price:.2f}'} ({home} v {away}): "
+                   f"{outcome(str(leg.get('result_status') or ''))}")
+    return '\n'.join(out) or 'not recorded'
+
+
+# --- the price-drift skip -------------------------------------------------------------------------------------------
+
+def skipped(root: Path, start: Optional[datetime]) -> List[dict]:
+    """The picks the price-drift skip left out (price_drift_review.py) that the workbook's period covers, as display
+    records like picks(), newest kickoff first."""
+    rows = picks(root, SKIPPED, start, closes={})
+    return sorted(rows, key=lambda p: p['fixture'][3], reverse=True)
+
+
+def skipped_line(found: Sequence[dict], master: Sequence[dict]) -> str:
+    """One line: how the skipped picks did, beside the master's picks of runs made under the skip."""
+    if not found:
+        return 'No pick has been skipped for a price move yet.'
+    st, kept = stats(found), stats([p for p in master if p['under_skip']])
+    text = f"{st['picks']} pick{'' if st['picks'] == 1 else 's'} skipped because the price moved against the bet. "
+    if st['graded']:
+        text += (f"{st['graded']} graded: {st['won']} won, {st['refunded']} refunded, {st['lost']} lost "
+                 f"(no-loss rate {st['no_loss']:.1%}); {st['units']:+.2f} units at 1 unit each "
+                 f"({st['per_bet']:+.1%} per bet).")
+    else:
+        text += 'None graded yet.'
+    if st['waiting']:
+        text += f" {st['waiting']} waiting for a result."
+    if kept['graded']:
+        text += (f" The master's own picks over the same runs: no-loss rate {kept['no_loss']:.1%}, "
+                 f"{kept['per_bet']:+.1%} per bet over {kept['graded']} graded.")
+    return text
 
 
 # --- review flags --------------------------------------------------------------------------------------------------

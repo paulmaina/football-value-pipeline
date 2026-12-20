@@ -297,5 +297,94 @@ class TrebleReportTest(unittest.TestCase):
         self.assertNotIn('bets', lm.review(plain, self.CLOCK))
 
 
+    def test_each_bet_keeps_its_run_first_kickoff_and_legs_for_the_workbook(self):
+        start = '2026-12-19T06:00:00+00:00'
+        rows = [{**leg(start, 1, 2, 'WON'), 'snapshot_generated_utc': start, 'home_team': 'A', 'away_team': 'B',
+                 'market': 'Asian Handicap Home +0.50', 'kickoff_utc': '2026-12-20T17:00:00+00:00'},
+                {**leg(start, 1, 2, 'LOST'), 'snapshot_generated_utc': start, 'home_team': 'C', 'away_team': 'D',
+                 'market': 'Asian Handicap Away +1.00'}]
+        bet = lm.bets(rows, self.CLOCK)[0]
+        self.assertEqual((bet['run_generated_utc'], bet['first_kickoff_utc']), (start, '2026-12-20T15:00:00+00:00'))
+        self.assertEqual([(p['home_team'], p['market'], p['result_status']) for p in bet['picks']],
+                         [('A', 'Asian Handicap Home +0.50', 'WON'), ('C', 'Asian Handicap Away +1.00', 'LOST')])
+        self.assertEqual(set(bet['picks'][0]), set(lm.BET_PICK_FIELDS))
+
+
+def master_row(generated, match, market, decision='NOT_SELECTED', reason=mr.PRICE_DRIFT_REASON, **extra):
+    """One archived master row (every nominated offer is listed) of the run generated at `generated`."""
+    return {'snapshot_generated_utc': generated, 'league': 'Ligue 1', 'home_team': f'Home {match}',
+            'away_team': f'Away {match}', 'kickoff_utc': '2026-12-21T19:00:00+00:00', 'market': market,
+            'new_master_decision': decision, 'new_master_reason': reason, **extra}
+
+
+class DriftSkipReviewTest(unittest.TestCase):
+    """The picks the price-drift skip left out, graded beside the master's picks (report only)."""
+    EARLY, LATE = '2026-12-19T09:00:00+00:00', '2026-12-20T09:00:00+00:00'
+    PLUS = 'Asian Handicap Home +0.50'
+
+    def test_one_skipped_pick_per_match_and_line_from_the_newest_run_and_never_a_bet_the_master_took(self):
+        import price_drift_review as pdr
+        rows = [master_row(self.EARLY, 1, self.PLUS, offered_decimal_odds=1.40),
+                master_row(self.LATE, 1, self.PLUS, offered_decimal_odds=1.36),  # newer: this one counts
+                master_row(self.EARLY, 1, 'Asian Handicap Away +1.00'),  # another line on the match: its own
+                master_row(self.EARLY, 2, self.PLUS),  # skipped first, then picked: the master's pick already
+                master_row(self.LATE, 2, self.PLUS, decision='SHORTLISTED', reason='step 1'),
+                master_row(self.LATE, 3, self.PLUS, reason='not nominated by either list'),  # another reason
+                master_row(self.LATE, 4, self.PLUS, decision='SHORTLISTED', reason='step 1')]
+        frozen = pdr.frozen_rows(rows)
+        self.assertEqual(sorted((r['home_team'], r['market']) for r in frozen),
+                         [('Home 1', 'Asian Handicap Away +1.00'), ('Home 1', self.PLUS)])
+        newest = next(r for r in frozen if r['market'] == self.PLUS)
+        self.assertEqual((newest['snapshot_generated_utc'], newest['offered_decimal_odds']), (self.LATE, 1.36))
+
+    def test_figures_beside_the_masters_picks_of_runs_under_the_skip_and_the_weekly_report(self):
+        import price_drift_review as pdr
+        import price_edge_tracking as pet
+        skipped = pd.DataFrame([
+            {'result_status': 'LOST', 'unit_profit': -1.0, 'ranking_no_loss_probability': 0.80,
+             mr.PRICE_MOVE_COLUMN: -1.5},
+            {'result_status': 'WON', 'unit_profit': 0.4, 'ranking_no_loss_probability': 0.78,
+             mr.PRICE_MOVE_COLUMN: -2.5},
+            {'result_status': 'PENDING_KICKOFF_OR_FINAL_SCORE', 'unit_profit': None,
+             'ranking_no_loss_probability': 0.77, mr.PRICE_MOVE_COLUMN: -1.0}])
+        master = pd.DataFrame([
+            {'result_status': 'WON', 'unit_profit': 0.3, 'ranking_no_loss_probability': 0.85,
+             mr.PRICE_DRIFT_COLUMN: 1.0},
+            {'result_status': 'LOST', 'unit_profit': -1.0, 'ranking_no_loss_probability': 0.85,
+             mr.PRICE_DRIFT_COLUMN: None}])  # a run before the skip: left out
+        info = pdr.review(skipped, master)
+        self.assertEqual((info['skipped']['picks'], info['skipped']['graded'], info['skipped']['waiting']), (3, 2, 1))
+        self.assertAlmostEqual(info['skipped']['no_loss_rate'], 0.5)
+        self.assertAlmostEqual(info['skipped']['return_per_bet'], -0.3)
+        self.assertAlmostEqual(info['skipped']['mean_move_points'], -5.0 / 3)
+        self.assertEqual((info['master_picks']['picks'], info['master_picks']['no_loss_rate']), (1, 1.0))
+        self.assertFalse(info['automatic_production_change'])
+        text = pet.report({**self.summary(), pdr.KEY: info})
+        self.assertIn('## Master picks skipped for price drift (since 19 Dec 2026; report only)', text)
+        self.assertIn('| skipped for price drift | 3 | 2 | 1 | 50.0% |', text)
+        none = pdr.review(pd.DataFrame(), pd.DataFrame())
+        self.assertEqual((none['skipped']['picks'], none['skipped']['waiting']), (0, 0))
+        self.assertNotIn('skipped for price drift', pet.report({**self.summary(), pdr.KEY: none}))
+        self.assertEqual(pdr.lines({}), [])
+
+    @staticmethod
+    def summary():
+        import json
+        from pathlib import Path
+        import pinned_runs
+        frozen = pinned_runs.fixture(Path(__file__).resolve().parents[1] / 'tests' / 'fixtures' /
+                                     'price_edge_summary_2026-12-13.json')
+        return json.loads(frozen.read_text(encoding='utf-8'))
+
+    def test_the_weekly_review_writes_the_skipped_picks_file(self):
+        import tempfile
+        from pathlib import Path
+        import price_drift_review as pdr
+        import price_edge_tracking as pet
+        with tempfile.TemporaryDirectory() as tmp:
+            summary = pet.review(Path(tmp), [], [], pd.Timestamp('2026-12-21T12:00:00Z'))
+            self.assertTrue((Path(tmp) / pet.OUTPUT_DIR / pdr.GRADED_FILE).exists())
+        self.assertEqual(summary[pdr.KEY]['skipped']['picks'], 0)
+
 if __name__ == '__main__':
     unittest.main()
