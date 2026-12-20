@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "TSG Hoffenheim",
+    "home_team": "Union Berlin",
+    "kickoff_utc": "2026-12-20T16:30:00+00:00",
+    "league": "Bundesliga",
+    "odds_event_id": "1641837530"
+  },
+  "observed_at_utc": "2026-12-20T16:24:09.019846+00:00",
+  "payload": {
+    "away_team": "TSG Hoffenheim",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-20T16:24:09Z",
+            "outcomes": [
+              {
+                "name": "Union Berlin",
+                "price": 4.64
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "price": 1.6944
+              },
+              {
+                "name": "Draw",
+                "price": 4.52
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-20T16:24:09Z",
+            "outcomes": [
+              {
+                "name": "Union Berlin",
+                "point": 0.75,
+                "price": 2.07
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -0.75,
+                "price": 1.8621
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-20T16:24:09Z",
+            "outcomes": [
+              {
+                "name": "Union Berlin",
+                "point": -0.25,
+                "price": 4.1
+              },
+              {
+                "name": "Union Berlin",
+                "point": 0.0,
+                "price": 3.63
+              },
+              {
+                "name": "Union Berlin",
+                "point": 0.25,
+                "price": 2.75
+              },
+              {
+                "name": "Union Berlin",
+                "point": 0.5,
+                "price": 2.31
+              },
+              {
+                "name": "Union Berlin",
+                "point": 1.0,
+                "price": 1.8065
+              },
+              {
+                "name": "Union Berlin",
+                "point": 1.25,
+                "price": 1.641
+              },
+              {
+                "name": "Union Berlin",
+                "point": 1.5,
+                "price": 1.5208
+              },
+              {
+                "name": "Union Berlin",
+                "point": 1.75,
+                "price": 1.3922
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": 0.25,
+                "price": 1.2717
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": 0.0,
+                "price": 1.3236
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -0.25,
+                "price": 1.5051
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -0.5,
+                "price": 1.6849
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -1.0,
+                "price": 2.11
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -1.25,
+                "price": 2.4
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -1.5,
+                "price": 2.67
+              },
+              {
+                "name": "TSG Hoffenheim",
+                "point": -1.75,
+                "price": 3.19
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-20T16:24:09Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.5,
+                "price": 2.0
+              },
+              {
+                "name": "Under",
+                "point": 3.5,
+                "price": 1.8696
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-20T16:30:00Z",
+    "home_team": "Union Berlin",
+    "id": "1641837530",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_germany_bundesliga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.64,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.20642859422103824,
+      "selection": "home",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.52,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.21206494095288023,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6944,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5815064648260816,
+      "selection": "away",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8621,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.07,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.67,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.4,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.11,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5051,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3236,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2717,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.63,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.75,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.31,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8065,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.641,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5208,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3922,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.48227400296357825,
+      "selection": "over_3_5",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5177259970364217,
+      "selection": "under_3_5",
+      "updated_at_utc": "2026-12-20T16:24:09+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
