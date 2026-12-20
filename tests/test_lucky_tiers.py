@@ -521,6 +521,22 @@ class WorkbookTest(unittest.TestCase):
         self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))
         self.assertTrue(any('Only 2 of 9: no other master pick qualified' in c for c in cells))
 
+    def test_v9_freezes_through_the_away_column(self):
+        import excel_book as xb
+        import openpyxl
+        import predictions_workbook as pw
+        with tempfile.TemporaryDirectory() as tmp:
+            lp.write(pd.DataFrame([both(1, 1, cagey=0.81), backed(2, 2)]), tmp, CLOCK)
+            book = xb.Book()
+            pw.lucky_tab(book, mock.Mock(lucky=pd.read_csv(Path(tmp) / lp.FILE)), 'r')
+            path = Path(tmp) / 'book.xlsx'
+            book.save(path)
+            sheet = openpyxl.load_workbook(path)['Lucky_Picks']
+        # Paul, 20 Dec 2026: the header row and Bet, Kickoff, League, Home and Away stay in view (was through Home)
+        self.assertEqual([sheet.cell(4, c).value for c in range(1, 6)],
+                         ['Bet', 'Kickoff (UTC)', 'League', 'Home', 'Away'])
+        self.assertEqual(sheet.freeze_panes, 'F5')
+
     def test_a_run_drawn_under_v5_keeps_its_tab(self):
         with mock.patch.object(lp, 'load_config', return_value={**lp.load_config(), 'live': V5}):
             (headers, _), cells = self.tab([both(1, 1), backed(2, 2)])
