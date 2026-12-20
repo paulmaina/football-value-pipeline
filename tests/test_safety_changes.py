@@ -151,8 +151,9 @@ class LuckyRuleTest(unittest.TestCase):
         return lp.draw(pd.DataFrame(rows), CLOCK, self.config, rule=rule, run_seed=SEED).to_dict('records')
 
     def test_v9_follows_v8_and_draws_in_sets(self):
-        # live 19-20 Dec 2026; lucky-picks-v10 (the odds cap) is v9 with a lower odds window
-        self.assertEqual(lp.tiered_versions(self.config)[-3:-1], [V8, V9])
+        # live 19-20 Dec 2026; lucky-picks-v10 (the odds cap) is v9 with a lower odds window, v11 v10 with home picks
+        # moving up
+        self.assertEqual(lp.tiered_versions(self.config)[-4:-2], [V8, V9])
         self.assertTrue(lp.in_sets(V9, self.config))
         v9, v8 = self.v9['tiers'], lp.tiered_config(self.config, V8)['tiers']
         self.assertEqual((v9['picks'], v8['picks']), (9, 6))

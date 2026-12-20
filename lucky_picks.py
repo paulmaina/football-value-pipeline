@@ -68,7 +68,18 @@ away pick keeps its place and away picks fill whatever home picks leave. The mas
 (master_shortlist_config.json home_preference) already chooses each master pick's side; this applies the same rule
 to Lucky's own choices.
 
-Odds cap (Paul, 20 Dec 2026; docs/plan.md Decisions, "Odds capped at 1.50"): `lucky-picks-v10`, the live rule, is v9
+Home picks move up (Paul, 20 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: home picks move up"): `lucky-picks-v11`,
+the live rule, is v10 below with one change. A home-side pick in one of the tier and line groups (not "Research-backed",
+not "Fill") is drawn in the earliest of those groups, in draw order, whose weakest away-side pick scores at most the
+config's tiers.home_groups.max_no_loss_behind (0.02) above it (moved_up); otherwise it stays in its own group. Under v8
+to v10 the home preference only reordered picks inside one group, so a full early group (for example nine places
+filled by "Research-backed" and "Tier 1 plus") never reached a home pick further down, however safe. The pick keeps
+its own tier and line group (lucky_tier, lucky_line_group); lucky_draw_group is the group it is drawn in. Away picks
+never move, "Research-backed" stays first and "Fill" last, and the draw inside each group, the weights, the home
+preference inside a group, the sets, the seed and the trebles are v10's. Switching live from v10 to v11 starts a new
+set at the next run.
+
+Odds cap (Paul, 20 Dec 2026; docs/plan.md Decisions, "Odds capped at 1.50"): `lucky-picks-v10`, live 20 Dec 2026, is v9
 below with the odds window above 1.20 and at most 1.50 (tiers.odds_cap), which also holds the master's own picks
 (under v4-v9 the window applied to the top-up only, as the master had the same one); a set's pick whose price leaves
 it is replaced before the lock (lucky_sets.py). Everything else is v9's.
@@ -125,7 +136,8 @@ HOME = 'home_margin'  # in the tiers of a lucky-picks-v8 or v9 rule only (tiered
 SAFETY = 'safety_rule'  # in the tiers of a lucky-picks-v9 rule only (tiered_config): tiers.safety's settings
 RESEARCH_BACKED, FILL = 'Research-backed', 'Fill'  # lucky-picks-v9's draw groups beside the tier and line groups
 SAFETY_COLUMNS = ['lucky_price_move_points', 'lucky_bet', 'lucky_bet_legs']  # after LINE_COLUMNS, since v9
-CAP = 'odds_capped'  # in the tiers of a lucky-picks-v10 rule only (tiered_config): the window holds the master's picks too
+CAP = 'odds_capped'  # in the tiers of a lucky-picks-v10 or v11 rule only (tiered_config): the window holds the master's picks too
+HOME_UP = 'home_moves_up'  # in the tiers of a lucky-picks-v11 rule only (tiered_config): tiers.home_groups' margin
 TOLERANCE = 1e-9
 
 
@@ -212,6 +224,14 @@ def load_config(path: Optional[Path] = None) -> dict:
             low, high = cap.get('min_odds_exclusive'), cap.get('max_odds_inclusive')
             if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (low, high)) or not 1 <= low < high:
                 raise ValueError('The Lucky_Picks odds cap must be odds with min_odds_exclusive below max_odds_inclusive')
+        up = tiers.get('home_groups')
+        if up is not None:
+            if cap is None or not up.get('version') or up['version'] in (
+                    *taken, order['version'], sets['version'], home['version'], safety['version'], cap['version']):
+                raise ValueError('The Lucky_Picks home picks moving up need their own version beside the odds cap')
+            margin = up.get('max_no_loss_behind')
+            if isinstance(margin, bool) or not isinstance(margin, (int, float)) or not 0 <= float(margin) < 1:
+                raise ValueError('The Lucky_Picks home picks moving up need a no-loss margin from 0 to below 1')
     if config.get('live') not in (None, (ah_only or {}).get('version'), *tiered_versions(config)):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
@@ -248,11 +268,11 @@ def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str])
 
 
 def tiered_versions(config: Mapping) -> List[str]:
-    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v10."""
+    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v11."""
     tiers = config.get('tiers') or {}
     parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {},
              tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}, tiers.get('safety') or {},
-             tiers.get('odds_cap') or {})
+             tiers.get('odds_cap') or {}, tiers.get('home_groups') or {})
     return [part['version'] for part in parts if part.get('version')]
 
 
@@ -262,17 +282,19 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     floor for lucky-picks-v6; lucky-picks-v7 is v6 with the settings of tiers.lucky_set (SET); lucky-picks-v8 is v7
     with tiers.home_preference's margin (HOME); lucky-picks-v9 is v8 with tiers.safety's picks, draw order and
     settings (SAFETY); lucky-picks-v10 is v9 with tiers.odds_cap's window, which then holds the master's picks too
-    (CAP); None for any other rule."""
+    (CAP); lucky-picks-v11 is v10 with tiers.home_groups' margin for home picks moving up a group (HOME_UP); None for
+    any other rule."""
     tiers = config.get('tiers') or {}
     floor, order = tiers.get('outside_floor') or {}, tiers.get('line_order') or {}
     sets, home = tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}
     safety, cap = tiers.get('safety') or {}, tiers.get('odds_cap') or {}
+    up = tiers.get('home_groups') or {}
     if rule is None or rule not in tiered_versions(config):
         return None
     plain = {k: v for k, v in tiers.items()
-             if k not in ('outside_floor', 'line_order', 'lucky_set', 'home_preference', 'safety', 'odds_cap', FLOOR,
-                          ORDER, SET, HOME, SAFETY, CAP)}
-    later = (sets.get('version'), home.get('version'), safety.get('version'), cap.get('version'))
+             if k not in ('outside_floor', 'line_order', 'lucky_set', 'home_preference', 'safety', 'odds_cap',
+                          'home_groups', FLOOR, ORDER, SET, HOME, SAFETY, CAP, HOME_UP)}
+    later = (sets.get('version'), home.get('version'), safety.get('version'), cap.get('version'), up.get('version'))
     if rule in (floor.get('version'), order.get('version'), *later) and floor:
         plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
     if rule in (order.get('version'), *later) and order:
@@ -280,26 +302,29 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     if rule in later and sets:
         plain.update({'status': sets['status'], SET: {k: sets[k] for k in (
             'lock_minutes_before_kickoff', 'match_minutes', 'postponed_after_hours')}})
-    if rule in (home.get('version'), safety.get('version'), cap.get('version')) and home:
+    if rule in (home.get('version'), safety.get('version'), cap.get('version'), up.get('version')) and home:
         plain.update({'status': home['status'], HOME: float(home['max_no_loss_behind'])})
-    if rule in (safety.get('version'), cap.get('version')) and safety:
+    if rule in (safety.get('version'), cap.get('version'), up.get('version')) and safety:
         plain.update({'status': safety['status'], 'picks': int(safety['picks']), ORDER: list(safety[ORDER]),
                       SAFETY: {k: safety[k] for k in ('bet_legs', 'max_price_move_against', 'min_safe_score',
                                                       'master_only')}})
-    if rule == cap.get('version'):
+    if rule in (cap.get('version'), up.get('version')) and cap:
         plain.update({'status': cap['status'], 'min_odds_exclusive': float(cap['min_odds_exclusive']),
                       'max_odds_inclusive': float(cap['max_odds_inclusive']), CAP: True})
+    if rule == up.get('version'):
+        plain.update({'status': up['status'], HOME_UP: float(up['max_no_loss_behind'])})
     return {**config, 'tiers': plain}
 
 
 def in_sets(rule: Optional[str], config: Mapping) -> bool:
-    """Whether a rule draws one set per betting round (lucky-picks-v7, v8, v9 and v10, lucky_sets.py)."""
+    """Whether a rule draws one set per betting round (lucky-picks-v7 to v11, lucky_sets.py)."""
     tiers = config.get('tiers') or {}
     version = (tiers.get('lucky_set') or {}).get('version')
     if version is None or rule is None:
         return False
     return rule in (version, (tiers.get('home_preference') or {}).get('version'),
-                    (tiers.get('safety') or {}).get('version'), (tiers.get('odds_cap') or {}).get('version'))
+                    (tiers.get('safety') or {}).get('version'), (tiers.get('odds_cap') or {}).get('version'),
+                    (tiers.get('home_groups') or {}).get('version'))
 
 
 def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
@@ -470,6 +495,31 @@ def home_order(rule: Mapping, identity: Callable[[Mapping], str] = _identity) ->
     return key
 
 
+def moved_up(rows: List[dict], rule: Mapping) -> List[dict]:
+    """lucky-picks-v11 (Paul, 20 Dec 2026): each home-side pick in a tier and line group is drawn in the earliest such
+    group, in draw order, whose weakest away-side pick scores at most HOME_UP above it; otherwise, and under every
+    earlier rule, the rows are returned as they are. "Research-backed" and "Fill" neither give nor take picks, away picks
+    never move, and the weakest away pick of each group is read before any home pick moves."""
+    margin = rule.get(HOME_UP)
+    if margin is None:
+        return rows
+    groups = [g for g in rule[ORDER] if g not in (RESEARCH_BACKED, FILL)]
+    weakest: Dict[str, float] = {}
+    for row in rows:
+        if backed_side(row) == 'away' and row['lucky_draw_group'] in groups and row['lucky_score'] is not None:
+            group = row['lucky_draw_group']
+            weakest[group] = min(weakest.get(group, row['lucky_score']), row['lucky_score'])
+    out = []
+    for row in rows:
+        group = row['lucky_draw_group']
+        if backed_side(row) == 'home' and group in groups and row['lucky_score'] is not None:
+            to = next((g for g in groups[:groups.index(group)]
+                       if g in weakest and row['lucky_score'] + float(margin) + TOLERANCE >= weakest[g]), None)
+            row = row if to is None else {**row, 'lucky_draw_group': to}
+        out.append(row)
+    return out
+
+
 def score(row: Mapping) -> Optional[float]:
     """The pick's market no-loss: the cagey tier's on its line, else the figure the master ranks by (Pinnacle's
     margin-free where the cagey tier has no view). Never a research figure. Rounded to 9 decimals, so a draw repeated
@@ -572,12 +622,13 @@ def candidates(master: Optional[pd.DataFrame], config: Mapping) -> Tuple[List[di
                 and row.get('bookmaker') in (None, rule['bookmaker']) and in_window(row) and meets_floor(row))
 
     # lucky-picks-v10 (odds cap, 20 Dec 2026): the master's own picks must be inside the window too
-    inside = best([r for r in master_picks(master) if not rule.get(CAP) or in_window(r)])
+    # lucky-picks-v11 (20 Dec 2026): home picks move up to an earlier group within the margin (moved_up)
+    inside = moved_up(best([r for r in master_picks(master) if not rule.get(CAP) or in_window(r)]), rule)
     if (rule.get(SAFETY) or {}).get('master_only'):  # lucky-picks-v9: the master's picks only, never a top-up
         return inside, []
     taken = {_match(r) for r in master_picks(master)}
-    outside = best([r for r in rows if r.get('new_master_decision') != 'SHORTLISTED' and _match(r) not in taken
-                    and qualifies(r)])
+    outside = moved_up(best([r for r in rows if r.get('new_master_decision') != 'SHORTLISTED'
+                             and _match(r) not in taken and qualifies(r)]), rule)
     return inside, outside
 
 

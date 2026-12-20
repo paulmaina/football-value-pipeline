@@ -619,6 +619,10 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                  f"drawn last and, of the rest, \"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) "
                  "first; the picks are dealt at random into bets of "
                  f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
+    up = rule.get(lucky_picks.HOME_UP)
+    if up is not None:  # lucky-picks-v11 (home picks move up, 20 Dec 2026)
+        text += (f". Since 20 Dec 2026: a home pick scoring at most {100 * float(up):g} points below an earlier draw "
+                 "group's weakest away pick is drawn in that group (Draw group), research-backed and fill picks aside")
     if drawn < wanted:
         text += (f". Only {drawn} of {wanted}: no other master pick qualified" if (safety or {}).get('master_only')
                  else f'. Only {drawn} of {wanted}: no other pick on any list qualified')
