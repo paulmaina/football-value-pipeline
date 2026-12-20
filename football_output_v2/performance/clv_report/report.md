@@ -1,6 +1,6 @@
 # Candidate closing-line value
 
-Generated 2026-12-20T17:30:51.369195+00:00; 8691 priced candidates on 534 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
+Generated 2026-12-20T17:42:58.011763+00:00; 8691 priced candidates on 534 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
 
 **Overall:** mean -3.7%, 23% positive, t = -63.49 (n = 8691).
 
