@@ -1,5 +1,5 @@
 {
-  "ah_main_line_shifts": 68,
+  "ah_main_line_shifts": 79,
   "biggest_moves": [
     {
       "away_team": "Borussia Dortmund",
@@ -126,19 +126,14 @@
     "expected": 61,
     "floor": 0.8,
     "low": true,
-    "message": "13 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-19 were recorded (21%; alarm under 80%).",
-    "recorded": 13,
-    "share": 0.2131,
+    "message": "31 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-20 were recorded (51%; alarm under 80%).",
+    "recorded": 31,
+    "share": 0.5082,
     "status": "LINE HISTORY COVERAGE LOW",
     "window_days": 7,
-    "window_end_utc": "2026-12-19T18:17:04Z",
+    "window_end_utc": "2026-12-20T07:33:24Z",
     "windows": 4,
     "windows_detail": [
-      {
-        "day": "2026-12-12",
-        "expected": 19,
-        "recorded": 1
-      },
       {
         "day": "2026-12-13",
         "expected": 19,
@@ -153,12 +148,17 @@
         "day": "2026-12-18",
         "expected": 11,
         "recorded": 11
+      },
+      {
+        "day": "2026-12-19",
+        "expected": 19,
+        "recorded": 19
       }
     ]
   },
   "drops": 0,
   "fixtures": 77,
-  "ou_main_line_shifts": 64,
-  "snapshots": 31,
+  "ou_main_line_shifts": 72,
+  "snapshots": 39,
   "with_freeze_price": 77
 }
