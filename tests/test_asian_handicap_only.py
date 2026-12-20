@@ -76,8 +76,10 @@ class ListsTest(OfflineQuotePolicyTestCase):
         settings = {**SETTINGS, 'cagey_tier_rule': v28.TIER_RULE_MARKET_BASIS}
         row = sample()
         before, old_decisions, old_summary = run(row, settings={**settings, 'excluded_markets': ['Over 1.5']})
-        after, decisions, summary = run(row, settings={**settings, 'excluded_markets': v28.load_settings()[
-            'excluded_markets']})
+        # The live exclusions without the minus quarter and half lines of 20 Dec 2026, which change Asian handicap
+        # nominations on purpose (tests/test_minus_split_lines.py).
+        after, decisions, summary = run(row, settings={**settings, 'excluded_markets': [
+            m for m in v28.load_settings()['excluded_markets'] if not m.startswith('Asian Handicap ')]})
         nominated = lambda d: d.loc[d.decision.eq('SHORTLISTED') | d.cagey_tier_decision.eq('SHORTLISTED')]
         self.assertTrue(nominated(old_decisions).market.isin(NON_AH).any())  # the fixture has non-AH nominations
         self.assertTrue(nominated(decisions).market.str.startswith('Asian Handicap ').all())
