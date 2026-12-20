@@ -33,7 +33,7 @@ class ConfigTest(unittest.TestCase):
         excluded = v28.load_settings()['excluded_markets']
         # Minus quarter and half lines too since 20 Dec 2026 (tests/test_minus_split_lines.py)
         minus = [f'Asian Handicap {side} {line:+.2f}' for side in ('Home', 'Away')
-                 for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75, -3.25, -3.5, -3.75)]
+                 for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75)]
         self.assertEqual(excluded, sorted(['Double Chance 12', 'Draw No Bet Away', 'Draw No Bet Home', 'Over 1.5',
                                            *NON_AH, *minus]))
         self.assertEqual(v28.excluded_groups(excluded), [v28.GROUP_WIN, v28.GROUP_DC, v28.GROUP_OVER_1_5])

@@ -124,8 +124,7 @@ class SwitchTests(OfflineQuotePolicyTestCase):
                                         'Away win', 'Double Chance 12', 'Double Chance 1X', 'Double Chance X2',
                                         'Draw No Bet Away', 'Draw No Bet Home', 'Home win', 'Over 1.5',
                                         *(f'Asian Handicap {side} {line:+.2f}' for side in ('Home', 'Away')
-                                          for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75,
-                                                       -3.25, -3.5, -3.75))]),
+                                          for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75))]),
                                     # Released 17 Nov 2026 (plan 3b-3): D_pow2 for domestic leagues, D for UCL/UEL.
                                     'cagey_correction_live': {'domestic': 'D_pow2', 'european': 'D'},
                                     'cagey_corrections': {

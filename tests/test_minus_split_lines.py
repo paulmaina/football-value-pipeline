@@ -20,13 +20,14 @@ from pathlib import Path
 import pandas as pd
 
 import lucky_picks as lp
+import lucky_review as lr
 import lucky_sets as ls
 import price_edge_cagey_shortlist as v28
 from test_safety_changes import CLOCK, SEED, lucky_offer
 
 V10, V11 = 'lucky-picks-v10', 'lucky-picks-v11'
 MINUS_SPLIT = [f'Asian Handicap {side} {line:+.2f}' for side in ('Home', 'Away')
-               for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75, -3.25, -3.5, -3.75)]
+               for line in (-0.25, -0.5, -0.75, -1.25, -1.5, -1.75, -2.25, -2.5, -2.75)]
 
 
 class MinusLinesTest(unittest.TestCase):
@@ -36,10 +37,12 @@ class MinusLinesTest(unittest.TestCase):
         for kept in ('Asian Handicap Home +0.00', 'Asian Handicap Away -1.00', 'Asian Handicap Home -2.00',
                      'Asian Handicap Away +0.25', 'Asian Handicap Home +0.50', 'Asian Handicap Away +1.75'):
             self.assertNotIn(kept, excluded)
-        # Every Asian handicap label it excludes is a minus line that is not a whole number.
+        # Every Asian handicap label it excludes is a minus line that is not a whole number, on the ladder.
+        from asian_handicap import LINES
         for label in (m for m in excluded if m.startswith('Asian Handicap ')):
             line = float(label.split()[-1])
-            self.assertTrue(line < 0 and line != int(line), label)
+            self.assertTrue(line < 0 and line != int(line) and line in LINES, label)
+        self.assertEqual(len([m for m in excluded if m.startswith('Asian Handicap ')]), 18)
 
     def test_an_excluded_line_is_rejected_by_both_lists_and_a_whole_line_is_kept(self):
         settings = v28.load_settings()
@@ -122,6 +125,39 @@ class ConfirmedFirstTest(unittest.TestCase):
                 path.write_text(json.dumps(bad), encoding='utf-8')
                 with self.assertRaises(ValueError):
                     lp.load_config(path)
+
+
+class ConfirmedReviewTest(unittest.TestCase):
+    """The weekly report grades lucky-picks-v11's research-confirmed group apart, with lost bets."""
+
+    def rows(self):
+        def pick(i, group, status, version=V11):
+            return {**lucky_offer(i, 0.8, rank=i + 1), 'lucky_version': version, 'lucky_draw_group': group,
+                    'lucky_tier': lp.BOTH_AGREE, 'lucky_line_group': lp.PLUS, 'lucky_score': 0.8,
+                    'result_status': status, 'unit_profit': -1.0 if status == 'LOST' else 0.4,
+                    'snapshot_generated_utc': '2026-12-21T06:00:00Z'}
+        return [pick(0, lp.RESEARCH_BACKED, 'WON'), pick(1, lp.RESEARCH_BACKED, 'LOST'),
+                pick(2, lp.RESEARCH_BACKED, 'REFUNDED'), pick(3, 'Tier 1 plus', 'LOST'),
+                pick(4, 'Tier 1 plus', 'LOST'), pick(5, lp.RESEARCH_BACKED, 'LOST', version=V10)]
+
+    def test_the_v11_groups_apart_with_lost_bets(self):
+        lucky, master = lr.tagged(pd.DataFrame(self.rows()), pd.DataFrame())
+        info = lr.review(lucky, master)
+        groups = info['research_confirmed']['groups']
+        self.assertEqual(info['research_confirmed']['version'], V11)
+        confirmed, others = groups[lr.CONFIRMED_GROUPS[0]], groups[lr.CONFIRMED_GROUPS[1]]
+        self.assertEqual((confirmed['picks'], confirmed['graded'], confirmed['lost']), (3, 3, 1))  # not the v10 pick
+        self.assertEqual((others['picks'], others['lost']), (2, 2))
+        self.assertAlmostEqual(confirmed['return_per_bet'], (0.4 - 1.0 + 0.4) / 3)
+        text = '\n'.join(lr.lines({lr.KEY: info}))
+        self.assertIn('research-confirmed group (lucky-picks-v11', text)
+        self.assertIn(f'| {lr.CONFIRMED_GROUPS[0]} | 3 | 3 | 1 |', text)
+
+    def test_earlier_rules_have_no_v11_rows(self):
+        self.assertIsNone(lr.confirmed_tag({'lucky_version': V10, 'lucky_draw_group': lp.RESEARCH_BACKED}, V11))
+        self.assertIsNone(lr.confirmed_tag({'lucky_version': V11, 'lucky_draw_group': None}, V11))
+        info = lr.review(*lr.tagged(pd.DataFrame(), pd.DataFrame()))
+        self.assertEqual({g['picks'] for g in info['research_confirmed']['groups'].values()}, {0})
 
 
 if __name__ == '__main__':

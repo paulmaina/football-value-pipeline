@@ -22,6 +22,11 @@ The master is not chosen by line group, so its new picks decide when the review 
 `graded_master_picks_per_group` (150) graded in each group, the report says LUCKY PLUS-LINE REVIEW DUE at the top, with
 their plus minus other in no-loss rate and in return and the intervals. The all-history table never triggers it.
 Nothing reads any of it to decide and nothing switches automatically.
+
+lucky-picks-v11 (Paul, 20 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: research-confirmed picks first"): the picks
+drawn under it are also graded in two groups of their own, "research-confirmed" (its "Research-backed" draw group:
+research 0 to 4 points above the cagey tier) and its other draw groups, with lost bets and return per bet, so the band
+can be judged apart from v9 and v10's "Research-backed" (the master's both_agree), which the draw-group table mixes in.
 """
 from __future__ import annotations
 
@@ -38,6 +43,7 @@ GROUP = 'clv_group'  # the tags the CLV scoreboard groups by: a tuple per row, N
 OTHERS = "master's other picks"
 ALL_HISTORY = 'includes the picks the rule was chosen on'
 FIRST, SECOND = lucky_picks.BOTH_AGREE, lucky_picks.CAGEY_BACKED
+CONFIRMED_GROUPS = ('Lucky v11: research-confirmed', 'Lucky v11: other draw groups')  # lucky-picks-v11's own table
 
 
 def _tag(name: str) -> str:
@@ -62,6 +68,19 @@ def _change_utc(config: Mapping):
     return utc(((config['tiers'].get('line_order') or {}).get('review') or {}).get('change_utc'))
 
 
+def _confirmed_version(config: Mapping) -> Optional[str]:
+    """The rule whose "Research-backed" group is the research-confirmed band (lucky-picks-v11), if the config has it."""
+    return (config['tiers'].get('research_confirmed') or {}).get('version')
+
+
+def confirmed_tag(row: Mapping, version: Optional[str]) -> Optional[str]:
+    """A Lucky pick drawn under `version` (lucky-picks-v11): CONFIRMED_GROUPS[0] when it was drawn as
+    "Research-backed", else CONFIRMED_GROUPS[1]; None for any other pick."""
+    if version is None or row.get('lucky_version') != version or not isinstance(row.get('lucky_draw_group'), str):
+        return None
+    return CONFIRMED_GROUPS[0] if row['lucky_draw_group'] == lucky_picks.RESEARCH_BACKED else CONFIRMED_GROUPS[1]
+
+
 def tagged(lucky: pd.DataFrame, master: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
     """Copies of the graded Lucky_Picks and master picks with GROUP: a tiered Lucky pick's tier and, since lucky-
     picks-v6, its line group and draw group; an Asian handicap master pick's line group, once more when its run was
@@ -70,8 +89,9 @@ def tagged(lucky: pd.DataFrame, master: pd.DataFrame) -> Tuple[pd.DataFrame, pd.
     from performance_tracking import fixture_key, utc
     lucky, master = lucky.copy(), master.copy()
     marks = (('lucky_tier', _tag), ('lucky_line_group', _line_tag), ('lucky_draw_group', _tag))
+    version = _confirmed_version(lucky_picks.load_config())
     tags = [tuple(tag(row[column]) for column, tag in marks if isinstance(row.get(column), str) and row[column])
-            for row in lucky.to_dict('records')]
+            + tuple(t for t in (confirmed_tag(row, version),) if t) for row in lucky.to_dict('records')]
     lucky[GROUP] = pd.Series([t or None for t in tags], index=lucky.index, dtype=object)
     picks = lucky.loc[lucky[GROUP].notna()].to_dict('records')
     starts = [utc(r.get('snapshot_generated_utc')) for r in picks]
@@ -144,6 +164,14 @@ def review(lucky: pd.DataFrame, master: pd.DataFrame, scoreboard: Optional[Mappi
                              'draw_groups': graded_by((config['tiers'].get('safety') or order)[lucky_picks.ORDER],
                                                       _tag)[1],
                              **plus_review(split(_new_tag), split(_master_tag), order)}
+    version = _confirmed_version(config)
+    if version:  # lucky-picks-v11 (20 Dec 2026): the research-confirmed group apart, with lost bets
+        found = {name: part(lucky, name) for name in CONFIRMED_GROUPS}
+        out['research_confirmed'] = {
+            'version': version,
+            'groups': {name: {'picks': int(len(rows_)), 'lost': int((_graded(rows_)['no_loss'] == 0).sum()),
+                              **figures(rows_, ('lucky_score',)), 'closing': closes.get(name)}
+                       for name, rows_ in found.items()}}
     return out
 
 
@@ -230,6 +258,16 @@ def _master_table(label: str, groups: Mapping) -> List[str]:
     return out
 
 
+def _lost_table(groups: Mapping) -> List[str]:
+    out = ['| group | drawn | graded | lost | no-loss hit rate | predicted no-loss | return per bet |',
+           '|---|---|---|---|---|---|---|']
+    for name, m in groups.items():
+        ret = '—' if m['return_per_bet'] is None else f"{100 * m['return_per_bet']:+.1f}%"
+        out.append(f"| {name} | {m['picks']} | {m['graded']} | {m['lost']} | {_rate(m['no_loss_rate'])} | "
+                   f"{_rate(m['predicted_no_loss'])} | {ret} |")
+    return out
+
+
 def lines(summary: Mapping) -> List[str]:
     info = summary.get(KEY)
     if not info:
@@ -257,6 +295,15 @@ def lines(summary: Mapping) -> List[str]:
                 *_master_table(f"master's picks since {plus['change_utc'][:10]}", plus['master_line_groups']), '',
                 *_master_table(f"master's picks, all history ({ALL_HISTORY})", plus['master_line_groups_all']),
                 '', *_table('Lucky draw group', plus['draw_groups'])]
+    confirmed = info.get('research_confirmed')
+    if confirmed:
+        out += ['', f"### Lucky_Picks research-confirmed group ({confirmed['version']}, since 20 Dec 2026; report only)",
+                '', 'Picks drawn under this rule only. "research-confirmed": its "Research-backed" draw group, where '
+                "the research no-loss is more than 0 and less than 4 points above the cagey tier's on the same line; "
+                'the other row is every other draw group of the same rule. Lost: lost or half lost. The draw-group '
+                "table above mixes this group with the earlier rules' \"Research-backed\" (research and the cagey tier "
+                'agree); this one does not. The band rests mostly on picks from before A2 became the research model '
+                '(15 Dec 2026), so this is where to see whether it holds.', '', *_lost_table(confirmed['groups'])]
     return out + ['']
 
 
