@@ -1356,7 +1356,7 @@ uses Pinnacle's margin-free price as a stand-in, marked as such.
 rule would choose for it (safe first, then chance of profit), marked "not on the master".
 
 **Master check** — whether the offer passes the master's execution rule (Pinnacle, the live
-master's odds window: above 1.20 up to 2.00 since 24 Nov 2026, above 1.15 before; native
+master's odds window: above 1.20 up to 1.50 since 20 Dec 2026, up to 2.00 from 24 Nov 2026, above 1.15 before; native
 markets) and quote timing checks.
 
 **Fair odds** — 1 / probability. These do not include a bookmaker margin.
@@ -1900,9 +1900,10 @@ def process_price_edge_shortlist(raw: pd.DataFrame, summary: dict, output_dir: P
         tier_readable.to_csv(output_dir / "cagey_tier_shortlist_readable.csv", index=False, encoding="utf-8-sig")
         if tier.get('rule_version') in v28.TIER_MARKET_BASIS_RULES:
             horizon = summary.get('shortlist_lookahead_hours', 48)
-            from cagey_tier_v3 import odds_floor
-            window = (f'Odds above {odds_floor(tier["rule_version"]):.2f} up to 2.00. '
-                      if tier.get('rule_version') == v28.TIER_RULE_MARKET_BASIS_120 else '')
+            from cagey_tier_v3 import odds_floor, odds_ceiling
+            window = (f'Odds above {odds_floor(tier["rule_version"]):.2f} up to {odds_ceiling(tier["rule_version"]):.2f}. '
+                      if tier.get('rule_version') in (v28.TIER_RULE_MARKET_BASIS_120, v28.TIER_RULE_MARKET_BASIS_150)
+                      else '')
             rule_text = (f'Kickoff 20 minutes–{horizon:g} hours. {window}'
                          'No narrow gate; rank no-loss, expected return, then odds. Over 1.5 uses the uncorrected '
                          'Pinnacle grid consistently for selection, EV and stakes; other markets use the corrected grid. '
@@ -2092,7 +2093,7 @@ def previous_master_section(info: dict, path: Path, output_dir: Path) -> list:
     readable.to_csv(output_dir / MASTER_READABLE, index=False, encoding="utf-8-sig")
     tiers = info.get('picks_by_tier') or {}
     target = info.get('target_fixtures', 15)
-    execution = mr.load_config()['execution']
+    execution = info.get('odds_window') or mr.load_config()['execution']  # the run's recorded window (20 Dec 2026)
     short = f" Short of the {target}-match target: {info['short_reason']}." if info.get('short_reason') else ''
     return ["", f"## Master shortlist (previous master, the only master list since 28 Nov 2026; target {target} "
                 "matches)", "",

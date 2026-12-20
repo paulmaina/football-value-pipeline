@@ -98,8 +98,11 @@ class ReviewTest(unittest.TestCase):
 class ReleaseTest(unittest.TestCase):
     def test_the_live_rule_and_its_rollback(self):
         config = json.loads((REPO / 'cagey_correction_config.json').read_text(encoding='utf-8'))
-        self.assertEqual(config['value_rule'], ps.RULE_NO_LOSS)
+        # The no-loss rule with the 1.50 cap since 20 Dec 2026; the review keeps comparing the runs of the uncapped
+        # rule (local-research-no-loss-120-200-v1, the cap's rollback) with v3.
+        self.assertEqual(config['value_rule'], ps.RULE_NO_LOSS_150)
         self.assertIn(ps.RULE_V3, config['value_rule_switch'])
+        self.assertIn(ps.RULE_NO_LOSS, config['value_rule_switch'])
         self.assertEqual(rr.rules(), (ps.RULE_NO_LOSS, ps.RULE_V3))
 
     def test_release_logged_once_and_switch_recorded(self):
@@ -111,7 +114,14 @@ class ReleaseTest(unittest.TestCase):
         self.assertIsNone(ma.value_rule_release_event([], {'value_rule': ps.RULE_V3}))
         state = ma.switch_state(REPO / 'master_shortlist_config.json', REPO / 'research_config.json',
                                 REPO / 'cagey_correction_config.json')
-        self.assertEqual(state['research_value_rule'], ps.RULE_NO_LOSS)
+        self.assertEqual(state['research_value_rule'], ps.RULE_NO_LOSS_150)  # the 1.50 cap (20 Dec 2026)
+
+    def test_the_odds_cap_release_is_logged_once(self):
+        summary = {'value_rule': ps.RULE_NO_LOSS_150}
+        line = ma.value_rule_release_event([], summary, '2026-12-20T12:00:00Z')
+        self.assertEqual(line['key'], f'release:value_rule {ps.RULE_NO_LOSS_150}')
+        self.assertIn(ps.RULE_NO_LOSS, line['details'])
+        self.assertIsNone(ma.value_rule_release_event([line], summary))
 
 
 if __name__ == '__main__':

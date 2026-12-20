@@ -75,13 +75,15 @@ class CageyFloorTest(OfflineQuotePolicyTestCase):
 
 
 class LiveConfigTest(unittest.TestCase):
-    def test_the_live_config_uses_the_no_loss_rule_and_v6(self):
+    def test_the_live_config_uses_the_capped_no_loss_rule_and_v7(self):
         # Since Phase 12 step A4 (8 Dec 2026) the value rule is the no-loss rule; v3 (24 Nov 2026) stays for replay
-        # and is the rollback (cagey_correction_config.json value_rule).
+        # and is the rollback (cagey_correction_config.json value_rule). Since 20 Dec 2026 both lists take odds up to
+        # 1.50 (the no-loss rule v2 and cagey v7); the 2.00 rules stay for replay and are the rollback.
         settings = v28.load_settings()
         self.assertEqual((settings['value_rule'], settings['cagey_tier_rule']),
-                         (ps.RULE_NO_LOSS, tier.RULE_MARKET_BASIS_120))
+                         (ps.RULE_NO_LOSS_150, tier.RULE_MARKET_BASIS_150))
         self.assertIn(ps.RULE_V3, ps.LOCAL_RULES)
+        self.assertIn(ps.RULE_NO_LOSS, ps.LOCAL_RULES)
         self.assertEqual(ps.ODDS_FLOOR[ps.RULE_NO_LOSS], ps.ODDS_FLOOR[ps.RULE_V3])
 
     def test_the_strong_master_has_its_own_window_since_v2(self):

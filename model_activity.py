@@ -577,6 +577,18 @@ VALUE_RULE_RELEASES = {
                     "report compares it with v3 replayed on the same runs (research_rule_review; 150 graded fixtures "
                     "over 3 weeks; nothing switches automatically). Rolling back is setting cagey_correction_config.json "
                     "value_rule to local-research-profit-120-200-dc12-v3. Takes effect with the merge of its PR.")},
+    'local-research-no-loss-120-150-v2': {
+        'model': 'live lists, master and Lucky_Picks: odds capped at 1.50', 'decided': '2026-12-20',
+        'before': 'local-research-no-loss-120-200-v1', 'after': 'local-research-no-loss-120-150-v2',
+        'details': ("Odds must be above 1.20 and at most 1.50 (was at most 2.00) on the research (value) shortlist "
+                    "(local-research-no-loss-120-150-v2), the cagey tier (no-loss-market-reference-120-150-v7), the "
+                    "master's executable pool (master_shortlist_config.json odds_window, master-odds-window-v1) and "
+                    "Lucky_Picks (lucky-picks-v10, which starts a new set); ranking and every other rule unchanged. "
+                    "Paul's direct change of 20 Dec 2026, no shadow test: settled Asian handicap picks above 1.50 lost "
+                    "39% on the value list and the cagey tier, against 21% and 17% at or below. Rolling back is "
+                    "setting cagey_correction_config.json value_rule and cagey_tier_rule to "
+                    "local-research-no-loss-120-200-v1 and no-loss-market-reference-120-200-v6, the master's odds_window "
+                    "to null and lucky_picks_config.json live to lucky-picks-v9. Takes effect with the merge of its PR.")},
 }
 
 

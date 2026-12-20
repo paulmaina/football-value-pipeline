@@ -22,6 +22,7 @@ CLOCK = '2026-12-16T06:00:00+00:00'
 VERSION = ms.VERSION_AH_LIVE
 V4, V5, V6, V7, V8 = 'lucky-picks-v4', 'lucky-picks-v5', 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8'
 V9 = 'lucky-picks-v9'
+V10 = 'lucky-picks-v10'
 DRAW_ORDER = ['Tier 1 plus', 'Tier 2 plus', 'Tier 1 other', 'Tier 2 other', 'Tier 3 plus', 'Tier 3 other']
 
 
@@ -364,9 +365,9 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V9)  # the safety changes (Paul, 19 Dec 2026)
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V9)
-        self.assertEqual(lp.live_rule(CLOCK, config, None), V9)  # a master with no rows records no version
+        self.assertEqual(config['live'], V10)  # the odds cap (Paul, 20 Dec 2026), after the safety changes (v9)
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V10)
+        self.assertEqual(lp.live_rule(CLOCK, config, None), V10)  # a master with no rows records no version
         for earlier in (V7, V6, V5, V4, 'lucky-picks-v3'):
             self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
@@ -406,7 +407,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks']['version'], V9)  # the live rule since 19 Dec 2026 (safety changes)
+            self.assertEqual(run['lucky_picks']['version'], V10)  # the live rule since 20 Dec 2026 (odds cap)
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)

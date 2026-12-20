@@ -30,6 +30,13 @@
     "decided": "Paul, 14 Dec 2026: a direct policy change (docs/plan.md, Decisions: Asian-handicap-only pipeline). The market ratio (10 Asian handicap / 5 home win, away win, 1X, X2 picks, live 7-14 Dec 2026) is retired.",
     "rule": "live \"previous\": the previous master (master_reconciliation, rule master-new-fill-rule-v4: selection, odds window, tiers, labels, fill and timing unchanged) on Asian handicap lines only (master-asian-handicap-only-v1): every pick an Asian handicap line on Pinnacle's ladder (AH 0 and +/-0.5 included), one per match; any other nominated market is not executable; a short list stays short. Written as master-asian-handicap-only-v1-live-v20; graded picks continue in master_shortlist_picks.csv. Both lists nominate Asian handicap lines only (cagey_correction_config.json excluded_markets). No switch: rolling back is reverting its PR, and runs before it replay under the rule they recorded."
   },
+  "odds_window": {
+    "min_odds_exclusive": 1.2,
+    "max_odds_inclusive": 1.5,
+    "decided": "Paul, 20 Dec 2026: a direct change, no shadow test (docs/plan.md, Decisions: Odds capped at 1.50). The two lists and Lucky_Picks take odds above 1.20 and at most 1.50 from the same day (cagey_correction_config.json odds_window, lucky_picks_config.json tiers.odds_cap); the master takes only the lists' nominations, so it follows them, and its own window is lowered with them so no rule says 2.00. Settled Asian handicap picks (price_edge_v27, 20 Dec 2026): above 1.50 the value list lost 39% (168 picks) against 21% at or below, the cagey tier 39% (31) against 17%.",
+    "rule": "master-odds-window-v1: an offer is executable only at odds above min_odds_exclusive and at most max_odds_inclusive (master_reconciliation.executable, in place of master_reconciliation_config.json execution's 1.15 to 2.00); an offer outside is NOT_EXECUTABLE with the reason. Runs record it in their master summary (odds_window); the master's version (master-asian-handicap-only-v1-live-v20) and its columns are unchanged.",
+    "note": "Rolling back is setting odds_window to null: the master is then byte for byte the master without it (execution 1.15 to 2.00, no odds_window section). Runs replay under the window they recorded (none recorded: master_reconciliation_config.json execution)."
+  },
   "research_fill": {
     "min_market_no_loss": 0.75,
     "decided": "Paul, 15 Dec 2026: a direct release (docs/plan.md, Decisions: Master fill policy (b)). PR #328 could not separate the five fill policies, so this rests on PR #325's and #328's direction of evidence (research fills hit less often than cagey picks; research calibration weaker on quoted lines).",

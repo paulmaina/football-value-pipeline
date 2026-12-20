@@ -113,9 +113,10 @@ class SwitchTests(OfflineQuotePolicyTestCase):
         settings = v28.load_settings()
         self.assertEqual(settings, {'cagey_correction_enabled': True, 'cagey_tier_enabled': True,
                                     # Odds floor 1.20 since 24 Nov 2026 (plan Phase 4d, Part 1): v6 and v3.
-                                    'model_version': nm.PRODUCTION_VERSION, 'cagey_tier_rule': v28.TIER_RULE_MARKET_BASIS_120,
+                                    # Odds up to 1.50 since 20 Dec 2026 (Paul): cagey v7 and the no-loss rule v2.
+                                    'model_version': nm.PRODUCTION_VERSION, 'cagey_tier_rule': v28.TIER_RULE_MARKET_BASIS_150,
                                     # Research no-loss rule live since Phase 12 A4 (Paul, 7 Dec 2026); v3 is the rollback.
-                                    'value_rule': v28.VALUE_RULE_LOCAL_NO_LOSS,
+                                    'value_rule': v28.VALUE_RULE_LOCAL_NO_LOSS_150,
                                     'quote_timing_rule': v28.TIMING_RULE_CUTOFF,
                                     # Asian handicap lines only since 14 Dec 2026.
                                     'excluded_markets': ['Away win', 'Double Chance 12', 'Double Chance 1X',

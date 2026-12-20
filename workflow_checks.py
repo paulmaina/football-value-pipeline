@@ -207,9 +207,10 @@ def _raw_check(raw):
         require(number(row.get('rank_probability') or row.get('predicted_probability'),min_value=0,max_value=1) is not None,
                 'Missing selection probability')
         if summary.get('value_rule') in price_edge_cagey_shortlist.LOCAL_RESEARCH_RULES:
-            from profit_shortlist import ODDS_FLOOR
-            floor = ODDS_FLOOR[summary['value_rule']]
-            require(floor < float(row['offered_decimal_odds']) <= 2.0, f'Researched shortlist price outside ({floor:.2f}, 2.00]')
+            from profit_shortlist import ODDS_FLOOR, odds_ceiling
+            floor, ceiling = ODDS_FLOOR[summary['value_rule']], odds_ceiling(summary['value_rule'])
+            require(floor < float(row['offered_decimal_odds']) <= ceiling,
+                    f'Researched shortlist price outside ({floor:.2f}, {ceiling:.2f}]')
         if balanced:
             from datetime import timedelta
             generated, kickoff = utc(summary['generated_at_utc']), utc(row['kickoff_utc'])
@@ -397,7 +398,8 @@ def _raw_check(raw):
                     research_fill=master_shortlist.recorded_research_fill(live_info),  # research-fill floor (15 Dec)
                     home=master_shortlist.recorded_home_preference(live_info),  # home preference (19 Dec)
                     price_drift=master_shortlist.recorded_price_drift(live_info),  # price-drift skip (19 Dec)
-                    research_gap=master_shortlist.recorded_research_gap(live_info))  # research-gap skip (20 Dec)
+                    research_gap=master_shortlist.recorded_research_gap(live_info),  # research-gap skip (20 Dec)
+                    odds_window=master_shortlist.recorded_odds_window(live_info))  # odds window (20 Dec)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:
