@@ -168,9 +168,9 @@ def rebase(work, base, head, onto):
     return tip, sorted(kept)
 
 
-def race_lines(races, kept, pushes, seconds, outcome):
+def race_lines(races, kept, pushes, seconds, outcome, title='Forecast push'):
     """The run summary's block: which workflow's commits this push raced with, and how it ended."""
-    lines = ['### Forecast push: raced with other commits on main', '', f'{outcome} ({pushes} pushes, {seconds:.0f} s).', '']
+    lines = [f'### {title}: raced with other commits on main', '', f'{outcome} ({pushes} pushes, {seconds:.0f} s).', '']
     groups = {}
     for commit in races:
         source = f"`{commit['workflow']}`" if commit['workflow'] else f"not a workflow ({commit['author']})"
@@ -183,14 +183,16 @@ def race_lines(races, kept, pushes, seconds, outcome):
     return lines
 
 
-def land(work, base, *, remote='origin', branch='main', limit=None, monotonic=None, sleep=None):
+def land(work, base, *, remote='origin', branch='main', limit=None, monotonic=None, sleep=None,
+         title='Forecast push', subject='the forecast'):
     """Push the checkout's commits since `base` to main, rebasing them onto the latest main while the push is refused.
-    Returns the commit that landed. Raises Overlap (generate again) or PushTimeout after `limit` seconds."""
+    Returns the commit that landed. Raises Overlap (generate again) or PushTimeout after `limit` seconds. `title` and
+    `subject` name what is landing in the run summary (the performance review lands this way too, 20 Dec 2026)."""
     limit, monotonic, sleep = limit or LIMIT_SECONDS, monotonic or time.monotonic, sleep or time.sleep
     start, original = monotonic(), _text(work, 'rev-parse', 'HEAD')
     head, onto, races, kept, pushes = original, base, [], [], 0
     def report(outcome):
-        lines = race_lines(races, kept, pushes, monotonic() - start, outcome)
+        lines = race_lines(races, kept, pushes, monotonic() - start, outcome, title)
         print('\n'.join(lines), flush=True)
         odds_api_usage.write_step_summary('\n'.join(lines) + '\n\n')
     while True:
@@ -204,7 +206,7 @@ def land(work, base, *, remote='origin', branch='main', limit=None, monotonic=No
         left = limit - (monotonic() - start)
         if left <= 0:
             report(f'Did not land within {limit / 60:g} minutes')
-            raise PushTimeout(f'Scheduled forecast push did not succeed within {limit / 60:g} minutes: {error}')
+            raise PushTimeout(f'{title} did not succeed within {limit / 60:g} minutes: {error}')
         wait = BACKOFF_SECONDS[min(pushes, len(BACKOFF_SECONDS)) - 1]
         sleep(min(left, wait * random.uniform(0.5, 1.5)))
         # Fetched after the wait, so as little as possible can land between this and the next push. A fetch that fails
@@ -218,5 +220,5 @@ def land(work, base, *, remote='origin', branch='main', limit=None, monotonic=No
             try:
                 head, kept = rebase(work, base, original, latest)
             except Overlap as overlap:
-                report(f'Not rebased: {overlap}; the forecast is generated again on the latest main')
+                report(f'Not rebased: {overlap}; {subject} is generated again on the latest main')
                 raise

@@ -1,7 +1,15 @@
 """Regenerate performance reports on the latest main; never merge generated files.
 
-Only immutable snapshots are carried from the event checkout. Each push retry
-starts from a fresh remote head, preserving forecasts, result cache and code.
+Only immutable snapshots are carried from the event checkout. Each review starts
+from a fresh remote head, preserving forecasts, result cache and code.
+
+A lost push race is landed the way a forecast run lands (`forecast_push.land`, 20 Dec
+2026): the review's commit is rebased onto the latest main, whole files and no text
+merge, and pushed again for up to 10 minutes. A review takes about 16 minutes and the
+closing collector commits about every 15 minutes on a match day, so until then all
+three reviews lost the race on 20 Dec 2026 and the run failed. Only when main changed
+something the review cannot be rebased over (`forecast_push.Overlap`, such as the same
+snapshot) is the review run again on the new head.
 """
 from __future__ import annotations
 
@@ -10,6 +18,8 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+import forecast_push
 
 SNAPSHOTS = Path("football_output_v2/performance/snapshots")
 OUTPUTS = ("football_output_v2/performance", "football_output_v2/readable/football_performance_report.xlsx",
@@ -86,15 +96,12 @@ def publish(repo: Path, *, remote: str = "origin", branch: str = "main",
                 git(work, "-c", "user.name=github-actions[bot]", "-c",
                     "user.email=41898282+github-actions[bot]@users.noreply.github.com",
                     "commit", "-m", message)
-                result = git(work, "push", remote, f"HEAD:refs/heads/{branch}", check=False)
-                if result.returncode == 0:
-                    print(result.stdout + result.stderr)
+                try:
+                    forecast_push.land(work, base, remote=remote, branch=branch,
+                                       title="Performance review push", subject="the review")
                     return
-                git(repo, "fetch", remote, branch)
-                latest = git(repo, "rev-parse", "FETCH_HEAD").stdout.strip()
-                if latest == base:
-                    raise RuntimeError("Report push failed without a concurrent update: " + result.stderr)
-                print("Main advanced; regenerating reports from the new head.", flush=True)
+                except forecast_push.Overlap as overlap:
+                    print(f"{overlap}; regenerating reports from the new head.", flush=True)
             finally:
                 git(repo, "worktree", "remove", "--force", str(work))
     raise RuntimeError(f"Main kept advancing; report publishing stopped after {attempts} attempts")
