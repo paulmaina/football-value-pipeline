@@ -1,6 +1,6 @@
 """Visible evidence of data/quote/capture health; no automatic model promotion."""
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 from importlib.metadata import version, PackageNotFoundError
 import json
@@ -170,6 +170,60 @@ def line_history_coverage(root, clock):
     return line_history.coverage(folder, line_history.usage_records(folder), clock)
 
 
+BACKUP_WARN_CREDITS = 600   # about two forecast runs priced by The Odds API alone (docs/odds-api-credits.md)
+BACKUP_ALERT_CREDITS = 300  # about one such run
+BACKUP_LOW = 'BACKUP ODDS CREDITS LOW'
+BACKUP_USED = 'BACKUP ODDS FEED USED'
+
+
+def odds_backup(root, clock):
+    """The Odds API, the final fallback behind the two free Pinnacle feeds (odds_provider_config.json; 20 Dec 2026):
+    the latest known credits left on all keys, and the credits it spent in the 24 hours to `clock` (it is called only
+    when both free feeds failed for a request). BACKUP ODDS CREDITS LOW under BACKUP_WARN_CREDITS; `alert` (the review
+    run fails after publishing, so GitHub emails it) under BACKUP_ALERT_CREDITS or when credits were spent."""
+    import line_history
+    records = line_history.usage_records(root/'line_history')
+    known = [r for r in records if isinstance(r.get('remaining_total'), int)]
+    remaining = known[-1]['remaining_total'] if known else None
+    spent = sum(int(r.get('credits_spent') or 0) for r in records
+                if (when := utc(r.get('recorded_at_utc'))) is not None and clock - when <= timedelta(hours=24)
+                and when <= clock)
+    low = remaining is not None and remaining < BACKUP_WARN_CREDITS
+    alert = (remaining is not None and remaining < BACKUP_ALERT_CREDITS) or spent > 0
+    status = BACKUP_USED if spent > 0 else BACKUP_LOW if low else 'OK'
+    left = 'unknown' if remaining is None else str(remaining)
+    message = (f"{left} Odds API credits left on all keys (warning under {BACKUP_WARN_CREDITS}, email under "
+               f"{BACKUP_ALERT_CREDITS}); {spent} spent in the last 24 hours"
+               + (', so both free Pinnacle feeds failed for some requests' if spent else '') + '.')
+    return {'status': status, 'remaining_credits': remaining, 'spent_last_24h': spent, 'low': bool(low),
+            'alert': bool(alert), 'message': message}
+
+
+def alerts(data):
+    """The health problems that fail the review run after it has published (GitHub then emails it)."""
+    out = []
+    line = data.get('line_history_coverage') or {}
+    if line.get('low'):
+        out.append(f"{line.get('status', 'LINE HISTORY COVERAGE LOW')}: {line.get('message', '')}")
+    backup = data.get('odds_backup') or {}
+    if backup.get('alert'):
+        out.append(f"{backup['status']}: {backup['message']}")
+    return out
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description='Fail when the published health file holds an alert.')
+    sub = parser.add_subparsers(dest='command', required=True)
+    a = sub.add_parser('alerts', help='print each alert as a GitHub error and exit 1 when there is any')
+    a.add_argument('--health', type=Path, required=True)
+    args = parser.parse_args(argv)
+    found = alerts(read(args.health, {}) or {})
+    for message in found:
+        print(f'::error title=Pipeline health alert::{message}')
+    return 1 if found else 0
+
+
 def clv_coverage(root, clock):
     """CLV coverage (15 Dec 2026; report only): the share of graded master, cagey, research and Lucky picks with a real
     Pinnacle close, as this review's closing-line value scoreboard wrote it (clv_scoreboard.coverage). NOT_COMPUTED when
@@ -213,6 +267,7 @@ def write_report(root, metrics, clock):
     data['closing_odds']=read(output/'closing_odds/summary.json',{})
     data['closing_coverage'] = closing_coverage(root, clock)
     data['line_history_coverage'] = line_history_coverage(root, clock)
+    data['odds_backup'] = odds_backup(root, clock)
     data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     # Full experiment summaries stay in pipeline_health.json; repeating them daily dominated the history size.
@@ -236,6 +291,8 @@ def write_report(root, metrics, clock):
     lines += ['', (f"**{coverage['status']}**: " if coverage['low'] else 'Closing coverage: ')+coverage['message']]
     from line_history import coverage_line
     lines += ['', coverage_line(data['line_history_coverage'])]
+    backup = data['odds_backup']
+    lines += ['', (f"**{backup['status']}**: " if backup['status'] != 'OK' else 'Backup odds feed: ')+backup['message']]
     lines += ['', 'CLV coverage (real Pinnacle closes): ' + data['clv_coverage']['message']]
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
@@ -248,3 +305,6 @@ def write_report(root, metrics, clock):
     add_health_sheet(root, data, history)
     return data
 
+
+if __name__ == '__main__':
+    raise SystemExit(main())
