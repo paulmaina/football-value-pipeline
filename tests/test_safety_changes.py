@@ -309,6 +309,25 @@ class TrebleReportTest(unittest.TestCase):
                          [('A', 'Asian Handicap Home +0.50', 'WON'), ('C', 'Asian Handicap Away +1.00', 'LOST')])
         self.assertEqual(set(bet['picks'][0]), set(lm.BET_PICK_FIELDS))
 
+    def test_a_waiting_bet_from_a_pandas_frame_writes_valid_json(self):
+        # 20 Dec 2026: the first v9 set's waiting legs, graded beside settled picks, came out of the frame with NaN in
+        # result_status; the summary then held NaN and the reports check stopped the forecast run.
+        import json
+        import pandas as pd
+        settled = {**leg('2026-12-17T06:00:00+00:00', 1, 1, 'WON'), 'home_team': 'A', 'away_team': 'B'}
+        start = '2026-12-20T07:30:00+00:00'
+        waiting = [{**leg(start, 1, 3, 'WON'), 'result_status': None, 'unit_profit': None,
+                    'snapshot_generated_utc': start, 'home_team': f'H{i}', 'away_team': f'A{i}',
+                    'market': 'Asian Handicap Home +0.50'} for i in range(3)]
+        rows = pd.DataFrame([settled, *waiting]).to_dict('records')
+        self.assertTrue(any(isinstance(r['result_status'], float) for r in rows))  # NaN, as in the live run
+        info = lm.review(rows, self.CLOCK)
+        json.dumps(info, allow_nan=False)
+        bet = info['bets'][-1]
+        self.assertEqual(bet['state'], lm.WAITING)
+        self.assertEqual([p['result_status'] for p in bet['picks']], [None] * 3)
+        self.assertEqual(bet['picks'][0]['home_team'], 'H0')
+
 
 def master_row(generated, match, market, decision='NOT_SELECTED', reason=mr.PRICE_DRIFT_REASON, **extra):
     """One archived master row (every nominated offer is listed) of the run generated at `generated`."""
