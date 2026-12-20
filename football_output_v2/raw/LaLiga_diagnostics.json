@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "afb245629b59e7946a746e2d85cfb4aefa5d9c32246954ca5dfe6154467c40cb",
-  "training_as_of_utc": "2026-12-20T10:58:28.889247+00:00",
+  "training_as_of_utc": "2026-12-20T12:50:41.326639+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 165,
     "bbs_added_results": 4,
@@ -65,21 +65,21 @@
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.7666897311012781,
-    "audit_candidate_poisson_score": 0.7717755630273392,
-    "audit_gain": -0.005085831926061046,
-    "audit_gain_lower95": -0.014440396236575554,
+    "audit_baseline_poisson_score": 0.7666958353608744,
+    "audit_candidate_poisson_score": 0.7717799320263813,
+    "audit_gain": -0.00508409666550691,
+    "audit_gain_lower95": -0.014439386838360506,
     "audit_baseline_briers": [
-      0.5617361725142787,
-      0.17309175549776604,
-      0.21018848050181102,
-      0.25141441837043826
+      0.5617309528846064,
+      0.17309694222927896,
+      0.21019011045348607,
+      0.2514193267935465
     ],
     "audit_candidate_briers": [
-      0.5696379058431198,
-      0.17082813690381565,
-      0.21166701442363592,
-      0.24812891913785662
+      0.5696338931993131,
+      0.1708320375306394,
+      0.21166792106006527,
+      0.24813307224424605
     ],
     "audit_brier_order": [
       "1x2",
@@ -95,10 +95,10 @@
   },
   "training_end": "2026-12-19",
   "fit_success": true,
-  "objective": 1900.9709668802755,
-  "base": 0.11680892942327485,
-  "home_adv": 0.2512154790209419,
-  "rho": -0.0428498169638826,
+  "objective": 1900.757107373431,
+  "base": 0.11683111385305713,
+  "home_adv": 0.2512497290851964,
+  "rho": -0.042845730218263794,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -141,16 +141,10 @@
       "home_team": "Rayo Vallecano",
       "away_team": "Malaga",
       "kickoff_utc": "2026-12-20T13:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -244,14 +238,14 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 5,
+  "additional_odds_in_window_linked_fixtures": 4,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 5,
+  "additional_event_odds_calls_this_league": 4,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4,
-    "ANCHORED_MAIN": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2,
+    "ANCHORED_ALTERNATE": 2,
+    "ANCHORED_MAIN": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

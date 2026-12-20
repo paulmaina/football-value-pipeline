@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "541cfde1d212875984b483e7a1d6f45989773f7e8c1cbd19822a24ecbbed86d6",
-  "training_as_of_utc": "2026-12-20T10:59:09.439564+00:00",
+  "training_as_of_utc": "2026-12-20T12:51:01.768121+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8055736274354923,
-    "audit_candidate_poisson_score": 0.7986446387205154,
-    "audit_gain": 0.006928988714976936,
-    "audit_gain_lower95": -0.003727225187021242,
+    "audit_baseline_poisson_score": 0.805573462320894,
+    "audit_candidate_poisson_score": 0.7986442194290287,
+    "audit_gain": 0.0069292428918652504,
+    "audit_gain_lower95": -0.00372625162783931,
     "audit_baseline_briers": [
-      0.5609623684449674,
-      0.1645358393147464,
-      0.23063510675225352,
-      0.25450954540809717
+      0.5609627912179869,
+      0.16453600198846566,
+      0.23063428870683758,
+      0.25450950646453324
     ],
     "audit_candidate_briers": [
-      0.5619287516912473,
-      0.16233470064928582,
-      0.22528182767269497,
-      0.25329657667334465
+      0.5619288780048523,
+      0.16233474924948543,
+      0.22528122104273077,
+      0.25329645471430157
     ],
     "audit_brier_order": [
       "1x2",
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1695.2298228845536,
-  "base": 0.14102165024644747,
-  "home_adv": 0.22585454650417658,
-  "rho": -0.08511524002907583,
+  "objective": 1695.0396872961298,
+  "base": 0.14098948628027042,
+  "home_adv": 0.22588782166459062,
+  "rho": -0.0851065192270016,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -117,10 +117,10 @@
   "live_odds_matched": 3,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 24,
+  "additional_event_odds_calls_used_before_this_league": 22,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 2,
+  "over_1_5_in_window_quote_fixtures": 1,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
@@ -129,18 +129,12 @@
       "home_team": "Samsunspor",
       "away_team": "Gazi\u015fehir Gaziantep",
       "kickoff_utc": "2026-12-20T13:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     },
     {
       "fixture_id": "1642170325",
@@ -175,13 +169,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 2,
+  "additional_odds_in_window_linked_fixtures": 1,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 2,
+  "additional_event_odds_calls_this_league": 1,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 2,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2,
+    "ANCHORED_ALTERNATE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
