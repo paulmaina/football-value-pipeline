@@ -1,0 +1,229 @@
+{
+  "source": "football_output_v2/performance/price_edge_v27",
+  "split_at": "2026-12-02",
+  "max_odds": 1.5,
+  "minus_split_lines": {
+    "master": {
+      "early": {
+        "minus split": {
+          "picks": 2,
+          "lost": 2,
+          "lost_share": 1.0,
+          "return_per_bet": -1.0
+        },
+        "other": {
+          "picks": 89,
+          "lost": 16,
+          "lost_share": 0.18,
+          "return_per_bet": 0.019
+        }
+      },
+      "late": {
+        "minus split": {
+          "picks": 2,
+          "lost": 1,
+          "lost_share": 0.5,
+          "return_per_bet": -0.419
+        },
+        "other": {
+          "picks": 137,
+          "lost": 17,
+          "lost_share": 0.124,
+          "return_per_bet": 0.093
+        }
+      },
+      "all": {
+        "minus split": {
+          "picks": 4,
+          "lost": 3,
+          "lost_share": 0.75,
+          "return_per_bet": -0.71
+        },
+        "other": {
+          "picks": 226,
+          "lost": 33,
+          "lost_share": 0.146,
+          "return_per_bet": 0.064
+        }
+      }
+    },
+    "cagey tier": {
+      "early": {
+        "minus split": {
+          "picks": 4,
+          "lost": 2,
+          "lost_share": 0.5,
+          "return_per_bet": -0.345
+        },
+        "other": {
+          "picks": 184,
+          "lost": 31,
+          "lost_share": 0.168,
+          "return_per_bet": 0.026
+        }
+      },
+      "late": {
+        "minus split": {
+          "picks": 9,
+          "lost": 1,
+          "lost_share": 0.111,
+          "return_per_bet": 0.139
+        },
+        "other": {
+          "picks": 209,
+          "lost": 34,
+          "lost_share": 0.163,
+          "return_per_bet": 0.06
+        }
+      },
+      "all": {
+        "minus split": {
+          "picks": 13,
+          "lost": 3,
+          "lost_share": 0.231,
+          "return_per_bet": -0.01
+        },
+        "other": {
+          "picks": 393,
+          "lost": 65,
+          "lost_share": 0.165,
+          "return_per_bet": 0.044
+        }
+      }
+    },
+    "value list": {
+      "early": {
+        "minus split": {
+          "picks": 8,
+          "lost": 4,
+          "lost_share": 0.5,
+          "return_per_bet": -0.349
+        },
+        "other": {
+          "picks": 134,
+          "lost": 27,
+          "lost_share": 0.201,
+          "return_per_bet": 0.021
+        }
+      },
+      "late": {
+        "minus split": {
+          "picks": 3,
+          "lost": 1,
+          "lost_share": 0.333,
+          "return_per_bet": -0.171
+        },
+        "other": {
+          "picks": 163,
+          "lost": 32,
+          "lost_share": 0.196,
+          "return_per_bet": 0.038
+        }
+      },
+      "all": {
+        "minus split": {
+          "picks": 11,
+          "lost": 5,
+          "lost_share": 0.455,
+          "return_per_bet": -0.3
+        },
+        "other": {
+          "picks": 297,
+          "lost": 59,
+          "lost_share": 0.199,
+          "return_per_bet": 0.03
+        }
+      }
+    }
+  },
+  "research_confirmed": {
+    "master": {
+      "early": {
+        "confirmed": {
+          "picks": 25,
+          "lost": 3,
+          "lost_share": 0.12,
+          "return_per_bet": 0.093
+        },
+        "other": {
+          "picks": 66,
+          "lost": 15,
+          "lost_share": 0.227,
+          "return_per_bet": -0.04
+        }
+      },
+      "late": {
+        "confirmed": {
+          "picks": 30,
+          "lost": 1,
+          "lost_share": 0.033,
+          "return_per_bet": 0.235
+        },
+        "other": {
+          "picks": 109,
+          "lost": 17,
+          "lost_share": 0.156,
+          "return_per_bet": 0.045
+        }
+      },
+      "all": {
+        "confirmed": {
+          "picks": 55,
+          "lost": 4,
+          "lost_share": 0.073,
+          "return_per_bet": 0.17
+        },
+        "other": {
+          "picks": 175,
+          "lost": 32,
+          "lost_share": 0.183,
+          "return_per_bet": 0.013
+        }
+      }
+    },
+    "cagey tier": {
+      "early": {
+        "confirmed": {
+          "picks": 45,
+          "lost": 5,
+          "lost_share": 0.111,
+          "return_per_bet": 0.084
+        },
+        "other": {
+          "picks": 143,
+          "lost": 28,
+          "lost_share": 0.196,
+          "return_per_bet": -0.003
+        }
+      },
+      "late": {
+        "confirmed": {
+          "picks": 37,
+          "lost": 5,
+          "lost_share": 0.135,
+          "return_per_bet": 0.12
+        },
+        "other": {
+          "picks": 181,
+          "lost": 30,
+          "lost_share": 0.166,
+          "return_per_bet": 0.052
+        }
+      },
+      "all": {
+        "confirmed": {
+          "picks": 82,
+          "lost": 10,
+          "lost_share": 0.122,
+          "return_per_bet": 0.1
+        },
+        "other": {
+          "picks": 324,
+          "lost": 58,
+          "lost_share": 0.179,
+          "return_per_bet": 0.028
+        }
+      }
+    }
+  }
+}

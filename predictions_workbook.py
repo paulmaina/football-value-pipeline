@@ -619,6 +619,10 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                  f"drawn last and, of the rest, \"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) "
                  "first; the picks are dealt at random into bets of "
                  f"{int(safety['bet_legs'])} (Bet column), a short set's last bet a double or a single")
+    band = rule.get(lucky_picks.CONFIRMED)
+    if band is not None:  # lucky-picks-v11 (research-confirmed picks first, 20 Dec 2026)
+        text += (f'. Since 20 Dec 2026: "{lucky_picks.RESEARCH_BACKED}" holds the picks whose research no-loss is more '
+                 f"than {float(band[0]):g} and less than {float(band[1]):g} points above the cagey no-loss")
     if drawn < wanted:
         text += (f". Only {drawn} of {wanted}: no other master pick qualified" if (safety or {}).get('master_only')
                  else f'. Only {drawn} of {wanted}: no other pick on any list qualified')
