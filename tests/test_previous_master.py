@@ -93,6 +93,9 @@ class PreviousReleaseTest(unittest.TestCase):
                          (mr.PRICE_DRIFT_VERSION, 0.5))
         self.assertEqual((info['research_gap']['version'], info['research_gap']['min_points_above_cagey']),
                          (mr.RESEARCH_GAP_VERSION, 4.0))
+        # The master's odds window (20 Dec 2026): odds above 1.20 and at most 1.50, recorded in the summary only.
+        self.assertEqual(info['odds_window'], {'version': mr.ODDS_WINDOW_VERSION, 'min_odds_exclusive': 1.2,
+                                               'max_odds_inclusive': 1.5})
         self.assertNotIn('overlap_with_old_master', info)
         self.assertNotIn(master_shortlist.OLD_SUMMARY_KEY, run)
         self.assertNotIn(master_shortlist.RELEASE_STATUS_KEY, run)
@@ -106,7 +109,8 @@ class PreviousReleaseTest(unittest.TestCase):
             live = pd.read_csv(Path(out) / master_shortlist.FILE)
             shadow = Path(out) / 'shadow'
             shadow.mkdir()
-            mr.reconcile(decisions, None, mr.load_config(), predictions, run['generated_at_utc'], ah_only=True,
+            config = mr.with_odds_window(mr.load_config(), master_shortlist.odds_window())  # the 1.50 cap (20 Dec)
+            mr.reconcile(decisions, None, config, predictions, run['generated_at_utc'], ah_only=True,
                          research_fill_floor=master_shortlist.research_fill_floor(),
                          home_margin=master_shortlist.home_preference(),
                          research_gap_points=master_shortlist.research_gap_points()).to_csv(shadow / 'baseline.csv',
