@@ -263,6 +263,13 @@ def frozen_drift_skipped_picks(root: Path, archive) -> List[dict]:
     return price_drift_review.frozen_rows(_new_master_rows(root, archive))
 
 
+def frozen_gap_skipped_picks(root: Path, archive) -> List[dict]:
+    """The offers the master's research-gap skip withdrew (since 20 Dec 2026; report only), one per match and line from
+    the newest pre-kickoff run that withdrew it, unless the master picked that bet (price_drift_review.frozen_rows)."""
+    import master_reconciliation as mr
+    return price_drift_review.frozen_rows(_new_master_rows(root, archive), mr.RESEARCH_GAP_REASON)
+
+
 def frozen_lucky_picks(root: Path, archive) -> List[dict]:
     """Lucky_Picks (Paul, 7 Dec 2026; display only) of every archived run since they were released
     (lucky_picks_config.json graded_from_utc): drawn again from the run's archived master_shortlist.csv with the run's
@@ -1370,6 +1377,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     lucky = grade(bind_event_ids(frozen_lucky_picks(root, archive), archive), observations, records, clock)
     drift_skipped = grade(bind_event_ids(frozen_drift_skipped_picks(root, archive), archive), observations, records,
                           clock)
+    gap_skipped = grade(bind_event_ids(frozen_gap_skipped_picks(root, archive), archive), observations, records, clock)
     import master_heads_up
     if 'heads_up_price_selection_fair' in new_master:  # picks with a heads-up: selection-to-close move (grading only)
         new_master['heads_up_close_move_points'] = master_heads_up.close_movement(new_master)
@@ -1480,6 +1488,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # The price-drift skip (19 Dec 2026, a direct change; report only): the picks it left out, graded beside the
         # master's picks of the same runs.
         price_drift_review.KEY: price_drift_review.review(drift_skipped, new_master),
+        # The research-gap skip (20 Dec 2026, a direct change; report only): its left-out picks, apart from the drift's.
+        price_drift_review.GAP_KEY: price_drift_review.review(gap_skipped, new_master,
+                                                              price_drift_review.mr.RESEARCH_GAP_COLUMN),
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'clv_scoreboard': scoreboard,
@@ -1501,6 +1512,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     new_master.to_csv(dest / GRADED_FILES['new'], index=False)
     lucky.to_csv(dest / LUCKY_GRADED_FILE, index=False)
     drift_skipped.to_csv(dest / price_drift_review.GRADED_FILE, index=False)
+    gap_skipped.to_csv(dest / price_drift_review.GAP_GRADED_FILE, index=False)
     if not alone:  # live "previous": the old and strong masters' graded files stay as last written
         master.to_csv(dest / GRADED_FILES['old'], index=False)
         strong.to_csv(dest / STRONG_GRADED_FILE, index=False)
@@ -1844,6 +1856,7 @@ def report(summary: dict) -> str:
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += price_drift_review.lines(summary)
+    lines += price_drift_review.gap_lines(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))
     lines += research_a2_review.markdown(summary.get(research_a2_review.KEY))
     lines += research_no_loss_review.markdown(summary.get('research_no_loss_review'))

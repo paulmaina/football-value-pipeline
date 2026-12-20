@@ -655,9 +655,11 @@ class RawCheckTest(unittest.TestCase):
             wanted = hu.columns(hu.recorded(summary))
             self.assertEqual(wanted, [*hu.COLUMNS, *hu.ABSENCE_COLUMNS, *hu.FOTMOB_COLUMNS])
             # The Heads-up columns end the file, before the research-fill floor's (15 Dec 2026), the home
-            # preference's two and the price-drift skip's two (19 Dec 2026).
+            # preference's two and the price-drift skip's two (19 Dec 2026) and the research-gap skip's one
+            # (20 Dec 2026).
             import master_reconciliation as mr
-            after = [mr.RESEARCH_FILL_COLUMN, *mr.HOME_PREFERENCE_COLUMNS, *mr.PRICE_DRIFT_COLUMNS]
+            after = [mr.RESEARCH_FILL_COLUMN, *mr.HOME_PREFERENCE_COLUMNS, *mr.PRICE_DRIFT_COLUMNS,
+                     mr.RESEARCH_GAP_COLUMN]
             self.assertEqual(list(frame.columns[-len(after):]), after)
             self.assertEqual(list(frame.columns[-len(wanted) - len(after):-len(after)]), wanted)
             check()
