@@ -1,10 +1,10 @@
 # Candidate closing-line value
 
-Generated 2026-12-20T11:01:10.097853+00:00; 8281 priced candidates on 513 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
+Generated 2026-12-20T12:17:57.128543+00:00; 8319 priced candidates on 515 fixtures with a Pinnacle near-kickoff quote. CLV = entry odds × Pinnacle fair close probability − 1 (EV at the sharp close). Uncertainty is clustered by fixture. The descriptive t-ratio is not a proof of edge; independent fixture coverage matters.
 
-**Overall:** mean -3.7%, 24% positive, t = -60.75 (n = 8281).
+**Overall:** mean -3.7%, 24% positive, t = -61.03 (n = 8319).
 
-**Shortlisted picks:** mean -1.9%, n = 523.
+**Shortlisted picks:** mean -1.9%, n = 525.
 
 **Does the market move towards the model?** correlation -0.08, sign agreement 62% (independent fixtures = 173; descriptive only).
 
@@ -29,10 +29,10 @@ Generated 2026-12-20T11:01:10.097853+00:00; 8281 priced candidates on 513 fixtur
 | 1X2 | Matchbook | 14 | 14 | -3.3% | 29% | -1.20 | — (0) |
 | Goal totals | 1xBet | 7 | 7 | -3.7% | 14% | -2.77 | +0.5% (4) |
 | 1X2 | Unibet (SE) | 17 | 15 | -3.7% | 53% | -1.82 | — (0) |
-| Asian handicap | Pinnacle | 5886 | 352 | -3.7% | 23% | -105.42 | +0.1% (5886) |
+| Asian handicap | Pinnacle | 5920 | 354 | -3.7% | 23% | -105.98 | +0.1% (5920) |
 | Double chance | 1xBet | 255 | 97 | -3.7% | 16% | -20.22 | +2.6% (60) |
 | Goal totals | Codere (IT) | 1 | 1 | -3.9% | 0% | — | — (0) |
-| 1X2 | Pinnacle | 1000 | 470 | -4.2% | 25% | -23.75 | -0.4% (1000) |
+| 1X2 | Pinnacle | 1004 | 472 | -4.2% | 25% | -23.84 | -0.4% (1004) |
 | Asian handicap | 1xBet | 194 | 43 | -5.0% | 26% | -12.17 | — (0) |
 | 1X2 | BetOnline.ag | 6 | 6 | -7.3% | 33% | -1.64 | — (0) |
 | BTTS | Pinnacle | 2 | 2 | -9.2% | 50% | -0.92 | -5.4% (2) |
@@ -44,7 +44,7 @@ Generated 2026-12-20T11:01:10.097853+00:00; 8281 priced candidates on 513 fixtur
 | hours_bucket | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
 | 48h+ | 346 | 107 | -2.1% | 41% | -2.91 | +2.1% (191) |
-| <6h | 6281 | 435 | -3.7% | 23% | -72.12 | +0.1% (5814) |
+| <6h | 6319 | 437 | -3.7% | 23% | -72.54 | +0.1% (5852) |
 | 6-24h | 1566 | 129 | -3.7% | 23% | -30.84 | +0.0% (1272) |
 | 24-48h | 88 | 34 | -4.3% | 26% | -2.71 | -3.3% (30) |
 
@@ -52,14 +52,14 @@ Generated 2026-12-20T11:01:10.097853+00:00; 8281 priced candidates on 513 fixtur
 
 | decision_group | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
-| shortlisted | 523 | 346 | -1.9% | 26% | -11.16 | +0.1% (489) |
-| not selected | 7758 | 513 | -3.8% | 23% | -57.71 | +0.1% (6818) |
+| shortlisted | 525 | 348 | -1.9% | 26% | -11.18 | +0.1% (491) |
+| not selected | 7794 | 515 | -3.8% | 23% | -57.98 | +0.1% (6854) |
 
 ## By league
 
 | league | n | Fixtures | Mean CLV vs Pinnacle fair | Positive | t | Same-book CLV (n) |
 |---|---:|---:|---:|---:|---:|---:|
-| Serie A | 1000 | 65 | -3.3% | 26% | -15.64 | +0.2% (853) |
+| Serie A | 1020 | 66 | -3.3% | 26% | -15.98 | +0.2% (873) |
 | Premier League | 1053 | 62 | -3.4% | 21% | -20.75 | +0.1% (889) |
 | Ligue 1 | 654 | 43 | -3.4% | 28% | -17.09 | +0.1% (588) |
 | Bundesliga | 803 | 53 | -3.6% | 19% | -18.05 | +0.1% (688) |
@@ -68,7 +68,7 @@ Generated 2026-12-20T11:01:10.097853+00:00; 8281 priced candidates on 513 fixtur
 | UEFA Champions League | 1120 | 70 | -3.8% | 25% | -15.98 | +0.1% (866) |
 | UEFA Europa League | 796 | 54 | -3.9% | 24% | -20.48 | +0.4% (734) |
 | Super Lig | 572 | 31 | -3.9% | 22% | -28.54 | +0.1% (552) |
-| Eredivisie | 556 | 35 | -4.0% | 29% | -34.60 | +0.0% (531) |
+| Eredivisie | 574 | 36 | -4.0% | 28% | -35.51 | +0.0% (549) |
 | Primeira Liga | 527 | 32 | -4.2% | 17% | -31.03 | -0.0% (527) |
 
 Near-kickoff feed quotes are not guaranteed official closing prices. Candidate rows within one fixture are dependent; standard errors are clustered by fixture. Market-movement figures use one averaged row per fixture and remain descriptive.

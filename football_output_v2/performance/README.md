@@ -17,8 +17,8 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 522 | -1.8% | -2.1% to -1.4% | 28% | 984 | -1.0% | -5.2% to +3.2% |
-| per fixture (a match's picks averaged) | 350 | -1.7% | -2.1% to -1.3% | 22% | 561 | -0.6% | -5.0% to +3.9% |
+| per pick | 524 | -1.8% | -2.1% to -1.4% | 28% | 984 | -1.0% | -5.2% to +3.2% |
+| per fixture (a match's picks averaged) | 352 | -1.7% | -2.1% to -1.3% | 22% | 561 | -0.6% | -5.0% to +3.9% |
 
 1022 picks on 597 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
@@ -71,7 +71,7 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 277 | 5 | +0.00268 | -0.00009 to +0.00563 | not triggered |
+| 279 | 5 | +0.00247 | -0.00022 to +0.00553 | not triggered |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 
@@ -345,8 +345,8 @@ Whole-fixture 1X2 multiclass Brier (n=786): 0.5716
 | 2026-W49 | per fixture (a match's picks averaged) | 38 | -1.3% | -2.1% to -0.5% | 24% | 85 | -2.1% | -12.6% to +8.5% |
 | 2026-W50 | per pick | 142 | -1.5% | -1.9% to -1.1% | 25% | 144 | -5.5% | -17.0% to +6.0% |
 | 2026-W50 | per fixture (a match's picks averaged) | 95 | -1.4% | -1.8% to -1.0% | 17% | 96 | -4.6% | -15.6% to +6.4% |
-| 2026-W51 | per pick | 51 | -1.4% | -2.2% to -0.6% | 31% | 49 | -4.1% | -22.2% to +14.0% |
-| 2026-W51 | per fixture (a match's picks averaged) | 46 | -1.4% | -2.3% to -0.6% | 28% | 44 | -4.6% | -21.9% to +12.7% |
+| 2026-W51 | per pick | 53 | -1.3% | -2.1% to -0.6% | 32% | 49 | -4.1% | -22.2% to +14.0% |
+| 2026-W51 | per fixture (a match's picks averaged) | 48 | -1.4% | -2.2% to -0.6% | 29% | 44 | -4.6% | -21.9% to +12.7% |
 
 ## Confidence calibration of shortlisted markets
 
@@ -390,17 +390,17 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 11 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 10 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 26, "exchange_quotes": 0, "missing_quote_age": 26, "quote_age_over_24h": 0, "costs_recorded": 26, "bookmakers": {"Pinnacle": 26}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 26, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 26, "exchange_quotes": 0, "missing_quote_age": 26, "quote_age_over_24h": 0, "costs_recorded": 26, "bookmakers": {"Pinnacle": 26}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 1, "upcoming_kickoff_count": 25, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-Closing coverage: 119 of 132 graded master and cagey picks kicking off in the 7 days to 2026-12-20 have a Pinnacle close (90%; floor 80%).
+Closing coverage: 117 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-20 have a Pinnacle close (90%; floor 80%).
 
 **LINE HISTORY COVERAGE LOW**: 31 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-20 were recorded (51%; alarm under 80%).
 
-CLV coverage (real Pinnacle closes): 1170 of 2003 graded picks on the four lists have a real Pinnacle close (58%). 241 of 256 graded picks kicking off in the 7 days to 2026-12-20 have a real Pinnacle close (94%).
+CLV coverage (real Pinnacle closes): 1170 of 2003 graded picks on the four lists have a real Pinnacle close (58%). 237 of 252 graded picks kicking off in the 7 days to 2026-12-20 have a real Pinnacle close (94%).
 
 Dependency versions at review: {"python": "3.14.11", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "4.0.1", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
