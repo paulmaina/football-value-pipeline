@@ -97,10 +97,102 @@ if not marker.exists():
             self.assertEqual((other / SNAPSHOTS / 'old/metadata.json').read_text(), 'original')
             self.assertEqual((other / SNAPSHOTS / 'captured/metadata.json').read_text(), 'capture timestamp')
             self.assertEqual((other / SNAPSHOTS / 'remote/metadata.json').read_text(), 'remote original')
-            self.assertEqual((other / 'football_output_v2/performance/metrics.json').read_text(), 'new reports; race=True')
+            # The lost race is rebased, not reviewed again (20 Dec 2026): the reports are the ones the review made
+            # from the head it read, landed on top of the concurrent change.
+            self.assertEqual((other / 'football_output_v2/performance/metrics.json').read_text(), 'new reports; race=False')
+            self.assertEqual(git(other, 'log', '-1', '--format=%s').stdout.strip(),
+                             'Update forward-only gameweek performance reports [skip ci]')
             # The original checkout, including pending captures, is untouched.
             self.assertFalse((event / 'newer.txt').exists())
             self.assertTrue(captured.exists())
+
+
+def _remote_with_clones(base):
+    """A bare main with two clones: `event` (the workflow checkout) and `other` (another workflow)."""
+    remote, event, other = [base / x for x in ('remote.git', 'event', 'other')]
+    subprocess.run(['git', 'init', '--bare', str(remote)], check=True, capture_output=True)
+    subprocess.run(['git', 'clone', str(remote), str(event)], check=True, capture_output=True)
+    git(event, 'checkout', '-b', 'main')
+    for key, value in [('user.name', 'Test'), ('user.email', 'test@example.com')]:
+        git(event, 'config', key, value)
+    closing = event / 'football_output_v2/performance/closing_odds'
+    closing.mkdir(parents=True)
+    (closing / 'summary.json').write_text('baseline closing')
+    (event / 'football_output_v2/closing_odds').mkdir(parents=True)
+    (event / 'football_output_v2/closing_odds/observations.json').write_text('baseline observations')
+    git(event, 'add', '.'); git(event, 'commit', '-m', 'baseline'); git(event, 'push', 'origin', 'main')
+    subprocess.run(['git', 'clone', '-b', 'main', str(remote), str(other)], check=True, capture_output=True)
+    for key, value in [('user.name', 'Test'), ('user.email', 'test@example.com')]:
+        git(other, 'config', key, value)
+    return event, other
+
+
+# A review that, while it runs, lets another workflow commit to main every time (as the closing collector did every
+# 15 minutes on 20 Dec 2026), then writes its reports. It counts its runs in `runs`.
+RACING_REVIEWER = '''from pathlib import Path
+import subprocess
+import sys
+other, runs, race = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+count = int(runs.read_text()) + 1 if runs.exists() else 1
+runs.write_text(str(count))
+root = Path('football_output_v2/performance')
+(root / 'metrics.json').write_text(f'review {count}')
+(root / 'closing_odds/summary.json').write_text(f'review {count} closing')
+subprocess.run(['git', '-C', str(other), 'pull', '--ff-only'], check=True, capture_output=True)
+if race == 'collector':
+    (other / 'football_output_v2/closing_odds/observations.json').write_text(f'observations {count}')
+    (other / 'football_output_v2/performance/closing_odds/summary.json').write_text(f'collector {count}')
+    subject = 'Publish pre-kickoff closing quote evidence [skip ci]'
+else:
+    # Main archives the same snapshot the review carries, with other bytes: the review cannot be rebased over it.
+    snapshot = other / 'football_output_v2/performance/snapshots/captured'
+    snapshot.mkdir(parents=True, exist_ok=True)
+    (snapshot / 'metadata.json').write_text(f'main {count}')
+    subject = 'Archive a snapshot'
+for args in [('add', '.'), ('commit', '-m', subject), ('push', 'origin', 'main')]:
+    subprocess.run(['git', '-C', str(other), *args], check=True, capture_output=True)
+'''
+
+
+class PushRaceTests(OfflineQuotePolicyTestCase):
+    def test_a_review_that_loses_every_race_lands_after_one_review(self):
+        # 20 Dec 2026: each review took about 16 minutes and the closing collector committed every 15, so all three
+        # reviews lost the race and the run failed ("Main kept advancing"). The lost race is now rebased and pushed.
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            event, other = _remote_with_clones(base)
+            reviewer, runs = base / 'review.py', base / 'runs'
+            reviewer.write_text(RACING_REVIEWER)
+            publish(event, review_command=[sys.executable, str(reviewer), str(other), str(runs), 'collector'])
+            self.assertEqual(runs.read_text(), '1')
+            git(other, 'pull', '--ff-only')
+            self.assertEqual(git(other, 'log', '-2', '--format=%s').stdout.split('\n')[:2],
+                             ['Update forward-only gameweek performance reports [skip ci]',
+                              'Publish pre-kickoff closing quote evidence [skip ci]'])
+            # Main's newer evidence stays; a report both rewrote keeps the review's whole file, as a forecast run does.
+            self.assertEqual((other / 'football_output_v2/closing_odds/observations.json').read_text(), 'observations 1')
+            self.assertEqual((other / 'football_output_v2/performance/metrics.json').read_text(), 'review 1')
+            self.assertEqual((other / 'football_output_v2/performance/closing_odds/summary.json').read_text(),
+                             'review 1 closing')
+
+    def test_a_snapshot_main_also_archived_is_reviewed_again_and_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            event, other = _remote_with_clones(base)
+            captured = event / SNAPSHOTS / 'captured'
+            captured.mkdir(parents=True); (captured / 'metadata.json').write_text('capture timestamp')
+            reviewer, runs = base / 'review.py', base / 'runs'
+            reviewer.write_text(RACING_REVIEWER)
+            before = git(event, 'ls-remote', 'origin', 'refs/heads/main').stdout.split()[0]
+            with self.assertRaisesRegex(ValueError, 'Immutable snapshot conflict'):
+                publish(event, review_command=[sys.executable, str(reviewer), str(other), str(runs), 'snapshot'])
+            self.assertEqual(runs.read_text(), '1')
+            git(other, 'pull', '--ff-only')
+            # Nothing of the review landed; main's own archive is untouched.
+            self.assertNotEqual(git(other, 'rev-parse', 'HEAD').stdout.strip(), before)
+            self.assertEqual(git(other, 'log', '-1', '--format=%s').stdout.strip(), 'Archive a snapshot')
+            self.assertEqual((other / SNAPSHOTS / 'captured/metadata.json').read_text(), 'main 1')
+
 
 class ReviewTimeLimitTests(OfflineQuotePolicyTestCase):
     def test_the_job_has_time_for_every_review_the_publisher_may_run(self):
