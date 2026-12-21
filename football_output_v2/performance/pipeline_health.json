@@ -1,25 +1,25 @@
 {
   "closing_coverage": {
     "floor": 0.8,
-    "graded": 130,
+    "graded": 128,
     "lists": {
       "cagey tier": {
-        "graded": 77,
-        "share": 0.935064935064935,
+        "graded": 76,
+        "share": 0.9473684210526315,
         "with_close": 72
       },
       "master": {
-        "graded": 53,
-        "share": 0.8679245283018868,
+        "graded": 52,
+        "share": 0.8846153846153846,
         "with_close": 46
       }
     },
     "low": false,
-    "message": "118 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-21 have a Pinnacle close (91%; floor 80%).",
-    "share": 0.9076923076923077,
+    "message": "118 of 128 graded master and cagey picks kicking off in the 7 days to 2026-12-21 have a Pinnacle close (92%; floor 80%).",
+    "share": 0.921875,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-21T16:38:42.529631+00:00",
+    "window_end_utc": "2026-12-21T17:04:34.993762+00:00",
     "with_close": 118
   },
   "closing_odds": {
@@ -29,32 +29,32 @@
         "covered_selections": 37,
         "mean_fair_close_ev": -0.019197941154740654,
         "mean_same_book_offered_price_clv": 0.019371207678824987,
-        "missing_selections": 985,
-        "pending_selections": 5,
+        "missing_selections": 986,
+        "pending_selections": 4,
         "positive_fair_close_ev": 11
       },
       "bet365": {
         "covered_selections": 0,
         "mean_fair_close_ev": null,
         "mean_same_book_offered_price_clv": null,
-        "missing_selections": 1022,
-        "pending_selections": 5,
+        "missing_selections": 1023,
+        "pending_selections": 4,
         "positive_fair_close_ev": 0
       },
       "pinnacle": {
-        "covered_selections": 548,
+        "covered_selections": 549,
         "mean_fair_close_ev": -0.017951304427226297,
-        "mean_same_book_offered_price_clv": 0.0013193875940878455,
+        "mean_same_book_offered_price_clv": 0.0013256641765804222,
         "missing_selections": 474,
-        "pending_selections": 5,
+        "pending_selections": 4,
         "positive_fair_close_ev": 62
       }
     },
     "frozen_selections": 1027,
     "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
-    "observations": 858,
+    "observations": 860,
     "rejected_files": [],
-    "reviewed_at_utc": "2026-12-21T16:38:42.529631+00:00",
+    "reviewed_at_utc": "2026-12-21T17:04:34.993762+00:00",
     "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
     "version": "local-closing-quotes-v4"
   },
@@ -87,34 +87,34 @@
       "with_close": 1272
     },
     "last_days": {
-      "graded": 238,
+      "graded": 233,
       "lists": {
         "Lucky_Picks": {
-          "graded": 26,
-          "share": 0.8846153846153846,
+          "graded": 25,
+          "share": 0.92,
           "with_close": 23
         },
         "cagey tier": {
-          "graded": 77,
-          "share": 0.948051948051948,
+          "graded": 76,
+          "share": 0.9605263157894737,
           "with_close": 73
         },
         "master": {
-          "graded": 53,
-          "share": 0.8867924528301887,
+          "graded": 52,
+          "share": 0.9038461538461539,
           "with_close": 47
         },
         "research list": {
-          "graded": 82,
-          "share": 0.9878048780487805,
-          "with_close": 81
+          "graded": 80,
+          "share": 0.9875,
+          "with_close": 79
         }
       },
-      "share": 0.9411764705882353,
-      "with_close": 224
+      "share": 0.9527896995708155,
+      "with_close": 222
     },
-    "message": "1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 224 of 238 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (94%).",
-    "reviewed_at_utc": "2026-12-21T16:38:42.529631+00:00",
+    "message": "1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (95%).",
+    "reviewed_at_utc": "2026-12-21T17:04:34.993762+00:00",
     "status": "OK",
     "version": "clv-scoreboard-v2",
     "window_days": 7
@@ -149,10 +149,10 @@
   "experiment_capture_counts": {},
   "experimental_reports": {},
   "forecast_freshness": {
-    "age_hours": 0.006471472222222222,
+    "age_hours": 0.4377115086111111,
     "generated_at_utc": "2026-12-21T16:38:19.232331+00:00",
     "status": "WITHIN_24_HOURS",
-    "upcoming_fixture_count": 6
+    "upcoming_fixture_count": 5
   },
   "line_history_coverage": {
     "expected": 61,
@@ -163,7 +163,7 @@
     "share": 0.8033,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-21T16:38:42Z",
+    "window_end_utc": "2026-12-21T17:04:34Z",
     "windows": 4,
     "windows_detail": [
       {
@@ -204,13 +204,13 @@
     "costs_recorded": 5,
     "exchange_quotes": 0,
     "missing_quote_age": 5,
-    "past_kickoff_count": 0,
+    "past_kickoff_count": 1,
     "quote_age_over_24h": 0,
     "selected_quotes": 5,
     "unknown_kickoff_count": 0,
-    "upcoming_kickoff_count": 5
+    "upcoming_kickoff_count": 4
   },
-  "reviewed_at_utc": "2026-12-21T16:38:42.529631+00:00",
+  "reviewed_at_utc": "2026-12-21T17:04:34.993762+00:00",
   "selection_policy_groups": {
     "48h-ah-price-edge-cagey-v28": {
       "brier": 0.221582,
@@ -85341,7 +85341,7 @@
         "completed_matches": 108,
         "corrected_scores": 0,
         "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-        "download_age_hours": 0.014643966666666666,
+        "download_age_hours": 0.44588400305555553,
         "download_status": "VERIFIED_LIVE",
         "latest_completed_date": "2026-12-09",
         "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -85399,7 +85399,7 @@
           }
         },
         "status": "VERIFIED_WITHIN_24_HOURS",
-        "verified_at_utc": "2026-12-21T16:38:42.529631+00:00"
+        "verified_at_utc": "2026-12-21T17:04:34.993762+00:00"
       },
       "days_since_latest_result": 11,
       "diagnostics_sha256": "9ad8ed2026e4b81de8bc8a538991a82282ebb5e0206dec8ad579a2b0b5785c27",

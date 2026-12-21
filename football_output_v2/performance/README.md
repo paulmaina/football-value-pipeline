@@ -17,8 +17,8 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 548 | -1.7% | -2.1% to -1.4% | 28% | 1017 | -0.5% | -4.6% to +3.6% |
-| per fixture (a match's picks averaged) | 376 | -1.7% | -2.1% to -1.3% | 22% | 594 | +0.3% | -3.9% to +4.6% |
+| per pick | 549 | -1.7% | -2.1% to -1.4% | 28% | 1017 | -0.5% | -4.6% to +3.6% |
+| per fixture (a match's picks averaged) | 377 | -1.7% | -2.1% to -1.3% | 22% | 594 | +0.3% | -3.9% to +4.6% |
 
 1027 picks on 602 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
@@ -351,8 +351,8 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-W50 | per fixture (a match's picks averaged) | 95 | -1.4% | -1.8% to -1.0% | 17% | 96 | -4.6% | -15.6% to +6.4% |
 | 2026-W51 | per pick | 77 | -1.3% | -2.0% to -0.6% | 27% | 82 | +3.9% | -8.4% to +16.2% |
 | 2026-W51 | per fixture (a match's picks averaged) | 72 | -1.3% | -2.0% to -0.6% | 25% | 77 | +4.2% | -7.6% to +15.9% |
-| 2026-W52 | per pick | 0 | — | — | — | 0 | — | — |
-| 2026-W52 | per fixture (a match's picks averaged) | 0 | — | — | — | 0 | — | — |
+| 2026-W52 | per pick | 1 | -1.2% | — | 0% | 0 | — | — |
+| 2026-W52 | per fixture (a match's picks averaged) | 1 | -1.2% | — | 0% | 0 | — | — |
 
 ## Confidence calibration of shortlisted markets
 
@@ -396,19 +396,19 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 12 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 11 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 5, "exchange_quotes": 0, "missing_quote_age": 5, "quote_age_over_24h": 0, "costs_recorded": 5, "bookmakers": {"Pinnacle": 5}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 5, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 5, "exchange_quotes": 0, "missing_quote_age": 5, "quote_age_over_24h": 0, "costs_recorded": 5, "bookmakers": {"Pinnacle": 5}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 1, "upcoming_kickoff_count": 4, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-Closing coverage: 118 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-21 have a Pinnacle close (91%; floor 80%).
+Closing coverage: 118 of 128 graded master and cagey picks kicking off in the 7 days to 2026-12-21 have a Pinnacle close (92%; floor 80%).
 
 Line-history coverage: 49 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-21 were recorded (80%; alarm under 80%).
 
 **BACKUP ODDS CREDITS LOW**: 457 Odds API credits left on all keys (warning under 600, email under 300); 0 spent in the last 24 hours.
 
-CLV coverage (real Pinnacle closes): 1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 224 of 238 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (94%).
+CLV coverage (real Pinnacle closes): 1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (95%).
 
 Dependency versions at review: {"python": "3.14.11", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "4.0.1", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
