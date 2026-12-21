@@ -121,13 +121,13 @@ Locked holdouts: master: cagey refit forward holdout 84, forward holdout 108, fo
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 3019 captured recommendations; 2990 graded; 519 distinct fixtures.
-cagey: 2482 captured recommendations; 2454 graded; 479 distinct fixtures.
+value: 3024 captured recommendations; 2990 graded; 519 distinct fixtures.
+cagey: 2487 captured recommendations; 2454 graded; 479 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 490 graded picks with mean CLV -1.78% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-21T13:32:01.458099+00:00. Frozen v27 picks: 944.
+Reviewed 2026-12-21T16:38:42.529631+00:00. Frozen v27 picks: 944.
 
 **Mean CLV vs Pinnacle close:** -1.78% ± 0.32% (n=490). **Flat-stake profit per bet:** -0.81% ± 4.41% (n=934).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -207,8 +207,8 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 |---|---|
 | Q1 cagiest | -2.04% ± 0.71% (n=90) |
 | Q2 | -1.81% ± 0.62% (n=70) |
-| Q3 | -2.09% ± 0.69% (n=92) |
-| Q4 | -1.42% ± 0.78% (n=89) |
+| Q3 | -2.07% ± 0.70% (n=91) |
+| Q4 | -1.45% ± 0.77% (n=90) |
 | Q5 most open | -1.33% ± 0.86% (n=87) |
 | n/a | -2.03% ± 1.13% (n=62) |
 
@@ -324,12 +324,12 @@ The Lucky tables hold picks drawn in this order only (one set per betting round 
 |---|---|---|---|---|---|---|---|
 | Research-backed | 1 | 1 | 100.0% | 79.4% (+20.6) | +0.0% | -0.1%, n=1 | -1.7%, n=1 |
 | Tier 1 plus | 14 | 14 | 100.0% | 82.2% (+17.8) | +19.9% | +0.1%, n=13 | -1.4%, n=13 |
-| Tier 2 plus | 5 | 4 | 75.0% | 82.8% (-7.8) | -14.2% | -0.9%, n=3 | -2.6%, n=3 |
+| Tier 2 plus | 4 | 4 | 75.0% | 82.8% (-7.8) | -14.2% | -0.9%, n=3 | -2.6%, n=3 |
 | Tier 1 other | 0 | 0 | — | — | — | — | — |
 | Tier 2 other | 1 | 0 | — | — | — | — | — |
 | Tier 3 plus | 0 | 0 | — | — | — | — | — |
 | Tier 3 other | 0 | 0 | — | — | — | — | — |
-| Fill | 1 | 0 | — | — | — | — | — |
+| Fill | 2 | 0 | — | — | — | — | — |
 
 ### Lucky_Picks research-confirmed group (lucky-picks-v11, since 20 Dec 2026; report only)
 
@@ -518,7 +518,7 @@ Live minus v3, points (week-resampled 95%): no-loss rate +3.7 (+1.2 to +5.1); st
 
 A2 is the live domestic research model; C6S2 is each run rebuilt from its own frozen inputs. Predicted is the list's research no-loss on its own picks; the gap is delivered minus predicted, in points (below zero: overconfident); CLV as in the CLV scoreboard: raw (price against closing price) and margin-free (against the close without its margin, so negative by about the margin when the price has not moved). Intervals are 95%, resampling weeks. Nothing switches automatically; rolling back is research_config.json research_model.domestic "C6S2".
 
-Runs: {'runs': 18}.
+Runs: {'runs': 19}.
 
 | research list | graded picks | weeks | predicted no-loss | delivered | gap (points) | raw CLV | margin-free CLV | return per bet |
 |---|---|---|---|---|---|---|---|---|
@@ -533,7 +533,7 @@ A2 minus C6S2, points: no-loss rate +2.8; return per bet +3.5.
 
 C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
 
-Status: **collecting (147 of 150 graded picks, 2 of 3 weeks)**. Runs: {'runs': 18, 'A2 runs left out': 18}.
+Status: **collecting (147 of 150 graded picks, 2 of 3 weeks)**. Runs: {'runs': 18, 'A2 runs left out': 19}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|

@@ -38,8 +38,8 @@ C6 was too confident on these leagues' home sides in the holdout (home slope 0.7
 |---|---|---|---|---|---|---|
 | Eredivisie | 16 | 20 | 15 | 57.9% | 57.1% | 53.3% |
 | Primeira Liga | 11 | 15 | 11 | 50.2% | 50.1% | 45.5% |
-| Super Lig | 23 | 32 | 23 | 58.1% | 57.7% | 69.6% |
-| All three | 50 | 67 | 49 | 56.2% | 55.8% | 59.2% |
+| Super Lig | 24 | 33 | 23 | 58.1% | 57.7% | 69.6% |
+| All three | 51 | 68 | 49 | 56.2% | 55.8% | 59.2% |
 
 ## Research v6 (CE3n, UCL/UEL) rollback check
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 83 | 3286 | 0 | 386 | 0 | 0 |
+| 84 | 3292 | 0 | 386 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -187,7 +187,7 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-12-20T08:39:39.497915+00:00 | 2 | 1-1 | 50.0% | -39.1% |
 | 2026-12-20T11:00:04.404419+00:00 | 3 | 3-0 | 100.0% | +36.4% |
 | 2026-12-20T12:51:38.466015+00:00 | 23 | 16-2 | 69.6% | +13.8% |
-| 2026-12-21T13:31:42.945608+00:00 | 0 | 0-0 | — | — |
+| 2026-12-21T16:38:19.232331+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -370,12 +370,7 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-- Eredivisie: football-data.org rate limited results requests (HTTP 429)
-- LaLiga: football-data.org rate limited results requests (HTTP 429)
-- Ligue1: football-data.org rate limited results requests (HTTP 429)
-- PrimeiraLiga: football-data.org rate limited results requests (HTTP 429)
-- SerieA: football-data.org rate limited results requests (HTTP 429)
-- UCL: football-data.org rate limited results requests (HTTP 429)
+No provider errors detected.
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded

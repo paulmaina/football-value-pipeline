@@ -12,10 +12,10 @@
     "eligible": true,
     "fallbacks": {
       "domestic_fixtures": 386,
-      "domestic_records": 3286,
+      "domestic_records": 3292,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 83
+      "runs": 84
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -120,9 +120,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.5918367346938775,
-      "fixtures": 50,
+      "fixtures": 51,
       "graded": 49,
-      "picks": 67,
+      "picks": 68,
       "v4_predicted_home_win": 0.5581097892771331,
       "v5_predicted_home_win": 0.5624554253446555
     },
@@ -145,9 +145,9 @@
       },
       "Super Lig": {
         "actual_home_win": 0.6956521739130435,
-        "fixtures": 23,
+        "fixtures": 24,
         "graded": 23,
-        "picks": 32,
+        "picks": 33,
         "v4_predicted_home_win": 0.5769291651600061,
         "v5_predicted_home_win": 0.5806005242578632
       }
@@ -819,6 +819,19 @@
         "picks": 1,
         "v4_p_home": 0.8030412359911537,
         "v5_p_home": 0.8133280773607686
+      },
+      {
+        "fixture": "Trabzonspor v Kocaelispor",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-21T17:00:00+00:00",
+        "league": "Super Lig",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.5198313008041623,
+        "v5_p_home": 0.4677510158210293
       }
     ],
     "leagues": [
