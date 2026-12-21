@@ -149,6 +149,9 @@ class MasterFiles:
         self.new_all = live if new_schema else _csv(base / PREVIOUS_FILE) if base else None
         import lucky_picks
         self.lucky = _csv(base / lucky_picks.FILE) if base else None  # frozen with the run; never redrawn here
+        # picks this run dropped without a replacement have no row: the tab lists them with their reason
+        changes = ((_json(base / lucky_picks.SUMMARY_FILE) if base else {}).get('lucky_set') or {}).get('changes')
+        self.lucky_dropped = [c['text'] for c in changes or [] if c.get('out') and not c.get('in')]
         if self.strong_era:
             # The old master (v9) is no longer written; a leftover master_shortlist_old.csv is never read.
             self.old = None
@@ -507,8 +510,14 @@ def lucky_set(files: MasterFiles) -> Optional[dict]:
             'since': stamp('lucky_changed_since_utc')}
 
 
-def lucky_changed_header(found: Mapping) -> str:
-    """The "Changed since <time>" column's name: the set's previous run, or why there is none to compare with."""
+def lucky_changed_header(found: Mapping, files: Optional[MasterFiles] = None) -> str:
+    """The change column's name. "Why in this set" (Paul, 21 Dec 2026) once the picks carry each reason for the whole
+    set (lucky_sets.why_in_set, every cell filled); before that, "Changed since <time>": the set's previous run, or
+    why there is none to compare with."""
+    lucky = None if files is None else files.lucky
+    if (lucky is not None and len(lucky) and 'lucky_change' in lucky
+            and lucky.lucky_change.map(lambda v: isinstance(v, str) and bool(v.strip())).all()):
+        return 'Why in this set'
     if found.get('since') is not None:
         return f"Changed since {found['since']:%d %b %H:%M} UTC"
     return 'Changed since the lock' if found.get('status') == 'locked' else 'Changed since (first run of this set)'
@@ -633,6 +642,13 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
     return title, text
 
 
+def lucky_dropped_note(s: xb.Sheet, files: MasterFiles, table: xb.Table) -> None:
+    """Under the table: each pick this run dropped without a replacement, with the reason (it has no row)."""
+    dropped = getattr(files, 'lucky_dropped', None)
+    for i, text in enumerate(dropped if isinstance(dropped, list) else []):
+        s.note(table.bottom + 2 + i, f'Out of the set this run: {text}', span=12, style='warn')
+
+
 def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     """Lucky_Picks (Paul, 7 Dec 2026; display only), right after the master tab: the master tab's columns plus draw
     order, the Lucky tier and score (since 15 Dec 2026) and the line group and draw group (since 16 Dec 2026), read from
@@ -675,7 +691,7 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     groups = ['Line group', 'Draw group'] if lucky_lined(files) else []
     if groups:
         s.heights[2] = 108 if found is None else 124  # the whole rule: title() stops at four lines
-    sets = [] if found is None else ['Flag', lucky_changed_header(found)]
+    sets = [] if found is None else ['Flag', lucky_changed_header(found, files)]
     if lucky_bets(files):  # lucky-picks-v9: the bets only, grouped by treble (Paul, 19 Dec 2026)
         columns = ['Bet', *(name for name, _, _ in LUCKY_BET_FIELDS), 'Score (market no-loss)', 'Draw group',
                    'Heads-up', *sets]
@@ -692,6 +708,7 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
         heads_up = table.column_range('Heads-up')
         for look, word in HEADS_UP_FILLS:
             s.highlight(heads_up, look, 'begins', word)
+        lucky_dropped_note(s, files, table)
         return
     added = ['Lucky tier', *groups, 'Score (market no-loss)', *sets] if tiered else []
     kinds = ['int', *(['text', *['text' for _ in groups], 'pct', *['wrap' for _ in sets]] if tiered else []),
@@ -711,6 +728,7 @@ def lucky_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
         s.highlight(table.column_range('Flag'), 'warn', 'begins', 'Kickoff moved')
         for word in ('Replaces', 'Fills'):
             s.highlight(table.column_range(sets[1]), 'warn', 'begins', word)
+    lucky_dropped_note(s, files, table)
     if tiered:
         for look, name in LUCKY_TIER_FILLS:
             s.highlight(table.column_range('Lucky tier'), look, 'equals', name)

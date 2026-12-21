@@ -38,23 +38,25 @@ GOOD, GOOD_FILL, BAD, BAD_FILL, WARN, WARN_FILL = '1E6B3A', 'E3F2E7', '9B2226', 
 INFO, INFO_FILL, SERIES = '1F3A5F', 'DCE8F7', ('1F3A5F', 'D97706', '2E7D32', '9B2226')
 FONT = 'Calibri'
 
-# Column kinds: number format, horizontal alignment, wrap.
+# Column kinds: number format, horizontal alignment, wrap. Numbers are centred in their cells in every workbook (Paul,
+# 21 Dec 2026: right-aligned figures sat at the cell's far edge, beside the next column's, and were hard to place); a
+# reason or dash in a number column ('right_text', kept by that name) is centred with them.
 KINDS = {
     'text': (None, 'left', False),
     'wrap': (None, 'left', True),
     'center': (None, 'center', False),
-    'right_text': (None, 'right', False),
-    'int': ('0', 'right', False),
-    'signed_int': ('+0;-0;0', 'right', False),
-    'money': ('#,##0.00', 'right', False),
-    'signed_money': ('+#,##0.00;-#,##0.00;0.00', 'right', False),
-    'odds': ('0.00', 'right', False),
-    'pct': ('0.0%', 'right', False),
-    'signed_pct': ('+0.0%;-0.0%;0.0%', 'right', False),
-    'units': ('+0.00;-0.00;0.00', 'right', False),
-    'points': ('+0.0;-0.0;0.0', 'right', False),
-    'decimal': ('0.000', 'right', False),
-    'signed_decimal': ('+0.00000;-0.00000;0.00000', 'right', False),
+    'right_text': (None, 'center', False),
+    'int': ('0', 'center', False),
+    'signed_int': ('+0;-0;0', 'center', False),
+    'money': ('#,##0.00', 'center', False),
+    'signed_money': ('+#,##0.00;-#,##0.00;0.00', 'center', False),
+    'odds': ('0.00', 'center', False),
+    'pct': ('0.0%', 'center', False),
+    'signed_pct': ('+0.0%;-0.0%;0.0%', 'center', False),
+    'units': ('+0.00;-0.00;0.00', 'center', False),
+    'points': ('+0.0;-0.0;0.0', 'center', False),
+    'decimal': ('0.000', 'center', False),
+    'signed_decimal': ('+0.00000;-0.00000;0.00000', 'center', False),
     'datetime': ('ddd dd mmm hh:mm', 'left', False),
     'datetime_year': ('ddd dd mmm yyyy hh:mm', 'left', False),
     'date': ('ddd dd mmm yyyy', 'left', False),
@@ -75,6 +77,7 @@ LOOKS = {
     'muted': (MUTED, None, False),
     'half_good': (GOOD, 'F3FAF5', False), 'half_bad': (BAD, 'FDF4F4', False), 'few': ('98A2AD', 'F4F5F6', False),
 }
+NUMBER_KINDS = frozenset(k for k, (code, _, _) in KINDS.items() if code and not code.startswith(('d', 'h')))
 EXTRA_FONT = 11  # fonts from this one on are written only when a sheet uses them
 MISSING = '—'
 
@@ -222,8 +225,8 @@ class Styles:
         font, fill, wrap, align = SPECIAL[name]
         self.last_font = max(self.last_font, font)
         code = KINDS[kind][0] if kind else None
-        if kind and KINDS[kind][1] == 'right' and name in ('label', 'good', 'bad', 'warn', 'info'):
-            align = 'right'
+        if kind in NUMBER_KINDS and name in ('label', 'good', 'bad', 'warn', 'info'):
+            align = 'center'
         return self._xf(('special', name, kind), self._fmt(code), font, fill, 0, align, wrap,
                         'top' if wrap and name not in ('header',) else 'center')
 
@@ -399,8 +402,10 @@ class Sheet:
                     value, use = value.value, value.kind
                 if value is None or (isinstance(value, float) and not math.isfinite(value)):
                     value = MISSING
-                if isinstance(value, str) and KINDS[use][1] == 'right':
-                    use = reasons  # a reason or dash in a number column
+                if isinstance(value, str) and use in NUMBER_KINDS:
+                    use = 'center' if value == MISSING else reasons  # a reason or dash in a number column
+                elif use in ('text', 'wrap') and isinstance(value, (int, float)) and not isinstance(value, bool):
+                    use = 'center' if use == 'text' else use  # a figure in a text column is centred too
                 if isinstance(value, bool):
                     value = 'yes' if value else 'no'
                 self.put(top + r, left + i, value, styles.cell(use, band, bold_first and i == 0))

@@ -1311,8 +1311,9 @@ a headline.
   master, the only master list): Rank, Tier, Kickoff (UTC), League, Home, Away, Market to
   bet, Price, Chance of profit, Cagey, Pinnacle and Research no-loss, Heads-up, Research
   gap, Market price, Labels, On value shortlist, On cagey tier, Offered quote (UTC) and
-  Research disagreement (one line, only for picks the research view strongly disputes; the
-  full detail is in the report's "For inspection" section). Heads-up (since 30 Nov 2026):
+  Research disagreement (one line for picks whose research and cagey no-loss differ by 4+
+  points; for a strongly disputed pick the full detail is in the report's "For inspection"
+  section). Heads-up (since 30 Nov 2026):
   RED FLAG, GREEN, MIXED or No flags, then each pre-kickoff fact for (+) or against (−)
   the pick and neutral context; an alert to check a pick, not a verdict.
 - `league_predictions.xlsx` — tabs: Master shortlist (the readable master's columns),

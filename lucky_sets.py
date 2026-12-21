@@ -428,7 +428,7 @@ def advance(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[M
                     'drawn_utc': was['drawn_utc'], 'flags': flags,
                     'changed_since_utc': None, 'changes': [], 'candidates': [],
                     'matches': was['matches'],
-                    'picks': [_row(r, current, LOCKED, None, None, flags) for r in was['picks']]}
+                    'picks': [_row(r, current, LOCKED, None, r.get('lucky_change'), flags) for r in was['picks']]}
     start = current or {'start_utc': text(now), 'seed_date_eat': eat_date(now),
                         'master_version': lp.master_version(master)}
     if current is None and start['master_version'] is not None:
@@ -453,9 +453,23 @@ def advance(master: Optional[pd.DataFrame], generated_at_utc, config: Optional[M
         start.update(first_kickoff_utc=text(min(clock(r['kickoff_utc']) for r in rows)),
                      locks_utc=text(locks_at(rows, config)), ends_utc=text(ends_at(rows, config)))
     record['set'] = start if rows or current is not None else None
-    why = {c['in_key']: c['text'] for c in changed if c['in_key']}
-    record['picks'] = [_row(r, start, OPEN, since, why.get(book.key(r)), {}) for r in rows]
+    record['picks'] = [_row(r, start, OPEN, since, reason, {})
+                       for r, reason in zip(rows, why_in_set(rows, changed, was['picks'] if current is not None else (),
+                                                             start, now, book))]
     return json.loads(json.dumps(record, default=str))
+
+
+def why_in_set(rows: Sequence[Mapping], changed: Sequence[Mapping], before: Sequence[Mapping], set_: Mapping,
+               now: pd.Timestamp, book: Matches) -> List[str]:
+    """Each pick's line in the "Why in this set" column (Paul, 21 Dec 2026: it was blank on a set's first run and
+    on every run where nothing moved, and a reason vanished at the next run): this run's change with its time; else
+    the reason an earlier run of the set recorded for the pick, carried on; else since when it has been in."""
+    book.add(before)
+    earlier = {book.key(r): r.get('lucky_change') for r in before}
+    now_text = f'{now:%d %b %H:%M} UTC'
+    why = {c['in_key']: f"{c['text']} ({now_text})" for c in changed if c['in_key']}
+    first = f"In since the set's first draw ({clock(set_['start_utc']):%d %b %H:%M} UTC)"
+    return [why.get(book.key(r)) or earlier.get(book.key(r)) or first for r in rows]
 
 
 def _row(row: Mapping, set_: Mapping, status: str, since: Optional[str], change: Optional[str],
