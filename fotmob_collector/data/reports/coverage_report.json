@@ -1,17 +1,17 @@
 {
-  "generated_at_utc": "2026-12-15T21:41:45Z",
+  "generated_at_utc": "2026-12-21T03:54:03Z",
   "summary": {
-    "fixtures_attempted": 12396,
-    "fixtures_stored": 12396,
-    "fixtures_successfully_collected": 12396,
+    "fixtures_attempted": 12472,
+    "fixtures_stored": 12472,
+    "fixtures_successfully_collected": 12472,
     "fixtures_partially_collected": 0,
     "collection_failures": 0
   },
   "requirements": {
-    "profile": "backfill",
+    "profile": "current",
     "minimum_coverage_percent": 100.0,
-    "verdict": "MET",
-    "met": true,
+    "verdict": "NOT MET",
+    "met": false,
     "window": {
       "current_upcoming_hours": 48.0,
       "current_recent_days": 7.0
@@ -20,225 +20,306 @@
       "current": {
         "label": "current (upcoming and recent)",
         "profile": "current",
-        "matches": 118,
+        "matches": 82,
         "verdict": "NOT MET",
         "met": false,
         "unmet_fields": [
           {
-            "field": "head_to_head",
-            "phase": "post_match",
-            "present_count": 99,
-            "total_records": 118,
-            "coverage_percent": 83.9
+            "field": "team_news",
+            "phase": "pre_match",
+            "present_count": 26,
+            "total_records": 30,
+            "coverage_percent": 86.67
           }
         ],
         "fixtures_missing_required_fields": [
           {
-            "fixture_id": "6106395",
-            "match_name": "Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-09T17:45:00.000Z",
+            "fixture_id": "5881264",
+            "match_name": "Freiburg-vs-VfB Stuttgart_Sun, Dec 20, 2026, 14:30 UTC",
+            "phase": "pre_match",
+            "kickoff_utc": "2026-12-20T14:30:00.000Z",
             "missing_required_fields": [
-              "head_to_head"
+              "team_news"
             ]
           },
           {
-            "fixture_id": "6106399",
-            "match_name": "VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-09T20:00:00.000Z",
+            "fixture_id": "5881267",
+            "match_name": "Schalke 04-vs-Borussia Mönchengladbach_Sun, Dec 20, 2026, 18:30 UTC",
+            "phase": "pre_match",
+            "kickoff_utc": "2026-12-20T18:30:00.000Z",
             "missing_required_fields": [
-              "head_to_head"
+              "team_news"
             ]
           },
           {
-            "fixture_id": "6106415",
-            "match_name": "Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-09T20:00:00.000Z",
+            "fixture_id": "5881268",
+            "match_name": "Union Berlin-vs-Hoffenheim_Sun, Dec 20, 2026, 16:30 UTC",
+            "phase": "pre_match",
+            "kickoff_utc": "2026-12-20T16:30:00.000Z",
             "missing_required_fields": [
-              "head_to_head"
+              "team_news"
             ]
           },
           {
-            "fixture_id": "6112245",
-            "match_name": "Bayer Leverkusen-vs-Beşiktaş_Thu, Dec 10, 2026, 20:15 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:15:00.000Z",
+            "fixture_id": "5904839",
+            "match_name": "Trabzonspor-vs-Kocaelispor_Mon, Dec 21, 2026, 17:00 UTC",
+            "phase": "pre_match",
+            "kickoff_utc": "2026-12-21T17:00:00.000Z",
             "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112249",
-            "match_name": "Benfica-vs-OFI Crete_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112256",
-            "match_name": "Milan-vs-Sunderland_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112259",
-            "match_name": "Lyon-vs-Union St.Gilloise_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112264",
-            "match_name": "AZ Alkmaar-vs-Sturm Graz_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112273",
-            "match_name": "Real Sociedad-vs-Torreense_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112276",
-            "match_name": "Marseille-vs-Celta Vigo_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112307",
-            "match_name": "Rennes-vs-Dinamo Zagreb_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112319",
-            "match_name": "Lech Poznań-vs-Ferencváros_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112327",
-            "match_name": "AFC Bournemouth-vs-Viktoria Plzeň_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112334",
-            "match_name": "NK Celje-vs-Olympiacos_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112340",
-            "match_name": "Jagiellonia Białystok-vs-Crystal Palace_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112343",
-            "match_name": "Omonia Nicosia-vs-Celtic_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112362",
-            "match_name": "Hapoel Beer Sheva-vs-Juventus_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112381",
-            "match_name": "Levski Sofia-vs-Lillestrøm_Thu, Dec 10, 2026, 20:00 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T20:00:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
-            ]
-          },
-          {
-            "fixture_id": "6112385",
-            "match_name": "Ararat Armenia-vs-NEC Nijmegen_Thu, Dec 10, 2026, 17:45 UTC",
-            "phase": "post_match",
-            "kickoff_utc": "2026-12-10T17:45:00.000Z",
-            "missing_required_fields": [
-              "head_to_head"
+              "team_news"
             ]
           }
         ],
         "records_by_phase": {
-          "pre_match": 0,
-          "post_match": 118
+          "pre_match": 30,
+          "post_match": 52
         }
       },
       "backfill": {
         "label": "backfill (history)",
         "profile": "backfill",
-        "matches": 12278,
+        "matches": 12390,
         "verdict": "MET",
         "met": true,
         "unmet_fields": [],
         "fixtures_missing_required_fields": [],
         "records_by_phase": {
           "pre_match": 1,
-          "post_match": 12277
+          "post_match": 12389
         }
       }
     },
-    "unmet_fields": [],
-    "fixtures_missing_required_fields": [],
+    "unmet_fields": [
+      {
+        "field": "team_news",
+        "phase": "pre_match",
+        "present_count": 26,
+        "total_records": 30,
+        "coverage_percent": 86.67
+      }
+    ],
+    "fixtures_missing_required_fields": [
+      {
+        "fixture_id": "5881264",
+        "match_name": "Freiburg-vs-VfB Stuttgart_Sun, Dec 20, 2026, 14:30 UTC",
+        "phase": "pre_match",
+        "kickoff_utc": "2026-12-20T14:30:00.000Z",
+        "missing_required_fields": [
+          "team_news"
+        ]
+      },
+      {
+        "fixture_id": "5881267",
+        "match_name": "Schalke 04-vs-Borussia Mönchengladbach_Sun, Dec 20, 2026, 18:30 UTC",
+        "phase": "pre_match",
+        "kickoff_utc": "2026-12-20T18:30:00.000Z",
+        "missing_required_fields": [
+          "team_news"
+        ]
+      },
+      {
+        "fixture_id": "5881268",
+        "match_name": "Union Berlin-vs-Hoffenheim_Sun, Dec 20, 2026, 16:30 UTC",
+        "phase": "pre_match",
+        "kickoff_utc": "2026-12-20T16:30:00.000Z",
+        "missing_required_fields": [
+          "team_news"
+        ]
+      },
+      {
+        "fixture_id": "5904839",
+        "match_name": "Trabzonspor-vs-Kocaelispor_Mon, Dec 21, 2026, 17:00 UTC",
+        "phase": "pre_match",
+        "kickoff_utc": "2026-12-21T17:00:00.000Z",
+        "missing_required_fields": [
+          "team_news"
+        ]
+      }
+    ],
     "records_by_phase": {
-      "pre_match": 1,
-      "post_match": 12395
+      "pre_match": 31,
+      "post_match": 12441
     },
     "information": {
       "description": "History matches (judged by backfill) missing a field only the current profile requires; listed for information, never a failure.",
-      "matches": 692,
+      "matches": 711,
       "by_field": {
-        "head_to_head": 691,
+        "head_to_head": 710,
         "player_statistics": 1
       },
       "listed": 25,
       "fixtures": [
+        {
+          "fixture_id": "6112245",
+          "match_name": "Bayer Leverkusen-vs-Beşiktaş_Thu, Dec 10, 2026, 20:15 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:15:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112249",
+          "match_name": "Benfica-vs-OFI Crete_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112256",
+          "match_name": "Milan-vs-Sunderland_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112259",
+          "match_name": "Lyon-vs-Union St.Gilloise_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112273",
+          "match_name": "Real Sociedad-vs-Torreense_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112319",
+          "match_name": "Lech Poznań-vs-Ferencváros_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112327",
+          "match_name": "AFC Bournemouth-vs-Viktoria Plzeň_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112381",
+          "match_name": "Levski Sofia-vs-Lillestrøm_Thu, Dec 10, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112264",
+          "match_name": "AZ Alkmaar-vs-Sturm Graz_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112276",
+          "match_name": "Marseille-vs-Celta Vigo_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112307",
+          "match_name": "Rennes-vs-Dinamo Zagreb_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112334",
+          "match_name": "NK Celje-vs-Olympiacos_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112340",
+          "match_name": "Jagiellonia Białystok-vs-Crystal Palace_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112343",
+          "match_name": "Omonia Nicosia-vs-Celtic_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112362",
+          "match_name": "Hapoel Beer Sheva-vs-Juventus_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6112385",
+          "match_name": "Ararat Armenia-vs-NEC Nijmegen_Thu, Dec 10, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-10T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6106399",
+          "match_name": "VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-09T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6106415",
+          "match_name": "Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-09T20:00:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
+        {
+          "fixture_id": "6106395",
+          "match_name": "Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC",
+          "phase": "post_match",
+          "kickoff_utc": "2026-12-09T17:45:00.000Z",
+          "missing_current_only_fields": [
+            "head_to_head"
+          ]
+        },
         {
           "fixture_id": "6106241",
           "match_name": "Bayern München-vs-Slavia Prague_Tue, Dec 8, 2026, 20:00 UTC",
@@ -292,192 +373,21 @@
           "missing_current_only_fields": [
             "head_to_head"
           ]
-        },
-        {
-          "fixture_id": "6112322",
-          "match_name": "Crystal Palace-vs-Real Sociedad_Thu, Nov 26, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112332",
-          "match_name": "Sunderland-vs-Jagiellonia Białystok_Thu, Nov 26, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112359",
-          "match_name": "Torreense-vs-Celtic_Thu, Nov 26, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112367",
-          "match_name": "NEC Nijmegen-vs-Rennes_Thu, Nov 26, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112277",
-          "match_name": "Marseille-vs-Levski Sofia_Thu, Nov 26, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112282",
-          "match_name": "Viktoria Plzeň-vs-Benfica_Thu, Nov 26, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112288",
-          "match_name": "Union St.Gilloise-vs-Lech Poznań_Thu, Nov 26, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112290",
-          "match_name": "Dinamo Zagreb-vs-Bayer Leverkusen_Thu, Nov 26, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112297",
-          "match_name": "Salzburg-vs-Ararat Armenia_Thu, Nov 26, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6112348",
-          "match_name": "Celta Vigo-vs-AFC Bournemouth_Thu, Nov 26, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-26T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106253",
-          "match_name": "Inter-vs-VfB Stuttgart_Wed, Nov 25, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-25T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106269",
-          "match_name": "Atlético Madrid-vs-Viking_Wed, Nov 25, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-25T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106279",
-          "match_name": "Sporting CP-vs-Manchester United_Wed, Nov 25, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-25T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106294",
-          "match_name": "Club Brugge-vs-Liverpool_Wed, Nov 25, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-25T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106421",
-          "match_name": "Sabah FK-vs-Barcelona_Wed, Nov 25, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-25T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106243",
-          "match_name": "Real Madrid-vs-PSV Eindhoven_Tue, Nov 24, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-24T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106394",
-          "match_name": "Slovan Bratislava-vs-Real Betis_Tue, Nov 24, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-24T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106412",
-          "match_name": "Como-vs-AEK Athens_Tue, Nov 24, 2026, 20:00 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-24T20:00:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
-        },
-        {
-          "fixture_id": "6106317",
-          "match_name": "Bodø/Glimt-vs-LASK_Tue, Nov 24, 2026, 17:45 UTC",
-          "phase": "post_match",
-          "kickoff_utc": "2026-11-24T17:45:00.000Z",
-          "missing_current_only_fields": [
-            "head_to_head"
-          ]
         }
       ]
     }
   },
   "competitions": {
     "by_league_key": {
-      "Bundesliga": 1035,
-      "Championship": 1921,
-      "EPL": 1290,
-      "Eredivisie": 1070,
-      "LaLiga": 1302,
+      "Bundesliga": 1044,
+      "Championship": 1933,
+      "EPL": 1300,
+      "Eredivisie": 1079,
+      "LaLiga": 1312,
       "Ligue1": 1044,
-      "PrimeiraLiga": 1043,
-      "SerieA": 1290,
-      "SuperLig": 1163,
+      "PrimeiraLiga": 1050,
+      "SerieA": 1300,
+      "SuperLig": 1172,
       "UCL": 611,
       "UEL": 627
     },
@@ -486,74 +396,131 @@
   "served_other_match": [],
   "lookahead": {
     "hours": 48.0,
-    "fixtures": 0,
-    "ready": 0,
-    "missing_fields": 0,
-    "not_collected": 0,
-    "rows": []
+    "fixtures": 6,
+    "ready": 4,
+    "missing_fields": 1,
+    "not_collected": 1,
+    "rows": [
+      {
+        "league": "Super Lig",
+        "kickoff_utc": "2026-12-21T17:00:00Z",
+        "home_team": "Trabzonspor",
+        "away_team": "Kocaelispor",
+        "fotmob_fixture_id": "5904839",
+        "state": "missing fields",
+        "missing_required_fields": [
+          "team_news"
+        ]
+      },
+      {
+        "league": "Primeira Liga",
+        "kickoff_utc": "2026-12-21T18:45:00Z",
+        "home_team": "Rio Ave",
+        "away_team": "Benfica",
+        "fotmob_fixture_id": "5887714",
+        "state": "ready",
+        "missing_required_fields": []
+      },
+      {
+        "league": "Premier League",
+        "kickoff_utc": "2026-12-21T20:00:00Z",
+        "home_team": "Chelsea",
+        "away_team": "Aston Villa",
+        "fotmob_fixture_id": "5795569",
+        "state": "ready",
+        "missing_required_fields": []
+      },
+      {
+        "league": "La Liga",
+        "kickoff_utc": "2026-12-21T20:00:00Z",
+        "home_team": "Athletic Bilbao",
+        "away_team": "Real Betis",
+        "fotmob_fixture_id": "5868172",
+        "state": "ready",
+        "missing_required_fields": []
+      },
+      {
+        "league": "Primeira Liga",
+        "kickoff_utc": "2026-12-21T20:45:00Z",
+        "home_team": "Famalicao",
+        "away_team": "Porto",
+        "fotmob_fixture_id": "5887712",
+        "state": "ready",
+        "missing_required_fields": []
+      },
+      {
+        "league": "Primeira Liga",
+        "kickoff_utc": "2026-12-22T18:45:00Z",
+        "home_team": "Braga",
+        "away_team": "Academico de Viseu",
+        "fotmob_fixture_id": null,
+        "state": "not collected",
+        "missing_required_fields": []
+      }
+    ]
   },
   "key_availability": {
     "xg_availability": {
       "label": "xG availability",
       "field": "xg_match",
-      "count": 12395,
-      "applicable": 12395,
+      "count": 12441,
+      "applicable": 12441,
       "percent": 100.0,
       "status": "met"
     },
     "injury_availability": {
       "label": "Injury availability",
       "field": "injuries_availability",
-      "count": 12396,
-      "applicable": 12396,
+      "count": 12472,
+      "applicable": 12472,
       "percent": 100.0,
       "status": "met"
     },
     "suspension_availability": {
       "label": "Suspension availability",
       "field": "suspensions",
-      "count": 12396,
-      "applicable": 12396,
+      "count": 12472,
+      "applicable": 12472,
       "percent": 100.0,
       "status": "met"
     },
     "team_news_availability": {
       "label": "Team news availability",
       "field": "team_news",
-      "count": 12396,
-      "applicable": 12396,
-      "percent": 100.0,
-      "status": "met"
+      "count": 12468,
+      "applicable": 12472,
+      "percent": 99.97,
+      "status": "NOT MET"
     },
     "form_availability": {
       "label": "Form availability",
       "field": "team_form",
-      "count": 12396,
-      "applicable": 12396,
+      "count": 12472,
+      "applicable": 12472,
       "percent": 100.0,
       "status": "met"
     },
     "statistics_availability": {
       "label": "Team statistics availability",
       "field": "team_statistics",
-      "count": 12395,
-      "applicable": 12395,
+      "count": 12441,
+      "applicable": 12441,
       "percent": 100.0,
       "status": "met"
     },
     "player_statistics_availability": {
       "label": "Player statistics availability",
       "field": "player_statistics",
-      "count": 12394,
-      "applicable": 12395,
+      "count": 12440,
+      "applicable": 12441,
       "percent": 99.99,
       "status": "met"
     }
   },
   "field_coverage": {
     "match_id": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -563,8 +530,8 @@
       "status": "met"
     },
     "league_name": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -574,8 +541,8 @@
       "status": "met"
     },
     "season": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -585,8 +552,8 @@
       "status": "met"
     },
     "kickoff_utc": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -596,8 +563,8 @@
       "status": "met"
     },
     "home_team": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -607,8 +574,8 @@
       "status": "met"
     },
     "away_team": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -618,8 +585,8 @@
       "status": "met"
     },
     "match_status": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -629,8 +596,8 @@
       "status": "met"
     },
     "team_form": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -640,8 +607,8 @@
       "status": "met"
     },
     "recent_results": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -651,8 +618,8 @@
       "status": "met"
     },
     "goals_scored_conceded": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -662,9 +629,9 @@
       "status": "met"
     },
     "xg_match": {
-      "present_count": 12395,
-      "total_records": 12395,
-      "not_applicable_records": 1,
+      "present_count": 12441,
+      "total_records": 12441,
+      "not_applicable_records": 31,
       "coverage_percent": 100.0,
       "required_in": [
         "post_match"
@@ -672,9 +639,9 @@
       "status": "met"
     },
     "xga_match": {
-      "present_count": 12395,
-      "total_records": 12395,
-      "not_applicable_records": 1,
+      "present_count": 12441,
+      "total_records": 12441,
+      "not_applicable_records": 31,
       "coverage_percent": 100.0,
       "required_in": [
         "post_match"
@@ -682,9 +649,9 @@
       "status": "met"
     },
     "team_statistics": {
-      "present_count": 12395,
-      "total_records": 12395,
-      "not_applicable_records": 1,
+      "present_count": 12441,
+      "total_records": 12441,
+      "not_applicable_records": 31,
       "coverage_percent": 100.0,
       "required_in": [
         "post_match"
@@ -692,8 +659,8 @@
       "status": "met"
     },
     "injuries_availability": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -703,8 +670,8 @@
       "status": "met"
     },
     "suspensions": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -714,19 +681,19 @@
       "status": "met"
     },
     "team_news": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12468,
+      "total_records": 12472,
       "not_applicable_records": 0,
-      "coverage_percent": 100.0,
+      "coverage_percent": 99.97,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "met"
+      "status": "NOT MET"
     },
     "lineups_formations": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -735,9 +702,9 @@
       "status": "met"
     },
     "player_statistics": {
-      "present_count": 12394,
-      "total_records": 12395,
-      "not_applicable_records": 1,
+      "present_count": 12440,
+      "total_records": 12441,
+      "not_applicable_records": 31,
       "coverage_percent": 99.99,
       "required_in": [
         "post_match"
@@ -745,19 +712,19 @@
       "status": "met"
     },
     "head_to_head": {
-      "present_count": 11686,
-      "total_records": 12396,
+      "present_count": 11762,
+      "total_records": 12472,
       "not_applicable_records": 0,
-      "coverage_percent": 94.27,
+      "coverage_percent": 94.31,
       "required_in": [
         "pre_match",
         "post_match"
       ],
-      "status": "NOT MET"
+      "status": "met"
     },
     "weather_or_venue": {
-      "present_count": 12396,
-      "total_records": 12396,
+      "present_count": 12472,
+      "total_records": 12472,
       "not_applicable_records": 0,
       "coverage_percent": 100.0,
       "required_in": [
@@ -769,10 +736,10 @@
   },
   "data_freshness": {
     "stale_after_hours": 12.0,
-    "fresh_records": 100,
-    "stale_records": 12296,
+    "fresh_records": 3,
+    "stale_records": 12469,
     "oldest_fetched_at_utc": "2026-12-01T10:44:11Z",
-    "newest_fetched_at_utc": "2026-12-15T21:40:05Z"
+    "newest_fetched_at_utc": "2026-12-21T03:52:14Z"
   },
   "collection_limitations": [
     "Provider: fotmob | Official API: False | Official Auth: False",
@@ -77531,7 +77498,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -81061,7 +81028,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -81754,7 +81721,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -82426,7 +82393,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -86500,7 +86467,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -88033,7 +88000,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -89545,7 +89512,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -91204,7 +91171,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -92170,7 +92137,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -93493,7 +93460,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -96622,7 +96589,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -97819,7 +97786,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -98890,7 +98857,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -101032,7 +100999,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -102082,7 +102049,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -104308,7 +104275,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -118331,7 +118298,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -119717,7 +119684,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -120914,7 +120881,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -122279,7 +122246,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -124177,7 +124144,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -125609,7 +125576,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -127358,7 +127325,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -128177,7 +128144,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -130596,7 +130563,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -131163,7 +131130,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -131604,7 +131571,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -133013,7 +132980,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -135100,7 +135067,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -135961,7 +135928,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -139024,7 +138991,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -140634,7 +140601,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -142528,7 +142495,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -142864,7 +142831,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -143368,7 +143335,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -144271,7 +144238,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -144628,7 +144595,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -145133,7 +145100,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -145617,7 +145584,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -148696,7 +148663,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -149035,7 +149002,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -149368,7 +149335,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -151857,7 +151824,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -151878,7 +151845,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -152434,7 +152401,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -153767,7 +153734,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -155329,7 +155296,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -157137,7 +157104,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -158187,7 +158154,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -158628,7 +158595,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -161694,7 +161661,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -163437,7 +163404,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -165012,7 +164979,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -165495,7 +165462,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -166524,7 +166491,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -169632,7 +169599,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -170913,7 +170880,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -172303,7 +172270,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -173626,7 +173593,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -173983,7 +173950,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -174403,7 +174370,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -174739,7 +174706,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -187640,7 +187607,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -188858,7 +188825,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -190244,7 +190211,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -191420,7 +191387,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -191966,7 +191933,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -192806,7 +192773,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -194005,7 +193972,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -195372,7 +195339,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -196678,7 +196645,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -196909,7 +196876,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -197833,7 +197800,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -199219,7 +199186,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -200563,7 +200530,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -202205,7 +202172,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -204017,7 +203984,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -205403,7 +205370,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -208601,7 +208568,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -209825,7 +209792,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -211068,7 +211035,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -212181,7 +212148,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -214940,7 +214907,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -216208,7 +216175,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -217501,7 +217468,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -218173,7 +218140,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -218404,7 +218371,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -218446,7 +218413,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -218698,7 +218665,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -220735,7 +220702,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -221196,7 +221163,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -221693,7 +221660,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -221907,7 +221874,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -223862,7 +223829,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -224840,7 +224807,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -225353,7 +225320,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -225839,7 +225806,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 1,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -227802,7 +227769,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -227886,7 +227853,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -228717,7 +228684,7 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
-      "is_stale": false
+      "is_stale": true
     },
     {
       "provider": "fotmob",
@@ -232133,7 +232100,7 @@
       "match_name": "Cagliari-vs-Venezia_Sat, Dec 12, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T14:00:00.000Z",
       "home_team": "Cagliari",
       "away_team": "Venezia",
@@ -232154,7 +232121,7 @@
       "match_name": "Como-vs-Bologna_Sat, Dec 12, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T19:45:00.000Z",
       "home_team": "Como",
       "away_team": "Bologna",
@@ -232175,7 +232142,7 @@
       "match_name": "Inter-vs-Torino_Sun, Dec 13, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:00:00.000Z",
       "home_team": "Inter",
       "away_team": "Torino",
@@ -232217,7 +232184,7 @@
       "match_name": "Lazio-vs-Roma_Sun, Dec 13, 2026, 11:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T11:30:00.000Z",
       "home_team": "Lazio",
       "away_team": "Roma",
@@ -232238,7 +232205,7 @@
       "match_name": "Lecce-vs-Sassuolo_Sat, Dec 12, 2026, 17:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T17:00:00.000Z",
       "home_team": "Lecce",
       "away_team": "Sassuolo",
@@ -232259,7 +232226,7 @@
       "match_name": "Napoli-vs-Milan_Sun, Dec 13, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T19:45:00.000Z",
       "home_team": "Napoli",
       "away_team": "Milan",
@@ -232280,7 +232247,7 @@
       "match_name": "Parma-vs-Fiorentina_Sun, Dec 13, 2026, 17:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T17:00:00.000Z",
       "home_team": "Parma",
       "away_team": "Fiorentina",
@@ -232301,7 +232268,7 @@
       "match_name": "Udinese-vs-Frosinone_Fri, Dec 11, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T19:45:00.000Z",
       "home_team": "Udinese",
       "away_team": "Frosinone",
@@ -232314,6 +232281,216 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749790",
+      "match_name": "Milan-vs-Como_Sat, Dec 19, 2026, 17:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T17:00:00.000Z",
+      "home_team": "Milan",
+      "away_team": "Como",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749791",
+      "match_name": "Roma-vs-Juventus_Sat, Dec 19, 2026, 19:45 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T19:45:00.000Z",
+      "home_team": "Roma",
+      "away_team": "Juventus",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749792",
+      "match_name": "Atalanta-vs-Napoli_Sun, Dec 20, 2026, 19:45 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T19:45:00.000Z",
+      "home_team": "Atalanta",
+      "away_team": "Napoli",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749793",
+      "match_name": "Fiorentina-vs-Bologna_Sun, Dec 20, 2026, 11:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T11:30:00.000Z",
+      "home_team": "Fiorentina",
+      "away_team": "Bologna",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749794",
+      "match_name": "Frosinone-vs-Lazio_Fri, Dec 18, 2026, 17:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T17:30:00.000Z",
+      "home_team": "Frosinone",
+      "away_team": "Lazio",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749795",
+      "match_name": "Genoa-vs-Udinese_Sun, Dec 20, 2026, 17:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T17:00:00.000Z",
+      "home_team": "Genoa",
+      "away_team": "Udinese",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749796",
+      "match_name": "Lecce-vs-Inter_Fri, Dec 18, 2026, 19:45 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T19:45:00.000Z",
+      "home_team": "Lecce",
+      "away_team": "Inter",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749797",
+      "match_name": "Sassuolo-vs-Parma_Sat, Dec 19, 2026, 14:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T14:00:00.000Z",
+      "home_team": "Sassuolo",
+      "away_team": "Parma",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749798",
+      "match_name": "Torino-vs-Cagliari_Sun, Dec 20, 2026, 14:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T14:00:00.000Z",
+      "home_team": "Torino",
+      "away_team": "Cagliari",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5749799",
+      "match_name": "Venezia-vs-Monza_Sun, Dec 20, 2026, 14:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T14:00:00.000Z",
+      "home_team": "Venezia",
+      "away_team": "Monza",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
       "is_stale": true
     },
     {
@@ -235157,7 +235334,7 @@
       "match_name": "AZ Alkmaar-vs-NEC Nijmegen_Sun, Dec 13, 2026, 15:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T15:45:00.000Z",
       "home_team": "AZ Alkmaar",
       "away_team": "NEC Nijmegen",
@@ -235178,7 +235355,7 @@
       "match_name": "Ajax-vs-Cambuur_Sun, Dec 13, 2026, 19:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T19:00:00.000Z",
       "home_team": "Ajax",
       "away_team": "Cambuur",
@@ -235199,7 +235376,7 @@
       "match_name": "Willem II-vs-ADO Den Haag_Sun, Dec 13, 2026, 13:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T13:30:00.000Z",
       "home_team": "Willem II",
       "away_team": "ADO Den Haag",
@@ -235220,7 +235397,7 @@
       "match_name": "PSV Eindhoven-vs-Telstar_Sun, Dec 13, 2026, 11:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T11:15:00.000Z",
       "home_team": "PSV Eindhoven",
       "away_team": "Telstar",
@@ -235241,7 +235418,7 @@
       "match_name": "FC Utrecht-vs-Fortuna Sittard_Sat, Dec 12, 2026, 15:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:30:00.000Z",
       "home_team": "FC Utrecht",
       "away_team": "Fortuna Sittard",
@@ -235262,7 +235439,7 @@
       "match_name": "PEC Zwolle-vs-Excelsior_Sat, Dec 12, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T20:00:00.000Z",
       "home_team": "PEC Zwolle",
       "away_team": "Excelsior",
@@ -235283,7 +235460,7 @@
       "match_name": "SC Heerenveen-vs-Go Ahead Eagles_Sat, Dec 12, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T17:45:00.000Z",
       "home_team": "SC Heerenveen",
       "away_team": "Go Ahead Eagles",
@@ -235304,10 +235481,199 @@
       "match_name": "FC Groningen-vs-Feyenoord_Sun, Dec 13, 2026, 13:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T13:30:00.000Z",
       "home_team": "FC Groningen",
       "away_team": "Feyenoord",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781840",
+      "match_name": "Fortuna Sittard-vs-Sparta Rotterdam_Sat, Dec 19, 2026, 17:45 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T17:45:00.000Z",
+      "home_team": "Fortuna Sittard",
+      "away_team": "Sparta Rotterdam",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781841",
+      "match_name": "Go Ahead Eagles-vs-Ajax_Sun, Dec 20, 2026, 15:45 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T15:45:00.000Z",
+      "home_team": "Go Ahead Eagles",
+      "away_team": "Ajax",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781842",
+      "match_name": "Cambuur-vs-FC Groningen_Sun, Dec 20, 2026, 13:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T13:30:00.000Z",
+      "home_team": "Cambuur",
+      "away_team": "FC Groningen",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 3,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781843",
+      "match_name": "Feyenoord-vs-FC Twente_Sun, Dec 20, 2026, 13:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T13:30:00.000Z",
+      "home_team": "Feyenoord",
+      "away_team": "FC Twente",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781844",
+      "match_name": "FC Utrecht-vs-SC Heerenveen_Sat, Dec 19, 2026, 20:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T20:00:00.000Z",
+      "home_team": "FC Utrecht",
+      "away_team": "SC Heerenveen",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781845",
+      "match_name": "PSV Eindhoven-vs-PEC Zwolle_Sun, Dec 20, 2026, 19:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T19:00:00.000Z",
+      "home_team": "PSV Eindhoven",
+      "away_team": "PEC Zwolle",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781846",
+      "match_name": "Telstar-vs-Willem II_Fri, Dec 18, 2026, 19:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T19:00:00.000Z",
+      "home_team": "Telstar",
+      "away_team": "Willem II",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781847",
+      "match_name": "NEC Nijmegen-vs-ADO Den Haag_Sun, Dec 20, 2026, 11:15 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T11:15:00.000Z",
+      "home_team": "NEC Nijmegen",
+      "away_team": "ADO Den Haag",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 3,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5781848",
+      "match_name": "Excelsior-vs-AZ Alkmaar_Sat, Dec 19, 2026, 15:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:30:00.000Z",
+      "home_team": "Excelsior",
+      "away_team": "AZ Alkmaar",
       "missing_required_fields": [],
       "missing_current_only_fields": [],
       "xg_available": true,
@@ -238265,7 +238631,7 @@
       "match_name": "Arsenal-vs-AFC Bournemouth_Sun, Dec 13, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:00:00.000Z",
       "home_team": "Arsenal",
       "away_team": "AFC Bournemouth",
@@ -238286,7 +238652,7 @@
       "match_name": "Brighton & Hove Albion-vs-Everton_Sun, Dec 13, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:00:00.000Z",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Everton",
@@ -238307,7 +238673,7 @@
       "match_name": "Coventry City-vs-Aston Villa_Sun, Dec 13, 2026, 16:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T16:30:00.000Z",
       "home_team": "Coventry City",
       "away_team": "Aston Villa",
@@ -238328,7 +238694,7 @@
       "match_name": "Crystal Palace-vs-Manchester United_Sun, Dec 13, 2026, 19:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T19:00:00.000Z",
       "home_team": "Crystal Palace",
       "away_team": "Manchester United",
@@ -238349,7 +238715,7 @@
       "match_name": "Fulham-vs-Brentford_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Fulham",
       "away_team": "Brentford",
@@ -238391,7 +238757,7 @@
       "match_name": "Ipswich Town-vs-Newcastle United_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Ipswich Town",
       "away_team": "Newcastle United",
@@ -238412,7 +238778,7 @@
       "match_name": "Liverpool-vs-Leeds United_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Liverpool",
       "away_team": "Leeds United",
@@ -238433,7 +238799,7 @@
       "match_name": "Manchester City-vs-Chelsea_Sat, Dec 12, 2026, 17:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T17:30:00.000Z",
       "home_team": "Manchester City",
       "away_team": "Chelsea",
@@ -238454,7 +238820,7 @@
       "match_name": "Sunderland-vs-Nottingham Forest_Sun, Dec 13, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:00:00.000Z",
       "home_team": "Sunderland",
       "away_team": "Nottingham Forest",
@@ -238467,6 +238833,216 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795565",
+      "match_name": "AFC Bournemouth-vs-Coventry City_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "AFC Bournemouth",
+      "away_team": "Coventry City",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795566",
+      "match_name": "Arsenal-vs-Manchester United_Sun, Dec 20, 2026, 16:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T16:30:00.000Z",
+      "home_team": "Arsenal",
+      "away_team": "Manchester United",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795567",
+      "match_name": "Brentford-vs-Newcastle United_Sat, Dec 19, 2026, 12:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T12:30:00.000Z",
+      "home_team": "Brentford",
+      "away_team": "Newcastle United",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795568",
+      "match_name": "Brighton & Hove Albion-vs-Ipswich Town_Sun, Dec 20, 2026, 14:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T14:00:00.000Z",
+      "home_team": "Brighton & Hove Albion",
+      "away_team": "Ipswich Town",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795569",
+      "match_name": "Chelsea-vs-Aston Villa_Mon, Dec 21, 2026, 20:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-21T20:00:00.000Z",
+      "home_team": "Chelsea",
+      "away_team": "Aston Villa",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795570",
+      "match_name": "Leeds United-vs-Fulham_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Leeds United",
+      "away_team": "Fulham",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795571",
+      "match_name": "Liverpool-vs-Tottenham Hotspur_Sat, Dec 19, 2026, 17:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T17:30:00.000Z",
+      "home_team": "Liverpool",
+      "away_team": "Tottenham Hotspur",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795572",
+      "match_name": "Manchester City-vs-Hull City_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Manchester City",
+      "away_team": "Hull City",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795573",
+      "match_name": "Nottingham Forest-vs-Everton_Sun, Dec 20, 2026, 14:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T14:00:00.000Z",
+      "home_team": "Nottingham Forest",
+      "away_team": "Everton",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5795574",
+      "match_name": "Sunderland-vs-Crystal Palace_Sun, Dec 20, 2026, 14:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T14:00:00.000Z",
+      "home_team": "Sunderland",
+      "away_team": "Crystal Palace",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
       "is_stale": true
     },
     {
@@ -240911,7 +241487,7 @@
       "match_name": "Angers-vs-Strasbourg_Sat, Dec 12, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T19:45:00.000Z",
       "home_team": "Angers",
       "away_team": "Strasbourg",
@@ -240932,7 +241508,7 @@
       "match_name": "Auxerre-vs-Toulouse_Fri, Dec 11, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T19:45:00.000Z",
       "home_team": "Auxerre",
       "away_team": "Toulouse",
@@ -240953,7 +241529,7 @@
       "match_name": "Brest-vs-Troyes_Sat, Dec 12, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T19:45:00.000Z",
       "home_team": "Brest",
       "away_team": "Troyes",
@@ -240974,7 +241550,7 @@
       "match_name": "Le Havre-vs-Le Mans_Sat, Dec 12, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T19:45:00.000Z",
       "home_team": "Le Havre",
       "away_team": "Le Mans",
@@ -240995,7 +241571,7 @@
       "match_name": "Lorient-vs-Lille_Sun, Dec 13, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:00:00.000Z",
       "home_team": "Lorient",
       "away_team": "Lille",
@@ -241016,7 +241592,7 @@
       "match_name": "Nice-vs-Lens_Sat, Dec 12, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T19:45:00.000Z",
       "home_team": "Nice",
       "away_team": "Lens",
@@ -241037,7 +241613,7 @@
       "match_name": "Paris Saint-Germain-vs-Paris FC_Sat, Dec 12, 2026, 16:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T16:15:00.000Z",
       "home_team": "Paris Saint-Germain",
       "away_team": "Paris FC",
@@ -241058,7 +241634,7 @@
       "match_name": "Rennes-vs-Monaco_Sun, Dec 13, 2026, 16:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T16:15:00.000Z",
       "home_team": "Rennes",
       "away_team": "Monaco",
@@ -241079,7 +241655,7 @@
       "match_name": "Lyon-vs-Marseille_Sun, Dec 13, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T19:45:00.000Z",
       "home_team": "Lyon",
       "away_team": "Marseille",
@@ -246077,7 +246653,7 @@
       "match_name": "Derby County-vs-Bristol City_Wed, Dec 9, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T19:45:00.000Z",
       "home_team": "Derby County",
       "away_team": "Bristol City",
@@ -246098,7 +246674,7 @@
       "match_name": "Lincoln City-vs-Stoke City_Wed, Dec 9, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T19:45:00.000Z",
       "home_team": "Lincoln City",
       "away_team": "Stoke City",
@@ -246119,7 +246695,7 @@
       "match_name": "Preston North End-vs-Portsmouth_Wed, Dec 9, 2026, 19:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T19:45:00.000Z",
       "home_team": "Preston North End",
       "away_team": "Portsmouth",
@@ -246140,7 +246716,7 @@
       "match_name": "Southampton-vs-Burnley_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "Southampton",
       "away_team": "Burnley",
@@ -246161,7 +246737,7 @@
       "match_name": "Blackburn Rovers-vs-Derby County_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Blackburn Rovers",
       "away_team": "Derby County",
@@ -246182,7 +246758,7 @@
       "match_name": "Bolton Wanderers-vs-Wrexham_Fri, Dec 11, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T20:00:00.000Z",
       "home_team": "Bolton Wanderers",
       "away_team": "Wrexham",
@@ -246203,7 +246779,7 @@
       "match_name": "Cardiff City-vs-Southampton_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Cardiff City",
       "away_team": "Southampton",
@@ -246224,7 +246800,7 @@
       "match_name": "Charlton Athletic-vs-Swansea City_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Charlton Athletic",
       "away_team": "Swansea City",
@@ -246245,7 +246821,7 @@
       "match_name": "Lincoln City-vs-Norwich City_Sun, Dec 13, 2026, 14:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:00:00.000Z",
       "home_team": "Lincoln City",
       "away_team": "Norwich City",
@@ -246266,7 +246842,7 @@
       "match_name": "Portsmouth-vs-Birmingham City_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Portsmouth",
       "away_team": "Birmingham City",
@@ -246287,7 +246863,7 @@
       "match_name": "Preston North End-vs-Middlesbrough_Sat, Dec 12, 2026, 12:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T12:30:00.000Z",
       "home_team": "Preston North End",
       "away_team": "Middlesbrough",
@@ -246308,7 +246884,7 @@
       "match_name": "Queens Park Rangers-vs-Watford_Sat, Dec 12, 2026, 12:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T12:30:00.000Z",
       "home_team": "Queens Park Rangers",
       "away_team": "Watford",
@@ -246329,7 +246905,7 @@
       "match_name": "Sheffield United-vs-Burnley_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Sheffield United",
       "away_team": "Burnley",
@@ -246350,7 +246926,7 @@
       "match_name": "Stoke City-vs-West Bromwich Albion_Sat, Dec 12, 2026, 12:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T12:30:00.000Z",
       "home_team": "Stoke City",
       "away_team": "West Bromwich Albion",
@@ -246371,7 +246947,7 @@
       "match_name": "West Ham United-vs-Bristol City_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "West Ham United",
       "away_team": "Bristol City",
@@ -246392,10 +246968,262 @@
       "match_name": "Wolverhampton Wanderers-vs-Millwall_Sat, Dec 12, 2026, 15:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:00:00.000Z",
       "home_team": "Wolverhampton Wanderers",
       "away_team": "Millwall",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837006",
+      "match_name": "Birmingham City-vs-West Ham United_Sat, Dec 19, 2026, 12:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T12:30:00.000Z",
+      "home_team": "Birmingham City",
+      "away_team": "West Ham United",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837007",
+      "match_name": "Bristol City-vs-Cardiff City_Sat, Dec 19, 2026, 12:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T12:30:00.000Z",
+      "home_team": "Bristol City",
+      "away_team": "Cardiff City",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837008",
+      "match_name": "Burnley-vs-Stoke City_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Burnley",
+      "away_team": "Stoke City",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837009",
+      "match_name": "Derby County-vs-Lincoln City_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Derby County",
+      "away_team": "Lincoln City",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837010",
+      "match_name": "Middlesbrough-vs-Portsmouth_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Middlesbrough",
+      "away_team": "Portsmouth",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837011",
+      "match_name": "Millwall-vs-Charlton Athletic_Sat, Dec 19, 2026, 12:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T12:30:00.000Z",
+      "home_team": "Millwall",
+      "away_team": "Charlton Athletic",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837012",
+      "match_name": "Norwich City-vs-Wolverhampton Wanderers_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Norwich City",
+      "away_team": "Wolverhampton Wanderers",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837013",
+      "match_name": "Southampton-vs-Blackburn Rovers_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Southampton",
+      "away_team": "Blackburn Rovers",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837014",
+      "match_name": "Swansea City-vs-Preston North End_Sat, Dec 19, 2026, 12:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T12:30:00.000Z",
+      "home_team": "Swansea City",
+      "away_team": "Preston North End",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837015",
+      "match_name": "Watford-vs-Bolton Wanderers_Sat, Dec 19, 2026, 12:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T12:30:00.000Z",
+      "home_team": "Watford",
+      "away_team": "Bolton Wanderers",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837016",
+      "match_name": "West Bromwich Albion-vs-Sheffield United_Fri, Dec 18, 2026, 20:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T20:00:00.000Z",
+      "home_team": "West Bromwich Albion",
+      "away_team": "Sheffield United",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5837017",
+      "match_name": "Wrexham-vs-Queens Park Rangers_Sat, Dec 19, 2026, 15:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:00:00.000Z",
+      "home_team": "Wrexham",
+      "away_team": "Queens Park Rangers",
       "missing_required_fields": [],
       "missing_current_only_fields": [],
       "xg_available": true,
@@ -248030,7 +248858,7 @@
       "match_name": "Rayo Vallecano-vs-Athletic Club_Wed, Dec 9, 2026, 19:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T19:00:00.000Z",
       "home_team": "Rayo Vallecano",
       "away_team": "Athletic Club",
@@ -249563,7 +250391,7 @@
       "match_name": "Atlético Madrid-vs-Valencia_Sun, Dec 13, 2026, 13:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T13:00:00.000Z",
       "home_team": "Atlético Madrid",
       "away_team": "Valencia",
@@ -249584,7 +250412,7 @@
       "match_name": "Real Betis-vs-Racing Santander_Sat, Dec 12, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T20:00:00.000Z",
       "home_team": "Real Betis",
       "away_team": "Racing Santander",
@@ -249605,7 +250433,7 @@
       "match_name": "Deportivo A Coruña-vs-Athletic Club_Sun, Dec 13, 2026, 15:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T15:15:00.000Z",
       "home_team": "Deportivo A Coruña",
       "away_team": "Athletic Club",
@@ -249626,7 +250454,7 @@
       "match_name": "Elche-vs-Sevilla_Fri, Dec 11, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T20:00:00.000Z",
       "home_team": "Elche",
       "away_team": "Sevilla",
@@ -249668,7 +250496,7 @@
       "match_name": "Levante-vs-Deportivo Alavés_Sat, Dec 12, 2026, 13:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T13:00:00.000Z",
       "home_team": "Levante",
       "away_team": "Deportivo Alavés",
@@ -249689,7 +250517,7 @@
       "match_name": "Málaga-vs-Barcelona_Sat, Dec 12, 2026, 17:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T17:30:00.000Z",
       "home_team": "Málaga",
       "away_team": "Barcelona",
@@ -249710,7 +250538,7 @@
       "match_name": "Real Madrid-vs-Osasuna_Sun, Dec 13, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T20:00:00.000Z",
       "home_team": "Real Madrid",
       "away_team": "Osasuna",
@@ -249731,7 +250559,7 @@
       "match_name": "Real Sociedad-vs-Getafe_Sun, Dec 13, 2026, 17:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T17:30:00.000Z",
       "home_team": "Real Sociedad",
       "away_team": "Getafe",
@@ -249752,10 +250580,220 @@
       "match_name": "Villarreal-vs-Rayo Vallecano_Sat, Dec 12, 2026, 15:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:15:00.000Z",
       "home_team": "Villarreal",
       "away_team": "Rayo Vallecano",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868171",
+      "match_name": "Deportivo Alavés-vs-Elche_Sun, Dec 20, 2026, 17:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T17:30:00.000Z",
+      "home_team": "Deportivo Alavés",
+      "away_team": "Elche",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868172",
+      "match_name": "Athletic Club-vs-Real Betis_Mon, Dec 21, 2026, 20:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-21T20:00:00.000Z",
+      "home_team": "Athletic Club",
+      "away_team": "Real Betis",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868173",
+      "match_name": "Celta Vigo-vs-Atlético Madrid_Sun, Dec 20, 2026, 15:15 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T15:15:00.000Z",
+      "home_team": "Celta Vigo",
+      "away_team": "Atlético Madrid",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868174",
+      "match_name": "Deportivo A Coruña-vs-Real Madrid_Sun, Dec 20, 2026, 20:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T20:00:00.000Z",
+      "home_team": "Deportivo A Coruña",
+      "away_team": "Real Madrid",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868175",
+      "match_name": "Barcelona-vs-Real Sociedad_Sat, Dec 19, 2026, 20:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T20:00:00.000Z",
+      "home_team": "Barcelona",
+      "away_team": "Real Sociedad",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868176",
+      "match_name": "Getafe-vs-Levante_Sun, Dec 20, 2026, 17:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T17:30:00.000Z",
+      "home_team": "Getafe",
+      "away_team": "Levante",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868177",
+      "match_name": "Osasuna-vs-Villarreal_Sat, Dec 19, 2026, 17:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T17:30:00.000Z",
+      "home_team": "Osasuna",
+      "away_team": "Villarreal",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868178",
+      "match_name": "Rayo Vallecano-vs-Málaga_Sun, Dec 20, 2026, 13:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T13:00:00.000Z",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Málaga",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 3,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868179",
+      "match_name": "Sevilla-vs-Racing Santander_Sat, Dec 19, 2026, 13:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T13:00:00.000Z",
+      "home_team": "Sevilla",
+      "away_team": "Racing Santander",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5868180",
+      "match_name": "Valencia-vs-Espanyol_Sat, Dec 19, 2026, 15:15 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T15:15:00.000Z",
+      "home_team": "Valencia",
+      "away_team": "Espanyol",
       "missing_required_fields": [],
       "missing_current_only_fields": [],
       "xg_available": true,
@@ -252083,7 +253121,7 @@
       "match_name": "Borussia Mönchengladbach-vs-Eintracht Frankfurt_Sat, Dec 12, 2026, 17:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T17:30:00.000Z",
       "home_team": "Borussia Mönchengladbach",
       "away_team": "Eintracht Frankfurt",
@@ -252104,7 +253142,7 @@
       "match_name": "Borussia Dortmund-vs-Augsburg_Sat, Dec 12, 2026, 14:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T14:30:00.000Z",
       "home_team": "Borussia Dortmund",
       "away_team": "Augsburg",
@@ -252125,7 +253163,7 @@
       "match_name": "1. FC Köln-vs-RB Leipzig_Sat, Dec 12, 2026, 14:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T14:30:00.000Z",
       "home_team": "1. FC Köln",
       "away_team": "RB Leipzig",
@@ -252146,7 +253184,7 @@
       "match_name": "Hamburger SV-vs-Schalke 04_Fri, Dec 11, 2026, 19:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T19:30:00.000Z",
       "home_team": "Hamburger SV",
       "away_team": "Schalke 04",
@@ -252167,7 +253205,7 @@
       "match_name": "Hoffenheim-vs-Bayern München_Sun, Dec 13, 2026, 16:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T16:30:00.000Z",
       "home_team": "Hoffenheim",
       "away_team": "Bayern München",
@@ -252188,7 +253226,7 @@
       "match_name": "Mainz 05-vs-Freiburg_Sun, Dec 13, 2026, 14:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T14:30:00.000Z",
       "home_team": "Mainz 05",
       "away_team": "Freiburg",
@@ -252209,7 +253247,7 @@
       "match_name": "Paderborn-vs-Elversberg_Sat, Dec 12, 2026, 14:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T14:30:00.000Z",
       "home_team": "Paderborn",
       "away_team": "Elversberg",
@@ -252230,7 +253268,7 @@
       "match_name": "VfB Stuttgart-vs-Union Berlin_Sat, Dec 12, 2026, 14:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T14:30:00.000Z",
       "home_team": "VfB Stuttgart",
       "away_team": "Union Berlin",
@@ -252251,7 +253289,7 @@
       "match_name": "Werder Bremen-vs-Bayer Leverkusen_Sun, Dec 13, 2026, 18:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T18:30:00.000Z",
       "home_team": "Werder Bremen",
       "away_team": "Bayer Leverkusen",
@@ -252264,6 +253302,201 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881260",
+      "match_name": "Augsburg-vs-Paderborn_Sat, Dec 19, 2026, 14:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T14:30:00.000Z",
+      "home_team": "Augsburg",
+      "away_team": "Paderborn",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881261",
+      "match_name": "Bayer Leverkusen-vs-Eintracht Frankfurt_Sat, Dec 19, 2026, 14:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T14:30:00.000Z",
+      "home_team": "Bayer Leverkusen",
+      "away_team": "Eintracht Frankfurt",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881262",
+      "match_name": "Bayern München-vs-Werder Bremen_Fri, Dec 18, 2026, 19:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T19:30:00.000Z",
+      "home_team": "Bayern München",
+      "away_team": "Werder Bremen",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881263",
+      "match_name": "Elversberg-vs-Hamburger SV_Sat, Dec 19, 2026, 14:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T14:30:00.000Z",
+      "home_team": "Elversberg",
+      "away_team": "Hamburger SV",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881264",
+      "match_name": "Freiburg-vs-VfB Stuttgart_Sun, Dec 20, 2026, 14:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T14:30:00.000Z",
+      "home_team": "Freiburg",
+      "away_team": "VfB Stuttgart",
+      "missing_required_fields": [
+        "team_news"
+      ],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": false,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 5,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881265",
+      "match_name": "Mainz 05-vs-1. FC Köln_Sat, Dec 19, 2026, 14:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T14:30:00.000Z",
+      "home_team": "Mainz 05",
+      "away_team": "1. FC Köln",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881266",
+      "match_name": "RB Leipzig-vs-Borussia Dortmund_Sat, Dec 19, 2026, 17:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T17:30:00.000Z",
+      "home_team": "RB Leipzig",
+      "away_team": "Borussia Dortmund",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881267",
+      "match_name": "Schalke 04-vs-Borussia Mönchengladbach_Sun, Dec 20, 2026, 18:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T18:30:00.000Z",
+      "home_team": "Schalke 04",
+      "away_team": "Borussia Mönchengladbach",
+      "missing_required_fields": [
+        "team_news"
+      ],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": false,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 5,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5881268",
+      "match_name": "Union Berlin-vs-Hoffenheim_Sun, Dec 20, 2026, 16:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T16:30:00.000Z",
+      "home_team": "Union Berlin",
+      "away_team": "Hoffenheim",
+      "missing_required_fields": [
+        "team_news"
+      ],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": false,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 5,
       "is_stale": true
     },
     {
@@ -254708,7 +255941,7 @@
       "match_name": "Académico Viseu-vs-Arouca_Fri, Dec 11, 2026, 20:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T20:15:00.000Z",
       "home_team": "Académico Viseu",
       "away_team": "Arouca",
@@ -254729,7 +255962,7 @@
       "match_name": "Casa Pia AC-vs-Nacional_Sun, Dec 13, 2026, 15:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T15:30:00.000Z",
       "home_team": "Casa Pia AC",
       "away_team": "Nacional",
@@ -254750,7 +255983,7 @@
       "match_name": "Estoril-vs-Santa Clara_Sat, Dec 12, 2026, 15:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T15:30:00.000Z",
       "home_team": "Estoril",
       "away_team": "Santa Clara",
@@ -254771,7 +256004,7 @@
       "match_name": "Gil Vicente-vs-Sporting CP_Sat, Dec 12, 2026, 20:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T20:30:00.000Z",
       "home_team": "Gil Vicente",
       "away_team": "Sporting CP",
@@ -254792,7 +256025,7 @@
       "match_name": "Marítimo-vs-Rio Ave_Sat, Dec 12, 2026, 18:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T18:00:00.000Z",
       "home_team": "Marítimo",
       "away_team": "Rio Ave",
@@ -254813,7 +256046,7 @@
       "match_name": "Moreirense-vs-Famalicão_Sun, Dec 13, 2026, 15:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T15:30:00.000Z",
       "home_team": "Moreirense",
       "away_team": "Famalicão",
@@ -254834,7 +256067,7 @@
       "match_name": "FC Porto-vs-Estrela da Amadora_Sun, Dec 13, 2026, 20:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T20:30:00.000Z",
       "home_team": "FC Porto",
       "away_team": "Estrela da Amadora",
@@ -254876,7 +256109,7 @@
       "match_name": "Vitória de Guimarães-vs-Alverca_Sun, Dec 13, 2026, 18:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T18:00:00.000Z",
       "home_team": "Vitória de Guimarães",
       "away_team": "Alverca",
@@ -254889,6 +256122,153 @@
       "form_available": true,
       "stats_available": true,
       "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887708",
+      "match_name": "Alverca-vs-Gil Vicente_Sat, Dec 19, 2026, 18:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T18:00:00.000Z",
+      "home_team": "Alverca",
+      "away_team": "Gil Vicente",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887709",
+      "match_name": "Estrela da Amadora-vs-Marítimo_Sun, Dec 20, 2026, 18:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T18:00:00.000Z",
+      "home_team": "Estrela da Amadora",
+      "away_team": "Marítimo",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887710",
+      "match_name": "Arouca-vs-Casa Pia AC_Sat, Dec 19, 2026, 20:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T20:30:00.000Z",
+      "home_team": "Arouca",
+      "away_team": "Casa Pia AC",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887712",
+      "match_name": "Famalicão-vs-FC Porto_Mon, Dec 21, 2026, 20:45 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-21T20:45:00.000Z",
+      "home_team": "Famalicão",
+      "away_team": "FC Porto",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887713",
+      "match_name": "Nacional-vs-Moreirense_Sun, Dec 20, 2026, 15:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T15:30:00.000Z",
+      "home_team": "Nacional",
+      "away_team": "Moreirense",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887714",
+      "match_name": "Rio Ave-vs-Benfica_Mon, Dec 21, 2026, 18:45 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-21T18:45:00.000Z",
+      "home_team": "Rio Ave",
+      "away_team": "Benfica",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5887715",
+      "match_name": "Santa Clara-vs-Vitória de Guimarães_Sun, Dec 20, 2026, 20:30 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T20:30:00.000Z",
+      "home_team": "Santa Clara",
+      "away_team": "Vitória de Guimarães",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 4,
       "is_stale": true
     },
     {
@@ -257564,7 +258944,7 @@
       "match_name": "Eyüpspor-vs-Galatasaray_Sat, Dec 12, 2026, 16:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T16:00:00.000Z",
       "home_team": "Eyüpspor",
       "away_team": "Galatasaray",
@@ -257585,7 +258965,7 @@
       "match_name": "Alanyaspor-vs-Samsunspor_Sat, Dec 12, 2026, 13:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T13:00:00.000Z",
       "home_team": "Alanyaspor",
       "away_team": "Samsunspor",
@@ -257606,7 +258986,7 @@
       "match_name": "Rizespor-vs-Başakşehir_Sun, Dec 13, 2026, 13:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T13:00:00.000Z",
       "home_team": "Rizespor",
       "away_team": "Başakşehir",
@@ -257627,7 +259007,7 @@
       "match_name": "Göztepe-vs-Konyaspor_Sun, Dec 13, 2026, 13:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T13:00:00.000Z",
       "home_team": "Göztepe",
       "away_team": "Konyaspor",
@@ -257648,7 +259028,7 @@
       "match_name": "Çorum FK-vs-Amed Sportif_Fri, Dec 11, 2026, 17:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-11T17:00:00.000Z",
       "home_team": "Çorum FK",
       "away_team": "Amed Sportif",
@@ -257669,7 +259049,7 @@
       "match_name": "Fenerbahçe-vs-Trabzonspor_Sun, Dec 13, 2026, 16:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T16:00:00.000Z",
       "home_team": "Fenerbahçe",
       "away_team": "Trabzonspor",
@@ -257690,7 +259070,7 @@
       "match_name": "Kocaelispor-vs-Gençlerbirliği_Sun, Dec 13, 2026, 10:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-13T10:30:00.000Z",
       "home_team": "Kocaelispor",
       "away_team": "Gençlerbirliği",
@@ -257711,7 +259091,7 @@
       "match_name": "Erzurumspor FK-vs-Kasımpaşa_Sat, Dec 12, 2026, 10:30 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-12T10:30:00.000Z",
       "home_team": "Erzurumspor FK",
       "away_team": "Kasımpaşa",
@@ -257725,6 +259105,197 @@
       "stats_available": true,
       "missing_fields_count": 0,
       "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904839",
+      "match_name": "Trabzonspor-vs-Kocaelispor_Mon, Dec 21, 2026, 17:00 UTC",
+      "status": "complete",
+      "phase": "pre_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-21T17:00:00.000Z",
+      "home_team": "Trabzonspor",
+      "away_team": "Kocaelispor",
+      "missing_required_fields": [
+        "team_news"
+      ],
+      "missing_current_only_fields": [],
+      "xg_available": false,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": false,
+      "form_available": true,
+      "stats_available": false,
+      "missing_fields_count": 5,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904840",
+      "match_name": "Kasımpaşa-vs-Fenerbahçe_Fri, Dec 18, 2026, 17:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T17:00:00.000Z",
+      "home_team": "Kasımpaşa",
+      "away_team": "Fenerbahçe",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904841",
+      "match_name": "Başakşehir-vs-Erzurumspor FK_Sat, Dec 19, 2026, 13:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T13:00:00.000Z",
+      "home_team": "Başakşehir",
+      "away_team": "Erzurumspor FK",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904842",
+      "match_name": "Amed Sportif-vs-Göztepe_Fri, Dec 18, 2026, 17:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-18T17:00:00.000Z",
+      "home_team": "Amed Sportif",
+      "away_team": "Göztepe",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904843",
+      "match_name": "Gençlerbirliği-vs-Çorum FK_Sun, Dec 20, 2026, 10:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T10:30:00.000Z",
+      "home_team": "Gençlerbirliği",
+      "away_team": "Çorum FK",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904844",
+      "match_name": "Konyaspor-vs-Eyüpspor_Sat, Dec 19, 2026, 10:30 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T10:30:00.000Z",
+      "home_team": "Konyaspor",
+      "away_team": "Eyüpspor",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904845",
+      "match_name": "Galatasaray-vs-Alanyaspor_Sat, Dec 19, 2026, 16:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-19T16:00:00.000Z",
+      "home_team": "Galatasaray",
+      "away_team": "Alanyaspor",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": true
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904846",
+      "match_name": "Beşiktaş-vs-Rizespor_Sun, Dec 20, 2026, 16:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T16:00:00.000Z",
+      "home_team": "Beşiktaş",
+      "away_team": "Rizespor",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
+    },
+    {
+      "provider": "fotmob",
+      "fixture_id": "5904847",
+      "match_name": "Samsunspor-vs-Gaziantep FK_Sun, Dec 20, 2026, 13:00 UTC",
+      "status": "complete",
+      "phase": "post_match",
+      "coverage_scope": "current",
+      "kickoff_utc": "2026-12-20T13:00:00.000Z",
+      "home_team": "Samsunspor",
+      "away_team": "Gaziantep FK",
+      "missing_required_fields": [],
+      "missing_current_only_fields": [],
+      "xg_available": true,
+      "injuries_available": true,
+      "suspensions_available": true,
+      "team_news_available": true,
+      "form_available": true,
+      "stats_available": true,
+      "missing_fields_count": 0,
+      "is_stale": false
     },
     {
       "provider": "fotmob",
@@ -257948,7 +259519,7 @@
       "match_name": "Liverpool-vs-FC Porto_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "Liverpool",
       "away_team": "FC Porto",
@@ -258122,7 +259693,7 @@
       "match_name": "Arsenal-vs-Real Madrid_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "Arsenal",
       "away_team": "Real Madrid",
@@ -258319,7 +259890,7 @@
       "match_name": "Borussia Dortmund-vs-Inter_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "Borussia Dortmund",
       "away_team": "Inter",
@@ -258814,7 +260385,7 @@
       "match_name": "Real Betis-vs-Como_Wed, Dec 9, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T17:45:00.000Z",
       "home_team": "Real Betis",
       "away_team": "Como",
@@ -258835,7 +260406,7 @@
       "match_name": "PSV Eindhoven-vs-Atlético Madrid_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "PSV Eindhoven",
       "away_team": "Atlético Madrid",
@@ -259579,14 +261150,14 @@
       "match_name": "Slovan Bratislava-vs-Shakhtar Donetsk_Wed, Dec 9, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T17:45:00.000Z",
       "home_team": "Slovan Bratislava",
       "away_team": "Shakhtar Donetsk",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -259644,14 +261215,14 @@
       "match_name": "VfB Stuttgart-vs-Lille_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "VfB Stuttgart",
       "away_team": "Lille",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -259778,7 +261349,7 @@
       "match_name": "LASK-vs-Fenerbahçe_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "LASK",
       "away_team": "Fenerbahçe",
@@ -259914,14 +261485,14 @@
       "match_name": "Lens-vs-Bodø/Glimt_Wed, Dec 9, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-09T20:00:00.000Z",
       "home_team": "Lens",
       "away_team": "Bodø/Glimt",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260142,14 +261713,14 @@
       "match_name": "Bayer Leverkusen-vs-Beşiktaş_Thu, Dec 10, 2026, 20:15 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:15:00.000Z",
       "home_team": "Bayer Leverkusen",
       "away_team": "Beşiktaş",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260207,14 +261778,14 @@
       "match_name": "Benfica-vs-OFI Crete_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Benfica",
       "away_team": "OFI Crete",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260343,14 +261914,14 @@
       "match_name": "Milan-vs-Sunderland_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Milan",
       "away_team": "Sunderland",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260366,14 +261937,14 @@
       "match_name": "Lyon-vs-Union St.Gilloise_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Lyon",
       "away_team": "Union St.Gilloise",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260456,14 +262027,14 @@
       "match_name": "AZ Alkmaar-vs-Sturm Graz_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "AZ Alkmaar",
       "away_team": "Sturm Graz",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260611,14 +262182,14 @@
       "match_name": "Real Sociedad-vs-Torreense_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Real Sociedad",
       "away_team": "Torreense",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260655,14 +262226,14 @@
       "match_name": "Marseille-vs-Celta Vigo_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Marseille",
       "away_team": "Celta Vigo",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -260992,7 +262563,7 @@
       "match_name": "Salzburg-vs-Sparta Prague_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Salzburg",
       "away_team": "Sparta Prague",
@@ -261193,14 +262764,14 @@
       "match_name": "Rennes-vs-Dinamo Zagreb_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Rennes",
       "away_team": "Dinamo Zagreb",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -261281,7 +262852,7 @@
       "match_name": "Anderlecht-vs-Hoffenheim_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Anderlecht",
       "away_team": "Hoffenheim",
@@ -261392,14 +262963,14 @@
       "match_name": "Lech Poznań-vs-Ferencváros_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Lech Poznań",
       "away_team": "Ferencváros",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -261528,14 +263099,14 @@
       "match_name": "AFC Bournemouth-vs-Viktoria Plzeň_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "AFC Bournemouth",
       "away_team": "Viktoria Plzeň",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -261643,14 +263214,14 @@
       "match_name": "NK Celje-vs-Olympiacos_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "NK Celje",
       "away_team": "Olympiacos",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -261735,14 +263306,14 @@
       "match_name": "Jagiellonia Białystok-vs-Crystal Palace_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Jagiellonia Białystok",
       "away_team": "Crystal Palace",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -261804,14 +263375,14 @@
       "match_name": "Omonia Nicosia-vs-Celtic_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Omonia Nicosia",
       "away_team": "Celtic",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -262118,14 +263689,14 @@
       "match_name": "Hapoel Beer Sheva-vs-Juventus_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Hapoel Beer Sheva",
       "away_team": "Juventus",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -262436,14 +264007,14 @@
       "match_name": "Levski Sofia-vs-Lillestrøm_Thu, Dec 10, 2026, 20:00 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T20:00:00.000Z",
       "home_team": "Levski Sofia",
       "away_team": "Lillestrøm",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
@@ -262503,14 +264074,14 @@
       "match_name": "Ararat Armenia-vs-NEC Nijmegen_Thu, Dec 10, 2026, 17:45 UTC",
       "status": "complete",
       "phase": "post_match",
-      "coverage_scope": "current",
+      "coverage_scope": "backfill",
       "kickoff_utc": "2026-12-10T17:45:00.000Z",
       "home_team": "Ararat Armenia",
       "away_team": "NEC Nijmegen",
-      "missing_required_fields": [
+      "missing_required_fields": [],
+      "missing_current_only_fields": [
         "head_to_head"
       ],
-      "missing_current_only_fields": [],
       "xg_available": true,
       "injuries_available": true,
       "suspensions_available": true,
