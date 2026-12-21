@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "541cfde1d212875984b483e7a1d6f45989773f7e8c1cbd19822a24ecbbed86d6",
-  "training_as_of_utc": "2026-12-21T16:37:57.359441+00:00",
+  "training_as_of_utc": "2026-12-21T17:42:26.784301+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1692.2091520876631,
-  "base": 0.14098943560800567,
-  "home_adv": 0.22587776345642677,
-  "rho": -0.08508307201517573,
+  "objective": 1692.0997419174266,
+  "base": 0.14097260733908673,
+  "home_adv": 0.2258960770693127,
+  "rho": -0.08520527135943244,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -109,53 +109,21 @@
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [
-    "The Odds API"
-  ],
+  "fixture_sources": [],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
-  "excluded_started_fixtures": [],
+  "live_odds_matched": 0,
+  "excluded_started_fixtures": [
+    {
+      "home_team": "Trabzonspor",
+      "away_team": "Kocaelispor",
+      "kickoff_utc": null,
+      "fixture_source": "Football-Data.co.uk"
+    }
+  ],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 4,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 1,
-  "additional_odds_coverage_mode": "all",
-  "additional_odds_coverage": [
-    {
-      "fixture_id": "1642199401",
-      "event_id": "1642199401",
-      "home_team": "Trabzonspor",
-      "away_team": "Kocaelispor",
-      "kickoff_utc": "2026-12-21T17:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    }
-  ],
-  "additional_odds_in_window_linked_fixtures": 1,
-  "additional_odds_unrequested_linked_fixtures": 0,
-  "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
-  "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 1
-  },
-  "shot_features_applied_fixtures": 0,
-  "goal_rate_features_used": {
-    "none": 1
-  },
-  "legacy_comparison_status": {
-    "None": 1
-  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
