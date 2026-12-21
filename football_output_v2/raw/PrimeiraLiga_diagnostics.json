@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "df10a5686a751e77017ac9d2b5c76645c7cb6915669918eca75f9e2ab4149960",
-  "training_as_of_utc": "2026-12-21T13:31:23.011055+00:00",
+  "training_as_of_utc": "2026-12-21T16:37:54.375309+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,9 +83,9 @@
   },
   "training_end": "2026-12-14",
   "fit_success": true,
-  "objective": 1472.3025727638,
-  "base": 0.09704748338712373,
-  "home_adv": 0.17095125159204422,
+  "objective": 1472.027264185597,
+  "base": 0.09704899225457646,
+  "home_adv": 0.17096303068626661,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -191,8 +191,7 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "ANCHORED_MAIN": 1,
+    "ANCHORED_ALTERNATE": 2,
     "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,

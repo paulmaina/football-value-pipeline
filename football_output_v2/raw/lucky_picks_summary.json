@@ -1,7 +1,7 @@
 {
   "version": "lucky-picks-v12",
   "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; picks whose price drifted against them are left out, the master's both_agree picks are drawn first, then research-confirmed picks (research 0 to 4 points above the cagey tier), and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
-  "generated_at_utc": "2026-12-21T13:31:42.945608+00:00",
+  "generated_at_utc": "2026-12-21T16:38:19.232331+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "081121e5b92249c4f372e6bfc714ed80cb1c3c1d5d35631c2fbec4a8274e1474",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
@@ -29,52 +29,27 @@
       "place": "asian_handicap",
       "filled_from_other_group": false,
       "master_rank": 1.0,
-      "kickoff_utc": "2026-12-21T20:00:00+00:00",
-      "league": "La Liga",
-      "home_team": "Athletic Bilbao",
-      "away_team": "Real Betis",
-      "market": "Asian Handicap Home +0.50",
-      "offered_decimal_odds": 1.2941,
-      "weight": 0.755839591,
-      "facts_for": [],
-      "tier": "cagey-backed",
-      "score": 0.755839591,
-      "taken_from": "master",
-      "cagey_no_loss": 0.7558395908046517,
-      "research_no_loss": 0.7211916178047595,
-      "line_group": "plus",
-      "draw_group": "Tier 2 plus",
-      "price_move_points": 0.9892189128184015,
-      "bet": 1,
-      "bet_legs": 3
-    },
-    {
-      "draw_order": 2,
-      "group": "asian_handicap",
-      "place": "asian_handicap",
-      "filled_from_other_group": false,
-      "master_rank": 2.0,
       "kickoff_utc": "2026-12-21T18:45:00+00:00",
       "league": "Primeira Liga",
       "home_team": "Rio Ave",
       "away_team": "Benfica",
       "market": "Asian Handicap Away -2.00",
-      "offered_decimal_odds": 1.3906,
-      "weight": 0.756151823,
+      "offered_decimal_odds": 1.3817,
+      "weight": 0.760866516,
       "facts_for": [],
       "tier": "cagey-backed",
-      "score": 0.756151823,
+      "score": 0.760866516,
       "taken_from": "master",
-      "cagey_no_loss": 0.7561518230630033,
-      "research_no_loss": 0.5988926024224982,
+      "cagey_no_loss": 0.7608665158659391,
+      "research_no_loss": 0.5989015246603557,
       "line_group": "other",
       "draw_group": "Tier 2 other",
-      "price_move_points": 6.764612637094958,
+      "price_move_points": 7.274801612751725,
       "bet": 1,
       "bet_legs": 3
     },
     {
-      "draw_order": 3,
+      "draw_order": 2,
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
@@ -84,17 +59,42 @@
       "home_team": "Chelsea",
       "away_team": "Aston Villa",
       "market": "Asian Handicap Away +1.00",
-      "offered_decimal_odds": 1.4484,
-      "weight": 0.740724085,
+      "offered_decimal_odds": 1.4386,
+      "weight": 0.74383443,
       "facts_for": [],
       "tier": "both agree",
-      "score": 0.740724085,
+      "score": 0.74383443,
       "taken_from": "master",
-      "cagey_no_loss": 0.7407240853628325,
-      "research_no_loss": 0.7420456218531105,
+      "cagey_no_loss": 0.7438344303421116,
+      "research_no_loss": 0.7420378419496514,
       "line_group": "plus",
       "draw_group": "Fill",
-      "price_move_points": 1.2321631420022516,
+      "price_move_points": 1.6524667300907958,
+      "bet": 1,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "league": "La Liga",
+      "home_team": "Athletic Bilbao",
+      "away_team": "Real Betis",
+      "market": "Asian Handicap Home +0.50",
+      "offered_decimal_odds": 1.3086,
+      "weight": 0.747077408,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.747077408,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7470774080883306,
+      "research_no_loss": 0.7212164976386637,
+      "line_group": "plus",
+      "draw_group": "Fill",
+      "price_move_points": 0.1285842372824919,
       "bet": 1,
       "bet_legs": 3
     }
@@ -125,12 +125,12 @@
         "Research-backed": 0,
         "Research-confirmed": 0,
         "Tier 1 plus": 0,
-        "Tier 2 plus": 1,
+        "Tier 2 plus": 0,
         "Tier 1 other": 0,
         "Tier 2 other": 1,
         "Tier 3 plus": 0,
         "Tier 3 other": 0,
-        "Fill": 1
+        "Fill": 2
       },
       "outside_the_master": {
         "Research-backed": 0,
@@ -147,12 +147,12 @@
         "Research-backed": 0,
         "Research-confirmed": 0,
         "Tier 1 plus": 0,
-        "Tier 2 plus": 1,
+        "Tier 2 plus": 0,
         "Tier 1 other": 0,
         "Tier 2 other": 1,
         "Tier 3 plus": 0,
         "Tier 3 other": 0,
-        "Fill": 1
+        "Fill": 2
       }
     },
     "line_groups": {
@@ -181,18 +181,18 @@
     "short_reason": "only 3 qualifying picks across all lists in this run"
   },
   "lucky_set": {
-    "generated_at_utc": "2026-12-21T13:31:42.945608+00:00",
+    "generated_at_utc": "2026-12-21T16:38:19.232331+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-21T08:47:24.905742+00:00",
+      "generated_at_utc": "2026-12-21T13:31:42.945608+00:00",
       "status": "open",
       "start_utc": "2026-12-21T08:47:24.905742+00:00",
       "locks_utc": "2026-12-21T18:25:00+00:00",
       "finished_utc": null
     },
     "status": "open",
-    "drawn_utc": "2026-12-21T13:31:42.945608+00:00",
+    "drawn_utc": "2026-12-21T16:38:19.232331+00:00",
     "flags": {},
-    "changed_since_utc": "2026-12-21T08:47:24.905742+00:00",
+    "changed_since_utc": "2026-12-21T13:31:42.945608+00:00",
     "set": {
       "start_utc": "2026-12-21T08:47:24.905742+00:00",
       "seed_date_eat": "2026-12-21",
@@ -202,19 +202,6 @@
       "locks_utc": "2026-12-21T18:25:00+00:00",
       "ends_utc": "2026-12-21T22:15:00+00:00"
     },
-    "changes": [
-      {
-        "out": "Athletic Bilbao v Real Betis, Home +0.00",
-        "in": "Athletic Bilbao v Real Betis, Home +0.50",
-        "reason": "price move",
-        "text": "Replaces Athletic Bilbao v Real Betis, Home +0.00: prices moved: the lists now take Home +0.50 in this match"
-      },
-      {
-        "out": "Chelsea v Aston Villa, Home +0.25",
-        "in": "Chelsea v Aston Villa, Away +1.00",
-        "reason": "safer line",
-        "text": "Replaces Chelsea v Aston Villa, Home +0.25: safer line in the match: Away +1.00 (no-loss 74.1%) over Home +0.25 (73.9%)"
-      }
-    ]
+    "changes": []
   }
 }

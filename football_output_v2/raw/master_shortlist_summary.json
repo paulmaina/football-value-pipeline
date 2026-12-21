@@ -1,7 +1,7 @@
 {
   "version": "master-asian-handicap-only-v1-live-v20",
   "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
-  "generated_at_utc": "2026-12-21T13:31:42.945608+00:00",
+  "generated_at_utc": "2026-12-21T16:38:19.232331+00:00",
   "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
   "target_fixtures": 15,
   "ranked_fixtures": 3,
@@ -24,28 +24,28 @@
     "fixtures_losing_every_eligible_offer": 0
   },
   "picks_by_tier": {
-    "safe": 2,
-    "fill": 1,
+    "safe": 1,
+    "fill": 2,
     "risky fill": 0
   },
   "fill_candidates": {
-    "step_1": 2,
-    "step_2": 1,
+    "step_1": 1,
+    "step_2": 2,
     "step_3": 0
   },
   "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
-  "nominated_offers": 8,
+  "nominated_offers": 7,
   "not_executable_offers": 0,
-  "offers": 8,
+  "offers": 7,
   "matches_with_a_pick_or_candidate": 3,
   "matches": 5,
   "offers_by_group": {
-    "included": 5,
-    "left_out": 3
+    "included": 3,
+    "left_out": 4
   },
   "gap_checks": {
     "agree": 3,
-    "research_too_optimistic": 3,
+    "research_too_optimistic": 2,
     "research_more_pessimistic": 2,
     "no_research_check": 0,
     "one_view_missing": 0,
@@ -53,13 +53,13 @@
   },
   "left_out_by_reason": {
     "risky": 0,
-    "in between (not safe)": 3,
+    "in between (not safe)": 4,
     "one view missing: no Pinnacle reference": 0,
     "no view": 0
   },
   "labels_offers": {
     "both agree": 1,
-    "research too optimistic": 3,
+    "research too optimistic": 2,
     "research strongly disagrees": 0,
     "one view missing": 0,
     "no research check": 0,
@@ -78,7 +78,7 @@
   "decisions": {
     "SHORTLISTED": 3,
     "BEYOND_TARGET": 0,
-    "NOT_SELECTED": 5,
+    "NOT_SELECTED": 4,
     "LEFT_OUT": 0,
     "NOT_EXECUTABLE": 0
   },
@@ -93,39 +93,39 @@
     {
       "new_master_rank": 1.0,
       "new_master_tier": "safe",
-      "kickoff_utc": "2026-12-21T20:00:00+00:00",
-      "league": "La Liga",
-      "home_team": "Athletic Bilbao",
-      "away_team": "Real Betis",
-      "market_to_bet": "Asian Handicap Home +0.50",
-      "offered_decimal_odds": 1.2941,
-      "cagey_no_loss_probability": 0.7558395908046517,
-      "ranking_no_loss_probability": 0.7558395908046517,
-      "ranking_profit_probability": 0.7558395908046517,
-      "probability_source": "cagey",
-      "research_no_loss_probability": 0.7211916178047595,
-      "gap_points": -3.4647972999892196,
-      "research_expected_return": -0.05134277666658224,
-      "market_price": "fair",
-      "new_master_labels": null
-    },
-    {
-      "new_master_rank": 2.0,
-      "new_master_tier": "safe",
       "kickoff_utc": "2026-12-21T18:45:00+00:00",
       "league": "Primeira Liga",
       "home_team": "Rio Ave",
       "away_team": "Benfica",
       "market_to_bet": "Asian Handicap Away -2.00",
-      "offered_decimal_odds": 1.3906,
-      "cagey_no_loss_probability": 0.7561518230630033,
-      "ranking_no_loss_probability": 0.7561518230630033,
-      "ranking_profit_probability": 0.5259602041555498,
+      "offered_decimal_odds": 1.3817,
+      "cagey_no_loss_probability": 0.7608665158659391,
+      "ranking_no_loss_probability": 0.7608665158659391,
+      "ranking_profit_probability": 0.5311516463922576,
       "probability_source": "cagey",
-      "research_no_loss_probability": 0.5988926024224982,
-      "gap_points": -15.725922064050513,
-      "research_expected_return": -0.32010127993149495,
+      "research_no_loss_probability": 0.5989015246603557,
+      "gap_points": -16.19649912055834,
+      "research_expected_return": -0.323080048345814,
       "market_price": "below fair",
+      "new_master_labels": null
+    },
+    {
+      "new_master_rank": 2.0,
+      "new_master_tier": "fill",
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "league": "La Liga",
+      "home_team": "Athletic Bilbao",
+      "away_team": "Real Betis",
+      "market_to_bet": "Asian Handicap Home +0.50",
+      "offered_decimal_odds": 1.3086,
+      "cagey_no_loss_probability": 0.7470774080883306,
+      "ranking_no_loss_probability": 0.7470774080883306,
+      "ranking_profit_probability": 0.7470774080883306,
+      "probability_source": "cagey",
+      "research_no_loss_probability": 0.7212164976386637,
+      "gap_points": -2.5860910449666874,
+      "research_expected_return": -0.040670043684398555,
+      "market_price": "fair",
       "new_master_labels": null
     },
     {
@@ -136,14 +136,14 @@
       "home_team": "Chelsea",
       "away_team": "Aston Villa",
       "market_to_bet": "Asian Handicap Away +1.00",
-      "offered_decimal_odds": 1.4484,
-      "cagey_no_loss_probability": 0.7407240853628325,
-      "ranking_no_loss_probability": 0.7407240853628325,
-      "ranking_profit_probability": 0.5339116172824597,
+      "offered_decimal_odds": 1.4386,
+      "cagey_no_loss_probability": 0.7438344303421116,
+      "ranking_no_loss_probability": 0.7438344303421116,
+      "ranking_profit_probability": 0.5379739654613371,
       "probability_source": "cagey",
-      "research_no_loss_probability": 0.7420456218531105,
-      "gap_points": 0.1321536490277997,
-      "research_expected_return": 0.011056444789039,
+      "research_no_loss_probability": 0.7420378419496514,
+      "gap_points": -0.17965883924602188,
+      "research_expected_return": 0.005565245142331476,
       "market_price": "fair",
       "new_master_labels": "both agree"
     }
@@ -174,14 +174,14 @@
     "max_points_against": 0.5,
     "rule": "A nomination from either list is withdrawn before the master is chosen when its Pinnacle margin-free chance moved against the bet by at least 0.5 points between its earliest recorded price (the line history's opening, else the earliest archived snapshot) and this run; an offer without both prices is kept.",
     "refused_offers": 2,
-    "offers_with_a_price_move": 8,
+    "offers_with_a_price_move": 7,
     "offers_without_a_price_move": 0
   },
   "research_gap": {
     "version": "master-research-gap-skip-v1",
     "min_points_above_cagey": 4.0,
     "rule": "A nomination from either list is withdrawn before the master is chosen when the research view rates its line at least 4 points safer than the cagey tier while the cagey tier rates it safer than Pinnacle's margin-free price; an offer without all three figures is kept.",
-    "refused_offers": 1
+    "refused_offers": 0
   },
   "rule": "master-new-fill-rule-v4",
   "odds_window": {
