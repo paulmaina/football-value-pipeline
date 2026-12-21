@@ -1,0 +1,208 @@
+{
+  "version": "lucky-picks-v12",
+  "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; picks whose price drifted against them are left out, the master's both_agree picks are drawn first, then research-confirmed picks (research 0 to 4 points above the cagey tier), and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
+  "generated_at_utc": "2026-12-21T08:47:24.905742+00:00",
+  "master_version": "master-asian-handicap-only-v1-live-v20",
+  "seed": "081121e5b92249c4f372e6bfc714ed80cb1c3c1d5d35631c2fbec4a8274e1474",
+  "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 9
+  },
+  "master_picks": 3,
+  "master_picks_by_group": {
+    "asian_handicap": 3,
+    "other": 0
+  },
+  "drawn": 3,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 1.0,
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "league": "La Liga",
+      "home_team": "Athletic Bilbao",
+      "away_team": "Real Betis",
+      "market": "Asian Handicap Home +0.00",
+      "offered_decimal_odds": 1.4425,
+      "weight": 0.75617286,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.75617286,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7561728603455337,
+      "research_no_loss": 0.7357945092502277,
+      "line_group": "other",
+      "draw_group": "Tier 2 other",
+      "price_move_points": 1.600306511422389,
+      "bet": 1,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 2,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-21T20:00:00+00:00",
+      "league": "Premier League",
+      "home_team": "Chelsea",
+      "away_team": "Aston Villa",
+      "market": "Asian Handicap Home +0.25",
+      "offered_decimal_odds": 1.3891,
+      "weight": 0.738608791,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.738608791,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7386087908741578,
+      "research_no_loss": 0.6820390347308323,
+      "line_group": "plus",
+      "draw_group": "Fill",
+      "price_move_points": 0.880033465492136,
+      "bet": 1,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 3.0,
+      "kickoff_utc": "2026-12-21T18:45:00+00:00",
+      "league": "Primeira Liga",
+      "home_team": "Rio Ave",
+      "away_team": "Benfica",
+      "market": "Asian Handicap Away -2.00",
+      "offered_decimal_odds": 1.4878,
+      "weight": 0.724139395,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.724139395,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7241393948752789,
+      "research_no_loss": 0.5988944669233297,
+      "line_group": "other",
+      "draw_group": "Fill",
+      "price_move_points": 2.5368548974627703,
+      "bet": 1,
+      "bet_legs": 3
+    }
+  ],
+  "tiers": {
+    "min_research_no_loss": 0.7,
+    "max_points_below_cagey": 8,
+    "max_weight_ratio": 3,
+    "min_outside_market_no_loss": 0.75,
+    "master": {
+      "both agree": 0,
+      "cagey-backed": 3,
+      "research fill": 0
+    },
+    "outside_the_master": {
+      "both agree": 0,
+      "cagey-backed": 0,
+      "research fill": 0
+    },
+    "drawn": {
+      "both agree": 0,
+      "cagey-backed": 3,
+      "research fill": 0
+    },
+    "drawn_outside_the_master": 0,
+    "draw_groups": {
+      "master": {
+        "Research-backed": 0,
+        "Research-confirmed": 0,
+        "Tier 1 plus": 0,
+        "Tier 2 plus": 0,
+        "Tier 1 other": 0,
+        "Tier 2 other": 1,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0,
+        "Fill": 2
+      },
+      "outside_the_master": {
+        "Research-backed": 0,
+        "Research-confirmed": 0,
+        "Tier 1 plus": 0,
+        "Tier 2 plus": 0,
+        "Tier 1 other": 0,
+        "Tier 2 other": 0,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0,
+        "Fill": 0
+      },
+      "drawn": {
+        "Research-backed": 0,
+        "Research-confirmed": 0,
+        "Tier 1 plus": 0,
+        "Tier 2 plus": 0,
+        "Tier 1 other": 0,
+        "Tier 2 other": 1,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0,
+        "Fill": 2
+      }
+    },
+    "line_groups": {
+      "master": {
+        "plus": 1,
+        "other": 2
+      },
+      "outside_the_master": {
+        "plus": 0,
+        "other": 0
+      },
+      "drawn": {
+        "plus": 1,
+        "other": 2
+      }
+    },
+    "skipped_price_drift": 0,
+    "bets": [
+      {
+        "bet": 1,
+        "legs": 3
+      }
+    ],
+    "qualifying_picks": 3,
+    "short": true,
+    "short_reason": "only 3 qualifying picks across all lists in this run"
+  },
+  "lucky_set": {
+    "generated_at_utc": "2026-12-21T08:47:24.905742+00:00",
+    "previous": {
+      "generated_at_utc": "2026-12-20T12:51:38.466015+00:00",
+      "status": "open",
+      "start_utc": "2026-12-20T12:51:38.466015+00:00",
+      "locks_utc": "2026-12-20T13:40:00+00:00",
+      "finished_utc": "2026-12-20T22:45:00+00:00",
+      "flags": {}
+    },
+    "status": "open",
+    "drawn_utc": "2026-12-21T08:47:24.905742+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "set": {
+      "start_utc": "2026-12-21T08:47:24.905742+00:00",
+      "seed_date_eat": "2026-12-21",
+      "master_version": "master-asian-handicap-only-v1-live-v20",
+      "seed": "081121e5b92249c4f372e6bfc714ed80cb1c3c1d5d35631c2fbec4a8274e1474",
+      "first_kickoff_utc": "2026-12-21T18:45:00+00:00",
+      "locks_utc": "2026-12-21T18:25:00+00:00",
+      "ends_utc": "2026-12-21T22:15:00+00:00"
+    },
+    "changes": []
+  }
+}

@@ -10,7 +10,7 @@
     "2026"
   ],
   "training_sha256": "ff2eedcd575d12405e7cf5b7eb689131bfdccf39cd22b74a1ba7171323080875",
-  "training_as_of_utc": "2026-12-20T12:50:56.513698+00:00",
+  "training_as_of_utc": "2026-12-21T08:47:03.979452+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -22,7 +22,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "NO_SHOT_DATA",
-    "cutoff_date": "2026-12-20",
+    "cutoff_date": "2026-12-21",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -46,9 +46,9 @@
   },
   "training_end": "2026-12-10",
   "fit_success": true,
-  "objective": 900.9867946862094,
-  "base": 0.17051933167022318,
-  "home_adv": 0.2180427135872179,
+  "objective": 899.9096971831328,
+  "base": 0.17056044876719295,
+  "home_adv": 0.2180362699727739,
   "rho": 0.05,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
@@ -67,7 +67,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-10",
-    "verified_at_utc": "2026-12-20T05:06:42.955031+00:00",
+    "verified_at_utc": "2026-12-21T05:44:40.091712+00:00",
     "official_source_health": {
       "2025": {
         "status": "REVIEWED_HISTORICAL_FACTS",
@@ -86,7 +86,7 @@
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 15,
+  "additional_event_odds_calls_used_before_this_league": 2,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"

@@ -1,6 +1,6 @@
 {
   "league": "Serie A",
-  "training_matches": 2055,
+  "training_matches": 2060,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "411208a731426e288c3886f8a034a118559fe8e9c7b33999b92fb44eb261f9e1",
-  "training_as_of_utc": "2026-12-20T12:50:47.426141+00:00",
+  "training_sha256": "8524fe1bf3266ba8aaa0d1a26961bc5ea20a11b320845760469619705ffcc745",
+  "training_as_of_utc": "2026-12-21T08:46:58.668797+00:00",
   "training_data_provenance": {
-    "bbs_confirmed_rows": 155,
-    "bbs_added_results": 5,
+    "bbs_confirmed_rows": 160,
+    "bbs_added_results": 10,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-20",
+    "cutoff_date": "2026-12-21",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,30 +55,30 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2049,
-    "tune_start_date": "2025-12-21",
-    "audit_start_date": "2026-06-21",
-    "training_shot_matches": 1672,
-    "tuning_matches": 228,
+    "tune_start_date": "2025-12-22",
+    "audit_start_date": "2026-06-22",
+    "training_shot_matches": 1676,
+    "tuning_matches": 224,
     "audit_matches": 149,
     "audit_matchdays": 52,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7970229438387022,
-    "audit_candidate_poisson_score": 0.7982564467247814,
-    "audit_gain": -0.001233502886079152,
-    "audit_gain_lower95": -0.00483613395379504,
+    "audit_baseline_poisson_score": 0.7969965792402552,
+    "audit_candidate_poisson_score": 0.7980764942571567,
+    "audit_gain": -0.0010799150169014116,
+    "audit_gain_lower95": -0.0046931620984931414,
     "audit_baseline_briers": [
-      0.5485792794317176,
-      0.15729329585662075,
-      0.20382013267399737,
-      0.23992190480822734
+      0.5485199251892313,
+      0.15652409962694963,
+      0.2040522388928901,
+      0.2396993996924345
     ],
     "audit_candidate_briers": [
-      0.551501239454627,
-      0.15618739200901066,
-      0.20447159030850892,
-      0.24098677033460617
+      0.5513648011953861,
+      0.15545843138819665,
+      0.20469431407896982,
+      0.24077668772427557
     ],
     "audit_brier_order": [
       "1x2",
@@ -92,12 +92,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-19",
+  "training_end": "2026-12-20",
   "fit_success": true,
-  "objective": 1869.2330256262333,
-  "base": 0.14592398545587465,
-  "home_adv": 0.13154982859948938,
-  "rho": -0.009960171540824183,
+  "objective": 1880.5510047966511,
+  "base": 0.14913098465809704,
+  "home_adv": 0.1266787924575133,
+  "rho": -0.006983117714981201,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -106,124 +106,28 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 27,
-    "matches": 2055,
+    "matches": 2060,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-19"
+    "last_match_date": "2026-12-20"
   },
   "training_data_health": {
-    "training_end": "2026-12-19",
+    "training_end": "2026-12-20",
     "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [
-    "The Odds API"
-  ],
+  "fixture_sources": [],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 4,
+  "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 11,
+  "additional_event_odds_calls_used_before_this_league": 2,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 2,
-  "additional_odds_coverage_mode": "all",
-  "additional_odds_coverage": [
-    {
-      "fixture_id": "1641819768",
-      "event_id": "1641819768",
-      "home_team": "Torino",
-      "away_team": "Cagliari",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641819769",
-      "event_id": "1641819769",
-      "home_team": "Venezia",
-      "away_team": "Monza",
-      "kickoff_utc": "2026-12-20T14:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "1641837533",
-      "event_id": "1641837533",
-      "home_team": "Genoa",
-      "away_team": "Udinese",
-      "kickoff_utc": "2026-12-20T17:00:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1641834776",
-      "event_id": "1641834776",
-      "home_team": "Atalanta BC",
-      "away_team": "Napoli",
-      "kickoff_utc": "2026-12-20T19:45:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    }
-  ],
-  "additional_odds_in_window_linked_fixtures": 4,
-  "additional_odds_unrequested_linked_fixtures": 0,
-  "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 4,
-  "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 4
-  },
-  "shot_features_applied_fixtures": 0,
-  "goal_rate_features_used": {
-    "none": 4
-  },
-  "legacy_comparison_status": {
-    "None": 4
-  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
