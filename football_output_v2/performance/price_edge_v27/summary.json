@@ -66,28 +66,28 @@
     },
     "corrected_cagey_quintile": {
       "Q1 cagiest": {
-        "mean": -0.02232312319373583,
-        "n": 173,
-        "positive_share": 0.2138728323699422,
-        "standard_error": 0.0024754254125005227
+        "mean": -0.022146371457686848,
+        "n": 175,
+        "positive_share": 0.21714285714285714,
+        "standard_error": 0.0024630496885696056
       },
       "Q2": {
-        "mean": -0.01957235196063721,
-        "n": 172,
-        "positive_share": 0.22674418604651161,
-        "standard_error": 0.0023108336801141898
+        "mean": -0.019776224192933553,
+        "n": 174,
+        "positive_share": 0.21839080459770116,
+        "standard_error": 0.002268437772800411
       },
       "Q3": {
-        "mean": -0.015641539381506666,
-        "n": 149,
-        "positive_share": 0.30201342281879195,
-        "standard_error": 0.0027162272018168335
+        "mean": -0.014820733875746976,
+        "n": 146,
+        "positive_share": 0.3150684931506849,
+        "standard_error": 0.0028438964286779055
       },
       "Q4": {
-        "mean": -0.014644089515013716,
-        "n": 211,
-        "positive_share": 0.2985781990521327,
-        "standard_error": 0.002310293583030652
+        "mean": -0.015087294974921867,
+        "n": 210,
+        "positive_share": 0.29523809523809524,
+        "standard_error": 0.0022782058236755966
       },
       "Q5 most open": {
         "mean": -0.019032609767979516,
@@ -284,28 +284,28 @@
     },
     "corrected_cagey_quintile": {
       "Q1 cagiest": {
-        "mean": 0.0548766990291262,
-        "n": 309,
-        "positive_share": 0.6828478964401294,
-        "standard_error": 0.03627899589784061
+        "mean": 0.05244051446945338,
+        "n": 311,
+        "positive_share": 0.6816720257234726,
+        "standard_error": 0.03621745223766678
       },
       "Q2": {
-        "mean": -0.012821565495207654,
-        "n": 313,
-        "positive_share": 0.6517571884984026,
-        "standard_error": 0.03739202635416672
+        "mean": -0.003158571428571418,
+        "n": 315,
+        "positive_share": 0.6571428571428571,
+        "standard_error": 0.03723466904144026
       },
       "Q3": {
-        "mean": 0.04816809523809524,
-        "n": 315,
-        "positive_share": 0.6857142857142857,
-        "standard_error": 0.0364681772286152
+        "mean": 0.047133067092651755,
+        "n": 313,
+        "positive_share": 0.6837060702875399,
+        "standard_error": 0.03673918756933595
       },
       "Q4": {
-        "mean": -0.047365714285714275,
-        "n": 315,
-        "positive_share": 0.6222222222222222,
-        "standard_error": 0.0377404689599627
+        "mean": -0.05389840255591053,
+        "n": 313,
+        "positive_share": 0.6198083067092651,
+        "standard_error": 0.03769728354154313
       },
       "Q5 most open": {
         "mean": -0.0449652380952381,
@@ -456,7 +456,7 @@
     }
   },
   "cagey_tier_active_rule": "no-loss-market-reference-120-150-v7",
-  "cagey_tier_picks": 769,
+  "cagey_tier_picks": 774,
   "cagey_tier_review": false,
   "cagey_tier_review_rule": ">= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-150-v7) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false",
   "cagey_tier_roi": {
@@ -1172,7 +1172,7 @@
     "share": 0.9076923076923077,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-21T04:08:51.154643+00:00",
+    "window_end_utc": "2026-12-21T08:47:41.569115+00:00",
     "with_close": 118
   },
   "clv": {
@@ -1218,22 +1218,22 @@
         "standard_error": 0.003602544222103822
       },
       "Q2": {
-        "mean": -0.018152763249351705,
-        "n": 68,
-        "positive_share": 0.2647058823529412,
-        "standard_error": 0.003250131503850081
+        "mean": -0.018124422520088907,
+        "n": 70,
+        "positive_share": 0.2714285714285714,
+        "standard_error": 0.003181116407468587
       },
       "Q3": {
-        "mean": -0.020589725081856355,
-        "n": 93,
-        "positive_share": 0.25806451612903225,
-        "standard_error": 0.00348599307383741
+        "mean": -0.020868937424941992,
+        "n": 92,
+        "positive_share": 0.25,
+        "standard_error": 0.0035168866437363545
       },
       "Q4": {
-        "mean": -0.014470977453125125,
-        "n": 90,
-        "positive_share": 0.2777777777777778,
-        "standard_error": 0.003928730654236075
+        "mean": -0.01419065713313406,
+        "n": 89,
+        "positive_share": 0.2808988764044944,
+        "standard_error": 0.00396299797051093
       },
       "Q5 most open": {
         "mean": -0.013295474899858616,
@@ -1485,7 +1485,7 @@
         "with_close": 224
       },
       "message": "1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 224 of 238 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (94%).",
-      "reviewed_at_utc": "2026-12-21T04:08:51.154643+00:00",
+      "reviewed_at_utc": "2026-12-21T08:47:41.569115+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -6506,7 +6506,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-21T04:08:51.154643+00:00",
+    "reviewed_at_utc": "2026-12-21T08:47:41.569115+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -6677,11 +6677,11 @@
     "positive_share": null,
     "standard_error": null
   },
-  "frozen_picks": 939,
+  "frozen_picks": 944,
   "headline": {
     "cagey tier": {
       "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-      "fixtures_with_picks": 474,
+      "fixtures_with_picks": 479,
       "per_fixture": {
         "clv": {
           "independent_fixtures": 317,
@@ -6722,11 +6722,11 @@
           "t_stat": 0.2465481986866726
         }
       },
-      "picks": 769
+      "picks": 774
     },
     "master (live)": {
       "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-      "fixtures_with_picks": 328,
+      "fixtures_with_picks": 331,
       "per_fixture": {
         "clv": {
           "independent_fixtures": 240,
@@ -6767,11 +6767,11 @@
           "t_stat": 1.3630241705718116
         }
       },
-      "picks": 328
+      "picks": 331
     },
     "value shortlist": {
       "definition": "CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = flat-stake profit per unit at the frozen price. Per fixture: a match's picks averaged first, so each match counts once.",
-      "fixtures_with_picks": 514,
+      "fixtures_with_picks": 519,
       "per_fixture": {
         "clv": {
           "independent_fixtures": 320,
@@ -6812,7 +6812,7 @@
           "t_stat": -0.3713223224314776
         }
       },
-      "picks": 939
+      "picks": 944
     }
   },
   "home_away_review": {
@@ -6830,7 +6830,7 @@
             "weeks": 2
           },
           "no_loss_rate": 0.9142857142857143,
-          "picks": 35,
+          "picks": 36,
           "predicted_no_loss": 0.8097578596389815,
           "return": {
             "high": null,
@@ -6874,7 +6874,7 @@
             "weeks": 2
           },
           "no_loss_rate": 0.8387096774193549,
-          "picks": 31,
+          "picks": 33,
           "predicted_no_loss": 0.8127998028074536,
           "return": {
             "high": null,
@@ -6896,7 +6896,7 @@
             "weeks": 2
           },
           "no_loss_rate": 0.85,
-          "picks": 20,
+          "picks": 21,
           "predicted_no_loss": 0.8142700410930586,
           "return": {
             "high": null,
@@ -6944,7 +6944,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.8740157480314961,
-          "picks": 128,
+          "picks": 129,
           "predicted_no_loss": 0.7958209739517623,
           "return": {
             "high": 0.11092745664739884,
@@ -6988,7 +6988,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.7943262411347518,
-          "picks": 141,
+          "picks": 143,
           "predicted_no_loss": 0.782797968914651,
           "return": {
             "high": 0.10046722689075631,
@@ -7010,7 +7010,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.8235294117647058,
-          "picks": 68,
+          "picks": 69,
           "predicted_no_loss": 0.7814206682404214,
           "return": {
             "high": 0.18802750000000001,
@@ -7056,7 +7056,7 @@
             "weeks": 1
           },
           "no_loss_rate": 1.0,
-          "picks": 18,
+          "picks": 19,
           "predicted_no_loss": 0.8160636004181874,
           "return": {
             "high": null,
@@ -7100,7 +7100,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.7777777777777778,
-          "picks": 18,
+          "picks": 20,
           "predicted_no_loss": 0.8113426819905203,
           "return": {
             "high": null,
@@ -7122,7 +7122,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.8333333333333334,
-          "picks": 6,
+          "picks": 7,
           "predicted_no_loss": 0.8252391760927605,
           "return": {
             "high": null,
@@ -7160,13 +7160,13 @@
   "lucky_multibet": {
     "automatic_production_change": false,
     "bet_totals": {
-      "bets": 9,
+      "bets": 10,
       "never_settled": 6,
       "no_loss_bets": 3,
       "per_unit": 0.7010804428533332,
       "settled": 3,
       "units": 2.1032413285599993,
-      "waiting": 0
+      "waiting": 1
     },
     "bets": [
       {
@@ -7546,6 +7546,48 @@
         "running": 2.1032413285599993,
         "set_start_utc": "2026-12-20T12:51:38.466015+00:00",
         "state": "settled"
+      },
+      {
+        "bet": 1,
+        "combined_odds": null,
+        "first_kickoff_utc": "2026-12-21T18:45:00+00:00",
+        "graded_legs": 0,
+        "legs": 3,
+        "no_loss": null,
+        "picks": [
+          {
+            "away_team": "Real Betis",
+            "home_team": "Athletic Bilbao",
+            "kickoff_utc": "2026-12-21T20:00:00+00:00",
+            "league": "La Liga",
+            "market": "Asian Handicap Home +0.00",
+            "offered_decimal_odds": 1.4425,
+            "result_status": null
+          },
+          {
+            "away_team": "Aston Villa",
+            "home_team": "Chelsea",
+            "kickoff_utc": "2026-12-21T20:00:00+00:00",
+            "league": "Premier League",
+            "market": "Asian Handicap Home +0.25",
+            "offered_decimal_odds": 1.3891,
+            "result_status": null
+          },
+          {
+            "away_team": "Benfica",
+            "home_team": "Rio Ave",
+            "kickoff_utc": "2026-12-21T18:45:00+00:00",
+            "league": "Primeira Liga",
+            "market": "Asian Handicap Away -2.00",
+            "offered_decimal_odds": 1.4878,
+            "result_status": null
+          }
+        ],
+        "return": null,
+        "run_generated_utc": "2026-12-21T08:47:24.905742+00:00",
+        "running": 2.1032413285599993,
+        "set_start_utc": "2026-12-21T08:47:24.905742+00:00",
+        "state": "waiting for results"
       }
     ],
     "sets": [
@@ -7638,6 +7680,20 @@
         "singles_return": 1.7088999999999999,
         "singles_running": 2.8125999999999998,
         "state": "settled"
+      },
+      {
+        "combined_odds": null,
+        "first_kickoff_utc": "2026-12-21T18:45:00+00:00",
+        "graded_legs": 0,
+        "legs": 3,
+        "multibet_return": null,
+        "multibet_running": 4.204471907406116,
+        "no_loss": null,
+        "run_generated_utc": "2026-12-21T08:47:24.905742+00:00",
+        "set_start_utc": "2026-12-21T08:47:24.905742+00:00",
+        "singles_return": null,
+        "singles_running": 2.8125999999999998,
+        "state": "waiting for results"
       }
     ],
     "totals": {
@@ -7645,12 +7701,12 @@
       "multibet_units": 4.204471907406116,
       "never_settled": 3,
       "no_loss_sets": 2,
-      "sets": 6,
+      "sets": 7,
       "settled": 3,
       "singles_per_unit": 0.13393333333333332,
       "singles_picks": 21,
       "singles_units": 2.8125999999999998,
-      "waiting": 0
+      "waiting": 1
     }
   },
   "lucky_picks": {
@@ -7663,7 +7719,7 @@
           "standard_error": 0.002988773068164992
         },
         "no_loss_rate": 0.8787878787878788,
-        "picks": 66,
+        "picks": 69,
         "profit": {
           "mean": 0.07539696969696967,
           "n": 66,
@@ -7701,7 +7757,7 @@
         "standard_error": 0.003007065778990733
       },
       "no_loss_rate": 0.8354430379746836,
-      "picks": 79,
+      "picks": 82,
       "profit": {
         "mean": 0.045494936708860755,
         "n": 79,
@@ -7719,7 +7775,7 @@
         "standard_error": 0.0026027935042219506
       },
       "no_loss_rate": 0.8290598290598291,
-      "picks": 117,
+      "picks": 120,
       "profit": {
         "mean": 0.05103717948717948,
         "n": 117,
@@ -7845,7 +7901,7 @@
         "gap_points": -7.772937449999995,
         "graded": 4,
         "no_loss_rate": 0.75,
-        "picks": 4,
+        "picks": 7,
         "predicted_no_loss": 0.8277293745,
         "return_per_bet": -0.14180000000000004
       },
@@ -7927,7 +7983,7 @@
           "gap_points": null,
           "graded": 0,
           "no_loss_rate": null,
-          "picks": 0,
+          "picks": 2,
           "predicted_no_loss": null,
           "return_per_bet": null
         },
@@ -8057,7 +8113,7 @@
           "gap_points": null,
           "graded": 0,
           "no_loss_rate": null,
-          "picks": 0,
+          "picks": 1,
           "predicted_no_loss": null,
           "return_per_bet": null
         },
@@ -8191,7 +8247,7 @@
           "gap_points": 23.383080899999996,
           "graded": 1,
           "no_loss_rate": 1.0,
-          "picks": 1,
+          "picks": 3,
           "predicted_no_loss": 0.766169191,
           "return_per_bet": 0.40159999999999996
         },
@@ -8247,7 +8303,7 @@
           "gap_points": 12.541884647368418,
           "graded": 19,
           "no_loss_rate": 0.9473684210526315,
-          "picks": 19,
+          "picks": 20,
           "predicted_no_loss": 0.8219495745789474,
           "return_per_bet": 0.11691052631578946
         }
@@ -8313,7 +8369,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.8421052631578947,
-          "picks": 19,
+          "picks": 21,
           "predicted_no_loss": 0.800654747540432,
           "return": {
             "high": null,
@@ -8383,7 +8439,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.8571428571428571,
-          "picks": 28,
+          "picks": 29,
           "predicted_no_loss": 0.810273586117077,
           "return": {
             "high": null,
@@ -8456,7 +8512,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.7830188679245284,
-          "picks": 106,
+          "picks": 108,
           "predicted_no_loss": 0.7883304027740617,
           "return": {
             "high": 0.013330973451327437,
@@ -8526,7 +8582,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.8641975308641975,
-          "picks": 163,
+          "picks": 164,
           "predicted_no_loss": 0.7893873741653645,
           "return": {
             "high": 0.18072428571428567,
@@ -8678,7 +8734,7 @@
           "graded": 7,
           "lost": 0,
           "no_loss_rate": 1.0,
-          "picks": 7,
+          "picks": 10,
           "predicted_no_loss": 0.8169804907142856,
           "return_per_bet": 0.18675714285714284
         },
@@ -9928,7 +9984,7 @@
       "standard_error": 0.029560212704641077
     }
   },
-  "new_master_picks": 328,
+  "new_master_picks": 331,
   "note": "CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, as clv_report). Near-kickoff feed quotes, not verified official closes or executed bets. Tagged candidates are tracked for the narrow-margin hypothesis only; they never change a decision.",
   "policy": "48h-ah-price-edge-pinnacle-ref-v27",
   "price_drift_review": {
@@ -9937,38 +9993,38 @@
       "gap_points": 6.417608364898076,
       "graded": 22,
       "no_loss_rate": 0.8636363636363636,
-      "picks": 22,
+      "picks": 25,
       "predicted_no_loss": 0.7994602799873829,
       "return_per_bet": 0.03911818181818181,
-      "waiting": 0
+      "waiting": 3
     },
     "master_picks": {
       "gap_points": 6.417608364898076,
       "graded": 22,
       "no_loss_rate": 0.8636363636363636,
-      "picks": 22,
+      "picks": 25,
       "predicted_no_loss": 0.7994602799873829,
       "return_per_bet": 0.03911818181818181,
-      "waiting": 0
+      "waiting": 3
     },
     "skipped": {
       "gap_points": 23.162137667349004,
       "graded": 11,
-      "mean_move_points": -3.07107445260605,
+      "mean_move_points": -2.895355846334679,
       "no_loss_rate": 1.0,
-      "picks": 11,
+      "picks": 13,
       "predicted_no_loss": 0.76837862332651,
       "return_per_bet": 0.34696363636363636,
-      "waiting": 0
+      "waiting": 2
     },
     "skipped_matches": {
       "gap_points": 22.519157780700105,
       "graded": 4,
       "no_loss_rate": 1.0,
-      "picks": 4,
+      "picks": 6,
       "predicted_no_loss": 0.774808422192999,
       "return_per_bet": 0.34474999999999995,
-      "waiting": 0
+      "waiting": 2
     }
   },
   "profit": {
@@ -9979,20 +10035,20 @@
   },
   "recommendation_history": {
     "cagey": {
-      "distinct_fixtures": 474,
+      "distinct_fixtures": 479,
       "graded": 2454,
       "no_loss_share": 0.773838630806846,
       "positive_return_share": 0.6691116544417278,
-      "recommendations": 2472,
+      "recommendations": 2477,
       "simulated_mean_unit_return": 0.027868581907090465
     },
     "note": "Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.",
     "value": {
-      "distinct_fixtures": 514,
+      "distinct_fixtures": 519,
       "graded": 2990,
       "no_loss_share": 0.7137123745819398,
       "positive_return_share": 0.6729096989966555,
-      "recommendations": 3009,
+      "recommendations": 3014,
       "simulated_mean_unit_return": 0.004798277591973247
     }
   },
@@ -10090,7 +10146,7 @@
     "only_c6s2": 8,
     "picks_in_both": 63,
     "runs": {
-      "runs": 16
+      "runs": 17
     },
     "version": "research-a2-review-v1"
   },
@@ -10099,14 +10155,14 @@
       "gap_points": 3.931918085681141,
       "graded": 45,
       "no_loss_rate": 0.8444444444444444,
-      "picks": 45,
+      "picks": 48,
       "predicted_no_loss": 0.805125263587633,
       "return_per_bet": 0.03005555555555555
     },
     "floors": [
       0.75
     ],
-    "picks": 47,
+    "picks": 50,
     "research_fills": {
       "gap_points": 16.52681234485609,
       "graded": 2,
@@ -10129,38 +10185,38 @@
       "gap_points": 4.065903423957473,
       "graded": 18,
       "no_loss_rate": 0.8333333333333334,
-      "picks": 18,
+      "picks": 21,
       "predicted_no_loss": 0.7926742990937586,
       "return_per_bet": 0.005338888888888881,
-      "waiting": 0
+      "waiting": 3
     },
     "master_picks": {
       "gap_points": 4.065903423957473,
       "graded": 18,
       "no_loss_rate": 0.8333333333333334,
-      "picks": 18,
+      "picks": 21,
       "predicted_no_loss": 0.7926742990937586,
       "return_per_bet": 0.005338888888888881,
-      "waiting": 0
+      "waiting": 3
     },
     "skipped": {
       "gap_points": null,
       "graded": 0,
-      "mean_move_points": null,
+      "mean_move_points": 2.575062539823869,
       "no_loss_rate": null,
-      "picks": 0,
+      "picks": 1,
       "predicted_no_loss": null,
       "return_per_bet": null,
-      "waiting": 0
+      "waiting": 1
     },
     "skipped_matches": {
       "gap_points": null,
       "graded": 0,
       "no_loss_rate": null,
-      "picks": 0,
+      "picks": 1,
       "predicted_no_loss": null,
       "return_per_bet": null,
-      "waiting": 0
+      "waiting": 1
     }
   },
   "research_no_loss_review": {
@@ -10266,7 +10322,7 @@
     },
     "rule": "After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to \"C6\".",
     "runs": {
-      "A2 runs left out": 16,
+      "A2 runs left out": 17,
       "runs": 18
     },
     "shortlist_no_loss_rate_c6s2_minus_c6": {
@@ -10331,7 +10387,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-21T04:08:51.154643+00:00",
+  "reviewed_at_utc": "2026-12-21T08:47:41.569115+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
@@ -10555,10 +10611,10 @@
     "matches": [
       {
         "away_team": "Académico de Viseu",
-        "days_left_in_window": 16.5,
+        "days_left_in_window": 16.3,
         "fotmob_fixture_id": "5887676",
         "fotmob_kickoff_utc": "2026-11-08T15:30:00+00:00",
-        "fotmob_list_fetched_at_utc": "2026-12-20T12:48:41Z",
+        "fotmob_list_fetched_at_utc": "2026-12-21T08:43:26Z",
         "home_team": "Nacional",
         "kickoff_utc": "2026-11-07T15:30:00+00:00",
         "league": "Primeira Liga",
@@ -10572,10 +10628,10 @@
       },
       {
         "away_team": "CS Maritimo",
-        "days_left_in_window": 17.5,
+        "days_left_in_window": 17.3,
         "fotmob_fixture_id": "5887674",
         "fotmob_kickoff_utc": "2027-01-04T20:15:00+00:00",
-        "fotmob_list_fetched_at_utc": "2026-12-20T12:48:41Z",
+        "fotmob_list_fetched_at_utc": "2026-12-21T08:43:26Z",
         "home_team": "Estoril",
         "kickoff_utc": "2026-11-08T15:30:00+00:00",
         "league": "Primeira Liga",
@@ -10589,7 +10645,7 @@
       },
       {
         "away_team": "Excelsior",
-        "days_left_in_window": 45.5,
+        "days_left_in_window": 45.3,
         "fotmob_fixture_id": "5781825",
         "fotmob_kickoff_utc": "2026-12-06T15:45:00+00:00",
         "fotmob_list_fetched_at_utc": "2026-12-20T12:48:37Z",

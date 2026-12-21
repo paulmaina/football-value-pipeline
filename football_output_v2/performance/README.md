@@ -20,7 +20,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | per pick | 548 | -1.7% | -2.1% to -1.4% | 28% | 1017 | -0.5% | -4.6% to +3.6% |
 | per fixture (a match's picks averaged) | 376 | -1.7% | -2.1% to -1.3% | 22% | 594 | +0.3% | -3.9% to +4.6% |
 
-1022 picks on 597 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
+1027 picks on 602 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Research v5 (C6) rollback check
 
@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 81 | 3274 | 0 | 386 | 0 | 0 |
+| 82 | 3280 | 0 | 386 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -85,7 +85,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 |---|---:|---:|---:|---:|
 | All selections | 1017 | 684-300 | 67.3% | -0.5% |
 
-Unsettled / unverified entries: **5**.
+Unsettled / unverified entries: **10**.
 Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 
 ## First-prediction reference — historical comparison
@@ -187,6 +187,7 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-12-20T08:39:39.497915+00:00 | 2 | 1-1 | 50.0% | -39.1% |
 | 2026-12-20T11:00:04.404419+00:00 | 3 | 3-0 | 100.0% | +36.4% |
 | 2026-12-20T12:51:38.466015+00:00 | 23 | 16-2 | 69.6% | +13.8% |
+| 2026-12-21T08:47:24.905742+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -323,6 +324,7 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-W49 | 139 | 93-46 | 66.9% | -4.2% |
 | 2026-W50 | 144 | 83-46 | 57.6% | -5.5% |
 | 2026-W51 | 82 | 53-16 | 64.6% | +3.9% |
+| 2026-W52 | 0 | 0-0 | — | — |
 
 ## Gameweeks: closing-line value first, per pick and per fixture
 
@@ -348,6 +350,8 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-W50 | per fixture (a match's picks averaged) | 95 | -1.4% | -1.8% to -1.0% | 17% | 96 | -4.6% | -15.6% to +6.4% |
 | 2026-W51 | per pick | 77 | -1.3% | -2.0% to -0.6% | 27% | 82 | +3.9% | -8.4% to +16.2% |
 | 2026-W51 | per fixture (a match's picks averaged) | 72 | -1.3% | -2.0% to -0.6% | 25% | 77 | +4.2% | -7.6% to +15.9% |
+| 2026-W52 | per pick | 0 | — | — | — | 0 | — | — |
+| 2026-W52 | per fixture (a match's picks averaged) | 0 | — | — | — | 0 | — | — |
 
 ## Confidence calibration of shortlisted markets
 
@@ -365,7 +369,12 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-No provider errors detected.
+- Eredivisie: football-data.org rate limited results requests (HTTP 429)
+- LaLiga: football-data.org rate limited results requests (HTTP 429)
+- Ligue1: football-data.org rate limited results requests (HTTP 429)
+- PrimeiraLiga: football-data.org rate limited results requests (HTTP 429)
+- SerieA: football-data.org rate limited results requests (HTTP 429)
+- UCL: football-data.org rate limited results requests (HTTP 429)
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded
@@ -379,19 +388,19 @@ A missing, ambiguous or unverified result is **never called a win**.
 
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
-| Bundesliga | 2026-12-19 | 1655 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Bundesliga | 2026-12-20 | 1658 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Championship | 2026-12-13 | 3012 | 8 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| EPL | 2026-12-19 | 2055 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| EPL | 2026-12-20 | 2059 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Eredivisie | 2026-12-13 | 1672 | 8 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-19 | 2066 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-20 | 2071 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | Ligue1 | 2026-12-13 | 1806 | 8 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | PrimeiraLiga | 2026-12-14 | 1655 | 7 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SerieA | 2026-12-19 | 2055 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SerieA | 2026-12-20 | 2060 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SuperLig | 2026-12-14 | 1885 | 7 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | UCL | 2026-12-09 | 611 | 12 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 11 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 23, "exchange_quotes": 0, "missing_quote_age": 23, "quote_age_over_24h": 0, "costs_recorded": 23, "bookmakers": {"Pinnacle": 23}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 23, "upcoming_kickoff_count": 0, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 5, "exchange_quotes": 0, "missing_quote_age": 5, "quote_age_over_24h": 0, "costs_recorded": 5, "bookmakers": {"Pinnacle": 5}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 5, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
