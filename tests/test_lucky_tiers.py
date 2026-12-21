@@ -365,10 +365,10 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V12)  # both agree, then research-confirmed (Paul, 20 Dec 2026), after v11
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V12)
-        self.assertEqual(lp.live_rule(CLOCK, config, None), V12)  # a master with no rows records no version
-        for earlier in (V7, V6, V5, V4, 'lucky-picks-v3'):
+        self.assertEqual(config['live'], V10)  # back to v10 (Paul, 21 Dec 2026), after v11 and v12 on 20-21 Dec
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V10)
+        self.assertEqual(lp.live_rule(CLOCK, config, None), V10)  # a master with no rows records no version
+        for earlier in (V12, V11, V7, V6, V5, V4, 'lucky-picks-v3'):
             self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
 
@@ -407,7 +407,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks']['version'], V12)  # the live rule since 20 Dec 2026 (both agree first)
+            self.assertEqual(run['lucky_picks']['version'], V10)  # the live rule again since 21 Dec 2026
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)
@@ -517,8 +517,9 @@ class WorkbookTest(unittest.TestCase):
         self.assertEqual({r['Draw group'] for r in rows}, {'Tier 1 plus', 'Tier 2 plus'})
         self.assertAlmostEqual(float(rows[[r['Home'] for r in rows].index('Home 1')]['Score (market no-loss)']), 0.81)
         self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))
-        # lucky-picks-v12 (20 Dec 2026), the live rule: the rest of the research-confirmed band second
-        self.assertTrue(any('Draw groups in order: Research-backed, Research-confirmed, Tier 1 plus' in c for c in cells))
+        # lucky-picks-v10, the live rule again since 21 Dec 2026: no research-confirmed group
+        self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
+        self.assertFalse(any('Research-confirmed' in c for c in cells))
         self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))
         self.assertTrue(any('Only 2 of 9: no other master pick qualified' in c for c in cells))
 

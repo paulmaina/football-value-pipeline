@@ -167,7 +167,7 @@ class LuckyTest(unittest.TestCase):
     def test_v8_and_its_successor_start_new_sets(self):
         # Paul, 19 Dec 2026: v8 was switched live in its release, then v9 (the safety changes) the same day, then
         # v10 (the odds cap) on 20 Dec 2026.
-        self.assertEqual(self.config['live'], 'lucky-picks-v12')  # v12 (both agree, then confirmed) since 20 Dec 2026
+        self.assertEqual(self.config['live'], 'lucky-picks-v10')  # back to v10 since 21 Dec 2026 (v12 on 20-21 Dec)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': V8}), V8)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': V7}), V7)
         self.assertEqual(lucky_sets.set_version({**self.config, 'live': 'lucky-picks-v6'}), V7)
