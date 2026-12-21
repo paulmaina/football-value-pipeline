@@ -29,24 +29,24 @@ Fixtures in this report: **1**.
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Chelsea -1.50 | 3.77 | 34.8% | 25.6% |
-| Chelsea -1.25 | 3.39 | 34.8% | 25.6% |
-| Chelsea -1.00 | 3.01 | 51.8% | 46.2% |
-| Chelsea -0.75 | 2.42 | 51.8% | 46.2% |
-| Chelsea -0.50 | 2.11 | 51.8% | 46.2% |
+| Chelsea -1.50 | 3.78 | 34.7% | 25.6% |
+| Chelsea -1.25 | 3.39 | 34.7% | 25.6% |
+| Chelsea -1.00 | 3.02 | 51.8% | 46.2% |
+| Chelsea -0.75 | 2.43 | 51.8% | 46.2% |
+| Chelsea -0.50 | 2.12 | 51.8% | 46.2% |
 | Chelsea -0.25 | 1.83 | 51.8% | 46.2% |
-| Chelsea +0.00 | 1.56 | 69.6% | 72.3% |
-| Chelsea +0.25 | 1.43 | 68.2% | 72.3% |
-| Chelsea +0.50 | 1.35 | 68.2% | 72.3% |
-| Aston Villa -0.50 | 3.43 | 42.0% | 27.7% |
-| Aston Villa -0.25 | 3.01 | 42.0% | 27.7% |
-| Aston Villa +0.00 | 2.59 | 60.7% | 53.8% |
+| Chelsea +0.00 | 1.57 | 69.6% | 72.1% |
+| Chelsea +0.25 | 1.43 | 68.2% | 72.1% |
+| Chelsea +0.50 | 1.35 | 68.2% | 72.1% |
+| Aston Villa -0.50 | 3.41 | 42.0% | 27.9% |
+| Aston Villa -0.25 | 2.99 | 42.0% | 27.9% |
+| Aston Villa +0.00 | 2.57 | 60.7% | 53.8% |
 | Aston Villa +0.25 | 2.08 | 59.5% | 53.8% |
 | Aston Villa +0.50 | 1.83 | 59.5% | 53.8% |
-| Aston Villa +0.75 | 1.63 | 59.5% | 53.8% |
+| Aston Villa +0.75 | 1.62 | 59.5% | 53.8% |
 | Aston Villa +1.00 | 1.44 | 74.2% | 74.4% |
 | Aston Villa +1.25 | 1.36 | 74.2% | 74.4% |
-| Aston Villa +1.50 | 1.31 | 74.2% | 74.4% |
+| Aston Villa +1.50 | 1.30 | 74.2% | 74.4% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -62,22 +62,22 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | **best** Asian Handicap Away +1.00 | 1.44 | 74.2% | 74.4% | -0.2 | both agree (gap within ±4 points) | in between, fair price | both agree | eligible |
 | Asian Handicap Away +1.25 | 1.36 | 74.2% | 74.4% | -0.2 | both agree (gap within ±4 points) | in between, below fair price | none | eligible |
-| Asian Handicap Away +1.50 | 1.31 | 74.2% | 74.4% | -0.2 | both agree (gap within ±4 points) | in between, below fair price | none | eligible |
-| Asian Handicap Home +0.00 | 1.56 | 69.6% | 72.3% | -2.7 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
-| Asian Handicap Home +0.25 | 1.43 | 68.2% | 72.3% | -4.1 | research too pessimistic | in between, fair price | none | eligible |
-| Asian Handicap Home +0.50 | 1.35 | 68.2% | 72.3% | -4.1 | research too pessimistic | in between, fair price | none | eligible |
-| Asian Handicap Away +0.00 | 2.59 | 60.7% | 53.8% | +6.9 | research too optimistic | in between, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +1.50 | 1.30 | 74.2% | 74.4% | -0.2 | both agree (gap within ±4 points) | in between, below fair price | none | eligible |
+| Asian Handicap Home +0.00 | 1.57 | 69.6% | 72.1% | -2.5 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
+| Asian Handicap Home +0.25 | 1.43 | 68.2% | 72.1% | -3.9 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
+| Asian Handicap Home +0.50 | 1.35 | 68.2% | 72.1% | -3.9 | both agree (gap within ±4 points) | in between, fair price | none | eligible |
+| Asian Handicap Away +0.00 | 2.57 | 60.7% | 53.8% | +6.8 | research too optimistic | in between, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 | Asian Handicap Away +0.25 | 2.08 | 59.5% | 53.8% | +5.7 | research too optimistic | in between, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 | Asian Handicap Away +0.50 | 1.83 | 59.5% | 53.8% | +5.7 | research too optimistic | in between, fair price | research too optimistic | eligible |
-| Asian Handicap Away +0.75 | 1.63 | 59.5% | 53.8% | +5.7 | research too optimistic | in between, fair price | research too optimistic | eligible |
+| Asian Handicap Away +0.75 | 1.62 | 59.5% | 53.8% | +5.7 | research too optimistic | in between, fair price | research too optimistic | eligible |
 | Asian Handicap Home -0.25 | 1.83 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, below fair price | research too optimistic | eligible |
-| Asian Handicap Home -0.50 | 2.11 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -0.75 | 2.42 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -1.00 | 3.01 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -0.25 | 3.01 | 42.0% | 27.7% | +14.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Away -0.50 | 3.43 | 42.0% | 27.7% | +14.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -1.25 | 3.39 | 34.8% | 25.6% | +9.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
-| Asian Handicap Home -1.50 | 3.77 | 34.8% | 25.6% | +9.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -0.50 | 2.12 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -0.75 | 2.43 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -1.00 | 3.02 | 51.8% | 46.2% | +5.6 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away -0.25 | 2.99 | 42.0% | 27.9% | +14.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away -0.50 | 3.41 | 42.0% | 27.9% | +14.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -1.25 | 3.39 | 34.7% | 25.6% | +9.2 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home -1.50 | 3.78 | 34.7% | 25.6% | +9.2 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 
 _Best offer: master pick (rank 3, fill). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 

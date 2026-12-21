@@ -1172,7 +1172,7 @@
     "share": 0.9206349206349206,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-21T17:38:51.041880+00:00",
+    "window_end_utc": "2026-12-21T17:43:01.429836+00:00",
     "with_close": 116
   },
   "clv": {
@@ -1485,7 +1485,7 @@
         "with_close": 217
       },
       "message": "1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 217 of 228 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (95%).",
-      "reviewed_at_utc": "2026-12-21T17:38:51.041880+00:00",
+      "reviewed_at_utc": "2026-12-21T17:43:01.429836+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -6506,7 +6506,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-21T17:38:51.041880+00:00",
+    "reviewed_at_utc": "2026-12-21T17:43:01.429836+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -6896,7 +6896,7 @@
             "weeks": 2
           },
           "no_loss_rate": 0.85,
-          "picks": 21,
+          "picks": 20,
           "predicted_no_loss": 0.8142700410930586,
           "return": {
             "high": null,
@@ -7010,7 +7010,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.8235294117647058,
-          "picks": 69,
+          "picks": 68,
           "predicted_no_loss": 0.7814206682404214,
           "return": {
             "high": 0.18802750000000001,
@@ -7122,7 +7122,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.8333333333333334,
-          "picks": 7,
+          "picks": 6,
           "predicted_no_loss": 0.8252391760927605,
           "return": {
             "high": null,
@@ -7556,12 +7556,21 @@
         "no_loss": null,
         "picks": [
           {
+            "away_team": "Real Betis",
+            "home_team": "Athletic Bilbao",
+            "kickoff_utc": "2026-12-21T20:00:00+00:00",
+            "league": "La Liga",
+            "market": "Asian Handicap Home +0.00",
+            "offered_decimal_odds": 1.4566,
+            "result_status": null
+          },
+          {
             "away_team": "Benfica",
             "home_team": "Rio Ave",
             "kickoff_utc": "2026-12-21T18:45:00+00:00",
             "league": "Primeira Liga",
             "market": "Asian Handicap Away -2.00",
-            "offered_decimal_odds": 1.3817,
+            "offered_decimal_odds": 1.3802,
             "result_status": null
           },
           {
@@ -7570,21 +7579,12 @@
             "kickoff_utc": "2026-12-21T20:00:00+00:00",
             "league": "Premier League",
             "market": "Asian Handicap Away +1.00",
-            "offered_decimal_odds": 1.4386,
-            "result_status": null
-          },
-          {
-            "away_team": "Real Betis",
-            "home_team": "Athletic Bilbao",
-            "kickoff_utc": "2026-12-21T20:00:00+00:00",
-            "league": "La Liga",
-            "market": "Asian Handicap Home +0.50",
-            "offered_decimal_odds": 1.3086,
+            "offered_decimal_odds": 1.4367,
             "result_status": null
           }
         ],
         "return": null,
-        "run_generated_utc": "2026-12-21T16:38:19.232331+00:00",
+        "run_generated_utc": "2026-12-21T17:42:44.455175+00:00",
         "running": 2.1032413285599993,
         "set_start_utc": "2026-12-21T08:47:24.905742+00:00",
         "state": "waiting for results"
@@ -7689,7 +7689,7 @@
         "multibet_return": null,
         "multibet_running": 4.204471907406116,
         "no_loss": null,
-        "run_generated_utc": "2026-12-21T16:38:19.232331+00:00",
+        "run_generated_utc": "2026-12-21T17:42:44.455175+00:00",
         "set_start_utc": "2026-12-21T08:47:24.905742+00:00",
         "singles_return": null,
         "singles_running": 2.8125999999999998,
@@ -7983,7 +7983,7 @@
           "gap_points": null,
           "graded": 0,
           "no_loss_rate": null,
-          "picks": 2,
+          "picks": 1,
           "predicted_no_loss": null,
           "return_per_bet": null
         },
@@ -8113,7 +8113,7 @@
           "gap_points": null,
           "graded": 0,
           "no_loss_rate": null,
-          "picks": 1,
+          "picks": 2,
           "predicted_no_loss": null,
           "return_per_bet": null
         },
@@ -8247,7 +8247,7 @@
           "gap_points": 23.383080899999996,
           "graded": 1,
           "no_loss_rate": 1.0,
-          "picks": 2,
+          "picks": 3,
           "predicted_no_loss": 0.766169191,
           "return_per_bet": 0.40159999999999996
         },
@@ -8303,7 +8303,7 @@
           "gap_points": 12.541884647368418,
           "graded": 19,
           "no_loss_rate": 0.9473684210526315,
-          "picks": 21,
+          "picks": 20,
           "predicted_no_loss": 0.8219495745789474,
           "return_per_bet": 0.11691052631578946
         }
@@ -8369,7 +8369,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.8421052631578947,
-          "picks": 20,
+          "picks": 21,
           "predicted_no_loss": 0.800654747540432,
           "return": {
             "high": null,
@@ -8439,7 +8439,7 @@
             "weeks": 1
           },
           "no_loss_rate": 0.8571428571428571,
-          "picks": 30,
+          "picks": 29,
           "predicted_no_loss": 0.810273586117077,
           "return": {
             "high": null,
@@ -8512,7 +8512,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.7830188679245284,
-          "picks": 107,
+          "picks": 108,
           "predicted_no_loss": 0.7883304027740617,
           "return": {
             "high": 0.013330973451327437,
@@ -8582,7 +8582,7 @@
             "weeks": 5
           },
           "no_loss_rate": 0.8641975308641975,
-          "picks": 165,
+          "picks": 164,
           "predicted_no_loss": 0.7893873741653645,
           "return": {
             "high": 0.18072428571428567,
@@ -8734,7 +8734,7 @@
           "graded": 7,
           "lost": 0,
           "no_loss_rate": 1.0,
-          "picks": 10,
+          "picks": 7,
           "predicted_no_loss": 0.8169804907142856,
           "return_per_bet": 0.18675714285714284
         },
@@ -10010,7 +10010,7 @@
     "skipped": {
       "gap_points": 23.162137667349004,
       "graded": 11,
-      "mean_move_points": -3.241134566956033,
+      "mean_move_points": -3.345484693598768,
       "no_loss_rate": 1.0,
       "picks": 13,
       "predicted_no_loss": 0.76837862332651,
@@ -10039,7 +10039,7 @@
       "graded": 2454,
       "no_loss_share": 0.773838630806846,
       "positive_return_share": 0.6691116544417278,
-      "recommendations": 2487,
+      "recommendations": 2491,
       "simulated_mean_unit_return": 0.027868581907090465
     },
     "note": "Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.",
@@ -10048,7 +10048,7 @@
       "graded": 2990,
       "no_loss_share": 0.7137123745819398,
       "positive_return_share": 0.6729096989966555,
-      "recommendations": 3024,
+      "recommendations": 3028,
       "simulated_mean_unit_return": 0.004798277591973247
     }
   },
@@ -10146,7 +10146,7 @@
     "only_c6s2": 8,
     "picks_in_both": 63,
     "runs": {
-      "runs": 19
+      "runs": 20
     },
     "version": "research-a2-review-v1"
   },
@@ -10322,7 +10322,7 @@
     },
     "rule": "After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to \"C6\".",
     "runs": {
-      "A2 runs left out": 19,
+      "A2 runs left out": 20,
       "runs": 18
     },
     "shortlist_no_loss_rate_c6s2_minus_c6": {
@@ -10387,7 +10387,7 @@
     },
     "version": "research-rule-review-v1"
   },
-  "reviewed_at_utc": "2026-12-21T17:38:51.041880+00:00",
+  "reviewed_at_utc": "2026-12-21T17:43:01.429836+00:00",
   "stop_review": true,
   "stop_review_rule": ">= 100 graded picks with mean CLV < 0",
   "tagged_candidates": {
@@ -10614,7 +10614,7 @@
         "days_left_in_window": 15.9,
         "fotmob_fixture_id": "5887676",
         "fotmob_kickoff_utc": "2026-11-08T15:30:00+00:00",
-        "fotmob_list_fetched_at_utc": "2026-12-21T16:36:08Z",
+        "fotmob_list_fetched_at_utc": "2026-12-21T17:40:20Z",
         "home_team": "Nacional",
         "kickoff_utc": "2026-11-07T15:30:00+00:00",
         "league": "Primeira Liga",
@@ -10631,7 +10631,7 @@
         "days_left_in_window": 16.9,
         "fotmob_fixture_id": "5887674",
         "fotmob_kickoff_utc": "2027-01-04T20:15:00+00:00",
-        "fotmob_list_fetched_at_utc": "2026-12-21T16:36:08Z",
+        "fotmob_list_fetched_at_utc": "2026-12-21T17:40:20Z",
         "home_team": "Estoril",
         "kickoff_utc": "2026-11-08T15:30:00+00:00",
         "league": "Primeira Liga",

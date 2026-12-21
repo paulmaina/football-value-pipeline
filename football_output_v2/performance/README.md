@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 84 | 3292 | 0 | 386 | 0 | 0 |
+| 85 | 3297 | 0 | 386 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -188,6 +188,7 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-12-20T11:00:04.404419+00:00 | 3 | 3-0 | 100.0% | +36.4% |
 | 2026-12-20T12:51:38.466015+00:00 | 23 | 16-2 | 69.6% | +13.8% |
 | 2026-12-21T16:38:19.232331+00:00 | 0 | 0-0 | — | — |
+| 2026-12-21T17:42:44.455175+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -370,7 +371,10 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-No provider errors detected.
+- Eredivisie: football-data.org rate limited results requests (HTTP 429)
+- Ligue1: football-data.org rate limited results requests (HTTP 429)
+- SerieA: football-data.org rate limited results requests (HTTP 429)
+- UCL: football-data.org rate limited results requests (HTTP 429)
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded
@@ -396,7 +400,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 12 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 11 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 5, "exchange_quotes": 0, "missing_quote_age": 5, "quote_age_over_24h": 0, "costs_recorded": 5, "bookmakers": {"Pinnacle": 5}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 1, "upcoming_kickoff_count": 4, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 4, "exchange_quotes": 0, "missing_quote_age": 4, "quote_age_over_24h": 0, "costs_recorded": 4, "bookmakers": {"Pinnacle": 4}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 4, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
