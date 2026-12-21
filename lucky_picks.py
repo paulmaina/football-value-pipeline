@@ -68,8 +68,12 @@ away pick keeps its place and away picks fill whatever home picks leave. The mas
 (master_shortlist_config.json home_preference) already chooses each master pick's side; this applies the same rule
 to Lucky's own choices.
 
+Back to v10 (Paul, 21 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: back to v10"): the live rule is `lucky-picks-v10`
+again (the config's live). v11 and v12 below stay so their recorded sets replay; an open set is drawn again under v10
+at the next run, a locked one keeps its rule until it finishes (lucky_sets.py).
+
 Both agree, then research-confirmed (Paul, 20 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: both agree, then
-research-confirmed"): `lucky-picks-v12`, the live rule, is v11 below with the "Research-backed" group split in two. The
+research-confirmed"): `lucky-picks-v12`, live 20-21 Dec 2026, is v11 below with the "Research-backed" group split in two. The
 master's both_agree picks are drawn first ("Research-backed", as under v9 and v10), then the other picks in v11's band
 ("Research-confirmed"), then the tier and line groups, with "Fill" last; the safe score still decides first
 (tiers.research_tiered, RESEARCH_CONFIRMED, TIERED). Everything else is v11's. Switching live from v11 to v12 starts a
