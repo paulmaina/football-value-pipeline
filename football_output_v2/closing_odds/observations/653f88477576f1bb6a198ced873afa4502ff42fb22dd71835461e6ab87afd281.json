@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Kocaelispor",
+    "home_team": "Trabzonspor",
+    "kickoff_utc": "2026-12-21T17:00:00+00:00",
+    "league": "Super Lig",
+    "odds_event_id": "1642199401"
+  },
+  "observed_at_utc": "2026-12-21T16:55:34.652782+00:00",
+  "payload": {
+    "away_team": "Kocaelispor",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-21T16:55:34Z",
+            "outcomes": [
+              {
+                "name": "Trabzonspor",
+                "price": 1.6289
+              },
+              {
+                "name": "Kocaelispor",
+                "price": 5.69
+              },
+              {
+                "name": "Draw",
+                "price": 4.08
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-21T16:55:34Z",
+            "outcomes": [
+              {
+                "name": "Trabzonspor",
+                "point": -0.75,
+                "price": 1.8197
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 0.75,
+                "price": 2.1
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-21T16:55:34Z",
+            "outcomes": [
+              {
+                "name": "Trabzonspor",
+                "point": -1.75,
+                "price": 3.57
+              },
+              {
+                "name": "Trabzonspor",
+                "point": -1.5,
+                "price": 2.89
+              },
+              {
+                "name": "Trabzonspor",
+                "point": -1.25,
+                "price": 2.52
+              },
+              {
+                "name": "Trabzonspor",
+                "point": -1.0,
+                "price": 2.15
+              },
+              {
+                "name": "Trabzonspor",
+                "point": -0.5,
+                "price": 1.625
+              },
+              {
+                "name": "Trabzonspor",
+                "point": -0.25,
+                "price": 1.4348
+              },
+              {
+                "name": "Trabzonspor",
+                "point": 0.0,
+                "price": 1.2433
+              },
+              {
+                "name": "Trabzonspor",
+                "point": 0.25,
+                "price": 1.2004
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 1.75,
+                "price": 1.3226
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 1.5,
+                "price": 1.4505
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 1.25,
+                "price": 1.5747
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 1.0,
+                "price": 1.7752
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 0.5,
+                "price": 2.41
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 0.25,
+                "price": 2.99
+              },
+              {
+                "name": "Kocaelispor",
+                "point": 0.0,
+                "price": 4.33
+              },
+              {
+                "name": "Kocaelispor",
+                "point": -0.25,
+                "price": 4.96
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-21T16:55:34Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.8403
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 2.06
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-21T17:00:00Z",
+    "home_team": "Trabzonspor",
+    "id": "1642199401",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_turkey_super_league"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.6027992348037405,
+      "selection": "home",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.08,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.23252946729393775,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.69,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.16467129790232177,
+      "selection": "away",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.1,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8197,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.96,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.99,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7752,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5747,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4505,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3226,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.89,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.52,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.15,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.625,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4348,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2433,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2004,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8403,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5293688913578236,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.06,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.47063110864217633,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-21T16:55:34+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
