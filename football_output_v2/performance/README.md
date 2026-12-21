@@ -77,7 +77,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 82 | 3280 | 0 | 386 | 0 | 0 |
+| 83 | 3286 | 0 | 386 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -187,7 +187,7 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | 2026-12-20T08:39:39.497915+00:00 | 2 | 1-1 | 50.0% | -39.1% |
 | 2026-12-20T11:00:04.404419+00:00 | 3 | 3-0 | 100.0% | +36.4% |
 | 2026-12-20T12:51:38.466015+00:00 | 23 | 16-2 | 69.6% | +13.8% |
-| 2026-12-21T08:47:24.905742+00:00 | 0 | 0-0 | — | — |
+| 2026-12-21T13:31:42.945608+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -260,6 +260,7 @@ Whole-fixture 1X2 multiclass Brier (n=819): 0.5711
 | Asian Handicap Home +2.75 | 0 | 0-0 | — | — |
 | Asian Handicap Home +3.00 | 2 | 0-1 | 0.0% | -50.0% |
 | Asian Handicap Home +3.25 | 2 | 1-1 | 50.0% | -28.6% |
+| Asian Handicap Home +3.50 | 0 | 0-0 | — | — |
 | Asian Handicap Home -0.25 | 2 | 0-2 | 0.0% | -75.0% |
 | Asian Handicap Home -0.50 | 9 | 7-2 | 77.8% | +42.6% |
 | Asian Handicap Home -0.75 | 9 | 4-5 | 44.4% | -45.5% |
