@@ -493,7 +493,7 @@ class WorkbookTest(unittest.TestCase):
             (headers, rows), cells = self.tab([both(1, 1, cagey=0.81), backed(2, 2), fill(3, cagey=0.76),
                                                fill(4, cagey=0.66)])  # the last below the top-up floor
         self.assertEqual(headers, ['Draw order', 'Lucky tier', 'Line group', 'Draw group', 'Score (market no-loss)',
-                                   'Flag', 'Changed since (first run of this set)', *master_readable.COLUMNS])
+                                   'Flag', 'Why in this set', *master_readable.COLUMNS])
         self.assertEqual([(r['Line group'], r['Draw group']) for r in rows],
                          [('plus', f'Tier {n} plus') for n in (1, 2, 3)])
         self.assertTrue(any('plus lines first' in c for c in cells))
@@ -510,7 +510,7 @@ class WorkbookTest(unittest.TestCase):
         # lucky-picks-v9 (19 Dec 2026): only the columns that placing and following the bets need, bet by bet
         self.assertEqual(headers, ['Bet', 'Kickoff (UTC)', 'League', 'Home', 'Away', 'Market to bet', 'Price',
                                    'Score (market no-loss)', 'Draw group', 'Heads-up', 'Flag',
-                                   'Changed since (first run of this set)'])
+                                   'Why in this set'])
         self.assertFalse(set(headers) & {'Rank', 'Labels', 'Research no-loss', 'Lucky tier', 'Draw order'})
         self.assertEqual(sorted(r['Home'] for r in rows), ['Home 1', 'Home 2'])  # no top-up from outside the master
         self.assertEqual([r['Bet'] for r in rows], ['Double 1'] * 2)

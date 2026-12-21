@@ -4,8 +4,9 @@ readable/master_shortlist_readable.csv, the report's master table and the workbo
 Display only: it reads the ranked picks (SHORTLISTED rows) of the raw master_shortlist.csv and never selects, ranks
 or recomputes anything. Grading, tracking and closing-line value read the raw file, which keeps every column.
 
-"Research disagreement" folds the eight inspection columns into one short line, filled only for picks the research
-view strongly disputes (the `inspection_flag` label); the full detail stays in the report's "For inspection" section.
+"Research disagreement" is one short line for every pick whose research and cagey no-loss differ by 4+ points (the
+`gap_check` label, since 21 Dec 2026); for picks the research view strongly disputes (the `inspection_flag` label) it
+folds in the eight inspection columns' driver, and the full detail stays in the report's "For inspection" section.
 
 "Heads-up" (since 30 Nov 2026; master_heads_up.py) is the raw `heads_up` cell: the verdict (RED FLAG, GREEN, MIXED or
 No flags), each pre-kickoff fact for (+) or against (-) the pick, then neutral context. Blank for runs recorded before
@@ -70,12 +71,22 @@ def ranked(raw: Optional[pd.DataFrame]) -> pd.DataFrame:
     return picks.sort_values('_rank', kind='stable').drop(columns='_rank')
 
 
-def research_disagreement(row: Mapping) -> str:
-    """One short line for a pick the research view strongly disputes; blank for every other pick.
+# The master's gap labels (master_reconciliation_config.json "gap"): research 4+ points below or above the cagey tier.
+DISAGREE = {'research_more_pessimistic': 'research is less sure this bet avoids a loss',
+            'research_too_optimistic': 'research is more sure this bet avoids a loss'}
 
-    The no-loss chances and gap, then what drives the dispute (the first clause of inspection_driver: the team and
-    the expected goals of each view), or why the detail is unavailable."""
-    if not _flagged(row.get('inspection_flag')):
+
+def research_disagreement(row: Mapping) -> str:
+    """One short line for a pick whose research view disagrees with the cagey tier by 4+ points (the master's
+    gap_check label; Paul, 21 Dec 2026: the column was blank on nearly every pick while it waited for the strong
+    `inspection_flag`, research 8+ points below and cagey no-loss 85%+, which the 1.20 to 1.50 prices rarely allow);
+    blank where the two agree or a view is missing.
+
+    The no-loss chances and gap, then for a flagged pick what drives the dispute (the first clause of
+    inspection_driver: the team and the expected goals of each view), or why the detail is unavailable."""
+    flagged = _flagged(row.get('inspection_flag'))
+    label = DISAGREE.get(str(row.get('gap_check') or ''))
+    if not flagged and label is None:
         return ''
     research, cagey = _number(row.get('research_no_loss_probability')), _number(row.get('cagey_no_loss_probability'))
     gap = _number(row.get('gap_points'))
@@ -83,6 +94,8 @@ def research_disagreement(row: Mapping) -> str:
     if research is not None and cagey is not None:
         parts.append(f"research {research:.0%} vs cagey {cagey:.0%} no-loss"
                      + (f" ({gap:+.1f} points)" if gap is not None else ''))
+    if not flagged:
+        return '; '.join([*parts, label])
     driver = '' if _missing(row.get('inspection_driver')) else str(row.get('inspection_driver')).split(';')[0].strip()
     summary = '' if _missing(row.get('inspection_summary')) else str(row.get('inspection_summary')).strip()
     if driver:

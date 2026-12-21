@@ -99,7 +99,9 @@ class OpenTest(unittest.TestCase):
             record = advance(list(reversed(offers())), clock, record)
             self.assertEqual(names(record), names(first))
             self.assertEqual(record['changes'], [])
-            self.assertTrue(all(r['lucky_change'] is None for r in record['picks']))
+            # every pick says why it is in the set (Paul, 21 Dec 2026: the column was blank)
+            self.assertEqual({r['lucky_change'] for r in record['picks']},
+                             {"In since the set's first draw (19 Dec 06:00 UTC)"})
 
     def rerun(self, rows, decisions=None, predictions=None):
         """A second run; `rows` and the rest take the first pick's number. (record, reasons, texts)."""
@@ -108,8 +110,9 @@ class OpenTest(unittest.TestCase):
         call = lambda f: f(m) if f else None
         after = advance(rows(m), RUN2, first, call(decisions), call(predictions))
         self.assertEqual(after['changed_since_utc'], RUN1)
-        self.assertEqual(sorted(r['lucky_change'] for r in after['picks'] if r['lucky_change']),
-                         sorted(c['text'] for c in after['changes'] if c['in']))
+        self.assertEqual(sorted(r['lucky_change'] for r in after['picks']
+                                if not r['lucky_change'].startswith('In since')),
+                         sorted(f"{c['text']} (19 Dec 09:30 UTC)" for c in after['changes'] if c['in']))
         return after, [c['reason'] for c in after['changes']], ' '.join(c['text'] for c in after['changes'])
 
     @staticmethod
@@ -336,12 +339,13 @@ class RunTest(unittest.TestCase):
         for keep in (True, False):  # a blank cell read as NaN or as ''
             headers, _, text = self.tab(first, keep)
             self.assertIn('Lucky_Picks (OPEN):', text)
-            self.assertIn('Changed since (first run of this set)', headers)
+            self.assertIn('Why in this set', headers)
         rest = [r for r in offers() if r['home_team'] != first['picks'][0]['home_team']]
         second = advance(rest, RUN2, first, predictions=listed(offers()))
         headers, rows, _ = self.tab(second)
-        changed = {r['Home']: r['Changed since 19 Dec 06:00 UTC'] for r in rows}  # v9 lists the picks bet by bet
-        self.assertEqual(changed, {r['home_team']: r['lucky_change'] or 'no' for r in second['picks']})
+        changed = {r['Home']: r['Why in this set'] for r in rows}  # v9 lists the picks bet by bet
+        self.assertEqual(changed, {r['home_team']: r['lucky_change'] for r in second['picks']})
+        self.assertTrue(any(c.startswith('In since') for c in changed.values()))
         changed = list(changed.values())
         self.assertTrue(any(c.startswith('Replaces') for c in changed))
         gone = second['picks'][1]['home_team']
@@ -349,7 +353,9 @@ class RunTest(unittest.TestCase):
         headers, rows, text = self.tab(locked)
         self.assertIn('Lucky_Picks (LOCKED):', text)
         self.assertIn('Not replaced', next(r['Flag'] for r in rows if r['Home'] == gone))
-        self.assertEqual({r['Changed since the lock'] for r in rows}, {'no'})
+        # the lock keeps each pick's reason from before it
+        self.assertEqual({r['Home']: r['Why in this set'] for r in rows},
+                         {r['home_team']: r['lucky_change'] for r in second['picks']})
 
 
 class GradingTest(unittest.TestCase):
