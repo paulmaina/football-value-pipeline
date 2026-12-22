@@ -138,6 +138,17 @@ jobs:
           git fetch --depth=1 origin main
           git checkout --force --detach FETCH_HEAD
           python line_history.py start
+      # After everything is published: a listed match dropped for a team name the model does not know ends the run red,
+      # so GitHub emails it before kickoff (Paul, 22 Dec 2026). The other forecasts above are already on main.
+      - name: Fail the run when a listed match got no forecast
+        if: steps.publish.outputs.missing_match == 'true'
+        env:
+          MISSING_MATCH_WARNING: ${{ steps.publish.outputs.missing_match_warning }}
+        run: |
+          echo "::error title=Match without a forecast::$MISSING_MATCH_WARNING"
+          echo "### Match without a forecast: run marked failed (the other forecasts were published)" >> "$GITHUB_STEP_SUMMARY"
+          echo "$MISSING_MATCH_WARNING" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       # After everything is published: a live forecast on a stale research fit (C6 or CE3n) ends the run red, so
       # GitHub emails the failure. The forecasts above are already on main (Paul, 23 Nov 2026).
       - name: Fail the run when a live forecast used a stale research fit
