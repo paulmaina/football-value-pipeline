@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 495 graded picks with mean CLV -1.77% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-22T07:54:03.652744+00:00. Frozen v27 picks: 944.
+Reviewed 2026-12-22T11:24:45.202032+00:00. Frozen v27 picks: 944.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=495). **Flat-stake profit per bet:** -0.75% ± 4.39% (n=939).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -290,7 +290,7 @@ Each set's picks dealt at random into trebles (a short set's last bet a double o
 | 2026-12-20 08:39 | 2 | 3 | replaced by a newer set before its lock (3 graded) | — | — | +0.00 |
 | 2026-12-20 08:39 | 1 | 3 | replaced by a newer set before its lock (3 graded) | — | — | +0.00 |
 
-### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9, lucky-picks-v10, lucky-picks-v11, lucky-picks-v12, since 15 Dec 2026; report only)
+### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9, lucky-picks-v10, lucky-picks-v11, lucky-picks-v12, lucky-picks-v13, since 15 Dec 2026; report only)
 
 A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed). 17 graded "both agree" and 6 graded "cagey-backed" picks (review at 150 each).
 
@@ -479,9 +479,9 @@ Research may fill a master slot only when the market no-loss on that line is at 
 | research fills | 2 | 2 | 100.0% | 83.5% (+16.5) | 80.9% (+19.1) | +0.232 |
 | cagey picks | 48 | 48 | 85.4% | 80.2% (+5.2) | — | +0.055 |
 
-## Master picks skipped for price drift (since 19 Dec 2026; report only)
+## Master picks skipped for price drift (runs of 19-22 Dec 2026; report only)
 
-Offers the master withdrew because Pinnacle's margin-free chance moved half a point or more (a point or more on 19-20 Dec 2026) against the bet since its earliest recorded price (master_shortlist_config.json price_drift; Lucky_Picks draws from the master only, so they are out of it too), one per match and line from the newest run that withdrew it, beside the master's picks of runs made under the skip. Judge the skip by the match-level rows: one observation per fixture in both groups (a skipped match has no master pick and counts once, by its skipped offer with the highest predicted no-loss). The offer-level rows count every skipped line, for auditing. Predicted is the no-loss the master ranked by (gap in points); return is flat stake at the recorded Pinnacle price; waiting: no verified result yet. Nothing switches automatically.
+The skip has been off since 22 Dec 2026; these are the offers the master withdrew while it was on, because Pinnacle's margin-free chance moved half a point or more (a point or more on 19-20 Dec 2026) against the bet since its earliest recorded price (master_shortlist_config.json price_drift; Lucky_Picks draws from the master only, so they were out of it too), one per match and line from the newest run that withdrew it, beside the master's picks of runs made under the skip. Judge the skip by the match-level rows: one observation per fixture in both groups (a skipped match has no master pick and counts once, by its skipped offer with the highest predicted no-loss). The offer-level rows count every skipped line, for auditing. Predicted is the no-loss the master ranked by (gap in points); return is flat stake at the recorded Pinnacle price; waiting: no verified result yet. Nothing switches automatically.
 
 | picks | count | graded | waiting | no-loss hit rate | predicted (gap) | return per bet |
 |---|---|---|---|---|---|---|

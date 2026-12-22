@@ -1,4 +1,4 @@
-> **ROLLBACK TRIGGERED**: the cagey correction D_pow2 has a worse log loss than D on AH all lines over 317 graded domestic matches and 6 weeks, with the 95% interval entirely above zero. Roll back by setting cagey_correction_config.json cagey_correction_live.domestic to "D" (Paul decides): new runs then use D everywhere; D_pow2 runs keep their numbers and still replay exactly.
+> **ROLLBACK TRIGGERED**: the cagey correction D_pow2 has a worse log loss than D on AH all lines over 315 graded domestic matches and 6 weeks, with the 95% interval entirely above zero. Roll back by setting cagey_correction_config.json cagey_correction_live.domestic to "D" (Paul decides): new runs then use D everywhere; D_pow2 runs keep their numbers and still replay exactly.
 
 # Forward-only football performance dashboard
 
@@ -73,7 +73,7 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 317 | 6 | +0.00239 | +0.00003 to +0.00548 | ROLLBACK TRIGGERED |
+| 315 | 6 | +0.00257 | +0.00014 to +0.00562 | ROLLBACK TRIGGERED |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 
@@ -396,7 +396,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | PrimeiraLiga | 2026-12-14 | 1655 | 8 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SerieA | 2026-12-20 | 2060 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SuperLig | 2026-12-14 | 1885 | 8 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| UCL | 2026-12-09 | 611 | 13 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
+| UCL | 2026-12-09 | 611 | 13 | REFRESH_OVERDUE |
 | UEL | 2026-12-10 | 768 | 12 | VERIFIED_WITHIN_24_HOURS |
 
 Latest shortlist audit: {"selected_quotes": 4, "exchange_quotes": 0, "missing_quote_age": 4, "quote_age_over_24h": 0, "costs_recorded": 4, "bookmakers": {"Pinnacle": 4}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 4, "upcoming_kickoff_count": 0, "unknown_kickoff_count": 0}.
