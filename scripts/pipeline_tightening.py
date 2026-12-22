@@ -1,0 +1,1059 @@
+"""Pipeline tightening audit (Paul, 22 Dec 2026). Evaluation only: nothing live reads it.
+
+Rule fixed before any figure: evaluation/pipeline_tightening/rule.md. Rebuilds today's chain (both lists, the master,
+Lucky picks) on development and validation for the nine domestic leagues, at closing quotes (chain C) and at pre-match
+quotes (chain P), and asks where it could lose fewer bets.
+
+    python scripts/pipeline_tightening.py build --calfix BUILD.pkl --cache TABLES.pkl
+    python scripts/pipeline_tightening.py a|b|c|d|e --cache TABLES.pkl [--workers N]
+    python scripts/pipeline_tightening.py check
+
+BUILD.pkl is scripts/research_calibration_fix.py --stage build (PR #325; the holdouts are never built; its
+retrospective rows are dropped on reading). Stages write results_<part>.json and the pick files the headline figures
+are recomputed from (`check`) to evaluation/pipeline_tightening/. No API request, no declaration, no ledger.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import pickle
+import sys
+import warnings
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from statistics import NormalDist
+from typing import Mapping, Optional, Sequence
+
+import numpy as np
+import pandas as pd
+
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO))
+sys.path.insert(1, str(REPO / 'scripts'))
+
+OUT = REPO / 'evaluation' / 'pipeline_tightening'
+RULE = 'evaluation/pipeline_tightening/rule.md'
+PHASES = ('development', 'validation')
+VALIDATION_END = pd.Timestamp('2026-01-16')
+LIVE_DOMESTIC_END = pd.Timestamp('2026-12-02', tz='UTC')  # exclusive: forward holdout 2 starts
+LEAGUES = ('EPL', 'LaLiga', 'Bundesliga', 'SerieA', 'Ligue1', 'Eredivisie', 'PrimeiraLiga', 'SuperLig',
+           'Championship')
+DIVISIONS = {'EPL': 'E0', 'LaLiga': 'SP1', 'Bundesliga': 'D1', 'SerieA': 'I1', 'Ligue1': 'F1', 'Eredivisie': 'N1',
+             'PrimeiraLiga': 'P1', 'SuperLig': 'T1', 'Championship': 'E1'}
+SAMPLES, SEED = 2000, 136
+TESTS = {'a': 7, 'b': 10, 'c': 3, 'd': 19, 'e': 12}
+Z80 = NormalDist().inv_cdf(.80)
+TOL = 1e-9
+K = 15
+SUPPORT = np.arange(-K, K + 1)
+LINES = np.arange(-12, 13) / 4
+NORMAL_DAY = 15  # matches with usable quotes
+WORKERS = 8
+
+
+def z_for(part: str) -> float:
+    """The two-sided 5% normal quantile, Bonferroni for the part's number of tests."""
+    return NormalDist().inv_cdf(1 - .05 / (2 * TESTS[part]))
+
+
+# ---------------------------------------------------------------------------
+# Settlement on the whole ladder at once
+# ---------------------------------------------------------------------------
+
+def outcome_masks() -> dict:
+    """{kind: (lines, margins) 0/1} for the side getting the line, the side's own margin on SUPPORT."""
+    from ah_close_backtest import settle
+    won, lost = zip(*(settle(SUPPORT, float(line)) for line in LINES))
+    won, lost = np.array(won), np.array(lost)
+    return {'win': won == 1, 'half_win': won == .5, 'push': (won == 0) & (lost == 0), 'half_loss': lost == .5,
+            'loss': lost == 1}
+
+
+MASKS = None
+
+
+def ladder_mass(dist: np.ndarray) -> dict:
+    """{kind: (fixtures, sides (home, away), lines)} from goal-margin distributions (fixtures, SUPPORT)."""
+    global MASKS
+    MASKS = MASKS or outcome_masks()
+    both = np.stack([dist, dist[:, ::-1]], axis=1)
+    return {k: both @ m.T.astype(float) for k, m in MASKS.items()}
+
+
+def figures(mass: Mapping, price: np.ndarray) -> dict:
+    """No-loss and profit chance, expected return, fair odds and margin-free win share (cost 0)."""
+    won, lost = mass['win'] + mass['half_win'] / 2, mass['loss'] + mass['half_loss'] / 2
+    with np.errstate(divide='ignore', invalid='ignore'):
+        return {'nl': mass['win'] + mass['half_win'] + mass['push'], 'pp': mass['win'] + mass['half_win'],
+                'er': won * (price - 1) - lost, 'fair': 1 + lost / won, 'share': won / (won + lost)}
+
+
+# ---------------------------------------------------------------------------
+# Build: grids at both quote times, one row per offer
+# ---------------------------------------------------------------------------
+
+def _close_chunk(args):
+    """Closing Pinnacle quotes and grids for one division's fixtures, matched on teams, date and pre-match 1X2."""
+    league, wanted, cache = args
+    warnings.filterwarnings('ignore')
+    import cagey_drift_check as cdc
+    import evaluation_harness as eh
+    import market_implied as mi
+    import narrow_margin as nm
+    from ah_close_backtest import load_division
+    from price_edge_backtest import available_seasons
+    from research_calibration_fix import on_support
+    models = {n: nm.load(v) for n, (v, _) in cdc.CORRECTIONS.items()}
+    history = load_division(Path(cache), DIVISIONS[league], available_seasons(Path(cache), DIVISIONS[league]))
+    history = history.loc[pd.to_datetime(history.Date) >= '2021-07-01']
+    seasons = history[['Season', 'Date', 'HomeTeam', 'AwayTeam']].copy()
+    rows = {}
+    for r in history.to_dict('records'):
+        rows.setdefault((str(r['HomeTeam']), str(r['AwayTeam'])), []).append(r)
+    out = {}
+    for f in wanted:
+        found = None
+        for r in rows.get((f['home_team'], f['away_team']), []):
+            same = all(abs(float(r.get(c) or np.nan) - q) < 1e-6 for c, q in zip(('PSH', 'PSD', 'PSA'), f['hda']))
+            if same and int(r['FTHG']) - int(r['FTAG']) == f['margin'] and \
+                    abs((pd.Timestamp(r['Date']) - pd.Timestamp(f['date'])).days) <= 200:
+                found = r
+        if found is None:
+            continue
+        got = {'time': str(found.get('Time') or ''), 'csv_date': str(pd.Timestamp(found['Date']).date()),
+               'season': found.get('Season')}
+        prices, _ = cdc.close_prices(pd.Series(found), 'window_1')
+        if prices is not None:
+            try:
+                grid = {n: eh.market_matrix(prices, m) for n, (_, m) in cdc.CORRECTIONS.items() if n == 'D'}
+                d = eh.cagey_matrix(grid['D'], prices, models['D'], cdc.CORRECTIONS['D'][1])
+                try:
+                    power = eh.market_matrix(prices, cdc.CORRECTIONS['D_pow2'][1])
+                    cagey, source = eh.cagey_matrix(power, prices, models['D_pow2'], cdc.CORRECTIONS['D_pow2'][1]), 'D_pow2'
+                except ValueError:
+                    cagey, source = d, 'D'
+                got.update(prices=prices, cagey_source=source, M=on_support(*mi.margin_distribution(grid['D'])),
+                           cagey=on_support(*mi.margin_distribution(cagey)))
+            except ValueError as e:
+                got['error'] = str(e)
+        out[f['fixture_key']] = got
+    return out, seasons.assign(league=league)
+
+
+def season_context(fixtures: pd.DataFrame, history: pd.DataFrame) -> pd.DataFrame:
+    """Per fixture: league matches each side had played this season, and whether it was in the league last season."""
+    h = history.copy()
+    h['Date'] = pd.to_datetime(h.Date)
+    h['s'] = np.where(h.Date.dt.month >= 7, h.Date.dt.year, h.Date.dt.year - 1)
+    long = pd.concat([h[['league', 's', 'Date', c]].rename(columns={c: 'team'}) for c in ('HomeTeam', 'AwayTeam')])
+    dates = {k: np.sort(g.Date.to_numpy()) for k, g in long.groupby(['league', 's', 'team'])}
+    members = set(dates)
+    out = []
+    for r in fixtures.itertuples():
+        d = pd.Timestamp(r.date)
+        s = d.year if d.month >= 7 else d.year - 1
+        row = {}
+        for side, team in (('home', r.home_team), ('away', r.away_team)):
+            played = dates.get((r.league, s, team), np.array([], 'datetime64[ns]'))
+            row[f'{side}_played'] = int(np.searchsorted(played, np.datetime64(d)))
+            row[f'{side}_promoted'] = (r.league, s - 1, team) not in members
+        out.append(row)
+    return pd.concat([fixtures.reset_index(drop=True), pd.DataFrame(out)], axis=1)
+
+
+def offer_table(fixtures: pd.DataFrame, quotes: Sequence[Mapping], cagey: np.ndarray, m: np.ndarray,
+                a2: np.ndarray) -> pd.DataFrame:
+    """Every offer within one goal of the main line, both sides, with each view's figures; also the four 1X2 and
+    double-chance bets (mkt WIN, DC) that only the "Asian handicap only" test reads."""
+    import market_implied as mi
+    import master_ratio_ladder_backtest as mrbl
+    import research_no_loss_live as nll
+    n, two = len(fixtures), np.array([1, -1])
+    masses = {k: ladder_mass(d) for k, d in (('c', cagey), ('m', m), ('r', a2))}
+    share = figures(masses['m'], np.ones((n, 2, len(LINES))))['share']
+    main = np.array([q['ah'][0] for q in quotes], float)
+    dist = np.abs(LINES[None, None, :] - (main[:, None] * two[None, :])[:, :, None])
+    quoted = dist < 1e-9
+    real = np.array([[q['ah'][1], q['ah'][2]] for q in quotes], float)
+    margin = np.zeros_like(dist)
+    for d, v in mrbl.LIVE_MARGINS.items():
+        margin[np.abs(dist - d) < 1e-9] = v
+    price = np.where(quoted, real[:, :, None], 1 / (share * (1 + margin)))
+    hda = np.array([mi.devig_three_way(*q['hda']) for q in quotes], float)
+    binary = np.full_like(price, np.nan)
+    half, plus = int(np.where(LINES == -.5)[0][0]), int(np.where(LINES == .5)[0][0])
+    binary[:, 0, half], binary[:, 1, half] = hda[:, 0], hda[:, 2]
+    binary[:, 0, plus], binary[:, 1, plus] = hda[:, 0] + hda[:, 1], hda[:, 1] + hda[:, 2]
+
+    def rows(fi, si, li, prices, market, kind):
+        view = {k: figures({x: v[fi, si, li] for x, v in mass.items()}, prices) for k, mass in masses.items()}
+        b = binary[fi, si, li]
+        frame = pd.DataFrame({'fi': fi, 'side': two[si], 'line': LINES[li], 'mkt': market, 'price': prices,
+                              'real': kind, 'c_nl': view['c']['nl'], 'c_pp': view['c']['pp'], 'c_er': view['c']['er'],
+                              'c_fair': view['c']['fair'], 'c_share': view['c']['share'],
+                              'm_nl': np.where(np.isnan(b), view['m']['nl'], b), 'm_share': view['m']['share'],
+                              'r_raw': view['r']['nl'], 'r_pp': view['r']['pp'], 'r_er': view['r']['er']})
+        frame['guard_ok'] = prices <= mrbl.GUARD * np.where(np.isnan(b), view['c']['fair'], 1 / b) + 1e-12
+        return frame
+
+    fi, si, li = np.where((dist <= 1 + 1e-9) & (share > 0))
+    parts = [rows(fi, si, li, price[fi, si, li], 'AH', quoted[fi, si, li])]
+    everyone = np.arange(n)
+    parts += [rows(everyone, np.full(n, s), np.full(n, half), np.array([q['hda'][c] for q in quotes], float), 'WIN',
+                   np.ones(n, bool)) for s, c in ((0, 0), (1, 2))]
+    for s in (0, 1):
+        near = np.abs(.5 - main * two[s])
+        dc_margin = np.array([mrbl.LIVE_MARGINS[min(mrbl.LIVE_MARGINS, key=lambda d: abs(d - x))] for x in near])
+        parts.append(rows(everyone, np.full(n, s), np.full(n, plus),
+                          1 / (masses['m']['win'][:, s, plus] * (1 + dc_margin)), 'DC', np.zeros(n, bool)))
+    out = pd.concat(parts, ignore_index=True)
+    fresh = fixtures.fresh.to_numpy(bool)[out.fi]
+    family = np.select([out.mkt.eq('WIN'), out.mkt.eq('DC'), out.line > 0], ['win', 'dc', 'ah_plus'], 'ah_zero_minus')
+    a2_steps, c6s2 = nll.a2_parameters()['steps'], nll.parameters()[nll.LIVE]['groups']
+    a, b = np.zeros(len(out)), np.ones(len(out))
+    for group, sel in (('blend', fresh), ('c6_fallback', ~fresh)):
+        for fam in ('win', 'dc', 'ah_plus', 'ah_zero_minus'):
+            step = a2_steps.get(f'{group}|{fam}') or c6s2[group][fam]
+            at = sel & (family == fam)
+            a[at], b[at] = step['a'], step['b']
+    out['r_nl'] = 1 / (1 + np.exp(-(a + b * logit(out.r_raw))))
+    won, lost = settle_rows(out.side * fixtures.margin.to_numpy()[out.fi], out.line)
+    out['ret'] = won * (out.price - 1) - lost
+    out['lost'] = (out.ret < -TOL).astype(int)
+    out['profit'] = (out.ret > TOL).astype(int)
+    out['half'] = np.where((won == .5) | (lost == .5), 1, 0)
+    return out
+
+
+def settle_rows(margin, line):
+    from ah_close_backtest import split_line
+    low, high = np.array([split_line(float(x)) for x in LINES]).T
+    i = np.round((np.asarray(line, float) + 3) * 4).astype(int)
+    m = np.asarray(margin, float)
+    return (((m + low[i]) > 0).astype(float) + ((m + high[i]) > 0)) / 2, \
+        (((m + low[i]) < 0).astype(float) + ((m + high[i]) < 0)) / 2
+
+
+def logit(p):
+    p = np.clip(np.asarray(p, float), 1e-12, 1 - 1e-12)
+    return np.log(p / (1 - p))
+
+
+def build(calfix: Path, workers: int) -> dict:
+    import a2_beyond_market as abm
+    import research_calibration_fix as rcf
+    data = abm.locked(pickle.load(open(calfix, 'rb')))
+    fixtures = rcf.fixture_frame(data)
+    by_key = {f['fixture_key']: f for f in data['fixtures']}
+    fixtures['home_team'] = [by_key[k]['home_team'] for k in fixtures.fixture_key]
+    fixtures['away_team'] = [by_key[k]['away_team'] for k in fixtures.fixture_key]
+    a2 = abm.a2_distributions(data, fixtures, workers)
+    jobs = []
+    for league in LEAGUES:
+        want = [{k: by_key[key][k] for k in ('fixture_key', 'home_team', 'away_team', 'date', 'margin', 'hda')}
+                for key in fixtures.loc[fixtures.league.eq(league), 'fixture_key']]
+        jobs.append((league, want, str(REPO / '.football_cache')))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        parts = list(pool.map(_close_chunk, jobs))
+    close = {k: v for p, _ in parts for k, v in p.items()}
+    fixtures = season_context(fixtures, pd.concat([s for _, s in parts]))
+    fixtures['time'] = [close.get(k, {}).get('time', '') for k in fixtures.fixture_key]
+    fixtures['has_close'] = ['cagey' in close.get(k, {}) for k in fixtures.fixture_key]
+    fixtures['day'] = fixtures.date.dt.strftime('%Y-%m-%d')
+    pre_quotes = [{k: by_key[key][k] for k in ('ah', 'hda', 'ou')} for key in fixtures.fixture_key]
+    keep = fixtures.has_close.to_numpy()
+    fx_c = fixtures.loc[keep].reset_index(drop=True)
+    q_c = [close[k]['prices'] for k in fx_c.fixture_key]
+    m_c = np.vstack([close[k]['M'] for k in fx_c.fixture_key])
+    c_c = np.vstack([close[k]['cagey'] for k in fx_c.fixture_key])
+    m_p = rcf.fixture_distributions(data, fixtures, 'M')
+    c_p = rcf.fixture_distributions(data, fixtures, 'cagey')
+    out = {'coverage': {'fixtures': len(fixtures), 'matched_to_csv': len(close), 'with_closing_grid': int(keep.sum()),
+                        'closing_D_fallback': int(sum(close[k]['cagey_source'] == 'D' for k in fx_c.fixture_key)),
+                        'by_phase': {p: [int((fixtures.phase == p).sum()), int((fx_c.phase == p).sum())]
+                                     for p in PHASES}},
+           'source_commit': data['source_commit'], 'P': {'fixtures': fixtures, 'quotes': pre_quotes},
+           'C': {'fixtures': fx_c, 'quotes': q_c}}
+    out['P']['offers'] = offer_table(fixtures, pre_quotes, c_p, m_p, a2)
+    out['C']['offers'] = offer_table(fx_c, q_c, c_c, m_c, a2[keep])
+    # the same line at the pre-match quote: the move (chain C) and the closing rating (chain P)
+    idx = np.where(keep)[0]
+    pos = {'home': 0, 'away': 1}
+    share = {'pre_m': figures(ladder_mass(m_p), 1.)['share'], 'pre_c': figures(ladder_mass(c_p), 1.)['nl'],
+             'close_m': figures(ladder_mass(m_c), 1.)['share'], 'close_c': figures(ladder_mass(c_c), 1.)['nl']}
+    oc = out['C']['offers']
+    s, l = np.where(oc.side > 0, pos['home'], pos['away']), np.round((oc.line + 3) * 4).astype(int)
+    oc['move'] = 100 * (oc.m_share - share['pre_m'][idx[oc.fi], s, l])
+    oc['pre_nl'] = share['pre_c'][idx[oc.fi], s, l]
+    op = out['P']['offers']
+    back = np.full(len(fixtures), -1)
+    back[idx] = np.arange(len(idx))
+    s, l = np.where(op.side > 0, pos['home'], pos['away']), np.round((op.line + 3) * 4).astype(int)
+    at = back[op.fi]
+    op['close_nl'] = np.where(at >= 0, share['close_c'][at, s, l], np.nan)
+    op['close_share'] = np.where(at >= 0, share['close_m'][at, s, l], np.nan)
+    for name in ('C', 'P'):
+        annotate_quotes(out[name])
+    return out
+
+
+def annotate_quotes(table: dict) -> None:
+    """Main-line overround and how far the grid misses the quoted pair's own margin-free share (points)."""
+    fx, o = table['fixtures'], table['offers']
+    ph, pa = (np.array([q['ah'][i] for q in table['quotes']], float) for i in (1, 2))
+    fx['ah_line'] = [float(q['ah'][0]) for q in table['quotes']]
+    fx['ah_home_price'], fx['ah_away_price'] = ph, pa
+    fx['overround'] = 100 * (1 / ph + 1 / pa - 1)
+    main = o.loc[o.mkt.eq('AH') & o.real.astype(bool) & (o.side > 0)].set_index('fi').m_share
+    fx['residual'] = 100 * (main.reindex(range(len(fx))).to_numpy() - (1 / ph) / (1 / ph + 1 / pa))
+    h = np.array([q['hda'] for q in table['quotes']], float)
+    fx['home_favourite'] = h[:, 0] < h[:, 2]
+    fx['n_day'] = fx.groupby('day').fixture_key.transform('size')
+
+
+# ---------------------------------------------------------------------------
+# Today's chain
+# ---------------------------------------------------------------------------
+
+FULL = {'low': 1.20, 'high': 1.50, 'minus_split': False, 'ah_only': True, 'fill_floor': .75, 'home': .02,
+        'drift': .5, 'gap': 4., 'target': 15, 'one_per_match': True, 'fill': True, 'safe': .75, 'rank': 'c_nl',
+        'lists': 'both', 'skip': None}
+WITHOUT = {'AH only': {'ah_only': False}, 'Odds floor 1.20': {'low': 1.15}, 'Odds cap 1.50': {'high': 2.00},
+           'No minus quarter/half lines': {'minus_split': True}, 'Research-fill floor 0.75': {'fill_floor': None},
+           'Home preference 0.02': {'home': None}, 'Price-drift skip 0.5': {'drift': None},
+           'Research-gap skip 4': {'gap': None}, '15 matches at most': {'target': 10 ** 6},
+           'One pick per match': {'one_per_match': False}}
+FAIR_MARGIN = 0.026955172735899154
+LABEL = {1: 'Home', -1: 'Away'}
+
+
+def nominate(offers: pd.DataFrame, cfg: Mapping) -> pd.DataFrame:
+    """The offers either list nominates (in_value, in_cagey), with the lists' own window, exclusions and rankings."""
+    o = offers
+    keep = (o.price > cfg['low']) & (o.price <= cfg['high'])
+    keep &= o.mkt.eq('AH') if cfg['ah_only'] else True
+    if not cfg['minus_split']:
+        keep &= ~(o.mkt.eq('AH') & (o.line < 0) & (np.abs(o.line % 1) > 1e-9))
+    if cfg['skip'] is not None:
+        keep &= ~o.fi.isin(cfg['skip'])
+    o = o.loc[keep]
+    value_group = o.mkt.to_numpy()
+    cagey_group = np.select([(o.line == -.5), (o.line == .5)], ['WIN', 'DC'], 'AH')
+    v = o.assign(g=value_group, k1=-o.r_nl.round(12), k2=-o.r_er, k3=-o.r_pp, k4=-o.price, name=o.side * 100 + o.line)
+    v = v.sort_values(['fi', 'g', 'k1', 'k2', 'k3', 'k4', 'mkt', 'name'], kind='stable').drop_duplicates(['fi', 'g'])
+    c = o.loc[o.guard_ok]
+    c = c.assign(g=cagey_group[o.guard_ok.to_numpy()], k1=-c.c_nl.round(12), k2=-c.c_er, k3=-c.price)
+    c = c.sort_values(['fi', 'g', 'k1', 'k2', 'k3', 'mkt', 'side', 'line'], kind='stable').drop_duplicates(['fi', 'g'])
+    in_value = o.index.isin(v.index) & (cfg['lists'] != 'cagey')
+    in_cagey = o.index.isin(c.index) & (cfg['lists'] != 'research')
+    return o.assign(in_value=in_value, in_cagey=in_cagey).loc[in_value | in_cagey]
+
+
+def flags(rows: pd.DataFrame, cfg: Mapping) -> pd.DataFrame:
+    """Each nomination's gap and the skips it meets, in the live order: fill floor, drift, gap."""
+    gap = 100 * (rows.r_nl - rows.c_nl)
+    r = rows.assign(gap=gap, rating=np.minimum(rows.c_nl, rows.m_nl) if cfg['rank'] == 'lower' else rows.c_nl)
+    fill = (r.in_value & ~r.in_cagey & (r.c_nl + TOL < cfg['fill_floor'])) if cfg['fill_floor'] is not None else False
+    drift = (r.move <= -cfg['drift'] + TOL) if cfg['drift'] is not None and 'move' in r else False
+    far = ((gap + TOL >= cfg['gap']) & (r.c_nl > r.m_nl + TOL)) if cfg['gap'] is not None else False
+    fair = r.price * (1 + FAIR_MARGIN) + TOL >= r.c_fair
+    both = (gap + TOL < 4) & (gap - TOL > -4) & (r.r_er > 0) & ((r.c_nl + TOL >= .75) | fair)
+    return r.assign(f_fill=fill, f_drift=drift, f_gap=far, both_agree=both)
+
+
+def select(rows: pd.DataFrame, fixtures: pd.DataFrame, cfg: Mapping) -> pd.DataFrame:
+    """The master's picks per kickoff day, by master_reconciliation.select on the nominations left."""
+    import master_reconciliation as mr
+    left = rows.loc[~(rows.f_fill | rows.f_drift | rows.f_gap)]
+    fx = fixtures.loc[left.fi, ['league', 'home_team', 'away_team', 'day', 'phase']]
+    records = pd.DataFrame({
+        'row': left.index, '_match': left.fi.to_numpy(), 'day': fx.day.to_numpy(),
+        'new_master_group': np.where(left.rating + TOL >= cfg['safe'], 'included', 'left_out'),
+        'ranking_no_loss_probability': left.rating.to_numpy(), 'ranking_profit_probability': left.c_pp.to_numpy(),
+        'offered_decimal_odds': left.price.to_numpy(), 'kickoff_utc': fx.day.to_numpy(),
+        'league': fx.league.to_numpy(), 'home_team': fx.home_team.to_numpy(), 'away_team': fx.away_team.to_numpy(),
+        'market': [market(m, s, x) for m, s, x in zip(left.mkt, left.side, left.line)],
+        'handicap_side': np.where(left.side > 0, 'home', 'away'), 'handicap_line': left.line.to_numpy()})
+    if not cfg['one_per_match']:
+        records['_match'] = left.index
+    out = []
+    for _, part in records.groupby('day', sort=True):
+        day = part.to_dict('records')
+        mr.select(day, cfg['target'], fill=cfg['fill'], fill_min_no_loss=.5, home_margin=cfg['home'])
+        out += [(r['row'], r['new_master_rank'], r['new_master_tier']) for r in day
+                if r.get('new_master_decision') == 'SHORTLISTED']
+    if not out:
+        return left.iloc[:0].assign(rank=[], tier=[])
+    index, rank, tier = zip(*out)
+    picks = left.loc[list(index)].assign(rank=rank, tier=tier)
+    for c in ('league', 'phase', 'day', 'week', 'home_team', 'away_team', 'time', 'n_day', 'fixture_key'):
+        picks[c] = fixtures[c].to_numpy()[picks.fi]
+    return picks
+
+
+def market(mkt: str, side: int, line: float) -> str:
+    if mkt == 'AH':
+        return f'Asian Handicap {LABEL[side]} {line:+.2f}'
+    return {('WIN', 1): 'Home win', ('WIN', -1): 'Away win', ('DC', 1): 'Double Chance 1X',
+            ('DC', -1): 'Double Chance X2'}[(mkt, side)]
+
+
+def chain(table: Mapping, **changes) -> pd.DataFrame:
+    cfg = {**FULL, **changes}
+    return select(flags(nominate(table['offers'], cfg), cfg), table['fixtures'], cfg)
+
+
+_TABLES = None
+
+
+def _start(path):
+    global _TABLES
+    _TABLES = pickle.load(open(path, 'rb'))
+
+
+def _run(job):
+    name, which, changes = job
+    return name, chain(_TABLES[which], **changes)
+
+
+def run_variants(cache: Path, jobs: Sequence[tuple], workers: int) -> dict:
+    """{name: picks} for (name, chain letter, changes) jobs."""
+    with ProcessPoolExecutor(max_workers=min(workers, len(jobs)), initializer=_start, initargs=(cache,)) as pool:
+        return dict(pool.map(_run, jobs))
+
+
+# ---------------------------------------------------------------------------
+# Whole kickoff weeks resampled
+# ---------------------------------------------------------------------------
+
+class Weeks:
+    """The same resampled weeks for every figure of one period."""
+
+    def __init__(self, weeks: Sequence[str]):
+        self.names = sorted(set(weeks))
+        self.code = {w: i for i, w in enumerate(self.names)}
+        draws = np.random.default_rng(SEED).integers(0, len(self.names), size=(SAMPLES, len(self.names)))
+        self.counts = np.stack([np.bincount(d, minlength=len(self.names)) for d in draws]).astype(float)
+
+    def sums(self, weeks, values) -> np.ndarray:
+        return np.bincount([self.code[w] for w in weeks], np.asarray(values, float), len(self.names))
+
+    def mean(self, weeks, values, weight=None) -> tuple:
+        """(value, bootstrap samples) of a ratio of sums over rows."""
+        weight = np.ones(len(values)) if weight is None else np.asarray(weight, float)
+        top, bottom = self.sums(weeks, np.asarray(values, float) * weight), self.sums(weeks, weight)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return top.sum() / bottom.sum(), (self.counts @ top) / (self.counts @ bottom)
+
+
+def interval(value: float, samples: np.ndarray, part: str, scale: float = 1.) -> dict:
+    s = samples[np.isfinite(samples)] * scale
+    se = float(np.std(s, ddof=1)) if len(s) > 1 else float('nan')
+    z = z_for(part)
+    v = float(value * scale)
+    return {'value': v, 'low': float(np.quantile(s, .025)), 'high': float(np.quantile(s, .975)), 'se': se,
+            'low_corrected': v - z * se, 'high_corrected': v + z * se, 'detectable': (z + Z80) * se}
+
+
+def loss_stats(picks: pd.DataFrame, weeks: Weeks, days: pd.DataFrame, part: str) -> dict:
+    """Lost per 100, predicted no-loss, return and volume of one period's picks. `days`: day -> matches that day."""
+    if picks.empty:
+        return {'picks': 0}
+    per_day = picks.groupby('day').size().reindex(days.index, fill_value=0)
+    normal = per_day[days.n_day >= NORMAL_DAY]
+    return {'picks': int(len(picks)), 'lost': interval(*weeks.mean(picks.week, picks.lost), part, 100),
+            'predicted_lost': 100 * (1 - float(picks.c_nl.mean())),
+            'return': interval(*weeks.mean(picks.week, picks.ret), part, 100),
+            'picks_per_day': float(per_day.mean()), 'picks_per_normal_day': float(normal.mean()),
+            'median_normal_day': float(normal.median()), 'days_with_nine': 100 * float((per_day >= 9).mean()),
+            'normal_days_with_nine': 100 * float((normal >= 9).mean()), 'mean_odds': float(picks.price.mean())}
+
+
+def paired(a: pd.DataFrame, b: pd.DataFrame, weeks: Weeks, part: str, column: str = 'lost') -> dict:
+    """a minus b in lost bets (or return) per 100, the same weeks for both."""
+    va, sa = weeks.mean(a.week, a[column])
+    vb, sb = weeks.mean(b.week, b[column])
+    return interval(va - vb, sa - sb, part, 100)
+
+
+def day_frame(fixtures: pd.DataFrame, phase: str) -> pd.DataFrame:
+    return fixtures.loc[fixtures.phase.eq(phase)].groupby('day').agg(n_day=('n_day', 'first'), week=('week', 'first'))
+
+
+def phase_weeks(fixtures: pd.DataFrame) -> dict:
+    return {p: Weeks(fixtures.loc[fixtures.phase.eq(p), 'week']) for p in PHASES}
+
+
+def changed(a: pd.DataFrame, b: pd.DataFrame) -> dict:
+    """Picks only one of two chains makes."""
+    key = lambda f: set(zip(f.fixture_key, f.mkt, f.side, f.line))
+    ka, kb = key(a), key(b)
+    out = {}
+    for name, frame, keys in (('only_first', a, ka - kb), ('only_second', b, kb - ka)):
+        part = frame.loc[[k in keys for k in zip(frame.fixture_key, frame.mkt, frame.side, frame.line)]]
+        out[name] = {'picks': int(len(part)), 'lost': 100 * float(part.lost.mean()) if len(part) else None,
+                     'predicted_lost': 100 * (1 - float(part.c_nl.mean())) if len(part) else None,
+                     'return': 100 * float(part.ret.mean()) if len(part) else None}
+    return out
+
+
+def direction(dev: Mapping, val: Mapping) -> str:
+    """helps / hurts / no measurable effect for "chain minus alternative" in lost bets."""
+    if dev['high_corrected'] < 0 and val['value'] < 0:
+        return 'helps'
+    if dev['low_corrected'] > 0 and val['value'] > 0:
+        return 'hurts'
+    return 'no measurable effect'
+
+
+def write(name: str, payload) -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(payload, indent=1, sort_keys=False, default=_plain) + '\n'
+    (OUT / name).write_text(text, encoding='utf-8', newline='\n')
+
+
+def _plain(x):
+    if isinstance(x, (np.floating, np.integer, np.bool_)):
+        return x.item()
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    raise TypeError(type(x))
+
+
+PICK_COLUMNS = ['chain', 'phase', 'week', 'day', 'time', 'n_day', 'league', 'home_team', 'away_team', 'mkt', 'side',
+                'line', 'price', 'tier', 'rank', 'in_value', 'in_cagey', 'c_nl', 'm_nl', 'r_nl', 'c_pp', 'gap',
+                'both_agree', 'move', 'ret', 'lost']
+
+
+def write_picks(name: str, frames: Mapping[str, pd.DataFrame], columns: Sequence[str] = PICK_COLUMNS) -> None:
+    import gzip
+    import io
+    whole = pd.concat([f.assign(chain=k) for k, f in frames.items()], ignore_index=True)
+    whole = whole.reindex(columns=list(columns))
+    buffer = io.StringIO()
+    whole.to_csv(buffer, index=False, float_format='%.6f', lineterminator='\n')
+    with open(OUT / name, 'wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0) as f:
+        f.write(buffer.getvalue().encode('utf-8'))
+
+
+# ---------------------------------------------------------------------------
+# Live captures: each match's last archived run before kickoff with usable quotes, its Pinnacle ladder and the grids
+# ---------------------------------------------------------------------------
+
+DATA_ROOT = REPO / 'football_output_v2'
+EUROPE = ('UEFA Champions League', 'UEFA Europa League')
+EUROPE_START = pd.Timestamp('2026-11-03', tz='UTC')
+
+
+def capture_allowed(league: str, kickoff) -> bool:
+    """Domestic kickoffs before 2 Dec 2026 (quotes only, never a result) and UCL/UEL kickoffs from 3 Nov 2026."""
+    import price_edge_cagey_shortlist as v28
+    if pd.isna(kickoff):
+        return False
+    if v28.correction_scope(league) == 'domestic':
+        return kickoff < LIVE_DOMESTIC_END
+    return kickoff >= EUROPE_START
+
+
+def _keys_of(path):
+    import performance_tracking as pt
+    snap = pt.load_snapshot(Path(path))
+    if snap is None:
+        return []
+    meta, rows, _ = snap
+    made = pd.Timestamp(meta['generated_at_utc'])
+    out = []
+    for r in rows:
+        kick = pd.to_datetime(r.get('kickoff_utc'), utc=True, errors='coerce')
+        if capture_allowed(str(r.get('league')), kick) and made < kick:
+            out.append((pt.fixture_key(r), str(made), str(path), str(kick)))
+    return out
+
+
+def _views(row, summary, config) -> dict:
+    """{name: (margins, corrected, uncorrected)} for D_pow2 and D at the run's clock, whatever the competition."""
+    import cagey_drift_check as cdc
+    import narrow_margin as nm
+    import price_edge_cagey_shortlist as v28
+    import price_edge_shortlist as v27
+    pin = v27.pinnacle_quotes(row)
+    clock = pd.Timestamp(summary['generated_at_utc'])
+    settings = cdc.run_settings(summary, config)
+    strict = v28.timing_rule(settings) == v28.TIMING_RULE_CUTOFF
+    models = v28.correction_models(settings, nm.load(settings['cagey_model_version']))
+    out = {}
+    with v27.totals_fallback_scope(v27.recorded_totals_fallback(summary)):
+        fit, info = v27.market_fit(pin, clock, strict)
+        for name in ('D_pow2', 'D'):
+            _, model, method, grid_fit, grid_info, fallback = v28.cagey_basis(name, models, pin, fit, info, clock, strict)
+            context = None if fallback else v28.corrected_context(pin, grid_fit, grid_info, model, method)
+            if context is not None:
+                out[name] = (np.asarray(context['margins'], int), np.asarray(context['probs'], float),
+                             np.asarray(context['uncorrected_probs'], float))
+    return out
+
+
+def _capture(args):
+    path, keys = args
+    warnings.filterwarnings('ignore')
+    import evaluation_harness as eh
+    import performance_tracking as pt
+    import price_edge_cagey_shortlist as v28
+    import research_monitoring as rm
+    from research_calibration_fix import on_support
+    meta, rows, value = pt.load_snapshot(Path(path))
+    summary = rm.run_summaries(DATA_ROOT).get(meta['generated_at_utc'])
+    config = json.loads((REPO / 'cagey_correction_config.json').read_text(encoding='utf-8'))
+    tier = Path(path) / 'cagey_tier_shortlist.csv'
+    lists = {}
+    for name, frame in (('value', pd.DataFrame(value)),
+                        ('cagey', pd.read_csv(tier, low_memory=False) if tier.exists() else pd.DataFrame())):
+        for r in frame.to_dict('records'):
+            lists.setdefault(pt.fixture_key(r), {}).setdefault(str(r.get('market')), set()).add(name)
+    out = []
+    for r in rows:
+        key = pt.fixture_key(r)
+        if key not in keys:
+            continue
+        kick = pd.to_datetime(r.get('kickoff_utc'), utc=True)
+        try:
+            views = _views(r, summary, config) if summary else {}
+        except (ValueError, TypeError, KeyError):
+            views = {}
+        if not views:
+            continue
+        offers = [(o['side'], float(o['line']), float(o['price']), o['market'], sorted(lists.get(key, {}).get(o['market'], ())))
+                  for o in eh.scoped_offers(r, kick, pd.Timestamp(meta['generated_at_utc'])) if o['group'] == 'Asian handicap']
+        out.append({'fixture_key': key, 'league': r['league'], 'scope': v28.correction_scope(r['league']),
+                    'home_team': r['home_team'], 'away_team': r['away_team'], 'kickoff': str(kick),
+                    'generated': meta['generated_at_utc'], 'snapshot': Path(path).name,
+                    'views': {n: (on_support(m, c), on_support(m, u)) for n, (m, c, u) in views.items()}, 'offers': offers})
+    return out
+
+
+def captures(cache: Path, workers: int) -> dict:
+    folders = [str(p.parent) for p in (DATA_ROOT / 'performance' / 'snapshots').glob('*/metadata.json')
+               if not p.parent.name.startswith('.')]
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        runs = {}
+        for part in pool.map(_keys_of, folders, chunksize=4):
+            for key, made, path, _ in part:
+                runs.setdefault(key, []).append((pd.Timestamp(made), path))
+        waiting = {k: [p for _, p in sorted(v, reverse=True)] for k, v in runs.items()}
+        found, last_run = {}, 0
+        for turn in range(max(len(v) for v in waiting.values())):  # the last run first, then earlier ones
+            jobs = {}
+            for key, paths in waiting.items():
+                if key not in found and len(paths) > turn:
+                    jobs.setdefault(paths[turn], set()).add(key)
+            if not jobs:
+                break
+            for part in pool.map(_capture, sorted(jobs.items(), key=lambda j: -len(j[1]))):
+                found.update({f['fixture_key']: f for f in part})
+            last_run = last_run or len(found)
+    found = sorted(found.values(), key=lambda f: (f['kickoff'], f['fixture_key']))
+    result = {'fixtures': found, 'matches': len(runs), 'from_last_run': last_run}
+    pickle.dump(result, open(cache, 'wb'), protocol=5)
+    return {'matches': len(runs), 'with_grid': len(found), 'from_last_run': last_run,
+            'domestic': sum(f['scope'] == 'domestic' for f in found),
+            'european': sum(f['scope'] != 'domestic' for f in found)}
+
+
+# ---------------------------------------------------------------------------
+# Part A: how the market no-loss is made
+# ---------------------------------------------------------------------------
+
+LIVE_GAP, LIVE_PICKS = 4.3, 268  # published weekly report, 21 Dec 2026: master, predicted 78.9%, hit rate 83.2%
+
+
+def today_lines(o: pd.DataFrame, high: float = 1.50) -> pd.Series:
+    """The offers today's lists may take."""
+    return o.mkt.eq('AH') & (o.price > 1.20) & (o.price <= high) & ~((o.line < 0) & (np.abs(o.line % 1) > 1e-9))
+
+
+def auc(p, y) -> float:
+    p, y = np.asarray(p, float), np.asarray(y, bool)
+    n1 = int(y.sum())
+    if n1 in (0, len(y)):
+        return float('nan')
+    ranks = pd.Series(p).rank().to_numpy()
+    return float((ranks[y].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(y) - n1)))
+
+
+def perfect_auc(p, sims: int = SAMPLES, size: Optional[int] = None) -> dict:
+    """AUC of ratings that are exactly right: outcomes drawn from the ratings themselves."""
+    rng, p = np.random.default_rng(SEED), np.asarray(p, float)
+    out = np.empty(sims)
+    ranks = pd.Series(p).rank().to_numpy()
+    for i in range(sims):
+        if size is None:
+            q, r = p, ranks
+        else:
+            q = p[rng.integers(0, len(p), size)]
+            r = pd.Series(q).rank().to_numpy()
+        y = rng.random(len(q)) < q
+        n1 = y.sum()
+        out[i] = (r[y].sum() - n1 * (n1 + 1) / 2) / (n1 * (len(q) - n1))
+    return {'mean': float(out.mean()), 'low': float(np.quantile(out, .025)), 'high': float(np.quantile(out, .975))}
+
+
+def ladder_compare(cap: Mapping) -> pd.DataFrame:
+    """A1: per quoted handicap pair, Pinnacle's own margin-free share and the grid's (points), both sides."""
+    import market_implied as mi
+    masses, rows = {}, []
+    for i, f in enumerate(cap['fixtures']):
+        name = 'D_pow2' if f['scope'] == 'domestic' and 'D_pow2' in f['views'] else 'D' if 'D' in f['views'] else None
+        if name is None:
+            continue
+        method = mi.DEVIG_POWER if name == 'D_pow2' else mi.DEVIG_PROPORTIONAL
+        corrected, raw = f['views'][name]
+        settled = ladder_mass(np.asarray(corrected)[None])
+        plain = figures(ladder_mass(np.asarray(f['views']['D'][1])[None]), 1.)['share'] if 'D' in f['views'] else None
+        mass = {k: figures(ladder_mass(np.asarray(v)[None]), 1.) for k, v in (('corrected', corrected), ('raw', raw))}
+        prices = {(s, l): (p, m, who) for s, l, p, m, who in f['offers']}
+        pairs = [(l, p, prices[('away', -l)][0]) for (s, l), (p, _, _) in prices.items()
+                 if s == 'home' and ('away', -l) in prices]
+        if not pairs:
+            continue
+        main_line = min(pairs, key=lambda x: abs(x[1] - x[2]))[0]
+        for l, ph, pa in pairs:
+            if not -3 <= l <= 3 or not 1 <= 1 / ph + 1 / pa <= 1.12:
+                continue
+            own_home = mi.devig_two_way(ph, pa, method=method)[0]
+            plain_home = mi.devig_two_way(ph, pa, method=mi.DEVIG_PROPORTIONAL)[0]
+            for si, side, line, price, own in ((0, 'home', l, ph, own_home), (1, 'away', -l, pa, 1 - own_home)):
+                j = int(round((line + 3) * 4))
+                who = prices[(side, line)][2]
+                rows.append({'match': i, 'league': f['league'], 'scope': f['scope'], 'grid': name, 'side': side,
+                             'line': line, 'price': price, 'distance': abs(l - main_line), 'own': own,
+                             'raw': 100 * (mass['raw']['share'][0, si, j] - own),
+                             'corrected': 100 * (mass['corrected']['share'][0, si, j] - own),
+                             'corrected_proportional': 100 * (mass['corrected']['share'][0, si, j]
+                                                              - (plain_home if si == 0 else 1 - plain_home)),
+                             'plain': np.nan if plain is None else
+                             100 * (plain[0, si, j] - (plain_home if si == 0 else 1 - plain_home)),
+                             'nl': mass['corrected']['nl'][0, si, j], 'refund': settled['push'][0, si, j],
+                             'nominated': bool(who), 'by': '+'.join(who)})
+    return pd.DataFrame(rows)
+
+
+def match_mean(frame: pd.DataFrame, column: str) -> dict:
+    """Mean with a match-clustered 95% interval, mean absolute and 95th percentile of the absolute difference."""
+    if frame.empty:
+        return {'lines': 0, 'matches': 0}
+    code, names = pd.factorize(frame.match)
+    top, n = np.bincount(code, frame[column]), np.bincount(code)
+    draws = np.random.default_rng(SEED).integers(0, len(names), size=(SAMPLES, len(names)))
+    means = top[draws].sum(1) / n[draws].sum(1)
+    size = frame[column].abs()
+    return {'lines': int(len(frame)), 'matches': int(len(names)), 'mean': float(frame[column].mean()),
+            'low': float(np.quantile(means, .025)), 'high': float(np.quantile(means, .975)),
+            'mean_absolute': float(size.mean()), 'p95_absolute': float(size.quantile(.95))}
+
+
+def part_a1(cap: Mapping) -> dict:
+    t = ladder_compare(cap)
+    today = (t.price > 1.20) & (t.price <= 1.50) & ~((t.line < 0) & (np.abs(t.line % 1) > 1e-9))
+    both = lambda f: {k: match_mean(f, k) for k in ('raw', 'corrected')}
+    dom = t.scope.eq('domestic')
+    out = {'nominated': both(t.loc[dom & t.nominated]), 'nominated_today_window': both(t.loc[dom & t.nominated & today]),
+           'eligible_today': both(t.loc[dom & today]), 'all_lines': both(t.loc[dom]),
+           'european_nominated': both(t.loc[~dom & t.nominated]), 'european_eligible_today': both(t.loc[~dom & today]),
+           'by_line_side': {}, 'by_line': {}, 'by_distance': {}, 'by_league': {}, 'by_odds': {}}
+    e = t.loc[dom & today]
+    kinds = np.select([e.line > 0, e.line == 0], ['plus lines', 'level (0)'], 'whole minus lines')
+    for k, g in e.groupby(kinds):
+        out['by_line_side'][k] = both(g)
+    for k, g in e.groupby('line'):
+        if g.match.nunique() >= 10:
+            out['by_line'][f'{k:+.2f}'] = both(g)
+    for k, g in t.loc[dom].groupby('distance'):
+        if k <= 1.5:
+            out['by_distance'][f'{k:.2f}'] = both(g)
+    for k, g in e.groupby('league'):
+        out['by_league'][k] = both(g)
+    for lo, hi in ((1.2, 1.3), (1.3, 1.4), (1.4, 1.5), (1.5, 1.75), (1.75, 2.1), (2.1, 3.), (3., 6.)):
+        out['by_odds'][f'{lo:.2f}-{hi:.2f}'] = both(t.loc[dom & (t.price > lo) & (t.price <= hi)])
+    # Would the rating cross the 0.75 bar if it used the line's own price? A share point moves no-loss by 1 - refund.
+    e = e.assign(own_nl=e.nl - e.corrected / 100 * (1 - e.refund))
+    shift = e.loc[(e.nl >= .75) != (e.own_nl >= .75)]
+    out['crossing_the_safe_bar'] = {'lines': int(len(shift)), 'of': int(len(e)),
+                                    'mean_no_loss_shift': 100 * float((e.own_nl - e.nl).mean())}
+    # The same comparison when both sides remove the margin proportionally
+    out['margin_removal'] = {k: {'proportional grid, own price proportional': match_mean(f.dropna(subset=['plain']), 'plain'),
+                                 'corrected rating, own price proportional': match_mean(f, 'corrected_proportional'),
+                                 'corrected rating, own price power': match_mean(f, 'corrected')}
+                             for k, f in (('eligible today', e), ('nominated, today', e.loc[e.nominated]))}
+    return out
+
+
+def ties(cap: Mapping) -> dict:
+    """How often two lines of one match share the same no-loss chance, so float noise can decide which is nominated."""
+    n = shared = 0
+    for f in cap['fixtures']:
+        name = 'D_pow2' if 'D_pow2' in f['views'] and f['scope'] == 'domestic' else 'D'
+        if name not in f['views']:
+            continue
+        nl = figures(ladder_mass(np.asarray(f['views'][name][0])[None]), 1.)['nl'][0]
+        found = [nl[0 if s == 'home' else 1, int(round((l + 3) * 4))] for s, l, p, _, _ in f['offers']
+                 if 1.2 < p <= 1.5 and -3 <= l <= 3 and not (l < 0 and abs(l % 1) > 1e-9)]
+        if found:
+            n += 1
+            top = max(found)
+            shared += sum(abs(x - top) < 1e-9 for x in found) > 1
+    return {'matches': n, 'matches_with_a_tied_best_line': shared}
+
+
+def tied_nominations() -> dict:
+    """Archived domestic runs with kickoffs before 2 Dec 2026, no result read: where several lines of a match share the
+    cagey tier's best no-loss chance, did the tier take the one its own tie-break (expected return) prefers?"""
+    files = sorted((DATA_ROOT / 'raw' / 'shortlist_history').glob('conservative_decisions_202611*.csv.gz'))
+    columns = ['league', 'fixture_id', 'kickoff_utc', 'market', 'cagey_tier_decision', 'cagey_market_group',
+               'cagey_no_loss_probability', 'cagey_expected_return', 'evaluated_at_utc']
+    tied = best = groups = 0
+    lost_return = []
+    for path in files:
+        f = pd.read_csv(path, low_memory=False)
+        if not set(columns) <= set(f.columns):
+            continue
+        f = f.loc[f.cagey_tier_decision.isin(['SHORTLISTED', 'NOT_SELECTED']) & ~f.league.isin(EUROPE)
+                  & (pd.to_datetime(f.kickoff_utc, utc=True) < LIVE_DOMESTIC_END), columns]
+        for _, g in f.groupby(['fixture_id', 'cagey_market_group']):
+            top = g.loc[g.cagey_no_loss_probability >= g.cagey_no_loss_probability.max() - 1e-9]
+            chosen = top.loc[top.cagey_tier_decision.eq('SHORTLISTED')]
+            if chosen.empty:
+                continue
+            groups += 1
+            if len(top) > 1:
+                tied += 1
+                short = float(top.cagey_expected_return.max() - chosen.cagey_expected_return.iloc[0])
+                best += short < 1e-9
+                lost_return.append(100 * short)
+    return {'nominations': groups, 'tied': tied, 'tied_and_best_return_taken': best,
+            'mean_expected_return_given_up': float(np.mean(lost_return)) if lost_return else None}
+
+
+def gap_stats(f: pd.DataFrame, weeks: Weeks, part: str = 'a') -> dict:
+    """Actual minus predicted no-loss, points."""
+    return {'offers': int(len(f)), 'matches': int(f.fi.nunique()), 'predicted': 100 * float(f.c_nl.mean()),
+            'actual': 100 * float(1 - f.lost.mean()),
+            'gap': interval(*weeks.mean(f.week, (1 - f.lost) - f.c_nl), part, 100)}
+
+
+def contrast(f: pd.DataFrame, first: pd.Series, weeks: Weeks, part: str = 'a') -> dict:
+    v = (1 - f.lost) - f.c_nl
+    a, sa = weeks.mean(f.week[first], v[first])
+    b, sb = weeks.mean(f.week[~first], v[~first])
+    return interval(a - b, sa - sb, part, 100)
+
+
+def with_weeks(table: Mapping) -> pd.DataFrame:
+    o, fx = table['offers'], table['fixtures']
+    out = o.copy()
+    for c in ('week', 'phase', 'league', 'day', 'home_favourite', 'fixture_key'):
+        out[c] = fx[c].to_numpy()[out.fi]
+    return out
+
+
+def part_a2(table: Mapping) -> dict:
+    o = with_weeks(table)
+    o = o.loc[o.mkt.eq('AH')]
+    sides = {'favourite': lambda f: pd.Series(np.where(f.side > 0, f.home_favourite, ~f.home_favourite), f.index).astype(bool),
+             'home': lambda f: f.side > 0, 'plus line': lambda f: f.line > 0}
+    sets = {'today (1.20-1.50)': o.loc[today_lines(o)], 'to 2.00': o.loc[today_lines(o, 2.)],
+            'quoted main line': o.loc[o.real.astype(bool)]}
+    weeks, out = phase_weeks(table['fixtures']), {}
+    for name, frame in sets.items():
+        out[name] = {}
+        for p in PHASES:
+            f = frame.loc[frame.phase.eq(p)]
+            entry = {'all': gap_stats(f, weeks[p])}
+            for label, rule in sides.items():
+                first = rule(f)
+                entry[label] = {'yes': gap_stats(f[first], weeks[p]), 'no': gap_stats(f[~first], weeks[p]),
+                                'difference': contrast(f, first, weeks[p])}
+            out[name][p] = entry
+    return out
+
+
+def rolling_gaps(picks: pd.DataFrame, size: int = LIVE_PICKS) -> dict:
+    v = 100 * ((1 - picks.lost) - picks.c_nl).to_numpy(float)
+    total = np.concatenate([[0], np.cumsum(v)])
+    gaps = (total[size:] - total[:-size]) / size
+    return {'windows': int(len(gaps)), 'independent_windows': len(v) // size, 'mean': float(gaps.mean()),
+            'low': float(np.quantile(gaps, .025)), 'high': float(np.quantile(gaps, .975)), 'max': float(gaps.max()),
+            'share_at_least_live': float((gaps >= LIVE_GAP).mean()), 'share_either_sign': float((np.abs(gaps) >= LIVE_GAP).mean())}
+
+
+def part_a3(chains: Mapping[str, pd.DataFrame], fixtures: pd.DataFrame) -> dict:
+    out = {}
+    for name, picks in chains.items():
+        s = picks.copy()
+        year = pd.to_datetime(s.day)
+        s['season'] = np.where(year.dt.month >= 7, year.dt.year, year.dt.year - 1)
+        whole = Weeks(fixtures.week)
+        out[name] = {'by_phase': {p: gap_stats(g, whole) for p, g in s.groupby('phase')},
+                     'by_season': {f'{k}/{(k + 1) % 100:02d}': gap_stats(g, whole) for k, g in s.groupby('season')},
+                     'by_league': {f'{k} | {p}': gap_stats(g, whole) for (k, p), g in s.groupby(['league', 'phase'])},
+                     'rolling': rolling_gaps(s.sort_values(['day', 'rank']))}
+        z = LIVE_GAP / 100 / math.sqrt(.789 * .211 / LIVE_PICKS)
+        out[name]['chance_if_calibrated'] = 1 - NormalDist().cdf(z)
+    return out
+
+
+def live_picks(name: str, domestic_before: bool = True) -> pd.DataFrame:
+    """Graded Asian handicap picks of a committed pick file: domestic kickoffs before 2 Dec 2026, all UCL/UEL."""
+    f = pd.read_csv(DATA_ROOT / 'performance' / 'price_edge_v27' / f'{name}_picks.csv', low_memory=False)
+    kick = pd.to_datetime(f.kickoff_utc, utc=True)
+    europe = f.league.isin(EUROPE)
+    f = f.loc[(~europe & (kick < LIVE_DOMESTIC_END)) | (europe & (kick >= EUROPE_START))].copy()
+    f = f.loc[f.market.astype(str).str.startswith('Asian Handicap ')]
+    f['profit_units'] = pd.to_numeric(f.unit_profit, errors='coerce')
+    f = f.loc[f.profit_units.notna()]
+    f['lost'] = (f.profit_units < -TOL).astype(int)
+    f['ret'] = f.profit_units
+    f['kick'] = pd.to_datetime(f.kickoff_utc, utc=True)
+    f['week'] = [f'{d.isocalendar().year}-W{d.isocalendar().week:02d}' for d in f.kick]
+    f['european'] = f.league.isin(EUROPE)
+    return f
+
+
+def part_a4(chains: Mapping[str, pd.DataFrame], table: Mapping) -> dict:
+    out = {}
+    for name, picks in chains.items():
+        out[name] = {}
+        for p, g in picks.groupby('phase'):
+            out[name][p] = {'picks': int(len(g)), 'auc': auc(g.c_nl, 1 - g.lost), 'perfect': perfect_auc(g.c_nl),
+                            'perfect_at_live_size': perfect_auc(g.c_nl, size=LIVE_PICKS),
+                            'rating_sd': 100 * float(g.c_nl.std()),
+                            'middle_90': [100 * float(g.c_nl.quantile(q)) for q in (.05, .95)]}
+    o = with_weeks(table)
+    o = o.loc[o.mkt.eq('AH') & (o.price > 1.20) & (o.price <= 2.)]
+    out['every offer, 1.20-2.00'] = {p: {'picks': int(len(g)), 'auc': auc(g.c_nl, 1 - g.lost), 'perfect': perfect_auc(g.c_nl, 100),
+                                         'rating_sd': 100 * float(g.c_nl.std())} for p, g in o.groupby('phase')}
+    live = live_picks('master_shortlist')
+    live = live.loc[~live.european]
+    rating = pd.to_numeric(live.ranking_no_loss_probability if 'ranking_no_loss_probability' in live else live.cagey_no_loss_probability, errors='coerce')
+    ok = rating.notna()
+    out['live before 2 Dec, domestic'] = {'picks': int(ok.sum()), 'auc': auc(rating[ok], 1 - live.lost[ok]),
+                                          'perfect': perfect_auc(rating[ok]), 'rating_sd': 100 * float(rating[ok].std())}
+    return out
+
+
+def log_loss(p, y) -> np.ndarray:
+    p = np.clip(np.asarray(p, float), 1e-12, 1 - 1e-12)
+    return -np.where(np.asarray(y, bool), np.log(p), np.log(1 - p))
+
+
+def part_a5(tables: Mapping, early: pd.DataFrame, late: pd.DataFrame) -> dict:
+    o, out = with_weeks(tables['P']), {}
+    weeks = phase_weeks(tables['P']['fixtures'])
+    sets = {'every eligible line': o.loc[today_lines(o) & o.close_nl.notna()], 'early master picks': early.loc[early.close_nl.notna()]}
+    for name, frame in sets.items():
+        out[name] = {}
+        for p, f in frame.groupby('phase'):
+            d = log_loss(f.c_nl, 1 - f.lost) - log_loss(f.close_nl, 1 - f.lost)
+            moved = 100 * (f.close_nl - f.c_nl)
+            fell = f.close_nl < .75
+            out[name][p] = {'offers': int(len(f)), 'log_loss_early': float(log_loss(f.c_nl, 1 - f.lost).mean()),
+                            'log_loss_close': float(log_loss(f.close_nl, 1 - f.lost).mean()),
+                            'cost': interval(*weeks[p].mean(f.week, d), 'a'), 'rating_change_mean': float(moved.mean()),
+                            'rating_change_sd': float(moved.std()), 'fell_below_safe_bar': 100 * float(fell.mean()),
+                            'lost_if_fell': 100 * float(f.lost[fell].mean()) if fell.any() else None,
+                            'lost_if_not': 100 * float(f.lost[~fell].mean()),
+                            'price_against_close': 100 * float((f.price * f.close_share - 1).mean()),
+                            'auc_early': auc(f.c_nl, 1 - f.lost), 'auc_close': auc(f.close_nl, 1 - f.lost)}
+    out['chain'] = {}
+    for p in PHASES:
+        a, b = early.loc[early.phase.eq(p)], late.loc[late.phase.eq(p)]
+        out['chain'][p] = {'early': loss_stats(a, weeks[p], day_frame(tables['P']['fixtures'], p), 'a'),
+                           'late': loss_stats(b, weeks[p], day_frame(tables['C']['fixtures'], p), 'a'),
+                           'difference': paired(a, b, weeks[p], 'a')}
+    return out
+
+
+def trace(cap: Mapping) -> dict:
+    """One archived domestic match, recomputed step by step and compared with the run's stored master row."""
+    import cagey_drift_check as cdc
+    import market_implied as mi
+    import narrow_margin as nm
+    import performance_tracking as pt
+    import price_edge_shortlist as v27
+    for f in reversed([x for x in cap['fixtures'] if x['scope'] == 'domestic' and 'D_pow2' in x['views']]):
+        folder = DATA_ROOT / 'performance' / 'snapshots' / f['snapshot']
+        master = pd.read_csv(folder / 'master_shortlist.csv', low_memory=False)
+        if 'new_master_decision' not in master:
+            continue
+        rows = [r for r in master.to_dict('records') if pt.fixture_key(r) == f['fixture_key']
+                and r['new_master_decision'] == 'SHORTLISTED' and str(r['market']).startswith('Asian Handicap ')
+                and r.get('new_master_tier') == 'safe' and 1.2 < float(r['offered_decimal_odds']) <= 1.5]
+        if not rows:
+            continue
+        pick = rows[0]
+        _, forecasts, _ = pt.load_snapshot(folder)
+        row = next(r for r in forecasts if pt.fixture_key(r) == f['fixture_key'])
+        pin = v27.pinnacle_quotes(row)
+        hda = pin['h2h'][:3]
+        corrected, raw = f['views']['D_pow2']
+        side, line = str(pick['handicap_side']), float(pick['handicap_line'])
+        si, j = 0 if side == 'home' else 1, int(round((line + 3) * 4))
+        mass = {k: v[0, si, j] for k, v in ladder_mass(np.asarray(corrected)[None]).items()}
+        rawmass = {k: v[0, si, j] for k, v in ladder_mass(np.asarray(raw)[None]).items()}
+        tail = lambda d, k: float(np.asarray(d)[np.abs(SUPPORT) >= k].sum())
+        nl = float(mass['win'] + mass['half_win'] + mass['push'])
+        return {'match': f"{f['home_team']} v {f['away_team']}", 'league': f['league'], 'kickoff': f['kickoff'],
+                'run': f['generated'], 'snapshot': f['snapshot'],
+                'quotes': {k: [x for x in v if not isinstance(x, str)] if v is not None else None for k, v in pin.items()
+                           if k in ('h2h', 'ou25', 'ah', 'totals')},
+                'margin_free_1x2_power': [float(x) for x in mi.devig_three_way(*hda, method='power')],
+                'overround_1x2': 100 * (sum(1 / x for x in hda) - 1),
+                'grid_2plus_3plus': [tail(raw, 2), tail(raw, 3)], 'corrected_2plus_3plus': [tail(corrected, 2), tail(corrected, 3)],
+                'grid_home_draw_away': [float(np.asarray(raw)[SUPPORT > 0].sum()), float(np.asarray(raw)[SUPPORT == 0].sum()), float(np.asarray(raw)[SUPPORT < 0].sum())],
+                'corrected_home_draw_away': [float(np.asarray(corrected)[SUPPORT > 0].sum()), float(np.asarray(corrected)[SUPPORT == 0].sum()), float(np.asarray(corrected)[SUPPORT < 0].sum())],
+                'bet': pick['market'], 'odds': float(pick['offered_decimal_odds']),
+                'settlement_corrected': {k: float(v) for k, v in mass.items()}, 'no_loss_grid': float(rawmass['win'] + rawmass['half_win'] + rawmass['push']),
+                'no_loss_recomputed': nl, 'no_loss_stored': float(pick['ranking_no_loss_probability']),
+                'difference': nl - float(pick['ranking_no_loss_probability']), 'rank': int(pick['new_master_rank'])}
+    raise ValueError('no archived match to trace')
+
+
+def stage_a(cache: Path, captures_path: Path, workers: int) -> dict:
+    tables = pickle.load(open(cache, 'rb'))
+    cap = pickle.load(open(captures_path, 'rb'))
+    runs = run_variants(cache, [('today', 'C', {}), ('to 2.00, no skips', 'C', {'high': 2., 'minus_split': True, 'home': None, 'drift': None, 'gap': None}),
+                                ('early', 'P', {'drift': None}), ('late', 'C', {'drift': None})], workers)
+    chains = {k: runs[k] for k in ('today', 'to 2.00, no skips')}
+    out = {'rule': RULE, 'coverage': tables['coverage'], 'captures': {k: v for k, v in cap.items() if k != 'fixtures'},
+           'trace': trace(cap), 'a1': part_a1(cap), 'ties': {**ties(cap), 'archived_nominations': tied_nominations()}, 'a2': part_a2(tables['C']),
+           'a3': part_a3(chains, tables['C']['fixtures']), 'a4': part_a4(chains, tables['C']),
+           'a5': part_a5(tables, runs['early'], runs['late'])}
+    write('results_a.json', out)
+    write_picks('picks_a5.csv.gz', {'early': runs['early'], 'late': runs['late']},
+                ['chain', 'phase', 'week', 'day', 'league', 'home_team', 'away_team', 'side', 'line', 'price', 'c_nl', 'close_nl', 'lost', 'ret'])
+    return out
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('stage', choices=('build', 'captures', 'a', 'b', 'c', 'd', 'e', 'check'))
+    parser.add_argument('--calfix', type=Path)
+    parser.add_argument('--cache', type=Path)
+    parser.add_argument('--captures', type=Path)
+    parser.add_argument('--workers', type=int, default=WORKERS)
+    args = parser.parse_args(argv)
+    if args.stage == 'build':
+        tables = build(args.calfix, args.workers)
+        pickle.dump(tables, open(args.cache, 'wb'), protocol=5)
+        print(json.dumps(tables['coverage'], indent=1))
+        return 0
+    if args.stage == 'captures':
+        print(json.dumps(captures(args.captures, args.workers), indent=1))
+        return 0
+    if args.stage == 'a':
+        stage_a(args.cache, args.captures, args.workers)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
