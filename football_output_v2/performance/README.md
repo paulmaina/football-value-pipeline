@@ -71,13 +71,13 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 315 | 6 | +0.00257 | +0.00014 to +0.00562 | under review (315 of 600 matches, 6 of 12 weeks) |
+| 317 | 6 | +0.00239 | +0.00003 to +0.00548 | under review (317 of 600 matches, 6 of 12 weeks) |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 86 | 3299 | 0 | 387 | 0 | 0 |
+| 87 | 3301 | 0 | 387 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -189,7 +189,7 @@ Whole-fixture 1X2 multiclass Brier (n=824): 0.5707
 | 2026-12-20T12:51:38.466015+00:00 | 23 | 16-2 | 69.6% | +13.8% |
 | 2026-12-21T16:38:19.232331+00:00 | 1 | 0-1 | 0.0% | -100.0% |
 | 2026-12-21T17:42:44.455175+00:00 | 4 | 4-0 | 100.0% | +39.0% |
-| 2026-12-22T11:37:25.398926+00:00 | 0 | 0-0 | — | — |
+| 2026-12-22T13:00:45.551327+00:00 | 0 | 0-0 | — | — |
 
 ## STRICT versus PROVISIONAL
 
