@@ -182,8 +182,13 @@ question: does the false-alarm rate still hold when the count runs across such c
   ratings; real weeks with each version's mean gap removed). The lines and factors stay as chosen.
 - **Two kinds of season:** one change at a random week from 5 to 35; and a change every five weeks, as between 28 November and
   22 December 2026, to a version drawn at random.
-- **Versions saved in this folder:** master and cagey list before and after the rules of 20 and 22 December, and the master with
-  C6S2 or C6 in A2's place. Lucky_Picks: today's rebuilt draws, and section 5's stand-in drawn from the earlier master.
+- **Versions:** the real earlier rules, rebuilt on the same offers and closing quotes by the tightening audit's code (saved in
+  `rules.csv.gz`). Master: today's; until 22 December (price-drift skip, places filled below 0.75); until 20 December (odds to
+  2.00, minus quarter and half lines too); until 15 December (no 0.75 floor for research fills); until 14 December (other markets
+  too). Cagey list: today's; until 20 December; until 14 December. Lucky_Picks: today's rebuilt draws, the audit's draws of the
+  rule until 22 December, and section 5's stand-in drawn from the master until 20 December.
 - **It holds** if every rate stays at or below 5%. If one does not, that line is raised to the smallest that does.
 - **Shown as well:** the four real seasons with the change made at every possible week, in both directions; and how often and how
   fast 5 extra losses per 100 are noticed when the count carries on, against restarting it at each change.
+- **Corrected before the full run:** the first text of this section named lists already saved here as the earlier rules. They
+  are today's rules at earlier quotes. A trial on 200 seasons had been run with them, and its result is not used.
