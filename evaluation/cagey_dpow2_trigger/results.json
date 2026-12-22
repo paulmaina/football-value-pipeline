@@ -1,0 +1,248 @@
+{
+ "rule": "evaluation/cagey_dpow2_trigger/rule.md",
+ "skipped": {
+  "no_prices": 146,
+  "fit_failed": 1
+ },
+ "log_loss": {
+  "development": {
+   "ah_all": {
+    "difference": -0.0009609274900270532,
+    "interval_95": [
+     -0.0014077593216574639,
+     -0.0004959135394711865
+    ],
+    "matches": 8132,
+    "weeks": 118
+   },
+   "ladder": {
+    "difference": -0.0009032026343089024,
+    "interval_95": [
+     -0.001469741236378586,
+     -0.00029102378255635545
+    ],
+    "matches": 8132,
+    "weeks": 118
+   }
+  },
+  "validation": {
+   "ah_all": {
+    "difference": -0.0013435744020470083,
+    "interval_95": [
+     -0.0026032751990903375,
+     -9.87884262994984e-05
+    ],
+    "matches": 1319,
+    "weeks": 22
+   },
+   "ladder": {
+    "difference": -0.001194728085898406,
+    "interval_95": [
+     -0.0027383406822087245,
+     0.00020579216516982012
+    ],
+    "matches": 1319,
+    "weeks": 22
+   }
+  },
+  "both": {
+   "ah_all": {
+    "difference": -0.001014330439657179,
+    "interval_95": [
+     -0.0014426933120536855,
+     -0.0006079052150517816
+    ],
+    "matches": 9451,
+    "weeks": 140
+   },
+   "ladder": {
+    "difference": -0.0009438884951327893,
+    "interval_95": [
+     -0.001483083378620822,
+     -0.000429465249797014
+    ],
+    "matches": 9451,
+    "weeks": 140
+   }
+  }
+ },
+ "lost_bets": {
+  "development": {
+   "D_pow2": {
+    "bets": 7232,
+    "lost": 1350,
+    "lost_per_100": 18.667035398230087,
+    "interval_95": [
+     17.694326396844403,
+     19.639827011897335
+    ],
+    "predicted_lost_per_100": 19.733749630591813
+   },
+   "D": {
+    "bets": 7156,
+    "lost": 1366,
+    "lost_per_100": 19.088876467300167,
+    "interval_95": [
+     18.087592672908915,
+     20.063206440008805
+    ],
+    "predicted_lost_per_100": 19.758227960621845
+   },
+   "difference": -0.42184106907008,
+   "difference_interval_95": [
+    -0.7658200260629262,
+    -0.09295065577158558
+   ],
+   "same_bet": 6716,
+   "matches": 8132
+  },
+  "validation": {
+   "D_pow2": {
+    "bets": 1189,
+    "lost": 238,
+    "lost_per_100": 20.016820857863753,
+    "interval_95": [
+     17.93377995569146,
+     22.011146415428648
+    ],
+    "predicted_lost_per_100": 19.546191026677885
+   },
+   "D": {
+    "bets": 1183,
+    "lost": 236,
+    "lost_per_100": 19.949281487743026,
+    "interval_95": [
+     17.65183586827863,
+     22.19697818997146
+    ],
+    "predicted_lost_per_100": 19.551339742121733
+   },
+   "difference": 0.06753937012072697,
+   "difference_interval_95": [
+    -0.7698017232239647,
+    0.8189581431589514
+   ],
+   "same_bet": 1113,
+   "matches": 1319
+  }
+ },
+ "saved_check": {
+  "development": {
+   "matches": 8132,
+   "difference": -0.0009609274893709624
+  },
+  "validation": {
+   "matches": 1319,
+   "difference": -0.0013435744013532939
+  }
+ },
+ "simulation": {
+  "trigger": {
+   "ah_all": {
+    "equal": {
+     "fires_percent": 19.085,
+     "runs": 20000
+    },
+    "past advantage": {
+     "fires_percent": 6.94,
+     "runs": 20000
+    },
+    "worse by its past advantage": {
+     "fires_percent": 43.59,
+     "runs": 20000
+    },
+    "worse by the live gap": {
+     "fires_percent": 88.095,
+     "runs": 20000
+    }
+   },
+   "ladder": {
+    "equal": {
+     "fires_percent": 20.76,
+     "runs": 20000
+    },
+    "past advantage": {
+     "fires_percent": 10.059999999999999,
+     "runs": 20000
+    },
+    "worse by its past advantage": {
+     "fires_percent": 36.625,
+     "runs": 20000
+    },
+    "worse by the live gap": {
+     "fires_percent": 74.035,
+     "runs": 20000
+    }
+   }
+  },
+  "consecutive": {
+   "ah_all": {
+    "equal": {
+     "fires_percent": 20.74074074074074,
+     "runs": 135
+    },
+    "past advantage": {
+     "fires_percent": 7.4074074074074066,
+     "runs": 135
+    }
+   },
+   "ladder": {
+    "equal": {
+     "fires_percent": 20.0,
+     "runs": 135
+    },
+    "past advantage": {
+     "fires_percent": 8.148148148148149,
+     "runs": 135
+    }
+   }
+  },
+  "review": {
+   "ah_all": {
+    "equal": {
+     "fires_percent": 3.3000000000000003,
+     "runs": 20000
+    },
+    "past advantage": {
+     "fires_percent": 0.16999999999999998,
+     "runs": 20000
+    },
+    "worse by its past advantage": {
+     "fires_percent": 29.69,
+     "runs": 20000
+    },
+    "worse by the live gap": {
+     "fires_percent": 95.6,
+     "runs": 20000
+    }
+   },
+   "ladder": {
+    "equal": {
+     "fires_percent": 3.49,
+     "runs": 20000
+    },
+    "past advantage": {
+     "fires_percent": 0.38999999999999996,
+     "runs": 20000
+    },
+    "worse by its past advantage": {
+     "fires_percent": 18.315,
+     "runs": 20000
+    },
+    "worse by the live gap": {
+     "fires_percent": 80.74,
+     "runs": 20000
+    }
+   }
+  }
+ },
+ "verdict": {
+  "checks": {
+   "D_pow2 better on AH all lines in both periods": true,
+   "safest-line lost bets not clearly worse in either period": true,
+   "fires 12% to 22% of the time, equal": true,
+   "fires 4% to 14% of the time, past advantage": true
+  },
+  "supported": true
+ }
+}
