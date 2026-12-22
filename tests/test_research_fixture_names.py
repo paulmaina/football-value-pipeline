@@ -19,11 +19,12 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import numpy as np
 import pandas as pd
 
 import evaluation_harness as eh
 import team_research as tr
-from football_value_pipeline_v2_standalone import LEAGUES
+from football_value_pipeline_v2_standalone import LEAGUES, DixonColesModel
 
 REPO = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((Path(__file__).with_name('fixtures') / 'frozen_forecast_row.json').read_text(encoding='utf-8'))
@@ -57,6 +58,16 @@ NEW = [  # added in team_research.HISTORY_ALIASES; the model reached them only b
     ('Ligue1', 'RC Strasbourg Alsace', 'Strasbourg'),
     ('PrimeiraLiga', 'Braga', 'Sp Braga'), ('PrimeiraLiga', 'CS Maritimo', 'Maritimo'),
     ('SerieA', 'Atalanta BC', 'Atalanta'),
+    # football-data.org's full names, used when the odds feed lists no fixture for the league (22 Dec 2026).
+    ('LaLiga', 'Levante UD', 'Levante'), ('LaLiga', 'RC Celta de Vigo', 'Celta'),
+    ('LaLiga', 'Rayo Vallecano de Madrid', 'Vallecano'), ('LaLiga', 'Real Betis Balompié', 'Betis'),
+    ('LaLiga', 'Real Sociedad de Fútbol', 'Sociedad'),
+    ('Ligue1', 'ES Troyes AC', 'Troyes'), ('Ligue1', 'OGC Nice', 'Nice'),
+    ('PrimeiraLiga', 'CF Estrela da Amadora', 'Estrela'), ('PrimeiraLiga', 'GD Estoril Praia', 'Estoril'),
+    ('SerieA', 'ACF Fiorentina', 'Fiorentina'), ('SerieA', 'Bologna FC 1909', 'Bologna'),
+    ('SerieA', 'Genoa CFC', 'Genoa'), ('SerieA', 'Parma Calcio 1913', 'Parma'), ('SerieA', 'SS Lazio', 'Lazio'),
+    ('SerieA', 'SSC Napoli', 'Napoli'), ('SerieA', 'US Lecce', 'Lecce'),
+    ('SerieA', 'US Sassuolo Calcio', 'Sassuolo'),
 ]
 
 
@@ -110,6 +121,17 @@ class HistoryTeamTest(unittest.TestCase):
         self.assertIsNone(tr.history_team('Hull City', training_teams('LaLiga'), 'EPL'))
         self.assertIsNone(tr.history_team('Manchester United', {'Man City', 'Liverpool'}, 'EPL'))
         self.assertIsNone(tr.history_team('Real Sociedad', {'Real Madrid', 'Betis'}, 'LaLiga'))
+
+    def test_the_model_and_the_research_never_disagree_on_the_club(self):
+        for league, fixture, training in REVIEWED + NEW:
+            with self.subTest(fixture=fixture):
+                model = DixonColesModel()
+                model.teams = sorted(training_teams(league))
+                model.team_to_idx = {team: i for i, team in enumerate(model.teams)}
+                model.attack = model.weakness = np.zeros(len(model.teams))
+                model.base = model.home_adv = model.rho = 0.
+                model.league_key = league
+                self.assertIn(model.resolve_team(fixture)[0], (training, None))
 
     def test_an_alias_for_another_league_does_not_apply(self):
         self.assertIsNone(tr.history_team('ADO Den Haag', {'Den Haag'}, 'EPL'))

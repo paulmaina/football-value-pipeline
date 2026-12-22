@@ -75,8 +75,9 @@ FRIENDLIES_KEPT = (LEGACY_VERSION, V2_VERSION, V3_VERSION)
 FRIENDLY_COMPETITIONS = frozenset({'esp.joan_gamper'})
 # Reviewed fixture -> training names that bbs_team_aliases.json and TEAM_ALIASES
 # don't cover; the model reaches these only through its fuzzy fallback, which the
-# research never uses. Every pair below was seen in live forecasts and is the
-# same club. Kept apart from bbs_team_aliases.json, which also decides the BBS
+# research never uses. Every pair below was seen in live forecasts, or is the club's
+# name in football-data.org, whose fixture list is the fallback (17 added 22 Dec 2026),
+# and is the same club. Kept apart from bbs_team_aliases.json, which also decides the BBS
 # statistics identity checks, so adding them leaves the model's goal rates alone.
 HISTORY_ALIASES = {
     'Bundesliga': {'1. FSV Mainz 05': 'Mainz', 'SV 07 Elversberg': 'Elversberg'},
@@ -84,13 +85,18 @@ HISTORY_ALIASES = {
                    'FC Twente Enschede': 'Twente', 'NEC Nijmegen': 'Nijmegen', 'PEC Zwolle': 'Zwolle',
                    'SBV Excelsior': 'Excelsior', 'SC Cambuur-Leeuwarden': 'Cambuur', 'Telstar 1963': 'Telstar',
                    'Willem II Tilburg': 'Willem II'},
-    'LaLiga': {'CA Osasuna': 'Osasuna', 'Deportivo Alavés': 'Alaves', 'Deportivo La Coruña': 'La Coruna'},
-    'Ligue1': {'Angers SCO': 'Angers', 'Lille OSC': 'Lille', 'Olympique Lyonnais': 'Lyon',
-               'Olympique de Marseille': 'Marseille', 'RC Strasbourg Alsace': 'Strasbourg',
-               'Racing Club de Lens': 'Lens'},
+    'LaLiga': {'CA Osasuna': 'Osasuna', 'Deportivo Alavés': 'Alaves', 'Deportivo La Coruña': 'La Coruna',
+               'Levante UD': 'Levante', 'RC Celta de Vigo': 'Celta', 'Rayo Vallecano de Madrid': 'Vallecano',
+               'Real Betis Balompié': 'Betis', 'Real Sociedad de Fútbol': 'Sociedad'},
+    'Ligue1': {'Angers SCO': 'Angers', 'ES Troyes AC': 'Troyes', 'Lille OSC': 'Lille', 'OGC Nice': 'Nice',
+               'Olympique Lyonnais': 'Lyon', 'Olympique de Marseille': 'Marseille',
+               'RC Strasbourg Alsace': 'Strasbourg', 'Racing Club de Lens': 'Lens'},
     'PrimeiraLiga': {'Braga': 'Sp Braga', 'CD Nacional': 'Nacional', 'CD Santa Clara': 'Santa Clara',
-                     'CS Maritimo': 'Maritimo', 'CS Marítimo': 'Maritimo', 'Sport Lisboa e Benfica': 'Benfica'},
-    'SerieA': {'Atalanta BC': 'Atalanta'},
+                     'CF Estrela da Amadora': 'Estrela', 'CS Maritimo': 'Maritimo', 'CS Marítimo': 'Maritimo',
+                     'GD Estoril Praia': 'Estoril', 'Sport Lisboa e Benfica': 'Benfica'},
+    'SerieA': {'ACF Fiorentina': 'Fiorentina', 'Atalanta BC': 'Atalanta', 'Bologna FC 1909': 'Bologna',
+               'Genoa CFC': 'Genoa', 'Parma Calcio 1913': 'Parma', 'SS Lazio': 'Lazio', 'SSC Napoli': 'Napoli',
+               'US Lecce': 'Lecce', 'US Sassuolo Calcio': 'Sassuolo'},
     # UCL live check, 22-23 Nov 2026: the fixture names against the UCL training names.
     'UCL': {'LASK': 'LASK Linz', 'Club Brugge': 'Club Brugge KV'},
 }
