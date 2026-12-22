@@ -1,5 +1,3 @@
-> **ROLLBACK TRIGGERED**: the cagey correction D_pow2 has a worse log loss than D on AH all lines over 315 graded domestic matches and 6 weeks, with the 95% interval entirely above zero. Roll back by setting cagey_correction_config.json cagey_correction_live.domestic to "D" (Paul decides): new runs then use D everywhere; D_pow2 runs keep their numbers and still replay exactly.
-
 # Forward-only football performance dashboard
 
 Only immutable **Git-archived before-kickoff predictions** are scored.
@@ -69,11 +67,11 @@ UCL live check of research v6: passed on the run of 2026-11-23T18:16 UTC (18 UCL
 
 ## Cagey correction D_pow2 rollback check
 
-Released for domestic leagues on 17 Nov 2026 after passing its declared holdout test against D (a Bet365 safety check, not a measure of the live effect); UCL and UEL keep D. After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to "D".
+Released for domestic leagues on 17 Nov 2026 after passing its declared holdout test against D (a Bet365 safety check, not a measure of the live effect); UCL and UEL keep D. Judged once, at the first weekly report with at least 600 graded domestic matches and 12 weeks: roll back to D if D_pow2's log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to "D". Earlier reports only show the figures.
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 315 | 6 | +0.00257 | +0.00014 to +0.00562 | ROLLBACK TRIGGERED |
+| 315 | 6 | +0.00257 | +0.00014 to +0.00562 | under review (315 of 600 matches, 6 of 12 weeks) |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 

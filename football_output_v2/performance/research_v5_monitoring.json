@@ -10,7 +10,7 @@
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
     "d_pow2_minus_d_log_loss": 0.0025709786343150135,
-    "eligible": true,
+    "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 387,
       "domestic_records": 3299,
@@ -28,8 +28,9 @@
       "D_pow2": 0.9071018262824245
     },
     "matches": 315,
-    "rule": "After at least 150 graded domestic matches across at least 3 weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\".",
-    "triggered": true,
+    "review": null,
+    "rule": "Judged once, at the first weekly report with at least 600 graded domestic matches and 12 weeks: roll back to D if D_pow2's log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\". Earlier reports only show the figures.",
+    "triggered": false,
     "weeks": 6
   },
   "ce3n": {

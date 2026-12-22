@@ -63373,7 +63373,7 @@
         "share": 0.9206349206349206,
         "status": "OK",
         "window_days": 7,
-        "window_end_utc": "2026-12-22T11:37:49.687947+00:00",
+        "window_end_utc": "2026-12-22T12:36:47.132799+00:00",
         "with_close": 116
       },
       "closing_odds": {
@@ -63408,7 +63408,7 @@
         "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
         "observations": 864,
         "rejected_files": [],
-        "reviewed_at_utc": "2026-12-22T11:37:49.687947+00:00",
+        "reviewed_at_utc": "2026-12-22T12:36:47.132799+00:00",
         "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
         "version": "local-closing-quotes-v4"
       },
@@ -63468,7 +63468,7 @@
           "with_close": 214
         },
         "message": "1288 of 2121 graded picks on the four lists have a real Pinnacle close (61%). 214 of 225 graded picks kicking off in the 7 days to 2026-12-22 have a real Pinnacle close (95%).",
-        "reviewed_at_utc": "2026-12-22T11:37:49.687947+00:00",
+        "reviewed_at_utc": "2026-12-22T12:36:47.132799+00:00",
         "status": "OK",
         "version": "clv-scoreboard-v2",
         "window_days": 7
@@ -63502,7 +63502,7 @@
       },
       "experiment_capture_counts": {},
       "forecast_freshness": {
-        "age_hours": 0.006746950277777778,
+        "age_hours": 0.9893705202777778,
         "generated_at_utc": "2026-12-22T11:37:25.398926+00:00",
         "status": "WITHIN_24_HOURS",
         "upcoming_fixture_count": 2
@@ -63516,7 +63516,7 @@
         "share": 1.0,
         "status": "OK",
         "window_days": 7,
-        "window_end_utc": "2026-12-22T11:37:49Z",
+        "window_end_utc": "2026-12-22T12:36:47Z",
         "windows": 4,
         "windows_detail": [
           {
@@ -63570,7 +63570,7 @@
         "unknown_kickoff_count": 0,
         "upcoming_kickoff_count": 2
       },
-      "reviewed_at_utc": "2026-12-22T11:37:49.687947+00:00",
+      "reviewed_at_utc": "2026-12-22T12:36:47.132799+00:00",
       "selection_policy_groups": {
         "48h-ah-price-edge-cagey-v28": {
           "brier": 0.221242,
@@ -63982,11 +63982,11 @@
           "current_source_health": {
             "added_matches": 0,
             "cache_hash_verified": true,
-            "checked_at_utc": "2026-12-22T11:36:57.556261+00:00",
+            "checked_at_utc": "2026-12-22T11:57:11.932321+00:00",
             "completed_matches": 108,
             "corrected_scores": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-            "download_age_hours": 0.014481023888888889,
+            "download_age_hours": 0.6597779105555556,
             "download_status": "VERIFIED_LIVE",
             "latest_completed_date": "2026-12-09",
             "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -64044,7 +64044,7 @@
               }
             },
             "status": "VERIFIED_WITHIN_24_HOURS",
-            "verified_at_utc": "2026-12-22T11:37:49.687947+00:00"
+            "verified_at_utc": "2026-12-22T12:36:47.132799+00:00"
           },
           "days_since_latest_result": 12,
           "diagnostics_sha256": "27646d6b0fe06eadb3b6a6d91cd18d71f2611fada18073002d2828ceb0d7eb9a",
