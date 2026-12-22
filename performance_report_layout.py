@@ -196,10 +196,10 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
                + ctx.earlier_sets['line'].removeprefix('Lucky multibet: ') if ctx.earlier_sets['sets'] else '')
     s.note(20, ctx.trebles['line'] + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
     book.define('lucky_trebles', s, 20, 1)
-    s.section(22, 'Picks skipped because the price moved against them', SPAN)
-    s.note(23, data.skipped_line(ctx.skipped, ctx.by_list['master']) + ' Every skipped offer: the Weekly sheet.', SPAN,
-           'info')
-    book.define('skipped_picks', s, 23, 1)
+    s.section(22, 'Picks whose price moved against them', SPAN)
+    s.note(23, data.drift_line(ctx.by_list)
+           + (' The picks skipped for it on 19-22 Dec 2026: the Weekly sheet.' if ctx.skipped else ''), SPAN, 'info')
+    book.define('drifted_picks', s, 23, 1)
     s.section(25, 'Reviews: how close each question is to an answer', SPAN)
     row = review_rows(s, ctx, 26) + 1
     s.note(row, 'These counts are the weekly review\'s own and can include picks from before tracking started here. '
@@ -324,7 +324,10 @@ def weekly_sheet(book: xb.Book, ctx: Context) -> None:
     row = trebles_table(s, ctx, row) + 2
     if ctx.earlier_sets['sets']:
         row = multibet_table(s, ctx, row) + 2
-    nav(s, skipped_table(s, ctx, row) + 2)
+    if ctx.skipped:
+        book.define('skipped_picks', s, row + 1, 1)
+        row = skipped_table(s, ctx, row) + 2
+    nav(s, row)
 
 
 def trebles_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
@@ -350,9 +353,9 @@ def trebles_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
 
 
 def skipped_table(sheet: xb.Sheet, ctx: Context, row: int) -> int:
-    """Every offer the price-drift skip left out, newest first, with how it did and whether it is the one its match is
-    counted by in the match-by-match comparison; the last row used."""
-    sheet.section(row, 'Picks skipped because the price moved against them', 10)
+    """Every offer the price-drift skip (19-22 Dec 2026) left out, newest first, with how it did and whether it is the
+    one its match is counted by in the match-by-match comparison; the last row used."""
+    sheet.section(row, 'Picks skipped because the price moved against them (19-22 Dec 2026, when that rule was on)', 10)
     sheet.note(row + 1, data.skipped_line(ctx.skipped, ctx.by_list['master']), 10)
     counted = {id(p) for p in data.skipped_matches(ctx.skipped, ctx.by_list['master'])[0]}
     picked = {p['fixture'] for p in ctx.by_list['master']}
@@ -580,11 +583,12 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                           '1.00.'),
         ('Lucky multibet', 'How Lucky sets drawn before the trebles are shown: all picks of a set on one 1-unit bet, '
                            'settled the same way, beside the same picks as singles at 1 unit each.'),
-        ('Skipped (price moved)', "A pick left out of the master, and so of Lucky_Picks, because Pinnacle's chance for "
-                                  'the bet fell by half a point or more (a point or more on 19-20 Dec 2026) between its earliest recorded '
-                                  'price and the run. '
-                                  'Its result shows whether the skip is paying off: "Return if bet" is what 1 unit on '
-                                  'it would have made.'),
+        ('Moved against', "Pinnacle's chance for the bet fell by half a point or more between its earliest recorded "
+                          'price and the run. Such picks stay on the lists since 22 Dec 2026; the Dashboard shows how '
+                          'they do beside the rest.'),
+        ('Skipped (price moved)', 'A pick left out of the master, and so of Lucky_Picks, on 19-22 Dec 2026, when a '
+                                  'price move against the bet (a point, then half a point) kept it off. "Return if '
+                                  'bet" is what 1 unit on it would have made.'),
         ('Match by match, offer by offer', 'Skipped picks are counted two ways. Match by match is the fair comparison: '
                                            'one pick per match on both sides, and a match the master still bet on '
                                            'another line is not counted as skipped. Offer by offer counts every '
@@ -616,8 +620,8 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                        'pick. Tier 2: the market view likes it. Tier 3: the research view brought it in. Fill (since '
                        'the trebles): under a 75% chance of no loss; drawn last. "Plus" and "other" are the line '
                        'groups.'),
-        ('Master tier', 'Safe: at least a 75% chance of no loss. Fill: added to complete the list. Risky fill: added '
-                        'with a lower chance.'),
+        ('Master tier', 'Safe: at least a 75% chance of no loss, the only tier since 22 Dec 2026: a short list stays '
+                        'short. Fill: added before then to complete the list. Risky fill: added with a lower chance.'),
         ('Heads-up', 'Facts collected before kickoff (rest, injuries, price moves): in favour, against, mixed, or '
                      'nothing either way. They never change a pick.'),
         ('Graded', 'The match is finished and its result is verified.'),

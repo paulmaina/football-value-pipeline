@@ -356,6 +356,16 @@ def switch_state(master_config: Path | str, research_config: Path | str,
     if 'research_fill' in master:  # the master's research-fill floor (since 15 Dec 2026; null: no floor)
         fill = master['research_fill']
         state['master_fill_floor'] = fill.get('min_market_no_loss') if isinstance(fill, dict) else None
+    # The two switches of 22 Dec 2026 are in the state only while they differ from their release (FEWER_LOSSES_RELEASE:
+    # the fill floor 0.75, the price-drift skip off), so the release line covers the release and a rollback, or a later
+    # change, is logged as a switch change by the first forecast run that finds it.
+    if 'fill_floor' in master:
+        floor = (master['fill_floor'] or {}).get('min_market_no_loss')
+        drift = (master.get('price_drift') or {}).get('max_points_against')
+        if floor != 0.75:
+            state['master_no_fill_below'] = 'off' if floor is None else floor
+        if drift is not None:
+            state['master_price_drift_skip'] = drift
     no_loss = research.get('no_loss')
     if isinstance(no_loss, dict):  # the research no-loss model's switch (since 8 Dec 2026; "C6S2", rolled back "C6")
         state['research_no_loss_domestic'] = no_loss.get('domestic')
@@ -384,6 +394,10 @@ SWITCH_NAMES = {
     'master_market_ratio': 'master_shortlist_config.json market_ratio (10 Asian handicap / 5 other picks)',
     'master_fill_floor': 'master_shortlist_config.json research_fill.min_market_no_loss (research may fill a master '
                             'slot only at or above this market no-loss; null: no floor)',
+    'master_no_fill_below': 'master_shortlist_config.json fill_floor.min_market_no_loss (no master place is filled '
+                            'below this market no-loss; released at 0.75)',
+    'master_price_drift_skip': 'master_shortlist_config.json price_drift.max_points_against (points a price may move '
+                               'against a nomination before the master skips it; off since 22 Dec 2026)',
     'research_config_version': 'research_config.json version',
     'research_no_loss_domestic': 'research_config.json no_loss.domestic (domestic research no-loss model)',
     'research_view': 'research_config.json research_view (the domestic research model every reader uses)',
@@ -487,6 +501,37 @@ def research_fill_release_event(log: Sequence[Mapping], summary: Mapping, when: 
                  RESEARCH_FILL_RELEASE, key='release:master research fill', source=source, when=when,
                  data={'decided': '2026-12-15', 'decision': 'direct policy change',
                        'rule': section.get('version'), 'min_market_no_loss': section.get('min_market_no_loss')})
+
+
+# No price-drift skip and no fill below 0.75 (Paul, 22 Dec 2026; docs/plan.md Decisions, "No price-drift skip, no fill
+# below 0.75"): logged once, by the first forecast run whose master summary records the fill floor (fill_floor). A
+# rollback of either is a switch change (switch_state).
+FEWER_LOSSES_RELEASE = ("Two changes for fewer lost bets. (1) The master no longer skips a nomination whose Pinnacle price "
+                        "drifted against the bet, and Lucky_Picks drops its own price-drift check (lucky-picks-v13: "
+                        "lucky-picks-v10 with nothing else changed; a locked set keeps its picks). (2) The master no "
+                        "longer fills places with picks below 0.75 market no-loss: a short list stays short. Paul's "
+                        "direct change of 22 Dec 2026 on the pipeline tightening audit (PR #374): on Pinnacle's closing "
+                        "prices the two together took 1.9 lost bets per 100 off the master on development (95% interval "
+                        "1.0 to 2.8) and 3.0 on validation (0.9 to 5.0). Every pick's price move stays recorded, and the "
+                        "weekly report grades picks that drifted 0.5+ points against beside the rest. Rolling back, "
+                        "each on its own: master_shortlist_config.json price_drift.max_points_against 0.5, fill_floor."
+                        'min_market_no_loss null, lucky_picks_config.json live "lucky-picks-v10".')
+
+
+def fewer_losses_release_event(log: Sequence[Mapping], summary: Mapping, when: Any = None,
+                               source: str = SOURCE_FORECAST) -> Optional[dict]:
+    """The release line of the two changes: written once, by the first forecast run whose master records the fill
+    floor."""
+    master = summary.get('master_shortlist') or {}
+    section, key = master.get('fill_floor'), 'release:master no fill below, no price-drift skip'
+    if not section or last(log, key) is not None:
+        return None
+    return event(RELEASE, 'master shortlist and Lucky_Picks: no price-drift skip, no fill below 0.75',
+                 'RELEASED (direct policy change)', FEWER_LOSSES_RELEASE, key=key, source=source, when=when,
+                 data={'decided': '2026-12-22', 'decision': 'direct policy change', 'rule': section.get('version'),
+                       'min_market_no_loss': section.get('min_market_no_loss'),
+                       'price_drift_skip': (master.get('price_drift') or {}).get('max_points_against'),
+                       'lucky_rule': (summary.get('lucky_picks') or {}).get('version')})
 
 
 # Rule changes of the live lists made by editing the live rules (Paul, 24 Nov 2026; docs/plan.md Phase 4d), keyed by
@@ -721,6 +766,10 @@ def switch_settings_text(state: Mapping) -> str:
     if 'master_fill_floor' in state:
         floor = state['master_fill_floor']
         text += f', master research-fill floor {"off" if floor is None else floor}'
+    if 'master_no_fill_below' in state:
+        text += f', master fill floor {state["master_no_fill_below"]}'
+    if 'master_price_drift_skip' in state:
+        text += f', master price-drift skip {state["master_price_drift_skip"]} point'
     return text
 
 
@@ -1002,6 +1051,9 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
     fill_release = research_fill_release_event(log, summary, when)
     if fill_release is not None:
         events.append(fill_release)
+    fewer_losses = fewer_losses_release_event(log, summary, when)
+    if fewer_losses is not None:
+        events.append(fewer_losses)
     rule_release = rule_release_event(log, summary, when)
     if rule_release is not None:
         events.append(rule_release)

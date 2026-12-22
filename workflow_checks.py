@@ -399,7 +399,8 @@ def _raw_check(raw):
                     home=master_shortlist.recorded_home_preference(live_info),  # home preference (19 Dec)
                     price_drift=master_shortlist.recorded_price_drift(live_info),  # price-drift skip (19 Dec)
                     research_gap=master_shortlist.recorded_research_gap(live_info),  # research-gap skip (20 Dec)
-                    odds_window=master_shortlist.recorded_odds_window(live_info))  # odds window (20 Dec)
+                    odds_window=master_shortlist.recorded_odds_window(live_info),  # odds window (20 Dec)
+                    fill_floor=master_shortlist.recorded_fill_floor(live_info))  # fill floor (22 Dec)
                 try:
                     previous_actual = pd.read_csv(master_path, low_memory=False)
                 except pd.errors.EmptyDataError:

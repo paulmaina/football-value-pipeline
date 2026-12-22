@@ -291,13 +291,12 @@ Missing past closes stay missing; none were backfilled or estimated.
 ## Line history (9 Dec 2026)
 
 A Pinnacle price recorder (`line_history.py`, `.github/workflows/line-history.yml`, `line_history_config.json`).
-Recording and reporting, and since 19 Dec 2026 the price-drift skip's input: its readers are the weekly report's
-"Price history" section and the master Heads-up's price movement, which the run freezes for every nominated offer
-before the master is chosen. From those frozen figures the master skips a nomination whose Pinnacle price drifted
-against the bet by half a point or more since its recorded opening (a point or more on 19-20 Dec 2026;
-`master_shortlist_config.json` `price_drift`), and Lucky_Picks a pick that drifted a point or more (`lucky-picks-v9`;
-docs/plan.md Decisions, "Safety changes" and "Research-gap skip and a half-point price-drift skip"). Nothing else that decides a forecast, list, rank, label or
-grade reads it.
+Recording and reporting only: its readers are the weekly report's "Price history" section and the master Heads-up's
+price movement, which the run freezes for every nominated offer before the master is chosen. Each pick's price move is
+recorded, and the weekly report grades the picks that drifted 0.5+ points against the bet beside the rest. From 19 to
+22 Dec 2026 the master and Lucky_Picks also skipped such picks; both skips are off (`master_shortlist_config.json`
+`price_drift`, `lucky-picks-v13`; docs/plan.md Decisions, "No price-drift skip, no fill below 0.75"). Nothing that
+decides a forecast, list, rank, label or grade reads it.
 
 **One run.** One kit board request through the router (`OddsProviderRouter.kit_board`: pinnapi, then pinnodds; never
 The Odds API), with the same daily counts, Retry-After blocks, empty-answer rule and switches as every other routed

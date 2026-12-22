@@ -139,7 +139,7 @@ class LuckyCapTest(unittest.TestCase):
 
     def test_v10_is_v9_with_the_window(self):
         # live 20 Dec 2026 until lucky-picks-v11 (research-confirmed picks first) the same day
-        self.assertEqual(lp.tiered_versions(self.config)[-4:-2], [V9, V10])
+        self.assertEqual(lp.tiered_versions(self.config)[-5:-3], [V9, V10])
         self.assertTrue(lp.in_sets(V10, self.config))
         self.assertEqual(ls.set_version({**self.config, 'live': V10}), V10)
         v9, v10 = (copy.deepcopy(lp.tiered_config(self.config, rule)['tiers']) for rule in (V9, V10))

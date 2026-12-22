@@ -146,6 +146,7 @@ class MasterFiles:
         # follows the current switch.
         info = summary.get('master_shortlist')
         self.previous_era = ms.is_previous_live(info) or (not info and ms.configured_live() == ms.LIVE_PREVIOUS)
+        self.fill_floor = ms.recorded_fill_floor(info)  # the fill floor (22 Dec 2026); None: the run filled below it
         self.new_all = live if new_schema else _csv(base / PREVIOUS_FILE) if base else None
         import lucky_picks
         self.lucky = _csv(base / lucky_picks.FILE) if base else None  # frozen with the run; never redrawn here
@@ -421,8 +422,10 @@ def readable_master_tab(book: xb.Book, files: MasterFiles, run: str) -> None:
     import master_readable as mrd
     s = book.sheet(MASTER_TAB, xb.NAVY)
     s.title('Master shortlist: the live list (previous master), best first',
-            f'Run {run}. Master rule master-new-fill-rule-v4: safe (market no-loss ≥75%), fill, then risky fill; '
-            'Pinnacle prices only; the research view only labels and flags. The only master list since 28 Nov 2026 '
+            f'Run {run}. Master rule master-new-fill-rule-v4: '
+            + ('safe (market no-loss ≥75%), fill, then risky fill; ' if files.fill_floor is None else
+               f'every pick has a market no-loss of at least {files.fill_floor:.0%}, and a short list stays short; ')
+            + 'Pinnacle prices only; the research view only labels and flags. The only master list since 28 Nov 2026 '
             '(no shadow list). Times in UTC. Re-check every price at Pinnacle before betting. Full columns: '
             'raw/master_shortlist.csv; full detail of the disputed picks: the report\'s "For inspection" section.',
             span=12)
@@ -603,7 +606,7 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
              f"{'' if order else ' first'}, with some randomness")
     if safety:  # lucky-picks-v9 (safety changes, 19 Dec 2026)
         title = (f"Lucky_Picks: up to {wanted} picks in {-(-wanted // int(safety['bet_legs']))} random trebles, "
-                 'research-backed first, no drifting prices')
+                 'research-backed first' + ('' if safety[lucky_picks.DRIFT] is None else ', no drifting prices'))
     if drawn < wanted:
         title += f' (only {drawn} qualifying pick{"" if drawn == 1 else "s"} in this run)'
     name = (lambda tier: f'Tier {lucky_picks.TIERS.index(tier) + 1} "{tier}"') if order else (lambda tier: f'"{tier}"')
@@ -622,8 +625,10 @@ def lucky_tiers_text(files: MasterFiles, config: Mapping) -> Tuple[str, str]:
                f'a master under {wanted} picks is topped up from the cagey tier and research list'
                + ('' if floor is None else f', a research-list pick only with a market no-loss of at least {floor:.0%}')))
     if safety:
-        text += (f". Since 19 Dec 2026: a pick whose Pinnacle price drifted against it by "
-                 f"{float(safety['max_price_move_against']):g} point or more since it opened is left out; "
+        limit = safety[lucky_picks.DRIFT]  # None under lucky-picks-v13: no price-drift check
+        text += ('. Since 19 Dec 2026: ' + ('' if limit is None else
+                 f'a pick whose Pinnacle price drifted against it by {float(limit):g} point or more since it opened is '
+                 'left out; ') +
                  f"\"{lucky_picks.FILL}\" (score below {float(safety['min_safe_score']):.0%}, whatever research says) is "
                  f"drawn last and, of the rest, \"{lucky_picks.RESEARCH_BACKED}\" (research and the cagey tier agree) "
                  "first; the picks are dealt at random into bets of "

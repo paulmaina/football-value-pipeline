@@ -46,11 +46,11 @@ Each area's detail is in `.claude/rules/`. Claude Code loads a file there when i
   - A correction is never applied to a grid it was not fitted on; D_pow2's correction is never applied to another grid.
   - Rolling back is setting the switch to "D", never reverting the release.
 - **Master shortlist, Heads-up, dormant strong master** (`master_*.py`): `.claude/rules/master-shortlist.md`.
-  - Up to 15 picks, fewer when fewer qualify, never filled from other markets.
-  - The master's picks, ranks, tiers, labels and grading never read the Heads-up, except the price movement it freezes for the price-drift skip. The Lucky_Picks draw does read it: `xi_value` and `referee` in a pick's favour raise its weight. A fact that clears its bar is a candidate rule through the release gate, never applied automatically.
+  - Up to 15 picks, fewer when fewer qualify, never filled from other markets, nor below 0.75 market no-loss (22 Dec 2026).
+  - The master's picks, ranks, tiers, labels and grading never read the Heads-up (the price-drift skip, off since 22 Dec 2026, read the price movement it freezes). The Lucky_Picks draw does read it: `xi_value` and `referee` in a pick's favour raise its weight. A fact that clears its bar is a candidate rule through the release gate, never applied automatically.
   - The skipped-picks report never counts a bet the master picked in any run. `master_strong_check.py` is locked and never reads the holdout.
 - **Lucky_Picks** (`lucky_*.py`): `.claude/rules/lucky-picks.md`.
-  - Drawn from the master shortlist only, never topped up from the cagey tier or research list; picks whose price drifted against them by 1+ point are never drawn.
+  - Drawn from the master shortlist only, never topped up from the cagey tier or research list. A price move against a pick no longer keeps it out (22 Dec 2026); it stays recorded.
   - Once a set is locked, an invalid pick is flagged and never replaced. Research never moves the score. The all-history table never triggers the plus-line review.
 - **Reports, workbooks, grading and alerts** (`performance_*.py`, `readable_views.py`, `workflow_checks.py`, `pipeline_health.py`): `.claude/rules/reports-and-grading.md`.
   - The repository is public: the committed workbook never holds a placed bet.

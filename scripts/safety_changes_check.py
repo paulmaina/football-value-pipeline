@@ -4,7 +4,7 @@ Every archived run with the Asian-handicap-only master (14 Dec 2026 on) whose ru
 selected again from its archived master file (every offer either list nominated, with the group, market no-loss and
 chance of profit the master ranked by): first as it ran (its own home preference, if it recorded one), which must give
 the run's own picks and ranks (the check of the method), then with the price-drift skip
-(master_shortlist_config.json price_drift, 1 point): each nominated offer's price move comes from the run's own frozen
+(as released, 1 point): each nominated offer's price move comes from the run's own frozen
 inputs (master_heads_up.price_move: the line history's opening price, else the earliest archived snapshot), so nothing
 is read that the run did not have. Per run: offers withdrawn, picks that changed, and the master's size.
 
@@ -35,6 +35,7 @@ import master_shortlist as ms  # noqa: E402
 
 SNAPSHOTS = ROOT / 'football_output_v2' / 'performance' / 'snapshots'
 V8, V9 = 'lucky-picks-v8', 'lucky-picks-v9'
+LIMIT = 1.0  # the price-drift skip this PR released (0.5 point from 20 Dec 2026, off since 22 Dec 2026)
 
 
 def runs():
@@ -88,7 +89,7 @@ def as_frame(rows: list, columns) -> pd.DataFrame:
 
 
 def main(output: Path) -> None:
-    limit = ms.price_drift_limit()
+    limit = LIMIT
     config = lucky_picks.load_config()
     safety = lucky_picks.tiered_config(config, V9)['tiers']
     per_run, mismatches = [], []

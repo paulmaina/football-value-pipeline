@@ -310,8 +310,8 @@ class WiringTests(ScoreboardCase):
 
     def test_nothing_that_decides_imports_the_scoreboard(self):
         """Reporting only: the weekly review, its A2, Lucky tier and home-against-away sections (research_a2_review,
-        lucky_review, home_away_review, which only it may import; home_away_review also reads lucky_review's graded
-        figures) and pipeline_health are its only importers."""
+        lucky_review, home_away_review, which only it may import; home_away_review and price_drift_review, two of its
+        sections, also read lucky_review's graded figures) and pipeline_health are its only importers."""
         importers = {'clv_scoreboard': set(), 'research_a2_review': set(), 'lucky_review': set(),
                      'home_away_review': set()}
         for path in REPO.glob('*.py'):
@@ -326,7 +326,8 @@ class WiringTests(ScoreboardCase):
                          {'price_edge_tracking.py', 'pipeline_health.py', 'research_a2_review.py',
                           'lucky_review.py', 'home_away_review.py'})
         self.assertEqual(importers['research_a2_review'], {'price_edge_tracking.py'})
-        self.assertEqual(importers['lucky_review'], {'price_edge_tracking.py', 'home_away_review.py'})
+        self.assertEqual(importers['lucky_review'],
+                         {'price_edge_tracking.py', 'home_away_review.py', 'price_drift_review.py'})
         self.assertEqual(importers['home_away_review'], {'price_edge_tracking.py'})
 
 

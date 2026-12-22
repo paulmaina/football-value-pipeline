@@ -46,11 +46,15 @@ def checker():
     return module
 
 
-def synthetic_rows():  # Home_0: research no-loss above the strong master's 0.70 gate (since 24 Nov 2026)
+def synthetic_rows(safe=False):
+    # Home_0: research no-loss above the strong master's 0.70 gate (since 24 Nov 2026). safe: Home_1 also has a line at
+    # 0.75+ market no-loss, so a run under the fill floor (22 Dec 2026) has a master pick.
     return [fx.forecast(0, rates=(2.4, 0.6), h2h=(1.40, 4.9, 8.0), ou25=(1.80, 2.05),
                         ah=((-1.0, 1.85, 2.02), (0.5, 1.17, 5.2), (1.0, 1.08, 8.5))),
             fx.forecast(1, rates=(1.2, 1.3), h2h=(2.6, 3.3, 2.8), ou25=(2.10, 1.78), ah=((0.0, 1.95, 1.95),
-                                                                                         (0.5, 1.48, 2.7))),
+                                                                                         (0.5, 1.48, 2.7),
+                                                                                         *(((1.0, 1.22, 4.6),) if safe
+                                                                                           else ()))),
             fx.forecast(2, ou25=None),
             fx.forecast(3, kickoff=fx.LATER_KICKOFF, research=False)]
 
@@ -70,7 +74,7 @@ class SyntheticRunCase(OfflineQuotePolicyTestCase):
         cls.raw, cls.out = root / 'raw', root / 'readable'
         import quote_policy
         with mock.patch.object(quote_policy, 'CONFIG', REPO / 'shortlist_quote_policy.json'):
-            fx.bundle(cls.raw, synthetic_rows(), past=cls.PAST)
+            fx.bundle(cls.raw, synthetic_rows(safe=not cls.PAST), past=cls.PAST)
             format_bundle(cls.raw, cls.out)
         cls.csv = pd.read_csv(cls.out / 'EPL_predictions_readable.csv', dtype=str, keep_default_na=False,
                               encoding='utf-8-sig')

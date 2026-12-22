@@ -54,6 +54,8 @@ CAP_REASON = 'offered odds above the 1.50 cap (replay)'
 PAYOUT = {'WON': lambda o: o - 1, 'HALF_WON': lambda o: (o - 1) / 2, 'REFUNDED': lambda o: 0.0,
           'HALF_LOST': lambda o: -0.5, 'LOST': lambda o: -1.0}
 NINE = 9
+# As live at this PR: the price-drift skip (off since 22 Dec 2026) and the Lucky rule with the cap.
+DRIFT, LIVE = 0.5, 'lucky-picks-v10'
 
 
 def evidence() -> dict:
@@ -181,9 +183,9 @@ def as_frame(rows: list, columns) -> pd.DataFrame:
 def main(output: Path) -> None:
     gap_points = getattr(ms, 'research_gap_points', lambda: None)
     recorded_gap = getattr(ms, 'recorded_research_gap', lambda info: None)
-    drift_now, gap_now, home_now = ms.price_drift_limit(), gap_points(), ms.home_preference()
+    drift_now, gap_now, home_now = DRIFT, gap_points(), ms.home_preference()
     config = lucky_picks.load_config()
-    live = config['live']
+    live = LIVE
     per_run, mismatches = [], []
     for folder, meta, summary, frame in runs():
         inputs = master_heads_up.recorded(summary)

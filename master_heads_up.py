@@ -500,7 +500,7 @@ def price_move(row: Mapping, inputs: Optional[Mapping]) -> Optional[float]:
     opening, else the earliest archived snapshot) to this run's selection, from the run's frozen inputs: negative when
     the price drifted against the bet, positive when it moved towards it; None when either price is missing. The same
     figure as heads_up_price_move_points, for every offer either list nominated (the inputs hold them all), so the
-    master's and Lucky_Picks' price-drift skip (since 19 Dec 2026) can read it before a pick is chosen."""
+    master's price-drift skip (on from 19 to 22 Dec 2026) could read it before a pick was chosen."""
     offer = ((inputs or {}).get('offers') or {}).get(offer_key(row)) or {}
     now, then = _number(offer.get('selection_fair')), _number(offer.get('earliest_fair'))
     return None if now is None or then is None else 100 * (now - then)

@@ -8,9 +8,12 @@ study. Two lists, Asian handicap picks only:
   master   performance/price_edge_v27/master_shortlist_picks.csv   (the live master's graded picks)
   lucky    performance/price_edge_v27/lucky_picks_picks.csv
 
-Beside them, the picks the price-drift skip left out (since 19 Dec 2026), graded by the review the same way:
+Beside them, the picks the price-drift skip left out while it was on (19-22 Dec 2026), graded by the review the same way:
 
   skipped  performance/price_edge_v27/master_drift_skipped_picks.csv   (price_drift_review.py)
+
+Since 22 Dec 2026 no pick is skipped for its price move; drift_line shows how the picks that drifted 0.5+ points against
+the bet do beside the rest (price_drift_review.watch_group).
 
 Lucky_Picks are bet as trebles since 19 Dec 2026 (lucky-picks-v9): the workbook shows each treble from the review's
 Lucky section (lucky_multibet.bets); sets drawn before then stay readable as one multibet each.
@@ -272,7 +275,9 @@ def picks(root: Path, which: str, start: Optional[datetime], closes: Optional[di
     """One display record per graded-file row of a list that the workbook shows (or of the skipped picks, SKIPPED), in
     kickoff order."""
     from asian_handicap import parse_label
+    from price_drift_review import move, watch_group, watch_settings
     closes = pick_closes(root) if closes is None else closes
+    watch = watch_settings()
     columns = (('lucky_score', 'ranking_no_loss_probability') if which == 'lucky' else
                ('ranking_no_loss_probability', 'master_no_loss_probability'))
     out = []
@@ -294,10 +299,10 @@ def picks(root: Path, which: str, start: Optional[datetime], closes: Optional[di
             'heads_up': _text(row.get('heads_up_direction')), 'score': _text(row.get('final_score'), '') or None,
             'status': status if profit is not None else 'NOT_GRADED' if status in RESULTS else status, 'profit': profit,
             'raw_clv': NOT_GRADED.lower() if profit is None else closes.get((which, *offer), TOTALS_ONLY),
-            # The price-drift skip (since 19 Dec 2026): the offer's move in points (negative: against the bet) and
-            # whether its run made the master under the skip.
-            'move': xb.number(row.get('new_master_price_move_points')),
-            'under_skip': xb.number(row.get('new_master_price_drift_limit')) is not None})
+            # The offer's price move in points (negative: against the bet), whether its run made the master under the
+            # price-drift skip (19-22 Dec 2026), and its group in the review of drifted picks since then.
+            'move': move(row), 'under_skip': xb.number(row.get('new_master_price_drift_limit')) is not None,
+            'drift_group': watch_group(row, watch)})
     return sorted(out, key=lambda p: (p['fixture'][3] or '9999', p['match'], p['bet']))
 
 
@@ -457,7 +462,24 @@ def bet_legs(entry: Mapping) -> str:
     return '\n'.join(out) or 'not recorded'
 
 
-# --- the price-drift skip -------------------------------------------------------------------------------------------
+# --- price moves ----------------------------------------------------------------------------------------------------
+
+def drift_line(by_list: Mapping[str, Sequence[dict]]) -> str:
+    """How the picks that drifted against the bet do beside the rest, per list (runs since the skip was switched off)."""
+    from price_drift_review import DRIFTED, REST, watch_settings
+    points = watch_settings()['min_points_against']
+    text = 'Since 22 Dec 2026 a price move against a pick no longer keeps it off a list.'
+    for which in LISTS:
+        groups = {g: [p for p in by_list.get(which) or [] if p['drift_group'] == g] for g in (DRIFTED, REST)}
+        if not any(groups.values()):
+            text += f' {NAMES[which]}: no pick since then yet.'
+            continue
+        text += (f' {NAMES[which]}, moved {points:g}+ points against: {_summary(stats(groups[DRIFTED]), "pick")}. '
+                 f'{NAMES[which]}, the rest: {_summary(stats(groups[REST]), "pick")}.')
+    return text
+
+
+# --- the price-drift skip (19-22 Dec 2026) ----------------------------------------------------------------------------
 
 def skipped(root: Path, start: Optional[datetime]) -> List[dict]:
     """The picks the price-drift skip left out (price_drift_review.py) that the workbook's period covers, as display

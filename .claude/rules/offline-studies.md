@@ -31,6 +31,7 @@ paths:
   - "scripts/a2_beyond_market.py"
   - "scripts/mismatch_tightness.py"
   - "scripts/heads_up_predictive.py"
+  - "scripts/pipeline_tightening.py"
   - "scripts/cagey_refit_walk_forward.py"
   - "scripts/cagey_drift_check.py"
   - "scripts/cagey_margin_sharpen_study.py"
@@ -51,6 +52,7 @@ paths:
   - "tests/test_a2_beyond_market.py"
   - "tests/test_mismatch_tightness.py"
   - "tests/test_heads_up_predictive.py"
+  - "tests/test_pipeline_tightening.py"
   - "tests/test_cagey_refit_walk_forward.py"
   - "tests/test_cagey_drift_check.py"
   - "tests/test_cagey_margin_sharpen.py"
@@ -70,6 +72,7 @@ paths:
 - `scripts/a2_beyond_market.py`: offline study (15 Dec 2026): does A2 add information beyond the cagey tier or Pinnacle margin-free? No-loss outcome on logit(market view) + logit(A2) over AH events, nine domestic leagues, fitted on development, scored on validation, and on the picks the master would make (rule `evaluation/a2_beyond_market/rule.md`, report beside it): A2's weight is clear of zero in neither period, so no blend is proposed for ranking master picks. Input: the build of `scripts/research_calibration_fix.py`. Nothing live reads it.
 - `scripts/mismatch_tightness.py`: offline mismatch tightness study (14 Dec 2026): Pinnacle's closing main AH line by mismatch band and line, priced cover against actual, ROI for the side the miss favours in (1.20, 2.00], cagey overlap (rule `evaluation/mismatch_tightness/rule.md`, report beside it): 80%+ home favourites covered less on development only; no group's ROI clears zero, so nothing is proposed. Nothing live reads it.
 - `scripts/heads_up_predictive.py`: offline Heads-up study (15 Dec 2026): do the flags predict no-loss beyond the cagey probability, on graded master picks before 2 Dec 2026 (rule and report in `evaluation/heads_up_predictive/`): no component clears the rule, stakes and absences untestable. Nothing live reads it.
+- `scripts/pipeline_tightening.py`: offline pipeline tightening audit (22 Dec 2026, PR #374): the live chain (both lists, the master, Lucky_Picks) rebuilt on development and validation for the nine domestic leagues at Pinnacle's closing prices, asking where it could lose fewer bets (rule `evaluation/pipeline_tightening/rule.md`, report beside it; holdouts closed, no declaration). Found: the market rating is sound; the price-drift skip and the fill below 0.75 cost bets (both removed on 22 Dec 2026, plan Decisions, "No price-drift skip, no fill below 0.75"); Lucky by rating alone loses fewer, but Paul kept v10's draw; the 1.20 floor costs about 1.3 per 100 and trebles lose more often than doubles, both kept; the research-gap skip, home preference, 1.50 cap and research-fill floor change nothing measurable; UCL/UEL left alone until about 300 graded matches; full-ladder ratings (J1, J2) too small to show in one holdout, so January is prices only (plan open item 20). Lines off the main one are priced from the main quotes. Input: the build of `scripts/research_calibration_fix.py`. Nothing live reads it.
 - `ah_blend.py`, `scripts/ah_blend_report.py`: offline AH blend study (plan Phase 7, 30 Nov 2026): the cagey tier (D_pow2) and research (C6) pooled on the goal margin, p ∝ p_cagey^w1 · p_research^w2, every AH line, 1X2 and double chance priced from that one distribution. Not live, not a harness candidate. Result in `evaluation/ah_blend/`: the research weight is never clearly above zero and adds nothing beyond the cagey tier; holdout not scored. The training set comes from a locked harness pass (`evaluation_harness.master_inputs` stores D_pow2's margins only when `evaluate_league` is asked for it).
 - `scripts/cagey_refit_walk_forward.py`: offline walk-forward refit of the cagey correction (plan Phase 3d, 30 Nov 2026): D_pow2's form refitted monthly on an expanding (R1) or two-season (R2) window, both holdouts excluded. Neither beat the current correction (`evaluation/cagey_refit/`); nothing live reads it.
 - `scripts/cagey_drift_check.py`: the cagey correction drift check (plan Phase 3f, 9 Dec 2026), report only. It checks the live correction after its fit window on Pinnacle close (1 Jul 2025 – 15 Jan 2026), Bet365 margin-free close (16 Jan – 10 Oct 2026) and the live correction monitoring (domestic 3 Nov – 1 Dec 2026), against the rule fixed in `evaluation/cagey_drift/rule.md`. Result: NO CLEAR DRIFT (`evaluation/cagey_drift/`); nothing live reads it. **The cagey refit forward holdout** (domestic matches from 10 Dec 2026, priced from live Pinnacle; ledger `evaluation/cagey_refit_forward_holdout_ledger.json`, empty) is locked: nothing before a refit declaration reads it.
