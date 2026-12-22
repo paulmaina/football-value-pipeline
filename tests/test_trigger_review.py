@@ -79,6 +79,23 @@ class TriggerReview(unittest.TestCase):
             self.assertLessEqual(max(found['false_alarm_percent'].values()), 5)
             self.assertFalse(any(x['fires'] for x in found['history'].values()))
 
+    def test_the_alarms_hold_when_the_count_runs_across_rule_changes(self):
+        saved = json.loads((tr.OUT / 'results_carry.json').read_text(encoding='utf-8'))
+        for name, line in (('master', 2.4), ('lucky', 2.5), ('cagey', 3.05)):       # the lines the report gives
+            found = saved[name]
+            self.assertEqual(found['line'], line)
+            self.assertGreaterEqual(found['line'], found['line_needed'])
+            for season in found['seasons'].values():
+                for rates in season['false_alarm_percent'].values():
+                    self.assertLessEqual(rates[f'line {line:.2f}'], 5)
+            self.assertFalse(any(x['fires'] for x in found['today_quiet'].values()))
+        self.assertEqual({k: len(v) for k, v in tr.rule_versions().items()}, {'master': 5, 'lucky': 3, 'cagey': 3})
+
+    def test_lost_that_fire_is_the_smallest_number_above_the_line(self):
+        rows = pd.DataFrame({'p_market': np.full(10, .2)})
+        found = tr.lost_that_fire(rows, 100, 1.21, 2.)          # 20 predicted, one standard error is 4.4
+        self.assertEqual((round(found['predicted'], 9), found['lost']), (20, 29))
+
 
 if __name__ == '__main__':
     unittest.main()

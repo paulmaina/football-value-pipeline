@@ -1,6 +1,6 @@
 # Trigger and report review
 
-22 December 2026. Report only: nothing live was changed, no locked match was scored, no declaration was written, and nothing here is built until Paul chooses. The questions and pass rules were committed before any figure was computed ([rule.md](rule.md)); what changed after that is listed in section 7.
+22 December 2026, updated the same day with Paul's decisions (section 6). Report only: nothing live was changed, no locked match was scored and no declaration was written. The questions and pass rules were committed before any figure was computed ([rule.md](rule.md)); what changed after that is listed in section 7.
 
 - **Lost** means a bet whose net settlement is below zero. A refund is not a loss.
 - **Per 100** means per 100 picks. Ranges in brackets are 95% intervals from resampling whole weeks.
@@ -34,8 +34,13 @@ Don't plan on that lasting. Over past seasons the master lost 17.6 per 100 again
 
 ### What to change first
 
-1. **Add an alarm for lost picks**, one for the master and one for Lucky (section 3, rules 1 and 2). In the simulated seasons it noticed 5 extra losses per 100 after about 9 to 11 weeks, and 10 extra after about 4. It would have stayed quiet in all four past seasons.
-2. **Fix the Europa League results loader before 18 February.** From the first knockout match its own check fails. About ten days later Europa League forecasts stop.
+1. **Add an alarm for lost picks**, one for the master and one for Lucky (section 3, rules 1 and 2). In the simulated seasons it noticed 5 extra losses per 100 after about 10 to 12 weeks, and 10 extra after about 4. It would have stayed quiet in all four past seasons.
+2. **Fix both European results loaders before 27 January.** They aren't ready for the knockout rounds:
+   - Europa League: from the first knockout match on 18 February its own check fails. About ten days later its forecasts stop.
+   - The same fault holds back the Champions League's research ratings from 22 February, because both competitions share one refit.
+   - Champions League: one unplayed match without team names would reject the whole season's results. That is possible once the league phase ends on 27 January.
+
+Both fixes are in PR #382, waiting for your review.
 
 ### The verdicts
 
@@ -115,28 +120,33 @@ Count lost picks, and compare them with the number the ratings predicted.
 - **Predicted chance to lose:** `p = 1 − ranking_no_loss_probability`, which both `master_shortlist_picks.csv` and `lucky_picks_picks.csv` hold.
 - **Lost:** `unit_profit` below zero.
 - **Fires when** (lost − sum of p) / √(f × sum of p(1 − p)) is above the line.
-- **Starts** with the first run under today's master rule (#376, 22 December 2026). It starts again each 1 August, and whenever the master rule or the market rating changes.
+- **Starts** with the runs of 22 December 2026.
+- **Starts again from zero only when** (Paul, 22 December):
+  - the no-loss rating changes: another goal-margin correction (`cagey_correction_live`), a refit of it, or the goals line stand-in switched on or off (`totals_line_fallback`);
+  - 1 August comes;
+  - you have dealt with an alarm. Only that alarm's count restarts.
+- **A change to a list's selection rules does not restart it.** Each pick is judged against its own frozen rating, whichever rule chose it. A new research model doesn't restart it either, because these alarms don't read it.
 - **Stays on** until you clear it.
 
 | | Master | Lucky |
 |---|---|---|
-| Checked at | every 100 graded picks (recommended), or only at 150, 300, 600 and 1,200 | every 50 graded picks |
+| Checked at | every 100 graded picks (Paul's choice) | every 50 graded picks |
 | f | 1.11 | 1.06 |
-| Line | 2.40 (or 2.15 for the four checks) | 2.45 |
-| About how many lost picks fire it | 29 of 100, 51 of 200, 73 of 300 | 17 of 50, 29 of 100, 51 of 200 |
+| Line | 2.40 | 2.50 |
+| About how many lost picks fire it | 29 of 100, 51 of 200, 73 of 300 | 17 of 50, 29 of 100, 52 of 200 |
 | Predicted at that point | 18, 37, 55 | 9, 18, 37 |
 
-How fast it notices a fault, from 5,000 simulated seasons:
+How fast it notices a fault, from 5,000 simulated seasons ("four checks" is the design not chosen: 150, 300, 600 and 1,200 picks, line 2.15):
 
-| | False alarm per season | 5 extra losses per 100, from the start | 5 extra, starting mid-season | 10 extra, from the start | 10 extra, starting mid-season |
+| | False alarm per season, at most | 5 extra losses per 100, from the start | 5 extra, starting mid-season | 10 extra, from the start | 10 extra, starting mid-season |
 |---|---:|---|---|---|---|
-| Master, every 100 | 4.5% | 99% of seasons; 400 picks, 10 weeks | 83%; 700 picks, 17 weeks | 100%; 100 picks, 4 weeks | 100%; 300 picks, 8 weeks |
+| Master, every 100 | 4.8% | 99% of seasons; 400 picks, 10 weeks | 83%; 700 picks, 17 weeks | 100%; 100 picks, 4 weeks | 100%; 300 picks, 8 weeks |
 | Master, four checks | 4.6% | 98%; 300 picks, 9 weeks | 62%; 700 picks, 18 weeks | 100%; 150 picks, 4 weeks | 99%; 700 picks, 16 weeks |
-| Lucky, every 50 | 4.9% | 98%; 350 picks, 11 weeks | 86%; 550 picks, 18 weeks | 100%; 100 picks, 4 weeks | 100%; 250 picks, 8 weeks |
+| Lucky, every 50 | 4.6% | 97%; 350 picks, 12 weeks | 85%; 550 picks, 18 weeks | 100%; 100 picks, 4 weeks | 100%; 250 picks, 8 weeks |
 
 Picks and weeks are the median, counted from the start of the fault. "Mid-season" means after 500 master picks or 250 Lucky picks.
 
-**The choice for the master is yours.** My pre-written tie-break picks the four checks. I recommend checking every 100, because it finds more of the faults that begin mid-season at the same false-alarm rate. I made that recommendation after seeing the results.
+**Why every 100 for the master.** My pre-written tie-break picked the four checks. I recommended every 100 after seeing the results, because it finds more of the faults that begin mid-season at the same false-alarm rate. Paul chose it.
 
 **On real seasons both alarms stayed quiet.** The highest value reached at a check:
 
@@ -144,27 +154,46 @@ Picks and weeks are the median, counted from the start of the fault. "Mid-season
 |---|---:|---:|---:|---:|---:|
 | Master, every 100 | 1.09 | 0.05 | 0.88 | 0.42 | 2.40 |
 | Master, four checks | 1.09 | 0.05 | 0.90 | 0.17 | 2.15 |
-| Lucky, every 50 | 1.92 | 0.52 | 1.28 | 1.67 | 2.45 |
+| Lucky, every 50 | 1.92 | 0.52 | 1.28 | 1.67 | 2.50 |
 
 With both alarms, one or the other fires by mistake in about 7% of seasons.
+
+**Does the false-alarm rate hold when the count runs across rule changes?** For the master, yes. For Lucky and the cagey list, only with a higher line, so I raised both. The limit is 5% a season.
+
+I put today's rules and the real earlier ones (28 November to 22 December) into 5,000 simulated seasons with nothing wrong. Each figure is the higher of two simulations.
+
+| False alarms per season | No rule change | One change | A change every five weeks | Line now |
+|---|---:|---:|---:|---:|
+| Master, line 2.40 | 4.8% | 3.9% | 3.9% | 2.40, unchanged |
+| Lucky, line 2.45 as first proposed | 4.9% | 4.9% | **5.3%** | |
+| Lucky, line 2.50 | 4.5% | 4.3% | 4.6% | **2.50** |
+| Cagey list, line 2.75 as first proposed | 4.4% | **9.6%** | **10.6%** | |
+| Cagey list, line 3.05 | 1.6% | 4.9% | 4.8% | **3.05** |
+
+- **Why the cagey line moved most.** The older cagey rules took more picks on the same match, and those win and lose together.
+- **Your change makes the alarms better.** With a rule change every five weeks, the master's alarm notices 5 extra losses per 100 in 99% of seasons when the count carries on, and in 89% when it restarts each time. For Lucky it is 97% against 85%.
+- **One real season would have fired.** I also placed a rule change at every possible week of the four past seasons. In 2022/23 the master's alarm fired for 34% of the changes tried and Lucky's for 4%. The two oldest master rules lost enough that season to fire on their own (2.54 and 2.42). No other season fired, and the cagey alarm never did. Those old rules are not in the new count.
+
+**Where the count starts.** I kept 22 December. By your rule it could go back to 30 November, the last time the rating changed. I advise against it. Those results were already known when the alarm was designed, and the published part of them, since 16 December, went better than rated. Counting them would make the master's alarm about 60 picks slower to notice a fault of 5 per 100.
 
 **If it fires:**
 
 1. Stop betting that list, or halve your stakes.
 2. On the same picks, compare the lost picks with what the earlier goal-margin correction predicted. Then look at the picks priced with the goals line stand-in, by league and by line type.
 3. Switch only if the earlier rating is closer to the results: `cagey_correction_config.json`, `cagey_correction_live.domestic` to `"D"`. If the stand-in picks explain it, set `totals_line_fallback` to `false`.
-4. Restart the count after any change.
+4. Clear the alarm. Its count starts again with the next pick. If you switched the rating in step 3, all three counts start again.
 
 ### Rule 3: one cagey list alarm, in place of triggers 4 and 5
 
-- The same formula on every graded pick of the current cagey rule, not only the picks priced above fair.
-- Uses the last 500 picks. Checked every 250, from 500 on. f is 1.14, and the line is 2.75.
-- Fires at about 143 lost of 500, where 115 are predicted.
-- False alarm 4.4% a season. It notices 5 extra losses per 100 in about 8 weeks from the start and 7 weeks mid-season. The master's own alarm takes 9 to 10 and 17 to 18.
+- The same formula on every graded pick of the cagey list, under whichever rule was live when it was picked, not only the picks priced above fair.
+- Uses the last 500 picks. Checked every 250, from 500 on. f is 1.14, and the line is 3.05.
+- The count starts, and starts again, as in rules 1 and 2.
+- Fires at about 146 lost of 500, where 115 are predicted.
+- False alarm at most 4.9% a season. It notices 5 extra losses per 100 in about 10 weeks from the start and 9 weeks mid-season. The master's own alarm takes 10 and 17. So its value is in faults that begin mid-season.
 - It works as the early warning for the master, because 97% of the master's picks are also cagey picks and the cagey list has about 2.7 times as many.
-- Quiet in all four past seasons: at most 2.19, against a line of 2.75.
+- Quiet in all four past seasons: at most 2.19, against a line of 3.05.
 - If it fires, do the same as for rules 1 and 2.
-- With all three alarms, at least one fires by mistake in about 11% of seasons.
+- With all three alarms, at least one fires by mistake in about 8% of seasons, and in at most 12% when rules change.
 
 ### Rule 4: price alarm, in place of STOP REVIEW
 
@@ -245,7 +274,7 @@ Ranked by what they can cost you. Size: **small** is one module and its test, **
 
 | # | Gap and where | What it hides or breaks | Fix | Size |
 |---|---|---|---|---|
-| 1 | **Europa League knockouts.** `scripts/europa_research.py` (lines 238 and 263) accepts only "League Stage" rounds, but the second results source includes the knockouts | From 18 February the loader's own check fails. The saved copy is allowed for 10 days (`europa_training.py`, line 23), so Europa League forecasts stop around 28 February. Knockout picks could never be graded. Confirmed by running the check on invented rows | Accept knockout rounds from both sources, and take the 90-minute score when a match goes to extra time | medium |
+| 1 | **European knockouts: three faults in the two results loaders** | See below the table | PR #382 | medium |
 | 2 | **Lost against predicted is on no front page**, and no alarm exists | The one figure you care about most | Rules 1 to 3 and the new front page (C5 below) | medium |
 | 3 | **Your real bets aren't recorded.** `bet_ledger.py` holds single bets only and wants a hand-written JSON file for each | Your real returns, and whether you get the listed prices | One command (C1 below) | medium |
 | 4 | **Thin backup odds.** Usage log | If both free feeds fail, matches go without prices and picks, as on 8 and 9 November (C3 below) | Rule 11, plus a decision about the paid plan | small |
@@ -258,6 +287,14 @@ Ranked by what they can cost you. Size: **small** is one module and its test, **
 | 11 | **Missing closes aren't explained.** 86 of 330 master picks have no closing price | Most are from before the hourly price record began | Say so beside the figure | small |
 | 12 | **Headline intervals treat each match as independent**, unlike every other table | They look more certain than they are | Resample whole weeks | small |
 | 13 | **Out-of-date wording:** "live UEFA denied access" (`workflow_checks.py`, line 974; the code no longer asks UEFA), "each run's six Lucky_Picks" (`price_edge_tracking.py`, line 371), and workbook labels such as "Current run: 17 wins" | Confusion only | Reword or drop | small |
+
+**Gap 1 in detail.** All three were confirmed by running the loaders on invented matches. The first review found only the first one; the other two came up when Paul asked about the Champions League.
+
+- **Europa League results stop.** `scripts/europa_research.py` (lines 238 and 263 before the fix) accepts only "League Stage" rounds, but the second results source includes the knockouts. From 18 February the loader's own check fails. The saved copy is allowed for 10 days (`europa_training.py`, line 23), so Europa League forecasts stop around 28 February, and knockout picks could never be graded.
+- **Champions League ratings freeze with them.** Both competitions share one research fit, renewed every two weeks, and it needs fresh results from both. With the Europa League stuck on 18 February, the fit due on 22 February isn't built. Champions League research ratings then stay on the 8 February fit, forecasts carry a "stale fit" warning and runs are marked failed.
+- **One nameless match rejects the Champions League's whole season.** `ucl_training.py` refuses the download if any match has no team names, even one that hasn't been played. A source may list a knockout match before its draw, so this is possible from late January. The saved files can't show whether this source does.
+
+**The fix (PR #382):** unplayed matches without names are skipped, and a played one still rejects the file. Europa League knockouts count with the score after 90 minutes, confirmed by FotMob's stored record of the match. A match that can't be confirmed is left out alone, with a warning. One match can no longer block the rest.
 
 ### C1. Recording a real treble
 
@@ -277,7 +314,7 @@ The published report will always say NOT_RECORDED, because it is built on GitHub
 
 ### C2. Ready for the first European matches on 19 January
 
-**What would fail today:** nothing for the league rounds of 19 to 28 January. The knockouts fail (gap 1).
+**What would fail today:** nothing for the league rounds of 19 to 28 January. After them, the knockouts fail without PR #382 (gap 1).
 
 Check before 19 January:
 
@@ -286,6 +323,12 @@ Check before 19 January:
 - [ ] Every Europa League match in that run has research figures. Check this by eye, because no automatic check does it (gap 6).
 - [ ] No match is reported without a forecast. The 72 clubs are the same as in November, so all names are mapped.
 - [ ] The free price feed stays under its 100 requests a day. The busiest day so far used 49.
+
+Check before 27 January:
+
+- [ ] PR #382 is merged.
+- [ ] After the first knockout nights (16 to 18 February), the refresh job names no Europa League match as left out for more than a day or two.
+- [ ] The shared fit for 22 February exists. It is due that evening.
 
 Current Europa League results no longer rest on UEFA. They count when two sources agree. Only the 2025 season uses the reviewed facts.
 
@@ -349,34 +392,45 @@ Expected dates assume today's pace. Several leagues stop over Christmas, so earl
 | early January | Lucky alarm, first check (50 picks), if built | Read it |
 | about 10 Jan | Goals line stand-in reaches 50 | Ignore it if rule 8 is adopted |
 | 11 Jan | A new European fit window starts | Check that the fit exists |
-| mid to late January | Master alarm, first check (100 or 150 picks), if built | Read it |
+| mid to late January | Master alarm, first check (100 picks), if built | Read it |
 | 19 Jan | European matches resume; 72 matches in January | Checklist in C2 |
+| **27 Jan** | **Last Champions League league round. Knockout fixtures without teams may appear in the results file after it** | **Merge PR #382 before this date** |
 | from 29 Jan | The price-only check of Pinnacle's handicap ladder (plan item 20) | Run it |
 | about 30–31 Jan | Championship reaches 50; plus lines reach 150 | Ignore both if rules 9 and 10 are adopted |
 | 2–8 Feb | The goal-margin correction's one review, and rule 7 with it | Follow the result |
 | 16–18 Feb | Today's European trigger reaches 150 | Ignore it if rule 6 is adopted |
-| **18 Feb** | **First Europa League knockout: the loader breaks** | **Fix it before this date** |
+| 18 Feb | First Europa League knockout. Without the fix, its results stop here | Read the refresh job's warnings |
+| 22 Feb | The European fit due that day. Without the fix, it isn't built | Check that the fit exists |
 | about 26 Feb | Heads-up review (685 picks) | Read it; nothing switches |
 | about 28 Feb | Europa League forecasts stop, if not fixed | – |
 | about 8 Mar | Rule 5's review of the research model, if built | Follow the result |
 
-## 6. Decisions for you
+## 6. Paul's decisions (22 December 2026)
 
-| # | Question | My recommendation |
+| # | Question | Decision |
 |---|---|---|
-| 1 | Fix the Europa League loader before 18 February? | **Yes, first.** It is the only item with a hard deadline |
+| 1 | Fix the European results loaders before 27 January? | **Yes.** Both, in one PR (#382) |
 | 2 | Build the lost-pick alarms for the master and Lucky? | **Yes** |
-| 3 | Check the master's alarm every 100 picks, or only at 150, 300, 600 and 1,200? | **Every 100.** It finds more mid-season faults, with the same false alarms |
-| 4 | Replace the two cagey reviews with one alarm on every pick? | **Yes.** It is the faster warning for the master |
+| 3 | Check the master's alarm every 100 picks, or only at 150, 300, 600 and 1,200? | **Every 100** |
+| 4 | Replace the two cagey reviews with one alarm on every pick? | **Yes** |
 | 5 | Replace STOP REVIEW with the price alarm that ignores the margin? | **Yes** |
-| 6 | One review for A2 at 600 picks, going back to C6S2? | **Yes**, knowing it only sees a large fault |
+| 6 | One review for A2 at 600 picks, going back to C6S2? | **Yes** |
 | 7 | One European review in June instead of repeated checks from February? | **Yes** |
 | 8 | Judge the correction against none once, with the February review? | **Yes** |
 | 9 | Move the Championship and stand-in reviews from 50 to 200 picks? | **Yes** |
 | 10 | Plus lines at 400 each, and no banner for Lucky groups? | **Yes** |
 | 11 | Remove the seven triggers marked RETIRE? | **Yes** |
-| 12 | Build the treble command and the new front page? | **Yes**, after 1 and 2 |
-| 13 | Pay for backup odds (20,000 credits, $30 a month in the repo's November notes)? | **Not now.** Decide again if a free feed fails for a whole day |
+| 12 | Build the treble command and the new front page? | **Yes** |
+| 13 | Pay for backup odds (20,000 credits, $30 a month in the repo's November notes)? | **Not now** |
+
+**Changed by Paul:** when the counts of rules 1 to 3 start again (section 3).
+
+**Build order, one PR each, after the loaders:**
+
+1. The three lost-pick alarms (rules 1 to 3).
+2. The other repaired rules (4 to 11) and the retired triggers.
+3. The treble command (C1).
+4. The new front page (C5).
 
 ## 7. Method, limits and what changed after the rule
 
@@ -389,6 +443,9 @@ Expected dates assume today's pace. Several leagues stop over Christmas, so earl
 - Lucky uses the tightening audit's rebuilt draws of today's rule, not the simpler stand-in in the rule.
 - The European review's line is set by simulation, because the usual interval gave about 10% false alarms.
 - Added later: single looks for the correction, the stand-in and the Championship; the chance that any of several alarms fires; the worst-of-ten and total-shortfall checks in C4; and the real-season test for both master designs.
+- **After Paul's decisions:** section 10 of the rule was written before its figures were computed. It tests rules 1 to 3 with a count that carries across rule changes. A trial on 200 seasons had used the wrong lists as "earlier rules"; I corrected the text before the full run and used nothing from the trial.
+- By that section, the line for Lucky went from 2.45 to 2.50 and the cagey line from 2.75 to 3.05. The cagey alarm still passes the test it had to pass (at least 20% faster than the master's), averaged over the two starting points: 9.5 weeks against 13.5.
+- Two problems the first version missed were added: the Champions League's frozen ratings, and matches without team names.
 - Rule 4 uses one line, 2.85, for both lists. The simulation gave 2.85 for the value list and 2.55 for the cagey list, so the cagey alarm is slightly stricter than it needs to be.
 
 **Limits:**
@@ -399,4 +456,4 @@ Expected dates assume today's pace. Several leagues stop over Christmas, so earl
 - The simulated faults are even across all picks. A fault in one league or line type would take longer to notice.
 - The workbook's Technical sheet after about row 90 and `health_history.json` were only skimmed.
 
-**Reproduce:** `python scripts/trigger_review.py a`, then `b`, `c4` and `check`. `check` recomputes 57 headline figures from the saved inputs in this folder; all 57 agree. `build` needs the saved harness builds, which are not committed.
+**Reproduce:** `python scripts/trigger_review.py a`, then `b`, `carry`, `c4` and `check`. `check` recomputes 71 headline figures from the saved inputs in this folder; all 71 agree. `build` and `rules` need the saved harness builds, which are not committed.

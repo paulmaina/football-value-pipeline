@@ -6,8 +6,10 @@ Rule fixed before any figure: evaluation/trigger_review/rule.md. Development and
 declaration, no ledger. Live figures are quoted from the committed reports and never recomputed.
 
     python scripts/trigger_review.py build --cache DIR   # once: matches, picks, Lucky draws and European matches
+    python scripts/trigger_review.py rules --cache DIR   # once: the lists under the rules live before 22 Dec 2026
     python scripts/trigger_review.py a                   # each trigger's life (results_a.json), about two minutes
     python scripts/trigger_review.py b                   # the designs B1 to B6 (results_b.json), about two minutes
+    python scripts/trigger_review.py carry               # rules 1 to 3 across rule changes (results_carry.json), a minute
     python scripts/trigger_review.py c4                  # the big-win check (results_c4.json), under a minute
     python scripts/trigger_review.py check               # every figure the report quotes, recomputed from the saved files
 
@@ -22,6 +24,7 @@ import json
 import pickle
 import sys
 from concurrent.futures import ProcessPoolExecutor
+from itertools import permutations
 from pathlib import Path
 from typing import Mapping, Optional, Sequence
 
@@ -205,6 +208,37 @@ def build(cache: Path, workers: int) -> None:
                          'matches': out.groupby('phase').size().to_dict(), 'european':
                          {f'{p} {c}': int(n) for (p, c), n in european.groupby(['phase', 'league']).size().items()},
                          'picks': picks.groupby('list').size().to_dict(), 'lucky_seeds': LUCKY_SEEDS})
+
+
+EARLIER = {                                      # the audit's settings of each earlier rule (rule.md section 10)
+    'until 22 Dec': {}, 'until 20 Dec': {'high': 2., 'minus_split': True},
+    'until 15 Dec': {'high': 2., 'minus_split': True, 'fill_floor': None},
+    'until 14 Dec': {'high': 2., 'minus_split': True, 'fill_floor': None, 'ah_only': False}}
+
+
+def lucky_stand_in(master: pd.DataFrame) -> pd.DataFrame:
+    """rule.md section 5's stand-in for a Lucky_Picks draw: each kickoff day's plus lines first, at most nine."""
+    rows = master.assign(_plus=master.line <= 0).sort_values(['date', '_plus', 'p_market'], kind='stable')
+    return rows.groupby('date', sort=False).head(9).drop(columns='_plus').reset_index(drop=True)
+
+
+def earlier_rules(cache: Path) -> None:
+    """The lists under the selection rules live between 28 November and 22 December 2026, on the closing quotes."""
+    import pipeline_tightening as pt
+    table = pickle.load(open(Path(cache) / 'tables.pkl', 'rb'))['C']
+    matches = load('matches').set_index('fixture_key').match
+    at = table['fixtures'].fixture_key.map(matches)
+    rows = lambda name, x: pd.DataFrame({
+        'list': name, 'match': at.to_numpy()[x.fi], 'line': x.line.to_numpy(), 'p_market': (1 - x.c_nl).round(6).to_numpy(),
+        'lost': x.lost.to_numpy()})
+    out = [rows(f'master {name}', chain) for name, cfg in EARLIER.items() for chain in [pt.chain(table, **cfg)]]
+    for name in ('until 20 Dec', 'until 14 Dec'):
+        nominated = pt.nominate(table['offers'], {**pt.FULL, **EARLIER[name]})
+        out.append(rows(f'cagey {name}', nominated.loc[nominated.in_cagey]))
+    draws = pickle.load(open(Path(cache) / 'lucky_draws.pkl', 'rb'))[0]['v10']
+    out.append(rows('lucky until 22 Dec', table['offers'].loc[draws.loc[draws.seed.eq(0)].pick]))
+    pd.concat(out, ignore_index=True).to_csv(OUT / 'rules.csv.gz', index=False, lineterminator='\n', compression={
+        'method': 'gzip', 'mtime': 0, 'compresslevel': 9})
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -716,6 +750,132 @@ def together(lists: Mapping[str, list], alarms: Mapping, units: Mapping) -> dict
                   'any': 100 * float(np.any(list(fired.values()), axis=0).mean())}
 
 
+def carried(versions: Sequence[pd.DataFrame], today: Sequence[pd.DataFrame], unit: float, chosen: str, factor: float,
+            boundary: float, late: int) -> dict:
+    """One alarm whose count runs on while the list's selection rule changes (rule.md section 10). `versions`: the
+    list under each rule, on the same weeks, today's first; `today`: every draw of today's list. The line is raised
+    when a false-alarm rate is above 5%, and the speed is given with the line that results."""
+    design = designs(unit)[chosen]
+    dev = [x.loc[x.phase.eq('development')] for x in versions]
+    names = sorted(set.intersection(*(set(x.week) for x in dev)))
+    rng = np.random.default_rng(SIM_SEED)
+    gaps, blocks = [float((x.lost - x.p_market).mean()) for x in dev], []
+    for x in dev:
+        groups = x.reset_index(drop=True).groupby('week').indices
+        lost, p = x.lost.to_numpy(float), x.p_market.to_numpy(float)
+        blocks.append([(lost[groups[w]], p[groups[w]]) for w in names])
+    drawn = rng.integers(0, len(names), (LIVES, SEASON))
+    week = np.arange(SEASON)
+    change = rng.integers(5, 36, LIVES)
+    order = np.array([rng.permutation(len(dev))[:2] for _ in range(LIVES)])
+    plans = {'no change': np.zeros((LIVES, SEASON), int),
+             'one change': np.where(week < change[:, None], order[:, :1], order[:, 1:]),
+             'a change every five weeks': np.repeat(rng.integers(0, len(dev), (LIVES, SEASON // 5)), 5, axis=1)}
+    turn = [(float(x.p_market.mean()) + .05 - float(x.lost.mean())) / (1 - float(x.lost.mean())) for x in dev]
+
+    def checks(gap, var):
+        return z_at(np.pad(np.cumsum(gap), (1, 0))[None], np.pad(np.cumsum(var), (1, 0))[None], *design, factor)[0]
+
+    def first(z, weeks, line):
+        """The week of the first check above the line, or nothing."""
+        hit = np.flatnonzero(z > line)
+        return None if not len(hit) else int(weeks[design[0][hit[0]] - 1]) + 1
+    highest = {(name, kind): np.empty(LIVES) for name in plans for kind in ('ratings', 'real weeks')}
+    faulty = {}
+    for name, plan in plans.items():
+        for life in range(LIVES):
+            picked = [blocks[v][i] for v, i in zip(plan[life], drawn[life])]
+            lost, p = (np.concatenate([c[j] for c in picked]) for j in (0, 1))
+            sizes = [len(c[0]) for c in picked]
+            version, weeks, draw = np.repeat(plan[life], sizes), np.repeat(week, sizes), rng.random(len(p))
+            var = p * (1 - p)
+            highest[name, 'ratings'][life] = checks((draw < p) - p, var).max()
+            highest[name, 'real weeks'][life] = checks(lost - p - np.take(gaps, version), var).max()
+            if name == 'no change':
+                continue
+            worse = np.where((lost == 0) & (draw < np.take(turn, version)), 1., lost) - p     # 5 extra lost per 100
+            parts = np.searchsorted(np.flatnonzero(np.diff(plan[life])) + 1, weeks, side='right')
+            faulty.setdefault(name, []).append((
+                [(checks(worse, var), weeks)],
+                [(checks(worse[parts == k], var[parts == k]), weeks[parts == k]) for k in range(parts.max() + 1)]))
+    needed = max(float(np.quantile(z, .95)) for z in highest.values())
+    line = max(boundary, float(np.ceil(needed * 20 - 1e-9) / 20))
+    out = {name: {'false_alarm_percent': {kind: {'line %.2f' % x: 100 * float((highest[name, kind] > x).mean())
+                                                 for x in sorted({boundary, line})} for kind in ('ratings', 'real weeks')}}
+           for name in plans}
+    for name, lives in faulty.items():
+        out[name]['notices_5_points'] = {}
+        for k, how in enumerate(('carried on', 'restarted')):
+            found = [next((w for z, weeks in life[k] for w in [first(z, weeks, line)] if w is not None), 999) for life in lives]
+            out[name]['notices_5_points'][how] = {'share_percent': 100 * float(np.mean(np.array(found) < 999)),
+                                                  'median_weeks': float(np.median(found))}
+    seasons = Seasons([x.loc[x.phase.eq('development')] for x in today])
+    speed = {f'{points} points, {"from the start" if not after else f"after {after} picks"}':
+             seasons.noticed(seasons.fault(points / 100, after), design, factor, line, after)
+             for points in (5, 10) for after in (0, late)}
+    # the real seasons: today's rule, each earlier one alone, and a change made at every week, either way round
+    alone = [{season: x['highest_z'] for season, x in history([v], design, factor, line).items()} for v in versions]
+    real = {}
+    for season in np.unique(season_of(versions[0].date)):
+        of, best = [], []
+        for x in versions:
+            x = x.loc[season_of(x.date) == season].sort_values(['date', 'match'], kind='stable')
+            of.append((x.week.to_numpy(str), (x.lost - x.p_market).to_numpy(), (x.p_market * (1 - x.p_market)).to_numpy()))
+        for a, b in permutations(of, 2):
+            for cut in np.unique(np.concatenate([a[0], b[0]]))[1:]:
+                i, j = np.searchsorted(a[0], cut), np.searchsorted(b[0], cut)
+                best.append(float(checks(*(np.concatenate([a[k][:i], b[k][j:]]) for k in (1, 2))).max()))
+        real[season] = {'each_rule_alone': [x.get(season) for x in alone], 'changes_tried': len(best), 'highest_z': max(best),
+                        'fires_percent': 100 * float(np.mean(np.array(best) > line))}
+    return {'line_before': boundary, 'line': line, 'line_needed': needed, 'factor': factor, 'seasons': out, 'speed': speed,
+            'factor_of_each_rule': [variance_factor(x.lost - x.p_market, x.p_market * (1 - x.p_market), x.week) for x in dev],
+            'today_quiet': history(today, design, factor, line), 'real_seasons': real}
+
+
+def carry_job(job):
+    return job[0], carried(*job[1:])
+
+
+CHOSEN = {'master': ('D1', 1.), 'lucky': ('D1', .5), 'cagey': ('D2', 2.5)}      # rules 1 to 3 as Paul chose them
+
+
+def rule_versions() -> dict:
+    """{list: its picks under today's rule, then under each earlier one}."""
+    p, lucky = load('picks'), load('lucky')
+    old = {k: g.reset_index(drop=True) for k, g in load('rules').groupby('list')}
+    return {'master': [p.loc[p.list.eq('master')], *(old[f'master {k}'] for k in EARLIER)],
+            'lucky': [lucky.loc[lucky.seed.eq(0)], old['lucky until 22 Dec'], lucky_stand_in(old['master until 20 Dec'])],
+            'cagey': [p.loc[p.list.eq('cagey')], old['cagey until 20 Dec'], old['cagey until 14 Dec']]}
+
+
+def lost_that_fire(rows: pd.DataFrame, picks: int, factor: float, line: float) -> dict:
+    """The predicted lost picks among `picks` average ones, and the smallest number lost that is above the line."""
+    predicted, var = picks * rows.p_market.mean(), picks * (rows.p_market * (1 - rows.p_market)).mean()
+    return {'predicted': float(predicted), 'lost': int(np.floor(predicted + line * np.sqrt(factor * var))) + 1}
+
+
+def stage_carry(workers: int) -> dict:
+    """The false alarms of rules 1 to 3 when a change of selection rule does not restart the count (rule.md section 10)."""
+    versions, lucky = rule_versions(), load('lucky')
+    today = {k: [g for _, g in lucky.groupby('seed')] if k == 'lucky' else v[:1] for k, v in versions.items()}
+    saved = json.loads((OUT / 'results_b.json').read_text(encoding='utf-8'))['b1']
+    jobs = [(name, versions[name], today[name], unit, chosen, saved[name]['variance_factor'],
+             saved[name]['designs'][chosen]['boundary'], int(500 * unit)) for name, (chosen, unit) in CHOSEN.items()]
+    with ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as pool:
+        out = dict(pool.map(carry_job, jobs))
+    final = {name: {'chosen': chosen, 'variance_factor': out[name]['factor'], 'designs': {chosen: {'boundary': out[name]['line']}}}
+             for name, (chosen, _) in CHOSEN.items()}
+    for name, sizes in (('master', (100, 200, 300)), ('lucky', (50, 100, 200)), ('cagey', (500,))):
+        dev = pd.concat(x.loc[x.phase.eq('development')] for x in today[name])
+        out[name]['lost_that_fire_it'] = {n: lost_that_fire(dev, n, out[name]['factor'], out[name]['line']) for n in sizes}
+    out['together_percent'] = together(today, final, {k: unit for k, (_, unit) in CHOSEN.items()})
+    for name, parts in versions.items():
+        out[name]['lost_and_predicted_per_100'] = [[100 * x.lost.mean(), 100 * x.p_market.mean()] for x in (
+            v.loc[v.phase.eq('development')] for v in parts)]
+    write('results_carry.json', out)
+    return out
+
+
 def single_reviews(m: pd.DataFrame, p: pd.DataFrame) -> dict:
     """One look, judged once, for the reviews that are rechecked at every report today or come due with no answer."""
     frames = trigger_frames()
@@ -863,6 +1023,34 @@ def recompute() -> list:
                         y = x.iloc[0 if back is None else n - back:n]
                         best = max(best, (y.lost.sum() - y.p_market.sum()) / np.sqrt(factor * (y.p_market * (1 - y.p_market)).sum()))
             add(f'{name} alarm {design}, highest z in {season}', saved['highest_z'], best)
+    # rules 1 to 3 across rule changes: each earlier rule alone, then other seasons with a change every five weeks
+    carry, versions = json.loads((OUT / 'results_carry.json').read_text(encoding='utf-8')), rule_versions()
+    other = np.random.default_rng(11)
+    for name, (design, unit) in CHOSEN.items():
+        found, (sizes, back) = carry[name], designs(unit)[design]
+
+        def highest(gap, var):
+            return max((sum(gap[0 if back is None else n - back:n]) / np.sqrt(
+                found['factor'] * sum(var[0 if back is None else n - back:n])) for n in sizes if n <= len(gap)), default=-np.inf)
+        for k, x in enumerate(versions[name]):
+            x = x[season_of(x.date) == '2022/23']
+            add(f'{name} under rule {k}, highest z in 2022/23', found['real_seasons']['2022/23']['each_rule_alone'][k],
+                highest((x.lost - x.p_market).to_numpy(), (x.p_market * (1 - x.p_market)).to_numpy()))
+        dev, by_week = [x[x.phase == 'development'] for x in versions[name]], []
+        for x in dev:
+            by_week.append({w: (g.lost.to_numpy() - g.p_market.to_numpy() - (x.lost - x.p_market).mean(),
+                                (g.p_market * (1 - g.p_market)).to_numpy()) for w, g in x.groupby('week')})
+        names, fires = sorted(set.intersection(*(set(x) for x in by_week))), 0
+        for _ in range(4000):
+            rule = np.repeat(other.integers(0, len(dev), SEASON // 5), 5)
+            drawn = [by_week[r][names[i]] for r, i in zip(rule, other.integers(0, len(names), SEASON))]
+            gap, var = (np.concatenate([d[j] for d in drawn]) for j in (0, 1))
+            gap, var = np.pad(np.cumsum(gap), (1, 0)), np.pad(np.cumsum(var), (1, 0))
+            at = sizes[sizes < len(gap)]
+            start = np.zeros(len(at), int) if back is None else at - back
+            fires += ((gap[at] - gap[start]) > found['line'] * np.sqrt(found['factor'] * (var[at] - var[start]))).any()
+        add(f'{name} alarm, a rule change every five weeks: false alarms per 100 seasons', found['seasons'][
+            'a change every five weeks']['false_alarm_percent']['real weeks'][f"line {found['line']:.2f}"], fires / 40, 1.3)
     # the master alarm's false alarms: weeks in another order, results drawn from the ratings
     rng, fired = np.random.default_rng(7), 0
     weeks = [g.p_market.to_numpy() for _, g in p[(p.list == 'master') & (p.phase == 'development')].groupby('week')]
@@ -926,18 +1114,20 @@ def write(name: str, payload) -> None:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('stage', choices=('build', 'a', 'b', 'c4', 'check'))
+    parser.add_argument('stage', choices=('build', 'rules', 'a', 'b', 'carry', 'c4', 'check'))
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--workers', type=int, default=6)
     args = parser.parse_args(argv)
-    if args.stage == 'build':
+    if args.stage in ('build', 'rules'):
         if args.cache is None:
-            parser.error('build needs --cache')
-        build(args.cache, args.workers)
+            parser.error(f'{args.stage} needs --cache')
+        build(args.cache, args.workers) if args.stage == 'build' else earlier_rules(args.cache)
     elif args.stage == 'a':
         stage_a(args.workers)
     elif args.stage == 'b':
         stage_b(args.workers)
+    elif args.stage == 'carry':
+        stage_carry(args.workers)
     elif args.stage == 'c4':
         stage_c4()
     elif args.stage == 'check':
