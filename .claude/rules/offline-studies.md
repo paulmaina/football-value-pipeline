@@ -1,0 +1,76 @@
+---
+paths:
+  - "research_rate_calibration.py"
+  - "elo_ratings.py"
+  - "research_rest.py"
+  - "research_xg.py"
+  - "research_no_loss_calibration.py"
+  - "ah_blend.py"
+  - "cagey_margin_sharpen.py"
+  - "cagey_margin_sharpen_*.json"
+  - "evaluation/declarations/c8_holdout.json"
+  - "evaluation/declarations/c9_forward_holdout.json"
+  - "evaluation/*_ledger.json"
+  - "evaluation/research_no_loss_model/*_frozen_parameters.json"
+  - "evaluation/declarations/c6_nl0_c6s2_forward_holdout.json"
+  - "evaluation/declarations/cagey_margin_sharpen_s1_validation.json"
+  - "scripts/c6_rest_report.py"
+  - "scripts/c6f_xg_report.py"
+  - "scripts/c7_c8_report.py"
+  - "scripts/c8_*.py"
+  - "scripts/c9_*.py"
+  - "scripts/backfill_espn_schedules.py"
+  - "scripts/feature_sources/**"
+  - "scripts/research_no_loss_*.py"
+  - "scripts/master_reliability.py"
+  - "scripts/master_ratio_ladder_backtest.py"
+  - "scripts/ah_reliability.py"
+  - "scripts/ah_blend_report.py"
+  - "scripts/research_fill_policy.py"
+  - "scripts/research_calibration_fix.py"
+  - "scripts/a2_beyond_market.py"
+  - "scripts/mismatch_tightness.py"
+  - "scripts/heads_up_predictive.py"
+  - "scripts/cagey_refit_walk_forward.py"
+  - "scripts/cagey_drift_check.py"
+  - "scripts/cagey_margin_sharpen_study.py"
+  - "tests/test_research_rate_calibration.py"
+  - "tests/test_elo_ratings.py"
+  - "tests/test_research_c8_variants.py"
+  - "tests/test_c8_holdout_declaration.py"
+  - "tests/test_c9_forward_holdout.py"
+  - "tests/test_research_rest.py"
+  - "tests/test_research_xg.py"
+  - "tests/test_research_no_loss_model.py"
+  - "tests/test_research_no_loss_europe.py"
+  - "tests/test_master_reliability.py"
+  - "tests/test_ah_reliability.py"
+  - "tests/test_ah_blend.py"
+  - "tests/test_research_fill_policy.py"
+  - "tests/test_research_calibration_fix.py"
+  - "tests/test_a2_beyond_market.py"
+  - "tests/test_mismatch_tightness.py"
+  - "tests/test_heads_up_predictive.py"
+  - "tests/test_cagey_refit_walk_forward.py"
+  - "tests/test_cagey_drift_check.py"
+  - "tests/test_cagey_margin_sharpen.py"
+---
+
+# Offline candidates and studies
+
+- `research_rate_calibration.py`: offline harness candidates C7 (fitted rate calibration on C0's Dixon-Coles goal rates, no last-ten form term, on C2's grid) and C8 (C7 plus a fitted Elo term from `elo_ratings.py`). Not live. C8 is the research candidate (Paul, 16 Nov 2026); C7 is dropped. `evaluation_harness.py --rate-variants` also scores C8 variants (Dixon-Coles penalty or season carry-over, `RATE_VARIANTS`; `scripts/c8_variants_report.py`): none replaced C8 (Phase 2g-2), and none can be declared. `DixonColesModel`'s defaults (`l2` 0.08, `season_carry_over` 1.0) must not change. C8 was scored once on the holdout against C6 on 17 Nov 2026 (`evaluation/declarations/c8_holdout.json`, `evaluation/holdout_c8/`): no release, because the away calibration slope failed. It is locked in the ledger; nothing live changed (plan Phase 2g-3). Next research candidate (Paul, 17 Nov 2026): C9, C8 plus a walk-forward calibration slope fitted on development matches only (before 1 Jul 2025; fixed at 1.072 after development; `sharpened_grid`, `evaluation_harness.rate_calibration_slope_candidate`). It was built 24 Nov 2026 on development data only (`evaluation/c9_walk_forward_slope/`), declared against C6 on the forward holdout (`evaluation/declarations/c9_forward_holdout.json`) and scored once that day (`evaluation/c9_forward_holdout/`). Result: no release, because both calibration slopes fail (1.205 / 1.300 against C6's 1.090 / 1.213). It is locked; nothing live changed. The forward holdout is every priced match of the eight leagues from 11 Oct 2026 (config `forward_holdout`), and its own ledger is `evaluation/forward_holdout_ledger.json`. A declaration with `holdout_period` routes the run; `evaluation/holdout_ledger.json` never records this period (plan Phase 2g-4). Compared with C6 in `evaluation/c7_c8_rate_calibration/` (`scripts/c7_c8_report.py`; `docs/plan.md`, Phase 2g).
+- `research_rest.py`: offline candidate C6R (C6 plus rest and congestion from ESPN all-competition schedules; plan Phase 2h). Not in the harness's `CANDIDATES`, not live. Run on 23 Nov 2026: choice rule failed, not declared (plan open item 13; `evaluation/c6_rest/`); a different fatigue candidate is parked (open item 14). Its input comes from `scripts/backfill_espn_schedules.py`: every club in the eight leagues from 2016/17, cached in `data/feature_cache/espn_schedules/` (git-ignored, no result fields), with the club map committed in `evaluation/c6_rest/`. The feature-source check that led to it (ClubElo and lineups parked, plan open items 11 and 12) is in `scripts/feature_sources/` and `evaluation/feature_sources_check/`.
+- `research_xg.py`: offline candidate C6F-xG (plan Phase 9 step 7, 7 Dec 2026): C6X's model (C6 plus rolling pre-kickoff team features shrunk towards goals form, on C's rates with C6's own grid) on FotMob features from `fotmob_features` only, eight domestic leagues, in three variants (F1 npxG residuals; F2 plus finishing and keeping; F3 plus open-play/set-piece xG, big chances, touches in the opposition box). Coefficients fitted walk-forward and frozen after development; a stale side gives C6 exactly. Registered in `evaluation_harness.FEATURE_CANDIDATES` (C6F-xG-F1/F2/F3), computed only with `--feature-candidates` or when declared, so plain runs are unchanged; the setup fingerprint includes the FotMob export. Choice rule `evaluation/c6f_xg/choice_rule.md`, report `evaluation/c6f_xg/report.md` (`scripts/c6f_xg_report.py`): F1 chosen on development, failed calibration v3 on validation, so **not declared**; nothing live reads it and there is no research v7. C6X's API-Football input (extraction script, report folder, team pairs) was retired in the same PR; its figures stay in plan Phase 2i.
+- `research_no_loss_calibration.py`, `scripts/research_no_loss_model.py`: offline Phase 12 step B2 (8 Dec 2026): C6, C6-NL, C6F2xg and C6F2xg-NL scored on no-loss log loss over every bet the research list can make (step A3's support ladder, odds (1.20, 2.00]); the step `no-loss-calibration-v1` is a logistic intercept and slope per line family on the no-loss probability, walk-forward on development, frozen from 1 Jul 2025. Rule `evaluation/research_no_loss_model/domestic_rule.md`, report beside it: all fail calibration, so C6 stays (Paul, 8 Dec 2026: no B2 candidate released). Step B7 (`--level`, rule `level_rule.md`, `level_report.md`): `no-loss-calibration-level-v1`, the slope fixed at 1 and one intercept per family (C6-NL0, C6F2xg-NL0); none qualifies, so C6 stays. Step B8 (`--c6s`, rule `c6s_rule.md`, `c6s_report.md`, frozen parameters `c6s_frozen_parameters.json`): C6S (`c6s-v1`: C6 and C6F2xg goal rates blended by one weight w where both sides are fresh, then `no-loss-calibration-shrunk-v1`, slope 1 + k(b - 1) bounded to [0.85, 1.25], the win family on the 1X/X2 slope, separate blend and fallback fits) and C6-NL0 against C6; C6-NL0 eligible for the first forward holdout, C6S not (validation win slope). C6S2 (`--c6s2`, `c6s2_report.md`, `c6s2_frozen_parameters.json`; `c6s2-v1`, calibration `no-loss-calibration-shrunk-win-level-v1`): C6S with level-only wins, Paul's deliberate post-hoc fix of 8 Dec 2026, replaces C6S in the forward-holdout plan beside C6-NL0. Both declared on the first forward holdout (`evaluation/declarations/c6_nl0_c6s2_forward_holdout.json`) and scored once on 8 Dec 2026 (`--holdout`, `forward_holdout/report.md`; practical comparison `research_no_loss_c6s_shortlist.py --stage holdout`): neither passes (both fail the 2-point level check), so C6 stays; both are locked in `evaluation/forward_holdout_ledger.json`. Practical comparison `scripts/research_no_loss_c6s_shortlist.py` (historical support with outcomes; live runs picks only, as every live fixture lies in a locked forward holdout); `scripts/master_ratio_ladder_backtest.ladder_fixture` takes an optional `value_key` (default: v3's profit ranking, unchanged). Nothing live reads it.
+- `scripts/research_no_loss_europe.py`: offline Phase 12 step B5 (8 Dec 2026): CE3n against CE3n-xg (CE3's xG path on FotMob xG), CE3n-NL and CE3n-xg-NL (one pooled European no-loss slope) on a fixed bet menu kept by CE's fair price (no European prices exist), European development and validation matches with FotMob data. Rule `evaluation/research_no_loss_model/european_rule.md`, report in `evaluation/research_no_loss_model/europe/`: all worse, so CE3n stays (B6 STOP for Paul). Nothing live reads it.
+- `scripts/master_reliability.py`: offline Phase 13 (9 Dec 2026): master rule candidates (A1/A2 fill ranking and floor, B2/B3 top-2/3 nominations) against today's master on Phase 11 step 2b's ladder with the live views (cagey D_pow2, value list by live C6S2), and Part R (C6S2 stacked on the cagey no-loss, fit 16 Jan - 30 Jun 2026, test 1 Jul - 10 Oct 2026). Rule `evaluation/master_reliability/rule.md`, report beside it: no candidate qualifies and R0 fails, so the master is unchanged. Nothing live reads it.
+- `scripts/ah_reliability.py`: offline Asian handicap reliability study (14 Dec 2026, Asian-handicap-only Part 2): no-loss reliability per AH line band for the cagey tier and C6S2 against margin-free M, and candidates K1 / L1 / R1 (rule `evaluation/ah_reliability/rule.md`, report beside it): none passes development, holdout not opened. Nothing live reads it.
+- `scripts/research_fill_policy.py`: offline study (14 Dec 2026): what research may fill in the master. Graded master picks by source (cagey tier vs research fill), kickoffs before 2 Dec 2026 only (both forward holdouts unread), and five fill policies replayed on every archived v28 run under today's rules (research fills as now; only where the master's market no-loss on the line is at least 0.75/0.80/0.85; none). Report and verdict in `evaluation/research_fill_policy/`: the sample cannot separate the policies (about 170 graded research fills needed for a 10-point difference). Paul chose policy (b) on 15 Dec 2026, live as the master's research-fill floor (above); the study itself is read by nothing live.
+- `scripts/research_calibration_fix.py`: offline C6S2 AH calibration study (14 Dec 2026): Championship research baseline re-measured with real C6S2 (slope 0.733, was 0.707 on `c6_fallback`), development diagnosis (supremacy too wide, slope 0.906 eight leagues / 0.801 Championship), candidates A1 (free AH step refit), A2 (one supremacy scale 0.896, then A1) and A3 (A1 with partially pooled league offsets) scored on validation and the retrospective period (rule `evaluation/research_calibration_fix/rule.md`, report `results.md` beside it): all lower log loss, none passes calibration, so no holdout was opened and C6S2 is unchanged. Nothing live reads it.
+- `scripts/a2_beyond_market.py`: offline study (15 Dec 2026): does A2 add information beyond the cagey tier or Pinnacle margin-free? No-loss outcome on logit(market view) + logit(A2) over AH events, nine domestic leagues, fitted on development, scored on validation, and on the picks the master would make (rule `evaluation/a2_beyond_market/rule.md`, report beside it): A2's weight is clear of zero in neither period, so no blend is proposed for ranking master picks. Input: the build of `scripts/research_calibration_fix.py`. Nothing live reads it.
+- `scripts/mismatch_tightness.py`: offline mismatch tightness study (14 Dec 2026): Pinnacle's closing main AH line by mismatch band and line, priced cover against actual, ROI for the side the miss favours in (1.20, 2.00], cagey overlap (rule `evaluation/mismatch_tightness/rule.md`, report beside it): 80%+ home favourites covered less on development only; no group's ROI clears zero, so nothing is proposed. Nothing live reads it.
+- `scripts/heads_up_predictive.py`: offline Heads-up study (15 Dec 2026): do the flags predict no-loss beyond the cagey probability, on graded master picks before 2 Dec 2026 (rule and report in `evaluation/heads_up_predictive/`): no component clears the rule, stakes and absences untestable. Nothing live reads it.
+- `ah_blend.py`, `scripts/ah_blend_report.py`: offline AH blend study (plan Phase 7, 30 Nov 2026): the cagey tier (D_pow2) and research (C6) pooled on the goal margin, p ∝ p_cagey^w1 · p_research^w2, every AH line, 1X2 and double chance priced from that one distribution. Not live, not a harness candidate. Result in `evaluation/ah_blend/`: the research weight is never clearly above zero and adds nothing beyond the cagey tier; holdout not scored. The training set comes from a locked harness pass (`evaluation_harness.master_inputs` stores D_pow2's margins only when `evaluate_league` is asked for it).
+- `scripts/cagey_refit_walk_forward.py`: offline walk-forward refit of the cagey correction (plan Phase 3d, 30 Nov 2026): D_pow2's form refitted monthly on an expanding (R1) or two-season (R2) window, both holdouts excluded. Neither beat the current correction (`evaluation/cagey_refit/`); nothing live reads it.
+- `scripts/cagey_drift_check.py`: the cagey correction drift check (plan Phase 3f, 9 Dec 2026), report only. It checks the live correction after its fit window on Pinnacle close (1 Jul 2025 – 15 Jan 2026), Bet365 margin-free close (16 Jan – 10 Oct 2026) and the live correction monitoring (domestic 3 Nov – 1 Dec 2026), against the rule fixed in `evaluation/cagey_drift/rule.md`. Result: NO CLEAR DRIFT (`evaluation/cagey_drift/`); nothing live reads it. **The cagey refit forward holdout** (domestic matches from 10 Dec 2026, priced from live Pinnacle; ledger `evaluation/cagey_refit_forward_holdout_ledger.json`, empty) is locked: nothing before a refit declaration reads it.
+- `cagey_margin_sharpen.py`, `scripts/cagey_margin_sharpen_study.py`: offline cagey candidate S1 (plan Phase 3e, 30 Nov 2026): the final D_pow2 goal-margin distribution tilted with the draw kept (non-zero mean margin times s), S2 (draw-kept tempering) and REF (#248's p^a) beside it; s fitted monthly by margin likelihood (`cagey_margin_sharpen_fits.json`, both holdouts excluded). Registered as harness cagey candidate `S1` (computed only when asked). Switch `cagey_margin_sharpen_config.json` `enabled` false; nothing live imports it. Judged once on validation against `evaluation/declarations/cagey_margin_sharpen_s1_validation.json` (not a holdout declaration): about the same, did not pass (`evaluation/cagey_margin_sharpen/`); holdout not scored.

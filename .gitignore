@@ -7,6 +7,8 @@ venv/
 .env
 .env.*
 !.env.example
+# Claude Code's personal settings for one checkout (this repository is public)
+.claude/settings.local.json
 # Local databases
 *.db
 *.sqlite
