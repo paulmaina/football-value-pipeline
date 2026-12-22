@@ -1,0 +1,444 @@
+{
+ "lives": 5000,
+ "season_weeks": 40,
+ "triggers": {
+  "v5 against v4": {
+   "false_alarm_percent": {
+    "6 weeks": 30.16,
+    "12 weeks": 34.92,
+    "40 weeks": 40.1
+   },
+   "false_alarm_first_check_percent": 16.86,
+   "detectable_over_life": 0.002063,
+   "detectable_first_check": 0.0126063,
+   "real_difference": -0.0043605,
+   "fires_with_real_difference_percent": 6.38
+  },
+  "v5 against v4 (lines near the main line)": {
+   "false_alarm_percent": {
+    "6 weeks": 30.6,
+    "12 weeks": 34.5,
+    "40 weeks": 39.46
+   },
+   "false_alarm_first_check_percent": 16.94,
+   "detectable_over_life": 0.0025295,
+   "detectable_first_check": 0.0178322,
+   "real_difference": -0.0045604,
+   "fires_with_real_difference_percent": 6.78
+  },
+  "C6S2 against C6 (a) list no-loss": {
+   "false_alarm_percent": {
+    "6 weeks": 28.88,
+    "12 weeks": 32.8,
+    "40 weeks": 37.7
+   },
+   "false_alarm_first_check_percent": 24.14,
+   "detectable_over_life": 0.7131815,
+   "detectable_first_check": 3.5601934,
+   "real_difference": -0.5493957,
+   "fires_with_real_difference_percent": 12.4
+  },
+  "C6S2 against C6 (b) log loss": {
+   "false_alarm_percent": {
+    "6 weeks": 32.28,
+    "12 weeks": 36.88,
+    "40 weeks": 42.16
+   },
+   "false_alarm_first_check_percent": 18.44,
+   "detectable_over_life": 0.0023022,
+   "detectable_first_check": 0.0178568,
+   "real_difference": -0.0068172,
+   "fires_with_real_difference_percent": 0.92
+  },
+  "No-loss rule against v3": {
+   "false_alarm_percent": {
+    "6 weeks": 24.96,
+    "12 weeks": 27.82,
+    "40 weeks": 32.62
+   },
+   "false_alarm_first_check_percent": 18.5,
+   "detectable_over_life": 1.0516851,
+   "detectable_first_check": 5.4948647,
+   "real_difference": -3.5960444,
+   "fires_with_real_difference_percent": 0.3
+  },
+  "Correction review": {
+   "false_alarm_percent": {
+    "6 weeks": 18.02,
+    "12 weeks": 22.3,
+    "40 weeks": 28.36
+   },
+   "false_alarm_first_check_percent": 9.88,
+   "detectable_over_life": 0.0020739,
+   "detectable_first_check": 0.0101259,
+   "real_difference": -0.0022559,
+   "fires_with_real_difference_percent": 7.84
+  },
+  "Cagey tier review": {
+   "false_alarm_percent": {
+    "6 weeks": 0.0,
+    "12 weeks": 0.0,
+    "40 weeks": 9.08
+   },
+   "false_alarm_first_check_percent": 2.72,
+   "detectable_over_life": 11.2547856,
+   "detectable_first_check": 19.2099997,
+   "real_difference": 1.1918836,
+   "fires_with_real_difference_percent": 12.86
+  },
+  "Totals-line fallback": {
+   "false_alarm_percent": {
+    "6 weeks": 4.94,
+    "12 weeks": 11.46,
+    "40 weeks": 18.0
+   },
+   "false_alarm_first_check_percent": 5.28,
+   "detectable_over_life": 4.4260607,
+   "detectable_first_check": 12.985408,
+   "real_difference": -0.744349,
+   "fires_with_real_difference_percent": 12.5
+  },
+  "C6S2 against C6 (either)": {
+   "false_alarm_percent": {
+    "40 weeks": 59.78
+   },
+   "false_alarm_first_check_percent": 35.66
+  }
+ },
+ "evidence": {
+  "v5 against v4": {
+   "development": {
+    "value": -0.0045642,
+    "low": -0.0058812,
+    "high": -0.0032969,
+    "se": 0.0006517,
+    "n": 8503,
+    "weeks": 121
+   },
+   "validation": {
+    "value": -0.0032521,
+    "low": -0.0054813,
+    "high": -0.0012192,
+    "se": 0.0010885,
+    "n": 1563,
+    "weeks": 22
+   },
+   "both": {
+    "value": -0.0043605,
+    "low": -0.0054742,
+    "high": -0.0033166,
+    "se": 0.0005611,
+    "n": 10066,
+    "weeks": 143
+   }
+  },
+  "v5 against v4 (lines near the main line)": {
+   "development": {
+    "value": -0.0050563,
+    "low": -0.0067051,
+    "high": -0.0035122,
+    "se": 0.0008105,
+    "n": 8503,
+    "weeks": 121
+   },
+   "validation": {
+    "value": -0.001863,
+    "low": -0.0049335,
+    "high": 0.0009458,
+    "se": 0.0014936,
+    "n": 1563,
+    "weeks": 22
+   },
+   "both": {
+    "value": -0.0045604,
+    "low": -0.0059833,
+    "high": -0.0032479,
+    "se": 0.000706,
+    "n": 10066,
+    "weeks": 143
+   }
+  },
+  "C6S2 against C6 (a) list no-loss": {
+   "development": {
+    "value": -0.6145119,
+    "low": -1.0723744,
+    "high": -0.1891656,
+    "se": 0.2236167,
+    "n": 8462,
+    "weeks": 121
+   },
+   "validation": {
+    "value": -0.1936733,
+    "low": -1.0582478,
+    "high": 0.7427682,
+    "se": 0.4551309,
+    "n": 1549,
+    "weeks": 22
+   },
+   "both": {
+    "value": -0.5493957,
+    "low": -0.9327077,
+    "high": -0.1549647,
+    "se": 0.2011611,
+    "n": 10011,
+    "weeks": 143
+   }
+  },
+  "C6S2 against C6 (b) log loss": {
+   "development": {
+    "value": -0.0072562,
+    "low": -0.0087441,
+    "high": -0.005845,
+    "se": 0.0007289,
+    "n": 8462,
+    "weeks": 121
+   },
+   "validation": {
+    "value": -0.0044187,
+    "low": -0.0068519,
+    "high": -0.0020016,
+    "se": 0.0012447,
+    "n": 1549,
+    "weeks": 22
+   },
+   "both": {
+    "value": -0.0068172,
+    "low": -0.0081822,
+    "high": -0.0055687,
+    "se": 0.0006508,
+    "n": 10011,
+    "weeks": 143
+   }
+  },
+  "No-loss rule against v3": {
+   "development": {
+    "value": -3.6043489,
+    "low": -4.1898134,
+    "high": -3.0443882,
+    "se": 0.2875008,
+    "n": 8462,
+    "weeks": 121
+   },
+   "validation": {
+    "value": -3.5506779,
+    "low": -4.824567,
+    "high": -2.1225667,
+    "se": 0.7076007,
+    "n": 1549,
+    "weeks": 22
+   },
+   "both": {
+    "value": -3.5960444,
+    "low": -4.1251264,
+    "high": -3.050395,
+    "se": 0.2699398,
+    "n": 10011,
+    "weeks": 143
+   }
+  },
+  "Correction review": {
+   "development": {
+    "value": -0.0020186,
+    "low": -0.0031918,
+    "high": -0.0008184,
+    "se": 0.0005983,
+    "n": 8503,
+    "weeks": 121
+   },
+   "validation": {
+    "value": -0.0035469,
+    "low": -0.0059686,
+    "high": -0.0011381,
+    "se": 0.0012351,
+    "n": 1563,
+    "weeks": 22
+   },
+   "both": {
+    "value": -0.0022559,
+    "low": -0.0033608,
+    "high": -0.0012207,
+    "se": 0.0005548,
+    "n": 10066,
+    "weeks": 143
+   }
+  },
+  "Cagey tier review": {
+   "development": {
+    "value": 0.9236601,
+    "low": 0.0546989,
+    "high": 1.8085759,
+    "se": 0.4636041,
+    "n": 13240,
+    "weeks": 121
+   },
+   "validation": {
+    "value": 2.6209698,
+    "low": 0.7144765,
+    "high": 4.5553791,
+    "se": 0.9894692,
+    "n": 2485,
+    "weeks": 22
+   },
+   "both": {
+    "value": 1.1918836,
+    "low": 0.3314525,
+    "high": 2.0415609,
+    "se": 0.4411122,
+    "n": 15725,
+    "weeks": 143
+   }
+  },
+  "Totals-line fallback": {
+   "development": {
+    "value": -0.7588249,
+    "low": -1.8658568,
+    "high": 0.4016345,
+    "se": 0.57339,
+    "n": 4983,
+    "weeks": 120
+   },
+   "validation": {
+    "value": -0.663753,
+    "low": -3.0327832,
+    "high": 1.4573927,
+    "se": 1.1689091,
+    "n": 895,
+    "weeks": 22
+   },
+   "both": {
+    "value": -0.744349,
+    "low": -1.7568016,
+    "high": 0.2526284,
+    "se": 0.5131189,
+    "n": 5878,
+    "weeks": 142
+   }
+  }
+ },
+ "european": {
+  "today, checked after every match day from 150": {
+   "false_alarm_percent": {
+    "6 weeks": 18.52,
+    "12 weeks": 22.56,
+    "14 weeks": 22.64
+   },
+   "false_alarm_first_check_percent": 14.54,
+   "detectable_over_life": 0.0297683,
+   "detectable_first_check": 0.0443646
+  },
+  "one look at 150": {
+   "weeks": 5,
+   "false_alarm_percent": 14.54,
+   "detectable": 0.0443646,
+   "fires_if_really_worse_by_its_past_gain_percent": 37.6,
+   "with a boundary set by simulation": {
+    "standard_errors": 2.95,
+    "false_alarm_percent": 4.98,
+    "detectable": 0.0630552,
+    "fires_if_really_worse_by_its_past_gain_percent": 20.12,
+    "fires_if_as_good_as_in_the_past_percent": 0.48
+   }
+  },
+  "one look at 200": {
+   "weeks": 8,
+   "false_alarm_percent": 11.8,
+   "detectable": 0.0413007,
+   "fires_if_really_worse_by_its_past_gain_percent": 36.54,
+   "with a boundary set by simulation": {
+    "standard_errors": 2.65,
+    "false_alarm_percent": 4.94,
+    "detectable": 0.0509795,
+    "fires_if_really_worse_by_its_past_gain_percent": 23.0,
+    "fires_if_as_good_as_in_the_past_percent": 0.16
+   }
+  },
+  "one look at 234": {
+   "weeks": 14,
+   "false_alarm_percent": 9.62,
+   "detectable": 0.0388444,
+   "fires_if_really_worse_by_its_past_gain_percent": 36.08,
+   "with a boundary set by simulation": {
+    "standard_errors": 2.6,
+    "false_alarm_percent": 4.66,
+    "detectable": 0.0462832,
+    "fires_if_really_worse_by_its_past_gain_percent": 24.54,
+    "fires_if_as_good_as_in_the_past_percent": 0.12
+   }
+  },
+  "one look at 189": {
+   "weeks": 13,
+   "false_alarm_percent": 10.72,
+   "detectable": 0.0431745,
+   "fires_if_really_worse_by_its_past_gain_percent": 34.94,
+   "with a boundary set by simulation": {
+    "standard_errors": 2.75,
+    "false_alarm_percent": 4.92,
+    "detectable": 0.0526709,
+    "fires_if_really_worse_by_its_past_gain_percent": 22.98,
+    "fires_if_as_good_as_in_the_past_percent": 0.1
+   }
+  },
+  "warning, one competition alone": {
+   "false_alarm_percent": 71.02
+  }
+ },
+ "stop_review": {
+  "research before": {
+   "clv_fair": {
+    "value": -3.5739977,
+    "low": -3.6694929,
+    "high": -3.4820131,
+    "se": 0.0486753,
+    "n": 10034,
+    "weeks": 143
+   },
+   "clv_raw": {
+    "value": 0.0036529,
+    "low": -0.0945665,
+    "high": 0.1001965,
+    "se": 0.0504101,
+    "n": 10034,
+    "weeks": 143
+   },
+   "fires_at_100_picks_percent": 100.0
+  },
+  "cagey before": {
+   "clv_fair": {
+    "value": -3.4296427,
+    "low": -3.4874776,
+    "high": -3.3743951,
+    "se": 0.0292957,
+    "n": 15779,
+    "weeks": 143
+   },
+   "clv_raw": {
+    "value": 0.1721327,
+    "low": 0.11166,
+    "high": 0.2294494,
+    "se": 0.0303668,
+    "n": 15779,
+    "weeks": 143
+   },
+   "fires_at_100_picks_percent": 100.0
+  },
+  "master before": {
+   "clv_fair": {
+    "value": -3.5894434,
+    "low": -3.6909182,
+    "high": -3.4858112,
+    "se": 0.0512052,
+    "n": 5905,
+    "weeks": 142
+   },
+   "clv_raw": {
+    "value": 0.0353858,
+    "low": -0.068577,
+    "high": 0.1425666,
+    "se": 0.0527985,
+    "n": 5905,
+    "weeks": 142
+   },
+   "fires_at_100_picks_percent": 100.0
+  }
+ }
+}
