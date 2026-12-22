@@ -44,7 +44,7 @@ CE3N_EMPTY = {**CE3N, 'matches': 0, 'weeks': 0, 'ce3n_minus_ce_log_loss': None, 
               'by_competition': {c: {'matches': 0, 'weeks': 0, 'ce3n_minus_ce_log_loss': None, 'interval_95': None,
                                      'warning': False, 'calibration': SLOPES(0)} for c in ('UCL', 'UEL')}}
 CE3N_SECTION = 'CE3n vs CE (research v6, UCL/UEL): rollback trigger'
-V5_SECTION = 'Research v5 (C6) vs v4: rollback trigger (domestic leagues)'
+V5_SECTION = 'Research v5 (C6, C6S2 and A2 together) vs v4: rollback trigger (domestic leagues)'
 
 
 def table(book, sheet, header_row=4):
@@ -559,7 +559,7 @@ class OneMasterTests(ReportCase):
             'Live (previous master on Asian handicap lines only, the only master list; no shadow)'))
         self.assertEqual(monitoring['Master shortlist']['Release switch'], 'master_shortlist_config.json live = "previous"')
         research = monitoring[V5_SECTION]
-        self.assertEqual(research['Status'], 'Live (research v5) - not yet eligible (12 of 150 graded matches · '
+        self.assertEqual(research['Status'], 'Live (research v5: C6, C6S2 and A2 together) - not yet eligible (12 of 150 graded matches · '
                                              '2 of 3 weeks)')
         self.assertEqual(research['Release switch'], 'research_config.json live.domestic = "v5"')
         self.assertEqual(research['v5 − v4 research log loss (AH all lines)'], '-0.00210')
@@ -640,7 +640,7 @@ class MonitoringFileMissingTests(ReportCase):
     def test_both_research_releases_say_the_review_has_not_written_it(self):
         why = 'monitoring data not available yet (the review has not written performance/research_v5_monitoring.json yet)'
         self.assertEqual(self.named('ce3n_status'), f'Live (research v6) - {why}')
-        self.assertEqual(self.named('research_v5_status'), f'Live (research v5) - {why}')
+        self.assertEqual(self.named('research_v5_status'), f'Live (research v5: C6, C6S2 and A2 together) - {why}')
 
 
 V6_RUN, V4_RUN = '2026-11-18T09:00:00+00:00', '2026-11-25T09:00:00+00:00'
@@ -660,7 +660,7 @@ class V6RolledBackTests(ReportCase):
         ce3n = sections(self.book)[CE3N_SECTION]
         self.assertEqual(ce3n['Release switch'], 'research_config.json live.european = "v4"')
         self.assertEqual(ce3n['Graded matches / weeks (UCL and UEL pooled)'], '40 / 2')  # figures still shown
-        self.assertTrue(self.named('research_v5_status').startswith('Live (research v5)'))
+        self.assertTrue(self.named('research_v5_status').startswith('Live (research v5: C6, C6S2 and A2 together)'))
 
 
 class V6RolledBackNoRunSinceTests(ReportCase):

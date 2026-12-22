@@ -10,6 +10,9 @@ Four checks, shown at the top of the weekly performance reports (performance_tra
    own frozen inputs: v5 on C6's grid with the fit frozen in it, v4 on the independent Poisson grid of the same
    goal rates (its 'shadow_v4'), so both are scored on the same matches and the same in-scope Pinnacle AH offers
    (evaluation_harness.scoped_offers / score_offers). Worse means v5's log loss minus v4's is positive.
+   "v5" is whichever domestic research model made the forecast: C6, then C6S2 (from 9 Dec 2026), then A2 (from
+   15 Dec 2026), each scored on its own grid (version_grids). The report says so and counts the matches of each
+   (`models`); the pooled figure judges none of them alone.
 2. Home favourites in the holdout leagues (Eredivisie, Primeira Liga, Süper Lig), where C6 was too confident on
    the holdout (home slope 0.79): value-shortlist picks backing the home side in matches the v5 research makes
    the home team favourite, with v5's predicted home-win rate, v4's on the same forecasts and the actual rate.
@@ -58,6 +61,7 @@ MONITOR_LEAGUES = ('Eredivisie', 'Primeira Liga', 'Super Lig', 'Süper Lig')
 TRIGGERED = 'ROLLBACK TRIGGERED'
 HOME_MARKETS = ('Home win', 'Double Chance 1X')
 TOLERANCE = 1e-12
+V5_NAME = 'research v5 (C6, C6S2 and A2 together)'  # the domestic models scored under the name v5 (version_grids)
 CE3N_MIN_MATCHES = 150  # graded European matches
 CE3N_MIN_WEEKS = 3
 CE3N_WARNING = 'CE3n COMPETITION WARNING'
@@ -122,6 +126,20 @@ def version_grids(research):
             raise ValueError('The research view grid does not reproduce the frozen research')
         grids['v5'] = view
     return grids['v5'], grids['v4']
+
+
+def scored_model(research) -> str:
+    """The domestic research model whose grid version_grids scores for a v5 forecast: C6, C6S2 or A2."""
+    import research_no_loss_live as nll
+    model = nll.view_model(nll.view_block(research))
+    return model if model in nll.PRICED_MODELS else 'C6'
+
+
+def models_text(models) -> str:
+    """"200 made by C6, 91 by C6S2, 79 by A2" from {model: graded matches}, in release order; '' when not recorded."""
+    order = {'C6': 0, 'C6S2': 1, 'A2': 2}
+    parts = [f'{n} by {name}' for name, n in sorted((models or {}).items(), key=lambda kv: (order.get(kv[0], 9), kv[0]))]
+    return ', '.join(parts)
 
 
 def ce3n_grids(research):
@@ -248,7 +266,7 @@ def rollback_check(archived, records, root, clock=None) -> dict:
     from team_research import utc
     coverage = Counter()
     usable = eh.usable_results(records, root, coverage, clock)
-    out = []
+    out, models = [], Counter()
     for identity, (generated, row, research, final) in sorted(latest_v5_forecasts(archived, usable).items()):
         kickoff = utc(final.get('kickoff_utc')) if 'kickoff_utc' in final else utc(row.get('kickoff_utc'))
         offers = [o for o in eh.scoped_offers(row, kickoff, generated, coverage) if o['group'] == 'Asian handicap']
@@ -265,6 +283,7 @@ def rollback_check(archived, records, root, clock=None) -> dict:
                  'fixture_key': ':'.join(identity), 'phase': 'live', 'market_book': 'pinnacle'}
         out.extend(eh.score_offers(ident, {'v5': v5, 'v4': v4}, offers, final['home_goals'], final['away_goals']))
         coverage['matches_scored'] += 1
+        models[scored_model(research)] += 1
     scores = eh.match_scores(out)
     scores = scores.loc[scores['group'].eq('Asian handicap')] if len(scores) else scores
     matches = int(scores['fixture_key'].nunique()) if len(scores) else 0
@@ -281,7 +300,7 @@ def rollback_check(archived, records, root, clock=None) -> dict:
             'matches': matches, 'weeks': weeks, 'eligible': eligible, 'triggered': triggered,
             'v5_minus_v4_log_loss': None if not difference else difference['mean_gain'],
             'interval_95': interval, 'log_loss': {k: float(v) for k, v in means.items()},
-            'coverage': dict(sorted(coverage.items()))}
+            'models': dict(sorted(models.items())), 'coverage': dict(sorted(coverage.items()))}
 
 
 def is_home_pick(row) -> bool:
@@ -411,7 +430,7 @@ def banner(check) -> list[str]:
     lines = []
     rollback = check['rollback']
     if rollback['triggered']:
-        lines += [f'> **{TRIGGERED}**: research v5 (C6) has a worse research log loss than v4 on AH all lines '
+        lines += [f'> **{TRIGGERED}**: {V5_NAME} has a worse research log loss than v4 on AH all lines '
                   f'over {rollback["matches"]} graded matches and {rollback["weeks"]} weeks, with the 95% interval '
                   'entirely above zero. Roll back by setting research_config.json live.domestic to "v4" (Paul decides): new '
                   'forecasts then use v4; v5 forecasts keep their numbers and still replay exactly.', '']
@@ -492,15 +511,20 @@ def markdown(check) -> list[str]:
     diff, interval = rollback['v5_minus_v4_log_loss'], rollback['interval_95']
     status = (TRIGGERED if rollback['triggered'] else 'not triggered' if rollback['eligible']
               else f'not yet eligible (needs {MIN_MATCHES} matches and {MIN_WEEKS} weeks)')
-    lines += ['## Research v5 (C6) rollback check', '',
-              'Released on 14 Nov 2026 without holdout proof (Paul\'s exception). ' + rollback['rule'], '',
+    models = models_text(rollback.get('models'))
+    lines += ['## Research v5 (C6, C6S2 and A2 together) against v4: rollback check', '',
+              'v5 is every domestic research model since 14 Nov 2026: C6, C6S2 from 9 Dec 2026 and A2 from 15 Dec 2026. '
+              'Each match is scored with the model that made its forecast'
+              + (f' ({models})' if models else '') + ', so the figure judges none of them alone. C6 was released '
+              'without holdout proof (Paul\'s exception). ' + rollback['rule'], '',
               '| Graded matches | Weeks | v5 − v4 log loss (AH all) | 95% interval | Status |',
               '|---|---|---|---|---|',
               f"| {rollback['matches']} | {rollback['weeks']} | {'—' if diff is None else f'{diff:+.5f}'} | "
               f"{'—' if not interval else f'{interval[0]:+.5f} to {interval[1]:+.5f}'} | {status} |", '',
-              '## Home favourites in Eredivisie, Primeira Liga and Süper Lig (v5 value picks)', '',
+              '## Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2)', '',
               'C6 was too confident on these leagues\' home sides in the holdout (home slope 0.79). Value-shortlist '
-              'picks backing the home side when the v5 research makes it favourite; latest pre-kickoff pick per match.', '',
+              'picks backing the home side when the domestic research (C6, C6S2 or A2, named v5) makes it favourite; '
+              'latest pre-kickoff pick per match.', '',
               '| League | Matches | Picks | Graded | v5 predicted home win | v4 on the same forecasts | Actual home win |',
               '|---|---|---|---|---|---|---|']
     for name, part in [*sorted(fav['by_league'].items()), ('All three', fav['all'])]:

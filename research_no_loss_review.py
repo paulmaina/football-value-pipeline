@@ -27,7 +27,9 @@ value list's advisory stakes (staking.stake_recommendations with the run's staki
 the same stakes on c6_research_p_*. Report only: no rule, nothing switches; no pick or rank depends on either.
 
 Runs made under A2 (the domestic research model since 15 Dec 2026) are left out of both parts: this rule judges C6S2,
-and research_a2_review.py compares A2 with C6S2 on its own runs.
+and research_a2_review.py compares A2 with C6S2 on its own runs. While A2 is live no new run can count, so the status
+says stopped, with the date, the reason and the last figures (research_rule_review.ended); the rule is unchanged, and
+setting research_config.json research_model.domestic back to "C6S2" resumes it.
 """
 from __future__ import annotations
 
@@ -230,7 +232,7 @@ def review(root, archive, observations, records, clock) -> dict:
     import research_no_loss_live as nll
     root = Path(root)
     history = root / 'raw' / decision_history.FOLDER
-    live_runs, c6_runs, bet_runs, view_runs, notes = [], [], [], [], Counter()
+    live_runs, c6_runs, bet_runs, view_runs, notes, models_run = [], [], [], [], Counter(), []
     for meta, _, shortlist in sorted(archive, key=lambda item: item[0]['captured_at_utc']):
         folder = root / 'performance' / 'snapshots' / meta['git_commit_sha'][:16]
         path = folder / 'selection_summary.json'
@@ -240,7 +242,10 @@ def review(root, archive, observations, records, clock) -> dict:
             summary = json.loads(path.read_text(encoding='utf-8'))
         except ValueError:
             continue
-        if (summary.get(SUMMARY_KEY) or {}).get('version') == nll.A2_VERSION:  # research_a2_review's runs
+        model = (summary.get(SUMMARY_KEY) or {}).get('version')
+        if model and summary.get('generated_at_utc'):
+            models_run.append((summary['generated_at_utc'], model != nll.A2_VERSION))
+        if model == nll.A2_VERSION:  # research_a2_review's runs
             notes['A2 runs left out'] += 1
             continue
         if summary.get(VIEW_SUMMARY_KEY):  # C6S2 everywhere: the run's master and value list as stored
@@ -267,16 +272,19 @@ def review(root, archive, observations, records, clock) -> dict:
     live = rrr._graded(live_runs, archive, observations, records, clock) if live_runs else pd.DataFrame()
     c6 = rrr._graded(c6_runs, archive, observations, records, clock) if c6_runs else pd.DataFrame()
     bets = _graded_bets(bet_runs, archive, observations, records, clock) if bet_runs else pd.DataFrame()
-    out = {'version': VERSION, 'model': nll.VERSION, 'runs': dict(notes), **decide(live, c6, bets)}
+    since = rrr.ended(models_run)
+    stopped = since and {'since_utc': since, 'reason': 'A2 replaced C6S2 as the domestic research model, so no new run '
+                                                       'counts'}
+    out = {'version': VERSION, 'model': nll.VERSION, 'runs': dict(notes), **decide(live, c6, bets, stopped)}
     if view_runs:
         out[VIEW_SUMMARY_KEY] = view_figures(view_runs)
     return out
 
 
-def decide(live: pd.DataFrame, c6: pd.DataFrame, bets: pd.DataFrame) -> dict:
+def decide(live: pd.DataFrame, c6: pd.DataFrame, bets: pd.DataFrame, stopped: Optional[dict] = None) -> dict:
     """Figures, eligibility and the rollback decision from the two graded lists (columns fixture_key, week, no_loss,
     strict_win, unit_profit, offered_decimal_odds) and the graded eligible bets (week, no_loss, p_c6s2, p_c6,
-    family)."""
+    family); `stopped` ({since_utc, reason}) once no new run can count."""
     out = {'live': rrr._figures(live), 'c6_replayed': rrr._figures(c6),
            'eligible_bets': {'bets': int(len(bets)), 'weeks': int(bets.week.nunique()) if len(bets) else 0},
            'rule': (f'After at least {MIN_PICKS} graded research-shortlist picks over at least {MIN_WEEKS} kickoff weeks, '
@@ -304,8 +312,10 @@ def decide(live: pd.DataFrame, c6: pd.DataFrame, bets: pd.DataFrame) -> dict:
         if high is not None and high < 0:
             reasons.append('(b) the no-loss log loss on graded eligible bets is clearly worse than C6')
     out['triggered'] = bool(out['eligible'] and reasons)
-    out['status'] = (ROLLBACK_TRIGGERED if out['triggered'] else 'keep C6S2' if out['eligible']
-                     else f'collecting ({picks} of {MIN_PICKS} graded picks, {weeks} of {MIN_WEEKS} weeks)')
+    progress = f'{picks} of {MIN_PICKS} graded picks, {weeks} of {MIN_WEEKS} weeks'
+    out['stopped'] = stopped or None
+    out['status'] = (ROLLBACK_TRIGGERED if out['triggered'] else rrr.stopped_status(stopped, progress) if stopped
+                     else 'keep C6S2' if out['eligible'] else f'collecting ({progress})')
     out['message'] = (f"C6S2 over {picks} graded research-shortlist picks: {'; '.join(reasons)}. Review setting "
                       'research_config.json no_loss.domestic to "C6".') if out['triggered'] else None
     return out
@@ -325,13 +335,14 @@ def _level(x):
 def markdown(result) -> list[str]:
     if not result:
         return []
+    until = result.get('stopped') and rrr.day(result['stopped']['since_utc'])
     lines = ['## Research no-loss model: C6S2 against C6 replayed on the same runs', '',
-             f"C6S2 ({result['model']}) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the "
+             f"C6S2 ({result['model']}), {f'live from Phase 12 step B8 until {until}' if until else 'live since Phase 12 step B8'}; C6 rebuilt from each run's frozen inputs with the "
              f"C6S2 blocks ignored. {result['rule']}", '',
              f"Status: **{result['status']}**. Runs: {result['runs'] or 'none yet'}.", '',
              '| list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |',
              '|---|---|---|---|---|---|---|---|']
-    for label, key in (('C6S2 (live)', 'live'), ('C6 (replayed)', 'c6_replayed')):
+    for label, key in ((f"C6S2 (live{f' until {until}' if until else ''})", 'live'), ('C6 (replayed)', 'c6_replayed')):
         f = result[key]
         lines.append(f"| {label} | {f['picks']} | {f['fixtures']} | {f['weeks']} | {rrr._pct(f.get('no_loss_rate'))} | "
                      f"{rrr._pct(f.get('strict_win_rate'))} | {rrr._pct(f.get('return_per_bet'))} | "

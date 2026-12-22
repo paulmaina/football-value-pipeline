@@ -463,7 +463,11 @@ def _master_rollback_section(book: xb.Book, sheet: xb.Sheet, ctx, live: str, row
 
 def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
     research, why = research_figures(ctx.root, 'v5')
-    rows = [['Status', release_status(ctx.root, 'v5')], ['Release switch', switch_text('v5')]]
+    from research_monitoring import models_text
+    rows = [['Status', release_status(ctx.root, 'v5')], ['Release switch', switch_text('v5')],
+            ['What v5 holds', 'every domestic research model since 14 Nov 2026 (C6, C6S2 from 9 Dec, A2 from 15 Dec), '
+                              'each match scored with the model that made its forecast; it judges none of them alone. '
+                              'Graded matches: ' + (models_text((research or {}).get('models')) or 'not counted yet')]]
     if research is None:
         rows.append(['Why no figures', why])
     else:
@@ -473,7 +477,7 @@ def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
                  ['95% interval (weeks resampled)', interval_text(research.get('interval_95'), 'log')],
                  ['Coverage', coverage_text(research)],
                  ['Rule', research.get('rule') or 'not recorded']]
-    table = facts(sheet, row, 'Research v5 (C6) vs v4: rollback trigger (domestic leagues)', rows)
+    table = facts(sheet, row, 'Research v5 (C6, C6S2 and A2 together) vs v4: rollback trigger (domestic leagues)', rows)
     status_rules(sheet, cell(table))
     book.define('research_v5_status', sheet, table.top + 1, 2)
 
@@ -508,7 +512,7 @@ def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
              share(part.get('actual_home_win'))]
             for name, part in [*sorted((favourites.get('by_league') or {}).items()),
                                ('All three', favourites.get('all') or {})]]
-    table = block(sheet, row, 'Home favourites in Eredivisie, Primeira Liga and Süper Lig (v5 value picks)',
+    table = block(sheet, row, 'Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2, named v5)',
                   ['League', 'Sample', 'Graded', 'v5 predicted', 'v4 predicted', 'Actual home wins'], rows,
                   ['text', 'wrap', 'int', 'pct', 'pct', 'pct'])
     sheet.note(table.bottom + 1, "C6 was too confident on these leagues' home sides in the holdout (home slope 0.79). "

@@ -13,6 +13,9 @@ Rule: after at least MIN_MATCHES graded fixtures across at least MIN_WEEKS kicko
 SWITCH BACK RECOMMENDED when the live rule's no-loss rate minus v3's has a week-resampled 95% interval entirely below
 zero. Switching back is Paul's decision: set `cagey_correction_config.json` `value_rule` to v3. Runs record their
 rule, so every run replays under the rule it ran.
+
+Once the runs move to another value rule no new run can count: the status then says stopped, with the date, the reason
+and the last figures (ended()); the rule and its thresholds are unchanged, and a return to the rule resumes it.
 """
 from __future__ import annotations
 
@@ -20,6 +23,7 @@ import json
 import math
 from collections import Counter
 from pathlib import Path
+from typing import Optional
 
 import numpy as np
 import pandas as pd
@@ -103,17 +107,37 @@ def _figures(frame: pd.DataFrame) -> dict:
             'average_odds': float(pd.to_numeric(frame.offered_decimal_odds, errors='coerce').mean())}
 
 
+def ended(runs) -> Optional[str]:
+    """When the runs a review counts stopped, from [(generated_at_utc, counts)]: the first run that does not count
+    after the last one that does; None while the newest run counts, or before any has."""
+    from performance_tracking import utc
+    times = [(utc(stamp), counts) for stamp, counts in runs]
+    last = max((stamp for stamp, counts in times if counts), default=None)
+    later = [stamp for stamp, counts in times if last is not None and not counts and stamp > last]
+    return min(later).isoformat() if later else None
+
+
+def day(stamp) -> str:
+    return f'{pd.Timestamp(stamp):%d %b %Y}'.lstrip('0')
+
+
+def stopped_status(stopped, progress) -> str:
+    return f"stopped on {day(stopped['since_utc'])} ({stopped['reason']}); last figures: {progress}"
+
+
 def review(root, archive, observations, records, clock) -> dict:
     """The comparison over every saved run recorded under the live no-loss rule."""
     live_rule, baseline = rules()
     root = Path(root)
-    live_runs, v3_runs, notes = [], [], Counter()
+    live_runs, v3_runs, notes, rules_run = [], [], Counter(), []
     for meta, _, shortlist in archive:
         folder = root / 'performance' / 'snapshots' / meta['git_commit_sha'][:16]
         path = folder / 'selection_summary.json'
         if not path.exists():
             continue
         summary = json.loads(path.read_text(encoding='utf-8'))
+        if summary.get('value_rule') and summary.get('generated_at_utc'):
+            rules_run.append((summary['generated_at_utc'], summary['value_rule']))
         if summary.get('value_rule') != live_rule:
             continue
         try:
@@ -126,13 +150,16 @@ def review(root, archive, observations, records, clock) -> dict:
         v3_runs.append((meta, [], _clean(rebuilt.to_dict('records'))))
     live = _graded(live_runs, archive, observations, records, clock) if live_runs else pd.DataFrame()
     v3 = _graded(v3_runs, archive, observations, records, clock) if v3_runs else pd.DataFrame()
+    since = ended([(stamp, rule == live_rule) for stamp, rule in rules_run])
+    stopped = since and {'since_utc': since, 'reason': 'the value list moved to the rule '
+                         + max(rules_run)[1] + ', so no new run counts'}
     return {'version': VERSION, 'live_rule': live_rule, 'baseline_rule': baseline, 'runs': dict(notes),
-            **decide(live, v3, baseline)}
+            **decide(live, v3, baseline, stopped)}
 
 
-def decide(live: pd.DataFrame, v3: pd.DataFrame, baseline: str) -> dict:
+def decide(live: pd.DataFrame, v3: pd.DataFrame, baseline: str, stopped: Optional[dict] = None) -> dict:
     """Figures, eligibility and the recommendation from the two graded lists (columns fixture_key, week, no_loss,
-    strict_win, unit_profit, offered_decimal_odds)."""
+    strict_win, unit_profit, offered_decimal_odds); `stopped` ({since_utc, reason}) once no new run can count."""
     out = {'live': _figures(live), 'v3_replayed': _figures(v3),
            'rule': (f'After at least {MIN_MATCHES} graded fixtures across at least {MIN_WEEKS} kickoff weeks, '
                     f"{SWITCH_BACK} when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) "
@@ -149,8 +176,10 @@ def decide(live: pd.DataFrame, v3: pd.DataFrame, baseline: str) -> dict:
             'return_per_bet': _bootstrap(lists, lambda s: _rate('unit_profit')(s['live']) - _rate('unit_profit')(s['v3']))}
         high = out['difference_live_minus_v3']['no_loss_rate']['high']
         out['switch_back'] = bool(out['eligible'] and high is not None and high < 0)
-    out['status'] = (SWITCH_BACK if out['switch_back'] else 'keep the no-loss rule' if out['eligible']
-                     else f'collecting ({matches} of {MIN_MATCHES} graded fixtures, {weeks} of {MIN_WEEKS} weeks)')
+    progress = f'{matches} of {MIN_MATCHES} graded fixtures, {weeks} of {MIN_WEEKS} weeks'
+    out['stopped'] = stopped or None
+    out['status'] = (SWITCH_BACK if out['switch_back'] else stopped_status(stopped, progress) if stopped
+                     else 'keep the no-loss rule' if out['eligible'] else f'collecting ({progress})')
     out['message'] = (f"the no-loss rule's no-loss rate is below v3's replayed on the same runs over {matches} graded "
                       f'fixtures; review switching value_rule back to {baseline}.') if out['switch_back'] else None
     return out
@@ -170,13 +199,16 @@ def _points(i):
 def markdown(result) -> list[str]:
     if not result:
         return []
+    until = result.get('stopped') and day(result['stopped']['since_utc'])
     lines = ['## Research shortlist: no-loss rule against v3 replayed on the same runs', '',
-             f"Live rule {result['live_rule']} since Phase 12 step A4; v3 ({result['baseline_rule']}) rebuilt from each "
-             f"run's frozen inputs. {result['rule']}", '',
+             (f"Rule {result['live_rule']}, live from Phase 12 step A4 until {until}" if until else
+              f"Live rule {result['live_rule']} since Phase 12 step A4")
+             + f"; v3 ({result['baseline_rule']}) rebuilt from each run's frozen inputs. {result['rule']}", '',
              f"Status: **{result['status']}**. Runs: {result['runs'] or 'none yet'}.", '',
              '| list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |',
              '|---|---|---|---|---|---|---|---|']
-    for label, key in (('no-loss rule (live)', 'live'), ('v3 (replayed)', 'v3_replayed')):
+    for label, key in ((f"no-loss rule (live{f' until {until}' if until else ''})", 'live'),
+                       ('v3 (replayed)', 'v3_replayed')):
         f = result[key]
         lines.append(f"| {label} | {f['picks']} | {f['fixtures']} | {f['weeks']} | {_pct(f.get('no_loss_rate'))} | "
                      f"{_pct(f.get('strict_win_rate'))} | {_pct(f.get('return_per_bet'))} | "

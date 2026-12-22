@@ -1165,8 +1165,10 @@ def rollback_checks(research: Optional[Mapping], price_edge: Optional[Mapping]) 
     if v5:
         shown, state = _research_state(v5, (rm.MIN_MATCHES, rm.MIN_WEEKS))
         diff = v5.get('v5_minus_v4_log_loss')
-        out.append({'key': 'rollback:v5', 'model': 'research v5 (C6) vs v4, domestic', 'status': shown, 'state': state,
-                    'details': (f'{v5.get("matches", 0)} graded matches over {v5.get("weeks", 0)} weeks; v5 − v4 '
+        held = rm.models_text(v5.get('models'))
+        out.append({'key': 'rollback:v5', 'model': f'{rm.V5_NAME} vs v4, domestic', 'status': shown, 'state': state,
+                    'details': (f'{v5.get("matches", 0)} graded matches over {v5.get("weeks", 0)} weeks'
+                                f'{f" ({held})" if held else ""}; v5 − v4 '
                                 f'research log loss on AH lines {"not computed yet" if diff is None else f"{diff:+.5f}"}'
                                 f', 95% interval {_interval(v5.get("interval_95"))}. Rollback if the interval is '
                                 f'entirely above zero after {rm.MIN_MATCHES} matches and {rm.MIN_WEEKS} weeks.'),
