@@ -21,6 +21,7 @@ import pickle
 import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
+from datetime import timezone
 from pathlib import Path
 from statistics import NormalDist
 from typing import Mapping, Optional, Sequence
@@ -1298,9 +1299,486 @@ def stage_d(cache: Path, workers: int) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------
+# FotMob facts for the past seasons (Parts E and B)
+# ---------------------------------------------------------------------------
+
+FOTMOB_FROM = pd.Timestamp('2023-08-01')
+FACT_COLUMNS = ['fact_status', 'squad_log_ratio', 'home_rest', 'away_rest', 'home_last14', 'away_last14',
+                'home_xi_vs_usual', 'away_xi_vs_usual', 'home_for', 'away_for']
+
+
+def _facts_chunk(rows):
+    """master_heads_up's FotMob entry and facts for each fixture at noon UTC on its match day, holdout matches never in
+    the store (fotmob_phase10_heads_up_reliability.feature_builder)."""
+    warnings.filterwarnings('ignore')
+    import evaluation_harness as eh
+    import fotmob_phase10_heads_up_reliability as fr
+    import master_heads_up as hu
+    import research_fotmob_v2 as rf
+    cfg = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
+    v2 = fr.feature_builder(cfg, REPO / '.football_cache')
+    rule = json.loads((REPO / 'master_heads_up_config.json').read_text(encoding='utf-8'))['fotmob_facts']
+    value = lambda x, *keys: _dig(x, keys)
+    out = []
+    for fi, league, home, away, date in rows:
+        noon = (pd.Timestamp(date) + pd.Timedelta(hours=12)).to_pydatetime().replace(tzinfo=timezone.utc)
+        referee = rf.stored_referee(v2.store, league, home, away, pd.Timestamp(date).date())
+        got = v2.match(home, away, league, noon, referee=referee, families=hu.FOTMOB_FAMILIES)
+        entry = hu.fotmob_entry(league, {'home': home, 'away': away}, got, None, referee,
+                                None if referee else 'no referee stored', None)
+        facts = {s: ';'.join(f for f, direction, _ in hu.fotmob_facts(entry, s, rule, {'home': home, 'away': away})['items']
+                             if direction == 'for') if entry.get('status') in (hu.COMPUTED, hu.STALE) else ''
+                 for s in ('home', 'away')}
+        fresh = {s: not value(got, s, 'stale') for s in ('home', 'away')}
+        side = lambda s, *keys: value(got, s, *keys) if fresh[s] else None
+        out.append((fi, entry.get('status') if all(fresh.values()) else 'stale', value(entry, 'match', 'squad_log_value_ratio'),
+                    side('home', 'rest', 'days_since_last_match'), side('away', 'rest', 'days_since_last_match'),
+                    side('home', 'rest', 'matches_last_14_days'), side('away', 'rest', 'matches_last_14_days'),
+                    value(entry, 'home', 'xi_value_vs_usual') if fresh['home'] else None,
+                    value(entry, 'away', 'xi_value_vs_usual') if fresh['away'] else None, facts['home'], facts['away']))
+    return out
+
+
+def _dig(x, keys):
+    for k in keys:
+        if not isinstance(x, Mapping):
+            return None
+        x = x.get(k)
+    return x
+
+
+def add_facts(tables: dict, workers: int) -> dict:
+    """Adds FACT_COLUMNS to both chains' fixtures (matches from 1 Aug 2023; none before)."""
+    fx = tables['C']['fixtures']
+    rows = [(i, r.league, r.home_team, r.away_team, r.date) for i, r in fx.iterrows() if r.date >= FOTMOB_FROM]
+    rows.sort(key=lambda r: (r[1], r[4]))
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        got = [x for part in pool.map(_facts_chunk, [rows[i::workers] for i in range(workers)]) for x in part]
+    frame = pd.DataFrame(got, columns=['fi', *FACT_COLUMNS]).set_index('fi')
+    frame.insert(0, 'fixture_key', fx.fixture_key.loc[frame.index])
+    by_key = frame.set_index('fixture_key')
+    for which in ('C', 'P'):
+        f = tables[which]['fixtures']
+        for c in FACT_COLUMNS:
+            f[c] = f.fixture_key.map(by_key[c])
+    return {'fixtures': len(frame), 'status': frame.fact_status.value_counts().to_dict(),
+            'home_for': frame.home_for.str.get_dummies(';').sum().to_dict(), 'away_for': frame.away_for.str.get_dummies(';').sum().to_dict()}
+
+
+# ---------------------------------------------------------------------------
+# Part E: Lucky picks
+# ---------------------------------------------------------------------------
+
+DRAWS, VARIANT_DRAWS = 200, 100
+LUCKY = 'lucky-picks-v10'
+
+
+def lucky_records(table: Mapping, **changes) -> dict:
+    """{day: the master rows of that day as the live master file holds them (every nomination, the picks ranked)}."""
+    cfg = {**FULL, **changes}
+    rows = flags(nominate(table['offers'], cfg), cfg)
+    picks = select(rows, table['fixtures'], cfg)
+    fx = table['fixtures'].loc[rows.fi]
+    home = rows.side.to_numpy() > 0
+    facts = np.where(home, fx.home_for.fillna('').to_numpy(), fx.away_for.fillna('').to_numpy()) if 'home_for' in fx else ''
+    f = pd.DataFrame({
+        'pick': rows.index, 'kickoff_utc': [f'{d}T12:00:00Z' for d in fx.day.astype(str)], 'day': fx.day.to_numpy(),
+        'league': fx.league.to_numpy(), 'home_team': fx.home_team.to_numpy(), 'away_team': fx.away_team.to_numpy(),
+        'market': [market(m, s, x) for m, s, x in zip(rows.mkt, rows.side, rows.line)], 'bookmaker': 'Pinnacle',
+        'offered_decimal_odds': rows.price.to_numpy(), 'in_value_shortlist': rows.in_value.to_numpy(),
+        'in_cagey_tier': rows.in_cagey.to_numpy(), 'cagey_no_loss_probability': rows.c_nl.to_numpy(),
+        'research_no_loss_probability': rows.r_nl.to_numpy(), 'ranking_no_loss_probability': rows.rating.to_numpy(),
+        'both_agree': rows.both_agree.to_numpy(), 'gap_points': rows.gap.to_numpy(), 'heads_up_for': facts,
+        'new_master_price_move_points': rows.move.to_numpy() if 'move' in rows else np.nan})
+    f['new_master_rank'] = f.pick.map(picks['rank'])
+    f['new_master_decision'] = np.where(f.new_master_rank.notna(), 'SHORTLISTED', 'NOT_SHORTLISTED')
+    return {day: g for day, g in f.groupby('day', sort=True) if g.new_master_rank.notna().any()}
+
+
+def lucky_config(changes: Mapping) -> dict:
+    """lucky-picks-v10's own config with a variant's changes."""
+    import lucky_picks as lp
+    config = lp.tiered_config(lp.load_config(), LUCKY)
+    rule = dict(config['tiers'])
+    config = {**config, 'tiers': rule}
+    if 'home' in changes:
+        rule[lp.HOME] = changes['home']
+    if 'drift' in changes:
+        rule[lp.SAFETY] = {**rule[lp.SAFETY], 'max_price_move_against': changes['drift']}
+    if 'facts' in changes:
+        config['weights'] = {**config['weights'], 'facts_for': []}
+    if 'picks' in changes:
+        rule['picks'] = changes['picks']
+    if 'pool' in changes:
+        rule['extra_pool_picks'] = changes['pool']
+    if changes.get('one_pool'):
+        rule[lp.HOME] = None
+    return config
+
+
+def _lucky_day(job):
+    """(day, draws) for one variant: draws is an array (seed, pick, bet), and the offers drawn from."""
+    import hashlib
+    import lucky_picks as lp
+    day, frame, changes, seeds = job
+    config = lucky_config(changes)
+    if changes.get('agree') is False:
+        frame = frame.assign(both_agree=False)
+    inside, _ = lp.candidates(frame, config)
+    if changes.get('plus') is False:  # the line groups of a tier drawn as one
+        inside = [{**r, 'lucky_draw_group': r['lucky_draw_group'].replace(' other', ' plus')} for r in inside]
+    if changes.get('one_pool'):  # no draw groups: every safe pick in one pool, best rating first
+        inside = [{**r, 'lucky_draw_group': r['lucky_draw_group'] if r['lucky_draw_group'] == lp.FILL else lp.RESEARCH_BACKED}
+                  for r in inside]
+    slots, legs = int(config['tiers']['picks']), int(config['tiers'][lp.SAFETY]['bet_legs'])
+    out = []
+    for s in range(seeds):
+        run_seed = hashlib.sha256(f'pipeline-tightening|{day}|{s}'.encode()).hexdigest()
+        chosen = lp.bets(lp._tier_stage(inside, slots, run_seed, config), run_seed, legs)
+        out += [(s, r['pick'], r['lucky_bet']) for r in chosen]
+    skipped = int(frame.new_master_rank.notna().sum()) - len(inside)
+    return day, np.array(out, dtype=np.int64).reshape(-1, 3), skipped
+
+
+def lucky_draws(jobs: Sequence[tuple], workers: int) -> dict:
+    """{variant: frame of (day, seed, pick, bet)} for (variant, records, changes, seeds) jobs, and offers skipped."""
+    flat = [(name, (day, frame, changes, seeds)) for name, records, changes, seeds in jobs for day, frame in records.items()]
+    out, skipped = {}, {}
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        for (name, job), (day, a, n) in zip(flat, pool.map(_lucky_day, [j for _, j in flat], chunksize=40)):
+            out.setdefault(name, []).append(pd.DataFrame(a, columns=['seed', 'pick', 'bet']).assign(day=day))
+            skipped[name] = skipped.get(name, 0) + n
+    return {k: pd.concat(v, ignore_index=True) for k, v in out.items()}, skipped
+
+
+def leg_outcomes(o: pd.DataFrame) -> tuple:
+    """(chances, returns) of each offer's five results (won, half won, refunded, half lost, lost) as the market view
+    sees them: solved from its no-loss, chance of profit and expected return (minus quarter lines are never picked)."""
+    nl, pp, er, price = (o[c].to_numpy(float) for c in ('c_nl', 'c_pp', 'c_er', 'price'))
+    line = o.line.to_numpy(float)
+    quarter = np.abs((line * 2) % 1) > 1e-9
+    half_win = quarter & (np.abs(line % 1 - .25) < 1e-9)
+    half_loss = quarter & ~half_win
+    p = np.zeros((len(o), 5))
+    p[:, 0], p[:, 2], p[:, 4] = pp, nl - pp, 1 - nl
+    h = np.clip((nl * (price - 1) - (1 - nl) - er) * 2 / (price - 1), 0, nl)  # er = (w + h/2)(o-1) - lost
+    p[half_win, 1], p[half_win, 0], p[half_win, 2] = h[half_win], (nl - h)[half_win], 0
+    q = np.clip(2 * (er - nl * (price - 1) + (1 - nl)), 0, 1 - nl)  # er = nl(o-1) - half lost/2 - lost
+    p[half_loss, 3], p[half_loss, 4], p[half_loss, 0], p[half_loss, 2] = q[half_loss], (1 - nl - q)[half_loss], nl[half_loss], 0
+    returns = np.stack([price, (1 + price) / 2, np.ones(len(o)), np.full(len(o), .5), np.zeros(len(o))], 1)
+    return p, returns
+
+
+def bet_table(draws: pd.DataFrame, offers: pd.DataFrame) -> pd.DataFrame:
+    """One row per (day, seed, bet): legs, what one unit returned, lost, and the chance of losing the market view gives."""
+    used = np.unique(draws.pick)
+    o = offers.loc[used]
+    chance, back = leg_outcomes(o)
+    at = np.searchsorted(used, draws.pick.to_numpy())
+    result = 1 + o.ret.to_numpy(float)  # a leg's own return on one unit
+    d = draws.assign(mult=result[at], at=at).sort_values(['day', 'seed', 'bet'], kind='stable')
+    key = d.groupby(['day', 'seed', 'bet'], sort=False)
+    out = key.agg(legs=('at', 'size'), back=('mult', 'prod')).reset_index()
+    pos = key.cumcount().to_numpy()
+    group = key.ngroup().to_numpy()
+    legs = np.full((len(out), int(pos.max()) + 1), -1)
+    legs[group, pos] = d['at'].to_numpy()
+    legs, which = np.unique(np.sort(legs, axis=1), axis=0, return_inverse=True)  # each distinct bet priced once
+    p, m = np.ones((len(legs), 1)), np.ones((len(legs), 1))
+    for j in range(legs.shape[1]):
+        has = legs[:, j] >= 0
+        pj, mj = np.tile([1., 0, 0, 0, 0], (len(legs), 1)), np.ones((len(legs), 5))
+        pj[has], mj[has] = chance[legs[has, j]], back[legs[has, j]]
+        p = (p[:, :, None] * pj[:, None, :]).reshape(len(legs), -1)
+        m = (m[:, :, None] * mj[:, None, :]).reshape(len(legs), -1)
+    which = which.reshape(-1)
+    out['chance'] = (p * (m < 1 - 1e-6)).sum(1)[which]
+    out['expected'] = ((p * m).sum(1) - 1)[which]
+    out['lost'] = (out.back < 1 - 1e-6).astype(int)
+    out['ret'] = out.back - 1
+    return out
+
+
+def per_day(frame: pd.DataFrame, week: Mapping, columns: Sequence[str]) -> pd.DataFrame:
+    """Sums over a day's draws divided by its number of draws, so every day counts by its bets, not its draws."""
+    seeds = frame.groupby('day').seed.nunique()
+    out = frame.groupby('day').agg(n=('seed', 'size'), **{c: (c, 'sum') for c in columns}).div(seeds, axis=0)
+    out['week'] = [week[d] for d in out.index]
+    return out
+
+
+def ratio(days: pd.DataFrame, column: str, weeks: Weeks) -> tuple:
+    top, bottom = weeks.sums(days.week, days[column]), weeks.sums(days.week, days.n)
+    return top.sum() / bottom.sum(), (weeks.counts @ top) / (weeks.counts @ bottom)
+
+
+def day_diff(a: pd.DataFrame, b: pd.DataFrame, column: str, weeks: Weeks) -> dict:
+    (va, sa), (vb, sb) = ratio(a, column, weeks), ratio(b, column, weeks)
+    return interval(va - vb, sa - sb, 'e', 100)
+
+
+def losing_run(bets_: pd.DataFrame) -> dict:
+    """The longest run of lost bets in a row, bets in day and bet order, over the draws."""
+    runs = []
+    b = bets_.sort_values(['seed', 'day', 'bet'], kind='stable')
+    for lost in np.split(b.lost.to_numpy(), np.flatnonzero(np.diff(b.seed.to_numpy())) + 1):
+        kept = np.flatnonzero(np.concatenate([[0], lost, [0]]) == 0)
+        runs.append(int(np.diff(kept).max()) - 1)
+    return {'median': float(np.median(runs)), 'worst': int(max(runs))}
+
+
+def regroup(draws: pd.DataFrame, offers: pd.DataFrame, legs: int, how: str) -> pd.DataFrame:
+    """The same picks dealt differently: 'safest together' by the market no-loss, or 'random' in the drawn order."""
+    d = draws.assign(rating=offers.c_nl.loc[draws.pick].to_numpy())
+    if how == 'safest together':
+        d = d.sort_values(['day', 'seed', 'rating', 'pick'], ascending=[True, True, False, True], kind='stable')
+    else:  # the live order inside bets is random already: a new random order from the same draw
+        order = np.random.default_rng(SEED).random(len(d))
+        d = d.assign(u=order).sort_values(['day', 'seed', 'u'], kind='stable')
+    d['bet'] = d.groupby(['day', 'seed']).cumcount() // legs + 1
+    return d[['seed', 'pick', 'bet', 'day']]
+
+
+def lucky_figures(draws: pd.DataFrame, offers: pd.DataFrame, days: pd.DataFrame, weeks: Mapping,
+                  only: Optional[Sequence] = None) -> dict:
+    """Per period: picks and bets, lost, predicted and return, with the day tables the comparisons use."""
+    draws = draws if only is None else draws.loc[draws.day.isin(only)]
+    week = days.week.to_dict()
+    o = offers.loc[draws.pick]
+    picks = per_day(draws.assign(lost=o.lost.to_numpy(), ret=o.ret.to_numpy(), chance=1 - o.c_nl.to_numpy()), week,
+                    ['lost', 'ret', 'chance'])
+    bets_ = bet_table(draws, offers)
+    by_day = per_day(bets_, week, ['lost', 'ret', 'chance', 'expected'])
+    whole = per_day(bets_.loc[bets_.legs.eq(bets_.legs.max())], week, ['lost', 'ret', 'chance', 'expected'])
+    out = {'tables': {'picks': picks, 'bets': by_day, 'whole': whole}}
+    for p in PHASES:
+        inside = days.index[days.phase.eq(p)]
+        cut = lambda t: t.loc[t.index.isin(inside)]
+        a, b, c = cut(picks), cut(by_day), cut(whole)
+        if a.empty:
+            out[p] = {'days': 0}
+            continue
+        part = bets_.loc[bets_.day.isin(inside)]
+        out[p] = {'days': int(len(a)), 'picks_per_day': float(a.n.mean()), 'bets_per_day': float(b.n.mean()),
+                  'mean_odds': float(o.price.to_numpy()[draws.day.isin(inside).to_numpy()].mean()),
+                  'pick_lost': interval(*ratio(a, 'lost', weeks[p]), 'e', 100),
+                  'pick_predicted': 100 * float(a.chance.sum() / a.n.sum()),
+                  'pick_return': interval(*ratio(a, 'ret', weeks[p]), 'e', 100),
+                  'bet_legs': int(bets_.legs.max()), 'bet_lost': interval(*ratio(b, 'lost', weeks[p]), 'e', 100),
+                  'bet_predicted': 100 * float(b.chance.sum() / b.n.sum()),
+                  'bet_return': interval(*ratio(b, 'ret', weeks[p]), 'e', 100),
+                  'full_bet_lost': interval(*ratio(c, 'lost', weeks[p]), 'e', 100) if len(c) else None,
+                  'full_bet_predicted': 100 * float(c.chance.sum() / c.n.sum()) if len(c) else None,
+                  'full_bet_return': interval(*ratio(c, 'ret', weeks[p]), 'e', 100) if len(c) else None,
+                  'lost_bets_per_day': float(b.lost.sum() / len(b)), 'losing_run': losing_run(part)}
+    return out
+
+
+def lucky_compare(a: dict, b: dict, days: pd.DataFrame, weeks: Mapping, which: Sequence[str] = ('picks', 'bets')) -> dict:
+    out = {}
+    for p in PHASES:
+        inside = days.index[days.phase.eq(p)]
+        out[p] = {}
+        for t in which:
+            x, y = (f['tables'][t].loc[f['tables'][t].index.isin(inside)] for f in (a, b))
+            if len(x) and len(y):
+                out[p][t] = {'lost': day_diff(x, y, 'lost', weeks[p]), 'return': day_diff(x, y, 'ret', weeks[p])}
+    return out
+
+
+def part_e5(picks: pd.DataFrame, weeks: Mapping) -> dict:
+    """Do same-day master picks lose together? Mean product of two picks' (lost - predicted), the prediction shifted to
+    the period's own level, for pairs that share a league, a kickoff time or a line type, against the other pairs."""
+    out = {}
+    for p in PHASES:
+        f = picks.loc[picks.phase.eq(p)].copy()
+        f['r'] = f.lost - (1 - f.c_nl)
+        f['r'] -= f.r.mean()
+        f['kind'] = np.where(f.line > 0, 'plus', 'other')
+        rows = []
+        for (week, day), g in f.groupby(['week', 'day']):
+            if len(g) < 2:
+                continue
+            i, j = np.triu_indices(len(g), 1)
+            r = g.r.to_numpy()
+            same = {c: g[c].to_numpy()[i] == g[c].to_numpy()[j] for c in ('league', 'time', 'kind')}
+            rows.append(pd.DataFrame({'week': week, 'x': r[i] * r[j], 'var': 1., **same}))
+        pairs = pd.concat(rows, ignore_index=True)
+        spread = float((f.r ** 2).mean())
+        out[p] = {'pairs': int(len(pairs)), 'variance': spread}
+        value, samples = weeks[p].mean(pairs.week, pairs.x)
+        out[p]['all pairs'] = {'correlation': interval(value / spread, samples / spread, 'e')}
+        for c, name in (('league', 'same league'), ('time', 'same kickoff time'), ('kind', 'same line type')):
+            a, b = pairs.loc[pairs[c]], pairs.loc[~pairs[c]]
+            (va, sa), (vb, sb) = weeks[p].mean(a.week, a.x), weeks[p].mean(b.week, b.x)
+            out[p][name] = {'pairs': int(len(a)), 'correlation': interval(va / spread, sa / spread, 'e'),
+                            'minus_other_pairs': interval((va - vb) / spread, (sa - sb) / spread, 'e')}
+    return out
+
+
+def stage_e(cache: Path, workers: int) -> dict:
+    tables = pickle.load(open(cache, 'rb'))
+    c, fx = tables['C'], tables['C']['fixtures']
+    weeks = phase_weeks(fx)
+    days = fx.groupby('day').agg(phase=('phase', 'first'), week=('week', 'first'), n_day=('n_day', 'first'))
+    offers = c['offers']
+    live = lucky_records(c)
+    other = {'no drift skip': lucky_records(c, drift=None), 'no fill': lucky_records(c, fill=False),
+             'neither': lucky_records(c, drift=None, fill=False)}
+    jobs = [('v10', live, {}, DRAWS), ('without both-agree first', live, {'agree': False}, VARIANT_DRAWS),
+            ('without plus lines first', live, {'plus': False}, VARIANT_DRAWS),
+            ('without home preference', live, {'home': None}, VARIANT_DRAWS),
+            ('without fact weights', live, {'facts': None}, VARIANT_DRAWS),
+            ('without drift check', live, {'drift': 1e9}, VARIANT_DRAWS), ('six picks', live, {'picks': 6}, VARIANT_DRAWS),
+            *[(f'pool {n}', live, {'pool': n}, VARIANT_DRAWS) for n in (0, 1, 2)],
+            *[(f'one pool {n}', live, {'pool': n, 'one_pool': True}, VARIANT_DRAWS) for n in (0, 2, 4)]]
+    for name, records in other.items():
+        jobs += [(f'master {name}', records, {}, VARIANT_DRAWS)]
+    jobs += [('master no drift skip, no drift check', other['no drift skip'], {'drift': 1e9}, VARIANT_DRAWS),
+             ('master neither, no drift check', other['neither'], {'drift': 1e9}, VARIANT_DRAWS),
+             ('master no drift skip, no drift check, best nine', other['no drift skip'],
+              {'drift': 1e9, 'one_pool': True, 'pool': 0}, VARIANT_DRAWS),
+             ('master neither, no drift check, best nine', other['neither'],
+              {'drift': 1e9, 'one_pool': True, 'pool': 0}, VARIANT_DRAWS)]
+    saved = Path(cache).with_name('lucky_draws.pkl')  # the draws alone take most of a minute
+    draws, skipped = {}, {}
+    if saved.exists() and saved.stat().st_mtime > Path(cache).stat().st_mtime:
+        draws, skipped = pickle.load(open(saved, 'rb'))
+    missing = [j for j in jobs if j[0] not in draws]
+    if missing:
+        more, more_skipped = lucky_draws(missing, workers)
+        draws, skipped = {**draws, **more}, {**skipped, **more_skipped}
+        pickle.dump((draws, skipped), open(saved, 'wb'), protocol=5)
+    v10 = draws['v10']
+    first = v10.loc[v10.seed < VARIANT_DRAWS]
+    size = pd.Series({d: int(g.new_master_rank.notna().sum()) for d, g in live.items()})
+    choose, nine = set(size.index[size > 9]), set(size.index[size >= 9])
+    facts_from = {d for d in choose if pd.Timestamp(d) >= FOTMOB_FROM}
+
+    # the nine highest ratings
+    ranked = pd.concat([g.loc[g.new_master_rank.notna()] for g in live.values()])
+    ranked = ranked.assign(pp=offers.c_pp.loc[ranked.pick].to_numpy(), k=ranked.cagey_no_loss_probability.round(12))
+    ranked = ranked.sort_values(['day', 'k', 'pp', 'pick'], ascending=[True, False, False, True], kind='stable')
+    top = ranked.groupby('day').head(9)[['day', 'pick']]
+    top = pd.concat([top.assign(seed=s, bet=0) for s in range(VARIANT_DRAWS)], ignore_index=True)
+    sets = {'v10': v10, 'top nine, random groups': regroup(top, offers, 3, 'random'),
+            'top nine, safest together': regroup(top.loc[top.seed.eq(0)], offers, 3, 'safest together')}
+
+    out = {'rule': RULE, 'lucky_rule': LUCKY, 'draws': DRAWS, 'days_with_picks': len(live), 'days_over_nine': len(choose),
+           'days_with_nine': len(nine), 'e1': {}, 'e2': {}, 'e3': {}, 'e4': {}, 'e5': {}, 'after_part_d': {}}
+    figure = lambda d, only=None: lucky_figures(d, offers, days, weeks, only)
+    shown = lambda f: {k: v for k, v in f.items() if k != 'tables'}
+    out['e1'] = {'all days': shown(figure(v10)), 'days with nine picks': shown(figure(v10, nine))}
+
+    base = figure(first, choose)
+    out['e2']['v10'] = shown(base)
+    for name in ('both-agree first', 'plus lines first', 'home preference', 'fact weights', 'drift check'):
+        only = facts_from if name == 'fact weights' else choose
+        here = figure(first, only) if name == 'fact weights' else base
+        alternative = figure(draws[f'without {name}'], only)
+        d = lucky_compare(here, alternative, days, weeks)
+        out['e2'][name] = {'without': shown(alternative), 'v10_minus_without': d,
+                           'verdict': direction(d['development']['picks']['lost'], d['validation']['picks']['lost'])}
+    out['e2']['drift check']['picks_it_skips_after_the_master_skip'] = skipped['v10'] - skipped['without drift check']
+
+    out['e2']['draw_groups'] = _group_shares(live, first.loc[first.day.isin(choose)], offers, days)
+
+    tops = {k: figure(v, choose) for k, v in sets.items() if k != 'v10'}
+    out['e3']['test'] = lucky_compare(base, tops['top nine, random groups'], days, weeks)
+    out['e3']['ways'] = {'v10 (extra pool 4)': shown(base), **{k: shown(v) for k, v in tops.items()}}
+    for n in (0, 1, 2):
+        f = figure(draws[f'pool {n}'], choose)
+        out['e3']['ways'][f'extra pool {n}'] = {**shown(f), 'v10_minus_this': lucky_compare(base, f, days, weeks)}
+    out['e3']['overlap'] = _overlap(first, top, choose)
+    out['e3']['one_pool'] = {}  # description, added after the first figures: nine drawn from the best 9, 11 or 13 ratings
+    for n in (0, 2, 4):
+        f = figure(draws[f'one pool {n}'], choose)
+        out['e3']['one_pool'][str(n)] = {**shown(f), 'v10_minus_this': lucky_compare(base, f, days, weeks)}
+
+    full = figure(first, nine)
+    six = figure(draws['six picks'], nine)
+    doubles = figure(regroup(first, offers, 2, 'random'), nine)
+    singles = figure(regroup(first, offers, 1, 'random'), nine)
+    together = figure(regroup(first, offers, 3, 'safest together'), nine)
+    out['e4'] = {'nine picks, trebles': shown(full), 'six picks, trebles': shown(six), 'nine picks, doubles': shown(doubles),
+                 'nine picks, singles': shown(singles), 'nine picks, safest together': shown(together),
+                 'six_minus_nine': lucky_compare(six, full, days, weeks), 'doubles_minus_trebles': lucky_compare(doubles, full, days, weeks, ('whole',)),
+                 'safest_together_minus_random': lucky_compare(together, full, days, weeks)}
+    by_bet = bet_table(regroup(first, offers, 3, 'safest together').loc[lambda d: d.day.isin(nine)], offers)
+    out['e4']['safest_together_by_bet'] = {p: {str(b): {'lost': 100 * float(g.lost.mean()), 'predicted': 100 * float(g.chance.mean()),
+                                                        'return': 100 * float(g.ret.mean())}
+                                               for b, g in by_bet.loc[by_bet.day.isin(days.index[days.phase.eq(p)])].groupby('bet')} for p in PHASES}
+    picks = pd.read_csv(OUT / 'picks_master.csv.gz')
+    out['e5'] = part_e5(picks, weeks)
+
+    alldays = figure(first)
+    out['after_part_d']['v10 on the live chain'] = shown(alldays)
+    for name in [j[0] for j in jobs if j[0].startswith('master ')]:
+        f = figure(draws[name])
+        out['after_part_d'][name] = {**shown(f), 'minus_live_chain': lucky_compare(f, alldays, days, weeks)}
+    write('results_e.json', out)
+    _write_lucky({'v10': first, **{k: draws[k] for k in ('master no drift skip', 'master no fill', 'master neither')},
+                  'top nine, random groups': sets['top nine, random groups'], 'six picks': draws['six picks']}, offers, days, choose, nine)
+    return out
+
+
+def _group_shares(live: Mapping, draws: pd.DataFrame, offers: pd.DataFrame, days: pd.DataFrame) -> dict:
+    """Each draw group's share of drawn picks and how often it lost, against its rating."""
+    import lucky_picks as lp
+    config = lucky_config({})
+    group = {}
+    for day in draws.day.unique():
+        for r in lp.candidates(live[day], config)[0]:
+            group[r['pick']] = r['lucky_draw_group']
+    g = draws.assign(group=draws.pick.map(group), lost=offers.lost.loc[draws.pick].to_numpy(),
+                     chance=1 - offers.c_nl.loc[draws.pick].to_numpy(), phase=draws.day.map(days.phase))
+    everything = pd.DataFrame({'pick': list(group), 'group': list(group.values())})
+    everything['lost'] = offers.lost.loc[everything.pick].to_numpy()
+    everything['chance'] = 1 - offers.c_nl.loc[everything.pick].to_numpy()
+    everything['phase'] = days.phase.loc[[d for d in _pick_days(live, everything.pick)]].to_numpy()
+    out = {}
+    for p in PHASES:
+        a, b = g.loc[g.phase.eq(p)], everything.loc[everything.phase.eq(p)]
+        out[p] = {k: {'share_drawn': 100 * float(a.group.eq(k).mean()), 'master_picks': int(b.group.eq(k).sum()),
+                      'lost': 100 * float(b.loc[b.group.eq(k), 'lost'].mean()) if b.group.eq(k).any() else None,
+                      'predicted': 100 * float(b.loc[b.group.eq(k), 'chance'].mean()) if b.group.eq(k).any() else None}
+                  for k in config['tiers']['draw_order'] if b.group.eq(k).any()}
+    return out
+
+
+def _pick_days(live: Mapping, picks: Sequence) -> list:
+    where = {p: day for day, g in live.items() for p in g.pick}
+    return [where[p] for p in picks]
+
+
+def _overlap(draws: pd.DataFrame, top: pd.DataFrame, only: set) -> float:
+    """Share of v10's picks that are among the nine highest ratings."""
+    best = {d: set(g.pick) for d, g in top.loc[top.seed.eq(0) & top.day.isin(only)].groupby('day')}
+    d = draws.loc[draws.day.isin(only)]
+    return 100 * float(np.mean([p in best[x] for p, x in zip(d.pick, d.day)]))
+
+
+def _write_lucky(sets: Mapping[str, pd.DataFrame], offers: pd.DataFrame, days: pd.DataFrame, choose: set, nine: set) -> None:
+    """Per day sums over the first 100 draws (picks and bets, lost and expected), enough to recompute the figures."""
+    frames = {}
+    week = days.week.to_dict()
+    for name, d in sets.items():
+        o = offers.loc[d.pick]
+        a = per_day(d.assign(lost=o.lost.to_numpy(), chance=1 - o.c_nl.to_numpy(), ret=o.ret.to_numpy()), week, ['lost', 'chance', 'ret'])
+        b = per_day(bet_table(d, offers), week, ['lost', 'chance', 'ret'])
+        f = a.rename(columns=lambda c: c if c == 'week' else f'picks_{c}').join(b.drop(columns='week').rename(columns=lambda c: f'bets_{c}'))
+        f.insert(0, 'day', f.index)
+        f['phase'] = days.phase.loc[f.index].to_numpy()
+        f['over_nine'], f['nine'] = f.day.isin(choose), f.day.isin(nine)
+        frames[name] = f
+    write_picks('lucky_days.csv.gz', frames, ['chain', 'phase', 'week', 'day', 'over_nine', 'nine', *[f'{k}_{c}' for k in ('picks', 'bets')
+                                                                                                    for c in ('n', 'lost', 'chance', 'ret')]])
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument('stage', choices=('build', 'captures', 'a', 'b', 'c', 'd', 'e', 'check'))
+    parser.add_argument('stage', choices=('build', 'facts', 'captures', 'a', 'b', 'c', 'd', 'e', 'check'))
     parser.add_argument('--calfix', type=Path)
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--captures', type=Path)
@@ -1311,6 +1789,11 @@ def main(argv=None) -> int:
         pickle.dump(tables, open(args.cache, 'wb'), protocol=5)
         print(json.dumps(tables['coverage'], indent=1))
         return 0
+    if args.stage == 'facts':
+        tables = pickle.load(open(args.cache, 'rb'))
+        print(json.dumps(add_facts(tables, args.workers), indent=1, default=_plain))
+        pickle.dump(tables, open(args.cache, 'wb'), protocol=5)
+        return 0
     if args.stage == 'captures':
         print(json.dumps(captures(args.captures, args.workers), indent=1))
         return 0
@@ -1318,6 +1801,8 @@ def main(argv=None) -> int:
         stage_a(args.cache, args.captures, args.workers)
     if args.stage == 'd':
         stage_d(args.cache, args.workers)
+    if args.stage == 'e':
+        stage_e(args.cache, args.workers)
     return 0
 
 
