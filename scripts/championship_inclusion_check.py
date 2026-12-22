@@ -81,8 +81,11 @@ def build(predictions: pd.DataFrame, summary: dict, settings: dict, settings_are
         # The master's odds window (20 Dec 2026), the same way.
         window = (ms.recorded_odds_window(summary.get('master_shortlist')) if settings_are_recorded
                   else ms.odds_window())
+        # The fill floor (22 Dec 2026), the same way.
+        fill = (ms.recorded_fill_floor(summary.get('master_shortlist')) if settings_are_recorded else ms.fill_floor())
         with tempfile.TemporaryDirectory() as tmp, ms.research_fill_scope(floor), ms.home_preference_scope(home), \
-                ms.price_drift_scope(drift), ms.research_gap_scope(gap), ms.odds_window_scope(window):
+                ms.price_drift_scope(drift), ms.research_gap_scope(gap), ms.odds_window_scope(window), \
+                ms.fill_floor_scope(fill):
             frame = ms.refresh(decisions, tmp, run, predictions)
             master = (Path(tmp) / ms.FILE).read_bytes() if (Path(tmp) / ms.FILE).exists() else None
             lucky_path = Path(tmp) / 'lucky_picks.csv'

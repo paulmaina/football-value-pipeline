@@ -1,12 +1,11 @@
-"""Pinnacle price history: a recorder of every line's price over time (recording and reporting, and the price-drift
-skip's input since 19 Dec 2026).
+"""Pinnacle price history: a recorder of every line's price over time (recording and reporting only).
 
 Its readers are the weekly report's "Price history" section and the master Heads-up's price movement, which prefers the
 recorded opening price and falls back to archived forecast snapshots as before. The run freezes that movement for every
-nominated offer before the master is chosen, and the master skips an offer that drifted against the bet by half a
-point or more (a point or more on 19-20 Dec 2026; master_shortlist_config.json price_drift), Lucky_Picks by a point or
-more (lucky-picks-v9; docs/plan.md Decisions, "Safety changes" and "Research-gap skip and a half-point price-drift
-skip"). Nothing else that decides a forecast, a list, a rank, a label or a grade reads it.
+nominated offer before the master is chosen; it is recorded with each pick, and the weekly report grades the picks that
+drifted against the bet beside the rest. From 19 to 22 Dec 2026 the master and Lucky_Picks skipped such offers; both
+skips are off (master_shortlist_config.json price_drift, lucky-picks-v13; docs/plan.md Decisions, "No price-drift skip,
+no fill below 0.75"). Nothing that decides a forecast, a list, a rank, a label or a grade reads it.
 
 One run (`record`, `.github/workflows/line-history.yml`):
 
@@ -1216,8 +1215,9 @@ def report_lines(summary: Optional[Mapping]) -> List[str]:
     if not summary:
         return []
     lines = ['## Price history', '', 'Pinnacle prices recorded by the line history (line_history.py). Its opening '
-             'prices feed the price-drift skip of the master and Lucky_Picks (since 19 Dec 2026); nothing else that '
-             'decides a forecast, list, rank or grade reads it.', '']
+             "prices give each pick's price move, which is recorded and graded only (the master and Lucky_Picks "
+             'skipped picks by it on 19-22 Dec 2026); nothing that decides a forecast, list, rank or grade reads it.',
+             '']
     if summary.get('unavailable'):
         return lines + [f"Unavailable: {summary['unavailable']}.", '']
     if summary.get('coverage'):

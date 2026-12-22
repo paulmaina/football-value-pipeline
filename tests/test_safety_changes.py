@@ -101,8 +101,10 @@ class MasterDriftTest(unittest.TestCase):
 
 
 class MasterConfigTest(unittest.TestCase):
-    def test_live_at_half_a_point_and_rolls_back_to_null(self):
-        self.assertEqual(ms.price_drift_limit(), 0.5)  # 1 point on 19-20 Dec 2026 (Paul tightened it on 20 Dec)
+    def test_off_since_22_dec_and_its_switch(self):
+        # 1 point on 19-20 Dec 2026, half a point until 22 Dec 2026, then off (tests/test_no_drift_no_fill.py)
+        self.assertIsNone(ms.price_drift_limit())
+        self.assertEqual(ms.price_drift_limit({'price_drift': {'max_points_against': 0.5}}), 0.5)
         block = ms.load_config()['price_drift']
         self.assertIn('Paul, 19 Dec 2026', block['decided'])
         self.assertIn('Paul, 20 Dec 2026', block['decided'])
@@ -118,12 +120,11 @@ class MasterConfigTest(unittest.TestCase):
     def test_runs_record_it_replay_under_it_and_earlier_runs_none(self):
         self.assertEqual(ms.recorded_price_drift({'price_drift': {'max_points_against': 1.0}}), 1.0)
         self.assertIsNone(ms.recorded_price_drift({'version': ms.VERSION_AH_LIVE}))
-        self.assertEqual(ms.live_price_drift(), 0.5)
-        with ms.price_drift_scope(None):
-            self.assertIsNone(ms.live_price_drift())
-        with ms.price_drift_scope(1.0):  # a run of 19-20 Dec 2026 replays under the point it recorded
-            self.assertEqual(ms.live_price_drift(), 1.0)
-        self.assertEqual(ms.live_price_drift(), 0.5)
+        self.assertIsNone(ms.live_price_drift())
+        for recorded in (0.5, 1.0):  # a run of 19-22 Dec 2026 replays under the limit it recorded
+            with ms.price_drift_scope(recorded):
+                self.assertEqual(ms.live_price_drift(), recorded)
+        self.assertIsNone(ms.live_price_drift())
 
     def test_its_columns_come_after_everything_only_for_runs_made_under_it(self):
         self.assertEqual(ms.live_columns(research_fill=True, home_preference=True, price_drift=True)[-5:],
@@ -153,7 +154,7 @@ class LuckyRuleTest(unittest.TestCase):
     def test_v9_follows_v8_and_draws_in_sets(self):
         # live 19-20 Dec 2026; lucky-picks-v10 (the odds cap) is v9 with a lower odds window, v11 v10 with
         # research-confirmed picks first
-        self.assertEqual(lp.tiered_versions(self.config)[-5:-3], [V8, V9])
+        self.assertEqual(lp.tiered_versions(self.config)[-6:-4], [V8, V9])
         self.assertTrue(lp.in_sets(V9, self.config))
         v9, v8 = self.v9['tiers'], lp.tiered_config(self.config, V8)['tiers']
         self.assertEqual((v9['picks'], v8['picks']), (9, 6))
@@ -394,7 +395,7 @@ class DriftSkipReviewTest(unittest.TestCase):
         self.assertEqual(info['master_matches']['no_loss_rate'], 1.0)
         self.assertFalse(info['automatic_production_change'])
         text = pet.report({**self.summary(), pdr.KEY: info})
-        self.assertIn('## Master picks skipped for price drift (since 19 Dec 2026; report only)', text)
+        self.assertIn('## Master picks skipped for price drift (runs of 19-22 Dec 2026; report only)', text)
         self.assertIn('Judge the skip by the match-level rows', text)
         self.assertIn('| match level: skipped matches | 3 | 2 | 1 | 50.0% |', text)
         self.assertIn('| offer level: skipped offers | 5 | 4 | 1 | 50.0% |', text)

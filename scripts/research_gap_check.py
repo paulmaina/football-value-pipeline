@@ -6,7 +6,7 @@ selected again from its archived master file (every offer either list nominated,
 of profit, gap and both no-loss figures the master ranked and labelled by): first as it ran (its own home preference
 and price-drift skip, if it recorded them), which must give the run's own picks and ranks (the check of the method),
 then under the settings just before this change (price-drift skip 1 point, no research-gap skip, today's home
-preference) and under today's master_shortlist_config.json (price_drift 0.5 point, research_gap 4 points).
+preference) and under the settings it released (price_drift 0.5 point, research_gap 4 points).
 Each nominated offer's price move comes from the run's own frozen inputs (master_heads_up.price_move), so nothing is
 read that the run did not have. Per run: offers withdrawn by each skip, picks that changed, and the master's size.
 Lucky_Picks: each run's master, selected each way, is drawn under lucky-picks-v9 with the run's own seed
@@ -35,6 +35,7 @@ import master_shortlist as ms  # noqa: E402
 SNAPSHOTS = ROOT / 'football_output_v2' / 'performance' / 'snapshots'
 V9 = 'lucky-picks-v9'
 PREVIOUS_DRIFT = 1.0  # the price-drift skip of 19-20 Dec 2026
+DRIFT, GAP = 0.5, 4.0  # the two skips this PR released (the live switches have moved on since: drift off, 22 Dec 2026)
 WITHDRAWN = (mr.RESEARCH_FILL_REASON, mr.PRICE_DRIFT_REASON, mr.RESEARCH_GAP_REASON)
 
 
@@ -91,7 +92,7 @@ def as_frame(rows: list, columns) -> pd.DataFrame:
 
 
 def main(output: Path) -> None:
-    drift_now, gap_now, home_now = ms.price_drift_limit(), ms.research_gap_points(), ms.home_preference()
+    drift_now, gap_now, home_now = DRIFT, GAP, ms.home_preference()
     config = lucky_picks.load_config()
     per_run, mismatches = [], []
     for meta, summary, frame in runs():

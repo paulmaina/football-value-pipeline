@@ -79,10 +79,9 @@ class MasterConfigTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ms.research_gap_points(bad)
 
-    def test_the_drift_skip_is_half_a_point(self):
-        self.assertEqual(ms.price_drift_limit(), 0.5)
-        self.assertTrue(mr.drifted(-0.5, ms.price_drift_limit()))
-        self.assertFalse(mr.drifted(-0.49, ms.price_drift_limit()))
+    def test_the_drift_skip_was_half_a_point(self):  # from 20 Dec 2026 until it was switched off on 22 Dec 2026
+        self.assertTrue(mr.drifted(-0.5, 0.5))
+        self.assertFalse(mr.drifted(-0.49, 0.5))
 
     def test_runs_record_it_replay_under_it_and_earlier_runs_none(self):
         self.assertEqual(ms.recorded_research_gap({'research_gap': {'min_points_above_cagey': 4.0}}), 4.0)

@@ -36,9 +36,9 @@ class RuleTest(unittest.TestCase):
                 for r in lp.candidates(pd.DataFrame(rows), lp.tiered_config(self.config, rule))[0]}
 
     def test_v12_is_v11_with_the_split(self):
-        # live 20-21 Dec 2026; back to lucky-picks-v10 since 21 Dec 2026 (Paul), v12 kept so its sets replay
-        self.assertEqual(self.config['live'], 'lucky-picks-v10')
-        self.assertEqual(lp.tiered_versions(self.config)[-2:], [V11, V12])
+        # live 20-21 Dec 2026, then lucky-picks-v10 again and v13 (Paul); v12 kept so its sets replay
+        self.assertEqual(self.config['live'], 'lucky-picks-v13')
+        self.assertEqual(lp.tiered_versions(self.config)[-3:-1], [V11, V12])
         self.assertTrue(lp.in_sets(V12, self.config))
         self.assertEqual(ls.set_version({**self.config, 'live': V12}), V12)
         v11, v12 = (copy.deepcopy(lp.tiered_config(self.config, rule)['tiers']) for rule in (V11, V12))

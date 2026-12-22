@@ -1,0 +1,538 @@
+{
+  "rules": {
+    "before": {
+      "drift": 0.5,
+      "fill_floor": null,
+      "lucky": "lucky-picks-v10"
+    },
+    "after": {
+      "drift": null,
+      "fill_floor": 0.75,
+      "lucky": "lucky-picks-v13"
+    },
+    "both": {
+      "research_gap_points": 4.0,
+      "home_preference": 0.02,
+      "odds_window": [
+        1.2,
+        1.5
+      ]
+    }
+  },
+  "runs_that_do_not_replay_as_they_ran": [],
+  "totals": {
+    "before": {
+      "master": {
+        "picks": 102,
+        "average_odds": 1.2974,
+        "predicted_lost_bets": 19.7791,
+        "predicted_lost_per_100": 19.39,
+        "drifted_half_a_point_or_more": 0
+      },
+      "lucky": {
+        "picks": 66,
+        "average_odds": 1.303,
+        "predicted_lost_bets": 13.0711,
+        "predicted_lost_per_100": 19.8,
+        "drifted_half_a_point_or_more": 0
+      }
+    },
+    "after": {
+      "master": {
+        "picks": 100,
+        "average_odds": 1.2656,
+        "predicted_lost_bets": 17.8806,
+        "predicted_lost_per_100": 17.88,
+        "drifted_half_a_point_or_more": 29
+      },
+      "lucky": {
+        "picks": 64,
+        "average_odds": 1.2665,
+        "predicted_lost_bets": 11.4731,
+        "predicted_lost_per_100": 17.93,
+        "drifted_half_a_point_or_more": 21
+      }
+    }
+  },
+  "master_changes": {
+    "matches_out": 29,
+    "matches_in": 27,
+    "offer_switches": 2
+  },
+  "lucky_full_trebles": {
+    "before": 22,
+    "after": 20
+  },
+  "runs": [
+    {
+      "generated_at_utc": "2026-12-19T08:10:46.466940Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 15,
+      "nominated_matches": 36,
+      "before": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 18.8479,
+          "average_odds": 1.2565,
+          "predicted_lost_bets": 2.6763,
+          "lowest_market_no_loss": 0.7853,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.4371,
+          "average_odds": 1.2708,
+          "predicted_lost_bets": 1.6384,
+          "lowest_market_no_loss": 0.7853,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 3
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 18.5232,
+          "average_odds": 1.2349,
+          "predicted_lost_bets": 2.5291,
+          "lowest_market_no_loss": 0.7989,
+          "drifted_half_a_point_or_more": 4
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.0678,
+          "average_odds": 1.2298,
+          "predicted_lost_bets": 1.4738,
+          "lowest_market_no_loss": 0.8216,
+          "drifted_half_a_point_or_more": 3,
+          "full_trebles": 3
+        }
+      },
+      "matches_out": 4,
+      "matches_in": 4,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-19T09:25:43.425674Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 15,
+      "nominated_matches": 36,
+      "before": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 18.6595,
+          "average_odds": 1.244,
+          "predicted_lost_bets": 2.5735,
+          "lowest_market_no_loss": 0.7891,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.0977,
+          "average_odds": 1.2331,
+          "predicted_lost_bets": 1.5394,
+          "lowest_market_no_loss": 0.7891,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 3
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 18.4974,
+          "average_odds": 1.2332,
+          "predicted_lost_bets": 2.4712,
+          "lowest_market_no_loss": 0.8143,
+          "drifted_half_a_point_or_more": 4
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.0234,
+          "average_odds": 1.2248,
+          "predicted_lost_bets": 1.4563,
+          "lowest_market_no_loss": 0.8227,
+          "drifted_half_a_point_or_more": 3,
+          "full_trebles": 3
+        }
+      },
+      "matches_out": 3,
+      "matches_in": 3,
+      "offer_switches": 1
+    },
+    {
+      "generated_at_utc": "2026-12-19T10:56:43.231138Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 15,
+      "nominated_matches": 36,
+      "before": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 18.7546,
+          "average_odds": 1.2503,
+          "predicted_lost_bets": 2.5427,
+          "lowest_market_no_loss": 0.7896,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.2224,
+          "average_odds": 1.2469,
+          "predicted_lost_bets": 1.5271,
+          "lowest_market_no_loss": 0.7896,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 3
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 18.5121,
+          "average_odds": 1.2341,
+          "predicted_lost_bets": 2.4557,
+          "lowest_market_no_loss": 0.8128,
+          "drifted_half_a_point_or_more": 4
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.0608,
+          "average_odds": 1.229,
+          "predicted_lost_bets": 1.4564,
+          "lowest_market_no_loss": 0.8249,
+          "drifted_half_a_point_or_more": 3,
+          "full_trebles": 3
+        }
+      },
+      "matches_out": 3,
+      "matches_in": 3,
+      "offer_switches": 1
+    },
+    {
+      "generated_at_utc": "2026-12-20T08:39:39.497915Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 15,
+      "nominated_matches": 28,
+      "before": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 19.3325,
+          "average_odds": 1.2888,
+          "predicted_lost_bets": 2.8466,
+          "lowest_market_no_loss": 0.7578,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.7738,
+          "average_odds": 1.3082,
+          "predicted_lost_bets": 1.7812,
+          "lowest_market_no_loss": 0.7578,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 3
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 19.0637,
+          "average_odds": 1.2709,
+          "predicted_lost_bets": 2.7116,
+          "lowest_market_no_loss": 0.7896,
+          "drifted_half_a_point_or_more": 3
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.4592,
+          "average_odds": 1.2732,
+          "predicted_lost_bets": 1.6256,
+          "lowest_market_no_loss": 0.7896,
+          "drifted_half_a_point_or_more": 2,
+          "full_trebles": 3
+        }
+      },
+      "matches_out": 3,
+      "matches_in": 3,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-20T11:00:04.404419Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 15,
+      "nominated_matches": 26,
+      "before": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 19.8722,
+          "average_odds": 1.3248,
+          "predicted_lost_bets": 3.0113,
+          "lowest_market_no_loss": 0.7517,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 12.0133,
+          "average_odds": 1.3348,
+          "predicted_lost_bets": 1.8736,
+          "lowest_market_no_loss": 0.7539,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 3
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 19.3128,
+          "average_odds": 1.2875,
+          "predicted_lost_bets": 2.7877,
+          "lowest_market_no_loss": 0.7875,
+          "drifted_half_a_point_or_more": 5
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.4853,
+          "average_odds": 1.2761,
+          "predicted_lost_bets": 1.6487,
+          "lowest_market_no_loss": 0.7875,
+          "drifted_half_a_point_or_more": 3,
+          "full_trebles": 3
+        }
+      },
+      "matches_out": 5,
+      "matches_in": 5,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-20T12:51:38.466015Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 15,
+      "nominated_matches": 23,
+      "before": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 20.0151,
+          "average_odds": 1.3343,
+          "predicted_lost_bets": 3.1146,
+          "lowest_market_no_loss": 0.7413,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.5975,
+          "average_odds": 1.2886,
+          "predicted_lost_bets": 1.6973,
+          "lowest_market_no_loss": 0.7868,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 3
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 15,
+          "odds_sum": 19.28,
+          "average_odds": 1.2853,
+          "predicted_lost_bets": 2.7979,
+          "lowest_market_no_loss": 0.7868,
+          "drifted_half_a_point_or_more": 5
+        },
+        "lucky": {
+          "picks": 9,
+          "odds_sum": 11.5903,
+          "average_odds": 1.2878,
+          "predicted_lost_bets": 1.6849,
+          "lowest_market_no_loss": 0.7868,
+          "drifted_half_a_point_or_more": 3,
+          "full_trebles": 3
+        }
+      },
+      "matches_out": 5,
+      "matches_in": 5,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-21T08:47:24.905742Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 3,
+      "nominated_matches": 5,
+      "before": {
+        "master": {
+          "picks": 3,
+          "odds_sum": 4.3194,
+          "average_odds": 1.4398,
+          "predicted_lost_bets": 0.7811,
+          "lowest_market_no_loss": 0.7241,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 3,
+          "odds_sum": 4.3194,
+          "average_odds": 1.4398,
+          "predicted_lost_bets": 0.7811,
+          "lowest_market_no_loss": 0.7241,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 1
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 3,
+          "odds_sum": 4.0085,
+          "average_odds": 1.3362,
+          "predicted_lost_bets": 0.6011,
+          "lowest_market_no_loss": 0.7562,
+          "drifted_half_a_point_or_more": 2
+        },
+        "lucky": {
+          "picks": 3,
+          "odds_sum": 4.0085,
+          "average_odds": 1.3362,
+          "predicted_lost_bets": 0.6011,
+          "lowest_market_no_loss": 0.7562,
+          "drifted_half_a_point_or_more": 2,
+          "full_trebles": 1
+        }
+      },
+      "matches_out": 2,
+      "matches_in": 2,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-21T13:31:42.945608Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 3,
+      "nominated_matches": 5,
+      "before": {
+        "master": {
+          "picks": 3,
+          "odds_sum": 4.1331,
+          "average_odds": 1.3777,
+          "predicted_lost_bets": 0.7473,
+          "lowest_market_no_loss": 0.7407,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 3,
+          "odds_sum": 4.1331,
+          "average_odds": 1.3777,
+          "predicted_lost_bets": 0.7473,
+          "lowest_market_no_loss": 0.7407,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 1
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 3,
+          "odds_sum": 3.8952,
+          "average_odds": 1.2984,
+          "predicted_lost_bets": 0.6392,
+          "lowest_market_no_loss": 0.7558,
+          "drifted_half_a_point_or_more": 1
+        },
+        "lucky": {
+          "picks": 3,
+          "odds_sum": 3.8952,
+          "average_odds": 1.2984,
+          "predicted_lost_bets": 0.6392,
+          "lowest_market_no_loss": 0.7558,
+          "drifted_half_a_point_or_more": 1,
+          "full_trebles": 1
+        }
+      },
+      "matches_out": 1,
+      "matches_in": 1,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-21T16:38:19.232331Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 3,
+      "nominated_matches": 5,
+      "before": {
+        "master": {
+          "picks": 3,
+          "odds_sum": 4.1289,
+          "average_odds": 1.3763,
+          "predicted_lost_bets": 0.7482,
+          "lowest_market_no_loss": 0.7438,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 3,
+          "odds_sum": 4.1289,
+          "average_odds": 1.3763,
+          "predicted_lost_bets": 0.7482,
+          "lowest_market_no_loss": 0.7438,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 1
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 2,
+          "odds_sum": 2.6292,
+          "average_odds": 1.3146,
+          "predicted_lost_bets": 0.4051,
+          "lowest_market_no_loss": 0.7609,
+          "drifted_half_a_point_or_more": 1
+        },
+        "lucky": {
+          "picks": 2,
+          "odds_sum": 2.6292,
+          "average_odds": 1.3146,
+          "predicted_lost_bets": 0.4051,
+          "lowest_market_no_loss": 0.7609,
+          "drifted_half_a_point_or_more": 1,
+          "full_trebles": 0
+        }
+      },
+      "matches_out": 2,
+      "matches_in": 1,
+      "offer_switches": 0
+    },
+    {
+      "generated_at_utc": "2026-12-21T17:42:44.455175Z",
+      "replays_as_it_ran": true,
+      "picks_as_it_ran": 3,
+      "nominated_matches": 4,
+      "before": {
+        "master": {
+          "picks": 3,
+          "odds_sum": 4.2735,
+          "average_odds": 1.4245,
+          "predicted_lost_bets": 0.7375,
+          "lowest_market_no_loss": 0.7444,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 3,
+          "odds_sum": 4.2735,
+          "average_odds": 1.4245,
+          "predicted_lost_bets": 0.7375,
+          "lowest_market_no_loss": 0.7444,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 1
+        }
+      },
+      "after": {
+        "master": {
+          "picks": 2,
+          "odds_sum": 2.8368,
+          "average_odds": 1.4184,
+          "predicted_lost_bets": 0.482,
+          "lowest_market_no_loss": 0.7565,
+          "drifted_half_a_point_or_more": 0
+        },
+        "lucky": {
+          "picks": 2,
+          "odds_sum": 2.8368,
+          "average_odds": 1.4184,
+          "predicted_lost_bets": 0.482,
+          "lowest_market_no_loss": 0.7565,
+          "drifted_half_a_point_or_more": 0,
+          "full_trebles": 0
+        }
+      },
+      "matches_out": 1,
+      "matches_in": 0,
+      "offer_switches": 0
+    }
+  ]
+}

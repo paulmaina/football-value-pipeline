@@ -86,7 +86,8 @@ def production_policy() -> Dict[str, object]:
 def bundle(raw: Path, rows: List[Dict[str, object]], league_key: str = 'EPL', past: bool = False) -> Dict[str, object]:
     """Run the real value shortlist, cagey tier and master on `rows` at CLOCK and write a run bundle. `past`: a run as
     made before the Asian-handicap-only pipeline (14 Dec 2026): the lists' market exclusions of then
-    (master_switch.pre_ah_only_settings) and the previous master on every market (VERSION_PREVIOUS_LIVE)."""
+    (master_switch.pre_ah_only_settings) and the previous master on every market (VERSION_PREVIOUS_LIVE), with places
+    filled below 0.75 (until 22 Dec 2026)."""
     import contextlib
     import warnings
     from unittest import mock
@@ -105,7 +106,7 @@ def bundle(raw: Path, rows: List[Dict[str, object]], league_key: str = 'EPL', pa
         then.enter_context(mock.patch.object(pecs, 'load_settings', lambda *args, **kwargs: dict(settings)))
         then.enter_context(mock.patch.object(
             master_shortlist, 'previous_live',
-            lambda *args, **kwargs: previous_live(*args, **{**kwargs, 'ah_only': False})))
+            lambda *args, **kwargs: previous_live(*args, **{**kwargs, 'ah_only': False, 'fill_floor': None})))
     with warnings.catch_warnings(), then:
         warnings.simplefilter('ignore')
         selected, decisions, run_summary = pecs.build_shortlist(

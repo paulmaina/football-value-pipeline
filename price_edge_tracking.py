@@ -260,7 +260,7 @@ def frozen_new_master_picks(root: Path, archive) -> List[dict]:
 
 
 def frozen_drift_skipped_picks(root: Path, archive) -> List[dict]:
-    """The offers the master's price-drift skip withdrew (since 19 Dec 2026; report only), one per match and line from
+    """The offers the master's price-drift skip withdrew (19-22 Dec 2026; report only), one per match and line from
     the newest pre-kickoff run that withdrew it, unless the master picked that bet (price_drift_review.frozen_rows)."""
     return price_drift_review.frozen_rows(_new_master_rows(root, archive))
 
@@ -1511,7 +1511,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # The master's research-fill floor (15 Dec 2026, a direct release; report only): research fills under it
         # beside the cagey picks.
         research_fill_review.KEY: research_fill_review.review(new_master),
-        # The price-drift skip (19 Dec 2026, a direct change; report only): the picks it left out, graded beside the
+        # Picks whose price drifted 0.5+ points against the bet, beside the rest (since 22 Dec 2026, when the skip was
+        # switched off; report only).
+        price_drift_review.WATCH_KEY: price_drift_review.watch(new_master, lucky),
+        # The price-drift skip (19-22 Dec 2026, a direct change; report only): the picks it left out, graded beside the
         # master's picks of the same runs.
         price_drift_review.KEY: price_drift_review.review(drift_skipped, new_master),
         # The research-gap skip (20 Dec 2026, a direct change; report only): its left-out picks, apart from the drift's.
@@ -1894,6 +1897,7 @@ def report(summary: dict) -> str:
     lines += ungraded_review.lines(summary)
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
+    lines += price_drift_review.watch_lines(summary)
     lines += price_drift_review.lines(summary)
     lines += price_drift_review.gap_lines(summary)
     lines += research_rule_review.markdown(summary.get('research_rule_review'))

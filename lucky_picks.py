@@ -68,9 +68,14 @@ away pick keeps its place and away picks fill whatever home picks leave. The mas
 (master_shortlist_config.json home_preference) already chooses each master pick's side; this applies the same rule
 to Lucky's own choices.
 
-Back to v10 (Paul, 21 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: back to v10"): the live rule is `lucky-picks-v10`
-again (the config's live). v11 and v12 below stay so their recorded sets replay; an open set is drawn again under v10
-at the next run, a locked one keeps its rule until it finishes (lucky_sets.py).
+No price-drift check (Paul, 22 Dec 2026; docs/plan.md Decisions, "No price-drift skip, no fill below 0.75"):
+`lucky-picks-v13`, the live rule, is v10 below without its price-drift check, and nothing else (tiers.no_drift_check):
+a pick is never left out for its price move, which stays recorded (lucky_price_move_points). It has no part of v11 or
+v12. The check's off switch is the config's live: "lucky-picks-v10" switches it back on.
+
+Back to v10 (Paul, 21 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: back to v10"): `lucky-picks-v10` was the live
+rule again on 21-22 Dec 2026. v11 and v12 below stay so their recorded sets replay; an open set is drawn again under
+the live rule at the next run, a locked one keeps its rule until it finishes (lucky_sets.py).
 
 Both agree, then research-confirmed (Paul, 20 Dec 2026; docs/plan.md Decisions, "Lucky_Picks: both agree, then
 research-confirmed"): `lucky-picks-v12`, live 20-21 Dec 2026, is v11 below with the "Research-backed" group split in two. The
@@ -142,6 +147,7 @@ FLOOR = 'min_outside_market_no_loss'  # in the tiers of a lucky-picks-v5, v6 or 
 SET = 'set'  # in the tiers of a lucky-picks-v7 or v8 rule only (tiered_config): its lucky_sets.py settings
 HOME = 'home_margin'  # in the tiers of a lucky-picks-v8 or v9 rule only (tiered_config): tiers.home_preference's margin
 SAFETY = 'safety_rule'  # in the tiers of a lucky-picks-v9 rule only (tiered_config): tiers.safety's settings
+DRIFT = 'max_price_move_against'  # in SAFETY: the price-drift check's limit in points; None under lucky-picks-v13
 RESEARCH_BACKED, FILL = 'Research-backed', 'Fill'  # lucky-picks-v9's draw groups beside the tier and line groups
 SAFETY_COLUMNS = ['lucky_price_move_points', 'lucky_bet', 'lucky_bet_legs']  # after LINE_COLUMNS, since v9
 CAP = 'odds_capped'  # in the tiers of a lucky-picks-v10 or v11 rule only (tiered_config): the window holds the master's picks too
@@ -249,6 +255,11 @@ def load_config(path: Optional[Path] = None) -> dict:
                     *taken, order['version'], sets['version'], home['version'], safety['version'], cap['version'],
                     confirmed['version']):
                 raise ValueError('The Lucky_Picks both-agree-first rule needs its own version beside the confirmed group')
+        undrifted = tiers.get('no_drift_check')
+        if undrifted is not None:
+            if cap is None or not undrifted.get('version') or undrifted['version'] in (
+                    *taken, *(part['version'] for part in (order, sets, home, safety, cap, confirmed, tiered) if part)):
+                raise ValueError('The Lucky_Picks without a price-drift check need their own version beside the odds cap')
     if config.get('live') not in (None, (ah_only or {}).get('version'), *tiered_versions(config)):
         raise ValueError('Unknown live Lucky_Picks rule')
     return config
@@ -285,11 +296,12 @@ def live_rule(generated_at_utc, config: Mapping, master_version_: Optional[str])
 
 
 def tiered_versions(config: Mapping) -> List[str]:
-    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v11."""
+    """The tiered rules the config holds, oldest first: lucky-picks-v4 to v13."""
     tiers = config.get('tiers') or {}
     parts = (tiers, tiers.get('outside_floor') or {}, tiers.get('line_order') or {},
              tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}, tiers.get('safety') or {},
-             tiers.get('odds_cap') or {}, tiers.get('research_confirmed') or {}, tiers.get('research_tiered') or {})
+             tiers.get('odds_cap') or {}, tiers.get('research_confirmed') or {}, tiers.get('research_tiered') or {},
+             tiers.get('no_drift_check') or {})
     return [part['version'] for part in parts if part.get('version')]
 
 
@@ -301,20 +313,22 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     settings (SAFETY); lucky-picks-v10 is v9 with tiers.odds_cap's window, which then holds the master's picks too
     (CAP); lucky-picks-v11 is v10 with tiers.research_confirmed's band for the "Research-backed" group (CONFIRMED);
     lucky-picks-v12 is v11 with both_agree back in "Research-backed" and the rest of the band in "Research-confirmed"
-    after it (TIERED, with that group in the draw order); None for any other rule."""
+    after it (TIERED, with that group in the draw order); lucky-picks-v13 is v10 without the price-drift check (DRIFT
+    None in SAFETY; nothing of v11 or v12); None for any other rule."""
     tiers = config.get('tiers') or {}
     floor, order = tiers.get('outside_floor') or {}, tiers.get('line_order') or {}
     sets, home = tiers.get('lucky_set') or {}, tiers.get('home_preference') or {}
     safety, cap = tiers.get('safety') or {}, tiers.get('odds_cap') or {}
     confirmed, tiered = tiers.get('research_confirmed') or {}, tiers.get('research_tiered') or {}
+    undrifted = tiers.get('no_drift_check') or {}
     if rule is None or rule not in tiered_versions(config):
         return None
     plain = {k: v for k, v in tiers.items()
              if k not in ('outside_floor', 'line_order', 'lucky_set', 'home_preference', 'safety', 'odds_cap',
-                          'research_confirmed', 'research_tiered', FLOOR, ORDER, SET, HOME, SAFETY, CAP, CONFIRMED,
-                          TIERED)}
+                          'research_confirmed', 'research_tiered', 'no_drift_check', FLOOR, ORDER, SET, HOME,
+                          SAFETY, CAP, CONFIRMED, TIERED)}
     later = (sets.get('version'), home.get('version'), safety.get('version'), cap.get('version'),
-             confirmed.get('version'), tiered.get('version'))
+             confirmed.get('version'), tiered.get('version'), undrifted.get('version'))
     if rule in (floor.get('version'), order.get('version'), *later) and floor:
         plain.update({'version': rule, FLOOR: float(floor['min_market_no_loss'])})
     if rule in (order.get('version'), *later) and order:
@@ -322,14 +336,13 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
     if rule in later and sets:
         plain.update({'status': sets['status'], SET: {k: sets[k] for k in (
             'lock_minutes_before_kickoff', 'match_minutes', 'postponed_after_hours')}})
-    if rule in (home.get('version'), safety.get('version'), cap.get('version'), confirmed.get('version'),
-                tiered.get('version')) and home:
+    if rule in later[1:] and home:  # v8 and every rule after it
         plain.update({'status': home['status'], HOME: float(home['max_no_loss_behind'])})
-    if rule in (safety.get('version'), cap.get('version'), confirmed.get('version'), tiered.get('version')) and safety:
+    if rule in later[2:] and safety:
         plain.update({'status': safety['status'], 'picks': int(safety['picks']), ORDER: list(safety[ORDER]),
                       SAFETY: {k: safety[k] for k in ('bet_legs', 'max_price_move_against', 'min_safe_score',
                                                       'master_only')}})
-    if rule in (cap.get('version'), confirmed.get('version'), tiered.get('version')) and cap:
+    if rule in later[3:] and cap:
         plain.update({'status': cap['status'], 'min_odds_exclusive': float(cap['min_odds_exclusive']),
                       'max_odds_inclusive': float(cap['max_odds_inclusive']), CAP: True})
     if rule in (confirmed.get('version'), tiered.get('version')) and confirmed:
@@ -339,11 +352,13 @@ def tiered_config(config: Mapping, rule: Optional[str]) -> Optional[dict]:
         order_ = list(plain[ORDER])
         order_.insert(order_.index(RESEARCH_BACKED) + 1, RESEARCH_CONFIRMED)
         plain.update({'status': tiered['status'], TIERED: True, ORDER: order_})
+    if rule == undrifted.get('version'):
+        plain.update({'status': undrifted['status'], SAFETY: {**plain[SAFETY], DRIFT: None}})
     return {**config, 'tiers': plain}
 
 
 def in_sets(rule: Optional[str], config: Mapping) -> bool:
-    """Whether a rule draws one set per betting round (lucky-picks-v7 to v11, lucky_sets.py)."""
+    """Whether a rule draws one set per betting round (lucky-picks-v7 to v13, lucky_sets.py)."""
     tiers = config.get('tiers') or {}
     version = (tiers.get('lucky_set') or {}).get('version')
     if version is None or rule is None:
@@ -351,7 +366,8 @@ def in_sets(rule: Optional[str], config: Mapping) -> bool:
     return rule in (version, (tiers.get('home_preference') or {}).get('version'),
                     (tiers.get('safety') or {}).get('version'), (tiers.get('odds_cap') or {}).get('version'),
                     (tiers.get('research_confirmed') or {}).get('version'),
-                    (tiers.get('research_tiered') or {}).get('version'))
+                    (tiers.get('research_tiered') or {}).get('version'),
+                    (tiers.get('no_drift_check') or {}).get('version'))
 
 
 def recorded(run_summary: Optional[Mapping]) -> Optional[str]:
@@ -483,10 +499,10 @@ def price_move(row: Mapping) -> Optional[float]:
 
 
 def drifted(row: Mapping, rule: Mapping) -> bool:
-    """Whether lucky-picks-v9 skips the pick: its price drifted against it by at least max_price_move_against points."""
-    safety = rule.get(SAFETY)
-    move = price_move(row)
-    return safety is not None and move is not None and move <= -float(safety['max_price_move_against']) + TOLERANCE
+    """Whether lucky-picks-v9 to v12 skip the pick: its price drifted against it by at least max_price_move_against
+    points. Never under lucky-picks-v13, which has no price-drift check (DRIFT None)."""
+    limit, move = (rule.get(SAFETY) or {}).get(DRIFT), price_move(row)
+    return limit is not None and move is not None and move <= -float(limit) + TOLERANCE
 
 
 def safety_group(row: Mapping, rule: Mapping) -> str:
@@ -759,8 +775,9 @@ def tier_summary(lucky: pd.DataFrame, master: Optional[pd.DataFrame], config: Ma
     groups = {'draw_groups': by('lucky_draw_group', rule[ORDER]),
               'line_groups': by('lucky_line_group', LINE_GROUPS)} if rule.get(ORDER) else {}
     if rule.get(SAFETY):
-        groups.update(skipped_price_drift=drift_skipped(master, rule),
-                      bets=[{'bet': n, 'legs': sum(r['lucky_bet'] == n for r in drawn)}
+        if rule[SAFETY][DRIFT] is not None:  # lucky-picks-v13 has no price-drift check
+            groups.update(skipped_price_drift=drift_skipped(master, rule))
+        groups.update(bets=[{'bet': n, 'legs': sum(r['lucky_bet'] == n for r in drawn)}
                             for n in sorted({r['lucky_bet'] for r in drawn})])
     return {'min_research_no_loss': rule['min_research_no_loss'],
             'max_points_below_cagey': rule['max_points_below_cagey'], 'max_weight_ratio': rule['max_weight_ratio'],

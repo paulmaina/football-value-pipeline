@@ -857,7 +857,10 @@ class TreblesAndSkippedTests(ReportCase):
                                "master's own picks over the same runs: no-loss rate 100.0%, +13.0% per bet over 1 "
                                'graded match. Offer by offer: 5 skipped offers, 4 graded: 2 won, 0 refunded, 2 lost '
                                '(no-loss rate 50.0%), -1.40 units at 1 unit each (-35.0% per bet). 1 waiting for a '
-                               'result. Every skipped offer: the Weekly sheet.')
+                               'result.')
+        self.assertNotIn('Offer by offer', self.text('Dashboard'))  # on the Weekly sheet only since 22 Dec 2026
+        self.assertTrue(self.named('drifted_picks').endswith(
+            'The picks skipped for it on 19-22 Dec 2026: the Weekly sheet.'))
         _, rows = table(self.book, 'Weekly', row_of(self.book, 'Weekly', 'Picks skipped because the price moved') + 2)
         self.assertEqual([(r['Match'], r['Bet']) for r in rows],
                          [('Metz v Nantes', 'Metz +0.25'), ('Rennes v Lille', 'Rennes -0.25'),
@@ -873,14 +876,16 @@ class TreblesAndSkippedTests(ReportCase):
     def test_the_guide_explains_the_new_words(self):
         words = {row['Word'] for row in table(self.book, 'Guide')[1]}
         self.assertLessEqual({'Lucky trebles', 'Lucky multibet', 'Skipped (price moved)', 'Price move (points)',
-                              'Match by match, offer by offer'}, words)
+                              'Match by match, offer by offer', 'Moved against'}, words)
 
 
 class BeforeAnyTrebleTests(ReportCase):
     def test_nothing_yet_is_said_plainly(self):
         self.assertEqual(self.named('lucky_trebles'), 'Lucky trebles: no treble yet. Bet by bet: the Weekly sheet.')
-        self.assertEqual(self.named('skipped_picks'), 'No pick has been skipped for a price move yet. Every skipped '
-                                                      'offer: the Weekly sheet.')
+        self.assertEqual(self.named('drifted_picks'),
+                         'Since 22 Dec 2026 a price move against a pick no longer keeps it off a list. Master: '
+                         'no pick since then yet. Lucky_Picks: no pick since then yet.')
+        self.assertNotIn('Picks skipped because the price moved', self.text('Weekly'))
         _, rows = table_under(self.book, 'Weekly', 'Lucky_Picks trebles, bet by bet')
         self.assertEqual(rows[0]['First kickoff (EAT)'], 'No Lucky trebles yet since Mon 16 Nov 2026 12:00 EAT')
         self.assertNotIn('Lucky sets before the trebles', self.text('Weekly'))

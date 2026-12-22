@@ -2096,15 +2096,19 @@ def previous_master_section(info: dict, path: Path, output_dir: Path) -> list:
     target = info.get('target_fixtures', 15)
     execution = info.get('odds_window') or mr.load_config()['execution']  # the run's recorded window (20 Dec 2026)
     short = f" Short of the {target}-match target: {info['short_reason']}." if info.get('short_reason') else ''
+    floor = (info.get('fill_floor') or {}).get('min_market_no_loss')  # the run's fill floor (22 Dec 2026), if any
+    fill = ("Step 2 (fill): if fewer than 15 matches are safe, each remaining match's "
+            "best offer with no-loss chance at least 50%, ranked by chance of profit. Step 3 (risky fill, labelled): "
+            "only if still short. " if floor is None else
+            f"No place is filled below {floor:.0%} market no-loss, so a short list stays short. ")
     return ["", f"## Master shortlist (previous master, the only master list since 28 Nov 2026; target {target} "
                 "matches)", "",
             "One bet per match, only from the value shortlist's and the cagey tier's nominations, Pinnacle prices only "
             f"(odds above {execution['min_odds_exclusive']:.2f} up to {execution['max_odds_inclusive']:.2f}; native "
             "AH, home or away win, double chance 1X or X2), quotes at most 15 minutes old. Step 1 (safe): market "
             "no-loss chance at least 75% (cagey tier, or Pinnacle's margin-free chance where the cagey score is "
-            "missing), ranked by that chance. Step 2 (fill): if fewer than 15 matches are safe, each remaining match's "
-            "best offer with no-loss chance at least 50%, ranked by chance of profit. Step 3 (risky fill, labelled): "
-            "only if still short. The research view only labels and flags; it never removes or reorders a bet. Back "
+            f"missing), ranked by that chance. {fill}"
+            "The research view only labels and flags; it never removes or reorders a bet. Back "
             "live by Paul's decision of 28 Nov 2026 as the only master list; no shadow list runs. Information for "
             "your own decision, not a recommendation to bet. "
             f"This run: {info.get('ranked_fixtures', len(readable))} matches (safe {tiers.get('safe', 0)}, fill "

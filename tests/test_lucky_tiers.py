@@ -22,7 +22,7 @@ CLOCK = '2026-12-16T06:00:00+00:00'
 VERSION = ms.VERSION_AH_LIVE
 V4, V5, V6, V7, V8 = 'lucky-picks-v4', 'lucky-picks-v5', 'lucky-picks-v6', 'lucky-picks-v7', 'lucky-picks-v8'
 V9 = 'lucky-picks-v9'
-V10, V11, V12 = 'lucky-picks-v10', 'lucky-picks-v11', 'lucky-picks-v12'
+V10, V11, V12, V13 = 'lucky-picks-v10', 'lucky-picks-v11', 'lucky-picks-v12', 'lucky-picks-v13'
 DRAW_ORDER = ['Tier 1 plus', 'Tier 2 plus', 'Tier 1 other', 'Tier 2 other', 'Tier 3 plus', 'Tier 3 other']
 
 
@@ -365,10 +365,10 @@ class RuleTest(unittest.TestCase):
 
     def test_live_rule_and_rollback(self):
         config = lp.load_config()
-        self.assertEqual(config['live'], V10)  # back to v10 (Paul, 21 Dec 2026), after v11 and v12 on 20-21 Dec
-        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V10)
-        self.assertEqual(lp.live_rule(CLOCK, config, None), V10)  # a master with no rows records no version
-        for earlier in (V12, V11, V7, V6, V5, V4, 'lucky-picks-v3'):
+        self.assertEqual(config['live'], V13)  # v10 without its price-drift check (Paul, 22 Dec 2026)
+        self.assertEqual(lp.live_rule(CLOCK, config, VERSION), V13)
+        self.assertEqual(lp.live_rule(CLOCK, config, None), V13)  # a master with no rows records no version
+        for earlier in (V12, V11, V10, V7, V6, V5, V4, 'lucky-picks-v3'):
             self.assertEqual(lp.live_rule(CLOCK, {**config, 'live': earlier}, VERSION), earlier)
         self.assertEqual(lp.live_rule(CLOCK, config, ms.VERSION_PREVIOUS_LIVE), 'lucky-picks-v2')
 
@@ -407,7 +407,7 @@ class RuleTest(unittest.TestCase):
         run = {'generated_at_utc': CLOCK}
         with tempfile.TemporaryDirectory() as tmp:
             ms.lucky(frame, tmp, run)
-            self.assertEqual(run['lucky_picks']['version'], V10)  # the live rule again since 21 Dec 2026
+            self.assertEqual(run['lucky_picks']['version'], V13)  # the live rule since 22 Dec 2026
             frame.to_csv(Path(tmp) / ms.FILE, index=False)
             written = pd.read_csv(Path(tmp) / ms.FILE, low_memory=False)
             workflow_checks.lucky_check(tmp, written, run)
@@ -517,7 +517,8 @@ class WorkbookTest(unittest.TestCase):
         self.assertEqual({r['Draw group'] for r in rows}, {'Tier 1 plus', 'Tier 2 plus'})
         self.assertAlmostEqual(float(rows[[r['Home'] for r in rows].index('Home 1')]['Score (market no-loss)']), 0.81)
         self.assertTrue(any('up to 9 picks in 3 random trebles' in c for c in cells))
-        # lucky-picks-v10, the live rule again since 21 Dec 2026: no research-confirmed group
+        # lucky-picks-v13, the live rule since 22 Dec 2026, draws as v10: no research-confirmed group, no drift text
+        self.assertFalse(any('drifted' in c for c in cells))
         self.assertTrue(any('Draw groups in order: Research-backed, Tier 1 plus' in c for c in cells))
         self.assertFalse(any('Research-confirmed' in c for c in cells))
         self.assertTrue(any("only the master's picks, never topped up" in c for c in cells))

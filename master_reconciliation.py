@@ -328,7 +328,7 @@ def _home_key(margin: float):
 
 def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match', prefix: str = 'new_master',
            fill: bool = True, fill_min_no_loss: float = 0.5,
-           home_margin: Optional[float] = None) -> List[Dict[str, object]]:
+           home_margin: Optional[float] = None, fill_floor: Optional[float] = None) -> List[Dict[str, object]]:
     """The fill rule (config `fill`), one pick per match, at most `target` matches; labels and flags never read.
 
     Every step draws only from nominated rows (`<prefix>_nominated`, default True; rule v4). Step 1 (#172): among
@@ -344,6 +344,9 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
     away-side one whose no-loss chance is at most `home_margin` higher (_home_key). Only safe offers take part, so a
     home offer still has to pass every check; away offers keep every place no home offer takes. Steps 2 and 3 (ranked
     by the chance of profit) are unchanged.
+
+    `fill_floor` (the fill floor, since 22 Dec 2026; None: exactly as before): steps 2 and 3 only draw offers whose
+    no-loss chance is at least it. At 0.75, step 1's own bar, that leaves them nothing, so a short list stays short.
 
     Mutates and returns `rows`, adding <prefix>_rank, _tier, _step (the step a row is its match's candidate in),
     _decision and _reason; step-3 picks get risky_fill True and the 'risky fill' label."""
@@ -361,7 +364,9 @@ def select(rows: List[Dict[str, object]], target: int, match_key: str = '_match'
         taken = set(first)
         has_view = lambda r: (executable(r) and nominated(r) and r[match_key] not in taken
                               and _number(r.get('ranking_no_loss_probability')) is not None
-                              and _number(r.get('ranking_profit_probability')) is not None)
+                              and _number(r.get('ranking_profit_probability')) is not None
+                              and (fill_floor is None or _number(r.get('ranking_no_loss_probability')) + TOLERANCE
+                                   >= float(fill_floor)))
         second = _best_per_match(rows, match_key, _fill_key, lambda r: has_view(r) and _number(
             r.get('ranking_no_loss_probability')) + TOLERANCE >= fill_min_no_loss)
         taken |= set(second)
@@ -931,7 +936,8 @@ def home_preference_summary(frame: pd.DataFrame, margin: float) -> Dict[str, obj
 
 
 # ---------------------------------------------------------------------------
-# Price-drift skip (Paul, 19 Dec 2026, a direct change; docs/plan.md Decisions, "Safety changes"): a nomination from
+# Price-drift skip (Paul, 19 Dec 2026, a direct change; docs/plan.md Decisions, "Safety changes"; off since 22 Dec 2026,
+# "No price-drift skip, no fill below 0.75", so it only replays the runs that recorded it): a nomination from
 # either list (cagey tier or research list) is withdrawn before select() when its Pinnacle margin-free chance moved
 # against the bet by at least `max_points_against` (0.5 point since 20 Dec 2026, 1 point before) between its earliest
 # recorded price and this run's selection: the line history's opening price (line_history.py), else the earliest
@@ -1035,13 +1041,50 @@ def research_gap_summary(frame: pd.DataFrame, min_points: float) -> Dict[str, ob
             'refused_offers': int(reasons.eq(RESEARCH_GAP_REASON).sum())}
 
 
+# ---------------------------------------------------------------------------
+# Fill floor (Paul, 22 Dec 2026, a direct change; docs/plan.md Decisions, "No price-drift skip, no fill below 0.75"):
+# no step of select() fills a place with an offer whose market no-loss (ranking_no_loss_probability, the figure the
+# master ranks by) is below `min_market_no_loss` (0.75, step 1's own bar), so steps 2 and 3 add nothing and a list
+# short of 15 safe picks stays short. Runs record it (summary fill_floor, FILL_FLOOR_COLUMN after everything) and
+# replay under it (master_shortlist.recorded_fill_floor); none recorded: the fill as before, so earlier runs replay
+# byte for byte.
+# ---------------------------------------------------------------------------
+
+FILL_FLOOR_VERSION = 'master-fill-floor-v1'
+FILL_FLOOR_COLUMN = 'new_master_fill_floor'
+
+
+def matches_below_the_floor(frame: pd.DataFrame) -> int:
+    """The matches the fill floor kept off the list: a nominated, executable offer with a market view, none of them at
+    or above the floor (left out, and the match a candidate in no step). `frame`: a master file's rows, selected under
+    the floor."""
+    from performance_tracking import fixture_key
+    if not len(frame):
+        return 0
+    keys = pd.Series([fixture_key(r) for r in frame.astype(object).where(frame.notna(), None).to_dict('records')],
+                     index=frame.index)
+    left = (frame.new_master_decision.eq('LEFT_OUT')
+            & pd.to_numeric(frame.ranking_no_loss_probability, errors='coerce').notna()
+            & pd.to_numeric(frame.ranking_profit_probability, errors='coerce').notna())
+    return len(set(keys[left]) - set(keys[frame.new_master_step.notna()]))
+
+
+def fill_floor_summary(frame: pd.DataFrame, floor: float) -> Dict[str, object]:
+    """The fill-floor section of a run's master summary."""
+    return {'version': FILL_FLOOR_VERSION, 'min_market_no_loss': float(floor),
+            'rule': 'No place is filled with a pick whose market no-loss (the figure the master ranks by) is below '
+                    f'{float(floor):.2f}: a list short of safe picks stays short.',
+            'matches_below_the_floor': matches_below_the_floor(frame)}
+
+
 def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = None,
               config: Optional[Mapping] = None, predictions: Optional[pd.DataFrame] = None,
               generated_at_utc=None, version: Optional[str] = None,
               ratio: Optional[Mapping] = None, ah_only: bool = False,
               research_fill_floor: Optional[float] = None,
               home_margin: Optional[float] = None, price_drift_limit: Optional[float] = None,
-              heads_up: Optional[Mapping] = None, research_gap_points: Optional[float] = None) -> pd.DataFrame:
+              heads_up: Optional[Mapping] = None, research_gap_points: Optional[float] = None,
+              fill_floor: Optional[float] = None) -> pd.DataFrame:
     """The new master of one run: every nominated offer with both views, its timing check, gap check, group, tier
     and decision.
 
@@ -1065,6 +1108,8 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
     `research_gap_points` (the research-gap skip, since 20 Dec 2026): nominations research_gap_flagged are withdrawn
     before select() (research_gap), after the price-drift skip; columns unchanged (the live master appends
     RESEARCH_GAP_COLUMN after everything). None: exactly as before.
+    `fill_floor` (the fill floor, since 22 Dec 2026): select() fills no place below it; columns unchanged (the live
+    master appends FILL_FLOOR_COLUMN after everything). None: exactly as before.
     """
     if ratio is not None and ah_only:
         raise ValueError('The market ratio and the Asian-handicap-only master exclude each other')
@@ -1083,13 +1128,15 @@ def reconcile(decisions: pd.DataFrame, live_master: Optional[pd.DataFrame] = Non
         research_gap(rows, float(research_gap_points))
     if home_margin is not None and ratio is not None:
         raise ValueError('The home preference runs on the fill rule, not the market ratio')
+    if fill_floor is not None and ratio is not None:
+        raise ValueError('The fill floor runs on the fill rule, not the market ratio')
     if ratio is None:
         without = [dict(row) for row in rows] if home_margin is not None else None
         select(rows, int(config['target_fixtures']), fill_min_no_loss=float(config['fill']['step_2_min_no_loss']),
-               home_margin=home_margin)
+               home_margin=home_margin, fill_floor=fill_floor)
         if without is not None:
             select(without, int(config['target_fixtures']),
-                   fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
+                   fill_min_no_loss=float(config['fill']['step_2_min_no_loss']), fill_floor=fill_floor)
             mark_home_preferred(rows, without)
     else:
         select_ratio(rows, ratio, fill_min_no_loss=float(config['fill']['step_2_min_no_loss']))
@@ -1162,7 +1209,7 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
             ratio: Optional[Mapping] = None, ah_only: bool = False,
             research_fill_floor: Optional[float] = None,
             home_margin: Optional[float] = None, price_drift_limit: Optional[float] = None,
-            research_gap_points: Optional[float] = None) -> Dict[str, object]:
+            research_gap_points: Optional[float] = None, fill_floor: Optional[float] = None) -> Dict[str, object]:
     """Counts of included and left-out offers, labels and flags, the "For inspection" section (ranked picks the
     research view strongly disputes, with p_r, p_c and g) and overlap with the live master. Counts are over the
     executable (Pinnacle, native market, odds window) offers; others are counted apart. `ratio` (the market ratio's
@@ -1260,6 +1307,14 @@ def summary(frame: pd.DataFrame, live_master: Optional[pd.DataFrame] = None, con
         out['price_drift'] = price_drift_summary(frame, float(price_drift_limit))
     if research_gap_points is not None:
         out['research_gap'] = research_gap_summary(frame, float(research_gap_points))
+    if fill_floor is not None:
+        out['fill_floor'] = section = fill_floor_summary(frame, float(fill_floor))
+        below = section['matches_below_the_floor']
+        if len(ranked) < target and below:  # the floor kept the list short, on top of too few matches with a view
+            reasons = [out['short_reason']] if len(viewed_keys) < target else []
+            out['short_reason'] = '; '.join([*reasons, f"{below} match{'' if below == 1 else 'es'} had no offer at "
+                                             f'{float(fill_floor):.0%} market no-loss or above, and the list is not '
+                                             'filled below that'])
     return out
 
 
