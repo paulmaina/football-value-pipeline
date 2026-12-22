@@ -4,22 +4,22 @@
     "graded": 126,
     "lists": {
       "cagey tier": {
-        "graded": 75,
-        "share": 0.9466666666666667,
-        "with_close": 71
+        "graded": 76,
+        "share": 0.9473684210526315,
+        "with_close": 72
       },
       "master": {
-        "graded": 51,
-        "share": 0.8823529411764706,
-        "with_close": 45
+        "graded": 50,
+        "share": 0.88,
+        "with_close": 44
       }
     },
     "low": false,
-    "message": "116 of 126 graded master and cagey picks kicking off in the 7 days to 2026-12-21 have a Pinnacle close (92%; floor 80%).",
+    "message": "116 of 126 graded master and cagey picks kicking off in the 7 days to 2026-12-22 have a Pinnacle close (92%; floor 80%).",
     "share": 0.9206349206349206,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-21T17:43:01.429836+00:00",
+    "window_end_utc": "2026-12-22T07:54:03.652744+00:00",
     "with_close": 116
   },
   "closing_odds": {
@@ -29,92 +29,92 @@
         "covered_selections": 37,
         "mean_fair_close_ev": -0.019197941154740654,
         "mean_same_book_offered_price_clv": 0.019371207678824987,
-        "missing_selections": 986,
-        "pending_selections": 4,
+        "missing_selections": 990,
+        "pending_selections": 0,
         "positive_fair_close_ev": 11
       },
       "bet365": {
         "covered_selections": 0,
         "mean_fair_close_ev": null,
         "mean_same_book_offered_price_clv": null,
-        "missing_selections": 1023,
-        "pending_selections": 4,
+        "missing_selections": 1027,
+        "pending_selections": 0,
         "positive_fair_close_ev": 0
       },
       "pinnacle": {
-        "covered_selections": 549,
+        "covered_selections": 553,
         "mean_fair_close_ev": -0.017951304427226297,
-        "mean_same_book_offered_price_clv": 0.0013256641765804222,
+        "mean_same_book_offered_price_clv": 0.001388723934559733,
         "missing_selections": 474,
-        "pending_selections": 4,
+        "pending_selections": 0,
         "positive_fair_close_ev": 62
       }
     },
     "frozen_selections": 1027,
     "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
-    "observations": 860,
+    "observations": 864,
     "rejected_files": [],
-    "reviewed_at_utc": "2026-12-21T17:43:01.429836+00:00",
+    "reviewed_at_utc": "2026-12-22T07:54:03.652744+00:00",
     "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
     "version": "local-closing-quotes-v4"
   },
   "clv_coverage": {
     "all": {
-      "graded": 2105,
+      "graded": 2121,
       "lists": {
         "Lucky_Picks": {
-          "graded": 79,
-          "share": 0.9493670886075949,
-          "with_close": 75
+          "graded": 82,
+          "share": 0.9512195121951219,
+          "with_close": 78
         },
         "cagey tier": {
-          "graded": 765,
-          "share": 0.6052287581699346,
-          "with_close": 463
+          "graded": 770,
+          "share": 0.6077922077922078,
+          "with_close": 468
         },
         "master": {
-          "graded": 327,
-          "share": 0.7370030581039755,
-          "with_close": 241
+          "graded": 330,
+          "share": 0.7393939393939394,
+          "with_close": 244
         },
         "research list": {
-          "graded": 934,
-          "share": 0.5278372591006424,
-          "with_close": 493
+          "graded": 939,
+          "share": 0.5303514376996805,
+          "with_close": 498
         }
       },
-      "share": 0.6042755344418053,
-      "with_close": 1272
+      "share": 0.6072607260726073,
+      "with_close": 1288
     },
     "last_days": {
-      "graded": 228,
+      "graded": 225,
       "lists": {
         "Lucky_Picks": {
-          "graded": 24,
-          "share": 0.9166666666666666,
-          "with_close": 22
+          "graded": 23,
+          "share": 0.9130434782608695,
+          "with_close": 21
         },
         "cagey tier": {
-          "graded": 75,
-          "share": 0.96,
-          "with_close": 72
+          "graded": 76,
+          "share": 0.9605263157894737,
+          "with_close": 73
         },
         "master": {
-          "graded": 51,
-          "share": 0.9019607843137255,
-          "with_close": 46
+          "graded": 50,
+          "share": 0.9,
+          "with_close": 45
         },
         "research list": {
-          "graded": 78,
-          "share": 0.9871794871794872,
-          "with_close": 77
+          "graded": 76,
+          "share": 0.9868421052631579,
+          "with_close": 75
         }
       },
-      "share": 0.9517543859649122,
-      "with_close": 217
+      "share": 0.9511111111111111,
+      "with_close": 214
     },
-    "message": "1272 of 2105 graded picks on the four lists have a real Pinnacle close (60%). 217 of 228 graded picks kicking off in the 7 days to 2026-12-21 have a real Pinnacle close (95%).",
-    "reviewed_at_utc": "2026-12-21T17:43:01.429836+00:00",
+    "message": "1288 of 2121 graded picks on the four lists have a real Pinnacle close (61%). 214 of 225 graded picks kicking off in the 7 days to 2026-12-22 have a real Pinnacle close (95%).",
+    "reviewed_at_utc": "2026-12-22T07:54:03.652744+00:00",
     "status": "OK",
     "version": "clv-scoreboard-v2",
     "window_days": 7
@@ -132,9 +132,9 @@
   },
   "evidence": {
     "assessment": "Forward evidence collection; improvements are not assumed from software or data changes.",
-    "graded_selections": 1017,
+    "graded_selections": 1022,
     "model_improvement_established": false,
-    "prediction_fixtures_graded": 819
+    "prediction_fixtures_graded": 824
   },
   "execution_policy": {
     "account_availability": "USER_ALLOWLIST",
@@ -149,28 +149,23 @@
   "experiment_capture_counts": {},
   "experimental_reports": {},
   "forecast_freshness": {
-    "age_hours": 0.004715183611111112,
+    "age_hours": 14.18866599138889,
     "generated_at_utc": "2026-12-21T17:42:44.455175+00:00",
     "status": "WITHIN_24_HOURS",
-    "upcoming_fixture_count": 5
+    "upcoming_fixture_count": 1
   },
   "line_history_coverage": {
     "expected": 61,
     "floor": 0.8,
     "low": false,
-    "message": "49 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-21 were recorded (80%; alarm under 80%).",
-    "recorded": 49,
-    "share": 0.8033,
+    "message": "61 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-22 were recorded (100%; alarm under 80%).",
+    "recorded": 61,
+    "share": 1.0,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-21T17:43:01Z",
+    "window_end_utc": "2026-12-22T07:54:03Z",
     "windows": 4,
     "windows_detail": [
-      {
-        "day": "2026-12-14",
-        "expected": 12,
-        "recorded": 0
-      },
       {
         "day": "2026-12-18",
         "expected": 11,
@@ -185,8 +180,20 @@
         "day": "2026-12-20",
         "expected": 19,
         "recorded": 19
+      },
+      {
+        "day": "2026-12-21",
+        "expected": 12,
+        "recorded": 12
       }
     ]
+  },
+  "missed_matches": {
+    "alert": false,
+    "board_matches": 76,
+    "message": "0 of 76 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.",
+    "missed": [],
+    "status": "OK"
   },
   "odds_backup": {
     "alert": false,
@@ -204,29 +211,29 @@
     "costs_recorded": 4,
     "exchange_quotes": 0,
     "missing_quote_age": 4,
-    "past_kickoff_count": 0,
+    "past_kickoff_count": 4,
     "quote_age_over_24h": 0,
     "selected_quotes": 4,
     "unknown_kickoff_count": 0,
-    "upcoming_kickoff_count": 4
+    "upcoming_kickoff_count": 0
   },
-  "reviewed_at_utc": "2026-12-21T17:43:01.429836+00:00",
+  "reviewed_at_utc": "2026-12-22T07:54:03.652744+00:00",
   "selection_policy_groups": {
     "48h-ah-price-edge-cagey-v28": {
-      "brier": 0.221582,
-      "flat_stake_roi": -0.008146,
-      "graded": 934,
+      "brier": 0.221242,
+      "flat_stake_roi": -0.007505,
+      "graded": 939,
       "half_losses": 2,
-      "half_wins": 49,
-      "losses": 281,
-      "no_loss_rate": 0.699143,
-      "pending": 10,
-      "profit_per_unit_staked": -7.6081,
+      "half_wins": 50,
+      "losses": 282,
+      "no_loss_rate": 0.699681,
+      "pending": 5,
+      "profit_per_unit_staked": -7.04715,
       "refunds": 30,
-      "settled_with_odds": 934,
+      "settled_with_odds": 939,
       "total": 944,
-      "win_rate": 0.667024,
-      "wins": 623
+      "win_rate": 0.667732,
+      "wins": 627
     },
     "48h-top-ten-probability-ev-no-under35-v14": {
       "brier": 0.164736,
@@ -85549,7 +85556,7 @@
         "unmapped": 668,
         "usage": "supplementary_cached_observations"
       },
-      "days_since_latest_result": 1,
+      "days_since_latest_result": 2,
       "diagnostics_sha256": "788c1c54834f7713ec95728545d71fc5ba1cf518a2f29964b51dc76f14e788c3",
       "forecast_training_health": {
         "days_since_latest_result": 1,
@@ -85566,7 +85573,7 @@
       "api_football": {
         "status": "NOT_COLLECTED"
       },
-      "days_since_latest_result": 8,
+      "days_since_latest_result": 9,
       "diagnostics_sha256": "247da05d6e3ced1eb4c518c0a132514ccbdf3541ac2dc5892284ce1e6245bff8",
       "forecast_training_health": {
         "days_since_latest_result": 8,
@@ -85591,7 +85598,7 @@
         "unmapped": 38,
         "usage": "supplementary_cached_observations"
       },
-      "days_since_latest_result": 1,
+      "days_since_latest_result": 2,
       "diagnostics_sha256": "3d6d332c5178ce5818eb3412c2c2c54df37f4eb0e5c0be8f87622212db780f7b",
       "forecast_training_health": {
         "days_since_latest_result": 1,
@@ -85608,7 +85615,7 @@
       "api_football": {
         "status": "NOT_COLLECTED"
       },
-      "days_since_latest_result": 8,
+      "days_since_latest_result": 9,
       "diagnostics_sha256": "6573b94b54c0a25e48dd214d8921169eb58404aaba3ef9b62c81b832c563b319",
       "forecast_training_health": {
         "days_since_latest_result": 8,
@@ -85633,7 +85640,7 @@
         "unmapped": 566,
         "usage": "supplementary_cached_observations"
       },
-      "days_since_latest_result": 1,
+      "days_since_latest_result": 2,
       "diagnostics_sha256": "8d9b1cdc5c6a897ae3b78b170e01721c941b8607713907bc92c256ae9eea4adf",
       "forecast_training_health": {
         "days_since_latest_result": 1,
@@ -85658,7 +85665,7 @@
         "unmapped": 242,
         "usage": "supplementary_cached_observations"
       },
-      "days_since_latest_result": 8,
+      "days_since_latest_result": 9,
       "diagnostics_sha256": "c0ca12dafa623999634c2d12f5b4a7d5f3400d7a08de07f10facf749f5ce34b1",
       "forecast_training_health": {
         "days_since_latest_result": 8,
@@ -85675,7 +85682,7 @@
       "api_football": {
         "status": "NOT_COLLECTED"
       },
-      "days_since_latest_result": 7,
+      "days_since_latest_result": 8,
       "diagnostics_sha256": "6733620e3885306f7d098a75265204293ea3ccf25dcb02a00222bcf32b69ed7c",
       "forecast_training_health": {
         "days_since_latest_result": 7,
@@ -85700,7 +85707,7 @@
         "unmapped": 223,
         "usage": "supplementary_cached_observations"
       },
-      "days_since_latest_result": 1,
+      "days_since_latest_result": 2,
       "diagnostics_sha256": "2e1ab7d351d6cae4b9761fab80471dccf6a20400bf4da08b277453611d8ac7cc",
       "forecast_training_health": {
         "days_since_latest_result": 1,
@@ -85717,7 +85724,7 @@
       "api_football": {
         "status": "NOT_COLLECTED"
       },
-      "days_since_latest_result": 7,
+      "days_since_latest_result": 8,
       "diagnostics_sha256": "fadc3341adbb521b24dea29ace4dabcbe9668dce635a7a4c6cf6d79590b5f264",
       "forecast_training_health": {
         "days_since_latest_result": 7,
@@ -85745,11 +85752,11 @@
       "current_source_health": {
         "added_matches": 0,
         "cache_hash_verified": true,
-        "checked_at_utc": "2026-12-21T17:42:21.053373+00:00",
+        "checked_at_utc": "2026-12-22T02:18:48.877989+00:00",
         "completed_matches": 108,
         "corrected_scores": 0,
         "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-        "download_age_hours": 0.011215684166666667,
+        "download_age_hours": 5.587437431944444,
         "download_status": "VERIFIED_LIVE",
         "latest_completed_date": "2026-12-09",
         "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -85758,12 +85765,12 @@
         "overdue_unfinished_match_ids": [],
         "provider": "football-data.org",
         "season_start": 2026,
-        "sha256": "808eeb5f54954817edb7f7726e75419982b8532ca2932bcb2da4fa3d02bad0e5",
+        "sha256": "305ca16f12ddb21a11f8634d323d7cf2e0b3df69a62b31f4fe4de5cac336cb1e",
         "source_schedule_matches": 144,
         "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
         "training_end": "2026-12-09"
       },
-      "days_since_latest_result": 12,
+      "days_since_latest_result": 13,
       "diagnostics_sha256": "c8a1268dae91c8e69b004eb17e29c601c0f8efc531cd9f8cfe7035a9275a46c3",
       "forecast_training_health": {
         "added_matches": 0,
@@ -85807,9 +85814,9 @@
           }
         },
         "status": "VERIFIED_WITHIN_24_HOURS",
-        "verified_at_utc": "2026-12-21T17:43:01.429836+00:00"
+        "verified_at_utc": "2026-12-22T07:54:03.652744+00:00"
       },
-      "days_since_latest_result": 11,
+      "days_since_latest_result": 12,
       "diagnostics_sha256": "83ace139d0fe1b947a37c553586d1f5fa6ea5db66e49450ef18b4aafe8ed778a",
       "forecast_training_health": {
         "official_source_health": {
@@ -85985,20 +85992,20 @@
       "wins": 53
     },
     "2026-W52": {
-      "brier": null,
-      "flat_stake_roi": null,
-      "graded": 0,
+      "brier": 0.157739,
+      "flat_stake_roi": 0.11219,
+      "graded": 5,
       "half_losses": 0,
-      "half_wins": 0,
-      "losses": 0,
-      "no_loss_rate": null,
-      "pending": 5,
-      "profit_per_unit_staked": null,
+      "half_wins": 1,
+      "losses": 1,
+      "no_loss_rate": 0.8,
+      "pending": 0,
+      "profit_per_unit_staked": 0.56095,
       "refunds": 0,
-      "settled_with_odds": 0,
+      "settled_with_odds": 5,
       "total": 5,
-      "win_rate": null,
-      "wins": 0
+      "win_rate": 0.8,
+      "wins": 4
     }
   }
 }

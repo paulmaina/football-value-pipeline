@@ -4355,6 +4355,7 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
     }
     market_reliability = {}
     combined = []
+    unresolved_fixtures: List[Dict[str, object]] = []  # every league's fixtures dropped for an unknown team name
 
     for league_key in args.leagues:
         # Reset both per-competition settings before tuning; never carry a
@@ -4550,6 +4551,8 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
         (out_dir / f"{league_key}_diagnostics.json").write_text(
             json.dumps(diagnostics, indent=2), encoding="utf-8"
         )
+        unresolved_fixtures += [{"league": LEAGUES[league_key].name, **x}
+                                for x in diagnostics.get("excluded_unresolved_team_fixtures") or []]
         (out_dir / f"{league_key}_scorelines.json").write_text(
             json.dumps(scorelines, indent=2), encoding="utf-8"
         )
@@ -4677,6 +4680,8 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
         stale = stale_warning(all_predictions.astype(object).where(all_predictions.notna(), None).to_dict('records'))
         if stale:
             selection_summary['stale_fit_warning'] = stale
+    if unresolved_fixtures:  # listed, but dropped: a team name the league's model does not know (run_outcome)
+        selection_summary['matches_without_forecast'] = unresolved_fixtures
     (out_dir / "conservative_bet_summary.json").write_text(
         json.dumps(selection_summary, indent=2), encoding="utf-8"
     )
@@ -4768,7 +4773,25 @@ def run_outcome(staging: Path, lookahead_days: int, client=None) -> Dict[str, ob
     stale = stale_warning(rows)
     if stale:  # opens the GitHub run summary (publish_scheduled_forecasts.report)
         outcome['stale_fit_warning'] = stale['text']
+    try:  # whatever the status: a run whose only match was dropped reports no fixtures
+        dropped = json.loads((Path(staging) / 'conservative_bet_summary.json').read_text(encoding='utf-8'))
+        dropped = dropped.get('matches_without_forecast') if isinstance(dropped, dict) else None
+    except (OSError, ValueError):
+        dropped = None
+    if dropped:
+        outcome['missing_match_warning'] = missing_match_warning(dropped)
     return outcome
+
+
+def missing_match_warning(dropped: Sequence[Mapping]) -> str:
+    """One line for the listed matches a run dropped because a team name has no training match (22 Dec 2026: every
+    Sporting league match had been dropped since 23 Nov, seen only in the league's diagnostics file)."""
+    matches = '; '.join(
+        f"{x.get('home_team')} v {x.get('away_team')} ({x.get('league')}, kickoff {x.get('kickoff_utc')}; name not "
+        f"recognised: {' and '.join(str(x.get(side + '_team')) for side in x.get('unresolved') or [])})"
+        for x in dropped)
+    return (f"MATCH WITHOUT A FORECAST: {matches}. The other forecasts are published. The name needs a reviewed entry "
+            "under its league in odds_provider_team_aliases.json, then a new forecast run before kickoff.")
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
