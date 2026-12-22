@@ -4,6 +4,16 @@ import json
 import pandas as pd
 
 
+# The research evidence text of each value-list and cagey row, about three quarters of the exported file. Every captured
+# generation keeps it in its own snapshot (shortlist.csv, cagey_tier_shortlist.csv), so the export leaves it out.
+SNAPSHOT_ONLY = ('research_coverage', 'research_warnings', 'research_summary', 'research_details', 'research_sources')
+
+
+def export(frame, path):
+    """Write every graded generation without the text its snapshot already keeps."""
+    frame.drop(columns=[c for c in SNAPSHOT_ONLY if c in frame]).to_csv(path, index=False)
+
+
 def rows(root, archive):
     from performance_tracking import frozen_rows, fixture_key, utc
     from price_edge_tracking import archived_tier_rows, POLICIES
