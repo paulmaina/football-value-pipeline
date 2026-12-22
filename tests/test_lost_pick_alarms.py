@@ -65,8 +65,8 @@ class Desk:
                                  lambda: self.earlier)
         path = self.root / lpa.STATE
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(state), encoding='utf-8')
-        self.info = json.loads(json.dumps(info))  # as the reports read it back from summary.json
+        path.write_text(json.dumps(state, sort_keys=True), encoding='utf-8')
+        self.info = json.loads(json.dumps(info, sort_keys=True))  # as the reports read it back from summary.json
         return self.info['alarms']
 
     def saved(self) -> dict:
@@ -230,8 +230,8 @@ class Counting(unittest.TestCase):
     def test_the_first_season_check_waits_for_its_size(self):
         desk = Desk(self)
         info = desk.review(T0 + 5 * DAY, master=picks(99, 60), lucky=picks(49, 40), cagey=picks(499, 300))
-        self.assertEqual([info[k]['last_check'] for k in info], [None] * 3)
-        self.assertEqual([info[k]['next_check'] for k in info], [100, 50, 500])
+        self.assertEqual([info[a.key]['last_check'] for a in lpa.ALARMS], [None] * 3)
+        self.assertEqual([info[a.key]['next_check'] for a in lpa.ALARMS], [100, 50, 500])
 
 
 class FiresAndClears(unittest.TestCase):
@@ -302,6 +302,8 @@ class FiresAndClears(unittest.TestCase):
         self.assertIn('| Master | 100 | 45 | 20.0 | 31 lost | none until you clear it | **ALARM ON since 21 Jan 2027** |', text)
         self.assertIn('| Lucky_Picks | 60 of 100 | 9 | 12.0 | about 30 lost | at 100 picks, 40 to go | quiet at 50 picks: '
                       '9 lost, 10.0 predicted |', text)
+        names = [line.split(' | ')[0][2:] for line in text.split('\n') if line.startswith('| ')][1:]
+        self.assertEqual(names, [alarm.name for alarm in lpa.ALARMS])  # the same order everywhere
         self.assertIn('| Cagey list | 0 of 500 | 0 | 0.0 | about 146 lost | at 500 picks, 500 to go | quiet, no check yet |',
                       text)
         plain = ' '.join(lpa.steps('master', desk.info['alarms']['master']['on'], exact=False))

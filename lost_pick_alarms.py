@@ -278,11 +278,17 @@ def _day(stamp: Any) -> str:
     return f'{parse_utc(stamp):%d %b %Y}'.lstrip('0')
 
 
+def _figures(info: Optional[Mapping]) -> List[Tuple[str, dict]]:
+    """(key, figures) of every alarm in ALARMS order; the saved summary sorts its keys."""
+    found = (info or {}).get('alarms') or {}
+    return [(alarm.key, found[alarm.key]) for alarm in ALARMS if alarm.key in found]
+
+
 def shown(info: Optional[Mapping]) -> List[dict]:
     """One row per alarm for the reports and the workbook: COLUMNS, `key` and `on`. An alarm that is on shows the check
     that fired; any other shows the picks its next check has so far (the cagey list's checks count the last 500)."""
     out = []
-    for key, found in ((info or {}).get('alarms') or {}).items():
+    for key, found in _figures(info):
         on, last = found['on'], found['last_check']
         if on:
             row = (str(on['picks']), str(on['lost']), f"{on['predicted_lost']:.1f}", f"{on['fires_at']} lost",
@@ -341,7 +347,7 @@ def steps(key: str, on: Mapping, exact: bool = True) -> List[str]:
 def notes(info: Mapping) -> List[str]:
     """What changed a count: restarts, a clearing done or refused, and graded picks that hold no rating."""
     out = []
-    for key, found in info['alarms'].items():
+    for _, found in _figures(info):
         if parse_utc(found['count_from_utc']) != START and not found['on']:
             out.append(f"{found['name']}: counting again since {_day(found['count_from_utc'])}, when {found['why']}.")
         if found['nothing_to_clear']:
@@ -359,7 +365,7 @@ def lines(info: Optional[Mapping]) -> List[str]:
         return [HEADING, '', f"> **The lost-pick alarms could not be worked out in this review**: {info['unavailable']}. "
                 "Nothing is watching the lost picks until this is fixed.", '']
     out = [HEADING, '', f'**{summary_line(info)}** {MEANING}', '']
-    for key, found in info['alarms'].items():
+    for key, found in _figures(info):
         if found['on']:
             out += [f"> **{BANNER}: {found['name']}**: {fired_line(found['on'])}", '>', '> What to do:', '>',
                     *(f'> {i}. {step}' for i, step in enumerate(steps(key, found['on']), start=1)), '']
