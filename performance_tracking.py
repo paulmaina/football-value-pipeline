@@ -430,8 +430,11 @@ def verified_result_source(record):
         from turkey_results import verified
         return verified(record)
     if record.get('league_code') == 'EL':
-        # Current Europa league-phase results are corroborated by both feeds.
-        # Keep previously verified three-source cache records readable, too.
+        # Current Europa results are corroborated by both feeds. Keep previously verified three-source cache
+        # records readable, too. A knockout match that could go to extra time also needs FotMob's record of the
+        # score after 90 minutes, and only such a match may have gone past them.
+        if record.get('source') == 'Cornerflick + Fixture Download + FotMob':
+            return record.get('source_duration') in ('REGULAR', 'EXTRA_TIME', 'PENALTY_SHOOTOUT')
         return record.get('source_duration') == 'REGULAR' and record.get('source') in (
             'Cornerflick + Fixture Download',
             'Cornerflick + Fixture Download + UEFA',

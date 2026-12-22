@@ -245,6 +245,7 @@ def harness_check(cache, cfg, parts, workers=None):
 def european_known_through(cache, status_path=None):
     """When the UCL and UEL training data were last checked (naive UTC): the UCL refresh status (no overdue
     unfinished match) and the reconciled Europa snapshot's verification time."""
+    import europa_training
     import european_results as er
     status = json.loads(Path(status_path or REPO / UCL_STATUS).read_text(encoding='utf-8'))
     if status.get('overdue_unfinished_match_ids'):
@@ -252,6 +253,8 @@ def european_known_through(cache, status_path=None):
     ucl = pd.Timestamp(status['checked_at_utc']).tz_convert('UTC').tz_localize(None)
     snapshot = json.loads(er.europa_snapshot(cache).read_text(encoding='utf-8'))
     uel = pd.Timestamp(snapshot['verified_at_utc']).tz_convert('UTC').tz_localize(None)
+    for line in europa_training.left_out(snapshot):  # one unsettled match never stops the refit
+        print('Europa match left out of the refit: ' + line)
     return min(ucl, uel)
 
 

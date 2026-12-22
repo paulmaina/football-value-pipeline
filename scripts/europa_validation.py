@@ -128,8 +128,8 @@ def validate(history, current, output_dir):
     # Final research fit is performed only after the validation protocol. Newly
     # corroborated league-phase results cannot change historical audit metrics.
     latest = pd.DataFrame([{'Date': pd.Timestamp(x['date']), 'HomeTeam': x['home'],
-                            'AwayTeam': x['away'], 'FTHG': x['reported'][0],
-                            'FTAG': x['reported'][1], 'season': 2026} for x in current])
+                            'AwayTeam': x['away'], 'FTHG': x['regulation'][0],
+                            'FTAG': x['regulation'][1], 'season': 2026} for x in current])
     final_frame = pd.concat([frame, latest], ignore_index=True).sort_values('Date') if current else frame
     if final_frame.duplicated(['Date', 'HomeTeam', 'AwayTeam']).any():
         raise ValueError('Final research fit contains duplicate fixtures')

@@ -69,7 +69,7 @@ class EuropaResearchTests(unittest.TestCase):
     def corner_source(self, root, row):
         payload = {'competition': {'slug': 'europa-league'},
                    'meta': {'match_count': 2, 'source': 'api-football'},
-                   'matches': [row, {**row, 'round': None}]}
+                   'matches': [row, {**row, 'round': None, 'kickoff_at': '2026-08-20T19:00:00Z', 'home_team': 'Club Q'}]}
         (root/'cornerflick.json').write_text(json.dumps(payload))
         (root/'fixture-2026.csv').write_text('Date,Home Team,Away Team,Result,Round Number\n'
                                           '15/10/2026 19:00,Club A,Club B,2 - 1,2\n')
@@ -90,11 +90,13 @@ class EuropaResearchTests(unittest.TestCase):
             report, _ = r.audit_cornerflick(p, r.key, now)
             self.assertFalse(report['verified_for_research'])
             self.assertEqual(len(report['score_conflicts']), 1)
+            # A finished match dated in the future is left out, not trained on; the rest of the season still counts.
             self.corner_source(p, {**row, 'kickoff_at': '2026-10-23T19:00:00Z'})
-            with self.assertRaises(ValueError):
-                r.audit_cornerflick(p, r.key, now)
+            report, records = r.audit_cornerflick(p, r.key, now)
+            self.assertEqual((records, report['verified_for_research']), ([], False))
+            self.assertIn('dates it in the future', ' '.join(x['reason'] for x in report['left_out']))
 
-    def test_two_source_audit_still_rejects_missing_matches_in_either_feed(self):
+    def test_two_source_audit_leaves_out_matches_missing_in_either_feed(self):
         row = {'round': 'League Stage - 2', 'status': 'finished', 'kickoff_at': '2026-10-15T19:00:00Z',
                'home_team': 'Club A', 'away_team': 'Club B', 'home_score': 2, 'away_score': 1}
         now = datetime(2026, 10, 22, tzinfo=timezone.utc)
@@ -108,8 +110,11 @@ class EuropaResearchTests(unittest.TestCase):
             self.assertFalse(report['verified_for_research'])
             self.assertEqual(len(report['unverified_identities']), 1)
             path.write_text(original + '16/10/2026 19:00,Club C,Club D,1 - 0,2\n')
-            report, _ = r.audit_cornerflick(root, r.key, now)
-            self.assertFalse(report['verified_for_research'])
+            report, records = r.audit_cornerflick(root, r.key, now)
+            self.assertTrue(report['verified_for_research'])  # one match never blocks the rest (Paul, 22 Dec 2026)
+            self.assertEqual([x['home'] for x in records], ['club a'])
+            self.assertEqual([(x['home'], x['reason']) for x in report['left_out']],
+                             [('club c', 'finished at Fixture Download only')])
             self.assertEqual(report['missing_against_fixture_download'], 1)
 
     def test_audit_labels_do_not_change_development_penalty_and_no_enable(self):
