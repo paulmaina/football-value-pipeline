@@ -10,8 +10,8 @@
     "requests": "2.34.2",
     "scipy": "1.18.1"
   },
-  "generated_at_utc": "2026-12-21T17:42:44.455175+00:00",
-  "model_code_sha256": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
+  "generated_at_utc": "2026-12-22T11:37:25.398926+00:00",
+  "model_code_sha256": "4c5f4db1eddd483319f1864e0f2978f6a0187ebfb52e55c4d9afa70ffbbe7a71",
   "model_component_sha256": {
     "api_football_data.py": "9f5fc35eece98ca4fab897d12f2a1fcddc8005ae8d7e993d74cab94ec07c2cb5",
     "api_football_integration.py": "c4c065b4a52d24a65a368a074aee936b3769ba700bb834575993bf70a48a1769",
@@ -28,7 +28,7 @@
     "dc_decay_validation.py": "26ca9299789c00051c20b974e22583035b45e8b0acd6d06145415b93b981b2a7",
     "double_chance.py": "0c113db43dff86b4398afeee97898a51a33370695bccb2ba51a91361804ad1e8",
     "elo_ratings.py": "e74edd69c0f90f6e22b0be61a2b88d6e4cea9cca60c88efeb579c7090ff9bc0d",
-    "football_value_pipeline_v2_standalone.py": "4c7a85dfd49b5f4d712c1200127228c13a6d2aef0f044ea066a6d415bb6f8d25",
+    "football_value_pipeline_v2_standalone.py": "4c5f4db1eddd483319f1864e0f2978f6a0187ebfb52e55c4d9afa70ffbbe7a71",
     "goal_market_validation.py": "2d5a3b8058fa981a05c1652f44dfedd56082fff29daab8ad71aac9f2912822f7",
     "historical_benchmark.py": "78e5d6097eeb5c5b3a1cd2b886b3afa9f1d82bdee53438726d4d309b73f056a5",
     "league_registry.py": "d284c093ece86946f83579fe5de69559d288d64dbec04f7551d746dda15107eb",
@@ -55,6 +55,6 @@
     "ucl_training.py": "1acf2d45aa2b85afda071d0871e24b2ca3f9b0f951959d6c60ca5ed97f379d47",
     "win_first_shortlist.py": "13a189d481338e75ee2f386a6de316df0ca9b73d8a96e8d5b9cdc3de91c59bb8"
   },
-  "predictions_sha256": "3267d5704ae91cee608c590607f9a2ffae74171b1b363b7b2351461e2c1cfea3",
+  "predictions_sha256": "a5c53743fa979d0894e92f7bba2e7106271e0544999052882b63c857e11af975",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28"
 }

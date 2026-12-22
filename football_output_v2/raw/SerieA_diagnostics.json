@@ -10,11 +10,11 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "5d2d8e978b7a029b07287400cd25c985fade60552f81891676ceb6ee8a48f571",
-  "training_as_of_utc": "2026-12-21T17:42:16.798377+00:00",
+  "training_sha256": "37bae824f236f0e931ff927d23286858388e6526a2a71495f1f3d22d6e03b1cd",
+  "training_as_of_utc": "2026-12-22T11:36:49.900743+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 160,
-    "bbs_added_results": 10,
+    "bbs_added_results": 0,
     "bbs_result_conflicts": 0,
     "note": "Confirmed rows retain primary results; BBS-only verified additions extend score history.",
     "api_football": {
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-21",
+    "cutoff_date": "2026-12-22",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -54,31 +54,31 @@
       ],
       "max_goal_rate_ratio": 1.25
     },
-    "shot_matches": 2049,
-    "tune_start_date": "2025-12-22",
-    "audit_start_date": "2026-06-22",
+    "shot_matches": 2059,
+    "tune_start_date": "2025-12-23",
+    "audit_start_date": "2026-06-23",
     "training_shot_matches": 1676,
     "tuning_matches": 224,
-    "audit_matches": 149,
-    "audit_matchdays": 52,
+    "audit_matches": 159,
+    "audit_matchdays": 55,
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7969965792402552,
-    "audit_candidate_poisson_score": 0.7980764942571567,
-    "audit_gain": -0.0010799150169014116,
-    "audit_gain_lower95": -0.0046931620984931414,
+    "audit_baseline_poisson_score": 0.7866249794033542,
+    "audit_candidate_poisson_score": 0.7881244364428208,
+    "audit_gain": -0.001499457039466634,
+    "audit_gain_lower95": -0.00561758141905473,
     "audit_baseline_briers": [
-      0.5485199251892313,
-      0.15652409962694963,
-      0.2040522388928901,
-      0.2396993996924345
+      0.550858130844401,
+      0.15393952828844062,
+      0.2076632754664214,
+      0.23887133804572291
     ],
     "audit_candidate_briers": [
-      0.5513648011953861,
-      0.15545843138819665,
-      0.20469431407896982,
-      0.24077668772427557
+      0.5538770402571723,
+      0.15290456044814266,
+      0.2084972414417875,
+      0.23983118103641443
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-20",
   "fit_success": true,
-  "objective": 1879.5419503496566,
-  "base": 0.14912636634840704,
-  "home_adv": 0.1266647362017825,
-  "rho": -0.006985168295766892,
+  "objective": 1877.5180352229283,
+  "base": 0.14908169098176172,
+  "home_adv": 0.12670268183498815,
+  "rho": -0.006999327650304587,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -115,7 +115,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-20",
-    "days_since_latest_result": 1,
+    "days_since_latest_result": 2,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -126,7 +126,7 @@
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 2,
+  "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"

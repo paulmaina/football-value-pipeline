@@ -1,6 +1,6 @@
 {
   "league": "Super Lig",
-  "training_matches": 1885,
+  "training_matches": 1894,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,8 +10,8 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "541cfde1d212875984b483e7a1d6f45989773f7e8c1cbd19822a24ecbbed86d6",
-  "training_as_of_utc": "2026-12-21T17:42:26.784301+00:00",
+  "training_sha256": "d6d042ee7c2c18711a3685d91fca73e985fece3480d192184b659c2035363f7d",
+  "training_as_of_utc": "2026-12-22T11:37:07.598791+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-21",
+    "cutoff_date": "2026-12-22",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -43,31 +43,31 @@
       ],
       "max_goal_rate_ratio": 1.25
     },
-    "shot_matches": 1854,
-    "tune_start_date": "2025-12-22",
-    "audit_start_date": "2026-06-22",
-    "training_shot_matches": 1564,
-    "tuning_matches": 155,
-    "audit_matches": 121,
-    "audit_matchdays": 51,
+    "shot_matches": 1863,
+    "tune_start_date": "2025-12-23",
+    "audit_start_date": "2026-06-23",
+    "training_shot_matches": 1566,
+    "tuning_matches": 153,
+    "audit_matches": 130,
+    "audit_matchdays": 55,
     "selected_shrinkage": 15.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8056545095791994,
-    "audit_candidate_poisson_score": 0.8004420901694433,
-    "audit_gain": 0.005212419409756031,
-    "audit_gain_lower95": -0.00692455090325833,
+    "audit_baseline_poisson_score": 0.8213912866461828,
+    "audit_candidate_poisson_score": 0.8160480735904609,
+    "audit_gain": 0.005343213055721829,
+    "audit_gain_lower95": -0.0050672884119069795,
     "audit_baseline_briers": [
-      0.5544847212634816,
-      0.1656872587332383,
-      0.2278592777104818,
-      0.25517931854550346
+      0.5666768072319617,
+      0.16831110526661083,
+      0.2208474201536951,
+      0.25550476383560683
     ],
     "audit_candidate_briers": [
-      0.5580763263877511,
-      0.16335730278373548,
-      0.22250398275527725,
-      0.25362608127842096
+      0.5684109674965157,
+      0.16656702219085862,
+      0.21534522694733882,
+      0.25408602227189114
     ],
     "audit_brier_order": [
       "1x2",
@@ -81,12 +81,12 @@
       "market_brier_worse"
     ]
   },
-  "training_end": "2026-12-14",
+  "training_end": "2026-12-21",
   "fit_success": true,
-  "objective": 1692.0997419174266,
-  "base": 0.14097260733908673,
-  "home_adv": 0.2258960770693127,
-  "rho": -0.08520527135943244,
+  "objective": 1712.6365474382546,
+  "base": 0.1363068929140687,
+  "home_adv": 0.22687320734043936,
+  "rho": -0.09383685990895735,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -95,16 +95,16 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 32,
-    "matches": 1885,
+    "matches": 1894,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-14"
+    "last_match_date": "2026-12-21"
   },
   "training_data_health": {
-    "training_end": "2026-12-14",
-    "days_since_latest_result": 7,
+    "training_end": "2026-12-21",
+    "days_since_latest_result": 1,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -113,16 +113,9 @@
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
-  "excluded_started_fixtures": [
-    {
-      "home_team": "Trabzonspor",
-      "away_team": "Kocaelispor",
-      "kickoff_utc": null,
-      "fixture_source": "Football-Data.co.uk"
-    }
-  ],
+  "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 4,
+  "additional_event_odds_calls_used_before_this_league": 2,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"

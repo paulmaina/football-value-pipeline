@@ -1,6 +1,6 @@
 {
   "league": "Eredivisie",
-  "training_matches": 1672,
+  "training_matches": 1681,
   "training_seasons_requested": 6,
   "training_seasons_loaded": [
     "2122",
@@ -10,8 +10,8 @@
     "2526",
     "2627"
   ],
-  "training_sha256": "43369271d53c8807d2dc0cd480f480530b142c05252b29df1c5830714ac7487c",
-  "training_as_of_utc": "2026-12-21T17:42:22.762181+00:00",
+  "training_sha256": "1c4d8c5f43213ea004102d49d3f111add1eb4e83bacc90edac758d28add324ea",
+  "training_as_of_utc": "2026-12-22T11:37:00.135756+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -23,7 +23,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-21",
+    "cutoff_date": "2026-12-22",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -43,31 +43,31 @@
       ],
       "max_goal_rate_ratio": 1.25
     },
-    "shot_matches": 1672,
-    "tune_start_date": "2025-12-22",
-    "audit_start_date": "2026-06-22",
+    "shot_matches": 1681,
+    "tune_start_date": "2025-12-23",
+    "audit_start_date": "2026-06-23",
     "training_shot_matches": 1376,
     "tuning_matches": 154,
-    "audit_matches": 136,
-    "audit_matchdays": 47,
+    "audit_matches": 145,
+    "audit_matchdays": 50,
     "selected_shrinkage": 40.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.6698541863682732,
-    "audit_candidate_poisson_score": 0.6622856395617004,
-    "audit_gain": 0.007568546806572818,
-    "audit_gain_lower95": -0.002304312104187499,
+    "audit_baseline_poisson_score": 0.6922352373584589,
+    "audit_candidate_poisson_score": 0.685004237353065,
+    "audit_gain": 0.007231000005393895,
+    "audit_gain_lower95": -0.003258787219449155,
     "audit_baseline_briers": [
-      0.6298902676461219,
-      0.12430147467141364,
-      0.27553588439613513,
-      0.22965702879735453
+      0.6235349420960944,
+      0.13378557772749866,
+      0.2744298264173516,
+      0.23213609350949058
     ],
     "audit_candidate_briers": [
-      0.6254474381489892,
-      0.1240918962541685,
-      0.27333973344970586,
-      0.22539532327357753
+      0.619871397235908,
+      0.13336287946191502,
+      0.2717254717979912,
+      0.2287026614752058
     ],
     "audit_brier_order": [
       "1x2",
@@ -80,12 +80,12 @@
       "bootstrap_lower95_not_positive"
     ]
   },
-  "training_end": "2026-12-13",
+  "training_end": "2026-12-20",
   "fit_success": true,
-  "objective": 1666.2487301205397,
-  "base": 0.2994476534513516,
-  "home_adv": 0.170620977859895,
-  "rho": -0.059606250990311783,
+  "objective": 1690.879542712448,
+  "base": 0.29688419371959346,
+  "home_adv": 0.16542080449325663,
+  "rho": -0.07013518223703545,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -94,16 +94,16 @@
   "elo_ratings": {
     "version": "venue-elo-v1",
     "teams": 25,
-    "matches": 1672,
+    "matches": 1681,
     "k_factor": 20.0,
     "home_advantage": 60.0,
     "venue_weight": 0.5,
     "season_regression": 0.2,
-    "last_match_date": "2026-12-13"
+    "last_match_date": "2026-12-20"
   },
   "training_data_health": {
-    "training_end": "2026-12-13",
-    "days_since_latest_result": 8,
+    "training_end": "2026-12-20",
+    "days_since_latest_result": 2,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -114,7 +114,7 @@
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 2,
+  "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
