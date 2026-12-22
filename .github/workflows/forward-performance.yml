@@ -30,6 +30,7 @@ on:
       - 'shortlist_replay.py'
       - 'price_edge_shortlist.py'
       - 'price_edge_tracking.py'
+      - 'lost_pick_alarms.py'
       - 'market_implied.py'
       - 'price_edge_cagey_shortlist.py'
       - 'narrow_margin.py'
@@ -57,6 +58,12 @@ on:
         required: false
         type: boolean
         default: false
+      clear_lost_pick_alarm:
+        description: Clear a lost-pick alarm (only that alarm's count starts again)
+        required: false
+        type: choice
+        options: [none, master, lucky, cagey]
+        default: none
 
 permissions:
   contents: write
@@ -110,7 +117,9 @@ jobs:
       - name: Regenerate, validate and publish from latest main
         env:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
-        run: python publish_performance.py --api-key-source environment --validate-reports --artifact-dir workflow_artifacts
+          # Chosen by hand when Paul clears a lost-pick alarm (lost_pick_alarms.py); a push or the daily run clears none.
+          CLEAR_ALARM: ${{ inputs.clear_lost_pick_alarm || 'none' }}
+        run: python publish_performance.py --api-key-source environment --validate-reports --artifact-dir workflow_artifacts --clear-lost-pick-alarm "$CLEAR_ALARM"
       # After everything is published (Paul, 20 Dec 2026): line-history coverage under 80%, backup odds credits under
       # one forecast run, the backup feed used in the last 24 hours, or a board match that kicked off in the last 36
       # hours without a forecast (22 Dec 2026) ends the run red, so GitHub emails it. The review is already on main;

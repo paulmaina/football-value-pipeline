@@ -665,7 +665,11 @@ class RollbackTest(unittest.TestCase):
         self.assertTrue(rollback['triggered'])
         lines = report.splitlines()
         self.assertEqual(lines[0], '# v27/v28 price-edge tracking')
-        self.assertTrue(lines[2].startswith('> **ROLLBACK TRIGGERED** (master shortlist): ROLLBACK TRIGGERED'))
+        # The lost-pick alarms open the report (22 Dec 2026); the banner follows them, above every other section.
+        self.assertEqual([line for line in lines if line.startswith('## ')][:2],
+                         ['## Lost picks against predicted', '## Other alerts'])
+        self.assertTrue(lines[lines.index('## Other alerts') + 2].startswith(
+            '> **ROLLBACK TRIGGERED** (master shortlist): ROLLBACK TRIGGERED'))
         self.assertIn('## Master shortlist: new master (live since 14 Nov 2026) beside the old master (shadow)',
                       report)
         self.assertIn('**Rollback status: ROLLBACK TRIGGERED.**', report)
@@ -740,7 +744,7 @@ class RollbackTest(unittest.TestCase):
             self.assertNotIn('**Rollback status: WAITING.**', report)
             self.assertIn('**Rollback status: COMPARISON BASELINE MISSING.** Comparison baseline missing in 1 run',
                           report)
-            top = report.split('## ')[0]
+            top = report.split('## Other alerts\n')[1].split('## ')[0]
             self.assertIn('> **NEW MASTER FAILED - OLD MASTER PUBLISHED** (master shortlist) in 1 run', top)
             self.assertIn('> **Comparison baseline missing** (master shortlist) in 1 run', top)
             # grading across the incidents: the fallback run's live file is graded as the old master

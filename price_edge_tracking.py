@@ -19,10 +19,10 @@ v28 adds the cagey tier (its own frozen list, cagey_tier_shortlist.csv) and
 the cagey correction. Both tiers are graded by CLV and realised profit, split
 by tier, policy, bookmaker, reference type (a, b, c, c-cagey), corrected
 cagey-score quintile, each tag and "qualified only because of correction".
-  * CAGEY REVIEW: >= 50 graded correction-only value picks with mean CLV < 0;
-  * CAGEY TIER REVIEW: >= 50 graded cagey-tier picks whose realised ROI 95%
-    interval is entirely below 0.
-Each flag recommends switching its feature off; it never switches anything off.
+
+Lost picks (since 22 Dec 2026; report only): lost_pick_alarms watches whether the
+master, Lucky_Picks and the cagey tier lose more picks than their own ratings
+predict. It leads the report and replaced the cagey tier's two return reviews.
 
 Correction monitoring (v28) grades, per fixture, the first eligible pre-kickoff
 record of the correction this run computed (cagey_correction_monitoring.csv):
@@ -44,6 +44,7 @@ import pandas as pd
 import championship_review
 import home_away_review
 import calibration_review
+import lost_pick_alarms
 import ungraded_review
 import lucky_multibet
 import lucky_review
@@ -62,8 +63,6 @@ import narrow_margin as nm
 POLICIES = (POLICY, CAGEY_POLICY)  # v27 and v28 value-tier picks are graded together, split by policy.
 from price_edge_cagey_shortlist import (TIER_FILE, TIER_RULE_VALUE, TIER_RULE_NARROW, PRICE_VALUE,
                                         PRICE_BELOW_FAIR, OVER_1_5)
-CAGEY_REVIEW_MIN_PICKS = 50
-CAGEY_TIER_REVIEW_MIN_PICKS = 50
 # Totals-line fallback (switched on by Paul, 30 Nov 2026; docs/plan.md Phase 3c): graded picks whose market fit used
 # Pinnacle's main totals line (fit_totals_line other than 2.5) are reported apart from the rest. Intervals (whole
 # kickoff weeks resampled) once FALLBACK_INTERVAL_MIN_PICKS picks over FALLBACK_INTERVAL_MIN_WEEKS weeks are graded;
@@ -1063,40 +1062,22 @@ def active_tier_rule() -> str:
     return tier_rule(load_settings())
 
 
-def cagey_flags(frame: pd.DataFrame, active_rule: str = TIER_RULE_VALUE) -> Dict[str, object]:
-    """Review flags; each recommends switching its feature off and never does so itself.
-
-    The tier review counts only the ACTIVE rule's own value-priced picks: picks made under another rule never
-    trigger it (they stay visible in cagey_tier_roi_by_rule), and below-fair picks are listed knowing the
-    model expects a small loss on them.
-    """
-    if frame.empty:
-        value_only, tier = pd.Series(dtype=float), pd.Series(dtype=float)
-        by_rule = {}
-    else:
-        value_only = frame.loc[(frame.tier == 'value') & (frame.qualified_only_by_correction == 'yes'), 'clv']
-        cagey = frame.loc[frame.tier == 'cagey']
+def cagey_rule_profit(frame: pd.DataFrame, active_rule: str = TIER_RULE_VALUE) -> Dict[str, object]:
+    """Realised profit per bet of the graded cagey-tier picks by the tier rule that made them, split into value-priced
+    and below-fair picks (listed knowing the model expects a small loss on them). Display only: whether the tier loses
+    more than predicted is judged by lost_pick_alarms."""
+    cagey = frame.loc[frame.tier == 'cagey'] if len(frame) else frame
+    by_rule = {}
+    if len(cagey):
         rules = cagey['cagey_tier_rule'] if 'cagey_tier_rule' in cagey else pd.Series(TIER_RULE_VALUE, index=cagey.index)
         price = cagey['price_flag'] if 'price_flag' in cagey else pd.Series(PRICE_VALUE, index=cagey.index)
         rules, price = rules.fillna(TIER_RULE_VALUE), price.fillna(PRICE_VALUE)
-        tier = cagey.loc[(rules == active_rule) & (price == PRICE_VALUE), 'unit_profit']
         by_rule = {rule: {'all': summarize(cagey.loc[rules == rule, 'unit_profit']),
                           PRICE_VALUE: summarize(cagey.loc[(rules == rule) & (price == PRICE_VALUE), 'unit_profit']),
                           PRICE_BELOW_FAIR: summarize(cagey.loc[(rules == rule) & (price == PRICE_BELOW_FAIR),
                                                                 'unit_profit'])}
                    for rule in sorted(set(rules))}
-    only, roi = summarize(value_only), summarize(tier)
-    cagey_review = only['n'] >= CAGEY_REVIEW_MIN_PICKS and only['mean'] < 0
-    tier_review = (roi['n'] >= CAGEY_TIER_REVIEW_MIN_PICKS and roi['standard_error'] is not None
-                   and roi['mean'] + 1.96 * roi['standard_error'] < 0)
-    return {'correction_only_clv': only, 'cagey_tier_roi': roi, 'cagey_tier_active_rule': active_rule,
-            'cagey_tier_roi_by_rule': by_rule,
-            'cagey_review': bool(cagey_review), 'cagey_tier_review': bool(tier_review),
-            'cagey_review_rule': f'>= {CAGEY_REVIEW_MIN_PICKS} graded correction-only value picks with mean CLV < 0; '
-                                 'recommends cagey_correction_enabled = false',
-            'cagey_tier_review_rule': f'>= {CAGEY_TIER_REVIEW_MIN_PICKS} graded value-priced cagey-tier picks made '
-                                      f'under the active rule ({active_rule}) with realised ROI 95% interval entirely '
-                                      'below 0; recommends cagey_tier_enabled = false'}
+    return {'cagey_tier_active_rule': active_rule, 'cagey_tier_roi_by_rule': by_rule}
 
 
 def frozen_candidates(root: Path, archive) -> List[dict]:
@@ -1382,8 +1363,25 @@ def clv_scoreboard_summary(root: Path, archive, observations: List[dict], lists:
         return {'unavailable': f'{type(exc).__name__}: {exc}'}
 
 
-def review(root: Path, archive, records: List[dict], clock, active_rule: Optional[str] = None) -> dict:
-    """Write performance/price_edge_v27/{summary.json, picks.csv, tagged_candidates.csv, report.md}."""
+def lost_picks(root: Path, archive, lists: Dict[str, pd.DataFrame], clock, clear: Optional[str] = None) -> dict:
+    """The three lost-pick alarms (lost_pick_alarms.py; report only), and their saved checks. Never fails the review and
+    never overwrites the saved checks after an error: the error is reported in the section."""
+    from performance_tracking import write_json
+    try:
+        figures, saved = lost_pick_alarms.review(
+            root, {name: frame.to_dict('records') if len(frame) else [] for name, frame in lists.items()},
+            lost_pick_alarms.archived_runs(root, archive), clock, clear,
+            lambda: lost_pick_alarms.earlier_ratings(archived_tier_rows(root, archive)))
+        write_json(Path(root) / lost_pick_alarms.STATE, saved)
+        return figures
+    except Exception as exc:  # noqa: BLE001 - a report section, never a failed review
+        return {'unavailable': f'{type(exc).__name__}: {exc}'}
+
+
+def review(root: Path, archive, records: List[dict], clock, active_rule: Optional[str] = None,
+           clear_alarm: Optional[str] = None) -> dict:
+    """Write performance/price_edge_v27/{summary.json, picks.csv, tagged_candidates.csv, report.md} and the lost-pick
+    alarms' saved checks. `clear_alarm`: the lost-pick alarm Paul clears with this review."""
     from performance_tracking import frozen_rows, write_json
     from closing_odds import load_observations
     root = Path(root)
@@ -1417,7 +1415,6 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     actual_bets = review_private(root,observations,records,clock)
     monitoring = grade_monitoring(first_monitoring_records(root, archive), records, clock)
     both = tier_frame(graded, tier)
-    flags = cagey_flags(both, active_rule if active_rule is not None else active_tier_rule())
     clv = graded['clv'] if len(graded) else pd.Series(dtype=float)
     overall = summarize(clv)
     stop = overall['n'] >= STOP_REVIEW_MIN_PICKS and overall['mean'] is not None and overall['mean'] < 0
@@ -1442,6 +1439,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                else {'new master (live)' if _live_list() == 'new' else 'new master (shadow)': new_master,
                      'old master (shadow)' if _live_list() == 'new' else 'old master (live)': master})}),
         'profit': summarize(graded['unit_profit'] if len(graded) else []),
+        # Do the lists lose more picks than their ratings predict (since 22 Dec 2026; report only)?
+        lost_pick_alarms.KEY: lost_picks(root, archive, {'master': new_master, 'lucky': lucky, 'cagey': tier}, clock,
+                                         clear_alarm),
         'stop_review': bool(stop),
         'stop_review_rule': f'>= {STOP_REVIEW_MIN_PICKS} graded picks with mean CLV < 0',
         'clv_by': split_table(graded, 'clv'),
@@ -1466,7 +1466,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                        'profit': summarize(tier['unit_profit'] if len(tier) else [])},
         'both_tiers_clv_by': split_table(both, 'clv', TIER_SPLITS),
         'both_tiers_profit_by': split_table(both, 'unit_profit', TIER_SPLITS),
-        **flags,
+        **cagey_rule_profit(both, active_rule if active_rule is not None else active_tier_rule()),
         'tagged_candidates': {
             'frozen': int(len(tagged)),
             'with_offered_price': int(tagged['offered_decimal_odds'].notna().sum()) if len(tagged) else 0,
@@ -1823,32 +1823,36 @@ def _fmt(m: dict) -> str:
 
 
 def report(summary: dict) -> str:
-    lines = ['# v27/v28 price-edge tracking', '']
+    alerts: List[str] = []
     rollback = summary.get('master_rollback') or {}
     if rollback.get('triggered'):  # the release's rollback rule: at the very top, never acted on automatically
-        lines += [f"> **{ROLLBACK_TRIGGERED}** (master shortlist): {rollback['message']}", '']
+        alerts += [f"> **{ROLLBACK_TRIGGERED}** (master shortlist): {rollback['message']}", '']
     strong_back = (summary.get('strong_master') or {}).get('rollback') or {}
     if strong_back.get('triggered'):  # the strong release's rollback rule, likewise
-        lines += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
+        alerts += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
     no_loss_review = summary.get('research_no_loss_review') or {}
     if no_loss_review.get('triggered'):  # C6S2's rollback rule (8 Dec 2026): at the top, never acted on automatically
-        lines += [f"> **{ROLLBACK_TRIGGERED}** (research no-loss model C6S2): {no_loss_review['message']}", '']
+        alerts += [f"> **{ROLLBACK_TRIGGERED}** (research no-loss model C6S2): {no_loss_review['message']}", '']
     rule_review = summary.get('research_rule_review') or {}
     if rule_review.get('switch_back'):  # the no-loss rule's review: at the top, never acted on automatically
-        lines += [f"> **{research_rule_review.SWITCH_BACK}** (research shortlist): {rule_review['message']}", '']
+        alerts += [f"> **{research_rule_review.SWITCH_BACK}** (research shortlist): {rule_review['message']}", '']
     fallback = summary.get('totals_line_fallback_review') or {}
     if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
-        lines += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
-    lines += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
-    lines += lucky_review.alert(summary)  # report only: whether the tiers and line groups stay is Paul's decision
-    lines += ungraded_review.alert(summary)  # report only: missing results stay missing until a source has them
+        alerts += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
+    alerts += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
+    alerts += lucky_review.alert(summary)  # report only: whether the tiers and line groups stay is Paul's decision
+    alerts += ungraded_review.alert(summary)  # report only: missing results stay missing until a source has them
     coverage = summary.get('closing_coverage') or {}
     if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
-        lines += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "
-                  "`closing_odds/coverage_log.jsonl`.", '']
+        alerts += [f"> **{COVERAGE_ALARM}**: {coverage['message']} The collector's per-session coverage is in "
+                   "`closing_odds/coverage_log.jsonl`.", '']
     for message in (summary.get('master_release_incidents') or {}).get('messages', []):  # release incidents next
         head, _, rest = message.partition(' in ')
-        lines += [f"> **{head}** (master shortlist) in {rest}", '']
+        alerts += [f"> **{head}** (master shortlist) in {rest}", '']
+    lines = ['# v27/v28 price-edge tracking', '', *lost_pick_alarms.lines(summary.get(lost_pick_alarms.KEY))]
+    if alerts and len(lines) > 2:
+        lines += ['## Other alerts', '']
+    lines += alerts
     if summary.get('headline'):  # closing-line value leads, returns second; per pick and per fixture
         from clv_report import HEADLINE_NOTE, headline_table
         lines += ['## Headline: closing-line value first, returns second', '', *headline_table(summary['headline']), '',
@@ -1872,14 +1876,6 @@ def report(summary: dict) -> str:
             lines += [f"{source}: {part['recommendations']} captured recommendations; {part['graded']} graded; "
                       f"{part['distinct_fixtures']} distinct fixtures."]
         lines += ['Actual placed bets: '+summary.get('actual_bets',{}).get('status','NOT_RECORDED'), '']
-    if summary.get('cagey_review'):
-        lines += [f"> **CAGEY REVIEW**: {summary['correction_only_clv']['n']} graded correction-only value picks with "
-                  f"mean CLV {summary['correction_only_clv']['mean']:+.2%}. Recommendation: set "
-                  'cagey_correction_enabled to false (this report does not change it).', '']
-    if summary.get('cagey_tier_review'):
-        roi = summary['cagey_tier_roi']
-        lines += [f"> **CAGEY TIER REVIEW**: {roi['n']} graded cagey-tier picks with realised ROI {_fmt(roi)}, interval "
-                  'entirely below 0. Recommendation: set cagey_tier_enabled to false (this report does not change it).', '']
     if summary['stop_review']:
         lines += [f"> **STOP REVIEW**: {summary['clv']['n']} graded picks with mean CLV {summary['clv']['mean']:+.2%} "
                   '(below zero). Review the policy before relying on further picks.', '']
@@ -1922,9 +1918,7 @@ def report(summary: dict) -> str:
     if 'both_tiers_clv_by' in summary:
         lines += ['## Both tiers (value and cagey)', '',
                   f"Cagey-tier picks frozen: {summary['cagey_tier_picks']}; CLV {_fmt(summary['cagey_tier']['clv'])}; "
-                  f"realised profit per bet {_fmt(summary['cagey_tier']['profit'])}. Correction-only value picks: "
-                  f"CLV {_fmt(summary['correction_only_clv'])}.",
-                  f"Flags: {summary['cagey_review_rule']}; {summary['cagey_tier_review_rule']}.", '']
+                  f"realised profit per bet {_fmt(summary['cagey_tier']['profit'])}.", '']
         by_rule = summary.get('cagey_tier_roi_by_rule') or {}
         if by_rule:
             active = summary.get('cagey_tier_active_rule')
@@ -1932,7 +1926,7 @@ def report(summary: dict) -> str:
                       '| rule | all picks | value-priced | below fair |', '|---|---|---|---|']
             lines += [f"| {rule}{' (active)' if rule == active else ''} | {_fmt(r['all'])} | "
                       f"{_fmt(r[PRICE_VALUE])} | {_fmt(r[PRICE_BELOW_FAIR])} |" for rule, r in by_rule.items()]
-            lines += ['', 'Only the active rule\'s value-priced picks count toward CAGEY TIER REVIEW.', '']
+            lines.append('')
         for column, groups in summary['both_tiers_clv_by'].items():
             profit = summary['both_tiers_profit_by'].get(column, {})
             lines += [f'### By {column}', '', '| group | mean CLV (n) | realised profit per bet (n) |', '|---|---|---|']

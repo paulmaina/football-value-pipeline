@@ -44,6 +44,8 @@ class State:
     done: str = ''                  # a finished one-time review's outcome
     looked_at: Optional[int] = None  # picks it could have counted, when it counts only some of them
     message: str = ''               # an alarm's own line
+    note: str = ''                  # figures shown after the counts
+    since: Optional[str] = None     # counting since (UTC date), when the count itself can restart
 
 
 @dataclass(frozen=True)
@@ -149,23 +151,18 @@ def _stop(src: Sources) -> Optional[State]:
                    pet.STOP_REVIEW_MIN_PICKS)], bool(src.edge['stop_review']))
 
 
-def _correction_only(src: Sources) -> Optional[State]:
-    import price_edge_tracking as pet
-    if 'cagey_review' not in src.edge:
-        return None
-    return State([('picks that qualify only through it', _n((src.edge.get('correction_only_clv') or {}).get('n')),
-                   pet.CAGEY_REVIEW_MIN_PICKS)], bool(src.edge['cagey_review']),
-                 looked_at=_n((src.edge.get('clv') or {}).get('n')))
-
-
-def _cagey_tier(src: Sources) -> Optional[State]:
-    import price_edge_tracking as pet
-    if 'cagey_tier_review' not in src.edge:
-        return None
-    rule = (src.edge.get('cagey_tier_roi_by_rule') or {}).get(src.edge.get('cagey_tier_active_rule')) or {}
-    return State([('graded picks priced above fair', _n((src.edge.get('cagey_tier_roi') or {}).get('n')),
-                   pet.CAGEY_TIER_REVIEW_MIN_PICKS)], bool(src.edge['cagey_tier_review']),
-                 looked_at=_n((rule.get('all') or {}).get('n')))
+def _lost_picks(key: str) -> Callable[[Sources], Optional[State]]:
+    def read(src: Sources) -> Optional[State]:
+        import lost_pick_alarms
+        found = ((src.edge.get(lost_pick_alarms.KEY) or {}).get('alarms') or {}).get(key)
+        if not found:
+            return None
+        if found['on']:
+            return State(firing=True, message=lost_pick_alarms.fired_line(found['on']))
+        return State([('graded picks', found['graded_picks'], found['next_check'])],
+                     note=f"{found['lost']} lost and {found['predicted_lost']:.1f} predicted; fires at about "
+                          f"{found['fires_at']}", since=found['count_from_utc'][:10])
+    return read
 
 
 def _totals(src: Sources) -> Optional[State]:
@@ -255,7 +252,16 @@ def _stale(src: Sources) -> Optional[State]:
 # --- the triggers --------------------------------------------------------------------------------------------------
 
 EDGE, RM = 'price_edge_tracking', 'research_monitoring'
+LOST = ('stop betting or halve your stakes, then follow the steps at the top of the weekly report',
+        'cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml',
+        ('lost_pick_alarms: LOST PICKS ALARM', 'lost_pick_alarms: ALARM ON'))
 TRIGGERS: Tuple[Trigger, ...] = (
+    Trigger('Lost picks, master', 'whether the master loses more picks than its ratings predict, at every 100 graded '
+            'picks', ALARM, *LOST, _lost_picks('master')),
+    Trigger('Lost picks, Lucky_Picks', 'whether Lucky_Picks loses more picks than its ratings predict, at every 50 graded '
+            'picks', ALARM, *LOST, _lost_picks('lucky')),
+    Trigger('Lost picks, cagey list', 'whether the cagey list loses more picks than its ratings predict: its last 500, at '
+            'every 250 graded picks', ALARM, *LOST, _lost_picks('cagey')),
     Trigger('Value list closing prices', 'whether the value list\'s prices end up below Pinnacle\'s closing price once '
             'Pinnacle\'s margin is taken out', REPEAT, 'look at the value list before relying on it; ' + NOTHING, NOTHING,
             (f'{EDGE}: STOP REVIEW', f'{EDGE}.review stop_review'), _stop),
@@ -269,13 +275,6 @@ TRIGGERS: Tuple[Trigger, ...] = (
             'than no correction', REPEAT, 'turn the correction off', 'cagey_correction_config.json '
             'cagey_correction_enabled false', (f'{EDGE}: CORRECTION REVIEW', f'{EDGE}.monitoring_summary correction_review'),
             _correction, '2026-11-03'),
-    Trigger('Value picks from the correction alone', 'the closing prices of value picks that qualify only because of the '
-            'goal-margin correction', REPEAT, 'turn the correction off',
-            'cagey_correction_config.json cagey_correction_enabled false',
-            (f'{EDGE}: CAGEY REVIEW', f'{EDGE}.cagey_flags cagey_review'), _correction_only, '2026-11-03'),
-    Trigger('Cagey list returns', 'whether the cagey list\'s picks priced above fair lose money', REPEAT,
-            'turn the cagey list off', 'cagey_correction_config.json cagey_tier_enabled false',
-            (f'{EDGE}: CAGEY TIER REVIEW', f'{EDGE}.cagey_flags cagey_tier_review'), _cagey_tier, '2026-12-20'),
     Trigger('Goals line stand-in', 'whether picks priced without Pinnacle\'s 2.5 goals line avoid a loss less often than '
             'predicted', REPEAT, 'turn the stand-in off, so matches without a 2.5 line go unpriced',
             'cagey_correction_config.json totals_line_fallback false',
@@ -391,7 +390,9 @@ def _finish(trigger: Trigger, state: State, now: Optional[datetime]) -> Tuple[st
     if state.done:
         return 'finished', state.done
     if trigger.kind == ALARM:
-        return 'an alarm: it has no end', '—'
+        when = expected(state.counts, state.since, now) if state.counts else None
+        return 'an alarm: it has no end', (f'next check about {_day(when)}' if when else
+                                           'next check: too early to say' if state.counts else '—')
     open_ = [c for c in state.counts if c[1] < c[2]]
     if not open_:
         return (('ready now', 'now') if trigger.kind == ONCE else
@@ -410,6 +411,7 @@ def _finish(trigger: Trigger, state: State, now: Optional[datetime]) -> Tuple[st
 def _progress(state: State) -> str:
     text = ', '.join(f'{n} of {need} {label}' if n < need else f'{n} {label} ({need} needed)'
                      for label, n, need in state.counts)
+    text = '; '.join(part for part in (text, state.note) if part)
     return ('last figures: ' + text if state.stopped and text else text) or state.message or '—'
 
 
@@ -460,10 +462,11 @@ def lines(root: Path) -> List[str]:
 
 
 def insert(path: Path, section: Sequence[str]) -> None:
-    """Put the section before the report's first `##` heading, replacing one an earlier step left."""
+    """Put the section, which opens with its own heading, before the report's first `##` heading, replacing one an
+    earlier step left."""
     text = path.read_text(encoding='utf-8').split('\n')
-    if HEADING in text:
-        start = text.index(HEADING)
+    if section[0] in text:
+        start = text.index(section[0])
         end = next((i for i in range(start + 1, len(text)) if text[i].startswith('## ')), len(text))
         text = text[:start] + text[end:]
     at = next((i for i, line in enumerate(text) if line.startswith('## ')), len(text))
@@ -471,10 +474,15 @@ def insert(path: Path, section: Sequence[str]) -> None:
 
 
 def add_to_reports(root: Path) -> None:
-    """The review's last step: the table on the front page and in the newest weekly file."""
+    """The review's last step: the table on the front page and in the newest weekly file, which opens with the lost-pick
+    alarms (lost_pick_alarms.py)."""
+    import lost_pick_alarms
     folder = Path(root) / 'performance'
     section = lines(root)
     newest = sorted((folder / 'weekly').glob('*.md'))[-1:]
     for path in [folder / 'README.md', *newest]:
         if path.exists():
             insert(path, section)
+    alarms = lost_pick_alarms.lines(Sources(root).edge.get(lost_pick_alarms.KEY))
+    for path in newest if alarms else ():
+        insert(path, alarms)

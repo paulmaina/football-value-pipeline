@@ -20,6 +20,7 @@ import tempfile
 from pathlib import Path
 
 import forecast_push
+from lost_pick_alarms import CLEAR_CHOICES
 
 SNAPSHOTS = Path("football_output_v2/performance/snapshots")
 OUTPUTS = ("football_output_v2/performance", "football_output_v2/readable/football_performance_report.xlsx",
@@ -113,9 +114,12 @@ if __name__ == "__main__":
     parser.add_argument("--api-key-source", choices=("dotenv", "environment"), default="dotenv")
     parser.add_argument("--validate-reports", action="store_true")
     parser.add_argument("--artifact-dir", type=Path)
+    parser.add_argument("--clear-lost-pick-alarm", choices=CLEAR_CHOICES, default="none",
+                        help="clear this lost-pick alarm if it is on (lost_pick_alarms.py)")
     args = parser.parse_args()
     publish(Path(__file__).resolve().parent, review_command=[sys.executable,
-        "performance_tracking.py", "review", "--api-key-source", args.api_key_source],
+        "performance_tracking.py", "review", "--api-key-source", args.api_key_source,
+        "--clear-lost-pick-alarm", args.clear_lost_pick_alarm],
         validation_command=([sys.executable, "workflow_checks.py", "reports", "--output",
             "football_output_v2/performance/workflow_health.json", "--github-summary"] if args.validate_reports else None),
         artifact_dir=args.artifact_dir)

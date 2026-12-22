@@ -325,6 +325,7 @@ class ReviewDecisionTest(unittest.TestCase):
         self.assertIn('| ah_plus | 60 | 60.0% | +10.0 | -10.0 |', text)
 
     def test_weekly_review_runs_it_and_the_banner_leads_the_report(self):
+        import lost_pick_alarms
         import price_edge_tracking as pet
         clock = pd.Timestamp('2026-12-08', tz='UTC')
         with tempfile.TemporaryDirectory() as tmp, patch('closing_odds.load_observations', return_value=([], [])):
@@ -334,8 +335,10 @@ class ReviewDecisionTest(unittest.TestCase):
         summary['research_no_loss_review'] = {'model': nll.VERSION, 'runs': {'runs': 9},
                                               **review.decide(graded(4, .4), graded(4, .8), bets(4, .6, .6))}
         body = pet.report(summary).splitlines()
-        self.assertEqual(body[2].split(' (')[0], f'> **{review.ROLLBACK_TRIGGERED}**')
-        self.assertIn('research no-loss model C6S2', body[2])
+        first = body[body.index('## Other alerts') + 2]  # right after the lost-pick alarms, which open the report
+        self.assertEqual([line for line in body if line.startswith('## ')][:2], [lost_pick_alarms.HEADING, '## Other alerts'])
+        self.assertEqual(first.split(' (')[0], f'> **{review.ROLLBACK_TRIGGERED}**')
+        self.assertIn('research no-loss model C6S2', first)
         self.assertEqual(review.markdown(None), [])
 
     def test_eligible_rows_one_identity_per_bet(self):
