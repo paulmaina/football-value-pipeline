@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "e338b7660b9fc434819a7912eff0ef21ec91a426da639e1de5a52bbf067c3e28",
-  "training_as_of_utc": "2026-12-22T11:37:10.875621+00:00",
+  "training_as_of_utc": "2026-12-22T13:00:33.506487+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -53,21 +53,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.9519574172670376,
-    "audit_candidate_poisson_score": 0.9320532019275372,
-    "audit_gain": 0.019904215339500486,
-    "audit_gain_lower95": 0.013797727907931857,
+    "audit_baseline_poisson_score": 0.9519456617107328,
+    "audit_candidate_poisson_score": 0.9320440255399887,
+    "audit_gain": 0.01990163617074414,
+    "audit_gain_lower95": 0.013795207647117577,
     "audit_baseline_briers": [
-      0.6708433454829712,
-      0.1832389734397931,
-      0.23177561588591897,
-      0.2551088146474244
+      0.6708365838740509,
+      0.1832380322484423,
+      0.23177659574520895,
+      0.2551062353075748
     ],
     "audit_candidate_briers": [
-      0.6597625049417106,
-      0.18051629671050703,
-      0.22732029143596708,
-      0.2511954978182081
+      0.6597561885126502,
+      0.18051557039666763,
+      0.2273207107911715,
+      0.2511932858381316
     ],
     "audit_brier_order": [
       "1x2",
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-19",
   "fit_success": true,
-  "objective": 2790.8318066188613,
-  "base": 0.12289242726569027,
-  "home_adv": 0.22786090551208166,
-  "rho": -0.020439645932956715,
+  "objective": 2790.5985017756952,
+  "base": 0.12279627350607428,
+  "home_adv": 0.2278283460581547,
+  "rho": -0.020457196318518805,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,

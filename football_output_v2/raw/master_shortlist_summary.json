@@ -1,7 +1,7 @@
 {
   "version": "master-asian-handicap-only-v1-live-v20",
   "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
-  "generated_at_utc": "2026-12-22T11:37:25.398926+00:00",
+  "generated_at_utc": "2026-12-22T13:00:45.551327+00:00",
   "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
   "target_fixtures": 15,
   "ranked_fixtures": 2,
@@ -58,7 +58,7 @@
     "no view": 0
   },
   "labels_offers": {
-    "both agree": 0,
+    "both agree": 1,
     "research too optimistic": 0,
     "research strongly disagrees": 0,
     "one view missing": 0,
@@ -67,7 +67,7 @@
     "risky fill": 0
   },
   "labels_ranked": {
-    "both agree": 0,
+    "both agree": 1,
     "research too optimistic": 0,
     "research strongly disagrees": 0,
     "one view missing": 0,
@@ -98,14 +98,14 @@
       "home_team": "Sporting Lisbon",
       "away_team": "Estoril",
       "market_to_bet": "Asian Handicap Home -1.00",
-      "offered_decimal_odds": 1.2347,
-      "cagey_no_loss_probability": 0.8342957978257735,
-      "ranking_no_loss_probability": 0.8342957978257735,
-      "ranking_profit_probability": 0.6287289156824086,
+      "offered_decimal_odds": 1.2457,
+      "cagey_no_loss_probability": 0.8298556529544715,
+      "ranking_no_loss_probability": 0.8298556529544715,
+      "ranking_profit_probability": 0.6169002836549735,
       "probability_source": "cagey",
-      "research_no_loss_probability": 0.8087090434781496,
-      "gap_points": -2.558675434762381,
-      "research_expected_return": -0.02226370551313689,
+      "research_no_loss_probability": 0.8087021043752354,
+      "gap_points": -2.1153548579236126,
+      "research_expected_return": -0.015159161716237574,
       "market_price": "fair",
       "new_master_labels": null
     },
@@ -117,16 +117,16 @@
       "home_team": "Braga",
       "away_team": "Academico de Viseu",
       "market_to_bet": "Asian Handicap Away +2.00",
-      "offered_decimal_odds": 1.3226,
-      "cagey_no_loss_probability": 0.7752471063061941,
-      "ranking_no_loss_probability": 0.7752471063061941,
-      "ranking_profit_probability": 0.5833868709767823,
+      "offered_decimal_odds": 1.3322,
+      "cagey_no_loss_probability": 0.7717795391417818,
+      "ranking_no_loss_probability": 0.7717795391417818,
+      "ranking_profit_probability": 0.5792308100791869,
       "probability_source": "cagey",
-      "research_no_loss_probability": 0.7739395794144507,
-      "gap_points": -0.13075268917434046,
-      "research_expected_return": -0.0020410742882391586,
+      "research_no_loss_probability": 0.7739636739540092,
+      "gap_points": 0.21841348122274562,
+      "research_expected_return": 0.0038575871632189895,
       "market_price": "below fair",
-      "new_master_labels": null
+      "new_master_labels": "both agree"
     }
   ],
   "note": "Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and old_master_same_offer are always empty.",
