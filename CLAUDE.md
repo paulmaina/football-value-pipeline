@@ -38,22 +38,23 @@ Each area's detail is in `.claude/rules/`. Claude Code loads a file there when i
 
 - `football_value_pipeline_v2_standalone.py`: forecasting pipeline (Dixon-Coles, market blend, published grid).
 - **Research model and value shortlist** (`team_research.py`, `profit_shortlist.py`, `research_*.py`): `.claude/rules/research-model.md`.
-  - Rolling back v5 or v6 is switching that scope to v4 in `research_config.json`, never reverting the release, so archived forecasts still replay.
-  - `no_loss` `domestic` and `research_view` must both stay "C6S2" for A2 to run. The no-loss model never stops a forecast.
+  - Rolling back is a switch in `research_config.json`, never reverting the release, so archived forecasts still replay. The live domestic model is A2, and its clean rollback is `research_model.domestic` "C6S2". Rolling back v5 or v6 is switching that scope to v4.
+  - Don't change `research_view` alone while A2 is live: "C6" there only sends research_p_*, and the master's research no-loss and gap read from the same view, back to C6, while A2 still prices the value list's no-loss. `no_loss.domestic` "C6" turns A2 off.
+  - The no-loss model never stops a forecast.
   - The harness's tested, holdout-free fits stay locked in `research_c6_fits.json` and `research_ce3n_fits.json`; the live fits differ by design.
 - **Cagey tier, the market view** (`price_edge_cagey_shortlist.py`, `narrow_margin.py`, `cagey_market_basis.py`): `.claude/rules/cagey-tier.md`.
   - A correction is never applied to a grid it was not fitted on; D_pow2's correction is never applied to another grid.
   - Rolling back is setting the switch to "D", never reverting the release.
 - **Master shortlist, Heads-up, dormant strong master** (`master_*.py`): `.claude/rules/master-shortlist.md`.
   - Up to 15 picks, fewer when fewer qualify, never filled from other markets.
-  - Picks, ranks, tiers, labels and grading never read the Heads-up, except the price movement it freezes for the price-drift skip. A fact that clears its bar is a candidate rule through the release gate, never applied automatically.
+  - The master's picks, ranks, tiers, labels and grading never read the Heads-up, except the price movement it freezes for the price-drift skip. The Lucky_Picks draw does read it: `xi_value` and `referee` in a pick's favour raise its weight. A fact that clears its bar is a candidate rule through the release gate, never applied automatically.
   - The skipped-picks report never counts a bet the master picked in any run. `master_strong_check.py` is locked and never reads the holdout.
 - **Lucky_Picks** (`lucky_*.py`): `.claude/rules/lucky-picks.md`.
   - Drawn from the master shortlist only, never topped up from the cagey tier or research list; picks whose price drifted against them by 1+ point are never drawn.
   - Once a set is locked, an invalid pick is flagged and never replaced. Research never moves the score. The all-history table never triggers the plus-line review.
 - **Reports, workbooks, grading and alerts** (`performance_*.py`, `readable_views.py`, `workflow_checks.py`, `pipeline_health.py`): `.claude/rules/reports-and-grading.md`.
   - The repository is public: the committed workbook never holds a placed bet.
-  - A locked-holdout pick never shows its own closing-line value; such picks count in aggregates only. A missing close is said, never modelled.
+  - In the performance workbook and the CLV scoreboard, a locked-holdout pick never shows its own closing-line value and counts in aggregates only. The graded pick files, such as `master_shortlist_picks.csv`, do hold it per pick. A missing close is said, never modelled.
 - **FotMob collector and features** (`fotmob_collector/`, `fotmob_*.py`): `.claude/rules/fotmob.md`.
   - Keep the robots.txt check on and never call `/api/*`. Fetch matches from `/match/<id>`; accept a page only when its match ID is the one requested, and identify competitions by number, never by name.
   - An unchanged finished match is never rewritten and a failed re-fetch never replaces a record. The alias file is merged into main's, never copied.
