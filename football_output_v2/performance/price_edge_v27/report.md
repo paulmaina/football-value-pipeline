@@ -1,5 +1,15 @@
 # v27/v28 price-edge tracking
 
+## Lost picks against predicted
+
+**No alarm is on.** A lost pick ended below zero; a refund is not a loss. Predicted lost is what the ratings expected before kickoff. "Fires at" is for the next check. Totals only, because these matches are in locked test periods.
+
+| List | Graded picks | Lost | Predicted lost | Fires at | Next check | Status |
+|---|---:|---:|---:|---|---|---|
+| Master | 0 of 100 | 0 | 0.0 | about 29 lost | at 100 picks, 100 to go | quiet, no check yet |
+| Lucky_Picks | 0 of 50 | 0 | 0.0 | about 17 lost | at 50 picks, 50 to go | quiet, no check yet |
+| Cagey list | 0 of 500 | 0 | 0.0 | about 146 lost | at 500 picks, 500 to go | quiet, no check yet |
+
 ## Headline: closing-line value first, returns second
 
 | List | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
@@ -127,7 +137,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 495 graded picks with mean CLV -1.77% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-22T16:11:48.127775+00:00. Frozen v27 picks: 946.
+Reviewed 2026-12-22T18:38:05.469944+00:00. Frozen v27 picks: 946.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=495). **Flat-stake profit per bet:** -0.75% ± 4.39% (n=939).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -820,8 +830,7 @@ Grading fact: selection-to-close movement:
 
 ## Both tiers (value and cagey)
 
-Cagey-tier picks frozen: 776; CLV -1.89% ± 0.35% (n=467); realised profit per bet +0.71% ± 4.32% (n=770). Correction-only value picks: CLV n/a (0).
-Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends cagey_correction_enabled = false; >= 50 graded value-priced cagey-tier picks made under the active rule (no-loss-market-reference-120-150-v7) with realised ROI 95% interval entirely below 0; recommends cagey_tier_enabled = false.
+Cagey-tier picks frozen: 776; CLV -1.89% ± 0.35% (n=467); realised profit per bet +0.71% ± 4.32% (n=770).
 
 ### Cagey-tier realised profit per bet by rule
 
@@ -831,8 +840,6 @@ Flags: >= 50 graded correction-only value picks with mean CLV < 0; recommends ca
 | no-loss-market-reference-120-150-v7 (active) | +11.73% ± 16.24% (n=31) | n/a (0) | +11.73% ± 16.24% (n=31) |
 | no-loss-market-reference-120-200-v6 | -1.14% ± 5.58% (n=483) | +18.91% ± 33.52% (n=8) | -1.48% ± 5.64% (n=475) |
 | no-loss-market-reference-v5 | +2.54% ± 7.57% (n=249) | +23.00% ± 33.26% (n=13) | +1.41% ± 7.76% (n=236) |
-
-Only the active rule's value-priced picks count toward CAGEY TIER REVIEW.
 
 ### By tier
 
