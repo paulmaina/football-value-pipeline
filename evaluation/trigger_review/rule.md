@@ -171,3 +171,19 @@ Ideas: none yet.
   review). Otherwise "not shown", always with the smallest difference the data could have shown.
 - No new trigger is proposed unless one is retired or repaired, apart from B1 and B2.
 - Before the PR, every headline figure is recomputed from the saved results by a second reading (`check`).
+
+## 10. Added after Paul's decisions, before its figures were computed (22 December 2026)
+
+Paul: the count of rules 1 to 3 restarts only when the no-loss rating changes, on 1 August, or after an alarm is dealt with. A
+change to a list's selection rules does not restart it, because each pick is judged against its own frozen rating. The
+question: does the false-alarm rate still hold when the count runs across such changes?
+
+- **Same seasons as section 5:** 5,000 of 40 development weeks, nothing wrong, by both simulations (results drawn from the
+  ratings; real weeks with each version's mean gap removed). The lines and factors stay as chosen.
+- **Two kinds of season:** one change at a random week from 5 to 35; and a change every five weeks, as between 28 November and
+  22 December 2026, to a version drawn at random.
+- **Versions saved in this folder:** master and cagey list before and after the rules of 20 and 22 December, and the master with
+  C6S2 or C6 in A2's place. Lucky_Picks: today's rebuilt draws, and section 5's stand-in drawn from the earlier master.
+- **It holds** if every rate stays at or below 5%. If one does not, that line is raised to the smallest that does.
+- **Shown as well:** the four real seasons with the change made at every possible week, in both directions; and how often and how
+  fast 5 extra losses per 100 are noticed when the count carries on, against restarting it at each change.
