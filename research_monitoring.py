@@ -22,10 +22,14 @@ Four checks, shown at the top of the weekly performance reports (performance_tra
    calibration slopes (evaluation_harness.calibration_slope; 1 is calibrated, below 1 too sharp), CE3n against CE
    on the same forecasts. CE was too sharp on European development (0.75 / 0.76); CE3n passed calibration v3 on
    the European holdout (0.91 / 1.00 against CE's 0.79 / 0.93). Reported, never a trigger.
-5. Rollback trigger for the cagey correction D_pow2 (released for domestic leagues on 17 Nov 2026 after passing its
-   declared holdout test against D; docs/plan.md, Phase 3b-3): after at least 150 graded domestic matches across at
-   least 3 calendar weeks, D_pow2 is rolled back if its log loss on AH all lines is worse than D's with the
-   week-resampled 95% interval entirely above zero. Each graded match's latest pre-kickoff forecast from a run that
+5. One review of the cagey correction D_pow2 (released for domestic leagues on 17 Nov 2026 after passing its declared
+   holdout test against D; docs/plan.md, Phase 3b-3): judged once, at the first report with at least 600 graded
+   domestic matches across at least 12 calendar weeks, D_pow2 is rolled back if its log loss on AH all lines is worse
+   than D's with the week-resampled 95% interval entirely above zero. That report saves the verdict
+   (performance/cagey_dpow2_review.json) and later ones read it, never judging again; until then the figures are shown
+   as under review, without a banner. Until 22 Dec 2026 it was a trigger rechecked at every report from 150 matches
+   and 3 weeks, which fires by chance about one time in five within six weeks (Paul, 22 Dec 2026;
+   evaluation/cagey_dpow2_trigger/). Each graded match's latest pre-kickoff forecast from a run that
    priced domestic fixtures with D_pow2 is replayed from that run's frozen Pinnacle quotes at its clock, under both
    corrections with the run's own settings (cagey_contexts), and checked against the cagey score the run froze where
    it froze one; both are scored on the same in-scope Pinnacle AH offers. Rolling back is setting
@@ -57,8 +61,9 @@ TOLERANCE = 1e-12
 CE3N_MIN_MATCHES = 150  # graded European matches
 CE3N_MIN_WEEKS = 3
 CE3N_WARNING = 'CE3n COMPETITION WARNING'
-CAGEY_MIN_MATCHES = 150  # graded domestic matches
-CAGEY_MIN_WEEKS = 3
+CAGEY_MIN_MATCHES = 600  # graded domestic matches: D_pow2's one review (Paul, 22 Dec 2026)
+CAGEY_MIN_WEEKS = 12
+CAGEY_REVIEW_FILE = 'cagey_dpow2_review.json'  # in performance/: the review's verdict, written once
 
 
 def _week(stamp) -> str:
@@ -417,10 +422,12 @@ def banner(check) -> list[str]:
                   'interval entirely above zero. Roll back by setting research_config.json live.european to "v4" (Paul '
                   'decides): new UCL/UEL forecasts then use v4; v6 forecasts keep their numbers and still replay exactly.', '']
     cagey = check.get('cagey') or {}
-    if cagey.get('triggered'):
-        lines += [f'> **{TRIGGERED}**: the cagey correction D_pow2 has a worse log loss than D on AH all lines over '
-                  f'{cagey["matches"]} graded domestic matches and {cagey["weeks"]} weeks, with the 95% interval '
-                  'entirely above zero. Roll back by setting cagey_correction_config.json '
+    if cagey.get('triggered'):  # only by its one review; the review's own figures
+        judged = cagey['review']
+        lines += [f'> **{TRIGGERED}**: at its one review ({judged["judged_at_utc"][:10]}) the cagey correction D_pow2 had '
+                  f'a worse log loss than D on AH all lines over {judged["matches"]} graded domestic matches and '
+                  f'{judged["weeks"]} weeks, with the 95% interval entirely above zero. Roll back by setting '
+                  'cagey_correction_config.json '
                   'cagey_correction_live.domestic to "D" (Paul decides): new runs then use D everywhere; D_pow2 runs '
                   'keep their numbers and still replay exactly.', '']
     for code, part in sorted((ce3n.get('by_competition') or {}).items()):
@@ -508,7 +515,8 @@ def markdown(check) -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Check 5: the cagey tier's correction, D_pow2 against D (released 17 Nov 2026 after its holdout test; plan 3b-3)
+# Check 5: the cagey tier's correction, D_pow2 against D (released 17 Nov 2026 after its holdout test; plan 3b-3),
+# judged once (Paul, 22 Dec 2026)
 # ---------------------------------------------------------------------------------------------------------------
 
 def run_summaries(root) -> dict:
@@ -628,9 +636,25 @@ def _verified(context, shortlist_rows):
     return None if gap <= 1e-9 else gap
 
 
+def cagey_review(root, result, clock=None) -> dict | None:
+    """D_pow2's one review (module docstring, check 5): the verdict an earlier report saved; or, in the first report
+    with enough matches and weeks, a new one from `result` (_trigger), which performance_tracking.report saves; or None."""
+    from team_research import utc
+    saved = Path(root) / 'performance' / CAGEY_REVIEW_FILE
+    if saved.exists():
+        return json.loads(saved.read_text(encoding='utf-8'))
+    if not result['eligible']:
+        return None
+    clock = utc(clock) if clock is not None else pd.Timestamp.now(tz='UTC')
+    return {'judged_at_utc': clock.isoformat(), 'min_matches': CAGEY_MIN_MATCHES, 'min_weeks': CAGEY_MIN_WEEKS,
+            'matches': result['matches'], 'weeks': result['weeks'], 'd_pow2_minus_d_log_loss': result['difference'],
+            'interval_95': result['interval_95'], 'roll_back': result['triggered'],
+            'outcome': 'roll back to D' if result['triggered'] else 'D_pow2 kept'}
+
+
 def cagey_rollback_check(archived, records, root, clock=None) -> dict:
-    """The cagey correction's rollback trigger (module docstring, check 5): D_pow2 against D on graded domestic
-    matches, AH all lines, each replayed from the run's frozen quotes."""
+    """The cagey correction's one review (module docstring, check 5): D_pow2 against D on graded domestic matches, AH
+    all lines, each replayed from the run's frozen quotes. `triggered` only when the review says to roll back."""
     import evaluation_harness as eh
     import performance_tracking as pt
     from team_research import utc
@@ -670,13 +694,15 @@ def cagey_rollback_check(archived, records, root, clock=None) -> dict:
                                    final['home_goals'], final['away_goals']))
         coverage['matches_scored'] += 1
     result = _trigger(out, ('D_pow2', 'D'), CAGEY_MIN_MATCHES, CAGEY_MIN_WEEKS)
-    return {'rule': (f'After at least {CAGEY_MIN_MATCHES} graded domestic matches across at least {CAGEY_MIN_WEEKS} '
-                     "weeks, roll back the cagey correction D_pow2 if its log loss on AH all lines minus D's, on the "
-                     "same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely "
+    judged = cagey_review(root, result, clock)
+    return {'rule': (f'Judged once, at the first weekly report with at least {CAGEY_MIN_MATCHES} graded domestic matches '
+                     f'and {CAGEY_MIN_WEEKS} weeks: roll back to D if D_pow2\'s log loss on AH all lines minus D\'s, on '
+                     "the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely "
                      'above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic '
-                     'to "D".'),
+                     'to "D". Earlier reports only show the figures.'),
             'matches': result['matches'], 'weeks': result['weeks'], 'eligible': result['eligible'],
-            'triggered': result['triggered'], 'd_pow2_minus_d_log_loss': result['difference'],
+            'triggered': bool(judged and judged['roll_back']), 'review': judged,
+            'd_pow2_minus_d_log_loss': result['difference'],
             'interval_95': result['interval_95'], 'log_loss': result['log_loss'],
             'graded_fallbacks': coverage.get('fallback_to_D', 0),
             'fallbacks': cagey_fallbacks(root, archived, summaries),
@@ -687,8 +713,10 @@ def cagey_markdown(cagey) -> list[str]:
     if not cagey:
         return []
     diff, interval = cagey['d_pow2_minus_d_log_loss'], cagey['interval_95']
-    status = (TRIGGERED if cagey['triggered'] else 'not triggered' if cagey['eligible']
-              else f'not yet eligible (needs {CAGEY_MIN_MATCHES} matches and {CAGEY_MIN_WEEKS} weeks)')
+    judged = cagey.get('review')
+    status = (TRIGGERED if cagey['triggered'] else f"D_pow2 kept (reviewed once, {judged['judged_at_utc'][:10]})" if judged
+              else f"under review ({cagey['matches']} of {CAGEY_MIN_MATCHES} matches, "
+                   f"{cagey['weeks']} of {CAGEY_MIN_WEEKS} weeks)")
     lines = ['## Cagey correction D_pow2 rollback check', '',
              'Released for domestic leagues on 17 Nov 2026 after passing its declared holdout test against D (a Bet365 '
              'safety check, not a measure of the live effect); UCL and UEL keep D. ' + cagey['rule'], '',
@@ -696,6 +724,11 @@ def cagey_markdown(cagey) -> list[str]:
              '|---|---|---|---|---|',
              f"| {cagey['matches']} | {cagey['weeks']} | {'—' if diff is None else f'{diff:+.5f}'} | "
              f"{'—' if not interval else f'{interval[0]:+.5f} to {interval[1]:+.5f}'} | {status} |", '']
+    if judged:
+        low, high = judged['interval_95']
+        lines += [f"The review was judged on {judged['judged_at_utc'][:10]}, over {judged['matches']} matches and "
+                  f"{judged['weeks']} weeks: {judged['d_pow2_minus_d_log_loss']:+.5f} ({low:+.5f} to {high:+.5f}), "
+                  f"{judged['outcome']}. The table shows today's figures, which change nothing.", '']
     fallbacks = cagey.get('fallbacks')
     if fallbacks is not None:
         lines += ['Fallbacks to D: where D_pow2\'s power grid failed its fit check, the run priced the fixture with D '

@@ -1,6 +1,6 @@
 """The D_pow2 release (docs/plan.md, Phase 3b-3): D_pow2 prices domestic fixtures' cagey figures, UCL and UEL keep
-D, D stays in shadow, runs record what they used and replay exactly, earlier runs replay as before, the rollback
-trigger rebuilds both corrections from frozen quotes, and the activity log records the switch and the release.
+D, D stays in shadow, runs record what they used and replay exactly, earlier runs replay as before, the one rollback
+review (Paul, 22 Dec 2026) rebuilds both corrections from frozen quotes, and the activity log records the switch and the release.
 """
 from __future__ import annotations
 
@@ -420,21 +420,63 @@ class RollbackTriggerTest(unittest.TestCase):
         self.assertEqual(seen, [('2026-11-18T06:00:00+00:00', 'English Premier League')])
         self.assertEqual(set(latest), {('PL', 'A')})
 
-    def test_the_trigger_banner_report_and_activity_line(self):
-        check = {'matches': 160, 'weeks': 4, 'eligible': True, 'triggered': True, 'd_pow2_minus_d_log_loss': .004,
-                 'interval_95': [.001, .007], 'rule': 'the rule', 'log_loss': {}, 'coverage': {}}
-        empty = {'v5_minus_v4_log_loss': None, 'interval_95': None, 'triggered': False, 'eligible': False,
-                 'matches': 0, 'weeks': 0, 'rule': ''}
-        banner = rm.banner({'rollback': empty, 'cagey': check})
-        self.assertTrue(any('D_pow2' in line and rm.TRIGGERED in line and 'cagey_correction_live.domestic' in line
-                            for line in banner))
-        self.assertEqual(rm.cagey_markdown(check)[0], '## Cagey correction D_pow2 rollback check')
-        self.assertTrue(rm.cagey_markdown(check)[6].endswith(f'| {rm.TRIGGERED} |'))
-        lines = ma.rollback_checks({'cagey': check}, None)
-        self.assertEqual([(l['key'], l['status']) for l in lines], [('rollback:cagey', ma.TRIGGERED)])
-        quiet = ma.rollback_checks({'cagey': {**check, 'triggered': False, 'eligible': False, 'matches': 20}}, None)
-        self.assertTrue(quiet[0]['status'].startswith('not yet eligible'))
-        self.assertEqual((rm.CAGEY_MIN_MATCHES, rm.CAGEY_MIN_WEEKS), (rm.MIN_MATCHES, rm.MIN_WEEKS))
+    EMPTY = {'v5_minus_v4_log_loss': None, 'interval_95': None, 'triggered': False, 'eligible': False, 'matches': 0,
+             'weeks': 0, 'rule': ''}
+
+    def check(self, matches, weeks, interval, root):
+        """cagey_rollback_check's figures and review for a given score, without archived runs."""
+        result = {'matches': matches, 'weeks': weeks, 'eligible': matches >= 600 and weeks >= 12,
+                  'difference': sum(interval) / 2, 'interval_95': list(interval), 'log_loss': {}}
+        result['triggered'] = result['eligible'] and interval[0] > 0
+        with mock.patch.object(rm, '_trigger', lambda *args: result):
+            return rm.cagey_rollback_check([], [], root, '2027-02-20T06:00:00Z')
+
+    def shown(self, check):
+        """(banner, report status, activity status) for a check."""
+        line = ma.rollback_checks({'cagey': check}, None)[0]
+        self.assertEqual(line['key'], 'rollback:cagey')
+        text = rm.cagey_markdown(check)
+        self.assertEqual(text[0], '## Cagey correction D_pow2 rollback check')
+        return rm.banner({'rollback': self.EMPTY, 'cagey': check}), text[6].split(' | ')[-1].rstrip(' |'), line['status']
+
+    def test_the_figures_are_only_under_review_until_the_one_review(self):
+        # Paul, 22 Dec 2026: judged once, at 600 graded domestic matches and 12 weeks. Before that no banner, even
+        # with the interval entirely above zero (the published figures of 22 Dec 2026 are the first case).
+        self.assertEqual((rm.CAGEY_MIN_MATCHES, rm.CAGEY_MIN_WEEKS), (600, 12))
+        with tempfile.TemporaryDirectory() as tmp:
+            for matches, weeks in ((315, 6), (599, 12), (600, 11)):
+                check = self.check(matches, weeks, (.00014, .00562), tmp)
+                banner, report, activity = self.shown(check)
+                self.assertEqual((check['triggered'], check['review'], banner), (False, None, []))
+                self.assertEqual(report, f'under review ({matches} of 600 matches, {weeks} of 12 weeks)')
+                self.assertTrue(activity.startswith('under review'))
+                self.assertIn(f'| {matches} | {weeks} | +0.00288 | +0.00014 to +0.00562 |', rm.cagey_markdown(check)[6])
+
+    def test_the_review_is_judged_once_and_never_again(self):
+        import performance_tracking as pt
+        for interval, later, roll_back in (((.001, .007), (-.002, .004), True), ((-.002, .004), (.001, .007), False)):
+            with self.subTest(roll_back=roll_back), tempfile.TemporaryDirectory() as tmp:
+                root, saved = Path(tmp), Path(tmp) / 'performance' / rm.CAGEY_REVIEW_FILE
+                first = self.check(600, 12, interval, root)
+                self.assertEqual((first['triggered'], first['review']['roll_back']), (roll_back, roll_back))
+                self.assertFalse(saved.exists())  # the check only reads; the report saves
+                with mock.patch.object(rm, 'markdown', lambda check: []), \
+                        mock.patch.object(rm, 'banner', lambda check: []):
+                    pt.report(root, [], [], {}, research_check={'cagey': first})
+                    frozen = saved.read_bytes()
+                    # Later figures say the opposite, and re-verified results can bring the count back below 600.
+                    for matches in (640, 598):
+                        again = self.check(matches, 14, later, root)
+                        self.assertEqual((again['triggered'], again['review']), (roll_back, first['review']))
+                        pt.report(root, [], [], {}, research_check={'cagey': again})
+                        self.assertEqual(saved.read_bytes(), frozen)
+                banner, report, activity = self.shown(again)
+                self.assertEqual(any('D_pow2' in line and rm.TRIGGERED in line and '600 graded domestic matches' in line
+                                     and 'cagey_correction_live.domestic' in line for line in banner), roll_back)
+                kept = 'D_pow2 kept (reviewed once, 2027-02-20)'
+                self.assertEqual((report, activity), (rm.TRIGGERED, ma.TRIGGERED) if roll_back else (kept, kept))
+                self.assertTrue(any(line.startswith('The review was judged on 2027-02-20, over 600 matches and 12 weeks')
+                                    for line in rm.cagey_markdown(again)))
 
 
 REAL_UTC_TIME = ma.utc_time

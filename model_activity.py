@@ -1202,17 +1202,27 @@ def rollback_checks(research: Optional[Mapping], price_edge: Optional[Mapping]) 
                                  'interval_95': part.get('interval_95'), 'warning': warn, 'slopes': sl}})
     cagey = research.get('cagey') or {}
     if cagey:
-        shown, state = _research_state(cagey, (rm.CAGEY_MIN_MATCHES, rm.CAGEY_MIN_WEEKS))
+        judged = cagey.get('review')  # D_pow2's one review (Paul, 22 Dec 2026); before it, only "under review"
+        if cagey.get('triggered'):
+            shown = state = TRIGGERED
+        elif judged:
+            shown, state = f'D_pow2 kept (reviewed once, {judged["judged_at_utc"][:10]})', 'D_pow2 kept'
+        elif not cagey.get('matches'):
+            shown = state = 'no graded matches yet'
+        else:
+            progress = minimum_progress(cagey.get('matches'), rm.CAGEY_MIN_MATCHES, cagey.get('weeks'), rm.CAGEY_MIN_WEEKS)
+            shown, state = f'under review ({progress})', 'under review'
         diff = cagey.get('d_pow2_minus_d_log_loss')
         out.append({'key': 'rollback:cagey', 'model': 'cagey correction D_pow2 vs D, domestic', 'status': shown,
                     'state': state,
                     'details': (f'{cagey.get("matches", 0)} graded domestic matches over {cagey.get("weeks", 0)} weeks; '
                                 f'D_pow2 − D log loss on AH lines {"not computed yet" if diff is None else f"{diff:+.5f}"}'
-                                f', 95% interval {_interval(cagey.get("interval_95"))}. Rollback if the interval is '
-                                f'entirely above zero after {rm.CAGEY_MIN_MATCHES} matches and {rm.CAGEY_MIN_WEEKS} '
-                                'weeks.'),
-                    'data': {k: cagey.get(k) for k in ('matches', 'weeks', 'eligible', 'triggered',
-                                                        'd_pow2_minus_d_log_loss', 'interval_95')}})
+                                f', 95% interval {_interval(cagey.get("interval_95"))}. Judged once, at the first '
+                                f'weekly report with {rm.CAGEY_MIN_MATCHES} matches and {rm.CAGEY_MIN_WEEKS} weeks: '
+                                'rollback if the interval is entirely above zero.'),
+                    'data': {**{k: cagey.get(k) for k in ('matches', 'weeks', 'eligible', 'triggered',
+                                                           'd_pow2_minus_d_log_loss', 'interval_95')},
+                             **({'review': judged} if judged else {})}})
     return out
 
 

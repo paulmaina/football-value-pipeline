@@ -1100,6 +1100,10 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
     banner = research_banner(research_check)
     if research_check:
         write_json(output / "research_v5_monitoring.json", research_check)
+        from research_monitoring import CAGEY_REVIEW_FILE
+        judged = (research_check.get("cagey") or {}).get("review")
+        if judged and not (output / CAGEY_REVIEW_FILE).exists():  # D_pow2's one review: saved once, never judged again
+            write_json(output / CAGEY_REVIEW_FILE, judged)
     if fotmob_store is not None:
         write_json(output / "fotmob_store.json", fotmob_store)
     if price_history is not None:
