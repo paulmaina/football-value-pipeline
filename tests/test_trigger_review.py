@@ -74,9 +74,9 @@ class TriggerReview(unittest.TestCase):
         self.assertGreater(check['figures'], 40)
         self.assertEqual(check['wrong'], 0)
         alarms = json.loads((tr.OUT / 'results_b.json').read_text(encoding='utf-8'))['b1']
-        for name in ('master', 'lucky'):
-            found = alarms[name]
-            self.assertLessEqual(max(found['designs'][found['chosen']]['false_alarm_percent'].values()), 5)
+        for name, design in (('master', 'D3'), ('master', 'D1'), ('lucky', 'D1'), ('cagey', 'D2')):
+            found = alarms[name]['designs'][design]
+            self.assertLessEqual(max(found['false_alarm_percent'].values()), 5)
             self.assertFalse(any(x['fires'] for x in found['history'].values()))
 
 

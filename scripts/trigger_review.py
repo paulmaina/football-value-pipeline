@@ -525,12 +525,13 @@ def alarm(parts: Sequence[pd.DataFrame], unit: float, late: int) -> dict:
         medians = [found[k]['median_picks'] for k in found if k.startswith('5 points')]
         out['designs'][name] = {'boundary': boundary, 'boundary_before_rounding': exact,
                                 'false_alarm_percent': {k: 100 * float((b > boundary).mean()) for k, b in best.items()},
-                                'noticed': found, 'mean_median_picks': None if None in medians else float(np.mean(medians))}
+                                'noticed': found, 'mean_median_picks': None if None in medians else float(np.mean(medians)),
+                                'history': history(parts, design, factor, boundary)}
     able = {k: v['mean_median_picks'] for k, v in out['designs'].items() if v['mean_median_picks'] is not None}
     quickest = min(able.values()) if able else None
     out['chosen'] = next((k for k in ('D3', 'D1', 'D2') if k in able and able[k] <= 1.1 * quickest), None)
     if out['chosen']:
-        out['history'] = history(parts, designs(unit)[out['chosen']], factor, out['designs'][out['chosen']]['boundary'])
+        out['history'] = out['designs'][out['chosen']]['history']
     return out
 
 
@@ -541,7 +542,7 @@ def season_of(dates) -> np.ndarray:
 
 
 def history(parts, design, factor, boundary) -> dict:
-    """The chosen alarm on the real results, one season at a time."""
+    """One design on the real results, one season at a time."""
     sizes, back = design
     out = {}
     for season in np.unique(season_of(parts[0].date)):
@@ -745,7 +746,9 @@ def stage_b(workers: int) -> dict:
         alarms = dict(pool.map(alarm_job, jobs))
     ce = e.assign(x=e.ll_CE3n - e.ll_CE)
     rate = {k: float(x.lost.mean()) for k, x in (('master', lists['master']), ('lucky', lucky), ('research', lists['research']))}
-    out = {'b1': alarms, 'b1_together_percent': together(parts, alarms, units), 'b2': a2_review(m, p),
+    out = {'b1': alarms, 'b1_together_percent': together(parts, alarms, units),
+           'b1_together_percent_master_every_100':
+               together(parts, {**alarms, 'master': {**alarms['master'], 'chosen': 'D1'}}, units), 'b2': a2_review(m, p),
            'b3': {'evidence': by_phase(ce, ce.x),
                'by_competition': {c: by_phase(x, x.x) for c, x in ce.groupby('league')}},
            'single_reviews': single_reviews(m, p), 'b4': stop_review(p), 'overlap_percent': overlaps(p), 'b5_picks_ratio': ratio,
@@ -847,20 +850,19 @@ def recompute() -> list:
     add('master picks also in the cagey tier', b['overlap_percent']['master']['cagey'], 100 * x.merge(
         p.loc[p.list == 'cagey', ['match', 'side', 'line']], on=['match', 'side', 'line']).shape[0] / len(x))
     # the alarms on the real seasons, pick by pick
-    for name, frame, unit in (('master', p[p.list == 'master'], 1.), ('lucky', lucky[lucky.seed == 0], .5)):
-        found, factor = b['b1'][name], b['b1'][name]['variance_factor']
-        chosen = found['chosen']
-        sizes, back = designs(unit)[chosen]
+    for name, design, unit in (('master', 'D3', 1.), ('master', 'D1', 1.), ('lucky', 'D1', .5), ('cagey', 'D2', 2.5)):
+        found, factor = b['b1'][name]['designs'][design], b['b1'][name]['variance_factor']
+        sizes, back = designs(unit)[design]
         for season, saved in found['history'].items():
             best = -np.inf
-            for seed in ([0] if name == 'master' else range(LUCKY_SEEDS)):
-                x = frame if name == 'master' else lucky[lucky.seed == seed]
+            for seed in (range(LUCKY_SEEDS) if name == 'lucky' else [0]):
+                x = lucky[lucky.seed == seed] if name == 'lucky' else p[p.list == name]
                 x = x[season_of(x.date) == season]
                 for n in sizes:
                     if n <= len(x):
                         y = x.iloc[0 if back is None else n - back:n]
                         best = max(best, (y.lost.sum() - y.p_market.sum()) / np.sqrt(factor * (y.p_market * (1 - y.p_market)).sum()))
-            add(f'{name} alarm, highest z in {season}', saved['highest_z'], best)
+            add(f'{name} alarm {design}, highest z in {season}', saved['highest_z'], best)
     # the master alarm's false alarms: weeks in another order, results drawn from the ratings
     rng, fired = np.random.default_rng(7), 0
     weeks = [g.p_market.to_numpy() for _, g in p[(p.list == 'master') & (p.phase == 'development')].groupby('week')]
