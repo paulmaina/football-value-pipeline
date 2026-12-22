@@ -1,4 +1,5 @@
-"""No-loss calibration step for the research model (docs/plan.md Phase 12 Part B; offline, nothing live reads it).
+"""No-loss calibration step for the research model (docs/plan.md Phase 12 Part B). The live domestic model reads its
+line families and its step (research_no_loss_live.py: `family`, `apply`, for C6S2 and A2); the fitting is offline.
 
 `no-loss-calibration-v1` (evaluation/research_no_loss_model/domestic_rule.md, fixed before any figure): a bet's
 no-loss probability under a research model, p = P(net settlement >= 0), is recalibrated per line family as

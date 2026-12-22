@@ -1,10 +1,12 @@
-"""FotMob feature builder for the research model (docs/plan.md, Phase 9 step 6). Offline, except one display read.
+"""FotMob feature builder for the research model (docs/plan.md, Phase 9 step 6). Read live and offline.
 
-No forecast, research probability, shortlist pick, rank, tier, label or grade reads this module. Research candidate
-C6F-xG (step 7, research_xg.py; harness feature candidates) reads it offline. Two other readers, both display or
-reporting only: the weekly performance review ("FotMob store", report only) and, since step 8 (3 Dec 2026), the live
-forecast run's master Heads-up, which freezes each master pick's pre-kickoff absences (``FotmobFeatures.absences``
-with the alias file's team IDs, ``load_aliases``) in its run summary.
+Live, the domestic research model reads its xG (``FotmobFeaturesV2``, research_no_loss_live.py): C6S2's goal rates
+blend C6's with FotMob xG rates, and A2 is built on C6S2's, so the domestic research probabilities and the value
+shortlist's no-loss probability depend on it (C6's rates without fresh features). UCL and UEL's do not. The live
+forecast run's master Heads-up freezes in its run summary each master pick's pre-kickoff absences
+(``FotmobFeatures.absences`` with the alias file's team IDs, ``load_aliases``; step 8, 3 Dec 2026) and FotMob facts
+(``FotmobFeaturesV2``). The weekly performance review reports the store ("FotMob store", report only). Offline,
+research candidate C6F-xG (step 7, research_xg.py; harness feature candidates) reads it.
 
 Input: the compact export the FotMob collector writes (``.football_cache/fotmob/<league_key>/<yyyy-yyyy>.jsonl``,
 schema ``fotmob-features-2`` or ``-3``), read through pipeline team names only. A line whose home or away pipeline name is
@@ -582,7 +584,9 @@ class FotmobFeatures:
 
 # --- feature builder v2 (plan Phase 10 step 3) ----------------------------------------------------------------------
 #
-# Offline only: nothing live reads it. Families, each switchable (fotmob_features_v2_config.json ``families``):
+# Read live by the domestic research model (research_no_loss_live.py: C6S2 and A2, the xg family) and the master
+# Heads-up's FotMob facts (master_heads_up.py), and offline by the harness. Families, each switchable
+# (fotmob_features_v2_config.json ``families``):
 #
 # * xg: rolling means for and against (goals, xG, npxG, xGOT, open-play and set-piece xG, big chances, box touches)
 #   over the team's last N league matches, plus finishing (goals minus xG) and goalkeeping (xGOT faced minus goals
@@ -1262,7 +1266,8 @@ def report_lines(summary: dict[str, Any] | None) -> list[str]:
         reason = (summary or {}).get('unavailable')
         return lines + ['FotMob store view unavailable this week' + (f': {reason}.' if reason else '.'), '']
     store = summary['store']
-    lines += ['Offline research data (docs/plan.md, Phase 9): nothing live reads it. Matches stored in the compact '
+    lines += ['Research data (docs/plan.md, Phase 9): the live domestic research model reads its xG (A2, through '
+              "C6S2's goal rates). Matches stored in the compact "
               'export per league and season, team sides FotMob names that have no pipeline name yet, and, for the '
               "forecast fixtures from 7 days before this review to 7 days after it, how many teams' last "
               f"{summary['window']} league matches in the research training history are all in the store (fresh) "
