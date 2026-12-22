@@ -12,11 +12,11 @@
     "d_pow2_minus_d_log_loss": 0.0025709786343150135,
     "eligible": true,
     "fallbacks": {
-      "domestic_fixtures": 386,
-      "domestic_records": 3297,
+      "domestic_fixtures": 387,
+      "domestic_records": 3299,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 85
+      "runs": 86
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -121,9 +121,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.58,
-      "fixtures": 51,
+      "fixtures": 52,
       "graded": 50,
-      "picks": 68,
+      "picks": 69,
       "v4_predicted_home_win": 0.5573442195076737,
       "v5_predicted_home_win": 0.5605613371541831
     },
@@ -138,9 +138,9 @@
       },
       "Primeira Liga": {
         "actual_home_win": 0.45454545454545453,
-        "fixtures": 11,
+        "fixtures": 12,
         "graded": 11,
-        "picks": 15,
+        "picks": 16,
         "v4_predicted_home_win": 0.5011991223912672,
         "v5_predicted_home_win": 0.5016336548002444
       },
@@ -485,6 +485,19 @@
         "picks": 1,
         "v4_p_home": 0.3472962142368959,
         "v5_p_home": 0.3756770310097952
+      },
+      {
+        "fixture": "Sporting Lisbon v Estoril",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-22T20:45:00+00:00",
+        "league": "Primeira Liga",
+        "markets": [
+          "Asian Handicap Home -1.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.8388371185935569,
+        "v5_p_home": 0.8259263049524014
       },
       {
         "fixture": "Vitória SC v Alverca",
