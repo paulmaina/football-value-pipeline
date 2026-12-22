@@ -193,6 +193,7 @@ def ucl_inventory(cache, now):
 
 def uel_inventory(cache, now):
     """Re-run the reviewed reconciliation on the cached sources and compare it with the snapshot."""
+    from europa_training import FOTMOB_DATA
     from scripts.europa_research import audit_cornerflick, identity, reconcile, team_resolver
     sources = Path(cache) / 'europa' / 'sources'
     aliases = json.loads((ROOT / 'docs/audits/europa-team-aliases.json').read_text(encoding='utf-8'))
@@ -200,10 +201,11 @@ def uel_inventory(cache, now):
     facts = json.loads((sources / 'uefa-reviewed-facts.json').read_text(encoding='utf-8'))['seasons']['2025']['matches']
     payload = json.loads(europa_snapshot(cache).read_text(encoding='utf-8'))
     history, evidence = reconcile(sources, aliases, reviews, official_rows=facts)
-    audit, current = audit_cornerflick(sources, team_resolver(aliases), utc(now).to_pydatetime())
+    audit, current = audit_cornerflick(sources, team_resolver(aliases), utc(now).to_pydatetime(),
+                                       Path(cache).parent / FOTMOB_DATA)
     snapshot = {identity(r): r for r in payload['matches']}
     rebuilt = {identity(r): r for r in history}
-    rebuilt.update({identity(r): {**r, 'regulation': r['reported']} for r in current})
+    rebuilt.update({identity(r): r for r in current})
     differs = sorted(k for k in set(snapshot) | set(rebuilt)
                      if k not in snapshot or k not in rebuilt
                      or list(snapshot[k]['regulation']) != list(rebuilt[k]['regulation']))

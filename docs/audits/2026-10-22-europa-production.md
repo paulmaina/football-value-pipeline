@@ -128,7 +128,9 @@ The readable shortlist remains at
 - The current source adapter explicitly supports the reviewed 2026/27
   league phase. New season/stage formats and knockout regulation semantics need
   review before admission. Unverified knockout results remain pending; they
-  are not settled from concluding extra-time/penalty totals.
+  are not settled from concluding extra-time/penalty totals. (Since 22 December
+  2026 the adapter reads the knockout rounds too, with the 90-minute score:
+  `docs/plan.md`, Decisions, "European knockout rounds".)
 - No bookmaker-account execution, historical executable handicap prices,
   profitability claim, independent prospective Europa track record, provider
   uptime SLA or guarantee of optimal performance was established.

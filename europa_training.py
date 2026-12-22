@@ -2,6 +2,11 @@
 
 Raw provider extracts stay local. A single atomic snapshot binds records,
 provenance and refresh time; failed reconciliation never replaces that snapshot.
+
+The season being played holds the league phase and the knockout rounds, always with the score after 90 minutes.
+A match whose result or 90-minute score cannot be confirmed is left out on its own and named in the snapshot
+(`current_audit.left_out`), in the refresh job and in every run that trains on it; the other matches still count
+(scripts/europa_research.audit_cornerflick).
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -9,7 +14,6 @@ import json
 from pathlib import Path
 import os
 import math
-import re
 import tempfile
 import warnings
 
@@ -21,6 +25,9 @@ from scripts.europa_research import (audit_cornerflick, identity, reconcile,
 
 ROOT = Path(__file__).resolve().parent
 MAX_FALLBACK_AGE = timedelta(days=10)
+# The collector's stored matches (beside .football_cache), read only to confirm how a knockout match ended. No request
+# is made, and nothing else in them reaches the training rows.
+FOTMOB_DATA = Path('fotmob_collector')/'data'/'normalized'/'fotmob'/'UEL'/'2026-2027'
 
 
 def resolver():
@@ -58,13 +65,11 @@ def refresh(cache_dir, now=None, *, download=True, session=None):
     aliases = json.loads((ROOT/'docs/audits/europa-team-aliases.json').read_text(encoding='utf-8'))
     reviews = json.loads((ROOT/'docs/audits/europa-regulation-reviews.json').read_text(encoding='utf-8'))
     history, evidence = reconcile(sources, aliases, reviews, official_rows=attestation['matches'])
-    audit, current = audit_cornerflick(sources, team_resolver(aliases), now)
+    audit, current = audit_cornerflick(sources, team_resolver(aliases), now, Path(cache_dir).parent/FOTMOB_DATA)
     if not audit['verified_for_research']:
         raise ValueError('Current Europa sources disagree or coverage is incomplete; prior snapshot retained; '+
                          json.dumps(audit, sort_keys=True))
-    history += [{**r, 'regulation': r['reported'], 'season': 2026,
-                 'duration': 'REGULAR', 'stage': 'League phase',
-                 'source': 'Cornerflick + Fixture Download'} for r in current]
+    history += current
     require_unique(history)
     history.sort(key=identity)
     payload = {'schema_version': 1, 'score_basis': 'REGULATION_90_MINUTES',
@@ -84,6 +89,12 @@ def refresh(cache_dir, now=None, *, download=True, session=None):
     finally:
         if os.path.exists(temporary): os.unlink(temporary)
     return payload
+
+
+def left_out(payload):
+    """One line for each match of the current season that the snapshot leaves out, with the reason."""
+    return [f"{x['date'] or 'no date'} {x['home'] or '?'} v {x['away'] or '?'}: {x['reason']}"
+            for x in (payload.get('current_audit') or {}).get('left_out') or []]
 
 
 def frame(payload, now):
@@ -146,6 +157,9 @@ def load(cache_dir, now=None, *, refresh_if_stale=True, force_refresh=False):
         'VERIFIED_WITHIN_24_HOURS' if fresh(payload, now) else 'VERIFIED_CACHED_HISTORY')
     result.attrs['training_verified_at_utc'] = payload['verified_at_utc']
     result.attrs['training_refresh_warning'] = refresh_error
+    result.attrs['training_left_out'] = left_out(payload)
+    for line in result.attrs['training_left_out']:
+        warnings.warn('Europa match left out of training: ' + line, RuntimeWarning)
     return result
 
 
@@ -171,6 +185,8 @@ def main():
     args = parser.parse_args()
     payload = refresh(args.cache_dir)
     print(f"Verified {len(payload['matches'])} Europa matches in {args.cache_dir}/europa/training.json")
+    for line in left_out(payload):
+        print('Left out: ' + line)
 
 
 if __name__ == '__main__': main()
@@ -184,7 +200,13 @@ def fixtures(cache_dir, now, lookahead_days):
     path = Path(cache_dir)/'europa/sources/fixture-2026.csv'
     if not path.exists(): return pd.DataFrame()
     for row in csv.DictReader(path.read_text(encoding='utf-8-sig').splitlines()):
-        stamp = pd.Timestamp(datetime.strptime(row['Date'], '%d/%m/%Y %H:%M'), tz='UTC')
+        try:
+            stamp = pd.Timestamp(datetime.strptime(row['Date'], '%d/%m/%Y %H:%M'), tz='UTC')
+        except (TypeError, ValueError):
+            continue  # a knockout match without a date yet
+        names = [(row[side] or '').strip().casefold() for side in ('Home Team', 'Away Team')]
+        if names[0] == names[1] or any(n in ('', 'tba', 'tbd') or 'to be ' in n for n in names):
+            continue  # drawn later: no teams yet
         if now <= stamp.to_pydatetime() <= now + pd.Timedelta(days=lookahead_days) and not row['Result'].strip():
             rows.append({'Div': '', 'Date': stamp.tz_convert(None), 'kickoff_utc': stamp.isoformat(),
                          'HomeTeam': resolve(row['Home Team']), 'AwayTeam': resolve(row['Away Team']),
@@ -192,26 +214,31 @@ def fixtures(cache_dir, now, lookahead_days):
     return pd.DataFrame(rows)
 
 
+# How a match ended, in the names football-data.org's results use; the goals are always those of the 90 minutes.
+DURATIONS = {'REGULAR': 'REGULAR', 'AET': 'EXTRA_TIME', 'AET_PEN': 'PENALTY_SHOOTOUT'}
+
+
 def results(cache_dir, now):
-    """Return current league-phase 90-minute results corroborated by both sources."""
+    """The current season's 90-minute results, league phase and knockout rounds, as the snapshot holds them."""
     payload = refresh(cache_dir, now)
     resolve = resolver()
     records = {identity(r): r for r in payload['matches'] if r['season'] == 2026}
     source = json.loads((Path(cache_dir)/'europa/sources/cornerflick.json').read_text(encoding='utf-8'))
     out = []
     for match in source['matches']:
-        if not re.fullmatch(r'League Stage - \d+', match.get('round') or ''):
+        try:
+            stamp = datetime.fromisoformat(match['kickoff_at']).astimezone(timezone.utc)
+            key = (stamp.date().isoformat(), resolve(match['home_team']), resolve(match['away_team']))
+        except (KeyError, TypeError, ValueError, AttributeError):
             continue
-        stamp = datetime.fromisoformat(match['kickoff_at']).astimezone(timezone.utc)
-        key = (stamp.date().isoformat(), resolve(match['home_team']), resolve(match['away_team']))
-        row = records.get(key)
+        row = records.get(key)  # a qualifying match or one left out has no record
         if row is None: continue
         out.append({'match_id': hashlib.sha256('|'.join(key).encode()).hexdigest()[:20],
                     'league_code': 'EL', 'kickoff_utc': stamp.isoformat(),
                     'home_team': row['home'], 'away_team': row['away'],
                     'home_goals': row['regulation'][0], 'away_goals': row['regulation'][1],
-                    'source': 'Cornerflick + Fixture Download', 'source_status': 'FINISHED',
-                    'source_duration': 'REGULAR'})
+                    'source': row['source'], 'source_status': 'FINISHED',
+                    'source_duration': DURATIONS[row['duration']]})
     return out
 
 
@@ -230,6 +257,8 @@ def forecast_availability(league_keys, cache_dir, now=None, *, histories=None):
                 'status': history.attrs['training_cache_status'],
                 'verified_at_utc': history.attrs['training_verified_at_utc'],
                 'reason': history.attrs['training_refresh_warning']}}
+        if history.attrs.get('training_left_out'):
+            status['matches_left_out'] = {'UEL': history.attrs['training_left_out']}
     except (ValueError, OSError, requests.RequestException) as exc:
         status['excluded_leagues']['UEL'] = {
             'status': 'TRAINING_UNVERIFIED',

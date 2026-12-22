@@ -1,4 +1,10 @@
-"""Validate and atomically refresh UCL history without fitting models or odds calls."""
+"""Validate and atomically refresh UCL history without fitting models or odds calls.
+
+The provider lists knockout fixtures before the draw names their teams. Such a match is skipped and counted
+(`fixtures_without_teams`) while it is unplayed; a finished match without names still rejects the download. The
+saved file keeps every match as received, so its readers must skip the nameless ones too
+(tests/test_european_knockouts.py runs each of them).
+"""
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -9,6 +15,7 @@ from match_scores import regulation_goals
 
 URL = 'https://api.football-data.org/v4/competitions/CL/matches'
 STATUS = Path('docs/ucl_training_refresh_status.json')
+UNPLAYED = ('SCHEDULED', 'TIMED', 'POSTPONED', 'CANCELLED')
 
 
 def utc(value):
@@ -25,20 +32,25 @@ def inspect_payload(payload, year, clock):
     matches = payload.get('matches')
     if not isinstance(matches, list):
         raise ValueError('Missing season matches')
-    finished = {}; seen = set(); unresolved = []; upcoming = []
+    finished = {}; seen = set(); unresolved = []; upcoming = []; nameless = 0
     for match in matches:
         if not isinstance(match, dict) or type(match.get('id')) is not int or match['id'] in seen:
             raise ValueError('Missing or duplicate match ID')
         seen.add(match['id'])
         date = utc(match.get('utcDate'))
+        home, away = match.get('homeTeam') or {}, match.get('awayTeam') or {}
+        state = match.get('status')
+        if not home.get('name') or not away.get('name') or home.get('name') == away.get('name'):
+            if state not in UNPLAYED:
+                raise ValueError('Invalid team identities')
+            nameless += 1  # not drawn yet, perhaps not dated either; overdue once it should have been played
+            if state in ('SCHEDULED', 'TIMED') and date is not None and (clock-date).total_seconds() > 6*3600:
+                unresolved.append(match['id'])
+            continue
         season = match.get('season', {})
         if (date is None or not str(season.get('startDate', '')).startswith(str(year))
                 or not datetime(year,7,1,tzinfo=timezone.utc) <= date < datetime(year+1,7,1,tzinfo=timezone.utc)):
             raise ValueError('Invalid match date or wrong season')
-        home, away = match.get('homeTeam', {}), match.get('awayTeam', {})
-        if not home.get('name') or not away.get('name') or home.get('name') == away.get('name'):
-            raise ValueError('Invalid team identities')
-        state = match.get('status')
         if state == 'FINISHED':
             goals = regulation_goals(match.get('score', {}))
             if date >= clock or goals is None:
@@ -60,7 +72,7 @@ def inspect_payload(payload, year, clock):
             'latest_completed_date': latest[:10] if latest else None,
             'next_fixture_utc': min(upcoming, default=None),
             'overdue_unfinished_match_ids': unresolved, 'matches': finished,
-            'source_schedule_matches': len(matches)}
+            'source_schedule_matches': len(matches), 'fixtures_without_teams': nameless}
 
 
 def atomic_json(path, data):

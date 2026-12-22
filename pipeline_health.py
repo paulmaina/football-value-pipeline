@@ -54,7 +54,7 @@ def current_health(root, clock, *, raw_dir=None):
     for key in league_registry.keys(league_registry.EUROPA_RECONCILED):
         if key not in training:
             continue
-        from europa_training import fresh
+        from europa_training import fresh, left_out
         payload = read(root.parent/'.football_cache/europa/training.json', {})
         try:
             state = 'VERIFIED_WITHIN_24_HOURS' if fresh(payload, clock) else 'STALE'
@@ -62,6 +62,8 @@ def current_health(root, clock, *, raw_dir=None):
             state = 'DOWNLOAD_NOT_VERIFIED'
         training[key]['current_source_health'] = {'status': state, 'verified_at_utc': payload.get('verified_at_utc'),
             'official_source_health': payload.get('official_source_health', {})}
+        if left_out(payload):
+            training[key]['current_source_health']['left_out_matches'] = left_out(payload)
     picks = read_csv(raw/'conservative_bet_shortlist.csv')
     quote = {'selected_quotes': len(picks), 'exchange_quotes': 0, 'missing_quote_age': 0,
              'quote_age_over_24h': 0, 'costs_recorded': 0, 'bookmakers': dict(Counter(r.get('bookmaker', '') for r in picks)),

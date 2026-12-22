@@ -228,15 +228,19 @@ def europa_globs():
 
 
 def apply_europa(repo, clock, refresher=None):
-    """Fail closed: a source disagreement keeps the prior snapshot and raises."""
+    """A match the sources do not settle is left out with a warning; a whole-source fault keeps the prior snapshot
+    and raises (europa_training)."""
+    from europa_training import left_out
     if refresher is None:
         from europa_training import refresh as refresher
     payload = refresher(Path(repo)/CACHE, clock)
     latest = max((str(r['date'])[:10] for r in payload['matches']), default=None)
     entry = {'league': 'UEL', 'verified_at_utc': payload['verified_at_utc'],
              'completed_matches': len(payload['matches']), 'latest_completed_date': latest,
-             'official_source_health': payload.get('official_source_health', {})}
+             'official_source_health': payload.get('official_source_health', {}), 'left_out': left_out(payload)}
     print(f"UEL: verified {entry['completed_matches']} matches; latest {latest}")
+    for line in entry['left_out']:
+        print(('::warning title=Europa match left out::' if os.getenv('GITHUB_ACTIONS') else 'Left out: ')+line)
     return entry
 
 
@@ -307,6 +311,9 @@ def main(argv=None):
                 with open(summary,'a',encoding='utf-8') as handle:
                     handle.write(f"\n## Europa training refresh\n\nVerified {entry['completed_matches']} matches at "
                                  f"{entry['verified_at_utc']}; latest result {entry['latest_completed_date']}.\n")
+                    if entry['left_out']:
+                        handle.write('\nLeft out until both sources and the 90-minute score are confirmed:\n\n'
+                                     + ''.join(f'- {line}\n' for line in entry['left_out']))
         except Exception as exc:
             failures.append((EUROPA_RECONCILED, exc))
     for method, exc in failures:
