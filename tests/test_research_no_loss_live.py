@@ -1,6 +1,6 @@
 """C6S2 live (Paul, 8 Dec 2026; docs/plan.md Phase 12 step B8): the frozen block at forecast time, the research
-shortlist's no-loss columns read through it, the run summary, the switch, the activity log and the weekly
-C6S2-vs-C6 rollback rule."""
+shortlist's no-loss columns read through it, the run summary, the switch and the activity log. The weekly C6S2-vs-C6
+rollback rule was removed on 22 Dec 2026 (docs/plan.md Decisions, "Reviews judged once")."""
 from __future__ import annotations
 
 import json
@@ -17,7 +17,6 @@ from test_price_edge_shortlist import NOW
 from test_research_no_loss_rule import DISTRIBUTION, KINDS, evidence_row, item
 import profit_shortlist as ps
 import research_no_loss_live as nll
-import research_no_loss_review as review
 
 REPO = Path(__file__).resolve().parents[1]
 FIT = {'candidate_version': 'research-low-score-then-sharpen-walk-forward-v1', 'delta': 0.05338904060945406,
@@ -264,157 +263,6 @@ class EnrichTest(OfflineQuotePolicyTestCase):
             self.assertEqual(out[column], plain[column])
         rest = {k: v for k, v in frozen_context.items() if k != nll.BLOCK}
         self.assertEqual(rest, json.loads(plain['team_research_json']))
-
-
-def graded(weeks, rate, picks_per_week=60):
-    rows = []
-    for w in range(weeks):
-        for i in range(picks_per_week):
-            win = (i / picks_per_week) < rate
-            rows.append({'fixture_key': f'w{w}-{i}', 'week': f'2026-W{50 + w}', 'no_loss': int(win),
-                         'strict_win': int(win), 'unit_profit': .5 if win else -1., 'offered_decimal_odds': 1.5})
-    return pd.DataFrame(rows)
-
-
-def bets(weeks, p_c6s2, p_c6, rate=.6, n=60, family='ah_plus'):
-    rows = []
-    for w in range(weeks):
-        for i in range(n):
-            rows.append({'week': f'2026-W{50 + w}', 'no_loss': int(i / n < rate), 'p_c6s2': p_c6s2, 'p_c6': p_c6,
-                         'family': family})
-    return pd.DataFrame(rows)
-
-
-class ReviewDecisionTest(unittest.TestCase):
-    def test_collecting_below_150_picks_or_3_weeks(self):
-        out = review.decide(graded(2, .3), graded(2, .9), bets(2, .1, .6))
-        self.assertFalse(out['eligible'])
-        self.assertFalse(out['triggered'])
-        self.assertTrue(out['status'].startswith('collecting (120 of 150'))
-
-    def test_a_shortlist_no_loss_rate_clearly_worse_triggers(self):
-        out = review.decide(graded(4, .4), graded(4, .8), bets(4, .6, .6))
-        self.assertTrue(out['eligible'])
-        self.assertTrue(out['triggered'])
-        self.assertEqual(out['status'], review.ROLLBACK_TRIGGERED)
-        self.assertIn('(a)', out['message'])
-        self.assertLess(out['shortlist_no_loss_rate_c6s2_minus_c6']['high'], 0)
-
-    def test_b_log_loss_clearly_worse_triggers(self):
-        out = review.decide(graded(4, .6), graded(4, .6), bets(4, .2, .6))
-        self.assertTrue(out['triggered'])
-        self.assertIn('(b)', out['message'])
-        self.assertNotIn('(a)', out['message'])
-        self.assertLess(out['log_loss_gain_c6_minus_c6s2']['high'], 0)
-
-    def test_better_or_level_keeps_c6s2(self):
-        out = review.decide(graded(4, .6), graded(4, .6), bets(4, .6, .4))
-        self.assertTrue(out['eligible'])
-        self.assertFalse(out['triggered'])
-        self.assertEqual(out['status'], 'keep C6S2')
-        self.assertGreater(out['log_loss_gain_c6_minus_c6s2']['estimate'], 0)
-
-    def test_levels_per_family_every_week(self):
-        out = review.decide(graded(1, .6), graded(1, .6), bets(1, .7, .5, rate=.6))
-        level = out['levels']['ah_plus']
-        self.assertEqual(level['bets'], 60)
-        self.assertAlmostEqual(level['level_c6s2_points'], 10.)
-        self.assertAlmostEqual(level['level_c6_points'], -10.)
-        self.assertEqual(out['levels']['win'], {'bets': 0})
-        text = '\n'.join(review.markdown({'model': nll.VERSION, 'runs': {}, **out}))
-        self.assertIn('| ah_plus | 60 | 60.0% | +10.0 | -10.0 |', text)
-
-    def test_weekly_review_runs_it_and_the_banner_leads_the_report(self):
-        import lost_pick_alarms
-        import price_edge_tracking as pet
-        clock = pd.Timestamp('2026-12-08', tz='UTC')
-        with tempfile.TemporaryDirectory() as tmp, patch('closing_odds.load_observations', return_value=([], [])):
-            summary = pet.review(Path(tmp), [], [], clock)
-        self.assertTrue(summary['research_no_loss_review']['status'].startswith('collecting'))
-        self.assertIn('## Research no-loss model: C6S2 against C6 replayed on the same runs', pet.report(summary))
-        summary['research_no_loss_review'] = {'model': nll.VERSION, 'runs': {'runs': 9},
-                                              **review.decide(graded(4, .4), graded(4, .8), bets(4, .6, .6))}
-        body = pet.report(summary).splitlines()
-        first = body[body.index('## Other alerts') + 2]  # right after the lost-pick alarms, which open the report
-        self.assertEqual([line for line in body if line.startswith('## ')][:2], [lost_pick_alarms.HEADING, '## Other alerts'])
-        self.assertEqual(first.split(' (')[0], f'> **{review.ROLLBACK_TRIGGERED}**')
-        self.assertIn('research no-loss model C6S2', first)
-        self.assertEqual(review.markdown(None), [])
-
-    def test_eligible_rows_one_identity_per_bet(self):
-        frame = pd.DataFrame([
-            {**ROW, 'market': 'Asian Handicap Home +0.25', 'handicap_side': 'home', 'handicap_line': .25,
-             'value_market_group': 'asian_handicap', 'research_eligibility_status': 'ELIGIBLE',
-             'research_no_loss_probability': .7, 'research_no_loss_probability_c6': .68},
-            {**ROW, 'market': 'Asian Handicap Home +0.50', 'handicap_side': 'home', 'handicap_line': .5,
-             'value_market_group': 'asian_handicap', 'research_eligibility_status': 'ELIGIBLE',
-             'research_no_loss_probability': .75, 'research_no_loss_probability_c6': .72},
-            {**ROW, 'market': 'Home win', 'handicap_side': 'home', 'handicap_line': -.5,
-             'value_market_group': 'match_winner', 'research_eligibility_status': 'NOT_ELIGIBLE',
-             'research_no_loss_probability': .4, 'research_no_loss_probability_c6': .41}])
-        rows = review.eligible_rows(frame)
-        self.assertEqual(len(rows), 2)
-        self.assertEqual(len({r['value_market_group'] for r in rows}), 2)
-        self.assertEqual(rows[0]['research_value_market_group'], 'asian_handicap')
-        self.assertEqual(review.eligible_rows(frame.drop(columns=['research_no_loss_probability_c6'])), [])
-
-
-class ReviewRunTest(unittest.TestCase):
-    """review() end to end on one saved C6S2 run: the stored list, C6 replayed with the blocks ignored, and the
-    run's recorded eligible decision rows (settlement stubbed: every home-side bet wins, away-side bets lose)."""
-
-    def test_one_run_through_the_review(self):
-        import decision_history
-        import price_edge_tracking as pet
-        sha = 'b' * 40
-        kickoff = '2026-12-12T15:00:00+00:00'
-        base = {**ROW, 'kickoff_utc': kickoff, 'bookmaker': 'Pinnacle', 'offered_decimal_odds': 1.8}
-        pick = {**base, 'market': 'Asian Handicap Home +0.25', 'handicap_side': 'home', 'handicap_line': .25,
-                'value_market_group': 'asian_handicap', 'decision': 'SHORTLISTED'}
-        c6_pick = {**base, 'market': 'Asian Handicap Away -0.25', 'handicap_side': 'away', 'handicap_line': -.25,
-                   'value_market_group': 'asian_handicap', 'decision': 'SHORTLISTED'}
-        decisions = pd.DataFrame([
-            {**pick, 'research_eligibility_status': 'ELIGIBLE', 'research_no_loss_probability': .7,
-             'research_no_loss_probability_c6': .6, 'research_no_loss_model': nll.VERSION},
-            {**c6_pick, 'decision': 'NOT_SELECTED', 'research_eligibility_status': 'ELIGIBLE',
-             'research_no_loss_probability': .3, 'research_no_loss_probability_c6': .5,
-             'research_no_loss_model': nll.VERSION}])
-        meta = {'git_commit_sha': sha, 'captured_at_utc': '2026-12-10T08:00:00+00:00',
-                'generated_at_utc': '2026-12-10T07:55:00+00:00'}
-        seen = []
-
-        def replay(folder, summary, rule):
-            seen.append((nll.active_block({nll.BLOCK: {'group': 'blend'}}), rule))
-            return pd.DataFrame([c6_pick])
-
-        def grade(rows, observations, records, clock):
-            return pd.DataFrame([{**r, 'unit_profit': .8 if r['handicap_side'] == 'home' else -1.} for r in rows])
-
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            folder = root / 'performance' / 'snapshots' / sha[:16]
-            folder.mkdir(parents=True)
-            (folder / 'selection_summary.json').write_text(json.dumps({
-                'generated_at_utc': meta['generated_at_utc'], 'value_rule': ps.RULE_NO_LOSS,
-                'research_no_loss_model': {'version': nll.VERSION}}), encoding='utf-8')
-            path = decision_history.write(decisions, root / 'raw' / decision_history.FOLDER, '20261210T075600000000Z')
-            (folder / 'run_manifest.json').write_text(json.dumps({'sha256': {
-                f'{decision_history.FOLDER}/{path.name}': 'x'}}), encoding='utf-8')
-            other = ({'git_commit_sha': 'c' * 40, **{k: meta[k] for k in ('captured_at_utc', 'generated_at_utc')}},
-                     [], [pick])  # a run without C6S2: never compared
-            with patch('research_rule_review.replay', replay), patch.object(pet, 'grade', grade):
-                out = review.review(root, [(meta, [], [pick]), other], [], [], pd.Timestamp('2026-12-13', tz='UTC'))
-        self.assertEqual(seen, [(None, ps.RULE_NO_LOSS)])  # C6 replayed with every block ignored
-        self.assertEqual(out['runs'], {'runs': 1})
-        self.assertEqual(out['live']['picks'], 1)
-        self.assertEqual(out['live']['no_loss_rate'], 1.)
-        self.assertEqual(out['c6_replayed']['no_loss_rate'], 0.)
-        self.assertEqual(out['eligible_bets']['bets'], 2)
-        self.assertEqual(out['levels']['ah_plus']['bets'], 1)
-        self.assertAlmostEqual(out['levels']['ah_plus']['level_c6s2_points'], -30.)
-        self.assertAlmostEqual(out['levels']['ah_zero_minus']['level_c6_points'], 50.)
-        self.assertGreater(out['log_loss_gain_c6_minus_c6s2']['estimate'], 0)
-        self.assertTrue(out['status'].startswith('collecting'))
 
 
 class ActivityTest(unittest.TestCase):

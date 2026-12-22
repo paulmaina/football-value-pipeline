@@ -67,12 +67,13 @@ handicap picks only:
 
 | Sheet | What it shows |
 | --- | --- |
-| Dashboard | Per list: a one-line verdict ("Too early to judge (34 graded; needs about 150)"), graded picks, won / refunded / lost, no-loss rate against predicted, units and return per bet (1-unit stakes at the Pinnacle price), raw CLV and the current run of wins or losses, since tracking started and for the last 7 days; each Lucky set as one multibet beside the same picks as singles; then how close each review (LUCKY PLUS-LINE, LUCKY TIER, HEADS-UP, CHAMPIONSHIP) is to being due |
+| Dashboard | Per list: a one-line verdict ("Too early to judge (34 graded; needs about 150)"), graded picks, won / refunded / lost, no-loss rate against predicted, units and return per bet (1-unit stakes at the Pinnacle price), raw CLV and the current run of wins or losses, since tracking started and for the last 7 days; each Lucky set as one multibet beside the same picks as singles; then how close each review (LUCKY PLUS-LINE, HEADS-UP, CHAMPIONSHIP) is to being due |
 | Picks & Results | Every pick, newest kickoff first; the same bet at the same price on both lists is one row |
 | Losses | Every lost and half-lost pick with its goal margin and a plain reason, and the losses by reason and line group |
 | Weekly | Per week and list: graded, won / refunded / lost, units, return per bet, and a running-total chart; then each Lucky set as one multibet beside its picks as singles |
 | Breakdowns | By line group, exact line, price, league, Lucky draw group, master tier and Heads-up, with 95% ranges; a group under 30 graded picks is grey and marked "too few to judge" |
 | My Bets | How to record the bets you place; your own private copy shows them (below) |
+| Reviews | Every trigger and review (`trigger_table.py`): what it watches, how far it is, when to expect it and what you would change if it fired |
 | Technical | Calibration, closing prices, model monitoring, data health and model activity |
 | Guide | What the words mean |
 
@@ -94,9 +95,9 @@ in to the git-ignored `football_output_v2/.football_bets/`.
 
 On the Technical sheet each release's status comes from its live switch when the
 workbook is built (`master_shortlist_config.json` live, `research_config.json`
-live.domestic and live.european): "Live (...)" with the rollback check's state, or
-"monitoring data not available yet" with the reason, or "Rolled back to ..." with
-the date of the first forecast run after the switch.
+live.domestic and live.european): "Live (...)", or "Rolled back to ..." with the date
+of the first forecast run after the switch. While two masters run, the compared
+master's status adds the state of its rollback check.
 
 The layout refreshes with the existing formatter and forward-review workflow.
 No new command, API request or dependency is required. Close the workbook in

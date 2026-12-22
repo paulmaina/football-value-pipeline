@@ -12,8 +12,7 @@
     "gate_result_kept": "`result` below is the gate as scored once on 14 Dec 2026; the release does not change it"
   },
   "review": {
-    "review_after_master_picks": 50,
-    "note": "Report only (championship_review.py, in the weekly price-edge report): graded cagey, research and master picks beside every other league combined; CHAMPIONSHIP REVIEW DUE once 50 Championship master picks are graded. Nothing switches automatically."
+    "note": "Report only (championship_review.py, in the weekly price-edge report): graded cagey, research and master picks beside every other league combined. Judged once since 22 Dec 2026 (one_time_reviews.py, \"championship\"): at 200 graded Championship master picks and 12 weeks, it fires when they lost more than predicted with the 95% interval entirely above zero; you would then set shortlists to \"excluded\". Nothing switches automatically."
   },
   "gate": {
     "name": "championship-ah-no-loss-v1",

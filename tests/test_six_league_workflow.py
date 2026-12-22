@@ -151,7 +151,7 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
             self.assertEqual(len(picks),len(listed))
             self.assertEqual(picks.selection_tier.unique().tolist(),['STRICT'])
             self.assertEqual(tracking['frozen_picks'],len(listed))
-            self.assertFalse(tracking['stop_review'])
+            self.assertIsNone(tracking['price_alarm']['lists']['value']['last_check'])
             self.assertTrue(tagged_rows.high_draw.all())  # Pinnacle draw 27.6%
             self.assertGreater(tracking['tagged_candidates']['frozen'],0)
             # Leagues without a verified-results source (Super Lig) stay ungraded.

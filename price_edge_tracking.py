@@ -11,9 +11,8 @@
    vs fair at capture and the final result, so the narrow-margin hypothesis
    is measured forward even when no pick is made.
 
-A STOP REVIEW flag is raised when at least 100 graded picks have mean CLV
-below zero. v26 and older history is untouched. Evidence only: nothing here
-changes forecasts, selection or stakes.
+v26 and older history is untouched. Evidence only: nothing here changes
+forecasts, selection or stakes.
 
 v28 adds the cagey tier (its own frozen list, cagey_tier_shortlist.csv) and
 the cagey correction. Both tiers are graded by CLV and realised profit, split
@@ -24,19 +23,24 @@ Lost picks (since 22 Dec 2026; report only): lost_pick_alarms watches whether th
 master, Lucky_Picks and the cagey tier lose more picks than their own ratings
 predict. It leads the report and replaced the cagey tier's two return reviews.
 
+One-time reviews and the price alarm (since 22 Dec 2026; report only):
+one_time_reviews judges the domestic and European research models, the correction
+against none, the goals line stand-in, the Championship and the plus-line order
+once each and saves the verdict; price_alarm watches the value list's and the cagey
+list's prices against Pinnacle's raw close and replaced the STOP REVIEW flag.
+
 Correction monitoring (v28) grades, per fixture, the first eligible pre-kickoff
 record of the correction this run computed (cagey_correction_monitoring.csv):
 2+/3+ margin rates by fixed quintile, corrected vs uncorrected log loss with a
 paired gain, and returns at both fair prices (a calibration diagnostic, not
-bookmaker ROI). CORRECTION REVIEW: >= 200 graded fixtures whose paired 2+
-log-loss gain interval is entirely below 0; it recommends review only.
+bookmaker ROI). Figures only: one_time_reviews judges them once.
 """
 from __future__ import annotations
 
 import math
 from datetime import timedelta
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
@@ -48,11 +52,11 @@ import lost_pick_alarms
 import ungraded_review
 import lucky_multibet
 import lucky_review
+import one_time_reviews
+import price_alarm
 import price_drift_review
 import research_a2_review
 import research_fill_review
-import research_no_loss_review
-import research_rule_review
 
 from closing_odds import COVERAGE_ALARM, close_coverage
 
@@ -65,17 +69,14 @@ from price_edge_cagey_shortlist import (TIER_FILE, TIER_RULE_VALUE, TIER_RULE_NA
                                         PRICE_BELOW_FAIR, OVER_1_5)
 # Totals-line fallback (switched on by Paul, 30 Nov 2026; docs/plan.md Phase 3c): graded picks whose market fit used
 # Pinnacle's main totals line (fit_totals_line other than 2.5) are reported apart from the rest. Intervals (whole
-# kickoff weeks resampled) once FALLBACK_INTERVAL_MIN_PICKS picks over FALLBACK_INTERVAL_MIN_WEEKS weeks are graded;
-# reviewed at FALLBACK_REVIEW_MIN_PICKS. Reporting only: switching it off is Paul's decision.
-FALLBACK_REVIEW_MIN_PICKS = 50
+# kickoff weeks resampled) once FALLBACK_INTERVAL_MIN_PICKS picks over FALLBACK_INTERVAL_MIN_WEEKS weeks are graded.
+# Figures only: one_time_reviews judges the fallback picks once.
 FALLBACK_INTERVAL_MIN_PICKS = 20
 FALLBACK_INTERVAL_MIN_WEEKS = 3
-TOTALS_FALLBACK_REVIEW = 'TOTALS FALLBACK REVIEW'
 
 VERSION = 'price-edge-v27-tracking-v1'
 FILE = 'price_edge_tagged_candidates.csv'
 OUTPUT_DIR = Path('performance') / 'price_edge_v27'
-STOP_REVIEW_MIN_PICKS = 100
 MIN_LEAD_MINUTES = 20
 COLUMNS = ['list_version', 'generated_at_utc', 'league', 'home_team', 'away_team', 'kickoff_utc', 'fixture_id',
            'market', 'market_to_bet', 'handicap_side', 'handicap_line', 'side_role', 'bookmaker',
@@ -526,39 +527,24 @@ def fallback_figures(frame: pd.DataFrame) -> Dict[str, object]:
     return out
 
 
-def totals_line_review(lists: Dict[str, pd.DataFrame]) -> Dict[str, object]:
-    """The totals-line fallback's review: per list (cagey tier, master) and pooled over the distinct picks of both,
-    the fallback picks against the rest. At FALLBACK_REVIEW_MIN_PICKS pooled fallback picks it is due for review;
-    SWITCH OFF RECOMMENDED when their no-loss hit rate is clearly below the cagey prediction (the week-resampled 95%
-    interval of hit minus predicted entirely below zero). Reporting only: nothing switches automatically."""
+def totals_line_pool(lists: Dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """The distinct graded picks (match, market and bookmaker) of the lists together."""
     from performance_tracking import fixture_key
-    by_list = {name: {group: fallback_figures(part) for group, part in fallback_groups(frame).items()}
-               for name, frame in lists.items()}
     parts = [f for f in lists.values() if len(f)]
-    pooled_frame = pd.concat(parts, ignore_index=True, sort=False) if parts else pd.DataFrame()
-    if len(pooled_frame):
-        keys = pooled_frame.apply(fixture_key, axis=1) + '|' + pooled_frame.get(
-            'market_to_bet', pd.Series('', index=pooled_frame.index)).astype(str) + '|' + pooled_frame.get(
-            'bookmaker', pd.Series('', index=pooled_frame.index)).astype(str)
-        pooled_frame = pooled_frame.loc[~keys.duplicated()]
-    pooled = {group: fallback_figures(part) for group, part in fallback_groups(pooled_frame).items()}
-    main = pooled['main line']
-    gap = main['hit_minus_predicted'] or {}
-    due = main['n'] >= FALLBACK_REVIEW_MIN_PICKS
-    below = due and main['intervals'] and gap.get('high95') is not None and gap['high95'] < 0
-    status = ('SWITCH OFF RECOMMENDED' if below else 'REVIEWED: KEEP' if due else 'WAITING')
-    message = None
-    if below:
-        message = (f"{main['n']} graded fallback picks avoided defeat {main['no_loss_hit_rate']:.1%} of the time against "
-                   f"a cagey prediction of {main['cagey_no_loss_predicted']:.1%} (hit minus predicted "
-                   f"{100 * gap['mean']:+.1f} points, 95% interval {100 * gap['low95']:+.1f} to "
-                   f"{100 * gap['high95']:+.1f}). Recommendation: set cagey_correction_config.json "
-                   'totals_line_fallback to false (this report does not change it).')
-    return {'review_after_graded_picks': FALLBACK_REVIEW_MIN_PICKS, 'status': status, 'switch_off': bool(below),
-            'message': message, 'pooled': pooled, 'by_list': by_list,
-            'rule': (f'graded picks whose fit used the main totals line, pooled over the cagey tier and the master; '
-                     f'reviewed at {FALLBACK_REVIEW_MIN_PICKS}: switch off recommended when the no-loss hit rate minus '
-                     'the cagey no-loss prediction has a week-resampled 95% interval entirely below zero')}
+    if not parts:
+        return pd.DataFrame()
+    pooled = pd.concat(parts, ignore_index=True, sort=False)
+    keys = pooled.apply(fixture_key, axis=1) + '|' + pooled.get(
+        'market_to_bet', pd.Series('', index=pooled.index)).astype(str) + '|' + pooled.get(
+        'bookmaker', pd.Series('', index=pooled.index)).astype(str)
+    return pooled.loc[~keys.duplicated()]
+
+
+def totals_line_review(lists: Dict[str, pd.DataFrame]) -> Dict[str, object]:
+    """The totals-line fallback's figures: per list (cagey tier, master) and pooled over the distinct picks of both, the
+    fallback picks against the rest."""
+    split = lambda frame: {group: fallback_figures(part) for group, part in fallback_groups(frame).items()}
+    return {'pooled': split(totals_line_pool(lists)), 'by_list': {name: split(frame) for name, frame in lists.items()}}
 
 
 def totals_line_lines(review: Optional[dict]) -> List[str]:
@@ -579,15 +565,13 @@ def totals_line_lines(review: Optional[dict]) -> List[str]:
     row = lambda name, x: (f"| {name} | {x['n']} | {x['weeks']} | {pct(x['no_loss_hit_rate'])} | "
                            f"{pct(x['cagey_no_loss_predicted'])} | {shown(x['hit_minus_predicted'], True)} | "
                            f"{shown(x['roi'])} | {shown(x['clv'])} |")
-    main = review['pooled']['main line']
     lines = ['## Totals-line fallback (on since 30 Nov 2026)', '',
-             f"Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the "
-             f"rest. Status: **{review['status']}** ({main['n']} of {review['review_after_graded_picks']} fallback picks "
-             f"graded). Rule: {review['rule']}. Intervals (95%, whole kickoff weeks resampled) once "
-             f'{FALLBACK_INTERVAL_MIN_PICKS} picks over {FALLBACK_INTERVAL_MIN_WEEKS} weeks are graded.', '',
+             "Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the "
+             'rest. Figures only: they are judged once, in "One-time reviews" above. Intervals (95%, whole kickoff weeks '
+             f'resampled) once {FALLBACK_INTERVAL_MIN_PICKS} picks over {FALLBACK_INTERVAL_MIN_WEEKS} weeks are graded.', '',
              '| picks | graded | weeks | no-loss hit rate | cagey no-loss predicted | hit minus predicted | '
              'flat-stake ROI | mean CLV |', '|---|---|---|---|---|---|---|---|',
-             row('pooled: main line (fallback)', main), row('pooled: rest', review['pooled']['rest'])]
+             row('pooled: main line (fallback)', review['pooled']['main line']), row('pooled: rest', review['pooled']['rest'])]
     for name, groups in review['by_list'].items():
         lines += [row(f'{name}: main line (fallback)', groups['main line']), row(f'{name}: rest', groups['rest'])]
     return lines + ['']
@@ -811,7 +795,6 @@ def _event_id(value) -> Optional[str]:
 # Correction monitoring (v28): forward calibration evidence, never a decision
 # ---------------------------------------------------------------------------
 
-CORRECTION_REVIEW_MIN_FIXTURES = 200
 BOOTSTRAP_SAMPLES = 2000
 
 
@@ -944,7 +927,6 @@ def monitoring_summary(frame: pd.DataFrame) -> Dict[str, object]:
                                   if len(frame) else {}),
            'by_quintile': {}, 'log_loss': {}, 'fair_price_returns': {}}
     if not len(graded):
-        out['correction_review'] = False
         return out
     blocks = graded['gameweek']
     for label in nm.QUINTILE_LABELS:
@@ -967,9 +949,6 @@ def monitoring_summary(frame: pd.DataFrame) -> Dict[str, object]:
         columns = [c for c in graded.columns if c.endswith(f'_return_{basis}')]
         stacked = graded[[*columns, 'gameweek']].melt(id_vars='gameweek', value_vars=columns)
         out['fair_price_returns'][basis] = _interval(stacked['value'], stacked['gameweek'])
-    gain = out['log_loss']['2plus']['paired_gain']
-    out['correction_review'] = bool(gain['n'] >= CORRECTION_REVIEW_MIN_FIXTURES and gain['high95'] is not None
-                                    and gain['high95'] < 0)
     return out
 
 
@@ -983,11 +962,6 @@ def _interval_text(m: dict, scale: float = 1.0, unit: str = '') -> str:
 def monitoring_report(m: dict) -> List[str]:
     f = m['fixtures']
     lines = ['## Correction monitoring', '']
-    if m.get('correction_review'):
-        gain = m['log_loss']['2plus']['paired_gain']
-        lines += [f"> **CORRECTION REVIEW**: {gain['n']} graded forward fixtures with a paired 2+ margin log-loss gain "
-                  f"of {_interval_text(gain, 1000)} x 1e-3, interval entirely below 0. Recommendation: review the "
-                  'correction (this report does not change selection, the correction or stakes).', '']
     lines += [f"Forward monitoring of {MONITOR_VERSION} started {m['monitoring_start_utc'] or 'not yet'} "
               '(first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first '
               f'pre-kickoff capture at least {MIN_LEAD_MINUTES} minutes before kickoff. Quintiles use the fixed '
@@ -1023,8 +997,8 @@ def monitoring_report(m: dict) -> List[str]:
               f"- at the uncorrected fair price: {_interval_text(r['uncorrected'], 100, '%')}", '',
               'Actual rates show their 95% interval in brackets. '
               f'Intervals: gameweek-block bootstrap ({BOOTSTRAP_SAMPLES} resamples); every line of a fixture stays in '
-              f'its gameweek block. CORRECTION REVIEW: >= {CORRECTION_REVIEW_MIN_FIXTURES} graded fixtures with the '
-              '2+ paired log-loss gain interval entirely below 0; it recommends review only.', '']
+              'its gameweek block. Figures only: whether the correction beats none is judged once, in "One-time '
+              'reviews" above.', '']
     return lines
 
 
@@ -1336,7 +1310,7 @@ def split_table(frame: pd.DataFrame, value: str, columns=SPLITS) -> Dict[str, Di
 def list_headlines(root: Path, clock, frames: Dict[str, pd.DataFrame]) -> Dict[str, dict]:
     """Per list: closing-line value first and returns second, per pick and with one row per fixture (a match's
     picks averaged). Reporting only. The CLV is clv_report's (frozen price x Pinnacle fair close - 1, power
-    de-vig). This module's own per-pick CLV, which the STOP REVIEW rule and the splits use, takes its fair close
+    de-vig). This module's own per-pick CLV, which the splits use, takes its fair close
     from the same function (clv_report.fair_closing_prices); the two can still differ in which observation
     prices a pick (here: the latest near-kickoff observation after the pick was captured)."""
     from clv_report import fixture_view, load_closes, pick_clv
@@ -1353,35 +1327,60 @@ def list_headlines(root: Path, clock, frames: Dict[str, pd.DataFrame]) -> Dict[s
 
 
 def clv_scoreboard_summary(root: Path, archive, observations: List[dict], lists: Dict[str, pd.DataFrame],
-                           clock) -> dict:
-    """The closing-line value scoreboard (clv_scoreboard.py; reporting only). Never fails the review: an error is
-    reported in its section."""
+                           clock) -> Tuple[dict, List[dict]]:
+    """(the closing-line value scoreboard, its per-pick rows) (clv_scoreboard.py; reporting only). The rows stay in memory:
+    they hold picks of locked matches. Never fails the review: an error is reported in its section."""
     try:
         import clv_scoreboard
-        return clv_scoreboard.build(root, archive, observations, lists, clock)
+        items = clv_scoreboard.items_for(root, archive, observations, lists, clock)
+        return clv_scoreboard.build(root, items, list(lists), clock), items
     except Exception as exc:  # noqa: BLE001 - a report section, never a failed review
-        return {'unavailable': f'{type(exc).__name__}: {exc}'}
+        return {'unavailable': f'{type(exc).__name__}: {exc}'}, []
 
 
-def lost_picks(root: Path, archive, lists: Dict[str, pd.DataFrame], clock, clear: Optional[str] = None) -> dict:
-    """The three lost-pick alarms (lost_pick_alarms.py; report only), and their saved checks. Never fails the review and
-    never overwrites the saved checks after an error: the error is reported in the section."""
+def saved_section(root: Path, state: Path, work: Callable[[], Tuple[dict, dict]]) -> dict:
+    """A section whose verdicts are saved between reports: `work` returns its figures and the file to save. Never fails the
+    review and never overwrites the saved file after an error: the error is reported in the section."""
     from performance_tracking import write_json
     try:
-        figures, saved = lost_pick_alarms.review(
-            root, {name: frame.to_dict('records') if len(frame) else [] for name, frame in lists.items()},
-            lost_pick_alarms.archived_runs(root, archive), clock, clear,
-            lambda: lost_pick_alarms.earlier_ratings(archived_tier_rows(root, archive)))
-        write_json(Path(root) / lost_pick_alarms.STATE, saved)
+        figures, saved = work()
+        write_json(Path(root) / state, saved)
         return figures
     except Exception as exc:  # noqa: BLE001 - a report section, never a failed review
         return {'unavailable': f'{type(exc).__name__}: {exc}'}
 
 
+def lost_picks(root: Path, archive, lists: Dict[str, pd.DataFrame], clock, clear: Optional[str] = None) -> dict:
+    """The three lost-pick alarms (lost_pick_alarms.py; report only), and their saved checks."""
+    return saved_section(root, lost_pick_alarms.STATE, lambda: lost_pick_alarms.review(
+        root, {name: frame.to_dict('records') if len(frame) else [] for name, frame in lists.items()},
+        lost_pick_alarms.archived_runs(root, archive), clock, clear,
+        lambda: lost_pick_alarms.earlier_ratings(archived_tier_rows(root, archive))))
+
+
+def judged_once(root: Path, frames: Dict[str, pd.DataFrame], research: Optional[dict], clock) -> dict:
+    """The one-time reviews (one_time_reviews.py; report only), and their saved verdicts. `frames`: 'research list',
+    'master', 'cagey tier' and 'monitoring'."""
+    def work():
+        stand_in = fallback_groups(totals_line_pool({k: frames[k] for k in ('cagey tier', 'master')}))['main line']
+        rows = {name: frame.to_dict('records') if len(frame) else []
+                for name, frame in {**frames, 'stand-in': stand_in}.items()}
+        return one_time_reviews.review(root, rows, research, clock)
+    return saved_section(root, one_time_reviews.STATE, work)
+
+
+def closing_prices(root: Path, items: List[dict], scoreboard: dict, clock) -> dict:
+    """The price alarm (price_alarm.py; report only) on the CLV scoreboard's rows, and its saved checks."""
+    if scoreboard.get('unavailable'):
+        return {'unavailable': f"the closing prices failed ({scoreboard['unavailable']})"}
+    return saved_section(root, price_alarm.STATE, lambda: price_alarm.review(root, items, clock))
+
+
 def review(root: Path, archive, records: List[dict], clock, active_rule: Optional[str] = None,
-           clear_alarm: Optional[str] = None) -> dict:
-    """Write performance/price_edge_v27/{summary.json, picks.csv, tagged_candidates.csv, report.md} and the lost-pick
-    alarms' saved checks. `clear_alarm`: the lost-pick alarm Paul clears with this review."""
+           clear_alarm: Optional[str] = None, research: Optional[dict] = None) -> dict:
+    """Write performance/price_edge_v27/{summary.json, picks.csv, tagged_candidates.csv, report.md} and the saved checks
+    of the lost-pick alarms, the one-time reviews and the price alarm. `clear_alarm`: the lost-pick alarm Paul clears with
+    this review. `research`: this review's research_monitoring figures (None: the reviews that read them wait)."""
     from performance_tracking import frozen_rows, write_json
     from closing_odds import load_observations
     root = Path(root)
@@ -1417,7 +1416,6 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     both = tier_frame(graded, tier)
     clv = graded['clv'] if len(graded) else pd.Series(dtype=float)
     overall = summarize(clv)
-    stop = overall['n'] >= STOP_REVIEW_MIN_PICKS and overall['mean'] is not None and overall['mean'] < 0
     # Closing-line value scoreboard (15 Dec 2026; reporting only): every graded pick of the four lists against
     # Pinnacle's close on the same line (closing collector, then line history); its own files in
     # performance/clv_scoreboard/. Lucky_Picks and the master carry their Lucky groups for the Lucky section.
@@ -1426,7 +1424,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     # every group, so a pick inside a locked holdout is never shown by itself.
     from performance_report_data import tag_closing_groups
     lucky_tagged, master_tagged = tag_closing_groups(root, clock, lucky_tagged, master_tagged)
-    scoreboard = clv_scoreboard_summary(root, archive, observations, {
+    scoreboard, closes = clv_scoreboard_summary(root, archive, observations, {
         'master': master_tagged, 'cagey tier': tier, 'research list': graded, 'Lucky_Picks': lucky_tagged}, clock)
     summary = {
         'version': VERSION, 'policy': POLICY, 'reviewed_at_utc': clock.isoformat(),
@@ -1442,8 +1440,10 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # Do the lists lose more picks than their ratings predict (since 22 Dec 2026; report only)?
         lost_pick_alarms.KEY: lost_picks(root, archive, {'master': new_master, 'lucky': lucky, 'cagey': tier}, clock,
                                          clear_alarm),
-        'stop_review': bool(stop),
-        'stop_review_rule': f'>= {STOP_REVIEW_MIN_PICKS} graded picks with mean CLV < 0',
+        # The reviews judged once and the price alarm (since 22 Dec 2026; report only).
+        one_time_reviews.KEY: judged_once(root, {'research list': graded, 'master': new_master, 'cagey tier': tier,
+                                                 'monitoring': monitoring}, research, clock),
+        price_alarm.KEY: closing_prices(root, closes, scoreboard, clock),
         'clv_by': split_table(graded, 'clv'),
         # Since the release (14 Nov 2026) the new master is live and the old master runs in shadow; both are graded
         # the same way. 'master' is the old master logic (the live master before the release).
@@ -1486,26 +1486,19 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         lucky_multibet.KEY: lucky_multibet.review(
             lucky_sets_graded.to_dict('records') if len(lucky_sets_graded) else [], clock),
         # Lucky_Picks by tier (since 15 Dec 2026) and by line group and draw group (lucky-picks-v6, since 16 Dec 2026);
-        # report only: LUCKY TIER REVIEW DUE at 150 graded picks in each of the first two tiers, LUCKY PLUS-LINE REVIEW
-        # DUE once the master has 150 graded picks on plus lines and 150 on other lines from runs since the change.
+        # report only.
         lucky_review.KEY: lucky_review.review(lucky_tagged, master_tagged, scoreboard),
         # Home against away picks of the master and Lucky_Picks (since 19 Dec 2026, beside the home preference; report
         # only): whether preferring home picks helps.
         home_away_review.KEY: home_away_review.review(lucky, new_master),
         # No-loss calibration of the market and research ratings on graded Asian handicap picks (since 20 Dec 2026;
-        # report only): whether the ratings match the results and rank picks, A2's research rating watched apart.
+        # report only): whether the ratings match the results and rank picks, A2's research rating shown apart.
         calibration_review.KEY: calibration_review.review({'master': new_master, 'cagey tier': tier,
                                                            'research list': graded}),
-        # Research shortlist no-loss rule against v3 replayed on the same runs (Phase 12 A4; reporting only).
-        'research_rule_review': research_rule_review.review(root, archive, observations, records, clock),
-        # C6S2 against C6 replayed on the same runs (Phase 12 B8, 8 Dec 2026): the release's rollback rule.
-        'research_no_loss_review': research_no_loss_review.review(root, archive, observations, records, clock),
         # A2 (the domestic research model since 15 Dec 2026) against C6S2 replayed on the same runs; report only.
         research_a2_review.KEY: research_a2_review.review(root, archive, observations, records, clock),
-        # Closing coverage (9 Dec 2026; reporting only): graded master and cagey picks of the last 7 days with a
-        # Pinnacle close, CLOSING COVERAGE LOW under 80%.
         # The Championship (included 14 Dec 2026, a direct release after a failed gate; report only): its graded
-        # picks beside every other league, CHAMPIONSHIP REVIEW DUE after 50 graded master picks.
+        # picks beside every other league.
         'championship_review': championship_review.review({'cagey tier': tier, 'research list': graded,
                                                            'master': new_master}),
         # The master's research-fill floor (15 Dec 2026, a direct release; report only): research fills under it
@@ -1525,6 +1518,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         ungraded_review.KEY: ungraded_review.review({'master': new_master, 'cagey tier': tier, 'research list': graded,
                                                      'Lucky_Picks': lucky}, clock, _lookback_days(),
                                                     ungraded_review.fotmob_schedule(root)),
+        # Closing coverage (9 Dec 2026; reporting only): graded master and cagey picks of the last 7 days with a
+        # Pinnacle close, CLOSING COVERAGE LOW under 80%.
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
         'clv_scoreboard': scoreboard,
@@ -1830,17 +1825,8 @@ def report(summary: dict) -> str:
     strong_back = (summary.get('strong_master') or {}).get('rollback') or {}
     if strong_back.get('triggered'):  # the strong release's rollback rule, likewise
         alerts += [f"> **{ROLLBACK_TRIGGERED}** (strong-team master): {strong_back['message']}", '']
-    no_loss_review = summary.get('research_no_loss_review') or {}
-    if no_loss_review.get('triggered'):  # C6S2's rollback rule (8 Dec 2026): at the top, never acted on automatically
-        alerts += [f"> **{ROLLBACK_TRIGGERED}** (research no-loss model C6S2): {no_loss_review['message']}", '']
-    rule_review = summary.get('research_rule_review') or {}
-    if rule_review.get('switch_back'):  # the no-loss rule's review: at the top, never acted on automatically
-        alerts += [f"> **{research_rule_review.SWITCH_BACK}** (research shortlist): {rule_review['message']}", '']
-    fallback = summary.get('totals_line_fallback_review') or {}
-    if fallback.get('switch_off'):  # the totals-line fallback's review: at the top, never acted on automatically
-        alerts += [f"> **{TOTALS_FALLBACK_REVIEW}**: {fallback['message']}", '']
-    alerts += championship_review.alert(summary)  # report only: whether the league stays is Paul's decision
-    alerts += lucky_review.alert(summary)  # report only: whether the tiers and line groups stay is Paul's decision
+    alerts += one_time_reviews.alert(summary.get(one_time_reviews.KEY))  # judged once; whether to switch is Paul's decision
+    alerts += price_alarm.alert(summary.get(price_alarm.KEY))
     alerts += ungraded_review.alert(summary)  # report only: missing results stay missing until a source has them
     coverage = summary.get('closing_coverage') or {}
     if coverage.get('low'):  # closing coverage (9 Dec 2026): at the top; missing closes stay missing
@@ -1853,11 +1839,13 @@ def report(summary: dict) -> str:
     if alerts and len(lines) > 2:
         lines += ['## Other alerts', '']
     lines += alerts
+    lines += one_time_reviews.lines(summary.get(one_time_reviews.KEY))
+    lines += price_alarm.lines(summary.get(price_alarm.KEY))
     if summary.get('headline'):  # closing-line value leads, returns second; per pick and per fixture
         from clv_report import HEADLINE_NOTE, headline_table
         lines += ['## Headline: closing-line value first, returns second', '', *headline_table(summary['headline']), '',
                   HEADLINE_NOTE + " The headline CLV is clv_report's (the Pinnacle close with the margin removed by "
-                  "the power method). The STOP REVIEW rule and the tables below use this report's own CLV, with "
+                  "the power method). The tables below use this report's own CLV, with "
                   'the same margin removal, priced from the latest near-kickoff observation after each pick was '
                   'captured, so the two can still differ slightly.', '']
     if coverage:  # every week: the closes the CLV figures stand on
@@ -1876,12 +1864,8 @@ def report(summary: dict) -> str:
             lines += [f"{source}: {part['recommendations']} captured recommendations; {part['graded']} graded; "
                       f"{part['distinct_fixtures']} distinct fixtures."]
         lines += ['Actual placed bets: '+summary.get('actual_bets',{}).get('status','NOT_RECORDED'), '']
-    if summary['stop_review']:
-        lines += [f"> **STOP REVIEW**: {summary['clv']['n']} graded picks with mean CLV {summary['clv']['mean']:+.2%} "
-                  '(below zero). Review the policy before relying on further picks.', '']
     lines += [f"Reviewed {summary['reviewed_at_utc']}. Frozen v27 picks: {summary['frozen_picks']}.", '',
-              f"**Mean CLV vs Pinnacle close:** {_fmt(summary['clv'])}. **Flat-stake profit per bet:** {_fmt(summary['profit'])}.",
-              f"STOP REVIEW rule: {summary['stop_review_rule']}.", '']
+              f"**Mean CLV vs Pinnacle close:** {_fmt(summary['clv'])}. **Flat-stake profit per bet:** {_fmt(summary['profit'])}.", '']
     for column, groups in summary['clv_by'].items():
         lines += [f'## CLV by {column}', '', '| group | mean CLV (n) |', '|---|---|']
         lines += [f'| {k} | {_fmt(v)} |' for k, v in groups.items()] or ['| none | n/a |']
@@ -1896,9 +1880,7 @@ def report(summary: dict) -> str:
     lines += price_drift_review.watch_lines(summary)
     lines += price_drift_review.lines(summary)
     lines += price_drift_review.gap_lines(summary)
-    lines += research_rule_review.markdown(summary.get('research_rule_review'))
     lines += research_a2_review.markdown(summary.get(research_a2_review.KEY))
-    lines += research_no_loss_review.markdown(summary.get('research_no_loss_review'))
     import master_heads_up
     lines += master_heads_up.report_lines(summary.get('master_heads_up_review'))
     released = summary.get('live_master_list', 'old') == 'new'

@@ -55,9 +55,8 @@
       "draw_order": ["Tier 1 plus", "Tier 2 plus", "Tier 1 other", "Tier 2 other", "Tier 3 plus", "Tier 3 other"],
       "rule": "lucky-picks-v5 with each tier split by line group: plus (the backed team's Asian handicap line is +0.25 or above) or other (AH 0 and minus lines). Tier 1 is 'both agree', 2 'cagey-backed', 3 'research fill'. The draw groups are used in draw_order, the master's picks first, then the offers outside it: a group that fits the slots left is taken whole, otherwise the slots are drawn from its best (slots + extra_pool_picks) by score, so six from the best ten when the first group with picks has that many. A match outside the master keeps its offer in the earliest draw group. Score, weights and cap, the top-up floor, one pick per match and the seed are unchanged.",
       "review": {
-        "graded_master_picks_per_group": 150,
         "change_utc": "2026-12-16T00:00:00Z",
-        "note": "The weekly price-edge report says LUCKY PLUS-LINE REVIEW DUE once the master has this many graded Asian handicap picks on plus lines and as many on other lines, counting only runs generated from change_utc on (Paul, 16 Dec 2026), with plus minus other in no-loss rate and return on the master's picks and their intervals: the master is not chosen by line group, so the two groups compare like with like. All graded master picks are shown beside them, labelled as including the picks the rule was chosen on; they never trigger the review. Nothing switches automatically."
+        "note": "Judged once since 22 Dec 2026 (one_time_reviews.py, \"lucky_lines\"): when the master has 400 graded Asian handicap picks on plus lines and 400 on other lines, counting only runs generated from change_utc on (Paul, 16 Dec 2026), the weekly price-edge report says LUCKY PLUS-LINE REVIEW DUE for four weeks, with plus minus other in lost picks on the first 400 of each and its interval: the master is not chosen by line group, so the two groups compare like with like. All graded master picks are shown beside them, labelled as including the picks the rule was chosen on; they never count. Nothing switches automatically."
       }
     },
     "lucky_set": {
@@ -115,10 +114,6 @@
       "version": "lucky-picks-v13",
       "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
       "rule": "lucky-picks-v10 with one change: no pick is left out for its price move (v10 leaves out a pick that drifted against it by tiers.safety.max_price_move_against or more). Each pick's move stays recorded (lucky_price_move_points). The tiers, the draw groups and their order, plus lines first, the home preference, the weights, the odds window, the sets, the seed and the trebles are v10's. It has no part of v11 or v12."
-    },
-    "review": {
-      "graded_picks_per_tier": 150,
-      "note": "The weekly price-edge report says LUCKY TIER REVIEW DUE once 'both agree' and 'cagey-backed' each have this many graded Lucky picks, with the difference in no-loss rate and return and their intervals. Nothing switches automatically."
     }
   }
 }

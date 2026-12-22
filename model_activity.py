@@ -13,11 +13,11 @@ already in the file is not written again (so a retried workflow attempt or a rer
     event              Release | Refit | Stale-fit warning | Rollback check | Switch change | Master fallback |
                        Comparison baseline missing | UCL live check
     model              the model or list ("C6 live fit", "research v6 (CE3n)", "new master", "UCL", ...)
-    outcome            short status; the workbook colours it (ROLLBACK TRIGGERED, ... WARNING, FAILED red; STALE FIT
+    outcome            short status; the workbook colours it (ROLLBACK TRIGGERED, FIRED, ... WARNING, FAILED red; STALE FIT
                        WARNING STARTED amber; RELEASED and PUBLISHED green)
     details            plain English
     key                what the event tracks, for "compared with the last logged state" (refit:C6, stale:CE3n,
-                       switches, rollback:v5, ucl_live_check, ...)
+                       switches, rollback:v6, ucl_live_check, ...)
     source             refit workflow | forecast run | weekly report | backfill | closing odds
     backfilled         true for events reconstructed from git history after the fact
     data               the figures behind the line (fit windows and parameters, switch states, intervals, ...)
@@ -35,10 +35,10 @@ Writers (each wrapped so that it can never break, delay or alter a forecast, a r
                      the end of the same workflow's previous run (The Odds API before any routed run, and for a
                      run with the switch off); this run's from its summary, earlier forecast runs' and the closing
                      collector's from the committed usage log (source "closing odds").
-  weekly report      performance_tracking.review: one rollback-check line per release (new master, research v5,
-                     research v6) and per competition (UCL, UEL), and the totals-line fallback's review
-                     (review:totals_line_fallback, since 30 Nov 2026), for each report week (Monday to Sunday, EAT),
-                     and a further line within the week whenever a check's status changes.
+  weekly report      performance_tracking.review: one line per review judged once (one_time_reviews.py) and for the
+                     cagey correction's own, and for the master comparison while two masters run, for each report
+                     week (Monday to Sunday, EAT), and a further line within the week whenever a status changes.
+                     Lines of checks retired on 22 Dec 2026 (rollback:v5, rollback:UCL, rollback:UEL) stay as written.
   backfill           python model_activity.py backfill: the releases, switch changes and live fits already made
                      (from git history; the refit workflow had not run yet), marked backfilled; idempotent.
 
@@ -67,7 +67,7 @@ EVENTS = (RELEASE, REFIT, STALE, ROLLBACK, SWITCH, MASTER_FALLBACK, BASELINE_MIS
 
 PUBLISHED, SKIPPED, FAILED = 'PUBLISHED', 'SKIPPED', 'FAILED'
 STALE_STARTED, STALE_ENDED = 'STALE FIT WARNING STARTED', 'STALE FIT WARNING ENDED'
-TRIGGERED, COMPETITION_WARNING = 'ROLLBACK TRIGGERED', 'CE3n COMPETITION WARNING'
+TRIGGERED = 'ROLLBACK TRIGGERED'
 FITS = {'C6': 'C6 live fit (research v5, domestic)', 'CE3n': 'CE3n live fit (research v6, UCL/UEL)'}
 SOURCE_CLOSING = 'closing odds'
 SOURCE_REFIT, SOURCE_FORECAST, SOURCE_REVIEW, SOURCE_BACKFILL = ('refit workflow', 'forecast run', 'weekly report',
@@ -1126,18 +1126,6 @@ def master_progress(rollback: Mapping) -> str:
                                         ('old master', rollback.get('old_master') or {})))
 
 
-def _research_state(figures: Mapping, minimum: tuple) -> tuple:
-    """(status shown, state compared) of a research rollback check."""
-    if figures.get('triggered'):
-        return TRIGGERED, TRIGGERED
-    if figures.get('eligible'):
-        return 'not triggered', 'not triggered'
-    if not figures.get('matches'):
-        return 'no graded matches yet', 'no graded matches yet'
-    return (f'not yet eligible ({minimum_progress(figures.get("matches"), minimum[0], figures.get("weeks"), minimum[1])})',
-            'not yet eligible')
-
-
 def rollback_checks(research: Optional[Mapping], price_edge: Optional[Mapping]) -> List[dict]:
     """Each rollback check's line content: key, model, status, state (compared for changes), details, data."""
     out = []
@@ -1161,47 +1149,6 @@ def rollback_checks(research: Optional[Mapping], price_edge: Optional[Mapping]) 
     if not research:
         return out
     import research_monitoring as rm
-    v5 = research.get('rollback') or {}
-    if v5:
-        shown, state = _research_state(v5, (rm.MIN_MATCHES, rm.MIN_WEEKS))
-        diff = v5.get('v5_minus_v4_log_loss')
-        held = rm.models_text(v5.get('models'))
-        out.append({'key': 'rollback:v5', 'model': f'{rm.V5_NAME} vs v4, domestic', 'status': shown, 'state': state,
-                    'details': (f'{v5.get("matches", 0)} graded matches over {v5.get("weeks", 0)} weeks'
-                                f'{f" ({held})" if held else ""}; v5 − v4 '
-                                f'research log loss on AH lines {"not computed yet" if diff is None else f"{diff:+.5f}"}'
-                                f', 95% interval {_interval(v5.get("interval_95"))}. Rollback if the interval is '
-                                f'entirely above zero after {rm.MIN_MATCHES} matches and {rm.MIN_WEEKS} weeks.'),
-                    'data': {k: v5.get(k) for k in ('matches', 'weeks', 'eligible', 'triggered',
-                                                     'v5_minus_v4_log_loss', 'interval_95')}})
-    ce3n = research.get('ce3n') or {}
-    if ce3n:
-        shown, state = _research_state(ce3n, (rm.CE3N_MIN_MATCHES, rm.CE3N_MIN_WEEKS))
-        diff = ce3n.get('ce3n_minus_ce_log_loss')
-        slopes = ((ce3n.get('calibration') or {}).get('slopes') or {})
-        out.append({'key': 'rollback:v6', 'model': 'research v6 (CE3n) vs CE, UCL/UEL', 'status': shown,
-                    'state': state,
-                    'details': (f'{ce3n.get("matches", 0)} graded European matches over {ce3n.get("weeks", 0)} weeks; '
-                                f'CE3n − CE research log loss on AH lines '
-                                f'{"not computed yet" if diff is None else f"{diff:+.5f}"}, 95% interval '
-                                f'{_interval(ce3n.get("interval_95"))}; calibration slopes {_slopes(slopes)}.'),
-                    'data': {**{k: ce3n.get(k) for k in ('matches', 'weeks', 'eligible', 'triggered',
-                                                          'ce3n_minus_ce_log_loss', 'interval_95')},
-                             'slopes': slopes}})
-        for code, part in sorted((ce3n.get('by_competition') or {}).items()):
-            d = part.get('ce3n_minus_ce_log_loss')
-            sl = (part.get('calibration') or {}).get('slopes') or {}
-            warn = bool(part.get('warning'))
-            out.append({'key': f'rollback:{code}', 'model': f'CE3n vs CE, {code} only',
-                        'status': f'{COMPETITION_WARNING} ({code})' if warn else 'no competition warning',
-                        'state': COMPETITION_WARNING if warn else 'no warning',
-                        'details': (f'{part.get("matches", 0)} graded {code} matches over {part.get("weeks", 0)} weeks; '
-                                    f'CE3n − CE {"not computed yet" if d is None else f"{d:+.5f}"}, 95% interval '
-                                    f'{_interval(part.get("interval_95"))}; calibration slopes {_slopes(sl)}.'
-                                    + (' The interval is entirely above zero before the pooled trigger is eligible: '
-                                       'a warning, not a rollback.' if warn else '')),
-                        'data': {'matches': part.get('matches'), 'weeks': part.get('weeks'), 'difference': d,
-                                 'interval_95': part.get('interval_95'), 'warning': warn, 'slopes': sl}})
     cagey = research.get('cagey') or {}
     if cagey:
         judged = cagey.get('review')  # D_pow2's one review (Paul, 22 Dec 2026); before it, only "under review"
@@ -1228,38 +1175,27 @@ def rollback_checks(research: Optional[Mapping], price_edge: Optional[Mapping]) 
     return out
 
 
-def totals_fallback_check(price_edge: Optional[Mapping]) -> Optional[dict]:
-    """The totals-line fallback's review line (price_edge_tracking.totals_line_review), once the review exists."""
-    review = (price_edge or {}).get('totals_line_fallback_review') or {}
-    if not review:
-        return None
-    main = (review.get('pooled') or {}).get('main line') or {}
-    gap = main.get('hit_minus_predicted') or {}
-    need = review.get('review_after_graded_picks')
-    status = str(review.get('status') or 'not recorded')
-    shown = ('SWITCH OFF RECOMMENDED' if review.get('switch_off') else
-             f'waiting ({main.get("n", 0)} of {need} graded fallback picks)' if status == 'WAITING' else status)
-    hit, predicted = main.get('no_loss_hit_rate'), main.get('cagey_no_loss_predicted')
-    interval = [gap.get('low95'), gap.get('high95')]
-    return {'key': 'review:totals_line_fallback', 'model': 'cagey fit: totals-line fallback', 'status': shown,
-            'state': status,
-            'details': (f'{main.get("n", 0)} graded picks fitted on the main totals line over {main.get("weeks", 0)} '
-                        f'weeks: no-loss hit rate {"n/a" if hit is None else f"{hit:.1%}"} against the cagey '
-                        f'prediction {"n/a" if predicted is None else f"{predicted:.1%}"}, 95% interval of hit minus '
-                        f'predicted {_interval(interval, pct=True)}. Reviewed at {need} graded fallback picks; '
-                        'switch off recommended when that interval is entirely below zero (Paul decides).'),
-            'data': {'graded_fallback_picks': main.get('n'), 'weeks': main.get('weeks'), 'no_loss_hit_rate': hit,
-                     'cagey_no_loss_predicted': predicted, 'hit_minus_predicted': gap.get('mean'),
-                     'interval_95': interval, 'switch_off': bool(review.get('switch_off'))}}
+# The activity log's keys of the reviews judged once; the European and the goals line ones carry on their earlier lines.
+REVIEW_KEYS = {'european': 'rollback:v6', 'stand_in': 'review:totals_line_fallback'}
 
 
-def _slopes(slopes: Mapping) -> str:
-    parts = []
-    for name in ('CE3n', 'CE'):
-        s = slopes.get(name) or {}
-        shown = [f'{side} {float(s[side]):.2f}' for side in ('home', 'away') if s.get(side) is not None]
-        parts.append(f'{name} {" / ".join(shown) if shown else "not computed yet"}')
-    return '; '.join(parts)
+def one_time_checks(price_edge: Optional[Mapping]) -> List[dict]:
+    """The lines of the reviews judged once (one_time_reviews.py): progress until the verdict, then the verdict."""
+    import one_time_reviews as otr
+    reviews = ((price_edge or {}).get(otr.KEY) or {}).get('reviews') or {}
+    out = []
+    for item in otr.REVIEWS:
+        found = reviews.get(item.key)
+        if not found:
+            continue
+        verdict = found.get('verdict')
+        state = ('collecting' if found['live'] else 'stopped') if not verdict else 'FIRED' if verdict['fired'] else 'judged, kept'
+        out.append({'key': REVIEW_KEYS.get(item.key, f'review:{item.key}'), 'model': item.name,
+                    'status': f"{state} ({otr.verdict_text(item, verdict) if verdict else otr.so_far(item, found)})",
+                    'state': state, 'details': f'Judged once, at {otr.size_text(item)}: {item.question}. Paul decides; the '
+                                               f'setting is {item.setting}.',
+                    'data': found})
+    return out
 
 
 def review_events(log: Sequence[Mapping], research: Optional[Mapping], price_edge: Optional[Mapping],
@@ -1268,9 +1204,7 @@ def review_events(log: Sequence[Mapping], research: Optional[Mapping], price_edg
     when = utc_time(when)
     week = report_week(when)
     out = []
-    checks = rollback_checks(research, price_edge)
-    fallback = totals_fallback_check(price_edge)
-    for check in checks + ([fallback] if fallback else []):
+    for check in rollback_checks(research, price_edge) + one_time_checks(price_edge):
         previous = last(log, check['key'])
         same_week = previous is not None and report_week(previous['recorded_at_utc']) == week
         if same_week and previous.get('data', {}).get('state') == check['state']:
@@ -1283,7 +1217,7 @@ def review_events(log: Sequence[Mapping], research: Optional[Mapping], price_edg
 
 def record_review(root: Path | str, research: Optional[Mapping], price_edge: Optional[Mapping],
                   when: Any = None) -> List[dict]:
-    """Append the review's rollback-check lines to root/model_activity (never raises)."""
+    """Append the review's lines to root/model_activity (never raises)."""
     import warnings
     path = Path(root) / RELATIVE
     try:

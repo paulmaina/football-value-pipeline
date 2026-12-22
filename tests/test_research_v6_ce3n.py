@@ -276,42 +276,35 @@ def v6_snapshot(kickoff, home, away, rates=(1.6, 1.1)):
 
 
 class MonitoringTest(unittest.TestCase):
-    def test_trigger_needs_150_matches_3_weeks_and_a_clear_interval(self):
+    def test_the_figures_carry_a_standard_error_and_no_status(self):
+        """Figures only until the season's last final (one_time_reviews.py, "european"), however clear they look."""
         weeks = [f'2026-W{w:02d}' for w in range(47, 51)]
-
-        def scores(n, worse):
-            rows = []
-            for i in range(n):
-                week = weeks[i % len(weeks)]
-                base = .6 + .01 * (i % 7)
-                rows += [{'fixture_key': str(i), 'league': 'UCL', 'week': week, 'phase': 'live', 'group': 'Asian handicap',
-                          'candidate': 'CE', 'log_loss': base, 'offers': 2},
-                         {'fixture_key': str(i), 'league': 'UCL', 'week': week, 'phase': 'live', 'group': 'Asian handicap',
-                          'candidate': 'CE3n', 'log_loss': base + worse + .001 * ((i * 7) % 5 - 2), 'offers': 2}]
-            return pd.DataFrame(rows)
-
-        def check(frame):
-            with patch.object(rm, 'latest_v5_forecasts', return_value={}), \
-                    patch.object(eh, 'match_scores', return_value=frame):
-                return rm.ce3n_rollback_check([], [], REPO)
-        fired = check(scores(160, .02))
-        self.assertTrue(fired['eligible'] and fired['triggered'])
-        self.assertGreater(fired['interval_95'][0], 0)
-        self.assertFalse(check(scores(140, .02))['triggered'])  # below 150 matches
-        self.assertFalse(check(scores(160, -.02))['triggered'])  # CE3n better
-        quiet_v5 = {'rule': 'r', 'matches': 0, 'weeks': 0, 'eligible': False, 'triggered': False,
-                    'v5_minus_v4_log_loss': None, 'interval_95': None, 'log_loss': {}, 'coverage': {}}
+        rows = []
+        for i in range(160):
+            base = .6 + .01 * (i % 7)
+            ident = {'fixture_key': str(i), 'league': 'UCL', 'week': weeks[i % len(weeks)], 'phase': 'live',
+                     'group': 'Asian handicap', 'offers': 2}
+            rows += [{**ident, 'candidate': 'CE', 'log_loss': base},
+                     {**ident, 'candidate': 'CE3n', 'log_loss': base + .02 + .001 * ((i * 7) % 5 - 2)}]
+        with patch.object(rm, 'latest_v5_forecasts', return_value={}), \
+                patch.object(eh, 'match_scores', return_value=pd.DataFrame(rows)):
+            out = rm.ce3n_check([], [], REPO)
+        self.assertEqual((out['matches'], out['weeks']), (160, 4))
+        self.assertGreater(out['interval_95'][0], 0)
+        gaps = pd.Series([.02 + .001 * ((i * 7) % 5 - 2) for i in range(160)])
+        week = pd.Series([i % 4 for i in range(160)])
+        left = (gaps - gaps.mean()).groupby(week).sum()
+        self.assertAlmostEqual(out['standard_error'], ((left ** 2).sum() * 4 / 3) ** .5 / 160, places=12)
+        for key in ('eligible', 'triggered', 'warning'):
+            self.assertNotIn(key, out)
         favourites = {'all': {'fixtures': 0, 'picks': 0, 'graded': 0, 'v5_predicted_home_win': None,
                               'v4_predicted_home_win': None, 'actual_home_win': None}, 'by_league': {}, 'fixtures': []}
-        lines = rm.markdown({'rollback': quiet_v5, 'home_favourites': favourites, 'ce3n': fired})
-        self.assertIn(rm.TRIGGERED, lines[0])
-        self.assertIn('research v6 (CE3n', lines[0])
-        self.assertEqual(rm.banner({'rollback': quiet_v5, 'ce3n': fired}), lines[:2])
-        text = '\n'.join(rm.markdown({'rollback': quiet_v5, 'home_favourites': favourites,
-                                      'ce3n': check(scores(140, .02))}))
-        self.assertIn('## Research v6 (CE3n, UCL/UEL) rollback check', text)
-        self.assertIn('not yet eligible', text)
+        self.assertEqual(rm.banner({'ce3n': out}), [])
+        text = '\n'.join(rm.markdown({'home_favourites': favourites, 'ce3n': out}))
+        self.assertIn('## Research v6 (CE3n, UCL/UEL) against CE', text)
+        self.assertIn('| 160 | 4 | +0.02000 |', text)
         self.assertIn('unvalidated view', text)
+        self.assertNotIn(rm.TRIGGERED, text)
 
     def test_grids_rebuild_from_the_frozen_inputs_and_slopes_are_reported(self):
         home, away = clubs()
@@ -331,36 +324,11 @@ class MonitoringTest(unittest.TestCase):
                    side_effect=lambda row, recs: (lookup[row['kickoff_utc']], 'MATCHED')), \
                 patch.object(eh, 'usable_results', side_effect=lambda recs, *a, **k: list(recs)), \
                 patch.object(eh, 'scoped_offers', return_value=[]):
-            out = rm.ce3n_rollback_check(snapshots, records, REPO)
-        self.assertEqual(out['matches'], 0)  # no in-scope offers: nothing scored, never triggered
-        self.assertFalse(out['triggered'])
+            out = rm.ce3n_check(snapshots, records, REPO)
+        self.assertEqual((out['matches'], out['standard_error']), (0, None))  # no in-scope offers: nothing scored
         self.assertEqual(out['calibration']['graded_matches'], 5)
         self.assertEqual(out['calibration']['domestic_used'], 5)
         self.assertEqual(set(out['calibration']['slopes']), {'CE3n', 'CE'})
-
-    def test_report_puts_the_v6_banner_at_the_top(self):
-        import performance_tracking as pt
-        quiet_v5 = {'rule': 'r', 'matches': 0, 'weeks': 0, 'eligible': False, 'triggered': False,
-                    'v5_minus_v4_log_loss': None, 'interval_95': None, 'log_loss': {}, 'coverage': {}}
-        fired = {'rule': 'r', 'matches': 160, 'weeks': 4, 'eligible': True, 'triggered': True,
-                 'ce3n_minus_ce_log_loss': .02, 'interval_95': [.01, .03], 'log_loss': {}, 'coverage': {},
-                 'calibration': {'graded_matches': 160, 'domestic_used': 100, 'slopes': {
-                     'CE3n': {'home': .95, 'away': 1.0}, 'CE': {'home': .8, 'away': .9}}, 'note': ''}}
-        check = {'version': rm.VERSION, 'rollback': quiet_v5, 'ce3n': fired,
-                 'home_favourites': {'all': {'fixtures': 0, 'picks': 0, 'graded': 0, 'v5_predicted_home_win': None,
-                                             'v4_predicted_home_win': None, 'actual_home_win': None},
-                                     'by_league': {}, 'fixtures': []}}
-        row = {k: '' for k in pt.SHORTLIST_COLUMNS}
-        row.update(week='2026-W47', selection_tier='STRICT', market='Home win', league='EPL', fixture_key='k',
-                   status='WON', home_team='A', away_team='B', snapshot_commit='c' * 12)
-        with tempfile.TemporaryDirectory() as tmp, patch('performance_excel.write_workbook'):
-            pt.report(Path(tmp), [row], [], {}, research_check=check)
-            readme = (Path(tmp) / 'performance' / 'README.md').read_text(encoding='utf-8')
-            weekly = (Path(tmp) / 'performance' / 'weekly' / '2026-W47.md').read_text(encoding='utf-8')
-        for text in (readme, weekly):
-            self.assertTrue(text.startswith('> **' + rm.TRIGGERED + '**: research v6'))
-            self.assertIn('| CE3n | 0.95 | 1.00 |', text)
-        self.assertEqual(readme.count(rm.TRIGGERED + '**'), 1)
 
 
 def switch_config(directory, domestic='v5', european='v6'):
@@ -430,8 +398,6 @@ class LiveSwitchTest(unittest.TestCase):
             self.assertNotIn('C', gaps)
             for k, v in frozen['margin_distribution'].items():
                 self.assertAlmostEqual(json.loads(margins(matrices['C']))[k], v, places=15)
-            g5, _ = rm.version_grids(frozen)
-            self.assertEqual(json.loads(margins(g5)), frozen['margin_distribution'])
             # UCL/UEL stay v6 under this switch.
             home, away = clubs()
             europe, evidence_e = european_row(home, away)
@@ -443,53 +409,33 @@ class LiveSwitchTest(unittest.TestCase):
             with patch.object(tr, 'RESEARCH_CONFIG', path), self.assertRaises(ValueError):
                 tr.configured_live()
 
-    def test_banners_name_the_switch(self):
-        fired = {'triggered': True, 'matches': 160, 'weeks': 4}
-        lines = rm.banner({'rollback': fired, 'ce3n': fired})
-        self.assertIn('research_config.json live.domestic to "v4"', lines[0])
-        self.assertIn('research_config.json live.european to "v4"', lines[2])
-        self.assertNotIn('revert', ' '.join(lines).lower())
-
 
 class PerCompetitionTest(unittest.TestCase):
     def check(self, results):
-        """results: {'pooled'|'UCL'|'UEL': _trigger result}."""
+        """results: {'pooled'|'UCL'|'UEL': _compare result}."""
         out = [{'league': rm.CE3N_COMPETITIONS['UCL']}, {'league': rm.CE3N_COMPETITIONS['UEL']}]
 
-        def trigger(rows, *args):
+        def compare(rows, *args):
             leagues = {r['league'] for r in rows}
             key = 'pooled' if len(leagues) > 1 else next(c for c, l in rm.CE3N_COMPETITIONS.items() if l in leagues)
             return results[key]
-        with patch.object(rm, '_scored', return_value=(out, {}, Counter())), patch.object(rm, '_trigger', side_effect=trigger):
-            return rm.ce3n_rollback_check([], [], REPO)
+        with patch.object(rm, '_scored', return_value=(out, {}, Counter())), patch.object(rm, '_compare', side_effect=compare):
+            return rm.ce3n_check([], [], REPO)
 
-    def result(self, matches, interval, eligible=False, triggered=False):
-        return {'matches': matches, 'weeks': 4, 'eligible': eligible, 'triggered': triggered,
-                'difference': None if interval is None else sum(interval) / 2, 'interval_95': interval, 'log_loss': {}}
+    def result(self, matches, interval):
+        return {'matches': matches, 'weeks': 4, 'difference': sum(interval) / 2, 'interval_95': interval,
+                'standard_error': .01, 'log_loss': {}}
 
-    def test_competition_warning_before_the_pooled_trigger_is_eligible(self):
+    def test_each_competition_has_figures_and_no_warning(self):
+        """The one-competition warning was removed on 22 Dec 2026: one competition alone is too few matches to judge."""
         out = self.check({'pooled': self.result(90, [-.01, .02]), 'UCL': self.result(50, [.005, .03]),
                           'UEL': self.result(40, [-.02, .01])})
-        self.assertTrue(out['by_competition']['UCL']['warning'])
-        self.assertFalse(out['by_competition']['UEL']['warning'])
-        self.assertFalse(out['triggered'])
-        check = {'rollback': {'triggered': False}, 'ce3n': out}
-        lines = rm.banner(check)
-        self.assertIn(rm.CE3N_WARNING + ' (UCL)', lines[0])
-        self.assertNotIn(rm.TRIGGERED, ' '.join(lines))
-        favourites = {'all': {'fixtures': 0, 'picks': 0, 'graded': 0, 'v5_predicted_home_win': None,
-                              'v4_predicted_home_win': None, 'actual_home_win': None}, 'by_league': {}, 'fixtures': []}
-        quiet_v5 = {'rule': 'r', 'matches': 0, 'weeks': 0, 'eligible': False, 'triggered': False,
-                    'v5_minus_v4_log_loss': None, 'interval_95': None, 'log_loss': {}, 'coverage': {}}
-        text = '\n'.join(rm.markdown({'rollback': quiet_v5, 'home_favourites': favourites, 'ce3n': out}))
+        self.assertNotIn('warning', out['by_competition']['UCL'])
+        self.assertEqual(rm.banner({'ce3n': out}), [])
+        text = '\n'.join(rm.ce3n_markdown(out))
         self.assertIn('| UCL | 50 | 4 |', text)
         self.assertIn('| UEL | 40 | 4 |', text)
-
-    def test_no_competition_warning_once_the_pooled_trigger_is_eligible(self):
-        out = self.check({'pooled': self.result(160, [-.01, .02], eligible=True), 'UCL': self.result(90, [.005, .03]),
-                          'UEL': self.result(70, [-.02, .01])})
-        self.assertFalse(out['by_competition']['UCL']['warning'])
-        self.assertEqual(rm.banner({'rollback': {'triggered': False}, 'ce3n': out}), [])
+        self.assertNotIn('WARNING', text)
 
 
 class UclLiveCheckTest(unittest.TestCase):

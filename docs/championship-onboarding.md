@@ -196,9 +196,9 @@ slope on the gate's matches is 0.733 with 9 bands off (`evaluation/research_cali
   league.
 - Monitoring, report only: the weekly price-edge report has a Championship section (`championship_review.py`):
   graded cagey, research and master picks, no-loss hit rate against predicted and flat-stake return at the recorded
-  Pinnacle price, beside every other league combined. Once 50 Championship master picks are graded it says
-  CHAMPIONSHIP REVIEW DUE at the top (`championship_config.json` `review`). Nothing switches automatically; taking it
-  out again is setting `shortlists` to "excluded".
+  Pinnacle price, beside every other league combined. Whether to keep it in is judged once (`one_time_reviews.py`,
+  since 22 Dec 2026): at 200 graded Championship master picks and 12 weeks, about the start of May 2027. Nothing
+  switches automatically; taking it out again is setting `shortlists` to "excluded".
 
 ## 6. Outputs
 

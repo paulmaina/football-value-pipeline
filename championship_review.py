@@ -4,37 +4,23 @@ The Championship joined the cagey tier, the research (value) shortlist, the mast
 direct release after failing its own gate (championship_config.json `release`; docs/plan.md, Decisions, "Championship
 included (14 Dec 2026)"). Each week this module puts its graded picks beside the other leagues' combined figures for
 the three lists: graded picks, the no-loss hit rate (won, half won or refunded) against the mean predicted no-loss
-the list chose them by, and the flat-stake return per bet at the recorded Pinnacle price. Once the Championship has
-`review_after_master_picks` graded master picks (championship_config.json `review`), the report says
-CHAMPIONSHIP REVIEW DUE at the top. Nothing reads it to decide and nothing switches automatically: whether the league
-stays in the lists is Paul's decision.
+the list chose them by, and the flat-stake return per bet at the recorded Pinnacle price. Figures only: whether the
+league stays is judged once, by one_time_reviews.py ("championship"), on the master's picks. Nothing reads it to decide
+and nothing switches automatically.
 """
 from __future__ import annotations
 
-import json
-from pathlib import Path
-from typing import List, Mapping, Optional
+from typing import List, Mapping
 
 import pandas as pd
 
-CONFIG = Path(__file__).with_name('championship_config.json')
 LEAGUE = 'Championship'
-REVIEW_DUE = 'CHAMPIONSHIP REVIEW DUE'
 NO_LOSS_STATUSES = ('WON', 'HALF_WON', 'REFUNDED')
 # The probability each list chose its picks by: the research list its research no-loss (C6S2 where recorded; the
 # list's own no-loss column otherwise), the cagey tier its own no-loss (cagey row labels), the master the no-loss it
 # ranked by.
 PREDICTED = {'cagey tier': ('p_no_loss',), 'research list': ('research_no_loss_probability', 'p_no_loss'),
              'master': ('ranking_no_loss_probability',)}
-
-
-def settings(path: Optional[Path] = None) -> dict:
-    data = json.loads(Path(path or CONFIG).read_text(encoding='utf-8'))
-    review = data.get('review') or {}
-    threshold = review.get('review_after_master_picks')
-    if type(threshold) is not int or threshold < 1:
-        raise ValueError('championship_config.json review.review_after_master_picks must be a positive integer')
-    return {'league': data['league'], 'review_after_master_picks': threshold}
 
 
 def predicted(frame: pd.DataFrame, columns) -> pd.Series:
@@ -64,21 +50,14 @@ def figures(frame: pd.DataFrame, columns) -> dict:
             'return_per_bet': float(profit.loc[settled.index].mean())}
 
 
-def review(lists: Mapping[str, pd.DataFrame], path: Optional[Path] = None) -> dict:
+def review(lists: Mapping[str, pd.DataFrame]) -> dict:
     """Per list (cagey tier, research list, master): the Championship and every other league combined."""
-    config = settings(path)
-    league = config['league']
-    out = {'league': league, 'review_after_master_picks': config['review_after_master_picks'], 'lists': {}}
+    out = {'league': LEAGUE, 'lists': {}}
     for name, frame in lists.items():
-        own = frame.loc[frame['league'].eq(league)] if len(frame) and 'league' in frame else frame.iloc[0:0]
-        rest = frame.loc[~frame['league'].eq(league)] if len(frame) and 'league' in frame else frame
+        own = frame.loc[frame['league'].eq(LEAGUE)] if len(frame) and 'league' in frame else frame.iloc[0:0]
+        rest = frame.loc[~frame['league'].eq(LEAGUE)] if len(frame) and 'league' in frame else frame
         out['lists'][name] = {'championship': figures(own, PREDICTED[name]),
                               'other_leagues': figures(rest, PREDICTED[name])}
-    master = out['lists'].get('master', {}).get('championship', {}).get('graded', 0)
-    out['master_graded'] = master
-    out['due'] = bool(master >= config['review_after_master_picks'])
-    out['message'] = (f"{master} graded {league} master picks (review at {config['review_after_master_picks']}): "
-                      'whether the league stays in the lists is Paul\'s decision; nothing switches automatically.')
     return out
 
 
@@ -93,8 +72,8 @@ def lines(summary: Mapping) -> List[str]:
     out = [f"## {info['league']} (included since 14 Dec 2026; report only)", '',
            f"The {info['league']} joined the lists on the same terms as every domestic league after failing its own "
            'gate (a direct release). Graded picks beside every other league combined; predicted is the no-loss each '
-           'list chose its picks by, return is flat stake at the recorded Pinnacle price. '
-           + (f"**{REVIEW_DUE}**: " if info['due'] else '') + info['message'], '',
+           'list chose its picks by, return is flat stake at the recorded Pinnacle price. Whether the league stays is '
+           'judged once, in "One-time reviews" above.', '',
            '| list | leagues | graded picks | no-loss hit rate | predicted no-loss | gap (points) | return per bet |',
            '|---|---|---|---|---|---|---|']
     for name, part in info['lists'].items():
@@ -105,9 +84,3 @@ def lines(summary: Mapping) -> List[str]:
             out.append(f"| {name} | {label} | {m['graded']} | {_rate(m['no_loss_rate'])} | "
                        f"{_rate(m['predicted_no_loss'])} | {gap} | {ret} |")
     return out + ['']
-
-
-def alert(summary: Mapping) -> List[str]:
-    info = summary.get('championship_review') or {}
-    return [f"> **{REVIEW_DUE}**: {info['message']}", ''] if info.get('due') else []
-

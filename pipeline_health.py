@@ -179,8 +179,7 @@ def line_history_coverage(root, clock):
     return line_history.coverage(folder, line_history.usage_records(folder), clock)
 
 
-BACKUP_WARN_CREDITS = 600   # about two forecast runs priced by The Odds API alone (docs/odds-api-credits.md)
-BACKUP_ALERT_CREDITS = 300  # about one such run
+BACKUP_ALERT_CREDITS = 300  # about one forecast run priced by The Odds API alone (docs/odds-api-credits.md)
 BACKUP_LOW = 'BACKUP ODDS CREDITS LOW'
 BACKUP_USED = 'BACKUP ODDS FEED USED'
 
@@ -188,8 +187,8 @@ BACKUP_USED = 'BACKUP ODDS FEED USED'
 def odds_backup(root, clock):
     """The Odds API, the final fallback behind the two free Pinnacle feeds (odds_provider_config.json; 20 Dec 2026):
     the latest known credits left on all keys, and the credits it spent in the 24 hours to `clock` (it is called only
-    when both free feeds failed for a request). BACKUP ODDS CREDITS LOW under BACKUP_WARN_CREDITS; `alert` (the review
-    run fails after publishing, so GitHub emails it) under BACKUP_ALERT_CREDITS or when credits were spent."""
+    when both free feeds failed for a request). A plain figure, except under BACKUP_ALERT_CREDITS or when it had to price
+    matches: then a banner, and `alert` (the review run fails after publishing, so GitHub emails it)."""
     import line_history
     records = line_history.usage_records(root/'line_history')
     known = [r for r in records if isinstance(r.get('remaining_total'), int)]
@@ -197,15 +196,14 @@ def odds_backup(root, clock):
     spent = sum(int(r.get('credits_spent') or 0) for r in records
                 if (when := utc(r.get('recorded_at_utc'))) is not None and clock - when <= timedelta(hours=24)
                 and when <= clock)
-    low = remaining is not None and remaining < BACKUP_WARN_CREDITS
-    alert = (remaining is not None and remaining < BACKUP_ALERT_CREDITS) or spent > 0
+    low = remaining is not None and remaining < BACKUP_ALERT_CREDITS
     status = BACKUP_USED if spent > 0 else BACKUP_LOW if low else 'OK'
     left = 'unknown' if remaining is None else str(remaining)
-    message = (f"{left} Odds API credits left on all keys (warning under {BACKUP_WARN_CREDITS}, email under "
-               f"{BACKUP_ALERT_CREDITS}); {spent} spent in the last 24 hours"
+    message = (f'{left} Odds API credits left on all keys (warning under {BACKUP_ALERT_CREDITS}); {spent} spent in the last '
+               '24 hours'
                + (', so both free Pinnacle feeds failed for some requests' if spent else '') + '.')
     return {'status': status, 'remaining_credits': remaining, 'spent_last_24h': spent, 'low': bool(low),
-            'alert': bool(alert), 'message': message}
+            'alert': bool(low or spent > 0), 'message': message}
 
 
 MISSED_DAYS = 7          # listed in the report
@@ -298,9 +296,26 @@ def published_files_lines(data):
                       for f in data['fastest_growing'])]
 
 
+def lost_pick_alarms_fired(root, clock):
+    """LOST PICKS ALARM (lost_pick_alarms.py; 22 Dec 2026): the alarms that fired in this very review, so each is emailed
+    once, by the review that judged its check, and never again while it stays on. Totals only."""
+    import lost_pick_alarms as lpa
+    info = (read(root/'performance'/'price_edge_v27'/'summary.json', {}) or {}).get(lpa.KEY) or {}
+    now = clock.isoformat()
+    fired = [] if info.get('reviewed_at_utc') != now else [
+        f"{a.name}: {lpa.fired_line(on)}" for a in lpa.ALARMS
+        if (on := (info['alarms'].get(a.key) or {}).get('on')) and on['judged_at_utc'] == now]
+    return {'status': lpa.BANNER if fired else 'OK', 'alert': bool(fired),
+            'message': ' '.join(fired) + ' What to do is at the top of the weekly report.' if fired else
+                       'No lost-pick alarm fired in this review.'}
+
+
 def alerts(data):
     """The health problems that fail the review run after it has published (GitHub then emails it)."""
     out = []
+    lost = data.get('lost_pick_alarms') or {}
+    if lost.get('alert'):
+        out.append(f"{lost['status']}: {lost['message']}")
     line = data.get('line_history_coverage') or {}
     if line.get('low'):
         out.append(f"{line.get('status', 'LINE HISTORY COVERAGE LOW')}: {line.get('message', '')}")
@@ -374,6 +389,7 @@ def write_report(root, metrics, clock):
     data['line_history_coverage'] = line_history_coverage(root, clock)
     data['odds_backup'] = odds_backup(root, clock)
     data['missed_matches'] = missed_matches(root, clock)
+    data['lost_pick_alarms'] = lost_pick_alarms_fired(root, clock)
     data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     data['published_files'] = published_files(root, clock, history)

@@ -38,14 +38,16 @@ class State:
     """What the trigger's own module recorded in this review."""
     counts: List[Count] = field(default_factory=list)
     firing: bool = False
-    stopped: Optional[str] = None   # when it stopped counting (UTC)
-    why: str = ''                   # why it stopped or is off, in plain words
+    due: bool = False               # firing means "judged, for Paul to read", not that anything went wrong
+    why: str = ''                   # why it is off, in plain words
     off: bool = False
+    hidden: bool = False            # nothing to watch now, so the table leaves the row out
     done: str = ''                  # a finished one-time review's outcome
-    looked_at: Optional[int] = None  # picks it could have counted, when it counts only some of them
     message: str = ''               # an alarm's own line
     note: str = ''                  # figures shown after the counts
     since: Optional[str] = None     # counting since (UTC date), when the count itself can restart
+    on: Optional[datetime] = None   # the day it is judged, when that is a date and not a pace
+    waits: str = ''                 # what it is judged with, when it has no date of its own
 
 
 @dataclass(frozen=True)
@@ -96,59 +98,60 @@ def _n(value: Any) -> int:
 
 # --- one reader per trigger ----------------------------------------------------------------------------------------
 
-def _research(entry: str, matches: str, weeks: str, what: str, once: bool = False) -> Callable[[Sources], Optional[State]]:
-    def read(src: Sources) -> Optional[State]:
-        import research_monitoring as rm
-        found = src.research.get(entry)
-        if not found:
-            return None
-        judged = found.get('review') or {}
-        return State([(what, _n(found.get('matches')), getattr(rm, matches)),
-                      ('weeks', _n(found.get('weeks')), getattr(rm, weeks))],
-                     bool(judged.get('roll_back') if once else found.get('triggered')),
-                     done=f"judged on {_day(judged['judged_at_utc'])}: kept"
-                     if judged and not judged.get('roll_back') else '')
-    return read
-
-
-def _competition(src: Sources) -> Optional[State]:
-    found = src.research.get('ce3n')
+def _correction_review(src: Sources) -> Optional[State]:
+    import research_monitoring as rm
+    found = src.research.get('cagey')
     if not found:
         return None
-    parts = found.get('by_competition') or {}
-    warned = [code for code, part in sorted(parts.items()) if part.get('warning')]
-    if found.get('eligible') and not warned:
-        return State(off=True, why='the two competitions are judged together from here')
-    return State(firing=bool(warned), message='; '.join(f"{code}: {_n(part.get('matches'))} matches"
-                                                        for code, part in sorted(parts.items())) or 'no matches yet')
+    judged = found.get('review') or {}
+    return State([('domestic matches', _n(found.get('matches')), rm.CAGEY_MIN_MATCHES),
+                  ('weeks', _n(found.get('weeks')), rm.CAGEY_MIN_WEEKS)], bool(judged.get('roll_back')),
+                 done=f"judged on {_day(judged['judged_at_utc'])}: kept"
+                 if judged and not judged.get('roll_back') else '')
 
 
-def _replayed(key: str, unit: str, counted: str, minimum: str, flag: str,
-              why: str) -> Callable[[Sources], Optional[State]]:
+def _once(key: str) -> Callable[[Sources], Optional[State]]:
+    """A review judged once (one_time_reviews.py): progress only until then, afterwards its saved verdict."""
     def read(src: Sources) -> Optional[State]:
-        import importlib
-        module, found = importlib.import_module(key), src.edge.get(key)
+        import one_time_reviews as otr
+        info = src.edge.get(otr.KEY) or {}
+        found, item = (info.get('reviews') or {}).get(key), otr.BY_KEY[key]
         if not found:
             return None
-        live = found.get('live') or {}
-        return State([(unit, _n(live.get(counted)), getattr(module, minimum)),
-                      ('weeks', _n(live.get('weeks')), module.MIN_WEEKS)], bool(found.get(flag)),
-                     stopped=(found.get('stopped') or {}).get('since_utc'), why=why)
+        verdict = found.get('verdict')
+        if verdict:
+            due = otr.lucky_due(item, found, info['reviewed_at_utc'])
+            return State(firing=otr.firing(item, found) or due, due=due, note=otr.verdict_text(item, verdict),
+                         done=f"judged on {_day(verdict['judged_at_utc'])}")
+        if not found['live']:
+            return State(off=True, why='its setting is already switched')
+        if found.get('missing'):
+            return None
+        if item.measure == otr.LINES:
+            counts = [(f'on {g} lines', found['groups'][g]['counted'], item.need) for g in otr.LINE_GROUPS]
+        else:
+            counts = [(item.unit, found['counted'], item.need)]
+            counts += [('weeks', found['weeks'], item.weeks)] if item.weeks > 1 else []
+        return State(counts, note=otr.note(item, found), on=otr.EUROPE_FROM if key == 'european' else None,
+                     waits="with the live correction's own review" if found.get('waits') else '')
     return read
 
 
-def _calibration(src: Sources) -> Optional[State]:
-    found = src.edge.get('calibration_review')
-    return found and State([('graded bets', _n(found.get('a2_graded_offers')), _n(found.get('review_offers')))],
-                           bool(found.get('a2_review_due')))
-
-
-def _stop(src: Sources) -> Optional[State]:
-    import price_edge_tracking as pet
-    if 'stop_review' not in src.edge:
-        return None
-    return State([('graded picks with a closing price', _n((src.edge.get('clv') or {}).get('n')),
-                   pet.STOP_REVIEW_MIN_PICKS)], bool(src.edge['stop_review']))
+def _prices(key: str) -> Callable[[Sources], Optional[State]]:
+    def read(src: Sources) -> Optional[State]:
+        import price_alarm
+        found = ((src.edge.get(price_alarm.KEY) or {}).get('lists') or {}).get(key)
+        if not found:
+            return None
+        if price_alarm.is_on(found):
+            return State(firing=True, message=price_alarm.fired_line(found))
+        last, need = found['last_check'], found['next_check']
+        note = f"quiet at {last['at']}: {price_alarm.check_text(last)}" if last else 'no check yet'
+        if need is None:
+            return State(message=f"{found['picks']} picks with a closing price; {note}; it counts again from 1 August")
+        return State([('picks with a closing price', found['picks'], need)], note=note,
+                     since=max(found['count_from_utc'][:10], f'{price_alarm.START:%Y-%m-%d}'))
+    return read
 
 
 def _lost_picks(key: str) -> Callable[[Sources], Optional[State]]:
@@ -165,56 +168,18 @@ def _lost_picks(key: str) -> Callable[[Sources], Optional[State]]:
     return read
 
 
-def _totals(src: Sources) -> Optional[State]:
-    found = src.edge.get('totals_line_fallback_review')
-    main = ((found or {}).get('pooled') or {}).get('main line') or {}
-    return found and State([('graded picks', _n(main.get('n')), _n(found.get('review_after_graded_picks')))],
-                           bool(found.get('switch_off')))
-
-
-def _correction(src: Sources) -> Optional[State]:
-    import price_edge_tracking as pet
-    found = src.edge.get('correction_monitoring')
-    return found and State([('graded matches', _n((found.get('fixtures') or {}).get('graded')),
-                             pet.CORRECTION_REVIEW_MIN_FIXTURES)], bool(found.get('correction_review')))
-
-
-def _groups(groups: Mapping, names: Sequence[Tuple[str, str]], need: Any) -> List[Count]:
-    return [(label, _n((groups.get(key) or {}).get('graded')), _n(need)) for key, label in names]
-
-
-def _lucky_tier(src: Sources) -> Optional[State]:
-    import lucky_picks
-    found = src.edge.get('lucky_tier_review')
-    return found and State(_groups(found.get('groups') or {}, ((lucky_picks.BOTH_AGREE, 'picks both ratings back'),
-                                                               (lucky_picks.CAGEY_BACKED, 'picks one rating backs')),
-                                   found.get('graded_picks_per_tier')), bool(found.get('due')))
-
-
-def _lucky_plus(src: Sources) -> Optional[State]:
-    found = (src.edge.get('lucky_tier_review') or {}).get('plus_lines')
-    return found and State(_groups(found.get('master_line_groups') or {}, (('plus', 'master plus lines'),
-                                                                           ('other', 'master other lines')),
-                                   found.get('graded_master_picks_per_group')), bool(found.get('due')))
-
-
-def _championship(src: Sources) -> Optional[State]:
-    found = src.edge.get('championship_review')
-    return found and State([('graded master picks', _n(found.get('master_graded')),
-                             _n(found.get('review_after_master_picks')))], bool(found.get('due')))
-
-
 def _heads_up(src: Sources) -> Optional[State]:
     found = src.edge.get('master_heads_up_review')
     return found and State([('graded master picks', _n(found.get('graded_ah_picks')),
-                             _n((found.get('bar') or {}).get('review_graded_ah_picks')))], bool(found.get('review_due')))
+                             _n((found.get('bar') or {}).get('review_graded_ah_picks')))], bool(found.get('review_due')),
+                           due=bool(found.get('review_due')))
 
 
 def _two_masters(src: Sources) -> Optional[State]:
     if not src.edge:
         return None
     if src.edge.get('live_master_list') == 'previous':
-        return State(off=True, why='only one master list runs')
+        return State(hidden=True)
     old = src.edge.get('master_rollback') or {}
     strong = src.edge.get('strong_master') or {}
     back = strong.get('rollback') or {}
@@ -252,9 +217,21 @@ def _stale(src: Sources) -> Optional[State]:
 # --- the triggers --------------------------------------------------------------------------------------------------
 
 EDGE, RM = 'price_edge_tracking', 'research_monitoring'
+
+
+def _judged_once(key: str, since: str) -> 'Trigger':
+    """The row of one of one_time_reviews.REVIEWS."""
+    import one_time_reviews as otr
+    item = otr.BY_KEY[key]
+    raised = 'one_time_reviews: ' + (otr.LUCKY_BANNER if item.measure == otr.LINES else otr.BANNER)
+    return Trigger(item.name, item.question, ONCE, item.switch, item.setting, (raised,), _once(key), since)
+
+
+PRICES = (ALARM, 'check how old the quotes are and how long before kickoff you bet; ' + NOTHING, NOTHING,
+          ('price_alarm: PRICE ALARM', 'price_alarm: ALARM ON'))
 LOST = ('stop betting or halve your stakes, then follow the steps at the top of the weekly report',
         'cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml',
-        ('lost_pick_alarms: LOST PICKS ALARM', 'lost_pick_alarms: ALARM ON'))
+        ('lost_pick_alarms: LOST PICKS ALARM', 'lost_pick_alarms: ALARM ON', 'pipeline_health.lost_pick_alarms_fired alert'))
 TRIGGERS: Tuple[Trigger, ...] = (
     Trigger('Lost picks, master', 'whether the master loses more picks than its ratings predict, at every 100 graded '
             'picks', ALARM, *LOST, _lost_picks('master')),
@@ -262,67 +239,22 @@ TRIGGERS: Tuple[Trigger, ...] = (
             'picks', ALARM, *LOST, _lost_picks('lucky')),
     Trigger('Lost picks, cagey list', 'whether the cagey list loses more picks than its ratings predict: its last 500, at '
             'every 250 graded picks', ALARM, *LOST, _lost_picks('cagey')),
-    Trigger('Value list closing prices', 'whether the value list\'s prices end up below Pinnacle\'s closing price once '
-            'Pinnacle\'s margin is taken out', REPEAT, 'look at the value list before relying on it; ' + NOTHING, NOTHING,
-            (f'{EDGE}: STOP REVIEW', f'{EDGE}.review stop_review'), _stop),
+    Trigger('Prices taken, value list', "whether the value list's prices end up below Pinnacle's closing prices, at 300, 600 "
+            'and 1,200 graded picks', *PRICES, _prices('value')),
+    Trigger('Prices taken, cagey list', "whether the cagey list's prices end up below Pinnacle's closing prices, at 300, 600 "
+            'and 1,200 graded picks', *PRICES, _prices('cagey')),
     Trigger('Goal-margin correction, one review', 'whether the live goal-margin correction (domestic leagues) prices '
             'Asian handicaps worse than the one before it', ONCE, 'go back to the correction before it',
             'cagey_correction_config.json cagey_correction_live.domestic "D"',
             (f'{RM}: ROLLBACK TRIGGERED', f'{RM}._trigger triggered', f'{RM}.cagey_review roll_back',
              f'{RM}.cagey_rollback_check triggered'),
-            _research('cagey', 'CAGEY_MIN_MATCHES', 'CAGEY_MIN_WEEKS', 'domestic matches', once=True), '2026-11-17'),
-    Trigger('Goal-margin correction, against none', 'whether the correction predicts wins by two or more goals worse '
-            'than no correction', REPEAT, 'turn the correction off', 'cagey_correction_config.json '
-            'cagey_correction_enabled false', (f'{EDGE}: CORRECTION REVIEW', f'{EDGE}.monitoring_summary correction_review'),
-            _correction, '2026-11-03'),
-    Trigger('Goals line stand-in', 'whether picks priced without Pinnacle\'s 2.5 goals line avoid a loss less often than '
-            'predicted', REPEAT, 'turn the stand-in off, so matches without a 2.5 line go unpriced',
-            'cagey_correction_config.json totals_line_fallback false',
-            (f'{EDGE}: TOTALS FALLBACK REVIEW', f'{EDGE}: SWITCH OFF RECOMMENDED',
-             f'{EDGE}.totals_line_review switch_off', f'{EDGE}.totals_line_review review_after_graded_picks',
-             'model_activity: SWITCH OFF RECOMMENDED', 'model_activity.totals_fallback_check switch_off'), _totals, '2026-11-30'),
-    Trigger('Domestic research model', 'whether the domestic research models since 14 Nov 2026, taken together, price '
-            'Asian handicaps worse than the older one', REPEAT, 'go back to the older research model',
-            'research_config.json live.domestic "v4"',
-            (f'{RM}: ROLLBACK TRIGGERED', f'{RM}.rollback_check triggered'),
-            _research('rollback', 'MIN_MATCHES', 'MIN_WEEKS', 'domestic matches'), '2026-11-14'),
-    Trigger('Domestic research no-loss ratings', 'whether today\'s research no-loss ratings match the results; it only '
-            'says "look", with no rule for what follows', ONCE, 'go back to the research model before it',
-            'research_config.json research_model.domestic "C6S2"',
-            ('calibration_review: A2 CALIBRATION REVIEW DUE', 'calibration_review.review a2_review_due'), _calibration,
-            '2026-12-15'),
-    Trigger('The research model before today\'s', 'whether that model made the value list lose more often, or rated no-loss '
-            'less accurately, than the one before it', ONCE, 'go back to the older research no-loss',
-            'research_config.json no_loss.domestic "C6"',
-            ('research_no_loss_review: ROLLBACK TRIGGERED', 'research_no_loss_review.decide triggered'),
-            _replayed('research_no_loss_review', 'graded value picks', 'picks', 'MIN_PICKS', 'triggered',
-                      'a newer research model replaced it'), '2026-12-09'),
-    Trigger('Value list rule', 'whether ranking the value list by no-loss makes it lose more often than ranking by profit',
-            ONCE, 'go back to the profit rule',
-            'cagey_correction_config.json value_rule "local-research-profit-120-200-dc12-v3"',
-            ('research_rule_review: SWITCH BACK RECOMMENDED', 'research_rule_review.decide switch_back'),
-            _replayed('research_rule_review', 'graded matches', 'fixtures', 'MIN_MATCHES', 'switch_back',
-                      'the value list moved to a newer rule'), '2026-12-08'),
-    Trigger('European research model', 'whether the Champions League and Europa League research model prices Asian '
-            'handicaps worse than the one before it', REPEAT, 'go back to the older European model',
-            'research_config.json live.european "v4"',
-            (f'{RM}: ROLLBACK TRIGGERED', f'{RM}.ce3n_rollback_check triggered'),
-            _research('ce3n', 'CE3N_MIN_MATCHES', 'CE3N_MIN_WEEKS', 'European matches'), '2026-11-14'),
-    Trigger('European research model, one competition', 'an early sign that the European model is worse in the Champions '
-            'League or the Europa League alone', ALARM, 'look at the row above; ' + NOTHING, NOTHING,
-            (f'{RM}: CE3n COMPETITION WARNING', 'model_activity: CE3n COMPETITION WARNING',
-             'performance_report_technical: CE3n COMPETITION WARNING'), _competition),
-    Trigger('Lucky_Picks plus lines first', 'whether plus lines really lose less often than other lines, on the master\'s '
-            'picks', ONCE, 'your choice: nothing says Lucky_Picks should change', 'lucky_picks_config.json tiers.line_order',
-            ('lucky_review: LUCKY PLUS-LINE REVIEW DUE', 'lucky_review.plus_review due'), _lucky_plus, '2026-12-16'),
-    Trigger('Lucky_Picks groups', 'whether picks both ratings back lose less often than picks one rating backs', ONCE,
-            'your choice: nothing says Lucky_Picks should change', 'lucky_picks_config.json tiers',
-            ('lucky_review: LUCKY TIER REVIEW DUE', 'lucky_review.review due'), _lucky_tier, '2026-12-15'),
-    Trigger('Championship', 'whether the Championship\'s picks avoid a loss as often as the other leagues\'', ONCE,
-            'take the Championship out of the lists', 'championship_config.json shortlists "excluded"',
-            ('championship_review: CHAMPIONSHIP REVIEW DUE', 'championship_review.review due',
-             'championship_review.review review_after_master_picks', 'championship_review.settings review_after_master_picks'),
-            _championship, '2026-12-14'),
+            _correction_review, '2026-11-17'),
+    _judged_once('correction_none', '2026-11-03'),
+    _judged_once('stand_in', '2026-11-30'),
+    _judged_once('research', '2026-12-15'),
+    _judged_once('european', '2026-11-14'),
+    _judged_once('lucky_lines', '2026-12-16'),
+    _judged_once('championship', '2026-12-14'),
     Trigger('Heads-up facts', 'whether a Heads-up warning goes with more losses than the rating predicts', ONCE,
             'nothing yet: a fact that passes may only be proposed as a rule', NOTHING,
             ('master_heads_up: HEADS-UP REVIEW DUE', 'master_heads_up.review review_due',
@@ -385,20 +317,18 @@ def _finish(trigger: Trigger, state: State, now: Optional[datetime]) -> Tuple[st
     """(can it still finish?, when)"""
     if state.off:
         return f'off: {state.why}', '—'
-    if state.stopped:
-        return f'no: {state.why}, so nothing new counts', '—'
     if state.done:
         return 'finished', state.done
     if trigger.kind == ALARM:
         when = expected(state.counts, state.since, now) if state.counts else None
         return 'an alarm: it has no end', (f'next check about {_day(when)}' if when else
                                            'next check: too early to say' if state.counts else '—')
+    if state.waits or (state.on and (now is None or now < state.on)):
+        return 'yes', state.waits or f'about {_day(state.on)}'
     open_ = [c for c in state.counts if c[1] < c[2]]
     if not open_:
         return (('ready now', 'now') if trigger.kind == ONCE else
                 ('no end: checked again at every report', '—'))
-    if state.looked_at and all(n == 0 for _, n, _ in open_):
-        return f'not so far: none of the {state.looked_at} graded picks it looked at counted', 'no date'
     start = _utc(f'{trigger.since}T00:00:00+00:00') if trigger.since else None
     if any(n == 0 for _, n, _ in open_) and start and now and (now - start).days >= QUIET_DAYS:
         return f'not so far: nothing has counted in {(now - start).days} days', 'no date'
@@ -411,29 +341,26 @@ def _finish(trigger: Trigger, state: State, now: Optional[datetime]) -> Tuple[st
 def _progress(state: State) -> str:
     text = ', '.join(f'{n} of {need} {label}' if n < need else f'{n} {label} ({need} needed)'
                      for label, n, need in state.counts)
-    text = '; '.join(part for part in (text, state.note) if part)
-    return ('last figures: ' + text if state.stopped and text else text) or state.message or '—'
+    return '; '.join(part for part in (text, state.note) if part) or state.message or '—'
 
 
 def _status(trigger: Trigger, state: State) -> str:
     if state.firing:
-        return DUE if trigger.kind == ONCE and any(k.endswith((' due', 'review_due')) for k in trigger.code) else FIRING
-    if state.stopped:
-        return f'stopped on {_day(state.stopped)}'
+        return DUE if state.due else FIRING
     if state.off:
         return OFF
-    if trigger.kind == ALARM or state.done or not any(n < need for _, n, need in state.counts):
-        return QUIET
-    return COLLECTING
+    return COLLECTING if trigger.kind == ONCE and not state.done else QUIET
 
 
 def rows(root: Path) -> List[dict]:
     """One dict per trigger in TRIGGERS order: COLUMNS, `setting` and `firing`. A trigger whose figures are missing
-    keeps its row and says so, so the table is always complete."""
+    keeps its row and says so, so the table is always complete; one with nothing to watch now is left out."""
     src = Sources(root)
     out = []
     for trigger in TRIGGERS:
         state = trigger.read(src)
+        if state and state.hidden:
+            continue
         if not state:
             values = (NOT_RECORDED, '—', 'unknown', '—')
         else:

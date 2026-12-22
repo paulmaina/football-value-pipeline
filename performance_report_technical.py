@@ -5,17 +5,17 @@ Every figure is read from files the review has already written:
 
   performance/clv_scoreboard/summary.json, clv_report/        closing-line value
   performance/price_edge_v27/summary.json                     rollback rule and release incidents of a compared master
-  performance/research_v5_monitoring.json                     research v5 vs v4 rollback, CE3n vs CE, home favourites
+  performance/research_v5_monitoring.json                     CE3n vs CE figures, UCL live check, home favourites
   performance/pipeline_health.json, workflow_health.json      data health and the last validation's warnings
   odds_api_usage/usage_log.jsonl                              Odds API credits and the last forecast run
   model_activity/activity_log.jsonl                           releases, refits, stale fits, switch changes, rollback
                                                               checks and master fallbacks (model_activity.py)
 
-Release status. Each monitored release's status starts from its live switch (performance_report_data.RELEASES), read
-when the workbook is built, so no section can show an outdated release status. While a release is live its status adds
-the rollback check's state, or "monitoring data not available yet" with the reason (the review has not written the
-figures, or no graded matches yet). After a rollback the date is the first archived forecast run made without the
-release, when one exists. CE3n's figures are research_monitoring's "ce3n" entry of research_v5_monitoring.json.
+Release status. Each release's status is read from its live switch (performance_report_data.RELEASES) when the workbook is
+built, so no section can show an outdated one; a compared master's adds its rollback check's state. After a rollback the
+date is the first archived forecast run made without the release, when one exists. The research models' own reviews are
+judged once (one_time_reviews.py) and are rows of the Reviews sheet; here CE3n's figures (the "ce3n" entry of
+research_v5_monitoring.json) have no status.
 
 Layout: column A names the item, column B holds every text (wide, wrapped), the rest hold figures, so the sections
 share their column widths.
@@ -92,25 +92,19 @@ def rollback_date(root: Path, key: str) -> Optional[datetime]:
     return None
 
 
-def research_minimum(key: str) -> Tuple[int, int]:
-    import research_monitoring as rm
-    matches, weeks = RELEASES[key]['minimum']
-    return int(getattr(rm, matches)), int(getattr(rm, weeks))
-
-
-def research_figures(root: Path, key: str) -> Tuple[Optional[dict], str]:
-    """(the release's monitoring figures, '') or (None, why there are none)."""
+def ce3n_figures(root: Path) -> Tuple[Optional[dict], str]:
+    """(CE3n's monitoring figures, '') or (None, why there are none)."""
     if not (Path(root) / 'performance' / MONITORING).exists():
         return None, f'the review has not written performance/{MONITORING} yet'
-    figures = load(root, MONITORING).get(RELEASES[key]['figures'])
+    figures = load(root, MONITORING).get('ce3n')
     if not isinstance(figures, dict) or not figures:
-        return None, f'performance/{MONITORING} has no "{RELEASES[key]["figures"]}" entry yet'
+        return None, f'performance/{MONITORING} has no "ce3n" entry yet'
     return figures, ''
 
 
 def release_status(root: Path, key: str, state: Optional[str] = None, missing: str = '') -> str:
-    """The release's status from its live switch: rolled back (with the date when known), or live with the rollback
-    check's state (`state` for the master), or live with why monitoring data is not available yet."""
+    """The release's status from its live switch: rolled back (with the date when known), or live; a compared master with
+    its rollback check's `state`, or with why that is not available yet (`missing`)."""
     spec = RELEASES[key]
     value, problem = switch(key)
     if value is None:
@@ -126,19 +120,7 @@ def release_status(root: Path, key: str, state: Optional[str] = None, missing: s
                 f"(performance/price_edge_v27/report.md)")
     if key == 'master':
         return f"{spec['live']} - {state}" if state else f"{spec['live']} - {NOT_AVAILABLE} ({missing})"
-    figures, why = research_figures(root, key)
-    if figures is None:
-        return f"{spec['live']} - {NOT_AVAILABLE} ({why})"
-    matches, weeks = int(figures.get('matches') or 0), int(figures.get('weeks') or 0)
-    if not matches:
-        return f"{spec['live']} - {NOT_AVAILABLE} (no graded {spec['matches']} matches under research {key} yet)"
-    if figures.get('triggered'):
-        return f"{spec['live']} - ROLLBACK TRIGGERED"
-    if figures.get('eligible'):
-        return f"{spec['live']} - not triggered"
-    need_matches, need_weeks = research_minimum(key)
-    from model_activity import minimum_progress
-    return f"{spec['live']} - not yet eligible ({minimum_progress(matches, need_matches, weeks, need_weeks)})"
+    return spec['live']
 
 
 def master_status(root: Path, rollback: dict) -> str:
@@ -194,7 +176,7 @@ def status_rules(sheet: xb.Sheet, ref: str) -> None:
         sheet.highlight(ref, 'bad', 'contains_case', text)
     sheet.highlight(ref, 'warn', 'begins', 'Rolled back')
     sheet.highlight(ref, 'good', 'contains', 'not triggered')
-    for text in ('not yet eligible', 'Waiting', NOT_AVAILABLE):
+    for text in ('Waiting', NOT_AVAILABLE):
         sheet.highlight(ref, 'warn', 'contains', text)
 
 
@@ -407,9 +389,7 @@ def competition_text(part: dict) -> str:
     diff = part.get('ce3n_minus_ce_log_loss')
     return (f"{part.get('matches', 0)} graded matches over {part.get('weeks', 0)} weeks; CE3n − CE "
             f"{'not computed yet' if xb.number(diff) is None else f'{float(diff):+.5f}'}; 95% interval "
-            f"{interval_text(part.get('interval_95'), 'log')}; calibration {slopes_text(part.get('calibration'))}"
-            + ('. WARNING: interval entirely above zero before the pooled trigger is eligible' if part.get('warning')
-               else ''))
+            f"{interval_text(part.get('interval_95'), 'log')}; calibration {slopes_text(part.get('calibration'))}")
 
 
 def ucl_check_text(check: Optional[dict]) -> str:
@@ -462,27 +442,16 @@ def _master_rollback_section(book: xb.Book, sheet: xb.Sheet, ctx, live: str, row
 
 
 def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
-    research, why = research_figures(ctx.root, 'v5')
-    from research_monitoring import models_text
-    rows = [['Status', release_status(ctx.root, 'v5')], ['Release switch', switch_text('v5')],
-            ['What v5 holds', 'every domestic research model since 14 Nov 2026 (C6, C6S2 from 9 Dec, A2 from 15 Dec), '
-                              'each match scored with the model that made its forecast; it judges none of them alone. '
-                              'Graded matches: ' + (models_text((research or {}).get('models')) or 'not counted yet')]]
-    if research is None:
-        rows.append(['Why no figures', why])
-    else:
-        rows += [['Graded matches / weeks', f"{research.get('matches', 0)} / {research.get('weeks', 0)}"],
-                 ['v5 − v4 research log loss (AH all lines)',
-                  value_or(xb.number(research.get('v5_minus_v4_log_loss')), 'not computed yet', '+.5f')],
-                 ['95% interval (weeks resampled)', interval_text(research.get('interval_95'), 'log')],
-                 ['Coverage', coverage_text(research)],
-                 ['Rule', research.get('rule') or 'not recorded']]
-    table = facts(sheet, row, 'Research v5 (C6, C6S2 and A2 together) vs v4: rollback trigger (domestic leagues)', rows)
+    judged = 'judged once, on the Reviews sheet; nothing here is a trigger'
+    table = facts(sheet, row, 'Research v5 (domestic leagues)', [
+        ['Status', release_status(ctx.root, 'v5')], ['Release switch', switch_text('v5')],
+        ['What v5 holds', 'every domestic research model since 14 Nov 2026 (C6, C6S2 from 9 Dec, A2 from 15 Dec)'],
+        ['Its review', "today's model, A2: " + judged]])
     status_rules(sheet, cell(table))
     book.define('research_v5_status', sheet, table.top + 1, 2)
 
-    ce3n, why = research_figures(ctx.root, 'v6')
-    rows = [['Status', release_status(ctx.root, 'v6')], ['Release switch', switch_text('v6')]]
+    ce3n, why = ce3n_figures(ctx.root)
+    rows = [['Status', release_status(ctx.root, 'v6')], ['Release switch', switch_text('v6')], ['Its review', judged]]
     if ce3n is None:
         rows.append(['Why no figures', why])
     else:
@@ -496,12 +465,9 @@ def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
                  ['Calibration slopes (1 = calibrated)', slopes_text(ce3n.get('calibration'))]]
         for code, part in sorted((ce3n.get('by_competition') or {}).items()):
             rows.append([code, competition_text(part)])
-        rows += [['UCL live check', ucl_check_text(ctx.research.get('ucl_live_check'))],
-                 ['Coverage', coverage_text(ce3n)],
-                 ['Rule', ce3n.get('rule') or 'not recorded']]
-    table = facts(sheet, table.bottom + 2, 'CE3n vs CE (research v6, UCL/UEL): rollback trigger', rows)
+        rows.append(['Coverage', coverage_text(ce3n)])
+    table = facts(sheet, table.bottom + 2, 'CE3n vs CE (research v6, UCL/UEL): figures', rows)
     status_rules(sheet, cell(table))
-    sheet.highlight(table.column_range('What it shows'), 'warn', 'contains_case', 'WARNING')
     book.define('ce3n_status', sheet, table.top + 1, 2)
     row = ce3n_competitions(book, sheet, ctx, table.bottom + 2)
 
@@ -520,9 +486,6 @@ def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
     return table.bottom + 3
 
 
-CE3N_WARNING = 'CE3n COMPETITION WARNING'
-
-
 NOT_ASSESSED = 'not assessed yet'
 
 
@@ -530,57 +493,24 @@ def not_assessed(reason: str) -> str:
     return f'{NOT_ASSESSED} ({reason})'
 
 
-def competition_state(ce3n: Optional[dict], why: str, code: str) -> Tuple[Optional[bool], str]:
-    """(True: warning / False: checked, none / None: not assessed, the text) for one competition's CE3n check."""
-    if ce3n is None:
-        return None, not_assessed(why)
-    part = (ce3n.get('by_competition') or {}).get(code)
-    if part is None:
-        return None, not_assessed(f'performance/{MONITORING} has no {code} figures yet')
-    if part.get('warning'):
-        return True, f'{CE3N_WARNING} ({code})'
-    if not int(part.get('matches') or 0):
-        return None, not_assessed(f'no graded {code} matches under research v6 yet')
-    if not part.get('interval_95'):
-        return None, not_assessed(f"{part.get('matches')} graded {code} matches; no interval yet (needs two weeks)")
-    return False, f"none ({part.get('matches')} graded {code} matches checked)"
-
-
-def competition_rows(ce3n: Optional[dict], why: str = '') -> List[List[Any]]:
+def competition_rows(ce3n: Optional[dict]) -> List[List[Any]]:
     """One row per competition (UCL, UEL) from research_monitoring's ce3n.by_competition (PR #178)."""
     rows = []
     parts = (ce3n or {}).get('by_competition') or {}
     for code in ('UCL', 'UEL'):
         part = parts.get(code)
-        state = competition_state(ce3n, why or 'no CE3n figures', code)[1]
         if part is None:
-            rows.append([code, state] + ['not recorded'] * 8)
+            rows.append([code] + ['not recorded'] * 8)
             continue
         slopes = (part.get('calibration') or {}).get('slopes') or {}
 
         def slope(name, side):
             return value_or(xb.number((slopes.get(name) or {}).get(side)), 'not computed')
         interval = part.get('interval_95')
-        rows.append([code, state, int(part.get('matches') or 0), int(part.get('weeks') or 0),
-                     value_or(xb.number(part.get('ce3n_minus_ce_log_loss')), 'not computed'),
-                     interval_text(interval, 'log') if interval else 'not computed',
+        rows.append([code, interval_text(interval, 'log') if interval else 'not computed', int(part.get('matches') or 0),
+                     int(part.get('weeks') or 0), value_or(xb.number(part.get('ce3n_minus_ce_log_loss')), 'not computed'),
                      slope('CE3n', 'home'), slope('CE3n', 'away'), slope('CE', 'home'), slope('CE', 'away')])
     return rows
-
-
-def competition_summary(ce3n: Optional[dict], why: str) -> Tuple[str, str]:
-    """(status, detail) over both competitions: a warning, "none" only when both were checked, else not assessed."""
-    states = {code: competition_state(ce3n, why, code) for code in ('UCL', 'UEL')}
-    detail = '; '.join(f'{code}: {text}' for code, (_, text) in states.items())
-    warned = [code for code, (flag, _) in states.items() if flag]
-    if warned:
-        return ', '.join(f'{CE3N_WARNING} ({c})' for c in warned), detail
-    if all(flag is False for flag, _ in states.values()):
-        return 'none', detail
-    if all(flag is None for flag, _ in states.values()):
-        reasons = {text for _, text in states.values()}
-        return (reasons.pop() if len(reasons) == 1 else NOT_ASSESSED), detail
-    return ' · '.join(f"{code} {'none' if flag is False else NOT_ASSESSED}" for code, (flag, _) in states.items()), detail
 
 
 def ucl_check_state(check: Optional[dict]) -> str:
@@ -613,35 +543,30 @@ def ucl_check_rows(check: Optional[dict]) -> List[List[str]]:
 
 
 def ce3n_competitions(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
-    """CE3n by competition, the competition warning and the UCL live check (PR #178); returns the next free row."""
-    ce3n, why = research_figures(ctx.root, 'v6')
+    """CE3n by competition and the UCL live check (PR #178); returns the next free row."""
+    ce3n, why = ce3n_figures(ctx.root)
     table = block(sheet, row, 'CE3n vs CE by competition (research v6): UCL and UEL',
-                  ['Competition', 'Warning', 'Graded matches', 'Weeks', 'CE3n − CE log loss', '95% interval',
-                   'CE3n home slope', 'CE3n away slope', 'CE home slope', 'CE away slope'], competition_rows(ce3n, why),
-                  ['text', 'wrap', 'int', 'int', 'signed_decimal', 'wrap', 'decimal', 'decimal', 'decimal', 'decimal'])
-    assessed_rules(sheet, table.column_range('Warning'))
-    sheet.note(table.bottom + 1, ('Log loss difference positive = CE3n worse. A competition whose interval is entirely '
-                                  'above zero before the pooled trigger is eligible gets the CE3n COMPETITION WARNING: a '
-                                  'warning, not a rollback. "none" means the check ran and found nothing; "not assessed '
-                                  'yet" means it has not run on that competition. Slopes: 1 is calibrated, below 1 too '
-                                  'sharp (reported, not a trigger).') if ce3n is not None else f'No CE3n figures: {why}.',
-               SPAN)
-    rows = [['CE3n competition warning', competition_summary(ce3n, why)[0]]]
-    rows += [['UCL live check' if k == 'Status' else f'UCL live check: {k}', v]
-             for k, v in ucl_check_rows(ctx.research.get('ucl_live_check'))]
-    table = facts(sheet, table.bottom + 3, 'CE3n competition warning and UCL live check', rows)
+                  ['Competition', '95% interval of the difference', 'Graded matches', 'Weeks', 'CE3n − CE log loss',
+                   'CE3n home slope', 'CE3n away slope', 'CE home slope', 'CE away slope'], competition_rows(ce3n),
+                  ['text', 'wrap', 'int', 'int', 'signed_decimal', 'decimal', 'decimal', 'decimal', 'decimal'])
+    sheet.note(table.bottom + 1, 'Log loss difference positive = CE3n worse. Figures only, no status: one competition '
+                                 'alone is too few matches to judge. Slopes: 1 is calibrated, below 1 too sharp.'
+               if ce3n is not None else f'No CE3n figures: {why}.', SPAN)
+    rows = [['UCL live check' if k == 'Status' else f'UCL live check: {k}', v]
+            for k, v in ucl_check_rows(ctx.research.get('ucl_live_check'))]
+    table = facts(sheet, table.bottom + 3, 'UCL live check', rows)
     assessed_rules(sheet, table.column_range('What it shows'))
-    book.define('ce3n_competition_warning', sheet, table.top + 1, 2)
-    book.define('ucl_live_check_status', sheet, table.top + 2, 2)
+    book.define('ucl_live_check_status', sheet, table.top + 1, 2)
     return table.bottom + 2
 
 
 # --- model activity ----------------------------------------------------------------------------------------------
 
 def assessed_rules(sheet: xb.Sheet, ref: str) -> None:
-    """Red: rollback triggered, competition warnings, failures; amber: stale fits, skipped refits and anything not
-    assessed yet; green: releases, published refits, passed checks and checks that found nothing."""
-    for text in ('ROLLBACK TRIGGERED', 'COMPETITION WARNING', 'FAILED', 'MISSING'):
+    """Red: reviews and rollback checks that fired, the competition warnings logged before 22 Dec 2026, failures; amber:
+    stale fits, skipped refits and anything not assessed yet; green: releases, published refits, passed checks and checks
+    that found nothing."""
+    for text in ('ROLLBACK TRIGGERED', 'COMPETITION WARNING', 'FIRED', 'FAILED', 'MISSING'):
         sheet.highlight(ref, 'bad', 'contains_case', text)
     sheet.highlight(ref, 'warn', 'contains_case', 'STALE FIT WARNING STARTED')
     sheet.highlight(ref, 'warn', 'begins', 'ACTIVE')
@@ -752,18 +677,15 @@ def activity_summary(ctx) -> List[List[str]]:
                      f"{xb.eat_text(item.get('recorded_at_utc'))}: {item.get('details')}" if item else
                      'The refit workflow logs fit days only (published, skipped or failed); none is logged yet.'])
     rows.append(['Stale-fit warning', *stale_summary(ctx)])
-    compared = live_list(ctx.root) != 'previous'
-    master = [('New master rollback status', 'rollback:master',
-               master_status(ctx.root, ctx.tracking.get('master_rollback') or {}))] if compared else []
-    for label, key, status in (*master,
-                               ('Research v5 rollback status', 'rollback:v5', release_status(ctx.root, 'v5')),
-                               ('Research v6 (CE3n) rollback status', 'rollback:v6', release_status(ctx.root, 'v6'))):
-        item = latest_activity(events, key)
-        rows.append([label, assessed_status(status),
+    if live_list(ctx.root) != 'previous':
+        item = latest_activity(events, 'rollback:master')
+        rows.append(['New master rollback status',
+                     assessed_status(master_status(ctx.root, ctx.tracking.get('master_rollback') or {})),
                      f"Last rollback check logged {xb.eat_text(item.get('recorded_at_utc'))}: {item.get('outcome')}."
                      if item else 'No rollback check logged yet.'])
-    ce3n, why = research_figures(ctx.root, 'v6')
-    rows.append(['CE3n competition warnings (UCL, UEL)', *competition_summary(ce3n, why)])
+    for label, key in (('Research v5 (domestic leagues)', 'v5'), ('Research v6 (CE3n, UCL and UEL)', 'v6')):
+        rows.append([label, assessed_status(release_status(ctx.root, key)),
+                     'Its one review is on the Reviews sheet; nothing is judged before then.'])
     rows.append(['UCL live check (research v6)', ucl_check_state(ctx.research.get('ucl_live_check')),
                  'Runs with UCL fixtures are checked until one passes.'])
     import price_edge_cagey_shortlist as v28
@@ -821,7 +743,6 @@ def technical_sheet(book: xb.Book, ctx) -> xb.Sheet:
     for name, label in (('last_c6_refit', 'Last C6 refit (research v5 live fit)'),
                         ('last_ce3n_refit', 'Last CE3n refit (research v6 live fit)'),
                         ('stale_fit_warning', 'Stale-fit warning'),
-                        ('competition_warnings', 'CE3n competition warnings (UCL, UEL)'),
                         ('ucl_live_check', 'UCL live check (research v6)'), ('switch_settings', 'Switch settings'),
                         ('last_switch_change', 'Last switch change')):
         book.define(name, sheet, items[label], 2)

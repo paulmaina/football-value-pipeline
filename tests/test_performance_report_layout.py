@@ -28,23 +28,22 @@ PICKS = ['Kickoff (EAT)', 'Match', 'League', 'On list', 'Bet', 'Line group', 'Lu
          'Predicted no-loss', 'Score', 'Result', 'Return (units)', 'Raw CLV']
 SLOPES = lambda n, home=None: {'graded_matches': n, 'domestic_used': 0, 'note': 'reported, not a trigger',
                                 'slopes': {'CE3n': {'home': home, 'away': None}, 'CE': {'home': None, 'away': None}}}
-# research_monitoring.ce3n_rollback_check's shape (PR #178)
-CE3N = {'matches': 40, 'weeks': 2, 'eligible': False, 'triggered': False, 'ce3n_minus_ce_log_loss': 0.0012,
+# research_monitoring.ce3n_check's shape
+CE3N = {'matches': 40, 'weeks': 2, 'ce3n_minus_ce_log_loss': 0.0012, 'standard_error': 0.001,
         'interval_95': [-0.001, 0.003], 'log_loss': {'CE': 0.6901, 'CE3n': 0.6913}, 'calibration': SLOPES(40, 0.93),
         'by_competition': {
             'UCL': {'matches': 24, 'weeks': 2, 'ce3n_minus_ce_log_loss': 0.0031, 'interval_95': [0.0004, 0.0060],
-                    'warning': True, 'calibration': SLOPES(24, 0.88)},
+                    'standard_error': 0.0015, 'calibration': SLOPES(24, 0.88)},
             'UEL': {'matches': 16, 'weeks': 2, 'ce3n_minus_ce_log_loss': -0.0016, 'interval_95': [-0.004, 0.001],
-                    'warning': False, 'calibration': SLOPES(16)}},
-        'coverage': {'matches_scored': 40}, 'rule': 'After at least 150 graded European matches across at least 3 '
-                                                    'weeks, roll back research v6 ...'}
-# What the review writes today (merged #178, no graded European match yet)
+                    'standard_error': 0.0013, 'calibration': SLOPES(16)}},
+        'coverage': {'matches_scored': 40}, 'rule': 'Figures only until the season ends ...'}
+# What the review writes before the first graded European match
 CE3N_EMPTY = {**CE3N, 'matches': 0, 'weeks': 0, 'ce3n_minus_ce_log_loss': None, 'interval_95': None, 'log_loss': {},
-              'calibration': SLOPES(0), 'coverage': {},
+              'standard_error': None, 'calibration': SLOPES(0), 'coverage': {},
               'by_competition': {c: {'matches': 0, 'weeks': 0, 'ce3n_minus_ce_log_loss': None, 'interval_95': None,
-                                     'warning': False, 'calibration': SLOPES(0)} for c in ('UCL', 'UEL')}}
-CE3N_SECTION = 'CE3n vs CE (research v6, UCL/UEL): rollback trigger'
-V5_SECTION = 'Research v5 (C6, C6S2 and A2 together) vs v4: rollback trigger (domestic leagues)'
+                                     'standard_error': None, 'calibration': SLOPES(0)} for c in ('UCL', 'UEL')}}
+CE3N_SECTION = 'CE3n vs CE (research v6, UCL/UEL): figures'
+V5_SECTION = 'Research v5 (domestic leagues)'
 
 
 def table(book, sheet, header_row=4):
@@ -187,11 +186,34 @@ class LayoutTests(ReportCase):
         cells = self.book['cells']['Dashboard']
         top = row_of(self.book, 'Dashboard', 'Reviews:')
         rows = {cells.get(f'A{r}'): (cells.get(f'C{r}'), cells.get(f'F{r}')) for r in range(top + 1, top + 7)}
-        self.assertEqual(rows['LUCKY PLUS-LINE'], ('30 of 150 master plus lines\n15 of 150 master other lines',
+        self.assertEqual(rows['LUCKY PLUS-LINE'], ('80 of 400 master plus lines\n41 of 400 master other lines',
                                                    '10% there'))
-        self.assertEqual(rows['LUCKY TIER'], ('12 of 150 both agree\n40 of 150 cagey-backed', '8% there'))
+        self.assertNotIn('LUCKY TIER', rows)  # figures in the weekly report only since 22 Dec 2026
         self.assertEqual(rows['HEADS-UP'], ('125 of 685 master picks', '18% there'))
-        self.assertEqual(rows['CHAMPIONSHIP'], ('51 of 50 master picks', 'DUE'))
+        self.assertEqual(rows['CHAMPIONSHIP'], ('51 of 200 master picks\n2 of 12 weeks', '16% there'))
+
+    def test_a_review_is_due_only_after_it_was_judged(self):
+        import one_time_reviews as once
+        path = self.root / 'performance' / 'price_edge_v27' / 'summary.json'
+        summary = json.loads(path.read_text(encoding='utf-8'))
+        found = summary['one_time_reviews']['reviews']
+        found['championship'].update(counted=230, weeks=13)
+        path.write_text(json.dumps(summary), encoding='utf-8')
+        states = lambda: {r['flag']: (r['due'], r['judged']) for r in data.reviews(self.root)}
+        self.assertEqual(states()['CHAMPIONSHIP'], (False, False))  # past its size, not judged by a review yet
+        verdict = {'judged_at_utc': fx.CLOCK, 'counted': 200, 'weeks': 12, 'mean': .07, 'interval_95': [.01, .13],
+                   'lost': 60, 'predicted_lost': 46.0, 'fired': True}
+        found['championship']['verdict'] = verdict
+        found['lucky_lines']['verdict'] = {**verdict, 'fired': False}
+        path.write_text(json.dumps(summary), encoding='utf-8')
+        self.assertEqual(states(), {'CHAMPIONSHIP': (True, True), 'LUCKY PLUS-LINE': (True, True),
+                                    'HEADS-UP': (False, False)})
+        found['championship']['live'] = False  # Paul switched it off
+        summary['one_time_reviews']['reviewed_at_utc'] = '2027-06-01T00:00:00+00:00'  # past the four weeks
+        path.write_text(json.dumps(summary), encoding='utf-8')
+        self.assertEqual(states(), {'CHAMPIONSHIP': (False, True), 'LUCKY PLUS-LINE': (False, True),
+                                    'HEADS-UP': (False, False)})
+        self.assertEqual(once.DUE_DAYS, 28)
 
     def test_picks_newest_first_one_row_per_bet(self):
         headers, rows = table(self.book, 'Picks & Results')
@@ -566,19 +588,17 @@ class OneMasterTests(ReportCase):
             'Live (previous master on Asian handicap lines only, the only master list; no shadow)'))
         self.assertEqual(monitoring['Master shortlist']['Release switch'], 'master_shortlist_config.json live = "previous"')
         research = monitoring[V5_SECTION]
-        self.assertEqual(research['Status'], 'Live (research v5: C6, C6S2 and A2 together) - not yet eligible (12 of 150 graded matches · '
-                                             '2 of 3 weeks)')
+        self.assertEqual(research['Status'], 'Live (research v5: C6, C6S2 and A2 together)')
         self.assertEqual(research['Release switch'], 'research_config.json live.domestic = "v5"')
-        self.assertEqual(research['v5 − v4 research log loss (AH all lines)'], '-0.00210')
+        self.assertIn('judged once, on the Reviews sheet', research['Its review'])
         self.assertEqual(self.named('research_v5_status'), research['Status'])
 
-    def test_v6_live_without_its_monitoring_entry_says_why(self):
-        status = ('Live (research v6) - monitoring data not available yet (performance/research_v5_monitoring.json '
-                  'has no "ce3n" entry yet)')
+    def test_v6_live_without_its_monitoring_entry_says_why_there_are_no_figures(self):
         ce3n = sections(self.book)[CE3N_SECTION]
-        self.assertEqual(ce3n['Status'], status)
+        self.assertEqual(ce3n['Status'], 'Live (research v6)')
+        self.assertEqual(ce3n['Why no figures'], 'performance/research_v5_monitoring.json has no "ce3n" entry yet')
         self.assertEqual(ce3n['Release switch'], 'research_config.json live.european = "v6"')
-        self.assertEqual(self.named('ce3n_status'), status)
+        self.assertEqual(self.named('ce3n_status'), 'Live (research v6)')
 
 
 class TwoMastersTests(ReportCase):
@@ -598,16 +618,14 @@ class CE3nNoGradedMatchesTests(ReportCase):
     ce3n = CE3N_EMPTY
 
     def test_v6_live_with_no_graded_european_match_yet(self):
-        status = ('Live (research v6) - monitoring data not available yet (no graded European (UCL/UEL) matches '
-                  'under research v6 yet)')
         ce3n = sections(self.book)[CE3N_SECTION]
-        self.assertEqual(ce3n['Status'], status)
+        self.assertEqual(ce3n['Status'], 'Live (research v6)')
         self.assertEqual(ce3n['Graded matches / weeks (UCL and UEL pooled)'], '0 / 0')
         self.assertEqual(ce3n['CE3n − CE research log loss (AH all lines)'], 'not computed yet')
         self.assertEqual(ce3n['UCL'], '0 graded matches over 0 weeks; CE3n − CE not computed yet; 95% interval '
                                       'not computed yet; calibration CE: not computed yet; CE3n: not computed yet '
                                       '(0 graded matches; reported, not a trigger)')
-        self.assertEqual(ce3n['UCL live check'], 'not recorded')
+        self.assertTrue(self.named('ucl_live_check_status').startswith('not assessed yet'))
 
 
 class CE3nTests(ReportCase):
@@ -615,39 +633,27 @@ class CE3nTests(ReportCase):
 
     def test_ce3n_section_fills_in_from_its_figures(self):
         ce3n = sections(self.book)[CE3N_SECTION]
-        self.assertEqual(ce3n['Status'], 'Live (research v6) - not yet eligible (40 of 150 graded matches · 2 of 3 weeks)')
+        self.assertEqual(ce3n['Status'], 'Live (research v6)')  # figures only: judged once, after the season
+        self.assertIn('judged once, on the Reviews sheet', ce3n['Its review'])
         self.assertEqual(ce3n['Graded matches / weeks (UCL and UEL pooled)'], '40 / 2')
         self.assertEqual(ce3n['CE3n − CE research log loss (AH all lines)'], '+0.00120')
         self.assertEqual(ce3n['95% interval (weeks resampled)'], '-0.00100 to +0.00300')
         self.assertEqual(ce3n['Mean log loss'], 'CE 0.69010, CE3n 0.69130')
         self.assertTrue(ce3n['Calibration slopes (1 = calibrated)'].startswith('CE: not computed yet; CE3n: home 0.93'))
-        self.assertIn('WARNING: interval entirely above zero before the pooled trigger is eligible', ce3n['UCL'])
+        self.assertTrue(ce3n['UCL'].startswith('24 graded matches over 2 weeks; CE3n − CE +0.00310'))
+        self.assertFalse([v for v in self.book['cells']['Technical'].values() if 'COMPETITION WARNING' in str(v)])
         self.assertTrue(ce3n['UEL'].startswith('16 graded matches over 2 weeks; CE3n − CE -0.00160'))
-        self.assertEqual(ce3n['Rule'], CE3N['rule'])
-
-
-class CE3nTriggeredTests(ReportCase):
-    ce3n = dict(CE3N, triggered=True, eligible=True, matches=160, weeks=4)
-
-    def test_a_trigger_is_shown(self):
-        self.assertEqual(self.named('ce3n_status'), 'Live (research v6) - ROLLBACK TRIGGERED')
-
-
-class CE3nEligibleTests(ReportCase):
-    ce3n = dict(CE3N, eligible=True, matches=160, weeks=4)
-
-    def test_eligible_and_not_triggered(self):
-        self.assertEqual(self.named('ce3n_status'), 'Live (research v6) - not triggered')
 
 
 class MonitoringFileMissingTests(ReportCase):
     def arrange(self):
         (self.root / 'performance' / 'research_v5_monitoring.json').unlink()
 
-    def test_both_research_releases_say_the_review_has_not_written_it(self):
-        why = 'monitoring data not available yet (the review has not written performance/research_v5_monitoring.json yet)'
-        self.assertEqual(self.named('ce3n_status'), f'Live (research v6) - {why}')
-        self.assertEqual(self.named('research_v5_status'), f'Live (research v5: C6, C6S2 and A2 together) - {why}')
+    def test_the_statuses_come_from_the_switches_and_the_figures_say_why(self):
+        self.assertEqual(self.named('ce3n_status'), 'Live (research v6)')
+        self.assertEqual(self.named('research_v5_status'), 'Live (research v5: C6, C6S2 and A2 together)')
+        self.assertEqual(sections(self.book)[CE3N_SECTION]['Why no figures'],
+                         'the review has not written performance/research_v5_monitoring.json yet')
 
 
 V6_RUN, V4_RUN = '2026-11-18T09:00:00+00:00', '2026-11-25T09:00:00+00:00'
@@ -693,7 +699,7 @@ class V5RolledBackTests(ReportCase):
     def test_rolled_back_to_v4_on_the_first_domestic_run_after_the_switch(self):
         self.assertEqual(self.named('research_v5_status'), 'Rolled back to research v4 on Wed 25 Nov 2026 12:00 EAT '
                                                            '(first forecast run after the switch)')
-        self.assertTrue(self.named('ce3n_status').startswith('Live (research v6) - monitoring data not available yet'))
+        self.assertEqual(self.named('ce3n_status'), 'Live (research v6)')
 
 
 class MasterRolledBackTests(ReportCase):

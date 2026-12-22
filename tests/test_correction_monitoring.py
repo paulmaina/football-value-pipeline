@@ -253,10 +253,7 @@ def summary_frame(n, gain):
 
 
 class FlagTests(OfflineQuotePolicyTestCase):
-    def test_correction_review_needs_200_fixtures_and_an_interval_below_zero(self):
-        self.assertTrue(tracking.monitoring_summary(summary_frame(200, -0.01))['correction_review'])
-        self.assertFalse(tracking.monitoring_summary(summary_frame(199, -0.01))['correction_review'])
-        self.assertFalse(tracking.monitoring_summary(summary_frame(400, 0.01))['correction_review'])
+    def test_the_figures_have_no_status_of_their_own(self):
         summary = tracking.monitoring_summary(summary_frame(200, -0.01))
         self.assertEqual(summary['fixtures'], {'eligible': 200, 'pending': 0, 'graded': 200, 'excluded': 0})
         expected = {'n': 200, '2plus_actual': 0.0, '2plus_corrected': 0.3, '2plus_uncorrected': 0.4,
@@ -268,14 +265,14 @@ class FlagTests(OfflineQuotePolicyTestCase):
         self.assertIsNone(summary['by_quintile']['Q2']['2plus_actual'])
         self.assertAlmostEqual(summary['fair_price_returns']['uncorrected']['mean'], 0.1)
         text = '\n'.join(tracking.monitoring_report(summary))
-        self.assertIn('**CORRECTION REVIEW**', text)
         self.assertIn('NOT achievable bookmaker ROI', text)
-        self.assertNotIn('CORRECTION REVIEW**', '\n'.join(tracking.monitoring_report(
-            tracking.monitoring_summary(summary_frame(199, -0.01)))))
+        self.assertNotIn('correction_review', summary)  # judged once by one_time_reviews.py ("correction_none")
+        self.assertNotIn('CORRECTION REVIEW', text)
+        self.assertIn('"One-time reviews" above', text)
 
     def test_empty_monitoring_reports_its_start_and_counts(self):
         summary = tracking.monitoring_summary(pd.DataFrame(columns=['state']))
-        self.assertEqual((summary['monitoring_start_utc'], summary['correction_review']), (None, False))
+        self.assertIsNone(summary['monitoring_start_utc'])
         self.assertIn('started not yet', '\n'.join(tracking.monitoring_report(summary)))
 
 

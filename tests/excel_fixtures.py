@@ -52,14 +52,14 @@ LUCKY_PICKS = [
     (LATER, 'Tier 1 plus', 'for', SEVILLA, 1.40, 0.71, '3-1', 'WON', 0.40),
 ]
 OLD_PICKS = [(START, '', '', ARSENAL, 1.15, 0.87, '2-1', 'WON', 0.15)]  # the dormant old master's own file
-REVIEWS = {  # the weekly review's counts (lucky_review, master_heads_up, championship_review)
-    'lucky_tier_review': {
-        'graded_picks_per_tier': 150, 'due': False,
-        'groups': {'both agree': {'graded': 12}, 'cagey-backed': {'graded': 40}, 'research fill': {'graded': 3}},
-        'plus_lines': {'graded_master_picks_per_group': 150, 'due': False,
-                       'master_line_groups': {'plus': {'graded': 30}, 'other': {'graded': 15}}}},
-    'master_heads_up_review': {'graded_ah_picks': 125, 'review_due': False, 'bar': {'review_graded_ah_picks': 685}},
-    'championship_review': {'master_graded': 51, 'due': True, 'review_after_master_picks': 50}}
+REVIEWS = {  # the weekly review's counts (one_time_reviews, master_heads_up)
+    'one_time_reviews': {'reviewed_at_utc': CLOCK, 'reviews': {
+        'lucky_lines': {'live': True, 'verdict': None, 'groups': {
+            'plus': {'counted': 80, 'weeks': 2, 'mean': -0.05, 'lost': 12, 'predicted_lost': 16.0},
+            'other': {'counted': 41, 'weeks': 2, 'mean': 0.02, 'lost': 10, 'predicted_lost': 9.2}}},
+        'championship': {'live': True, 'verdict': None, 'counted': 51, 'weeks': 2, 'mean': -0.04, 'lost': 8,
+                         'predicted_lost': 10.0}}},
+    'master_heads_up_review': {'graded_ah_picks': 125, 'review_due': False, 'bar': {'review_graded_ah_picks': 685}}}
 
 
 def _write_csv(path: Path, columns, rows) -> None:
@@ -146,9 +146,7 @@ def post_release_root(root: Path, ce3n: dict | None = None, released: bool = Tru
         'master_release_incidents': {'new_master_failed': {'runs': 0}, 'baseline_missing': {'runs': 0},
                                      'messages': []}})
     _json(root / 'performance' / 'research_v5_monitoring.json', {
-        'version': 'research-v5-monitoring-v1',
-        'rollback': {'eligible': False, 'triggered': False, 'matches': 12, 'weeks': 2, 'interval_95': None,
-                     'v5_minus_v4_log_loss': -0.0021, 'coverage': {'offers': 40}, 'rule': 'After at least 150 ...'},
+        'version': 'research-v5-v6-monitoring-v2',
         'home_favourites': {'all': {'fixtures': 4, 'picks': 3, 'graded': 2, 'v5_predicted_home_win': 0.61,
                                     'v4_predicted_home_win': 0.58, 'actual_home_win': 0.5},
                             'by_league': {'Eredivisie': {'fixtures': 4, 'picks': 3, 'graded': 2,

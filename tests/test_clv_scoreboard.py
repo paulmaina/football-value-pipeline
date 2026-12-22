@@ -85,7 +85,8 @@ class ScoreboardCase(unittest.TestCase):
             if setup:
                 setup(root)
             frames = {name: pd.DataFrame(rows) for name, rows in lists.items()}
-            summary = sb.build(root, list(archive), list(observations), frames, self.clock, records=list(records))
+            items = sb.items_for(root, list(archive), list(observations), frames, self.clock, records=list(records))
+            summary = sb.build(root, items, list(frames), self.clock)
             out = root / sb.OUTPUT_DIR
             with (out / 'picks.csv').open(encoding='utf-8', newline='') as handle:
                 picks = list(csv.DictReader(handle))
@@ -293,7 +294,8 @@ class WiringTests(ScoreboardCase):
         text = pet.report({**old, 'clv_scoreboard': summary})
         self.assertIn('## Closing-line value scoreboard (report only)', text)
         self.assertIn('| master | Championship | 0 |', text)
-        broken = pet.clv_scoreboard_summary(Path('does-not-exist'), None, None, {'master': None}, None)
+        broken, rows = pet.clv_scoreboard_summary(Path('does-not-exist'), None, None, {'master': None}, None)
+        self.assertEqual(rows, [])
         self.assertIn('unavailable', broken)
         self.assertIn('Unavailable:', '\n'.join(sb.report_lines(broken)))
 
@@ -302,7 +304,8 @@ class WiringTests(ScoreboardCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             self.assertEqual(pipeline_health.clv_coverage(root, self.clock)['status'], 'NOT_COMPUTED')
-            sb.build(root, [], [], {'master': pd.DataFrame([pick()])}, self.clock, records=[])
+            items = sb.items_for(root, [], [], {'master': pd.DataFrame([pick()])}, self.clock, records=[])
+            sb.build(root, items, ['master'], self.clock)
             block = pipeline_health.clv_coverage(root, self.clock)
             self.assertEqual((block['status'], block['all']['graded']), ('OK', 1))
             stale = pipeline_health.clv_coverage(root, self.clock + timedelta(days=1))
@@ -311,7 +314,8 @@ class WiringTests(ScoreboardCase):
     def test_nothing_that_decides_imports_the_scoreboard(self):
         """Reporting only: the weekly review, its A2, Lucky tier and home-against-away sections (research_a2_review,
         lucky_review, home_away_review, which only it may import; home_away_review and price_drift_review, two of its
-        sections, also read lucky_review's graded figures) and pipeline_health are its only importers."""
+        sections, also read lucky_review's graded figures), the one-time reviews (its week-resampled difference) and
+        pipeline_health are its only importers."""
         importers = {'clv_scoreboard': set(), 'research_a2_review': set(), 'lucky_review': set(),
                      'home_away_review': set()}
         for path in REPO.glob('*.py'):
@@ -324,7 +328,7 @@ class WiringTests(ScoreboardCase):
                         importers[module].add(path.name)
         self.assertEqual(importers['clv_scoreboard'],
                          {'price_edge_tracking.py', 'pipeline_health.py', 'research_a2_review.py',
-                          'lucky_review.py', 'home_away_review.py'})
+                          'lucky_review.py', 'home_away_review.py', 'one_time_reviews.py'})
         self.assertEqual(importers['research_a2_review'], {'price_edge_tracking.py'})
         self.assertEqual(importers['lucky_review'],
                          {'price_edge_tracking.py', 'home_away_review.py', 'price_drift_review.py'})

@@ -182,7 +182,9 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         import trigger_table  # the review puts every trigger on the front page and in the newest weekly file
         for text in (readme, weekly):
             self.assertEqual(text.count(trigger_table.HEADING), 1)
-            self.assertEqual([t.name for t in trigger_table.TRIGGERS if f"| {t.name} |" not in text], [])
+            # One master runs, so the comparison of two has no row (22 Dec 2026).
+            self.assertEqual([t.name for t in trigger_table.TRIGGERS if f"| {t.name} |" not in text],
+                             ["Two master lists side by side"])
         from workflow_checks import report_check
         self.assertIn(report_check(self.root)["status"], ("VERIFIED", "VERIFIED_WITH_WARNINGS"))
 
