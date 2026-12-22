@@ -55,6 +55,7 @@ Each area's detail is in `.claude/rules/`. Claude Code loads a file there when i
 - **Reports, workbooks, grading and alerts** (`performance_*.py`, `readable_views.py`, `workflow_checks.py`, `pipeline_health.py`): `.claude/rules/reports-and-grading.md`.
   - The repository is public: the committed workbook never holds a placed bet.
   - In the performance workbook and the CLV scoreboard, a locked-holdout pick never shows its own closing-line value and counts in aggregates only. The graded pick files, such as `master_shortlist_picks.csv`, do hold it per pick. A missing close is said, never modelled.
+  - The lost-pick alarms (`lost_pick_alarms.py`) show totals only, and a saved check is never recomputed. A selection-rule change never restarts their counts; a change to the no-loss rating always does.
 - **FotMob collector and features** (`fotmob_collector/`, `fotmob_*.py`): `.claude/rules/fotmob.md`.
   - Keep the robots.txt check on and never call `/api/*`. Fetch matches from `/match/<id>`; accept a page only when its match ID is the one requested, and identify competitions by number, never by name.
   - An unchanged finished match is never rewritten and a failed re-fetch never replaces a record. The alias file is merged into main's, never copied.

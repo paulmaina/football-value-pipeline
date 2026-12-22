@@ -18,8 +18,8 @@ REPO = Path(__file__).resolve().parents[1]
 WORDS = ('REVIEW', 'TRIGGERED', 'RECOMMENDED', 'WARNING', 'LOW', 'MISSING', 'FAILED', 'USED', 'LIMIT', 'WITHOUT', 'UNGRADED',
          'DUE', 'ALARM', 'ALERT')
 PHRASE = re.compile(r'(?:[A-Z0-9][A-Zn0-9/\-]* )+[A-Z0-9][A-Z0-9\-]+')  # two or more words in capitals (CE3n too)
-FLAG = re.compile(r'(triggered|due|\w*review_due|switch_back|switch_off|roll_back|alert|stop_review|cagey_review|'
-                  r'cagey_tier_review|correction_review|review_after_\w+)')
+FLAG = re.compile(r'(triggered|due|\w*review_due|switch_back|switch_off|roll_back|alert|stop_review|'
+                  r'correction_review|review_after_\w+)')
 # Found by the scan and no trigger of their own, with the reason.
 NOT_A_TRIGGER = {
     'price_edge_tracking: NOT TRIGGERED': 'the status of a rule that did not fire',
@@ -97,9 +97,11 @@ class EveryTriggerIsListed(unittest.TestCase):
 CLOCK = '2026-12-22T12:00:00+00:00'
 EDGE = {
     'reviewed_at_utc': CLOCK, 'live_master_list': 'previous',
-    'stop_review': True, 'clv': {'n': 495}, 'cagey_review': False, 'correction_only_clv': {'n': 0},
-    'cagey_tier_review': False, 'cagey_tier_roi': {'n': 0}, 'cagey_tier_active_rule': 'r',
-    'cagey_tier_roi_by_rule': {'r': {'all': {'n': 31}}},
+    'stop_review': True, 'clv': {'n': 495},
+    'lost_pick_alarms': {'alarms': {
+        'master': {'on': None, 'graded_picks': 40, 'next_check': 100, 'lost': 9, 'predicted_lost': 7.31, 'fires_at': 29,
+                   'count_from_utc': '2026-12-02T00:00:00+00:00'},
+        'cagey': {'on': {'picks': 500, 'lost': 151, 'predicted_lost': 115.4, 'fires_at': 146}}}},
     'totals_line_fallback_review': {'review_after_graded_picks': 50, 'pooled': {'main line': {'n': 27}}, 'switch_off': False},
     'research_rule_review': {'live': {'fixtures': 170, 'weeks': 2}, 'switch_back': False,
                              'stopped': {'since_utc': '2026-12-20T11:00:00+00:00', 'reason': 'the rule ...-v2'}},
@@ -138,14 +140,19 @@ class TableTest(unittest.TestCase):
         self.assertEqual(self.shown(table, 'Value list rule'),
                          ('stopped on 20 Dec 2026', 'last figures: 170 graded matches (150 needed), 2 of 3 weeks',
                           'no: the value list moved to a newer rule, so nothing new counts', '—'))
-        self.assertEqual(self.shown(table, 'Value picks from the correction alone')[2:],
-                         ('not so far: none of the 495 graded picks it looked at counted', 'no date'))
-        self.assertEqual(self.shown(table, 'Cagey list returns')[2], 'not so far: none of the 31 graded picks it looked at counted')
+        self.assertEqual(self.shown(table, 'Lost picks, master'),
+                         ('not firing', '40 of 100 graded picks; 9 lost and 7.3 predicted; fires at about 29',
+                          'an alarm: it has no end', 'next check about 22 Jan 2027'))
+        self.assertEqual(self.shown(table, 'Lost picks, Lucky_Picks'), (tt.NOT_RECORDED, '—', 'unknown', '—'))
+        status, progress, finish, when = self.shown(table, 'Lost picks, cagey list')
+        self.assertEqual((status, finish, when), ('FIRING', 'an alarm: it has no end', '—'))
+        self.assertTrue(progress.startswith('151 of 500 picks lost, where the ratings predicted 115.4.'), progress)
         self.assertEqual(self.shown(table, 'Championship'),
                          ('DUE', '50 graded master picks (50 needed)', 'ready now', 'now'))
         self.assertEqual(self.shown(table, 'Two master lists side by side'), ('off', '—', 'off: only one master list runs', '—'))
         self.assertEqual(self.shown(table, 'Backup odds credits'), (tt.NOT_RECORDED, '—', 'unknown', '—'))
-        self.assertIn('**Firing or due now: Value list closing prices, Championship.**', self.lines[2])
+        self.assertIn('**Firing or due now: Lost picks, cagey list, Value list closing prices, Championship.**',
+                      self.lines[2])
 
     def test_the_one_review_fires_only_by_its_verdict(self):
         for roll_back, status, finish in ((True, 'FIRING', None), (False, 'not firing', ('finished', 'judged on 2 Feb 2027: kept'))):

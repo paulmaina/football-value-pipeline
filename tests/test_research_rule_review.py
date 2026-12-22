@@ -77,7 +77,8 @@ class ReportTest(unittest.TestCase):
         self.assertIn('## Research shortlist: no-loss rule against v3', pet.report(summary))
         summary['research_rule_review'] = result
         body = pet.report(summary)
-        self.assertIn(f'> **{rr.SWITCH_BACK}** (research shortlist)', body.splitlines()[2])
+        self.assertIn(f'## Other alerts\n\n> **{rr.SWITCH_BACK}** (research shortlist)', body)  # after the lost picks
+        self.assertLess(body.index('## Other alerts'), body.index('## Headline'))
         self.assertIn('## Research shortlist: no-loss rule against v3', body)
         self.assertEqual(rr.markdown(None), [])
 

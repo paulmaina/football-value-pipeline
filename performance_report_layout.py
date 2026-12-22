@@ -19,6 +19,7 @@ from typing import Any, List, Mapping, Optional, Sequence, Tuple
 import warnings
 
 import excel_book as xb
+import lost_pick_alarms as alarms
 import performance_report_data as data
 from performance_report_data import LISTS, NAMES, OTHER, PLUS, TRACKING
 
@@ -171,37 +172,77 @@ def review_rows(sheet: xb.Sheet, ctx: Context, row: int) -> int:
     return row
 
 
+def alarm_section(book: xb.Book, s: xb.Sheet, ctx: Context, row: int) -> int:
+    """The three lost-pick alarms from `row` on, with what to do for each that is on; the next free row. Nothing for a
+    review from before the alarms."""
+    info = ctx.tracking.get(alarms.KEY)
+    if not info:
+        return row
+    s.section(row, alarms.HEADING.removeprefix('## '), SPAN)
+    book.define('lost_picks', s, row + 1, 1)
+    if info.get('unavailable'):
+        s.note(row + 1, 'The lost-pick alarms could not be worked out in this review, so nothing is watching the lost '
+                        f"picks until this is fixed: {info['unavailable']}", SPAN, 'warn')
+        return row + 3
+    found = alarms.shown(info)
+    s.note(row + 1, f'{alarms.summary_line(info)} {alarms.MEANING}', SPAN,
+           'bad' if any(r['on'] for r in found) else 'info')
+    row += 2
+    places = dict(zip(alarms.COLUMNS, ((1, 1), (2, 2), (3, 3), (4, 5), (6, 6), (7, 7), (8, 9))))
+    for name, (col, end) in places.items():
+        s.text(row, col, name, 'header', merge_to=end)
+    for shown in found:
+        row += 1
+        for name, (col, end) in places.items():
+            plain(s, row, col, shown[name], end if end > col else 0, bold=name in ('List', 'Status'), height=22)
+        status = xb.address(row, places['Status'][0])
+        s.highlight(f'{status}:{status}', 'bad', 'begins', alarms.ON)
+    for shown in found:
+        on = info['alarms'][shown['key']]['on']
+        if on:
+            row += 1
+            s.note(row, f"{shown['List']}: {alarms.fired_line(on)} What to do:", SPAN, 'bad')
+            for i, step in enumerate(alarms.steps(shown['key'], on, exact=False), start=1):
+                row += 1
+                plain(s, row, 1, f'{i}. {step}', SPAN, height=15 * math.ceil((len(step) + 3) / 150) + 4)
+    if alarms.notes(info):
+        row += 1
+        s.note(row, ' '.join(alarms.notes(info)), SPAN)
+    return row + 2
+
+
 def dashboard(book: xb.Book, ctx: Context) -> None:
     s = book.sheet('Dashboard', xb.NAVY)
     s.title('How the picks are doing', f'Updated {ctx.updated}. Returns are for a 1-unit stake on every pick at the '
                                        'Pinnacle price. Asian handicap picks only.', span=SPAN)
     s.note(3, ctx.tracking_text, SPAN, 'info' if ctx.start is not None else 'warn')
     book.define('tracking_start', s, 3, 1)
+    at = alarm_section(book, s, ctx, 5) - 5  # the rows the alarms take: everything below moves down by them
     for which, left in PANELS.items():
         for col in range(left, left + 4):
             s.set_width(col, 21)
-        s.text(5, left, NAMES[which], 'panel', merge_to=left + 3, height=24)
+        s.text(at + 5, left, NAMES[which], 'panel', merge_to=left + 3, height=24)
         st = data.stats(ctx.by_list[which])
         line, look = data.verdict(st, ctx.settings['judge'])
         waiting = f". {st['waiting']} waiting for a result" if st['waiting'] else ''
-        s.text(6, left, line + waiting, look, merge_to=left + 3, height=34)
-        for top, period, heading in ((7, 'start', 'Since tracking started'), (13, 'week', 'Last 7 days')):
+        s.text(at + 6, left, line + waiting, look, merge_to=left + 3, height=34)
+        for top, period, heading in ((at + 7, 'start', 'Since tracking started'), (at + 13, 'week', 'Last 7 days')):
             s.text(top, left, heading, 'section', merge_to=left + 3, height=20)
             card_grid(s, top + 1, left, cards(ctx, which, period))
         for name, row, offset in (('graded', 9, 0), ('results', 9, 1), ('units', 11, 0)):
-            book.define(f'{which}_{name}', s, row, left + offset)
+            book.define(f'{which}_{name}', s, at + row, left + offset)
     s.set_width(5, 3)
-    s.section(19, 'Lucky_Picks as three trebles', SPAN)
+    s.section(at + 19, 'Lucky_Picks as three trebles', SPAN)
     earlier = (" Sets drawn before the trebles, each as one multibet: "
                + ctx.earlier_sets['line'].removeprefix('Lucky multibet: ') if ctx.earlier_sets['sets'] else '')
-    s.note(20, ctx.trebles['line'] + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
-    book.define('lucky_trebles', s, 20, 1)
-    s.section(22, 'Picks whose price moved against them', SPAN)
-    s.note(23, data.drift_line(ctx.by_list)
+    s.note(at + 20, ctx.trebles['line'] + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
+    book.define('lucky_trebles', s, at + 20, 1)
+    s.section(at + 22, 'Picks whose price moved against them', SPAN)
+    s.note(at + 23, data.drift_line(ctx.by_list)
            + (' The picks skipped for it on 19-22 Dec 2026: the Weekly sheet.' if ctx.skipped else ''), SPAN, 'info')
-    book.define('drifted_picks', s, 23, 1)
-    s.section(25, 'Reviews: how close each question is to an answer', SPAN)
-    row = review_rows(s, ctx, 26) + 1
+    book.define('drifted_picks', s, at + 23, 1)
+    s.section(at + 25, 'Reviews: how close each question is to an answer', SPAN)
+    row = review_rows(s, ctx, at + 26) + 1
     s.note(row, 'These counts are the weekly review\'s own and can include picks from before tracking started here. '
                 'Nothing changes automatically when a review is due. Every trigger, with dates: the Reviews sheet.', SPAN)
     s.section(row + 2, 'Sheets', SPAN)
@@ -595,6 +636,10 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                                            'skipped line, so one match can appear more than once.'),
         ('Price move (points)', "How far Pinnacle's chance for the bet moved, in percentage points, from its earliest "
                                 'recorded price to the run. Below zero: against the bet.'),
+        ('Lost picks against predicted', 'The box at the top of the Dashboard. It adds up the chance to lose that each '
+                                         'pick had before kickoff and compares it with the picks that lost. An alarm '
+                                         'comes on when far more were lost than luck explains, and stays on until it is '
+                                         'cleared.'),
         ('One pick per match', 'Each list counts a match once: for the master, the pick of its last run before kickoff; '
                                'for Lucky_Picks, the pick in its set.'),
         ('Asian handicap line', "Goals added to the backed team's score before the bet is settled. Arsenal -0.50 must "

@@ -168,12 +168,7 @@ Both tiers are graded by CLV against the Pinnacle close and by realised profit. 
 - each tag (balanced, low_total, high_draw, even_odds);
 - "qualified only because of correction".
 
-Two flags can appear in the report:
-
-- **CAGEY REVIEW:** at least 50 graded correction-only value picks with mean CLV below 0. It recommends `cagey_correction_enabled = false`.
-- **CAGEY TIER REVIEW:** at least 50 graded cagey-tier picks whose realised ROI 95% interval is entirely below 0. It recommends `cagey_tier_enabled = false`.
-
-Neither flag switches anything off by itself.
+Whether the tier loses more picks than its ratings predict is watched by the cagey list's lost-pick alarm (`lost_pick_alarms.py`, since 22 Dec 2026). It replaced the two flags this report used to carry, on correction-only value picks and on the tier's returns. It never switches anything off by itself.
 
 ## Correction monitoring
 
