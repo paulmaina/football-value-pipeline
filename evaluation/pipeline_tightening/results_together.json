@@ -1,0 +1,760 @@
+{
+ "rule": "evaluation/pipeline_tightening/rule.md",
+ "status": "description, added after Part D was read",
+ "C|live": {
+  "stats": {
+   "development": {
+    "picks": 4757,
+    "lost": {
+     "value": 19.48707168383435,
+     "low": 18.365605893477884,
+     "high": 20.591605232606394,
+     "se": 0.5611546626603432,
+     "low_corrected": 17.799238233382283,
+     "high_corrected": 21.17490513428642,
+     "detectable": 2.1601131298654606
+    },
+    "predicted_lost": 20.378006039757434,
+    "return": {
+     "value": -0.6825534066128154,
+     "low": -1.9815267043948772,
+     "high": 0.6410227533454689,
+     "se": 0.6813252732777464,
+     "low_corrected": -2.7318344041630938,
+     "high_corrected": 1.366727590937463,
+     "detectable": 2.622698814510698
+    },
+    "picks_per_day": 7.6112,
+    "picks_per_normal_day": 14.633663366336634,
+    "median_normal_day": 15.0,
+    "days_with_nine": 37.6,
+    "normal_days_with_nine": 99.5049504950495,
+    "mean_odds": 1.3116878701243055
+   },
+   "validation": {
+    "picks": 863,
+    "lost": {
+     "value": 20.509849362688296,
+     "low": 18.51851851851852,
+     "high": 22.620384199591104,
+     "se": 1.0590522091821797,
+     "low_corrected": 17.324446365306827,
+     "high_corrected": 23.695252360069766,
+     "detectable": 4.076723824091498
+    },
+    "predicted_lost": 20.039515818008248,
+    "return": {
+     "value": -3.144322716412748,
+     "low": -5.684211266103875,
+     "high": -0.7601588434110637,
+     "se": 1.2623947723693991,
+     "low_corrected": -6.941336741707554,
+     "high_corrected": 0.6526913088820572,
+     "detectable": 4.859472270872337
+    },
+    "picks_per_day": 8.141509433962264,
+    "picks_per_normal_day": 14.526315789473685,
+    "median_normal_day": 15.0,
+    "days_with_nine": 40.56603773584906,
+    "normal_days_with_nine": 97.36842105263158,
+    "mean_odds": 1.3068661667786619
+   }
+  },
+  "minus_live": {
+   "development": {
+    "lost": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "return": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    }
+   },
+   "validation": {
+    "lost": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "return": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    }
+   }
+  }
+ },
+ "C|no drift skip": {
+  "stats": {
+   "development": {
+    "picks": 5233,
+    "lost": {
+     "value": 17.982037072424994,
+     "low": 16.862566045516836,
+     "high": 19.14856472316611,
+     "se": 0.5871270462764676,
+     "low_corrected": 16.21608423569278,
+     "high_corrected": 19.74798990915721,
+     "detectable": 2.2600914256834375
+    },
+    "predicted_lost": 18.8876856808891,
+    "return": {
+     "value": -0.6003666969548914,
+     "low": -2.061432823439016,
+     "high": 0.7007384052022315,
+     "se": 0.7110654836598687,
+     "low_corrected": -2.739099899479204,
+     "high_corrected": 1.5383665055694213,
+     "detectable": 2.7371810120332523
+    },
+    "picks_per_day": 8.3728,
+    "picks_per_normal_day": 14.985148514851485,
+    "median_normal_day": 15.0,
+    "days_with_nine": 42.08,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.295429066549898
+   },
+   "validation": {
+    "picks": 924,
+    "lost": {
+     "value": 17.857142857142858,
+     "low": 15.698375603402038,
+     "high": 19.950147580864243,
+     "se": 1.084492263328419,
+     "low_corrected": 14.595221606904376,
+     "high_corrected": 21.11906410738134,
+     "detectable": 4.1746529667012275
+    },
+    "predicted_lost": 18.55181386175052,
+    "return": {
+     "value": -1.0716869654647547,
+     "low": -3.637864522397723,
+     "high": 1.5733814709408898,
+     "se": 1.3370030118495047,
+     "low_corrected": -5.093106650469959,
+     "high_corrected": 2.9497327195404495,
+     "detectable": 5.146669809128686
+    },
+    "picks_per_day": 8.716981132075471,
+    "picks_per_normal_day": 14.894736842105264,
+    "median_normal_day": 15.0,
+    "days_with_nine": 43.39622641509434,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.291160241878297
+   }
+  },
+  "minus_live": {
+   "development": {
+    "lost": {
+     "value": -1.505034611409356,
+     "low": -2.379350526690572,
+     "high": -0.639174532138687,
+     "se": 0.44042660906097225,
+     "low_corrected": -2.829743845256054,
+     "high_corrected": -0.18032537756265765,
+     "detectable": 1.6953816198629295
+    },
+    "return": {
+     "value": 0.08218670965792399,
+     "low": -1.0806235070420829,
+     "high": 1.2940202530356417,
+     "se": 0.6052414545400109,
+     "low_corrected": -1.738250400727845,
+     "high_corrected": 1.9026238200436931,
+     "detectable": 2.329821169965198
+    },
+    "only_first": {
+     "picks": 2031,
+     "lost": 17.725258493353028,
+     "predicted_lost": 18.901702962532774,
+     "return": -0.29264543076059746
+    },
+    "only_second": {
+     "picks": 1555,
+     "lost": 22.2508038585209,
+     "predicted_lost": 23.46512815430062,
+     "return": -0.4498717041588359
+    }
+   },
+   "validation": {
+    "lost": {
+     "value": -2.6527065055454377,
+     "low": -4.654681678325041,
+     "high": -0.6500662719846599,
+     "se": 1.0277490931953133,
+     "low_corrected": -5.743956411485889,
+     "high_corrected": 0.43854340039501327,
+     "detectable": 3.956225365558935
+    },
+    "return": {
+     "value": 2.072635750947993,
+     "low": -0.7939721977616142,
+     "high": 4.781098740195342,
+     "se": 1.4425693636599959,
+     "low_corrected": -2.266304987848734,
+     "high_corrected": 6.41157648974472,
+     "detectable": 5.553037746154747
+    },
+    "only_first": {
+     "picks": 335,
+     "lost": 16.119402985074625,
+     "predicted_lost": 18.553387361752915,
+     "return": 2.1810626620710916
+    },
+    "only_second": {
+     "picks": 274,
+     "lost": 24.087591240875913,
+     "predicted_lost": 23.239455871791392,
+     "return": -3.62283122766771
+    }
+   }
+  }
+ },
+ "C|no fill": {
+  "stats": {
+   "development": {
+    "picks": 4122,
+    "lost": {
+     "value": 18.049490538573508,
+     "low": 16.798268835932316,
+     "high": 19.319594361018204,
+     "se": 0.6441227557624177,
+     "low_corrected": 16.112106773072796,
+     "high_corrected": 19.98687430407422,
+     "detectable": 2.4794911537778628
+    },
+    "predicted_lost": 19.043704447137188,
+    "return": {
+     "value": -0.33606226642682835,
+     "low": -1.870046129787386,
+     "high": 1.1682015597596414,
+     "se": 0.7948179061182289,
+     "low_corrected": -2.7267048792934663,
+     "high_corrected": 2.05458034643981,
+     "detectable": 3.0595782394797024
+    },
+    "picks_per_day": 6.5952,
+    "picks_per_normal_day": 13.683168316831683,
+    "median_normal_day": 15.0,
+    "days_with_nine": 32.0,
+    "normal_days_with_nine": 95.04950495049505,
+    "mean_odds": 1.300616735704281
+   },
+   "validation": {
+    "picks": 764,
+    "lost": {
+     "value": 19.50261780104712,
+     "low": 17.41211811766573,
+     "high": 21.702184321613736,
+     "se": 1.1060737845471655,
+     "low_corrected": 16.17578394141865,
+     "high_corrected": 22.829451660675588,
+     "detectable": 4.257729042601717
+    },
+    "predicted_lost": 18.892312351892738,
+    "return": {
+     "value": -3.248007811858295,
+     "low": -5.711148992542659,
+     "high": -0.7506821988872893,
+     "se": 1.263699769012583,
+     "low_corrected": -7.048946988512712,
+     "high_corrected": 0.5529313647961214,
+     "detectable": 4.864495735116594
+    },
+    "picks_per_day": 7.2075471698113205,
+    "picks_per_normal_day": 13.605263157894736,
+    "median_normal_day": 15.0,
+    "days_with_nine": 36.79245283018868,
+    "normal_days_with_nine": 94.73684210526315,
+    "mean_odds": 1.2976663260798815
+   }
+  },
+  "minus_live": {
+   "development": {
+    "lost": {
+     "value": -1.4375811452608411,
+     "low": -1.9890915111456444,
+     "high": -0.9097626419954159,
+     "se": 0.2785600862199515,
+     "low_corrected": -2.2754304277632444,
+     "high_corrected": -0.5997318627584377,
+     "detectable": 1.0722913658910165
+    },
+    "return": {
+     "value": 0.34649114018598703,
+     "low": -0.33125410574224584,
+     "high": 1.0540484166912931,
+     "se": 0.36094000144783445,
+     "low_corrected": -0.7391393438622499,
+     "high_corrected": 1.4321216242342238,
+     "detectable": 1.389405253312573
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 635,
+     "lost": 28.818897637795278,
+     "predicted_lost": 29.03940944886074,
+     "return": -2.9317447134579164
+    }
+   },
+   "validation": {
+    "lost": {
+     "value": -1.0072315616411753,
+     "low": -2.1283033867163326,
+     "high": 0.06466435707041794,
+     "se": 0.5659666457145465,
+     "low_corrected": -2.709538430033655,
+     "high_corrected": 0.6950753067513042,
+     "detectable": 2.1786364149198807
+    },
+    "return": {
+     "value": -0.10368509544554719,
+     "low": -1.5308412641637361,
+     "high": 1.3967228050466063,
+     "se": 0.742739377725581,
+     "low_corrected": -2.3376866107318675,
+     "high_corrected": 2.1303164198407734,
+     "detectable": 2.8591067465909026
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 99,
+     "lost": 28.28282828282828,
+     "predicted_lost": 28.89268196055619,
+     "return": -2.34416703034813
+    }
+   }
+  }
+ },
+ "C|both": {
+  "stats": {
+   "development": {
+    "picks": 4983,
+    "lost": {
+     "value": 17.61990768613285,
+     "low": 16.477658847768364,
+     "high": 18.804781064404064,
+     "se": 0.5964876211782885,
+     "low_corrected": 15.825800238050078,
+     "high_corrected": 19.414015134215624,
+     "detectable": 2.2961240956298177
+    },
+    "predicted_lost": 18.378732649886963,
+    "return": {
+     "value": -0.7308843506184634,
+     "low": -2.1613041881953468,
+     "high": 0.5917464295968207,
+     "se": 0.7198482469332954,
+     "low_corrected": -2.896034230445276,
+     "high_corrected": 1.4342655292083495,
+     "detectable": 2.7709894493961125
+    },
+    "picks_per_day": 7.9728,
+    "picks_per_normal_day": 14.861386138613861,
+    "median_normal_day": 15.0,
+    "days_with_nine": 38.080000000000005,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.2892018089596526
+   },
+   "validation": {
+    "picks": 895,
+    "lost": {
+     "value": 17.54189944134078,
+     "low": 15.204047159404302,
+     "high": 19.655088231239368,
+     "se": 1.1414941661809788,
+     "low_corrected": 14.108528634008975,
+     "high_corrected": 20.975270248672587,
+     "detectable": 4.394076535589327
+    },
+    "predicted_lost": 18.205653526704435,
+    "return": {
+     "value": -1.1553661013425978,
+     "low": -3.672360092882809,
+     "high": 1.6649741725923533,
+     "se": 1.374614901351251,
+     "low_corrected": -5.289914321954713,
+     "high_corrected": 2.979182119269517,
+     "detectable": 5.291453309575065
+    },
+    "picks_per_day": 8.443396226415095,
+    "picks_per_normal_day": 14.81578947368421,
+    "median_normal_day": 15.0,
+    "days_with_nine": 40.56603773584906,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.286812216544756
+   }
+  },
+  "minus_live": {
+   "development": {
+    "lost": {
+     "value": -1.8671639977014987,
+     "low": -2.757977277819409,
+     "high": -0.9800665202429111,
+     "se": 0.44960990748229895,
+     "low_corrected": -3.2194946330839453,
+     "high_corrected": -0.5148333623190517,
+     "detectable": 1.7307318803443033
+    },
+    "return": {
+     "value": -0.04833094400564803,
+     "low": -1.2239140376945241,
+     "high": 1.2105577728836059,
+     "se": 0.6208112261000359,
+     "low_corrected": -1.91559860397702,
+     "high_corrected": 1.818936715965724,
+     "detectable": 2.3897555698975976
+    },
+    "only_first": {
+     "picks": 1940,
+     "lost": 17.422680412371133,
+     "predicted_lost": 18.423237857971554,
+     "return": -0.42080886973429094
+    },
+    "only_second": {
+     "picks": 1714,
+     "lost": 22.578763127187866,
+     "predicted_lost": 23.97784794702695,
+     "return": -0.24578707316796122
+    }
+   },
+   "validation": {
+    "lost": {
+     "value": -2.9679499213475125,
+     "low": -4.963862280488592,
+     "high": -0.897865600657547,
+     "se": 1.0524144184990951,
+     "low_corrected": -6.133387861147718,
+     "high_corrected": 0.19748801845269348,
+     "detectable": 4.051172260927336
+    },
+    "return": {
+     "value": 1.9889566150701503,
+     "low": -0.8821857244588327,
+     "high": 4.646795940409934,
+     "se": 1.4343516803821186,
+     "low_corrected": -2.3252670864380223,
+     "high_corrected": 6.303180316578323,
+     "detectable": 5.521404532128754
+    },
+    "only_first": {
+     "picks": 325,
+     "lost": 16.0,
+     "predicted_lost": 18.28068722750119,
+     "return": 1.8882355517177978
+    },
+    "only_second": {
+     "picks": 293,
+     "lost": 24.573378839590443,
+     "predicted_lost": 23.690326257605886,
+     "return": -3.6376153216870044
+    }
+   }
+  }
+ },
+ "P|live": {
+  "stats": {
+   "development": {
+    "picks": 5242,
+    "lost": {
+     "value": 17.9511636779855,
+     "low": 16.90363169302806,
+     "high": 19.08135139066586,
+     "se": 0.5519397371060935,
+     "low_corrected": 16.291046756734406,
+     "high_corrected": 19.611280599236597,
+     "detectable": 2.124641123652236
+    },
+    "predicted_lost": 18.90288924685761,
+    "return": {
+     "value": -0.7764306681358292,
+     "low": -2.083801637430476,
+     "high": 0.4586790388491597,
+     "se": 0.6518081141221554,
+     "low_corrected": -2.7369303511926395,
+     "high_corrected": 1.1840690149209814,
+     "detectable": 2.5090752321171337
+    },
+    "picks_per_day": 8.3872,
+    "picks_per_normal_day": 14.990099009900991,
+    "median_normal_day": 15.0,
+    "days_with_nine": 42.4,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.295524152328956
+   },
+   "validation": {
+    "picks": 941,
+    "lost": {
+     "value": 18.278427205100954,
+     "low": 15.859781216246766,
+     "high": 20.795906369636587,
+     "se": 1.2568579253650443,
+     "low_corrected": 14.498066833791096,
+     "high_corrected": 22.05878757641081,
+     "detectable": 4.83815868888148
+    },
+    "predicted_lost": 18.599325315571157,
+    "return": {
+     "value": -1.8102992895018852,
+     "low": -4.851515148434794,
+     "high": 1.0728524270295512,
+     "se": 1.5087954519140738,
+     "low_corrected": -6.34843396623704,
+     "high_corrected": 2.7278353872332692,
+     "detectable": 5.80796896618428
+    },
+    "picks_per_day": 8.794392523364486,
+    "picks_per_normal_day": 14.894736842105264,
+    "median_normal_day": 15.0,
+    "days_with_nine": 42.99065420560748,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.2913345800483078
+   }
+  },
+  "minus_live": {
+   "development": {
+    "lost": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "return": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    }
+   },
+   "validation": {
+    "lost": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "return": {
+     "value": 0.0,
+     "low": 0.0,
+     "high": 0.0,
+     "se": 0.0,
+     "low_corrected": 0.0,
+     "high_corrected": 0.0,
+     "detectable": 0.0
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    }
+   }
+  }
+ },
+ "P|no fill": {
+  "stats": {
+   "development": {
+    "picks": 5010,
+    "lost": {
+     "value": 17.80439121756487,
+     "low": 16.73603789671974,
+     "high": 18.92252661742824,
+     "se": 0.5574446399675593,
+     "low_corrected": 16.127716723492366,
+     "high_corrected": 19.481065711637374,
+     "detectable": 2.1458317396106104
+    },
+    "predicted_lost": 18.464487841763134,
+    "return": {
+     "value": -1.1510629693942633,
+     "low": -2.4404395871974236,
+     "high": 0.1020821916418449,
+     "se": 0.6616785024596966,
+     "low_corrected": -3.1412506737999006,
+     "high_corrected": 0.8391247350113737,
+     "detectable": 2.5470703818744456
+    },
+    "picks_per_day": 8.016,
+    "picks_per_normal_day": 14.886138613861386,
+    "median_normal_day": 15.0,
+    "days_with_nine": 38.24,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.2900210078408254
+   },
+   "validation": {
+    "picks": 909,
+    "lost": {
+     "value": 17.71177117711771,
+     "low": 15.010022414554024,
+     "high": 20.454833287280096,
+     "se": 1.3905625571204911,
+     "low_corrected": 13.529255811875611,
+     "high_corrected": 21.89428654235981,
+     "detectable": 5.352842339926153
+    },
+    "predicted_lost": 18.237842115357385,
+    "return": {
+     "value": -1.5290713086421461,
+     "low": -4.771626820761754,
+     "high": 1.7253924105497165,
+     "se": 1.6478651373659956,
+     "low_corrected": -6.485497915692557,
+     "high_corrected": 3.4273552984082643,
+     "detectable": 6.34330489672218
+    },
+    "picks_per_day": 8.495327102803738,
+    "picks_per_normal_day": 14.81578947368421,
+    "median_normal_day": 15.0,
+    "days_with_nine": 41.1214953271028,
+    "normal_days_with_nine": 100.0,
+    "mean_odds": 1.2873158250796493
+   }
+  },
+  "minus_live": {
+   "development": {
+    "lost": {
+     "value": -0.14677246042062997,
+     "low": -0.44280267185470795,
+     "high": 0.12065695713575454,
+     "se": 0.1442611274084876,
+     "low_corrected": -0.5806791400615556,
+     "high_corrected": 0.28713421922029575,
+     "detectable": 0.5553199076470764
+    },
+    "return": {
+     "value": -0.3746323012584343,
+     "low": -0.7340521951638648,
+     "high": 0.014059284867683701,
+     "se": 0.19103985300838355,
+     "low_corrected": -0.9492394028876788,
+     "high_corrected": 0.19997480037081028,
+     "detectable": 0.7353902983797486
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 232,
+     "lost": 21.120689655172413,
+     "predicted_lost": 28.37009200342363,
+     "return": 7.3136892857639735
+    }
+   },
+   "validation": {
+    "lost": {
+     "value": -0.566656027983245,
+     "low": -1.3566339971107269,
+     "high": 0.03801914431300107,
+     "se": 0.3571977675489867,
+     "low_corrected": -1.6410306712193492,
+     "high_corrected": 0.5077186152528591,
+     "detectable": 1.3749998689901735
+    },
+    "return": {
+     "value": 0.2812279808597391,
+     "low": -0.5107538460532614,
+     "high": 1.244789092853283,
+     "se": 0.4401537964815551,
+     "low_corrected": -1.0426606909781515,
+     "high_corrected": 1.6051166526976297,
+     "detectable": 1.6943314529944984
+    },
+    "only_first": {
+     "picks": 0,
+     "lost": null,
+     "predicted_lost": null,
+     "return": null
+    },
+    "only_second": {
+     "picks": 32,
+     "lost": 34.375,
+     "predicted_lost": 28.867707471643588,
+     "return": -9.79893162079887
+    }
+   }
+  }
+ }
+}
