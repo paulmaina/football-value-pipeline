@@ -21,7 +21,7 @@
       "share": 0.9206349206349206,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-22T13:01:05.051766+00:00",
+      "window_end_utc": "2026-12-22T14:47:12.625451+00:00",
       "with_close": 116
     },
     "closing_odds": {
@@ -56,7 +56,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 864,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-22T13:01:05.051766+00:00",
+      "reviewed_at_utc": "2026-12-22T14:47:12.625451+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -116,7 +116,7 @@
         "with_close": 214
       },
       "message": "1288 of 2121 graded picks on the four lists have a real Pinnacle close (61%). 214 of 225 graded picks kicking off in the 7 days to 2026-12-22 have a real Pinnacle close (95%).",
-      "reviewed_at_utc": "2026-12-22T13:01:05.051766+00:00",
+      "reviewed_at_utc": "2026-12-22T14:47:12.625451+00:00",
       "status": "OK",
       "version": "clv-scoreboard-v2",
       "window_days": 7
@@ -151,7 +151,7 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 0.005416788611111111,
+      "age_hours": 1.7741872566666665,
       "generated_at_utc": "2026-12-22T13:00:45.551327+00:00",
       "status": "WITHIN_24_HOURS",
       "upcoming_fixture_count": 2
@@ -165,7 +165,7 @@
       "share": 1.0,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-22T13:01:05Z",
+      "window_end_utc": "2026-12-22T14:47:12Z",
       "windows": 4,
       "windows_detail": [
         {
@@ -205,6 +205,36 @@
       "spent_last_24h": 0,
       "status": "BACKUP ODDS CREDITS LOW"
     },
+    "published_files": {
+      "alert": false,
+      "fastest_growing": [],
+      "growth_days": null,
+      "large": [],
+      "message": "largest published file 16.2 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.",
+      "sizes": {
+        ".football_cache/bbs/combined/generations/15d32922d5dfd7c4/fixtures.json": 2448275,
+        ".football_cache/fotmob/Championship/2023-2024.jsonl": 2747845,
+        ".football_cache/fotmob/Championship/2024-2025.jsonl": 2777893,
+        ".football_cache/fotmob/Championship/2025-2026.jsonl": 2907052,
+        ".football_cache/fotmob/LaLiga/2025-2026.jsonl": 2079159,
+        ".football_cache/fotmob/SerieA/2023-2024.jsonl": 2012685,
+        ".football_cache/fotmob/SerieA/2025-2026.jsonl": 2113518,
+        "football_output_v2/performance/closing_odds/first_prediction_selections.json": 15486497,
+        "football_output_v2/performance/closing_odds/selections.json": 16215365,
+        "football_output_v2/performance/clv_report/candidates.csv": 3753107,
+        "football_output_v2/performance/health_history.json": 2385231,
+        "football_output_v2/performance/pipeline_health.json": 4000196,
+        "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv": 15285536,
+        "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv": 8978818,
+        "football_output_v2/performance/price_edge_v27/picks.csv": 10556686,
+        "football_output_v2/performance/price_edge_v27/tagged_candidates.csv": 4605357,
+        "football_output_v2/performance/workflow_health.json": 4179473,
+        "football_output_v2/raw/master_shortlist_audit.csv": 2258129,
+        "fotmob_collector/data/index.json": 10236844,
+        "fotmob_collector/data/reports/coverage_report.json": 8623007
+      },
+      "status": "OK"
+    },
     "quote_audit": {
       "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS",
       "bookmakers": {
@@ -212,17 +242,17 @@
       },
       "costs_recorded": 2,
       "exchange_quotes": 0,
-      "missing_quote_age": 2,
+      "missing_quote_age": 0,
       "past_kickoff_count": 0,
       "quote_age_over_24h": 0,
       "selected_quotes": 2,
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 2
     },
-    "reviewed_at_utc": "2026-12-22T13:01:05.051766+00:00",
+    "reviewed_at_utc": "2026-12-22T14:47:12.625451+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
-        "brier": 0.221242,
+        "brier": 0.203415,
         "flat_stake_roi": -0.007505,
         "graded": 939,
         "half_losses": 2,
@@ -86574,7 +86604,7 @@
           "completed_matches": 108,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 0.011416335000000001,
+          "download_age_hours": 1.7801868030555557,
           "download_status": "VERIFIED_LIVE",
           "latest_completed_date": "2026-12-09",
           "latest_completed_utc": "2026-12-09T20:00:00+00:00",
@@ -86632,7 +86662,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-22T13:01:05.051766+00:00"
+          "verified_at_utc": "2026-12-22T14:47:12.625451+00:00"
         },
         "days_since_latest_result": 12,
         "diagnostics_sha256": "54ad38533f93c3e7d748b32c2d2513c9a4eee5d0c26876092510890c816e9cb1",
@@ -86778,7 +86808,7 @@
         "wins": 93
       },
       "2026-W50": {
-        "brier": 0.28792,
+        "brier": 0.224982,
         "flat_stake_roi": -0.055232,
         "graded": 144,
         "half_losses": 0,
@@ -86794,7 +86824,7 @@
         "wins": 83
       },
       "2026-W51": {
-        "brier": 0.240383,
+        "brier": 0.146765,
         "flat_stake_roi": 0.039191,
         "graded": 82,
         "half_losses": 0,
@@ -86827,10 +86857,10 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-22T13:01:05Z",
+  "reviewed_at_utc": "2026-12-22T14:47:12Z",
   "snapshots": 169,
   "shortlist": {
-    "brier": 0.215511,
+    "brier": 0.199131,
     "flat_stake_roi": -0.004239,
     "graded": 1022,
     "half_losses": 2,
@@ -86847,7 +86877,7 @@
   },
   "policy_groups": {
     "48h-ah-price-edge-cagey-v28": {
-      "brier": 0.221242,
+      "brier": 0.203415,
       "flat_stake_roi": -0.007505,
       "graded": 939,
       "half_losses": 2,

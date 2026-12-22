@@ -1,7 +1,7 @@
 # Forward-only football performance dashboard
 
 Only immutable **Git-archived before-kickoff predictions** are scored.
-Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake; refunds are not wins. Probability/Brier follows the frozen event: v23-v25 profitable outcome; v22, v26 and older Asian no net loss.
+Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake; refunds are not wins. Probability/Brier follows the event each pick's rule predicts: v23-v25 and v28 until 7 Dec 2026 a profitable outcome; v22, v26, older Asian and v28 since the no-loss rule (8 Dec 2026) no net loss, so a refund counts as a hit.
 Actual results come from football-data.org v4 FINISHED matches;
 normal 90-minute results are used, never extra-time/penalty scorelines.
 **PROVISIONAL candidates are not audited betting recommendations.**
@@ -13,6 +13,37 @@ Earlier predictions remain in shortlist_run_history.csv;
 history rows are correlated records and are excluded from main win-rate/ROI totals.
 Whole-fixture model metrics and research experiments retain their unique-fixture cohorts.
 
+## Every trigger and review
+
+**Firing or due now: Value list closing prices, Backup odds credits.** Nothing switches by itself: you decide. Expected dates assume the pace so far, breaks not counted.
+
+| Trigger | What it watches | Status | Progress | Can it still finish? | Expected | If it fires, you would | Setting |
+|---|---|---|---|---|---|---|---|
+| Value list closing prices | whether the value list's prices end up below Pinnacle's closing price once Pinnacle's margin is taken out | **FIRING** | 495 graded picks with a closing price (100 needed) | no end: checked again at every report | — | look at the value list before relying on it; nothing to switch | nothing to switch |
+| Goal-margin correction, one review | whether the live goal-margin correction (domestic leagues) prices Asian handicaps worse than the one before it | collecting | 315 of 600 domestic matches, 6 of 12 weeks | yes | about 2 Feb 2027 | go back to the correction before it | cagey_correction_config.json cagey_correction_live.domestic "D" |
+| Goal-margin correction, against none | whether the correction predicts wins by two or more goals worse than no correction | not firing | 507 graded matches (200 needed) | no end: checked again at every report | — | turn the correction off | cagey_correction_config.json cagey_correction_enabled false |
+| Value picks from the correction alone | the closing prices of value picks that qualify only because of the goal-margin correction | collecting | 0 of 50 picks that qualify only through it | not so far: none of the 495 graded picks it looked at counted | no date | turn the correction off | cagey_correction_config.json cagey_correction_enabled false |
+| Cagey list returns | whether the cagey list's picks priced above fair lose money | collecting | 0 of 50 graded picks priced above fair | not so far: none of the 31 graded picks it looked at counted | no date | turn the cagey list off | cagey_correction_config.json cagey_tier_enabled false |
+| Goals line stand-in | whether picks priced without Pinnacle's 2.5 goals line avoid a loss less often than predicted | collecting | 27 of 50 graded picks | yes | about 10 Jan 2027 | turn the stand-in off, so matches without a 2.5 line go unpriced | cagey_correction_config.json totals_line_fallback false |
+| Domestic research model | whether the domestic research models since 14 Nov 2026, taken together, price Asian handicaps worse than the older one | not firing | 370 domestic matches (150 needed), 6 weeks (3 needed) | no end: checked again at every report | — | go back to the older research model | research_config.json live.domestic "v4" |
+| Domestic research no-loss ratings | whether today's research no-loss ratings match the results; it only says "look", with no rule for what follows | collecting | 116 of 150 graded bets | yes | about 24 Dec 2026 | go back to the research model before it | research_config.json research_model.domestic "C6S2" |
+| The research model before today's | whether that model made the value list lose more often, or rated no-loss less accurately, than the one before it | stopped on 16 Dec 2026 | last figures: 147 of 150 graded value picks, 2 of 3 weeks | no: a newer research model replaced it, so nothing new counts | — | go back to the older research no-loss | research_config.json no_loss.domestic "C6" |
+| Value list rule | whether ranking the value list by no-loss makes it lose more often than ranking by profit | stopped on 20 Dec 2026 | last figures: 170 graded matches (150 needed), 2 of 3 weeks | no: the value list moved to a newer rule, so nothing new counts | — | go back to the profit rule | cagey_correction_config.json value_rule "local-research-profit-120-200-dc12-v3" |
+| European research model | whether the Champions League and Europa League research model prices Asian handicaps worse than the one before it | collecting | 72 of 150 European matches, 2 of 3 weeks | yes | about 2 Feb 2027 | go back to the older European model | research_config.json live.european "v4" |
+| European research model, one competition | an early sign that the European model is worse in the Champions League or the Europa League alone | not firing | UCL: 36 matches; UEL: 36 matches | an alarm: it has no end | — | look at the row above; nothing to switch | nothing to switch |
+| Lucky_Picks plus lines first | whether plus lines really lose less often than other lines, on the master's picks | collecting | 29 of 150 master plus lines, 21 of 150 master other lines | yes | about 1 Feb 2027 | your choice: nothing says Lucky_Picks should change | lucky_picks_config.json tiers.line_order |
+| Lucky_Picks groups | whether picks both ratings back lose less often than picks one rating backs | collecting | 17 of 150 picks both ratings back, 6 of 150 picks one rating backs | yes | about 23 Jun 2027 | your choice: nothing says Lucky_Picks should change | lucky_picks_config.json tiers |
+| Championship | whether the Championship's picks avoid a loss as often as the other leagues' | collecting | 9 of 50 graded master picks | yes | about 30 Jan 2027 | take the Championship out of the lists | championship_config.json shortlists "excluded" |
+| Heads-up facts | whether a Heads-up warning goes with more losses than the rating predicts | collecting | 175 of 685 graded master picks | yes | about 26 Feb 2027 | nothing yet: a fact that passes may only be proposed as a rule | nothing to switch |
+| Two master lists side by side | whether a new master list returns less than the one it replaced | off | — | off: only one master list runs | — | go back to the other master list | master_shortlist_config.json live |
+| Closing prices collected | graded master and cagey picks of the last 7 days that have a Pinnacle closing price | not firing | 116 of 126 graded master and cagey picks kicking off in the 7 days to 2026-12-22 have a Pinnacle close (92%; floor 80%). | an alarm: it has no end | — | check the closing-price collector | closing-odds.yml |
+| Line history collected | hourly Pinnacle price snapshots of the last 7 days that were recorded | not firing | 61 of 61 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-22 were recorded (100%; alarm under 80%). | an alarm: it has no end | — | check the line-history collector | line-history.yml |
+| Backup odds credits | credits left at the backup odds provider, and whether it was needed | **FIRING** | 457 Odds API credits left on all keys (warning under 600, email under 300); 0 spent in the last 24 hours. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
+| Matches without a forecast | matches on Pinnacle's board that kicked off without a forecast | not firing | 0 of 76 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff. | an alarm: it has no end | — | add the missing team name or check the forecast runs | odds_provider_team_aliases.json |
+| Picks without a result | listed picks still ungraded 48 hours after kickoff | not firing | 0 match(es) without a result 48 hours after kickoff; 3 more are postponed or moved. | an alarm: it has no end | — | find the result's source | performance/result_sources/ |
+| Published file sizes | published files close to GitHub's size limit | not firing | largest published file 16.2 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB. | an alarm: it has no end | — | make the file smaller | performance/pipeline_health.json published_files |
+| Old model fits | forecasts made with a research fit that should have been refreshed | not firing | Every research model runs on its current fit. | an alarm: it has no end | — | run the refit again | research-c6-fits.yml |
+
 ## Headline: closing-line value first, returns second
 
 | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
@@ -22,17 +53,17 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 1029 picks on 604 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices.
 
-## Research v5 (C6) rollback check
+## Research v5 (C6, C6S2 and A2 together) against v4: rollback check
 
-Released on 14 Nov 2026 without holdout proof (Paul's exception). After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.
+v5 is every domestic research model since 14 Nov 2026: C6, C6S2 from 9 Dec 2026 and A2 from 15 Dec 2026. Each match is scored with the model that made its forecast (222 by C6, 72 by C6S2, 76 by A2), so the figure judges none of them alone. C6 was released without holdout proof (Paul's exception). After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.
 
 | Graded matches | Weeks | v5 − v4 log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
 | 370 | 6 | -0.00052 | -0.01018 to +0.00910 | not triggered |
 
-## Home favourites in Eredivisie, Primeira Liga and Süper Lig (v5 value picks)
+## Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2)
 
-C6 was too confident on these leagues' home sides in the holdout (home slope 0.79). Value-shortlist picks backing the home side when the v5 research makes it favourite; latest pre-kickoff pick per match.
+C6 was too confident on these leagues' home sides in the holdout (home slope 0.79). Value-shortlist picks backing the home side when the domestic research (C6, C6S2 or A2, named v5) makes it favourite; latest pre-kickoff pick per match.
 
 | League | Matches | Picks | Graded | v5 predicted home win | v4 on the same forecasts | Actual home win |
 |---|---|---|---|---|---|---|
@@ -71,7 +102,7 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 317 | 6 | +0.00239 | +0.00003 to +0.00548 | under review (317 of 600 matches, 6 of 12 weeks) |
+| 315 | 6 | +0.00257 | +0.00014 to +0.00562 | under review (315 of 600 matches, 6 of 12 weeks) |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 
@@ -363,8 +394,8 @@ Whole-fixture 1X2 multiclass Brier (n=824): 0.5707
 | 0%–50% | 113 | 42.3% | 48.7% | 0.2526 |
 | 50%–60% | 119 | 55.1% | 62.2% | 0.2399 |
 | 60%–70% | 140 | 65.1% | 67.9% | 0.2184 |
-| 70%–80% | 383 | 75.9% | 68.1% | 0.2215 |
-| 80%–90% | 234 | 83.5% | 74.8% | 0.1964 |
+| 70%–80% | 383 | 75.9% | 71.8% | 0.2022 |
+| 80%–90% | 234 | 83.5% | 80.8% | 0.1563 |
 | 90%–100% | 33 | 93.2% | 93.9% | 0.0552 |
 
 Calibration bins report observed outcomes against the originally
@@ -398,7 +429,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 13 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 12 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 2, "exchange_quotes": 0, "missing_quote_age": 2, "quote_age_over_24h": 0, "costs_recorded": 2, "bookmakers": {"Pinnacle": 2}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 2, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 2, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 2, "bookmakers": {"Pinnacle": 2}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 2, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
@@ -413,6 +444,10 @@ Line-history coverage: 61 of 61 hourly line-history snapshots expected in the 4 
 0 of 76 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.
 
 CLV coverage (real Pinnacle closes): 1288 of 2121 graded picks on the four lists have a real Pinnacle close (61%). 214 of 225 graded picks kicking off in the 7 days to 2026-12-22 have a real Pinnacle close (95%).
+
+Published file sizes: largest published file 16.2 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.
+
+Fastest-growing files: shown once a second day of sizes is recorded.
 
 Dependency versions at review: {"python": "3.14.11", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "4.0.1", "python-dotenv": "1.2.4", "coverage": "7.18.0", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 

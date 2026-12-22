@@ -127,7 +127,7 @@ Actual placed bets: NOT_RECORDED
 
 > **STOP REVIEW**: 495 graded picks with mean CLV -1.77% (below zero). Review the policy before relying on further picks.
 
-Reviewed 2026-12-22T13:01:05.051766+00:00. Frozen v27 picks: 946.
+Reviewed 2026-12-22T14:47:12.625451+00:00. Frozen v27 picks: 946.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=495). **Flat-stake profit per bet:** -0.75% ± 4.39% (n=939).
 STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
@@ -518,13 +518,13 @@ Offers the master withdrew because the research view rated the line at least mas
 
 ## Research shortlist: no-loss rule against v3 replayed on the same runs
 
-Live rule local-research-no-loss-120-200-v1 since Phase 12 step A4; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
+Rule local-research-no-loss-120-200-v1, live from Phase 12 step A4 until 20 Dec 2026; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
 
-Status: **collecting (170 of 150 graded fixtures, 2 of 3 weeks)**. Runs: {'runs': 33}.
+Status: **stopped on 20 Dec 2026 (the value list moved to the rule local-research-no-loss-120-150-v2, so no new run counts); last figures: 170 of 150 graded fixtures, 2 of 3 weeks**. Runs: {'runs': 33}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
-| no-loss rule (live) | 218 | 170 | 2 | 72.5% | 59.2% | -2.9% | 1.460 |
+| no-loss rule (live until 20 Dec 2026) | 218 | 170 | 2 | 72.5% | 59.2% | -2.9% | 1.460 |
 | v3 (replayed) | 218 | 170 | 2 | 68.8% | 68.3% | -4.1% | 1.483 |
 
 Live minus v3, points (week-resampled 95%): no-loss rate +3.7 (+1.2 to +5.1); strict win rate -9.2 (-14.6 to -5.9); return per bet +1.2 (-2.7 to +3.5).
@@ -546,13 +546,13 @@ A2 minus C6S2, points: no-loss rate +2.6 (+0.0 to +2.8); return per bet +3.2 (+0
 
 ## Research no-loss model: C6S2 against C6 replayed on the same runs
 
-C6S2 (c6s2-v1) since Phase 12 step B8; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
+C6S2 (c6s2-v1), live from Phase 12 step B8 until 16 Dec 2026; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
 
-Status: **collecting (147 of 150 graded picks, 2 of 3 weeks)**. Runs: {'runs': 18, 'A2 runs left out': 22}.
+Status: **stopped on 16 Dec 2026 (A2 replaced C6S2 as the domestic research model, so no new run counts); last figures: 147 of 150 graded picks, 2 of 3 weeks**. Runs: {'runs': 18, 'A2 runs left out': 22}.
 
 | list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
 |---|---|---|---|---|---|---|---|
-| C6S2 (live) | 147 | 99 | 2 | 68.7% | 57.8% | -5.4% | 1.491 |
+| C6S2 (live until 16 Dec 2026) | 147 | 99 | 2 | 68.7% | 57.8% | -5.4% | 1.491 |
 | C6 (replayed) | 147 | 99 | 2 | 68.7% | 60.5% | -4.1% | 1.490 |
 
 (a) Shortlist no-loss rate, C6S2 minus C6, points (week-resampled 95%): +0.0 (+0.0 to +0.0); return per bet -1.3 (-1.7 to -1.3).
