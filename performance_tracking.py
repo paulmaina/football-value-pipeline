@@ -1322,6 +1322,11 @@ def review(*, root: Path = ROOT, token: str = "",
         warnings.warn(f'Candidate CLV report failed ({type(exc).__name__}); production report complete')
     from pipeline_health import write_report
     write_report(root, result, clock)
+    try:  # Every trigger and review in one table (trigger_table.py): on the front page and the newest weekly file.
+        from trigger_table import add_to_reports
+        add_to_reports(root)
+    except Exception as exc:
+        warnings.warn(f'Trigger table failed ({type(exc).__name__}: {exc}); production report complete')
     print(f"Performance: {result['shortlist']['graded']} graded, "
           f"{result['shortlist']['pending']} pending, "
           f"{result['prediction_fixtures_graded']} full fixture forecasts graded")

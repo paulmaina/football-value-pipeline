@@ -23,7 +23,7 @@ try:
 except ImportError:  # pragma: no cover - CI installs the dev requirements
     openpyxl = None
 
-SHEETS = ['Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Technical', 'Guide']
+SHEETS = ['Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical', 'Guide']
 PICKS = ['Kickoff (EAT)', 'Match', 'League', 'On list', 'Bet', 'Line group', 'Lucky draw group', 'Master tier', 'Price',
          'Predicted no-loss', 'Score', 'Result', 'Return (units)', 'Raw CLV']
 SLOPES = lambda n, home=None: {'graded_matches': n, 'domestic_used': 0, 'note': 'reported, not a trigger',
@@ -281,6 +281,13 @@ class LayoutTests(ReportCase):
         for sheet in SHEETS:
             if sheet != 'Technical':
                 self.assertIsNone(internal.search(self.text(sheet)), sheet)
+
+    def test_the_reviews_sheet_lists_every_trigger(self):
+        import trigger_table as tt
+        headers, rows = table(self.book, 'Reviews')
+        self.assertEqual(headers, list(tt.COLUMNS))
+        self.assertEqual([r['Trigger'] for r in rows], [t.name for t in tt.TRIGGERS])
+        self.assertTrue(self.named('triggers_firing').startswith(('Firing or due now:', 'Nothing is firing')))
 
     def test_guide_explains_the_words_used(self):
         words = {r['Word'] for r in table(self.book, 'Guide')[1]}

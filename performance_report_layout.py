@@ -1,7 +1,7 @@
 """The sheets of football_performance_report.xlsx, for the reader first (display only; standard library).
 
-Dashboard, Picks & Results, Losses, Weekly, Breakdowns, My Bets, then Technical (performance_report_technical.py) and
-Guide. The master and Lucky_Picks side by side, Asian handicap picks only, from the tracking start on; what is read and
+Dashboard, Picks & Results, Losses, Weekly, Breakdowns, My Bets, Reviews (every trigger, trigger_table.py), then
+Technical (performance_report_technical.py) and Guide. The master and Lucky_Picks side by side, Asian handicap picks only, from the tracking start on; what is read and
 from where is in performance_report_data.py. Nothing is graded, recomputed for a decision or changed, and the sheets
 apart from Technical carry no internal version names (docs/plan.md, Decisions, "Performance workbook: fresh start and
 redesign").
@@ -23,7 +23,7 @@ import performance_report_data as data
 from performance_report_data import LISTS, NAMES, OTHER, PLUS, TRACKING
 
 REPORT_NAME = 'football_performance_report.xlsx'
-SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Technical', 'Guide')
+SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical', 'Guide')
 TOO_FEW = 'too few to judge'
 REASONS = 'right_text'  # a reason standing in a number column lines up with the numbers
 ODDS_BANDS = ((1.20, 1.35), (1.35, 1.50), (1.50, 1.75), (1.75, 2.00))
@@ -203,7 +203,7 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
     s.section(25, 'Reviews: how close each question is to an answer', SPAN)
     row = review_rows(s, ctx, 26) + 1
     s.note(row, 'These counts are the weekly review\'s own and can include picks from before tracking started here. '
-                'Nothing changes automatically when a review is due.', SPAN)
+                'Nothing changes automatically when a review is due. Every trigger, with dates: the Reviews sheet.', SPAN)
     s.section(row + 2, 'Sheets', SPAN)
     for i, name in enumerate(SHEETS[1:]):
         s.link(row + 3 + i // 4, 1 + i % 4, name, name)
@@ -635,6 +635,29 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
         ('Times', 'All times are Nairobi time (EAT).')]
 
 
+def reviews_sheet(book: xb.Book, ctx: Context) -> None:
+    """Every rollback trigger, review and alarm (trigger_table.py), in plain names."""
+    import trigger_table as tt
+    s = book.sheet('Reviews', xb.NAVY)
+    s.title('Every trigger and review', f'Updated {ctx.updated}. What is watched, how far it is and what you would change '
+                                        'if it fired. Nothing switches by itself: you decide.', span=len(tt.COLUMNS))
+    found = tt.rows(ctx.root)
+    s.note(3, tt.summary_line(found) + ' Expected dates assume the pace so far, breaks not counted. The exact settings: '
+              'the same table in the weekly report.', len(tt.COLUMNS), 'info')
+    book.define('triggers_firing', s, 3, 1)
+    widths = dict(zip(tt.COLUMNS, (34, 52, 23, 42, 38, 21, 46)))
+    table = s.table(4, list(tt.COLUMNS), [[r[c] for c in tt.COLUMNS] for r in found], ['wrap'] * len(tt.COLUMNS),
+                    widths=widths, bold_first=True, freeze_columns=1, filters=False)
+    for i, r in enumerate(found, start=table.top + 1):
+        s.heights[i] = 14 * max(math.ceil(len(r[c]) / (widths[c] - 4)) for c in tt.COLUMNS) + 4
+    status = table.column_range('Status')
+    for text in (tt.FIRING, tt.DUE):
+        s.highlight(status, 'bad', 'equals', text)
+    s.highlight(status, 'warn', 'begins', 'stopped')
+    s.highlight(table.column_range('Can it still finish?'), 'warn', 'begins', 'not so far')
+    nav(s, table.bottom + 2)
+
+
 def guide_sheet(book: xb.Book, ctx: Context) -> None:
     s = book.sheet('Guide', xb.NAVY)
     s.title('Guide: what the words mean', 'Plain meanings of the words used on the other sheets.', span=2)
@@ -654,6 +677,7 @@ def build(root: Path, metrics: Optional[dict] = None, health: Optional[dict] = N
     weekly_sheet(book, ctx)
     breakdowns_sheet(book, ctx)
     my_bets_sheet(book, ctx, private)
+    reviews_sheet(book, ctx)
     technical_sheet(book, ctx)
     guide_sheet(book, ctx)
     return book

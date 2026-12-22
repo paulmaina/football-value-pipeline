@@ -640,7 +640,8 @@ def expected_stats(rows):
         flat_stake_roi=sum(profit)/len(profit) if profit else None)
 
 
-REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Technical', 'Guide')
+REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical',
+                 'Guide')
 REPORT_LISTS = (('master', 'Master'), ('lucky', 'Lucky_Picks'))
 
 

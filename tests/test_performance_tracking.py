@@ -179,6 +179,10 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertIn("| All selections | 2 | 2-0 | 100.0% | +45.0% |", readme)
         weekly = (performance / "weekly" / "2026-W41.md").read_text(encoding="utf-8")
         self.assertLess(weekly.index("## Closing-line value first, returns second"), weekly.index("## Per-pick results"))
+        import trigger_table  # the review puts every trigger on the front page and in the newest weekly file
+        for text in (readme, weekly):
+            self.assertEqual(text.count(trigger_table.HEADING), 1)
+            self.assertEqual([t.name for t in trigger_table.TRIGGERS if f"| {t.name} |" not in text], [])
         from workflow_checks import report_check
         self.assertIn(report_check(self.root)["status"], ("VERIFIED", "VERIFIED_WITH_WARNINGS"))
 
