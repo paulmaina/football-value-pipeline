@@ -24,6 +24,13 @@ def utc(value):
         return None
 
 
+def quote_age_hours(row):
+    """A shortlisted pick's quote age in hours when it was evaluated: offered_quote_age_minutes (the live lists), or
+    odds_age_hours (the lists before v27). ValueError when neither is recorded."""
+    minutes, hours = row.get('offered_quote_age_minutes'), row.get('odds_age_hours')
+    return float(minutes)/60 if minutes not in ('', None) else float(hours)
+
+
 def current_health(root, clock, *, raw_dir=None):
     from performance_tracking import read_csv
     from quote_policy import is_exchange, load_policy
@@ -66,7 +73,7 @@ def current_health(root, clock, *, raw_dir=None):
               'past_kickoff_count' if kickoff <= clock else 'upcoming_kickoff_count'] += 1
         quote['exchange_quotes'] += int(is_exchange(row.get('bookmaker')))
         try:
-            age = float(row.get('odds_age_hours'))
+            age = quote_age_hours(row)
             evaluated = utc(row.get('evaluated_at_utc'))
             if not math.isfinite(age) or evaluated is None:
                 raise ValueError('Missing quote timing')

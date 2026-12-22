@@ -76,6 +76,21 @@ class HealthGapTests(OfflineQuotePolicyTestCase):
             self.assertEqual(health['quote_audit']['unknown_kickoff_count'],1)
             self.assertIn('rapidfuzz',health['dependencies'])
 
+    def test_quote_age_is_read_from_the_live_shortlists_own_column(self):
+        """The list holds offered_quote_age_minutes; read as odds_age_hours every pick was "missing" and none old."""
+        from price_edge_shortlist import OUTPUT_COLUMNS
+        self.assertIn('offered_quote_age_minutes', OUTPUT_COLUMNS)
+        clock = datetime(2026,12,22,12,tzinfo=timezone.utc)
+        fresh = {'kickoff_utc':(clock+timedelta(hours=2)).isoformat(), 'evaluated_at_utc':clock.isoformat()}
+        rows = [{**fresh,'offered_quote_age_minutes':.99}, {**fresh,'offered_quote_age_minutes':25*60},
+                {**fresh,'offered_quote_age_minutes':30,'evaluated_at_utc':(clock-timedelta(hours=23.75)).isoformat()},
+                {**fresh,'offered_quote_age_minutes':''}]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp);raw=root/'raw';raw.mkdir()
+            pd.DataFrame(rows).to_csv(raw/'conservative_bet_shortlist.csv',index=False)
+            audit = current_health(root,clock)['quote_audit']
+        self.assertEqual((audit['selected_quotes'],audit['quote_age_over_24h'],audit['missing_quote_age']),(4,2,1))
+
     def test_helper_provenance_is_line_ending_stable_and_hash_bound_to_new_runs(self):
         original=Path.read_bytes;baseline=model_component_hashes()
         def crlf(path):return original(path).replace(b'\r\n',b'\n').replace(b'\n',b'\r\n')
