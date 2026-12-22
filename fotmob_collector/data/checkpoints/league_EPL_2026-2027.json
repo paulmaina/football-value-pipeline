@@ -1,7 +1,7 @@
 {
   "run_id": "league_EPL_2026-2027",
   "created_at_utc": "2026-12-01T10:47:21Z",
-  "updated_at_utc": "2026-12-21T17:40:14Z",
+  "updated_at_utc": "2026-12-22T08:47:11Z",
   "completed_ids": [
     "5795453",
     "5795478",
@@ -115,7 +115,8 @@
     "5795529",
     "5795534",
     "5795525",
-    "5795539"
+    "5795539",
+    "5795569"
   ],
   "failed_ids": [],
   "skipped_ids": [],
@@ -123,7 +124,7 @@
   "fotmob_league_id": 47,
   "league_name": "Premier League",
   "season": "2026/2027",
-  "list_fetched_at_utc": "2026-12-21T17:40:14Z",
+  "list_fetched_at_utc": "2026-12-22T08:47:09Z",
   "list_source_url": "https://www.fotmob.com/leagues/47/fixtures/premier-league",
   "season_param": null,
   "fixture_list": [
@@ -2198,8 +2199,8 @@
       "fixture_id": "5795569",
       "url": "https://www.fotmob.com/match/5795569",
       "kickoff_utc": "2026-12-21T20:00:00Z",
-      "status": null,
-      "finished": false,
+      "status": "FT",
+      "finished": true,
       "cancelled": false,
       "postponed": false,
       "awarded": false,

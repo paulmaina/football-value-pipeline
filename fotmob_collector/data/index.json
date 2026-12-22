@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-21T17:40:27Z",
+  "updated_at_utc": "2026-12-22T08:50:41Z",
   "fixtures": {
     "fotmob:5781773": {
       "provider": "fotmob",
@@ -144,14 +144,15 @@
       "league_key": "Eredivisie",
       "season": "2023/2024",
       "kickoff_utc": "2024-04-28T14:45:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/fortuna-sittard-vs-vitesse/1sbsrr#4216641",
+      "source_url": "https://www.fotmob.com/match/4216641",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T10:44:11Z",
-      "updated_at_utc": "2026-12-01T10:44:14Z",
+      "updated_at_utc": "2026-12-22T08:48:20Z",
       "raw_path": "data/raw/fotmob/4216641.json",
-      "raw_sha256": "0b803bd02b3247552124248ca44a46ae12b4dcded646a4cf43f1917cc70da6e2",
+      "raw_sha256": "e5f0ab93688beefed1ec2c9fcd9a6ef44f833a91d55aae5d20b9a96321b72be2",
       "normalized_path": "data/normalized/fotmob/Eredivisie/2023-2024/4216641.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:5781770": {
       "provider": "fotmob",
@@ -371,14 +372,15 @@
       "league_key": "PrimeiraLiga",
       "season": "2023/2024",
       "kickoff_utc": "2024-04-28T14:30:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/moreirense-vs-portimonense/2pocw6#4233519",
+      "source_url": "https://www.fotmob.com/match/4233519",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T10:44:51Z",
-      "updated_at_utc": "2026-12-01T10:44:54Z",
+      "updated_at_utc": "2026-12-22T08:48:22Z",
       "raw_path": "data/raw/fotmob/4233519.json",
-      "raw_sha256": "802a389f6101823936e7d546ee34defa86c6f9e569d8b5108f6b4b7f2743f8fd",
+      "raw_sha256": "ff4229d0158a0ee08ea3c0c09b99bc249d38b684d9cccabaf513c0247abb8427",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2023-2024/4233519.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:5887655": {
       "provider": "fotmob",
@@ -617,14 +619,15 @@
       "league_key": "SuperLig",
       "season": "2023/2024",
       "kickoff_utc": "2024-01-13T10:30:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/kasmpasa-vs-ankaragucu/1pyxd4#4257246",
+      "source_url": "https://www.fotmob.com/match/4257246",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T10:45:43Z",
-      "updated_at_utc": "2026-12-01T10:45:46Z",
+      "updated_at_utc": "2026-12-22T08:49:23Z",
       "raw_path": "data/raw/fotmob/4257246.json",
-      "raw_sha256": "bb12bf3d053fc33ce9a25f22dfa084567766160e8cff3c2d5a76697c82a60c96",
+      "raw_sha256": "963bdec052bbb895340573b830870124a1882f6f4193109635a7d83a119acc60",
       "normalized_path": "data/normalized/fotmob/SuperLig/2023-2024/4257246.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4549896": {
       "provider": "fotmob",
@@ -1091,14 +1094,15 @@
       "league_key": "LaLiga",
       "season": "2023/2024",
       "kickoff_utc": "2024-01-26T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/almeria-vs-deportivo-alaves/37wkw8#4205455",
+      "source_url": "https://www.fotmob.com/match/4205562",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T10:47:39Z",
-      "updated_at_utc": "2026-12-01T10:47:42Z",
+      "updated_at_utc": "2026-12-22T08:49:10Z",
       "raw_path": "data/raw/fotmob/4205562.json",
-      "raw_sha256": "f7fb971ce51501bf6109224d8d464731148feecc90bd3bf502b0b5bfb6363560",
+      "raw_sha256": "ebb0a015ac4c2a7f5dbc910f637e93c19f2d3e531da45e4756138b07bc2018fd",
       "normalized_path": "data/normalized/fotmob/LaLiga/2023-2024/4205562.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:5868128": {
       "provider": "fotmob",
@@ -1489,14 +1493,15 @@
       "league_key": "SerieA",
       "season": "2023/2024",
       "kickoff_utc": "2024-02-04T11:30:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/salernitana-vs-torino/26y4ki#4230566",
+      "source_url": "https://www.fotmob.com/match/4230763",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:02:50Z",
-      "updated_at_utc": "2026-12-01T11:02:52Z",
+      "updated_at_utc": "2026-12-22T08:49:07Z",
       "raw_path": "data/raw/fotmob/4230763.json",
-      "raw_sha256": "4d810abfc90ad4b5ce382be8ffe097db232e8cb3054e3b832fcc0b451e9469b2",
+      "raw_sha256": "837775db2b14105e5ebeb385dfeb376275e2c895244f00b99aad012599a8f797",
       "normalized_path": "data/normalized/fotmob/SerieA/2023-2024/4230763.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:5749718": {
       "provider": "fotmob",
@@ -1716,14 +1721,15 @@
       "league_key": "Ligue1",
       "season": "2023/2024",
       "kickoff_utc": "2024-03-31T13:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/clermont-foot-vs-toulouse/2r6j7n#4219283",
+      "source_url": "https://www.fotmob.com/match/4219433",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:03:44Z",
-      "updated_at_utc": "2026-12-01T11:03:47Z",
+      "updated_at_utc": "2026-12-22T08:48:36Z",
       "raw_path": "data/raw/fotmob/4219433.json",
-      "raw_sha256": "eead5c90493e81bf2f169752d64eab4cb9c4653c7396910bf2ece7a4c3424b10",
+      "raw_sha256": "1ae192b7cd87bbec1670c14ee245b4a6cf1383f46b66cf03d646acb008f7eb02",
       "normalized_path": "data/normalized/fotmob/Ligue1/2023-2024/4219433.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4830625": {
       "provider": "fotmob",
@@ -2038,14 +2044,15 @@
       "league_key": "UCL",
       "season": "2023/2024",
       "kickoff_utc": "2023-11-08T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/sevilla-vs-arsenal/2ptsop#4315024",
+      "source_url": "https://www.fotmob.com/match/4315026",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:04:40Z",
-      "updated_at_utc": "2026-12-01T11:04:43Z",
+      "updated_at_utc": "2026-12-22T08:50:01Z",
       "raw_path": "data/raw/fotmob/4315026.json",
-      "raw_sha256": "bb2968837766083d8dbbee2ed93e1612c622b02be54282ff4ff8a257eb0b203d",
+      "raw_sha256": "9996cbad88f4ee44a8bf3aa990d25c675a972faea71e8256d5d01da6eef6afae",
       "normalized_path": "data/normalized/fotmob/UCL/2023-2024/4315026.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4315027": {
       "provider": "fotmob",
@@ -2056,14 +2063,15 @@
       "league_key": "UCL",
       "season": "2023/2024",
       "kickoff_utc": "2023-11-08T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/lens-vs-psv-eindhoven/2gd50u#4315027",
+      "source_url": "https://www.fotmob.com/match/4315027",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:04:43Z",
-      "updated_at_utc": "2026-12-01T11:04:46Z",
+      "updated_at_utc": "2026-12-22T08:49:58Z",
       "raw_path": "data/raw/fotmob/4315027.json",
-      "raw_sha256": "bbf984adc6a0982d723d7e8b9c313be2f1c56dce140d39736f3c823ed6f4976b",
+      "raw_sha256": "3fc07df756c5d97c55c336ddaedc32a13ed85d50f12c7067ad9998005f3de06b",
       "normalized_path": "data/normalized/fotmob/UCL/2023-2024/4315027.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4315067": {
       "provider": "fotmob",
@@ -2074,14 +2082,15 @@
       "league_key": "UCL",
       "season": "2023/2024",
       "kickoff_utc": "2023-12-12T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/benfica-vs-salzburg/38jg3d#4315067",
+      "source_url": "https://www.fotmob.com/match/4315067",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:04:46Z",
-      "updated_at_utc": "2026-12-01T11:04:49Z",
+      "updated_at_utc": "2026-12-22T08:49:37Z",
       "raw_path": "data/raw/fotmob/4315067.json",
-      "raw_sha256": "ed00a817c5e47a0163aef51879657b1cf12324a6ac6aa634c11c807890eaa15c",
+      "raw_sha256": "a35afe04bc3ed47d1d8088cf7b5b2ee4259dce4443c4cc3d3ff4c29986029dee",
       "normalized_path": "data/normalized/fotmob/UCL/2023-2024/4315067.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:6106238": {
       "provider": "fotmob",
@@ -2111,14 +2120,15 @@
       "league_key": "UCL",
       "season": "2024/2025",
       "kickoff_utc": "2024-10-01T16:45:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/brest-vs-salzburg/2u9oem#4621640",
+      "source_url": "https://www.fotmob.com/match/4621640",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:04:53Z",
-      "updated_at_utc": "2026-12-01T11:04:55Z",
+      "updated_at_utc": "2026-12-22T08:47:51Z",
       "raw_path": "data/raw/fotmob/4621640.json",
-      "raw_sha256": "aabcd64a93a72759abdbfbb48347cf941539368ffadf8f8b254fa1f7d7322c73",
+      "raw_sha256": "62c50b5c856fdb2689785002e7224a900c2e83d5ebf7e10a1f545ce57ad23925",
       "normalized_path": "data/normalized/fotmob/UCL/2024-2025/4621640.json.gz",
-      "missing_count": 1
+      "missing_count": 1,
+      "schema_version": "1.2.0"
     },
     "fotmob:4621522": {
       "provider": "fotmob",
@@ -2376,14 +2386,15 @@
       "league_key": "UEL",
       "season": "2023/2024",
       "kickoff_utc": "2023-12-14T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/aris-limassol-vs-sparta-prague/19ngvc#4315129",
+      "source_url": "https://www.fotmob.com/match/4315140",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:05:36Z",
-      "updated_at_utc": "2026-12-01T11:05:38Z",
+      "updated_at_utc": "2026-12-22T08:49:35Z",
       "raw_path": "data/raw/fotmob/4315140.json",
-      "raw_sha256": "9b31c429dc7943c1f196f4c07da0afee15b067b6a92458bf187d7a77a622fd14",
+      "raw_sha256": "57629665c9d718276e82f2ce18f70bc59cf60c8dbe15a80c92743c69b4c75927",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4315140.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4315099": {
       "provider": "fotmob",
@@ -2394,14 +2405,15 @@
       "league_key": "UEL",
       "season": "2023/2024",
       "kickoff_utc": "2023-11-09T17:45:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/ajax-vs-brighton-hove-albion/2x6we4#4315098",
+      "source_url": "https://www.fotmob.com/match/4315099",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:05:38Z",
-      "updated_at_utc": "2026-12-01T11:05:41Z",
+      "updated_at_utc": "2026-12-22T08:49:56Z",
       "raw_path": "data/raw/fotmob/4315099.json",
-      "raw_sha256": "68f7454e831dc701f1e8101ad9f83213d094016fc8a57ffdeb2d1af5ec6582c9",
+      "raw_sha256": "a030ffda555d4b79378331835a2759a8faa9a88f4e0ae8e8a8387b6955411913",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4315099.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4315089": {
       "provider": "fotmob",
@@ -2412,14 +2424,15 @@
       "league_key": "UEL",
       "season": "2023/2024",
       "kickoff_utc": "2023-11-30T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/union-stgilloise-vs-toulouse/2nlg45#4315089",
+      "source_url": "https://www.fotmob.com/match/4315089",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:05:41Z",
-      "updated_at_utc": "2026-12-01T11:05:43Z",
+      "updated_at_utc": "2026-12-22T08:49:40Z",
       "raw_path": "data/raw/fotmob/4315089.json",
-      "raw_sha256": "ddf6d9cf94fb7a89434778fbaa4b6b0439ff38371b55cd96cf5637e23733108a",
+      "raw_sha256": "12be93e911d344afcc1440640f917779ba37395a222c328f4a185cbcae558415",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4315089.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4384264": {
       "provider": "fotmob",
@@ -2430,14 +2443,15 @@
       "league_key": "UEL",
       "season": "2023/2024",
       "kickoff_utc": "2024-02-22T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/galatasaray-vs-sparta-prague/2y617r#4384263",
+      "source_url": "https://www.fotmob.com/match/4384264",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:05:43Z",
-      "updated_at_utc": "2026-12-01T11:05:46Z",
+      "updated_at_utc": "2026-12-22T08:49:01Z",
       "raw_path": "data/raw/fotmob/4384264.json",
-      "raw_sha256": "bfe4a181705dd0b11c950b6308b8ecbe9402a9be83ba85171dffe0e053db9dc1",
+      "raw_sha256": "99256d4839bba31fb2ceb7c0d0f8b57045990caf357141e1cfb03ddda55b0bd8",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4384264.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4430809": {
       "provider": "fotmob",
@@ -2448,14 +2462,15 @@
       "league_key": "UEL",
       "season": "2023/2024",
       "kickoff_utc": "2024-03-14T20:00:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/atalanta-vs-sporting-cp/2rm71m#4430809",
+      "source_url": "https://www.fotmob.com/match/4430809",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:05:46Z",
-      "updated_at_utc": "2026-12-01T11:05:48Z",
+      "updated_at_utc": "2026-12-22T08:48:38Z",
       "raw_path": "data/raw/fotmob/4430809.json",
-      "raw_sha256": "e2d663f17d31497b02ced94045b36fedc2e902d66f473be87379c7ab863f0f48",
+      "raw_sha256": "3ebf73db2a4d2a29b862e60ed06a41cb527e0077abff3149230e8d2cfe6625d0",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4430809.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4622031": {
       "provider": "fotmob",
@@ -2466,14 +2481,15 @@
       "league_key": "UEL",
       "season": "2024/2025",
       "kickoff_utc": "2024-10-03T16:45:00.000Z",
-      "source_url": "https://www.fotmob.com/matches/slavia-prague-vs-ajax/27vpg7#4622031",
+      "source_url": "https://www.fotmob.com/match/4622031",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T11:05:50Z",
-      "updated_at_utc": "2026-12-01T11:05:53Z",
+      "updated_at_utc": "2026-12-22T08:47:48Z",
       "raw_path": "data/raw/fotmob/4622031.json",
-      "raw_sha256": "530708a60d74ba3d1ca287db479d65bed506a2c667eb0bd345c725e0ebadfa8b",
+      "raw_sha256": "36521163eb709993dcbb5d3a3043e706843061e740bc046a7cbc948c1519f7af",
       "normalized_path": "data/normalized/fotmob/UEL/2024-2025/4622031.json.gz",
-      "missing_count": 1
+      "missing_count": 1,
+      "schema_version": "1.2.0"
     },
     "fotmob:4622076": {
       "provider": "fotmob",
@@ -2734,11 +2750,12 @@
       "source_url": "https://www.fotmob.com/match/4216402",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:31:59Z",
-      "updated_at_utc": "2026-12-01T12:32:00Z",
+      "updated_at_utc": "2026-12-22T08:50:36Z",
       "raw_path": "data/raw/fotmob/4216402.json",
-      "raw_sha256": "ce4034ac7625f9ea214d6575d3100ef1680f4cab68f51b0666c128e56624926f",
+      "raw_sha256": "8883fc37412d2c44ddb1a0f3691c747afa125158cfedc23c1e2c91aa452cc1b8",
       "normalized_path": "data/normalized/fotmob/Eredivisie/2023-2024/4216402.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4216464": {
       "provider": "fotmob",
@@ -2752,11 +2769,12 @@
       "source_url": "https://www.fotmob.com/match/4216464",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:00Z",
-      "updated_at_utc": "2026-12-01T12:32:03Z",
+      "updated_at_utc": "2026-12-22T08:50:10Z",
       "raw_path": "data/raw/fotmob/4216464.json",
-      "raw_sha256": "4665b0dd1b6a423027efd8cdfcc2c0e195974c5841188e9a7620ac227d7e02d9",
+      "raw_sha256": "28033578ffd542c57da75f88b1125a4ee81ee018b7ab057129856705267af91a",
       "normalized_path": "data/normalized/fotmob/Eredivisie/2023-2024/4216464.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4216529": {
       "provider": "fotmob",
@@ -2770,11 +2788,12 @@
       "source_url": "https://www.fotmob.com/match/4216529",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:03Z",
-      "updated_at_utc": "2026-12-01T12:32:05Z",
+      "updated_at_utc": "2026-12-22T08:49:13Z",
       "raw_path": "data/raw/fotmob/4216529.json",
-      "raw_sha256": "bffc519f76b278c3691449f767af319c14e5bf2077b95ca1a7cfcac0cc04a133",
+      "raw_sha256": "7ddc8100b35cd7927edffbd2690878a289651f882817e61501338f3d5388fb73",
       "normalized_path": "data/normalized/fotmob/Eredivisie/2023-2024/4216529.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4216590": {
       "provider": "fotmob",
@@ -2788,11 +2807,12 @@
       "source_url": "https://www.fotmob.com/match/4216590",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:05Z",
-      "updated_at_utc": "2026-12-01T12:32:08Z",
+      "updated_at_utc": "2026-12-22T08:48:41Z",
       "raw_path": "data/raw/fotmob/4216590.json",
-      "raw_sha256": "30855ab9615270a3f7be8961c1cc8749d34b2001afea23d62e9ce5279dcaa28a",
+      "raw_sha256": "5d8f78fe343a3fdab864c5fb0f86d50096036d34b1e114e42340f3c0aa92993c",
       "normalized_path": "data/normalized/fotmob/Eredivisie/2023-2024/4216590.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4508834": {
       "provider": "fotmob",
@@ -2806,11 +2826,12 @@
       "source_url": "https://www.fotmob.com/match/4508834",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:08Z",
-      "updated_at_utc": "2026-12-01T12:32:10Z",
+      "updated_at_utc": "2026-12-22T08:48:07Z",
       "raw_path": "data/raw/fotmob/4508834.json",
-      "raw_sha256": "ae45c6039e3a1384e4bfe5f91d39e07f3d58895fb1ce0de458ae23a1701e464f",
+      "raw_sha256": "ecbd83d70dfa81e9a15b91d626b5ca8f26c86e6d24d737e45eccc5b7e256b84c",
       "normalized_path": "data/normalized/fotmob/Eredivisie/2024-2025/4508834.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4508041": {
       "provider": "fotmob",
@@ -2957,11 +2978,12 @@
       "source_url": "https://www.fotmob.com/match/4233268",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:28Z",
-      "updated_at_utc": "2026-12-01T12:32:30Z",
+      "updated_at_utc": "2026-12-22T08:50:41Z",
       "raw_path": "data/raw/fotmob/4233268.json",
-      "raw_sha256": "185625d9a41db7d0fe862caa4b57381ade8e1515db81400be7339b1384a35a7f",
+      "raw_sha256": "5a3cc19090c838c60b7a742b6e9da310d68d26066dae00d6a7f04d2907abfbac",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2023-2024/4233268.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4233371": {
       "provider": "fotmob",
@@ -2975,11 +2997,12 @@
       "source_url": "https://www.fotmob.com/match/4233371",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:30Z",
-      "updated_at_utc": "2026-12-01T12:32:33Z",
+      "updated_at_utc": "2026-12-22T08:49:48Z",
       "raw_path": "data/raw/fotmob/4233371.json",
-      "raw_sha256": "e90829f83a514be956d00c4bdaabb5732fcddac842955e44d136b1f90ab868f0",
+      "raw_sha256": "93ac081a8e29e6576612bed7a75809b43960d598323ad2d87a244cf7a28ea37c",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2023-2024/4233371.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4233403": {
       "provider": "fotmob",
@@ -2993,11 +3016,12 @@
       "source_url": "https://www.fotmob.com/match/4233403",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:33Z",
-      "updated_at_utc": "2026-12-01T12:32:36Z",
+      "updated_at_utc": "2026-12-22T08:49:17Z",
       "raw_path": "data/raw/fotmob/4233403.json",
-      "raw_sha256": "df09390ea34cecca5a659076d37b1bb86ebd6666872484a39ca80882fff4d5b7",
+      "raw_sha256": "9ee55e21758310276e2617e93533eea98b12456d1d0fbfdee3576df53bb0bf28",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2023-2024/4233403.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4233489": {
       "provider": "fotmob",
@@ -3011,11 +3035,12 @@
       "source_url": "https://www.fotmob.com/match/4233489",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:36Z",
-      "updated_at_utc": "2026-12-01T12:32:38Z",
+      "updated_at_utc": "2026-12-22T08:48:43Z",
       "raw_path": "data/raw/fotmob/4233489.json",
-      "raw_sha256": "1dc7be108d5dca052b0a974b44b7ae52a50a227fb92b0f14c2ef0368b0894de4",
+      "raw_sha256": "d7230b4a6081db8428a8a0975196459d20c16eaf99a604a54296b0c3c1586c02",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2023-2024/4233489.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4539225": {
       "provider": "fotmob",
@@ -3029,11 +3054,12 @@
       "source_url": "https://www.fotmob.com/match/4539225",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:32:38Z",
-      "updated_at_utc": "2026-12-01T12:32:41Z",
+      "updated_at_utc": "2026-12-22T08:48:09Z",
       "raw_path": "data/raw/fotmob/4539225.json",
-      "raw_sha256": "2698c0e3a32da1cfbc48995bba8e666b3e3a0d7200b727fc7786475e8a6c3827",
+      "raw_sha256": "18bf29c1c969e889490852ca119ccf43b5340e5c2c888c25a00a43c217827eee",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2024-2025/4539225.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4539382": {
       "provider": "fotmob",
@@ -3256,11 +3282,12 @@
       "source_url": "https://www.fotmob.com/match/4257112",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:33:08Z",
-      "updated_at_utc": "2026-12-01T12:33:11Z",
+      "updated_at_utc": "2026-12-22T08:50:25Z",
       "raw_path": "data/raw/fotmob/4257112.json",
-      "raw_sha256": "479de3a39e9f3df8bbdd59ddbac39ea8bc4577c5b8938ea7a9e64a67b7f551c9",
+      "raw_sha256": "0418c28f0d783b4188bb10a12ca7ad636240863461c0bd4d617c3c356bb23526",
       "normalized_path": "data/normalized/fotmob/SuperLig/2023-2024/4257112.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4257229": {
       "provider": "fotmob",
@@ -3274,11 +3301,12 @@
       "source_url": "https://www.fotmob.com/match/4257229",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:33:11Z",
-      "updated_at_utc": "2026-12-01T12:33:14Z",
+      "updated_at_utc": "2026-12-22T08:49:53Z",
       "raw_path": "data/raw/fotmob/4257229.json",
-      "raw_sha256": "76c70a4f0d21d8bb921722986ada16aaeaa4dc2eb6276d2a863431939631a421",
+      "raw_sha256": "bb41047dc4faa7e5cf6ffbd7a1aad9f71341216e98c9cb345376f292b05dfc62",
       "normalized_path": "data/normalized/fotmob/SuperLig/2023-2024/4257229.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4257330": {
       "provider": "fotmob",
@@ -3292,11 +3320,12 @@
       "source_url": "https://www.fotmob.com/match/4257330",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:33:14Z",
-      "updated_at_utc": "2026-12-01T12:33:16Z",
+      "updated_at_utc": "2026-12-22T08:48:59Z",
       "raw_path": "data/raw/fotmob/4257330.json",
-      "raw_sha256": "5ba072eab6fb55a93621876cfd974795e2a490d9efe59eb1322557d5bcd5babe",
+      "raw_sha256": "4eccfa418655eaf60fb48c2ea65defad93c7864cb22ee8d996ab2791e00125c2",
       "normalized_path": "data/normalized/fotmob/SuperLig/2023-2024/4257330.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4257438": {
       "provider": "fotmob",
@@ -3310,11 +3339,12 @@
       "source_url": "https://www.fotmob.com/match/4257438",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:33:16Z",
-      "updated_at_utc": "2026-12-01T12:33:27Z",
+      "updated_at_utc": "2026-12-22T08:48:17Z",
       "raw_path": "data/raw/fotmob/4257438.json",
-      "raw_sha256": "4a7309bdd244f249a4ba9cb626bdcdb89435f193cdc5a817161c6bd923028e2d",
+      "raw_sha256": "a4e97cb5b4f41cc409add54f9b48f3ee80aca1249f8ba01269b58effea2bf08c",
       "normalized_path": "data/normalized/fotmob/SuperLig/2023-2024/4257438.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4549693": {
       "provider": "fotmob",
@@ -3328,11 +3358,12 @@
       "source_url": "https://www.fotmob.com/match/4549693",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:33:27Z",
-      "updated_at_utc": "2026-12-01T12:33:31Z",
+      "updated_at_utc": "2026-12-22T08:48:02Z",
       "raw_path": "data/raw/fotmob/4549693.json",
-      "raw_sha256": "dc190215464239be2f72be5f87f9b93ddd725b0611e124f4cfa4a505e34e41d3",
+      "raw_sha256": "0d9265d7ba552ba3c936db78bc889cc384e51622bffc8ed692c6ab6a19fd59b9",
       "normalized_path": "data/normalized/fotmob/SuperLig/2024-2025/4549693.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4549714": {
       "provider": "fotmob",
@@ -3517,11 +3548,12 @@
       "source_url": "https://www.fotmob.com/match/4193490",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:04Z",
-      "updated_at_utc": "2026-12-01T12:34:07Z",
+      "updated_at_utc": "2026-12-22T08:50:34Z",
       "raw_path": "data/raw/fotmob/4193490.json",
-      "raw_sha256": "41c3b8b7d6eaba6191027ed2666dbf3e6b6bc8ca6b48b7393f061884673da7fc",
+      "raw_sha256": "2c1f330b1b83f208c95ede6fe902404cbf82be2ff226ccdbf708dbe697bfbd83",
       "normalized_path": "data/normalized/fotmob/EPL/2023-2024/4193490.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4193570": {
       "provider": "fotmob",
@@ -3535,11 +3567,12 @@
       "source_url": "https://www.fotmob.com/match/4193570",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:07Z",
-      "updated_at_utc": "2026-12-01T12:34:11Z",
+      "updated_at_utc": "2026-12-22T08:49:45Z",
       "raw_path": "data/raw/fotmob/4193570.json",
-      "raw_sha256": "c18a36aaa5c85ed83f12f8eeddbb296e3cd0ab0a219739b9d88250b77a12679f",
+      "raw_sha256": "a2046fd30564a325fc84711cef22a351a6515a3fb5275cb3039d6e1a738195bc",
       "normalized_path": "data/normalized/fotmob/EPL/2023-2024/4193570.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4193722": {
       "provider": "fotmob",
@@ -3553,11 +3586,12 @@
       "source_url": "https://www.fotmob.com/match/4193722",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:11Z",
-      "updated_at_utc": "2026-12-01T12:34:14Z",
+      "updated_at_utc": "2026-12-22T08:49:31Z",
       "raw_path": "data/raw/fotmob/4193722.json",
-      "raw_sha256": "baa94cbfec5f66fe75b1514ef6b8387d97eecd9cf4997a474691f053108b45bf",
+      "raw_sha256": "c1b48c87c3589408fc6cfb7d1f87f021b12f0d35168d863f992bb941341067b3",
       "normalized_path": "data/normalized/fotmob/EPL/2023-2024/4193722.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4193796": {
       "provider": "fotmob",
@@ -3571,11 +3605,12 @@
       "source_url": "https://www.fotmob.com/match/4193796",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:14Z",
-      "updated_at_utc": "2026-12-01T12:34:18Z",
+      "updated_at_utc": "2026-12-22T08:48:51Z",
       "raw_path": "data/raw/fotmob/4193796.json",
-      "raw_sha256": "bcc17feec8cfdfaadf0e4012fe24053fe4da14dd02eb5d1d57fcc9ffb1431343",
+      "raw_sha256": "d6d12d4f5b0a2cbeff8e1b30926c2023276c59e4d911abe4cd4bba8078aa0ef4",
       "normalized_path": "data/normalized/fotmob/EPL/2023-2024/4193796.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4193872": {
       "provider": "fotmob",
@@ -3589,11 +3624,12 @@
       "source_url": "https://www.fotmob.com/match/4193872",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:18Z",
-      "updated_at_utc": "2026-12-01T12:34:22Z",
+      "updated_at_utc": "2026-12-22T08:48:29Z",
       "raw_path": "data/raw/fotmob/4193872.json",
-      "raw_sha256": "fee24b220ba42a35cf52c38d67cd07300864d53bbd6eeacfc109b65121c185bb",
+      "raw_sha256": "48ccb6e0e78abb75a43afda7c8bf2c2fd8c0811486ec43bb6e77e332a44fc3f6",
       "normalized_path": "data/normalized/fotmob/EPL/2023-2024/4193872.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4506301": {
       "provider": "fotmob",
@@ -3607,11 +3643,12 @@
       "source_url": "https://www.fotmob.com/match/4506301",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:22Z",
-      "updated_at_utc": "2026-12-01T12:34:25Z",
+      "updated_at_utc": "2026-12-22T08:47:57Z",
       "raw_path": "data/raw/fotmob/4506301.json",
-      "raw_sha256": "08c9bb66f9f16de0569648765f5f5c3f1c5ffa04f0fc29eec3c78072b832709d",
+      "raw_sha256": "f24395b57010bce0d596b2c5e6eaedd34bb0b9836768ae93453fe72c1e17b053",
       "normalized_path": "data/normalized/fotmob/EPL/2024-2025/4506301.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4506536": {
       "provider": "fotmob",
@@ -3758,11 +3795,12 @@
       "source_url": "https://www.fotmob.com/match/4205380",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:50Z",
-      "updated_at_utc": "2026-12-01T12:34:54Z",
+      "updated_at_utc": "2026-12-22T08:50:31Z",
       "raw_path": "data/raw/fotmob/4205380.json",
-      "raw_sha256": "0f9b97cc95f4e4dae1c712c4a541eb7752c66d15e3376bb7fa0fc25fa5b27095",
+      "raw_sha256": "60d46127c2acb6d90a5d3628b03b9a2e654c15d96f0387a0eebeb3b9baf51aa2",
       "normalized_path": "data/normalized/fotmob/LaLiga/2023-2024/4205380.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4205455": {
       "provider": "fotmob",
@@ -3776,11 +3814,12 @@
       "source_url": "https://www.fotmob.com/match/4205455",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:54Z",
-      "updated_at_utc": "2026-12-01T12:34:57Z",
+      "updated_at_utc": "2026-12-22T08:50:05Z",
       "raw_path": "data/raw/fotmob/4205455.json",
-      "raw_sha256": "981ffb97c6ed1a1ab2dae44be7b06c98955f8cbf3e4281fa5fcbc50f3874d779",
+      "raw_sha256": "27e02bc266be5cb9000123e663f944e5e44a6701f4cc94c521c35324108aa701",
       "normalized_path": "data/normalized/fotmob/LaLiga/2023-2024/4205455.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4205542": {
       "provider": "fotmob",
@@ -3794,11 +3833,12 @@
       "source_url": "https://www.fotmob.com/match/4205542",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:34:57Z",
-      "updated_at_utc": "2026-12-01T12:35:01Z",
+      "updated_at_utc": "2026-12-22T08:49:28Z",
       "raw_path": "data/raw/fotmob/4205542.json",
-      "raw_sha256": "c6d4c41b0fdc8929f8ff8daf38028426ddf8386f48f351e5d96fc9c7800264e0",
+      "raw_sha256": "d1d5492f8c1844e1632b6379fcebec1e361f796643a0b6dbac2d1525ddfbc4c3",
       "normalized_path": "data/normalized/fotmob/LaLiga/2023-2024/4205542.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4205608": {
       "provider": "fotmob",
@@ -3812,11 +3852,12 @@
       "source_url": "https://www.fotmob.com/match/4205608",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:35:01Z",
-      "updated_at_utc": "2026-12-01T12:35:05Z",
+      "updated_at_utc": "2026-12-22T08:48:46Z",
       "raw_path": "data/raw/fotmob/4205608.json",
-      "raw_sha256": "f15052ad7fab54791604a914f44a746143eada2ee8547cf4d123c09303822fdb",
+      "raw_sha256": "e74dafde05d0c35a94aea221974b577e4d19b99174ef508aba85b9096ad5ae17",
       "normalized_path": "data/normalized/fotmob/LaLiga/2023-2024/4205608.json.gz",
-      "missing_count": 1
+      "missing_count": 1,
+      "schema_version": "1.2.0"
     },
     "fotmob:4205691": {
       "provider": "fotmob",
@@ -3830,11 +3871,12 @@
       "source_url": "https://www.fotmob.com/match/4205691",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:35:05Z",
-      "updated_at_utc": "2026-12-01T12:35:09Z",
+      "updated_at_utc": "2026-12-22T08:48:12Z",
       "raw_path": "data/raw/fotmob/4205691.json",
-      "raw_sha256": "cc6a18fde7e318cda0deebbcad52a126bff25a7928a661b447c9185351072fbd",
+      "raw_sha256": "e562f5647192f38beea73ddd0b8ceaed3ee1f08194a2110d866b553ffdb04c19",
       "normalized_path": "data/normalized/fotmob/LaLiga/2023-2024/4205691.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4506783": {
       "provider": "fotmob",
@@ -3848,11 +3890,12 @@
       "source_url": "https://www.fotmob.com/match/4506783",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:35:09Z",
-      "updated_at_utc": "2026-12-01T12:35:13Z",
+      "updated_at_utc": "2026-12-22T08:48:04Z",
       "raw_path": "data/raw/fotmob/4506783.json",
-      "raw_sha256": "9118deac9a2c0382c847edc71fe357fc838a74db24cef674afb2f932805f1107",
+      "raw_sha256": "1d42a697569bd28cd220b6db5bcae1b5b02fe7f9b8a162b949e6fdf38cf7c481",
       "normalized_path": "data/normalized/fotmob/LaLiga/2024-2025/4506783.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4506874": {
       "provider": "fotmob",
@@ -4056,11 +4099,12 @@
       "source_url": "https://www.fotmob.com/match/4221751",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:54:56Z",
-      "updated_at_utc": "2026-12-01T12:54:58Z",
+      "updated_at_utc": "2026-12-22T08:50:28Z",
       "raw_path": "data/raw/fotmob/4221751.json",
-      "raw_sha256": "3337713a2e9e1de499103eff47281c05749042faca498b242edbdb31a9c2e9b3",
+      "raw_sha256": "aafcf0881eaafe2095d1ca21f14cd86a089af016928e42ee9f089f1b403a2cb3",
       "normalized_path": "data/normalized/fotmob/Bundesliga/2023-2024/4221751.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4221950": {
       "provider": "fotmob",
@@ -4074,11 +4118,12 @@
       "source_url": "https://www.fotmob.com/match/4221950",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:54:58Z",
-      "updated_at_utc": "2026-12-01T12:55:01Z",
+      "updated_at_utc": "2026-12-22T08:49:51Z",
       "raw_path": "data/raw/fotmob/4221950.json",
-      "raw_sha256": "b5b73ea7c1bc3782bbd302ff423efe552067f9f959b2da09d0d5f8568bf7b884",
+      "raw_sha256": "e6f9733ca274893361ca6f73e55a9c501d29045aad681b47150378a669d8f322",
       "normalized_path": "data/normalized/fotmob/Bundesliga/2023-2024/4221950.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4221898": {
       "provider": "fotmob",
@@ -4092,11 +4137,12 @@
       "source_url": "https://www.fotmob.com/match/4221898",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:01Z",
-      "updated_at_utc": "2026-12-01T12:55:03Z",
+      "updated_at_utc": "2026-12-22T08:49:15Z",
       "raw_path": "data/raw/fotmob/4221898.json",
-      "raw_sha256": "2d295f9ebe7b3a1f4d28b6fcca13861717a6f0ef15747bddb406840def0df678",
+      "raw_sha256": "04ef2d4e14be1aa5963be28841a4edca6e817cd43010d95857f7841d4ee4af0a",
       "normalized_path": "data/normalized/fotmob/Bundesliga/2023-2024/4221898.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4222124": {
       "provider": "fotmob",
@@ -4110,11 +4156,12 @@
       "source_url": "https://www.fotmob.com/match/4222124",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:03Z",
-      "updated_at_utc": "2026-12-01T12:55:07Z",
+      "updated_at_utc": "2026-12-22T08:48:53Z",
       "raw_path": "data/raw/fotmob/4222124.json",
-      "raw_sha256": "2376992d8cffb7d567a7bedc457b63ec978153b86d2c2ca765b1181ee191850c",
+      "raw_sha256": "6c2e6b9cb8eced8f044763ee5bc5a06ac3ef7417cc4715644903e3c26cba3ce5",
       "normalized_path": "data/normalized/fotmob/Bundesliga/2023-2024/4222124.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4222356": {
       "provider": "fotmob",
@@ -4128,11 +4175,12 @@
       "source_url": "https://www.fotmob.com/match/4222356",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:07Z",
-      "updated_at_utc": "2026-12-01T12:55:10Z",
+      "updated_at_utc": "2026-12-22T08:48:31Z",
       "raw_path": "data/raw/fotmob/4222356.json",
-      "raw_sha256": "7341c3282537c2e5dac8b13847ae81a1e18a2e5c45e7d743b2b81ddc8a156266",
+      "raw_sha256": "f7e920ab690d56461a54e1c560ee99612113c2fcf5d0bd628d722f9fb274240c",
       "normalized_path": "data/normalized/fotmob/Bundesliga/2023-2024/4222356.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4534573": {
       "provider": "fotmob",
@@ -4146,11 +4194,12 @@
       "source_url": "https://www.fotmob.com/match/4534573",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:10Z",
-      "updated_at_utc": "2026-12-01T12:55:12Z",
+      "updated_at_utc": "2026-12-22T08:47:53Z",
       "raw_path": "data/raw/fotmob/4534573.json",
-      "raw_sha256": "f0ba7454045a2c807f4d455ad32811cedf28d44cc00c7c10b14f11994fdff8ec",
+      "raw_sha256": "52a482ff04e09c7def7cf08e049862c4ccea70e77a0a3a059844e9249fc2927b",
       "normalized_path": "data/normalized/fotmob/Bundesliga/2024-2025/4534573.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4534630": {
       "provider": "fotmob",
@@ -4297,11 +4346,12 @@
       "source_url": "https://www.fotmob.com/match/4230566",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:28Z",
-      "updated_at_utc": "2026-12-01T12:55:31Z",
+      "updated_at_utc": "2026-12-22T08:50:22Z",
       "raw_path": "data/raw/fotmob/4230566.json",
-      "raw_sha256": "eb833c0904314671d37d9750db7c70dff4a52903573981cf15cc4b2ff506796a",
+      "raw_sha256": "e28e66f09f022f0b161cd48d86158d7066c7c6ee526725560f460c3a8ca708a3",
       "normalized_path": "data/normalized/fotmob/SerieA/2023-2024/4230566.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4230647": {
       "provider": "fotmob",
@@ -4315,11 +4365,12 @@
       "source_url": "https://www.fotmob.com/match/4230647",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:31Z",
-      "updated_at_utc": "2026-12-01T12:55:33Z",
+      "updated_at_utc": "2026-12-22T08:49:43Z",
       "raw_path": "data/raw/fotmob/4230647.json",
-      "raw_sha256": "061fc3934bf0d1c80751ed0a4691775551c175849955dab34b27bd3d6e44dc04",
+      "raw_sha256": "1623e3d58879d5f1cc214b6f9ad4e3842ec826ed64ed86e27a19721549b94aab",
       "normalized_path": "data/normalized/fotmob/SerieA/2023-2024/4230647.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4230726": {
       "provider": "fotmob",
@@ -4333,11 +4384,12 @@
       "source_url": "https://www.fotmob.com/match/4230726",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:33Z",
-      "updated_at_utc": "2026-12-01T12:55:36Z",
+      "updated_at_utc": "2026-12-22T08:49:20Z",
       "raw_path": "data/raw/fotmob/4230726.json",
-      "raw_sha256": "39de8628690a65cf91ccf57349d18d93788fd3c16105773e94fc858101ad4c4a",
+      "raw_sha256": "38a94cc47ba051a0cd5d3d15b1f4a26755908eac376b8900912a92f8a14a5400",
       "normalized_path": "data/normalized/fotmob/SerieA/2023-2024/4230726.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4230799": {
       "provider": "fotmob",
@@ -4351,11 +4403,12 @@
       "source_url": "https://www.fotmob.com/match/4230799",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:36Z",
-      "updated_at_utc": "2026-12-01T12:55:39Z",
+      "updated_at_utc": "2026-12-22T08:48:56Z",
       "raw_path": "data/raw/fotmob/4230799.json",
-      "raw_sha256": "c3268f935a3687a07f6adc0135bc8aaca32593ab72bdeaf7c163293a3bbeeb67",
+      "raw_sha256": "cf0e955bca655377faa96541e3bbf0122b0b7012e7c3fe89cd6a41650c79ef74",
       "normalized_path": "data/normalized/fotmob/SerieA/2023-2024/4230799.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4230874": {
       "provider": "fotmob",
@@ -4369,11 +4422,12 @@
       "source_url": "https://www.fotmob.com/match/4230874",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:39Z",
-      "updated_at_utc": "2026-12-01T12:55:41Z",
+      "updated_at_utc": "2026-12-22T08:48:15Z",
       "raw_path": "data/raw/fotmob/4230874.json",
-      "raw_sha256": "385e0520dd4635644237c0cf91f5f084ea6657118aff36c1e22d799e30d18f4e",
+      "raw_sha256": "7229d2acda41f912177847baddd58e2ef56a34725481318ea412ff768ce20b7e",
       "normalized_path": "data/normalized/fotmob/SerieA/2023-2024/4230874.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4535288": {
       "provider": "fotmob",
@@ -4387,11 +4441,12 @@
       "source_url": "https://www.fotmob.com/match/4535288",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:55:41Z",
-      "updated_at_utc": "2026-12-01T12:55:44Z",
+      "updated_at_utc": "2026-12-22T08:47:55Z",
       "raw_path": "data/raw/fotmob/4535288.json",
-      "raw_sha256": "9e64344aa32f5f6696ad36985e32413e0a3bba40b6411984dec659338483b825",
+      "raw_sha256": "d0d08eab68c6ad707f1a2823aeadf78885c2dafda66a63b405de6f8819bdb164",
       "normalized_path": "data/normalized/fotmob/SerieA/2024-2025/4535288.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4535380": {
       "provider": "fotmob",
@@ -4595,11 +4650,12 @@
       "source_url": "https://www.fotmob.com/match/4219283",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:13Z",
-      "updated_at_utc": "2026-12-01T12:56:15Z",
+      "updated_at_utc": "2026-12-22T08:50:39Z",
       "raw_path": "data/raw/fotmob/4219283.json",
-      "raw_sha256": "2b0b625121c347eec52bd118499d5265e948cd90586c253935d48636d64d6110",
+      "raw_sha256": "7b68e1f141a04e4d2f0c0531ae10c056a26d96e7d4f29c546c2e50cf4f4b73ec",
       "normalized_path": "data/normalized/fotmob/Ligue1/2023-2024/4219283.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4219352": {
       "provider": "fotmob",
@@ -4613,11 +4669,12 @@
       "source_url": "https://www.fotmob.com/match/4219352",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:15Z",
-      "updated_at_utc": "2026-12-01T12:56:18Z",
+      "updated_at_utc": "2026-12-22T08:50:07Z",
       "raw_path": "data/raw/fotmob/4219352.json",
-      "raw_sha256": "bf846cc03b0aa1cf2970c2f49a6c7cd1b10c565ead963e20065410d603107d00",
+      "raw_sha256": "0d735f2052201f3a358f058752c4422b761fa7b85cf0ee51e5ac2bbdfe0b5946",
       "normalized_path": "data/normalized/fotmob/Ligue1/2023-2024/4219352.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4219192": {
       "provider": "fotmob",
@@ -4631,11 +4688,12 @@
       "source_url": "https://www.fotmob.com/match/4219192",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:18Z",
-      "updated_at_utc": "2026-12-01T12:56:20Z",
+      "updated_at_utc": "2026-12-22T08:49:25Z",
       "raw_path": "data/raw/fotmob/4219192.json",
-      "raw_sha256": "1c58cd33ec2963fb4034e710ae33cb4f44cc9f33be5c05461a8962a5cf14dcea",
+      "raw_sha256": "76ef373d72d0b81ebe64f4dee60bd64fe42e97f08e07f72cf36c51dc19d8f940",
       "normalized_path": "data/normalized/fotmob/Ligue1/2023-2024/4219192.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4219246": {
       "provider": "fotmob",
@@ -4649,11 +4707,12 @@
       "source_url": "https://www.fotmob.com/match/4219246",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:20Z",
-      "updated_at_utc": "2026-12-01T12:56:23Z",
+      "updated_at_utc": "2026-12-22T08:48:48Z",
       "raw_path": "data/raw/fotmob/4219246.json",
-      "raw_sha256": "8ec612c5c19b6db371447f1cc825662441eaeb1cbd1396422f74bb902d698482",
+      "raw_sha256": "ad375f51990b09a8d68406d41fe26f1aa923572ac48becea4f91f25715abd9fd",
       "normalized_path": "data/normalized/fotmob/Ligue1/2023-2024/4219246.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4219519": {
       "provider": "fotmob",
@@ -4667,11 +4726,12 @@
       "source_url": "https://www.fotmob.com/match/4219519",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:23Z",
-      "updated_at_utc": "2026-12-01T12:56:25Z",
+      "updated_at_utc": "2026-12-22T08:48:25Z",
       "raw_path": "data/raw/fotmob/4219519.json",
-      "raw_sha256": "67dca496575b64a6817ef7046486c5c712131d60d40f58c808d7ece6b6d90fe9",
+      "raw_sha256": "12193fe89f2efa809f479ebecfeacd2d7bd39e9a3d3c44b6d803a42acd8bd2db",
       "normalized_path": "data/normalized/fotmob/Ligue1/2023-2024/4219519.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4513892": {
       "provider": "fotmob",
@@ -4685,11 +4745,12 @@
       "source_url": "https://www.fotmob.com/match/4513892",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:25Z",
-      "updated_at_utc": "2026-12-01T12:56:29Z",
+      "updated_at_utc": "2026-12-22T08:47:59Z",
       "raw_path": "data/raw/fotmob/4513892.json",
-      "raw_sha256": "f1fe405e251b07ac45d528a298d22cfdc587ec1f5c87faabb97a5b894fe32ffe",
+      "raw_sha256": "3ef454474c888a1323ca2da83c9c4b5c15ae17319fcc423f49429075c9ef0dc5",
       "normalized_path": "data/normalized/fotmob/Ligue1/2024-2025/4513892.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4513989": {
       "provider": "fotmob",
@@ -4817,11 +4878,12 @@
       "source_url": "https://www.fotmob.com/match/4315020",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:43Z",
-      "updated_at_utc": "2026-12-01T12:56:45Z",
+      "updated_at_utc": "2026-12-22T08:50:20Z",
       "raw_path": "data/raw/fotmob/4315020.json",
-      "raw_sha256": "2db0a5a28caf251f17b85f9f0acdbf03f6eaca68d2928579bf2720be0b0952aa",
+      "raw_sha256": "2f3d76aa9d0b3de9a4b87175ff8719bd15032dc0dd62dceb3a9824728067d4ce",
       "normalized_path": "data/normalized/fotmob/UCL/2023-2024/4315020.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4315024": {
       "provider": "fotmob",
@@ -4835,11 +4897,12 @@
       "source_url": "https://www.fotmob.com/match/4315024",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:45Z",
-      "updated_at_utc": "2026-12-01T12:56:48Z",
+      "updated_at_utc": "2026-12-22T08:50:15Z",
       "raw_path": "data/raw/fotmob/4315024.json",
-      "raw_sha256": "0221779f32d6f9e19b567682143ce4db50976371e9ce305bd81322b8dfe8418b",
+      "raw_sha256": "a66a2e6dd068c53bf7ecc7a3f4a035ffb2171cde6b7e959a1a8f6bdbfc90c579",
       "normalized_path": "data/normalized/fotmob/UCL/2023-2024/4315024.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4446279": {
       "provider": "fotmob",
@@ -4853,11 +4916,12 @@
       "source_url": "https://www.fotmob.com/match/4446279",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:56:48Z",
-      "updated_at_utc": "2026-12-01T12:56:51Z",
+      "updated_at_utc": "2026-12-22T08:48:34Z",
       "raw_path": "data/raw/fotmob/4446279.json",
-      "raw_sha256": "7f84d2384456f45df012a4685e7f8e7c30cfc6fae444c6ddd120550f4f599563",
+      "raw_sha256": "629c66f06639418b7495521e9decae731526baa98fa1ed1784fe5829fd93b8a2",
       "normalized_path": "data/normalized/fotmob/UCL/2023-2024/4446279.json.gz",
-      "missing_count": 0
+      "missing_count": 0,
+      "schema_version": "1.2.0"
     },
     "fotmob:4621497": {
       "provider": "fotmob",
@@ -4928,11 +4992,12 @@
       "source_url": "https://www.fotmob.com/match/4315129",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:57:00Z",
-      "updated_at_utc": "2026-12-01T12:57:02Z",
+      "updated_at_utc": "2026-12-22T08:50:18Z",
       "raw_path": "data/raw/fotmob/4315129.json",
-      "raw_sha256": "1ae86d21120b36cb7e83e4c0d340b66395459d00709172bdbdf42ac146101092",
+      "raw_sha256": "b6be8c2480db76ebd5a4734b89109ba7b755c4569d6e3b8c8f1e2d743d472e68",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4315129.json.gz",
-      "missing_count": 1
+      "missing_count": 1,
+      "schema_version": "1.2.0"
     },
     "fotmob:4315098": {
       "provider": "fotmob",
@@ -4946,11 +5011,12 @@
       "source_url": "https://www.fotmob.com/match/4315098",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:57:03Z",
-      "updated_at_utc": "2026-12-01T12:57:06Z",
+      "updated_at_utc": "2026-12-22T08:50:13Z",
       "raw_path": "data/raw/fotmob/4315098.json",
-      "raw_sha256": "79dfe83ba6fc5ac900a014b2a8b341e18878849091aca51be48d4a258e1ab472",
+      "raw_sha256": "70a1335e95d16df13ad556fb8bebcbf7f6a6db906573d8c4d5343f1e0bb52efc",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4315098.json.gz",
-      "missing_count": 1
+      "missing_count": 1,
+      "schema_version": "1.2.0"
     },
     "fotmob:4384263": {
       "provider": "fotmob",
@@ -4964,11 +5030,12 @@
       "source_url": "https://www.fotmob.com/match/4384263",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-01T12:57:06Z",
-      "updated_at_utc": "2026-12-01T12:57:09Z",
+      "updated_at_utc": "2026-12-22T08:49:04Z",
       "raw_path": "data/raw/fotmob/4384263.json",
-      "raw_sha256": "fc69a0cbd9085c46131decae3aaa36d639861b7cccdf2fc5bcfd779d166cf77d",
+      "raw_sha256": "96af76bbd132786c156b0a0e35c5b90a1788f8920fcec8904be93f07788dd0c4",
       "normalized_path": "data/normalized/fotmob/UEL/2023-2024/4384263.json.gz",
-      "missing_count": 1
+      "missing_count": 1,
+      "schema_version": "1.2.0"
     },
     "fotmob:4947772": {
       "provider": "fotmob",
@@ -236820,11 +236887,11 @@
       "source_url": "https://www.fotmob.com/match/5904839",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-20T07:22:30Z",
-      "updated_at_utc": "2026-12-21T08:43:30Z",
+      "updated_at_utc": "2026-12-22T08:47:44Z",
       "raw_path": "data/raw/fotmob/5904839.json",
-      "raw_sha256": "ed2ad006aac8eacec180dec554cc2d57963bc39e3e714505b6bd248520e8f985",
+      "raw_sha256": "2a2c0dbcc6de373db5441520f744e5181de3d091967b0c8a148c832044704c14",
       "normalized_path": "data/normalized/fotmob/SuperLig/2026-2027/5904839.json.gz",
-      "missing_count": 5,
+      "missing_count": 0,
       "schema_version": "1.2.0"
     },
     "fotmob:5887714": {
@@ -236839,11 +236906,11 @@
       "source_url": "https://www.fotmob.com/match/5887714",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-20T07:22:33Z",
-      "updated_at_utc": "2026-12-21T17:40:22Z",
+      "updated_at_utc": "2026-12-22T08:47:35Z",
       "raw_path": "data/raw/fotmob/5887714.json",
-      "raw_sha256": "f9ed35f12fa8e6206abfa0dac07ed07bf5cdf25102b1e2a2b7da8631513d3e3c",
+      "raw_sha256": "6601291e2b2441664c14d5882ffc2611100457c4708853ab79740586fc705355",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2026-2027/5887714.json.gz",
-      "missing_count": 4,
+      "missing_count": 0,
       "schema_version": "1.2.0"
     },
     "fotmob:5795569": {
@@ -236858,11 +236925,11 @@
       "source_url": "https://www.fotmob.com/match/5795569",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-20T07:22:36Z",
-      "updated_at_utc": "2026-12-21T17:40:24Z",
+      "updated_at_utc": "2026-12-22T08:47:11Z",
       "raw_path": "data/raw/fotmob/5795569.json",
-      "raw_sha256": "be6cd3bbb15c4aa1cd51268aa17caec110c4b0ca35046445410d994d1e426b13",
+      "raw_sha256": "7d650b053728655fe143f99b6efc07ca0568e1a902cd0ef99bf85840e0126bf1",
       "normalized_path": "data/normalized/fotmob/EPL/2026-2027/5795569.json.gz",
-      "missing_count": 4,
+      "missing_count": 0,
       "schema_version": "1.2.0"
     },
     "fotmob:5868172": {
@@ -236877,11 +236944,11 @@
       "source_url": "https://www.fotmob.com/match/5868172",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-20T07:22:38Z",
-      "updated_at_utc": "2026-12-21T17:40:27Z",
+      "updated_at_utc": "2026-12-22T08:47:16Z",
       "raw_path": "data/raw/fotmob/5868172.json",
-      "raw_sha256": "3af365b10a8739fc6283ba7f3f6b5796dc5fe2b17dcf399ba7aa5e0235143cd4",
+      "raw_sha256": "914a2d9d30d191f40c0a3aa40319fc4d1167a61379a1e92e0a6561ea65ef517d",
       "normalized_path": "data/normalized/fotmob/LaLiga/2026-2027/5868172.json.gz",
-      "missing_count": 4,
+      "missing_count": 0,
       "schema_version": "1.2.0"
     },
     "fotmob:5887712": {
@@ -236896,11 +236963,11 @@
       "source_url": "https://www.fotmob.com/match/5887712",
       "collection_status": "complete",
       "collected_at_utc": "2026-12-20T07:22:39Z",
-      "updated_at_utc": "2026-12-21T08:43:41Z",
+      "updated_at_utc": "2026-12-22T08:47:38Z",
       "raw_path": "data/raw/fotmob/5887712.json",
-      "raw_sha256": "aa64b3fbdde9575c49a0430b7d8c2f355f403c79a282546fca12ba00d0567eec",
+      "raw_sha256": "17bf6d25a285a2fa2665200c24ccce7c0c8859138df7c9a159777d0e50a3b687",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2026-2027/5887712.json.gz",
-      "missing_count": 4,
+      "missing_count": 0,
       "schema_version": "1.2.0"
     },
     "fotmob:5887711": {

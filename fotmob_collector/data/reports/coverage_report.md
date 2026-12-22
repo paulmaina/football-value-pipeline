@@ -1,35 +1,26 @@
 # Football Research Data Coverage Report
 
-- Generated at (UTC): `2026-12-21T03:54:03Z`
+- Generated at (UTC): `2026-12-22T08:52:13Z`
 
 ## Collection Summary
 
 | Metric | Count |
 |---|---:|
-| Fixtures attempted | 12472 |
-| Fixtures stored | 12472 |
-| Successfully collected (complete) | 12472 |
+| Fixtures attempted | 12474 |
+| Fixtures stored | 12474 |
+| Successfully collected (complete) | 12474 |
 | Partially collected | 0 |
 | Collection failures | 0 |
 
 ## Coverage Requirements
 
-- Verdict: **NOT MET** (the `current` profile's scope decides this run; every required field at 100.0% of the fixtures in its phase)
-- Coverage profile: `current`
-- current (upcoming and recent): NOT MET, 82 matches
-- backfill (history): MET, 12390 matches
+- Verdict: **MET** (the `backfill` profile's scope decides this run; every required field at 100.0% of the fixtures in its phase)
+- Coverage profile: `backfill`
+- current (upcoming and recent): MET, 78 matches
+- backfill (history): MET, 12396 matches
 - Upcoming and recent: kickoff within the next 48 hours or within the last 7 days (both edges inside), judged by `current`: before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, not required, until the match is played.
 - History: every other stored match, judged by `backfill`: finished matches need identity, status, goals, xG, xGA and team statistics; everything else is reported, not required. A match not yet played needs only identity and status.
-- Fixtures by phase: pre-match `31`, post-match `12441`
-
-### current (upcoming and recent): fixtures missing required fields (4; fails this run)
-
-| Fixture ID | Match | Phase | Kickoff (UTC) | Missing required fields |
-|---|---|---|---|---|
-| `5881264` | Freiburg-vs-VfB Stuttgart_Sun, Dec 20, 2026, 14:30 UTC | pre_match | 2026-12-20T14:30:00.000Z | team_news |
-| `5881267` | Schalke 04-vs-Borussia Mönchengladbach_Sun, Dec 20, 2026, 18:30 UTC | pre_match | 2026-12-20T18:30:00.000Z | team_news |
-| `5881268` | Union Berlin-vs-Hoffenheim_Sun, Dec 20, 2026, 16:30 UTC | pre_match | 2026-12-20T16:30:00.000Z | team_news |
-| `5904839` | Trabzonspor-vs-Kocaelispor_Mon, Dec 21, 2026, 17:00 UTC | pre_match | 2026-12-21T17:00:00.000Z | team_news |
+- Fixtures by phase: pre-match `3`, post-match `12471`
 
 ### Information: history missing current-only fields (711 matches; never a failure)
 
@@ -67,66 +58,61 @@
 ## Competitions
 
 - Mapped by FotMob number (parentLeagueId, else leagueId) to a league_registry key, never by name.
-- Stored records by league: Bundesliga `1044`, Championship `1933`, EPL `1300`, Eredivisie `1079`, LaLiga `1312`, Ligue1 `1044`, PrimeiraLiga `1050`, SerieA `1300`, SuperLig `1172`, UCL `611`, UEL `627`
+- Stored records by league: Bundesliga `1044`, Championship `1933`, EPL `1300`, Eredivisie `1079`, LaLiga `1312`, Ligue1 `1044`, PrimeiraLiga `1052`, SerieA `1300`, SuperLig `1172`, UCL `611`, UEL `627`
 - Unmapped records: `0`
 
 ## Look-ahead Readiness (next 48 hours)
 
-- Forecast fixtures: `6`; ready `4`, missing fields `1`, not collected `1`
+- Forecast fixtures: `1`; ready `1`, missing fields `0`, not collected `0`
 
 | Kickoff (UTC) | League | Match | FotMob ID | State | Missing required fields |
 |---|---|---|---|---|---|
-| 2026-12-21T17:00:00Z | Super Lig | Trabzonspor vs Kocaelispor | `5904839` | missing fields | team_news |
-| 2026-12-21T18:45:00Z | Primeira Liga | Rio Ave vs Benfica | `5887714` | ready |  |
-| 2026-12-21T20:00:00Z | Premier League | Chelsea vs Aston Villa | `5795569` | ready |  |
-| 2026-12-21T20:00:00Z | La Liga | Athletic Bilbao vs Real Betis | `5868172` | ready |  |
-| 2026-12-21T20:45:00Z | Primeira Liga | Famalicao vs Porto | `5887712` | ready |  |
-| 2026-12-22T18:45:00Z | Primeira Liga | Braga vs Academico de Viseu |  | not collected |  |
+| 2026-12-22T18:45:00Z | Primeira Liga | Braga vs Academico de Viseu | `5887711` | ready |  |
 
 ## Key Feature Availability
 
 | Feature | Available | Applicable | Coverage | Requirement |
 |---|---:|---:|---:|---|
-| xG availability | 12441 | 12441 | 100.0% | met |
-| Injury availability | 12472 | 12472 | 100.0% | met |
-| Suspension availability | 12472 | 12472 | 100.0% | met |
-| Team news availability | 12468 | 12472 | 99.97% | NOT MET |
-| Form availability | 12472 | 12472 | 100.0% | met |
-| Team statistics availability | 12441 | 12441 | 100.0% | met |
-| Player statistics availability | 12440 | 12441 | 99.99% | met |
+| xG availability | 12471 | 12471 | 100.0% | met |
+| Injury availability | 12474 | 12474 | 100.0% | met |
+| Suspension availability | 12474 | 12474 | 100.0% | met |
+| Team news availability | 12474 | 12474 | 100.0% | met |
+| Form availability | 12474 | 12474 | 100.0% | met |
+| Team statistics availability | 12471 | 12471 | 100.0% | met |
+| Player statistics availability | 12470 | 12471 | 99.99% | met |
 
 ## Per-Field Coverage
 
 | Field | Present | Applicable | Coverage | Requirement |
 |---|---:|---:|---:|---|
-| `match_id` | 12472 | 12472 | 100.0% | met |
-| `league_name` | 12472 | 12472 | 100.0% | met |
-| `season` | 12472 | 12472 | 100.0% | met |
-| `kickoff_utc` | 12472 | 12472 | 100.0% | met |
-| `home_team` | 12472 | 12472 | 100.0% | met |
-| `away_team` | 12472 | 12472 | 100.0% | met |
-| `match_status` | 12472 | 12472 | 100.0% | met |
-| `team_form` | 12472 | 12472 | 100.0% | met |
-| `recent_results` | 12472 | 12472 | 100.0% | met |
-| `goals_scored_conceded` | 12472 | 12472 | 100.0% | met |
-| `xg_match` | 12441 | 12441 | 100.0% | met |
-| `xga_match` | 12441 | 12441 | 100.0% | met |
-| `team_statistics` | 12441 | 12441 | 100.0% | met |
-| `injuries_availability` | 12472 | 12472 | 100.0% | met |
-| `suspensions` | 12472 | 12472 | 100.0% | met |
-| `team_news` | 12468 | 12472 | 99.97% | NOT MET |
-| `lineups_formations` | 12472 | 12472 | 100.0% | met |
-| `player_statistics` | 12440 | 12441 | 99.99% | met |
-| `head_to_head` | 11762 | 12472 | 94.31% | met |
-| `weather_or_venue` | 12472 | 12472 | 100.0% | met |
+| `match_id` | 12474 | 12474 | 100.0% | met |
+| `league_name` | 12474 | 12474 | 100.0% | met |
+| `season` | 12474 | 12474 | 100.0% | met |
+| `kickoff_utc` | 12474 | 12474 | 100.0% | met |
+| `home_team` | 12474 | 12474 | 100.0% | met |
+| `away_team` | 12474 | 12474 | 100.0% | met |
+| `match_status` | 12474 | 12474 | 100.0% | met |
+| `team_form` | 12474 | 12474 | 100.0% | met |
+| `recent_results` | 12474 | 12474 | 100.0% | met |
+| `goals_scored_conceded` | 12474 | 12474 | 100.0% | met |
+| `xg_match` | 12471 | 12471 | 100.0% | met |
+| `xga_match` | 12471 | 12471 | 100.0% | met |
+| `team_statistics` | 12471 | 12471 | 100.0% | met |
+| `injuries_availability` | 12474 | 12474 | 100.0% | met |
+| `suspensions` | 12474 | 12474 | 100.0% | met |
+| `team_news` | 12474 | 12474 | 100.0% | met |
+| `lineups_formations` | 12474 | 12474 | 100.0% | met |
+| `player_statistics` | 12470 | 12471 | 99.99% | met |
+| `head_to_head` | 11764 | 12474 | 94.31% | met |
+| `weather_or_venue` | 12474 | 12474 | 100.0% | met |
 
 ## Data Freshness
 
 - Stale threshold: `12.0 hours`
-- Fresh records: `3`
-- Stale records: `12469`
-- Oldest fetched timestamp: `2026-12-01T10:44:11Z`
-- Newest fetched timestamp: `2026-12-21T03:52:14Z`
+- Fresh records: `72`
+- Stale records: `12402`
+- Oldest fetched timestamp: `2026-12-01T16:51:12Z`
+- Newest fetched timestamp: `2026-12-22T08:50:39Z`
 
 ## Collection Limitations
 
@@ -11111,14 +11097,14 @@
 | `5749789` | Udinese-vs-Frosinone_Fri, Dec 11, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749790` | Milan-vs-Como_Sat, Dec 19, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749791` | Roma-vs-Juventus_Sat, Dec 19, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5749792` | Atalanta-vs-Napoli_Sun, Dec 20, 2026, 19:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5749793` | Fiorentina-vs-Bologna_Sun, Dec 20, 2026, 11:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5749792` | Atalanta-vs-Napoli_Sun, Dec 20, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749793` | Fiorentina-vs-Bologna_Sun, Dec 20, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749794` | Frosinone-vs-Lazio_Fri, Dec 18, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5749795` | Genoa-vs-Udinese_Sun, Dec 20, 2026, 17:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5749795` | Genoa-vs-Udinese_Sun, Dec 20, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749796` | Lecce-vs-Inter_Fri, Dec 18, 2026, 19:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5749797` | Sassuolo-vs-Parma_Sat, Dec 19, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5749798` | Torino-vs-Cagliari_Sun, Dec 20, 2026, 14:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5749799` | Venezia-vs-Monza_Sun, Dec 20, 2026, 14:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5749798` | Torino-vs-Cagliari_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5749799` | Venezia-vs-Monza_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781696` | Sparta Rotterdam-vs-Feyenoord_Sun, Aug 9, 2026, 10:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781697` | PEC Zwolle-vs-Ajax_Sun, Aug 9, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781698` | NEC Nijmegen-vs-Telstar_Sat, Aug 8, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -11263,13 +11249,13 @@
 | `5781837` | SC Heerenveen-vs-Go Ahead Eagles_Sat, Dec 12, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781839` | FC Groningen-vs-Feyenoord_Sun, Dec 13, 2026, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781840` | Fortuna Sittard-vs-Sparta Rotterdam_Sat, Dec 19, 2026, 17:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5781841` | Go Ahead Eagles-vs-Ajax_Sun, Dec 20, 2026, 15:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5781842` | Cambuur-vs-FC Groningen_Sun, Dec 20, 2026, 13:30 UTC | complete | No | Yes | Yes | Yes | No | 3 |
-| `5781843` | Feyenoord-vs-FC Twente_Sun, Dec 20, 2026, 13:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5781841` | Go Ahead Eagles-vs-Ajax_Sun, Dec 20, 2026, 15:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781842` | Cambuur-vs-FC Groningen_Sun, Dec 20, 2026, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5781843` | Feyenoord-vs-FC Twente_Sun, Dec 20, 2026, 13:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781844` | FC Utrecht-vs-SC Heerenveen_Sat, Dec 19, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5781845` | PSV Eindhoven-vs-PEC Zwolle_Sun, Dec 20, 2026, 19:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5781845` | PSV Eindhoven-vs-PEC Zwolle_Sun, Dec 20, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781846` | Telstar-vs-Willem II_Fri, Dec 18, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5781847` | NEC Nijmegen-vs-ADO Den Haag_Sun, Dec 20, 2026, 11:15 UTC | complete | No | Yes | Yes | Yes | No | 3 |
+| `5781847` | NEC Nijmegen-vs-ADO Den Haag_Sun, Dec 20, 2026, 11:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5781848` | Excelsior-vs-AZ Alkmaar_Sat, Dec 19, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795363` | Arsenal-vs-Coventry City_Fri, Aug 21, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795364` | Hull City-vs-Manchester United_Sat, Aug 22, 2026, 11:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -11422,15 +11408,15 @@
 | `5795563` | Manchester City-vs-Chelsea_Sat, Dec 12, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795564` | Sunderland-vs-Nottingham Forest_Sun, Dec 13, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795565` | AFC Bournemouth-vs-Coventry City_Sat, Dec 19, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5795566` | Arsenal-vs-Manchester United_Sun, Dec 20, 2026, 16:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795566` | Arsenal-vs-Manchester United_Sun, Dec 20, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795567` | Brentford-vs-Newcastle United_Sat, Dec 19, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5795568` | Brighton & Hove Albion-vs-Ipswich Town_Sun, Dec 20, 2026, 14:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5795569` | Chelsea-vs-Aston Villa_Mon, Dec 21, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795568` | Brighton & Hove Albion-vs-Ipswich Town_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795569` | Chelsea-vs-Aston Villa_Mon, Dec 21, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795570` | Leeds United-vs-Fulham_Sat, Dec 19, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795571` | Liverpool-vs-Tottenham Hotspur_Sat, Dec 19, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795572` | Manchester City-vs-Hull City_Sat, Dec 19, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5795573` | Nottingham Forest-vs-Everton_Sun, Dec 20, 2026, 14:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5795574` | Sunderland-vs-Crystal Palace_Sun, Dec 20, 2026, 14:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795573` | Nottingham Forest-vs-Everton_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795574` | Sunderland-vs-Crystal Palace_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802901` | Angers-vs-Lille_Sun, Aug 23, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802902` | Le Havre-vs-Monaco_Sun, Aug 23, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802903` | Le Mans-vs-Brest_Sat, Aug 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -11981,14 +11967,14 @@
 | `5868168` | Real Madrid-vs-Osasuna_Sun, Dec 13, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868169` | Real Sociedad-vs-Getafe_Sun, Dec 13, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868170` | Villarreal-vs-Rayo Vallecano_Sat, Dec 12, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5868171` | Deportivo Alavés-vs-Elche_Sun, Dec 20, 2026, 17:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5868172` | Athletic Club-vs-Real Betis_Mon, Dec 21, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5868173` | Celta Vigo-vs-Atlético Madrid_Sun, Dec 20, 2026, 15:15 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5868174` | Deportivo A Coruña-vs-Real Madrid_Sun, Dec 20, 2026, 20:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5868171` | Deportivo Alavés-vs-Elche_Sun, Dec 20, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868172` | Athletic Club-vs-Real Betis_Mon, Dec 21, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868173` | Celta Vigo-vs-Atlético Madrid_Sun, Dec 20, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5868174` | Deportivo A Coruña-vs-Real Madrid_Sun, Dec 20, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868175` | Barcelona-vs-Real Sociedad_Sat, Dec 19, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5868176` | Getafe-vs-Levante_Sun, Dec 20, 2026, 17:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5868176` | Getafe-vs-Levante_Sun, Dec 20, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868177` | Osasuna-vs-Villarreal_Sat, Dec 19, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5868178` | Rayo Vallecano-vs-Málaga_Sun, Dec 20, 2026, 13:00 UTC | complete | No | Yes | Yes | Yes | No | 3 |
+| `5868178` | Rayo Vallecano-vs-Málaga_Sun, Dec 20, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868179` | Sevilla-vs-Racing Santander_Sat, Dec 19, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868180` | Valencia-vs-Espanyol_Sat, Dec 19, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868237` | Barcelona-vs-Atlético Madrid_Wed, Dec 2, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -12114,11 +12100,11 @@
 | `5881261` | Bayer Leverkusen-vs-Eintracht Frankfurt_Sat, Dec 19, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881262` | Bayern München-vs-Werder Bremen_Fri, Dec 18, 2026, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881263` | Elversberg-vs-Hamburger SV_Sat, Dec 19, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5881264` | Freiburg-vs-VfB Stuttgart_Sun, Dec 20, 2026, 14:30 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5881264` | Freiburg-vs-VfB Stuttgart_Sun, Dec 20, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881265` | Mainz 05-vs-1. FC Köln_Sat, Dec 19, 2026, 14:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5881266` | RB Leipzig-vs-Borussia Dortmund_Sat, Dec 19, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5881267` | Schalke 04-vs-Borussia Mönchengladbach_Sun, Dec 20, 2026, 18:30 UTC | complete | No | Yes | No | Yes | No | 5 |
-| `5881268` | Union Berlin-vs-Hoffenheim_Sun, Dec 20, 2026, 16:30 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5881267` | Schalke 04-vs-Borussia Mönchengladbach_Sun, Dec 20, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5881268` | Union Berlin-vs-Hoffenheim_Sun, Dec 20, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887558` | Estrela da Amadora-vs-Sporting CP_Sat, Aug 8, 2026, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887559` | Estoril-vs-Famalicão_Fri, Aug 7, 2026, 19:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887560` | Gil Vicente-vs-Rio Ave_Sun, Aug 9, 2026, 19:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -12245,12 +12231,14 @@
 | `5887706` | Benfica-vs-Braga_Mon, Dec 14, 2026, 20:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887707` | Vitória de Guimarães-vs-Alverca_Sun, Dec 13, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887708` | Alverca-vs-Gil Vicente_Sat, Dec 19, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5887709` | Estrela da Amadora-vs-Marítimo_Sun, Dec 20, 2026, 18:00 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887709` | Estrela da Amadora-vs-Marítimo_Sun, Dec 20, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887710` | Arouca-vs-Casa Pia AC_Sat, Dec 19, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5887712` | Famalicão-vs-FC Porto_Mon, Dec 21, 2026, 20:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5887713` | Nacional-vs-Moreirense_Sun, Dec 20, 2026, 15:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5887714` | Rio Ave-vs-Benfica_Mon, Dec 21, 2026, 18:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
-| `5887715` | Santa Clara-vs-Vitória de Guimarães_Sun, Dec 20, 2026, 20:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887711` | Braga-vs-Académico Viseu_Tue, Dec 22, 2026, 18:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887712` | Famalicão-vs-FC Porto_Mon, Dec 21, 2026, 20:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887713` | Nacional-vs-Moreirense_Sun, Dec 20, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887714` | Rio Ave-vs-Benfica_Mon, Dec 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887715` | Santa Clara-vs-Vitória de Guimarães_Sun, Dec 20, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887716` | Sporting CP-vs-Estoril_Tue, Dec 22, 2026, 20:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
 | `5904704` | Gaziantep FK-vs-Alanyaspor_Sat, Aug 15, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904705` | Kasımpaşa-vs-Trabzonspor_Sat, Aug 15, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904706` | Başakşehir-vs-Kocaelispor_Sun, Aug 16, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -12386,7 +12374,7 @@
 | `5904836` | Fenerbahçe-vs-Trabzonspor_Sun, Dec 13, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904837` | Kocaelispor-vs-Gençlerbirliği_Sun, Dec 13, 2026, 10:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904838` | Erzurumspor FK-vs-Kasımpaşa_Sat, Dec 12, 2026, 10:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5904839` | Trabzonspor-vs-Kocaelispor_Mon, Dec 21, 2026, 17:00 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5904839` | Trabzonspor-vs-Kocaelispor_Mon, Dec 21, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904840` | Kasımpaşa-vs-Fenerbahçe_Fri, Dec 18, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904841` | Başakşehir-vs-Erzurumspor FK_Sat, Dec 19, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904842` | Amed Sportif-vs-Göztepe_Fri, Dec 18, 2026, 17:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
