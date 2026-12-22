@@ -403,6 +403,15 @@ back to the earliest archived forecast snapshot when the history holds no quote 
 history carries `earliest_source` "line history" in the frozen inputs; earlier runs keep their inputs and replay byte
 for byte. Display only, as before.
 
+## Sporting in the Primeira Liga (22 Dec 2026)
+
+Pinnacle's board writes "Sporting CP"; The Odds API writes "Sporting Lisbon". `canonical_team_key` treats the two as one
+club, so the 23 Nov comparison listed no mismatch, but the Primeira Liga model knows only the second (as "Sp Lisbon").
+From 23 Nov to 22 Dec 2026 each Sporting league fixture was therefore dropped as unresolved
+(`excluded_unresolved_team_fixtures`): Porto v Sporting (29 Nov), Sporting v Marítimo (4 Dec) and Gil Vicente v Sporting
+(12 Dec) had no forecast. `odds_provider_team_aliases.json` now maps the name under `PrimeiraLiga`. The Champions League
+keeps "Sporting CP", which its own aliases already cover.
+
 ## Championship (14 Dec 2026)
 
 The Championship (England, second tier; registry key `Championship`) was added to the provider mapping and the line

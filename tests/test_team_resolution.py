@@ -14,6 +14,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 import pandas as pd
 
+import odds_provider as op
 from football_value_pipeline_v2_standalone import LEAGUES, DixonColesModel, FootballValuePipelineV2
 
 
@@ -82,6 +83,30 @@ class ResolutionTests(OfflineQuotePolicyTestCase):
             for feed, name in expected.items():
                 with self.subTest(league=league, feed=feed):
                     self.assertEqual(model.resolve_team(feed), (name, 100.0))
+
+    def test_pinnacle_board_sporting_cp_is_kept_in_primeira_liga(self):
+        # Pinnacle's board writes "Sporting CP". Without a Primeira Liga entry the fixture was dropped as unresolved
+        # from 23 Nov 2026, when that board became the fixture source, to 22 Dec 2026.
+        kickoff = datetime(2026, 12, 22, 20, 45, tzinfo=timezone.utc)
+        leagues = op.load_config(Path(op.__file__).with_name("odds_provider_config.json"))["leagues"]
+
+        def fixtures(league, home, away):
+            board = {"events": [{"event_id": 1, "event_type": "prematch", "home": home, "away": away,
+                                 "league_name": leagues[league]["pinnacle_league_names"][0],
+                                 "starts": kickoff.isoformat(), "periods": {}}]}
+            events = op.normalise_kit_board(board, provider="pinnapi", fetched_at=kickoff - timedelta(hours=5),
+                                            leagues=leagues, aliases=op.load_aliases())
+            return pd.DataFrame([dict(kickoff_utc=e["kickoff_utc"], HomeTeam=e["home_team"], AwayTeam=e["away_team"])
+                                 for e in events])
+
+        frame = fixtures("PrimeiraLiga", "Sporting CP", "Estoril")
+        self.assertEqual(frame["HomeTeam"].tolist(), ["Sporting Lisbon"])
+        model = model_with(PRIMEIRA + ["Estoril"], "PrimeiraLiga")
+        kept, excluded = FootballValuePipelineV2._drop_unresolved_fixtures(model, frame, LEAGUES["PrimeiraLiga"])
+        self.assertEqual((len(kept), excluded), (1, []))
+        self.assertEqual(model.resolve_team(kept.loc[0, "HomeTeam"]), ("Sp Lisbon", 100.0))
+        # The Champions League keeps its own reviewed name.
+        self.assertEqual(fixtures("UCL", "Sporting CP", "Benfica")["HomeTeam"].tolist(), ["Sporting CP"])
 
     def test_aliased_name_with_target_missing_from_training_is_unresolved(self):
         # Without the alias target, fuzzy matching scored Barcelona at 90.
