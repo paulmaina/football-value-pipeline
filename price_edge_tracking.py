@@ -1411,7 +1411,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                        clock)
         gate_left_out = grade(bind_event_ids(frozen_strong_gate_left_out(root, archive), archive), observations,
                               records, clock)
-    from recommendation_history import rows as history_rows, summarize as history_summary
+    from recommendation_history import export, rows as history_rows, summarize as history_summary
     history = grade(bind_event_ids(history_rows(root,archive),archive),observations,records,clock)
     from bet_ledger import review_private
     actual_bets = review_private(root,observations,records,clock)
@@ -1540,7 +1540,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     graded.to_csv(dest / 'picks.csv', index=False)
     tagged.to_csv(dest / 'tagged_candidates.csv', index=False)
     tier.to_csv(dest / 'cagey_tier_picks.csv', index=False)
-    history.to_csv(dest / 'all_recommendation_generations.csv', index=False)
+    export(history, dest / 'all_recommendation_generations.csv')
     # Since the release the live list's graded picks are master_shortlist_picks.csv (the new master, both eras) and
     # the old master logic's are master_shortlist_old_picks.csv (both eras); the shadow-period name is removed.
     new_master.to_csv(dest / GRADED_FILES['new'], index=False)

@@ -321,6 +321,22 @@ class MonitoringTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             rm.version_grids(tampered)
 
+    def test_the_check_counts_each_model_scored_under_the_name_v5(self):
+        meta, row, _ = v5_snapshot('2026-11-08T15:00:00Z')
+        research = json.loads(row['team_research_json'])
+        self.assertEqual(rm.scored_model(research), 'C6')
+        self.assertEqual(rm.models_text({'A2': 79, 'C6': 200, 'C6S2': 91}), '200 by C6, 91 by C6S2, 79 by A2')
+        final = {'home_goals': 1, 'away_goals': 0, 'kickoff_utc': '2026-11-08T15:00:00Z'}
+        offer = {'group': 'Asian handicap'}
+        forecasts = {('PL', str(i)): (meta['generated_at_utc'], row, research, final) for i in range(3)}
+        with patch.object(rm, 'latest_v5_forecasts', return_value=forecasts), \
+                patch.object(eh, 'scoped_offers', return_value=[offer]), patch.object(eh, 'score_offers', return_value=[]), \
+                patch.object(rm, 'scored_model', side_effect=['C6', 'A2', 'A2']):
+            out = rm.rollback_check([], [], REPO)
+        self.assertEqual(out['models'], {'A2': 2, 'C6': 1})
+        body = '\n'.join(rm.markdown({'rollback': out, 'home_favourites': rm.home_favourites([], [], REPO)}))
+        self.assertIn('(1 by C6, 2 by A2), so the figure judges none of them alone', body)
+
     def test_home_favourite_picks_in_holdout_leagues(self):
         records = []
         snapshots = []
@@ -360,7 +376,7 @@ class MonitoringTest(unittest.TestCase):
             saved = json.loads((Path(tmp) / 'performance' / 'research_v5_monitoring.json').read_text(encoding='utf-8'))
         self.assertTrue(readme.startswith('> **' + rm.TRIGGERED))
         self.assertTrue(weekly.startswith('> **' + rm.TRIGGERED))
-        self.assertIn('## Research v5 (C6) rollback check', readme)
+        self.assertIn('## Research v5 (C6, C6S2 and A2 together) against v4: rollback check', readme)
         self.assertIn('## Home favourites in Eredivisie, Primeira Liga and Süper Lig', weekly)
         self.assertEqual(saved['rollback']['triggered'], True)
 

@@ -68,7 +68,7 @@ RELEASES = {
                # Since 28 Nov 2026: the previous master live alone, no shadow and no comparison.
                'previous': 'previous', 'previous_live': 'Live (previous master on Asian handicap lines only, the only master list; no shadow)'},
     'v5': {'config': 'RESEARCH_CONFIG', 'path': ('live', 'domestic'), 'released': 'v5', 'rolled': 'v4',
-           'live': 'Live (research v5)', 'back': 'Rolled back to research v4', 'european': False,
+           'live': 'Live (research v5: C6, C6S2 and A2 together)', 'back': 'Rolled back to research v4', 'european': False,
            'figures': 'rollback', 'matches': 'domestic', 'minimum': ('MIN_MATCHES', 'MIN_WEEKS')},
     'v6': {'config': 'RESEARCH_CONFIG', 'path': ('live', 'european'), 'released': 'v6', 'rolled': 'v4',
            'live': 'Live (research v6)', 'back': 'Rolled back to CE (research v4)', 'european': True,

@@ -601,6 +601,18 @@ def result_for_market(market: str, h: int, a: int) -> bool | None:
     }.get(market)
 
 
+def probability_event(row: dict) -> str | None:
+    """The event a frozen pick's graded probability is the chance of, read from the rule the pick was made under.
+
+    The research list's no-loss rules (profit_shortlist.NO_LOSS_RULES, since 8 Dec 2026) put the no-loss probability
+    into rank_probability while their frozen rows still say probability_basis "net_profit". Frozen files are never
+    edited, so the event is corrected here, where the pick is graded: a refund is then no miss."""
+    from profit_shortlist import NO_LOSS_RULES
+    if row.get('research_rule_version') in NO_LOSS_RULES:
+        return 'net_no_loss'
+    return row.get('probability_basis') or None
+
+
 def score_shortlist(row: dict, final: dict | None, state: str) -> dict:
     out = {
         "fixture_key": row["fixture_key"],
@@ -614,7 +626,7 @@ def score_shortlist(row: dict, final: dict | None, state: str) -> dict:
             "STRICT" if row.get("decision") == "SHORTLISTED" else "PROVISIONAL"
         ),
         "predicted_probability": (row.get('rank_probability') if row.get('probability_basis') == 'net_profit' else row.get('p_no_loss') if parse_handicap(row.get('market')) else row.get("rank_probability") or row.get("predicted_probability")),
-        "probability_basis": row.get('probability_basis') or None,
+        "probability_basis": probability_event(row),
         "offered_decimal_odds": row.get("offered_decimal_odds"),
         "per_stake_cost": row.get("per_stake_cost") or 0,
         "bookmaker": row.get("bookmaker"),
@@ -1113,7 +1125,7 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         "# Forward-only football performance dashboard",
         "",
         "Only immutable **Git-archived before-kickoff predictions** are scored.",
-        "Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake; refunds are not wins. Probability/Brier follows the frozen event: v23-v25 profitable outcome; v22, v26 and older Asian no net loss.",
+        "Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake; refunds are not wins. Probability/Brier follows the event each pick's rule predicts: v23-v25 and v28 until 7 Dec 2026 a profitable outcome; v22, v26, older Asian and v28 since the no-loss rule (8 Dec 2026) no net loss, so a refund counts as a hit.",
         "Actual results come from football-data.org v4 FINISHED matches;",
         "normal 90-minute results are used, never extra-time/penalty scorelines.",
         "**PROVISIONAL candidates are not audited betting recommendations.**",
@@ -1310,6 +1322,11 @@ def review(*, root: Path = ROOT, token: str = "",
         warnings.warn(f'Candidate CLV report failed ({type(exc).__name__}); production report complete')
     from pipeline_health import write_report
     write_report(root, result, clock)
+    try:  # Every trigger and review in one table (trigger_table.py): on the front page and the newest weekly file.
+        from trigger_table import add_to_reports
+        add_to_reports(root)
+    except Exception as exc:
+        warnings.warn(f'Trigger table failed ({type(exc).__name__}: {exc}); production report complete')
     print(f"Performance: {result['shortlist']['graded']} graded, "
           f"{result['shortlist']['pending']} pending, "
           f"{result['prediction_fixtures_graded']} full fixture forecasts graded")

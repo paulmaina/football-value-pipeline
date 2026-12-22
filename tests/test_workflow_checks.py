@@ -139,7 +139,7 @@ class WorkflowChecksTests(OfflineQuotePolicyTestCase):
         with self.assertRaisesRegex(ValueError, 'not verified finished'):
             report_check(self.root)
 
-    def probability_basis_review(self, basis, market='Asian Handicap Home +0.00', *, legacy_first=False):
+    def probability_basis_review(self, basis, market='Asian Handicap Home +0.00', *, legacy_first=False, **frozen):
         captured_at=T0
         if legacy_first:
             legacy=dict(pick(market=market),rank_probability=.55,p_no_loss=.85,
@@ -155,6 +155,7 @@ class WorkflowChecksTests(OfflineQuotePolicyTestCase):
                         predicted_probability=.65, p_profit=.65, p_no_loss=.85)
         if basis is not None:
             selected['probability_basis'] = basis
+        selected.update(frozen)
         pd.DataFrame([selected]).to_csv(self.root/'raw/conservative_bet_shortlist.csv',index=False)
         capture(SHA,root=self.root,captured_at=captured_at)
         record=verified_record('PL',final(h=1,a=1))
@@ -174,6 +175,29 @@ class WorkflowChecksTests(OfflineQuotePolicyTestCase):
             pd.read_csv(path).assign(predicted_probability=.85).to_csv(path,index=False)
         with self.assertRaisesRegex(ValueError,'Frozen selection probability'):
             report_check(self.root)
+
+    def no_loss_rule_refund(self, rule):
+        """Since 8 Dec 2026 the research list ranks by no-loss but its frozen rows still say net_profit."""
+        result=self.probability_basis_review('net_profit', research_rule_version=rule, research_no_loss_probability=.55)
+        self.assertAlmostEqual(result['shortlist']['brier'],(.55-1)**2)
+        metrics=json.loads((self.root/'performance/metrics.json').read_text())
+        self.assertEqual(metrics['calibration'][0]['observed_win_rate'],1.)
+        grades=pd.read_csv(self.root/'performance/shortlist_grades.csv')
+        self.assertEqual(grades.probability_basis.tolist(),['net_no_loss'])
+        snapshot=pd.read_csv(next((self.root/'performance/snapshots').glob('*/shortlist.csv')))
+        self.assertEqual(snapshot.probability_basis.tolist(),['net_profit'])  # the frozen file is untouched
+
+    def test_first_no_loss_rule_counts_a_refund_as_a_hit(self):
+        self.no_loss_rule_refund('local-research-no-loss-120-200-v1')
+
+    def test_current_no_loss_rule_counts_a_refund_as_a_hit(self):
+        self.no_loss_rule_refund('local-research-no-loss-120-150-v2')
+
+    def test_report_check_refuses_a_no_loss_pick_graded_as_net_profit(self):
+        with patch('performance_tracking.probability_event', lambda row: row.get('probability_basis') or None):
+            with self.assertRaisesRegex(ValueError,'not the event the frozen probability predicts'):
+                self.probability_basis_review('net_profit', research_no_loss_probability=.55,
+                                              research_rule_version='local-research-no-loss-120-150-v2')
 
     def test_legacy_handicap_refund_preserves_no_loss_probability(self):
         result=self.probability_basis_review('net_no_loss')

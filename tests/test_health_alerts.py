@@ -12,6 +12,7 @@ import unittest
 from contextlib import redirect_stdout
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 import yaml
 
@@ -56,6 +57,47 @@ class OddsBackupTest(unittest.TestCase):
             got = ph.odds_backup(Path(tmp)/'football_output_v2', CLOCK)
         self.assertEqual((got['remaining_credits'], got['alert']), (None, False))
         self.assertIn('unknown', got['message'])
+
+
+class PublishedFilesTest(unittest.TestCase):
+    """Sizes are read from the folders; the limits are lowered so the test writes bytes, not megabytes."""
+
+    def files(self, sizes, history=None):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ph, 'FILE_WARN_BYTES', 75), \
+                patch.object(ph, 'FILE_LIMIT_BYTES', 100):
+            for name, size in sizes.items():
+                path = Path(tmp)/name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'x' * size)
+            return ph.published_files(Path(tmp)/'football_output_v2', CLOCK, history)
+
+    def test_a_file_over_the_warning_size_is_an_alert_wherever_it_is_published(self):
+        for name in ('football_output_v2/performance/big.csv', 'football_output_v2/performance/snapshots/a/big.csv',
+                     'fotmob_collector/data/big.json'):
+            with self.subTest(name):
+                got = self.files({name: 76, 'football_output_v2/performance/small.csv': 75})
+                self.assertEqual((got['status'], got['large'], got['alert']), (ph.FILE_TOO_LARGE, [name], True))
+                self.assertEqual(ph.alerts({'published_files': got}), [f"{ph.FILE_TOO_LARGE}: {got['message']}"])
+                self.assertIn(f'**{ph.FILE_TOO_LARGE}**', '\n'.join(ph.published_files_lines(got)))
+        got = self.files({'football_output_v2/performance/small.csv': 75})
+        self.assertEqual((got['status'], got['alert'], ph.alerts({'published_files': got})), ('OK', False, []))
+
+    def test_the_five_fastest_growing_files_against_the_sizes_of_a_week_ago(self):
+        folder = 'football_output_v2/performance/'
+        week_ago = {f'{folder}{n}.csv': 10 for n in 'abcdefg'}
+        history = {'days': {'2026-12-01': {'published_files': {'sizes': {f'{folder}a.csv': 1}}},
+                            '2026-12-13': {'published_files': {'sizes': week_ago}},
+                            '2026-12-19': {'published_files': {'sizes': {n: 30 for n in week_ago}}},
+                            '2026-12-20': {'published_files': {'sizes': {n: 39 for n in week_ago}}}}}
+        now = {f'{folder}{n}.csv': size for n, size in zip('abcdefg', (24, 40, 10, 12, 13, 14, 15))}
+        got = self.files({**now, f'{folder}new.csv': 50, f'{folder}snapshots/x/a.csv': 60}, history)
+        self.assertEqual(got['growth_days'], 7)
+        self.assertEqual([(Path(f['file']).stem, f['grown_bytes']) for f in got['fastest_growing']],
+                         [('b', 30), ('a', 14), ('g', 5), ('f', 4), ('e', 3)])
+        self.assertEqual(got['fastest_growing'][0]['days_to_limit'], 14)  # 60 left at 30 a week
+        self.assertIn('| +0.0 | 14 |', '\n'.join(ph.published_files_lines(got)))
+        first = self.files(now, {'days': {'2026-12-13': {}}})
+        self.assertIn('once a second day', '\n'.join(ph.published_files_lines(first)))
 
 
 class AlertsTest(unittest.TestCase):

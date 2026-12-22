@@ -85,13 +85,18 @@ class HistoryTests(OfflineQuotePolicyTestCase):
             root=Path(tmp);stamp=CAPTURED
             row={**pick(market='Over 1.5',price=1.4), 'snapshot_commit':'a'*40,
                  'snapshot_generated_utc':stamp,'snapshot_captured_utc':stamp,
-                 'recommendation_tier':'cagey','recommendation_id':'id1'}
+                 'recommendation_tier':'cagey','recommendation_id':'id1','research_summary':'{"home": {}}',
+                 'research_details':'{}','research_sources':'[]','research_warnings':'stale','research_coverage':'{}',
+                 'research_no_loss_probability':.8}
             with patch.object(history,'rows',return_value=[row]):
                 summary=tracking.review(root,[],[final()],CLOCK)
             self.assertEqual(summary['frozen_picks'],0)
             self.assertEqual(summary['recommendation_history']['cagey']['graded'],1)
             out=pd.read_csv(root/tracking.OUTPUT_DIR/'all_recommendation_generations.csv')
             self.assertEqual(out.recommendation_id.tolist(),['id1'])
+            # The research text stays in the snapshots; here it was most of the file and near GitHub's size limit.
+            self.assertEqual([c for c in history.SNAPSHOT_ONLY if c in out],[])
+            self.assertEqual(out.research_no_loss_probability.tolist(),[.8])
             self.assertEqual(summary['actual_bets']['status'],'NOT_RECORDED')
             self.assertIn('not executed-bet ROI',tracking.report(summary))
 

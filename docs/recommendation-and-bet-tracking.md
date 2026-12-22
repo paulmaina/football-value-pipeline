@@ -13,6 +13,9 @@ remains here when its line changes, its group disappears, or a later run drops i
 Each row has its generation, capture, snapshot, list and stable recommendation ID.
 Identical re-uploads of a generation deduplicate. Preserve all eligible captures;
 post-cutoff uploads are not made into forward observations after the event.
+The five research text columns (`recommendation_history.SNAPSHOT_ONLY`) are left out
+of this file since 22 Dec 2026: each generation's snapshot already holds the same
+text, and with it the file was near GitHub's size limit.
 
 The summary/report adds `recommendation_history` counts and hypothetical flat-unit
 returns. Repeated generations of a fixture and overlapping lists are correlated,

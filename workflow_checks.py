@@ -640,7 +640,8 @@ def expected_stats(rows):
         flat_stake_roi=sum(profit)/len(profit) if profit else None)
 
 
-REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Technical', 'Guide')
+REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical',
+                 'Guide')
 REPORT_LISTS = (('master', 'Master'), ('lucky', 'Lucky_Picks'))
 
 
@@ -727,6 +728,19 @@ def headline_check(root, metrics, selections):
         close(row.get('mean_unit_profit'), want['mean_unit_profit'], 'Fixture view return')
 
 
+def frozen_event(original):
+    """The event a frozen pick's probability predicts, told by the figure itself rather than by the grader's reading
+    of the rule (performance_tracking.probability_event): a pick ranked by its own research no-loss probability
+    predicts no net loss, whatever its frozen probability_basis says. A no-loss list graded as net profit therefore
+    fails this check instead of agreeing with it."""
+    from performance_tracking import number
+    ranked=number(original.get('rank_probability'))
+    no_loss=number(original.get('research_no_loss_probability'))
+    if ranked is not None and no_loss is not None and abs(ranked-no_loss) <= 1e-12:
+        return 'net_no_loss'
+    return original.get('probability_basis') or None
+
+
 def report_check(root):
     from performance_tracking import read_csv,utc,frozen_rows,snapshots,result_for_market,number,graded_match,tracking_key,pick_key
     from performance_tracking import verified_result_source
@@ -779,8 +793,9 @@ def report_check(root):
         # Win-first snapshots freeze the calibrated profitable-win ranking,
         # not the raw p_profit or the legacy refund-inclusive p_no_loss.
         probability_basis = original.get('probability_basis') or None
-        require((row.get('probability_basis') or None) == probability_basis,
-                'Report probability basis changed')
+        event = frozen_event(original)
+        require((row.get('probability_basis') or None) == event,
+                'Report probability basis is not the event the frozen probability predicts')
         expected_probability = (original.get('rank_probability') if probability_basis == 'net_profit'
             else original.get('p_no_loss') if parse_handicap(row.get('market'))
             else original.get('rank_probability') or original.get('predicted_probability'))
@@ -802,7 +817,7 @@ def report_check(root):
                 close(row.get('unit_profit'),gain,'Asian handicap P&L')
                 p=number(row.get('predicted_probability'),min_value=0,max_value=1)
                 if p is not None:
-                    outcome = gain > 1e-12 if probability_basis == 'net_profit' else gain >= -1e-12
+                    outcome = gain > 1e-12 if event == 'net_profit' else gain >= -1e-12
                     close(row.get('brier'),(p-int(outcome))**2,'Asian handicap Brier')
                 continue
             import count_markets

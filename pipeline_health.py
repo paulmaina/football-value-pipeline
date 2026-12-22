@@ -24,6 +24,13 @@ def utc(value):
         return None
 
 
+def quote_age_hours(row):
+    """A shortlisted pick's quote age in hours when it was evaluated: offered_quote_age_minutes (the live lists), or
+    odds_age_hours (the lists before v27). ValueError when neither is recorded."""
+    minutes, hours = row.get('offered_quote_age_minutes'), row.get('odds_age_hours')
+    return float(minutes)/60 if minutes not in ('', None) else float(hours)
+
+
 def current_health(root, clock, *, raw_dir=None):
     from performance_tracking import read_csv
     from quote_policy import is_exchange, load_policy
@@ -66,7 +73,7 @@ def current_health(root, clock, *, raw_dir=None):
               'past_kickoff_count' if kickoff <= clock else 'upcoming_kickoff_count'] += 1
         quote['exchange_quotes'] += int(is_exchange(row.get('bookmaker')))
         try:
-            age = float(row.get('odds_age_hours'))
+            age = quote_age_hours(row)
             evaluated = utc(row.get('evaluated_at_utc'))
             if not math.isfinite(age) or evaluated is None:
                 raise ValueError('Missing quote timing')
@@ -235,6 +242,60 @@ def missed_matches(root, clock):
                         f"{MISSED_DAYS} days had no forecast before kickoff" + (f': {listed}' if missed else '') + '.')}
 
 
+FILE_LIMIT_BYTES = 100 * 1024 ** 2  # GitHub refuses a push holding a larger file, and the reports go out as one commit
+FILE_WARN_BYTES = 75_000_000
+FILE_TOO_LARGE = 'PUBLISHED FILE NEAR THE SIZE LIMIT'
+FILES_RECORDED = 20   # the largest report files' sizes, kept per day in health_history.json to measure growth
+FILES_SHOWN = 5
+GROWTH_DAYS = 7
+
+
+def published_files(root, clock, history):
+    """PUBLISHED FILE NEAR THE SIZE LIMIT (22 Dec 2026): every published file over FILE_WARN_BYTES (`alert`: the review
+    run fails after publishing, so GitHub emails it), and the fastest-growing files since the sizes recorded about
+    GROWTH_DAYS days ago. Snapshots are written once, so they count for the size and not for the growth."""
+    base = root.resolve().parent
+    sizes = {path.relative_to(base).as_posix(): path.stat().st_size
+             for folder in (root.resolve(), base/'fotmob_collector/data', base/'.football_cache')
+             for path in folder.rglob('*') if path.is_file()}
+    order = sorted(sizes, key=lambda name: (-sizes[name], name))
+    large = [name for name in order if sizes[name] > FILE_WARN_BYTES]
+    recorded = {name: sizes[name] for name in [n for n in order if '/snapshots/' not in n][:FILES_RECORDED]}
+    today = clock.date()
+    past = {day: old for day, item in ((history or {}).get('days') or {}).items()
+            if (old := (item.get('published_files') or {}).get('sizes'))
+            and (today - datetime.fromisoformat(day).date()).days > 0}
+    growth, days = [], None
+    if past:
+        since = min(past, key=lambda day: (abs((today - datetime.fromisoformat(day).date()).days - GROWTH_DAYS), day))
+        days = (today - datetime.fromisoformat(since).date()).days
+        for name, size in recorded.items():
+            grown = size - past[since].get(name, size)
+            if grown > 0:
+                growth.append({'file': name, 'bytes': size, 'grown_bytes': grown,
+                               'days_to_limit': round((FILE_LIMIT_BYTES - size) / (grown / days))})
+        growth.sort(key=lambda item: (-item['grown_bytes'], item['file']))
+    named = ', '.join(f'{name} ({sizes[name] / 1e6:.1f} MB)' for name in large)
+    return {'status': FILE_TOO_LARGE if large else 'OK', 'alert': bool(large), 'large': large, 'sizes': recorded,
+            'growth_days': days, 'fastest_growing': growth[:FILES_SHOWN],
+            'message': (f'{named}: over {FILE_WARN_BYTES / 1e6:.0f} MB. GitHub refuses files over 100 MiB, and one such '
+                        'file stops every report from updating.' if large else
+                        f'largest published file {sizes[order[0]] / 1e6:.1f} MB ({order[0]}); GitHub refuses files over '
+                        '100 MiB.' if order else 'no published files found.')}
+
+
+def published_files_lines(data):
+    lines = ['', (f"**{data['status']}**: " if data['alert'] else 'Published file sizes: ') + data['message']]
+    if data['growth_days'] is None:
+        return lines + ['', 'Fastest-growing files: shown once a second day of sizes is recorded.']
+    if not data['fastest_growing']:
+        return lines + ['', f"Fastest-growing files: none of the {FILES_RECORDED} largest grew in {data['growth_days']} days."]
+    return lines + ['', f"Fastest-growing files over the last {data['growth_days']} day(s):", '',
+                    '| File | Size (MB) | Growth (MB) | Days to the limit at this pace |', '|---|---:|---:|---:|',
+                    *(f"| {f['file']} | {f['bytes'] / 1e6:.1f} | +{f['grown_bytes'] / 1e6:.1f} | {f['days_to_limit']} |"
+                      for f in data['fastest_growing'])]
+
+
 def alerts(data):
     """The health problems that fail the review run after it has published (GitHub then emails it)."""
     out = []
@@ -247,6 +308,9 @@ def alerts(data):
     missed = data.get('missed_matches') or {}
     if missed.get('alert'):
         out.append(f"{missed['status']}: {missed['message']}")
+    files = data.get('published_files') or {}
+    if files.get('alert'):
+        out.append(f"{files['status']}: {files['message']}")
     return out
 
 
@@ -310,6 +374,7 @@ def write_report(root, metrics, clock):
     data['missed_matches'] = missed_matches(root, clock)
     data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
+    data['published_files'] = published_files(root, clock, history)
     # Full experiment summaries stay in pipeline_health.json; repeating them daily dominated the history size.
     observation = {k:v for k,v in data.items() if k not in ('snapshot_capture_history', 'experimental_reports')}
     observation['shortlist_performance'] = metrics['shortlist']
@@ -336,6 +401,7 @@ def write_report(root, metrics, clock):
     missed = data['missed_matches']
     lines += ['', (f"**{missed['status']}**: " if missed['status'] == MISSED else '')+missed['message']]
     lines += ['', 'CLV coverage (real Pinnacle closes): ' + data['clv_coverage']['message']]
+    lines += published_files_lines(data['published_files'])
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
         'Daily observations: [health_history.json](health_history.json). Frozen forecast health: [pipeline_health.json](pipeline_health.json).', '',

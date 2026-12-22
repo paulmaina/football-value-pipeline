@@ -95,6 +95,45 @@ class ReviewTest(unittest.TestCase):
         self.assertTrue(out['status'].startswith('collecting'))
 
 
+    def runs(self, *rules):
+        """review() over one archived run per rule, a day apart from 18 Dec 2026, each replay stubbed empty."""
+        from unittest.mock import patch
+        archive = []
+        with tempfile.TemporaryDirectory() as tmp, patch.object(rr, 'replay', lambda *a: pd.DataFrame()):
+            for i, rule in enumerate(rules):
+                sha, stamp = f'{i:x}' * 40, f'2026-12-{18 + i}T09:00:00+00:00'
+                folder = Path(tmp) / 'performance' / 'snapshots' / sha[:16]
+                folder.mkdir(parents=True)
+                (folder / 'selection_summary.json').write_text(
+                    json.dumps({'value_rule': rule, 'generated_at_utc': stamp}), encoding='utf-8')
+                archive.append(({'git_commit_sha': sha, 'generated_at_utc': stamp, 'captured_at_utc': stamp}, [], []))
+            return rr.review(tmp, archive, [], [], pd.Timestamp('2026-12-23', tz='UTC'))
+
+    def test_stopped_once_the_value_list_runs_another_rule(self):
+        out = self.runs(ps.RULE_V3, ps.RULE_NO_LOSS, ps.RULE_NO_LOSS_150, ps.RULE_NO_LOSS_150)
+        self.assertEqual(out['runs'], {'runs': 1})
+        self.assertEqual(out['stopped']['since_utc'], '2026-12-20T09:00:00+00:00')
+        self.assertEqual(out['status'], f'stopped on 20 Dec 2026 (the value list moved to the rule {ps.RULE_NO_LOSS_150}, '
+                                        'so no new run counts); last figures: 0 of 150 graded fixtures, 0 of 3 weeks')
+        body = '\n'.join(rr.markdown(out))
+        self.assertIn('Status: **stopped on 20 Dec 2026', body)
+        self.assertIn('| no-loss rule (live until 20 Dec 2026) |', body)
+
+    def test_not_stopped_while_the_newest_run_counts(self):
+        for rules in ((ps.RULE_V3, ps.RULE_NO_LOSS), (ps.RULE_NO_LOSS, ps.RULE_NO_LOSS_150, ps.RULE_NO_LOSS), (ps.RULE_V3,)):
+            out = self.runs(*rules)
+            self.assertIsNone(out['stopped'])
+            self.assertTrue(out['status'].startswith('collecting'))
+
+    def test_a_stopped_review_keeps_its_rule_and_figures(self):
+        stopped = {'since_utc': '2026-12-20T09:00:00+00:00', 'reason': 'r'}
+        worse = rr.decide(graded(300, 6, .55, seed=2), graded(300, 6, .85, seed=3), ps.RULE_V3, stopped)
+        self.assertEqual(worse['status'], rr.SWITCH_BACK)  # its rule is unchanged
+        short = rr.decide(graded(170, 2, .7), graded(170, 2, .7), ps.RULE_V3, stopped)
+        self.assertEqual(short['status'], 'stopped on 20 Dec 2026 (r); last figures: 170 of 150 graded fixtures, 2 of 3 weeks')
+        self.assertIn('difference_live_minus_v3', short)
+
+
 class ReleaseTest(unittest.TestCase):
     def test_the_live_rule_and_its_rollback(self):
         config = json.loads((REPO / 'cagey_correction_config.json').read_text(encoding='utf-8'))
