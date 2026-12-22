@@ -295,7 +295,17 @@ def build(calfix: Path, workers: int) -> dict:
     op['close_share'] = np.where(at >= 0, share['close_m'][at, s, l], np.nan)
     for name in ('C', 'P'):
         annotate_quotes(out[name])
+    link_quotes(out)
     return out
+
+
+def link_quotes(tables: dict) -> None:
+    """The pre-match main line and its margin-free home share beside chain C's closing one."""
+    p = tables['P']['fixtures'].set_index('fixture_key')
+    c = tables['C']['fixtures']
+    ph, pa = (p[x].reindex(c.fixture_key).to_numpy() for x in ('ah_home_price', 'ah_away_price'))
+    c['pre_ah_line'] = p.ah_line.reindex(c.fixture_key).to_numpy()
+    c['pre_home_share'] = (1 / ph) / (1 / ph + 1 / pa)
 
 
 def annotate_quotes(table: dict) -> None:
@@ -851,6 +861,11 @@ def contrast(f: pd.DataFrame, first: pd.Series, weeks: Weeks, part: str = 'a') -
 def with_weeks(table: Mapping) -> pd.DataFrame:
     o, fx = table['offers'], table['fixtures']
     out = o.copy()
+    if 'pre_home_share' in fx:  # chain C: the quoted pair's own margin-free share at both quote times
+        now = (1 / fx.ah_home_price) / (1 / fx.ah_home_price + 1 / fx.ah_away_price)
+        change = 100 * (now - fx.pre_home_share).to_numpy()[out.fi]
+        out['same_main_line'] = (fx.pre_ah_line == fx.ah_line).to_numpy()[out.fi]
+        out['real_move'] = np.where(out.real.astype(bool), change * out.side, np.nan)
     for c in ('week', 'phase', 'league', 'day', 'home_favourite', 'fixture_key'):
         out[c] = fx[c].to_numpy()[out.fi]
     return out
@@ -1034,6 +1049,255 @@ def stage_a(cache: Path, captures_path: Path, workers: int) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------
+# Part D: the filters
+# ---------------------------------------------------------------------------
+
+REMOVE_MARGIN = .5  # lost bets per 100
+MIN_CHANGED = 30
+SWEEPS = {'Odds floor': ('low', (1.10, 1.15, 1.20, 1.25, 1.30)),
+          'Odds cap': ('high', (1.40, 1.45, 1.50, 1.55, 1.60, 1.70, 1.80, 2.00)),
+          'Research-fill floor': ('fill_floor', (None, .70, .725, .75, .775, .80)),
+          'Home preference': ('home', (None, .01, .02, .03, .04, .05, 1.)),
+          'Price-drift skip': ('drift', (None, 2., 1.5, 1., .75, .5, .25)),
+          'Research-gap skip': ('gap', (None, 8., 6., 5., 4., 3., 2.)),
+          'Matches at most': ('target', (9, 12, 15, 18, 20, 10 ** 6)),
+          'Safe bar': ('safe', (.70, .725, .75, .775, .80))}
+FLOORS = (.75, .78, .80, .82)
+
+
+def new_criteria(table: Mapping) -> dict:
+    """D6's four criteria as changes to the chain; the overround limit is development's 90th percentile."""
+    fx = table['fixtures']
+    limit = float(fx.loc[fx.phase.eq('development'), 'overround'].quantile(.9))
+    return {'N1 lower of two ratings': {'rank': 'lower'},
+            'N2 quotes that disagree': {'skip': frozenset(fx.index[fx.residual.abs() >= 1.])},
+            'N3 thin start of season': {'skip': frozenset(fx.index[(fx.home_played < 5) | (fx.away_played < 5)])},
+            'N4 unsure market': {'skip': frozenset(fx.index[fx.overround > limit])}}, limit
+
+
+def summary_of(picks: pd.DataFrame, fixtures: pd.DataFrame, weeks: Mapping, part: str) -> dict:
+    return {p: loss_stats(picks.loc[picks.phase.eq(p)], weeks[p], day_frame(fixtures, p), part) for p in PHASES}
+
+
+def compare(first: pd.DataFrame, second: pd.DataFrame, weeks: Mapping, part: str) -> dict:
+    """first minus second: lost and return per 100, per period."""
+    cut = lambda f, p: f.loc[f.phase.eq(p)]
+    return {p: {'lost': paired(cut(first, p), cut(second, p), weeks[p], part),
+                'return': paired(cut(first, p), cut(second, p), weeks[p], part, 'ret'),
+                **changed(cut(first, p), cut(second, p))} for p in PHASES}
+
+
+def rule_verdict(c: Mapping) -> str:
+    dev = c['development']
+    if min(dev['only_first']['picks'] + dev['only_second']['picks'], 10 ** 9) < MIN_CHANGED:
+        return "can't be tested on history"
+    return direction(dev['lost'], c['validation']['lost'])
+
+
+def removable(c: Mapping, full: Mapping, without: Mapping) -> bool:
+    """The REMOVE test: the chain without the rule loses at most half a bet per 100 more (upper 95% end) on
+    development, no worse than that on validation, and does not cut picks."""
+    worse = -c['development']['lost']['low']  # without minus full, upper end
+    return bool(worse <= REMOVE_MARGIN and -c['validation']['lost']['value'] <= REMOVE_MARGIN
+                and without['development']['picks_per_day'] >= full['development']['picks_per_day'] - 1e-9)
+
+
+def tighten(c: Mapping, candidate: Mapping, full: Mapping) -> dict:
+    checks = {'development clear of zero after the correction': c['development']['lost']['high_corrected'] < 0,
+              'same direction on validation': c['validation']['lost']['value'] < 0,
+              'median of nine picks on normal days': all(candidate[p].get('median_normal_day', 0) >= 9 for p in PHASES),
+              'days with nine picks kept': all(candidate[p].get('normal_days_with_nine', 0) >= full[p]['normal_days_with_nine'] - 10
+                                               for p in PHASES)}
+    return {**{k: bool(v) for k, v in checks.items()}, 'TIGHTEN': bool(all(checks.values()))}
+
+
+def logistic_weeks(x: np.ndarray, y, week, weeks: Weeks, part: str) -> list:
+    """Logistic fit with whole weeks resampled (one Newton step from the full fit per resample)."""
+    import a2_beyond_market as abm
+    y = np.asarray(y, float)
+    beta = abm.fit(x, y)
+    q = 1 / (1 + np.exp(-(x @ beta)))
+    code = np.array([weeks.code[w] for w in week])
+    n, k = len(weeks.names), x.shape[1]
+    score = np.stack([np.bincount(code, x[:, j] * (y - q), n) for j in range(k)], 1)
+    info = np.stack([np.bincount(code, x[:, i] * x[:, j] * q * (1 - q), n) for i in range(k) for j in range(k)], 1)
+    g, h = weeks.counts @ score, (weeks.counts @ info).reshape(-1, k, k)
+    boot = beta + np.linalg.solve(h, g[:, :, None])[:, :, 0]
+    return [interval(beta[j], boot[:, j], part) for j in range(k)]
+
+
+def part_d3(table: Mapping, weeks: Mapping) -> dict:
+    fx = table['fixtures']
+    cfg = {**FULL, 'drift': None}
+    nominated = flags(nominate(table['offers'], cfg), cfg)
+    for c in ('week', 'phase'):
+        nominated[c] = fx[c].to_numpy()[nominated.fi]
+    o = with_weeks(table)
+    eligible = o.loc[today_lines(o)]
+    main = o.loc[o.mkt.eq('AH') & o.real.astype(bool) & o.same_main_line]
+    sets = {'nominated, cagey rating': (nominated, 'c_nl', 'move'), 'nominated, Pinnacle rating': (nominated, 'm_nl', 'move'),
+            'every eligible line': (eligible, 'c_nl', 'move'),
+            'quoted main line unchanged, real quotes both times': (main, 'c_nl', 'real_move')}
+    out = {}
+    for name, (f, rating, move) in sets.items():
+        out[name] = {}
+        for p in PHASES:
+            g = f.loc[f.phase.eq(p) & f[move].notna()]
+            x = np.column_stack([np.ones(len(g)), logit(g[rating]), g[move]])
+            fit = logistic_weeks(x, 1 - g.lost, g.week, weeks[p], 'd')
+            bands = {}
+            for label, lo, hi in (('2+ against', -99, -2), ('1 to 2 against', -2, -1), ('0.5 to 1 against', -1, -.5),
+                                  ('up to 0.5 against', -.5, 0), ('up to 0.5 towards', 0, .5), ('0.5 to 1 towards', .5, 1),
+                                  ('1+ towards', 1, 99)):
+                b = g.loc[(g[move] > lo) & (g[move] <= hi)]
+                if len(b):
+                    v, s = weeks[p].mean(b.week, b.lost - (1 - b[rating]))
+                    bands[label] = {'offers': int(len(b)), 'lost': 100 * float(b.lost.mean()),
+                                    'predicted_lost': 100 * float(1 - b[rating].mean()), 'difference': interval(v, s, 'd', 100)}
+            out[name][p] = {'offers': int(len(g)), 'rating_weight': fit[1], 'move_weight': fit[2], 'bands': bands,
+                            'share_half_point_against': 100 * float((g[move] <= -.5 + TOL).mean()),
+                            'move_sd': float(g[move].std())}
+    return out
+
+
+def part_d4(table: Mapping, full: pd.DataFrame, d1: Mapping) -> dict:
+    """Which nominations each rule withdraws, from the pool with every rule off, and in the full chain."""
+    open_cfg = {**FULL, 'low': 1.15, 'high': 2., 'minus_split': True, 'fill_floor': None, 'home': None, 'drift': None, 'gap': None}
+    r = flags(nominate(table['offers'], open_cfg), {**FULL})
+    split = (r.line < 0) & (np.abs(r.line % 1) > 1e-9)
+    hit = {'Odds floor 1.20': r.price <= 1.20, 'Odds cap 1.50': r.price > 1.50, 'No minus quarter/half lines': split,
+           'Research-fill floor 0.75': r.f_fill, 'Price-drift skip 0.5': r.f_drift, 'Research-gap skip 4': r.f_gap,
+           'Safe bar 0.75 (step 1)': r.c_nl + TOL < .75}
+    hit = {k: v.to_numpy(bool) for k, v in hit.items()}
+    overlap = {a: {b: 100 * float((x & y).sum() / max(x.sum(), 1)) for b, y in hit.items() if b != a} for a, x in hit.items()}
+    alone = {a: 100 * float((x & ~np.any([y for b, y in hit.items() if b != a], axis=0)).sum() / max(x.sum(), 1)) for a, x in hit.items()}
+    lost = {a: {'withdrawn': int(x.sum()), 'lost': 100 * float(r.lost[x].mean()) if x.any() else None,
+                'predicted_lost': 100 * float(1 - r.c_nl[x].mean()) if x.any() else None} for a, x in hit.items()}
+    cfg = dict(FULL)
+    today = flags(nominate(table['offers'], cfg), cfg)
+    fires = {}
+    for name, col in (('Research-fill floor 0.75', 'f_fill'), ('Price-drift skip 0.5', 'f_drift'), ('Research-gap skip 4', 'f_gap')):
+        others = [c for c in ('f_fill', 'f_drift', 'f_gap') if c != col]
+        fires[name] = {'nominations': int(len(today)), 'withdrawn': int(today[col].sum()),
+                       'withdrawn_by_it_alone': int((today[col] & ~today[others].any(axis=1)).sum()),
+                       'withdrawn_that_were_safe': int((today[col] & (today.c_nl >= .75)).sum())}
+    per_day = full.groupby('day').size()
+    fires['15 matches at most'] = {'days': int(len(per_day)), 'days_at_the_limit': int((per_day >= 15).sum())}
+    return {'pool': int(len(r)), 'withdrawn': lost, 'overlap': overlap, 'only_this_rule': alone, 'in_the_full_chain': fires}
+
+
+def part_d7(table: Mapping, full: pd.DataFrame) -> dict:
+    o = with_weeks(table)
+    fx = table['fixtures']
+    normal = set(fx.loc[fx.n_day >= NORMAL_DAY, 'day'])
+    o = o.loc[o.mkt.eq('AH') & o.day.isin(normal)]
+    weeks, out = phase_weeks(fx), {}
+    pools = {'odds above 1.20': o.loc[o.price > 1.20], "today's lines, 1.20-1.50": o.loc[today_lines(o)]}
+    for p in PHASES:
+        entry = {}
+        for name, pool in pools.items():
+            best = pool.loc[pool.phase.eq(p)].sort_values(['day', 'c_nl', 'price'], ascending=[True, False, False]).drop_duplicates('fi')
+            for n in (9, 15):
+                top = best.groupby('day').head(n)
+                entry[f'{name}: best {n} a day'] = {'picks': int(len(top)), 'predicted_lost': 100 * float(1 - top.c_nl.mean()),
+                                                     'lost': interval(*weeks[p].mean(top.week, top.lost), 'd', 100),
+                                                     'mean_odds': float(top.price.mean())}
+        m = full.loc[full.phase.eq(p) & full.day.isin(normal)]
+        for name, f in (('master', m), ('master, first nine', m.loc[m['rank'] <= 9])):
+            entry[name] = {'picks': int(len(f)), 'predicted_lost': 100 * float(1 - f.c_nl.mean()),
+                           'lost': interval(*weeks[p].mean(f.week, f.lost), 'd', 100), 'mean_odds': float(f.price.mean())}
+        out[p] = entry
+    live = .0382
+    share = 1 / (1.20 * (1 + live))
+    refund = o.loc[(o.line > 0) & (np.abs(o.line % 1) < 1e-9) & (o.price > 1.20) & (o.price <= 1.25)]
+    r = float((refund.c_nl - refund.c_pp).mean())
+    out['arithmetic'] = {'odds': 1.20, 'margin': live, 'margin_free_share': share, 'lost_without_refund': 100 * (1 - share),
+                         'typical_refund_chance': 100 * r, 'lost_with_refund': 100 * (1 - share) * (1 - r)}
+    return out
+
+
+def band_table(table: Mapping, weeks: Mapping) -> dict:
+    """D2's second half: nominated safe offers (all skips off, odds 1.10-2.00) by band of each rule's own figure."""
+    cfg = {**FULL, 'low': 1.10, 'high': 2., 'fill_floor': None, 'drift': None, 'gap': None}
+    r = flags(nominate(table['offers'], cfg), cfg)
+    r['week'], r['phase'] = (table['fixtures'][c].to_numpy()[r.fi] for c in ('week', 'phase'))
+    r = r.loc[r.c_nl >= .70]
+    cuts = {'odds': ('price', (1.10, 1.15, 1.20, 1.25, 1.30, 1.35, 1.40, 1.45, 1.50, 1.60, 2.00)),
+            'price move (points)': ('move', (-9, -2, -1, -.75, -.5, -.25, 0, .5, 1, 9)),
+            'research gap (points)': ('gap', (-40, -8, -4, -2, 0, 2, 4, 6, 8, 40)),
+            'market no-loss': ('c_nl', (.70, .725, .75, .775, .80, .825, .85, .90))}
+    out = {}
+    for name, (col, edges) in cuts.items():
+        out[name] = {}
+        for lo, hi in zip(edges, edges[1:]):
+            row = {}
+            for p in PHASES:
+                g = r.loc[r.phase.eq(p) & (r[col] > lo) & (r[col] <= hi)]
+                if len(g) >= 20:
+                    v, s = weeks[p].mean(g.week, g.lost - (1 - g.c_nl))
+                    row[p] = {'offers': int(len(g)), 'lost': 100 * float(g.lost.mean()),
+                              'predicted_lost': 100 * float(1 - g.c_nl.mean()), 'difference': interval(v, s, 'd', 100)}
+            out[name][f'{lo:g} to {hi:g}'] = row
+    return out
+
+
+def stage_d(cache: Path, workers: int) -> dict:
+    tables = pickle.load(open(cache, 'rb'))
+    c, fx = tables['C'], tables['C']['fixtures']
+    weeks = phase_weeks(fx)
+    criteria, limit = new_criteria(c)
+    jobs = [('full', 'C', {})] + [(f'without|{k}', 'C', v) for k, v in WITHOUT.items()]
+    jobs += [(f'floor|{x}', 'C', {'fill': False, 'safe': x}) for x in FLOORS]
+    jobs += [(f'new|{k}', 'C', v) for k, v in criteria.items()]
+    jobs += [(f'sweep|{k}|{v}', 'C', {field: v}) for k, (field, values) in SWEEPS.items() for v in values if v != FULL[field]]
+    jobs += [('pre|full', 'P', {'drift': None})] + [(f'pre|{k}', 'P', {'drift': None, **v}) for k, v in WITHOUT.items() if k != 'Price-drift skip 0.5']
+    runs = run_variants(cache, jobs, workers)
+    full = runs['full']
+    stats = {k: summary_of(v, fx if not k.startswith('pre') else tables['P']['fixtures'], weeks if not k.startswith('pre')
+                           else phase_weeks(tables['P']['fixtures']), 'd') for k, v in runs.items()}
+    out = {'rule': RULE, 'full': stats['full'], 'd1': {}, 'd1_prematch': {}, 'd2': {}, 'd5': {}, 'd6': {'overround_limit': limit}}
+    for k in WITHOUT:
+        other = runs[f'without|{k}']
+        found = compare(full, other, weeks, 'd')
+        out['d1'][k] = {'without': stats[f'without|{k}'], 'full_minus_without': found, 'verdict': rule_verdict(found),
+                        'removable': removable(found, stats['full'], stats[f'without|{k}'])}
+        if f'pre|{k}' in runs:
+            found = compare(runs['pre|full'], runs[f'pre|{k}'], phase_weeks(tables['P']['fixtures']), 'd')
+            out['d1_prematch'][k] = {'without': stats[f'pre|{k}'], 'full_minus_without': found, 'verdict': rule_verdict(found)}
+    out['prematch_full'] = stats['pre|full']
+    for k, (field, values) in SWEEPS.items():
+        out['d2'][k] = {str(v): stats['full'] if v == FULL[field] else stats[f'sweep|{k}|{v}'] for v in values}
+    out['d2_bands'] = band_table(c, weeks)
+    out['d3'] = part_d3(c, weeks)
+    out['d4'] = part_d4(c, full, out['d1'])
+    drop = [k for k, v in out['d1'].items() if v['removable']]
+    if drop:
+        together = {a: b for k in drop for a, b in WITHOUT[k].items()}
+        joint = chain(c, **together)
+        found = compare(full, joint, weeks, 'd')
+        out['d4']['joint_drop'] = {'rules': drop, 'stats': summary_of(joint, fx, weeks, 'd'), 'full_minus_joint': found}
+    by_tier = {}
+    for t, g in full.groupby('tier'):
+        by_tier[t] = summary_of(g, fx, weeks, 'd')
+    out['d5'] = {'by_step': by_tier, 'floors': {}}
+    out['d5']['safe_minus_fill'] = {p: paired(full.loc[full.phase.eq(p) & full.tier.eq('safe')], full.loc[full.phase.eq(p) & full.tier.ne('safe')], weeks[p], 'd') for p in PHASES}
+    for x in FLOORS:
+        found = compare(runs[f'floor|{x}'], full, weeks, 'd')
+        out['d5']['floors'][str(x)] = {'stats': stats[f'floor|{x}'], 'minus_full': found, 'test': tighten(found, stats[f'floor|{x}'], stats['full'])}
+    for k in criteria:
+        found = compare(runs[f'new|{k}'], full, weeks, 'd')
+        out['d6'][k] = {'stats': stats[f'new|{k}'], 'minus_full': found, 'test': tighten(found, stats[f'new|{k}'], stats['full'])}
+    out['d7'] = part_d7(c, full)
+    write('results_d.json', out)
+    write_picks('picks_chain.csv.gz', {'full': full, **{f'without {k}': runs[f'without|{k}'] for k in WITHOUT},
+                                       **{f'floor {x}': runs[f'floor|{x}'] for x in FLOORS}, **{k: runs[f'new|{k}'] for k in criteria}},
+                ['chain', 'phase', 'week', 'day', 'league', 'home_team', 'away_team', 'mkt', 'side', 'line', 'price', 'tier', 'rank',
+                 'c_nl', 'lost', 'ret'])
+    write_picks('picks_master.csv.gz', {'full': full})
+    return out
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('stage', choices=('build', 'captures', 'a', 'b', 'c', 'd', 'e', 'check'))
@@ -1052,6 +1316,8 @@ def main(argv=None) -> int:
         return 0
     if args.stage == 'a':
         stage_a(args.cache, args.captures, args.workers)
+    if args.stage == 'd':
+        stage_d(args.cache, args.workers)
     return 0
 
 
