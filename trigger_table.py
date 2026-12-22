@@ -231,7 +231,7 @@ PRICES = (ALARM, 'check how old the quotes are and how long before kickoff you b
           ('price_alarm: PRICE ALARM', 'price_alarm: ALARM ON'))
 LOST = ('stop betting or halve your stakes, then follow the steps at the top of the weekly report',
         'cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml',
-        ('lost_pick_alarms: LOST PICKS ALARM', 'lost_pick_alarms: ALARM ON', 'pipeline_health.lost_pick_alarms_fired alert'))
+        ('lost_pick_alarms: LOST PICKS ALARM', 'lost_pick_alarms: ALARM ON'))
 TRIGGERS: Tuple[Trigger, ...] = (
     Trigger('Lost picks, master', 'whether the master loses more picks than its ratings predict, at every 100 graded '
             'picks', ALARM, *LOST, _lost_picks('master')),

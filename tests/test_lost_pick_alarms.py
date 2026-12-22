@@ -417,7 +417,7 @@ class InTheReview(unittest.TestCase):
                          [node.module] if isinstance(node, ast.ImportFrom) else [])
                 if 'lost_pick_alarms' in names:
                     readers.add(path.stem)
-        self.assertEqual(readers, {'performance_report_layout', 'performance_tracking', 'pipeline_health', 'price_edge_tracking',
+        self.assertEqual(readers, {'lost_pick_email', 'performance_report_layout', 'performance_tracking', 'price_edge_tracking',
                                    'publish_performance', 'trigger_table'})
 
 

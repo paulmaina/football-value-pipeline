@@ -20,6 +20,7 @@ import tempfile
 from pathlib import Path
 
 import forecast_push
+import lost_pick_email
 from lost_pick_alarms import CLEAR_CHOICES
 
 SNAPSHOTS = Path("football_output_v2/performance/snapshots")
@@ -98,8 +99,8 @@ def publish(repo: Path, *, remote: str = "origin", branch: str = "main",
                     "user.email=41898282+github-actions[bot]@users.noreply.github.com",
                     "commit", "-m", message)
                 try:
-                    forecast_push.land(work, base, remote=remote, branch=branch,
-                                       title="Performance review push", subject="the review")
+                    lost_pick_email.reviewed(forecast_push.land(
+                        work, base, remote=remote, branch=branch, title="Performance review push", subject="the review"))
                     return
                 except forecast_push.Overlap as overlap:
                     print(f"{overlap}; regenerating reports from the new head.", flush=True)

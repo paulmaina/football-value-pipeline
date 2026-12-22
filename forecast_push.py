@@ -49,6 +49,7 @@ WORKFLOW_COMMITS = (
     ('Record Pinnacle line history', 'line-history.yml'),
     ('Update forward-only gameweek performance reports', 'forward-performance.yml'),
     ('Record model activity (performance reports unchanged)', 'forward-performance.yml'),
+    ('Record the lost-pick alarm email', 'forward-performance.yml, scheduled-forecasts.yml'),
     ('Refresh validated BBS training data', 'collect-bbs-data.yml'),
     ('Collect supplementary API-Football observations', 'collect-api-football-data.yml'),
     ('Collect FotMob research data (forecast look-ahead refresh)', 'scheduled-forecasts.yml, FotMob job'),

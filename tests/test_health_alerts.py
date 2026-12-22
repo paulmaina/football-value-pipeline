@@ -1,6 +1,6 @@
 """Health alerts that fail the forward review after it publishes (Paul, 20 Dec 2026; docs/plan.md Decisions, "Health
-alerts by email"): line-history coverage under 80%, the backup odds feed (The Odds API) under one forecast run of credits
-or used in the last 24 hours, and, since 22 Dec 2026, a lost-pick alarm in the one review that fires it.
+alerts by email"): line-history coverage under 80%, and the backup odds feed (The Odds API) under one forecast run of
+credits or used in the last 24 hours. A lost-pick alarm's email has its own step (tests/test_lost_pick_email.py).
 
 Fixtures only: no test reads the latest live run."""
 from __future__ import annotations
@@ -10,7 +10,7 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -119,39 +119,6 @@ class AlertsTest(unittest.TestCase):
             path.write_text('{}', encoding='utf-8')
             with redirect_stdout(io.StringIO()):
                 self.assertEqual(ph.main(['alerts', '--health', str(path)]), 0)
-
-    def test_a_lost_pick_alarm_is_emailed_by_the_review_that_fires_it_and_never_again(self):
-        """Paul, 22 Dec 2026: one email per alarm. It stays on in the reports until he clears it."""
-        import lost_pick_alarms as lpa
-        fired_at = CLOCK.isoformat()
-        on = {'judged_at_utc': fired_at, 'at': 100, 'picks': 100, 'lost': 40, 'predicted_lost': 25.0, 'ratio': 4.1,
-              'line': 2.4}
-        quiet = {a.key: {'name': a.name, 'on': None} for a in lpa.ALARMS}
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)/'football_output_v2'
-            folder = root/'performance'/'price_edge_v27'
-            folder.mkdir(parents=True)
-
-            def emails(reviewed, alarms, clock=None):
-                (folder/'summary.json').write_text(json.dumps({lpa.KEY: {
-                    'reviewed_at_utc': reviewed.isoformat(), 'alarms': alarms}}, sort_keys=True), encoding='utf-8')
-                return ph.alerts({'lost_pick_alarms': ph.lost_pick_alarms_fired(root, clock or reviewed)})
-            with patch.object(lpa, 'fired_line', lambda found: f"{found['lost']} of {found['picks']} picks lost"):
-                got = emails(CLOCK, {**quiet, 'master': {'name': 'x', 'on': on}})
-                self.assertEqual(len(got), 1)
-                self.assertTrue(got[0].startswith(lpa.BANNER))
-                self.assertIn('40 of 100 picks lost', got[0])
-                two = emails(CLOCK, {**quiet, 'master': {'name': 'x', 'on': on}, 'cagey': {'name': 'y', 'on': on}})
-                self.assertEqual((len(two), two[0].count('picks lost')), (1, 2))  # one email names both
-                for days in (1, 2, 30):  # still on, not cleared
-                    later = CLOCK + timedelta(days=days)
-                    self.assertEqual(emails(later, {**quiet, 'master': {'name': 'x', 'on': on}}), [])
-                self.assertEqual(emails(CLOCK, quiet), [])
-                # The price-edge review failed, so the summary on file is an earlier review's: no second email.
-                self.assertEqual(emails(CLOCK, {**quiet, 'master': {'name': 'x', 'on': on}}, CLOCK + timedelta(days=1)), [])
-            (folder/'summary.json').write_text(json.dumps({lpa.KEY: {'unavailable': 'x'}}), encoding='utf-8')
-            self.assertFalse(ph.lost_pick_alarms_fired(root, CLOCK)['alert'])
-            self.assertFalse(ph.lost_pick_alarms_fired(Path(tmp)/'nothing', CLOCK)['alert'])
 
     def test_review_fails_on_an_alert_only_after_publishing(self):
         flow = yaml.load((REPO/'.github/workflows/forward-performance.yml').read_text(encoding='utf-8'),

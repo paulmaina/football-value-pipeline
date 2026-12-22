@@ -10,6 +10,7 @@ import tempfile
 
 import forecast_push
 import league_registry
+import lost_pick_email
 import model_activity
 import odds_api_usage
 from prediction_runs import prune_captured_runs
@@ -164,7 +165,7 @@ def publish(repo,attempts=3,runner=None):
                     git(work,'add','--all','--',*[f'football_output_v2/raw/prediction_runs/{run}' for run in pruned])
                 if git(work,'diff','--cached','--quiet',check=False).returncode:
                     git(work,*BOT,'commit','-m','Capture and grade automated forecasts')
-                forecast_push.land(work,base)
+                lost_pick_email.reviewed(forecast_push.land(work,base))
                 return outcome
             except forecast_push.Overlap as overlap:
                 print(f'{overlap}; generate the forecasts again on latest main. No force push.',flush=True)

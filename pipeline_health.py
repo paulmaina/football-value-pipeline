@@ -296,26 +296,9 @@ def published_files_lines(data):
                       for f in data['fastest_growing'])]
 
 
-def lost_pick_alarms_fired(root, clock):
-    """LOST PICKS ALARM (lost_pick_alarms.py; 22 Dec 2026): the alarms that fired in this very review, so each is emailed
-    once, by the review that judged its check, and never again while it stays on. Totals only."""
-    import lost_pick_alarms as lpa
-    info = (read(root/'performance'/'price_edge_v27'/'summary.json', {}) or {}).get(lpa.KEY) or {}
-    now = clock.isoformat()
-    fired = [] if info.get('reviewed_at_utc') != now else [
-        f"{a.name}: {lpa.fired_line(on)}" for a in lpa.ALARMS
-        if (on := (info['alarms'].get(a.key) or {}).get('on')) and on['judged_at_utc'] == now]
-    return {'status': lpa.BANNER if fired else 'OK', 'alert': bool(fired),
-            'message': ' '.join(fired) + ' What to do is at the top of the weekly report.' if fired else
-                       'No lost-pick alarm fired in this review.'}
-
-
 def alerts(data):
     """The health problems that fail the review run after it has published (GitHub then emails it)."""
     out = []
-    lost = data.get('lost_pick_alarms') or {}
-    if lost.get('alert'):
-        out.append(f"{lost['status']}: {lost['message']}")
     line = data.get('line_history_coverage') or {}
     if line.get('low'):
         out.append(f"{line.get('status', 'LINE HISTORY COVERAGE LOW')}: {line.get('message', '')}")
@@ -389,7 +372,6 @@ def write_report(root, metrics, clock):
     data['line_history_coverage'] = line_history_coverage(root, clock)
     data['odds_backup'] = odds_backup(root, clock)
     data['missed_matches'] = missed_matches(root, clock)
-    data['lost_pick_alarms'] = lost_pick_alarms_fired(root, clock)
     data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     data['published_files'] = published_files(root, clock, history)
