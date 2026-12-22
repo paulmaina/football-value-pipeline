@@ -66,6 +66,9 @@ def report(outcome,record):
         # First in the run summary, and a warning annotation on the run page (no other notification is set up).
         lines.insert(0,f"## \u26a0\ufe0f {outcome['stale_fit_warning']}")  # warning sign; this file stays ASCII
         print(f"::warning title=Stale research fit::{outcome['stale_fit_warning']}",flush=True)
+    if outcome.get('missing_match_warning'):
+        lines.insert(0,f"## \u26a0\ufe0f {outcome['missing_match_warning']}")
+        print(f"::warning title=Match without a forecast::{outcome['missing_match_warning']}",flush=True)
     providers=('\n'+odds_provider.summary_markdown(record['odds_provider'])) if record.get('odds_provider') else ''
     if record.get('odds_provider_projection'):providers+='\n'+odds_provider.projection_markdown(record['odds_provider_projection'])
     odds_api_usage.write_step_summary('\n\n'.join(line for line in lines if line)+'\n\n'+odds_api_usage.summary_markdown(record)+providers)
@@ -169,16 +172,26 @@ def publish(repo,attempts=3,runner=None):
     raise RuntimeError('Scheduled forecast push did not succeed after retries')
 
 
-def stale_alert(outcome,output=None):
-    """After everything is published: tell the workflow (GITHUB_OUTPUT stale_fit) whether a live forecast used a
-    stale research fit, so its last step can fail the job and GitHub emails the failure. Never fails itself."""
-    text=(outcome or {}).get('stale_fit_warning') if isinstance(outcome,dict) else None
+def workflow_alert(outcome,flag,key,output=None):
+    """Tell the workflow (GITHUB_OUTPUT `flag`, and `key` with the text) whether the outcome carries this warning."""
+    text=(outcome or {}).get(key) if isinstance(outcome,dict) else None
     output=output or os.environ.get('GITHUB_OUTPUT')
     if output:
         with open(output,'a',encoding='utf-8') as handle:
-            handle.write(f"stale_fit={'true' if text else 'false'}\n")
-            if text:handle.write('stale_fit_warning='+' '.join(str(text).split())+'\n')
+            handle.write(f"{flag}={'true' if text else 'false'}\n")
+            if text:handle.write(f'{key}='+' '.join(str(text).split())+'\n')
     return bool(text)
+
+
+def stale_alert(outcome,output=None):
+    """After everything is published: tell the workflow (GITHUB_OUTPUT stale_fit) whether a live forecast used a
+    stale research fit, so its last step can fail the job and GitHub emails the failure. Never fails itself."""
+    return workflow_alert(outcome,'stale_fit','stale_fit_warning',output)
+
+
+def missing_match_alert(outcome,output=None):
+    """The same for a listed match the run dropped because it does not know a team name (22 Dec 2026)."""
+    return workflow_alert(outcome,'missing_match','missing_match_warning',output)
 
 
 def main(argv=None):
@@ -188,7 +201,9 @@ def main(argv=None):
     except ForecastStopped as stop:
         print(f'::error::{stop}',flush=True)
         return 1
-    stale_alert(outcome)  # the forecast is published; the workflow's last step turns a stale fit into a red job
+    # The forecast is published; the workflow's last steps turn a dropped match or a stale fit into a red job.
+    missing_match_alert(outcome)
+    stale_alert(outcome)
     return 0
 
 

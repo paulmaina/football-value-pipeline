@@ -199,6 +199,42 @@ def odds_backup(root, clock):
             'alert': bool(alert), 'message': message}
 
 
+MISSED_DAYS = 7          # listed in the report
+MISSED_ALERT_HOURS = 36  # emailed; longer than the gap between two daily reviews
+MISSED = 'MATCH WITHOUT A FORECAST'
+
+
+def missed_matches(root, clock):
+    """MATCH WITHOUT A FORECAST (22 Dec 2026): matches on Pinnacle's board (the line history's recorded board, every
+    configured league) that kicked off in the last MISSED_DAYS days with no forecast archived before kickoff
+    (performance/prediction_grades.csv, this review's), whatever the cause; `alert` (the review run fails after
+    publishing, so GitHub emails it) when one kicked off in the last MISSED_ALERT_HOURS. The forecast run already fails
+    on a match it drops for an unknown team name, before kickoff; this catches the rest, such as no run in time."""
+    import line_history
+    from performance_tracking import read_csv
+    since = clock - timedelta(days=MISSED_DAYS)
+    board = {}  # each board event as last recorded before its kickoff (a moved match keeps only its new date)
+    for row in line_history.history(root/'line_history', since=since - timedelta(days=MISSED_DAYS), until=clock):
+        kick, seen = utc(row.get('kickoff_utc')), utc(row.get('fetched_at_utc'))
+        if kick is not None and seen is not None and seen < kick:
+            board[row.get('provider_event_id') or row['fixture_key']] = (kick, row)
+    board = {row['fixture_key']: (kick, row) for kick, row in board.values() if since < kick <= clock}
+    grades = root/'performance/prediction_grades.csv'
+    forecast = {row.get('fixture_key') for row in read_csv(grades)} if grades.exists() else set()
+    if not board or not forecast:
+        return {'status': 'NOT_COMPUTED', 'alert': False, 'board_matches': len(board), 'missed': [],
+                'message': f'Matches without a forecast: nothing to compare in the last {MISSED_DAYS} days.'}
+    missed = [(kick, row) for key, (kick, row) in sorted(board.items(), key=lambda x: (x[1][0], x[0]))
+              if key not in forecast]
+    listed = '; '.join(f"{row['home_team']} v {row['away_team']} ({row['fixture_key'].split('|')[0]}, "
+                       f"{kick:%d %b %H:%M} UTC)" for kick, row in missed)
+    return {'status': MISSED if missed else 'OK', 'board_matches': len(board),
+            'alert': any(clock - kick <= timedelta(hours=MISSED_ALERT_HOURS) for kick, _ in missed),
+            'missed': [{'fixture_key': row['fixture_key'], 'kickoff_utc': kick.isoformat()} for kick, row in missed],
+            'message': (f"{len(missed)} of {len(board)} matches on Pinnacle's board that kicked off in the last "
+                        f"{MISSED_DAYS} days had no forecast before kickoff" + (f': {listed}' if missed else '') + '.')}
+
+
 def alerts(data):
     """The health problems that fail the review run after it has published (GitHub then emails it)."""
     out = []
@@ -208,6 +244,9 @@ def alerts(data):
     backup = data.get('odds_backup') or {}
     if backup.get('alert'):
         out.append(f"{backup['status']}: {backup['message']}")
+    missed = data.get('missed_matches') or {}
+    if missed.get('alert'):
+        out.append(f"{missed['status']}: {missed['message']}")
     return out
 
 
@@ -268,6 +307,7 @@ def write_report(root, metrics, clock):
     data['closing_coverage'] = closing_coverage(root, clock)
     data['line_history_coverage'] = line_history_coverage(root, clock)
     data['odds_backup'] = odds_backup(root, clock)
+    data['missed_matches'] = missed_matches(root, clock)
     data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     # Full experiment summaries stay in pipeline_health.json; repeating them daily dominated the history size.
@@ -293,6 +333,8 @@ def write_report(root, metrics, clock):
     lines += ['', coverage_line(data['line_history_coverage'])]
     backup = data['odds_backup']
     lines += ['', (f"**{backup['status']}**: " if backup['status'] != 'OK' else 'Backup odds feed: ')+backup['message']]
+    missed = data['missed_matches']
+    lines += ['', (f"**{missed['status']}**: " if missed['status'] == MISSED else '')+missed['message']]
     lines += ['', 'CLV coverage (real Pinnacle closes): ' + data['clv_coverage']['message']]
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
