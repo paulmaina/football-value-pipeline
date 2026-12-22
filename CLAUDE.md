@@ -58,7 +58,8 @@ Each area's detail is in `.claude/rules/`. Claude Code loads a file there when i
   - Keep the robots.txt check on and never call `/api/*`. Fetch matches from `/match/<id>`; accept a page only when its match ID is the one requested, and identify competitions by number, never by name.
   - An unchanged finished match is never rewritten and a failed re-fetch never replaces a record. The alias file is merged into main's, never copied.
   - The forecast-run refresh never fails and never disturbs the forecast's push. History missing a current-only field is information, never a failure.
-  - research_p_* never read FotMob features. F-dominance is a separate follow-up, never added to Phase 10 step 4's results.
+  - Domestic research_p_* read FotMob xG: they come from C6S2's grid since 9 Dec 2026 and from A2's since 15 Dec 2026 (`team_research.view_columns`, `research_no_loss_live.py`; without fresh features, from C6's rates). c6_research_p_* never read FotMob features, nor do UCL/UEL research_p_* (CE3n).
+  - F-dominance is a separate follow-up, never added to Phase 10 step 4's results.
 - **Odds providers and line history** (`odds_provider.py`, `line_history.py`): `.claude/rules/odds-and-line-history.md`.
   - The line history never requests from The Odds API. Pinnacle child specials (`parent_id` set) are never fixtures.
 - **Results data, caches, decision history** (`bbs_*.py`, `api_football_*.py`, `decision_history.py`): `.claude/rules/results-data.md`.
