@@ -1,0 +1,30 @@
+{
+ "source_commit": "f359d81d771efd8fae7e0c7a4ef911e4ff032d4d",
+ "checks": {
+  "A2 raw no-loss, largest gap": 0.0
+ },
+ "matches": {
+  "development": 8503,
+  "validation": 1563
+ },
+ "european": {
+  "development UCL": 822,
+  "development UEL": 332,
+  "validation UCL": 101,
+  "validation UEL": 93
+ },
+ "picks": {
+  "cagey": 15725,
+  "cagey before": 15806,
+  "master": 5878,
+  "master C6": 5524,
+  "master C6S2": 5695,
+  "master before": 5919,
+  "research": 10011,
+  "research C6": 10011,
+  "research C6S2": 10011,
+  "research before": 10050,
+  "research by profit chance": 10011
+ },
+ "lucky_seeds": 10
+}

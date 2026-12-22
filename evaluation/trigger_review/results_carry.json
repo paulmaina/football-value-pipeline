@@ -1,0 +1,586 @@
+{
+ "master": {
+  "line_before": 2.4,
+  "line": 2.4,
+  "line_needed": 2.3656053,
+  "factor": 1.1075682,
+  "seasons": {
+   "no change": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.40": 4.06
+     },
+     "real weeks": {
+      "line 2.40": 4.76
+     }
+    }
+   },
+   "one change": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.40": 3.92
+     },
+     "real weeks": {
+      "line 2.40": 3.36
+     }
+    },
+    "notices_5_points": {
+     "carried on": {
+      "share_percent": 99.36,
+      "median_weeks": 10.0
+     },
+     "restarted": {
+      "share_percent": 98.4,
+      "median_weeks": 11.0
+     }
+    }
+   },
+   "a change every five weeks": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.40": 3.86
+     },
+     "real weeks": {
+      "line 2.40": 3.36
+     }
+    },
+    "notices_5_points": {
+     "carried on": {
+      "share_percent": 99.38,
+      "median_weeks": 11.0
+     },
+     "restarted": {
+      "share_percent": 89.04,
+      "median_weeks": 14.0
+     }
+    }
+   }
+  },
+  "speed": {
+   "5 points, from the start": {
+    "share_percent": 99.24,
+    "median_picks": 400.0,
+    "median_weeks": 10.0
+   },
+   "5 points, after 500 picks": {
+    "share_percent": 83.2476876,
+    "median_picks": 700.0,
+    "median_weeks": 17.0
+   },
+   "10 points, from the start": {
+    "share_percent": 100.0,
+    "median_picks": 100.0,
+    "median_weeks": 4.0
+   },
+   "10 points, after 500 picks": {
+    "share_percent": 100.0,
+    "median_picks": 300.0,
+    "median_weeks": 8.0
+   }
+  },
+  "factor_of_each_rule": [
+   1.1075682,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "today_quiet": {
+   "2022/23": {
+    "picks": 1403.0,
+    "lost_per_100": 19.315752,
+    "predicted_per_100": 18.562079,
+    "highest_z": 1.090672,
+    "fires": false
+   },
+   "2023/24": {
+    "picks": 1812.0,
+    "lost_per_100": 17.6048565,
+    "predicted_per_100": 18.4522819,
+    "highest_z": 0.0509427,
+    "fires": false
+   },
+   "2024/25": {
+    "picks": 1768.0,
+    "lost_per_100": 16.2895928,
+    "predicted_per_100": 18.1578579,
+    "highest_z": 0.879379,
+    "fires": false
+   },
+   "2025/26": {
+    "picks": 895.0,
+    "lost_per_100": 17.5418994,
+    "predicted_per_100": 18.2056524,
+    "highest_z": 0.4225636,
+    "fires": false
+   }
+  },
+  "real_seasons": {
+   "2022/23": {
+    "each_rule_alone": [
+     1.090672,
+     2.2171502,
+     2.1285393,
+     2.5449215,
+     2.4205107
+    ],
+    "changes_tried": 798,
+    "highest_z": 2.6392898,
+    "fires_percent": 33.5839599
+   },
+   "2023/24": {
+    "each_rule_alone": [
+     0.0509427,
+     0.7127144,
+     0.3454136,
+     0.2425233,
+     0.1221237
+    ],
+    "changes_tried": 800,
+    "highest_z": 0.8092386,
+    "fires_percent": 0.0
+   },
+   "2024/25": {
+    "each_rule_alone": [
+     0.879379,
+     0.067658,
+     0.3942059,
+     0.3555298,
+     0.2099153
+    ],
+    "changes_tried": 760,
+    "highest_z": 1.5228527,
+    "fires_percent": 0.0
+   },
+   "2025/26": {
+    "each_rule_alone": [
+     0.4225636,
+     0.6296838,
+     0.5919711,
+     0.5919711,
+     0.3831087
+    ],
+    "changes_tried": 420,
+    "highest_z": 1.2105314,
+    "fires_percent": 0.0
+   }
+  },
+  "lost_that_fire_it": {
+   "100": {
+    "predicted": 18.3787326,
+    "lost": 29
+   },
+   "200": {
+    "predicted": 36.7574651,
+    "lost": 51
+   },
+   "300": {
+    "predicted": 55.1361977,
+    "lost": 73
+   }
+  },
+  "lost_and_predicted_per_100": [
+   [
+    17.6199077,
+    18.3787326
+   ],
+   [
+    19.4870717,
+    20.3780063
+   ],
+   [
+    19.9756395,
+    20.7902512
+   ],
+   [
+    20.0362465,
+    20.8591337
+   ],
+   [
+    19.8510167,
+    20.8425999
+   ]
+  ]
+ },
+ "lucky": {
+  "line_before": 2.45,
+  "line": 2.5,
+  "line_needed": 2.4745568,
+  "factor": 1.0640875,
+  "seasons": {
+   "no change": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.45": 4.84,
+      "line 2.50": 4.46
+     },
+     "real weeks": {
+      "line 2.45": 4.86,
+      "line 2.50": 4.38
+     }
+    }
+   },
+   "one change": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.45": 4.9,
+      "line 2.50": 4.32
+     },
+     "real weeks": {
+      "line 2.45": 4.4,
+      "line 2.50": 4.08
+     }
+    },
+    "notices_5_points": {
+     "carried on": {
+      "share_percent": 97.26,
+      "median_weeks": 13.0
+     },
+     "restarted": {
+      "share_percent": 94.08,
+      "median_weeks": 13.0
+     }
+    }
+   },
+   "a change every five weeks": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.45": 5.26,
+      "line 2.50": 4.58
+     },
+     "real weeks": {
+      "line 2.45": 3.72,
+      "line 2.50": 3.4
+     }
+    },
+    "notices_5_points": {
+     "carried on": {
+      "share_percent": 96.94,
+      "median_weeks": 12.0
+     },
+     "restarted": {
+      "share_percent": 85.26,
+      "median_weeks": 15.0
+     }
+    }
+   }
+  },
+  "speed": {
+   "5 points, from the start": {
+    "share_percent": 97.22,
+    "median_picks": 350.0,
+    "median_weeks": 12.0
+   },
+   "5 points, after 250 picks": {
+    "share_percent": 84.6905537,
+    "median_picks": 550.0,
+    "median_weeks": 18.0
+   },
+   "10 points, from the start": {
+    "share_percent": 100.0,
+    "median_picks": 100.0,
+    "median_weeks": 4.0
+   },
+   "10 points, after 250 picks": {
+    "share_percent": 100.0,
+    "median_picks": 250.0,
+    "median_weeks": 8.0
+   }
+  },
+  "factor_of_each_rule": [
+   1.0659699,
+   1.0,
+   1.0
+  ],
+  "today_quiet": {
+   "2022/23": {
+    "picks": 1084.0,
+    "lost_per_100": 20.0645756,
+    "predicted_per_100": 18.6142264,
+    "highest_z": 1.9219843,
+    "fires": false
+   },
+   "2023/24": {
+    "picks": 1357.0,
+    "lost_per_100": 17.7081798,
+    "predicted_per_100": 18.5512486,
+    "highest_z": 0.5203095,
+    "fires": false
+   },
+   "2024/25": {
+    "picks": 1311.0,
+    "lost_per_100": 15.5301297,
+    "predicted_per_100": 18.2632994,
+    "highest_z": 1.2841249,
+    "fires": false
+   },
+   "2025/26": {
+    "picks": 658.0,
+    "lost_per_100": 17.6139818,
+    "predicted_per_100": 18.2908102,
+    "highest_z": 1.6720065,
+    "fires": false
+   }
+  },
+  "real_seasons": {
+   "2022/23": {
+    "each_rule_alone": [
+     1.3834298,
+     2.4690681,
+     2.2251752
+    ],
+    "changes_tried": 238,
+    "highest_z": 2.7800515,
+    "fires_percent": 3.7815126
+   },
+   "2023/24": {
+    "each_rule_alone": [
+     0.3693076,
+     1.0033539,
+     1.0614171
+    ],
+    "changes_tried": 240,
+    "highest_z": 1.450906,
+    "fires_percent": 0.0
+   },
+   "2024/25": {
+    "each_rule_alone": [
+     1.2781165,
+     0.7567641,
+     0.8195596
+    ],
+    "changes_tried": 228,
+    "highest_z": 1.8805109,
+    "fires_percent": 0.0
+   },
+   "2025/26": {
+    "each_rule_alone": [
+     1.6720065,
+     0.9113765,
+     0.9759223
+    ],
+    "changes_tried": 126,
+    "highest_z": 1.6915829,
+    "fires_percent": 0.0
+   }
+  },
+  "lost_that_fire_it": {
+   "50": {
+    "predicted": 9.2344151,
+    "lost": 17
+   },
+   "100": {
+    "predicted": 18.4688303,
+    "lost": 29
+   },
+   "200": {
+    "predicted": 36.9376606,
+    "lost": 52
+   }
+  },
+  "lost_and_predicted_per_100": [
+   [
+    17.4840085,
+    18.4670791
+   ],
+   [
+    20.0557103,
+    20.3052232
+   ],
+   [
+    20.2210839,
+    20.7591347
+   ]
+  ]
+ },
+ "cagey": {
+  "line_before": 2.75,
+  "line": 3.05,
+  "line_needed": 3.0396683,
+  "factor": 1.1371884,
+  "seasons": {
+   "no change": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.75": 3.06,
+      "line 3.05": 1.28
+     },
+     "real weeks": {
+      "line 2.75": 4.42,
+      "line 3.05": 1.62
+     }
+    }
+   },
+   "one change": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.75": 3.78,
+      "line 3.05": 1.5
+     },
+     "real weeks": {
+      "line 2.75": 9.56,
+      "line 3.05": 4.86
+     }
+    },
+    "notices_5_points": {
+     "carried on": {
+      "share_percent": 99.02,
+      "median_weeks": 8.0
+     },
+     "restarted": {
+      "share_percent": 98.86,
+      "median_weeks": 8.0
+     }
+    }
+   },
+   "a change every five weeks": {
+    "false_alarm_percent": {
+     "ratings": {
+      "line 2.75": 3.66,
+      "line 3.05": 1.18
+     },
+     "real weeks": {
+      "line 2.75": 10.56,
+      "line 3.05": 4.78
+     }
+    },
+    "notices_5_points": {
+     "carried on": {
+      "share_percent": 98.96,
+      "median_weeks": 8.0
+     },
+     "restarted": {
+      "share_percent": 96.48,
+      "median_weeks": 10.0
+     }
+    }
+   }
+  },
+  "speed": {
+   "5 points, from the start": {
+    "share_percent": 98.14,
+    "median_picks": 1000.0,
+    "median_weeks": 10.0
+   },
+   "5 points, after 1250 picks": {
+    "share_percent": 94.7981522,
+    "median_picks": 1000.0,
+    "median_weeks": 9.0
+   },
+   "10 points, from the start": {
+    "share_percent": 100.0,
+    "median_picks": 500.0,
+    "median_weeks": 5.0
+   },
+   "10 points, after 1250 picks": {
+    "share_percent": 100.0,
+    "median_picks": 500.0,
+    "median_weeks": 4.0
+   }
+  },
+  "factor_of_each_rule": [
+   1.1371884,
+   1.3425211,
+   1.3940196
+  ],
+  "today_quiet": {
+   "2022/23": {
+    "picks": 3256.0,
+    "lost_per_100": 23.4643735,
+    "predicted_per_100": 23.0464641,
+    "highest_z": 2.1931805,
+    "fires": false
+   },
+   "2023/24": {
+    "picks": 5013.0,
+    "lost_per_100": 21.6836226,
+    "predicted_per_100": 23.2297177,
+    "highest_z": 1.2882783,
+    "fires": false
+   },
+   "2024/25": {
+    "picks": 4971.0,
+    "lost_per_100": 21.7058942,
+    "predicted_per_100": 22.9746942,
+    "highest_z": 0.9744748,
+    "fires": false
+   },
+   "2025/26": {
+    "picks": 2485.0,
+    "lost_per_100": 23.1790744,
+    "predicted_per_100": 23.1200798,
+    "highest_z": 1.4065701,
+    "fires": false
+   }
+  },
+  "real_seasons": {
+   "2022/23": {
+    "each_rule_alone": [
+     2.1931805,
+     2.043935,
+     1.9945878
+    ],
+    "changes_tried": 240,
+    "highest_z": 2.5079983,
+    "fires_percent": 0.0
+   },
+   "2023/24": {
+    "each_rule_alone": [
+     1.2882783,
+     1.393523,
+     0.8870311
+    ],
+    "changes_tried": 240,
+    "highest_z": 1.8517418,
+    "fires_percent": 0.0
+   },
+   "2024/25": {
+    "each_rule_alone": [
+     0.9744748,
+     1.2764031,
+     1.7610539
+    ],
+    "changes_tried": 228,
+    "highest_z": 2.1702992,
+    "fires_percent": 0.0
+   },
+   "2025/26": {
+    "each_rule_alone": [
+     1.4065701,
+     1.5443192,
+     1.5543797
+    ],
+    "changes_tried": 126,
+    "highest_z": 1.8023159,
+    "fires_percent": 0.0
+   }
+  },
+  "lost_that_fire_it": {
+   "500": {
+    "predicted": 115.4445114,
+    "lost": 146
+   }
+  },
+  "lost_and_predicted_per_100": [
+   [
+    22.1299094,
+    23.0889023
+   ],
+   [
+    26.0217668,
+    27.0675322
+   ],
+   [
+    25.6767933,
+    26.8244621
+   ]
+  ]
+ },
+ "together_percent": {
+  "master": 4.98,
+  "lucky": 4.02,
+  "cagey": 1.62,
+  "master or lucky": 6.88,
+  "any": 8.16
+ }
+}
