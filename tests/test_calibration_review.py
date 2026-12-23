@@ -1,6 +1,6 @@
 """The no-loss calibration section of the weekly price-edge report (Paul, 20 Dec 2026; docs/plan.md Decisions,
 "No-loss calibration check"), report only: the market and research no-loss ratings against graded Asian handicap
-results, by list, by research model and by rating band, with A2 CALIBRATION REVIEW DUE at 150 graded A2 offers.
+results, by list, by research model and by rating band. Figures only since 22 Dec 2026 (one_time_reviews.py judges A2).
 
 Fixtures only: no test reads the latest live run."""
 from __future__ import annotations
@@ -86,27 +86,22 @@ class ReviewTest(unittest.TestCase):
         self.assertEqual(len(both), 2)
         self.assertEqual(both.set_index('fixture_id').loc[1, 'cagey_no_loss_probability'], 0.8)
 
-    def test_review_by_model_and_review_due(self):
+    def test_review_by_model_has_no_status(self):
         a2 = [pick(i, 'WON', 0.8, 0.8, 'A2', week=i % 4) for i in range(149)]
         lists = {'master': pd.DataFrame(a2[:100]), 'cagey tier': pd.DataFrame(a2[50:]),
                  'research list': pd.DataFrame([pick(500, 'LOST', 0.8, 0.9, 'C6S2')])}
         out = cr.review(lists)
-        self.assertEqual(out['a2_graded_offers'], 149)
-        self.assertFalse(out['a2_review_due'])
         self.assertIs(out['automatic_production_change'], False)
         ratings = out['lists'][cr.ALL]['ratings']
         self.assertEqual((ratings['research, C6S2']['graded'], ratings['research, other']['graded']), (1, 0))
         self.assertEqual(ratings['market']['graded'], 150)
-        lists['research list'] = pd.DataFrame([pick(500, 'LOST', 0.8, 0.9, 'A2')])
-        out = cr.review(lists)
-        self.assertTrue(out['a2_review_due'])
         text = '\n'.join(cr.lines({cr.KEY: out}))
-        self.assertIn('A2 CALIBRATION REVIEW DUE', text)
+        self.assertIn('| research, A2 |', text)
+        self.assertNotIn('REVIEW DUE', text)
         json.dumps(out)
 
     def test_empty_lists_still_write_a_section(self):
         out = cr.review({'master': pd.DataFrame(), 'cagey tier': pd.DataFrame(), 'research list': pd.DataFrame()})
-        self.assertEqual(out['a2_graded_offers'], 0)
         text = cr.lines({cr.KEY: out})
         self.assertEqual(text[0], '### No-loss calibration (since 20 Dec 2026; report only)')
         self.assertEqual(cr.lines({}), [])

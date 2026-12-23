@@ -179,8 +179,7 @@ def line_history_coverage(root, clock):
     return line_history.coverage(folder, line_history.usage_records(folder), clock)
 
 
-BACKUP_WARN_CREDITS = 600   # about two forecast runs priced by The Odds API alone (docs/odds-api-credits.md)
-BACKUP_ALERT_CREDITS = 300  # about one such run
+BACKUP_ALERT_CREDITS = 300  # about one forecast run priced by The Odds API alone (docs/odds-api-credits.md)
 BACKUP_LOW = 'BACKUP ODDS CREDITS LOW'
 BACKUP_USED = 'BACKUP ODDS FEED USED'
 
@@ -188,8 +187,8 @@ BACKUP_USED = 'BACKUP ODDS FEED USED'
 def odds_backup(root, clock):
     """The Odds API, the final fallback behind the two free Pinnacle feeds (odds_provider_config.json; 20 Dec 2026):
     the latest known credits left on all keys, and the credits it spent in the 24 hours to `clock` (it is called only
-    when both free feeds failed for a request). BACKUP ODDS CREDITS LOW under BACKUP_WARN_CREDITS; `alert` (the review
-    run fails after publishing, so GitHub emails it) under BACKUP_ALERT_CREDITS or when credits were spent."""
+    when both free feeds failed for a request). A plain figure, except under BACKUP_ALERT_CREDITS or when it had to price
+    matches: then a banner, and `alert` (the review run fails after publishing, so GitHub emails it)."""
     import line_history
     records = line_history.usage_records(root/'line_history')
     known = [r for r in records if isinstance(r.get('remaining_total'), int)]
@@ -197,15 +196,14 @@ def odds_backup(root, clock):
     spent = sum(int(r.get('credits_spent') or 0) for r in records
                 if (when := utc(r.get('recorded_at_utc'))) is not None and clock - when <= timedelta(hours=24)
                 and when <= clock)
-    low = remaining is not None and remaining < BACKUP_WARN_CREDITS
-    alert = (remaining is not None and remaining < BACKUP_ALERT_CREDITS) or spent > 0
+    low = remaining is not None and remaining < BACKUP_ALERT_CREDITS
     status = BACKUP_USED if spent > 0 else BACKUP_LOW if low else 'OK'
     left = 'unknown' if remaining is None else str(remaining)
-    message = (f"{left} Odds API credits left on all keys (warning under {BACKUP_WARN_CREDITS}, email under "
-               f"{BACKUP_ALERT_CREDITS}); {spent} spent in the last 24 hours"
+    message = (f'{left} Odds API credits left on all keys (warning under {BACKUP_ALERT_CREDITS}); {spent} spent in the last '
+               '24 hours'
                + (', so both free Pinnacle feeds failed for some requests' if spent else '') + '.')
     return {'status': status, 'remaining_credits': remaining, 'spent_last_24h': spent, 'low': bool(low),
-            'alert': bool(alert), 'message': message}
+            'alert': bool(low or spent > 0), 'message': message}
 
 
 MISSED_DAYS = 7          # listed in the report

@@ -17,8 +17,8 @@ the graded picks, the mean predicted no-loss, the no-loss hit rate (won, half wo
 interval, the gap in points, and the ranking: the chance that a pick which avoided a loss was rated above one that lost
 (0.5 is no ranking power), with a 95% interval that resamples whole kickoff weeks (from MIN_WEEKS weeks); then the
 hit rate by rating band.
-A2 CALIBRATION REVIEW DUE shows once A2's research rating has REVIEW_OFFERS graded offers over the three lists.
-Nothing reads any of it to decide and nothing switches automatically.
+Figures only: whether A2 stays is judged once, by one_time_reviews.py. Nothing reads any of it to decide and nothing
+switches automatically.
 """
 from __future__ import annotations
 
@@ -34,7 +34,6 @@ GRADED_STATUSES = ('WON', 'HALF_WON', 'REFUNDED', 'HALF_LOST', 'LOST')
 BANDS = (0.0, 0.70, 0.75, 0.80, 0.85, 1.0 + 1e-9)
 BAND_LABELS = ('under 0.70', '0.70-0.75', '0.75-0.80', '0.80-0.85', '0.85 and over')
 MODELS = ('A2', 'C6S2')
-REVIEW_OFFERS = 150
 RESAMPLES = 1000
 MIN_WEEKS = 4
 ALL = 'all three lists (one row per match and line)'
@@ -167,9 +166,7 @@ def review(lists: Mapping[str, pd.DataFrame]) -> dict:
     """The section's figures from the graded lists (price_edge_tracking: master, cagey tier, research list)."""
     every = combined(lists)
     out = {ALL: assess(every), **{name: assess(frame) for name, frame in lists.items()}}
-    a2 = out[ALL]['ratings']['research, A2']['graded']
-    return {'lists': out, 'a2_graded_offers': a2, 'review_offers': REVIEW_OFFERS,
-            'a2_review_due': a2 >= REVIEW_OFFERS, 'automatic_production_change': False}
+    return {'lists': out, 'automatic_production_change': False}
 
 
 def _pct(value: Optional[float]) -> str:
@@ -204,16 +201,12 @@ def lines(summary: Mapping) -> List[str]:
     if not info:
         return []
     out = ['### No-loss calibration (since 20 Dec 2026; report only)', '']
-    if info['a2_review_due']:
-        out += [f"> **A2 CALIBRATION REVIEW DUE**: {info['a2_graded_offers']} graded offers carry A2's research "
-                'no-loss. Look at its ranking below before relying on it (this report changes nothing).', '']
     out += ['How well the no-loss ratings match the results on graded Asian handicap picks. "market" is the '
             'no-loss the master ranks by and Lucky_Picks scores by; "research" the research no-loss, overall and by '
             'the model that priced it. Hit rate: won, half won or refunded. Gap: hit rate minus predicted (positive '
             'means the rating was too low). Ranking: the chance that a pick which avoided a loss was rated above one '
             'that lost; 0.5 means the rating does not tell them apart; its interval resamples whole kickoff weeks, '
-            f"from {MIN_WEEKS} weeks. A2's research rating has {info['a2_graded_offers']} graded offers; a review is "
-            f"due at {info['review_offers']}.", '']
+            f'from {MIN_WEEKS} weeks.', '']
     for name, part in info['lists'].items():
         out += [f'**{name}**', '', *_rating_table(part), '', *_band_table(part), '']
     return out

@@ -1,7 +1,7 @@
 """C6S2 everywhere (Paul, 9 Dec 2026; docs/plan.md, Decisions): the research view switch, the marker frozen at forecast
 time, every reader of research probabilities read through it (forecast and offer research_p_*, the master's p_r, gap
-and labels, readable views, research monitoring), C6's values kept in c6_* columns, the fallback flag, the run
-summary, the activity log, the weekly report section, the harness refusing C6S2 as a declared model, and the two
+and labels, readable views), C6's values kept in c6_* columns, the fallback flag, the run
+summary, the activity log, the harness refusing C6S2 as a declared model, and the two
 archived-run checks: with the switch off the stored masters replay byte for byte, and with it on no master pick or
 rank (and no value or cagey pick) changes on the most varied of the 10 archived runs before the release (pinned)."""
 from __future__ import annotations
@@ -293,69 +293,6 @@ class ReadableTest(unittest.TestCase):
         row = {**ROW, 'team_research_json': json.dumps(context), 'research_version': context['version'],
                **tr.outcome_columns(context, 'research_p_')}
         self.assertNotIn('model', rv.research_view(row))
-
-
-class MonitoringTest(unittest.TestCase):
-    def test_v5_grid_is_c6s2_for_view_forecasts(self):
-        import research_low_score_sharpen as c6
-        import research_monitoring as rm
-        context = c6_context()
-        context['shadow_v4'] = {'margin_distribution': json.loads(__import__('asian_handicap').margins(
-            tr.research_grid(RATES)))}
-        v5, _ = rm.version_grids(context)
-        np.testing.assert_allclose(v5, c6.live_grid(RATES, FIT))
-        context[nll.BLOCK] = nll.block(ROW, context, FakeFeatures(), view=True)
-        v5, _ = rm.version_grids(context)
-        np.testing.assert_allclose(v5, nll.view_grid(context))
-
-
-class ReviewTest(unittest.TestCase):
-    def test_master_and_stake_sections(self):
-        import research_no_loss_review as review
-        master = pd.DataFrame([
-            {'new_master_decision': 'SHORTLISTED', 'research_model': 'C6S2', 'gap_check': 'agree', 'gap_points': 1.,
-             'both_agree': True, 'inspection_flag': False, 'c6_research_no_loss_probability': .7, 'c6_gap_points': -9.,
-             'c6_gap_check': 'research_more_pessimistic', 'c6_both_agree': False, 'c6_inspection_flag': True},
-            {'new_master_decision': 'SHORTLISTED', 'research_model': 'C6 fallback', 'gap_check': 'agree',
-             'gap_points': 2., 'both_agree': 'True', 'inspection_flag': 'False', 'c6_research_no_loss_probability': .7,
-             'c6_gap_points': 2., 'c6_gap_check': 'agree', 'c6_both_agree': 'True', 'c6_inspection_flag': 'False'},
-            {'new_master_decision': 'LEFT_OUT', 'research_model': 'C6S2', 'gap_check': 'agree', 'gap_points': 0.,
-             'both_agree': True, 'inspection_flag': True, 'c6_research_no_loss_probability': .7, 'c6_gap_points': 0.,
-             'c6_gap_check': 'agree', 'c6_both_agree': True, 'c6_inspection_flag': True},
-            {'new_master_decision': 'SHORTLISTED', 'research_model': None, 'gap_check': 'research_too_optimistic',
-             'gap_points': 12., 'both_agree': False, 'inspection_flag': False, 'c6_research_no_loss_probability': None,
-             'c6_gap_points': None, 'c6_gap_check': None, 'c6_both_agree': None, 'c6_inspection_flag': None}])
-        out = review.master_view(master)
-        self.assertEqual(out['picks'], 3)  # the UCL row counts as itself in both
-        self.assertEqual(out['priced_by_c6s2'], 1)
-        self.assertEqual(out['gap_check_changed'], 1)
-        self.assertEqual(out['c6s2']['gap_check']['agree'], 2)
-        self.assertEqual(out['c6']['gap_check']['research_more_pessimistic'], 1)
-        self.assertEqual((out['c6s2']['inspection_flag'], out['c6']['inspection_flag']), (0, 1))
-        self.assertEqual((out['c6s2']['both_agree'], out['c6']['both_agree']), (2, 1))
-        self.assertIsNone(review.master_view(master.drop(columns=['c6_gap_points'])))
-        figures = review.view_figures([(master, None, None), (master, None, None)])
-        self.assertEqual(figures['master']['picks'], 6)
-        self.assertAlmostEqual(figures['master']['c6']['mean_gap_points'], (-9 + 2 + 12) / 3)
-        text = '\n'.join(review.view_markdown(figures))
-        self.assertIn('C6S2 everywhere against C6 replayed', text)
-        self.assertIn('| C6 (replayed) | 2 | 2 | 2 | 0 | 2 | 2 | +1.7 |', text)
-
-    def test_stakes_on_c6s2_against_c6(self):
-        import research_no_loss_review as review
-        base = {'value_probability_basis': 'team_form_poisson_v1', 'selection_tier': 'STRICT',
-                'offered_decimal_odds': 1.9, 'per_stake_cost': 0., 'shortlist_source': 'value',
-                'selection_policy_version': 'x', 'research_model': 'C6S2'}
-        rows = [{**base, **{'research_p_' + k: v for k, v in zip(KINDS, (.6, 0, 0, 0, .4))},
-                 **{'c6_research_p_' + k: v for k, v in zip(KINDS, (.55, 0, 0, 0, .45))}},
-                {**base, **{'research_p_' + k: v for k, v in zip(KINDS, (.5, 0, 0, 0, .5))},
-                 **{'c6_research_p_' + k: v for k, v in zip(KINDS, (.5, 0, 0, 0, .5))}}]
-        out = review.stakes_view(pd.DataFrame(rows), {'bankroll': 100., 'multiplier': .25, 'max_fraction': .025,
-                                                      'max_total_exposure': .1})
-        self.assertEqual(out['picks'], 2)
-        self.assertEqual(out['picks_with_different_stake'], 1)
-        self.assertGreater(out['units_c6s2'], out['units_c6'])
-        self.assertIsNone(review.stakes_view(pd.DataFrame(rows).drop(columns=['c6_research_p_win']), None))
 
 
 class ActivityTest(unittest.TestCase):

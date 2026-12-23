@@ -459,7 +459,7 @@ class WeeklyReviewTests(unittest.TestCase):
         self.assertEqual((main['n'], rest['n']), (12, 35))
         self.assertAlmostEqual(main['no_loss_hit_rate'], 9 / 12)
         self.assertAlmostEqual(main['cagey_no_loss_predicted'], 0.80)
-        self.assertEqual(review['status'], 'WAITING')
+        self.assertEqual(set(review), {'pooled', 'by_list'})  # figures only: one_time_reviews.py judges them once
         # Too few picks and weeks for intervals: point estimates only.
         self.assertFalse(main['intervals'])
         self.assertIsNone(main['roi']['low95'])
@@ -475,29 +475,15 @@ class WeeklyReviewTests(unittest.TestCase):
         review = self.review(picks, pd.concat([picks.iloc[:10], graded(25, 3.0, 0.8, 0.8)], ignore_index=True))
         self.assertEqual(review['pooled']['main line']['n'], 55)
         self.assertEqual(review['by_list']['master']['main line']['n'], 35)
-        self.assertEqual(review['status'], 'REVIEWED: KEEP')
-        self.assertFalse(review['switch_off'])
 
-    def test_a_hit_rate_clearly_below_the_prediction_recommends_switching_it_off(self):
-        import model_activity as ma
+    def test_a_poor_hit_rate_is_a_figure_until_the_one_review(self):
+        import price_edge_tracking as pet
         review = self.review(graded(60, 3.75, 0.5, 0.85, weeks=6))
-        self.assertEqual(review['status'], 'SWITCH OFF RECOMMENDED')
-        self.assertTrue(review['switch_off'])
         self.assertLess(review['pooled']['main line']['hit_minus_predicted']['high95'], 0)
-        self.assertIn('totals_line_fallback to false', review['message'])
-        # Below the review size it only waits, however poor the hit rate.
-        self.assertEqual(self.review(graded(40, 3.75, 0.5, 0.85, weeks=6))['status'], 'WAITING')
-        summary = {'totals_line_fallback_review': review}
-        check = ma.totals_fallback_check(summary)
-        self.assertEqual((check['status'], check['data']['switch_off']), ('SWITCH OFF RECOMMENDED', True))
-        events = ma.review_events([], None, summary, when='2027-01-11T08:00:00Z')
-        self.assertEqual([e['key'] for e in events], ['review:totals_line_fallback'])
-
-    def test_the_activity_line_waits_until_there_are_fallback_picks(self):
-        import model_activity as ma
-        check = ma.totals_fallback_check({'totals_line_fallback_review': self.review(graded(3, 3.75, 1.0, 0.8))})
-        self.assertEqual(check['status'], 'waiting (3 of 50 graded fallback picks)')
-        self.assertIsNone(ma.totals_fallback_check({}))
+        text = '\n'.join(pet.totals_line_lines(review))
+        self.assertIn('"One-time reviews" above', text)
+        for retired in ('SWITCH OFF', 'FALLBACK REVIEW', 'WAITING'):
+            self.assertNotIn(retired, text)
 
 
 class SwitchStateTests(unittest.TestCase):

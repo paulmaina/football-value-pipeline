@@ -111,7 +111,9 @@ and writes `football_output_v2/performance/price_edge_v27/`: `summary.json`,
   - CLV is split by bookmaker, odds band, reference type, favourite/underdog
     side and each tag (balanced, low_total, high_draw, any tag, no tag).
   - Flat-stake results are recorded too.
-- **STOP REVIEW:** the report shows this flag when at least 100 graded picks have mean CLV below zero.
+- **Price alarm** (`price_alarm.py`, since 22 Dec 2026; it replaced the STOP REVIEW flag, whose closing price had the
+  margin removed and so was below zero whenever prices did not move): the price taken against Pinnacle's raw closing
+  price, for the value list and the cagey list, checked at 300, 600 and 1,200 graded picks each season.
 - **Tagged candidates:** each run writes `price_edge_tagged_candidates.csv`. It
   holds every tagged candidate, picked, rejected or probe, with the offered price
   against fair at capture. It is captured into the snapshot like the bet365 list.

@@ -58,8 +58,8 @@ PERIODS = {'start': 'since start', 'week': 'last 7 days'}
 PERIOD_DAYS = 7
 Z95 = 1.959963984540054
 
-# Each monitored release: its switch (config attribute, key path), the released and rolled-back values and texts;
-# for research, the scope (European or domestic), its entry in research_v5_monitoring.json and its minimum sample.
+# Each release: its switch (config attribute, key path), the released and rolled-back values and texts; for research, the
+# scope (European or domestic).
 RELEASES = {
     'master': {'config': 'MASTER_CONFIG', 'path': ('live',), 'released': 'new', 'rolled': 'old',
                'live': 'Live (new master)', 'back': 'Rolled back to the old master',
@@ -68,11 +68,9 @@ RELEASES = {
                # Since 28 Nov 2026: the previous master live alone, no shadow and no comparison.
                'previous': 'previous', 'previous_live': 'Live (previous master on Asian handicap lines only, the only master list; no shadow)'},
     'v5': {'config': 'RESEARCH_CONFIG', 'path': ('live', 'domestic'), 'released': 'v5', 'rolled': 'v4',
-           'live': 'Live (research v5: C6, C6S2 and A2 together)', 'back': 'Rolled back to research v4', 'european': False,
-           'figures': 'rollback', 'matches': 'domestic', 'minimum': ('MIN_MATCHES', 'MIN_WEEKS')},
+           'live': 'Live (research v5: C6, C6S2 and A2 together)', 'back': 'Rolled back to research v4', 'european': False},
     'v6': {'config': 'RESEARCH_CONFIG', 'path': ('live', 'european'), 'released': 'v6', 'rolled': 'v4',
-           'live': 'Live (research v6)', 'back': 'Rolled back to CE (research v4)', 'european': True,
-           'figures': 'ce3n', 'matches': 'European (UCL/UEL)', 'minimum': ('CE3N_MIN_MATCHES', 'CE3N_MIN_WEEKS')},
+           'live': 'Live (research v6)', 'back': 'Rolled back to CE (research v4)', 'european': True},
 }
 
 
@@ -531,32 +529,30 @@ def skipped_line(found: Sequence[dict], master: Sequence[dict]) -> str:
 # --- review flags --------------------------------------------------------------------------------------------------
 
 def reviews(root: Path) -> List[dict]:
-    """Progress towards each review flag, as the weekly price-edge review counts it (its own picks, earlier ones
-    included): the flag, what it decides, the counts against their target and whether it is due."""
+    """The Dashboard's reviews, as the weekly price-edge review counts them (its own picks, earlier ones included): the
+    flag, what it decides, the counts against their target, whether it is due, and the outcome once it was judged. The
+    plus-line and Championship reviews are judged once (one_time_reviews.py) and are only "due" after that."""
+    import one_time_reviews as once
     summary = load(root, TRACKING / 'summary.json')
-    lucky = summary.get('lucky_tier_review') or {}
-    plus = lucky.get('plus_lines') or {}
-    heads, championship = summary.get('master_heads_up_review') or {}, summary.get('championship_review') or {}
-    lines, tiers = plus.get('master_line_groups') or {}, lucky.get('groups') or {}
-
-    def counts(groups: Mapping, names: Sequence[Tuple[str, str]], need: Any) -> List[Tuple[str, int, int]]:
-        return [(label, int(groups[key].get('graded') or 0), int(need)) for key, label in names
-                if need and isinstance(groups.get(key), dict)]
+    info = summary.get(once.KEY) or {}
+    heads = summary.get('master_heads_up_review') or {}
     target = (heads.get('bar') or {}).get('review_graded_ah_picks')
-    league = championship.get('review_after_master_picks')
+
+    def judged_once(key: str, flag: str, question: str, counts: Any) -> dict:
+        item, found = once.BY_KEY[key], (info.get('reviews') or {}).get(key)
+        return {'flag': flag, 'question': question, 'counts': counts(item, found) if found else [],
+                'due': bool(found and (once.firing(item, found) or once.lucky_due(item, found, info['reviewed_at_utc']))),
+                'judged': bool(found and found.get('verdict'))}
     return [
-        {'flag': 'LUCKY PLUS-LINE', 'question': 'Do plus lines really lose less often than other lines?',
-         'counts': counts(lines, ((PLUS, 'master plus lines'), (OTHER, 'master other lines')),
-                          plus.get('graded_master_picks_per_group')), 'due': bool(plus.get('due'))},
-        {'flag': 'LUCKY TIER', 'question': 'Do picks both views back do better than the rest?',
-         'counts': counts(tiers, (('both agree', 'both agree'), ('cagey-backed', 'cagey-backed')),
-                          lucky.get('graded_picks_per_tier')), 'due': bool(lucky.get('due'))},
+        judged_once('lucky_lines', 'LUCKY PLUS-LINE', 'Do plus lines really lose less often than other lines?',
+                    lambda item, found: [(f'master {group} lines', int(found['groups'][group]['counted']), item.need)
+                                         for group in once.LINE_GROUPS]),
         {'flag': 'HEADS-UP', 'question': 'Do the Heads-up warnings say anything about losses?',
          'counts': [('master picks', int(heads.get('graded_ah_picks') or 0), int(target))] if target else [],
-         'due': bool(heads.get('review_due'))},
-        {'flag': 'CHAMPIONSHIP', 'question': 'Should the Championship stay in the lists?',
-         'counts': [('master picks', int(championship.get('master_graded') or 0), int(league))] if league else [],
-         'due': bool(championship.get('due'))}]
+         'due': bool(heads.get('review_due')), 'judged': False},
+        judged_once('championship', 'CHAMPIONSHIP', 'Should the Championship stay in the lists?',
+                    lambda item, found: [('master picks', int(found['counted']), item.need),
+                                         ('weeks', int(found['weeks']), item.weeks)])]
 
 
 # --- placed bets (private) -----------------------------------------------------------------------------------------

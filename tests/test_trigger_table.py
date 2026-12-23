@@ -18,8 +18,7 @@ REPO = Path(__file__).resolve().parents[1]
 WORDS = ('REVIEW', 'TRIGGERED', 'RECOMMENDED', 'WARNING', 'LOW', 'MISSING', 'FAILED', 'USED', 'LIMIT', 'WITHOUT', 'UNGRADED',
          'DUE', 'ALARM', 'ALERT')
 PHRASE = re.compile(r'(?:[A-Z0-9][A-Zn0-9/\-]* )+[A-Z0-9][A-Z0-9\-]+')  # two or more words in capitals (CE3n too)
-FLAG = re.compile(r'(triggered|due|\w*review_due|switch_back|switch_off|roll_back|alert|stop_review|'
-                  r'correction_review|review_after_\w+)')
+FLAG = re.compile(r'(triggered|due|\w*review_due|switch_back|switch_off|roll_back|alert|review_after_\w+)')
 # Found by the scan and no trigger of their own, with the reason.
 NOT_A_TRIGGER = {
     'price_edge_tracking: NOT TRIGGERED': 'the status of a rule that did not fire',
@@ -29,10 +28,10 @@ NOT_A_TRIGGER = {
     'performance_report_technical: ROLLBACK TRIGGERED': 'shows them on the Technical sheet',
     'performance_report_technical: BASELINE MISSING': 'colours the master comparison\'s incidents',
     'performance_report_technical: NEW MASTER FAILED': 'shows the master comparison\'s incidents',
-    'performance_report_technical: COMPETITION WARNING': 'colours the competition warning',
+    'performance_report_technical: COMPETITION WARNING': 'colours the lines logged before the warning was removed (22 Dec 2026)',
     'model_activity.rollback_checks triggered': 'copies the flags of the triggers it logs',
     'model_activity.serving_at_start switch_off': 'says the odds provider switch is off, not that a rule fired',
-    'performance_report_data.reviews due': 'shows four of the reviews on the Dashboard',
+    'performance_report_data.reviews due': 'shows three of the reviews on the Dashboard',
 }
 
 
@@ -95,20 +94,40 @@ class EveryTriggerIsListed(unittest.TestCase):
 
 
 CLOCK = '2026-12-22T12:00:00+00:00'
+
+
+def once(counted, weeks, live=True, **extra):
+    """One one-time review's figures, as one_time_reviews.review writes them."""
+    return {'counted': counted, 'weeks': weeks, 'mean': .021, 'lost': 14, 'predicted_lost': 12.4, 'live': live,
+            'verdict': None, **extra}
+
+
+def verdict(fired, **extra):
+    return {'judged_at_utc': CLOCK, 'counted': 600, 'weeks': 12, 'mean': .05, 'interval_95': [.01, .09], 'lost': 150,
+            'predicted_lost': 120.0, 'fired': fired, **extra}
+
+
+def reviews(**found):
+    lines_ = {'groups': {g: once(n, 2) for g, n in (('plus', 80), ('other', 41))}, 'live': True, 'verdict': None}
+    return {'one_time_reviews': {'reviewed_at_utc': CLOCK, 'reviews': {
+        'research': once(78, 2), 'european': {**once(56, 5), 'mean': -.001}, 'correction_none': once(315, 7, waits=True),
+        'stand_in': once(66, 4), 'championship': once(51, 2), 'lucky_lines': lines_, **found}}}
+
+
+CHECK = {'at': 300, 'picks': 300, 'weeks': 5, 'mean': .002, 'standard_error': .0011, 'fired': False}
+PRICES = {'price_alarm': {'reviewed_at_utc': CLOCK, 'lists': {
+    'value': {'name': 'Value list', 'count_from_utc': '2026-08-01T00:00:00+00:00', 'picks': 495, 'weeks': 8,
+              'mean': .002, 'next_check': 600, 'last_check': CHECK},
+    'cagey': {'name': 'Cagey list', 'count_from_utc': '2026-08-01T00:00:00+00:00', 'picks': 640, 'weeks': 8,
+              'mean': -.011, 'next_check': 1200, 'last_check': {**CHECK, 'at': 600, 'picks': 600, 'mean': -.012,
+                                                               'fired': True}}}}}
 EDGE = {
-    'reviewed_at_utc': CLOCK, 'live_master_list': 'previous',
-    'stop_review': True, 'clv': {'n': 495},
+    'reviewed_at_utc': CLOCK, 'live_master_list': 'previous', **reviews(), **PRICES,
     'lost_pick_alarms': {'alarms': {
         'master': {'on': None, 'graded_picks': 40, 'next_check': 100, 'lost': 9, 'predicted_lost': 7.31, 'fires_at': 29,
                    'count_from_utc': '2026-12-02T00:00:00+00:00'},
-        'cagey': {'on': {'picks': 500, 'lost': 151, 'predicted_lost': 115.4, 'fires_at': 146}}}},
-    'totals_line_fallback_review': {'review_after_graded_picks': 50, 'pooled': {'main line': {'n': 27}}, 'switch_off': False},
-    'research_rule_review': {'live': {'fixtures': 170, 'weeks': 2}, 'switch_back': False,
-                             'stopped': {'since_utc': '2026-12-20T11:00:00+00:00', 'reason': 'the rule ...-v2'}},
-    'research_no_loss_review': {'live': {'picks': 147, 'weeks': 2}, 'triggered': False},
-    'championship_review': {'master_graded': 50, 'review_after_master_picks': 50, 'due': True}}
-RESEARCH = {'rollback': {'matches': 370, 'weeks': 6, 'eligible': True, 'triggered': False},
-            'cagey': {'matches': 315, 'weeks': 6, 'eligible': False, 'triggered': False, 'review': None}}
+        'cagey': {'on': {'picks': 500, 'lost': 151, 'predicted_lost': 115.4, 'fires_at': 146}}}}}
+RESEARCH = {'cagey': {'matches': 315, 'weeks': 6, 'eligible': False, 'triggered': False, 'review': None}}
 
 
 class TableTest(unittest.TestCase):
@@ -128,18 +147,31 @@ class TableTest(unittest.TestCase):
 
     def test_every_kind_of_status(self):
         table = self.table()
-        self.assertEqual(len(table), len(tt.TRIGGERS))
-        self.assertEqual(self.shown(table, 'Value list closing prices'),
-                         ('FIRING', '495 graded picks with a closing price (100 needed)',
-                          'no end: checked again at every report', '—'))
+        self.assertEqual(len(table), len(tt.TRIGGERS) - 1)
+        self.assertNotIn('Two master lists side by side', table)  # only one master list runs
+        self.assertEqual(self.shown(table, 'Prices taken, value list'),
+                         ('not firing', '495 of 600 picks with a closing price; quiet at 300: +0.20% over 300 picks and 5 '
+                                        'weeks, +1.82 standard errors from zero', 'an alarm: it has no end',
+                          'next check about 2 Jan 2027'))
+        status, progress, finish, when = self.shown(table, 'Prices taken, cagey list')
+        self.assertEqual((status, finish, when), ('FIRING', 'an alarm: it has no end', '—'))
+        self.assertTrue(progress.startswith('the prices taken were -1.20% over 600 picks'), progress)
         self.assertEqual(self.shown(table, 'Goal-margin correction, one review'),
                          ('collecting', '315 of 600 domestic matches, 6 of 12 weeks', 'yes', 'about 2 Feb 2027'))
+        self.assertEqual(self.shown(table, 'Goal-margin correction, against none'),
+                         ('collecting', '315 of 600 graded matches, 7 of 12 weeks; log loss +0.0210 against no correction, '
+                                        'where below zero is better', 'yes', "with the live correction's own review"))
         self.assertEqual(self.shown(table, 'Domestic research model'),
-                         ('not firing', '370 domestic matches (150 needed), 6 weeks (3 needed)',
-                          'no end: checked again at every report', '—'))
-        self.assertEqual(self.shown(table, 'Value list rule'),
-                         ('stopped on 20 Dec 2026', 'last figures: 170 graded matches (150 needed), 2 of 3 weeks',
-                          'no: the value list moved to a newer rule, so nothing new counts', '—'))
+                         ('collecting', '78 of 600 graded value picks, 2 of 12 weeks; 14 lost, 12.4 predicted', 'yes',
+                          'about 2 Mar 2027'))
+        self.assertEqual(self.shown(table, 'European research model'),
+                         ('collecting', '56 of 189 graded matches; log loss -0.0010 against the older model, where below '
+                                        'zero is better', 'yes', 'about 8 Jun 2027'))
+        self.assertEqual(self.shown(table, 'Lucky_Picks plus lines first')[:3],
+                         ('collecting', '80 of 400 on plus lines, 41 of 400 on other lines; plus lines: 14 lost, 12.4 '
+                                        'predicted; other lines: 14 lost, 12.4 predicted', 'yes'))
+        self.assertEqual(self.shown(table, 'Championship')[:2],
+                         ('collecting', '51 of 200 graded master picks, 2 of 12 weeks; 14 lost, 12.4 predicted'))
         self.assertEqual(self.shown(table, 'Lost picks, master'),
                          ('not firing', '40 of 100 graded picks; 9 lost and 7.3 predicted; fires at about 29',
                           'an alarm: it has no end', 'next check about 22 Jan 2027'))
@@ -147,12 +179,35 @@ class TableTest(unittest.TestCase):
         status, progress, finish, when = self.shown(table, 'Lost picks, cagey list')
         self.assertEqual((status, finish, when), ('FIRING', 'an alarm: it has no end', '—'))
         self.assertTrue(progress.startswith('151 of 500 picks lost, where the ratings predicted 115.4.'), progress)
-        self.assertEqual(self.shown(table, 'Championship'),
-                         ('DUE', '50 graded master picks (50 needed)', 'ready now', 'now'))
-        self.assertEqual(self.shown(table, 'Two master lists side by side'), ('off', '—', 'off: only one master list runs', '—'))
         self.assertEqual(self.shown(table, 'Backup odds credits'), (tt.NOT_RECORDED, '—', 'unknown', '—'))
-        self.assertIn('**Firing or due now: Lost picks, cagey list, Value list closing prices, Championship.**',
-                      self.lines[2])
+        self.assertIn('**Firing or due now: Lost picks, cagey list, Prices taken, cagey list.**', self.lines[2])
+
+    def test_a_one_time_review_fires_only_by_its_saved_verdict(self):
+        name = 'Domestic research model'
+        # Past its size, whatever the figures say: progress only until a report has judged it.
+        table = self.table(edge={**EDGE, **reviews(research=once(700, 13))})
+        self.assertEqual(table[name]['Status'], 'collecting')
+        for fired, live, status in ((True, True, 'FIRING'), (True, False, 'not firing'), (False, True, 'not firing')):
+            table = self.table(edge={**EDGE, **reviews(research=once(700, 13, live=live, verdict=verdict(fired)))})
+            self.assertEqual(self.shown(table, name), (
+                status, '150 of 600 picks lost, 120.0 predicted: +5.0 per 100 (95% interval +1.0 to +9.0)', 'finished',
+                'judged on 22 Dec 2026'))
+        table = self.table(edge={**EDGE, **reviews(stand_in=once(66, 4, live=False))})
+        self.assertEqual(self.shown(table, 'Goals line stand-in'), ('off', '—', 'off: its setting is already switched', '—'))
+
+    def test_the_plus_line_review_is_due_for_four_weeks_after_it_was_judged(self):
+        judged = {'judged_at_utc': CLOCK, 'groups': {g: {'counted': 400, 'lost': n} for g, n in (('plus', 60), ('other', 80))},
+                  'counted': 800, 'weeks': 20, 'mean': -.05, 'interval_95': [-.1, .0], 'fired': False}
+        for reviewed, status in ((CLOCK, 'DUE'), ('2027-01-18T12:00:00+00:00', 'DUE'), ('2027-01-19T12:00:00+00:00', 'not firing')):
+            edge = {**EDGE, **reviews(lucky_lines={'groups': {}, 'live': True, 'verdict': judged})}
+            edge['one_time_reviews']['reviewed_at_utc'] = reviewed
+            row = self.shown(self.table(edge=edge), 'Lucky_Picks plus lines first')
+            self.assertEqual((row[0], *row[2:]), (status, 'finished', 'judged on 22 Dec 2026'))
+            self.assertIn('plus lines lost 15.0 per 100 and other lines 20.0', row[1])
+
+    def test_an_older_review_without_these_figures_keeps_every_row(self):
+        table = self.table(edge={'reviewed_at_utc': CLOCK}, research={})
+        self.assertEqual({r['Status'] for r in table.values()}, {tt.NOT_RECORDED, 'not firing'})
 
     def test_the_one_review_fires_only_by_its_verdict(self):
         for roll_back, status, finish in ((True, 'FIRING', None), (False, 'not firing', ('finished', 'judged on 2 Feb 2027: kept'))):

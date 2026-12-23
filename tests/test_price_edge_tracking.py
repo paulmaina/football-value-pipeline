@@ -1,4 +1,4 @@
-"""v27 forward tracking: CLV vs Pinnacle close, tagged-candidate record and STOP REVIEW."""
+"""v27 forward tracking: CLV vs Pinnacle close, tagged-candidate record and the price alarm."""
 
 from offline_test_case import OfflineQuotePolicyTestCase
 import json
@@ -135,26 +135,28 @@ class EventBindingTests(OfflineQuotePolicyTestCase):
 
 
 class ReviewTests(OfflineQuotePolicyTestCase):
-    def run_review(self, picks, observations):
+    def run_review(self, picks, observations, match=(None, 'NOT_FINISHED')):
         archive = [(meta(), [], picks)]
         with tempfile.TemporaryDirectory() as tmp, \
                 patch('closing_odds.load_observations', return_value=(observations, [])), \
-                patch('performance_tracking.fixture_match', return_value=(None, 'NOT_FINISHED')):
+                patch('performance_tracking.fixture_match', return_value=match):
             summary = tracking.review(Path(tmp), archive, [], CLOCK)
             report = (Path(tmp) / tracking.OUTPUT_DIR / 'report.md').read_text(encoding='utf-8')
             graded = pd.read_csv(Path(tmp) / tracking.OUTPUT_DIR / 'picks.csv')
         return summary, report, graded
 
-    def test_stop_review_needs_100_graded_picks_with_negative_mean(self):
-        losing = [pick(home=f'T{i}', price=1.70) for i in range(100)]
-        closes = [observation(home=f'T{i}') for i in range(100)]
-        summary, report, graded = self.run_review(losing, closes)
-        self.assertTrue(summary['stop_review'])
-        self.assertIn('STOP REVIEW', report)
-        self.assertEqual(len(graded), 100)
-        summary, report, _ = self.run_review(losing[:99], closes[:99])
-        self.assertFalse(summary['stop_review'])
-        self.assertNotIn('> **STOP REVIEW**', report)
+    def test_the_price_alarm_needs_three_weeks_and_replaced_the_stop_review(self):
+        """Raw price taken against Pinnacle's raw close (price_alarm.py): 300 picks in one week are not judged."""
+        losing = [pick(home=f'T{i}', price=1.70) for i in range(300)]
+        summary, report, graded = self.run_review(losing, [observation(home=f'T{i}') for i in range(300)],
+                                                  ({'home_goals': 1, 'away_goals': 1}, 'VERIFIED_FINISHED'))
+        self.assertEqual(len(graded), 300)
+        self.assertNotIn('stop_review', summary)
+        self.assertNotIn('STOP REVIEW', report)
+        value = summary['price_alarm']['lists']['value']
+        self.assertEqual((value['picks'], value['weeks'], value['last_check']), (300, 1, None))
+        self.assertLess(value['mean'], -0.005)
+        self.assertNotIn('PRICE ALARM', report)
 
     def test_headline_leads_with_clv_per_pick_and_per_fixture(self):
         import clv_report

@@ -21,8 +21,8 @@ evaluation/research_no_loss_model/c6s2_frozen_parameters.json, checked by sha256
    master rules are unchanged.
 
 The live switch is research_config.json `no_loss` `domestic`: "C6S2" or "C6" (rolling back: new forecasts get no
-block, so the value list uses C6 exactly). Frozen forecasts replay from their own block whatever it says. The weekly
-price-edge report compares C6S2 with C6 replayed on the same runs (research_no_loss_review.py). Reads no odds.
+block, so the value list uses C6 exactly). Frozen forecasts replay from their own block whatever it says. Reads no
+odds.
 
 C6S2 everywhere (Paul, 9 Dec 2026, a deliberate exception: research has no say in master inclusion or ranking, so no
 pick changes; docs/plan.md, Decisions). Behind research_config.json `research_view` ("C6S2" or "C6"; absent: C6),

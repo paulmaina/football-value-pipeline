@@ -365,10 +365,11 @@ class InTheReview(unittest.TestCase):
         self.assertEqual(text[2], lpa.HEADING)
         for retired in ('CAGEY REVIEW', 'CAGEY TIER REVIEW'):
             self.assertNotIn(retired, '\n'.join(text))
-        summary['totals_line_fallback_review'] = {**summary['totals_line_fallback_review'], 'switch_off': True,
-                                                  'message': 'turn it off'}
-        text = pet.report(summary)
-        self.assertLess(text.index(lpa.HEADING), text.index('## Other alerts\n\n> **TOTALS FALLBACK REVIEW**'))
+        price = {'price_alarm': {'reviewed_at_utc': '2027-01-01T00:00:00+00:00', 'lists': {'value': {
+            'name': 'Value list', 'picks': 300, 'weeks': 9, 'mean': -.02, 'next_check': 600, 'last_check': {
+                'at': 300, 'picks': 300, 'weeks': 9, 'mean': -.02, 'standard_error': .001, 'fired': True}}}}}
+        text = pet.report({**summary, **price})
+        self.assertLess(text.index(lpa.HEADING), text.index('## Other alerts\n\n> **PRICE ALARM: Value list**'))
 
     def test_the_newest_weekly_file_opens_with_it_once(self):
         import trigger_table as tt
@@ -416,7 +417,7 @@ class InTheReview(unittest.TestCase):
                          [node.module] if isinstance(node, ast.ImportFrom) else [])
                 if 'lost_pick_alarms' in names:
                     readers.add(path.stem)
-        self.assertEqual(readers, {'performance_report_layout', 'performance_tracking', 'price_edge_tracking',
+        self.assertEqual(readers, {'lost_pick_email', 'performance_report_layout', 'performance_tracking', 'price_edge_tracking',
                                    'publish_performance', 'trigger_table'})
 
 

@@ -210,7 +210,9 @@ selection. The "Correction monitoring" section of the price-edge report shows:
 
 Intervals use a gameweek-block bootstrap, which keeps all of a fixture's lines in
 one block. Monitoring starts with the first run that writes the file; earlier
-forecasts are not backfilled. **CORRECTION REVIEW** appears when at least 200
-graded fixtures have a paired 2+ log-loss gain whose 95% interval is entirely
-below zero. It recommends a review only. It never changes selection, the
-correction or stakes.
+forecasts are not backfilled. Whether the live correction predicts these margins
+better than no correction at all is judged once (`one_time_reviews.py`, since
+22 Dec 2026), in the report that holds D_pow2's own review: at least 600 graded
+domestic matches and 12 weeks. Until then this section shows figures only. The
+review never changes selection, the correction or stakes; if it fires, Paul
+switches `cagey_correction_enabled` to false.

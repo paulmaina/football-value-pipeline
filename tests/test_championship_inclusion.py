@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import sys
-import tempfile
 import unittest
 from pathlib import Path
 
@@ -32,20 +31,6 @@ def picks(league, statuses, profits, predicted, column):
 
 
 class ReviewTest(unittest.TestCase):
-    def config(self, folder, threshold=50):
-        path = Path(folder) / 'championship_config.json'
-        path.write_text(json.dumps({'league': 'Championship', 'review': {'review_after_master_picks': threshold}}),
-                        encoding='utf-8')
-        return path
-
-    def test_committed_threshold_is_fifty(self):
-        self.assertEqual(cr.settings()['review_after_master_picks'], 50)
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / 'championship_config.json'
-            path.write_text(json.dumps({'league': 'Championship', 'review': {}}), encoding='utf-8')
-            with self.assertRaises(ValueError):
-                cr.settings(path)
-
     def test_figures_split_the_championship_from_every_other_league(self):
         master = pd.concat([
             picks('Championship', ['WON', 'LOST', 'REFUNDED', 'HALF_LOST'], [0.8, -1, 0, -0.5], [0.8, 0.7, 0.75, 0.75],
@@ -53,9 +38,7 @@ class ReviewTest(unittest.TestCase):
             picks('Premier League', ['WON', 'HALF_WON'], [0.5, 0.25], [0.7, 0.9], 'ranking_no_loss_probability'),
             picks('Championship', [None], [None], [0.8], 'ranking_no_loss_probability')])  # not graded yet
         research = picks('Championship', ['WON'], [0.6], [0.7], 'p_no_loss').assign(research_no_loss_probability=0.9)
-        with tempfile.TemporaryDirectory() as folder:
-            out = cr.review({'cagey tier': pd.DataFrame(), 'research list': research, 'master': master},
-                            self.config(folder))
+        out = cr.review({'cagey tier': pd.DataFrame(), 'research list': research, 'master': master})
         c = out['lists']['master']['championship']
         self.assertEqual(c['graded'], 4)
         self.assertAlmostEqual(c['no_loss_rate'], 0.5)  # won and refunded; half lost is a loss
@@ -67,35 +50,21 @@ class ReviewTest(unittest.TestCase):
         # The research list is judged by its research no-loss where recorded.
         self.assertAlmostEqual(out['lists']['research list']['championship']['predicted_no_loss'], 0.9)
         self.assertEqual(out['lists']['cagey tier']['championship']['graded'], 0)
-        self.assertFalse(out['due'])
 
-    def test_review_due_after_the_threshold_and_reported_at_the_top(self):
-        master = picks('Championship', ['WON'] * 3, [0.5] * 3, [0.8] * 3, 'ranking_no_loss_probability')
-        with tempfile.TemporaryDirectory() as folder:
-            due = cr.review({'master': master}, self.config(folder, threshold=3))
-            not_due = cr.review({'master': master}, self.config(folder, threshold=4))
-        self.assertTrue(due['due'])
-        self.assertFalse(not_due['due'])
-        self.assertEqual(cr.alert({'championship_review': due})[0][:len(cr.REVIEW_DUE) + 4],
-                         f'> **{cr.REVIEW_DUE}')
-        self.assertEqual(cr.alert({'championship_review': not_due}), [])
-        text = '\n'.join(cr.lines({'championship_review': due}))
-        self.assertIn('| master | Championship | 3 | 100.0% | 80.0% | +20.0 | +0.500 |', text)
-        self.assertIn(cr.REVIEW_DUE, text)
-        self.assertEqual(cr.lines({}), [])
-
-    def test_weekly_report_carries_the_line_and_the_alert(self):
+    def test_weekly_report_carries_the_figures_and_no_banner(self):
+        """Whether the league stays is judged once, by one_time_reviews.py: 50 or 500 graded picks change nothing here."""
         import price_edge_tracking as pet
-        master = picks('Championship', ['WON'] * 3, [0.5] * 3, [0.8] * 3, 'ranking_no_loss_probability')
-        with tempfile.TemporaryDirectory() as folder:
-            info = cr.review({'master': master}, self.config(folder, threshold=3))
+        master = picks('Championship', ['WON'] * 60, [0.5] * 60, [0.8] * 60, 'ranking_no_loss_probability')
+        info = cr.review({'master': master})
         # A real weekly summary, frozen (13 Dec 2026), as tests/test_closing_coverage.py reads it.
         frozen = Path(__file__).with_name('fixtures') / 'price_edge_summary_2026-12-13.json'
         summary = json.loads(frozen.read_text(encoding='utf-8'))
-        self.assertNotIn('## Championship', pet.report(summary))  # earlier summaries render as before
+        self.assertNotIn('## Championship', pet.report(summary))  # an earlier summary has no such section
         text = pet.report({**summary, 'championship_review': info})
         self.assertIn('## Championship (included since 14 Dec 2026; report only)', text)
-        self.assertLess(text.index(cr.REVIEW_DUE), text.index('## Championship'))
+        self.assertIn('| master | Championship | 60 | 100.0% | 80.0% | +20.0 | +0.500 |', text)
+        self.assertNotIn('REVIEW DUE', text)
+        self.assertEqual(cr.lines({}), [])
 
 
 @slow

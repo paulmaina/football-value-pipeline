@@ -2,7 +2,7 @@
 
 C6 exactly as the harness computes it (fits from the harness's own walk-forward function, frozen per forecast),
 v4 kept beside it in shadow, UCL/UEL unchanged, older forecasts replaying under their own version, and the
-monitoring that goes into the weekly report (rollback trigger, holdout-league home favourites).
+monitoring that goes into the weekly report (holdout-league home favourites).
 """
 from __future__ import annotations
 
@@ -281,62 +281,6 @@ def v5_snapshot(kickoff, league='Eredivisie', home='AZ Alkmaar', away='Groningen
 
 
 class MonitoringTest(unittest.TestCase):
-    def test_trigger_needs_150_matches_and_3_weeks_and_a_clear_interval(self):
-        weeks = [f'2026-W{w:02d}' for w in range(46, 50)]
-
-        def scores(n, worse):
-            rows = []
-            for i in range(n):
-                week = weeks[i % len(weeks)]
-                base = .6 + .01 * (i % 7)
-                rows += [{'fixture_key': str(i), 'league': 'L', 'week': week, 'phase': 'live', 'group': 'Asian handicap',
-                          'candidate': 'v4', 'log_loss': base, 'offers': 2},
-                         {'fixture_key': str(i), 'league': 'L', 'week': week, 'phase': 'live', 'group': 'Asian handicap',
-                          'candidate': 'v5', 'log_loss': base + worse + .001 * ((i * 7) % 5 - 2), 'offers': 2}]
-            return pd.DataFrame(rows)
-
-        def check(frame):
-            with patch.object(rm, 'latest_v5_forecasts', return_value={}), \
-                    patch.object(eh, 'match_scores', return_value=frame):
-                return rm.rollback_check([], [], REPO)
-        fired = check(scores(160, .02))
-        self.assertTrue(fired['eligible'])
-        self.assertTrue(fired['triggered'])
-        self.assertGreater(fired['interval_95'][0], 0)
-        self.assertFalse(check(scores(140, .02))['triggered'])  # below 150 matches
-        self.assertFalse(check(scores(160, -.02))['triggered'])  # v5 better
-        lines = rm.markdown({'rollback': fired, 'home_favourites': {'all': rm.home_favourites([], [], REPO)['all'],
-                                                                    'by_league': {}}})
-        self.assertIn(rm.TRIGGERED, lines[0])
-        quiet = rm.markdown({'rollback': check(scores(140, .02)), 'home_favourites': rm.home_favourites([], [], REPO)})
-        self.assertNotIn(rm.TRIGGERED, quiet[0])
-        self.assertIn('not yet eligible', '\n'.join(quiet))
-
-    def test_v5_and_v4_grids_are_rebuilt_from_the_frozen_inputs(self):
-        meta, row, _ = v5_snapshot('2026-11-08T15:00:00Z')
-        research = json.loads(row['team_research_json'])
-        v5, v4 = rm.version_grids(research)
-        self.assertEqual(json.loads(margins(v5)), research['margin_distribution'])
-        tampered = {**research, 'margin_distribution': research['shadow_v4']['margin_distribution']}
-        with self.assertRaises(ValueError):
-            rm.version_grids(tampered)
-
-    def test_the_check_counts_each_model_scored_under_the_name_v5(self):
-        meta, row, _ = v5_snapshot('2026-11-08T15:00:00Z')
-        research = json.loads(row['team_research_json'])
-        self.assertEqual(rm.scored_model(research), 'C6')
-        self.assertEqual(rm.models_text({'A2': 79, 'C6': 200, 'C6S2': 91}), '200 by C6, 91 by C6S2, 79 by A2')
-        final = {'home_goals': 1, 'away_goals': 0, 'kickoff_utc': '2026-11-08T15:00:00Z'}
-        offer = {'group': 'Asian handicap'}
-        forecasts = {('PL', str(i)): (meta['generated_at_utc'], row, research, final) for i in range(3)}
-        with patch.object(rm, 'latest_v5_forecasts', return_value=forecasts), \
-                patch.object(eh, 'scoped_offers', return_value=[offer]), patch.object(eh, 'score_offers', return_value=[]), \
-                patch.object(rm, 'scored_model', side_effect=['C6', 'A2', 'A2']):
-            out = rm.rollback_check([], [], REPO)
-        self.assertEqual(out['models'], {'A2': 2, 'C6': 1})
-        body = '\n'.join(rm.markdown({'rollback': out, 'home_favourites': rm.home_favourites([], [], REPO)}))
-        self.assertIn('(1 by C6, 2 by A2), so the figure judges none of them alone', body)
-
     def test_home_favourite_picks_in_holdout_leagues(self):
         records = []
         snapshots = []
@@ -358,14 +302,16 @@ class MonitoringTest(unittest.TestCase):
         self.assertEqual(set(out['by_league']), {'Eredivisie', 'Super Lig'})
         self.assertNotEqual(out['all']['v5_predicted_home_win'], out['all']['v4_predicted_home_win'])
 
-    def test_report_puts_the_banner_at_the_top(self):
+    def test_the_report_shows_the_home_favourites_and_no_check_against_v4(self):
+        """The repeated check against v4 was removed on 22 Dec 2026 (docs/plan.md Decisions, "Reviews judged once"); the
+        one banner left is the cagey correction's one review."""
         import performance_tracking as pt
-        check = {'version': rm.VERSION,
-                 'rollback': {'rule': 'r', 'matches': 160, 'weeks': 4, 'eligible': True, 'triggered': True,
-                              'v5_minus_v4_log_loss': .02, 'interval_95': [.01, .03], 'log_loss': {}, 'coverage': {}},
-                 'home_favourites': {'all': {'fixtures': 0, 'picks': 0, 'graded': 0, 'v5_predicted_home_win': None,
-                                             'v4_predicted_home_win': None, 'actual_home_win': None},
-                                     'by_league': {}, 'fixtures': []}}
+        check = {'version': rm.VERSION, 'home_favourites': {
+            'all': {'fixtures': 0, 'picks': 0, 'graded': 0, 'v5_predicted_home_win': None, 'v4_predicted_home_win': None,
+                    'actual_home_win': None}, 'by_league': {}, 'fixtures': []}}
+        self.assertEqual(rm.banner(check), [])
+        cagey = {'triggered': True, 'review': {'judged_at_utc': '2027-03-01T00:00:00Z', 'matches': 600, 'weeks': 12}}
+        self.assertTrue(rm.banner({**check, 'cagey': cagey})[0].startswith('> **' + rm.TRIGGERED))
         row = {k: '' for k in pt.SHORTLIST_COLUMNS}
         row.update(week='2026-W46', selection_tier='STRICT', market='Home win', league='EPL', fixture_key='k',
                    status='WON', home_team='A', away_team='B', snapshot_commit='c' * 12)
@@ -374,11 +320,11 @@ class MonitoringTest(unittest.TestCase):
             readme = (Path(tmp) / 'performance' / 'README.md').read_text(encoding='utf-8')
             weekly = (Path(tmp) / 'performance' / 'weekly' / '2026-W46.md').read_text(encoding='utf-8')
             saved = json.loads((Path(tmp) / 'performance' / 'research_v5_monitoring.json').read_text(encoding='utf-8'))
-        self.assertTrue(readme.startswith('> **' + rm.TRIGGERED))
-        self.assertTrue(weekly.startswith('> **' + rm.TRIGGERED))
-        self.assertIn('## Research v5 (C6, C6S2 and A2 together) against v4: rollback check', readme)
-        self.assertIn('## Home favourites in Eredivisie, Primeira Liga and Süper Lig', weekly)
-        self.assertEqual(saved['rollback']['triggered'], True)
+        for text in (readme, weekly):
+            self.assertIn('## Home favourites in Eredivisie, Primeira Liga and Süper Lig', text)
+            self.assertNotIn('against v4', text)
+            self.assertNotIn(rm.TRIGGERED, text)
+        self.assertNotIn('rollback', saved)
 
 
 def build_script():

@@ -118,7 +118,8 @@ class RedJobTests(unittest.TestCase):
         names = [s.get('name') for s in steps]
         publish = names.index('Generate, capture, grade and publish on latest main')
         fail = names.index('Fail the run when a live forecast used a stale research fit')
-        self.assertEqual(fail, len(steps) - 1)
+        # Only the lost-pick alarm's email comes after it, and that step runs whatever this one says.
+        self.assertEqual(names[fail + 1:], ['Fail the run on a lost-pick alarm not emailed before'])
         self.assertGreater(fail, publish)
         self.assertEqual(steps[publish]['id'], 'publish')
         self.assertEqual(steps[fail]['if'], "steps.publish.outputs.stale_fit == 'true'")

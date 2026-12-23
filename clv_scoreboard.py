@@ -787,12 +787,11 @@ def write(dest: Path, summary: Mapping, items: Sequence[Mapping]) -> None:
                 writer.writerow({k: ('' if item.get(k) is None else item[k]) for k in PICK_COLUMNS})
 
 
-def build(root: Path, archive, observations: Sequence[dict], lists: Mapping[str, pd.DataFrame], clock: datetime, *,
-          records: Optional[Sequence[Mapping]] = None, output: Optional[Path] = None,
-          harness_config: Path = HARNESS_CONFIG) -> dict:
-    """The scoreboard over the review's graded lists (`lists`: name -> graded frame, as price_edge_tracking.grade
-    writes them), written to `output` (default root/performance/clv_scoreboard). `records`: the usage log (default the
-    one beside the line history)."""
+def items_for(root: Path, archive, observations: Sequence[dict], lists: Mapping[str, pd.DataFrame], clock: datetime, *,
+              records: Optional[Sequence[Mapping]] = None, harness_config: Path = HARNESS_CONFIG) -> List[dict]:
+    """pick_rows over the review's graded lists (`lists`: name -> graded frame, as price_edge_tracking.grade writes
+    them), picks of locked matches included: only totals of these rows may be written. `records`: the usage log (default
+    the one beside the line history)."""
     root = Path(root)
     captured = [_utc(t) for frame in lists.values() if frame is not None and len(frame)
                 and 'snapshot_captured_utc' in frame for t in frame['snapshot_captured_utc']]
@@ -802,7 +801,11 @@ def build(root: Path, archive, observations: Sequence[dict], lists: Mapping[str,
     import line_history
     since = min(captured) - timedelta(days=float(line_history.load_config()['rebuild_days'])) if captured else None
     history = LineHistory(root / 'line_history', records, clock, since)
-    items = pick_rows(lists, observations, history, RunQuotes(archive), holdout_rules(harness_config))
-    summary = summarize(items, list(lists), clock)
-    write(Path(output) if output is not None else root / OUTPUT_DIR, summary, items)
+    return pick_rows(lists, observations, history, RunQuotes(archive), holdout_rules(harness_config))
+
+
+def build(root: Path, items: Sequence[dict], names: Sequence[str], clock: datetime, output: Optional[Path] = None) -> dict:
+    """The scoreboard over the lists' rows (items_for), written to `output` (default root/performance/clv_scoreboard)."""
+    summary = summarize(items, names, clock)
+    write(Path(output) if output is not None else Path(root) / OUTPUT_DIR, summary, items)
     return summary

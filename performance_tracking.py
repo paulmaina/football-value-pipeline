@@ -1110,7 +1110,7 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         },
     }
     write_json(output / "metrics.json", result)
-    # Research v5/v6 monitoring (research_monitoring): the rollback triggers' banners open the report when they fire.
+    # Research and cagey-correction monitoring (research_monitoring): the correction's one review opens the report if it fires.
     from research_monitoring import banner as research_banner, markdown as research_markdown
     research_lines = research_markdown(research_check)
     banner = research_banner(research_check)
@@ -1307,7 +1307,7 @@ def review(*, root: Path = ROOT, token: str = "",
         warnings.warn(f'Closing quote review failed ({type(exc).__name__}); production report complete')
     try:
         from price_edge_tracking import review as review_price_edge
-        price_edge = review_price_edge(root, archived, records, clock, clear_alarm=clear_alarm)
+        price_edge = review_price_edge(root, archived, records, clock, clear_alarm=clear_alarm, research=research_check)
         rollback = (price_edge or {}).get('master_rollback') or {}
         if rollback.get('triggered'):  # the release's rollback rule: reported, never acted on automatically
             print(rollback['message'])
@@ -1317,7 +1317,7 @@ def review(*, root: Path = ROOT, token: str = "",
     except Exception as exc:
         warnings.warn(f'v27 price-edge review failed ({type(exc).__name__}); production report complete')
         price_edge = None
-    # Model activity log: this week's rollback-check lines (reporting only; model_activity never raises).
+    # Model activity log: this week's review lines (reporting only; model_activity never raises).
     from model_activity import record_review
     record_review(root, research_check, price_edge, clock)
     try:

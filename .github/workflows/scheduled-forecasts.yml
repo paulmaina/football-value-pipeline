@@ -160,3 +160,10 @@ jobs:
           echo "### Stale research fit: run marked failed (forecasts were published)" >> "$GITHUB_STEP_SUMMARY"
           echo "$STALE_FIT_WARNING" >> "$GITHUB_STEP_SUMMARY"
           exit 1
+      # This run reviews the graded picks too, so a lost-pick alarm can fire here. One nobody has been told about ends the
+      # run red, once for each alarm (lost_pick_email.py; Paul, 22 Dec 2026). The forward review ends with the same step.
+      - name: Fail the run on a lost-pick alarm not emailed before
+        if: ${{ !cancelled() && steps.publish.outcome == 'success' }}
+        env:
+          REVIEW_COMMIT: ${{ steps.publish.outputs.review_commit }}
+        run: python lost_pick_email.py --review-commit "$REVIEW_COMMIT"

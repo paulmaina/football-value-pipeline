@@ -567,25 +567,14 @@ class ReviewTest(unittest.TestCase):
                              + self.graded(second, lp.CAGEY_BACKED, 1000, losses=second // 5))
         return lr.review(*lr.tagged(lucky, pd.DataFrame(list(master))), scoreboard)
 
-    def test_not_due_until_both_tiers_have_150(self):
-        info = self.review(200, 149)
-        self.assertFalse(info['due'])
-        self.assertIsNone(info['differences'])
-        self.assertEqual(lr.alert({lr.KEY: info}), [])
-
-    def test_due_with_the_difference_and_intervals(self):
+    def test_the_tiers_are_figures_without_a_review(self):
+        """No review of the tiers is due since 22 Dec 2026, however many picks are graded."""
         info = self.review(150, 150)
-        self.assertTrue(info['due'])
-        no_loss, profit = info['differences']['no_loss'], info['differences']['profit']
-        self.assertAlmostEqual(no_loss['difference'], 0.10)  # both agree minus cagey-backed: 90% against 80%
-        self.assertAlmostEqual(profit['difference'], 0.15)
-        self.assertLessEqual(no_loss['low'], no_loss['difference'])
-        self.assertGreaterEqual(no_loss['high'], no_loss['difference'])
-        text = lr.alert({lr.KEY: info})[0]
-        self.assertIn(lr.REVIEW_DUE, text)
-        self.assertIn('+10.0 points', text)
-        self.assertIn('Nothing switches automatically', text)
-        self.assertFalse(info['automatic_production_change'])
+        self.assertAlmostEqual(info['groups'][lp.BOTH_AGREE]['no_loss_rate'], 0.9)
+        self.assertAlmostEqual(info['groups'][lp.CAGEY_BACKED]['no_loss_rate'], 0.8)
+        self.assertNotIn('REVIEW DUE', '\n'.join(lr.lines({lr.KEY: info})))
+        for key in ('due', 'differences', 'message'):
+            self.assertNotIn(key, info)
 
     def by_line(self, plus, other, scoreboard=None, master=()):
         """Graded v6 picks: `plus` in Tier 1 plus (one in ten lost), `other` in Tier 1 other (one in five lost)."""
@@ -606,50 +595,24 @@ class ReviewTest(unittest.TestCase):
                              'snapshot_generated_utc': f"2026-12-{'14' if i < before else '17'}T06:00:00Z"})
         return rows + [{**r, 'market': 'Home win'} for r in self.graded(5, None, 5000)]
 
-    def test_the_plus_line_review_waits_for_150_master_picks_in_each_group(self):
-        for plus, other in ((149, 200), (200, 149), (0, 0)):
-            info, found = self.by_line(200, 200, master=self.master(plus, other))  # Lucky picks never trigger it
-            self.assertFalse(found['due'])
-            self.assertIsNone(found['differences'])
-            self.assertEqual(lr.alert({lr.KEY: info}), [])
-            self.assertIn('review at 150 in each group', found['message'])
+    def test_picks_from_before_the_change_are_shown_apart(self):
+        """The one plus-line review (one_time_reviews.py) counts the new picks only; nothing here is due."""
+        info, found = self.by_line(200, 200, master=self.master(190, 160, before=40))
+        self.assertEqual({k: v['graded'] for k, v in found['master_line_groups'].items()}, {'plus': 150, 'other': 120})
+        self.assertEqual({k: v['graded'] for k, v in found['master_line_groups_all'].items()}, {'plus': 190, 'other': 160})
+        # The 40 oldest of each group hold its losses (19 and 32), so none of the new picks lost.
+        self.assertAlmostEqual(found['master_line_groups']['plus']['no_loss_rate'], 1.0)
+        self.assertAlmostEqual(found['master_line_groups_all']['plus']['no_loss_rate'], 1 - 19 / 190)
+        text = '\n'.join(lr.lines({lr.KEY: info}))
+        self.assertIn('judged once, in "One-time reviews" above', text)
+        self.assertNotIn('REVIEW DUE', text)
 
-    def test_a_due_review_compares_the_masters_groups(self):
-        info, plus = self.by_line(0, 0, master=self.master(190, 190, before=40))
-        self.assertTrue(plus['due'])
-        self.assertFalse(info['due'])  # the tier review is a separate one
-        no_loss, profit = plus['differences']['no_loss'], plus['differences']['profit']
-        # The new picks only: the 40 oldest of each group hold its losses (19 and 38), so none is left to lose.
-        self.assertAlmostEqual(no_loss['difference'], 0.0)
-        self.assertAlmostEqual(profit['difference'], 0.0)
-        self.assertEqual((no_loss['n_first'], no_loss['n_second']), (150, 150))
-        every = plus['master_line_groups_all']
-        self.assertAlmostEqual(every['plus']['no_loss_rate'], 0.9)
-        self.assertAlmostEqual(every['other']['no_loss_rate'], 0.8)
-        text = lr.alert({lr.KEY: info})
-        self.assertEqual(len(text), 2)
-        self.assertIn('LUCKY PLUS-LINE REVIEW DUE', text[0])
-        self.assertIn('150 graded plus-line and 150 graded other-line picks from runs since 16 Dec 2026', text[0])
-        self.assertIn('Plus minus other: no-loss rate +0.0 points (95% interval', text[0])
-        self.assertIn('Nothing switches automatically', text[0])
-        self.assertFalse(plus['automatic_production_change'])
-
-    def test_the_difference_is_plus_minus_other(self):
-        _, plus = self.by_line(0, 0, master=self.master(150, 150))
-        no_loss, profit = plus['differences']['no_loss'], plus['differences']['profit']
-        self.assertAlmostEqual(no_loss['difference'], 0.10)  # 90% against 80%
-        self.assertAlmostEqual(profit['difference'], 0.15)
-        self.assertTrue(no_loss['low'] <= no_loss['difference'] <= no_loss['high'])
-
-    def test_picks_from_before_the_change_never_trigger_it(self):
-        for plus, other in ((300, 300), (150, 300), (300, 150)):  # 149 or fewer new picks in one group at least
-            info, found = self.by_line(0, 0, master=self.master(plus, other, before=151))
-            self.assertFalse(found['due'])
-            self.assertEqual(lr.alert({lr.KEY: info}), [])
-            self.assertEqual({k: v['graded'] for k, v in found['master_line_groups'].items()},
-                             {'plus': max(0, plus - 151), 'other': max(0, other - 151)})
-            self.assertEqual({k: v['graded'] for k, v in found['master_line_groups_all'].items()},
-                             {'plus': plus, 'other': other})
+    def test_the_difference_helper_is_first_minus_second(self):
+        first, second = (pd.DataFrame({'no_loss': [1] * kept + [0] * lost, 'week': [f'W{i % 5}' for i in range(kept + lost)]})
+                         for kept, lost in ((90, 10), (80, 20)))
+        found = lr.difference(first, second, 'no_loss', ('plus', 'other'))
+        self.assertAlmostEqual(found['difference'], 0.10)
+        self.assertTrue(found['low'] <= found['difference'] <= found['high'])
 
     def test_a_run_generated_at_the_change_counts(self):
         rows = [{**r, 'snapshot_generated_utc': when} for r, when in
@@ -723,7 +686,6 @@ class ReviewTest(unittest.TestCase):
         for lucky in (plain, pd.DataFrame()):
             info = lr.review(*lr.tagged(lucky, pd.DataFrame()))
             self.assertEqual(info['groups'][lp.BOTH_AGREE]['picks'], 0)
-            self.assertFalse(info['due'])
             self.assertTrue(lr.lines({lr.KEY: info}))
 
     def test_tagging_leaves_the_graded_frames_alone(self):

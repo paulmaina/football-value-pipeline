@@ -374,8 +374,10 @@ class ForecastRunTests(unittest.TestCase):
         self.assertEqual(before, after)
 
 
-def figures(matches=20, weeks=2):
-    return {'matches': matches, 'weeks': weeks, 'eligible': False, 'triggered': False, 'interval_95': None}
+def once(counted, **extra):
+    """One one-time review's figures, as one_time_reviews.review writes them."""
+    return {'counted': counted, 'weeks': 2, 'mean': .01, 'lost': 14, 'predicted_lost': 12.4, 'live': True, 'verdict': None,
+            **extra}
 
 
 class WeeklyReportTests(unittest.TestCase):
@@ -383,47 +385,53 @@ class WeeklyReportTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        self.research = {'rollback': {**figures(), 'v5_minus_v4_log_loss': -0.001},
-                         'ce3n': {**CE3N}}
+        self.research = {'ce3n': {**CE3N}}
+        self.once = {'european': once(40), 'stand_in': once(66), 'research': once(78)}
         self.price_edge = {'master_rollback': {'status': 'WAITING', 'triggered': False, 'min_graded_matches': 150,
                                                'min_weeks': 3, 'new_master': {'graded_matches': 6, 'weeks': 1},
                                                'old_master': {'graded_matches': 60, 'weeks': 2},
-                                               'difference': None, 'interval_95': None, 'message': 'Not triggered.'}}
+                                               'difference': None, 'interval_95': None, 'message': 'Not triggered.'},
+                           'one_time_reviews': {'reviews': self.once}}
 
     def review(self, when):
         return ma.record_review(self.root, self.research, self.price_edge, when)
 
-    def test_one_line_per_release_and_competition_each_week_and_on_status_changes(self):
+    def test_one_line_per_review_each_week_and_on_status_changes(self):
         written = self.review('2026-11-16T07:30:00Z')
-        self.assertEqual([e['key'] for e in written], ['rollback:master', 'rollback:v5', 'rollback:v6',
-                                                       'rollback:UCL', 'rollback:UEL'])
+        self.assertEqual([e['key'] for e in written], ['rollback:master', 'review:research', 'rollback:v6',
+                                                       'review:totals_line_fallback'])
         by_key = {e['key']: e for e in written}
-        self.assertEqual(by_key['rollback:UCL']['outcome'], 'CE3n COMPETITION WARNING (UCL)')
-        self.assertEqual(by_key['rollback:UEL']['outcome'], 'no competition warning')
-        self.assertIn('24 graded UCL matches over 2 weeks; CE3n − CE +0.00310, 95% interval +0.00040 to +0.00600',
-                      by_key['rollback:UCL']['details'])
-        self.assertIn('CE3n home 0.88', by_key['rollback:UCL']['details'])
-        self.assertEqual(by_key['rollback:v6']['outcome'],
-                         'not yet eligible (40 of 150 graded matches · 2 of 3 weeks)')
-        self.assertEqual(by_key['rollback:v6']['data']['interval_95'], [-0.001, 0.003])
+        self.assertEqual(by_key['rollback:v6']['outcome'], 'collecting (40 graded matches, 2 weeks; log loss +0.0100 '
+                                                           'against the older model, where below zero is better)')
+        self.assertEqual(by_key['review:research']['outcome'],
+                         'collecting (78 of 600 graded value picks, 2 of 12 weeks; 14 lost, 12.4 predicted)')
+        self.assertIn('research_config.json research_model.domestic "C6S2"', by_key['review:research']['details'])
         self.assertEqual(by_key['rollback:master']['outcome'],
                          'not yet eligible (new master 6 of 150 graded matches · 1 of 3 weeks; old master 60 of 150 '
                          'graded matches · 2 of 3 weeks)')
         before = (self.root / ma.RELATIVE).read_bytes()
-        self.research['rollback']['matches'] = 30  # more matches, same status, same week: nothing
+        self.once['research'] = once(300)  # more picks, same status, same week: nothing
         self.assertEqual(self.review('2026-11-18T07:30:00Z'), [])
-        self.research['ce3n'] = {**CE3N, 'triggered': True, 'eligible': True}
+        self.once['research'] = once(610, verdict={'judged_at_utc': '2026-11-19T07:30:00Z', 'counted': 600, 'weeks': 12,
+                                                   'mean': .05, 'interval_95': [.01, .09], 'lost': 150,
+                                                   'predicted_lost': 120.0, 'fired': True})
         changed = self.review('2026-11-19T07:30:00Z')
-        self.assertEqual([(e['key'], e['outcome']) for e in changed], [('rollback:v6', 'ROLLBACK TRIGGERED')])
-        self.assertEqual(len(self.review('2026-11-23T07:30:00Z')), 5)  # the next report week (Monday, EAT)
+        self.assertEqual([(e['key'], e['outcome']) for e in changed], [
+            ('review:research', 'FIRED (150 of 600 picks lost, 120.0 predicted: +5.0 per 100 (95% interval +1.0 to +9.0))')])
+        self.assertEqual(len(self.review('2026-11-23T07:30:00Z')), 4)  # the next report week (Monday, EAT)
         self.assertTrue((self.root / ma.RELATIVE).read_bytes().startswith(before))
-        self.assertEqual(len(lines(self.root / ma.RELATIVE)), 11)
+        self.assertEqual(len(lines(self.root / ma.RELATIVE)), 9)
+
+    def test_a_review_that_failed_or_an_older_summary_logs_no_line(self):
+        for edge in (None, {}, {'one_time_reviews': {'unavailable': 'x'}}):
+            self.assertEqual(ma.one_time_checks(edge), [])
 
     def test_week_boundary_is_monday_eat(self):
         self.assertEqual(ma.report_week('2026-11-22T20:59:00Z'), '2026-W47')  # Sunday 23:59 EAT
         self.assertEqual(ma.report_week('2026-11-22T21:00:00Z'), '2026-W48')  # Monday 00:00 EAT
 
     def test_a_failed_research_review_still_logs_the_master_check(self):
+        self.once.clear()
         written = ma.record_review(self.root, None, self.price_edge, '2026-11-16T07:30:00Z')
         self.assertEqual([e['key'] for e in written], ['rollback:master'])
 
@@ -485,8 +493,8 @@ class BackfillTests(unittest.TestCase):
 
 
 def real_shaped_ce3n():
-    """research_monitoring.ce3n_rollback_check's own output (PR #178) on synthetic scored matches: the real
-    trigger, interval and calibration code, only the archive replay (_scored) replaced."""
+    """research_monitoring.ce3n_check's own output on synthetic scored matches: the real interval and calibration code,
+    only the archive replay (_scored) replaced."""
     import evaluation_harness as eh
     import research_monitoring as rm
     from team_research import research_grid
@@ -507,7 +515,7 @@ def real_shaped_ce3n():
         used[('EU', str(i))] = ({'league': league}, {'ce3n': {'domestic_used': bool(i % 3)}},
                                 {'home_goals': hg, 'away_goals': ag}, (ce3n, ce))
     with mock.patch.object(rm, '_scored', return_value=(out, used, {'matches_scored': 40})):
-        return rm.ce3n_rollback_check([], [], Path('.'))
+        return rm.ce3n_check([], [], Path('.'))
 
 
 class WorkbookCase(unittest.TestCase):
@@ -548,7 +556,7 @@ class WorkbookCase(unittest.TestCase):
                            when='2026-11-16T17:40:00Z'),
             ma.event(ma.STALE, ma.FITS['CE3n'], ma.STALE_STARTED, 'stale', key='stale:CE3n', source='forecast run',
                      when='2026-11-17T06:00:00Z'),
-            *ma.review_events([], {'ce3n': CE3N}, None, '2026-11-23T07:30:00Z'),
+            *ma.review_events([], None, {'one_time_reviews': {'reviews': {'european': once(40)}}}, '2026-11-23T07:30:00Z'),
         ])
 
     def named(self, name):
@@ -570,7 +578,7 @@ class ActivityTabTests(WorkbookCase):
     def test_newest_first_with_the_five_columns(self):
         headers, rows = self.log()
         self.assertEqual(headers, ['Outcome or status', 'Details', 'Date (EAT)', 'Event', 'Model or list'])
-        self.assertEqual(len(rows), 6 + 2 + 1 + 3)  # backfilled releases/switches, refits, stale, review lines
+        self.assertEqual(len(rows), 6 + 2 + 1 + 1)  # backfilled releases/switches, refits, stale, review lines
         times = [r['Date (EAT)'] for r in rows]
         self.assertEqual(times, sorted(times, reverse=True))
         self.assertEqual(rows[0]['Event'], ma.ROLLBACK)
@@ -599,9 +607,10 @@ class ActivityTabTests(WorkbookCase):
                          'master live "new", research domestic "v5", research UCL/UEL "v6", '
                          'cagey correction domestic "D_pow2", cagey correction UCL/UEL "D", totals-line fallback on')
         self.assertEqual(self.status('last_switch_change'), 'Sun 15 Nov 2026 14:44 EAT')
-        for text in ('Research v6 (CE3n) rollback status', 'Live (research v6) - not yet eligible',
-                     'CE3n COMPETITION WARNING (UCL)', 'Last rollback check logged Mon 23 Nov 2026 10:30 EAT'):
+        for text in ('Research v6 (CE3n, UCL and UEL)', 'Live (research v6)', 'Its one review is on the Reviews sheet',
+                     'collecting (40 graded matches'):
             self.assertIn(text, self.technical)
+        self.assertNotIn('COMPETITION WARNING', self.technical)
 
 
 class NoActivityTests(WorkbookCase):
@@ -641,25 +650,22 @@ class MissingCE3nFiguresTests(WorkbookCase):
     research_extra = {'ucl_live_check': {'version': 'ce3n-ucl-live-check-v1', 'passed_on': None, 'runs': [],
                                          'status': 'pending: no UCL forecast under research v6 yet'}}
 
-    def test_competitions_rollback_and_ucl_check_are_not_assessed(self):
+    def test_missing_figures_say_why_and_the_ucl_check_is_not_assessed(self):
         why = 'performance/research_v5_monitoring.json has no "ce3n" entry yet'
-        self.assertEqual(self.status('competition_warnings'), f'not assessed yet ({why})')
-        self.assertEqual(self.named('ce3n_competition_warning'), f'not assessed yet ({why})')
         self.assertEqual(self.status('ucl_live_check'),
                          'not assessed yet (no forecast run with a UCL fixture under research v6 yet)')
         _, rows = table_under(self.book, 'Technical', 'Model activity summary')
-        v6 = next(r['What it shows'] for r in rows if r['Item'] == 'Research v6 (CE3n) rollback status')
-        self.assertTrue(v6.startswith(f'not assessed yet ({why})'), v6)  # not "none"
+        v6 = next(r['What it shows'] for r in rows if r['Item'] == 'Research v6 (CE3n, UCL and UEL)')
+        self.assertTrue(v6.startswith('Live (research v6)'), v6)
+        self.assertIn(why, self.technical)  # the figures' section says why it is empty
 
 
 class NoGradedEuropeanMatchesTests(WorkbookCase):
     ce3n = CE3N_EMPTY
 
-    def test_zero_matches_is_not_assessed_not_none(self):
-        self.assertEqual(self.status('competition_warnings'), 'not assessed yet')
-        self.assertIn('UCL: not assessed yet (no graded UCL matches under research v6 yet); UEL: not assessed yet',
-                      self.technical)
-        self.assertIn('not assessed yet (no graded European (UCL/UEL) matches under research v6 yet)', self.technical)
+    def test_zero_matches_are_figures_without_a_status(self):
+        _, rows = table_under(self.book, 'Technical', 'CE3n vs CE by competition (research v6): UCL and UEL', 2)
+        self.assertEqual([(r['Graded matches'], r['CE3n − CE log loss']) for r in rows], [(0, 'not computed')] * 2)
 
 
 class StaleFromLatestRunTests(WorkbookCase):
@@ -708,6 +714,9 @@ class StaleActiveTests(StaleFromLatestRunTests):
     expected = 'ACTIVE: C6'
 
 
+INTERVAL = '95% interval of the difference'
+
+
 class MonitoringAdditionTests(WorkbookCase):
     research_extra = {'ucl_live_check': {'version': 'ce3n-ucl-live-check-v1', 'status': 'failed', 'passed_on': None,
                                          'runs': [{'generated_at_utc': '2026-11-24T06:00:00+00:00',
@@ -717,20 +726,17 @@ class MonitoringAdditionTests(WorkbookCase):
     def competition_table(self):
         return table_under(self.book, 'Technical', 'CE3n vs CE by competition (research v6): UCL and UEL', 2)
 
-    def test_competition_table_warning_and_ucl_check(self):
+    def test_competition_table_and_ucl_check(self):
         headers, rows = self.competition_table()
-        self.assertEqual(headers, ['Competition', 'Warning', 'Graded matches', 'Weeks', 'CE3n − CE log loss',
-                                   '95% interval', 'CE3n home slope', 'CE3n away slope', 'CE home slope',
-                                   'CE away slope'])
+        self.assertEqual(headers, ['Competition', INTERVAL, 'Graded matches', 'Weeks', 'CE3n − CE log loss',
+                                   'CE3n home slope', 'CE3n away slope', 'CE home slope', 'CE away slope'])
         ucl, uel = rows
         self.assertEqual((ucl['Competition'], ucl['Graded matches'], ucl['Weeks']), ('UCL', 24, 2))
         self.assertAlmostEqual(ucl['CE3n − CE log loss'], 0.0031)
-        self.assertEqual(ucl['95% interval'], '+0.00040 to +0.00600')
+        self.assertEqual(ucl[INTERVAL], '+0.00040 to +0.00600')
         self.assertAlmostEqual(ucl['CE3n home slope'], 0.88)
         self.assertEqual(ucl['CE3n away slope'], 'not computed')
-        self.assertEqual(ucl['Warning'], 'CE3n COMPETITION WARNING (UCL)')
-        self.assertEqual(uel['Warning'], 'none (16 graded UEL matches checked)')
-        self.assertEqual(self.named('ce3n_competition_warning'), 'CE3n COMPETITION WARNING (UCL)')
+        self.assertEqual(uel['Graded matches'], 16)
         self.assertEqual(self.named('ucl_live_check_status'),
                          'FAILED: mapping: home side has no European training name')
         self.assertEqual(self.status('ucl_live_check'), 'FAILED: mapping: home side has no European training name')
@@ -738,7 +744,7 @@ class MonitoringAdditionTests(WorkbookCase):
 
 
 class RealShapedCE3nTests(MonitoringAdditionTests):
-    """The CE3n figures as research_monitoring.ce3n_rollback_check itself writes them (PR #178's output)."""
+    """The CE3n figures as research_monitoring.ce3n_check itself writes them."""
     ce3n = real_shaped_ce3n()
     research_extra = {'ucl_live_check': {'version': 'ce3n-ucl-live-check-v1', 'status': 'passed',
                                          'passed_on': {'generated_at_utc': '2026-11-24T06:00:00+00:00',
@@ -746,7 +752,7 @@ class RealShapedCE3nTests(MonitoringAdditionTests):
                                          'runs': [{'generated_at_utc': '2026-11-24T06:00:00+00:00', 'status': 'passed',
                                                    'ucl_fixtures': 8, 'problems': []}]}}
 
-    def test_competition_table_warning_and_ucl_check(self):
+    def test_competition_table_and_ucl_check(self):
         headers, rows = self.competition_table()
         parts = self.ce3n['by_competition']
         self.assertEqual([r['Competition'] for r in rows], ['UCL', 'UEL'])
@@ -757,16 +763,13 @@ class RealShapedCE3nTests(MonitoringAdditionTests):
             self.assertEqual(row['Weeks'], part['weeks'])
             self.assertAlmostEqual(row['CE3n − CE log loss'], part['ce3n_minus_ce_log_loss'])
             low, high = part['interval_95']
-            self.assertEqual(row['95% interval'], f'{low:+.5f} to {high:+.5f}')
+            self.assertEqual(row[INTERVAL], f'{low:+.5f} to {high:+.5f}')
             for name in ('CE3n', 'CE'):
                 for side in ('home', 'away'):
                     self.assertAlmostEqual(row[f'{name} {side} slope'], part['calibration']['slopes'][name][side])
-            self.assertEqual(row['Warning'], f'CE3n COMPETITION WARNING ({row["Competition"]})' if part['warning']
-                             else f'none (20 graded {row["Competition"]} matches checked)')
         self.assertEqual(self.named('ucl_live_check_status'), 'passed on the run of Tue 24 Nov 2026 09:00 EAT '
                                                               '(8 UCL fixtures)')
-        self.assertEqual(self.named('ce3n_status'), 'Live (research v6) - not yet eligible (40 of 150 graded matches · '
-                                                    'weeks met (4))')
+        self.assertEqual(self.named('ce3n_status'), 'Live (research v6)')
 
 
 class AppendOnlyCheckTests(unittest.TestCase):

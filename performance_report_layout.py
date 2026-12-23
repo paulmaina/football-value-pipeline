@@ -166,7 +166,8 @@ def review_rows(sheet: xb.Sheet, ctx: Context, row: int) -> int:
         share = min((n / need for _, n, need in item['counts']), default=0.0)
         plain(sheet, row, 1, item['flag'], 2, bold=True, height=15 * max(1, len(item['counts'])) + 4)
         plain(sheet, row, 3, counts, 5)
-        plain(sheet, row, 6, 'DUE' if item['due'] else f'{math.floor(100 * min(share, 1))}% there', bold=True)
+        plain(sheet, row, 6, 'DUE' if item['due'] else 'judged' if item['judged'] else
+              f'{math.floor(100 * min(share, 1))}% there', bold=True)
         plain(sheet, row, 7, item['question'], 9)
         sheet.highlight(f'{xb.address(row, 6)}:{xb.address(row, 6)}', 'bad', 'equals', 'DUE')
     return row
@@ -698,7 +699,6 @@ def reviews_sheet(book: xb.Book, ctx: Context) -> None:
     status = table.column_range('Status')
     for text in (tt.FIRING, tt.DUE):
         s.highlight(status, 'bad', 'equals', text)
-    s.highlight(status, 'warn', 'begins', 'stopped')
     s.highlight(table.column_range('Can it still finish?'), 'warn', 'begins', 'not so far')
     nav(s, table.bottom + 2)
 

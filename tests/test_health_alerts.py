@@ -1,6 +1,6 @@
 """Health alerts that fail the forward review after it publishes (Paul, 20 Dec 2026; docs/plan.md Decisions, "Health
 alerts by email"): line-history coverage under 80%, and the backup odds feed (The Odds API) under one forecast run of
-credits or used in the last 24 hours. BACKUP ODDS CREDITS LOW under two runs is a report line only.
+credits or used in the last 24 hours. A lost-pick alarm's email has its own step (tests/test_lost_pick_email.py).
 
 Fixtures only: no test reads the latest live run."""
 from __future__ import annotations
@@ -39,12 +39,15 @@ class OddsBackupTest(unittest.TestCase):
         got = self.backup({'recorded_at_utc': '2026-12-20T10:00:00Z', 'remaining_total': 900, 'credits_spent': 0})
         self.assertEqual((got['status'], got['low'], got['alert']), ('OK', False, False))
 
-    def test_low_is_a_report_line_until_one_run_is_left(self):
-        got = self.backup({'recorded_at_utc': '2026-12-20T10:00:00Z', 'remaining_total': 457},
-                          {'recorded_at_utc': '2026-12-20T11:00:00Z', 'remaining_total': None})
-        self.assertEqual((got['status'], got['remaining_credits'], got['alert']), (ph.BACKUP_LOW, 457, False))
-        got = self.backup({'recorded_at_utc': '2026-12-20T10:00:00Z', 'remaining_total': 250})
-        self.assertTrue(got['alert'])
+    def test_the_credits_are_a_plain_figure_until_less_than_one_run_is_left(self):
+        """No banner for low credits alone since 22 Dec 2026: nothing to do while both free feeds work."""
+        for left, status, alert in ((457, 'OK', False), (300, 'OK', False), (299, ph.BACKUP_LOW, True)):
+            with self.subTest(left):
+                got = self.backup({'recorded_at_utc': '2026-12-20T10:00:00Z', 'remaining_total': left},
+                                  {'recorded_at_utc': '2026-12-20T11:00:00Z', 'remaining_total': None})
+                self.assertEqual((got['status'], got['remaining_credits'], got['low'], got['alert']),
+                                 (status, left, alert, alert))
+                self.assertIn(f'{left} Odds API credits left', got['message'])
 
     def test_credits_spent_in_the_last_day_mean_both_free_feeds_failed(self):
         got = self.backup({'recorded_at_utc': '2026-12-19T10:00:00Z', 'remaining_total': 900, 'credits_spent': 41},

@@ -264,7 +264,6 @@ class ReadableTest(unittest.TestCase):
         import master_inspection
         import master_reconciliation as mr
         import readable_views as rv
-        import research_monitoring as rm
         import research_low_score_sharpen as c6
         for fresh, group, model in ((True, nll.BLEND, 'A2'), (False, nll.FALLBACK, 'A2 fallback')):
             context, _, a2 = blocks(fresh=fresh)
@@ -281,8 +280,6 @@ class ReadableTest(unittest.TestCase):
             with patch.object(rv, 'quoted_ah_lines', lambda r: [('home', .25, 1.9, 1.95)]):
                 shown = rv.view_ah_no_loss(row, view, {'reason': 'no cagey grid'})
             self.assertAlmostEqual(shown[0]['research'], logistic(raw, STEP[f'{group}|ah_plus']), 9)
-            np.testing.assert_allclose(rm.version_grids(context)[0], nll.view_grid(context))
-            self.assertTrue(rm.scored_model(context).startswith('A2'))  # counted under its own name, not as C6
             self.assertEqual(nll.view_rates(context), a2['scaled_goal_rates'])
             inspected = master_inspection.research_view(row)
             self.assertEqual(inspected['model'], model)
@@ -346,52 +343,19 @@ class ReviewTest(unittest.TestCase):
                   'captured_at_utc': '2026-12-16T10:00:00+00:00'}, [], [])]
 
     def test_only_a2_runs_are_replayed_and_under_c6s2(self):
-        import research_rule_review as rrr
         clock, seen = datetime(2026, 12, 20, tzinfo=timezone.utc), []
 
         def replay(folder, summary, rule):
             seen.append((nll._C6S2_ONLY, rule))
             return pd.DataFrame()
         for version, count in (('c6s2-v1', 0), (nll.A2_VERSION, 1)):
-            with tempfile.TemporaryDirectory() as tmp, patch.object(rrr, 'replay', replay):
+            with tempfile.TemporaryDirectory() as tmp, patch.object(review, 'replay', replay):
                 out = review.review(tmp, self.archive(tmp, version), [], [], clock)
                 self.assertNotIn('unavailable', out)
                 self.assertEqual(out['runs'].get('runs', 0), count)
                 self.assertTrue(review.markdown(out))
         self.assertEqual(seen, [(True, ps.RULE_NO_LOSS)])
         self.assertFalse(nll._C6S2_ONLY)
-
-    def test_c6s2s_own_review_leaves_a2_runs_out(self):
-        import research_no_loss_review as old
-        with tempfile.TemporaryDirectory() as tmp:
-            out = old.review(tmp, self.archive(tmp, nll.A2_VERSION), [], [],
-                             datetime(2026, 12, 20, tzinfo=timezone.utc))
-        self.assertEqual(out['runs'], {'A2 runs left out': 1})
-
-    def test_c6s2s_own_review_says_stopped_once_a2_runs_follow(self):
-        import research_no_loss_review as old
-        import research_rule_review as rrr
-        for versions, since in (((nll.VERSION, nll.A2_VERSION, nll.A2_VERSION), '2026-12-15'),
-                                ((nll.VERSION, nll.A2_VERSION, nll.VERSION), None), ((nll.VERSION,), None)):
-            with tempfile.TemporaryDirectory() as tmp, patch.object(rrr, 'replay', lambda *a: pd.DataFrame()):
-                archive = []
-                for i, version in enumerate(versions):
-                    folder = Path(tmp) / 'performance' / 'snapshots' / f'run{i}'
-                    folder.mkdir(parents=True)
-                    stamp = f'2026-12-{14 + i}T09:00:00+00:00'
-                    (folder / 'selection_summary.json').write_text(json.dumps(
-                        {'value_rule': ps.RULE_NO_LOSS, 'generated_at_utc': stamp,
-                         'research_no_loss_model': {'version': version}}), encoding='utf-8')
-                    archive.append(({'git_commit_sha': f'run{i}', 'generated_at_utc': stamp, 'captured_at_utc': stamp}, [], []))
-                out = old.review(tmp, archive, [], [], datetime(2026, 12, 20, tzinfo=timezone.utc))
-            if since:
-                self.assertTrue(out['stopped']['since_utc'].startswith(since))
-                self.assertEqual(out['status'], 'stopped on 15 Dec 2026 (A2 replaced C6S2 as the domestic research model, so '
-                                                'no new run counts); last figures: 0 of 150 graded picks, 0 of 3 weeks')
-                self.assertIn('| C6S2 (live until 15 Dec 2026) |', '\n'.join(old.markdown(out)))
-            else:
-                self.assertIsNone(out['stopped'])
-                self.assertTrue(out['status'].startswith('collecting'))
 
 
 if __name__ == '__main__':

@@ -1,31 +1,20 @@
-"""Monitoring of research v5 (C6, domestic) and v6 (CE3n, UCL/UEL) after their releases without holdout proof
-(docs/plan.md, Decisions, 14 Nov 2026).
+"""Monitoring of research v5 (C6, C6S2 and A2, domestic) and v6 (CE3n, UCL/UEL) after their releases without holdout
+proof (docs/plan.md, Decisions, 14 Nov 2026), and of the cagey correction.
 
 Four checks, shown at the top of the weekly performance reports (performance_tracking.report):
 
-1. Rollback trigger (docs/plan.md, release gate, the rule for correctness fixes): after at least 150 graded
-   matches across at least 3 calendar weeks, research v5 is rolled back if its research log loss on AH all lines
-   is worse than v4's with the week-resampled 95% interval entirely above zero. Each graded v5 forecast (the
-   latest made before the verified kickoff, as the live replay grades) is replayed under both versions from its
-   own frozen inputs: v5 on C6's grid with the fit frozen in it, v4 on the independent Poisson grid of the same
-   goal rates (its 'shadow_v4'), so both are scored on the same matches and the same in-scope Pinnacle AH offers
-   (evaluation_harness.scoped_offers / score_offers). Worse means v5's log loss minus v4's is positive.
-   "v5" is whichever domestic research model made the forecast: C6, then C6S2 (from 9 Dec 2026), then A2 (from
-   15 Dec 2026), each scored on its own grid (version_grids). The report says so and counts the matches of each
-   (`models`); the pooled figure judges none of them alone.
-2. Home favourites in the holdout leagues (Eredivisie, Primeira Liga, Süper Lig), where C6 was too confident on
+1. Home favourites in the holdout leagues (Eredivisie, Primeira Liga, Süper Lig), where C6 was too confident on
    the holdout (home slope 0.79): value-shortlist picks backing the home side in matches the v5 research makes
    the home team favourite, with v5's predicted home-win rate, v4's on the same forecasts and the actual rate.
-3. Rollback trigger for research v6 (Paul's decision for the European value picks, 14 Nov 2026): after at least
-   150 graded European matches across at least 3 calendar weeks, v6 is rolled back if CE3n's research log loss on
-   AH all lines is worse than CE's with the week-resampled 95% interval entirely above zero. Each graded v6
-   forecast is replayed from its frozen inputs: CE3n on the independent grid of its frozen CE3n goal rates, CE on
-   the grid of the CE goal rates frozen beside them (its 'shadow_v4'), on the same in-scope Pinnacle AH offers.
-4. Calibration of CE3n and CE on the graded European matches as they accumulate: home and away logistic
+2. CE3n against CE on the graded European matches: figures only, pooled and per competition, with no status. Each graded
+   v6 forecast is replayed from its frozen inputs: CE3n on the independent grid of its frozen CE3n goal rates, CE on
+   the grid of the CE goal rates frozen beside them (its 'shadow_v4'), on the same in-scope Pinnacle AH offers. The one
+   review that judges them, after the season's last final in June 2027, is one_time_reviews.py's ("european").
+3. Calibration of CE3n and CE on the graded European matches as they accumulate: home and away logistic
    calibration slopes (evaluation_harness.calibration_slope; 1 is calibrated, below 1 too sharp), CE3n against CE
    on the same forecasts. CE was too sharp on European development (0.75 / 0.76); CE3n passed calibration v3 on
    the European holdout (0.91 / 1.00 against CE's 0.79 / 0.93). Reported, never a trigger.
-5. One review of the cagey correction D_pow2 (released for domestic leagues on 17 Nov 2026 after passing its declared
+4. One review of the cagey correction D_pow2 (released for domestic leagues on 17 Nov 2026 after passing its declared
    holdout test against D; docs/plan.md, Phase 3b-3): judged once, at the first report with at least 600 graded
    domestic matches across at least 12 calendar weeks, D_pow2 is rolled back if its log loss on AH all lines is worse
    than D's with the week-resampled 95% interval entirely above zero. That report saves the verdict
@@ -42,6 +31,10 @@ Four checks, shown at the top of the weekly performance reports (performance_tra
    comparison (as the holdout left out the fixtures whose power grid could not be fitted) and counted; the report
    also counts every fallback in the D_pow2 runs' correction-monitoring records (cagey_fallbacks).
 
+The repeated check of the domestic models against v4 and the per-competition CE3n warning were removed on 22 Dec 2026
+(docs/plan.md Decisions, "Reviews judged once"): checked again at every report, they fired by chance far more often than
+their 95% intervals suggest. Setting a scope to "v4" in research_config.json still works.
+
 Reads frozen forecasts and verified results only; no odds reach a research probability (the offers only say
 which lines are scored).
 """
@@ -54,17 +47,11 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-VERSION = 'research-v5-v6-monitoring-v1'
-MIN_MATCHES = 150
-MIN_WEEKS = 3
+VERSION = 'research-v5-v6-monitoring-v2'
 MONITOR_LEAGUES = ('Eredivisie', 'Primeira Liga', 'Super Lig', 'Süper Lig')
 TRIGGERED = 'ROLLBACK TRIGGERED'
 HOME_MARKETS = ('Home win', 'Double Chance 1X')
 TOLERANCE = 1e-12
-V5_NAME = 'research v5 (C6, C6S2 and A2 together)'  # the domestic models scored under the name v5 (version_grids)
-CE3N_MIN_MATCHES = 150  # graded European matches
-CE3N_MIN_WEEKS = 3
-CE3N_WARNING = 'CE3n COMPETITION WARNING'
 CAGEY_MIN_MATCHES = 600  # graded domestic matches: D_pow2's one review (Paul, 22 Dec 2026)
 CAGEY_MIN_WEEKS = 12
 CAGEY_REVIEW_FILE = 'cagey_dpow2_review.json'  # in performance/: the review's verdict, written once
@@ -101,45 +88,6 @@ def latest_v5_forecasts(archived, records, versions=None):
             if identity not in latest or generated > latest[identity][0]:
                 latest[identity] = (generated, frozen, research, final)
     return latest
-
-
-def version_grids(research):
-    """(v5 grid, v4 grid) from a v5 forecast's frozen goal rates and C6 fit. Raises if the rebuilt grids don't
-    reproduce the frozen v5 and shadow-v4 margin distributions. A forecast frozen under the research view "C6S2"
-    with a usable blend (C6S2 everywhere, 9 Dec 2026) is scored as the live research reads it: v5's grid is C6S2's
-    blended grid (research_no_loss_live.view_grid), checked against the block; with an A2 block (15 Dec 2026), A2's."""
-    from asian_handicap import margins
-    from research_low_score_sharpen import live_grid
-    from team_research import research_grid
-    rates = [float(v) for v in research['goal_rates']]
-    grids = {'v5': live_grid(rates, research['c6_fit']), 'v4': research_grid(rates)}
-    for name, frozen in (('v5', research.get('margin_distribution')),
-                         ('v4', (research.get('shadow_v4') or {}).get('margin_distribution'))):
-        rebuilt = json.loads(margins(grids[name]))
-        if not frozen or set(frozen) != set(rebuilt) or max(abs(frozen[k] - rebuilt[k]) for k in frozen) > TOLERANCE:
-            raise ValueError(f'{name} grid does not reproduce the frozen research')
-    import research_no_loss_live as nll
-    view = nll.view_grid(research)
-    if view is not None:
-        frozen, rebuilt = nll.view_block(research)['margin_distribution'], json.loads(margins(view))
-        if set(frozen) != set(rebuilt) or max(abs(frozen[k] - rebuilt[k]) for k in frozen) > TOLERANCE:
-            raise ValueError('The research view grid does not reproduce the frozen research')
-        grids['v5'] = view
-    return grids['v5'], grids['v4']
-
-
-def scored_model(research) -> str:
-    """The domestic research model whose grid version_grids scores for a v5 forecast: C6, C6S2 or A2."""
-    import research_no_loss_live as nll
-    model = nll.view_model(nll.view_block(research))
-    return model if model in nll.PRICED_MODELS else 'C6'
-
-
-def models_text(models) -> str:
-    """"200 made by C6, 91 by C6S2, 79 by A2" from {model: graded matches}, in release order; '' when not recorded."""
-    order = {'C6': 0, 'C6S2': 1, 'A2': 2}
-    parts = [f'{n} by {name}' for name, n in sorted((models or {}).items(), key=lambda kv: (order.get(kv[0], 9), kv[0]))]
-    return ', '.join(parts)
 
 
 def ce3n_grids(research):
@@ -186,23 +134,34 @@ def _scored(archived, records, root, clock, versions, grids, names):
     return out, used, coverage
 
 
-def _trigger(out, names, min_matches, min_weeks):
-    """Matches, weeks, eligibility and (first minus second) log loss with its interval; triggered when eligible
-    and the interval is entirely above zero (the first, the released version, worse)."""
+def _compare(out, names) -> dict:
+    """Matches, weeks and (first minus second) log loss on AH all lines, with its week-resampled interval and its standard
+    error (whole weeks the unit): positive means the first, the released version, is worse."""
     import evaluation_harness as eh
+    from one_time_reviews import standard_error
     scores = eh.match_scores(out)
     scores = scores.loc[scores['group'].eq('Asian handicap')] if len(scores) else scores
     matches = int(scores['fixture_key'].nunique()) if len(scores) else 0
-    weeks = int(scores['week'].nunique()) if len(scores) else 0
     # paired(baseline=first, candidate=second) is first minus second: positive = the released version worse.
     difference = eh.paired(scores, *names) if matches else None
-    eligible = matches >= min_matches and weeks >= min_weeks
-    interval = (difference or {}).get('interval_95')
+    error = None
+    if difference:
+        table = scores.pivot_table(index=['fixture_key', 'week'], columns='candidate', values='log_loss')
+        gap = (table[names[0]] - table[names[1]]).dropna().reset_index(name='gap')
+        error = standard_error(gap['gap'], gap['week'])
     means = scores.groupby('candidate').log_loss.mean().to_dict() if len(scores) else {}
-    return {'matches': matches, 'weeks': weeks, 'eligible': eligible,
-            'triggered': bool(eligible and interval and interval[0] > 0),
-            'difference': None if not difference else difference['mean_gain'], 'interval_95': interval,
+    return {'matches': matches, 'weeks': int(scores['week'].nunique()) if len(scores) else 0,
+            'difference': None if not difference else difference['mean_gain'],
+            'interval_95': (difference or {}).get('interval_95'), 'standard_error': error,
             'log_loss': {k: float(v) for k, v in means.items()}}
+
+
+def _trigger(out, names, min_matches, min_weeks):
+    """_compare with its eligibility; triggered when eligible and the interval is entirely above zero (the first, the
+    released version, worse)."""
+    found = _compare(out, names)
+    eligible, interval = found['matches'] >= min_matches and found['weeks'] >= min_weeks, found['interval_95']
+    return {**found, 'eligible': eligible, 'triggered': bool(eligible and interval and interval[0] > 0)}
 
 
 def _calibration(used) -> dict:
@@ -231,76 +190,24 @@ def _calibration(used) -> dict:
 CE3N_COMPETITIONS = {'UCL': 'UEFA Champions League', 'UEL': 'UEFA Europa League'}
 
 
-def ce3n_rollback_check(archived, records, root, clock=None) -> dict:
-    """Research v6's rollback trigger: CE3n against CE on graded European matches, pooled (module docstring, check
-    3), with the calibration slopes of both (check 4); and the same per competition (UCL, UEL), with a warning when
-    one competition's interval is entirely above zero (CE3n worse) before the pooled trigger is eligible."""
+def ce3n_check(archived, records, root, clock=None) -> dict:
+    """CE3n against CE on graded European matches, pooled and per competition (module docstring, check 2), with the
+    calibration slopes of both (check 3). Figures only: one_time_reviews.py judges them once, after the season."""
     from team_research import CE3N_VERSIONS
     out, used, coverage = _scored(archived, records, root, clock, CE3N_VERSIONS, ce3n_grids, ('CE3n', 'CE'))
-    result = _trigger(out, ('CE3n', 'CE'), CE3N_MIN_MATCHES, CE3N_MIN_WEEKS)
-    by_competition = {}
-    for code, league in CE3N_COMPETITIONS.items():
-        part = _trigger([r for r in out if r.get('league') == league], ('CE3n', 'CE'), CE3N_MIN_MATCHES, CE3N_MIN_WEEKS)
-        interval = part['interval_95']
-        by_competition[code] = {
-            'matches': part['matches'], 'weeks': part['weeks'], 'ce3n_minus_ce_log_loss': part['difference'],
-            'interval_95': interval,
-            'warning': bool(interval and interval[0] > 0 and not result['eligible']),
-            'calibration': _calibration({k: v for k, v in used.items() if v[0].get('league') == league})}
-    return {'rule': (f'After at least {CE3N_MIN_MATCHES} graded European matches across at least {CE3N_MIN_WEEKS} '
-                     "weeks, roll back research v6 (CE3n, UCL/UEL) if CE3n's research log loss on AH all lines minus "
-                     "CE's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval "
-                     'entirely above zero (pooled over UCL and UEL). Rolling back is setting research_config.json '
-                     'live.european to "v4". Per competition: reported, and a warning (not a rollback) when one '
-                     "competition's interval is entirely above zero before the pooled trigger is eligible."),
-            'matches': result['matches'], 'weeks': result['weeks'], 'eligible': result['eligible'],
-            'triggered': result['triggered'], 'ce3n_minus_ce_log_loss': result['difference'],
-            'interval_95': result['interval_95'], 'log_loss': result['log_loss'],
-            'calibration': _calibration(used), 'by_competition': by_competition,
+
+    def figures(rows, forecasts):
+        found = _compare(rows, ('CE3n', 'CE'))
+        return {'matches': found['matches'], 'weeks': found['weeks'], 'ce3n_minus_ce_log_loss': found['difference'],
+                'interval_95': found['interval_95'], 'standard_error': found['standard_error'],
+                'log_loss': found['log_loss'], 'calibration': _calibration(forecasts)}
+    return {'rule': ("Figures only until the season ends. Judged once, in the first report after the last final (June 2027), "
+                     'on every graded match: see "One-time reviews" in the weekly price-edge report.'),
+            **figures(out, used),
+            'by_competition': {code: figures([r for r in out if r.get('league') == league],
+                                             {k: v for k, v in used.items() if v[0].get('league') == league})
+                               for code, league in CE3N_COMPETITIONS.items()},
             'coverage': dict(sorted(coverage.items()))}
-
-
-def rollback_check(archived, records, root, clock=None) -> dict:
-    """The correctness rollback trigger for v5 against v4 (module docstring)."""
-    import evaluation_harness as eh
-    from team_research import utc
-    coverage = Counter()
-    usable = eh.usable_results(records, root, coverage, clock)
-    out, models = [], Counter()
-    for identity, (generated, row, research, final) in sorted(latest_v5_forecasts(archived, usable).items()):
-        kickoff = utc(final.get('kickoff_utc')) if 'kickoff_utc' in final else utc(row.get('kickoff_utc'))
-        offers = [o for o in eh.scoped_offers(row, kickoff, generated, coverage) if o['group'] == 'Asian handicap']
-        if not offers:
-            coverage['no_in_scope_ah_offer'] += 1
-            continue
-        try:
-            v5, v4 = version_grids(research)
-        except (ValueError, TypeError, KeyError) as exc:
-            coverage['not_replayed:' + str(exc)[:60]] += 1
-            continue
-        date = pd.Timestamp(str(row['kickoff_utc'])[:10])
-        ident = {'league': row.get('league'), 'date': date.date().isoformat(), 'week': _week(date),
-                 'fixture_key': ':'.join(identity), 'phase': 'live', 'market_book': 'pinnacle'}
-        out.extend(eh.score_offers(ident, {'v5': v5, 'v4': v4}, offers, final['home_goals'], final['away_goals']))
-        coverage['matches_scored'] += 1
-        models[scored_model(research)] += 1
-    scores = eh.match_scores(out)
-    scores = scores.loc[scores['group'].eq('Asian handicap')] if len(scores) else scores
-    matches = int(scores['fixture_key'].nunique()) if len(scores) else 0
-    weeks = int(scores['week'].nunique()) if len(scores) else 0
-    # paired(baseline=v5, candidate=v4) is v5 minus v4: positive = v5 worse.
-    difference = eh.paired(scores, 'v5', 'v4') if matches else None
-    eligible = matches >= MIN_MATCHES and weeks >= MIN_WEEKS
-    interval = (difference or {}).get('interval_95')
-    triggered = bool(eligible and interval and interval[0] > 0)
-    means = scores.groupby('candidate').log_loss.mean().to_dict() if len(scores) else {}
-    return {'rule': (f'After at least {MIN_MATCHES} graded matches across at least {MIN_WEEKS} weeks, roll back '
-                     'research v5 if its research log loss on AH all lines minus v4\'s, on the same frozen inputs, '
-                     'matches and offers, has a week-resampled 95% interval entirely above zero.'),
-            'matches': matches, 'weeks': weeks, 'eligible': eligible, 'triggered': triggered,
-            'v5_minus_v4_log_loss': None if not difference else difference['mean_gain'],
-            'interval_95': interval, 'log_loss': {k: float(v) for k, v in means.items()},
-            'models': dict(sorted(models.items())), 'coverage': dict(sorted(coverage.items()))}
 
 
 def is_home_pick(row) -> bool:
@@ -412,9 +319,8 @@ def ucl_check_markdown(check) -> list[str]:
 
 
 def review(root, archived, records, clock=None) -> dict:
-    return {'version': VERSION, 'rollback': rollback_check(archived, records, root, clock),
-            'home_favourites': home_favourites(archived, records, root, clock),
-            'ce3n': ce3n_rollback_check(archived, records, root, clock),
+    return {'version': VERSION, 'home_favourites': home_favourites(archived, records, root, clock),
+            'ce3n': ce3n_check(archived, records, root, clock),
             'ucl_live_check': ucl_live_check(root, archived),
             'cagey': cagey_rollback_check(archived, records, root, clock)}
 
@@ -424,22 +330,10 @@ def _pct(value):
 
 
 def banner(check) -> list[str]:
-    """The trigger banners (each a line and a blank line) that open the report when a rollback fires."""
+    """The banner (a line and a blank line) that opens the report when the cagey correction's one review fired."""
     if not check:
         return []
     lines = []
-    rollback = check['rollback']
-    if rollback['triggered']:
-        lines += [f'> **{TRIGGERED}**: {V5_NAME} has a worse research log loss than v4 on AH all lines '
-                  f'over {rollback["matches"]} graded matches and {rollback["weeks"]} weeks, with the 95% interval '
-                  'entirely above zero. Roll back by setting research_config.json live.domestic to "v4" (Paul decides): new '
-                  'forecasts then use v4; v5 forecasts keep their numbers and still replay exactly.', '']
-    ce3n = check.get('ce3n') or {}
-    if ce3n.get('triggered'):
-        lines += [f'> **{TRIGGERED}**: research v6 (CE3n, UCL/UEL) has a worse research log loss than CE on AH all '
-                  f'lines over {ce3n["matches"]} graded European matches and {ce3n["weeks"]} weeks, with the 95% '
-                  'interval entirely above zero. Roll back by setting research_config.json live.european to "v4" (Paul '
-                  'decides): new UCL/UEL forecasts then use v4; v6 forecasts keep their numbers and still replay exactly.', '']
     cagey = check.get('cagey') or {}
     if cagey.get('triggered'):  # only by its one review; the review's own figures
         judged = cagey['review']
@@ -449,13 +343,6 @@ def banner(check) -> list[str]:
                   'cagey_correction_config.json '
                   'cagey_correction_live.domestic to "D" (Paul decides): new runs then use D everywhere; D_pow2 runs '
                   'keep their numbers and still replay exactly.', '']
-    for code, part in sorted((ce3n.get('by_competition') or {}).items()):
-        if part.get('warning'):
-            low, high = part['interval_95']
-            lines += [f'> **{CE3N_WARNING} ({code})**: CE3n has a worse research log loss than CE on AH all lines over '
-                      f"{part['matches']} graded {code} matches and {part['weeks']} weeks (CE3n − CE {low:+.5f} to "
-                      f'{high:+.5f}, entirely above zero), before the pooled rollback trigger is eligible. A warning, '
-                      'not a rollback: review it with the pooled check below.', '']
     return lines
 
 
@@ -467,16 +354,14 @@ def ce3n_markdown(ce3n) -> list[str]:
     if not ce3n:
         return []
     diff, interval = ce3n['ce3n_minus_ce_log_loss'], ce3n['interval_95']
-    status = (TRIGGERED if ce3n['triggered'] else 'not triggered' if ce3n['eligible']
-              else f'not yet eligible (needs {CE3N_MIN_MATCHES} matches and {CE3N_MIN_WEEKS} weeks)')
     cal = ce3n['calibration']
-    lines = ['## Research v6 (CE3n, UCL/UEL) rollback check', '',
+    lines = ['## Research v6 (CE3n, UCL/UEL) against CE', '',
              "Released on 14 Nov 2026 without holdout proof (Paul's exception; not proven on the European holdout). "
              'European rows stay flagged "unvalidated view". ' + ce3n['rule'], '',
-             '| Graded European matches | Weeks | CE3n − CE log loss (AH all) | 95% interval | Status |',
-             '|---|---|---|---|---|',
+             '| Graded European matches | Weeks | CE3n − CE log loss (AH all) | 95% interval |',
+             '|---|---|---|---|',
              f"| {ce3n['matches']} | {ce3n['weeks']} | {'—' if diff is None else f'{diff:+.5f}'} | "
-             f"{'—' if not interval else f'{interval[0]:+.5f} to {interval[1]:+.5f}'} | {status} |", '',
+             f"{'—' if not interval else f'{interval[0]:+.5f} to {interval[1]:+.5f}'} |", '',
              f"Calibration on {cal['graded_matches']} graded European matches ({cal['domestic_used']} with domestic "
              'form for both teams); logistic slopes, 1 = calibrated, below 1 too sharp. Reported, not a trigger.', '',
              '| | Home slope | Away slope |', '|---|---|---|']
@@ -486,42 +371,27 @@ def ce3n_markdown(ce3n) -> list[str]:
     lines.append('')
     parts = ce3n.get('by_competition') or {}
     if parts:
-        lines += ['By competition (reported; a competition whose interval is entirely above zero before the pooled '
-                  'trigger is eligible gets a warning, not a rollback):', '',
+        lines += ['By competition:', '',
                   '| Competition | Graded matches | Weeks | CE3n − CE log loss (AH all) | 95% interval | '
-                  'CE3n home / away slope | CE home / away slope | Warning |',
-                  '|---|---|---|---|---|---|---|---|']
+                  'CE3n home / away slope | CE home / away slope |',
+                  '|---|---|---|---|---|---|---|']
         for code, part in sorted(parts.items()):
             d, i, sl = part['ce3n_minus_ce_log_loss'], part['interval_95'], part['calibration']['slopes']
             lines.append(f"| {code} | {part['matches']} | {part['weeks']} | {'—' if d is None else f'{d:+.5f}'} | "
                          f"{'—' if not i else f'{i[0]:+.5f} to {i[1]:+.5f}'} | "
                          f"{_slope(sl['CE3n'].get('home'))} / {_slope(sl['CE3n'].get('away'))} | "
-                         f"{_slope(sl['CE'].get('home'))} / {_slope(sl['CE'].get('away'))} | "
-                         f"{'yes' if part['warning'] else 'no'} |")
+                         f"{_slope(sl['CE'].get('home'))} / {_slope(sl['CE'].get('away'))} |")
         lines.append('')
     return lines
 
 
 def markdown(check) -> list[str]:
-    """The report section; it opens with the trigger banners (banner()) when a rollback fires."""
+    """The report section; it opens with the banner (banner()) when the cagey correction's review fired."""
     if not check:
         return []
-    rollback, fav = check['rollback'], check['home_favourites']
+    fav = check['home_favourites']
     lines = banner(check)
-    diff, interval = rollback['v5_minus_v4_log_loss'], rollback['interval_95']
-    status = (TRIGGERED if rollback['triggered'] else 'not triggered' if rollback['eligible']
-              else f'not yet eligible (needs {MIN_MATCHES} matches and {MIN_WEEKS} weeks)')
-    models = models_text(rollback.get('models'))
-    lines += ['## Research v5 (C6, C6S2 and A2 together) against v4: rollback check', '',
-              'v5 is every domestic research model since 14 Nov 2026: C6, C6S2 from 9 Dec 2026 and A2 from 15 Dec 2026. '
-              'Each match is scored with the model that made its forecast'
-              + (f' ({models})' if models else '') + ', so the figure judges none of them alone. C6 was released '
-              'without holdout proof (Paul\'s exception). ' + rollback['rule'], '',
-              '| Graded matches | Weeks | v5 − v4 log loss (AH all) | 95% interval | Status |',
-              '|---|---|---|---|---|',
-              f"| {rollback['matches']} | {rollback['weeks']} | {'—' if diff is None else f'{diff:+.5f}'} | "
-              f"{'—' if not interval else f'{interval[0]:+.5f} to {interval[1]:+.5f}'} | {status} |", '',
-              '## Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2)', '',
+    lines += ['## Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2)', '',
               'C6 was too confident on these leagues\' home sides in the holdout (home slope 0.79). Value-shortlist '
               'picks backing the home side when the domestic research (C6, C6S2 or A2, named v5) makes it favourite; '
               'latest pre-kickoff pick per match.', '',
@@ -539,7 +409,7 @@ def markdown(check) -> list[str]:
 
 
 # ---------------------------------------------------------------------------------------------------------------
-# Check 5: the cagey tier's correction, D_pow2 against D (released 17 Nov 2026 after its holdout test; plan 3b-3),
+# Check 4: the cagey tier's correction, D_pow2 against D (released 17 Nov 2026 after its holdout test; plan 3b-3),
 # judged once (Paul, 22 Dec 2026)
 # ---------------------------------------------------------------------------------------------------------------
 
@@ -661,7 +531,7 @@ def _verified(context, shortlist_rows):
 
 
 def cagey_review(root, result, clock=None) -> dict | None:
-    """D_pow2's one review (module docstring, check 5): the verdict an earlier report saved; or, in the first report
+    """D_pow2's one review (module docstring, check 4): the verdict an earlier report saved; or, in the first report
     with enough matches and weeks, a new one from `result` (_trigger), which performance_tracking.report saves; or None."""
     from team_research import utc
     saved = Path(root) / 'performance' / CAGEY_REVIEW_FILE
@@ -677,7 +547,7 @@ def cagey_review(root, result, clock=None) -> dict | None:
 
 
 def cagey_rollback_check(archived, records, root, clock=None) -> dict:
-    """The cagey correction's one review (module docstring, check 5): D_pow2 against D on graded domestic matches, AH
+    """The cagey correction's one review (module docstring, check 4): D_pow2 against D on graded domestic matches, AH
     all lines, each replayed from the run's frozen quotes. `triggered` only when the review says to roll back."""
     import evaluation_harness as eh
     import performance_tracking as pt
