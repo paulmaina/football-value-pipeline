@@ -224,6 +224,36 @@ class TableTest(unittest.TestCase):
         with patch.object(rm, 'CAGEY_MIN_MATCHES', 700):
             self.assertIn('315 of 700', self.table()['Goal-margin correction, one review']['Progress'])
 
+    def test_a_young_alarm_uses_its_lists_pace_over_the_last_four_weeks(self):
+        """Paul, 23 Dec 2026: the master's first check read 23 February from one day and 2 picks."""
+        def date(name, since, recent, counted=2, need=100):
+            alarm = {'on': None, 'graded_picks': counted, 'next_check': need, 'lost': 0, 'predicted_lost': .4, 'fires_at': 29,
+                     'count_from_utc': f'{since}T00:00:00+00:00', **({} if recent is None else {'recent_picks': recent})}
+            price = {'name': 'Value list', 'count_from_utc': f'{since}T00:00:00+00:00', 'picks': counted, 'weeks': 1,
+                     'mean': 0.0, 'next_check': need, 'last_check': None, 'recent_picks': recent}
+            table = self.table(edge={'reviewed_at_utc': CLOCK, 'lost_pick_alarms': {'alarms': {'master': alarm}},
+                                     'price_alarm': {'lists': {'value': price}}})
+            return table[name]['Expected']
+        for name in ('Lost picks, master', 'Prices taken, value list'):
+            # 98 picks to go at 280 in 28 days: 9.8 days from 22 Dec 12:00
+            self.assertEqual(date(name, '2026-12-21', 280), 'next check about 1 Jan 2027')
+            self.assertEqual(date(name, '2026-12-21', 0), 'next check: too early to say')
+            self.assertEqual(date(name, '2026-12-21', None), 'next check: too early to say')  # an older review's figures
+            # Two weeks in, its own pace: 60 picks in 14.5 days, whatever the four weeks held.
+            self.assertEqual(date(name, '2026-12-08' if 'master' in name else '2026-12-08', 280, 60), 'next check about 1 Jan 2027')
+            self.assertEqual(date(name, '2026-12-08', 1000, 60), 'next check about 1 Jan 2027')
+            self.assertEqual(date(name, '2026-12-09', 1000, 60), 'next check about 23 Dec 2026')
+
+    def test_the_front_pages_dates(self):
+        table = self.table()
+        dates = {name: r['date'] and r['date'].date().isoformat() for name, r in table.items()}
+        self.assertEqual(dates['Prices taken, value list'], '2027-01-02')
+        self.assertEqual(dates['European research model'], '2027-06-08')
+        self.assertIsNone(dates['Goal-margin correction, against none'])  # judged with another review
+        self.assertIsNone(dates['Lost picks, cagey list'])                # firing: in the block above
+        self.assertEqual((table['Lost picks, master']['counted'], table['Championship']['counted']),
+                         ('40 of 100 graded picks', '51 of 200 graded master picks, 2 of 12 weeks'))
+
     def test_expected_date_waits_for_the_slowest_count(self):
         now = datetime(2026, 12, 21, tzinfo=timezone.utc)
         day = lambda *counts: tt.expected(counts, '2026-12-11', now)
@@ -239,18 +269,22 @@ class TableTest(unittest.TestCase):
 
 
 class ReportsTest(unittest.TestCase):
-    def test_the_table_leads_the_front_page_and_the_newest_week_once(self):
+    def test_the_table_leads_the_full_report_and_follows_the_blocks_in_the_newest_week_once(self):
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp) / 'performance'
             (folder / 'weekly').mkdir(parents=True)
-            for name in ('README.md', 'weekly/2026-W51.md', 'weekly/2026-W52.md'):
+            for name in ('full_report.md', 'weekly/2026-W51.md', 'weekly/2026-W52.md'):
                 (folder / name).write_text('> **BANNER**\n\n# Title\n\nintro\n\n## First\n\ntext\n', encoding='utf-8')
             tt.add_to_reports(Path(tmp))
             tt.add_to_reports(Path(tmp))  # a second run replaces it
-            old, new, front = ((folder / n).read_text(encoding='utf-8')
-                               for n in ('weekly/2026-W51.md', 'weekly/2026-W52.md', 'README.md'))
+            old, new, full, front = ((folder / n).read_text(encoding='utf-8') for n in
+                                     ('weekly/2026-W51.md', 'weekly/2026-W52.md', 'full_report.md', 'README.md'))
         self.assertNotIn(tt.HEADING, old)
-        for text in (new, front):
+        self.assertNotIn(tt.HEADING, front)
+        self.assertLess(new.index('## Master and Lucky_Picks'), new.index(tt.HEADING))
+        self.assertIn('**Nothing is firing or due now.** Nothing switches by itself', full)
+        self.assertNotIn('Nothing is firing or due now', new)  # the block above the table says it
+        for text in (new, full):
             self.assertEqual(text.count(tt.HEADING), 1)
             self.assertLess(text.index('intro'), text.index(tt.HEADING))
             self.assertLess(text.index(tt.HEADING), text.index('## First'))

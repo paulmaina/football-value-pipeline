@@ -273,8 +273,11 @@ fresh `main`:
    `price_edge_tagged_candidates.csv`,
    `cagey_tier_shortlist.csv` and `cagey_correction_monitoring.csv`.
 4. **Review**: `performance_tracking.py review` grades results and refreshes:
-   - performance tracking. The dashboard
-     (`performance/README.md`), the weekly files and the price-edge report
+   - the front page (`performance/README.md`): lost against predicted for the
+     master and Lucky_Picks, the Lucky trebles, anything firing and what is due
+     next, on one screen (`front_page.py`);
+   - performance tracking. The full report
+     (`performance/full_report.md`), the weekly files and the price-edge report
      lead with closing-line value (`clv_report.py`) and give returns second,
      per pick and with one row per fixture, a match's picks averaged
      (`performance/fixture_grades.csv`);

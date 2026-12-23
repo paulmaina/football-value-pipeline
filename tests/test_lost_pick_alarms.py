@@ -371,23 +371,32 @@ class InTheReview(unittest.TestCase):
         text = pet.report({**summary, **price})
         self.assertLess(text.index(lpa.HEADING), text.index('## Other alerts\n\n> **PRICE ALARM: Value list**'))
 
-    def test_the_newest_weekly_file_opens_with_it_once(self):
+    def test_the_newest_weekly_file_opens_with_the_front_pages_blocks_once(self):
+        import front_page as fp
         import trigger_table as tt
         desk = Desk(self)
-        desk.review(T0 + DAY)
+        desk.review(T0 + 30 * DAY, cagey=picks(500, 200))      # the cagey alarm is on
         folder = desk.root / 'performance'
         (folder / 'weekly').mkdir()
         (folder / 'price_edge_v27').mkdir()
         (folder / 'price_edge_v27' / 'summary.json').write_text(json.dumps({lpa.KEY: desk.info}), encoding='utf-8')
-        for name in ('README.md', 'weekly/2026-W51.md', 'weekly/2026-W52.md'):
+        for name in ('full_report.md', 'weekly/2026-W51.md', 'weekly/2026-W52.md'):
             (folder / name).write_text('# Title\n\nintro\n\n## First\n\ntext\n', encoding='utf-8')
         tt.add_to_reports(desk.root)
         once = (folder / 'weekly/2026-W52.md').read_text(encoding='utf-8')
         tt.add_to_reports(desk.root)
         self.assertEqual((folder / 'weekly/2026-W52.md').read_text(encoding='utf-8'), once)
-        self.assertEqual(re.findall('^## .*', once, re.M), [lpa.HEADING, tt.HEADING, '## First'])
-        self.assertNotIn(lpa.HEADING, (folder / 'weekly/2026-W51.md').read_text(encoding='utf-8'))
-        self.assertIn('Lost picks, master', (folder / 'README.md').read_text(encoding='utf-8'))
+        self.assertEqual(re.findall('^## .*', once, re.M), [f'## {fp.TITLE}', tt.HEADING, '## First'])
+        self.assertEqual(re.findall('^### .*', once, re.M), [f'### {h}' for h in fp.HEADINGS])
+        self.assertNotIn(fp.TITLE, (folder / 'weekly/2026-W51.md').read_text(encoding='utf-8'))
+        front, full = ((folder / name).read_text(encoding='utf-8') for name in ('README.md', 'full_report.md'))
+        self.assertIn('Lost picks, master', full)
+        # The steps in full are in the weekly file; the front page links it.
+        steps = '\n'.join(f'> {i}. {step}' for i, step in enumerate(lpa.steps('cagey', desk.info['alarms']['cagey']['on']), 1))
+        self.assertIn(steps, once)
+        self.assertNotIn(steps, front)
+        self.assertIn('- **Lost picks, cagey list: FIRING.** 200 of 500 picks lost', front)
+        self.assertIn('The steps: [this week](weekly/2026-W52.md).', front)
 
     def test_the_clear_choice_reaches_the_review(self):
         import performance_tracking as pt
@@ -417,8 +426,8 @@ class InTheReview(unittest.TestCase):
                          [node.module] if isinstance(node, ast.ImportFrom) else [])
                 if 'lost_pick_alarms' in names:
                     readers.add(path.stem)
-        self.assertEqual(readers, {'lost_pick_email', 'performance_report_layout', 'performance_tracking', 'price_edge_tracking',
-                                   'publish_performance', 'trigger_table'})
+        self.assertEqual(readers, {'front_page', 'lost_pick_email', 'performance_report_layout', 'performance_tracking',
+                                   'price_alarm', 'price_edge_tracking', 'publish_performance', 'trigger_table'})
 
 
 class OnTheDashboard(unittest.TestCase):
@@ -434,35 +443,39 @@ class OnTheDashboard(unittest.TestCase):
                 warnings.simplefilter('ignore')
                 return xb, xb.read_workbook(layout.write(root, Path(tmp) / 'report.xlsx', {}))
 
-    def test_the_three_alarms_are_at_the_top(self):
+    def test_the_two_lists_you_bet_are_at_the_top(self):
+        import front_page as fp
         desk = Desk(self)
         desk.review(T0 + DAY, master=picks(30, 7))
         xb, book = self.book(desk.info)
         cells = book['cells']['Dashboard']
-        self.assertEqual(cells['A5'], 'Lost picks against predicted')
-        self.assertTrue(cells['A6'].startswith('No alarm is on.'))
-        self.assertEqual([cells[f'{c}7'] for c in 'ABCDFGH'], list(lpa.COLUMNS))
-        self.assertEqual([cells[f'{c}8'] for c in 'ABCDFGH'],
-                         ['Master', '30 of 100', '7', '6.0', 'about 29 lost', 'at 100 picks, 70 to go', 'quiet, no check yet'])
-        self.assertEqual([cells[f'A{r}'] for r in (9, 10)], ['Lucky_Picks', 'Cagey list'])
-        self.assertEqual((cells['A12'], cells['F12']), ('Master', 'Lucky_Picks'))      # the panels moved down
+        self.assertEqual(cells['A5'], fp.LOST)
+        self.assertEqual([cells[f'{c}6'] for c in 'ABCDFGH'], list(fp.LOST_COLUMNS))
+        z = lpa.value(lpa.BY_KEY['master'], 7, 6.0, 30 * .16)
+        self.assertEqual([cells[f'{c}7'] for c in 'ABCDFG'], ['Master', 30, 7, '6.0', f'{z:+.2f}', '2.40'])
+        self.assertTrue(cells['H7'].startswith('at 100 picks, about '))
+        self.assertEqual(cells['H8'], 'at 50 picks, too early to say when')           # Lucky_Picks has no pick at all here
+        self.assertEqual(cells['A8'], 'Lucky_Picks')
+        self.assertTrue(cells['A9'].startswith('Counting since 22 Dec 2026.'))
+        self.assertNotIn('Cagey list', [cells.get(f'A{r}') for r in range(5, 12)])     # on the Reviews sheet
         self.assertIsNotNone(xb.named_value(book, 'master_graded'))
 
     def test_a_firing_alarm_brings_its_steps(self):
         desk = Desk(self)
         desk.review(T0 + 30 * DAY, lucky=picks(50, 30))
-        _, book = self.book(desk.info)
+        xb, book = self.book(desk.info)
         cells = book['cells']['Dashboard']
-        self.assertTrue(cells['A6'].startswith('Alarm on: Lucky_Picks.'))
-        self.assertEqual(cells['H9'], 'ALARM ON since 21 Jan 2027')
-        self.assertTrue(cells['A11'].startswith('Lucky_Picks: 30 of 50 picks lost, where the ratings predicted 10.0.'))
-        self.assertEqual([cells[f'A{r}'][:2] for r in range(12, 16)], ['1.', '2.', '3.', '4.'])
-        self.assertEqual(cells['A17'], 'Master')
+        on = desk.info['alarms']['lucky']['on']
+        self.assertEqual([cells[f'{c}8'] for c in 'ABCDFGH'], ['Lucky_Picks', 50, 30, '10.0', f"{on['value']:+.2f}", '2.50',
+                                                              'none until you clear the alarm'])
+        self.assertTrue(xb.named_value(book, 'firing').startswith(
+            'Lost picks, Lucky_Picks: FIRING. 30 of 50 picks lost, where the ratings predicted 10.0.'))
+        at = int(re.search(r'(\d+)$', book['names']['firing']).group(1))
+        self.assertEqual([cells[f'A{r}'][:2] for r in range(at + 1, at + 5)], ['1.', '2.', '3.', '4.'])
 
     def test_an_unavailable_section_says_so(self):
-        _, book = self.book({'unavailable': 'ValueError: x'})
-        self.assertIn('nothing is watching the lost picks', book['cells']['Dashboard']['A6'])
-        self.assertEqual(book['cells']['Dashboard']['A8'], 'Master')
+        xb, book = self.book({'unavailable': 'ValueError: x'})
+        self.assertIn('nothing is watching the lost picks', xb.named_value(book, 'lost_picks'))
 
 
 if __name__ == '__main__':

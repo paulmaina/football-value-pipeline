@@ -38,6 +38,7 @@ def review(work: Path, clock: datetime, count: int, lost: int, generated: dateti
     _, state = lpa.review(root, {'master': rows, 'lucky': [], 'cagey': []}, [], clock, clear)
     for path, text in ((lpa.STATE, json.dumps(state, indent=2, sort_keys=True) + '\n'),
                        ('performance/README.md', clock.isoformat()),
+                       ('performance/full_report.md', clock.isoformat()),
                        ('readable/football_performance_report.xlsx', clock.isoformat())):
         (root / path).parent.mkdir(parents=True, exist_ok=True)
         (root / path).write_text(text, encoding='utf-8', newline='\n')

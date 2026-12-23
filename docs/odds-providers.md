@@ -368,7 +368,7 @@ and all 11 slots of 18 Dec and 16 of 19 Dec record: 870 minutes on 17 Dec, 1,440
 **Coverage.** Each recording run adds the windows closed by then to `line_history/coverage_log.jsonl` (one line per
 UTC day: window, expected hourly snapshots from the recorder's first run on, recorded, missing slots; a logged day is
 final; lines older than 90 days are dropped). LINE HISTORY COVERAGE LOW is raised in `performance/pipeline_health.json`
-(`line_history_coverage`, with a line in the performance README) and in the weekly report's "Price history" section
+(`line_history_coverage`, with a line in `performance/full_report.md`) and in the weekly report's "Price history" section
 when under 80% of the snapshots expected in the windows closed in the last 7 days were recorded
 (`line_history.coverage`, from the recorded files, `tracked.json` and the usage log, so a window no run reached counts
 as missed); no alarm when nothing was expected. Report only.

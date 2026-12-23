@@ -73,7 +73,7 @@ class PredictionRunTrackingTests(OfflineQuotePolicyTestCase):
             self.assertNotIn('Run Tracking',book['sheets'])
             self.assertIn('has not started yet',named_value(book,'tracking_start'))
             self.assertEqual(named_value(book,'master_graded'),0)
-            report=(root/'performance/README.md').read_text()
+            report=(root/'performance/full_report.md').read_text(encoding='utf-8')
             self.assertIn('Latest selections by prediction run',report)
             self.assertIn('First-prediction reference',report)
             self.assertIn('Generated UTC',(root/'performance/weekly/2026-W41.md').read_text())

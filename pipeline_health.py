@@ -406,7 +406,8 @@ def write_report(root, metrics, clock):
         'Closing odds: [report](closing_odds/report.md). Latest-selection comparison aligned with headline ROI, with a separate first-entry reference; official close and accepted execution are unverified.', '',
         'Daily observations: [health_history.json](health_history.json). Frozen forecast health: [pipeline_health.json](pipeline_health.json).', '',
         'Policy and gameweek results above show sample counts, ROI and calibration. Compare experiments on paired settled forecasts; small samples and changing cohorts cannot establish improvement. Historical missing experimental data is not backfilled.', '']
-    path = output/'README.md'
+    from front_page import REPORT
+    path = output/REPORT
     if path.exists():
         path.write_text(path.read_text(encoding='utf-8')+'\n'+'\n'.join(lines), encoding='utf-8')
     from performance_excel import add_health_sheet

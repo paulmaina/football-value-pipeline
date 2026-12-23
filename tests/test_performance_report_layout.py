@@ -84,10 +84,16 @@ def sections(book, sheet='Technical'):
     return out
 
 
-def cards(book, left, top):
-    """{caption: figure} of one list's eight cards; left 'A' (master) or 'F' (Lucky_Picks), top 8 (since the start)
-    or 14 (the last 7 days)."""
-    cells, first = book['cells']['Dashboard'], ord(left)
+def panel_row(book):
+    """The Dashboard row that names the two lists side by side, under the front page's four blocks."""
+    cells = book['cells']['Dashboard']
+    return next(r for r in range(1, 80) if (cells.get(f'A{r}'), cells.get(f'F{r}')) == ('Master', 'Lucky_Picks'))
+
+
+def cards(book, left, below):
+    """{caption: figure} of one list's eight cards; left 'A' (master) or 'F' (Lucky_Picks), 3 rows below the list names
+    (since the start) or 9 (the last 7 days)."""
+    cells, first, top = book['cells']['Dashboard'], ord(left), panel_row(book) + below
     return {cells[f'{chr(first + i % 4)}{top + 2 * (i // 4)}']: cells[f'{chr(first + i % 4)}{top + 1 + 2 * (i // 4)}']
             for i in range(8)}
 
@@ -155,9 +161,8 @@ class LayoutTests(ReportCase):
             self.assertIn('Tracking started on Mon 16 Nov 2026', self.book['cells'][sheet]['A2'], sheet)
 
     def test_dashboard_cards_side_by_side(self):
-        master, lucky = cards(self.book, 'A', 8), cards(self.book, 'F', 8)
-        cells = self.book['cells']['Dashboard']
-        self.assertEqual((cells['A5'], cells['F5']), ('Master', 'Lucky_Picks'))
+        master, lucky = cards(self.book, 'A', 3), cards(self.book, 'F', 3)
+        cells, verdict = self.book['cells']['Dashboard'], panel_row(self.book) + 1
         self.assertEqual((master['Graded picks'], lucky['Graded picks']), (5, 3))
         self.assertEqual(master['Won / refunded / lost'], '2 / 1 / 2')
         self.assertEqual(lucky['Won / refunded / lost'], '2 / 0 / 1')
@@ -169,13 +174,23 @@ class LayoutTests(ReportCase):
         self.assertAlmostEqual(master['Raw CLV (4 picks)'], 0.012)
         self.assertAlmostEqual(lucky['Raw CLV (2 picks)'], 0.005)
         self.assertEqual((master['Current run'], lucky['Current run']), ('1 win', '1 win'))
-        self.assertEqual(cells['A6'], 'Too early to judge (5 graded; needs about 150). 1 waiting for a result')
-        self.assertEqual(cells['F6'], 'Too early to judge (3 graded; needs about 150)')
+        self.assertEqual(cells[f'A{verdict}'], 'Too early to judge (5 graded; needs about 150). 1 waiting for a result')
+        self.assertEqual(cells[f'F{verdict}'], 'Too early to judge (3 graded; needs about 150)')
         self.assertEqual([self.named(f'{w}_graded') for w in data.LISTS], [5, 3])
         self.assertEqual([self.named(f'{w}_losses') for w in data.LISTS], [2, 1])
 
+    def test_the_dashboard_opens_with_the_front_pages_four_blocks(self):
+        import front_page
+        at = [row_of(self.book, 'Dashboard', heading) for heading in front_page.HEADINGS]
+        self.assertEqual(at, sorted(at))
+        self.assertEqual((at[0], at[-1] < panel_row(self.book)), (5, True))
+        # A review from before the alarms and the trebles says so and never shows an empty box.
+        self.assertEqual(self.named('lost_picks'), 'No figures in this review.')
+        self.assertEqual(self.named('firing'), 'Nothing.')
+        self.assertIn('Not worked out in this review, so nothing is watching: Lost picks, master, ', self.text('Dashboard'))
+
     def test_dashboard_last_7_days(self):
-        master, lucky = cards(self.book, 'A', 14), cards(self.book, 'F', 14)
+        master, lucky = cards(self.book, 'A', 9), cards(self.book, 'F', 9)
         self.assertEqual((master['Graded picks'], lucky['Graded picks']), (1, 1))
         self.assertAlmostEqual(master['Units won or lost'], 0.13)
         self.assertAlmostEqual(lucky['Units won or lost'], 0.40)
@@ -361,10 +376,10 @@ class EnoughPicksTests(ReportCase):
         self.assertEqual(rows[0]['Master: lost range'], f'{low:.1%} to {high:.1%}')
         self.assertRegex(rows[0]['Master: return range'], r'^-\d+\.\d% to \+\d+\.\d%$')
         self.assertEqual(rows[1]['Lucky_Picks: lost range'], layout.TOO_FEW)  # one graded pick
-        cells = self.book['cells']['Dashboard']
-        self.assertTrue(cells['A6'].startswith('No clear profit or loss yet: -23.4% per bet over 5 graded picks; likely '
-                                               'between '), cells['A6'])
-        self.assertTrue(cells['F6'].startswith('Too early to judge (3 graded; needs about 5)'))
+        cells, verdict = self.book['cells']['Dashboard'], panel_row(self.book) + 1
+        self.assertTrue(cells[f'A{verdict}'].startswith('No clear profit or loss yet: -23.4% per bet over 5 graded picks; '
+                                                        'likely between '), cells[f'A{verdict}'])
+        self.assertTrue(cells[f'F{verdict}'].startswith('Too early to judge (3 graded; needs about 5)'))
 
 
 class EmptyLossesTests(ReportCase):
@@ -392,12 +407,13 @@ class NotStartedTests(ReportCase):
                          'Tracking has not started yet. It begins with the first forecast run made after Sun 15 Nov 2026 '
                          '03:00 EAT. Earlier picks are not shown here.')
         for left in 'AF':
-            figures = cards(self.book, left, 8)
+            figures = cards(self.book, left, 3)
             self.assertEqual((figures['Graded picks'], figures['Won / refunded / lost'], figures['Current run']),
                              (0, '0 / 0 / 0', 'none yet'))
             for caption in ('No-loss rate', 'Predicted no-loss', 'Units won or lost', 'Return per bet', 'Raw CLV'):
                 self.assertEqual(figures[caption], xb.MISSING)
-        self.assertEqual(self.book['cells']['Dashboard']['A6'], 'Nothing to judge yet (no graded picks; needs about 150)')
+        self.assertEqual(self.book['cells']['Dashboard'][f'A{panel_row(self.book) + 1}'],
+                         'Nothing to judge yet (no graded picks; needs about 150)')
         self.assertEqual(table(self.book, 'Picks & Results')[1][0]['Kickoff (EAT)'],
                          'No picks yet: tracking has not started')
         self.assertEqual(table(self.book, 'Weekly')[1][0]['Week'], 'No graded weeks yet: tracking has not started')
@@ -838,9 +854,11 @@ class TreblesAndSkippedTests(ReportCase):
                       master)
 
     def test_the_dashboard_shows_the_trebles_and_the_earlier_set(self):
+        cells, at = self.book['cells']['Dashboard'], row_of(self.book, 'Dashboard', 'Lucky trebles') + 2
+        self.assertEqual([cells[f'{c}{at}'] for c in 'ABCDFG'], [1, 1, 0, '+2.38', '0', '40 to 41'])
         line = self.named('lucky_trebles')
-        self.assertTrue(line.startswith('Lucky trebles: 1 of 1 settled bet without a losing leg; +2.38 units'), line)
-        self.assertIn('1 more not settled', line)
+        self.assertIn('1 waiting for results.', line)
+        self.assertEqual(self.text('Dashboard').count('Bet by bet: the Weekly sheet.'), 1)  # said once, at the top
         self.assertIn('Sets drawn before the trebles, each as one multibet: 0 of 1 settled set without a losing leg',
                       line)
         self.assertNotIn('All of a Lucky set as one multibet', self.text('Dashboard'))
@@ -894,7 +912,9 @@ class TreblesAndSkippedTests(ReportCase):
 
 class BeforeAnyTrebleTests(ReportCase):
     def test_nothing_yet_is_said_plainly(self):
-        self.assertEqual(self.named('lucky_trebles'), 'Lucky trebles: no treble yet. Bet by bet: the Weekly sheet.')
+        self.assertEqual(self.named('lucky_trebles'),
+                         "No bet has settled yet. 1 unit per bet at the listed prices; a short set's last bet is a double or a "
+                         'single. Bet by bet: the Weekly sheet.')
         self.assertEqual(self.named('drifted_picks'),
                          'Since 22 Dec 2026 a price move against a pick no longer keeps it off a list. Master: '
                          'no pick since then yet. Lucky_Picks: no pick since then yet.')

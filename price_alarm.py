@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Iterable, List, Mapping, Optional, Sequence, Tuple
 
 from excel_book import parse_utc
+from lost_pick_alarms import PACE
 from one_time_reviews import first_enough, standard_error
 
 KEY = 'price_alarm'
@@ -86,6 +87,7 @@ def update(watched: Watched, saved: Mapping, items: Iterable[Mapping], clock: da
         checks.append(found)
         judged.append(found)
     return {'name': watched.name, 'count_from_utc': since.isoformat(), 'picks': len(picks),
+            'recent_picks': len(priced(items, watched.scoreboard, clock - PACE)),
             'weeks': len({i['week'] for i in picks}),
             'mean': round(math.fsum(i['raw_clv'] for i in picks) / len(picks), 6) if picks else None,
             'next_check': SIZES[len(judged)] if len(judged) < len(SIZES) else None,

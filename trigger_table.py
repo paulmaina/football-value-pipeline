@@ -5,8 +5,9 @@ and what Paul would change if it fired. Nothing here decides or switches anythin
 its own module has already written (price_edge_v27/summary.json, research_v5_monitoring.json, pipeline_health.json,
 the model activity log) and the thresholds from that module's own constants or config.
 
-Shown on the front page (performance/README.md) and in the newest weekly file, both before their first section
-(add_to_reports), and on the workbook's Reviews sheet (performance_report_layout.reviews_sheet).
+Shown in the full report (performance/full_report.md) and in the newest weekly file, both before their first section
+(add_to_reports), and on the workbook's Reviews sheet (performance_report_layout.reviews_sheet). The front page
+(front_page.py) takes what is firing and the next three dates from it.
 
 A new trigger must be registered in TRIGGERS: tests/test_trigger_table.py scans the code for every banner phrase
 (REVIEW, TRIGGERED, RECOMMENDED, WARNING, ... in capitals) and every fired-flag key (triggered, due, switch_back, ...)
@@ -29,6 +30,9 @@ COLUMNS = ('Trigger', 'What it watches', 'Status', 'Progress', 'Can it still fin
 HEADING = '## Every trigger and review'
 QUIET_DAYS = 14  # nothing counted after this many days: the table says it does not look like finishing
 FAR_DAYS = 365
+YOUNG_DAYS = 14  # an alarm that has counted for less uses its list's pace over the four weeks before (alarm_date)
+PACE_NOTE = ("Expected dates assume the pace so far, breaks not counted. An alarm that has counted for under two weeks uses "
+             "its list's pace over the last four weeks.")
 
 Count = Tuple[str, int, int]  # what is counted, how many so far, how many are needed
 
@@ -46,6 +50,7 @@ class State:
     message: str = ''               # an alarm's own line
     note: str = ''                  # figures shown after the counts
     since: Optional[str] = None     # counting since (UTC date), when the count itself can restart
+    recent: int = 0                 # an alarm's list: picks it would have counted in the last four weeks
     on: Optional[datetime] = None   # the day it is judged, when that is a date and not a pace
     waits: str = ''                 # what it is judged with, when it has no date of its own
 
@@ -149,7 +154,7 @@ def _prices(key: str) -> Callable[[Sources], Optional[State]]:
         note = f"quiet at {last['at']}: {price_alarm.check_text(last)}" if last else 'no check yet'
         if need is None:
             return State(message=f"{found['picks']} picks with a closing price; {note}; it counts again from 1 August")
-        return State([('picks with a closing price', found['picks'], need)], note=note,
+        return State([('picks with a closing price', found['picks'], need)], note=note, recent=_n(found.get('recent_picks')),
                      since=max(found['count_from_utc'][:10], f'{price_alarm.START:%Y-%m-%d}'))
     return read
 
@@ -162,9 +167,12 @@ def _lost_picks(key: str) -> Callable[[Sources], Optional[State]]:
             return None
         if found['on']:
             return State(firing=True, message=lost_pick_alarms.fired_line(found['on']))
+        last = found.get('last_check')
+        quiet = f"; quiet at {last['at']}: {last['lost']} lost, {last['predicted_lost']:.1f} predicted" if last else ''
         return State([('graded picks', found['graded_picks'], found['next_check'])],
                      note=f"{found['lost']} lost and {found['predicted_lost']:.1f} predicted; fires at about "
-                          f"{found['fires_at']}", since=found['count_from_utc'][:10])
+                          f"{found['fires_at']}{quiet}", since=found['count_from_utc'][:10],
+                     recent=_n(found.get('recent_picks')))
     return read
 
 
@@ -313,35 +321,49 @@ def expected(counts: Sequence[Count], since: Optional[str], now: Optional[dateti
     return now + timedelta(days=latest)
 
 
-def _finish(trigger: Trigger, state: State, now: Optional[datetime]) -> Tuple[str, str]:
-    """(can it still finish?, when)"""
+def alarm_date(state: State, now: Optional[datetime]) -> Optional[datetime]:
+    """An alarm's next check at its own pace once it has counted for YOUNG_DAYS. Until then a day or two of picks would
+    set the date, so it is its list's pace over the last four weeks; None when the list had no pick in them."""
+    from lost_pick_alarms import PACE
+    began = _utc(f'{state.since}T00:00:00+00:00') if state.since else None
+    if began is None or now is None or now - began >= timedelta(days=YOUNG_DAYS):
+        return expected(state.counts, state.since, now)
+    (_, n, need), = state.counts
+    return now + PACE * ((need - n) / state.recent) if state.recent else None
+
+
+def _finish(trigger: Trigger, state: State, now: Optional[datetime]) -> Tuple[str, str, Optional[datetime]]:
+    """(can it still finish?, when in words, the date itself when it has one within a year)"""
     if state.off:
-        return f'off: {state.why}', '—'
+        return f'off: {state.why}', '—', None
     if state.done:
-        return 'finished', state.done
+        return 'finished', state.done, None
     if trigger.kind == ALARM:
-        when = expected(state.counts, state.since, now) if state.counts else None
+        when = alarm_date(state, now) if state.counts else None
         return 'an alarm: it has no end', (f'next check about {_day(when)}' if when else
-                                           'next check: too early to say' if state.counts else '—')
+                                           'next check: too early to say' if state.counts else '—'), when
     if state.waits or (state.on and (now is None or now < state.on)):
-        return 'yes', state.waits or f'about {_day(state.on)}'
+        return 'yes', state.waits or f'about {_day(state.on)}', None if state.waits else state.on
     open_ = [c for c in state.counts if c[1] < c[2]]
     if not open_:
-        return (('ready now', 'now') if trigger.kind == ONCE else
-                ('no end: checked again at every report', '—'))
+        return (('ready now', 'now', now) if trigger.kind == ONCE else
+                ('no end: checked again at every report', '—', None))
     start = _utc(f'{trigger.since}T00:00:00+00:00') if trigger.since else None
     if any(n == 0 for _, n, _ in open_) and start and now and (now - start).days >= QUIET_DAYS:
-        return f'not so far: nothing has counted in {(now - start).days} days', 'no date'
+        return f'not so far: nothing has counted in {(now - start).days} days', 'no date', None
     when = expected(state.counts, trigger.since, now)
     if when is None:
-        return 'yes', 'too early to say'
-    return 'yes', 'over a year away' if (when - now).days > FAR_DAYS else f'about {_day(when)}'
+        return 'yes', 'too early to say', None
+    return ('yes', 'over a year away', None) if (when - now).days > FAR_DAYS else ('yes', f'about {_day(when)}', when)
+
+
+def _counted(state: State) -> str:
+    return ', '.join(f'{n} of {need} {label}' if n < need else f'{n} {label} ({need} needed)'
+                     for label, n, need in state.counts)
 
 
 def _progress(state: State) -> str:
-    text = ', '.join(f'{n} of {need} {label}' if n < need else f'{n} {label} ({need} needed)'
-                     for label, n, need in state.counts)
-    return '; '.join(part for part in (text, state.note) if part) or state.message or '—'
+    return '; '.join(part for part in (_counted(state), state.note) if part) or state.message or '—'
 
 
 def _status(trigger: Trigger, state: State) -> str:
@@ -353,7 +375,8 @@ def _status(trigger: Trigger, state: State) -> str:
 
 
 def rows(root: Path) -> List[dict]:
-    """One dict per trigger in TRIGGERS order: COLUMNS, `setting` and `firing`. A trigger whose figures are missing
+    """One dict per trigger in TRIGGERS order: COLUMNS, `setting`, `firing`, and for the front page `kind`, `counted` (the
+    counts alone) and `date` (when it is next checked or judged, None without one). A trigger whose figures are missing
     keeps its row and says so, so the table is always complete; one with nothing to watch now is left out."""
     src = Sources(root)
     out = []
@@ -361,12 +384,15 @@ def rows(root: Path) -> List[dict]:
         state = trigger.read(src)
         if state and state.hidden:
             continue
+        date = None
         if not state:
             values = (NOT_RECORDED, '—', 'unknown', '—')
         else:
-            values = (_status(trigger, state), _progress(state), *_finish(trigger, state, src.reviewed))
+            finish, when, date = _finish(trigger, state, src.reviewed)
+            values = (_status(trigger, state), _progress(state), finish, when)
         out.append({**dict(zip(COLUMNS, (trigger.name, trigger.watches, *values, trigger.switch))),
-                    'setting': trigger.setting, 'firing': bool(state and state.firing)})
+                    'setting': trigger.setting, 'firing': bool(state and state.firing), 'kind': trigger.kind,
+                    'counted': _counted(state) if state else '', 'date': None if state and state.firing else date})
     return out
 
 
@@ -375,12 +401,13 @@ def summary_line(table: Sequence[Mapping]) -> str:
     return ('Firing or due now: ' + ', '.join(firing) if firing else 'Nothing is firing or due now') + '.'
 
 
-def lines(root: Path) -> List[str]:
-    """The table for the front page and the newest weekly file, with the exact setting beside each plain switch."""
+def lines(root: Path, summary: bool = True) -> List[str]:
+    """The table for the full report and the newest weekly file, with the exact setting beside each plain switch. The
+    weekly file says what is firing above it (front_page.py), so there the table goes without its `summary` line."""
     table = rows(root)
     clean = lambda value: str(value).replace('|', '/').replace('\n', ' ')
-    out = [HEADING, '', f'**{summary_line(table)}** Nothing switches by itself: you decide. Expected dates assume the '
-           'pace so far, breaks not counted.', '',
+    out = [HEADING, '', (f'**{summary_line(table)}** ' if summary else '')
+           + f'Nothing switches by itself: you decide. {PACE_NOTE}', '',
            '| ' + ' | '.join((*COLUMNS, 'Setting')) + ' |', '|' + '---|' * (len(COLUMNS) + 1)]
     for r in table:
         shown = [f"**{r[c]}**" if c == 'Status' and r['firing'] else clean(r[c]) for c in COLUMNS]
@@ -401,15 +428,13 @@ def insert(path: Path, section: Sequence[str]) -> None:
 
 
 def add_to_reports(root: Path) -> None:
-    """The review's last step: the table on the front page and in the newest weekly file, which opens with the lost-pick
-    alarms (lost_pick_alarms.py)."""
-    import lost_pick_alarms
+    """The review's last step: the table in the full report and in the newest weekly file, which opens with the front
+    page's four blocks, and the front page itself (front_page.py)."""
+    import front_page
     folder = Path(root) / 'performance'
-    section = lines(root)
     newest = sorted((folder / 'weekly').glob('*.md'))[-1:]
-    for path in [folder / 'README.md', *newest]:
-        if path.exists():
+    for path, sections in [(folder / front_page.REPORT, [lines(root)]),
+                           *((week, [lines(root, summary=False), front_page.weekly_lines(root)]) for week in newest)]:
+        for section in sections if path.exists() else ():
             insert(path, section)
-    alarms = lost_pick_alarms.lines(Sources(root).edge.get(lost_pick_alarms.KEY))
-    for path in newest if alarms else ():
-        insert(path, alarms)
+    front_page.write(root)

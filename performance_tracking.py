@@ -1125,8 +1125,12 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
     if price_history is not None:
         write_json(output / "price_history.json", price_history)
 
+    # The full report. The front page (README.md) is front_page.py's: the review's last step writes it.
+    from front_page import REPORT as FULL_REPORT
     intro = [*banner,
         "# Forward-only football performance dashboard",
+        "",
+        "The lists you bet, on one screen: [front page](README.md).",
         "",
         "Only immutable **Git-archived before-kickoff predictions** are scored.",
         "Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake; refunds are not wins. Probability/Brier follows the event each pick's rule predicts: v23-v25 and v28 until 7 Dec 2026 a profitable outcome; v22, v26, older Asian and v28 since the no-loss rule (8 Dec 2026) no net loss, so a refund counts as a hit.",
@@ -1183,7 +1187,7 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         "A missing, ambiguous or unverified result is **never called a win**.",
         "",
     ]
-    (output / "README.md").write_text("\n".join(intro), encoding="utf-8")
+    (output / FULL_REPORT).write_text("\n".join(intro), encoding="utf-8")
     weeks_dir = output / "weekly"
     weeks_dir.mkdir(parents=True, exist_ok=True)
     from odds_api_usage import LOG as USAGE_LOG, read_log
@@ -1327,11 +1331,13 @@ def review(*, root: Path = ROOT, token: str = "",
         warnings.warn(f'Candidate CLV report failed ({type(exc).__name__}); production report complete')
     from pipeline_health import write_report
     write_report(root, result, clock)
-    try:  # Every trigger and review in one table (trigger_table.py): on the front page and the newest weekly file.
+    try:  # Every trigger and review (trigger_table.py) in the full report and the newest weekly file, and the front page.
         from trigger_table import add_to_reports
         add_to_reports(root)
     except Exception as exc:
-        warnings.warn(f'Trigger table failed ({type(exc).__name__}: {exc}); production report complete')
+        warnings.warn(f'Trigger table or front page failed ({type(exc).__name__}: {exc}); production report complete')
+        from front_page import write_unavailable
+        write_unavailable(root, clock, exc)
     print(f"Performance: {result['shortlist']['graded']} graded, "
           f"{result['shortlist']['pending']} pending, "
           f"{result['prediction_fixtures_graded']} full fixture forecasts graded")
