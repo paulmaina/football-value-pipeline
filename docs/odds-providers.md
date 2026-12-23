@@ -402,6 +402,30 @@ back to the earliest archived forecast snapshot when the history holds no quote 
 history carries `earliest_source` "line history" in the frozen inputs; earlier runs keep their inputs and replay byte
 for byte. Display only, as before.
 
+**Record-only leagues** (Paul, 23 Dec 2026; `line_history_config.json` `record_only`). Segunda ("Spain - Segunda
+Division") and Serie B ("Italy - Serie B"): their prices are recorded and nothing else. No forecast, list, pick, rating or
+grade, and neither is in the league registry, the provider mapping, the team aliases or any fit. The prices are for one later
+check, whose rule was committed before any was recorded: [rule](../evaluation/segunda_serie_b_prices/rule.md). Until that
+check nobody reads them.
+
+- **Their own folder.** `football_output_v2/line_history/record_only/`: the same files as above (`<YYYY-MM>/lines_<stamp>.csv.gz`
+  with 1X2, every handicap line and every goal line; `tracked.json`). Every reader of the line history globs one level up, so
+  the weekly report, the Heads-up, the CLV scoreboard, the coverage alarm and the missing-match alarm never see them.
+  `tests/test_line_history_record_only.py` fails if another module reads the folder. No drops are recorded for them.
+- **Requests.** One board request already returns every league, so an hour today's leagues record costs nothing more. An hour
+  only the two leagues need (their own window by the same 8-hour rule; the plan step answers `RECORD_ONLY_WINDOW`) makes one
+  board request and no drops request, and writes nothing to today's files. On 2024/25's kickoffs that is 5.8 more requests a
+  week and at most 15 on one day; the busiest day so far (19 Dec 2026) used 72 of the 150.
+- **Today's leagues come first.** Such an hour is skipped, before any request, unless the cap of 150 still leaves room for
+  everything today's leagues may ask for that day: their own hours not recorded yet, and the forecast and closing runs up to their
+  busiest day in the usage log (`line_history.record_only_budget`). Each provider's 100 a day is kept by the router, as before.
+- **Reserve sides.** "Real Sociedad II" and "Celta Vigo II" play in Segunda. Names stay as Pinnacle spells them: no alias of
+  any league is applied. A match is refused, and named in the run's summary, when one of its teams has the same key as a team
+  of the top league on that board, or when the key has lost the reserve mark.
+- **Progress, without a price.** `python line_history.py record-only` prints counts: the first snapshot, matches seen and
+  kicked off, and hours expected and recorded. Each run's summary on GitHub shows the same kind of counts.
+- **Switching off** is `record_only.enabled` false.
+
 ## Sporting in the Primeira Liga (22 Dec 2026)
 
 Pinnacle's board writes "Sporting CP"; The Odds API writes "Sporting Lisbon". `canonical_team_key` treats the two as one

@@ -66,6 +66,7 @@ Each area's detail is in `.claude/rules/`. Claude Code loads a file there when i
   - F-dominance is a separate follow-up, never added to Phase 10 step 4's results.
 - **Odds providers and line history** (`odds_provider.py`, `line_history.py`): `.claude/rules/odds-and-line-history.md`.
   - The line history never requests from The Odds API. Pinnacle child specials (`parent_id` set) are never fixtures.
+  - Segunda and Serie B are recorded only (23 Dec 2026): no forecast, list, pick or grade. Never open their prices (`football_output_v2/line_history/record_only/`), nor any result of theirs after 30 June 2025, before the check in `evaluation/segunda_serie_b_prices/rule.md` is due and Paul asks for it.
 - **Results data, caches, decision history** (`bbs_*.py`, `api_football_*.py`, `decision_history.py`): `.claude/rules/results-data.md`.
   - Never treat a repeated pairing alone as a duplicate: play-offs repeat them. `scripts/cache_footprint.py` never writes.
 - **Championship** (`championship_*`, `league_shortlists.py`): `.claude/rules/championship.md`.

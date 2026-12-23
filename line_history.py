@@ -45,6 +45,16 @@ line-history run is queued, waiting or running; the hourly schedule stays as a b
 One snapshot per hour slot: the concurrency group serialises runs and a start whose slot already holds a recorded
 snapshot (usage log) is skipped.
 
+Record-only leagues (23 Dec 2026; config `record_only`): leagues whose prices are recorded and nothing else, Segunda and
+Serie B, for the check in evaluation/segunda_serie_b_prices/rule.md. Their rows go to `record_only/` below, never to the
+files above, so no reader of the line history (weekly report, Heads-up, CLV scoreboard, coverage and missing-match
+alarms) sees them; no other module may read that folder. In an hour today's leagues record anyway they come from the same
+board, at no extra request. An hour only they need makes one board request and no drops request, and only when the cap
+still leaves room for everything today's leagues may ask for that day (`record_only_budget`); it writes nothing to
+today's files. Names stay as Pinnacle spells them (no alias), and a match is refused rather than recorded when a reserve
+side could be taken for its first team (`refused`). `python line_history.py record-only` prints counts, never a price.
+    record_only/<YYYY-MM>/lines_<stamp>.csv.gz, record_only/tracked.json   as above, for these leagues alone
+
 Coverage (`coverage_log.jsonl`, report only): each closed window's expected and recorded hourly snapshots, one line per
 UTC day, trimmed to 90 days. LINE HISTORY COVERAGE LOW (pipeline_health.json and the weekly report) when under 80% of
 the snapshots expected in the windows closed in the last 7 days were recorded; nothing expected, no alert.
@@ -83,6 +93,13 @@ FORECAST_WORKFLOW = 'scheduled-forecasts'
 # How far ahead a window starts its chain, and the longest one relay run waits (the workflow's 4200-second wait).
 START_LEAD, HOP = timedelta(hours=24), timedelta(minutes=70)
 
+# The record-only leagues' own folder under ROOT, the scope of an hour only they need, and that run's outcome (never
+# RECORDED, which marks an hour as recorded for today's leagues).
+RECORD_ONLY, RECORD_ONLY_SCOPE, RECORD_ONLY_RUN = 'record_only', 'record-only', 'RECORD_ONLY'
+RECORD_ONLY_WINDOW = 'RECORD_ONLY_WINDOW'
+# How providers mark a club's reserve side: "Real Sociedad II", "Barcelona B".
+RESERVE_SIDE = re.compile(r'\s+(?:II|III|B|C|2|3|Reserves?|U-?\d{2})$', re.IGNORECASE)
+
 ONE_X_TWO, AH, OU = '1X2', 'AH', 'OU'
 QUOTED, WITHDRAWN = 'quoted', 'withdrawn'
 PRICES = ('home', 'draw', 'away', 'over', 'under')
@@ -109,7 +126,7 @@ def load_config(path: Path | str | None = None) -> dict:
     if data.get('schema') != SCHEMA:
         raise ValueError(f'{path}: schema must be {SCHEMA}')
     for key in ('enabled', 'leagues', 'lookahead_days', 'hours_before_first_kickoff', 'daily_request_cap', 'drops',
-                'derived', 'rebuild_days'):
+                'derived', 'rebuild_days', 'record_only'):
         if key not in data:
             raise ValueError(f'{path}: missing {key}')
     if not isinstance(data['enabled'], bool):
@@ -123,7 +140,24 @@ def load_config(path: Path | str | None = None) -> dict:
         raise ValueError(f'{path}: lookahead_days must be in (0, 14]')
     if not data['leagues'] or not isinstance(data['leagues'], list):
         raise ValueError(f'{path}: leagues must list league keys')
+    extra = data['record_only']
+    if not isinstance(extra, dict) or not isinstance(extra.get('enabled'), bool) or not isinstance(
+            extra.get('leagues'), dict):
+        raise ValueError(f'{path}: record_only needs enabled (true or false) and leagues')
+    for key, spec in extra['leagues'].items():
+        if key in data['leagues']:
+            raise ValueError(f'{path}: {key} is record-only and must not be in leagues')
+        if not spec.get('name') or not spec.get('pinnacle_league_names') or spec.get('first_team_league') not in data[
+                'leagues']:
+            raise ValueError(f'{path}: record_only {key} needs name, pinnacle_league_names and a recorded '
+                             'first_team_league')
     return data
+
+
+def record_only_leagues(config: Mapping) -> Dict[str, dict]:
+    """The leagues whose prices are recorded and nothing else, {} when that is switched off."""
+    extra = config.get('record_only') or {}
+    return dict(extra.get('leagues') or {}) if extra.get('enabled') else {}
 
 
 # --- time and number helpers ---------------------------------------------------------------------------------------
@@ -261,6 +295,25 @@ def recorded_slots(records: Iterable[Mapping]) -> set:
     return out
 
 
+def record_only_slots(records: Iterable[Mapping]) -> set:
+    """Hour slots (UTC) in which a run recorded the record-only leagues, in an hour of today's leagues or of their own."""
+    out = set()
+    for record in records:
+        block = record.get('line_history') if isinstance(record, Mapping) else None
+        extra = block.get('record_only') if isinstance(block, Mapping) else None
+        when = utc(block.get('fetched_at_utc')) if isinstance(block, Mapping) else None
+        if isinstance(extra, Mapping) and extra.get('outcome') == 'RECORDED' and when is not None:
+            out.add(floor_hour(when))
+    return out
+
+
+def record_only_windows(repo: Path | str, config: Mapping) -> List[dict]:
+    """The record-only leagues' own windows (`day_windows` on their tracked kickoffs), [] when switched off."""
+    if not record_only_leagues(config):
+        return []
+    return day_windows(tracked_kickoffs(Path(repo) / ROOT / RECORD_ONLY), config)
+
+
 def read_usage(repo: Path) -> List[dict]:
     from odds_api_usage import read_log  # standard library only
     return read_log(repo)
@@ -285,7 +338,8 @@ def plan(repo: Path | str = '.', clock: Optional[datetime] = None, *, event: str
     """Whether this start records: only inside a day's window (8 hours before the UTC day's first kickoff until its
     last kickoff; `day_windows`), from the fixtures the recorder tracks (tracked.json) and the latest forecast run, and
     only once per hour slot (a scheduled backup start after a relay run, or a retry of a run that had already recorded,
-    skips). A plain manual start always records. No request, no dependency; the request budget is checked later."""
+    skips). A plain manual start always records. No request, no dependency; the request budget is checked later.
+    Outside today's leagues' window, an hour inside the record-only leagues' own window records them alone."""
     clock = (clock or datetime.now(timezone.utc)).astimezone(timezone.utc)
     config = dict(config or load_config())
     repo = Path(repo)
@@ -294,15 +348,21 @@ def plan(repo: Path | str = '.', clock: Optional[datetime] = None, *, event: str
     windows = day_windows(kickoffs, config)
     window = window_at(windows, clock)
     later = [w for w in windows if w['last_kickoff'] > clock and w is not window]
-    slot_done = floor_hour(clock) in recorded_slots(read_usage(repo) if records is None else records)
+    records = list(read_usage(repo) if records is None else records)
+    slot_done = floor_hour(clock) in recorded_slots(records)
+    extra = window_at(record_only_windows(repo, config), clock) if window is None else None
+    if extra is not None:
+        slot_done = floor_hour(clock) in record_only_slots(records)
     if not config['enabled']:
         ready, reason = False, 'DISABLED'
     elif kind == 'manual':
         ready, reason = True, 'MANUAL'
-    elif window is None:
+    elif window is None and extra is None:
         ready, reason = False, 'OUTSIDE_WINDOW'
     elif slot_done:
         ready, reason = False, 'SLOT_ALREADY_RECORDED'
+    elif window is None:
+        ready, reason = True, RECORD_ONLY_WINDOW
     else:
         ready, reason = True, 'INSIDE_WINDOW'
     return {'checked_at_utc': iso(clock), 'ready': ready, 'reason': reason, 'kind': kind,
@@ -330,6 +390,7 @@ def next_relay(repo: Path | str, clock: datetime, config: Optional[Mapping] = No
         return None
     slot = floor_hour(clock) + timedelta(hours=1)
     windows = day_windows(known_kickoffs(Path(repo)) if kickoffs is None else kickoffs, config)
+    windows += record_only_windows(repo, config)
     if window_at(windows, slot) is not None:
         return slot
     window = upcoming_window(windows, clock)
@@ -345,6 +406,7 @@ def start(repo: Path | str, clock: datetime, *, config: Optional[Mapping] = None
     config = dict(config or load_config())
     runner = runner or subprocess.run
     windows = day_windows(known_kickoffs(Path(repo)) if kickoffs is None else kickoffs, config)
+    windows += record_only_windows(repo, config)
     window = window_at(windows, clock) or upcoming_window(windows, clock)
     out = {'checked_at_utc': iso(clock), 'window_day': window['day'] if window else '',
            'window_opens_utc': iso(window['opens']) if window else '', 'started': False}
@@ -436,6 +498,33 @@ def budget(records: Sequence[Mapping], clock: datetime, config: Mapping, *, this
     cap = int(config['daily_request_cap'])
     return {'day': day, 'used_today': used, 'this_run': this_run, 'forecast_runs_later_today': later,
             'forecast_reserve': reserve, 'projected': projected, 'cap': cap, 'within_cap': projected <= cap}
+
+
+def record_only_budget(records: Sequence[Mapping], clock: datetime, config: Mapping, *, windows: Iterable[Mapping],
+                       workflows_dir: Path) -> dict:
+    """Whether an hour only the record-only leagues need may ask for a board: today's leagues come first. On top of
+    `budget`, everything they may still ask for this UTC day is set aside: the hours of their own windows not recorded
+    yet (a board and a drops request each), and the forecast and closing runs up to their busiest day in the log."""
+    from odds_provider import CLOSING_WORKFLOW
+    base = budget(records, clock, config, this_run=1, workflows_dir=workflows_dir)
+    day = base['day']
+    spent: Dict[str, Dict[str, int]] = {FORECAST_WORKFLOW: {}, CLOSING_WORKFLOW: {}}
+    for record in records:
+        block = record.get('odds_provider') if isinstance(record, Mapping) else None
+        if isinstance(block, Mapping) and record.get('workflow') in spent:
+            for name, item in (block.get('providers') or {}).items():
+                if name != 'the-odds-api' and isinstance(item, Mapping):
+                    days = spent[record['workflow']]
+                    for when, count in (item.get('requests_by_utc_day') or {}).items():
+                        days[when] = days.get(when, 0) + int(count or 0)
+    left = {name: max([0, *days.values()]) - days.get(day, 0) for name, days in spent.items()}
+    done, now = recorded_slots(records), floor_hour(clock)
+    hours = {s for w in windows for s in w['slots'] if s >= now and s.date().isoformat() == day and s not in done}
+    kept = {'forecast_reserve': max(base['forecast_reserve'], left[FORECAST_WORKFLOW]),
+            'closing_reserve': left[CLOSING_WORKFLOW],
+            'line_history_reserve': len(hours) * (1 + int(bool(config['drops'].get('enabled'))))}
+    projected = base['used_today'] + base['this_run'] + sum(kept.values())
+    return {**base, **kept, 'projected': projected, 'within_cap': projected <= base['cap']}
 
 
 # --- rows from one kit board -------------------------------------------------------------------------------------
@@ -724,6 +813,85 @@ def fetch_drops(router, config: Mapping) -> Tuple[Optional[Any], dict]:
     return payload, {'status': 'ok', 'provider': name, 'data_status': status or None}
 
 
+# --- the record-only leagues ---------------------------------------------------------------------------------------
+
+def first_team_keys(payload: Any, league: Mapping, aliases: Mapping[str, str]) -> set:
+    """The team keys of every match of one league on the board, under Pinnacle's spelling and our own."""
+    from odds_provider import kit_events, league_of, team_key
+    out = set()
+    for event in kit_events(payload):
+        if league_of(event, {'first': league}):
+            for name in (event.get('home'), event.get('away')):
+                if name:
+                    out |= {team_key(name), team_key(aliases.get(str(name).strip(), name))}
+    return out
+
+
+def taken_for_first_team(name: str, first_teams: Iterable[str]) -> bool:
+    """Whether a team of a record-only league could be taken for a club's first team: its key is one of the top league's
+    on this board, or its reserve mark ("Real Sociedad II") is lost in the key."""
+    from odds_provider import team_key
+    first = RESERVE_SIDE.sub('', str(name).strip())
+    return team_key(name) in first_teams or (first != str(name).strip() and team_key(name) == team_key(first))
+
+
+def record_extra(repo: Path, router, config: Mapping, payload: Any, *, provider: str, data_status: Optional[str],
+                 fetched: datetime) -> Tuple[dict, List[Path]]:
+    """The record-only leagues from a board already fetched, into their own folder: (outcome, files written). Counts
+    only in the outcome, never a price. A match whose team could be taken for a first team is refused."""
+    leagues, root = record_only_leagues(config), Path(repo) / ROOT / RECORD_ONLY
+    rows, fixtures = board_rows(payload, provider=provider, data_status=data_status, fetched_at=fetched,
+                                config={**config, 'leagues': list(leagues)}, leagues=leagues, aliases={},
+                                names={key: spec['name'] for key, spec in leagues.items()})
+    refused = set()
+    for key, spec in leagues.items():
+        top = spec['first_team_league']
+        firsts = first_team_keys(payload, router.leagues.get(top) or {}, router.aliases.get(top) or {})
+        refused |= {f['fixture_key'] for f in fixtures if f['league_key'] == key
+                    and any(taken_for_first_team(f[side], firsts) for side in ('home_team', 'away_team'))}
+    rows = [r for r in rows if r['fixture_key'] not in refused]
+    kept = [f for f in fixtures if f['fixture_key'] not in refused]
+    state = latest_state(history(root, since=fetched - timedelta(days=float(config['rebuild_days'])),
+                                 until=fetched + timedelta(seconds=1)))
+    changed = changes(rows, kept, state, fetched_at=fetched, provider=provider, data_status=data_status)
+    written = []
+    if changed:
+        path = snapshot_path(root, fetched)
+        write_bytes(path, gzip_csv(changed, COLUMNS))
+        written.append(path)
+    written.append(write_tracked(root, kept))
+    return {'outcome': 'RECORDED', 'fixtures': {k: sum(f['league_key'] == k for f in kept) for k in leagues},
+            'lines_on_board': len(rows), 'rows_recorded': len(changed), 'refused': sorted(refused)}, written
+
+
+def record_only_status(repo: Path | str, clock: datetime, config: Optional[Mapping] = None) -> dict:
+    """How the record-only leagues' recording stands, in counts and never a price: per league the first snapshot, the
+    matches seen, those kicked off and those of them with a 1X2, handicap and goal line recorded before kickoff; and the
+    hours expected and recorded in their closed windows since the first one."""
+    config, repo = dict(config or load_config()), Path(repo)
+    root = repo / ROOT / RECORD_ONLY
+    out: Dict[str, Any] = {'checked_at_utc': iso(clock), 'leagues': {}}
+    matches: Dict[str, Dict[str, dict]] = {key: {} for key in record_only_leagues(config)}
+    for row in history(root, until=clock):
+        fetched, kick = utc(row['fetched_at_utc']), utc(row['kickoff_utc'])
+        # Pinnacle's event id, so a moved match counts once, at its latest recorded kickoff.
+        item = matches.setdefault(row['league_key'], {}).setdefault(row['provider_event_id'],
+                                                                    {'first': fetched, 'markets': set()})
+        item['kick'] = kick
+        if row['status'] == QUOTED and fetched < kick:
+            item['markets'].add(row['market'])
+    for key, items in matches.items():
+        played = [m for m in items.values() if m['kick'] <= clock]
+        out['leagues'][key] = {'first_snapshot_utc': iso(min((m['first'] for m in items.values()), default=None)),
+                               'matches_seen': len(items), 'kicked_off': len(played),
+                               'kicked_off_with_all_three_markets': sum(len(m['markets']) == 3 for m in played)}
+    done = record_only_slots(read_usage(repo))
+    windows = [w for w in day_windows([m['kick'] for v in matches.values() for m in v.values()], config)
+               if done and w['last_kickoff'] <= clock]
+    expected = {s for w in windows for s in w['slots'] if s >= min(done)}
+    return {**out, 'hours_expected': len(expected), 'hours_recorded': len(expected & done)}
+
+
 # --- one run -------------------------------------------------------------------------------------------------------
 
 def write_bytes(path: Path, data: bytes) -> None:
@@ -745,10 +913,11 @@ def write_tracked(root: Path, fixtures: Sequence[Mapping]) -> Path:
 
 
 def record(repo: Path | str = '.', *, router=None, clock=None, config: Optional[Mapping] = None,
-           records: Optional[Sequence[Mapping]] = None, aliases=None, names=None) -> dict:
+           records: Optional[Sequence[Mapping]] = None, aliases=None, names=None, scope: str = 'all') -> dict:
     """One recording run in `repo`: budget check, one board, the drops, the files written. Returns the run's outcome
     (with `written`: the paths to publish, and `usage_record`: the line for the shared usage log, when any request
-    was made)."""
+    was made). `scope` 'record-only' (the plan step's RECORD_ONLY_WINDOW): one board for the record-only leagues alone,
+    unless an hour of today's leagues has begun meanwhile; then the run records everything."""
     import odds_api_usage
     import odds_provider
     repo = Path(repo)
@@ -760,8 +929,16 @@ def record(repo: Path | str = '.', *, router=None, clock=None, config: Optional[
     if not config['enabled']:
         return {**out, 'outcome': 'DISABLED'}
     records = list(odds_api_usage.read_log(repo) if records is None else records)
-    this_run = 1 + int(bool(config['drops'].get('enabled')))
-    out['budget'] = budget(records, now, config, this_run=this_run, workflows_dir=repo / '.github' / 'workflows')
+    workflows_dir = repo / '.github' / 'workflows'
+    windows = day_windows(known_kickoffs(repo), config) if scope == RECORD_ONLY_SCOPE else []
+    alone = scope == RECORD_ONLY_SCOPE and (window_at(windows, now) is None
+                                            or floor_hour(now) in recorded_slots(records))
+    if alone:
+        out['scope'] = RECORD_ONLY_SCOPE
+        out['budget'] = record_only_budget(records, now, config, windows=windows, workflows_dir=workflows_dir)
+    else:
+        this_run = 1 + int(bool(config['drops'].get('enabled')))
+        out['budget'] = budget(records, now, config, this_run=this_run, workflows_dir=workflows_dir)
     if not out['budget']['within_cap']:
         return {**out, 'outcome': 'BUDGET_SKIP'}
     if router is None:
@@ -772,6 +949,18 @@ def record(repo: Path | str = '.', *, router=None, clock=None, config: Optional[
         out.update(outcome='NO_BOARD', reason=failure.reason, detail=failure.detail)
         if any(sum(state.requests_by_day.values()) for state in router.state.values()):
             out['usage_record'] = usage_record(router, out, now)  # requests were made: they count today
+        return out
+    extra: List[Path] = []
+    if record_only_leagues(config):
+        try:
+            out['record_only'], extra = record_extra(repo, router, config, payload, provider=provider,
+                                                     data_status=data_status, fetched=fetched)
+        except Exception as error:  # noqa: BLE001 - today's leagues are recorded whatever happens here
+            out['record_only'] = {'outcome': 'FAILED', 'detail': type(error).__name__}
+    if alone:
+        out['written'] += extra
+        out.update(outcome=RECORD_ONLY_RUN, provider=provider, data_status=data_status, fetched_at_utc=iso(fetched))
+        out['usage_record'] = usage_record(router, out, now)
         return out
     rows, fixtures = board_rows(payload, provider=provider, data_status=data_status, fetched_at=fetched,
                                 config=config, leagues=router.leagues,
@@ -794,6 +983,7 @@ def record(repo: Path | str = '.', *, router=None, clock=None, config: Optional[
             path = snapshot_path(root, router.clock(), 'drops')
             write_bytes(path, gzip_csv(fresh, DROP_COLUMNS))
             out['written'].append(path)
+    out['written'] += extra
     out.update(outcome='RECORDED', provider=provider, data_status=data_status, fetched_at_utc=iso(fetched),
                fixtures=len(fixtures), lines_on_board=len(rows), rows_recorded=len(changed),
                new_fixtures=len({f['fixture_key'] for f in fixtures} - {k[0] for k in state}), drops=drops)
@@ -812,7 +1002,13 @@ def usage_record(router, outcome: Mapping, clock: datetime) -> dict:
 def summary_lines(outcome: Mapping) -> List[str]:
     lines = ['### Line history', '']
     budget_ = outcome.get('budget') or {}
-    if budget_:
+    alone = outcome.get('scope') == RECORD_ONLY_SCOPE
+    if alone and budget_:
+        kept = budget_['forecast_reserve'] + budget_['closing_reserve'] + budget_['line_history_reserve']
+        lines.append(f"An hour only the record-only leagues need. Kit requests today: {budget_['used_today']} used, "
+                     f"{budget_['this_run']} this run, {kept} kept for today's leagues: {budget_['projected']} projected "
+                     f"against a cap of {budget_['cap']}.")
+    elif budget_:
         lines.append(f"Kit requests today: {budget_['used_today']} used, {budget_['this_run']} this run, "
                      f"{budget_['forecast_reserve']} kept for {budget_['forecast_runs_later_today']} forecast run(s) "
                      f"later today: {budget_['projected']} projected against a cap of {budget_['cap']}.")
@@ -828,8 +1024,16 @@ def summary_lines(outcome: Mapping) -> List[str]:
                      f"({outcome['new_fixtures']} first seen: their opening prices), {outcome['lines_on_board']} lines, "
                      f"{outcome['rows_recorded']} rows recorded (the rest unchanged). Drops: {drops.get('status')}"
                      f"{', ' + str(drops['new']) + ' new' if 'new' in drops else ''}.")
-    else:
+    elif state != RECORD_ONLY_RUN:
         lines.append(f'Outcome: {state}.')
+    extra = outcome.get('record_only') or {}
+    if extra.get('outcome') == 'RECORDED':
+        lines.append('Record-only leagues: ' + ', '.join(f'{k} {n}' for k, n in extra['fixtures'].items())
+                     + f" fixtures, {extra['lines_on_board']} lines, {extra['rows_recorded']} rows recorded."
+                     + (f" Refused, a team could be taken for a first team: {'; '.join(extra['refused'])}."
+                        if extra['refused'] else ''))
+    elif extra:
+        lines.append(f"Record-only leagues: {extra['outcome']} ({extra.get('detail')}).")
     return lines
 
 
@@ -1288,6 +1492,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                                  '(forecast and closing-odds workflows)')
     r = sub.add_parser('record', help='record one snapshot (and publish it with --publish)')
     r.add_argument('--publish', action='store_true')
+    r.add_argument('--scope', choices=('all', RECORD_ONLY_SCOPE), default='all',
+                   help="record-only: an hour only the record-only leagues need (the plan step's RECORD_ONLY_WINDOW)")
+    sub.add_parser('record-only', help="how the record-only leagues' recording stands, in counts and never a price")
     d = sub.add_parser('derive', help='write the derived table (report only)')
     d.add_argument('--output', required=True)
     args = parser.parse_args(argv)
@@ -1315,8 +1522,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         write_step_summary([f"Line history: {result['reason']}" + (f" (window opens {result['window_opens_utc']})."
                                                                   if result['window_opens_utc'] else '.')])
         return 0
+    if args.command == 'record-only':
+        print(json.dumps(record_only_status('.', datetime.now(timezone.utc)), indent=1))
+        return 0
     if args.command == 'record':
-        outcome = record('.')
+        outcome = record('.', scope=args.scope)
         printable = {k: v for k, v in outcome.items() if k not in ('written', 'usage_record')}
         printable['written'] = [str(Path(p).as_posix()) for p in outcome.get('written') or []]
         print(json.dumps(printable, sort_keys=True, default=str))
