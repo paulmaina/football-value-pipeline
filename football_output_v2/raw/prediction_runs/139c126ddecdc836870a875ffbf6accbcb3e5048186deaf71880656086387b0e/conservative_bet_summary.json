@@ -1,0 +1,815 @@
+{
+  "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
+  "selection_policy_version": "48h-ah-price-edge-cagey-v28",
+  "selection_objective": "TEAM_RESEARCH_NO_LOSS_PROBABILITY",
+  "status": "NO BET",
+  "n_fixtures": 3,
+  "n_markets_evaluated": 42,
+  "n_shortlisted": 0,
+  "n_strict_qualified": 0,
+  "n_provisional_watchlist": 0,
+  "n_total_candidates": 0,
+  "target_distinct_matches": null,
+  "shortfall": null,
+  "usable_distinct_fixtures": 3,
+  "shortlist_lookahead_hours": 24,
+  "selected_matches_within_48_hours": false,
+  "shortlist_window_start_utc": "2026-12-23T12:43:19.466696+00:00",
+  "shortlist_window_end_utc": "2026-12-24T12:43:19.466696+00:00",
+  "eligible_markets": [
+    "Asian Handicap Home -3.00",
+    "Asian Handicap Home -2.00",
+    "Asian Handicap Home -1.00",
+    "Asian Handicap Home +0.00",
+    "Asian Handicap Home +0.25",
+    "Asian Handicap Home +0.50",
+    "Asian Handicap Home +0.75",
+    "Asian Handicap Home +1.00",
+    "Asian Handicap Home +1.25",
+    "Asian Handicap Home +1.50",
+    "Asian Handicap Home +1.75",
+    "Asian Handicap Home +2.00",
+    "Asian Handicap Home +2.25",
+    "Asian Handicap Home +2.50",
+    "Asian Handicap Home +2.75",
+    "Asian Handicap Home +3.00",
+    "Asian Handicap Away -3.00",
+    "Asian Handicap Away -2.00",
+    "Asian Handicap Away -1.00",
+    "Asian Handicap Away +0.00",
+    "Asian Handicap Away +0.25",
+    "Asian Handicap Away +0.50",
+    "Asian Handicap Away +0.75",
+    "Asian Handicap Away +1.00",
+    "Asian Handicap Away +1.25",
+    "Asian Handicap Away +1.50",
+    "Asian Handicap Away +1.75",
+    "Asian Handicap Away +2.00",
+    "Asian Handicap Away +2.25",
+    "Asian Handicap Away +2.50",
+    "Asian Handicap Away +2.75",
+    "Asian Handicap Away +3.00"
+  ],
+  "quote_execution_policy": {
+    "asian_handicap_risk_tolerance": 0,
+    "min_adjusted_no_loss_probability": 0.75,
+    "allowed_bookmakers": [
+      "Pinnacle"
+    ],
+    "per_stake_cost_bps": 0,
+    "exchange_policy": "EXCLUDED_UNTIL_COMMISSION_AND_LIQUIDITY_ADAPTER",
+    "account_availability": "USER_ALLOWLIST"
+  },
+  "validation_required": false,
+  "validation_market_statuses": {},
+  "min_edge": null,
+  "min_edge_derived": null,
+  "max_offered_odds": 1.5,
+  "max_offered_to_fair_ratio": 1.15,
+  "max_quote_skew_minutes": 10.0,
+  "pinnacle_overround_range": [
+    1.0,
+    1.1
+  ],
+  "reference_order": {
+    "a": "Pinnacle same AH line",
+    "b": "Pinnacle equivalent market",
+    "c": "market-implied (derived)",
+    "c-cagey": "market-implied, cagey-corrected (derived)"
+  },
+  "derived_reference": "market_implied fit B (1X2 + O/U 2.5 + main AH), plus lines only, residual <= 3pp",
+  "tags": {
+    "balanced": "Pinnacle 1X2 home and away odds both in [2.00, 3.50]",
+    "low_total": "Pinnacle margin-free P(over 2.5) < 0.45",
+    "high_draw": "Pinnacle margin-free draw probability >= 0.27",
+    "even_odds": "Pinnacle 1X2 home and away odds both >= 2.50 (raw quoted odds)",
+    "use": "tracking only; never changes a decision"
+  },
+  "tagged_candidates": {
+    "balanced": 42,
+    "low_total": 0,
+    "high_draw": 14,
+    "even_odds": 0
+  },
+  "tagged_fixtures": 3,
+  "rejection_counts": {
+    "kickoff outside 20-minute to 24-hour window": 42,
+    "no offered quote at an allowed bookmaker": 30,
+    "offered quote stale or unavailable": 30,
+    "offered odds above 1.50": 12,
+    "market excluded by shortlist configuration": 9
+  },
+  "reference_type_counts": {},
+  "selection_method": "Highest research no-loss probability per fixture and market group; expected return, positive-return probability, higher odds and earlier kickoff break ties; no cap, no minimum no-loss chance, no expected-value gate, no filling; configured excluded markets are rejected before selection",
+  "ranking_metric": "research no-loss probability (P(net return >= 0); a push counts) descending",
+  "ev_required_for_selection": false,
+  "model_ev_required": false,
+  "no_loss_floor": null,
+  "model_role": "Researched settlement probabilities select and rank the main shortlist",
+  "shortfall_reason": "No candidate cleared the price-edge rule against a Pinnacle reference",
+  "warning": "Research probabilities are model estimates and have not passed a forward calibration gate. Negative expected return remains eligible and flagged.",
+  "cagey_correction_live": {
+    "domestic": "D_pow2",
+    "european": "D"
+  },
+  "cagey_corrections": {
+    "D": {
+      "model_version": "cagey-correction-through-2425-v1",
+      "devig_method": "proportional"
+    },
+    "D_pow2": {
+      "model_version": "cagey-correction-through-2425-power-1x2-v1",
+      "devig_method": "power"
+    }
+  },
+  "research_no_loss_model": {
+    "version": "a2-v1",
+    "calibration_version": "a2-ah-no-loss-step-v1",
+    "parameters_sha256": "e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb",
+    "fixtures_by_group": {
+      "blend": 3
+    },
+    "offers_priced_by_a2": 12
+  },
+  "research_view": {
+    "view": "A2",
+    "fixtures_by_model": {
+      "A2": 3
+    },
+    "offers_by_model": {
+      "A2": 42
+    }
+  },
+  "cagey_tier_rule": "no-loss-market-reference-120-150-v7",
+  "value_rule": "local-research-no-loss-120-150-v2",
+  "value_market_groups": [
+    "asian_handicap"
+  ],
+  "min_edge_by_market_group": {},
+  "value_market_group_counts": {
+    "asian_handicap": 0
+  },
+  "cagey_correction_enabled": true,
+  "cagey_tier_enabled": true,
+  "cagey_model_version": "cagey-correction-through-2425-v1",
+  "correction_only_value_picks": 0,
+  "cagey_tier": {
+    "enabled": true,
+    "rule_version": "no-loss-market-reference-120-150-v7",
+    "min_p_narrow": null,
+    "n_shortlisted": 0,
+    "value_picks": 0,
+    "below_fair_picks": 0,
+    "probability_basis": "market_specific_pinnacle_v1",
+    "selection_objective": "NO_LOSS_PROBABILITY",
+    "rule": "No narrow gate; per-market-source no-loss then expected return then odds; Over 1.5 uses uncorrected Pinnacle grid; binary price guard uses independent Pinnacle prices; narrow support is informational; odds (1.20, 1.50]; configured excluded markets are rejected before selection",
+    "narrow_general_gate": false,
+    "narrow_supplement_threshold": 0.67,
+    "narrow_supplement_version": "corrected-narrow-support-v1",
+    "probability_basis_by_market": {
+      "other_markets": "pinnacle_cagey_corrected_matrix_v1"
+    },
+    "min_offered_odds_exclusive": 1.2,
+    "max_offered_odds": 1.5,
+    "excluded_markets": [
+      "Asian Handicap Away -0.25",
+      "Asian Handicap Away -0.50",
+      "Asian Handicap Away -0.75",
+      "Asian Handicap Away -1.25",
+      "Asian Handicap Away -1.50",
+      "Asian Handicap Away -1.75",
+      "Asian Handicap Away -2.25",
+      "Asian Handicap Away -2.50",
+      "Asian Handicap Away -2.75",
+      "Asian Handicap Home -0.25",
+      "Asian Handicap Home -0.50",
+      "Asian Handicap Home -0.75",
+      "Asian Handicap Home -1.25",
+      "Asian Handicap Home -1.50",
+      "Asian Handicap Home -1.75",
+      "Asian Handicap Home -2.25",
+      "Asian Handicap Home -2.50",
+      "Asian Handicap Home -2.75",
+      "Away win",
+      "Double Chance 12",
+      "Double Chance 1X",
+      "Double Chance X2",
+      "Draw No Bet Away",
+      "Draw No Bet Home",
+      "Home win",
+      "Over 1.5"
+    ]
+  },
+  "correction_rule": "Derived plus lines (>= +1.0) are priced from the cagey-corrected matrix (c-cagey, 3% threshold); Pinnacle-quoted lines keep Pinnacle as the fair price; minus lines are never corrected.",
+  "cagey_tier_labels_version": "cagey-own-probabilities-v1",
+  "totals_line_fallback": true,
+  "totals_line_fallback_fixtures": {
+    "fitted_on_2_5": 2,
+    "fitted_on_main_line": 1,
+    "no_totals_line": 0
+  },
+  "price_edge_execution_version": 2,
+  "quote_timing_rule": "observed-by-cutoff-v2",
+  "probability_basis": "team_form_poisson_v1",
+  "research_missing_policy": "eligible with visible coverage warnings",
+  "research_rule": "ten recent games weighted newest first; venue splits; verified xG if supplied; Poisson goal rates; context evidence shown separately",
+  "min_offered_odds_exclusive": 1.2,
+  "asian_handicap_selection": "Highest research no-loss probability among available quoted AH lines within (1.20, 1.50]; one per fixture/group",
+  "training_rule": "Verified local competition history plus pre-cutoff free-source research; refresh failure retains valid cache with a warning",
+  "excluded_markets": [
+    "Asian Handicap Away -0.25",
+    "Asian Handicap Away -0.50",
+    "Asian Handicap Away -0.75",
+    "Asian Handicap Away -1.25",
+    "Asian Handicap Away -1.50",
+    "Asian Handicap Away -1.75",
+    "Asian Handicap Away -2.25",
+    "Asian Handicap Away -2.50",
+    "Asian Handicap Away -2.75",
+    "Asian Handicap Home -0.25",
+    "Asian Handicap Home -0.50",
+    "Asian Handicap Home -0.75",
+    "Asian Handicap Home -1.25",
+    "Asian Handicap Home -1.50",
+    "Asian Handicap Home -1.75",
+    "Asian Handicap Home -2.25",
+    "Asian Handicap Home -2.50",
+    "Asian Handicap Home -2.75",
+    "Away win",
+    "Double Chance 12",
+    "Double Chance 1X",
+    "Double Chance X2",
+    "Draw No Bet Away",
+    "Draw No Bet Home",
+    "Home win",
+    "Over 1.5"
+  ],
+  "shortlist_schema_version": "comparable-shortlist-v1",
+  "master_heads_up": {
+    "version": "master-heads-up-v1",
+    "config": {
+      "version": "master-heads-up-v1",
+      "status": "display and reporting only (Paul, 30 Nov 2026; docs/plan.md Phase 4e): an alert to check a pick, never a verdict; no pick, rank, tier, label or grade depends on it",
+      "congestion": {
+        "window_days": 3,
+        "european_prefix": "uefa.",
+        "league_pattern": "^[a-z]{3}\\.[0-9]$",
+        "names": {
+          "uefa.champions": "UCL",
+          "uefa.champions_qual": "UCL qualifier",
+          "uefa.europa": "UEL",
+          "uefa.europa_qual": "UEL qualifier",
+          "uefa.europa.conf": "UECL",
+          "uefa.europa.conf_qual": "UECL qualifier",
+          "uefa.super_cup": "UEFA Super Cup",
+          "eng.fa": "FA Cup",
+          "eng.league_cup": "League Cup",
+          "eng.charity": "Community Shield",
+          "esp.copa_del_rey": "Copa del Rey",
+          "esp.super_cup": "Supercopa",
+          "ger.dfb_pokal": "DFB-Pokal",
+          "ger.super_cup": "German Super Cup",
+          "ita.coppa_italia": "Coppa Italia",
+          "ita.super_cup": "Supercoppa",
+          "fra.coupe_de_france": "Coupe de France",
+          "fra.super_cup": "French Super Cup",
+          "ned.cup": "KNVB Cup",
+          "ned.supercup": "Dutch Super Cup",
+          "por.taca.portugal": "Ta\u00e7a de Portugal",
+          "por.liga_cup": "Ta\u00e7a da Liga",
+          "tur.cup": "Turkish Cup",
+          "tur.super_cup": "Turkish Super Cup"
+        },
+        "same_match_hours": 6,
+        "upcoming_source": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/{team_id}/schedule?fixture=true",
+        "fetch": {
+          "timeout_seconds": 4,
+          "retries": 0,
+          "stop_after_consecutive_failures": 3
+        }
+      },
+      "rest": {
+        "short_rest_max_days": 3,
+        "advantage_min_days": 2
+      },
+      "price_movement": {
+        "min_points": 2.0,
+        "lookback_days": 30
+      },
+      "stakes": {
+        "last_rounds": 6,
+        "fighting_within_points": 3,
+        "fighting_after_season_fraction": 0.5,
+        "season_start_month": 7,
+        "leagues": {
+          "Premier League": {
+            "european_places": 6,
+            "relegation_places": 3
+          },
+          "La Liga": {
+            "european_places": 6,
+            "relegation_places": 3
+          },
+          "Bundesliga": {
+            "european_places": 6,
+            "relegation_places": 3
+          },
+          "Serie A": {
+            "european_places": 6,
+            "relegation_places": 3
+          },
+          "Ligue 1": {
+            "european_places": 6,
+            "relegation_places": 3
+          },
+          "Eredivisie": {
+            "european_places": 4,
+            "relegation_places": 3
+          },
+          "Primeira Liga": {
+            "european_places": 5,
+            "relegation_places": 3
+          },
+          "Super Lig": {
+            "european_places": 4,
+            "relegation_places": 3
+          },
+          "Championship": {
+            "european_places": 6,
+            "relegation_places": 3,
+            "upper_label": "play-offs"
+          }
+        }
+      },
+      "research_gap": {
+        "min_points": 8.0
+      },
+      "absences": {
+        "source": "FotMob pre-kickoff captures (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl, fotmob-prematch-2) on disk at record time and taken before the run's clock, team names through fotmob_collector/fotmob_team_aliases.json only (fotmob_features.FotmobFeatures.absences)",
+        "counted": [
+          "injured",
+          "suspended"
+        ],
+        "importance": null,
+        "importance_note": "FotMob's captures mark no player as first-choice or important, so the rule counts players out (injured and suspended; doubtful players are shown, not counted)",
+        "min_out": 4,
+        "min_margin": 2,
+        "rule": "against the pick (verdict RED FLAG, or MIXED/amber when another fact is for it) when the backed side has at least min_out players out and at least min_margin more than the opponent; for the pick in the mirror case; display only, never applied to picks",
+        "names_shown": 2,
+        "kickoff_tolerance_hours": 6,
+        "declared": "3 Dec 2026, before any absence was recorded or graded; reviewed in the weekly Heads-up vs losses section (absences: by verdict) under the report bar below"
+      },
+      "fotmob_facts": {
+        "source": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock",
+        "status": "display only (docs/plan.md Phase 10 step 5): a fact turns the cell red, green or amber like the other facts; nothing else reads it until it passes step 6 and Paul approves a role",
+        "thresholds_source": "evaluation/fotmob_phase10/heads_up/thresholds.json (scripts/heads_up_fotmob_thresholds.py): percentiles of each feature over the development period's domestic matches (1 Aug 2023 to 30 Jun 2025, eight leagues, start of the match day), no outcome, price or pick read; weather from every stored block before 16 Jan 2026. Fixed 7 Dec 2026 before step 6 read any outcome",
+        "rules": {
+          "xi_value": "against when the backed side's expected XI is worth at most weakened_at_most of its usual XI and the opponent's is not; for in the mirror case (10th percentile)",
+          "squad_gap": "against when the opponent's expected XI is worth exp(abs_log_ratio_at_least) times the backed side's or more; for in the mirror case (90th percentile of |log ratio|)",
+          "travel": "against when the backed side travelled at least km_at_least since its last match (stadium to stadium) or played a UCL/UEL away match ending within 4 days, and the opponent did neither; for in the mirror case (90th percentile)",
+          "xg_form": "expected points from the shot map minus points won (shrunk over 4): at least high_at_least is 'results below xG' (for that team), at most low_at_most 'results above xG' (against it); 10th and 90th percentiles",
+          "second_half": "second-half minus first-half goal difference per match: high 'strong after the break', low 'fades after the break'",
+          "dominance": "F-dominance (a), performance rating minus result rating: high 'out-playing results', low 'results flatter performance'",
+          "referee": "the referee's shrunk home-win share minus the competition's: high favours the home side, low the away side",
+          "two_sided": "a side fact on both teams pointing opposite ways is context, never a direction",
+          "weather": "context only (no side): temperature at most or at least the bounds, wind speed and precipitation at least the bounds, any snow"
+        },
+        "xi_value": {
+          "weakened_at_most": 0.8895
+        },
+        "squad_gap": {
+          "abs_log_ratio_at_least": 2.1854
+        },
+        "travel": {
+          "km_at_least": 785.5
+        },
+        "xg_form": {
+          "low_at_most": -0.3385,
+          "high_at_least": 0.3469
+        },
+        "second_half": {
+          "low_at_most": -0.75,
+          "high_at_least": 0.75
+        },
+        "dominance": {
+          "low_at_most": -0.1353,
+          "high_at_least": 0.1725
+        },
+        "referee": {
+          "low_at_most": -0.0834,
+          "high_at_least": 0.0887
+        },
+        "weather": {
+          "temperature_at_most": 0.0,
+          "temperature_at_least": 28.0,
+          "wind_speed_at_least": 8.0,
+          "precipitation_at_least": 1.1013,
+          "snow_above": 0.0
+        }
+      },
+      "close_movement": {
+        "min_points": 2.0
+      },
+      "report": {
+        "review_graded_ah_picks": 685,
+        "review_basis": "graded Asian handicap picks an 8-point effect of the red / green verdict needs at 80% power, two-sided 5% (evaluation/heads_up_predictive/report.md; Paul, 15 Dec 2026; replaces the 300-pick bar of 30 Nov 2026)",
+        "component_picks_8_points": {
+          "verdict": 685,
+          "price movement": 1090,
+          "rest / congestion": 1423,
+          "table stakes": 1214,
+          "absences": 528,
+          "research gap": 944
+        },
+        "research_gap_from_utc": "2026-12-15T00:00:00Z",
+        "research_gap_replaced_models": [
+          "C6S2"
+        ],
+        "min_flagged_picks": 40,
+        "draws": 2000,
+        "seed": 4251,
+        "declared": "30 Nov 2026, before any heads-up pick was graded; its 300-pick minimum replaced by the review target on 15 Dec 2026"
+      }
+    },
+    "config_sha256": "5885e51843554a86f83388f1955b36fbc72210ab5fef2765a9436d092c07dbe7",
+    "clock": "2026-12-23T12:43:19.466696+00:00",
+    "sources": {
+      "rest_and_congestion": "research evidence (ESPN results with competition) and ESPN fixture lists",
+      "table": "the run's training history (combined_training_history, BBS fresh results included)",
+      "price_movement": "archived forecast snapshots generated and captured before the run (Pinnacle)",
+      "absences": "FotMob pre-kickoff captures (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl, fotmob-prematch-2) on disk at record time and taken before the run's clock, team names through fotmob_collector/fotmob_team_aliases.json only (fotmob_features.FotmobFeatures.absences)",
+      "fotmob_facts": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock"
+    },
+    "fixture_fetch": {
+      "requests": 0,
+      "fetched": 0,
+      "failed": 0,
+      "skipped": 0,
+      "not_fetched": 0,
+      "timeout_seconds": 4,
+      "retries": 0
+    },
+    "absences": {
+      "version": "master-heads-up-absences-v1",
+      "source": "FotMob pre-kickoff captures (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl, fotmob-prematch-2) on disk at record time and taken before the run's clock, team names through fotmob_collector/fotmob_team_aliases.json only (fotmob_features.FotmobFeatures.absences)",
+      "status": "read",
+      "prematch_files": [
+        "2026-12.jsonl"
+      ],
+      "captures_on_disk": 612,
+      "captures_before_clock": 612
+    },
+    "fixtures": {},
+    "offers": {},
+    "fotmob": {
+      "version": "master-heads-up-fotmob-v1",
+      "source": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock",
+      "status": "read",
+      "export_matches": 12473,
+      "features_version": "fotmob-features-v2-2",
+      "families": [
+        "squad",
+        "rest",
+        "team",
+        "dominance",
+        "context"
+      ],
+      "cutoff_utc": "2026-12-23T12:43:19.466696+00:00",
+      "history_failures": {}
+    }
+  },
+  "master_shortlist": {
+    "version": "master-asian-handicap-only-v1-live-v20",
+    "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
+    "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
+    "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
+    "target_fixtures": 15,
+    "ranked_fixtures": 0,
+    "shortfall": 15,
+    "nominated_fixtures": 0,
+    "nominated_executable_fixtures": 0,
+    "fixtures_with_market_view": 0,
+    "fixtures_without_market_view": 0,
+    "short_reason": "nominations cover fewer than 15 matches",
+    "timing_check": {
+      "rule": "the live master's: one generation clock; offer and ranking reference quoted 0-15 minutes before evaluation (none after it); reference inputs and offer at most 10 minutes apart",
+      "ineligible_offers": 0,
+      "by_reason": {
+        "missing, mixed or outdated evaluation generation": 0,
+        "offered quote missing, future or older than fifteen minutes": 0,
+        "unique same-generation fixture forecast unavailable": 0,
+        "reference inputs missing, future or older than fifteen minutes": 0,
+        "reference inputs and offer more than 10 minutes apart": 0
+      },
+      "fixtures_losing_every_eligible_offer": 0
+    },
+    "picks_by_tier": {
+      "safe": 0,
+      "fill": 0,
+      "risky fill": 0
+    },
+    "fill_candidates": {
+      "step_1": 0,
+      "step_2": 0,
+      "step_3": 0
+    },
+    "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
+    "nominated_offers": 0,
+    "not_executable_offers": 0,
+    "offers": 0,
+    "matches_with_a_pick_or_candidate": 0,
+    "matches": 0,
+    "offers_by_group": {
+      "included": 0,
+      "left_out": 0
+    },
+    "gap_checks": {
+      "agree": 0,
+      "research_too_optimistic": 0,
+      "research_more_pessimistic": 0,
+      "no_research_check": 0,
+      "one_view_missing": 0,
+      "no_view": 0
+    },
+    "left_out_by_reason": {
+      "risky": 0,
+      "in between (not safe)": 0,
+      "one view missing: no Pinnacle reference": 0,
+      "no view": 0
+    },
+    "labels_offers": {
+      "both agree": 0,
+      "research too optimistic": 0,
+      "research strongly disagrees": 0,
+      "one view missing": 0,
+      "no research check": 0,
+      "unvalidated view": 0,
+      "risky fill": 0
+    },
+    "labels_ranked": {
+      "both agree": 0,
+      "research too optimistic": 0,
+      "research strongly disagrees": 0,
+      "one view missing": 0,
+      "no research check": 0,
+      "unvalidated view": 0,
+      "risky fill": 0
+    },
+    "decisions": {
+      "SHORTLISTED": 0,
+      "BEYOND_TARGET": 0,
+      "NOT_SELECTED": 0,
+      "LEFT_OUT": 0,
+      "NOT_EXECUTABLE": 0
+    },
+    "european_offers": 0,
+    "european_ranked": 0,
+    "for_inspection": {
+      "rule": "research strongly disagrees: g <= -8.0 points and cagey no-loss >= 0.85; the bet keeps its place (the flag never removes or reorders a bet)",
+      "flagged_offers": 0,
+      "picks": []
+    },
+    "top_picks": [],
+    "note": "Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and old_master_same_offer are always empty.",
+    "asian_handicap_only": {
+      "version": "master-asian-handicap-only-v1",
+      "rule": "Every pick is an Asian handicap line on Pinnacle's ladder (AH 0 and +/-0.5 included), one per match, by the fill rule unchanged; any other market is refused, and a short list is never filled from another market.",
+      "refused_offers": 0
+    },
+    "research_fill": {
+      "version": "master-research-fill-market-no-loss-v1",
+      "min_market_no_loss": 0.75,
+      "rule": "The research list may fill a master slot only when the market no-loss on that same line (the cagey tier's where it has a view, otherwise Pinnacle's margin-free: the figure the master ranks by) is at least the floor; otherwise the slot stays empty. Cagey-tier picks are unchanged.",
+      "refused_offers": 0,
+      "research_fills": 0
+    },
+    "home_preference": {
+      "version": "master-home-preference-v1",
+      "max_no_loss_behind": 0.02,
+      "rule": "A home-side Asian handicap pick (any line, plus or minus) goes ahead of an away-side pick when it passes every existing check and its market no-loss (the figure the master ranks by) is at most 2 points below the away pick's, both for each match's choice of offer and for the ranking of the matches; otherwise the safer pick keeps its place, and away picks fill every place home picks do not take. Fill steps 2 and 3 are unchanged.",
+      "home_picks": 0,
+      "away_picks": 0,
+      "picks_by_preference": 0
+    },
+    "research_gap": {
+      "version": "master-research-gap-skip-v1",
+      "min_points_above_cagey": 4.0,
+      "rule": "A nomination from either list is withdrawn before the master is chosen when the research view rates its line at least 4 points safer than the cagey tier while the cagey tier rates it safer than Pinnacle's margin-free price; an offer without all three figures is kept.",
+      "refused_offers": 0
+    },
+    "fill_floor": {
+      "version": "master-fill-floor-v1",
+      "min_market_no_loss": 0.75,
+      "rule": "No place is filled with a pick whose market no-loss (the figure the master ranks by) is below 0.75: a list short of safe picks stays short.",
+      "matches_below_the_floor": 0
+    },
+    "rule": "master-new-fill-rule-v4",
+    "odds_window": {
+      "version": "master-odds-window-v1",
+      "min_odds_exclusive": 1.2,
+      "max_odds_inclusive": 1.5
+    },
+    "heads_up": {
+      "version": "master-heads-up-v1",
+      "picks": 0,
+      "by_verdict": {
+        "RED FLAG": 0,
+        "GREEN": 0,
+        "MIXED": 0,
+        "No flags": 0
+      },
+      "against": {
+        "congestion": 0,
+        "rest": 0,
+        "price": 0,
+        "stakes": 0,
+        "research": 0,
+        "absences": 0
+      },
+      "for": {
+        "congestion": 0,
+        "rest": 0,
+        "price": 0,
+        "stakes": 0,
+        "research": 0,
+        "absences": 0
+      },
+      "note": "An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.",
+      "absences": {
+        "version": "master-heads-up-absences-v1",
+        "by_direction": {
+          "against": 0,
+          "for": 0,
+          "none": 0,
+          "not captured": 0,
+          "not mapped": 0,
+          "unavailable": 0,
+          "not recorded": 0
+        }
+      },
+      "fotmob": {
+        "version": "master-heads-up-fotmob-v1",
+        "against": {
+          "xi_value": 0,
+          "squad_gap": 0,
+          "travel": 0,
+          "xg_form": 0,
+          "second_half": 0,
+          "referee": 0,
+          "dominance": 0
+        },
+        "for": {
+          "xi_value": 0,
+          "squad_gap": 0,
+          "travel": 0,
+          "xg_form": 0,
+          "second_half": 0,
+          "referee": 0,
+          "dominance": 0
+        },
+        "by_status": {
+          "computed": 0,
+          "stale": 0,
+          "not mapped": 0,
+          "unavailable": 0,
+          "not recorded": 0
+        }
+      }
+    }
+  },
+  "lucky_picks": {
+    "version": "lucky-picks-v13",
+    "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
+    "previous": {
+      "generated_at_utc": "2026-12-22T13:00:45.551327+00:00",
+      "status": "open",
+      "start_utc": "2026-12-22T11:37:25.398926+00:00",
+      "locks_utc": "2026-12-22T18:25:00+00:00",
+      "finished_utc": "2026-12-22T23:00:00+00:00",
+      "flags": {}
+    },
+    "status": "empty",
+    "drawn_utc": "2026-12-23T12:43:19.466696+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "changes": [],
+    "candidates": [],
+    "matches": [],
+    "set": null,
+    "picks": []
+  },
+  "correction_monitoring_version": "cagey-correction-monitoring-v1",
+  "staking_settings": {
+    "bankroll": 100.0,
+    "multiplier": 0.25,
+    "max_fraction": 0.025,
+    "max_total_exposure": 0.1
+  },
+  "league_availability": {
+    "requested_leagues": [
+      "EPL",
+      "LaLiga",
+      "Bundesliga",
+      "SerieA",
+      "Ligue1",
+      "UCL",
+      "UEL",
+      "Eredivisie",
+      "PrimeiraLiga",
+      "SuperLig",
+      "Championship"
+    ],
+    "excluded_leagues": {},
+    "forecast_leagues": [
+      "EPL",
+      "LaLiga",
+      "Bundesliga",
+      "SerieA",
+      "Ligue1",
+      "UCL",
+      "UEL",
+      "Eredivisie",
+      "PrimeiraLiga",
+      "SuperLig",
+      "Championship"
+    ]
+  },
+  "odds_provider": {
+    "enabled": true,
+    "order": [
+      "pinnapi",
+      "pinnodds",
+      "the-odds-api"
+    ],
+    "providers": {
+      "pinnapi": {
+        "requests": 1,
+        "requests_by_utc_day": {
+          "2026-12-23": 1
+        },
+        "served": {
+          "events": 2,
+          "odds": 2
+        },
+        "failures": {
+          "empty": 9
+        },
+        "daily_allowance": 100,
+        "requests_today": 1,
+        "blocked_until_utc": null
+      },
+      "pinnodds": {
+        "requests": 1,
+        "requests_by_utc_day": {
+          "2026-12-23": 1
+        },
+        "served": {},
+        "failures": {
+          "empty": 9
+        },
+        "daily_allowance": 100,
+        "requests_today": 1,
+        "blocked_until_utc": null
+      },
+      "the-odds-api": {
+        "requests": 9,
+        "requests_by_utc_day": {
+          "2026-12-23": 9
+        },
+        "served": {
+          "events": 9
+        },
+        "failures": {}
+      }
+    },
+    "switches": [
+      {
+        "at_utc": "2026-12-23T12:42:35Z",
+        "from": "pinnapi",
+        "to": "the-odds-api",
+        "reasons": {
+          "pinnapi": "empty",
+          "pinnodds": "empty"
+        },
+        "request": "events",
+        "league": "LaLiga"
+      },
+      {
+        "at_utc": "2026-12-23T12:43:05Z",
+        "from": "the-odds-api",
+        "to": "pinnapi",
+        "reasons": {},
+        "request": "events",
+        "league": "Championship"
+      }
+    ],
+    "first_served": {
+      "at_utc": "2026-12-23T12:42:29Z",
+      "provider": "pinnapi",
+      "reasons": {},
+      "request": "events",
+      "league": "EPL"
+    },
+    "events_not_found": 0
+  }
+}
