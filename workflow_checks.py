@@ -699,6 +699,43 @@ def report_workbook_check(root, workbook):
             'The published workbook must not hold placed bets')
 
 
+def front_page_check(root):
+    """The front page (performance/README.md) and the full report behind it: the page says what the review saved, and the
+    master's and Lucky_Picks' lost picks and the Lucky bets are recounted here from the graded files. Returns warnings: a
+    review that could not make the page says so on it and still publishes."""
+    import front_page
+    from lucky_multibet import SETTLED, SHARES, multiplier
+    from performance_report_data import graded_file
+    from performance_tracking import number, read_csv, utc
+    performance = root/'performance'
+    require((performance/front_page.PAGE).is_file(), 'Missing front page')
+    require((performance/front_page.REPORT).is_file(), 'Missing full performance report')
+    page = (performance/front_page.PAGE).read_text(encoding='utf-8')
+    require(f']({front_page.REPORT})' in page, 'The front page does not link the full report')
+    if front_page.UNAVAILABLE in page:
+        return ['The front page could not be made in this review; the reason is on it']
+    require(page == '\n'.join(front_page.lines(root)), "The front page differs from the review's saved figures")
+    summary = read_json(performance/'price_edge_v27/summary.json') if (performance/'price_edge_v27/summary.json').exists() else {}
+    for which, found in ((summary.get('lost_pick_alarms') or {}).get('alarms') or {}).items():
+        path = graded_file(root, which) if which in front_page.LISTS else None
+        if path is None or found['on'] or not path.exists():
+            continue
+        rows = [number(r.get('unit_profit')) for r in (read_csv(path) if path.stat().st_size else [])
+                if utc(r.get('snapshot_generated_utc')) and utc(r['snapshot_generated_utc']) >= utc(found['count_from_utc'])]
+        rows = [profit for profit in rows if profit is not None]
+        if not found['without_a_rating']:
+            require((len(rows), sum(p < 0 for p in rows)) == (found['graded_picks'], found['lost']),
+                    f"Front page: {found['name']} lost picks differ from the graded file")
+    bets = [b for b in (summary.get('lucky_multibet') or {}).get('bets') or [] if b['state'] == SETTLED]
+    backs = [math.prod(multiplier(leg['result_status'] if leg['result_status'] in SHARES else 'REFUNDED',  # else postponed
+                                  number(leg['offered_decimal_odds'])) for leg in bet['picks']) for bet in bets]
+    totals = front_page.figures(root)['trebles']
+    require((totals['settled'], totals['won'], totals['lost']) ==
+            (len(bets), sum(b > 1+1e-6 for b in backs), sum(b < 1-1e-6 for b in backs)), 'Front page: Lucky bets differ from their legs')
+    close(totals['units'], sum(backs)-len(backs), 'Front page: Lucky units')
+    return []
+
+
 def headline_check(root, metrics, selections):
     """The report's headline (closing-line value first, returns second; per pick and one row per fixture),
     recomputed from the graded selections and the closing observations as of the review. Reports written
@@ -957,8 +994,7 @@ def report_check(root):
     require(charts>=2 if graded else charts==0,'Missing native report charts')  # drawn from the first graded week
     from model_activity import check as activity_check
     activity_check(root)  # the activity log only grows: every committed line kept byte for byte, ids unique
-    require((performance/'README.md').is_file(),'Missing readable performance report')
-    warnings=audit['warnings']
+    warnings=audit['warnings']+front_page_check(root)
     if metrics.get('provider_errors'):warnings.append('Result provider has errors; cached verified results used where available')
     experiments={}
     # Retired experiments' committed reports are frozen (archive/), now including the

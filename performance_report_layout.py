@@ -173,42 +173,75 @@ def review_rows(sheet: xb.Sheet, ctx: Context, row: int) -> int:
     return row
 
 
-def alarm_section(book: xb.Book, s: xb.Sheet, ctx: Context, row: int) -> int:
-    """The three lost-pick alarms from `row` on, with what to do for each that is on; the next free row. Nothing for a
-    review from before the alarms."""
-    info = ctx.tracking.get(alarms.KEY)
-    if not info:
-        return row
-    s.section(row, alarms.HEADING.removeprefix('## '), SPAN)
-    book.define('lost_picks', s, row + 1, 1)
-    if info.get('unavailable'):
-        s.note(row + 1, 'The lost-pick alarms could not be worked out in this review, so nothing is watching the lost '
-                        f"picks until this is fixed: {info['unavailable']}", SPAN, 'warn')
-        return row + 3
-    found = alarms.shown(info)
-    s.note(row + 1, f'{alarms.summary_line(info)} {alarms.MEANING}', SPAN,
-           'bad' if any(r['on'] for r in found) else 'info')
-    row += 2
-    places = dict(zip(alarms.COLUMNS, ((1, 1), (2, 2), (3, 3), (4, 5), (6, 6), (7, 7), (8, 9))))
-    for name, (col, end) in places.items():
+def block_table(s: xb.Sheet, row: int, places: Sequence[Tuple[str, int, int]], rows: Sequence[Sequence[Any]]) -> int:
+    """A header row and wrapped rows at fixed (caption, first column, last column) places; the last row used."""
+    for name, col, end in places:
         s.text(row, col, name, 'header', merge_to=end)
-    for shown in found:
+    for values in rows:
         row += 1
-        for name, (col, end) in places.items():
-            plain(s, row, col, shown[name], end if end > col else 0, bold=name in ('List', 'Status'), height=22)
-        status = xb.address(row, places['Status'][0])
-        s.highlight(f'{status}:{status}', 'bad', 'begins', alarms.ON)
-    for shown in found:
-        on = info['alarms'][shown['key']]['on']
-        if on:
+        for i, (value, (_, col, end)) in enumerate(zip(values, places)):
+            plain(s, row, col, value, end if end > col else 0, bold=i == 0, height=22)
+    return row
+
+
+def front_blocks(book: xb.Book, s: xb.Sheet, ctx: Context, row: int) -> int:
+    """The front page's four blocks (front_page.py) from `row` on; the next free row."""
+    import front_page as fp
+    try:
+        found = fp.figures(ctx.root)
+    except Exception as exc:  # noqa: BLE001 - these boxes, never the whole workbook and the review with it
+        s.note(row, f'{fp.UNAVAILABLE.strip("*")}: {type(exc).__name__}: {exc}', SPAN, 'bad')
+        for name in ('lost_picks', 'lucky_trebles', 'firing'):
+            book.define(name, s, row, 1)
+        return row + 2
+    if found['older']:
+        s.note(row, fp.older_line(found), SPAN, 'warn')
+        row += 2
+    s.section(row, fp.LOST, SPAN)
+    if found['lost']:
+        places = tuple(zip(fp.LOST_COLUMNS, (1, 2, 3, 4, 6, 7, 8), (1, 2, 3, 5, 6, 7, 9)))
+        last = block_table(s, row + 1, places, [[r[c] for c in fp.LOST_COLUMNS] for r in found['lost']])
+        for i, r in enumerate(found['lost'], start=row + 2):
+            if r['on']:
+                s.text(i, 6, r['Alarm value'], 'bad')
+        row = last
+    row += 1
+    s.note(row, ' '.join([fp.lost_note(found), *(alarms.notes(found['info'], tuple(fp.LISTS)) if found['lost'] else [])]),
+           SPAN, 'warn' if found['info'].get('unavailable') else 'info')
+    book.define('lost_picks', s, row, 1)
+    row += 2
+    s.section(row, fp.TREBLES, SPAN)
+    places = tuple(zip(fp.TREBLE_COLUMNS, (1, 2, 3, 4, 6, 7), (1, 2, 3, 5, 6, 9)))
+    row = block_table(s, row + 1, places, [fp.treble_row(found['trebles'])]) + 1
+    earlier = (' Sets drawn before the trebles, each as one multibet: '
+               + ctx.earlier_sets['line'].removeprefix('Lucky multibet: ') if ctx.earlier_sets['sets'] else '')
+    s.note(row, fp.treble_note(found['trebles']) + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
+    book.define('lucky_trebles', s, row, 1)
+    row += 2
+    s.section(row, fp.FIRING, SPAN)
+    book.define('firing', s, row + 1, 1)
+    row += 1
+    if not found['firing']:
+        s.note(row, 'Nothing.', SPAN, 'good')
+        row += 1
+    for r in found['firing']:
+        s.note(row, f"{r['Trigger']}: {r['Status']}. {r['Progress'].rstrip('.')}. What to do: {r['If it fires, you would']}.",
+               SPAN, 'bad')
+        row += 1
+        key = fp.ALARM_ROWS.get(r['Trigger'])
+        for i, step in enumerate(alarms.steps(key, found['info']['alarms'][key]['on'], exact=False) if key else (), start=1):
+            plain(s, row, 1, f'{i}. {step}', SPAN, height=15 * math.ceil((len(step) + 3) / 150) + 4)
             row += 1
-            s.note(row, f"{shown['List']}: {alarms.fired_line(on)} What to do:", SPAN, 'bad')
-            for i, step in enumerate(alarms.steps(shown['key'], on, exact=False), start=1):
-                row += 1
-                plain(s, row, 1, f'{i}. {step}', SPAN, height=15 * math.ceil((len(step) + 3) / 150) + 4)
-    if alarms.notes(info):
+    if found['missing']:
+        s.note(row, fp.missing_line(found), SPAN, 'warn')
         row += 1
-        s.note(row, ' '.join(alarms.notes(info)), SPAN)
+    row += 1
+    s.section(row, fp.DUE, SPAN)
+    if found['dates']:
+        row = block_table(s, row + 1, tuple(zip(fp.DUE_COLUMNS, (1, 2, 6), (1, 5, 9))), [fp.due_row(r) for r in found['dates']])
+    else:
+        row += 1
+        s.note(row, 'No date yet: too early to say.', SPAN)
     return row + 2
 
 
@@ -218,7 +251,7 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
                                        'Pinnacle price. Asian handicap picks only.', span=SPAN)
     s.note(3, ctx.tracking_text, SPAN, 'info' if ctx.start is not None else 'warn')
     book.define('tracking_start', s, 3, 1)
-    at = alarm_section(book, s, ctx, 5) - 5  # the rows the alarms take: everything below moves down by them
+    at = front_blocks(book, s, ctx, 5) - 5  # the rows the front page's blocks take: everything below moves down by them
     for which, left in PANELS.items():
         for col in range(left, left + 4):
             s.set_width(col, 21)
@@ -233,17 +266,12 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
         for name, row, offset in (('graded', 9, 0), ('results', 9, 1), ('units', 11, 0)):
             book.define(f'{which}_{name}', s, at + row, left + offset)
     s.set_width(5, 3)
-    s.section(at + 19, 'Lucky_Picks as three trebles', SPAN)
-    earlier = (" Sets drawn before the trebles, each as one multibet: "
-               + ctx.earlier_sets['line'].removeprefix('Lucky multibet: ') if ctx.earlier_sets['sets'] else '')
-    s.note(at + 20, ctx.trebles['line'] + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
-    book.define('lucky_trebles', s, at + 20, 1)
-    s.section(at + 22, 'Picks whose price moved against them', SPAN)
-    s.note(at + 23, data.drift_line(ctx.by_list)
+    s.section(at + 19, 'Picks whose price moved against them', SPAN)
+    s.note(at + 20, data.drift_line(ctx.by_list)
            + (' The picks skipped for it on 19-22 Dec 2026: the Weekly sheet.' if ctx.skipped else ''), SPAN, 'info')
-    book.define('drifted_picks', s, at + 23, 1)
-    s.section(at + 25, 'Reviews: how close each question is to an answer', SPAN)
-    row = review_rows(s, ctx, at + 26) + 1
+    book.define('drifted_picks', s, at + 20, 1)
+    s.section(at + 22, 'Reviews: how close each question is to an answer', SPAN)
+    row = review_rows(s, ctx, at + 23) + 1
     s.note(row, 'These counts are the weekly review\'s own and can include picks from before tracking started here. '
                 'Nothing changes automatically when a review is due. Every trigger, with dates: the Reviews sheet.', SPAN)
     s.section(row + 2, 'Sheets', SPAN)
@@ -702,10 +730,11 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                                            'skipped line, so one match can appear more than once.'),
         ('Price move (points)', "How far Pinnacle's chance for the bet moved, in percentage points, from its earliest "
                                 'recorded price to the run. Below zero: against the bet.'),
-        ('Lost picks against predicted', 'The box at the top of the Dashboard. It adds up the chance to lose that each '
+        ('Lost against predicted', 'The first box on the Dashboard. It adds up the chance to lose that each '
                                          'pick had before kickoff and compares it with the picks that lost. An alarm '
                                          'comes on when far more were lost than luck explains, and stays on until it is '
-                                         'cleared.'),
+                                         'cleared. "Alarm value" is how far the count is above the prediction, allowing '
+                                         'for luck; below zero means fewer lost than predicted.'),
         ('One pick per match', 'Each list counts a match once: for the master, the pick of its last run before kickoff; '
                                'for Lucky_Picks, the pick in its set.'),
         ('Asian handicap line', "Goals added to the backed team's score before the bet is settled. Arsenal -0.50 must "
@@ -753,8 +782,8 @@ def reviews_sheet(book: xb.Book, ctx: Context) -> None:
     s.title('Every trigger and review', f'Updated {ctx.updated}. What is watched, how far it is and what you would change '
                                         'if it fired. Nothing switches by itself: you decide.', span=len(tt.COLUMNS))
     found = tt.rows(ctx.root)
-    s.note(3, tt.summary_line(found) + ' Expected dates assume the pace so far, breaks not counted. The exact settings: '
-              'the same table in the weekly report.', len(tt.COLUMNS), 'info')
+    s.note(3, tt.summary_line(found) + f' {tt.PACE_NOTE} The exact settings: the '
+              'same table in the weekly file.', len(tt.COLUMNS), 'info')
     book.define('triggers_firing', s, 3, 1)
     widths = dict(zip(tt.COLUMNS, (34, 52, 23, 42, 38, 21, 46)))
     table = s.table(4, list(tt.COLUMNS), [[r[c] for c in tt.COLUMNS] for r in found], ['wrap'] * len(tt.COLUMNS),

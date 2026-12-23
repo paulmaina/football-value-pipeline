@@ -317,7 +317,7 @@ class MonitoringTest(unittest.TestCase):
                    status='WON', home_team='A', away_team='B', snapshot_commit='c' * 12)
         with tempfile.TemporaryDirectory() as tmp, patch('performance_excel.write_workbook'):
             pt.report(Path(tmp), [row], [], {}, research_check=check)
-            readme = (Path(tmp) / 'performance' / 'README.md').read_text(encoding='utf-8')
+            readme = (Path(tmp) / 'performance' / 'full_report.md').read_text(encoding='utf-8')
             weekly = (Path(tmp) / 'performance' / 'weekly' / '2026-W46.md').read_text(encoding='utf-8')
             saved = json.loads((Path(tmp) / 'performance' / 'research_v5_monitoring.json').read_text(encoding='utf-8'))
         for text in (readme, weekly):

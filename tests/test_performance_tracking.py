@@ -170,7 +170,7 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertEqual(rows[["picks", "picks_with_close", "settled_picks"]].iloc[0].tolist(), [2, 1, 2])
         self.assertAlmostEqual(rows.mean_unit_profit.iloc[0], 0.45)
         self.assertAlmostEqual(rows.mean_clv.iloc[0], 1.4 * fair_home - 1)
-        readme = (performance / "README.md").read_text(encoding="utf-8")
+        readme = (performance / "full_report.md").read_text(encoding="utf-8")
         lead = readme.index("## Headline: closing-line value first, returns second")
         self.assertLess(lead, readme.index("## Cumulative shortlist"))
         self.assertIn("| per fixture (a match's picks averaged) | 1 |", readme)
@@ -179,14 +179,45 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertIn("| All selections | 2 | 2-0 | 100.0% | +45.0% |", readme)
         weekly = (performance / "weekly" / "2026-W41.md").read_text(encoding="utf-8")
         self.assertLess(weekly.index("## Closing-line value first, returns second"), weekly.index("## Per-pick results"))
-        import trigger_table  # the review puts every trigger on the front page and in the newest weekly file
+        import front_page
+        import trigger_table  # the review puts every trigger in the full report and in the newest weekly file
         for text in (readme, weekly):
             self.assertEqual(text.count(trigger_table.HEADING), 1)
             # One master runs, so the comparison of two has no row (22 Dec 2026).
             self.assertEqual([t.name for t in trigger_table.TRIGGERS if f"| {t.name} |" not in text],
                              ["Two master lists side by side"])
+        front = (performance / front_page.PAGE).read_text(encoding="utf-8")
+        self.assertEqual([line for line in front.splitlines() if line.startswith("#")],
+                         [f"# {front_page.TITLE}", *(f"## {heading}" for heading in front_page.HEADINGS)])
+        for link in ("(full_report.md)", "(weekly/2026-W41.md)", "(full_report.md#every-trigger-and-review)"):
+            self.assertIn(link, front)
+        self.assertIn("[front page](README.md)", readme)
         from workflow_checks import report_check
         self.assertIn(report_check(self.root)["status"], ("VERIFIED", "VERIFIED_WITH_WARNINGS"))
+        for name, change, message in ((front_page.PAGE, front.replace("| Master | 0 |", "| Master | 7 |"), "front page differs"),
+                                      (front_page.PAGE, None, "Missing front page"),
+                                      (front_page.REPORT, None, "Missing full performance report")):
+            path = performance / name
+            saved = path.read_bytes()
+            path.unlink() if change is None else path.write_text(change, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, message):
+                report_check(self.root)
+            path.write_bytes(saved)
+
+    def test_a_front_page_that_fails_says_so_and_the_review_still_publishes(self):
+        self.two_picks_and_a_close()
+        with patch("front_page.figures", side_effect=KeyError("x")), self.assertWarnsRegex(
+                UserWarning, "Trigger table or front page failed"):
+            review(root=self.root, token="fake-token", clock=KICK + timedelta(days=1), session=MockSession([final()]))
+        import front_page
+        from workflow_checks import report_check
+        page = (self.root / "performance" / front_page.PAGE).read_text(encoding="utf-8")
+        self.assertIn(front_page.UNAVAILABLE, page)
+        self.assertIn("(full_report.md)", page)
+        self.assertTrue(any("front page could not be made" in w for w in report_check(self.root)["warnings"]))
+        from excel_book import named_value, read_workbook
+        book = read_workbook(self.root / "readable" / "football_performance_report.xlsx")
+        self.assertIn("could not be made in this review: KeyError", named_value(book, "firing"))
 
     def test_unreadable_closing_quotes_leave_a_returns_only_headline(self):
         self.two_picks_and_a_close()
@@ -197,7 +228,7 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertFalse(result["headline"]["clv_available"])
         self.assertEqual(result["headline"]["per_pick"]["clv"]["n"], 0)
         self.assertAlmostEqual(result["headline"]["per_fixture"]["return"]["mean"], 0.45)
-        readme = (self.root / "performance" / "README.md").read_text(encoding="utf-8")
+        readme = (self.root / "performance" / "full_report.md").read_text(encoding="utf-8")
         self.assertIn("Closing-line value is unavailable in this review", readme)
 
     def test_late_capture_never_counts_as_forward_prediction(self):

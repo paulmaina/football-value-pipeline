@@ -26,13 +26,14 @@ it is cleared: the forward review's "Clear a lost-pick alarm" choice on GitHub (
 
 Saved between reports in performance/lost_pick_alarms.json: the checks judged and the times cleared. Most of these
 matches are in locked holdouts, so that file, the reports and the workbook hold totals only: never a match, a league or
-a line. Shown at the top of the weekly price-edge report and of the newest weekly file (trigger_table.add_to_reports),
-on the workbook's Dashboard, and as three rows of the trigger table. Standard library only.
+a line. Shown at the top of the weekly price-edge report, as three rows of the trigger table and, for the master and
+Lucky_Picks, on the front page, in the newest weekly file and on the workbook's Dashboard (front_page.py). Standard
+library only.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 import math
 from pathlib import Path
@@ -47,6 +48,7 @@ BANNER = 'LOST PICKS ALARM'
 HEADING = '## Lost picks against predicted'
 CLEAR_CHOICES = ('none', 'master', 'lucky', 'cagey')
 SEASON_MONTH = 8  # 1 August
+PACE = timedelta(days=28)  # a young alarm's expected date uses its list's pace over this long (trigger_table.alarm_date)
 
 
 @dataclass(frozen=True)
@@ -228,7 +230,7 @@ def update(alarm: Alarm, saved: Mapping, rows: Iterable[Mapping], runs: Sequence
     """(this review's figures, what to save) of one alarm: clears it when asked and on, then judges every check that has
     its picks and was not judged before in this count."""
     saved = {'checks': list(saved.get('checks') or []), 'cleared_utc': list(saved.get('cleared_utc') or [])}
-    asked = clear
+    asked, rows = clear, list(rows)
     clear = clear and alarm_on(saved) is not None
     if clear:
         saved['cleared_utc'].append(clock.isoformat())
@@ -243,11 +245,12 @@ def update(alarm: Alarm, saved: Mapping, rows: Iterable[Mapping], runs: Sequence
         saved['checks'].append(found)
         judged.append(found)
         size += alarm.every
-    n, lost, predicted, variance = totals(window(alarm, picks, size))
+    n, lost, predicted, variance = totals(window(alarm, picks, size))   # progress only: no check is judged on it
     missing = (alarm.back or size) - n      # picks the next check still waits for, at the past average
     return {'name': alarm.name, 'count_from_utc': since.isoformat(), 'why': why, 'graded_picks': len(picks),
             'without_a_rating': unrated, 'counted': n, 'lost': lost, 'predicted_lost': round(predicted, 4),
-            'next_check': size, 'next_check_picks': alarm.back or size,
+            'value': round(value(alarm, lost, predicted, variance), 4), 'line': alarm.line,
+            'recent_picks': len(graded_picks(alarm.key, rows, clock - PACE)[0]), 'next_check': size, 'next_check_picks': alarm.back or size,
             'fires_at': fires_at(alarm, predicted + missing * alarm.p, variance + missing * alarm.variance),
             'last_check': judged[-1] if judged else None, 'on': alarm_on(saved),
             'nothing_to_clear': asked and not clear}, saved
@@ -344,10 +347,12 @@ def steps(key: str, on: Mapping, exact: bool = True) -> List[str]:
             'still shows the alarm, run it once more.']
 
 
-def notes(info: Mapping) -> List[str]:
-    """What changed a count: restarts, a clearing done or refused, and graded picks that hold no rating."""
+def notes(info: Mapping, keys: Sequence[str] = tuple(BY_KEY)) -> List[str]:
+    """What changed a count of `keys`: restarts, a clearing done or refused, and graded picks that hold no rating."""
     out = []
-    for _, found in _figures(info):
+    for key, found in _figures(info):
+        if key not in keys:
+            continue
         if parse_utc(found['count_from_utc']) != START and not found['on']:
             out.append(f"{found['name']}: counting again since {_day(found['count_from_utc'])}, when {found['why']}.")
         if found['nothing_to_clear']:
@@ -357,18 +362,24 @@ def notes(info: Mapping) -> List[str]:
     return out
 
 
+def on_lines(info: Optional[Mapping]) -> List[str]:
+    """Every alarm that is on, with its steps in full."""
+    out = []
+    for key, found in _figures(info):
+        if found['on']:
+            out += [f"> **{BANNER}: {found['name']}**: {fired_line(found['on'])}", '>', '> What to do:', '>',
+                    *(f'> {i}. {step}' for i, step in enumerate(steps(key, found['on']), start=1)), '']
+    return out
+
+
 def lines(info: Optional[Mapping]) -> List[str]:
-    """The section at the top of the weekly reports; nothing for a review from before the alarms."""
+    """The section at the top of the weekly price-edge report; nothing for a review from before the alarms."""
     if not info:
         return []
     if info.get('unavailable'):
         return [HEADING, '', f"> **The lost-pick alarms could not be worked out in this review**: {info['unavailable']}. "
                 "Nothing is watching the lost picks until this is fixed.", '']
-    out = [HEADING, '', f'**{summary_line(info)}** {MEANING}', '']
-    for key, found in _figures(info):
-        if found['on']:
-            out += [f"> **{BANNER}: {found['name']}**: {fired_line(found['on'])}", '>', '> What to do:', '>',
-                    *(f'> {i}. {step}' for i, step in enumerate(steps(key, found['on']), start=1)), '']
+    out = [HEADING, '', f'**{summary_line(info)}** {MEANING}', '', *on_lines(info)]
     out += ['| ' + ' | '.join(COLUMNS) + ' |', '|---|---:|---:|---:|---|---|---|']
     out += ['| ' + ' | '.join(f'**{row[c]}**' if row['on'] and c == 'Status' else row[c] for c in COLUMNS) + ' |'
             for row in shown(info)]
