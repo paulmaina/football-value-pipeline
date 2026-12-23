@@ -53,7 +53,7 @@ Each area's detail is in `.claude/rules/`. Claude Code loads a file there when i
   - Drawn from the master shortlist only, never topped up from the cagey tier or research list. A price move against a pick no longer keeps it out (22 Dec 2026); it stays recorded.
   - Once a set is locked, an invalid pick is flagged and never replaced. Research never moves the score. The all-history table never triggers the plus-line review.
 - **Reports, workbooks, grading and alerts** (`performance_*.py`, `readable_views.py`, `workflow_checks.py`, `pipeline_health.py`): `.claude/rules/reports-and-grading.md`.
-  - The repository is public: the committed workbook never holds a placed bet.
+  - The repository is public: the committed workbook never holds a placed bet, and no published file, log or PR says anything the private `.football_bets/` folder holds (`bet_ledger.py`, `treble_ledger.py`). Never open or print that folder; test with invented bets in a temporary one.
   - In the performance workbook and the CLV scoreboard, a locked-holdout pick never shows its own closing-line value and counts in aggregates only. The graded pick files, such as `master_shortlist_picks.csv`, do hold it per pick. A missing close is said, never modelled.
   - The lost-pick alarms (`lost_pick_alarms.py`) show totals only, and a saved check is never recomputed. A selection-rule change never restarts their counts; a change to the no-loss rating always does.
   - The one-time reviews (`one_time_reviews.py`) and the price alarm (`price_alarm.py`) show totals only. Each verdict is judged once and saved, never recomputed; until then the reports show progress only, never "firing" or "due". Their sizes and lines are never tuned on live results.

@@ -88,8 +88,9 @@ scoreboard's other groups. A pick in a locked test period has no CLV of its own
 ("in totals only"), as in every other report.
 
 **My Bets is private.** This workbook is committed to a public repository, so it
-never holds a placed bet (`workflow_checks.py reports` refuses one that does). With
-a ledger (`bet_ledger.py`, `docs/recommendation-and-bet-tracking.md`),
+never holds a placed bet (`workflow_checks.py reports` refuses one that does). Record
+a Lucky treble you placed with `python bet_ledger.py lucky --stake 100 --odds 1.90`,
+and other bets as in `docs/recommendation-and-bet-tracking.md`. Then
 `python performance_excel.py --my-bets` saves the same workbook with My Bets filled
 in to the git-ignored `football_output_v2/.football_bets/`.
 

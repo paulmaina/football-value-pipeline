@@ -7,6 +7,7 @@ from pathlib import Path
 
 DIRECTORY = Path('.football_bets')
 INPUT = DIRECTORY/'placed_bets.csv'
+PUBLISHED = 'Placed bets are private: see your own copy of the workbook'  # all a published report ever says
 FIELDS = ['bet_id','placed_at_utc','recorded_at_utc','league','home_team','away_team','kickoff_utc',
           'market','handicap_side','handicap_line','bookmaker','offered_decimal_odds','stake','currency','per_stake_cost','odds_event_id']
 
@@ -62,10 +63,18 @@ def write(path,rows):
     finally: temporary.unlink(missing_ok=True)
 
 
+def recorded(root):
+    """Whether any placed bet is recorded: single bets (this file) or Lucky trebles (treble_ledger.py)."""
+    from treble_ledger import FILE
+    return any((Path(root)/name).exists() for name in (INPUT,FILE))
+
+
 def review_private(root,observations,records,clock):
     import pandas as pd
     from price_edge_tracking import grade
+    import treble_ledger
     root=Path(root);path=root/INPUT
+    treble_ledger.review(root,records,clock)
     if not path.exists(): return {'status':'NOT_RECORDED','note':'Recommendations are not executed bets'}
     try:
         bets=read(path)
@@ -90,17 +99,34 @@ def review_private(root,observations,records,clock):
     dest=root/DIRECTORY;dest.mkdir(parents=True,exist_ok=True)
     frame.to_csv(dest/'graded_bets.csv',index=False)
     (dest/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
-    # Public pipeline reports disclose status only. Private stakes/ROI stay in the ignored directory.
+    # Published reports never read this status (PUBLISHED): stakes and returns stay in the ignored directory.
     return {'status':'AVAILABLE_PRIVATELY','note':'See .football_bets/summary.json; not mixed with model evaluation'}
 
 
-def main():
+def record_treble(args):
+    import sys
+    import treble_ledger
+    if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(errors='replace')  # a team name no console font has
+    try: path=treble_ledger.record(args.root,args.stake,args.odds,args.bet,args.currency)
+    except treble_ledger.Stop as exc: raise SystemExit(f'{exc} Nothing was saved.')
+    print(f'Saved in {path}. See how it did with: python performance_excel.py --my-bets')
+
+
+def main(argv=None):
     import argparse
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=('init','add'))
+    parser.add_argument('action',choices=('init','add','lucky'),
+                        help='init: start the list of single bets; add: add one to it; lucky: record a Lucky treble you placed')
     parser.add_argument('--root',type=Path,default=Path('football_output_v2'))
     parser.add_argument('--file',type=Path,help='One user-recorded placed bet as JSON')
-    args=parser.parse_args();path=args.root/INPUT
+    parser.add_argument('--stake',type=float,help='lucky: what you staked')
+    parser.add_argument('--odds',type=float,help='lucky: the odds you got for the whole treble')
+    parser.add_argument('--bet',type=int,default=1,help='lucky: which bet of the set (default 1)')
+    parser.add_argument('--currency',default='KES',help='lucky: the currency of the stake (default KES)')
+    args=parser.parse_args(argv);path=args.root/INPUT
+    if args.action=='lucky':
+        if args.stake is None or args.odds is None: parser.error('--stake and --odds are required for lucky')
+        return record_treble(args)
     if args.action=='init':
         if path.exists(): parser.error('Ledger already exists')
         write(path,[])

@@ -97,7 +97,7 @@ class HistoryTests(OfflineQuotePolicyTestCase):
             # The research text stays in the snapshots; here it was most of the file and near GitHub's size limit.
             self.assertEqual([c for c in history.SNAPSHOT_ONLY if c in out],[])
             self.assertEqual(out.research_no_loss_probability.tolist(),[.8])
-            self.assertEqual(summary['actual_bets']['status'],'NOT_RECORDED')
+            self.assertEqual(summary['actual_bets'],{'note':ledger.PUBLISHED})
             self.assertIn('not executed-bet ROI',tracking.report(summary))
 
 

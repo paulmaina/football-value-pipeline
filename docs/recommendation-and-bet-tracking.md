@@ -30,6 +30,32 @@ it does not silently replace latest evaluation with repeated exposure.
 
 ## Private user-recorded placed bets
 
+### A Lucky treble
+
+```sh
+python bet_ledger.py lucky --stake 100 --odds 1.90
+```
+
+Add `--bet 2` or `--bet 3` for the set's other trebles, and `--currency` for a stake
+that isn't in KES. The command needs Python alone, none of the pipeline's packages.
+
+1. It fetches `main` and reads the newest forecast run's Lucky set from there, never
+   from the files on your computer. If `main` can't be reached, it says so and stops.
+2. It shows the treble, its legs, their kickoffs in Nairobi time, your stake, and your
+   odds beside the listed ones. It warns when you already recorded that treble.
+3. It saves only when you answer yes, and not once the first leg has kicked off.
+
+The legs are copied into `<output-root>/.football_bets/placed_trebles.json` as they are
+at that moment (`treble_ledger.py`). A set that changes later doesn't change your record.
+
+It is settled with the Lucky multibet's rules (`lucky_multibet.py`): a refunded leg
+counts as 1, and half wins and half losses count in part. The listed prices are scaled
+so that they multiply to your odds: each is raised to the same power, so a short price
+moves less than a longer one and none falls to 1 or below. A postponed leg without a
+result a day after its kickoff counts as refunded, found as the weekly report finds it.
+
+### Single bets
+
 Initialize a local ledger (the default root is `football_output_v2`):
 
 ```sh
@@ -79,14 +105,16 @@ To see your bets in Excel, run:
 python performance_excel.py --my-bets
 ```
 
-It grades the ledger with the results and closing prices already in the project (no
-request) and saves your own copy of the performance workbook, with its My Bets sheet
-filled in (stake, result, running balance per currency, return, and the pick each bet
-came from), as `.football_bets/football_performance_report.xlsx`. The published
-workbook in `readable/` never holds a placed bet.
+It grades single bets and Lucky trebles with the results already in your copy of the
+project (`git pull` brings the newest; the command makes no request) and saves your own
+copy of the performance workbook as `.football_bets/football_performance_report.xlsx`.
+Its My Bets sheet shows each treble with its stake, return, profit, and your odds beside
+the listed odds. Single bets show their stake, result, running balance per currency,
+return, and the pick each came from. The published workbook in `readable/` never holds a
+placed bet.
 
-The entire `.football_bets/` directory is ignored by Git. Public pipeline reports
-show only whether a private ledger exists/is invalid; they do not copy stakes,
-ticket IDs or actual financial returns. On GitHub Actions there is no actual-bet
+The entire `.football_bets/` directory is ignored by Git. Published reports say only
+"Placed bets are private: see your own copy of the workbook", whatever the folder holds:
+not whether a ledger exists, and never a stake, ticket ID or return. On GitHub Actions there is no actual-bet
 ROI without a separately supplied ledger. Recommendation snapshots alone cannot
 establish which offers you saw or which bets you placed.

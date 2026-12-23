@@ -1410,8 +1410,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
                               records, clock)
     from recommendation_history import export, rows as history_rows, summarize as history_summary
     history = grade(bind_event_ids(history_rows(root,archive),archive),observations,records,clock)
-    from bet_ledger import review_private
-    actual_bets = review_private(root,observations,records,clock)
+    from bet_ledger import PUBLISHED as PLACED_BETS, review_private
+    review_private(root,observations,records,clock)  # into the private folder only: the summary never says what it holds
     monitoring = grade_monitoring(first_monitoring_records(root, archive), records, clock)
     both = tier_frame(graded, tier)
     clv = graded['clv'] if len(graded) else pd.Series(dtype=float)
@@ -1428,7 +1428,7 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         'master': master_tagged, 'cagey tier': tier, 'research list': graded, 'Lucky_Picks': lucky_tagged}, clock)
     summary = {
         'version': VERSION, 'policy': POLICY, 'reviewed_at_utc': clock.isoformat(),
-        'recommendation_history': history_summary(history), 'actual_bets': actual_bets,
+        'recommendation_history': history_summary(history), 'actual_bets': {'note': PLACED_BETS},
         'frozen_picks': int(len(graded)), 'clv': overall,
         'headline': list_headlines(root, clock, {
             'value shortlist': graded, 'cagey tier': tier,
@@ -1863,7 +1863,8 @@ def report(summary: dict) -> str:
             part=info[source]
             lines += [f"{source}: {part['recommendations']} captured recommendations; {part['graded']} graded; "
                       f"{part['distinct_fixtures']} distinct fixtures."]
-        lines += ['Actual placed bets: '+summary.get('actual_bets',{}).get('status','NOT_RECORDED'), '']
+        from bet_ledger import PUBLISHED as PLACED_BETS
+        lines += [PLACED_BETS, '']
     lines += [f"Reviewed {summary['reviewed_at_utc']}. Frozen v27 picks: {summary['frozen_picks']}.", '',
               f"**Mean CLV vs Pinnacle close:** {_fmt(summary['clv'])}. **Flat-stake profit per bet:** {_fmt(summary['profit'])}.", '']
     for column, groups in summary['clv_by'].items():
