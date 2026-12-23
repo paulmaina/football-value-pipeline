@@ -985,31 +985,34 @@ def calibration_table(buckets: list[dict]) -> str:
 
 
 def report_table(groups: dict[str, dict]) -> str:
+    """Won, refunded and lost apart (a refund is neither), led by the share that didn't lose."""
     lines = [
-        "| Group | Graded | W-L | Win rate | Simulated ROI |",
-        "|---|---:|---:|---:|---:|",
+        "| Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |",
+        "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for key, data in sorted(groups.items()):
-        rate = "—" if data["win_rate"] is None else f"{100 * data['win_rate']:.1f}%"
+        graded, won, lost = data["graded"], data["wins"], data["losses"]
+        kept = "—" if not graded else f"{100 * (graded - lost) / graded:.1f}%"
         roi = "—" if data["flat_stake_roi"] is None else f"{100 * data['flat_stake_roi']:+.1f}%"
-        lines.append(f"| {key} | {data['graded']} | {data['wins']}-{data['losses']} | {rate} | {roi} |")
+        lines.append(f"| {key} | {kept} | {won} | {graded - won - lost} | {lost} | {graded} | {roi} |")
     return "\n".join(lines)
 
 
-def headline_view(selections: list[dict], clv: list | None) -> dict:
-    """Per-pick figures beside the one-row-per-fixture view (a match's picks averaged), CLV first.
+def headline_view(selections: list[dict], closes: list | None) -> dict:
+    """Per-pick figures beside the one-row-per-fixture view (a match's picks averaged), closing value first.
 
-    `clv` is each selection's closing-line value (clv_report.pick_clv), in the same order, or None when the
-    closing quotes could not be read: the view then holds returns only.
+    `closes` is each selection's (raw, margin-free) closing value (clv_report.pick_closes), in the same order, or None
+    when the closing quotes could not be read: the view then holds returns only.
     """
     from clv_report import fixture_view
-    view = fixture_view(selections, clv if clv is not None else [None] * len(selections))
-    view['clv_available'] = clv is not None
+    found = closes if closes is not None else [(None, None)] * len(selections)
+    view = fixture_view(selections, [free for _, free in found], raw=[raw for raw, _ in found])
+    view['clv_available'] = closes is not None
     return view
 
 
 def headline_lines(view: dict, title: str) -> list[str]:
-    """Markdown: closing-line value first, returns second, per pick and per fixture."""
+    """Markdown: raw closing value first, returns last, per pick and per fixture."""
     from clv_report import HEADLINE_NOTE, headline_table
     lines = [title, "", *headline_table({"": view}), ""]
     if not view["clv_available"]:
@@ -1023,7 +1026,7 @@ def headline_lines(view: dict, title: str) -> list[str]:
 def report(root: Path, selections: list[dict], all_predictions: list[dict],
            failures: dict, reviewed_at: str | None = None, *,
            selection_history: list[dict] | None = None, research_check: dict | None = None,
-           clv: list | None = None, fotmob_store: dict | None = None,
+           closes: list | None = None, fotmob_store: dict | None = None,
            price_history: dict | None = None) -> dict:
     output = root / "performance"
     output.mkdir(parents=True, exist_ok=True)
@@ -1065,13 +1068,13 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
     # Headline (reporting only): closing-line value first and returns second, per pick and with one row per
     # fixture (a match's picks averaged); the same pair per gameweek.
     from clv_report import FIXTURE_VIEW_COLUMNS, headline_table
-    headline = headline_view(selections, clv)
+    headline = headline_view(selections, closes)
     write_csv(output / "fixture_grades.csv", headline["fixtures"], FIXTURE_VIEW_COLUMNS)
     week_views = {}
     for week in weeks:
         index = [i for i, r in enumerate(selections) if r["week"] == week]
         week_views[week] = headline_view([selections[i] for i in index],
-                                         None if clv is None else [clv[i] for i in index])
+                                         None if closes is None else [closes[i] for i in index])
     compact = lambda view: {k: v for k, v in view.items() if k != "fixtures"}
     result = {
         "status": (
@@ -1133,7 +1136,7 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         "The lists you bet, on one screen: [front page](README.md).",
         "",
         "Only immutable **Git-archived before-kickoff predictions** are scored.",
-        "Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake; refunds are not wins. Probability/Brier follows the event each pick's rule predicts: v23-v25 and v28 until 7 Dec 2026 a profitable outcome; v22, v26, older Asian and v28 since the no-loss rule (8 Dec 2026) no net loss, so a refund counts as a hit.",
+        "Asian handicaps settle full/half wins, refunds and full/half losses. ROI includes every settled stake. Won includes half wins, lost includes half losses, and a refund is neither: it didn't lose. Probability/Brier follows the event each pick's rule predicts: v23-v25 and v28 until 7 Dec 2026 a profitable outcome; v22, v26, older Asian and v28 since the no-loss rule (8 Dec 2026) no net loss, so a refund counts as a hit.",
         "Actual results come from football-data.org v4 FINISHED matches;",
         "normal 90-minute results are used, never extra-time/penalty scorelines.",
         "**PROVISIONAL candidates are not audited betting recommendations.**",
@@ -1142,7 +1145,7 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
         "with that prediction's original market, probability, odds and costs. Each match counts once.",
         "Later uploads of an older generation never replace a newer prediction.",
         "Earlier predictions remain in shortlist_run_history.csv;",
-        "history rows are correlated records and are excluded from main win-rate/ROI totals.",
+        "history rows are correlated records and are excluded from the main totals.",
         "Whole-fixture model metrics and research experiments retain their unique-fixture cohorts.",
         "",
         *headline_lines(headline, "## Headline: closing-line value first, returns second"),
@@ -1220,7 +1223,7 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
                 f"| {label} | {r['market']} | {r['selection_tier']} "
                 f"| {r.get('snapshot_generated_utc') or 'legacy'} | {r['snapshot_commit'][:12]} | {r['final_score'] or '—'} | {r['status']} |"
             )
-        lines += ["", "Pending/unverified fixtures are excluded from win-rate and ROI denominators.", ""]
+        lines += ["", "Matches without a verified result yet are not counted above.", ""]
         if week == weeks[-1]:  # the cumulative research v5 checks, with the latest gameweek
             lines += research_lines[len(banner):]
             if fotmob_store is not None:  # FotMob store coverage (report only; plan Phase 9 step 6)
@@ -1279,11 +1282,11 @@ def review(*, root: Path = ROOT, token: str = "",
         warnings.warn(f'Research v5/v6 monitoring failed ({type(exc).__name__}: {exc}); production report complete')
         research_check = None
     try:  # Closing-line value of each latest selection, to lead the report (clv_report's definition).
-        from clv_report import load_closes, pick_clv
-        clv = pick_clv(selections_graded, load_closes(root, clock))
+        from clv_report import load_closes, pick_closes
+        closes = pick_closes(selections_graded, load_closes(root, clock))
     except Exception as exc:
         warnings.warn(f'Selection closing-line value failed ({type(exc).__name__}); report shows returns only')
-        clv = None
+        closes = None
     try:  # FotMob store coverage (docs/plan.md, Phase 9 step 6): report only, no decision reads it.
         from fotmob_features import store_coverage, training_history
         cache = root.parent / '.football_cache'  # the repository's cache, beside the output folder (as results use)
@@ -1302,7 +1305,7 @@ def review(*, root: Path = ROOT, token: str = "",
             warnings.warn(f'Price history view failed ({type(exc).__name__}); production report complete')
             price_history = {'unavailable': f'{type(exc).__name__}: {exc}'}
     result = report(root, selections_graded, predictions_graded, errors, reviewed_at=iso(clock),
-                    selection_history=history_graded, research_check=research_check, clv=clv,
+                    selection_history=history_graded, research_check=research_check, closes=closes,
                     fotmob_store=fotmob_store, price_history=price_history)
     try:
         from closing_odds import review as review_closing

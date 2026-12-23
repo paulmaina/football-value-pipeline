@@ -557,7 +557,7 @@ class ReviewTest(unittest.TestCase):
     def graded(self, n, tier, start=0, losses=0):
         statuses = ['LOST'] * losses + ['WON'] * (n - losses)
         return [{**offer(start + i, 1), 'kickoff_utc': str(pd.Timestamp('2026-12-19T15:00:00Z')
-                                                           + pd.Timedelta(weeks=i % 5)),
+                                                           + pd.Timedelta(weeks=i % 6)),
                  'lucky_tier': tier, 'lucky_score': 0.8, 'result_status': s,
                  'unit_profit': -1.0 if s == 'LOST' else 0.5, 'snapshot_generated_utc': '2026-12-16T06:00:00Z'}
                 for i, s in enumerate(statuses)]
@@ -608,7 +608,7 @@ class ReviewTest(unittest.TestCase):
         self.assertNotIn('REVIEW DUE', text)
 
     def test_the_difference_helper_is_first_minus_second(self):
-        first, second = (pd.DataFrame({'no_loss': [1] * kept + [0] * lost, 'week': [f'W{i % 5}' for i in range(kept + lost)]})
+        first, second = (pd.DataFrame({'no_loss': [1] * kept + [0] * lost, 'week': [f'W{i % 6}' for i in range(kept + lost)]})
                          for kept, lost in ((90, 10), (80, 20)))
         found = lr.difference(first, second, 'no_loss', ('plus', 'other'))
         self.assertAlmostEqual(found['difference'], 0.10)

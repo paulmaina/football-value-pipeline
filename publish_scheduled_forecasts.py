@@ -67,6 +67,9 @@ def report(outcome,record):
         # First in the run summary, and a warning annotation on the run page (no other notification is set up).
         lines.insert(0,f"## \u26a0\ufe0f {outcome['stale_fit_warning']}")  # warning sign; this file stays ASCII
         print(f"::warning title=Stale research fit::{outcome['stale_fit_warning']}",flush=True)
+    if outcome.get('european_check_warning'):  # a warning only: this one never ends the run red
+        lines.insert(0,f"## \u26a0\ufe0f {outcome['european_check_warning']}")
+        print(f"::warning title=European live check::{outcome['european_check_warning']}",flush=True)
     if outcome.get('missing_match_warning'):
         lines.insert(0,f"## \u26a0\ufe0f {outcome['missing_match_warning']}")
         print(f"::warning title=Match without a forecast::{outcome['missing_match_warning']}",flush=True)
@@ -136,7 +139,7 @@ def publish(repo,attempts=3,runner=None):
                 runner([sys.executable,'format_football_output.py'],cwd=work,check=True)
                 # Narrow-margin report: read-only over raw/, written to readable/ (committed with the review).
                 runner([sys.executable,'narrow_margin_report.py'],cwd=work,check=True)
-                # Model activity (reporting only; never fails the run): stale fits, switch changes, master fallback, UCL check.
+                # Model activity (reporting only; never fails the run): stale fits, switch changes, master fallback, UCL and UEL checks.
                 model_activity.record_forecast(work,work/'football_output_v2/raw')
                 git(work,'add','football_output_v2/raw')
                 # Preserve the exact validated source revision used by this

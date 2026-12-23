@@ -1379,7 +1379,7 @@ def group_figures(group: pd.DataFrame, halves: pd.Series, draws: int, seed: int)
     low, high = week_interval(group['_diff'], group['_week'], draws, seed)
     first = group.loc[halves.loc[group.index]]
     second = group.loc[~halves.loc[group.index]]
-    return {'picks': int(len(group)), 'losses': float(group._lost.sum()), 'expected': float(group._expected.sum()),
+    return {'picks': int(len(group)), 'weeks': int(group._week.nunique()), 'losses': float(group._lost.sum()), 'expected': float(group._expected.sum()),
             'difference': float(group._diff.sum()), 'low95': low, 'high95': high,
             'first_half': float(first._diff.sum()), 'second_half': float(second._diff.sum())}
 
@@ -1423,7 +1423,7 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
         counted = pd.Series(True, index=mask.index) if counted is None else counted
         for name, part, warn in ((flagged, frame.loc[mask & counted], warning), (rest, frame.loc[~mask & counted], False)):
             fig = group_figures(part, halves, draws, seed) if len(part) else {
-                'picks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
+                'picks': 0, 'weeks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
                 'first_half': 0.0, 'second_half': 0.0}
             fig.update(group=name, status=status(fig, warn), warning_test=warn)
             out.append(fig)
@@ -1446,7 +1446,7 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
     for word in VERDICTS:
         part = frame.loc[words.eq(word)] if total else frame
         fig = group_figures(part, halves, draws, seed) if len(part) else {
-            'picks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
+            'picks': 0, 'weeks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
             'first_half': 0.0, 'second_half': 0.0}
         fig.update(group=word, status=status(fig, word == 'RED FLAG'), warning_test=word == 'RED FLAG')
         verdicts.append(fig)
@@ -1460,7 +1460,7 @@ def review(graded: pd.DataFrame, config: Optional[Mapping] = None) -> Dict[str, 
     for name, mask, warn in absence_groups(absent, words):
         part = frame.loc[mask] if total else frame
         fig = group_figures(part, halves, draws, seed) if len(part) else {
-            'picks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
+            'picks': 0, 'weeks': 0, 'losses': 0.0, 'expected': 0.0, 'difference': 0.0, 'low95': None, 'high95': None,
             'first_half': 0.0, 'second_half': 0.0}
         fig.update(group=name, status=status(fig, warn), warning_test=warn)
         groups.append(fig)
@@ -1538,10 +1538,12 @@ def report_lines(review_: Optional[Mapping]) -> List[str]:
     """The weekly report's "Heads-up vs losses" section."""
     if not review_ or 'effects' not in review_:  # none, or a summary written before the review target (15 Dec 2026)
         return []
+    from week_intervals import MIN_INTERVAL_WEEKS
     fmt = lambda v: 'n/a' if v is None else f'{v:+.1f}'
 
-    def row(fig):
-        interval = 'n/a' if fig['low95'] is None else f"{fmt(fig['low95'])} to {fmt(fig['high95'])}"
+    def row(fig):  # the interval is shown from MIN_INTERVAL_WEEKS weeks; the declared bar reads the figure itself
+        few = fig['low95'] is None or fig.get('weeks', MIN_INTERVAL_WEEKS) < MIN_INTERVAL_WEEKS
+        interval = 'n/a' if few else f"{fmt(fig['low95'])} to {fmt(fig['high95'])}"
         return (f"| {fig['group']} | {fig['picks']} | {fig['losses']:.0f} | {fig['expected']:.1f} | "
                 f"{fmt(fig['difference'])} | {interval} | {fmt(fig['first_half'])} / {fmt(fig['second_half'])} | "
                 f"{fig['status']} |")
@@ -1556,7 +1558,8 @@ def report_lines(review_: Optional[Mapping]) -> List[str]:
                   f"{review_['bar']['review_graded_ah_picks']}. Paul reviews the effects below; nothing changes "
                   'automatically.', '']
     lines += effect_lines(review_)
-    lines += ['Losses by group, every graded pick with a heads-up (research gap: since the A2 release only).',
+    lines += ['Losses by group, every graded pick with a heads-up (research gap: since the A2 release only). Intervals '
+              f'resample whole kickoff weeks, from {MIN_INTERVAL_WEEKS} weeks.',
               f"Bar (declared {review_['bar']['declared']}): {review_['rule']}.", review_['note'], '']
     if review_['proven']:
         lines += ['Proven warning signs (candidate rules for Paul\'s decision): ' + '; '.join(review_['proven']), '']

@@ -222,6 +222,25 @@ def _stale(src: Sources) -> Optional[State]:
                                                 if started else 'Every research model runs on its current fit.'))
 
 
+def _european_check(src: Sources) -> Optional[State]:
+    """research_live_check on the newest run with matches of each European competition. It fires while that run still has
+    a match to come; after that there is nothing left to fix."""
+    from research_live_check import COMPETITIONS
+    if not src.research:
+        return None
+    checks = {code: src.research.get(f'{code.lower()}_live_check') for code in COMPETITIONS}
+    if checks['UEL'] is None:  # a review written before 23 Dec 2026
+        return State(hidden=True)
+    failed = []
+    for code, check in checks.items():
+        latest = (check or {}).get('latest') or {}
+        last = _utc(latest.get('last_kickoff_utc'))
+        if latest.get('status') == 'failed' and (src.reviewed is None or last is None or last > src.reviewed):
+            failed.append(f"{COMPETITIONS[code]}: {'; '.join((latest.get('problems') or ['no reason recorded'])[:3])}")
+    return State(firing=bool(failed), message='. '.join(failed) + '.' if failed else
+                 'No coming match of the newest Champions League and Europa League runs lacks a team or a model.')
+
+
 # --- the triggers --------------------------------------------------------------------------------------------------
 
 EDGE, RM = 'price_edge_tracking', 'research_monitoring'
@@ -301,6 +320,10 @@ TRIGGERS: Tuple[Trigger, ...] = (
             'run the refit again', 'research-c6-fits.yml',
             ('model_activity: STALE FIT WARNING STARTED', 'model_activity: STALE FIT WARNING ENDED',
              'performance_report_technical: STALE FIT WARNING STARTED'), _stale),
+    Trigger('European matches checked', 'Champions League and Europa League forecasts with a missing team or model', ALARM,
+            'add the missing team name, or run the refit again, before betting those matches',
+            'odds_provider_team_aliases.json, research-c6-fits.yml',
+            ('research_live_check: EUROPEAN LIVE CHECK FAILED',), _european_check),
 )
 
 

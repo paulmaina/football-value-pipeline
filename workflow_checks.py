@@ -44,7 +44,7 @@ COVERAGE_FLOORS = {'asian_handicap.py':85, 'api_football_data.py':85, 'api_footb
     'performance_excel.py':85, 'publish_performance.py':75, 'workflow_checks.py':80,
     'dc_decay_validation.py':85, 'market_blend_validation.py':90, 'refresh_training_data.py':70, 'format_football_output.py':60, 'ucl_training.py':90, 'quote_policy.py':95, 'pipeline_health.py':90, 'refresh_ucl_training.py':75, 'league_registry.py':90, 'historical_benchmark.py':85, 'publish_scheduled_forecasts.py':80, 'forecast_push.py':90, 'odds_api_usage.py':90, 'closing_odds.py':90,
     'excel_book.py':90, 'predictions_workbook.py':90, 'performance_report_layout.py':90, 'performance_report_data.py':90, 'performance_report_technical.py':85, 'model_activity.py':85, 'odds_provider.py':85,
-    'shortlist_replay.py':95, 'market_implied.py':95, 'market_implied_calibration.py':85, 'price_edge_shortlist.py':90, 'price_edge_tracking.py':90, 'narrow_margin.py':90, 'cagey_correction_report.py':90, 'price_edge_cagey_shortlist.py':95, 'staking.py':95, 'elo_ratings.py':95, 'clv_report.py':90, 'clv_scoreboard.py':90}
+    'shortlist_replay.py':95, 'market_implied.py':95, 'market_implied_calibration.py':85, 'price_edge_shortlist.py':90, 'price_edge_tracking.py':90, 'narrow_margin.py':90, 'cagey_correction_report.py':90, 'price_edge_cagey_shortlist.py':95, 'staking.py':95, 'elo_ratings.py':95, 'clv_report.py':90, 'clv_scoreboard.py':90, 'week_intervals.py':90}
 
 
 def require(condition, message):
@@ -743,18 +743,22 @@ def headline_check(root, metrics, selections):
     headline = metrics.get('headline')
     if headline is None:
         return
-    from clv_report import fixture_view, load_closes, pick_clv
+    from clv_report import fixture_view, load_closes, pick_closes
     from performance_tracking import read_csv, utc
-    clv = (pick_clv(selections, load_closes(root, utc(metrics['reviewed_at_utc'])))
-           if headline.get('clv_available') else [None] * len(selections))
-    view = fixture_view(selections, clv)
+    found = (pick_closes(selections, load_closes(root, utc(metrics['reviewed_at_utc'])))
+             if headline.get('clv_available') else [(None, None)] * len(selections))
+    view = fixture_view(selections, [free for _, free in found], raw=[raw for raw, _ in found])
     require(headline.get('picks') == view['picks'] and headline.get('fixtures_with_picks') == view['fixtures_with_picks'],
             'Headline pick or fixture count mismatch')
     for scope in ('per_pick', 'per_fixture'):
-        for measure in ('clv', 'return'):
+        for measure in ('raw_clv', 'clv', 'return'):
             shown, want = headline.get(scope, {}).get(measure, {}), view[scope][measure]
+            if measure == 'raw_clv' and not shown:  # a report written before 23 Dec 2026
+                continue
             require(shown.get('n') == want['n'], f'Headline {scope} {measure} count mismatch')
             close(shown.get('mean'), want['mean'], f'Headline {scope} {measure}')
+            for end in ('low', 'high') if 'low' in shown else ():
+                close(shown[end], want[end], f'Headline {scope} {measure} interval')
     rows = read_csv(root/'performance'/'fixture_grades.csv')
     require([r['fixture_key'] for r in rows] == [f['fixture_key'] for f in view['fixtures']],
             'Fixture view differs from the graded selections')
@@ -1021,8 +1025,6 @@ def report_check(root):
     for league, info in health_data.get('training',{}).items():
         state=info.get('current_source_health',{}).get('status')
         if state and state not in ('CURRENT_WITHIN_PROVIDER_SCHEDULE', 'VERIFIED_WITHIN_24_HOURS'): warnings.append(league+' training/source health: '+state)
-        if info.get('current_source_health', {}).get('official_source_health'):
-            warnings.append(league+': live UEFA denied access; using reviewed factual attestations for covered matches only')
     for league, info in health_data.get('training', {}).items():
         if info.get('odds_provider_health', {}).get('state') == 'CREDITS_EXHAUSTED':
             warnings.append(league+': all configured Odds API credentials confirmed exhausted during forecast generation')

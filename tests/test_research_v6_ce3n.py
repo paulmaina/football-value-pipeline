@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parents[1]
 FIXTURE = json.loads((Path(__file__).with_name('fixtures') / 'frozen_forecast_row.json').read_text(encoding='utf-8'))
 CFG = json.loads((REPO / 'evaluation_harness_config.json').read_text(encoding='utf-8'))
 CUTOFF = pd.Timestamp('2026-11-04T12:00:00Z')
-UCL = 'UEFA Champions League'
+UCL, UEL = 'UEFA Champions League', 'UEFA Europa League'
 # The harness's locked CE3n fits (tested fit, reproduced from the locked European run): never rebuilt by the
 # scheduled refresh, and unchanged by the live fit's inclusion of the holdout periods (Paul, 14 Nov 2026).
 HARNESS_FITS_SHA256 = '0cec82f38eb95ea9e0b7f07e8069c3d294c64f0f4537c35385786a592e1b36b3'
@@ -278,9 +278,9 @@ def v6_snapshot(kickoff, home, away, rates=(1.6, 1.1)):
 class MonitoringTest(unittest.TestCase):
     def test_the_figures_carry_a_standard_error_and_no_status(self):
         """Figures only until the season's last final (one_time_reviews.py, "european"), however clear they look."""
-        weeks = [f'2026-W{w:02d}' for w in range(47, 51)]
+        weeks = [f'2026-W{w:02d}' for w in range(45, 51)]
         rows = []
-        for i in range(160):
+        for i in range(180):
             base = .6 + .01 * (i % 7)
             ident = {'fixture_key': str(i), 'league': 'UCL', 'week': weeks[i % len(weeks)], 'phase': 'live',
                      'group': 'Asian handicap', 'offers': 2}
@@ -289,12 +289,18 @@ class MonitoringTest(unittest.TestCase):
         with patch.object(rm, 'latest_v5_forecasts', return_value={}), \
                 patch.object(eh, 'match_scores', return_value=pd.DataFrame(rows)):
             out = rm.ce3n_check([], [], REPO)
-        self.assertEqual((out['matches'], out['weeks']), (160, 4))
+        self.assertEqual((out['matches'], out['weeks']), (180, 6))
         self.assertGreater(out['interval_95'][0], 0)
-        gaps = pd.Series([.02 + .001 * ((i * 7) % 5 - 2) for i in range(160)])
-        week = pd.Series([i % 4 for i in range(160)])
+        gaps = pd.Series([.02 + .001 * ((i * 7) % 5 - 2) for i in range(180)])
+        week = pd.Series([i % 6 for i in range(180)])
         left = (gaps - gaps.mean()).groupby(week).sum()
-        self.assertAlmostEqual(out['standard_error'], ((left ** 2).sum() * 4 / 3) ** .5 / 160, places=12)
+        self.assertAlmostEqual(out['standard_error'], ((left ** 2).sum() * 6 / 5) ** .5 / 180, places=12)
+        with patch.object(rm, 'latest_v5_forecasts', return_value={}), \
+                patch.object(eh, 'match_scores', return_value=pd.DataFrame([r for r in rows if r['week'] != weeks[0]])):
+            few = rm.ce3n_check([], [], REPO)  # five weeks: the figures without an interval (Paul, 23 Dec 2026)
+        self.assertEqual((few['weeks'], few['interval_95']), (5, None))
+        self.assertIsNotNone(few['standard_error'])  # its one review reads this
+        self.assertIn('| 150 | 5 | +0.0', '\n'.join(rm.ce3n_markdown(few)))
         for key in ('eligible', 'triggered', 'warning'):
             self.assertNotIn(key, out)
         favourites = {'all': {'fixtures': 0, 'picks': 0, 'graded': 0, 'v5_predicted_home_win': None,
@@ -302,7 +308,7 @@ class MonitoringTest(unittest.TestCase):
         self.assertEqual(rm.banner({'ce3n': out}), [])
         text = '\n'.join(rm.markdown({'home_favourites': favourites, 'ce3n': out}))
         self.assertIn('## Research v6 (CE3n, UCL/UEL) against CE', text)
-        self.assertIn('| 160 | 4 | +0.02000 |', text)
+        self.assertIn('| 180 | 6 | +0.02000 | +0.0', text)
         self.assertIn('unvalidated view', text)
         self.assertNotIn(rm.TRIGGERED, text)
 
@@ -477,15 +483,102 @@ class UclLiveCheckTest(unittest.TestCase):
         row, context = self.ucl_row()
         meta = lambda t: {'generated_at_utc': t, 'git_commit_sha': 'none-' + t[:10]}
         old_ucl = {**row, 'team_research_json': json.dumps({**context, 'version': tr.LEGACY_VERSION})}
-        pending = rm.ucl_live_check(REPO, [(meta('2026-11-04T10:00:00Z'), [old_ucl], [])])
+        pending = rm.european_live_check(REPO, [(meta('2026-11-04T10:00:00Z'), [old_ucl], [])])
         self.assertTrue(pending['status'].startswith('pending'))  # a pre-release run is never checked
-        self.assertIn('until a run passes', '\n'.join(rm.ucl_check_markdown(pending)))
-        done = rm.ucl_live_check(REPO, [(meta('2026-11-04T10:00:00Z'), [old_ucl], []),
-                                        (meta('2026-11-24T10:00:00Z'), [row], []),
-                                        (meta('2026-11-25T10:00:00Z'), [row], [])])
+        self.assertIsNone(pending['latest'])
+        self.assertIn('until a run passes', '\n'.join(rm.european_check_markdown(pending)))
+        done = rm.european_live_check(REPO, [(meta('2026-11-04T10:00:00Z'), [old_ucl], []),
+                                             (meta('2026-11-24T10:00:00Z'), [row], []),
+                                             (meta('2026-11-25T10:00:00Z'), [row], [])])
         self.assertEqual(done['status'], 'passed')
         self.assertEqual(len(done['runs']), 1)  # stops at the first passing run
-        self.assertEqual(len(rm.ucl_check_markdown(done)), 2)  # one line once passed
+        self.assertEqual(done['latest']['generated_at_utc'], '2026-11-25T10:00:00Z')  # and the newest one is checked too
+        self.assertEqual(len(rm.european_check_markdown(done)), 2)  # one line once passed
+
+    def test_the_newest_run_failing_after_a_pass_is_reported(self):
+        row, _ = self.ucl_row()
+        meta = lambda t: {'generated_at_utc': t, 'git_commit_sha': 'none-' + t[:10]}  # noqa: E731
+        bare = {k: v for k, v in row.items() if k != 'team_research_json'}
+        check = rm.european_live_check(REPO, [(meta('2026-11-24T10:00:00Z'), [row], []),
+                                              (meta('2026-12-08T10:00:00Z'), [row, bare], [])])
+        self.assertEqual((check['status'], check['latest']['status']), ('passed', 'failed'))
+        self.assertEqual(check['latest']['problems'], ['1 UCL forecasts without research'])
+        text = '\n'.join(rm.european_check_markdown(check))
+        self.assertIn('UCL live check of research v6: passed on the run of 2026-11-24T10:00 UTC', text)
+        self.assertIn('**The newest run with UCL matches failed it**: 2026-12-08T10:00 UTC, 2 fixtures (1 UCL forecasts '
+                      'without research).', text)
+
+
+class UelLiveCheckTest(unittest.TestCase):
+    """Europa League matches are checked like Champions League ones (evaluation/trigger_review/report.md, gap 6)."""
+    def uel_row(self):
+        home, away = clubs()
+        row, evidence = european_row(home, away)
+        row = {**row, 'league': UEL}
+        context = tr.prepare(row, CUTOFF, copy.deepcopy(evidence))
+        return {**row, 'team_research_json': json.dumps(context)}, context
+
+    def test_a_clean_run_passes_and_each_competition_has_its_own_result(self):
+        import research_live_check as lc
+        uel, _ = self.uel_row()
+        ucl, _ = UclLiveCheckTest.ucl_row(self)
+        with tempfile.TemporaryDirectory() as tmp:
+            found = lc.run_checks([uel, ucl, copy.deepcopy(FIXTURE['row'])], tmp)
+            self.assertEqual({k: v['status'] for k, v in found.items()},
+                             {'ce3n_ucl_live_check': 'passed', 'ce3n_uel_live_check': 'passed'}, found)
+            self.assertEqual((found['ce3n_uel_live_check']['uel_fixtures'], found['ce3n_ucl_live_check']['ucl_fixtures']), (1, 1))
+            self.assertEqual(set(lc.run_checks([uel], tmp)), {'ce3n_uel_live_check'})  # no fixture, no result
+            self.assertEqual(lc.run_checks([copy.deepcopy(FIXTURE['row'])], tmp), {})
+        self.assertIsNone(lc.failure_warning(found))
+        self.assertIsNone(lc.failure_warning({}))
+
+    def test_a_missing_team_or_model_is_a_warning(self):
+        import research_live_check as lc
+        row, context = self.uel_row()
+        nameless = copy.deepcopy(context)
+        nameless['ce3n_fit']['home']['european_name'] = None
+        with tempfile.TemporaryDirectory() as tmp:
+            team = lc.run_checks([{**row, 'team_research_json': json.dumps(nameless)}], tmp)
+            model = lc.run_checks([{k: v for k, v in row.items() if k != 'team_research_json'}], tmp)
+        self.assertEqual(team['ce3n_uel_live_check']['status'], 'failed')
+        self.assertTrue(lc.failure_warning(team).startswith('EUROPEAN LIVE CHECK FAILED: UEFA Europa League, 1 fixtures: '))
+        self.assertIn('mapping: home side has no European training name', lc.failure_warning(team))
+        self.assertIn('1 UEL forecasts without research', lc.failure_warning(model))
+        self.assertIn('The forecasts are published.', lc.failure_warning(model))
+
+    def test_one_competitions_error_never_hides_the_others(self):
+        import research_live_check as lc
+        row, _ = self.uel_row()
+        real = lc.check_run
+
+        def broken(predictions, master=None, competition='UCL'):
+            if competition == 'UCL':
+                raise ValueError('boom')
+            return real(predictions, master, competition)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(lc, 'check_run', side_effect=broken):
+            found = lc.run_checks([row], tmp)
+        self.assertEqual({k: v['status'] for k, v in found.items()}, {'ce3n_ucl_live_check': 'error', 'ce3n_uel_live_check': 'passed'})
+        self.assertEqual(lc.failure_warning(found).split('. The')[0],
+                         'EUROPEAN LIVE CHECK FAILED: UEFA Champions League: the check could not run (ValueError: boom)')
+
+    def test_goal_rates_from_another_computer_differ_by_rounding_only(self):
+        """The last digit of a rebuilt goal rate changes with the computer: never a fault. A real difference is one."""
+        import research_live_check as lc
+        row, context = self.uel_row()
+        for nudge, passed in ((2e-16, True), (1e-6, False)):
+            moved = copy.deepcopy(context)
+            for rates in (moved['ce3n']['ce_goal_rates'], moved['shadow_v4']['goal_rates']):
+                rates[0] += nudge
+            checked = lc.check_run([{**row, 'team_research_json': json.dumps(moved)}], competition='UEL')
+            self.assertEqual(checked['checks']['ce_shadow'], passed, nudge)
+
+    def test_the_weekly_report_names_the_europa_league(self):
+        row, _ = self.uel_row()
+        meta = {'generated_at_utc': '2026-12-08T10:00:00Z', 'git_commit_sha': 'none'}
+        check = rm.european_live_check(REPO, [(meta, [row], [])], 'UEL')
+        self.assertEqual((check['status'], check['latest']['uel_fixtures']), ('passed', 1))
+        self.assertIn('UEL live check of research v6: passed', rm.european_check_markdown(check, 'UEL')[0])
+        self.assertTrue(rm.european_live_check(REPO, [(meta, [row], [])], 'UCL')['status'].startswith('pending: no UCL'))
 
 
 def build_script():

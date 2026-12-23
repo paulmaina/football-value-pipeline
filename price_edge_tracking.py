@@ -59,6 +59,7 @@ import research_a2_review
 import research_fill_review
 
 from closing_odds import COVERAGE_ALARM, close_coverage
+from week_intervals import MIN_INTERVAL_WEEKS
 
 from price_edge_shortlist import POLICY, TAGS
 from price_edge_cagey_shortlist import (POLICY as CAGEY_POLICY, MONITOR_FILE, MONITOR_LINES, MONITOR_VERSION,
@@ -69,10 +70,9 @@ from price_edge_cagey_shortlist import (TIER_FILE, TIER_RULE_VALUE, TIER_RULE_NA
                                         PRICE_BELOW_FAIR, OVER_1_5)
 # Totals-line fallback (switched on by Paul, 30 Nov 2026; docs/plan.md Phase 3c): graded picks whose market fit used
 # Pinnacle's main totals line (fit_totals_line other than 2.5) are reported apart from the rest. Intervals (whole
-# kickoff weeks resampled) once FALLBACK_INTERVAL_MIN_PICKS picks over FALLBACK_INTERVAL_MIN_WEEKS weeks are graded.
+# kickoff weeks resampled) once FALLBACK_INTERVAL_MIN_PICKS picks over MIN_INTERVAL_WEEKS weeks are graded.
 # Figures only: one_time_reviews judges the fallback picks once.
 FALLBACK_INTERVAL_MIN_PICKS = 20
-FALLBACK_INTERVAL_MIN_WEEKS = 3
 
 VERSION = 'price-edge-v27-tracking-v1'
 FILE = 'price_edge_tagged_candidates.csv'
@@ -368,10 +368,9 @@ def lucky_report(summary: dict) -> List[str]:
         return []
     rate = lambda v: '—' if v is None else f'{100 * v:.1f}%'
     lines = ['## Lucky_Picks (display only)', '',
-             f"Each run's six Lucky_Picks, graded as the master, from runs since {info['graded_from_utc'][:10]}, each "
-             'run under the rule it drew by (since 17 Dec 2026 lucky-picks-v7: one set per betting round, graded once, '
-             'as it stood before its first kickoff; v6 of 16 Dec: plus lines first, then research agreement; v4 and v5 '
-             'of 15 Dec: research agreement first; before them, six at random from the master).'
+             f"Lucky_Picks graded as the master is, from runs since {info['graded_from_utc'][:10]}, each under the rule "
+             'it was drawn by. Since 19 Dec 2026 a set holds up to nine picks, dealt into trebles; since 17 Dec there is '
+             'one set per betting round, graded once, as it stood before its first kickoff. Earlier runs each drew six.'
              ' Display only: the master is unchanged.', '',
              '| list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |',
              '|---|---|---|---|---|---|']
@@ -494,7 +493,7 @@ def fallback_groups(frame: pd.DataFrame) -> Dict[str, pd.DataFrame]:
 def fallback_figures(frame: pd.DataFrame) -> Dict[str, object]:
     """Count, no-loss hit rate against the cagey no-loss prediction, flat-stake ROI and CLV of graded picks; 95%
     intervals (whole kickoff weeks resampled) once there are FALLBACK_INTERVAL_MIN_PICKS picks over
-    FALLBACK_INTERVAL_MIN_WEEKS weeks."""
+    MIN_INTERVAL_WEEKS weeks."""
     n = int(len(frame))
     out = {'n': n, 'weeks': 0, 'intervals': False, 'no_loss_hit_rate': None, 'cagey_no_loss_predicted': None,
            'hit_minus_predicted': None, 'roi': None, 'clv': None}
@@ -510,7 +509,7 @@ def fallback_figures(frame: pd.DataFrame) -> Dict[str, object]:
     known = predicted.notna()
     out['no_loss_hit_rate'] = float(hit.mean())
     out['cagey_no_loss_predicted'] = float(predicted[known].mean()) if known.any() else None
-    enough = n >= FALLBACK_INTERVAL_MIN_PICKS and out['weeks'] >= FALLBACK_INTERVAL_MIN_WEEKS
+    enough = n >= FALLBACK_INTERVAL_MIN_PICKS and out['weeks'] >= MIN_INTERVAL_WEEKS
     out['intervals'] = bool(enough)
 
     def block(values, mask=None):
@@ -568,7 +567,7 @@ def totals_line_lines(review: Optional[dict]) -> List[str]:
     lines = ['## Totals-line fallback (on since 30 Nov 2026)', '',
              "Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the "
              'rest. Figures only: they are judged once, in "One-time reviews" above. Intervals (95%, whole kickoff weeks '
-             f'resampled) once {FALLBACK_INTERVAL_MIN_PICKS} picks over {FALLBACK_INTERVAL_MIN_WEEKS} weeks are graded.', '',
+             f'resampled) once {FALLBACK_INTERVAL_MIN_PICKS} picks over {MIN_INTERVAL_WEEKS} weeks are graded.', '',
              '| picks | graded | weeks | no-loss hit rate | cagey no-loss predicted | hit minus predicted | '
              'flat-stake ROI | mean CLV |', '|---|---|---|---|---|---|---|---|',
              row('pooled: main line (fallback)', review['pooled']['main line']), row('pooled: rest', review['pooled']['rest'])]
@@ -904,12 +903,15 @@ def grade_monitoring(rows: List[dict], records: List[dict], clock) -> pd.DataFra
 
 
 def _interval(values, blocks) -> Dict[str, object]:
+    """A mean with its 95% interval, whole weeks (`blocks`) resampled; no interval under MIN_INTERVAL_WEEKS weeks."""
     from ah_close_backtest import block_bootstrap
     values = pd.to_numeric(pd.Series(list(values)), errors='coerce')
     blocks = pd.Series(list(blocks))
     keep = values.notna().to_numpy()
     if not keep.any():
         return {'n': 0, 'mean': None, 'low95': None, 'high95': None}
+    if blocks[keep].nunique() < MIN_INTERVAL_WEEKS:
+        return {'n': int(keep.sum()), 'mean': float(values[keep].mean()), 'low95': None, 'high95': None}
     mean, low, high = block_bootstrap(values[keep].to_numpy(), blocks[keep].to_numpy(), n_boot=BOOTSTRAP_SAMPLES)
     return {'n': int(keep.sum()), 'mean': mean, 'low95': low, 'high95': high}
 
@@ -955,6 +957,8 @@ def monitoring_summary(frame: pd.DataFrame) -> Dict[str, object]:
 def _interval_text(m: dict, scale: float = 1.0, unit: str = '') -> str:
     if not m.get('n'):
         return 'n/a (0)'
+    if m['low95'] is None:
+        return f"{m['mean'] * scale:+.3f}{unit} (n={m['n']}, no interval under {MIN_INTERVAL_WEEKS} weeks)"
     return (f"{m['mean'] * scale:+.3f}{unit} [{m['low95'] * scale:+.3f}, {m['high95'] * scale:+.3f}] "
             f"(n={m['n']})")
 
@@ -981,7 +985,7 @@ def monitoring_report(m: dict) -> List[str]:
         if value is None:
             return 'n/a'
         band = q.get(f'{goals}plus_actual_interval') if kind == 'actual' else None
-        return f'{value:.1%} [{band["low95"]:.1%}, {band["high95"]:.1%}]' if band and band.get('n') else f'{value:.1%}'
+        return f'{value:.1%} [{band["low95"]:.1%}, {band["high95"]:.1%}]' if band and band.get('low95') is not None else f'{value:.1%}'
     for label, q in m['by_quintile'].items():
         cells = [rate(q, g, k) for g in (2, 3) for k in ('actual', 'corrected', 'uncorrected')]
         lines.append(f"| {label} | {q['n']} | " + ' | '.join(cells) + ' |')
@@ -996,7 +1000,7 @@ def monitoring_report(m: dict) -> List[str]:
               f"- at the corrected fair price: {_interval_text(r['corrected'], 100, '%')}",
               f"- at the uncorrected fair price: {_interval_text(r['uncorrected'], 100, '%')}", '',
               'Actual rates show their 95% interval in brackets. '
-              f'Intervals: gameweek-block bootstrap ({BOOTSTRAP_SAMPLES} resamples); every line of a fixture stays in '
+              f'Intervals: gameweek-block bootstrap ({BOOTSTRAP_SAMPLES} resamples), from {MIN_INTERVAL_WEEKS} gameweeks; every line of a fixture stays in '
               'its gameweek block. Figures only: whether the correction beats none is judged once, in "One-time '
               'reviews" above.', '']
     return lines
@@ -1308,12 +1312,12 @@ def split_table(frame: pd.DataFrame, value: str, columns=SPLITS) -> Dict[str, Di
 
 
 def list_headlines(root: Path, clock, frames: Dict[str, pd.DataFrame]) -> Dict[str, dict]:
-    """Per list: closing-line value first and returns second, per pick and with one row per fixture (a match's
-    picks averaged). Reporting only. The CLV is clv_report's (frozen price x Pinnacle fair close - 1, power
-    de-vig). This module's own per-pick CLV, which the splits use, takes its fair close
+    """Per list: raw closing value first and returns last, per pick and with one row per fixture (a match's
+    picks averaged). Reporting only. Both closing figures are clv_report's (raw: frozen price / Pinnacle's raw close - 1;
+    after the margin: frozen price x Pinnacle fair close - 1, power de-vig). This module's own per-pick CLV, which the splits use, takes its fair close
     from the same function (clv_report.fair_closing_prices); the two can still differ in which observation
     prices a pick (here: the latest near-kickoff observation after the pick was captured)."""
-    from clv_report import fixture_view, load_closes, pick_clv
+    from clv_report import fixture_view, load_closes, pick_closes
     try:
         closes = load_closes(Path(root), clock)
     except Exception:  # unreadable closing quotes: returns only, never a failed review
@@ -1321,7 +1325,8 @@ def list_headlines(root: Path, clock, frames: Dict[str, pd.DataFrame]) -> Dict[s
     out = {}
     for name, frame in frames.items():
         rows = frame.to_dict('records') if len(frame) else []
-        view = fixture_view(rows, pick_clv(rows, closes) if closes is not None else [None] * len(rows))
+        found = pick_closes(rows, closes) if closes is not None else [(None, None)] * len(rows)
+        view = fixture_view(rows, [free for _, free in found], raw=[raw for raw, _ in found])
         out[name] = {k: v for k, v in view.items() if k != 'fixtures'}
     return out
 
@@ -1844,8 +1849,8 @@ def report(summary: dict) -> str:
     if summary.get('headline'):  # closing-line value leads, returns second; per pick and per fixture
         from clv_report import HEADLINE_NOTE, headline_table
         lines += ['## Headline: closing-line value first, returns second', '', *headline_table(summary['headline']), '',
-                  HEADLINE_NOTE + " The headline CLV is clv_report's (the Pinnacle close with the margin removed by "
-                  "the power method). The tables below use this report's own CLV, with "
+                  HEADLINE_NOTE + " Both closing figures are clv_report's (the margin removed by the power method). The "
+                  "tables below use this report's own CLV, after the margin and with "
                   'the same margin removal, priced from the latest near-kickoff observation after each pick was '
                   'captured, so the two can still differ slightly.', '']
     if coverage:  # every week: the closes the CLV figures stand on

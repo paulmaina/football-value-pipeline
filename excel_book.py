@@ -44,6 +44,7 @@ FONT = 'Calibri'
 KINDS = {
     'text': (None, 'left', False),
     'wrap': (None, 'left', True),
+    'wrap_center': (None, 'center', True),  # a figure in a wrapped table, also one written as text ('26.5')
     'center': (None, 'center', False),
     'right_text': (None, 'center', False),
     'int': ('0', 'center', False),
@@ -225,7 +226,7 @@ class Styles:
         font, fill, wrap, align = SPECIAL[name]
         self.last_font = max(self.last_font, font)
         code = KINDS[kind][0] if kind else None
-        if kind in NUMBER_KINDS and name in ('label', 'good', 'bad', 'warn', 'info'):
+        if (kind in NUMBER_KINDS or kind == 'wrap_center') and name in ('label', 'good', 'bad', 'warn', 'info'):
             align = 'center'
         return self._xf(('special', name, kind), self._fmt(code), font, fill, 0, align, wrap,
                         'top' if wrap and name not in ('header',) else 'center')

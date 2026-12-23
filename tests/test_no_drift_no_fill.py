@@ -382,6 +382,7 @@ class DriftedPicksReviewTest(unittest.TestCase):
         text = '\n'.join(pdr.watch_lines({pdr.WATCH_KEY: info}))
         self.assertIn('## Picks whose price drifted 0.5+ points against the bet, beside the rest', text)
         self.assertIn('| master | drifted against | 3 | 2 | 1 | 1 | 50.0% | 80.0% (-30.0) |', text)
+        self.assertNotRegex(text, r'\d to [-+]?\d')  # one kickoff week: no interval (from six, Paul, 23 Dec 2026)
         self.assertIn('| Lucky_Picks | the rest | 2 | 2 | 0 | 0 | 100.0% | 78.0% (+22.0) |', text)
         self.assertEqual(pdr.watch_lines({}), [])
         self.assertEqual(pdr.watch_lines({pdr.WATCH_KEY: pdr.watch(self.master.iloc[6:], self.lucky.iloc[6:])}), [])

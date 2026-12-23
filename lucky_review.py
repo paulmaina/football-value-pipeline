@@ -37,6 +37,7 @@ import pandas as pd
 
 import lucky_picks
 from championship_review import NO_LOSS_STATUSES, _rate, figures
+from week_intervals import MIN_INTERVAL_WEEKS
 
 KEY = 'lucky_tier_review'
 GROUP = 'clv_group'  # the tags the CLV scoreboard groups by: a tuple per row, None without any
@@ -203,7 +204,7 @@ def _master_groups(rows: Mapping) -> dict:
 
 def _differences_text(differences: Mapping) -> str:
     def text(d: Mapping, unit: str) -> str:
-        interval = ('no interval under three kickoff weeks' if d['low'] is None else
+        interval = (f'no interval under {MIN_INTERVAL_WEEKS} kickoff weeks' if d['low'] is None else
                     f"95% interval {100 * d['low']:+.1f} to {100 * d['high']:+.1f}")
         return f"{100 * d['difference']:+.1f}{unit} ({interval})"
     return (f"no-loss rate {text(differences['no_loss'], ' points')}, return per bet "
@@ -276,7 +277,7 @@ def lines(summary: Mapping) -> List[str]:
                 "master's Asian handicap picks are not chosen by line group, so those from runs since the change are "
                 'judged once, in "One-time reviews" above; the second master table '
                 f'{ALL_HISTORY} and never counts towards it (intervals: whole '
-                'kickoff weeks resampled). "plus": the backed team\'s '
+                f'kickoff weeks resampled, from {MIN_INTERVAL_WEEKS} weeks). "plus": the backed team\'s '
                 'Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order '
                 'they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill".', '',
                 *_table('Lucky line group', plus['line_groups']), '',

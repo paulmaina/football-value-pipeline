@@ -433,7 +433,7 @@ class ResidualFailureTests(OfflineQuotePolicyTestCase):
         self.assertEqual(outcome['notes'], [summary[v28.TOTALS_FALLBACK_FAILURES][0]['message']])
 
 
-def graded(n, line, hit_share, predicted, weeks=4, start='2026-12-07T15:00:00Z', profit=0.1, clv=0.01):
+def graded(n, line, hit_share, predicted, weeks=6, start='2026-12-07T15:00:00Z', profit=0.1, clv=0.01):
     """`n` graded picks fitted on `line`, no-loss on the first hit_share of them, over `weeks` kickoff weeks."""
     hits = round(n * hit_share)
     kickoff = pd.Timestamp(start)

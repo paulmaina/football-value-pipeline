@@ -288,6 +288,8 @@ Ranked by what they can cost you. Size: **small** is one module and its test, **
 | 12 | **Headline intervals treat each match as independent**, unlike every other table | They look more certain than they are | Resample whole weeks | small |
 | 13 | **Out-of-date wording:** "live UEFA denied access" (`workflow_checks.py`, line 974; the code no longer asks UEFA), "each run's six Lucky_Picks" (`price_edge_tracking.py`, line 371), and workbook labels such as "Current run: 17 wins" | Confusion only | Reword or drop | small |
 
+Gaps 6 to 13 were fixed on 23 December 2026 (`docs/plan.md`, Decisions, "Small reporting fixes before January"). Section 4 and the examples above describe the reports as they were on 22 December.
+
 **Gap 1 in detail.** All three were confirmed by running the loaders on invented matches. The first review found only the first one; the other two came up when Paul asked about the Champions League.
 
 - **Europa League results stop.** `scripts/europa_research.py` (lines 238 and 263 before the fix) accepts only "League Stage" rounds, but the second results source includes the knockouts. From 18 February the loader's own check fails. The saved copy is allowed for 10 days (`europa_training.py`, line 23), so Europa League forecasts stop around 28 February, and knockout picks could never be graded.
@@ -320,7 +322,7 @@ Check before 19 January:
 
 - [ ] The model fits for the windows starting 11 and 25 January exist. The live fits stop at 27 December. Each build takes about an hour and runs daily at 17:05 UTC when one is missing.
 - [ ] The first run with Champions League matches passes the live check.
-- [ ] Every Europa League match in that run has research figures. Check this by eye, because no automatic check does it (gap 6).
+- [ ] Every Europa League match in that run has research figures. The live check has covered them since 23 December (gap 6): a missing team or model is a warning on the run page.
 - [ ] No match is reported without a forecast. The 72 clubs are the same as in November, so all names are mapped.
 - [ ] The free price feed stays under its 100 requests a day. The busiest day so far used 49.
 

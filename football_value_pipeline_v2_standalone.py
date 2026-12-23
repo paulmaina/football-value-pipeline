@@ -4644,14 +4644,12 @@ def _generate_main(argv: Optional[Sequence[str]] = None) -> int:
             selection_summary.pop('master_heads_up', None)
             selection_summary['master_heads_up_error'] = f'{type(exc).__name__}: {exc}'
     refresh_master(decisions, out_dir, selection_summary, all_predictions)
-    # Research v6 (CE3n) post-release check on runs with UCL fixtures (research_live_check): reporting only.
+    # Research v6 (CE3n) check on runs with UCL or UEL fixtures (research_live_check): reporting only.
     try:
-        from research_live_check import run_check as ucl_live_check
-        ucl_check = ucl_live_check(all_predictions, out_dir)
-        if ucl_check.get('ucl_fixtures'):
-            selection_summary['ce3n_ucl_live_check'] = ucl_check
+        from research_live_check import run_checks as european_live_checks
+        selection_summary.update(european_live_checks(all_predictions, out_dir))
     except Exception as exc:  # a reporting check must never break or alter the run
-        warnings.warn(f'CE3n UCL live check unavailable ({type(exc).__name__}: {exc}); run complete')
+        warnings.warn(f'CE3n live check unavailable ({type(exc).__name__}: {exc}); run complete')
         selection_summary['ce3n_ucl_live_check'] = {'status': 'error', 'error': f'{type(exc).__name__}: {exc}'}
     # Correction monitoring: one record per fixture from the correction just computed (evidence only).
     record_monitoring(selection_summary, monitoring, out_dir)
@@ -4774,12 +4772,16 @@ def run_outcome(staging: Path, lookahead_days: int, client=None) -> Dict[str, ob
     if stale:  # opens the GitHub run summary (publish_scheduled_forecasts.report)
         outcome['stale_fit_warning'] = stale['text']
     try:  # whatever the status: a run whose only match was dropped reports no fixtures
-        dropped = json.loads((Path(staging) / 'conservative_bet_summary.json').read_text(encoding='utf-8'))
-        dropped = dropped.get('matches_without_forecast') if isinstance(dropped, dict) else None
+        recorded = json.loads((Path(staging) / 'conservative_bet_summary.json').read_text(encoding='utf-8'))
+        recorded = recorded if isinstance(recorded, dict) else {}
     except (OSError, ValueError):
-        dropped = None
-    if dropped:
-        outcome['missing_match_warning'] = missing_match_warning(dropped)
+        recorded = {}
+    if recorded.get('matches_without_forecast'):
+        outcome['missing_match_warning'] = missing_match_warning(recorded['matches_without_forecast'])
+    from research_live_check import failure_warning
+    european = failure_warning(recorded)
+    if european:  # a UCL or UEL match with a missing team or model: a warning on the run page, never a failed run
+        outcome['european_check_warning'] = european
     return outcome
 
 

@@ -45,6 +45,7 @@ import numpy as np
 import pandas as pd
 
 import decision_history
+from week_intervals import MIN_INTERVAL_WEEKS, week_interval
 
 VERSION = 'candidate-clv-v2-validated-fixture-clustered'
 OUTPUT_DIR = Path('performance') / 'clv_report'
@@ -211,49 +212,75 @@ def candidate_clv(root: Path, clock=None) -> pd.DataFrame:
     return frame
 
 
-def pick_clv(rows, closes) -> list:
-    """Closing-line value of frozen picks at their own frozen price, in the order given.
+def pick_closes(rows, closes) -> list:
+    """(raw, margin-free) closing value of frozen picks at their own frozen price, in the order given.
 
-    The module's definition: offered odds x Pinnacle fair close probability - 1. None when the pick has no
-    usable price, its market has no closing selection, or no validated near-kickoff Pinnacle quote observed
-    at or after the pick's capture prices it. `closes` is load_closes().
+    Raw: offered odds / Pinnacle's raw closing price - 1, above zero when the pick beat the close. Margin-free: offered
+    odds x Pinnacle fair close probability - 1, the module's definition, where the margin counts against the pick. None
+    when the pick has no usable price, its market has no such closing quote (Pinnacle's feed holds no raw double-chance
+    price), or no validated near-kickoff Pinnacle quote observed at or after the pick's capture prices it. `closes` is
+    load_closes().
     """
     from performance_tracking import fixture_key, utc
     values = []
     for row in rows:
-        value = None
+        raw = free = None
         key = selection_key(str(row.get('market')))
         kickoff, entered = utc(row.get('kickoff_utc')), utc(row.get('snapshot_captured_utc'))
         odds = pd.to_numeric(row.get('offered_decimal_odds'), errors='coerce')
         close = closes.get((fixture_key(row), kickoff.isoformat())) if kickoff is not None else None
-        if key is not None and close is not None and key in close['fair'] and entered is not None \
-                and pd.notna(odds) and odds > 1 and utc(close['observed'][key]) >= entered \
-                and 0 < close['fair'][key] < 1:
-            value = float(odds) * close['fair'][key] - 1
-        values.append(value)
+        if key is not None and close is not None and entered is not None and pd.notna(odds) and odds > 1:
+            if key in close['fair'] and utc(close['observed'][key]) >= entered and 0 < close['fair'][key] < 1:
+                free = float(odds) * close['fair'][key] - 1
+            quoted = close['odds'].get(('pinnacle', key))
+            if quoted is not None and quoted > 1 and utc(close['odds_observed'][('pinnacle', key)]) >= entered:
+                raw = float(odds) / quoted - 1
+        values.append((raw, free))
     return values
+
+
+def pick_clv(rows, closes) -> list:
+    """The margin-free closing value of each pick (pick_closes)."""
+    return [free for _, free in pick_closes(rows, closes)]
 
 
 FIXTURE_VIEW_COLUMNS = ['fixture_key', 'league', 'home_team', 'away_team', 'kickoff_utc', 'week', 'picks',
                         'picks_with_close', 'mean_clv', 'settled_picks', 'mean_unit_profit']
 
 
-def fixture_view(rows, clv, profit: str = 'unit_profit') -> dict:
-    """Per-pick figures beside the one-row-per-fixture view (a match's picks averaged), CLV first.
+def _kickoff_week(value) -> Optional[str]:
+    from performance_tracking import utc
+    kickoff = utc(value)
+    if kickoff is None:
+        return None
+    iso = kickoff.isocalendar()
+    return f'{iso[0]}-W{iso[1]:02d}'
+
+
+def fixture_view(rows, clv, profit: str = 'unit_profit', raw=None) -> dict:
+    """Per-pick figures beside the one-row-per-fixture view (a match's picks averaged), closing value first.
 
     A match with several picks is one piece of evidence, not several: its picks share one result and one
-    closing line. `per_pick` keeps every pick (uncertainty clustered by fixture); `per_fixture` first averages
-    each match's picks, CLV over its picks with a close and return over its settled, priced picks, so every
-    match counts once. `fixtures` lists those rows.
+    closing line. `per_pick` keeps every pick; `per_fixture` first averages each match's picks, closing value over its
+    picks with a close and return over its settled, priced picks, so every match counts once. `clv` is each pick's
+    margin-free closing value and `raw` its raw one (pick_closes). `low` and `high` are the 95% interval, whole kickoff
+    weeks resampled (week_intervals; None under MIN_INTERVAL_WEEKS weeks). `fixtures` lists the per-match rows (without
+    the raw figure: totals only).
     """
     from performance_tracking import fixture_key
     rows = list(rows)
+    numeric = lambda values: pd.to_numeric(pd.Series(list(values), dtype=object), errors='coerce')
     frame = pd.DataFrame({'fixture_key': [fixture_key(r) for r in rows],
-                          'clv': pd.to_numeric(pd.Series(list(clv), dtype=object), errors='coerce'),
-                          'profit': pd.to_numeric(pd.Series([r.get(profit) for r in rows], dtype=object),
-                                                  errors='coerce')})
+                          'raw': numeric([None] * len(rows) if raw is None else raw), 'clv': numeric(clv),
+                          'profit': numeric([r.get(profit) for r in rows]),
+                          'week': pd.Series([_kickoff_week(r.get('kickoff_utc')) for r in rows], dtype=object)})
     by_fixture = frame.groupby('fixture_key', sort=True)
-    means = by_fixture[['clv', 'profit']].mean()
+    means = by_fixture[['raw', 'clv', 'profit']].mean()
+    means['week'] = by_fixture['week'].first()
+
+    def figures(values, weeks, clusters=None):
+        low, high = week_interval(values, weeks)
+        return {**summarize(values, clusters), 'weeks': int(weeks[values.notna()].nunique()), 'low': low, 'high': high}
     first = {}
     for row, key in zip(rows, frame.fixture_key):
         first.setdefault(key, row)
@@ -262,49 +289,54 @@ def fixture_view(rows, clv, profit: str = 'unit_profit') -> dict:
                  'picks': int(part.shape[0]), 'picks_with_close': int(part.clv.notna().sum()),
                  'mean_clv': _finite(means.loc[key, 'clv']), 'settled_picks': int(part.profit.notna().sum()),
                  'mean_unit_profit': _finite(means.loc[key, 'profit'])} for key, part in by_fixture]
-    return {'definition': 'CLV = frozen offered odds x Pinnacle fair close probability - 1 (clv_report). Return = '
+    measures = {'raw_clv': 'raw', 'clv': 'clv', 'return': 'profit'}
+    return {'definition': 'raw_clv = frozen offered odds / Pinnacle raw closing price - 1. clv = frozen offered odds x '
+                          'Pinnacle fair close probability - 1 (clv_report): the same after the margin. Return = '
                           'flat-stake profit per unit at the frozen price. Per fixture: a match\'s picks averaged '
-                          'first, so each match counts once.',
+                          'first, so each match counts once. low, high: 95%, whole kickoff weeks resampled, from '
+                          f'{MIN_INTERVAL_WEEKS} weeks.',
             'picks': int(len(frame)), 'fixtures_with_picks': int(len(means)),
-            'per_pick': {'clv': summarize(frame.clv, frame.fixture_key),
-                         'return': summarize(frame.profit, frame.fixture_key)},
-            'per_fixture': {'clv': summarize(means.clv), 'return': summarize(means.profit)},
+            'per_pick': {name: figures(frame[c], frame.week, frame.fixture_key) for name, c in measures.items()},
+            'per_fixture': {name: figures(means[c], means.week) for name, c in measures.items()},
             'fixtures': fixtures}
 
 
 def _interval(m: dict) -> str:
-    if m.get('mean') is None or not m.get('standard_error'):
-        return '—'
-    return f"{m['mean'] - 1.96 * m['standard_error']:+.1%} to {m['mean'] + 1.96 * m['standard_error']:+.1%}"
+    return '—' if m.get('low') is None else f"{m['low']:+.1%} to {m['high']:+.1%}"
 
 
 def headline_rows(view: dict, label: str = '') -> list:
-    """The two table rows of one list: per pick, then per fixture; CLV columns first, return columns second."""
-    rows = []
+    """The two table rows of one list, per pick then per fixture: the raw closing value first, then the same after the
+    margin, then the return."""
+    rows, none = [], {'n': 0, 'mean': None, 'positive_share': None}  # a view saved before 23 Dec 2026 has no raw figure
     for name, key in (('per pick', 'per_pick'), ("per fixture (a match's picks averaged)", 'per_fixture')):
-        clv, gain = view[key]['clv'], view[key]['return']
-        rows.append('| ' + (f'{label} | ' if label else '') + f"{name} | {clv['n']} | {_pct(clv['mean'])} | "
-                    f"{_interval(clv)} | {_num(clv['positive_share'], '{:.0%}')} | {gain['n']} | "
-                    f"{_pct(gain['mean'])} | {_interval(gain)} |")
+        raw, clv, gain = view[key].get('raw_clv') or none, view[key]['clv'], view[key]['return']
+        after = '—' if clv['mean'] is None else f"{_pct(clv['mean'])} ({clv['n']})"
+        rows.append('| ' + (f'{label} | ' if label else '') + f"{name} | {raw['n']} | {_pct(raw['mean'])} | "
+                    f"{_interval(raw)} | {_num(raw['positive_share'], '{:.0%}')} | {after} | {_interval(clv)} | "
+                    f"{gain['n']} | {_pct(gain['mean'])} | {_interval(gain)} |")
     return rows
 
 
 def headline_table(views: dict) -> list:
     """Markdown table for one or more lists ({label: fixture_view}); a single unlabelled list has no list column."""
     labelled = list(views) != ['']
-    head = (['List'] if labelled else []) + ['View', 'With a close', 'Mean CLV', '95% interval', 'Beat the close',
-                                             'Settled', 'Return per unit', '95% interval']
+    head = (['List'] if labelled else []) + ['View', 'With a close', 'Raw closing value', '95% interval',
+                                             'Beat the close', 'After the margin (n)', '95% interval', 'Settled',
+                                             'Return per unit', '95% interval']
     lines = ['| ' + ' | '.join(head) + ' |',
-             '|' + '---|' * (2 if labelled else 1) + '---:|' * 7]
+             '|' + '---|' * (2 if labelled else 1) + '---:|' * 9]
     for label, view in views.items():
         lines += headline_rows(view, label)
     return lines
 
 
-HEADLINE_NOTE = ('Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price '
-                 'with the Pinnacle fair close and does not wait for results. Returns come second: with few matches '
-                 'they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. '
-                 'Near-kickoff feed quotes are not verified official closing prices.')
+HEADLINE_NOTE = ('Raw closing value is the frozen price against Pinnacle\'s closing price: above zero, the pick beat the '
+                 'close. It leads because it is less noisy than returns and does not wait for results. "After the '
+                 'margin" compares the same prices with the close once Pinnacle\'s margin is taken out, so it sits '
+                 'about the margin lower: a figure near −2% there is the margin, not a bad price. Returns come last: '
+                 'with few matches they are mostly luck. Intervals resample whole kickoff weeks, and none is shown '
+                 f'under {MIN_INTERVAL_WEEKS} weeks. Near-kickoff feed quotes are not verified official closing prices.')
 
 
 def summarize(values: pd.Series, clusters=None) -> dict:

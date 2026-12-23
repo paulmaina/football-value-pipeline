@@ -173,7 +173,7 @@ class LayoutTests(ReportCase):
         self.assertAlmostEqual(lucky['Units won or lost'], -0.4)
         self.assertAlmostEqual(master['Raw CLV (4 picks)'], 0.012)
         self.assertAlmostEqual(lucky['Raw CLV (2 picks)'], 0.005)
-        self.assertEqual((master['Current run'], lucky['Current run']), ('1 win', '1 win'))
+        self.assertEqual((master['In a row now'], lucky['In a row now']), ('1 win', '1 win'))
         self.assertEqual(cells[f'A{verdict}'], 'Too early to judge (5 graded; needs about 150). 1 waiting for a result')
         self.assertEqual(cells[f'F{verdict}'], 'Too early to judge (3 graded; needs about 150)')
         self.assertEqual([self.named(f'{w}_graded') for w in data.LISTS], [5, 3])
@@ -188,6 +188,31 @@ class LayoutTests(ReportCase):
         self.assertEqual(self.named('lost_picks'), 'No figures in this review.')
         self.assertEqual(self.named('firing'), 'Nothing.')
         self.assertIn('Not worked out in this review, so nothing is watching: Lost picks, master, ', self.text('Dashboard'))
+
+    @unittest.skipIf(openpyxl is None, 'openpyxl is not installed')
+    def test_the_figures_of_the_lost_and_treble_tables_are_centred(self):
+        import front_page as fp
+        import lost_pick_alarms as alarms
+        from test_front_page import alarm
+        summary_path = self.root / 'performance' / data.TRACKING / 'summary.json'
+        summary = json.loads(summary_path.read_text(encoding='utf-8'))
+        firing = {'picks': 100, 'lost': 30, 'predicted_lost': 18.0, 'fires_at': 28, 'value': 3.1}
+        summary[alarms.KEY] = {'reviewed_at_utc': fx.CLOCK, 'alarms': {
+            'master': alarm('Master', 100, 30, 200, on=firing), 'lucky': alarm('Lucky_Picks', 41, 6, 50)}}
+        summary_path.write_text(json.dumps(summary), encoding='utf-8')
+        layout.write(self.root, self.path, self.metrics)
+        sheet = openpyxl.load_workbook(self.path)['Dashboard']
+        cells = xb.read_workbook(self.path)
+        for heading, columns, left in ((fp.LOST, fp.LOST_COLUMNS, {'List', 'Next check'}), (fp.TREBLES, fp.TREBLE_COLUMNS, set())):
+            top = row_of(cells, 'Dashboard', heading) + 1
+            names = {c.column: c.value for c in sheet[top] if c.value}
+            self.assertEqual(list(names.values()), list(columns))
+            rows = range(top + 1, top + 1 + (2 if heading == fp.LOST else 1))
+            for row in rows:
+                for column, caption in names.items():
+                    cell = sheet.cell(row, column)
+                    self.assertIsNotNone(cell.value, (row, caption))
+                    self.assertEqual(cell.alignment.horizontal, 'left' if caption in left else 'center', (row, caption))
 
     def test_dashboard_last_7_days(self):
         master, lucky = cards(self.book, 'A', 9), cards(self.book, 'F', 9)
@@ -232,7 +257,7 @@ class LayoutTests(ReportCase):
 
     def test_picks_newest_first_one_row_per_bet(self):
         headers, rows = table(self.book, 'Picks & Results')
-        rows.pop()  # the note under the table
+        del rows[-2:]  # the notes under the table
         self.assertEqual(headers, PICKS)
         self.assertEqual([r['Match'] for r in rows],
                          ['Utrecht v NEC', 'Sevilla v Betis', 'Rennes v Lille', 'Freiburg v Union Berlin',
@@ -253,6 +278,28 @@ class LayoutTests(ReportCase):
         genoa = [r for r in rows if r['Match'] == 'Genoa v AC Milan']  # the same bet at two prices: a row each
         self.assertEqual({(r['On list'], r['Price']) for r in genoa}, {('Master', 1.30), ('Lucky_Picks', 1.32)})
         self.assertEqual({r['Raw CLV'] for r in genoa}, {'in totals only'})  # its match is not in the per-pick file
+
+    def test_a_lucky_pick_keeps_the_master_tier_of_the_run_it_was_drawn_from(self):
+        """Gap 10 of the trigger review: "not in the master" for a pick drawn from the master misled."""
+        import csv
+        path = self.root / 'performance' / data.TRACKING / 'lucky_picks_picks.csv'
+        with path.open(encoding='utf-8', newline='') as handle:
+            rows = list(csv.DictReader(handle))
+        for row in rows:
+            row['new_master_rank'], row['new_master_tier'] = ('', '') if row['home_team'] == 'Sevilla' else ('4', 'safe fill')
+        with path.open('w', encoding='utf-8', newline='') as handle:
+            writer = csv.DictWriter(handle, list(rows[0]))
+            writer.writeheader()
+            writer.writerows(rows)
+        layout.write(self.root, self.path, self.metrics)
+        book = xb.read_workbook(self.path)
+        _, shown = table(book, 'Picks & Results')
+        tiers = {(r['Match'], r['On list']): r['Master tier'] for r in shown[:-2]}
+        self.assertEqual(tiers['Genoa v AC Milan', 'Lucky_Picks'], 'safe fill, earlier run')  # the master bet another price later
+        self.assertNotIn('earlier run', tiers['Genoa v AC Milan', 'Master'])
+        self.assertEqual(tiers['Arsenal v Chelsea', 'Master + Lucky_Picks'], 'safe')  # the master's own, from its own row
+        self.assertEqual(tiers['Sevilla v Betis', 'Lucky_Picks'], 'not in the master')  # no master rank in its run
+        self.assertIn('"earlier run": this Lucky pick was in the master of the run it was drawn from.', str(shown[-1]))
 
     def test_losses_with_reasons_and_summary(self):
         headers, rows = table(self.book, 'Losses', 5)
@@ -323,7 +370,8 @@ class LayoutTests(ReportCase):
         import trigger_table as tt
         headers, rows = table(self.book, 'Reviews')
         self.assertEqual(headers, list(tt.COLUMNS))
-        self.assertEqual([r['Trigger'] for r in rows], [t.name for t in tt.TRIGGERS])
+        # this fixture's research review predates the European check's own figures (23 Dec 2026), so that row is left out
+        self.assertEqual([r['Trigger'] for r in rows], [t.name for t in tt.TRIGGERS if t.name != 'European matches checked'])
         self.assertTrue(self.named('triggers_firing').startswith(('Firing or due now:', 'Nothing is firing')))
 
     def test_guide_explains_the_words_used(self):
@@ -408,7 +456,7 @@ class NotStartedTests(ReportCase):
                          '03:00 EAT. Earlier picks are not shown here.')
         for left in 'AF':
             figures = cards(self.book, left, 3)
-            self.assertEqual((figures['Graded picks'], figures['Won / refunded / lost'], figures['Current run']),
+            self.assertEqual((figures['Graded picks'], figures['Won / refunded / lost'], figures['In a row now']),
                              (0, '0 / 0 / 0', 'none yet'))
             for caption in ('No-loss rate', 'Predicted no-loss', 'Units won or lost', 'Return per bet', 'Raw CLV'):
                 self.assertEqual(figures[caption], xb.MISSING)

@@ -66,12 +66,11 @@ from typing import Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 import numpy as np
 import pandas as pd
 
+from week_intervals import BOOTSTRAP_DRAWS, MIN_INTERVAL_WEEKS, SEED, week_difference, week_interval
+
 VERSION = 'clv-scoreboard-v2'  # v2: the raw basis, AH overround at close, lead-time and line-side splits
 OUTPUT_DIR = Path('performance') / 'clv_scoreboard'
 LINE_HISTORY_MAX_MINUTES = 90
-BOOTSTRAP_DRAWS = 2000
-MIN_INTERVAL_WEEKS = 3  # fewer kickoff weeks give no interval: two weeks resampled is not an interval
-SEED = 20261215
 COVERAGE_DAYS = 7
 GRADED_STATUSES = ('WON', 'HALF_WON', 'REFUNDED', 'HALF_LOST', 'LOST')
 CHAMPIONSHIP = 'Championship'
@@ -444,24 +443,6 @@ def no_close_reason(board: Optional[datetime], last: Optional[float], kickoff: d
 
 # --- aggregates ----------------------------------------------------------------------------------------------------
 
-def week_interval(values: Sequence[Optional[float]], weeks: Sequence[Optional[str]], draws: int = BOOTSTRAP_DRAWS,
-                  seed: int = SEED) -> Tuple[Optional[float], Optional[float]]:
-    """95% interval of a mean over picks, resampling whole kickoff weeks (each week's picks together); None with fewer
-    than MIN_INTERVAL_WEEKS weeks."""
-    data = pd.DataFrame({'value': pd.to_numeric(pd.Series(list(values), dtype=object), errors='coerce'),
-                         'week': list(weeks)}).dropna()
-    if data.empty:
-        return None, None
-    per_week = data.groupby('week', sort=True)['value'].agg(['sum', 'count'])
-    if len(per_week) < MIN_INTERVAL_WEEKS:
-        return None, None
-    sums, counts = per_week['sum'].to_numpy(), per_week['count'].to_numpy()
-    rng = np.random.default_rng(seed)
-    index = rng.integers(0, len(per_week), size=(int(draws), len(per_week)))
-    means = sums[index].sum(axis=1) / counts[index].sum(axis=1)
-    return float(np.quantile(means, 0.025)), float(np.quantile(means, 0.975))
-
-
 def mean_block(values: Sequence[Optional[float]], weeks: Sequence[Optional[str]]) -> dict:
     pairs = [(v, w) for v, w in zip(values, weeks) if v is not None and w is not None]
     if not pairs:
@@ -469,35 +450,6 @@ def mean_block(values: Sequence[Optional[float]], weeks: Sequence[Optional[str]]
     low, high = week_interval([v for v, _ in pairs], [w for _, w in pairs])
     return {'n': len(pairs), 'weeks': len({w for _, w in pairs}), 'mean': float(np.mean([v for v, _ in pairs])),
             'low': low, 'high': high}
-
-
-def week_difference(values: Sequence[Optional[float]], weeks: Sequence[Optional[str]], groups: Sequence[Optional[str]],
-                    first: str, second: str, draws: int = BOOTSTRAP_DRAWS, seed: int = SEED) -> dict:
-    """mean(second) - mean(first) over picks in the two groups, with a 95% interval resampling whole kickoff weeks of
-    both groups together (draws where either group is empty are dropped); no interval under MIN_INTERVAL_WEEKS weeks."""
-    data = pd.DataFrame({'value': pd.to_numeric(pd.Series(list(values), dtype=object), errors='coerce'),
-                         'week': list(weeks), 'group': list(groups)}).dropna()
-    data = data[data['group'].isin([first, second])]
-    n = {g: int((data['group'] == g).sum()) for g in (first, second)}
-    out = {'first': first, 'second': second, 'n_first': n[first], 'n_second': n[second], 'difference': None,
-           'low': None, 'high': None}
-    if not n[first] or not n[second]:
-        return out
-    means = data.groupby('group')['value'].mean()
-    out['difference'] = float(means[second] - means[first])
-    table = data.pivot_table(index='week', columns='group', values='value', aggfunc=['sum', 'count'], fill_value=0)
-    if len(table) < MIN_INTERVAL_WEEKS:
-        return out
-    s1, s2 = table[('sum', first)].to_numpy(), table[('sum', second)].to_numpy()
-    c1, c2 = table[('count', first)].to_numpy(), table[('count', second)].to_numpy()
-    index = np.random.default_rng(seed).integers(0, len(table), size=(int(draws), len(table)))
-    n1, n2 = c1[index].sum(axis=1), c2[index].sum(axis=1)
-    ok = (n1 > 0) & (n2 > 0)
-    if not ok.any():
-        return out
-    diffs = s2[index].sum(axis=1)[ok] / n2[ok] - s1[index].sum(axis=1)[ok] / n1[ok]
-    out.update(low=float(np.quantile(diffs, 0.025)), high=float(np.quantile(diffs, 0.975)))
-    return out
 
 
 def figures(items: Sequence[Mapping]) -> dict:
@@ -609,7 +561,31 @@ def group_figures(items: Sequence[Mapping]) -> dict:
     return {name: figures([i for i in items if name in tags(i)]) for name in names}
 
 
-def summarize(items: Sequence[Mapping], lists: Sequence[str], clock: datetime) -> dict:
+def missing_closes(items: Sequence[Mapping], lists: Sequence[str], record_start: Optional[datetime]) -> dict:
+    """Per list: graded picks without a close, and how many of them kicked off before the hourly price record began."""
+    out = {}
+    for name in lists:
+        missing = [i for i in items if i['list'] == name and i['clv'] is None]
+        before = sum((k := _utc(i['kickoff_utc'])) is not None and record_start is not None and k < record_start
+                     for i in missing)
+        out[name] = {'graded': sum(i['list'] == name for i in items), 'missing': len(missing), 'before_record': before}
+    return {'record_start_utc': None if record_start is None else record_start.isoformat(), 'lists': out}
+
+
+def missing_closes_text(block: Optional[Mapping]) -> str:
+    """One paragraph beside the closing figures: why picks have no close."""
+    start = _utc((block or {}).get('record_start_utc'))
+    lists = {name: m for name, m in ((block or {}).get('lists') or {}).items() if m['missing']}
+    if start is None or not lists:
+        return ''
+    parts = [f"{name} {m['missing']} of {m['graded']} graded picks ({m['before_record']} before it began)"
+             for name, m in lists.items()]
+    return (f'Picks with no closing price: {"; ".join(parts)}. The hourly price record began on {start.day} '
+            f'{start:%B %Y}; before that only the quotes caught near kickoff gave a close, and many matches had none.')
+
+
+def summarize(items: Sequence[Mapping], lists: Sequence[str], clock: datetime,
+              record_start: Optional[datetime] = None) -> dict:
     leagues = league_order(items)
     holdouts: Dict[str, Dict[str, int]] = {}
     reasons: Dict[str, Dict[str, int]] = {}
@@ -648,7 +624,7 @@ def summarize(items: Sequence[Mapping], lists: Sequence[str], clock: datetime) -
         'findings': {name: findings([i for i in items if i['list'] == name]) for name in lists},
         'groups': group_figures(items),
         'coverage': coverage(items, lists, clock),
-        'no_close_reasons': reasons,
+        'no_close_reasons': reasons, 'missing_closes': missing_closes(items, lists, record_start),
         'locked_holdouts': {'picks': holdouts,
                             'note': 'Picks inside a locked holdout are counted in these aggregates only (not in '
                                     'picks.csv); no model or rule decision reads this scoreboard.'},
@@ -742,6 +718,9 @@ def report_lines(summary: Optional[Mapping], line_sides: bool = False) -> List[s
     columns, bases = (13, BASES) if summary.get('findings') else (10, BASES_V1)
     lines += ['### By list', '', HEAD.format(first='List', bases=bases), '|---' + '|---:' * columns + '|']
     lines += [_row(name, f) for name, f in summary['lists'].items()]
+    missing = missing_closes_text(summary.get('missing_closes'))
+    if missing:
+        lines += ['', missing]
     splits = [('lead_time', 'Hours from forecast run to kickoff', 'By lead time (hours from the forecast run to '
                                                                   'kickoff)')]
     if line_sides:
@@ -804,8 +783,16 @@ def items_for(root: Path, archive, observations: Sequence[dict], lists: Mapping[
     return pick_rows(lists, observations, history, RunQuotes(archive), holdout_rules(harness_config))
 
 
+def price_record_start(root: Path) -> Optional[datetime]:
+    """When the hourly price record began: its first snapshot file (line_history), or None without one."""
+    import line_history
+    folder = Path(root) / 'line_history'
+    first = line_history.files(folder)[:1] if folder.exists() else []
+    return line_history.stamp_of(first[0]) if first else None
+
+
 def build(root: Path, items: Sequence[dict], names: Sequence[str], clock: datetime, output: Optional[Path] = None) -> dict:
     """The scoreboard over the lists' rows (items_for), written to `output` (default root/performance/clv_scoreboard)."""
-    summary = summarize(items, names, clock)
+    summary = summarize(items, names, clock, price_record_start(root))
     write(Path(output) if output is not None else Path(root) / OUTPUT_DIR, summary, items)
     return summary

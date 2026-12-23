@@ -15,7 +15,7 @@ latest evaluated), and for each rating:
     the research model that priced it (A2, C6S2, other),
 the graded picks, the mean predicted no-loss, the no-loss hit rate (won, half won or refunded) with its 95% Wilson
 interval, the gap in points, and the ranking: the chance that a pick which avoided a loss was rated above one that lost
-(0.5 is no ranking power), with a 95% interval that resamples whole kickoff weeks (from MIN_WEEKS weeks); then the
+(0.5 is no ranking power), with a 95% interval that resamples whole kickoff weeks (from MIN_INTERVAL_WEEKS weeks); then the
 hit rate by rating band.
 Figures only: whether A2 stays is judged once, by one_time_reviews.py. Nothing reads any of it to decide and nothing
 switches automatically.
@@ -28,6 +28,8 @@ from typing import Dict, List, Mapping, Optional
 import numpy as np
 import pandas as pd
 
+from week_intervals import MIN_INTERVAL_WEEKS
+
 KEY = 'calibration_review'
 NO_LOSS_STATUSES = ('WON', 'HALF_WON', 'REFUNDED')
 GRADED_STATUSES = ('WON', 'HALF_WON', 'REFUNDED', 'HALF_LOST', 'LOST')
@@ -35,7 +37,6 @@ BANDS = (0.0, 0.70, 0.75, 0.80, 0.85, 1.0 + 1e-9)
 BAND_LABELS = ('under 0.70', '0.70-0.75', '0.75-0.80', '0.80-0.85', '0.85 and over')
 MODELS = ('A2', 'C6S2')
 RESAMPLES = 1000
-MIN_WEEKS = 4
 ALL = 'all three lists (one row per match and line)'
 
 
@@ -109,9 +110,9 @@ def ranking(rating, outcome) -> Optional[float]:
 
 
 def ranking_interval(rows: pd.DataFrame, column: str, seed: int = 0):
-    """95% interval of ranking() resampling whole kickoff weeks; None with fewer than MIN_WEEKS weeks."""
+    """95% interval of ranking() resampling whole kickoff weeks; None with fewer than MIN_INTERVAL_WEEKS weeks."""
     weeks = sorted(rows['_week'].dropna().unique())
-    if len(weeks) < MIN_WEEKS:
+    if len(weeks) < MIN_INTERVAL_WEEKS:
         return None, None
     by_week = {w: rows.loc[rows['_week'].eq(w), [column, '_no_loss']].to_numpy() for w in weeks}
     rng = np.random.default_rng(seed)
@@ -206,7 +207,7 @@ def lines(summary: Mapping) -> List[str]:
             'the model that priced it. Hit rate: won, half won or refunded. Gap: hit rate minus predicted (positive '
             'means the rating was too low). Ranking: the chance that a pick which avoided a loss was rated above one '
             'that lost; 0.5 means the rating does not tell them apart; its interval resamples whole kickoff weeks, '
-            f'from {MIN_WEEKS} weeks.', '']
+            f'from {MIN_INTERVAL_WEEKS} weeks.', '']
     for name, part in info['lists'].items():
         out += [f'**{name}**', '', *_rating_table(part), '', *_band_table(part), '']
     return out
