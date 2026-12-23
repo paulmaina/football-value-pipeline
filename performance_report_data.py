@@ -293,7 +293,8 @@ def picks(root: Path, which: str, start: Optional[datetime], closes: Optional[di
             'league': _text(row.get('league')), 'home': home, 'away': away, 'match': f'{home} v {away}', 'side': side,
             'line': line, 'bet': bet_text(home, away, side, line), 'line_group': PLUS if line > 0 else OTHER,
             'price': xb.number(row.get('offered_decimal_odds')), 'p_no_loss': _first(row, columns),
-            'tier': _text(row.get('new_master_tier')), 'draw_group': _text(row.get('lucky_draw_group')),
+            'tier': _text(row.get('new_master_tier')), 'master_rank': xb.number(row.get('new_master_rank')),
+            'draw_group': _text(row.get('lucky_draw_group')),
             'heads_up': _text(row.get('heads_up_direction')), 'score': _text(row.get('final_score'), '') or None,
             'status': status if profit is not None else 'NOT_GRADED' if status in RESULTS else status, 'profit': profit,
             'raw_clv': NOT_GRADED.lower() if profit is None else closes.get((which, *offer), TOTALS_ONLY),
@@ -306,13 +307,17 @@ def picks(root: Path, which: str, start: Optional[datetime], closes: Optional[di
 
 def merged(by_list: Mapping[str, Sequence[dict]]) -> List[dict]:
     """The lists' picks with the same bet at the same price on one row ('lists' says which), newest kickoff first. A
-    list whose latest run took another bet or price on the match keeps its own row."""
+    list whose latest run took another bet or price on the match keeps its own row, and 'drawn_tier' is the master tier a
+    Lucky pick had in the run it was drawn from (None when that master did not hold it)."""
     rows: Dict[tuple, dict] = {}
     for which in LISTS:
         for p in by_list.get(which) or []:
-            row = rows.setdefault(p['offer'], {**p, 'lists': [], 'tier': None, 'draw_group': None})
+            row = rows.setdefault(p['offer'], {**p, 'lists': [], 'tier': None, 'draw_group': None,
+                                                'drawn_tier': None})
             row['lists'].append(which)
             row['tier' if which == 'master' else 'draw_group'] = p['tier' if which == 'master' else 'draw_group']
+            if which == 'lucky' and p['master_rank'] is not None:
+                row['drawn_tier'] = p['tier']
             if not isinstance(row['raw_clv'], float) and isinstance(p['raw_clv'], float):
                 row['raw_clv'] = p['raw_clv']
     ordered = sorted(rows.values(), key=lambda p: (p['match'], p['bet']))

@@ -82,10 +82,14 @@ def nav(sheet: xb.Sheet, row: int) -> None:
     sheet.link(row, 1, '← Dashboard', 'Dashboard')
 
 
+IN_A_ROW = 'In a row now'  # the card counting the latest wins or losses
+EARLIER_RUN = 'earlier run'  # a Lucky pick whose own run's master held it, and the match's latest master pick differs
+
+
 def plain(sheet: xb.Sheet, row: int, col: int, value: Any, merge_to: int = 0, bold: bool = False,
-          height: float = 0) -> None:
+          height: float = 0, kind: str = 'wrap') -> None:
     """An ordinary wrapped cell outside a table."""
-    style = sheet.book.styles.cell('wrap', 0, bold)
+    style = sheet.book.styles.cell(kind, 0, bold)
     sheet.put(row, col, value, style)
     for c in range(col + 1, merge_to + 1):
         sheet.put(row, c, None, style)
@@ -141,7 +145,7 @@ def cards(ctx: Context, which: str, period: str) -> List[Tuple[str, Any, Optiona
             ('Return per bet', blank(st['per_bet']), 'signed_pct'),
             (f"Raw CLV ({close['n']} pick{'' if close['n'] == 1 else 's'})" if close['n'] else 'Raw CLV',
              blank(close['raw']), 'signed_pct'),
-            ('Current run', data.current_run(rows), None)]
+            (IN_A_ROW, data.current_run(rows), None)]
 
 
 def card_grid(sheet: xb.Sheet, top: int, left: int, items: Sequence[Tuple[str, Any, Optional[str]]]) -> None:
@@ -152,7 +156,7 @@ def card_grid(sheet: xb.Sheet, top: int, left: int, items: Sequence[Tuple[str, A
         ref = f'{xb.address(row + 1, col)}:{xb.address(row + 1, col)}'
         if kind in ('units', 'signed_pct'):
             colour_numbers(sheet, ref)
-        if caption == 'Current run':
+        if caption == IN_A_ROW:
             sheet.highlight(ref, 'good_font', 'contains', ' win')
             sheet.highlight(ref, 'bad_font', 'contains', ' loss')
 
@@ -173,14 +177,17 @@ def review_rows(sheet: xb.Sheet, ctx: Context, row: int) -> int:
     return row
 
 
-def block_table(s: xb.Sheet, row: int, places: Sequence[Tuple[str, int, int]], rows: Sequence[Sequence[Any]]) -> int:
-    """A header row and wrapped rows at fixed (caption, first column, last column) places; the last row used."""
+def block_table(s: xb.Sheet, row: int, places: Sequence[Tuple[str, int, int]], rows: Sequence[Sequence[Any]],
+                figures: Sequence[str] = ()) -> int:
+    """A header row and wrapped rows at fixed (caption, first column, last column) places, the columns named in `figures`
+    centred; the last row used."""
     for name, col, end in places:
         s.text(row, col, name, 'header', merge_to=end)
     for values in rows:
         row += 1
-        for i, (value, (_, col, end)) in enumerate(zip(values, places)):
-            plain(s, row, col, value, end if end > col else 0, bold=i == 0, height=22)
+        for i, (value, (name, col, end)) in enumerate(zip(values, places)):
+            plain(s, row, col, value, end if end > col else 0, bold=i == 0, height=22,
+                  kind='wrap_center' if name in figures else 'wrap')
     return row
 
 
@@ -200,10 +207,11 @@ def front_blocks(book: xb.Book, s: xb.Sheet, ctx: Context, row: int) -> int:
     s.section(row, fp.LOST, SPAN)
     if found['lost']:
         places = tuple(zip(fp.LOST_COLUMNS, (1, 2, 3, 4, 6, 7, 8), (1, 2, 3, 5, 6, 7, 9)))
-        last = block_table(s, row + 1, places, [[r[c] for c in fp.LOST_COLUMNS] for r in found['lost']])
+        last = block_table(s, row + 1, places, [[r[c] for c in fp.LOST_COLUMNS] for r in found['lost']],
+                           [c for c in fp.LOST_COLUMNS if c not in ('List', 'Next check')])
         for i, r in enumerate(found['lost'], start=row + 2):
             if r['on']:
-                s.text(i, 6, r['Alarm value'], 'bad')
+                s.text(i, 6, r['Alarm value'], 'bad', 'wrap_center')
         row = last
     row += 1
     s.note(row, ' '.join([fp.lost_note(found), *(alarms.notes(found['info'], tuple(fp.LISTS)) if found['lost'] else [])]),
@@ -212,7 +220,7 @@ def front_blocks(book: xb.Book, s: xb.Sheet, ctx: Context, row: int) -> int:
     row += 2
     s.section(row, fp.TREBLES, SPAN)
     places = tuple(zip(fp.TREBLE_COLUMNS, (1, 2, 3, 4, 6, 7), (1, 2, 3, 5, 6, 9)))
-    row = block_table(s, row + 1, places, [fp.treble_row(found['trebles'])]) + 1
+    row = block_table(s, row + 1, places, [fp.treble_row(found['trebles'])], fp.TREBLE_COLUMNS) + 1
     earlier = (' Sets drawn before the trebles, each as one multibet: '
                + ctx.earlier_sets['line'].removeprefix('Lucky multibet: ') if ctx.earlier_sets['sets'] else '')
     s.note(row, fp.treble_note(found['trebles']) + earlier + ' Bet by bet: the Weekly sheet.', SPAN, 'info')
@@ -288,7 +296,8 @@ def picks_sheet(book: xb.Book, ctx: Context) -> None:
             ctx.subtitle('Return is for a 1-unit stake. Use the arrows in the header to filter.'), span=10)
     rows = [[xb.excel_time(p['kickoff']) if p['kickoff'] else 'not recorded', p['match'], p['league'],
              on_lists(p['lists']), p['bet'], p['line_group'], p['draw_group'] or 'not in Lucky_Picks',
-             p['tier'] or 'not in the master', or_text(p['price'], 'no price'), or_text(p['p_no_loss'], 'not recorded'),
+             p['tier'] or (f"{p['drawn_tier']}, {EARLIER_RUN}" if p['drawn_tier'] else 'not in the master'),
+             or_text(p['price'], 'no price'), or_text(p['p_no_loss'], 'not recorded'),
              p['score'] or 'no result yet', data.outcome(p['status']), or_text(p['profit'], 'not graded yet'),
              p['raw_clv']] for p in ctx.rows]
     table = s.table(PICKS_TOP, ['Kickoff (EAT)', 'Match', 'League', 'On list', 'Bet', 'Line group', 'Lucky draw group',
@@ -297,14 +306,17 @@ def picks_sheet(book: xb.Book, ctx: Context) -> None:
                     ['datetime', 'text', 'text', 'text', 'text', 'center', 'text', 'text', 'odds', 'pct', 'center',
                      'center', 'units', 'signed_pct'], freeze_columns=2, empty=ctx.empty('picks'), reasons=REASONS,
                     widths={'Kickoff (EAT)': 22 if rows else 46, 'Match': 48, 'League': 24, 'On list': 21, 'Bet': 27, 'Line group': 12,
-                            'Lucky draw group': 18, 'Master tier': 17, 'Price': 10, 'Predicted no-loss': 13, 'Score': 14,
+                            'Lucky draw group': 18, 'Master tier': 20, 'Price': 10, 'Predicted no-loss': 13, 'Score': 14,
                             'Result': 17, 'Return (units)': 15, 'Raw CLV': 16})
     colour_results(s, table.column_range('Result'))
     colour_numbers(s, table.column_range('Return (units)'))
     colour_numbers(s, table.column_range('Raw CLV'))
     s.note(table.bottom + 1, f'"{data.TOTALS_ONLY}": the match is in a locked test period, so its closing price counts '
                              'in the Dashboard totals and is not shown pick by pick.', 10)
-    nav(s, table.bottom + 3)
+    s.note(table.bottom + 2, f'"{EARLIER_RUN}": this Lucky pick was in the master of the run it was drawn from. A later run '
+                             'gave the master another bet or price on the match after the Lucky set was locked, so the '
+                             "master's own bet, if it still had one, is on another row. It can even be on the other team.", 10)
+    nav(s, table.bottom + 4)
 
 
 # --- Losses ------------------------------------------------------------------------------------------------------
@@ -771,7 +783,7 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
                         'means no proven profit or loss.'),
         ('Reviews', 'Questions with an agreed number of picks to wait for. DUE means it is time to look; nothing changes '
                     'by itself.'),
-        ('Current run', 'Wins or losses in a row, latest first. Refunds are passed over.'),
+        (IN_A_ROW, 'The latest wins or losses in a row. Refunds are passed over.'),
         ('Times', 'All times are Nairobi time (EAT).')]
 
 

@@ -266,19 +266,60 @@ class PickViewTests(unittest.TestCase):
         first = dict(league='La Liga', home_team='Levante', away_team='Athletic Bilbao', kickoff_utc=KICK)
         rows = [{**first, 'unit_profit': 0.5}, {**first, 'unit_profit': -1.0},
                 {**first, 'home_team': 'Getafe', 'unit_profit': 0.2}, {**first, 'home_team': 'Elche', 'unit_profit': 0.3}]
-        view = clv_report.fixture_view(rows, [0.02, -0.04, 0.01, 0.03])
+        view = clv_report.fixture_view(rows, [0.02, -0.04, 0.01, 0.03], raw=[0.04, -0.02, 0.03, None])
         table = clv_report.headline_table({'': view})
         header = table[0].split(' | ')
-        self.assertLess(header.index('Mean CLV'), header.index('Return per unit'))
+        self.assertLess(header.index('Raw closing value'), header.index('After the margin (n)'))
+        self.assertLess(header.index('After the margin (n)'), header.index('Return per unit'))
         self.assertEqual(len(table), 4)
-        self.assertIn('| per pick | 4 | +0.5% |', table[2])
-        self.assertIn("| per fixture (a match's picks averaged) | 3 | +1.0% |", table[3])
-        self.assertIn(' to ', table[2])
+        # raw first, with its own count and beaten closes; the same after the margin; one kickoff week, so no interval
+        self.assertEqual(table[2], '| per pick | 3 | +1.7% | — | 67% | +0.5% (4) | — | 4 | +0.0% | — |')
+        self.assertEqual(table[3], "| per fixture (a match's picks averaged) | 2 | +2.0% | — | 100% | +1.0% (3) | — | 3 | +8.3% | — |")
         labelled = clv_report.headline_table({'value': view, 'cagey': clv_report.fixture_view([], [])})
         self.assertTrue(labelled[0].startswith('| List | View |'))
-        self.assertIn('| cagey | per pick | 0 | — | — | — | 0 | — | — |', labelled)
+        self.assertIn('| cagey | per pick | 0 | — | — | — | — | — | 0 | — | — |', labelled)
         self.assertEqual(len(labelled), 6)
         self.assertIn('less noisy', clv_report.HEADLINE_NOTE)
+        # A view saved before the raw figure (23 Dec 2026) still prints, its margin-free figures in place.
+        for part in ('per_pick', 'per_fixture'):
+            view[part].pop('raw_clv')
+        self.assertIn('| per pick | 0 | — | — | — | +0.5% (4) |', clv_report.headline_table({'': view})[2])
+
+    def test_the_headline_intervals_resample_whole_kickoff_weeks_from_six(self):
+        def view(weeks):
+            rows = [dict(league='La Liga', home_team=f'Home {w} {i}', away_team='Athletic Bilbao', unit_profit=0.1 * w,
+                         kickoff_utc=(pd.Timestamp(KICK) + pd.Timedelta(weeks=w)).isoformat())
+                    for w in range(weeks) for i in range(3)]
+            closes = [0.01 * int(r['home_team'].split()[1]) for r in rows]  # the same within a week
+            return clv_report.fixture_view(rows, closes, raw=[c + 0.02 for c in closes])
+        five, six = view(5), view(6)
+        for scope in ('per_pick', 'per_fixture'):
+            for measure in ('raw_clv', 'clv', 'return'):
+                self.assertEqual((five[scope][measure]['weeks'], five[scope][measure]['low']), (5, None))
+                self.assertEqual(six[scope][measure]['weeks'], 6)
+                self.assertLess(six[scope][measure]['low'], six[scope][measure]['mean'])
+                self.assertGreater(six[scope][measure]['high'], six[scope][measure]['mean'])
+        raw, free = six['per_pick']['raw_clv'], six['per_pick']['clv']
+        self.assertAlmostEqual(raw['low'] - free['low'], 0.02)  # the same weeks are drawn for both
+        # three equal picks a week carry no more information than one: far wider than 18 separate picks would give
+        self.assertGreater(free['high'] - free['low'], 0.02)
+        text = '\n'.join(clv_report.headline_table({'': six}))
+        self.assertIn(f"{raw['low']:+.1%} to {raw['high']:+.1%}", text)
+
+    def test_the_raw_closing_value_is_the_price_against_pinnacles_own_close(self):
+        write_root(self.root, [observation('2026-10-18T16:26:00+00:00', CLOSE)], [])
+        closes = clv_report.load_closes(self.root)
+        fair = next(iter(closes.values()))['fair']
+        found = clv_report.pick_closes([self.pick('Asian Handicap Away +0.50', 1.68), self.pick('Asian Handicap Away +0.50', 1.52),
+                                        self.pick('Double Chance X2', 1.7), self.pick('Asian Handicap Away +0.50', 1.68, captured=None)],
+                                       closes)
+        self.assertAlmostEqual(found[0][0], 1.68 / 1.6 - 1)
+        self.assertAlmostEqual(found[1][0], 1.52 / 1.6 - 1)
+        self.assertAlmostEqual(found[0][1], 1.68 * fair['Asian Handicap Away +0.50'] - 1)
+        self.assertLess(found[0][1], found[0][0])  # the margin counts against the pick
+        self.assertIsNone(found[2][0])  # Pinnacle's feed holds no raw double-chance price
+        self.assertIsNotNone(found[2][1])
+        self.assertEqual(found[3], (None, None))
 
 
 if __name__ == '__main__':

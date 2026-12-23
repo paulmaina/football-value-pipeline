@@ -82,6 +82,17 @@ class MockSession:
         return MockResponse(self.items)
 
 
+class ReportTableTests(unittest.TestCase):
+    def test_refunds_have_their_own_column_and_never_count_as_lost(self):
+        """Gap 8 of the trigger review: "25-14" with 7 refunds hidden, and a win rate beside a no-loss rating."""
+        from performance_tracking import report_table
+        text = report_table({'Asian handicap': {'graded': 46, 'wins': 25, 'losses': 14, 'win_rate': 25 / 46, 'flat_stake_roi': -.02},
+                             'None yet': {'graded': 0, 'wins': 0, 'losses': 0, 'win_rate': None, 'flat_stake_roi': None}})
+        self.assertIn("| Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |", text)
+        self.assertIn('| Asian handicap | 69.6% | 25 | 7 | 14 | 46 | -2.0% |', text)
+        self.assertIn('| None yet | — | 0 | 0 | 0 | 0 | — |', text)
+
+
 class SnapshotTests(OfflineQuotePolicyTestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
@@ -176,7 +187,7 @@ class SnapshotTests(OfflineQuotePolicyTestCase):
         self.assertIn("| per fixture (a match's picks averaged) | 1 |", readme)
         self.assertIn("2 picks on 1 matches", readme)
         self.assertIn("## Gameweeks: closing-line value first, per pick and per fixture", readme)
-        self.assertIn("| All selections | 2 | 2-0 | 100.0% | +45.0% |", readme)
+        self.assertIn("| All selections | 100.0% | 2 | 0 | 0 | 2 | +45.0% |", readme)
         weekly = (performance / "weekly" / "2026-W41.md").read_text(encoding="utf-8")
         self.assertLess(weekly.index("## Closing-line value first, returns second"), weekly.index("## Per-pick results"))
         import front_page

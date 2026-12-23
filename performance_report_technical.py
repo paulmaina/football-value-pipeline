@@ -5,7 +5,7 @@ Every figure is read from files the review has already written:
 
   performance/clv_scoreboard/summary.json, clv_report/        closing-line value
   performance/price_edge_v27/summary.json                     rollback rule and release incidents of a compared master
-  performance/research_v5_monitoring.json                     CE3n vs CE figures, UCL live check, home favourites
+  performance/research_v5_monitoring.json                     CE3n vs CE figures, UCL and UEL live checks, home favourites
   performance/pipeline_health.json, workflow_health.json      data health and the last validation's warnings
   odds_api_usage/usage_log.jsonl                              Odds API credits and the last forecast run
   model_activity/activity_log.jsonl                           releases, refits, stale fits, switch changes, rollback
@@ -28,6 +28,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 import excel_book as xb
+from week_intervals import MIN_INTERVAL_WEEKS
 from performance_report_data import (LISTS, NAMES, PERIODS, RELEASES, closing_totals, config_path, live_list, load,
                                      load_json, read_rows, switch)
 
@@ -162,9 +163,10 @@ def value_or(value: Any, reason: str, shown: str = '') -> Any:
     return format(value, shown) if shown else value
 
 
-def interval_text(interval: Any, kind: str = 'pct') -> str:
+def interval_text(interval: Any, kind: str = 'pct', matches: Any = None) -> str:
+    """'low to high'. Without one: 'none under 6 weeks' when `matches` are graded, else 'not computed yet'."""
     if not interval or len(interval) != 2 or any(xb.number(v) is None for v in interval):
-        return 'not computed yet'
+        return f'none under {MIN_INTERVAL_WEEKS} weeks' if xb.number(matches) else 'not computed yet'
     a, b = (float(v) for v in interval)
     if kind == 'pct':
         return f'{a:+.1%} to {b:+.1%}'
@@ -389,15 +391,16 @@ def competition_text(part: dict) -> str:
     diff = part.get('ce3n_minus_ce_log_loss')
     return (f"{part.get('matches', 0)} graded matches over {part.get('weeks', 0)} weeks; CE3n − CE "
             f"{'not computed yet' if xb.number(diff) is None else f'{float(diff):+.5f}'}; 95% interval "
-            f"{interval_text(part.get('interval_95'), 'log')}; calibration {slopes_text(part.get('calibration'))}")
+            f"{interval_text(part.get('interval_95'), 'log', part.get('matches'))}; calibration {slopes_text(part.get('calibration'))}")
 
 
-def ucl_check_text(check: Optional[dict]) -> str:
+def live_check_text(check: Optional[dict], competition: str = 'UCL') -> str:
     if not check:
         return 'not recorded'
     passed = check.get('passed_on') or {}
     if check.get('status') == 'passed' and passed:
-        return f"passed on the run of {xb.eat_text(passed.get('generated_at_utc'))} ({passed.get('ucl_fixtures')} UCL fixtures)"
+        return (f"passed on the run of {xb.eat_text(passed.get('generated_at_utc'))} "
+                f"({passed.get(competition.lower() + '_fixtures')} {competition} fixtures)")
     return str(check.get('status') or 'not recorded')
 
 
@@ -459,7 +462,7 @@ def _research_sections(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
         rows += [['Graded matches / weeks (UCL and UEL pooled)', f"{ce3n.get('matches', 0)} / {ce3n.get('weeks', 0)}"],
                  ['CE3n − CE research log loss (AH all lines)',
                   value_or(xb.number(ce3n.get('ce3n_minus_ce_log_loss')), 'not computed yet', '+.5f')],
-                 ['95% interval (weeks resampled)', interval_text(ce3n.get('interval_95'), 'log')],
+                 ['95% interval (weeks resampled)', interval_text(ce3n.get('interval_95'), 'log', ce3n.get('matches'))],
                  ['Mean log loss', ', '.join(f'{k} {float(v):.5f}' for k, v in sorted(means.items())
                                              if xb.number(v) is not None) or 'not computed yet'],
                  ['Calibration slopes (1 = calibrated)', slopes_text(ce3n.get('calibration'))]]
@@ -506,44 +509,50 @@ def competition_rows(ce3n: Optional[dict]) -> List[List[Any]]:
 
         def slope(name, side):
             return value_or(xb.number((slopes.get(name) or {}).get(side)), 'not computed')
-        interval = part.get('interval_95')
-        rows.append([code, interval_text(interval, 'log') if interval else 'not computed', int(part.get('matches') or 0),
+        interval, matches = part.get('interval_95'), int(part.get('matches') or 0)
+        rows.append([code, interval_text(interval, 'log', matches) if interval or matches else 'not computed', int(part.get('matches') or 0),
                      int(part.get('weeks') or 0), value_or(xb.number(part.get('ce3n_minus_ce_log_loss')), 'not computed'),
                      slope('CE3n', 'home'), slope('CE3n', 'away'), slope('CE', 'home'), slope('CE', 'away')])
     return rows
 
 
-def ucl_check_state(check: Optional[dict]) -> str:
-    """The UCL live check's status: passed / FAILED, or not assessed yet with the reason."""
+def live_check_state(check: Optional[dict], competition: str = 'UCL') -> str:
+    """A competition's live check: passed / FAILED (on the newest run too), or not assessed yet with the reason."""
     if not check:
-        return not_assessed(f'the review has not written the UCL live check to performance/{MONITORING} yet')
-    status = str(check.get('status') or '')
+        return not_assessed(f'the review has not written the {competition} live check to performance/{MONITORING} yet')
+    status, latest = str(check.get('status') or ''), check.get('latest') or {}
+    if status == 'passed' and latest.get('status') == 'failed':
+        return (f"FAILED on the newest run ({xb.eat_text(latest.get('generated_at_utc'))}): "
+                + '; '.join(str(p) for p in (latest.get('problems') or [])[:3]))
     if status == 'passed':
-        return ucl_check_text(check)
+        return live_check_text(check, competition)
     if status.startswith('pending') or not check.get('runs'):
-        return not_assessed('no forecast run with a UCL fixture under research v6 yet')
+        return not_assessed(f'no forecast run with a {competition} fixture under research v6 yet')
     if status == 'failed':
         return 'FAILED: ' + '; '.join(str(p) for r in check['runs'][-1:] for p in (r.get('problems') or [])[:3])
     return status or not_assessed('no status recorded')
 
 
-def ucl_check_rows(check: Optional[dict]) -> List[List[str]]:
-    rows = [['Status', ucl_check_state(check)]]
+def live_check_rows(check: Optional[dict], competition: str = 'UCL') -> List[List[str]]:
+    rows = [['Status', live_check_state(check, competition)]]
     if not check:
         return rows
     runs = check.get('runs') or []
-    rows += [['Runs checked', f'{len(runs)} (every run with a UCL forecast under research v6, oldest first, until one '
-                              'passes)' if runs else 'none yet (no UCL forecast under research v6)'],
+    rows += [['Runs checked', f'{len(runs)} (every run with a {competition} forecast under research v6, oldest first, '
+                              'until one passes), then the newest run'
+              if runs else f'none yet (no {competition} forecast under research v6)'],
              ['Check version', str(check.get('version') or 'not recorded')]]
-    for run in runs[-5:]:
+    latest = check.get('latest')
+    for run in runs[-5:] + ([latest] if latest and latest not in runs else []):
         problems = '; '.join(str(p) for p in (run.get('problems') or [])[:5])
         rows.append([f"Run of {xb.eat_text(run.get('generated_at_utc'))}",
-                     f"{run.get('status')}: {run.get('ucl_fixtures')} UCL fixtures" + (f' ({problems})' if problems else '')])
+                     f"{run.get('status')}: {run.get(competition.lower() + '_fixtures')} {competition} fixtures"
+                     + (f' ({problems})' if problems else '')])
     return rows
 
 
 def ce3n_competitions(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
-    """CE3n by competition and the UCL live check (PR #178); returns the next free row."""
+    """CE3n by competition and the UCL and UEL live checks (PR #178; UEL since 23 Dec 2026); returns the next free row."""
     ce3n, why = ce3n_figures(ctx.root)
     table = block(sheet, row, 'CE3n vs CE by competition (research v6): UCL and UEL',
                   ['Competition', '95% interval of the difference', 'Graded matches', 'Weeks', 'CE3n − CE log loss',
@@ -552,12 +561,16 @@ def ce3n_competitions(book: xb.Book, sheet: xb.Sheet, ctx, row: int) -> int:
     sheet.note(table.bottom + 1, 'Log loss difference positive = CE3n worse. Figures only, no status: one competition '
                                  'alone is too few matches to judge. Slopes: 1 is calibrated, below 1 too sharp.'
                if ce3n is not None else f'No CE3n figures: {why}.', SPAN)
-    rows = [['UCL live check' if k == 'Status' else f'UCL live check: {k}', v]
-            for k, v in ucl_check_rows(ctx.research.get('ucl_live_check'))]
-    table = facts(sheet, table.bottom + 3, 'UCL live check', rows)
-    assessed_rules(sheet, table.column_range('What it shows'))
-    book.define('ucl_live_check_status', sheet, table.top + 1, 2)
-    return table.bottom + 2
+    row = table.bottom + 3
+    for competition in ('UCL', 'UEL'):
+        name = f'{competition} live check'
+        rows = [[name if k == 'Status' else f'{name}: {k}', v]
+                for k, v in live_check_rows(ctx.research.get(f'{competition.lower()}_live_check'), competition)]
+        table = facts(sheet, row, name, rows)
+        assessed_rules(sheet, table.column_range('What it shows'))
+        book.define(f'{competition.lower()}_live_check_status', sheet, table.top + 1, 2)
+        row = table.bottom + 2
+    return row
 
 
 # --- model activity ----------------------------------------------------------------------------------------------
@@ -686,8 +699,10 @@ def activity_summary(ctx) -> List[List[str]]:
     for label, key in (('Research v5 (domestic leagues)', 'v5'), ('Research v6 (CE3n, UCL and UEL)', 'v6')):
         rows.append([label, assessed_status(release_status(ctx.root, key)),
                      'Its one review is on the Reviews sheet; nothing is judged before then.'])
-    rows.append(['UCL live check (research v6)', ucl_check_state(ctx.research.get('ucl_live_check')),
-                 'Runs with UCL fixtures are checked until one passes.'])
+    for competition in ('UCL', 'UEL'):
+        rows.append([f'{competition} live check (research v6)',
+                     live_check_state(ctx.research.get(f'{competition.lower()}_live_check'), competition),
+                     f'Runs with {competition} fixtures are checked until one passes, and the newest one.'])
     import price_edge_cagey_shortlist as v28
     state = ma.switch_state(config_path('master'), config_path('v6'), v28.CONFIG)
     rows.append(['Switch settings', ma.switch_settings_text(state),
@@ -743,7 +758,8 @@ def technical_sheet(book: xb.Book, ctx) -> xb.Sheet:
     for name, label in (('last_c6_refit', 'Last C6 refit (research v5 live fit)'),
                         ('last_ce3n_refit', 'Last CE3n refit (research v6 live fit)'),
                         ('stale_fit_warning', 'Stale-fit warning'),
-                        ('ucl_live_check', 'UCL live check (research v6)'), ('switch_settings', 'Switch settings'),
+                        ('ucl_live_check', 'UCL live check (research v6)'),
+                        ('uel_live_check', 'UEL live check (research v6)'), ('switch_settings', 'Switch settings'),
                         ('last_switch_change', 'Last switch change')):
         book.define(name, sheet, items[label], 2)
     row = activity_section(book, sheet, ctx, table.bottom + 2)

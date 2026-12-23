@@ -127,7 +127,10 @@ EDGE = {
         'master': {'on': None, 'graded_picks': 40, 'next_check': 100, 'lost': 9, 'predicted_lost': 7.31, 'fires_at': 29,
                    'count_from_utc': '2026-12-02T00:00:00+00:00'},
         'cagey': {'on': {'picks': 500, 'lost': 151, 'predicted_lost': 115.4, 'fires_at': 146}}}}}
-RESEARCH = {'cagey': {'matches': 315, 'weeks': 6, 'eligible': False, 'triggered': False, 'review': None}}
+CHECKED = {code: {'status': 'passed', 'latest': {'status': 'passed', 'problems': [],
+                                                 'last_kickoff_utc': '2027-01-21T20:00:00+00:00'}}
+           for code in ('ucl_live_check', 'uel_live_check')}
+RESEARCH = {'cagey': {'matches': 315, 'weeks': 6, 'eligible': False, 'triggered': False, 'review': None}, **CHECKED}
 
 
 class TableTest(unittest.TestCase):
@@ -208,6 +211,20 @@ class TableTest(unittest.TestCase):
     def test_an_older_review_without_these_figures_keeps_every_row(self):
         table = self.table(edge={'reviewed_at_utc': CLOCK}, research={})
         self.assertEqual({r['Status'] for r in table.values()}, {tt.NOT_RECORDED, 'not firing'})
+
+    def test_a_european_match_without_a_team_or_model_fires_until_it_has_kicked_off(self):
+        """Gap 6 of the trigger review (23 Dec 2026): the Europa League too, and faults after the first pass."""
+        name = 'European matches checked'
+
+        def shown(**changed):
+            failed = {'status': 'passed', 'latest': {'status': 'failed', 'problems': ['1 UEL forecasts without research'],
+                                                     'last_kickoff_utc': '2027-01-21T20:00:00+00:00', **changed}}
+            return self.table(research={**RESEARCH, 'uel_live_check': failed})[name]
+        self.assertEqual(self.table()[name]['Status'], 'not firing')
+        self.assertEqual(shown()['Status'], 'FIRING')
+        self.assertIn('UEFA Europa League: 1 UEL forecasts without research.', shown()['Progress'])
+        self.assertEqual(shown(last_kickoff_utc='2026-12-21T20:00:00+00:00')['Status'], 'not firing')  # nothing left to fix
+        self.assertNotIn(name, self.table(research={'cagey': RESEARCH['cagey']}))  # a review from before the check
 
     def test_the_one_review_fires_only_by_its_verdict(self):
         for roll_back, status, finish in ((True, 'FIRING', None), (False, 'not firing', ('finished', 'judged on 2 Feb 2027: kept'))):

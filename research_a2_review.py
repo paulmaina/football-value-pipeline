@@ -27,6 +27,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from week_intervals import MIN_INTERVAL_WEEKS
+
 VERSION = 'research-a2-review-v1'
 KEY = 'research_a2_review'
 SUMMARY_KEY = 'research_no_loss_model'
@@ -72,7 +74,7 @@ def _graded(runs, archive, observations, records, clock) -> pd.DataFrame:
 def _bootstrap(frames: dict, statistic):
     weeks = sorted(set().union(*[set(f.week) for f in frames.values()]))
     point = statistic(frames)
-    if len(weeks) < 2:
+    if len(weeks) < MIN_INTERVAL_WEEKS:
         return {'estimate': point, 'low': None, 'high': None}
     by_week = {n: {w: g for w, g in f.groupby('week')} for n, f in frames.items()}
     rng = np.random.default_rng(SEED)
@@ -231,7 +233,7 @@ def markdown(result) -> list[str]:
               "the list's research no-loss on its own picks; the gap is delivered minus predicted, in points (below zero: "
               'overconfident); CLV as in the CLV scoreboard: raw (price against closing price) and margin-free (against '
               'the close without its margin, so negative by about the margin when the price has not moved). Intervals are 95%, '
-              'resampling weeks. Nothing switches automatically; rolling back is research_config.json '
+              f'resampling weeks, from {MIN_INTERVAL_WEEKS} weeks. Nothing switches automatically; rolling back is research_config.json '
               'research_model.domestic "C6S2".', '', f"Runs: {result['runs'] or 'none yet'}.", '',
               '| research list | graded picks | weeks | predicted no-loss | delivered | gap (points) | raw CLV | '
               'margin-free CLV | return per bet |', '|---|---|---|---|---|---|---|---|---|']

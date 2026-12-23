@@ -1,23 +1,27 @@
-"""Post-release live check of research v6 (CE3n) on the first UCL fixtures (PR #178 review, 15 Nov 2026).
+"""Live check of research v6 (CE3n) on Champions League and Europa League fixtures (PR #178 review, 15 Nov 2026; the
+Europa League since 23 Dec 2026: a missing team or model there showed no warning).
 
-The release's parity and replay covered UEL only: no UCL forecast with research existed before the release (the
-first UCL matchday after it is 24/25 Nov 2026). This check runs automatically on every forecast run that holds UCL
-fixtures (football_value_pipeline_v2_standalone writes it to the run summary as `ce3n_ucl_live_check`) and in the
-weekly report (research_monitoring.ucl_live_check, from the published snapshots) until a run has passed it.
+This check runs automatically on every forecast run that holds fixtures of the competition
+(football_value_pipeline_v2_standalone writes it to the run summary as `ce3n_ucl_live_check` and `ce3n_uel_live_check`;
+a check that fails is a warning on the run page, failure_warning, never a failed run) and in the weekly report
+(research_monitoring.european_live_check, from the published snapshots): the runs until one has passed it, and the
+newest one.
 
-For every UCL forecast of the run, from its frozen row and research only (no result, no odds):
+For every UCL or UEL forecast of the run, from its frozen row and research only (no result, no odds):
 
-  competition    the forecast is research v6 and its frozen CE3n fit names the competition UCL;
+  competition    the forecast is research v6 and its frozen CE3n fit names the row's competition;
   mapping        each side has a European training name; where research_history_json froze one (the reviewed
                  resolver), the fit uses that name; the domestic identity is the fit file's reviewed identity for
                  that name (or none, recorded); a side with an identity has a domestic strength in the window;
   fit window     the frozen window is the harness's fold for the research day (expected origin), not stale;
-  CE shadow      v4 recomputed from the frozen inputs gives exactly the shadow probabilities and the CE goal rates;
+  CE shadow      v4 recomputed from the frozen inputs gives the shadow probabilities and the CE goal rates, within
+                 TOLERANCE (another computer gives the same rates to about the 16th digit only);
   frozen replay  v6 recomputed from the frozen inputs and fit reproduces the frozen probabilities, and so does the
                  live replay's candidate C (research_backtest.archived_candidates);
-  unvalidated    every UCL offer in the live master carries "unvalidated view" (when the master file is given).
+  unvalidated    every offer of the competition in the live master carries "unvalidated view" (when the master file is given).
 
-A run passes when it holds at least one UCL v6 forecast and every check passes on every one of them.
+A run passes, for one competition, when it holds at least one v6 forecast of it, every fixture has one, and every check
+passes on every one of them.
 """
 from __future__ import annotations
 
@@ -27,8 +31,9 @@ from pathlib import Path
 
 import pandas as pd
 
-VERSION = 'ce3n-ucl-live-check-v1'
-LEAGUE = 'UEFA Champions League'
+VERSION = 'ce3n-live-check-v2'  # v1 (to 23 Dec 2026): the Champions League only, goal rates compared to the last digit
+COMPETITIONS = {'UCL': 'UEFA Champions League', 'UEL': 'UEFA Europa League'}
+SUMMARY_KEYS = {'UCL': 'ce3n_ucl_live_check', 'UEL': 'ce3n_uel_live_check'}  # in the forecast run's summary
 TOLERANCE = 1e-12
 CHECKS = ('competition', 'mapping', 'fit_window', 'ce_shadow', 'frozen_replay', 'unvalidated_view')
 
@@ -39,8 +44,18 @@ def _gap(a, b) -> float:
     return max(abs(float(a[k]) - float(b[k])) for k in a)
 
 
-def check_forecast(row) -> dict:
-    """The checks for one UCL forecast row (a dict as saved in predictions.csv)."""
+def _same_rates(a, b) -> bool:
+    """Two (home, away) goal-rate pairs, equal within TOLERANCE."""
+    return bool(a) and bool(b) and len(a) == len(b) and all(abs(float(x) - float(y)) <= TOLERANCE for x, y in zip(a, b))
+
+
+def fixtures_key(competition) -> str:
+    """Where a competition's result holds its number of fixtures: ucl_fixtures or uel_fixtures."""
+    return f'{competition.lower()}_fixtures'
+
+
+def check_forecast(row, competition='UCL') -> dict:
+    """The checks for one forecast row of the competition (a dict as saved in predictions.csv)."""
     import research_backtest as rb
     import research_ce3n as ce3n
     import team_research as tr
@@ -51,7 +66,7 @@ def check_forecast(row) -> dict:
     problems = out['problems']
     fit = research.get('ce3n_fit') or {}
     ok = {}
-    ok['competition'] = research.get('version') in tr.CE3N_VERSIONS and fit.get('competition') == 'UCL'
+    ok['competition'] = research.get('version') in tr.CE3N_VERSIONS and fit.get('competition') == competition
     if not ok['competition']:
         problems.append(f"competition: version {research.get('version')}, fit competition {fit.get('competition')}")
     frozen_names = (tr.decode(row.get('research_history_json')).get('teams') or {})
@@ -97,8 +112,8 @@ def check_forecast(row) -> dict:
         v4 = tr.prepare(row, cutoff, copy.deepcopy(evidence), version=tr.V4_VERSION)
         shadow = research.get('shadow_v4') or {}
         ok['ce_shadow'] = (_gap(v4.get('margin_distribution'), shadow.get('margin_distribution')) <= TOLERANCE
-                           and v4.get('goal_rates') == (research.get('ce3n') or {}).get('ce_goal_rates')
-                           and v4.get('goal_rates') == shadow.get('goal_rates'))
+                           and _same_rates(v4.get('goal_rates'), (research.get('ce3n') or {}).get('ce_goal_rates'))
+                           and _same_rates(v4.get('goal_rates'), shadow.get('goal_rates')))
         again = tr.prepare(row, cutoff, copy.deepcopy(evidence), version=research.get('version'), ce3n_fit=fit or None)
         replay_gap = _gap(again.get('margin_distribution'), research.get('margin_distribution'))
         matrices, gaps = rb.archived_candidates({**row}, cutoff + pd.Timedelta(seconds=1))
@@ -118,44 +133,47 @@ def check_forecast(row) -> dict:
     return out
 
 
-def check_run(predictions, master=None) -> dict:
-    """The check for one run: `predictions` (records or a DataFrame, as saved), `master` (the live master file's
-    rows, or None when it isn't available)."""
+def check_run(predictions, master=None, competition='UCL') -> dict:
+    """The check for one run and competition: `predictions` (records or a DataFrame, as saved), `master` (the live
+    master file's rows, or None when it isn't available)."""
     import team_research as tr
     if isinstance(predictions, pd.DataFrame):
         predictions = predictions.astype(object).where(predictions.notna(), None).to_dict('records')
-    ucl = [r for r in predictions if str(r.get('league')) == LEAGUE]
+    league = COMPETITIONS[competition]
+    fixtures = [r for r in predictions if str(r.get('league')) == league]
     live = tr.configured_live()['european']
-    result = {'version': VERSION, 'ucl_fixtures': len(ucl)}
-    if not ucl:
-        return {**result, 'status': 'no UCL fixtures'}
-    with_research = [r for r in ucl if tr.decode(r.get('team_research_json')).get('margin_distribution')]
-    forecasts = [check_forecast(r) for r in with_research]
+    result = {'version': VERSION, fixtures_key(competition): len(fixtures)}
+    if not fixtures:
+        return {**result, 'status': f'no {competition} fixtures'}
+    with_research = [r for r in fixtures if tr.decode(r.get('team_research_json')).get('margin_distribution')]
+    forecasts = [check_forecast(r, competition) for r in with_research]
     unvalidated = None
     if master is not None:
         frame = master if isinstance(master, pd.DataFrame) else pd.DataFrame(master)
         if len(frame) and 'league' in frame:
-            rows = frame.loc[frame['league'].astype(str).eq(LEAGUE)]
+            rows = frame.loc[frame['league'].astype(str).eq(league)]
             if 'unvalidated_view' in rows:
                 flags = rows['unvalidated_view'].astype(str).str.lower().eq('true')
                 unvalidated = {'offers': int(len(rows)), 'not_flagged': int((~flags).sum())}
     checks = {name: all(f['checks'].get(name) for f in forecasts) for name in CHECKS[:-1]}
     checks['unvalidated_view'] = None if unvalidated is None else unvalidated['not_flagged'] == 0
-    passed = bool(forecasts) and len(forecasts) == len(ucl) and all(checks[n] for n in CHECKS[:-1]) \
+    passed = bool(forecasts) and len(forecasts) == len(fixtures) and all(checks[n] for n in CHECKS[:-1]) \
         and checks['unvalidated_view'] is not False
-    status = 'passed' if passed else ('not applicable: UCL live research is v4' if live != tr.CE3N_VERSION
+    status = 'passed' if passed else (f'not applicable: {competition} live research is v4' if live != tr.CE3N_VERSION
                                       else 'failed')
-    return {**result, 'status': status, 'ucl_forecasts_with_research': len(forecasts), 'checks': checks,
+    without = len(fixtures) - len(forecasts)
+    return {**result, 'status': status, f'{competition.lower()}_forecasts_with_research': len(forecasts), 'checks': checks,
             'unvalidated_view': unvalidated, 'domestic_used': sum(f['domestic_used'] for f in forecasts),
             'problems': sorted({p for f in forecasts for p in f['problems']}) +
-                        ([] if len(forecasts) == len(ucl) else [f'{len(ucl) - len(forecasts)} UCL forecasts without research']) +
+                        ([f'{without} {competition} forecasts without research'] if without else []) +
                         ([] if checks['unvalidated_view'] is not False else
-                         [f"{unvalidated['not_flagged']} UCL master offers not flagged unvalidated view"]),
+                         [f"{unvalidated['not_flagged']} {competition} master offers not flagged unvalidated view"]),
             'forecasts': forecasts}
 
 
-def run_check(predictions, out_dir) -> dict:
-    """The run's check, for the run summary: the live master file of this run (master_shortlist.csv) if written."""
+def run_checks(predictions, out_dir) -> dict:
+    """The run's checks for its summary, {summary key: result}, for each competition that has fixtures. They read the live
+    master file of this run (master_shortlist.csv) if written."""
     path = Path(out_dir) / 'master_shortlist.csv'
     master = None
     if path.exists():
@@ -163,6 +181,32 @@ def run_check(predictions, out_dir) -> dict:
             master = pd.read_csv(path, low_memory=False)
         except pd.errors.EmptyDataError:
             master = pd.DataFrame()
-    result = check_run(predictions, master)
-    result.pop('forecasts', None) if result.get('status') == 'passed' else None
-    return result
+    out = {}
+    for competition, key in SUMMARY_KEYS.items():
+        try:
+            result = check_run(predictions, master, competition)
+        except Exception as exc:  # one competition's check never hides the other's
+            result = {'status': 'error', 'error': f'{type(exc).__name__}: {exc}'}
+        if result['status'] == 'passed':
+            result.pop('forecasts', None)
+        if result['status'] == 'error' or result.get(fixtures_key(competition)):
+            out[key] = result
+    return out
+
+
+def failure_warning(summary) -> str | None:
+    """One line for the run page when a competition's check failed or could not run; None when nothing is wrong."""
+    parts = []
+    for competition, key in SUMMARY_KEYS.items():
+        result = summary.get(key) if isinstance(summary, dict) else None
+        if not isinstance(result, dict) or result.get('status') not in ('failed', 'error'):
+            continue
+        if result['status'] == 'error':
+            parts.append(f"{COMPETITIONS[competition]}: the check could not run ({result.get('error')})")
+            continue
+        problems = [str(p) for p in result.get('problems') or []]
+        more = f'; and {len(problems) - 5} more' if len(problems) > 5 else ''
+        parts.append(f"{COMPETITIONS[competition]}, {result.get(fixtures_key(competition))} fixtures: "
+                     f"{'; '.join(problems[:5]) or 'no reason recorded'}{more}")
+    return None if not parts else ('EUROPEAN LIVE CHECK FAILED: ' + '. '.join(parts) + '. The forecasts are published. '
+                                   'Check the team names and the CE3n fit before betting these matches.')

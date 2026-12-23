@@ -227,10 +227,15 @@ class MovementTests(ScoreboardCase):
 
 
 class AggregateTests(ScoreboardCase):
-    def test_week_interval_needs_three_weeks_and_is_reproducible(self):
-        self.assertEqual(sb.week_interval([0.1, 0.2], ['2026-W49', '2026-W50']), (None, None))
-        values = [0.05, -0.02, 0.01, 0.03, -0.01, 0.0]
-        weeks = ['2026-W48', '2026-W48', '2026-W49', '2026-W50', '2026-W50', '2026-W51']
+    def test_week_interval_needs_six_weeks_and_is_reproducible(self):
+        """Paul, 23 Dec 2026: no interval under six kickoff weeks in any report table (week_intervals)."""
+        self.assertEqual(sb.MIN_INTERVAL_WEEKS, 6)
+        five = [f'2026-W{w}' for w in range(47, 52)]
+        self.assertEqual(sb.week_interval([0.1, 0.2, 0.3, 0.2, 0.1], five), (None, None))
+        self.assertIsNone(sb.week_difference([0.1, 0.2] * 5, [w for w in five for _ in 'ab'], ['a', 'b'] * 5, 'a', 'b')['low'])
+        self.assertIsNotNone(sb.week_interval([0.1, 0.2, 0.3, 0.2, 0.1, 0.2], ['2026-W46', *five])[0])
+        values = [0.05, -0.02, 0.01, 0.03, -0.01, 0.0, 0.02, -0.03]
+        weeks = ['2026-W46', '2026-W47', '2026-W48', '2026-W48', '2026-W49', '2026-W50', '2026-W50', '2026-W51']
         low, high = sb.week_interval(values, weeks)
         self.assertEqual((low, high), sb.week_interval(values, weeks))
         self.assertLessEqual(low, sum(values) / len(values))
@@ -260,6 +265,29 @@ class AggregateTests(ScoreboardCase):
         self.assertEqual((block['all']['graded'], block['all']['with_close']), (2, 1))
         self.assertEqual(block['last_days']['lists']['master']['share'], 0.5)
         self.assertEqual(block['reviewed_at_utc'], self.clock.isoformat())
+
+
+class MissingCloseTests(ScoreboardCase):
+    def test_the_report_says_how_many_missing_closes_are_from_before_the_hourly_record(self):
+        """evaluation/trigger_review/report.md, gap 11: the figure stands beside the missing closes, counted and never assumed."""
+        began = KICK + timedelta(hours=1)
+        later = (KICK + timedelta(days=1)).isoformat()
+
+        def setup(root):
+            write_snapshot(root, [lh_row(pick(home='Lazio'), lh.AH, -1.0, began, home=2.20, away=1.72)], began)
+        rows = [pick(), pick(home='Ajax'), pick(home='PSV', kickoff_utc=later)]
+        summary, _, files = self.build({'master': rows, 'Lucky_Picks': []}, setup=setup)
+        block = summary['missing_closes']
+        self.assertEqual(block['record_start_utc'], began.isoformat())
+        self.assertEqual(block['lists'], {'master': {'graded': 3, 'missing': 3, 'before_record': 2},
+                                          'Lucky_Picks': {'graded': 0, 'missing': 0, 'before_record': 0}})
+        line = f'Picks with no closing price: master 3 of 3 graded picks (2 before it began). The hourly price record began on {began.day} '
+        report = files['report.md'].decode('utf-8')
+        self.assertIn(line, report)
+        self.assertLess(report.index('### By list'), report.index(line))
+        self.assertLess(report.index(line), report.index('### By lead time'))
+        without, _, _ = self.build({'master': rows})  # no price record: nothing to say
+        self.assertEqual(sb.missing_closes_text(without['missing_closes']), '')
 
 
 class HoldoutTests(ScoreboardCase):
@@ -431,7 +459,7 @@ class SplitTests(ScoreboardCase):
 
 
 class FindingTests(unittest.TestCase):
-    weeks = ['2026-W47', '2026-W48', '2026-W49', '2026-W50']
+    weeks = [f'2026-W{w}' for w in range(45, 51)]
 
     def test_prices_moving_against_the_picks_and_growing_with_lead_time(self):
         items = [item(-0.002 + 0.001 * k, w, '<2h') for w in self.weeks for k in range(3)]
@@ -443,7 +471,7 @@ class FindingTests(unittest.TestCase):
         gap = found['lead_time_difference']
         self.assertAlmostEqual(gap['difference'], -0.027, places=12)
         self.assertLess(gap['high'], 0)
-        self.assertEqual((gap['n_first'], gap['n_second']), (12, 12))
+        self.assertEqual((gap['n_first'], gap['n_second']), (18, 18))
 
     def test_no_clear_move_and_no_change_with_lead_time(self):
         items = [item(v, w, band) for w in self.weeks for band in ('<2h', '8h+') for v in (-0.01, 0.01)]
@@ -454,7 +482,7 @@ class FindingTests(unittest.TestCase):
     def test_too_few_weeks_or_a_missing_band_is_not_answerable(self):
         few = sb.findings([item(-0.02, '2026-W50', '<2h'), item(-0.03, '2026-W51', '8h+')])
         self.assertEqual((few['moves_against'], few['grows_with_lead_time']), ('not answerable', 'not answerable'))
-        self.assertIn('fewer than 3', few['moves_against_text'])
+        self.assertIn('fewer than 6', few['moves_against_text'])
         short_only = sb.findings([item(-0.02, w, '<2h') for w in self.weeks])
         self.assertEqual(short_only['moves_against'], 'against')
         self.assertEqual(short_only['grows_with_lead_time'], 'not answerable')
@@ -462,9 +490,9 @@ class FindingTests(unittest.TestCase):
         self.assertEqual(sb.findings([])['moves_against'], 'not answerable')
 
     def test_week_difference_is_reproducible(self):
-        values = [0.01, -0.02, 0.0, -0.03, 0.02, -0.01, 0.0, -0.02]
+        values = [0.01, -0.02, 0.0, -0.03, 0.02, -0.01, 0.0, -0.02, 0.01, -0.01, 0.0, -0.03]
         weeks = [w for w in self.weeks for _ in range(2)]
-        bands = ['<2h', '8h+'] * 4
+        bands = ['<2h', '8h+'] * 6
         self.assertEqual(sb.week_difference(values, weeks, bands, '<2h', '8h+'),
                          sb.week_difference(values, weeks, bands, '<2h', '8h+'))
 

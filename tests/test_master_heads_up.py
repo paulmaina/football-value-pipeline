@@ -978,6 +978,16 @@ class ReportTest(unittest.TestCase):
         self.assertEqual((low, high), (0.0, 4.0))
         self.assertEqual(hu.week_interval(pd.Series(dtype=float), pd.Series(dtype=str), 10, 1), (None, None))
 
+    def test_the_table_shows_an_interval_from_six_weeks_and_the_bar_is_unchanged(self):
+        config = hu.load_config()
+        config['report']['review_graded_ah_picks'] = 60
+        five, six = (hu.review(graded(n_weeks=n, per_week=20, extra_loss=0.5), config) for n in (5, 6))
+        cell = lambda found: next(line for line in hu.report_lines(found) if line.startswith('| RED FLAG |')).split(' | ')[5]  # noqa: E731
+        red = next(f for f in five['verdicts'] if f['group'] == 'RED FLAG')
+        self.assertEqual((red['weeks'], cell(five)), (5, 'n/a'))
+        self.assertIsNotNone(red['low95'])  # the declared bar still reads it
+        self.assertRegex(cell(six), r'^[-+][\d.]+ to [-+][\d.]+$')
+
     def test_the_bar_needs_numbers_interval_and_both_halves(self):
         config = hu.load_config()
         config['report']['review_graded_ah_picks'] = 300

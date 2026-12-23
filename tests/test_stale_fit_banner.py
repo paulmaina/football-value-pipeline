@@ -57,6 +57,33 @@ class StaleWarningTests(unittest.TestCase):
             publisher.report(current, publisher.usage_record(current, 0))
         self.assertNotIn('STALE', written[0])
 
+    def test_a_failed_european_check_warns_and_never_ends_the_run_red(self):
+        """Since 23 Dec 2026, Champions League and Europa League alike (research_live_check)."""
+        import csv
+        from football_value_pipeline_v2_standalone import run_outcome
+        import publish_scheduled_forecasts as publisher
+
+        def ran(check):
+            with tempfile.TemporaryDirectory() as tmp:
+                with (Path(tmp) / 'all_leagues_predictions.csv').open('w', encoding='utf-8', newline='') as handle:
+                    writer = csv.DictWriter(handle, ['league', 'odds_source'])
+                    writer.writeheader()
+                    writer.writerow({'league': 'UEFA Europa League', 'odds_source': 'The Odds API'})
+                (Path(tmp) / 'conservative_bet_summary.json').write_text(json.dumps({'ce3n_uel_live_check': check}),
+                                                                         encoding='utf-8')
+                outcome, written, out = run_outcome(Path(tmp), 3), [], io.StringIO()
+            with mock.patch.object(publisher.odds_api_usage, 'write_step_summary', written.append), redirect_stdout(out):
+                code = publisher.report(outcome, publisher.usage_record(outcome, 0))
+            return code, outcome, written[0], out.getvalue()
+        passed = ran({'status': 'passed', 'uel_fixtures': 2, 'problems': []})
+        failed = ran({'status': 'failed', 'uel_fixtures': 2, 'problems': ['1 UEL forecasts without research']})
+        self.assertNotIn('european_check_warning', passed[1])
+        self.assertNotIn('EUROPEAN LIVE CHECK', passed[2] + passed[3])
+        self.assertTrue(failed[2].startswith('## ⚠️ EUROPEAN LIVE CHECK FAILED: UEFA Europa League, 2 fixtures: 1 UEL '
+                                             'forecasts without research'))
+        self.assertIn('::warning title=European live check::EUROPEAN LIVE CHECK FAILED', failed[3])
+        self.assertEqual(failed[0], passed[0])
+
     def test_report_banners(self):
         import format_football_output as ff
         summary = {'stale_fit_warning': ma.stale_warning([row()])}

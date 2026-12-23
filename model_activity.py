@@ -11,13 +11,13 @@ already in the file is not written again (so a retried workflow attempt or a rer
     recorded_at_utc    when it happened, ISO 8601 UTC ("...Z")
     recorded_at_eat    the same instant in EAT (Nairobi, UTC+3), "YYYY-MM-DD HH:MM EAT"
     event              Release | Refit | Stale-fit warning | Rollback check | Switch change | Master fallback |
-                       Comparison baseline missing | UCL live check
+                       Comparison baseline missing | UCL live check | UEL live check
     model              the model or list ("C6 live fit", "research v6 (CE3n)", "new master", "UCL", ...)
     outcome            short status; the workbook colours it (ROLLBACK TRIGGERED, FIRED, ... WARNING, FAILED red; STALE FIT
                        WARNING STARTED amber; RELEASED and PUBLISHED green)
     details            plain English
     key                what the event tracks, for "compared with the last logged state" (refit:C6, stale:CE3n,
-                       switches, rollback:v6, ucl_live_check, ...)
+                       switches, rollback:v6, ucl_live_check, uel_live_check, ...)
     source             refit workflow | forecast run | weekly report | backfill | closing odds
     backfilled         true for events reconstructed from git history after the fact
     data               the figures behind the line (fit windows and parameters, switch states, intervals, ...)
@@ -29,8 +29,8 @@ Writers (each wrapped so that it can never break, delay or alter a forecast, a r
                      reason (own commit). A Monday that is not a fit day logs and commits nothing.
   forecast run       publish_scheduled_forecasts.py after the pipeline: stale-fit warning started or ended, a change
                      in any switch of master_shortlist_config.json or research_config.json against the last logged
-                     state, new master failed (old published), comparison baseline missing, and the UCL live check
-                     (every result until one has passed, then only failures). Every change of serving odds
+                     state, new master failed (old published), comparison baseline missing, and the UCL and UEL live
+                     checks (every result until one has passed, then only failures). Every change of serving odds
                      provider (odds_provider.py): within a run, and at run start against the provider serving at
                      the end of the same workflow's previous run (The Odds API before any routed run, and for a
                      run with the switch off); this run's from its summary, earlier forecast runs' and the closing
@@ -62,8 +62,10 @@ EAT = timezone(timedelta(hours=3), 'EAT')
 
 RELEASE, REFIT, STALE, ROLLBACK, SWITCH = 'Release', 'Refit', 'Stale-fit warning', 'Rollback check', 'Switch change'
 MASTER_FALLBACK, BASELINE_MISSING, UCL_CHECK = 'Master fallback', 'Comparison baseline missing', 'UCL live check'
+UEL_CHECK = 'UEL live check'  # since 23 Dec 2026
 ODDS_SWITCH = 'Odds provider switch'
-EVENTS = (RELEASE, REFIT, STALE, ROLLBACK, SWITCH, MASTER_FALLBACK, BASELINE_MISSING, UCL_CHECK, ODDS_SWITCH)
+EVENTS = (RELEASE, REFIT, STALE, ROLLBACK, SWITCH, MASTER_FALLBACK, BASELINE_MISSING, UCL_CHECK, UEL_CHECK,
+          ODDS_SWITCH)
 
 PUBLISHED, SKIPPED, FAILED = 'PUBLISHED', 'SKIPPED', 'FAILED'
 STALE_STARTED, STALE_ENDED = 'STALE FIT WARNING STARTED', 'STALE FIT WARNING ENDED'
@@ -860,28 +862,30 @@ def stale_events(log: Sequence[Mapping], rows: Iterable[Mapping], when: Any = No
     return out
 
 
-def ucl_event(log: Sequence[Mapping], check: Optional[Mapping], when: Any = None) -> Optional[dict]:
-    """The run's UCL live check: logged every time until it has passed once, then only failures."""
-    if not isinstance(check, Mapping) or not check.get('ucl_fixtures') and check.get('status') != 'error':
+def live_check_event(log: Sequence[Mapping], check: Optional[Mapping], when: Any = None,
+                     competition: str = 'UCL') -> Optional[dict]:
+    """The run's live check of one competition: logged every time until it has passed once, then only failures."""
+    key, count = f'{competition.lower()}_live_check', f'{competition.lower()}_fixtures'
+    if not isinstance(check, Mapping) or not check.get(count) and check.get('status') != 'error':
         return None
     status = str(check.get('status') or 'not recorded')
-    passed_before = any(e.get('key') == 'ucl_live_check' and e.get('data', {}).get('status') == 'passed' for e in log)
+    passed_before = any(e.get('key') == key and e.get('data', {}).get('status') == 'passed' for e in log)
     if passed_before and status not in ('failed', 'error'):
         return None
     problems = [str(p) for p in check.get('problems') or []]
     if status == 'passed':
-        details = (f'Research v6 passed the UCL live check on {check.get("ucl_fixtures")} UCL fixtures (competition, '
+        details = (f'Research v6 passed the {competition} live check on {check.get(count)} {competition} fixtures (competition, '
                    'team mapping, fit window, CE shadow, frozen replay and "unvalidated view"). From now on only '
                    'failures are logged.')
     elif status == 'error':
-        details = f'The UCL live check could not run: {check.get("error")}.'
+        details = f'The {competition} live check could not run: {check.get("error")}.'
     else:
-        details = (f'UCL live check {status} on {check.get("ucl_fixtures")} UCL fixtures'
+        details = (f'{competition} live check {status} on {check.get(count)} {competition} fixtures'
                    + (f': {"; ".join(problems[:5])}' if problems else '') + '.')
     outcome = 'FAILED' if status in ('failed', 'error') else status
-    return event(UCL_CHECK, 'research v6 (CE3n) on UCL', outcome[:200], details, key='ucl_live_check',
-                 source=SOURCE_FORECAST, when=when,
-                 data={'status': status, 'ucl_fixtures': check.get('ucl_fixtures'), 'checks': check.get('checks'),
+    return event({'UCL': UCL_CHECK, 'UEL': UEL_CHECK}[competition], f'research v6 (CE3n) on {competition}',
+                 outcome[:200], details, key=key, source=SOURCE_FORECAST, when=when,
+                 data={'status': status, count: check.get(count), 'checks': check.get('checks'),
                        'problems': problems[:20], 'error': check.get('error')})
 
 
@@ -1068,9 +1072,10 @@ def forecast_events(log: Sequence[Mapping], out_dir: Path | str, master_config: 
         events.append(view_release)
     events += stale_events(log, rows, when)
     events += master_events(summary, when)
-    ucl = ucl_event(log, summary.get('ce3n_ucl_live_check'), when)
-    if ucl is not None:
-        events.append(ucl)
+    for competition in ('UCL', 'UEL'):
+        checked = live_check_event(log, summary.get(f'ce3n_{competition.lower()}_live_check'), when, competition)
+        if checked is not None:
+            events.append(checked)
     provider = summary.get('odds_provider')  # odds provider switch on only
     if isinstance(provider, Mapping):
         # A run with the switch off has no stable stamp of its own; the usage log records it from the next run.

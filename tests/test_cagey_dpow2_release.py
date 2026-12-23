@@ -400,6 +400,15 @@ class RollbackTriggerTest(unittest.TestCase):
         self.assertGreater(rm._verified(built['D_pow2'][0], [{'cagey_correction': 'D_pow2',
                                                               'corrected_cagey_score': '0.1'}]), 0)
 
+    def test_rounding_never_drops_a_match_and_a_real_difference_does(self):
+        """Paul, 23 Dec 2026: the review's match count changed with the computer, over gaps of about 1e-9."""
+        verified = lambda gap: rm._verified({'score': 1.25}, [{'cagey_correction': 'D_pow2',  # noqa: E731
+                                                               'corrected_cagey_score': repr(1.25 + gap)}])
+        for gap in (0.0, 1.2e-9, -1e-7, 1e-7):
+            self.assertIsNone(verified(gap), gap)  # counted
+        for gap in (1e-4, -1e-4, 1e-5):
+            self.assertAlmostEqual(verified(gap), abs(gap), places=12)  # dropped, with its difference
+
     def test_only_runs_that_priced_domestic_fixtures_with_d_pow2_are_graded(self):
         summaries = {'2026-11-18T06:00:00+00:00': {'cagey_correction_live': {'domestic': 'D_pow2', 'european': 'D'}},
                      '2026-11-16T06:00:00+00:00': {}}

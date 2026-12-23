@@ -47,11 +47,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from week_intervals import MIN_INTERVAL_WEEKS
+
 VERSION = 'research-v5-v6-monitoring-v2'
 MONITOR_LEAGUES = ('Eredivisie', 'Primeira Liga', 'Super Lig', 'Süper Lig')
 TRIGGERED = 'ROLLBACK TRIGGERED'
 HOME_MARKETS = ('Home win', 'Double Chance 1X')
 TOLERANCE = 1e-12
+SCORE_TOLERANCE = 1e-6  # a rebuilt cagey score against the frozen one: more than rounding (up to 1.2e-9 over 319 matches,
+# and it changes with the computer), far below any real difference in the inputs (23 Dec 2026)
 CAGEY_MIN_MATCHES = 600  # graded domestic matches: D_pow2's one review (Paul, 22 Dec 2026)
 CAGEY_MIN_WEEKS = 12
 CAGEY_REVIEW_FILE = 'cagey_dpow2_review.json'  # in performance/: the review's verdict, written once
@@ -135,8 +139,9 @@ def _scored(archived, records, root, clock, versions, grids, names):
 
 
 def _compare(out, names) -> dict:
-    """Matches, weeks and (first minus second) log loss on AH all lines, with its week-resampled interval and its standard
-    error (whole weeks the unit): positive means the first, the released version, is worse."""
+    """Matches, weeks and (first minus second) log loss on AH all lines, with its week-resampled interval (none under
+    MIN_INTERVAL_WEEKS weeks) and its standard error (whole weeks the unit): positive means the first, the released
+    version, is worse."""
     import evaluation_harness as eh
     from one_time_reviews import standard_error
     scores = eh.match_scores(out)
@@ -150,9 +155,11 @@ def _compare(out, names) -> dict:
         gap = (table[names[0]] - table[names[1]]).dropna().reset_index(name='gap')
         error = standard_error(gap['gap'], gap['week'])
     means = scores.groupby('candidate').log_loss.mean().to_dict() if len(scores) else {}
-    return {'matches': matches, 'weeks': int(scores['week'].nunique()) if len(scores) else 0,
+    weeks = int(scores['week'].nunique()) if len(scores) else 0
+    return {'matches': matches, 'weeks': weeks,
             'difference': None if not difference else difference['mean_gain'],
-            'interval_95': (difference or {}).get('interval_95'), 'standard_error': error,
+            'interval_95': difference['interval_95'] if difference and weeks >= MIN_INTERVAL_WEEKS else None,
+            'standard_error': error,
             'log_loss': {k: float(v) for k, v in means.items()}}
 
 
@@ -272,17 +279,25 @@ def home_favourites(archived, records, root, clock=None) -> dict:
             'fixtures': rows}
 
 
-def ucl_live_check(root, archived) -> dict:
-    """research_live_check on the published snapshots: every run that holds a UCL forecast made under research v6,
-    oldest first, until the first one that passes (runs from before the release are never checked). The live master
-    file comes from the run's snapshot when it was archived."""
+def european_live_check(root, archived, competition='UCL') -> dict:
+    """research_live_check on the published snapshots, for one competition: every run that holds a forecast of it made
+    under research v6, oldest first, until the first one that passes (runs from before the release are never checked);
+    and `latest`, the newest run since then that holds one of its matches, with or without research, so a team or model
+    that goes missing later is seen too. The live master file comes from the run's snapshot when it was archived."""
     import research_live_check as lc
     from team_research import CE3N_VERSIONS, decode
-    runs = []
-    for meta, rows, _ in archived:
-        ucl = [r for r in rows if str(r.get('league')) == lc.LEAGUE]
-        if not any(decode(r.get('team_research_json')).get('version') in CE3N_VERSIONS for r in ucl):
-            continue
+    league, count = lc.COMPETITIONS[competition], lc.fixtures_key(competition)
+    released, held = [], []
+    for run in archived:
+        found = [r for r in run[1] if str(r.get('league')) == league]
+        v6 = any(decode(r.get('team_research_json')).get('version') in CE3N_VERSIONS for r in found)
+        if v6:
+            released.append(run)
+        if found and released:
+            held.append(run)
+
+    def checked(run):
+        meta, rows, _ = run
         folder = Path(root) / 'performance' / 'snapshots' / str(meta.get('git_commit_sha'))
         master = None
         if (folder / 'master_shortlist.csv').exists():
@@ -290,38 +305,56 @@ def ucl_live_check(root, archived) -> dict:
                 master = pd.read_csv(folder / 'master_shortlist.csv', low_memory=False)
             except pd.errors.EmptyDataError:
                 master = pd.DataFrame()
-        result = lc.check_run(rows, master)
-        runs.append({'snapshot': meta.get('git_commit_sha'), 'generated_at_utc': str(meta.get('generated_at_utc')),
-                     'status': result['status'], 'ucl_fixtures': result['ucl_fixtures'],
-                     'domestic_used': result.get('domestic_used'), 'checks': result.get('checks'),
-                     'problems': result.get('problems', [])})
-        if result['status'] == 'passed':
+        result = lc.check_run(rows, master, competition)
+        kickoffs = [str(r.get('kickoff_utc')) for r in rows if str(r.get('league')) == league]
+        return {'last_kickoff_utc': max(kickoffs),
+                'snapshot': meta.get('git_commit_sha'), 'generated_at_utc': str(meta.get('generated_at_utc')),
+                'status': result['status'], count: result[count],
+                'domestic_used': result.get('domestic_used'), 'checks': result.get('checks'),
+                'problems': result.get('problems', [])}
+    runs, last = [], None
+    for run in released:
+        runs.append(checked(run))
+        last = run
+        if runs[-1]['status'] == 'passed':
             break
+    latest = None if not held else runs[-1] if held[-1] is last else checked(held[-1])
     passed = next((r for r in runs if r['status'] == 'passed'), None)
-    status = 'passed' if passed else ('pending: no UCL forecast under research v6 yet' if not runs else 'failed')
-    return {'version': lc.VERSION, 'status': status, 'passed_on': passed, 'runs': runs}
+    status = 'passed' if passed else (f'pending: no {competition} forecast under research v6 yet' if not runs
+                                      else 'failed')
+    return {'version': lc.VERSION, 'status': status, 'passed_on': passed, 'runs': runs, 'latest': latest}
 
 
-def ucl_check_markdown(check) -> list[str]:
+def european_check_markdown(check, competition='UCL') -> list[str]:
     if not check:
         return []
+    from research_live_check import fixtures_key
+    count = fixtures_key(competition)
+
+    def problems(run):
+        return f" ({'; '.join(run['problems'][:5])})" if run['problems'] else ''
     if check['status'] == 'passed':
-        run = check['passed_on']
-        return [f"UCL live check of research v6: passed on the run of {run['generated_at_utc'][:16]} UTC "
-                f"({run['ucl_fixtures']} UCL fixtures; snapshot {run['snapshot']}).", '']
-    lines = ['### UCL live check of research v6 (until a run passes)', '',
+        run, latest = check['passed_on'], check.get('latest') or {}
+        lines = [f"{competition} live check of research v6: passed on the run of {run['generated_at_utc'][:16]} UTC "
+                 f"({run[count]} {competition} fixtures; snapshot {run['snapshot']}).", '']
+        if latest.get('status') == 'failed':
+            lines += [f"**The newest run with {competition} matches failed it**: {latest['generated_at_utc'][:16]} UTC, "
+                      f"{latest[count]} fixtures{problems(latest)}.", '']
+        return lines
+    lines = [f'### {competition} live check of research v6 (until a run passes)', '',
              'Competition, reviewed team mapping, fit window, CE shadow, frozen replay and "unvalidated view" on the '
-             'first runs with UCL fixtures (research_live_check). Status: **' + check['status'] + '**.', '']
+             f'first runs with {competition} fixtures (research_live_check). Status: **' + check['status'] + '**.', '']
     for run in check['runs']:
-        lines.append(f"- {run['generated_at_utc'][:16]} UTC, {run['ucl_fixtures']} UCL fixtures: {run['status']}"
-                     + (f" ({'; '.join(run['problems'][:5])})" if run['problems'] else ''))
+        lines.append(f"- {run['generated_at_utc'][:16]} UTC, {run[count]} {competition} fixtures: {run['status']}"
+                     + problems(run))
     return lines + ([''] if check['runs'] else [])
 
 
 def review(root, archived, records, clock=None) -> dict:
     return {'version': VERSION, 'home_favourites': home_favourites(archived, records, root, clock),
             'ce3n': ce3n_check(archived, records, root, clock),
-            'ucl_live_check': ucl_live_check(root, archived),
+            'ucl_live_check': european_live_check(root, archived, 'UCL'),
+            'uel_live_check': european_live_check(root, archived, 'UEL'),
             'cagey': cagey_rollback_check(archived, records, root, clock)}
 
 
@@ -362,6 +395,7 @@ def ce3n_markdown(ce3n) -> list[str]:
              '|---|---|---|---|',
              f"| {ce3n['matches']} | {ce3n['weeks']} | {'—' if diff is None else f'{diff:+.5f}'} | "
              f"{'—' if not interval else f'{interval[0]:+.5f} to {interval[1]:+.5f}'} |", '',
+             f'Intervals resample whole weeks, from {MIN_INTERVAL_WEEKS} weeks.', '',
              f"Calibration on {cal['graded_matches']} graded European matches ({cal['domestic_used']} with domestic "
              'form for both teams); logistic slopes, 1 = calibrated, below 1 too sharp. Reported, not a trigger.', '',
              '| | Home slope | Away slope |', '|---|---|---|']
@@ -403,7 +437,8 @@ def markdown(check) -> list[str]:
                      f"{_pct(part['actual_home_win'])} |")
     lines.append('')
     lines += ce3n_markdown(check.get('ce3n'))
-    lines += ucl_check_markdown(check.get('ucl_live_check'))
+    lines += european_check_markdown(check.get('ucl_live_check'), 'UCL')
+    lines += european_check_markdown(check.get('uel_live_check'), 'UEL')
     lines += cagey_markdown(check.get('cagey'))
     return lines
 
@@ -520,14 +555,14 @@ def latest_cagey_forecasts(archived, records, summaries):
 
 def _verified(context, shortlist_rows):
     """None when the run's frozen cagey score for the fixture (corrected_cagey_score of its D_pow2-priced shortlist
-    rows) matches the rebuilt one, else the difference; 'unverified' when the run froze none."""
+    rows) matches the rebuilt one within SCORE_TOLERANCE, else the difference; 'unverified' when the run froze none."""
     frozen = [float(r['corrected_cagey_score']) for r in shortlist_rows
               if r.get('cagey_correction') == 'D_pow2' and r.get('corrected_cagey_score') not in (None, '')
               and np.isfinite(float(r['corrected_cagey_score']))]
     if not frozen:
         return 'unverified'
     gap = max(abs(v - float(context['score'])) for v in frozen)
-    return None if gap <= 1e-9 else gap
+    return None if gap <= SCORE_TOLERANCE else gap
 
 
 def cagey_review(root, result, clock=None) -> dict | None:

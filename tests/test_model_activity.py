@@ -361,6 +361,19 @@ class ForecastRunTests(unittest.TestCase):
             encoding='utf-8')
         self.assertEqual(self.run_once(), [])
 
+    def test_the_europa_league_check_is_logged_on_its_own(self):
+        def run(day, **checks):
+            (self.out / 'conservative_bet_summary.json').write_text(json.dumps(
+                {'generated_at_utc': f'2026-12-{day}T06:00:00+00:00', **{f'ce3n_{k}_live_check': v for k, v in checks.items()}}),
+                encoding='utf-8')
+            return [(e['event'], e['model'], e['outcome']) for e in self.run_once()]
+        ucl, uel = {'status': 'passed', 'ucl_fixtures': 8}, {'status': 'passed', 'uel_fixtures': 9}
+        self.assertEqual(run('08', ucl=ucl), [(ma.UCL_CHECK, 'research v6 (CE3n) on UCL', 'passed')])
+        self.assertEqual(run('10', ucl=ucl, uel=uel), [(ma.UEL_CHECK, 'research v6 (CE3n) on UEL', 'passed')])
+        self.assertEqual(run('11', ucl=ucl, uel=uel), [])
+        self.assertEqual(run('12', uel={**uel, 'status': 'failed', 'problems': ['1 UEL forecasts without research']}),
+                         [(ma.UEL_CHECK, 'research v6 (CE3n) on UEL', 'FAILED')])
+
     def test_a_broken_run_output_only_warns(self):
         (self.out / 'all_leagues_predictions.csv').write_bytes(b'\xff\xfe broken')
         with self.assertWarns(UserWarning):
@@ -502,7 +515,7 @@ def real_shaped_ce3n():
     out, used = [], {}
     for i in range(40):
         league = 'UEFA Champions League' if i % 2 else 'UEFA Europa League'
-        date = pd.Timestamp('2026-11-24') + pd.Timedelta(days=7 * (i % 4))
+        date = pd.Timestamp('2026-11-24') + pd.Timedelta(days=7 * (i // 2 % 6))
         rates = [float(rng.uniform(.9, 1.9)), float(rng.uniform(.7, 1.5))]
         ce3n, ce = research_grid([rates[0] * 1.05, rates[1] * .95]), research_grid(rates)
         hg, ag = int(rng.poisson(rates[0])), int(rng.poisson(rates[1]))
@@ -741,6 +754,21 @@ class MonitoringAdditionTests(WorkbookCase):
                          'FAILED: mapping: home side has no European training name')
         self.assertEqual(self.status('ucl_live_check'), 'FAILED: mapping: home side has no European training name')
         self.assertIn('failed: 8 UCL fixtures (mapping: home side has no European training name)', self.technical)
+
+
+class NewestRunFailedTests(WorkbookCase):
+    research_extra = {'ucl_live_check': {'version': 'v2', 'status': 'passed', 'runs': [],
+                                         'passed_on': {'generated_at_utc': '2026-11-24T06:00:00+00:00', 'ucl_fixtures': 8}},
+                      'uel_live_check': {'version': 'v2', 'status': 'passed', 'runs': [],
+                                         'passed_on': {'generated_at_utc': '2026-11-24T06:00:00+00:00', 'uel_fixtures': 9},
+                                         'latest': {'generated_at_utc': '2026-12-10T06:00:00+00:00', 'status': 'failed',
+                                                    'uel_fixtures': 9, 'problems': ['1 UEL forecasts without research']}}}
+
+    def test_a_fault_after_the_first_pass_is_shown(self):
+        self.assertTrue(self.status('ucl_live_check').startswith('passed on the run of'))
+        self.assertTrue(self.status('uel_live_check').startswith('FAILED on the newest run (Thu 10 Dec 2026 09:00 EAT)'),
+                        self.status('uel_live_check'))
+        self.assertIn('1 UEL forecasts without research', self.named('uel_live_check_status'))
 
 
 class RealShapedCE3nTests(MonitoringAdditionTests):

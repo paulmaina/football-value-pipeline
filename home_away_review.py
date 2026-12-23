@@ -24,6 +24,7 @@ import pandas as pd
 import lucky_picks
 import lucky_review
 from championship_review import _rate, figures
+from week_intervals import MIN_INTERVAL_WEEKS
 
 KEY = 'home_away_review'
 SIDES = ('home', 'away')
@@ -108,7 +109,8 @@ def lines(summary: Mapping) -> List[str]:
     return ['### Home against away picks (since 19 Dec 2026; report only)', '',
             'Whether preferring home picks helps: graded Asian handicap picks by the side they back. "plus lines": the '
             "backed team's line is +0.25 or above. Predicted is the market no-loss each pick was ranked or scored by; "
-            'return is flat stake at the recorded Pinnacle price; intervals resample whole kickoff weeks. The first '
+            'return is flat stake at the recorded Pinnacle price; intervals resample whole kickoff weeks, from '
+            f'{MIN_INTERVAL_WEEKS} weeks. The first '
             'master table holds only runs made under the home preference, the second every graded master pick.' + v8,
             '', *_table("master's picks under the home preference", info['master_since_preference']), '',
             *_table("master's picks, all history", info['master_all']), '',

@@ -59,14 +59,14 @@ class FiguresTest(unittest.TestCase):
         self.assertAlmostEqual(high, 0.9433, places=3)
         self.assertEqual(cr.wilson(0, 0), (None, None))
 
-    def test_block_level_gap_and_interval_needs_four_weeks(self):
-        rows = [pick(i, 'WON' if i % 4 else 'LOST', 0.75, week=i % 3) for i in range(12)]
+    def test_block_level_gap_and_interval_needs_six_weeks(self):
+        rows = [pick(i, 'WON' if i % 4 else 'LOST', 0.75, week=i % 5) for i in range(12)]
         b = cr.block(cr.graded_ah(pd.DataFrame(rows)), '_market')
         self.assertEqual((b['graded'], b['hit_rate']), (12, 0.75))
         self.assertAlmostEqual(b['gap_points'], 0.0)
         self.assertEqual(b['ranking'], 0.5)
         self.assertIsNone(b['ranking_low'])
-        rows = [pick(i, 'WON' if i % 2 else 'LOST', 0.9 if i % 2 else 0.7, week=i % 5) for i in range(20)]
+        rows = [pick(i, 'WON' if i % 2 else 'LOST', 0.9 if i % 2 else 0.7, week=i % 6) for i in range(24)]
         b = cr.block(cr.graded_ah(pd.DataFrame(rows)), '_market')
         self.assertEqual((b['ranking'], b['ranking_low'], b['ranking_high']), (1.0, 1.0, 1.0))
 
