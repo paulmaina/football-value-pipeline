@@ -1,15 +1,14 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 317,
+      "matches_scored": 319,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
-      "not_replayed:rebuilt D_pow2 differs from the frozen run": 2,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.002490341987143992,
+    "d_pow2_minus_d_log_loss": 0.00230904114886115,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 387,
@@ -20,14 +19,14 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      8.259283014537822e-05,
-      0.005541571329434213
+      -3.439871479717744e-05,
+      0.005389755519029183
     ],
     "log_loss": {
-      "D": 0.9039431819742124,
-      "D_pow2": 0.9064335239613563
+      "D": 0.9043999726493369,
+      "D_pow2": 0.906709013798198
     },
-    "matches": 317,
+    "matches": 319,
     "review": null,
     "rule": "Judged once, at the first weekly report with at least 600 graded domestic matches and 12 weeks: roll back to D if D_pow2's log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\". Earlier reports only show the figures.",
     "triggered": false,
@@ -42,26 +41,23 @@
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 0.46391652097391334,
-              "home": 0.27625121856384344
+              "away": 0.4639165209739131,
+              "home": 0.27625121856384355
             },
             "CE3n": {
               "away": 0.4572935016118095,
-              "home": 0.4180958356783078
+              "home": 0.41809583567830777
             }
           }
         },
         "ce3n_minus_ce_log_loss": -0.04766456187895104,
-        "interval_95": [
-          -0.10523148978926773,
-          0.009902366031365671
-        ],
+        "interval_95": null,
         "log_loss": {
           "CE": 1.0560153246970991,
           "CE3n": 1.008350762818148
         },
         "matches": 36,
-        "standard_error": 0.0575669279103167,
+        "standard_error": 0.057566927910316715,
         "weeks": 2
       },
       "UEL": {
@@ -76,15 +72,12 @@
             },
             "CE3n": {
               "away": 0.9860707779092723,
-              "home": 0.49002319102840075
+              "home": 0.4900231910284007
             }
           }
         },
         "ce3n_minus_ce_log_loss": 0.0034416459943186362,
-        "interval_95": [
-          -0.0034052450908503406,
-          0.010288537079487613
-        ],
+        "interval_95": null,
         "log_loss": {
           "CE": 1.0441914207971497,
           "CE3n": 1.0476330667914684
@@ -101,7 +94,7 @@
       "slopes": {
         "CE": {
           "away": 0.7352393918160667,
-          "home": 0.40414912483117144
+          "home": 0.40414912483117155
         },
         "CE3n": {
           "away": 0.7539527511569188,
@@ -109,21 +102,18 @@
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.0221114579423162,
+    "ce3n_minus_ce_log_loss": -0.022111457942316202,
     "coverage": {
       "matches_scored": 72
     },
-    "interval_95": [
-      -0.054318367440059044,
-      0.010095451555426642
-    ],
+    "interval_95": null,
     "log_loss": {
       "CE": 1.0501033727471245,
       "CE3n": 1.0279919148048082
     },
     "matches": 72,
     "rule": "Figures only until the season ends. Judged once, in the first report after the last final (June 2027), on every graded match: see \"One-time reviews\" in the weekly price-edge report.",
-    "standard_error": 0.03220690949774284,
+    "standard_error": 0.032206909497742846,
     "weeks": 2
   },
   "home_favourites": {
@@ -863,6 +853,23 @@
     ]
   },
   "ucl_live_check": {
+    "latest": {
+      "checks": {
+        "ce_shadow": true,
+        "competition": true,
+        "fit_window": true,
+        "frozen_replay": true,
+        "mapping": true,
+        "unvalidated_view": null
+      },
+      "domestic_used": 5,
+      "generated_at_utc": "2026-12-09T19:29:33.915995+00:00",
+      "last_kickoff_utc": "2026-12-09T20:00:00+00:00",
+      "problems": [],
+      "snapshot": "e68e6f0e2ea742c128df66e9f19b66fc532edf33",
+      "status": "passed",
+      "ucl_fixtures": 7
+    },
     "passed_on": {
       "checks": {
         "ce_shadow": true,
@@ -874,6 +881,7 @@
       },
       "domestic_used": 10,
       "generated_at_utc": "2026-11-23T18:16:57.482339+00:00",
+      "last_kickoff_utc": "2026-11-25T20:00:00+00:00",
       "problems": [],
       "snapshot": "6ad0ac014ab6ed4951104a9b707d33aa10aca058",
       "status": "passed",
@@ -891,6 +899,7 @@
         },
         "domestic_used": 6,
         "generated_at_utc": "2026-11-22T12:26:43.290856+00:00",
+        "last_kickoff_utc": "2026-11-24T20:00:00+00:00",
         "problems": [
           "fit window: origin 2026-11-02, expected 2026-11-16, stale True",
           "mapping: away side has no European training name",
@@ -911,6 +920,7 @@
         },
         "domestic_used": 6,
         "generated_at_utc": "2026-11-22T13:50:47.131378+00:00",
+        "last_kickoff_utc": "2026-11-24T20:00:00+00:00",
         "problems": [
           "fit window: origin 2026-11-02, expected 2026-11-16, stale True",
           "mapping: away side has no European training name",
@@ -931,6 +941,7 @@
         },
         "domestic_used": 10,
         "generated_at_utc": "2026-11-23T06:15:00.240474+00:00",
+        "last_kickoff_utc": "2026-11-25T20:00:00+00:00",
         "problems": [
           "fit window: origin 2026-11-02, expected 2026-11-16, stale True",
           "mapping: away side has no European training name",
@@ -951,6 +962,7 @@
         },
         "domestic_used": 10,
         "generated_at_utc": "2026-11-23T18:16:57.482339+00:00",
+        "last_kickoff_utc": "2026-11-25T20:00:00+00:00",
         "problems": [],
         "snapshot": "6ad0ac014ab6ed4951104a9b707d33aa10aca058",
         "status": "passed",
@@ -958,7 +970,64 @@
       }
     ],
     "status": "passed",
-    "version": "ce3n-ucl-live-check-v1"
+    "version": "ce3n-live-check-v2"
+  },
+  "uel_live_check": {
+    "latest": {
+      "checks": {
+        "ce_shadow": true,
+        "competition": true,
+        "fit_window": true,
+        "frozen_replay": true,
+        "mapping": true,
+        "unvalidated_view": null
+      },
+      "domestic_used": 3,
+      "generated_at_utc": "2026-12-10T17:13:26.005761+00:00",
+      "last_kickoff_utc": "2026-12-10T20:00:00+00:00",
+      "problems": [],
+      "snapshot": "c3fb2df8fa072ff0b54c2dc3b697aa632c415ee1",
+      "status": "passed",
+      "uel_fixtures": 18
+    },
+    "passed_on": {
+      "checks": {
+        "ce_shadow": true,
+        "competition": true,
+        "fit_window": true,
+        "frozen_replay": true,
+        "mapping": true,
+        "unvalidated_view": null
+      },
+      "domestic_used": 1,
+      "generated_at_utc": "2026-11-23T18:16:57.482339+00:00",
+      "last_kickoff_utc": "2026-11-26T17:45:00+00:00",
+      "problems": [],
+      "snapshot": "6ad0ac014ab6ed4951104a9b707d33aa10aca058",
+      "status": "passed",
+      "uel_fixtures": 8
+    },
+    "runs": [
+      {
+        "checks": {
+          "ce_shadow": true,
+          "competition": true,
+          "fit_window": true,
+          "frozen_replay": true,
+          "mapping": true,
+          "unvalidated_view": null
+        },
+        "domestic_used": 1,
+        "generated_at_utc": "2026-11-23T18:16:57.482339+00:00",
+        "last_kickoff_utc": "2026-11-26T17:45:00+00:00",
+        "problems": [],
+        "snapshot": "6ad0ac014ab6ed4951104a9b707d33aa10aca058",
+        "status": "passed",
+        "uel_fixtures": 8
+      }
+    ],
+    "status": "passed",
+    "version": "ce3n-live-check-v2"
   },
   "version": "research-v5-v6-monitoring-v2"
 }
