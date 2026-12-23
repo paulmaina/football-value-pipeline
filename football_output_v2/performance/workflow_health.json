@@ -21,7 +21,7 @@
       "share": 0.9230769230769231,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-23T06:34:41.638589+00:00",
+      "window_end_utc": "2026-12-23T07:57:46.150626+00:00",
       "with_close": 120
     },
     "closing_odds": {
@@ -56,7 +56,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 866,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-23T06:34:41.638589+00:00",
+      "reviewed_at_utc": "2026-12-23T07:57:46.150626+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -116,7 +116,7 @@
         "with_close": 222
       },
       "message": "1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-23 have a real Pinnacle close (95%).",
-      "reviewed_at_utc": "2026-12-23T06:34:41.638589+00:00",
+      "reviewed_at_utc": "2026-12-23T07:57:46.150626+00:00",
       "status": "OK",
       "version": "clv-scoreboard-v2",
       "window_days": 7
@@ -151,7 +151,7 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 17.565579795,
+      "age_hours": 18.950166471944442,
       "generated_at_utc": "2026-12-22T13:00:45.551327+00:00",
       "status": "WITHIN_24_HOURS",
       "upcoming_fixture_count": 0
@@ -165,7 +165,7 @@
       "share": 1.0,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-23T06:34:41Z",
+      "window_end_utc": "2026-12-23T07:57:46Z",
       "windows": 5,
       "windows_detail": [
         {
@@ -214,10 +214,16 @@
       "alert": false,
       "fastest_growing": [
         {
-          "bytes": 3769859,
-          "days_to_limit": 6037,
+          "bytes": 2419397,
+          "days_to_limit": 3180,
+          "file": "football_output_v2/performance/health_history.json",
+          "grown_bytes": 32217
+        },
+        {
+          "bytes": 3769867,
+          "days_to_limit": 6034,
           "file": "football_output_v2/performance/clv_report/candidates.csv",
-          "grown_bytes": 16744
+          "grown_bytes": 16752
         },
         {
           "bytes": 16216654,
@@ -232,16 +238,10 @@
           "grown_bytes": 1288
         },
         {
-          "bytes": 15286416,
-          "days_to_limit": 98974,
-          "file": "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv",
-          "grown_bytes": 905
-        },
-        {
-          "bytes": 8979046,
-          "days_to_limit": 404551,
-          "file": "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv",
-          "grown_bytes": 237
+          "bytes": 4182464,
+          "days_to_limit": 91191,
+          "file": "football_output_v2/performance/workflow_health.json",
+          "grown_bytes": 1104
         }
       ],
       "growth_days": 1,
@@ -257,14 +257,14 @@
         ".football_cache/fotmob/SerieA/2025-2026.jsonl": 2113518,
         "football_output_v2/performance/closing_odds/first_prediction_selections.json": 15487785,
         "football_output_v2/performance/closing_odds/selections.json": 16216654,
-        "football_output_v2/performance/clv_report/candidates.csv": 3769859,
-        "football_output_v2/performance/health_history.json": 2387177,
-        "football_output_v2/performance/pipeline_health.json": 4002018,
-        "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv": 15286416,
-        "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv": 8979046,
-        "football_output_v2/performance/price_edge_v27/picks.csv": 10556914,
-        "football_output_v2/performance/price_edge_v27/tagged_candidates.csv": 4605357,
-        "football_output_v2/performance/workflow_health.json": 4181357,
+        "football_output_v2/performance/clv_report/candidates.csv": 3769867,
+        "football_output_v2/performance/health_history.json": 2419397,
+        "football_output_v2/performance/pipeline_health.json": 4003052,
+        "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv": 15286391,
+        "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv": 8979037,
+        "football_output_v2/performance/price_edge_v27/picks.csv": 10556908,
+        "football_output_v2/performance/price_edge_v27/tagged_candidates.csv": 4605358,
+        "football_output_v2/performance/workflow_health.json": 4182464,
         "football_output_v2/raw/master_shortlist_audit.csv": 2258129,
         "fotmob_collector/data/index.json": 10236844,
         "fotmob_collector/data/reports/coverage_report.json": 8623007
@@ -285,7 +285,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 0
     },
-    "reviewed_at_utc": "2026-12-23T06:34:41.638589+00:00",
+    "reviewed_at_utc": "2026-12-23T07:57:46.150626+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.203076,
@@ -86640,7 +86640,7 @@
           "completed_matches": 108,
           "corrected_scores": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 5.926434434166667,
+          "download_age_hours": 7.311021111111111,
           "download_status": "VERIFIED_LIVE",
           "fixtures_without_teams": 0,
           "latest_completed_date": "2026-12-09",
@@ -86699,7 +86699,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-23T06:34:41.638589+00:00"
+          "verified_at_utc": "2026-12-23T07:57:46.150626+00:00"
         },
         "days_since_latest_result": 13,
         "diagnostics_sha256": "54ad38533f93c3e7d748b32c2d2513c9a4eee5d0c26876092510890c816e9cb1",
@@ -86894,7 +86894,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-23T06:34:41Z",
+  "reviewed_at_utc": "2026-12-23T07:57:46Z",
   "snapshots": 169,
   "shortlist": {
     "brier": 0.198828,

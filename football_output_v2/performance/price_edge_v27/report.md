@@ -155,9 +155,9 @@ Every captured generation is graded at its own offered odds; re-uploads deduplic
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
 value: 3032 captured recommendations; 3013 graded; 521 distinct fixtures.
 cagey: 2495 captured recommendations; 2477 graded; 481 distinct fixtures.
-Actual placed bets: NOT_RECORDED
+Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-23T06:34:41.638589+00:00. Frozen v27 picks: 946.
+Reviewed 2026-12-23T07:57:46.150626+00:00. Frozen v27 picks: 946.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=497). **Flat-stake profit per bet:** -0.69% ± 4.38% (n=941).
 
