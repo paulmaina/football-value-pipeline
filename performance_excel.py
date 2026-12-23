@@ -123,13 +123,13 @@ def export_existing(root=Path('football_output_v2'), destination=None):
 
 
 def write_my_bets(root, clock=None):
-    """Grade the private placed-bet ledger with the results and closing prices already in the project (no request)
+    """Grade the private placed bets, single bets and Lucky trebles, with the results already in the project (no request)
     and save the private copy of the workbook with My Bets filled in. The published workbook is not touched."""
-    from bet_ledger import INPUT, review_private
+    from bet_ledger import recorded, review_private
     from closing_odds import load_observations
     from performance_tracking import now_utc
     root, clock = Path(root), clock or now_utc()
-    if not (root / INPUT).exists():
+    if not recorded(root):
         return None
     observations, _ = load_observations(root, clock)
     review_private(root, observations, list(_read_json(root / 'performance' / 'verified_results.json').values()), clock)
@@ -145,7 +145,8 @@ def main(argv=None):
     if args.my_bets:
         path = write_my_bets(args.root)
         if path is None:
-            parser.error('No placed bets recorded yet: run python bet_ledger.py init first.')
+            parser.error('No placed bets recorded yet. For a Lucky treble run: python bet_ledger.py lucky --stake 100 '
+                         '--odds 1.90 (your stake and odds). For single bets run: python bet_ledger.py init')
         print(path)
         return 0
     path = export_existing(args.root)

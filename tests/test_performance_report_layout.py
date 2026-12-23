@@ -431,7 +431,7 @@ class MyBetsTests(ReportCase):
         return xb.read_workbook(path)
 
     def test_without_a_ledger_the_sheet_explains_how_to_record_bets(self):
-        self.assertIn('1. Start your list', self.text('My Bets'))
+        self.assertIn('python bet_ledger.py lucky --stake 100 --odds 1.90', self.text('My Bets'))
         self.assertIn('python bet_ledger.py init', self.text('My Bets'))
         self.assertFalse((self.root / '.football_bets').exists())
 
@@ -445,10 +445,10 @@ class MyBetsTests(ReportCase):
         path = layout.write(self.root, self.path, self.metrics)  # the review writes both
         self.assertEqual(xb.read_workbook(path)['cells'], self.book['cells'])
         book = xb.read_workbook(data.private_copy(self.root, layout.REPORT_NAME))
-        _, totals = table_under(book, 'My Bets', 'Totals')
+        _, totals = table_under(book, 'My Bets', 'Single bets: totals')
         self.assertEqual([list(r.values()) for r in totals], [
             ['KES', 3, 2, 1500, -900, -0.6], ['USD', 1, 0, 0, 'none settled', 'none settled']])
-        _, rows = table_under(book, 'My Bets', 'Every bet, newest first')
+        _, rows = table_under(book, 'My Bets', 'Single bets, newest first')
         self.assertEqual([r['Match'] for r in rows],
                          ['Sevilla v Betis', 'Elche v Girona', 'Genoa v AC Milan', 'Arsenal v Chelsea'])
         self.assertEqual([r['Running balance'] for r in rows], [-900, 0, -900, 100])
@@ -477,7 +477,7 @@ class MyBetsTests(ReportCase):
 
     def test_a_bet_before_the_start_says_so(self):
         self.ledger([placed('b1', fx.OLD_FC, 1.25, 100, placed_at_utc='2026-11-08T13:00:00+00:00')])
-        _, rows = table_under(self.private(), 'My Bets', 'Every bet, newest first')
+        _, rows = table_under(self.private(), 'My Bets', 'Single bets, newest first')
         self.assertEqual(rows[0]['Recommended by'], 'placed before tracking started')
 
     def test_a_private_copy_open_in_excel_never_stops_the_review(self):

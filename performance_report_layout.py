@@ -7,8 +7,8 @@ apart from Technical carry no internal version names (docs/plan.md, Decisions, "
 redesign").
 
 Placed bets are private: the repository is public and this workbook is committed, so its My Bets sheet only says how to
-record them. When a ledger exists, `write` also saves the same workbook with My Bets filled in to the git-ignored
-.football_bets/ folder (bet_ledger.py; `python performance_excel.py --my-bets`).
+record them. When any are recorded, `write` also saves the same workbook with My Bets filled in to the git-ignored
+.football_bets/ folder (bet_ledger.py, treble_ledger.py; `python performance_excel.py --my-bets`).
 """
 from __future__ import annotations
 
@@ -522,13 +522,16 @@ def breakdowns_sheet(book: xb.Book, ctx: Context) -> None:
 # --- My Bets -----------------------------------------------------------------------------------------------------
 
 HOW_TO = (
-    ('1. Start your list', 'On your computer, in the project folder, run: python bet_ledger.py init'),
-    ('2. Add each bet you place', 'Save the bet as a small file in football_output_v2/.football_bets/ (the fields and an '
-                                  'example are in docs/recommendation-and-bet-tracking.md), then run: python '
-                                  'bet_ledger.py add --file football_output_v2/.football_bets/placed-bet.json'),
-    ('3. See how they did', 'Run: python performance_excel.py --my-bets. It grades your bets with the results already in '
-                            'the project and saves your own copy of this workbook, with this sheet filled in, as '
-                            'football_output_v2/.football_bets/football_performance_report.xlsx'),
+    ('A Lucky treble', 'Before its first kickoff, in the project folder on your computer, run: python bet_ledger.py '
+                       'lucky --stake 100 --odds 1.90 (your stake and your odds; add --bet 2 or --bet 3 for the other '
+                       'trebles). It shows the treble and saves it once you say yes.'),
+    ('Any other bet', 'Once, to start the list: python bet_ledger.py init. Then save each bet as a small file in '
+                      'football_output_v2/.football_bets/ (the fields and an example are in '
+                      'docs/recommendation-and-bet-tracking.md) and run: python bet_ledger.py add --file '
+                      'football_output_v2/.football_bets/placed-bet.json'),
+    ('See how they did', 'Run: python performance_excel.py --my-bets. It grades your bets with the results in your copy '
+                         'of the project (git pull brings the newest) and saves your own copy of this workbook, with this sheet filled in, as '
+                         'football_output_v2/.football_bets/football_performance_report.xlsx'),
     ('Why a separate copy', 'This workbook is published with the project, where anyone can read it. Your stakes and '
                             'results stay in a folder that is never published.'))
 
@@ -565,23 +568,66 @@ def recommendation(bet: Mapping) -> List[Any]:
             found[0]['price']]
 
 
-def my_bets_sheet(book: xb.Book, ctx: Context, private: bool) -> None:
+def treble_totals(trebles: Mapping) -> List[List[Any]]:
+    """Per currency (never combined): Lucky trebles, settled, staked, returned and profit."""
+    rows = []
+    for currency in trebles['currencies']:
+        own = [b for b in trebles['bets'] if b['currency'] == currency]
+        settled = [b for b in own if b['profit'] is not None]
+        money = [sum(b[k] for b in settled) if settled else 'none settled' for k in ('returned', 'profit')]
+        rows.append([currency, len(own), len(settled), sum(b['stake'] for b in settled), *money])
+    return rows
+
+
+def treble_result(bet: Mapping) -> str:
+    """The whole bet's result: a half-lost leg can cost part of the stake."""
+    profit = bet['profit']
+    if profit is None:
+        return bet['state'] or 'not graded yet'
+    return ('Lost' if bet['returned'] == 0 else 'Refund' if math.isclose(bet['returned'], bet['stake']) else
+            'Won' if profit > 0 else 'Part lost')
+
+
+def placed_trebles_section(s: xb.Sheet, trebles: Mapping, row: int) -> int:
+    """The Lucky trebles really placed (treble_ledger.py), newest first; the next free row."""
+    if 'problem' in trebles:
+        s.note(row, f"Your Lucky trebles can't be read: {trebles['problem']}. Correct football_output_v2/.football_bets/"
+                    'placed_trebles.json and run the command again.', 10, 'bad')
+        return row + 2
+    s.section(row, 'Lucky trebles: totals', 6)
+    totals = s.table(row + 1, ['Currency', 'Trebles', 'Settled', 'Staked (settled)', 'Returned', 'Profit or loss'],
+                     treble_totals(trebles), ['text', 'int', 'int', 'money', 'money', 'signed_money'], bold_first=True,
+                     empty='no trebles recorded yet', reasons=REASONS, filters=False)
+    row = totals.bottom + 2
+    s.section(row, 'Lucky trebles you placed, newest first', 10)
+    s.note(row + 1, "Settled like the Lucky trebles in the reports, with the picks' listed prices scaled to multiply to "
+                    'your odds: a refunded pick counts at 1.00, a half-won or half-lost one in part.', 10)
+    rows = [[xb.excel_time(min(leg['kickoff_utc'] for leg in b['legs'])), f"{data.bet_name(len(b['legs']))} {b['bet']}",
+             data.bet_legs(b), b['stake'], b['currency'], b['odds'], b['listed_odds'], treble_result(b),
+             or_text(b['returned'], 'not settled'), or_text(b['profit'], 'not settled')]
+            for b in reversed(trebles['bets'])]
+    table = s.table(row + 2, ['First kickoff (EAT)', 'Bet', 'Picks, at the listed prices', 'Stake', 'Currency', 'Your odds',
+                              'Listed odds', 'Result', 'Returned', 'Profit or loss'], rows,
+                    ['datetime', 'text', 'wrap', 'money', 'center', 'odds', 'odds', 'center', 'money', 'signed_money'],
+                    empty='no trebles recorded yet', reasons=REASONS, filters=False,
+                    widths={'First kickoff (EAT)': 22, 'Picks, at the listed prices': 70, 'Result': 20})
+    results = table.column_range('Result')
+    colour_results(s, results)
+    s.highlight(results, 'half_bad', 'equals', 'Part lost')
+    for part in (totals, table):
+        colour_numbers(s, part.column_range('Profit or loss'))
+    return table.bottom + 2
+
+
+def single_bets_section(s: xb.Sheet, bets: Mapping, row: int) -> int:
+    """The single bets (bet_ledger.py), newest first, beside the picks they came from; the next free row."""
     from asian_handicap import parse_label
-    s = book.sheet('My Bets', xb.NAVY)
-    bets = data.placed_bets(ctx.root, ctx.by_list, ctx.start) if private else None
-    if bets is None:
-        how_to_record(s)
-        return
-    s.title('My Bets: what you placed, and what came of it', f'Updated {ctx.updated}. Your own record, not checked with '
-                                                             'the bookmaker. The balance runs per currency. Private: this copy is never published.',
-            span=10)
     if 'problem' in bets:
-        s.note(4, f"Your bet list can't be read: {bets['problem']}. Correct football_output_v2/.football_bets/"
-                  'placed_bets.csv and run the command again.', 10, 'bad')
-        nav(s, 6)
-        return
-    s.section(4, 'Totals', 6)
-    totals = s.table(5, ['Currency', 'Bets', 'Settled', 'Staked (settled)', 'Profit or loss', 'Return'],
+        s.note(row, f"Your bet list can't be read: {bets['problem']}. Correct football_output_v2/.football_bets/"
+                    'placed_bets.csv and run the command again.', 10, 'bad')
+        return row + 2
+    s.section(row, 'Single bets: totals', 6)
+    totals = s.table(row + 1, ['Currency', 'Bets', 'Settled', 'Staked (settled)', 'Profit or loss', 'Return'],
                      bet_totals(bets), ['text', 'int', 'int', 'money', 'signed_money', 'signed_pct'], bold_first=True,
                      empty='no bets recorded yet', reasons=REASONS, filters=False)
     rows = []
@@ -592,7 +638,7 @@ def my_bets_sheet(book: xb.Book, ctx: Context, private: bool) -> None:
                      b['bookmaker'], b['offered_decimal_odds'], b['stake'], b['currency'],
                      b['score'] or 'no result yet', data.outcome(b['status']), or_text(b['profit'], 'not settled'),
                      or_text(b['return'], 'not settled'), b['balance'], *recommendation(b)])
-    s.section(totals.bottom + 2, 'Every bet, newest first, beside the pick it came from', 15)
+    s.section(totals.bottom + 2, 'Single bets, newest first, beside the pick each came from', 15)
     table = s.table(totals.bottom + 3, ['Kickoff (EAT)', 'Match', 'Bet', 'Bookmaker', 'Price', 'Stake', 'Currency',
                                         'Score', 'Result', 'Profit or loss', 'Return', 'Running balance',
                                         'Recommended by', 'Recommended bet', 'Recommended price'], rows,
@@ -605,8 +651,27 @@ def my_bets_sheet(book: xb.Book, ctx: Context, private: bool) -> None:
     for part, header in ((totals, 'Profit or loss'), (totals, 'Return'), (table, 'Profit or loss'), (table, 'Return'),
                          (table, 'Running balance')):
         colour_numbers(s, part.column_range(header))
+    return table.bottom + 2
+
+
+def my_bets_sheet(book: xb.Book, ctx: Context, private: bool) -> None:
+    import treble_ledger
+    s = book.sheet('My Bets', xb.NAVY)
+    trebles = treble_ledger.shown(ctx.root) if private else None
+    bets = data.placed_bets(ctx.root, ctx.by_list, ctx.start) if private else None
+    if trebles is None and bets is None:
+        how_to_record(s)
+        return
+    s.title('My Bets: what you placed, and what came of it', f'Updated {ctx.updated}. Your own record, not checked with '
+                                                             'the bookmaker. Currencies are never added together. Private: this copy is never published.',
+            span=10)
+    row = 4
+    if trebles is not None:
+        row = placed_trebles_section(s, trebles, row)
+    if bets is not None:
+        row = single_bets_section(s, bets, row)
     s.freeze = (2, 2)
-    nav(s, table.bottom + 2)
+    nav(s, row)
 
 
 # --- Guide -------------------------------------------------------------------------------------------------------
@@ -734,10 +799,10 @@ def write_private(root: Path, metrics: Optional[dict] = None, health: Optional[d
 
 
 def write(root: Path, destination: Path, metrics: Optional[dict] = None, health: Optional[dict] = None) -> Path:
-    """The published workbook (never a placed bet in it) and, with a ledger, the private copy."""
-    from bet_ledger import INPUT
+    """The published workbook (never a placed bet in it) and, with any placed bet recorded, the private copy."""
+    from bet_ledger import recorded
     path = build(root, metrics, health).save(destination, 'the performance review')
-    if (Path(root) / INPUT).exists():
+    if recorded(root):
         try:
             write_private(root, metrics, health)
         except PermissionError as exc:  # open in Excel: the published workbook is already written
