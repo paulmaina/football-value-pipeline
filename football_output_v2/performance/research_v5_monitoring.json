@@ -8,23 +8,23 @@
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.00230904114886115,
+    "d_pow2_minus_d_log_loss": 0.0023090411556214237,
     "eligible": false,
     "fallbacks": {
-      "domestic_fixtures": 387,
-      "domestic_records": 3301,
+      "domestic_fixtures": 390,
+      "domestic_records": 3304,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 87
+      "runs": 88
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      -3.439871479717744e-05,
-      0.005389755519029183
+      -3.439873576517808e-05,
+      0.00538975555114044
     ],
     "log_loss": {
-      "D": 0.9043999726493369,
-      "D_pow2": 0.906709013798198
+      "D": 0.9043999726449075,
+      "D_pow2": 0.9067090138005289
     },
     "matches": 319,
     "review": null,
@@ -41,12 +41,12 @@
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 0.4639165209739131,
-              "home": 0.27625121856384355
+              "away": 0.46391652097391334,
+              "home": 0.27625121856384344
             },
             "CE3n": {
               "away": 0.4572935016118095,
-              "home": 0.41809583567830777
+              "home": 0.4180958356783078
             }
           }
         },
@@ -57,7 +57,7 @@
           "CE3n": 1.008350762818148
         },
         "matches": 36,
-        "standard_error": 0.057566927910316715,
+        "standard_error": 0.0575669279103167,
         "weeks": 2
       },
       "UEL": {
@@ -72,7 +72,7 @@
             },
             "CE3n": {
               "away": 0.9860707779092723,
-              "home": 0.4900231910284007
+              "home": 0.49002319102840075
             }
           }
         },
@@ -94,7 +94,7 @@
       "slopes": {
         "CE": {
           "away": 0.7352393918160667,
-          "home": 0.40414912483117155
+          "home": 0.40414912483117144
         },
         "CE3n": {
           "away": 0.7539527511569188,
@@ -102,7 +102,7 @@
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.022111457942316202,
+    "ce3n_minus_ce_log_loss": -0.0221114579423162,
     "coverage": {
       "matches_scored": 72
     },
@@ -113,7 +113,7 @@
     },
     "matches": 72,
     "rule": "Figures only until the season ends. Judged once, in the first report after the last final (June 2027), on every graded match: see \"One-time reviews\" in the weekly price-edge report.",
-    "standard_error": 0.032206909497742846,
+    "standard_error": 0.03220690949774284,
     "weeks": 2
   },
   "home_favourites": {
