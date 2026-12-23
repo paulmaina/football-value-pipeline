@@ -1,0 +1,160 @@
+{
+ "no price-drift skip": "stands",
+ "no fill below 0.75": "stands",
+ "both together": "stands",
+ "audit: AH only": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: Odds floor 1.20": {
+  "answers": [
+   "hurts",
+   "hurts",
+   "hurts"
+  ],
+  "verdict": "stands"
+ },
+ "audit: Odds cap 1.50": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: No minus quarter/half lines": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: Research-fill floor 0.75": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: Home preference 0.02": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: Research-gap skip 4": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: 15 matches at most": {
+  "answers": [
+   "helps",
+   "helps",
+   "helps"
+  ],
+  "verdict": "weaker"
+ },
+ "audit: One pick per match": {
+  "answers": [
+   "no measurable effect",
+   "no measurable effect",
+   "no measurable effect"
+  ],
+  "verdict": "stands"
+ },
+ "audit: price move beside the rating": {
+  "answers": [
+   "nothing clear",
+   "nothing clear",
+   "nothing clear"
+  ],
+  "verdict": "stands"
+ },
+ "audit: the rating is right on average": {
+  "answers": [
+   true,
+   true,
+   true
+  ],
+  "verdict": "stands"
+ },
+ "audit: early prices cost nothing clear on validation": {
+  "answers": [
+   false,
+   false,
+   false
+  ],
+  "verdict": "stands"
+ },
+ "audit: Lucky picks after both changes": "stands",
+ "audit: Lucky trebles after both changes": "stands",
+ "D_pow2 better than D": "weaker",
+ "D_pow2 loses no more safest-line bets": {
+  "answers": [
+   false,
+   false,
+   false
+  ],
+  "verdict": "stands"
+ },
+ "drift check, window 1": {
+  "answers": [
+   false,
+   false,
+   false
+  ],
+  "verdict": "stands"
+ },
+ "A2 guard": {
+  "answers": [
+   true,
+   true,
+   true
+  ],
+  "verdict": "stands"
+ },
+ "A2 adds nothing beside the cagey rating": {
+  "answers": [
+   false,
+   false,
+   false
+  ],
+  "verdict": "stands"
+ },
+ "refit R1": {
+  "answers": [
+   "about the same",
+   "worse",
+   "worse"
+  ],
+  "verdict": "needs redoing"
+ },
+ "refit R2": {
+  "answers": [
+   "about the same",
+   "about the same",
+   "about the same"
+  ],
+  "verdict": "stands"
+ },
+ "mismatch tightness": {
+  "answers": [
+   true,
+   true,
+   true
+  ],
+  "verdict": "stands"
+ }
+}

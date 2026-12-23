@@ -1,0 +1,78 @@
+{
+ "both periods, as published": {
+  "research before": {
+   "boundary": 2.85,
+   "false_alarm_percent": 0.8999999999999999,
+   "raw_clv": {
+    "value": 0.003652900139525605,
+    "low": -0.09456651147217218,
+    "high": 0.1001965075526345,
+    "se": 0.050410070157176266,
+    "n": 10034,
+    "weeks": 143
+   }
+  },
+  "cagey before": {
+   "boundary": 2.55,
+   "false_alarm_percent": 0.8,
+   "raw_clv": {
+    "value": 0.17213274605488307,
+    "low": 0.11165998687707356,
+    "high": 0.22944939560827332,
+    "se": 0.030366793110949086,
+    "n": 15779,
+    "weeks": 143
+   }
+  },
+  "master before": {
+   "boundary": 2.2,
+   "false_alarm_percent": 1.09,
+   "raw_clv": {
+    "value": 0.03538584250635056,
+    "low": -0.06857697578149646,
+    "high": 0.1425666203112226,
+    "se": 0.0527985488710384,
+    "n": 5905,
+    "weeks": 142
+   }
+  }
+ },
+ "development only": {
+  "research before": {
+   "boundary": 2.65,
+   "false_alarm_percent": 1.16,
+   "raw_clv": {
+    "value": -0.0032418198962753525,
+    "low": -0.10863602300233058,
+    "high": 0.10523894713315345,
+    "se": 0.0541301147814209,
+    "n": 8484,
+    "weeks": 121
+   }
+  },
+  "cagey before": {
+   "boundary": 2.45,
+   "false_alarm_percent": 0.72,
+   "raw_clv": {
+    "value": 0.17920714500375653,
+    "low": 0.11192798188105176,
+    "high": 0.2451172028649514,
+    "se": 0.034161319274326744,
+    "n": 13310,
+    "weeks": 121
+   }
+  },
+  "master before": {
+   "boundary": 2.15,
+   "false_alarm_percent": 1.39,
+   "raw_clv": {
+    "value": 0.089978374600639,
+    "low": -0.028916641455970962,
+    "high": 0.21464224099639506,
+    "se": 0.061491172573726584,
+    "n": 5008,
+    "weeks": 121
+   }
+  }
+ }
+}
