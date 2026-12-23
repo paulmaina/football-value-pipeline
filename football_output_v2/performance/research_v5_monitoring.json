@@ -4,11 +4,12 @@
       "matches_scored": 317,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
+      "not_replayed:rebuilt D_pow2 differs from the frozen run": 2,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.0023880251926066943,
+    "d_pow2_minus_d_log_loss": 0.002490341987143992,
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 387,
@@ -19,12 +20,12 @@
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      3.4154131599184646e-05,
-      0.005480981748876182
+      8.259283014537822e-05,
+      0.005541571329434213
     ],
     "log_loss": {
-      "D": 0.9049868126140467,
-      "D_pow2": 0.9073748378066534
+      "D": 0.9039431819742124,
+      "D_pow2": 0.9064335239613563
     },
     "matches": 317,
     "review": null,
@@ -41,22 +42,26 @@
           "note": "Logistic calibration slopes (1 = calibrated, below 1 too sharp); reported, not a trigger.",
           "slopes": {
             "CE": {
-              "away": 0.4639165209739131,
-              "home": 0.27625121856384355
+              "away": 0.46391652097391334,
+              "home": 0.27625121856384344
             },
             "CE3n": {
               "away": 0.4572935016118095,
-              "home": 0.41809583567830777
+              "home": 0.4180958356783078
             }
           }
         },
         "ce3n_minus_ce_log_loss": -0.04766456187895104,
         "interval_95": [
-          -0.10523148978926776,
-          0.009902366031365677
+          -0.10523148978926773,
+          0.009902366031365671
         ],
+        "log_loss": {
+          "CE": 1.0560153246970991,
+          "CE3n": 1.008350762818148
+        },
         "matches": 36,
-        "warning": false,
+        "standard_error": 0.0575669279103167,
         "weeks": 2
       },
       "UEL": {
@@ -71,7 +76,7 @@
             },
             "CE3n": {
               "away": 0.9860707779092723,
-              "home": 0.4900231910284007
+              "home": 0.49002319102840075
             }
           }
         },
@@ -80,8 +85,12 @@
           -0.0034052450908503406,
           0.010288537079487613
         ],
+        "log_loss": {
+          "CE": 1.0441914207971497,
+          "CE3n": 1.0476330667914684
+        },
         "matches": 36,
-        "warning": false,
+        "standard_error": 0.006846891085168977,
         "weeks": 2
       }
     },
@@ -92,7 +101,7 @@
       "slopes": {
         "CE": {
           "away": 0.7352393918160667,
-          "home": 0.40414912483117155
+          "home": 0.40414912483117144
         },
         "CE3n": {
           "away": 0.7539527511569188,
@@ -100,32 +109,31 @@
         }
       }
     },
-    "ce3n_minus_ce_log_loss": -0.022111457942316202,
+    "ce3n_minus_ce_log_loss": -0.0221114579423162,
     "coverage": {
       "matches_scored": 72
     },
-    "eligible": false,
     "interval_95": [
-      -0.05431836744005905,
-      0.010095451555426646
+      -0.054318367440059044,
+      0.010095451555426642
     ],
     "log_loss": {
       "CE": 1.0501033727471245,
       "CE3n": 1.0279919148048082
     },
     "matches": 72,
-    "rule": "After at least 150 graded European matches across at least 3 weeks, roll back research v6 (CE3n, UCL/UEL) if CE3n's research log loss on AH all lines minus CE's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero (pooled over UCL and UEL). Rolling back is setting research_config.json live.european to \"v4\". Per competition: reported, and a warning (not a rollback) when one competition's interval is entirely above zero before the pooled trigger is eligible.",
-    "triggered": false,
+    "rule": "Figures only until the season ends. Judged once, in the first report after the last final (June 2027), on every graded match: see \"One-time reviews\" in the weekly price-edge report.",
+    "standard_error": 0.03220690949774284,
     "weeks": 2
   },
   "home_favourites": {
     "all": {
-      "actual_home_win": 0.58,
+      "actual_home_win": 0.5882352941176471,
       "fixtures": 52,
-      "graded": 50,
+      "graded": 51,
       "picks": 69,
-      "v4_predicted_home_win": 0.5573442195076737,
-      "v5_predicted_home_win": 0.5605613371541831
+      "v4_predicted_home_win": 0.5628634894778923,
+      "v5_predicted_home_win": 0.5657644062520131
     },
     "by_league": {
       "Eredivisie": {
@@ -137,12 +145,12 @@
         "v5_predicted_home_win": 0.5792355720769721
       },
       "Primeira Liga": {
-        "actual_home_win": 0.45454545454545453,
+        "actual_home_win": 0.5,
         "fixtures": 12,
-        "graded": 11,
+        "graded": 12,
         "picks": 16,
-        "v4_predicted_home_win": 0.5011991223912672,
-        "v5_predicted_home_win": 0.5016336548002444
+        "v4_predicted_home_win": 0.5293347778577308,
+        "v5_predicted_home_win": 0.5286573386621836
       },
       "Super Lig": {
         "actual_home_win": 0.6666666666666666,
@@ -488,8 +496,8 @@
       },
       {
         "fixture": "Sporting Lisbon v Estoril",
-        "graded": false,
-        "home_won": null,
+        "graded": true,
+        "home_won": true,
         "kickoff_utc": "2026-12-22T20:45:00+00:00",
         "league": "Primeira Liga",
         "markets": [
@@ -854,33 +862,6 @@
       "Super Lig"
     ]
   },
-  "rollback": {
-    "coverage": {
-      "matches_scored": 370,
-      "no_in_scope_ah_offer": 5,
-      "offer_excluded:older than 24h before kickoff": 16,
-      "offer_out_of_scope:pinnacle draw_no_bet": 4
-    },
-    "eligible": true,
-    "interval_95": [
-      -0.010176053353955803,
-      0.00910177901306507
-    ],
-    "log_loss": {
-      "v4": 0.9294622471328506,
-      "v5": 0.9289443770653882
-    },
-    "matches": 370,
-    "models": {
-      "A2": 76,
-      "C6": 222,
-      "C6S2": 72
-    },
-    "rule": "After at least 150 graded matches across at least 3 weeks, roll back research v5 if its research log loss on AH all lines minus v4's, on the same frozen inputs, matches and offers, has a week-resampled 95% interval entirely above zero.",
-    "triggered": false,
-    "v5_minus_v4_log_loss": -0.0005178700674624215,
-    "weeks": 6
-  },
   "ucl_live_check": {
     "passed_on": {
       "checks": {
@@ -979,5 +960,5 @@
     "status": "passed",
     "version": "ce3n-ucl-live-check-v1"
   },
-  "version": "research-v5-v6-monitoring-v1"
+  "version": "research-v5-v6-monitoring-v2"
 }

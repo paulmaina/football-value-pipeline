@@ -6,46 +6,68 @@
 
 | List | Graded picks | Lost | Predicted lost | Fires at | Next check | Status |
 |---|---:|---:|---:|---|---|---|
-| Master | 0 of 100 | 0 | 0.0 | about 29 lost | at 100 picks, 100 to go | quiet, no check yet |
-| Lucky_Picks | 0 of 50 | 0 | 0.0 | about 17 lost | at 50 picks, 50 to go | quiet, no check yet |
-| Cagey list | 0 of 500 | 0 | 0.0 | about 146 lost | at 500 picks, 500 to go | quiet, no check yet |
+| Master | 2 of 100 | 0 | 0.4 | about 29 lost | at 100 picks, 98 to go | quiet, no check yet |
+| Lucky_Picks | 2 of 50 | 0 | 0.4 | about 17 lost | at 50 picks, 48 to go | quiet, no check yet |
+| Cagey list | 2 of 500 | 0 | 0.4 | about 146 lost | at 500 picks, 498 to go | quiet, no check yet |
+
+## One-time reviews
+
+Each is judged once, in the first report that has its picks or matches and its weeks, and the result is saved. Until then this shows progress only. Nothing switches by itself. Totals only, because these matches are in locked test periods.
+
+| Review | Question | Judged once, at | So far | Result |
+|---|---|---|---|---|
+| Domestic research model | whether the value list loses more picks than today's domestic research model predicts | 600 graded value picks and 12 weeks | 78 of 600 graded value picks, 2 of 12 weeks; 14 lost, 16.8 predicted | — |
+| European research model | whether the Champions League and Europa League research model prices Asian handicaps worse than the one before it | the first report from 8 Jun 2027, after the last final, with at least 189 matches | 72 graded matches, 2 weeks; log loss -0.0221 against the older model, where below zero is better | — |
+| Goal-margin correction, against none | whether the correction predicts wins by two or more goals worse than no correction | 600 graded matches and 12 weeks, in the report that holds the live correction's own review | 509 of 600 graded matches, 7 of 12 weeks; log loss -0.0031 against no correction, where below zero is better | — |
+| Goals line stand-in | whether picks priced without Pinnacle's 2.5 goals line lose more often than predicted | 200 graded picks and 12 weeks | 27 of 200 graded picks, 3 of 12 weeks; 6 lost, 8.2 predicted | — |
+| Championship | whether the master's Championship picks lose more often than predicted | 200 graded master picks and 12 weeks | 9 of 200 graded master picks, 1 of 12 weeks; 1 lost, 1.5 predicted | — |
+| Lucky_Picks plus lines first | whether plus lines really lose less often than other lines, on the master's picks | 400 graded picks in each line group | 30 of 400 on plus lines and 22 of 400 on other lines; plus lines: 4 lost, 5.8 predicted; other lines: 3 lost, 4.4 predicted | — |
+
+## Prices taken against Pinnacle's closing prices
+
+The price taken divided by Pinnacle's closing price for the same line, minus 1, so Pinnacle's margin cancels. Checked at 300, 600 and 1,200 graded picks with a closing price, never before 3 weeks, and the count starts again on 1 August. The alarm fires at -0.50% or lower when that is also more than 2.85 standard errors below zero. Totals only.
+
+| List | Picks with a closing price | Weeks | Mean so far | Next check | Last check |
+|---|---:|---:|---:|---|---|
+| Value list | 492 | 7 | +0.21% | at 600 picks | quiet at 300: +0.03% over 300 picks and 5 weeks, +0.13 standard errors from zero |
+| Cagey list | 460 | 7 | -0.02% | at 600 picks | quiet at 300: -0.24% over 300 picks and 5 weeks, -0.68 standard errors from zero |
 
 ## Headline: closing-line value first, returns second
 
 | List | View | With a close | Mean CLV | 95% interval | Beat the close | Settled | Return per unit | 95% interval |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| value shortlist | per pick | 497 | -1.7% | -2.0% to -1.4% | 27% | 939 | -0.8% | -5.0% to +3.5% |
-| value shortlist | per fixture (a match's picks averaged) | 325 | -1.6% | -1.9% to -1.3% | 21% | 516 | -0.0% | -4.5% to +4.5% |
-| cagey tier | per pick | 465 | -1.9% | -2.3% to -1.5% | 27% | 770 | +0.7% | -4.2% to +5.6% |
-| cagey tier | per fixture (a match's picks averaged) | 322 | -1.8% | -2.2% to -1.5% | 25% | 476 | +1.8% | -2.8% to +6.5% |
-| master (live) | per pick | 243 | -2.0% | -2.4% to -1.5% | 22% | 330 | +4.4% | -1.4% to +10.1% |
-| master (live) | per fixture (a match's picks averaged) | 243 | -2.0% | -2.4% to -1.5% | 22% | 330 | +4.4% | -1.4% to +10.1% |
+| value shortlist | per pick | 499 | -1.7% | -2.0% to -1.4% | 27% | 941 | -0.7% | -5.0% to +3.6% |
+| value shortlist | per fixture (a match's picks averaged) | 327 | -1.6% | -1.9% to -1.3% | 20% | 518 | +0.1% | -4.4% to +4.6% |
+| cagey tier | per pick | 467 | -1.9% | -2.3% to -1.5% | 27% | 772 | +0.8% | -4.1% to +5.7% |
+| cagey tier | per fixture (a match's picks averaged) | 324 | -1.8% | -2.2% to -1.5% | 25% | 478 | +2.0% | -2.7% to +6.6% |
+| master (live) | per pick | 245 | -2.0% | -2.4% to -1.5% | 22% | 332 | +4.5% | -1.2% to +10.2% |
+| master (live) | per fixture (a match's picks averaged) | 245 | -2.0% | -2.4% to -1.5% | 22% | 332 | +4.5% | -1.2% to +10.2% |
 
-Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices. The headline CLV is clv_report's (the Pinnacle close with the margin removed by the power method). The STOP REVIEW rule and the tables below use this report's own CLV, with the same margin removal, priced from the latest near-kickoff observation after each pick was captured, so the two can still differ slightly.
+Closing-line value (CLV) leads because it is the less noisy measure: it compares the frozen price with the Pinnacle fair close and does not wait for results. Returns come second: with few matches they are mostly luck. Intervals are mean ± 1.96 standard errors, clustered by fixture. Near-kickoff feed quotes are not verified official closing prices. The headline CLV is clv_report's (the Pinnacle close with the margin removed by the power method). The tables below use this report's own CLV, with the same margin removal, priced from the latest near-kickoff observation after each pick was captured, so the two can still differ slightly.
 
-Closing coverage: 116 of 126 graded master and cagey picks kicking off in the 7 days to 2026-12-22 have a Pinnacle close (92%; floor 80%). master: 44 of 50. cagey tier: 72 of 76.
+Closing coverage: 120 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-23 have a Pinnacle close (92%; floor 80%). master: 46 of 52. cagey tier: 74 of 78.
 
 ## Closing-line value scoreboard (report only)
 
-Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. Every table shows both bases: raw (price taken against the raw close) and margin-free (price taken against the close with the margin removed), with Pinnacle's mean AH overround at close for the same picks. Raw CLV = price taken / Pinnacle's raw closing price for the same selection - 1: below zero, the price drifted against the pick after its forecast run (the margin is in both prices). Margin-free CLV = price taken x Pinnacle margin-free close probability - 1 (power method): the margin counts against the pick. AH overround = 1/home + 1/away - 1 on the closing AH pair. Lead time = hours from the pick's forecast run to kickoff. Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 3 weeks. 1288 of 2121 graded picks on the four lists have a real Pinnacle close (61%). 214 of 225 graded picks kicking off in the 7 days to 2026-12-22 have a real Pinnacle close (95%).
+Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. Every table shows both bases: raw (price taken against the raw close) and margin-free (price taken against the close with the margin removed), with Pinnacle's mean AH overround at close for the same picks. Raw CLV = price taken / Pinnacle's raw closing price for the same selection - 1: below zero, the price drifted against the pick after its forecast run (the margin is in both prices). Margin-free CLV = price taken x Pinnacle margin-free close probability - 1 (power method): the margin counts against the pick. AH overround = 1/home + 1/away - 1 on the closing AH pair. Lead time = hours from the pick's forecast run to kickoff. Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 3 weeks. 1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-23 have a real Pinnacle close (95%).
 
 ### Do prices move against the picks after the forecast?
 
 Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with lead time: raw CLV of picks taken 8h+ before kickoff minus those taken <2h before, entirely below zero.
 
-- master: Not clearly: no clear move either way (raw CLV -0.2%, 95% interval -0.7% to +0.2%, 244 picks; the interval spans zero). Lead time: Yes: it grows with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -1.3%, 95% interval -2.7% to -0.5%; 35 and 84 picks).
-- cagey tier: Not clearly: no clear move either way (raw CLV +0.0%, 95% interval -0.5% to +0.5%, 458 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -0.5%, 95% interval -2.0% to +2.5%; 29 and 176 picks; the interval spans zero).
-- research list: Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -0.1% to +0.5%, 490 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: +0.0%, 95% interval -1.6% to +1.9%; 35 and 190 picks; the interval spans zero).
-- Lucky_Picks: Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -1.0% to +0.7%, 78 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: +0.2%, 95% interval -0.3% to +1.0%; 29 and 22 picks; the interval spans zero).
+- master: Not clearly: no clear move either way (raw CLV -0.2%, 95% interval -0.7% to +0.2%, 246 picks; the interval spans zero). Lead time: Yes: it grows with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -1.3%, 95% interval -2.7% to -0.5%; 35 and 84 picks).
+- cagey tier: Not clearly: no clear move either way (raw CLV +0.0%, 95% interval -0.5% to +0.5%, 460 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: -0.5%, 95% interval -2.0% to +2.5%; 29 and 176 picks; the interval spans zero).
+- research list: Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -0.1% to +0.5%, 492 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: +0.0%, 95% interval -1.6% to +1.9%; 35 and 190 picks; the interval spans zero).
+- Lucky_Picks: Not clearly: no clear move either way (raw CLV +0.2%, 95% interval -0.6% to +0.7%, 80 picks; the interval spans zero). Lead time: No clear change with lead time (raw CLV of picks taken 8h+ before kickoff minus those under 2h: +0.2%, 95% interval -0.3% to +1.0%; 29 and 22 picks; the interval spans zero).
 
 ### By list
 
 | List | Graded picks | Fixtures | Weeks | With a close | Close sources | Raw CLV (n) | 95% interval | Margin-free CLV (n) | 95% interval | Pinnacle AH overround at close (n) | Probability change, points (n) | 95% interval | Moved against before kickoff (line history) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| master | 330 | 330 | 6 | 244 (74%) | closing collector 235, closing collector, 1X2 (same settlement) 8, line history 1 | -0.2% (244) | -0.7% to +0.2% | -2.0% (244) | -2.5% to -1.6% | 3.39% (236) | -0.22 (244) | -0.6 to +0.1 | 25 of 52 (48%; 25% to 67%) |
-| cagey tier | 770 | 476 | 7 | 468 (61%) | closing collector 445, closing collector, 1X2 (same settlement) 22, line history 1 | +0.0% (458) | -0.5% to +0.5% | -1.9% (468) | -2.4% to -1.3% | 3.28% (435) | -0.13 (457) | -0.5 to +0.1 | 34 of 79 (43%; 20% to 50%) |
-| research list | 939 | 516 | 7 | 498 (53%) | closing collector 472, closing collector, 1X2 (same settlement) 23, line history 3 | +0.2% (490) | -0.1% to +0.5% | -1.8% (498) | -2.1% to -1.5% | 3.12% (458) | +0.03 (481) | -0.3 to +0.2 | 37 of 83 (45%; 25% to 50%) |
-| Lucky_Picks | 82 | 82 | 3 | 78 (95%) | closing collector 76, closing collector, 1X2 (same settlement) 2 | +0.2% (78) | -1.0% to +0.7% | -1.5% (78) | -3.1% to -0.9% | 3.39% (76) | +0.13 (78) | -0.8 to +0.5 | 19 of 38 (50%; 35% to 67%) |
+| master | 332 | 332 | 6 | 246 (74%) | closing collector 237, closing collector, 1X2 (same settlement) 8, line history 1 | -0.2% (246) | -0.7% to +0.2% | -2.0% (246) | -2.5% to -1.6% | 3.40% (238) | -0.22 (246) | -0.6 to +0.1 | 25 of 54 (46%; 25% to 51%) |
+| cagey tier | 772 | 478 | 7 | 470 (61%) | closing collector 447, closing collector, 1X2 (same settlement) 22, line history 1 | +0.0% (460) | -0.5% to +0.5% | -1.9% (470) | -2.4% to -1.4% | 3.28% (437) | -0.13 (459) | -0.5 to +0.1 | 34 of 81 (42%; 20% to 46%) |
+| research list | 941 | 518 | 7 | 500 (53%) | closing collector 474, closing collector, 1X2 (same settlement) 23, line history 3 | +0.2% (492) | -0.1% to +0.5% | -1.8% (500) | -2.1% to -1.5% | 3.12% (460) | +0.03 (483) | -0.3 to +0.2 | 37 of 85 (44%; 25% to 48%) |
+| Lucky_Picks | 84 | 84 | 3 | 80 (95%) | closing collector 78, closing collector, 1X2 (same settlement) 2 | +0.2% (80) | -0.6% to +0.7% | -1.5% (80) | -2.6% to -0.9% | 3.40% (78) | +0.12 (80) | -0.5 to +0.5 | 19 of 40 (48%; 35% to 61%) |
 
 ### By lead time (hours from the forecast run to kickoff)
 
@@ -53,19 +75,19 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | master | <2h | 103 | 6 | 84 (82%) | +0.2% (84) | -0.6% to +1.0% | -1.5% (84) | -2.3% to -0.7% | 3.39% (80) |
 | master | 2-4h | 90 | 6 | 68 (76%) | -0.4% (68) | -1.2% to +0.2% | -2.2% (68) | -2.9% to -1.6% | 3.34% (66) |
-| master | 4-8h | 73 | 5 | 57 (78%) | +0.0% (57) | -0.5% to +0.6% | -1.7% (57) | -2.3% to -1.0% | 3.50% (55) |
+| master | 4-8h | 75 | 6 | 59 (79%) | +0.0% (59) | -0.5% to +0.6% | -1.7% (59) | -2.3% to -1.1% | 3.52% (57) |
 | master | 8h+ | 64 | 5 | 35 (55%) | -1.1% (35) | -1.8% to -0.4% | -2.9% (35) | -3.5% to -2.2% | 3.31% (35) |
 | cagey tier | <2h | 236 | 7 | 179 (76%) | +0.2% (176) | -0.7% to +1.2% | -1.6% (179) | -2.6% to -0.7% | 3.27% (172) |
 | cagey tier | 2-4h | 235 | 7 | 123 (52%) | -0.3% (122) | -1.0% to +1.4% | -2.2% (123) | -2.8% to -0.5% | 3.32% (117) |
-| cagey tier | 4-8h | 200 | 5 | 134 (67%) | -0.1% (131) | -0.6% to +0.4% | -1.9% (134) | -2.5% to -1.4% | 3.29% (120) |
+| cagey tier | 4-8h | 202 | 6 | 136 (67%) | -0.1% (133) | -0.6% to +0.4% | -1.9% (136) | -2.6% to -1.5% | 3.30% (122) |
 | cagey tier | 8h+ | 99 | 6 | 32 (32%) | -0.2% (29) | -0.9% to +2.0% | -2.0% (32) | -2.6% to +0.0% | 3.13% (26) |
 | research list | <2h | 282 | 7 | 192 (68%) | +0.3% (190) | -0.1% to +0.7% | -1.7% (192) | -2.0% to -1.4% | 3.08% (182) |
 | research list | 2-4h | 273 | 7 | 137 (50%) | -0.1% (136) | -0.8% to +0.8% | -2.0% (137) | -2.8% to -1.1% | 3.22% (128) |
-| research list | 4-8h | 253 | 6 | 131 (52%) | +0.3% (129) | -0.4% to +0.9% | -1.6% (131) | -2.4% to -1.1% | 3.12% (115) |
+| research list | 4-8h | 255 | 7 | 133 (52%) | +0.3% (131) | -0.4% to +0.9% | -1.6% (133) | -2.3% to -1.0% | 3.13% (117) |
 | research list | 8h+ | 131 | 6 | 38 (29%) | +0.3% (35) | -1.0% to +1.7% | -2.0% (38) | -3.1% to -0.5% | 2.94% (33) |
 | Lucky_Picks | <2h | 23 | 3 | 22 (96%) | +0.1% (22) | -4.7% to +0.5% | -1.6% (22) | -7.7% to -1.0% | 3.43% (21) |
 | Lucky_Picks | 2-4h | 17 | 3 | 16 (94%) | +0.4% (16) | -1.4% to +3.4% | -1.4% (16) | -3.3% to +1.7% | 3.47% (16) |
-| Lucky_Picks | 4-8h | 12 | 2 | 11 (92%) | -0.5% (11) | — | -2.1% (11) | — | 3.31% (11) |
+| Lucky_Picks | 4-8h | 14 | 3 | 13 (93%) | -0.4% (13) | -0.5% to +0.1% | -2.0% (13) | -2.1% to -1.8% | 3.40% (13) |
 | Lucky_Picks | 8h+ | 30 | 2 | 29 (97%) | +0.4% (29) | — | -1.2% (29) | — | 3.34% (28) |
 
 ### By league
@@ -80,7 +102,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 | master | UEFA Champions League | 33 | 33 | 2 | 27 (82%) | closing collector 25, closing collector, 1X2 (same settlement) 2 | +0.1% (27) | — | -1.8% (27) | — | 3.56% (25) | -0.09 (27) | — | — |
 | master | UEFA Europa League | 30 | 30 | 2 | 28 (93%) | closing collector 26, closing collector, 1X2 (same settlement) 2 | -0.2% (28) | — | -2.1% (28) | — | 3.94% (26) | -0.28 (28) | — | — |
 | master | Eredivisie | 24 | 24 | 5 | 15 (62%) | closing collector 14, closing collector, 1X2 (same settlement) 1 | +0.4% (15) | -1.5% to +3.3% | -1.6% (15) | -3.4% to +1.1% | 3.76% (14) | +0.12 (15) | -1.1 to +1.9 | 3 of 4 (75%; —) |
-| master | Primeira Liga | 25 | 25 | 5 | 22 (88%) | closing collector 22 | -0.7% (22) | -2.1% to +0.6% | -2.3% (22) | -4.0% to -1.1% | 3.58% (22) | -0.42 (22) | -1.6 to +0.5 | 2 of 5 (40%; 0% to 100%) |
+| master | Primeira Liga | 27 | 27 | 5 | 24 (89%) | closing collector 24 | -0.6% (24) | -1.7% to +0.5% | -2.3% (24) | -3.5% to -1.1% | 3.61% (24) | -0.39 (24) | -1.2 to +0.5 | 2 of 7 (29%; 0% to 33%) |
 | master | Super Lig | 34 | 34 | 5 | 21 (62%) | closing collector 21 | -1.2% (21) | -2.5% to +0.2% | -3.1% (21) | -4.3% to -1.8% | 3.46% (21) | -0.86 (21) | -1.9 to +0.1 | 4 of 9 (44%; —) |
 | master | Championship | 9 | 9 | 1 | 7 (78%) | closing collector 7 | -0.6% (7) | — | -2.2% (7) | — | 3.50% (7) | -0.52 (7) | — | 6 of 7 (86%; —) |
 | cagey tier | Premier League | 116 | 67 | 7 | 60 (52%) | closing collector 55, closing collector, 1X2 (same settlement) 4, line history 1 | +0.8% (56) | +0.2% to +1.2% | -1.0% (60) | -1.6% to -0.6% | 3.02% (56) | +0.34 (60) | -0.1 to +0.7 | 4 of 10 (40%; —) |
@@ -91,7 +113,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 | cagey tier | UEFA Champions League | 43 | 30 | 3 | 34 (79%) | closing collector 32, closing collector, 1X2 (same settlement) 2 | +0.1% (34) | — | -1.9% (34) | — | 3.41% (32) | -0.13 (34) | — | — |
 | cagey tier | UEFA Europa League | 64 | 42 | 3 | 57 (89%) | closing collector 55, closing collector, 1X2 (same settlement) 2 | -0.9% (57) | -4.3% to -0.8% | -3.1% (57) | -6.4% to -3.1% | 3.93% (55) | -0.83 (57) | -3.3 to -0.7 | — |
 | cagey tier | Eredivisie | 72 | 43 | 5 | 41 (57%) | closing collector 35, closing collector, 1X2 (same settlement) 6 | +0.9% (37) | -0.3% to +2.4% | -1.1% (41) | -2.1% to -0.1% | 3.58% (32) | +0.72 (38) | -0.2 to +2.0 | 4 of 8 (50%; —) |
-| cagey tier | Primeira Liga | 53 | 39 | 6 | 37 (70%) | closing collector 37 | -0.9% (37) | -2.1% to +0.4% | -2.7% (37) | -4.1% to -1.4% | 3.44% (37) | -0.50 (37) | -1.3 to +0.3 | 3 of 8 (38%; 0% to 50%) |
+| cagey tier | Primeira Liga | 55 | 41 | 6 | 39 (71%) | closing collector 39 | -0.8% (39) | -1.9% to +0.4% | -2.7% (39) | -3.9% to -1.4% | 3.46% (39) | -0.47 (39) | -1.2 to +0.3 | 3 of 10 (30%; 0% to 40%) |
 | cagey tier | Super Lig | 86 | 49 | 7 | 38 (44%) | closing collector 37, closing collector, 1X2 (same settlement) 1 | -0.6% (37) | -1.9% to +1.1% | -2.5% (38) | -3.8% to -1.0% | 3.38% (35) | -0.85 (36) | -1.9 to +0.2 | 2 of 8 (25%; —) |
 | cagey tier | Championship | 12 | 12 | 1 | 11 (92%) | closing collector 11 | -0.9% (11) | — | -2.5% (11) | — | 3.50% (11) | -0.67 (11) | — | 9 of 11 (82%; —) |
 | research list | Premier League | 130 | 69 | 7 | 66 (51%) | closing collector 62, closing collector, 1X2 (same settlement) 3, line history 1 | +0.6% (63) | +0.2% to +0.9% | -1.3% (66) | -1.6% to -1.0% | 2.88% (61) | +0.20 (64) | +0.0 to +0.4 | 6 of 11 (55%; 44% to 100%) |
@@ -102,7 +124,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 | research list | UEFA Champions League | 64 | 41 | 3 | 49 (77%) | closing collector 43, closing collector, 1X2 (same settlement) 6 | +0.5% (49) | -1.1% to +7.2% | -1.6% (49) | -3.3% to +5.5% | 3.38% (43) | -0.11 (49) | -0.9 to +1.0 | — |
 | research list | UEFA Europa League | 88 | 31 | 3 | 19 (22%) | closing collector 18, closing collector, 1X2 (same settlement) 1 | +0.2% (19) | — | -2.2% (19) | — | 3.87% (18) | -0.10 (19) | — | — |
 | research list | Eredivisie | 90 | 52 | 6 | 47 (52%) | closing collector 43, closing collector, 1X2 (same settlement) 4 | +0.4% (45) | -0.5% to +1.7% | -1.9% (47) | -2.7% to -0.7% | 3.41% (40) | +0.16 (44) | -0.5 to +0.9 | 6 of 9 (67%; —) |
-| research list | Primeira Liga | 60 | 39 | 6 | 36 (60%) | closing collector 36 | -0.2% (36) | -1.3% to +1.1% | -2.2% (36) | -3.3% to -1.1% | 3.36% (36) | -0.06 (36) | -0.8 to +0.7 | 3 of 8 (38%; 0% to 60%) |
+| research list | Primeira Liga | 62 | 41 | 6 | 38 (61%) | closing collector 38 | -0.2% (38) | -1.3% to +0.8% | -2.2% (38) | -3.2% to -1.3% | 3.39% (38) | -0.06 (38) | -0.8 to +0.6 | 3 of 10 (30%; 0% to 60%) |
 | research list | Super Lig | 97 | 52 | 7 | 46 (47%) | closing collector 44, closing collector, 1X2 (same settlement) 1, line history 1 | -0.6% (44) | -1.7% to +0.1% | -2.8% (46) | -3.9% to -2.0% | 3.36% (41) | -0.56 (42) | -1.3 to -0.1 | 3 of 8 (38%; —) |
 | research list | Championship | 12 | 12 | 1 | 12 (100%) | closing collector 12 | -0.3% (12) | — | -2.1% (12) | — | 3.39% (12) | -0.36 (12) | — | 8 of 12 (67%; —) |
 | Lucky_Picks | Premier League | 7 | 7 | 3 | 7 (100%) | closing collector 7 | +0.7% (7) | -1.1% to +1.4% | -1.0% (7) | -2.7% to -0.2% | 3.28% (7) | +0.49 (7) | -0.8 to +0.9 | 2 of 4 (50%; 0% to 100%) |
@@ -113,7 +135,7 @@ Raw basis. Moved against: raw CLV's 95% interval entirely below zero. Grows with
 | Lucky_Picks | UEFA Champions League | 9 | 9 | 1 | 8 (89%) | closing collector 8 | +0.2% (8) | — | -1.4% (8) | — | 3.34% (8) | +0.24 (8) | — | — |
 | Lucky_Picks | UEFA Europa League | 12 | 12 | 1 | 12 (100%) | closing collector 11, closing collector, 1X2 (same settlement) 1 | -0.3% (12) | — | -2.3% (12) | — | 3.97% (11) | -0.51 (12) | — | — |
 | Lucky_Picks | Eredivisie | 4 | 4 | 2 | 3 (75%) | closing collector 2, closing collector, 1X2 (same settlement) 1 | +3.2% (3) | — | +1.5% (3) | — | 3.74% (2) | +2.37 (3) | — | 0 of 1 (0%; —) |
-| Lucky_Picks | Primeira Liga | 8 | 8 | 3 | 8 (100%) | closing collector 8 | -0.7% (8) | -4.7% to +0.5% | -2.5% (8) | -7.7% to -1.1% | 3.74% (8) | -0.43 (8) | -3.5 to +0.5 | 4 of 6 (67%; 33% to 100%) |
+| Lucky_Picks | Primeira Liga | 10 | 10 | 3 | 10 (100%) | closing collector 10 | -0.6% (10) | -1.5% to +0.5% | -2.4% (10) | -3.8% to -1.1% | 3.78% (10) | -0.34 (10) | -1.2 to +0.5 | 4 of 8 (50%; 33% to 100%) |
 | Lucky_Picks | Super Lig | 6 | 6 | 2 | 5 (83%) | closing collector 5 | -0.2% (5) | — | -2.0% (5) | — | 3.41% (5) | -0.01 (5) | — | 2 of 3 (67%; —) |
 | Lucky_Picks | Championship | 6 | 6 | 1 | 5 (83%) | closing collector 5 | -0.8% (5) | — | -2.4% (5) | — | 3.53% (5) | -0.63 (5) | — | 5 of 5 (100%; —) |
 
@@ -124,30 +146,27 @@ Picks without a close, by reason:
 - research list: no Pinnacle close for the line (closing collector: none; line history: line not quoted) (1); no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick) (440)
 - Lucky_Picks: no Pinnacle close for the line (closing collector: none; line history: line not quoted) (2); no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick) (2)
 
-Locked holdouts: master: cagey refit forward holdout 87, forward holdout 108, forward holdout 2 150; cagey tier: cagey refit forward holdout 166, forward holdout 353, forward holdout 2 298; research list: cagey refit forward holdout 173, forward holdout 466, forward holdout 2 309; Lucky_Picks: cagey refit forward holdout 55, forward holdout 2 55. Picks inside a locked holdout are counted in these aggregates only (not in picks.csv); no model or rule decision reads this scoreboard.
+Locked holdouts: master: cagey refit forward holdout 89, forward holdout 108, forward holdout 2 152; cagey tier: cagey refit forward holdout 168, forward holdout 353, forward holdout 2 300; research list: cagey refit forward holdout 175, forward holdout 466, forward holdout 2 311; Lucky_Picks: cagey refit forward holdout 57, forward holdout 2 57. Picks inside a locked holdout are counted in these aggregates only (not in picks.csv); no model or rule decision reads this scoreboard.
 
 ## Recommendation history and placed bets
 
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 3032 captured recommendations; 3009 graded; 521 distinct fixtures.
-cagey: 2495 captured recommendations; 2473 graded; 481 distinct fixtures.
+value: 3032 captured recommendations; 3013 graded; 521 distinct fixtures.
+cagey: 2495 captured recommendations; 2477 graded; 481 distinct fixtures.
 Actual placed bets: NOT_RECORDED
 
-> **STOP REVIEW**: 495 graded picks with mean CLV -1.77% (below zero). Review the policy before relying on further picks.
+Reviewed 2026-12-23T06:34:41.638589+00:00. Frozen v27 picks: 946.
 
-Reviewed 2026-12-22T18:38:05.469944+00:00. Frozen v27 picks: 946.
-
-**Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=495). **Flat-stake profit per bet:** -0.75% ± 4.39% (n=939).
-STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
+**Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=497). **Flat-stake profit per bet:** -0.69% ± 4.38% (n=941).
 
 ## CLV by bookmaker
 
 | group | mean CLV (n) |
 |---|---|
 | 1xBet | -0.50% ± 2.05% (n=26) |
-| Pinnacle | -1.84% ± 0.32% (n=469) |
+| Pinnacle | -1.84% ± 0.32% (n=471) |
 
 ## CLV by odds_band
 
@@ -156,7 +175,7 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 | 1.70-1.90 | -2.43% ± 1.20% (n=67) |
 | 1.90-2.10 | -2.32% ± 1.34% (n=48) |
 | 2.10-2.40 | -10.12% (n=1) |
-| <1.70 | -1.53% ± 0.31% (n=376) |
+| <1.70 | -1.54% ± 0.31% (n=378) |
 | >=2.40 | -5.31% ± 6.49% (n=3) |
 
 ## CLV by reference_type
@@ -164,7 +183,7 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 | group | mean CLV (n) |
 |---|---|
 |  | -3.19% ± 0.71% (n=13) |
-| a | -1.76% ± 0.35% (n=445) |
+| a | -1.76% ± 0.35% (n=447) |
 | b | -1.41% ± 0.81% (n=37) |
 | c-cagey | n/a (0) |
 
@@ -173,35 +192,35 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 | group | mean CLV (n) |
 |---|---|
 |  | -2.80% ± 0.72% (n=17) |
-| favourite | -1.49% ± 0.46% (n=265) |
-| underdog | -2.04% ± 0.47% (n=213) |
+| favourite | -1.50% ± 0.46% (n=266) |
+| underdog | -2.03% ± 0.47% (n=214) |
 
 ## CLV by balanced
 
 | group | mean CLV (n) |
 |---|---|
-| no | -1.67% ± 0.38% (n=371) |
+| no | -1.67% ± 0.38% (n=373) |
 | yes | -2.08% ± 0.56% (n=124) |
 
 ## CLV by low_total
 
 | group | mean CLV (n) |
 |---|---|
-| no | -1.78% ± 0.33% (n=469) |
+| no | -1.78% ± 0.33% (n=471) |
 | yes | -1.70% ± 1.48% (n=26) |
 
 ## CLV by high_draw
 
 | group | mean CLV (n) |
 |---|---|
-| no | -1.72% ± 0.36% (n=398) |
+| no | -1.72% ± 0.36% (n=400) |
 | yes | -1.98% ± 0.67% (n=97) |
 
 ## CLV by even_odds
 
 | group | mean CLV (n) |
 |---|---|
-| no | -1.75% ± 0.34% (n=459) |
+| no | -1.75% ± 0.34% (n=461) |
 | yes | -2.02% ± 0.91% (n=36) |
 
 ## CLV by tagged
@@ -209,7 +228,7 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 | group | mean CLV (n) |
 |---|---|
 | any tag | -2.04% ± 0.52% (n=159) |
-| no tag | -1.65% ± 0.40% (n=336) |
+| no tag | -1.65% ± 0.40% (n=338) |
 
 ## CLV by cagey_quintile
 
@@ -218,15 +237,15 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 | Q1 cagiest | -2.04% ± 0.71% (n=90) |
 | Q2 | -1.85% ± 0.62% (n=71) |
 | Q3 | -2.07% ± 0.67% (n=94) |
-| Q4 | -1.42% ± 0.78% (n=89) |
-| Q5 most open | -1.30% ± 0.84% (n=89) |
+| Q4 | -1.42% ± 0.77% (n=90) |
+| Q5 most open | -1.30% ± 0.83% (n=90) |
 | n/a | -2.03% ± 1.13% (n=62) |
 
 ## CLV by value_market_group
 
 | group | mean CLV (n) |
 |---|---|
-| asian_handicap | -1.79% ± 0.38% (n=315) |
+| asian_handicap | -1.79% ± 0.38% (n=317) |
 | double_chance | -3.02% ± 0.70% (n=23) |
 | match_winner | -1.78% ± 0.66% (n=147) |
 | n/a | +5.47% ± 3.69% (n=5) |
@@ -234,21 +253,21 @@ STOP REVIEW rule: >= 100 graded picks with mean CLV < 0.
 
 ## Master shortlist: the previous master (the only master list since 28 Nov 2026)
 
-Frozen picks: 333; CLV -1.96% ± 0.42% (n=243); realised profit per bet +4.38% ± 5.75% (n=330). Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list runs, so nothing is compared with it (Paul, 28 Nov 2026).
+Frozen picks: 333; CLV -1.96% ± 0.41% (n=245); realised profit per bet +4.53% ± 5.72% (n=332). Picks since 14 Nov 2026 under rule master-new-fill-rule-v4: live, then in shadow beside the strong-team master (23-28 Nov 2026), and live alone since; no shadow list runs, so nothing is compared with it (Paul, 28 Nov 2026).
 
 By tier:
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | fill | -1.47% ± 0.91% (n=63) | +6.72% ± 14.64% (n=84) |
-| safe | -2.14% ± 0.46% (n=180) | +3.58% ± 5.90% (n=246) |
+| safe | -2.13% ± 0.46% (n=182) | +3.78% ± 5.86% (n=248) |
 
 By labels:
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-|  | -2.04% ± 0.53% (n=109) | +1.18% ± 7.98% (n=159) |
-| both agree | -1.66% ± 1.13% (n=27) | +22.57% ± 11.01% (n=36) |
+|  | -2.04% ± 0.53% (n=110) | +1.33% ± 7.93% (n=160) |
+| both agree | -1.66% ± 1.09% (n=28) | +22.85% ± 10.72% (n=37) |
 | one view missing | -1.43% ± 1.21% (n=19) | +2.58% ± 24.26% (n=31) |
 | one view missing; unvalidated view | -0.81% ± 4.94% (n=3) | +15.95% ± 57.77% (n=5) |
 | research strongly disagrees | -3.77% ± 2.63% (n=2) | +20.41% ± 0.08% (n=2) |
@@ -262,18 +281,18 @@ Each run's six Lucky_Picks, graded as the master, from runs since 2026-12-09, ea
 
 | list | settled picks | no-loss rate | win rate | flat-stake return per bet (n) | mean CLV (n) |
 |---|---|---|---|---|---|
-| Lucky_Picks | 82 | 84.1% | 70.7% | +5.94% ± 10.43% (n=82) | -1.49% ± 0.59% (n=78) |
-| master, same runs | 120 | 83.3% | 70.8% | +6.04% ± 8.95% (n=120) | -1.54% ± 0.51% (n=112) |
+| Lucky_Picks | 84 | 84.5% | 71.4% | +6.48% ± 10.21% (n=84) | -1.50% ± 0.58% (n=80) |
+| master, same runs | 122 | 83.6% | 71.3% | +6.41% ± 8.82% (n=122) | -1.55% ± 0.50% (n=114) |
 
 ### Lucky multibet (lucky-picks-v7, since 17 Dec 2026; report only)
 
 Each set's frozen picks as one 1-unit multibet at the recorded Pinnacle prices, beside 1 unit on each pick. Combined odds count a refunded leg at 1.00; a half-won leg pays half its price, a half-lost leg halves the multibet, a lost leg loses it.
 
-**Lucky multibet: 3 of 4 settled sets without a losing leg; +6.09 units at 1 unit per multibet (+152.3% per unit staked). The same 24 picks as singles: +4.09 units (+17.0% per unit staked). 1 more not settled. 3 sets will never settle (replaced by a newer set before the lock, or a pick archived too late).**
+**Lucky multibet: 4 of 5 settled sets without a losing leg; +6.75 units at 1 unit per multibet (+135.0% per unit staked). The same 26 picks as singles: +4.66 units (+17.9% per unit staked). 3 sets will never settle (replaced by a newer set before the lock, or a pick archived too late).**
 
 | set (first run, UTC) | picks | no losing leg | combined odds | multibet return | singles return | multibet running | singles running |
 |---|---|---|---|---|---|---|---|
-| 2026-12-22 11:37 | 2 | waiting for results (0 graded) | — | — | — | +6.09 | +4.09 |
+| 2026-12-22 11:37 | 2 | yes | 1.66 | +0.66 | +0.58 | +6.75 | +4.66 |
 | 2026-12-21 08:47 | 3 | yes | 2.89 | +1.89 | +1.27 | +6.09 | +4.09 |
 | 2026-12-20 12:51 | 9 | yes | 4.46 | +3.46 | +1.71 | +4.20 | +2.81 |
 | 2026-12-20 11:00 | 9 | replaced by a newer set before its lock (9 graded) | — | — | — | +0.75 | +1.10 |
@@ -286,11 +305,11 @@ Each set's frozen picks as one 1-unit multibet at the recorded Pinnacle prices, 
 
 Each set's picks dealt at random into trebles (a short set's last bet a double or a single), 1 unit per bet at the recorded Pinnacle prices, settled like the multibet above.
 
-**Lucky trebles: 4 of 4 settled bets without a losing leg; +3.99 units at 1 unit per bet (+99.8% per unit staked). 1 more not settled. 6 bets will never settle (replaced by a newer set before the lock, or a pick archived too late).**
+**Lucky trebles: 5 of 5 settled bets without a losing leg; +4.65 units at 1 unit per bet (+93.0% per unit staked). 6 bets will never settle (replaced by a newer set before the lock, or a pick archived too late).**
 
 | set (first run, UTC) | bet | legs | no losing leg | combined odds | return | running |
 |---|---|---|---|---|---|---|
-| 2026-12-22 11:37 | 1 | 2 | waiting for results (0 graded) | — | — | +3.99 |
+| 2026-12-22 11:37 | 1 | 2 | yes | 1.66 | +0.66 | +4.65 |
 | 2026-12-21 08:47 | 1 | 3 | yes | 2.89 | +1.89 | +3.99 |
 | 2026-12-20 12:51 | 3 | 3 | yes | 1.62 | +0.62 | +2.10 |
 | 2026-12-20 12:51 | 2 | 3 | yes | 1.21 | +0.21 | +1.48 |
@@ -304,40 +323,40 @@ Each set's picks dealt at random into trebles (a short set's last bet a double o
 
 ### Lucky_Picks by tier (lucky-picks-v4, lucky-picks-v5, lucky-picks-v6, lucky-picks-v7, lucky-picks-v8, lucky-picks-v9, lucky-picks-v10, lucky-picks-v11, lucky-picks-v12, lucky-picks-v13, since 15 Dec 2026; report only)
 
-A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed). 17 graded "both agree" and 6 graded "cagey-backed" picks (review at 150 each).
+A test of whether picks both views back do better. "both agree": from the cagey tier, with the research model close to it on the same line and the research list not on the other team; "cagey-backed": the other cagey-tier picks; "research fill": the rest. Predicted is the market no-loss each pick was scored by; return is flat stake at the recorded Pinnacle price; closing-line value is the CLV scoreboard's (raw: against the raw Pinnacle close; margin-free: against the close with its margin removed).
 
 | picks | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
-| both agree | 19 | 17 | 100.0% | 81.3% (+18.7) | +21.3% | +0.4%, n=16 | -1.1%, n=16 |
+| both agree | 19 | 19 | 100.0% | 81.1% (+18.9) | +22.1% | +0.4%, n=18 | -1.2%, n=18 |
 | cagey-backed | 6 | 6 | 83.3% | 80.5% (+2.9) | +4.5% | -1.0%, n=5 | -2.9%, n=5 |
 | research fill | 0 | 0 | — | — | — | — | — |
 | master's other picks | 21 | 21 | 81.0% | 80.7% (+0.3) | -3.8% | -1.0%, n=18 | -2.7%, n=18 |
 
 ### Lucky_Picks by line group and draw group (lucky-picks-v6, since 16 Dec 2026; report only)
 
-The Lucky tables hold picks drawn in this order only (one set per betting round since 17 Dec 2026), with the same figures as the tier table. The master's Asian handicap picks are not chosen by line group, so those from runs since the change decide when the review is due; the second master table includes the picks the rule was chosen on and never triggers it (intervals: whole kickoff weeks resampled). "plus": the backed team's Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill". The master has 29 graded plus-line and 21 graded other-line picks from runs since 16 Dec 2026 (review at 150 in each group).
+The Lucky tables hold picks drawn in this order only (one set per betting round since 17 Dec 2026), with the same figures as the tier table. The master's Asian handicap picks are not chosen by line group, so those from runs since the change are judged once, in "One-time reviews" above; the second master table includes the picks the rule was chosen on and never counts towards it (intervals: whole kickoff weeks resampled). "plus": the backed team's Asian handicap line is +0.25 or above; "other": AH 0 and minus lines. Draw groups are in the order they are drawn from: Tier 1 is "both agree", 2 "cagey-backed", 3 "research fill".
 
 | Lucky line group | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
-| plus | 21 | 20 | 95.0% | 81.8% (+13.2) | +13.3% | -0.1%, n=18 | -1.6%, n=18 |
-| other | 4 | 3 | 100.0% | 76.1% (+23.9) | +41.3% | +1.3%, n=3 | -0.8%, n=3 |
+| plus | 21 | 21 | 95.2% | 81.6% (+13.7) | +14.2% | -0.1%, n=19 | -1.6%, n=19 |
+| other | 4 | 4 | 100.0% | 77.9% (+22.1) | +37.1% | +1.0%, n=4 | -1.1%, n=4 |
 
 | master's picks since 2026-12-16 | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) | raw CLV (95% interval) |
 |---|---|---|---|---|---|---|
-| plus | 30 | 29 | 86.2% | 80.8% (+5.4) | +4.4% | -0.5%, n=27 |
-| other | 22 | 21 | 85.7% | 79.7% (+6.0) | +8.7% | +0.3%, n=18 |
+| plus | 30 | 30 | 86.7% | 80.7% (+6.0) | +5.3% | -0.5%, n=28 |
+| other | 22 | 22 | 86.4% | 79.8% (+6.5) | +9.4% | +0.3%, n=19 |
 
 | master's picks, all history (includes the picks the rule was chosen on) | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) | raw CLV (95% interval) |
 |---|---|---|---|---|---|---|
-| plus | 165 | 163 | 86.5% (80.6 to 91.7) | 78.9% (+7.6) | +9.4% (+1.6 to +18.7) | -0.2% (-0.6 to +0.1), n=126 |
-| other | 109 | 108 | 78.7% (68.4 to 82.7) | 78.8% (-0.1) | -1.5% (-9.5 to +3.2) | -0.4% (-1.9 to +0.6), n=77 |
+| plus | 165 | 164 | 86.6% (81.0 to 91.7) | 78.9% (+7.7) | +9.6% (+1.9 to +18.8) | -0.2% (-0.6 to +0.1), n=127 |
+| other | 109 | 109 | 78.9% (68.8 to 83.3) | 78.8% (+0.1) | -1.3% (-9.1 to +3.9) | -0.4% (-1.8 to +0.6), n=78 |
 
 | Lucky draw group | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
-| Research-backed | 2 | 1 | 100.0% | 79.4% (+20.6) | +0.0% | -0.1%, n=1 | -1.7%, n=1 |
+| Research-backed | 2 | 2 | 100.0% | 78.3% (+21.7) | +16.6% | +0.0%, n=2 | -1.7%, n=2 |
 | Tier 1 plus | 14 | 14 | 100.0% | 82.2% (+17.8) | +19.9% | +0.1%, n=13 | -1.4%, n=13 |
 | Tier 2 plus | 4 | 4 | 75.0% | 82.8% (-7.8) | -14.2% | -0.9%, n=3 | -2.6%, n=3 |
-| Tier 1 other | 1 | 0 | — | — | — | — | — |
+| Tier 1 other | 1 | 1 | 100.0% | 83.0% (+17.0) | +24.6% | -0.0%, n=1 | -1.9%, n=1 |
 | Tier 2 other | 2 | 2 | 100.0% | 75.9% (+24.1) | +41.8% | -1.0%, n=2 | -3.3%, n=2 |
 | Tier 3 plus | 0 | 0 | — | — | — | — | — |
 | Tier 3 other | 0 | 0 | — | — | — | — | — |
@@ -368,94 +387,94 @@ Whether preferring home picks helps: graded Asian handicap picks by the side the
 
 | master's picks under the home preference | picks | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) |
 |---|---|---|---|---|---|
-| home | 20 | 19 | 78.9% | 80.8% (-1.9) | -2.6% |
-| away | 21 | 20 | 100.0% | 81.0% (+19.0) | +18.6% |
+| home | 20 | 20 | 80.0% | 81.0% (-1.0) | -1.2% |
+| away | 21 | 21 | 100.0% | 80.8% (+19.2) | +19.3% |
 | home plus lines | 6 | 6 | 83.3% | 82.5% (+0.8) | +2.5% |
-| away plus lines | 17 | 16 | 100.0% | 81.3% (+18.7) | +16.8% |
+| away plus lines | 17 | 17 | 100.0% | 81.1% (+18.9) | +17.8% |
 
-Home minus away: no-loss rate -21.1 points (no interval under three kickoff weeks), return per bet -21.2% of stake (no interval under three kickoff weeks).
+Home minus away: no-loss rate -20.0 points (no interval under three kickoff weeks), return per bet -20.5% of stake (no interval under three kickoff weeks).
 
 | master's picks, all history | picks | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) |
 |---|---|---|---|---|---|
-| home | 143 | 142 | 79.6% (70.3 to 87.3) | 78.3% (+1.3) | +0.7% (-9.5 to +11.0) |
-| away | 131 | 129 | 87.6% (83.6 to 89.9) | 79.5% (+8.1) | +9.9% (+6.8 to +12.3) |
+| home | 143 | 143 | 79.7% (70.8 to 87.5) | 78.3% (+1.4) | +0.8% (-9.2 to +11.1) |
+| away | 131 | 130 | 87.7% (83.7 to 90.1) | 79.5% (+8.2) | +10.1% (+7.0 to +12.9) |
 | home plus lines | 68 | 68 | 82.4% (73.4 to 92.1) | 78.1% (+4.2) | +3.9% (-9.2 to +18.8) |
-| away plus lines | 97 | 95 | 89.5% (82.8 to 92.6) | 79.5% (+10.0) | +13.4% (+7.0 to +18.7) |
+| away plus lines | 97 | 96 | 89.6% (83.3 to 92.9) | 79.4% (+10.1) | +13.6% (+7.4 to +19.1) |
 
-Home minus away: no-loss rate -8.0 points (95% interval -15.8 to +0.2), return per bet -9.2% of stake (95% interval -19.9 to +1.1).
+Home minus away: no-loss rate -8.0 points (95% interval -15.5 to +0.2), return per bet -9.2% of stake (95% interval -19.7 to +1.1).
 
 | Lucky's picks, all history | picks | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) |
 |---|---|---|---|---|---|
-| home | 33 | 32 | 84.4% (80.8 to 100.0) | 81.1% (+3.3) | +6.3% (+1.0 to +45.7) |
-| away | 38 | 37 | 91.9% (90.5 to 100.0) | 80.7% (+11.2) | +11.4% (+9.4 to +40.8) |
+| home | 33 | 33 | 84.8% (80.8 to 100.0) | 81.2% (+3.7) | +6.9% (+1.0 to +35.1) |
+| away | 38 | 38 | 92.1% (90.5 to 100.0) | 80.6% (+11.5) | +12.0% (+9.4 to +38.3) |
 | home plus lines | 20 | 20 | 85.0% | 81.4% (+3.6) | +4.3% |
-| away plus lines | 29 | 28 | 96.4% (94.4 to 100.0) | 81.2% (+15.2) | +17.7% (+13.0 to +43.7) |
+| away plus lines | 29 | 29 | 96.6% (94.4 to 100.0) | 81.1% (+15.5) | +18.2% (+13.0 to +38.4) |
 
-Home minus away: no-loss rate -7.5 points (95% interval -12.3 to +9.5), return per bet -5.1% of stake (95% interval -12.9 to +17.4).
+Home minus away: no-loss rate -7.3 points (95% interval -12.1 to +9.5), return per bet -5.1% of stake (95% interval -13.2 to +16.8).
 
 ### No-loss calibration (since 20 Dec 2026; report only)
 
-How well the no-loss ratings match the results on graded Asian handicap picks. "market" is the no-loss the master ranks by and Lucky_Picks scores by; "research" the research no-loss, overall and by the model that priced it. Hit rate: won, half won or refunded. Gap: hit rate minus predicted (positive means the rating was too low). Ranking: the chance that a pick which avoided a loss was rated above one that lost; 0.5 means the rating does not tell them apart; its interval resamples whole kickoff weeks, from 4 weeks. A2's research rating has 116 graded offers; a review is due at 150.
+How well the no-loss ratings match the results on graded Asian handicap picks. "market" is the no-loss the master ranks by and Lucky_Picks scores by; "research" the research no-loss, overall and by the model that priced it. Hit rate: won, half won or refunded. Gap: hit rate minus predicted (positive means the rating was too low). Ranking: the chance that a pick which avoided a loss was rated above one that lost; 0.5 means the rating does not tell them apart; its interval resamples whole kickoff weeks, from 4 weeks.
 
 **all three lists (one row per match and line)**
 
 | rating | graded | predicted no-loss | no-loss hit rate (95% interval) | gap, points | ranking (95% interval) |
 |---|---|---|---|---|---|
-| market | 838 | 75.6% | 78.5% (75.6 to 81.2) | +3.0 | 0.64 (0.60 to 0.68) |
-| research | 475 | 76.7% | 79.8% (75.9 to 83.2) | +3.1 | 0.53 (0.45 to 0.65) |
-| research, A2 | 116 | 76.7% | 82.8% (74.9 to 88.6) | +6.1 | 0.72 |
+| market | 840 | 75.6% | 78.6% (75.7 to 81.2) | +3.0 | 0.64 (0.61 to 0.69) |
+| research | 477 | 76.7% | 79.9% (76.0 to 83.2) | +3.2 | 0.53 (0.45 to 0.65) |
+| research, A2 | 118 | 76.7% | 83.1% (75.3 to 88.8) | +6.3 | 0.72 |
 | research, C6S2 | 103 | 78.2% | 78.6% (69.8 to 85.5) | +0.4 | 0.50 |
 | research, other | 256 | 76.0% | 78.9% (73.5 to 83.5) | +2.9 | 0.49 (0.41 to 0.54) |
 
 | rating band | under 0.70 | 0.70-0.75 | 0.75-0.80 | 0.80-0.85 | 0.85 and over |
 |---|---|---|---|---|---|
-| market | 62.6% of 139 | 74.2% of 186 | 82.3% of 283 | 85.8% of 211 | 100.0% of 19 |
-| research | 76.2% of 84 | 79.7% of 79 | 81.6% of 136 | 80.5% of 113 | 79.4% of 63 |
+| market | 62.6% of 139 | 74.2% of 186 | 82.4% of 284 | 85.8% of 212 | 100.0% of 19 |
+| research | 76.2% of 84 | 79.7% of 79 | 81.8% of 137 | 80.7% of 114 | 79.4% of 63 |
 
 **master**
 
 | rating | graded | predicted no-loss | no-loss hit rate (95% interval) | gap, points | ranking (95% interval) |
 |---|---|---|---|---|---|
-| market | 271 | 78.9% | 83.4% (78.5 to 87.4) | +4.5 | 0.53 (0.37 to 0.67) |
-| research | 271 | 77.1% | 83.4% (78.5 to 87.4) | +6.3 | 0.53 (0.40 to 0.68) |
-| research, A2 | 50 | 75.7% | 86.0% (73.8 to 93.0) | +10.3 | 0.83 |
+| market | 273 | 78.9% | 83.5% (78.7 to 87.4) | +4.6 | 0.53 (0.38 to 0.67) |
+| research | 273 | 77.1% | 83.5% (78.7 to 87.4) | +6.4 | 0.53 (0.40 to 0.68) |
+| research, A2 | 52 | 75.8% | 86.5% (74.7 to 93.3) | +10.7 | 0.84 |
 | research, C6S2 | 34 | 78.1% | 88.2% (73.4 to 95.3) | +10.1 | 0.88 |
 | research, other | 187 | 77.3% | 81.8% (75.7 to 86.7) | +4.5 | 0.45 (0.31 to 0.53) |
 
 | rating band | under 0.70 | 0.70-0.75 | 0.75-0.80 | 0.80-0.85 | 0.85 and over |
 |---|---|---|---|---|---|
-| market | 58.3% of 12 | 88.5% of 26 | 83.7% of 92 | 83.5% of 133 | 100.0% of 8 |
-| research | 73.9% of 46 | 86.7% of 45 | 89.7% of 68 | 81.4% of 70 | 83.3% of 42 |
+| market | 58.3% of 12 | 88.5% of 26 | 83.9% of 93 | 83.6% of 134 | 100.0% of 8 |
+| research | 73.9% of 46 | 86.7% of 45 | 89.9% of 69 | 81.7% of 71 | 83.3% of 42 |
 
 **cagey tier**
 
 | rating | graded | predicted no-loss | no-loss hit rate (95% interval) | gap, points | ranking (95% interval) |
 |---|---|---|---|---|---|
-| market | 476 | 77.9% | 81.7% (78.0 to 84.9) | +3.8 | 0.60 (0.56 to 0.63) |
-| research | 397 | 76.0% | 80.6% (76.4 to 84.2) | +4.7 | 0.53 (0.46 to 0.63) |
-| research, A2 | 76 | 77.3% | 84.2% (74.4 to 90.7) | +6.9 | 0.68 |
+| market | 478 | 77.9% | 81.8% (78.1 to 85.0) | +3.9 | 0.60 (0.56 to 0.63) |
+| research | 399 | 76.0% | 80.7% (76.5 to 84.3) | +4.7 | 0.53 (0.47 to 0.63) |
+| research, A2 | 78 | 77.4% | 84.6% (75.0 to 91.0) | +7.2 | 0.69 |
 | research, C6S2 | 72 | 77.6% | 79.2% (68.4 to 86.9) | +1.5 | 0.51 |
 | research, other | 249 | 75.1% | 79.9% (74.5 to 84.4) | +4.9 | 0.51 (0.43 to 0.54) |
 
 | rating band | under 0.70 | 0.70-0.75 | 0.75-0.80 | 0.80-0.85 | 0.85 and over |
 |---|---|---|---|---|---|
-| market | 66.7% of 21 | 76.3% of 97 | 82.3% of 186 | 84.6% of 156 | 100.0% of 16 |
-| research | 76.1% of 92 | 83.1% of 59 | 80.4% of 92 | 85.6% of 97 | 77.2% of 57 |
+| market | 66.7% of 21 | 76.3% of 97 | 82.4% of 187 | 84.7% of 157 | 100.0% of 16 |
+| research | 76.1% of 92 | 83.1% of 59 | 80.4% of 92 | 85.9% of 99 | 77.2% of 57 |
 
 **research list**
 
 | rating | graded | predicted no-loss | no-loss hit rate (95% interval) | gap, points | ranking (95% interval) |
 |---|---|---|---|---|---|
-| market | 466 | 73.3% | 75.8% (71.7 to 79.4) | +2.4 | 0.65 (0.60 to 0.72) |
-| research | 175 | 79.9% | 77.7% (71.0 to 83.2) | -2.2 | 0.57 |
-| research, A2 | 76 | 78.5% | 81.6% (71.4 to 88.7) | +3.1 | 0.75 |
+| market | 468 | 73.4% | 75.9% (71.8 to 79.5) | +2.5 | 0.65 (0.60 to 0.72) |
+| research | 177 | 79.9% | 78.0% (71.3 to 83.4) | -2.0 | 0.57 |
+| research, A2 | 78 | 78.5% | 82.1% (72.1 to 89.0) | +3.6 | 0.75 |
 | research, C6S2 | 72 | 80.6% | 75.0% (63.9 to 83.6) | -5.6 | 0.55 |
 | research, other | 27 | 82.2% | 74.1% (55.3 to 86.8) | -8.1 | 0.46 |
 
 | rating band | under 0.70 | 0.70-0.75 | 0.75-0.80 | 0.80-0.85 | 0.85 and over |
 |---|---|---|---|---|---|
-| market | 63.6% of 129 | 71.7% of 113 | 82.5% of 137 | 87.7% of 81 | 100.0% of 6 |
-| research | — | 76.0% of 25 | 74.0% of 73 | 80.4% of 46 | 83.9% of 31 |
+| market | 63.6% of 129 | 71.7% of 113 | 82.6% of 138 | 87.8% of 82 | 100.0% of 6 |
+| research | — | 76.0% of 25 | 74.3% of 74 | 80.9% of 47 | 83.9% of 31 |
 
 ## Picks still ungraded 48 hours after kickoff (since 20 Dec 2026; report only)
 
@@ -465,22 +484,22 @@ Postponed and moved matches are named from the FotMob collector's stored fixture
 
 | kickoff (UTC) | league | match | lists | days left in result window | why |
 |---|---|---|---|---|---|
-| 2026-11-07 15:30 | Primeira Liga | Nacional v Académico de Viseu | cagey tier, research list | 15 | played 2026-11-08 15:30 UTC; the pick under that kickoff is graded |
-| 2026-11-08 15:30 | Primeira Liga | Estoril v CS Maritimo | cagey tier, research list | 16 | postponed, now 2027-01-04 20:15 UTC (FotMob); not played yet |
-| 2026-12-06 15:45 | Eredivisie | ADO Den Haag v Excelsior | master, cagey tier, research list | 44 | postponed (FotMob), no new date |
+| 2026-11-07 15:30 | Primeira Liga | Nacional v Académico de Viseu | cagey tier, research list | 14 | played 2026-11-08 15:30 UTC; the pick under that kickoff is graded |
+| 2026-11-08 15:30 | Primeira Liga | Estoril v CS Maritimo | cagey tier, research list | 15 | postponed, now 2027-01-04 20:15 UTC (FotMob); not played yet |
+| 2026-12-06 15:45 | Eredivisie | ADO Den Haag v Excelsior | master, cagey tier, research list | 43 | postponed (FotMob), no new date |
 
 ## Championship (included since 14 Dec 2026; report only)
 
-The Championship joined the lists on the same terms as every domestic league after failing its own gate (a direct release). Graded picks beside every other league combined; predicted is the no-loss each list chose its picks by, return is flat stake at the recorded Pinnacle price. 9 graded Championship master picks (review at 50): whether the league stays in the lists is Paul's decision; nothing switches automatically.
+The Championship joined the lists on the same terms as every domestic league after failing its own gate (a direct release). Graded picks beside every other league combined; predicted is the no-loss each list chose its picks by, return is flat stake at the recorded Pinnacle price. Whether the league stays is judged once, in "One-time reviews" above.
 
 | list | leagues | graded picks | no-loss hit rate | predicted no-loss | gap (points) | return per bet |
 |---|---|---|---|---|---|---|
 | cagey tier | Championship | 12 | 83.3% | 81.9% | +1.5 | -0.015 |
-| cagey tier | other leagues | 758 | 75.1% | 72.4% | +2.6 | +0.007 |
+| cagey tier | other leagues | 760 | 75.1% | 72.4% | +2.7 | +0.008 |
 | research list | Championship | 12 | 91.7% | 79.9% | +11.8 | +0.163 |
-| research list | other leagues | 927 | 69.7% | 70.5% | -0.8 | -0.010 |
+| research list | other leagues | 929 | 69.8% | 70.5% | -0.8 | -0.009 |
 | master | Championship | 9 | 88.9% | 83.3% | +5.6 | +0.042 |
-| master | other leagues | 321 | 80.7% | 76.6% | +4.1 | +0.044 |
+| master | other leagues | 323 | 80.8% | 76.6% | +4.2 | +0.045 |
 
 ## Master research fills under the floor (since 15 Dec 2026; report only)
 
@@ -489,7 +508,7 @@ Research may fill a master slot only when the market no-loss on that line is at 
 | source | picks | graded | no-loss hit rate | predicted, market (gap) | predicted, research (gap) | return per bet |
 |---|---|---|---|---|---|---|
 | research fills | 2 | 2 | 100.0% | 83.5% (+16.5) | 80.9% (+19.1) | +0.232 |
-| cagey picks | 50 | 48 | 85.4% | 80.2% (+5.2) | — | +0.055 |
+| cagey picks | 50 | 50 | 86.0% | 80.2% (+5.8) | — | +0.064 |
 
 ## Picks whose price drifted 0.5+ points against the bet, beside the rest (since 22 Dec 2026; report only)
 
@@ -498,10 +517,10 @@ The master and Lucky_Picks no longer skip a pick because its price moved against
 | list | picks | count | graded | waiting | lost | no-loss hit rate | predicted (gap) | return per bet |
 |---|---|---|---|---|---|---|---|---|
 | master | drifted against | 0 | 0 | 0 | 0 | — | — (—) | — |
-| master | the rest | 2 | 0 | 2 | 0 | — | — (—) | — |
+| master | the rest | 2 | 2 | 0 | 0 | 100.0% | 80.1% (+19.9) | +0.289 |
 | master | no recorded move | 0 | 0 | 0 | 0 | — | — (—) | — |
 | Lucky_Picks | drifted against | 0 | 0 | 0 | 0 | — | — (—) | — |
-| Lucky_Picks | the rest | 2 | 0 | 2 | 0 | — | — (—) | — |
+| Lucky_Picks | the rest | 2 | 2 | 0 | 0 | 100.0% | 80.1% (+19.9) | +0.289 |
 | Lucky_Picks | no recorded move | 0 | 0 | 0 | 0 | — | — (—) | — |
 
 ## Master picks skipped for price drift (runs of 19-22 Dec 2026; report only)
@@ -522,22 +541,9 @@ Offers the master withdrew because the research view rated the line at least mas
 | picks | count | graded | waiting | no-loss hit rate | predicted (gap) | return per bet |
 |---|---|---|---|---|---|---|
 | match level: skipped matches | 1 | 1 | 0 | 100.0% | 82.2% (+17.8) | +0.258 |
-| match level: master picks | 23 | 21 | 2 | 85.7% | 78.7% (+7.0) | +0.065 |
+| match level: master picks | 23 | 23 | 0 | 87.0% | 78.8% (+8.1) | +0.085 |
 | offer level: skipped offers | 1 | 1 | 0 | 100.0% | 82.2% (+17.8) | +0.258 |
-| offer level: master picks | 23 | 21 | 2 | 85.7% | 78.7% (+7.0) | +0.065 |
-
-## Research shortlist: no-loss rule against v3 replayed on the same runs
-
-Rule local-research-no-loss-120-200-v1, live from Phase 12 step A4 until 20 Dec 2026; v3 (local-research-profit-120-200-dc12-v3) rebuilt from each run's frozen inputs. After at least 150 graded fixtures across at least 3 kickoff weeks, SWITCH BACK RECOMMENDED when the no-loss rule's no-loss rate minus v3's (v3 replayed on the same runs) has a week-resampled 95% interval entirely below zero. Nothing switches automatically; switching back is setting cagey_correction_config.json value_rule to local-research-profit-120-200-dc12-v3.
-
-Status: **stopped on 20 Dec 2026 (the value list moved to the rule local-research-no-loss-120-150-v2, so no new run counts); last figures: 170 of 150 graded fixtures, 2 of 3 weeks**. Runs: {'runs': 33}.
-
-| list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
-|---|---|---|---|---|---|---|---|
-| no-loss rule (live until 20 Dec 2026) | 218 | 170 | 2 | 72.5% | 59.2% | -2.9% | 1.460 |
-| v3 (replayed) | 218 | 170 | 2 | 68.8% | 68.3% | -4.1% | 1.483 |
-
-Live minus v3, points (week-resampled 95%): no-loss rate +3.7 (+1.2 to +5.1); strict win rate -9.2 (-14.6 to -5.9); return per bet +1.2 (-2.7 to +3.5).
+| offer level: master picks | 23 | 23 | 0 | 87.0% | 78.8% (+8.1) | +0.085 |
 
 ## Research model: A2 against C6S2 replayed on the same runs (since 15 Dec 2026; report only)
 
@@ -547,63 +553,27 @@ Runs: {'runs': 22}.
 
 | research list | graded picks | weeks | predicted no-loss | delivered | gap (points) | raw CLV | margin-free CLV | return per bet |
 |---|---|---|---|---|---|---|---|---|
-| A2 (live) | 76 | 2 | 78.5% | 81.6% | +3.1 (+2.7 to +3.2) | +0.41%, n=75 | -1.39%, n=75 | 4.6% |
-| C6S2 (replayed) | 76 | 2 | 79.9% | 78.9% | -0.9 (-1.1 to +1.9) | +0.77%, n=74 | -1.05%, n=74 | 1.4% |
+| A2 (live) | 78 | 2 | 78.5% | 82.1% | +3.6 (+3.2 to +7.9) | +0.40%, n=77 | -1.40%, n=77 | 5.3% |
+| C6S2 (replayed) | 78 | 2 | 79.9% | 79.5% | -0.4 (-1.1 to +6.7) | +0.75%, n=76 | -1.07%, n=76 | 2.1% |
 
-Graded picks on both lists: 68; only A2's: 8; only C6S2's: 8.
-C6S2's no-loss on the A2 list's picks: 79.8% predicted, gap +1.8 (+1.7 to +1.9) points.
+Graded picks on both lists: 70; only A2's: 8; only C6S2's: 8.
+C6S2's no-loss on the A2 list's picks: 79.9% predicted, gap +2.2 (+1.7 to +6.7) points.
 A2 minus C6S2, points: no-loss rate +2.6 (+0.0 to +2.8); return per bet +3.2 (+0.0 to +3.5).
-
-## Research no-loss model: C6S2 against C6 replayed on the same runs
-
-C6S2 (c6s2-v1), live from Phase 12 step B8 until 16 Dec 2026; C6 rebuilt from each run's frozen inputs with the C6S2 blocks ignored. After at least 150 graded research-shortlist picks over at least 3 kickoff weeks, a rollback banner leads this report when (a) the shortlist no-loss rate, C6S2 minus C6 replayed on the same runs, or (b) the no-loss log loss on graded eligible bets, C6 minus C6S2, has a week-resampled 95% interval entirely below zero. Nothing switches automatically; rolling back is setting research_config.json no_loss.domestic to "C6".
-
-Status: **stopped on 16 Dec 2026 (A2 replaced C6S2 as the domestic research model, so no new run counts); last figures: 147 of 150 graded picks, 2 of 3 weeks**. Runs: {'runs': 18, 'A2 runs left out': 22}.
-
-| list | graded picks | fixtures | weeks | no-loss rate | strict win rate | return per bet | average odds |
-|---|---|---|---|---|---|---|---|
-| C6S2 (live until 16 Dec 2026) | 147 | 99 | 2 | 68.7% | 57.8% | -5.4% | 1.491 |
-| C6 (replayed) | 147 | 99 | 2 | 68.7% | 60.5% | -4.1% | 1.490 |
-
-(a) Shortlist no-loss rate, C6S2 minus C6, points (week-resampled 95%): +0.0 (+0.0 to +0.0); return per bet -1.3 (-1.7 to -1.3).
-(b) No-loss log loss, C6 minus C6S2, on 747 graded eligible bets (week-resampled 95%): -0.0070 (-0.0072 to -0.0046).
-
-Level by line family (forecast minus observed no-loss rate, points; report only):
-
-| family | graded eligible bets | observed no-loss | C6S2 level | C6 level |
-|---|---|---|---|---|
-| ah_plus | 491 | 66.6% | +2.2 | +1.8 |
-| ah_zero_minus | 220 | 56.8% | +4.9 | +0.7 |
-| win | 36 | 55.6% | +2.5 | -1.4 |
-| dc | 0 | n/a | n/a | n/a |
-
-### Research view: C6S2 everywhere against C6 replayed (report only)
-
-Runs recorded under the research view: 17. No master pick or rank reads the research view; the master columns compare its labels and gaps on the same picks, the stakes the value list's advisory stakes on the same picks.
-
-Master picks: 207 (126 priced by C6S2; gap check changed on 39).
-
-| research view | agree | research too optimistic | research more pessimistic | no research check | both agree | inspection flag | mean gap (points) |
-|---|---|---|---|---|---|---|---|
-| C6S2 (live) | 72 | 57 | 78 | 0 | 23 | 2 | -1.1 |
-| C6 (replayed) | 87 | 50 | 70 | 0 | 13 | 3 | -1.6 |
-
-Value-list advisory stakes on 417 picks: C6S2 170.00 units (268 staked), C6 replayed 167.95 units (224 staked); 223 picks staked differently, 50.84 units of absolute difference.
 
 ## Heads-up vs losses
 
-Graded master picks with a heads-up: 196 (closes known for 149). Status: **collecting** (175 of 685 graded Asian handicap picks).
+Graded master picks with a heads-up: 198 (closes known for 151). Status: **collecting** (177 of 685 graded Asian handicap picks).
 
 Running effect of each component beyond the cagey probability (Asian handicap picks only):
 
 | component | graded picks / target | with input | against / for | effect, points | 95% interval | own need for 8 points |
 |---|---|---|---|---|---|---|
-| Overall red / green | 175 / 685 | 175 | 28 / 35 | -0.1 | -14.2 to +9.2 | 685 |
-| Price movement | 175 / 685 | 148 | 16 / 34 | +2.4 | -12.3 to +11.5 | 1090 |
-| Rest / congestion | 175 / 685 | 126 | 20 / 12 | -4.8 | -28.4 to +9.5 | 1423 |
-| Table stakes | 175 / 685 | 175 | 0 / 0 | too few flags | n/a | 1214 |
-| Absences | 114 / 685 | 111 | 28 / 25 | -3.1 | -19.6 to +7.8 | 528 |
-| Research gap (since 15 Dec 2026, A2) | 50 / 685 | 50 | 13 / 1 | +15.3 | +1.5 to +18.9 | 944 |
+| Overall red / green | 177 / 685 | 177 | 28 / 35 | -0.1 | -14.3 to +9.2 | 685 |
+| Price movement | 177 / 685 | 150 | 16 / 34 | +2.4 | -12.5 to +11.5 | 1090 |
+| Rest / congestion | 177 / 685 | 128 | 20 / 12 | -4.8 | -28.6 to +9.5 | 1423 |
+| Table stakes | 177 / 685 | 177 | 0 / 0 | too few flags | n/a | 1214 |
+| Absences | 116 / 685 | 113 | 28 / 26 | -2.6 | -18.9 to +8.1 | 528 |
+| Research gap (since 15 Dec 2026, A2) | 52 / 685 | 52 | 13 / 1 | +15.5 | +2.3 to +19.0 | 944 |
 
 Effect: change in no-loss for one step of the flag (against, neither, for) at the same cagey probability; plus means the flag points the right way. No effect is shown below 10 flagged picks. The target is what an 8-point red / green effect needs at 80% power; most single components need more (last column), and a flag tested on one side only needs two to three times as many. Intervals are per row and looked at every week, so one can clear zero by chance before the review. FotMob facts count in the overall row and have their own tables below.
 
@@ -617,7 +587,7 @@ Verdicts:
 |---|---|---|---|---|---|---|---|
 | RED FLAG | 34 | 5 | 7.1 | -2.1 | -7.6 to +0.9 | -2.7 / +0.6 | collecting |
 | GREEN | 38 | 5 | 8.5 | -3.5 | -6.9 to -1.6 | +0.3 / -3.7 | collecting |
-| MIXED | 89 | 14 | 19.6 | -5.6 | -12.4 to -1.1 | -4.1 / -1.5 | collecting |
+| MIXED | 91 | 14 | 20.0 | -6.0 | -12.7 to -1.9 | -3.4 / -2.7 | collecting |
 | No flags | 35 | 5 | 7.3 | -2.3 | -7.4 to +1.0 | -2.1 / -0.2 | collecting |
 
 Against: congestion:
@@ -625,199 +595,199 @@ Against: congestion:
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | congestion against the pick | 23 | 3 | 5.2 | -2.2 | -2.9 to -1.5 | -0.7 / -1.5 | collecting |
-| the rest | 173 | 26 | 37.4 | -11.4 | -19.0 to -4.1 | -8.0 / -3.3 | collecting |
+| the rest | 175 | 26 | 37.8 | -11.8 | -19.0 to -4.9 | -7.3 / -4.4 | collecting |
 
 For: congestion:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | congestion for the pick | 10 | 2 | 2.1 | -0.1 | -0.5 to +0.5 | -0.1 / -0.0 | collecting |
-| the rest | 186 | 27 | 40.4 | -13.4 | -21.6 to -6.0 | -8.6 / -4.8 | collecting |
+| the rest | 188 | 27 | 40.8 | -13.8 | -21.6 to -7.2 | -7.8 / -6.0 | collecting |
 
 Against: rest:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | rest against the pick | 18 | 2 | 4.5 | -2.5 | -4.2 to -1.3 | -1.1 / -1.4 | collecting |
-| the rest | 178 | 27 | 38.0 | -11.0 | -19.9 to -4.2 | -7.6 / -3.4 | collecting |
+| the rest | 180 | 27 | 38.4 | -11.4 | -19.9 to -5.2 | -6.9 / -4.5 | collecting |
 
 For: rest:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | rest for the pick | 10 | 2 | 2.0 | +0.0 | -1.0 to +0.5 | +0.0 / -0.0 | collecting |
-| the rest | 186 | 27 | 40.6 | -13.6 | -22.5 to -5.9 | -8.7 / -4.8 | collecting |
+| the rest | 188 | 27 | 41.0 | -14.0 | -22.5 to -7.1 | -8.0 / -6.0 | collecting |
 
 Against: price:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| price against the pick | 22 | 8 | 5.8 | +2.2 | -1.8 to +9.0 | -0.5 / +2.6 | collecting |
-| the rest | 174 | 21 | 36.7 | -15.7 | -25.7 to -5.7 | -8.2 / -7.5 | collecting |
+| price against the pick | 22 | 8 | 5.8 | +2.2 | -1.8 to +9.0 | +0.3 / +1.9 | collecting |
+| the rest | 176 | 21 | 37.1 | -16.1 | -25.7 to -6.5 | -8.2 / -7.9 | collecting |
 
 For: price:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | price for the pick | 39 | 5 | 8.5 | -3.5 | -8.7 to +0.6 | -1.8 / -1.6 | collecting |
-| the rest | 157 | 24 | 34.1 | -10.1 | -17.9 to -3.3 | -6.9 / -3.2 | collecting |
+| the rest | 159 | 24 | 34.5 | -10.5 | -17.9 to -4.1 | -6.1 / -4.4 | collecting |
 
 Against: stakes:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | stakes against the pick | 0 | 0 | 0.0 | +0.0 | n/a | +0.0 / +0.0 | collecting |
-| the rest | 196 | 29 | 42.5 | -13.5 | -21.8 to -6.2 | -8.7 / -4.9 | collecting |
+| the rest | 198 | 29 | 42.9 | -13.9 | -21.8 to -7.0 | -8.0 / -6.0 | collecting |
 
 For: stakes:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | stakes for the pick | 0 | 0 | 0.0 | +0.0 | n/a | +0.0 / +0.0 | collecting |
-| the rest | 196 | 29 | 42.5 | -13.5 | -21.8 to -6.2 | -8.7 / -4.9 | collecting |
+| the rest | 198 | 29 | 42.9 | -13.9 | -21.8 to -7.0 | -8.0 / -6.0 | collecting |
 
 Against: research:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | research against the pick | 13 | 4 | 2.5 | +1.5 | -0.5 to +3.4 | +0.0 / +1.5 | collecting |
-| the rest | 37 | 3 | 7.3 | -4.3 | -7.6 to -1.0 | +0.0 / -4.3 | collecting |
+| the rest | 39 | 3 | 7.7 | -4.7 | -7.6 to -1.8 | +0.0 / -4.7 | collecting |
 
 For: research:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | research for the pick | 1 | 0 | 0.3 | -0.3 | -0.3 to -0.3 | +0.0 / -0.3 | collecting |
-| the rest | 49 | 7 | 9.6 | -2.6 | -3.7 to -1.5 | +0.0 / -2.6 | collecting |
+| the rest | 51 | 7 | 10.0 | -3.0 | -3.7 to -2.3 | +0.0 / -3.0 | collecting |
 
 Against: absences:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| absences against the pick | 34 | 5 | 7.3 | -2.3 | -2.4 to -2.2 | -2.1 / -0.2 | collecting |
-| the rest | 162 | 24 | 35.2 | -11.2 | -20.7 to -3.9 | -6.6 / -4.6 | collecting |
+| absences against the pick | 34 | 5 | 7.3 | -2.3 | -2.4 to -2.2 | -1.4 / -0.9 | collecting |
+| the rest | 164 | 24 | 35.6 | -11.6 | -20.7 to -4.7 | -6.6 / -5.0 | collecting |
 
 For: absences:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| absences for the pick | 29 | 4 | 6.8 | -2.8 | -5.0 to -0.7 | -0.3 / -2.4 | collecting |
-| the rest | 167 | 25 | 35.8 | -10.8 | -20.9 to -3.8 | -8.4 / -2.4 | collecting |
+| absences for the pick | 30 | 4 | 7.0 | -3.0 | -5.0 to -1.4 | -0.3 / -2.7 | collecting |
+| the rest | 168 | 25 | 36.0 | -11.0 | -20.9 to -4.3 | -7.7 / -3.3 | collecting |
 
 Against: xi_value:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | xi_value against the pick | 7 | 1 | 1.3 | -0.3 | -0.3 to -0.2 | +0.0 / -0.3 | collecting |
-| the rest | 189 | 28 | 41.3 | -13.3 | -21.7 to -6.0 | -8.7 / -4.6 | collecting |
+| the rest | 191 | 28 | 41.7 | -13.7 | -21.7 to -6.7 | -8.0 / -5.7 | collecting |
 
 For: xi_value:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | xi_value for the pick | 15 | 1 | 3.3 | -2.3 | -2.4 to -2.2 | -0.5 / -1.8 | collecting |
-| the rest | 181 | 28 | 39.3 | -11.3 | -20.7 to -4.0 | -8.2 / -3.0 | collecting |
+| the rest | 183 | 28 | 39.7 | -11.7 | -20.7 to -4.8 | -7.5 / -4.1 | collecting |
 
 Against: squad_gap:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | squad_gap against the pick | 1 | 0 | 0.2 | -0.2 | -0.2 to -0.2 | -0.2 / +0.0 | collecting |
-| the rest | 195 | 29 | 42.3 | -13.3 | -21.8 to -6.0 | -8.5 / -4.9 | collecting |
+| the rest | 197 | 29 | 42.7 | -13.7 | -21.8 to -7.0 | -7.8 / -6.0 | collecting |
 
 For: squad_gap:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| squad_gap for the pick | 10 | 4 | 2.6 | +1.4 | -0.7 to +4.5 | +0.8 / +0.6 | collecting |
-| the rest | 186 | 25 | 40.0 | -15.0 | -24.0 to -6.0 | -9.5 / -5.5 | collecting |
+| squad_gap for the pick | 11 | 4 | 2.8 | +1.2 | -1.2 to +4.5 | +1.5 / -0.3 | collecting |
+| the rest | 187 | 25 | 40.2 | -15.2 | -24.0 to -6.4 | -9.5 / -5.7 | collecting |
 
 Against: travel:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | travel against the pick | 24 | 5 | 5.4 | -0.4 | -1.9 to +1.2 | -0.8 / +0.4 | collecting |
-| the rest | 172 | 24 | 37.2 | -13.2 | -22.4 to -5.2 | -7.9 / -5.2 | collecting |
+| the rest | 174 | 24 | 37.6 | -13.6 | -22.4 to -6.4 | -7.2 / -6.4 | collecting |
 
 For: travel:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| travel for the pick | 17 | 4 | 4.1 | -0.1 | -0.7 to +1.1 | -0.7 / +0.6 | collecting |
-| the rest | 179 | 25 | 38.4 | -13.4 | -21.7 to -5.2 | -8.0 / -5.4 | collecting |
+| travel for the pick | 17 | 4 | 4.1 | -0.1 | -0.7 to +1.1 | +0.0 / -0.1 | collecting |
+| the rest | 181 | 25 | 38.8 | -13.8 | -21.7 to -6.0 | -8.0 / -5.8 | collecting |
 
 Against: xg_form:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| xg_form against the pick | 19 | 3 | 4.6 | -1.6 | -3.8 to -0.3 | -0.4 / -1.3 | collecting |
-| the rest | 177 | 26 | 37.9 | -11.9 | -21.7 to -4.2 | -8.3 / -3.6 | collecting |
+| xg_form against the pick | 20 | 3 | 4.8 | -1.8 | -3.8 to -0.3 | +0.4 / -2.2 | collecting |
+| the rest | 178 | 26 | 38.1 | -12.1 | -21.7 to -4.7 | -8.3 / -3.8 | collecting |
 
 For: xg_form:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | xg_form for the pick | 21 | 5 | 4.4 | +0.6 | -0.6 to +1.7 | -0.8 / +1.4 | collecting |
-| the rest | 175 | 24 | 38.1 | -14.1 | -22.6 to -5.9 | -7.9 / -6.2 | collecting |
+| the rest | 177 | 24 | 38.5 | -14.5 | -22.6 to -7.1 | -7.1 / -7.4 | collecting |
 
 Against: second_half:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | second_half against the pick | 26 | 7 | 6.0 | +1.0 | -0.7 to +2.7 | -0.9 / +1.8 | collecting |
-| the rest | 170 | 22 | 36.5 | -14.5 | -23.1 to -5.9 | -7.8 / -6.7 | collecting |
+| the rest | 172 | 22 | 36.9 | -14.9 | -23.1 to -7.1 | -7.1 / -7.8 | collecting |
 
 For: second_half:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| second_half for the pick | 36 | 9 | 8.7 | +0.3 | -4.0 to +6.4 | +0.3 / +0.0 | collecting |
-| the rest | 160 | 20 | 33.8 | -13.8 | -25.2 to -2.5 | -9.0 / -4.9 | collecting |
+| second_half for the pick | 37 | 9 | 8.9 | +0.1 | -4.0 to +6.4 | +1.0 / -0.9 | collecting |
+| the rest | 161 | 20 | 34.1 | -14.1 | -25.2 to -3.0 | -9.0 / -5.1 | collecting |
 
 Against: referee:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| referee against the pick | 9 | 2 | 2.3 | -0.3 | -1.7 to +1.5 | -0.2 / -0.1 | collecting |
-| the rest | 187 | 27 | 40.2 | -13.2 | -21.9 to -4.6 | -8.5 / -4.8 | collecting |
+| referee against the pick | 10 | 2 | 2.5 | -0.5 | -1.7 to +1.5 | +0.5 / -1.0 | collecting |
+| the rest | 188 | 27 | 40.4 | -13.4 | -21.9 to -4.9 | -8.5 / -4.9 | collecting |
 
 For: referee:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | referee for the pick | 15 | 3 | 2.9 | +0.1 | +0.1 to +0.1 | -0.9 / +1.0 | collecting |
-| the rest | 181 | 26 | 39.6 | -13.6 | -21.8 to -6.2 | -7.8 / -5.9 | collecting |
+| the rest | 183 | 26 | 40.0 | -14.0 | -21.8 to -7.0 | -7.0 / -7.0 | collecting |
 
 Against: dominance:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| dominance against the pick | 23 | 3 | 4.9 | -1.9 | -2.6 to -1.3 | -0.5 / -1.4 | collecting |
-| the rest | 173 | 26 | 37.6 | -11.6 | -21.2 to -4.9 | -8.2 / -3.4 | collecting |
+| dominance against the pick | 24 | 3 | 5.1 | -2.1 | -3.9 to -0.5 | +0.2 / -2.3 | collecting |
+| the rest | 174 | 26 | 37.8 | -11.8 | -21.2 to -5.4 | -8.2 / -3.7 | collecting |
 
 For: dominance:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | dominance for the pick | 21 | 3 | 4.4 | -1.4 | -4.1 to +1.3 | -0.9 / -0.5 | collecting |
-| the rest | 175 | 26 | 38.1 | -12.1 | -21.4 to -5.2 | -7.8 / -4.4 | collecting |
+| the rest | 177 | 26 | 38.5 | -12.5 | -21.4 to -6.2 | -7.0 / -5.5 | collecting |
 
 Verdict: red flags vs the rest:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | RED FLAG | 34 | 5 | 7.1 | -2.1 | -7.6 to +0.9 | -2.7 / +0.6 | collecting |
-| the rest | 162 | 24 | 35.4 | -11.4 | -16.1 to -6.2 | -6.0 / -5.5 | collecting |
+| the rest | 164 | 24 | 35.8 | -11.8 | -16.1 to -7.4 | -5.2 / -6.6 | collecting |
 
 Absences: by verdict:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
 | absences against the pick, RED FLAG (red) | 6 | 1 | 1.2 | -0.2 | -0.3 to -0.1 | +0.0 / -0.2 | collecting |
-| absences against the pick, MIXED (amber) | 28 | 4 | 6.1 | -2.1 | -2.2 to -1.9 | -2.1 / +0.0 | collecting |
+| absences against the pick, MIXED (amber) | 28 | 4 | 6.1 | -2.1 | -2.2 to -1.9 | -1.4 / -0.7 | collecting |
 | absences for the pick, GREEN | 4 | 1 | 1.0 | -0.0 | -0.5 to +0.4 | -0.2 / +0.1 | collecting |
-| absences for the pick, MIXED (amber) | 25 | 3 | 5.7 | -2.7 | -3.7 to -1.7 | -0.1 / -2.6 | collecting |
-| absences captured, neither way | 66 | 12 | 14.4 | -2.4 | -4.6 to -1.1 | -0.2 / -2.2 | collecting |
+| absences for the pick, MIXED (amber) | 26 | 3 | 5.9 | -2.9 | -5.6 to -0.7 | -0.1 / -2.8 | collecting |
+| absences captured, neither way | 67 | 12 | 14.6 | -2.6 | -4.6 to -1.1 | -0.2 / -2.4 | collecting |
 | absences not captured, not mapped or unavailable | 3 | 1 | 0.6 | +0.4 | +0.4 to +0.4 | +0.4 / +0.0 | collecting |
 | runs before absences were recorded (3 Dec 2026) | 64 | 7 | 13.5 | -6.5 | -6.5 to -6.5 | -6.5 / +0.0 | collecting |
 
@@ -825,19 +795,19 @@ Grading fact: selection-to-close movement:
 
 | group | picks | lost | expected | actual minus expected | 95% interval | halves | status |
 |---|---|---|---|---|---|---|---|
-| price moved 2+ pts against the pick after selection | 20 | 5 | 4.2 | +0.8 | -1.2 to +4.3 | -0.6 / +1.3 | collecting |
-| the rest (or no close) | 176 | 24 | 38.3 | -14.3 | -22.7 to -5.3 | -8.1 / -6.2 | collecting |
+| price moved 2+ pts against the pick after selection | 20 | 5 | 4.2 | +0.8 | -1.2 to +4.3 | +0.2 / +0.6 | collecting |
+| the rest (or no close) | 178 | 24 | 38.7 | -14.7 | -22.7 to -6.5 | -8.1 / -6.6 | collecting |
 
 ## Both tiers (value and cagey)
 
-Cagey-tier picks frozen: 776; CLV -1.89% ± 0.35% (n=467); realised profit per bet +0.71% ± 4.32% (n=770).
+Cagey-tier picks frozen: 776; CLV -1.89% ± 0.34% (n=469); realised profit per bet +0.78% ± 4.31% (n=772).
 
 ### Cagey-tier realised profit per bet by rule
 
 | rule | all picks | value-priced | below fair |
 |---|---|---|---|
 | narrow-63-flagged-v2 | +14.29% ± 11.83% (n=7) | +0.00% (n=2) | +20.00% ± 13.57% (n=5) |
-| no-loss-market-reference-120-150-v7 (active) | +11.73% ± 16.24% (n=31) | n/a (0) | +11.73% ± 16.24% (n=31) |
+| no-loss-market-reference-120-150-v7 (active) | +12.77% ± 15.31% (n=33) | n/a (0) | +12.77% ± 15.31% (n=33) |
 | no-loss-market-reference-120-200-v6 | -1.14% ± 5.58% (n=483) | +18.91% ± 33.52% (n=8) | -1.48% ± 5.64% (n=475) |
 | no-loss-market-reference-v5 | +2.54% ± 7.57% (n=249) | +23.00% ± 33.26% (n=13) | +1.41% ± 7.76% (n=236) |
 
@@ -845,28 +815,28 @@ Cagey-tier picks frozen: 776; CLV -1.89% ± 0.35% (n=467); realised profit per b
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| cagey | -1.89% ± 0.35% (n=467) | +0.71% ± 4.32% (n=770) |
-| value | -1.77% ± 0.32% (n=495) | -0.75% ± 4.39% (n=939) |
+| cagey | -1.89% ± 0.34% (n=469) | +0.78% ± 4.31% (n=772) |
+| value | -1.77% ± 0.32% (n=497) | -0.69% ± 4.38% (n=941) |
 
 ### By policy
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| v28 | -1.83% ± 0.24% (n=962) | -0.09% ± 3.10% (n=1709) |
+| v28 | -1.83% ± 0.23% (n=966) | -0.03% ± 3.09% (n=1713) |
 
 ### By bookmaker
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 | 1xBet | -0.38% ± 1.23% (n=52) | +7.86% ± 8.11% (n=242) |
-| Pinnacle | -1.91% ± 0.24% (n=910) | -1.41% ± 3.35% (n=1467) |
+| Pinnacle | -1.91% ± 0.24% (n=914) | -1.32% ± 3.34% (n=1471) |
 
 ### By reference_type
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
 |  | -3.27% ± 0.55% (n=21) | -1.49% ± 9.55% (n=118) |
-| a | -1.81% ± 0.25% (n=881) | -0.15% ± 3.48% (n=1448) |
+| a | -1.81% ± 0.25% (n=885) | -0.07% ± 3.47% (n=1452) |
 | b | -1.64% ± 0.79% (n=60) | -0.18% ± 9.64% (n=126) |
 | c-cagey | n/a (0) | +14.82% ± 3.70% (n=17) |
 
@@ -877,51 +847,51 @@ Cagey-tier picks frozen: 776; CLV -1.89% ± 0.35% (n=467); realised profit per b
 | Q1 cagiest | -2.21% ± 0.48% (n=175) | +5.24% ± 7.10% (n=311) |
 | Q2 | -1.99% ± 0.44% (n=175) | -0.21% ± 7.28% (n=316) |
 | Q3 | -1.47% ± 0.54% (n=151) | +4.39% ± 7.16% (n=318) |
-| Q4 | -1.51% ± 0.44% (n=212) | -5.39% ± 7.35% (n=316) |
-| Q5 most open | -1.91% ± 0.71% (n=187) | -3.89% ± 6.65% (n=316) |
+| Q4 | -1.51% ± 0.44% (n=214) | -5.14% ± 7.32% (n=318) |
+| Q5 most open | -1.91% ± 0.70% (n=189) | -3.71% ± 6.61% (n=318) |
 | n/a | -2.03% ± 1.13% (n=62) | -1.43% ± 12.89% (n=132) |
 
 ### By balanced
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -1.80% ± 0.29% (n=713) | -1.89% ± 3.72% (n=1267) |
+| no | -1.80% ± 0.29% (n=717) | -1.80% ± 3.71% (n=1271) |
 | yes | -1.93% ± 0.38% (n=249) | +5.07% ± 5.47% (n=442) |
 
 ### By low_total
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -1.78% ± 0.24% (n=911) | -0.55% ± 3.21% (n=1609) |
+| no | -1.78% ± 0.24% (n=915) | -0.48% ± 3.20% (n=1613) |
 | yes | -2.67% ± 1.04% (n=51) | +7.29% ± 11.78% (n=100) |
 
 ### By high_draw
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -1.78% ± 0.27% (n=771) | -1.91% ± 3.50% (n=1379) |
+| no | -1.78% ± 0.27% (n=775) | -1.82% ± 3.49% (n=1383) |
 | yes | -2.03% ± 0.44% (n=191) | +7.51% ± 6.59% (n=330) |
 
 ### By even_odds
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -1.84% ± 0.25% (n=892) | -0.69% ± 3.24% (n=1581) |
+| no | -1.84% ± 0.25% (n=896) | -0.62% ± 3.24% (n=1585) |
 | yes | -1.66% ± 0.55% (n=70) | +7.28% ± 10.31% (n=128) |
 
 ### By qualified_only_by_correction
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| no | -1.83% ± 0.24% (n=962) | -0.09% ± 3.10% (n=1709) |
+| no | -1.83% ± 0.23% (n=966) | -0.03% ± 3.09% (n=1713) |
 
 ### By cagey_tier_rule
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| n/a | -1.77% ± 0.32% (n=495) | -0.75% ± 4.39% (n=939) |
+| n/a | -1.77% ± 0.32% (n=497) | -0.69% ± 4.38% (n=941) |
 | narrow-63-flagged-v2 | -6.39% (n=1) | +14.29% ± 11.83% (n=7) |
-| no-loss-market-reference-120-150-v7 | -1.55% ± 1.16% (n=31) | +11.73% ± 16.24% (n=31) |
+| no-loss-market-reference-120-150-v7 | -1.56% ± 1.09% (n=33) | +12.77% ± 15.31% (n=33) |
 | no-loss-market-reference-120-200-v6 | -2.02% ± 0.40% (n=359) | -1.14% ± 5.58% (n=483) |
 | no-loss-market-reference-v5 | -1.37% ± 0.84% (n=76) | +2.54% ± 7.57% (n=249) |
 
@@ -929,22 +899,22 @@ Cagey-tier picks frozen: 776; CLV -1.89% ± 0.35% (n=467); realised profit per b
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| below fair | -1.94% ± 0.35% (n=454) | +0.13% ± 4.40% (n=747) |
-| n/a | -1.77% ± 0.32% (n=495) | -0.75% ± 4.39% (n=939) |
+| below fair | -1.94% ± 0.35% (n=456) | +0.20% ± 4.39% (n=749) |
+| n/a | -1.77% ± 0.32% (n=497) | -0.69% ± 4.38% (n=941) |
 | value | -0.14% ± 2.69% (n=13) | +19.58% ± 21.74% (n=23) |
 
 ## Totals-line fallback (on since 30 Nov 2026)
 
-Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the rest. Status: **WAITING** (27 of 50 fallback picks graded). Rule: graded picks whose fit used the main totals line, pooled over the cagey tier and the master; reviewed at 50: switch off recommended when the no-loss hit rate minus the cagey no-loss prediction has a week-resampled 95% interval entirely below zero. Intervals (95%, whole kickoff weeks resampled) once 20 picks over 3 weeks are graded.
+Graded picks whose market fit used Pinnacle's main totals line instead of the O/U 2.5 pair, apart from the rest. Figures only: they are judged once, in "One-time reviews" above. Intervals (95%, whole kickoff weeks resampled) once 20 picks over 3 weeks are graded.
 
 | picks | graded | weeks | no-loss hit rate | cagey no-loss predicted | hit minus predicted | flat-stake ROI | mean CLV |
 |---|---|---|---|---|---|---|---|
 | pooled: main line (fallback) | 27 | 3 | 77.8% | 69.6% | +8.2 pts (-7.0 to +28.7) | +9.2% (-11.7 to +38.9) | -0.2% (-0.7 to +1.1) |
-| pooled: rest | 809 | 7 | 75.3% | 73.5% | +1.9 pts (-1.5 to +4.9) | +0.9% (-3.2 to +4.9) | -2.0% (-2.4 to -1.5) |
+| pooled: rest | 811 | 7 | 75.3% | 73.5% | +1.9 pts (-1.4 to +4.9) | +1.0% (-3.1 to +5.0) | -2.0% (-2.4 to -1.5) |
 | cagey tier: main line (fallback) | 25 | 3 | 80.0% | 69.7% | +10.3 pts (-2.1 to +28.7) | +12.3% (-4.4 to +38.9) | -0.6% (-1.1 to +1.1) |
-| cagey tier: rest | 745 | 7 | 75.0% | 73.4% | +1.6 pts (-1.7 to +4.7) | +0.3% (-4.5 to +4.6) | -2.0% (-2.5 to -1.4) |
+| cagey tier: rest | 747 | 7 | 75.1% | 73.4% | +1.7 pts (-1.6 to +4.8) | +0.4% (-4.4 to +4.7) | -2.0% (-2.5 to -1.4) |
 | master: main line (fallback) | 10 | 3 | 80.0% | 69.2% | +10.8 pts | +16.1% | +3.3% |
-| master: rest | 320 | 6 | 80.9% | 78.3% | +3.8 pts (-1.1 to +7.6) | +4.0% (-0.8 to +9.6) | -2.1% (-2.5 to -1.8) |
+| master: rest | 322 | 6 | 81.1% | 78.3% | +3.9 pts (-0.9 to +7.9) | +4.2% (-0.7 to +10.2) | -2.1% (-2.5 to -1.8) |
 
 ## Tagged candidates (narrow-margin hypothesis)
 
@@ -961,7 +931,7 @@ Return at the capture fair price, all tagged lines: +0.21% ± 2.06% (n=6937); pl
 
 Forward monitoring of cagey-correction-monitoring-v1 started 2026-11-03T13:58:25Z (first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first pre-kickoff capture at least 20 minutes before kickoff. Quintiles use the fixed training-period boundaries stored with the model.
 
-Fixtures: eligible 512, pending 5, graded 507, excluded 88.
+Fixtures: eligible 512, pending 3, graded 509, excluded 88.
 
 | excluded because | fixtures |
 |---|---:|
@@ -974,18 +944,18 @@ Fixtures: eligible 512, pending 5, graded 507, excluded 88.
 | Q2 | 64 | 28.1% [23.4%, 34.8%] | 31.4% | 33.9% | 1.6% [0.0%, 4.7%] | 11.1% | 12.3% |
 | Q3 | 108 | 31.5% [20.6%, 43.4%] | 34.9% | 36.8% | 12.0% [5.3%, 19.0%] | 13.7% | 14.5% |
 | Q4 | 172 | 37.8% [31.2%, 42.5%] | 40.5% | 41.4% | 16.9% [10.7%, 23.3%] | 18.3% | 18.3% |
-| Q5 most open | 138 | 44.9% [42.6%, 47.9%] | 54.4% | 55.4% | 29.7% [27.1%, 34.2%] | 31.7% | 32.3% |
+| Q5 most open | 140 | 45.0% [42.7%, 48.0%] | 54.4% | 55.4% | 29.3% [27.0%, 33.3%] | 31.7% | 32.3% |
 
 | log loss | corrected | uncorrected | paired gain x 1e-3 [95%] |
 |---|---:|---:|---|
-| 2+ margin | 0.6500 | 0.6531 | +3.053 [+0.362, +6.411] (n=507) |
-| 3+ margin | 0.4211 | 0.4234 | +2.329 [-0.768, +5.587] (n=507) |
+| 2+ margin | 0.6495 | 0.6526 | +3.135 [+0.453, +6.466] (n=509) |
+| 3+ margin | 0.4209 | 0.4233 | +2.441 [-0.563, +5.698] (n=509) |
 
 Calibration diagnostic, NOT achievable bookmaker ROI: return per bet when every AH +1 to +2 line on both sides is settled at its own fair price (no margin). A calibrated price returns about 0.
-- at the corrected fair price: +3.237% [+0.639, +5.610] (n=5070)
-- at the uncorrected fair price: +4.072% [+1.488, +6.514] (n=5070)
+- at the corrected fair price: +3.200% [+0.521, +5.483] (n=5090)
+- at the uncorrected fair price: +4.037% [+1.401, +6.462] (n=5090)
 
-Actual rates show their 95% interval in brackets. Intervals: gameweek-block bootstrap (2000 resamples); every line of a fixture stays in its gameweek block. CORRECTION REVIEW: >= 200 graded fixtures with the 2+ paired log-loss gain interval entirely below 0; it recommends review only.
+Actual rates show their 95% interval in brackets. Intervals: gameweek-block bootstrap (2000 resamples); every line of a fixture stays in its gameweek block. Figures only: whether the correction beats none is judged once, in "One-time reviews" above.
 
 
 CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, as clv_report). Near-kickoff feed quotes, not verified official closes or executed bets. Tagged candidates are tracked for the narrow-margin hypothesis only; they never change a decision.
