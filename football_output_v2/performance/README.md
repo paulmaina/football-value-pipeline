@@ -1,6 +1,6 @@
 # Master and Lucky_Picks
 
-Updated Wed 23 Dec 2026 15:43 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W52.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
+Updated Wed 23 Dec 2026 18:05 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W52.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
 
 ## Lost against predicted
 
@@ -29,4 +29,4 @@ Nothing.
 |---|---|---|
 | about 2 Jan 2027 | Lost picks, master: next check | 2 of 100 graded picks |
 | about 3 Jan 2027 | Prices taken, value list: next check | 492 of 600 picks with a closing price |
-| about 7 Jan 2027 | Prices taken, cagey list: next check | 460 of 600 picks with a closing price |
+| about 8 Jan 2027 | Prices taken, cagey list: next check | 460 of 600 picks with a closing price |
