@@ -1,0 +1,462 @@
+{
+ "published": {
+  "guard": {
+   "passes": true,
+   "nine_leagues": {
+    "matches": 1563,
+    "events": 16233,
+    "slope": 0.9886312787090142,
+    "picks_delivered_minus_predicted": 0.0026805145575300193,
+    "picks_interval_95": [
+     -0.024062237044749194,
+     0.02839458583492078
+    ],
+    "clear_bands": 0
+   },
+   "eight_leagues": {
+    "matches": 1305,
+    "events": 13630,
+    "slope": 1.0025124889253232,
+    "picks_delivered_minus_predicted": 0.0018647477656005575,
+    "picks_interval_95": [
+     -0.024908839463767558,
+     0.028637309906533584
+    ],
+    "clear_bands": 0
+   },
+   "championship": {
+    "matches": 258,
+    "events": 2603,
+    "slope": 0.9247716654724719,
+    "picks_delivered_minus_predicted": 0.0068067768190336895,
+    "picks_interval_95": [
+     -0.042425114047727634,
+     0.0464227018773083
+    ],
+    "clear_bands": 0
+   }
+  },
+  "cagey": {
+   "events": 14341,
+   "matches": 1563,
+   "a2": {
+    "value": -0.19790044300977022,
+    "low": -0.5179127642723105,
+    "high": 0.2187786751509802,
+    "se": 0.18547694707497756,
+    "detectable_80": 0.5196294732259784,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.2257219199345355,
+    "low": 0.925824390031154,
+    "high": 1.4634323494277575,
+    "se": 0.13477456047225259,
+    "detectable_80": 0.3775824163967351,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.0842470442869048,
+    "slope_low": 1.010004716297608,
+    "slope_high": 1.1584893722762015,
+    "level_gap": -0.006645962720637555,
+    "log_loss": 0.6048481192213953
+   }
+  },
+  "pinnacle": {
+   "events": 14341,
+   "matches": 1563,
+   "a2": {
+    "value": -0.16145405771703616,
+    "low": -0.4777632738592373,
+    "high": 0.24495147744719012,
+    "se": 0.18173061948843294,
+    "detectable_80": 0.5091338172373062,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.2575741085074705,
+    "low": 0.9498241172089763,
+    "high": 1.5050209686465255,
+    "se": 0.13987864449527787,
+    "detectable_80": 0.39188194274764937,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.1368889471823727,
+    "slope_low": 1.0594000122672425,
+    "slope_high": 1.2143778820975029,
+    "level_gap": -0.013687102578169963,
+    "log_loss": 0.6056205076828908
+   }
+  }
+ },
+ "bet365": {
+  "guard": {
+   "passes": true,
+   "nine_leagues": {
+    "matches": 1553,
+    "events": 16044,
+    "slope": 0.9819904101784376,
+    "picks_delivered_minus_predicted": 0.011798461824509209,
+    "picks_interval_95": [
+     -0.013233162350424137,
+     0.03596135603222044
+    ],
+    "clear_bands": 0
+   },
+   "eight_leagues": {
+    "matches": 1301,
+    "events": 13511,
+    "slope": 0.9921091937912699,
+    "picks_delivered_minus_predicted": 0.01141558418246386,
+    "picks_interval_95": [
+     -0.013315103475861371,
+     0.0366192670720307
+    ],
+    "clear_bands": 0
+   },
+   "championship": {
+    "matches": 252,
+    "events": 2533,
+    "slope": 0.9320909186424386,
+    "picks_delivered_minus_predicted": 0.01377514361935446,
+    "picks_interval_95": [
+     -0.02914504848675261,
+     0.05174110899125364
+    ],
+    "clear_bands": 0
+   }
+  },
+  "cagey": {
+   "events": 14117,
+   "matches": 1553,
+   "a2": {
+    "value": -0.03659627740139722,
+    "low": -0.3077832715630057,
+    "high": 0.28158807192519386,
+    "se": 0.15370371443503536,
+    "detectable_80": 0.43061405433025185,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.0908013409830857,
+    "low": 0.8694317447069557,
+    "high": 1.2894474659902715,
+    "se": 0.10834362764412449,
+    "detectable_80": 0.30353390568451466,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.0651831911440626,
+    "slope_low": 0.9897621082868973,
+    "slope_high": 1.1406042740012279,
+    "level_gap": -0.004010735582351654,
+    "log_loss": 0.60685340655202
+   }
+  },
+  "pinnacle": {
+   "events": 14117,
+   "matches": 1553,
+   "a2": {
+    "value": -0.019506305522475783,
+    "low": -0.29841731860034,
+    "high": 0.3028383261656067,
+    "se": 0.15552589654777052,
+    "detectable_80": 0.4357190528020006,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.1312373462095289,
+    "low": 0.8924268045636256,
+    "high": 1.3526058372231007,
+    "se": 0.11679813202481412,
+    "detectable_80": 0.3272199201839261,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.1167881275974523,
+    "slope_low": 1.0381560962051672,
+    "slope_high": 1.1954201589897373,
+    "level_gap": -0.011254105571013806,
+    "log_loss": 0.6077198250087175
+   }
+  }
+ },
+ "bet365 early": {
+  "guard": {
+   "passes": true,
+   "nine_leagues": {
+    "matches": 1559,
+    "events": 16155,
+    "slope": 1.0095388797583806,
+    "picks_delivered_minus_predicted": -0.00045842350937824565,
+    "picks_interval_95": [
+     -0.027377728136641306,
+     0.02534546007606774
+    ],
+    "clear_bands": 0
+   },
+   "eight_leagues": {
+    "matches": 1301,
+    "events": 13570,
+    "slope": 1.0179860200090272,
+    "picks_delivered_minus_predicted": -0.0002273145723400631,
+    "picks_interval_95": [
+     -0.02747605063585787,
+     0.026751223387327935
+    ],
+    "clear_bands": 0
+   },
+   "championship": {
+    "matches": 258,
+    "events": 2585,
+    "slope": 0.9725619312123183,
+    "picks_delivered_minus_predicted": -0.0016238216763808484,
+    "picks_interval_95": [
+     -0.046439576697844015,
+     0.03781451330491676
+    ],
+    "clear_bands": 0
+   }
+  },
+  "cagey": {
+   "events": 14280,
+   "matches": 1559,
+   "a2": {
+    "value": -0.162911220158608,
+    "low": -0.46165862108935835,
+    "high": 0.2346878298165138,
+    "se": 0.17918860166646935,
+    "detectable_80": 0.5020121376831133,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.2028440914233074,
+    "low": 0.9139512385030482,
+    "high": 1.42690217633309,
+    "se": 0.12969412247739762,
+    "detectable_80": 0.36334913640880995,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.0871934064059414,
+    "slope_low": 1.0124867157631987,
+    "slope_high": 1.1619000970486841,
+    "level_gap": -0.005287349434073718,
+    "log_loss": 0.6053996607733119
+   }
+  },
+  "pinnacle": {
+   "events": 14280,
+   "matches": 1559,
+   "a2": {
+    "value": -0.14017550159573913,
+    "low": -0.4423634401788245,
+    "high": 0.2541281619198481,
+    "se": 0.1771160962621471,
+    "detectable_80": 0.49620583717790484,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.244214407933768,
+    "low": 0.949493489674462,
+    "high": 1.4813689540603519,
+    "se": 0.13709108460707015,
+    "detectable_80": 0.38407235617024194,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.1393937947654076,
+    "slope_low": 1.0614406962778216,
+    "slope_high": 1.2173468932529936,
+    "level_gap": -0.012414409423347927,
+    "log_loss": 0.6062599450805798
+   }
+  }
+ },
+ "doubtful out": {
+  "guard": {
+   "passes": true,
+   "nine_leagues": {
+    "matches": 922,
+    "events": 9552,
+    "slope": 1.041010610496374,
+    "picks_delivered_minus_predicted": 0.006948670941278821,
+    "picks_interval_95": [
+     -0.01747359380119426,
+     0.031831510330206314
+    ],
+    "clear_bands": 0
+   },
+   "eight_leagues": {
+    "matches": 775,
+    "events": 8056,
+    "slope": 1.0763356906232122,
+    "picks_delivered_minus_predicted": 0.012197409575384267,
+    "picks_interval_95": [
+     -0.013139123281475073,
+     0.03855509637319466
+    ],
+    "clear_bands": 0
+   },
+   "championship": {
+    "matches": 147,
+    "events": 1496,
+    "slope": 0.8719543171477653,
+    "picks_delivered_minus_predicted": -0.020723250429005014,
+    "picks_interval_95": [
+     -0.07899778893782461,
+     0.021568375565836573
+    ],
+    "clear_bands": 0
+   }
+  },
+  "cagey": {
+   "events": 8465,
+   "matches": 922,
+   "a2": {
+    "value": -0.0770058675680504,
+    "low": -0.53635070707329,
+    "high": 0.3935000655649379,
+    "se": 0.23762522763898586,
+    "detectable_80": 0.6657273252041118,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.11533152667769,
+    "low": 0.8041747566458454,
+    "high": 1.4468448435351793,
+    "se": 0.16731328144875476,
+    "detectable_80": 0.468742416100806,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.060569748574661,
+    "slope_low": 0.9663107136074944,
+    "slope_high": 1.1548287835418276,
+    "level_gap": -0.0011301585066538777,
+    "log_loss": 0.6081696863369658
+   }
+  },
+  "pinnacle": {
+   "events": 8465,
+   "matches": 922,
+   "a2": {
+    "value": -0.02693163938213063,
+    "low": -0.4838574073845876,
+    "high": 0.4383937605236949,
+    "se": 0.23828361591457548,
+    "detectable_80": 0.6675718560647826,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.1275809537774129,
+    "low": 0.7931990753208414,
+    "high": 1.4872030875318487,
+    "se": 0.17783716098102118,
+    "detectable_80": 0.4982259614356052,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.1075513661403404,
+    "slope_low": 1.0092671082886917,
+    "slope_high": 1.2058356239919892,
+    "level_gap": -0.00814250958052265,
+    "log_loss": 0.608913331079633
+   }
+  }
+ },
+ "narrow out": {
+  "guard": {
+   "passes": true,
+   "nine_leagues": {
+    "matches": 1187,
+    "events": 12321,
+    "slope": 1.0473871830443473,
+    "picks_delivered_minus_predicted": 0.009264140647096858,
+    "picks_interval_95": [
+     -0.01572113048575799,
+     0.03434931331357456
+    ],
+    "clear_bands": 0
+   },
+   "eight_leagues": {
+    "matches": 998,
+    "events": 10405,
+    "slope": 1.0534349697162186,
+    "picks_delivered_minus_predicted": 0.009560495795007354,
+    "picks_interval_95": [
+     -0.015164412095117085,
+     0.034722796962011804
+    ],
+    "clear_bands": 0
+   },
+   "championship": {
+    "matches": 189,
+    "events": 1916,
+    "slope": 1.019420528230519,
+    "picks_delivered_minus_predicted": 0.00769926002479697,
+    "picks_interval_95": [
+     -0.044438826423891006,
+     0.04753105056891627
+    ],
+    "clear_bands": 0
+   }
+  },
+  "cagey": {
+   "events": 10893,
+   "matches": 1187,
+   "a2": {
+    "value": -0.08112891420947199,
+    "low": -0.4005511006095258,
+    "high": 0.2585649690876895,
+    "se": 0.16710208070671678,
+    "detectable_80": 0.4681507192238579,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.122674443417316,
+    "low": 0.8894573367849516,
+    "high": 1.3489284830371309,
+    "se": 0.11991441402609081,
+    "detectable_80": 0.3359504497741744,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.0649271264574336,
+    "slope_low": 0.9815475563860824,
+    "slope_high": 1.148306696528785,
+    "level_gap": -0.003167900026989856,
+    "log_loss": 0.6073302137021264
+   }
+  },
+  "pinnacle": {
+   "events": 10893,
+   "matches": 1187,
+   "a2": {
+    "value": -0.04757591986636655,
+    "low": -0.37368814742186823,
+    "high": 0.3008176555752393,
+    "se": 0.17100296950032404,
+    "detectable_80": 0.47907939160553054,
+    "clear_above_zero": false
+   },
+   "market": {
+    "value": 1.1531953778966462,
+    "low": 0.8943931611401867,
+    "high": 1.4146444838191314,
+    "se": 0.132325569831834,
+    "detectable_80": 0.3707213604192414,
+    "clear_above_zero": true
+   },
+   "own_slope": {
+    "slope": 1.1177772176084824,
+    "slope_low": 1.0305207856935756,
+    "slope_high": 1.205033649523389,
+    "level_gap": -0.010268738236697272,
+    "log_loss": 0.6079061991731369
+   }
+  }
+ }
+}
