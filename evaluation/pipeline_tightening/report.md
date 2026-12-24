@@ -716,7 +716,7 @@ python scripts/pipeline_tightening.py check
 
 These need a small piece of code first, so there's no command to run yet:
 
-- **J0:** the `captures` stage stops at 2 December for domestic matches. It needs an option to read Championship matches after that date. It must keep
+- **J0** (built on 24 December 2026: `python scripts/january_ladder_check.py`, [rule](../january_ladder_check/rule.md)): the `captures` stage stops at 2 December for domestic matches. It needs an option to read Championship matches after that date. It must keep
   refusing the eight leagues.
 - **J3:** `scripts/ah_reliability.py --cache BUILD.pkl --stage development` reads a build made by `scripts/master_reliability.py --stage build --cache BUILD.pkl` from
   football-data.co.uk files. A build from the line history has to be written, after the rule.

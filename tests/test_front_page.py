@@ -103,6 +103,9 @@ class ThePage(FrontPageCase):
 
     def test_nothing_settled_and_no_date_are_said_plainly(self):
         del self.edge[lm.KEY], self.edge[lpa.KEY]
+        done = self.root.parent / 'evaluation' / 'january_ladder_check' / 'results.json'  # the one date known in advance is past
+        done.parent.mkdir(parents=True)
+        done.write_text(json.dumps({'run_at_utc': '2027-01-19T09:00:00+00:00'}), encoding='utf-8')
         self.assertEqual(self.block(fp.TREBLES)[2], '| 0 | 0 | 0 | — | — | 40 to 41 |')
         self.assertEqual(self.block(fp.LOST), ['No figures in this review.'])
         self.assertEqual(self.block(fp.DUE), ['No date yet: too early to say.'])
@@ -204,6 +207,22 @@ class TheTrebles(unittest.TestCase):
         master = json.loads((REPO / 'master_shortlist_config.json').read_text(encoding='utf-8'))
         self.assertEqual((live['live'], master['price_drift']['max_points_against'], master['fill_floor']['min_market_no_loss']),
                          ('lucky-picks-v13', None, .75), 'the live rule changed: PAST_LOST and PAST_KEY need its own figure')
+
+
+class TheJanuaryLadderCheck(FrontPageCase):
+    """Paul, 24 Dec 2026: a check he runs himself, listed with its one command."""
+    COMMAND = 'python scripts/january_ladder_check.py'
+
+    def test_due_next_shows_the_day_the_command_and_the_count(self):
+        self.edge['january_ladder_check'] = {'matches': 73}
+        row = next(line for line in self.block(fp.DUE) if 'ladder' in line)
+        self.assertEqual(row, f'| from 29 Jan 2027 | Handicap ladder, January check: run {self.COMMAND} | 73 of 100 matches |')
+
+    def test_on_the_day_it_moves_to_the_block_above(self):
+        self.edge.update(january_ladder_check={'matches': 131}, reviewed_at_utc='2027-01-29T07:30:00+00:00')
+        self.assertEqual(self.block(fp.FIRING)[0], f'- **Handicap ladder, January check: DUE.** 131 matches (100 needed). **What to '
+                                                   f'do:** run {self.COMMAND} once; whatever it shows, nothing changes.')
+        self.assertFalse([line for line in self.block(fp.DUE) if 'ladder' in line])
 
 
 class NothingPrivateAndTotalsOnly(FrontPageCase):

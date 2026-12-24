@@ -53,6 +53,7 @@ import ungraded_review
 import lucky_multibet
 import lucky_review
 import one_time_reviews
+from scripts import january_ladder_check
 import abandoned_matches
 import pick_matches
 import price_alarm
@@ -1467,6 +1468,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         one_time_reviews.KEY: judged_once(root, {'research list': graded, 'master': new_master, 'cagey tier': tier,
                                                  'monitoring': monitoring}, research, clock),
         price_alarm.KEY: closing_prices(root, closes, scoreboard, clock),
+        # How many matches the January check of Pinnacle's handicap ladder has (trigger_table.py): a count, never a price.
+        january_ladder_check.KEY: january_ladder_check.count(archive, clock),
         'clv_by': split_table(graded, 'clv'),
         # Since the release (14 Nov 2026) the new master is live and the old master runs in shadow; both are graded
         # the same way. 'master' is the old master logic (the live master before the release).
