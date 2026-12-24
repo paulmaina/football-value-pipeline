@@ -65244,7 +65244,7 @@
         "share": 0.9230769230769231,
         "status": "OK",
         "window_days": 7,
-        "window_end_utc": "2026-12-24T10:44:12.295067+00:00",
+        "window_end_utc": "2026-12-24T12:05:15.217847+00:00",
         "with_close": 120
       },
       "closing_odds": {
@@ -65279,7 +65279,7 @@
         "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
         "observations": 866,
         "rejected_files": [],
-        "reviewed_at_utc": "2026-12-24T10:44:12.295067+00:00",
+        "reviewed_at_utc": "2026-12-24T12:05:15.217847+00:00",
         "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
         "version": "local-closing-quotes-v4"
       },
@@ -65339,7 +65339,7 @@
           "with_close": 222
         },
         "message": "1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-24 have a real Pinnacle close (95%).",
-        "reviewed_at_utc": "2026-12-24T10:44:12.295067+00:00",
+        "reviewed_at_utc": "2026-12-24T12:05:15.217847+00:00",
         "status": "OK",
         "version": "clv-scoreboard-v2",
         "window_days": 7
@@ -65380,7 +65380,7 @@
       },
       "experiment_capture_counts": {},
       "forecast_freshness": {
-        "age_hours": 22.0146745475,
+        "age_hours": 23.365486430833336,
         "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
         "status": "WITHIN_24_HOURS",
         "upcoming_fixture_count": 3
@@ -65394,7 +65394,7 @@
         "share": 1.0,
         "status": "OK",
         "window_days": 7,
-        "window_end_utc": "2026-12-24T10:44:12Z",
+        "window_end_utc": "2026-12-24T12:05:15Z",
         "windows": 5,
         "windows_detail": [
           {
@@ -65436,10 +65436,10 @@
         "alert": false,
         "events": [],
         "low": false,
-        "message": "457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 10:44 UTC.",
+        "message": "457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:05 UTC.",
         "remaining_credits": 457,
         "spent": 0,
-        "spent_since_utc": "2026-12-23T10:44:12.295067+00:00",
+        "spent_since_utc": "2026-12-23T12:05:15.217847+00:00",
         "status": "OK"
       },
       "published_files": {
@@ -65515,7 +65515,7 @@
         "unknown_kickoff_count": 0,
         "upcoming_kickoff_count": 0
       },
-      "reviewed_at_utc": "2026-12-24T10:44:12.295067+00:00",
+      "reviewed_at_utc": "2026-12-24T12:05:15.217847+00:00",
       "selection_policy_groups": {
         "48h-ah-price-edge-cagey-v28": {
           "brier": 0.203076,
@@ -65927,11 +65927,11 @@
           "current_source_health": {
             "added_matches": 0,
             "cache_hash_verified": true,
-            "checked_at_utc": "2026-12-24T00:39:04.927702+00:00",
+            "checked_at_utc": "2026-12-24T12:04:43.371205+00:00",
             "completed_matches": 108,
-            "corrected_scores": 0,
+            "corrected_kickoffs": 0,
             "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-            "download_age_hours": 10.085379823611111,
+            "download_age_hours": 0.008846289444444445,
             "download_status": "VERIFIED_LIVE",
             "fixtures_without_teams": 0,
             "latest_completed_date": "2026-12-09",
@@ -65941,9 +65941,9 @@
             "overdue_unfinished_match_ids": [],
             "provider": "football-data.org",
             "season_start": 2026,
-            "sha256": "203ae891b854f4dc0fae3c32df2fdcd422ff14f59218564657e98c6455bf51f0",
+            "sha256": "33e0b1db7662140d9290817c8401e23dce82fbd6482a1aa21284bf569badfd6d",
             "source_schedule_matches": 144,
-            "status": "REFRESH_OVERDUE",
+            "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
             "training_end": "2026-12-09"
           },
           "days_since_latest_result": 15,
@@ -65991,7 +65991,7 @@
               }
             },
             "status": "VERIFIED_WITHIN_24_HOURS",
-            "verified_at_utc": "2026-12-24T10:44:12.295067+00:00"
+            "verified_at_utc": "2026-12-24T12:05:15.217847+00:00"
           },
           "days_since_latest_result": 14,
           "diagnostics_sha256": "6267dfc00a6816c29ddef078815958845c5f24437d9827b568245fc6a1c23e1b",
