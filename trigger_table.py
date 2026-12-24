@@ -22,6 +22,8 @@ import json
 from pathlib import Path
 from typing import Any, Callable, List, Mapping, Optional, Sequence, Tuple
 
+from scripts import january_ladder_check as jlc  # standard library only at its top
+
 ONCE, REPEAT, ALARM = 'once', 'repeat', 'alarm'
 FIRING, DUE, QUIET, COLLECTING, OFF = 'FIRING', 'DUE', 'not firing', 'collecting', 'off'
 NOT_RECORDED = 'not recorded in this review'
@@ -65,6 +67,7 @@ class Trigger:
     code: Tuple[str, ...]           # where the code raises it: "module.function key" or "module: PHRASE"
     read: Callable[['Sources'], Optional[State]]
     since: Optional[str] = None     # counting since (UTC date), for the pace
+    command: str = ''               # what Paul runs himself on the day, when no report judges it
 
 
 class Sources:
@@ -241,6 +244,18 @@ def _european_check(src: Sources) -> Optional[State]:
                  'No coming match of the newest Champions League and Europa League runs lacks a team or a model.')
 
 
+def _ladder_check(src: Sources) -> Optional[State]:
+    """The January check, which Paul runs himself: due from its day once the review has counted enough matches. A review
+    without the count still says when it is due, so the check is never forgotten."""
+    done = jlc.finished(src.root)
+    if done:
+        return State(done=f'run on {_day(done)}', note=f'see {jlc.FOLDER.as_posix()}/report.md')
+    found = src.edge.get(jlc.KEY)
+    counts = [('matches', _n(found.get('matches')), jlc.NEED)] if found else []
+    due = src.reviewed is not None and src.reviewed >= jlc.RUN_FROM and all(n >= need for _, n, need in counts)
+    return State(counts, firing=due, due=due, on=jlc.RUN_FROM, note='' if found else 'matches not counted in this review')
+
+
 # --- the triggers --------------------------------------------------------------------------------------------------
 
 EDGE, RM = 'price_edge_tracking', 'research_monitoring'
@@ -286,6 +301,10 @@ TRIGGERS: Tuple[Trigger, ...] = (
             'nothing yet: a fact that passes may only be proposed as a rule', NOTHING,
             ('master_heads_up: HEADS-UP REVIEW DUE', 'master_heads_up.review review_due',
              'master_heads_up: PROVEN WARNING SIGN'), _heads_up, '2026-11-30'),
+    Trigger('Handicap ladder, January check', "whether our rating still agrees with Pinnacle's own handicap prices: Championship, "
+            'Champions League and Europa League matches from 18 December, prices only', ONCE,
+            f'run {jlc.COMMAND} once; whatever it shows, nothing changes', NOTHING, (), _ladder_check, '2026-12-18',
+            jlc.COMMAND),
     Trigger('Two master lists side by side', 'whether a new master list returns less than the one it replaced', REPEAT,
             'go back to the other master list', 'master_shortlist_config.json live',
             (f'{EDGE}: ROLLBACK TRIGGERED', f'{EDGE}.master_rollback triggered', f'{EDGE}.strong_rollback triggered',
@@ -402,9 +421,10 @@ def _status(trigger: Trigger, state: State) -> str:
 
 
 def rows(root: Path) -> List[dict]:
-    """One dict per trigger in TRIGGERS order: COLUMNS, `setting`, `firing`, and for the front page `kind`, `counted` (the
-    counts alone) and `date` (when it is next checked or judged, None without one). A trigger whose figures are missing
-    keeps its row and says so, so the table is always complete; one with nothing to watch now is left out."""
+    """One dict per trigger in TRIGGERS order: COLUMNS, `setting`, `firing`, and for the front page `kind`, `command` (what
+    Paul runs himself), `counted` (the counts alone) and `date` (when it is next checked or judged, None without one). A
+    trigger whose figures are missing keeps its row and says so, so the table is always complete; one with nothing to watch
+    now is left out."""
     src = Sources(root)
     out = []
     for trigger in TRIGGERS:
@@ -419,6 +439,7 @@ def rows(root: Path) -> List[dict]:
             values = (_status(trigger, state), _progress(state), finish, when)
         out.append({**dict(zip(COLUMNS, (trigger.name, trigger.watches, *values, trigger.switch))),
                     'setting': trigger.setting, 'firing': bool(state and state.firing), 'kind': trigger.kind,
+                    'command': trigger.command,
                     'counted': _counted(state) if state else '', 'date': None if state and state.firing else date})
     return out
 

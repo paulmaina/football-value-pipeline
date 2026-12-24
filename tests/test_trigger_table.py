@@ -211,6 +211,8 @@ class TableTest(unittest.TestCase):
 
     def test_an_older_review_without_these_figures_keeps_every_row(self):
         table = self.table(edge={'reviewed_at_utc': CLOCK}, research={})
+        dated = table.pop('Handicap ladder, January check')  # keeps its day without a count, so it is never forgotten
+        self.assertEqual((dated['Status'], dated['Expected']), ('collecting', 'about 29 Jan 2027'))
         self.assertEqual({r['Status'] for r in table.values()}, {tt.NOT_RECORDED, 'not firing'})
 
     def test_a_european_match_without_a_team_or_model_fires_until_it_has_kicked_off(self):
@@ -235,6 +237,39 @@ class TableTest(unittest.TestCase):
             self.assertEqual(row[0], status)
             if finish:
                 self.assertEqual(row[2:], finish)
+
+    def test_the_january_ladder_check_is_due_from_its_day_and_with_enough_matches(self):
+        """Paul, 24 Dec 2026: he runs it himself, so its row shows the command and stays due until its results are saved."""
+        name, command = 'Handicap ladder, January check', 'python scripts/january_ladder_check.py'
+
+        def shown(reviewed, matches=None):
+            found = {} if matches is None else {'january_ladder_check': {'matches': matches}}
+            row = self.table(edge={**EDGE, 'reviewed_at_utc': reviewed, **found})[name]
+            return row, self.shown({name: row}, name)
+        row, values = shown(CLOCK, 12)
+        self.assertEqual(values, ('collecting', '12 of 100 matches', 'yes', 'about 29 Jan 2027'))
+        self.assertEqual((row['command'], row['date'].date().isoformat(), row['firing']), (command, '2027-01-29', False))
+        self.assertIn(f'run {command} once', row['If it fires, you would'])
+        self.assertEqual(shown('2027-01-28T23:59:00+00:00', 130)[1][0], 'collecting')
+        for matches, progress in ((130, '130 matches (100 needed)'), (None, 'matches not counted in this review')):
+            row, values = shown('2027-01-29T06:00:00+00:00', matches)
+            self.assertEqual((values[:2], row['firing']), (('DUE', progress), True))
+        row, values = shown('2027-01-29T00:00:00+00:00', 84)   # 84 in 42 days: 16 more take 8
+        self.assertEqual((values, row['firing']), (('collecting', '84 of 100 matches', 'yes', 'about 6 Feb 2027'), False))
+
+    def test_the_january_ladder_check_is_finished_once_its_results_are_saved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, saved = Path(tmp) / 'football_output_v2', Path(tmp) / 'evaluation' / 'january_ladder_check' / 'results.json'
+            (root / 'performance' / 'price_edge_v27').mkdir(parents=True)
+            (root / 'performance' / 'price_edge_v27' / 'summary.json').write_text(json.dumps(
+                {'reviewed_at_utc': '2027-02-01T06:00:00+00:00', 'january_ladder_check': {'matches': 130}}), encoding='utf-8')
+            row = lambda: {r['Trigger']: r for r in tt.rows(root)}['Handicap ladder, January check']
+            self.assertEqual(row()['Status'], 'DUE')
+            saved.parent.mkdir(parents=True)
+            saved.write_text(json.dumps({'run_at_utc': '2027-01-29T09:30:00+00:00'}), encoding='utf-8')
+            self.assertEqual(self.shown({'x': row()}, 'x'), ('not firing', 'see evaluation/january_ladder_check/report.md',
+                                                             'finished', 'run on 29 Jan 2027'))
+            self.assertIsNone(row()['date'])
 
     def test_thresholds_come_from_the_code(self):
         from unittest.mock import patch

@@ -22,6 +22,7 @@ import sys
 import warnings
 from concurrent.futures import ProcessPoolExecutor
 from datetime import timezone
+from functools import lru_cache, partial
 from pathlib import Path
 from statistics import NormalDist
 from typing import Mapping, Optional, Sequence
@@ -555,19 +556,22 @@ def write_picks(name: str, frames: Mapping[str, pd.DataFrame], columns: Sequence
 DATA_ROOT = REPO / 'football_output_v2'
 EUROPE = ('UEFA Champions League', 'UEFA Europa League')
 EUROPE_START = pd.Timestamp('2026-11-03', tz='UTC')
+CHAMPIONSHIP = 'Championship'  # in no holdout: the forward holdouts name the other eight domestic leagues
 
 
-def capture_allowed(league: str, kickoff) -> bool:
-    """Domestic kickoffs before 2 Dec 2026 (quotes only, never a result) and UCL/UEL kickoffs from 3 Nov 2026."""
+def capture_allowed(league: str, kickoff, championship: bool = False) -> bool:
+    """Domestic kickoffs before 2 Dec 2026 (quotes only, never a result) and UCL/UEL kickoffs from 3 Nov 2026.
+    `championship`: Championship kickoffs from 2 Dec too (the January ladder check). That league alone, by its exact name:
+    every other domestic league, one added later included, stays closed from that date whatever the option says."""
     import price_edge_cagey_shortlist as v28
     if pd.isna(kickoff):
         return False
     if v28.correction_scope(league) == 'domestic':
-        return kickoff < LIVE_DOMESTIC_END
+        return kickoff < LIVE_DOMESTIC_END or (championship and league == CHAMPIONSHIP)
     return kickoff >= EUROPE_START
 
 
-def _keys_of(path):
+def _keys_of(path, championship: bool = False, window: Optional[tuple] = None):
     import performance_tracking as pt
     snap = pt.load_snapshot(Path(path))
     if snap is None:
@@ -577,7 +581,9 @@ def _keys_of(path):
     out = []
     for r in rows:
         kick = pd.to_datetime(r.get('kickoff_utc'), utc=True, errors='coerce')
-        if capture_allowed(str(r.get('league')), kick) and made < kick:
+        if window is not None and not (r.get('league') in window[0] and window[1] <= kick < window[2]):
+            continue
+        if capture_allowed(str(r.get('league')), kick, championship) and made < kick:
             out.append((pt.fixture_key(r), str(made), str(path), str(kick)))
     return out
 
@@ -605,16 +611,22 @@ def _views(row, summary, config) -> dict:
     return out
 
 
+@lru_cache(maxsize=1)
+def _summaries() -> dict:
+    """Every archived run's selection summary, read once per worker."""
+    import research_monitoring as rm
+    return rm.run_summaries(DATA_ROOT)
+
+
 def _capture(args):
     path, keys = args
     warnings.filterwarnings('ignore')
     import evaluation_harness as eh
     import performance_tracking as pt
     import price_edge_cagey_shortlist as v28
-    import research_monitoring as rm
     from research_calibration_fix import on_support
     meta, rows, value = pt.load_snapshot(Path(path))
-    summary = rm.run_summaries(DATA_ROOT).get(meta['generated_at_utc'])
+    summary = _summaries().get(meta['generated_at_utc'])
     config = json.loads((REPO / 'cagey_correction_config.json').read_text(encoding='utf-8'))
     tier = Path(path) / 'cagey_tier_shortlist.csv'
     lists = {}
@@ -643,17 +655,19 @@ def _capture(args):
     return out
 
 
-def captures(cache: Path, workers: int) -> dict:
+def captures(cache: Path, workers: int, championship: bool = False, window: Optional[tuple] = None) -> dict:
+    """`championship`: capture_allowed. `window`: (league names, first kickoff, last kickoff exclusive) to keep only those
+    matches of the allowed ones."""
     folders = [str(p.parent) for p in (DATA_ROOT / 'performance' / 'snapshots').glob('*/metadata.json')
                if not p.parent.name.startswith('.')]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         runs = {}
-        for part in pool.map(_keys_of, folders, chunksize=4):
+        for part in pool.map(partial(_keys_of, championship=championship, window=window), folders, chunksize=4):
             for key, made, path, _ in part:
                 runs.setdefault(key, []).append((pd.Timestamp(made), path))
         waiting = {k: [p for _, p in sorted(v, reverse=True)] for k, v in runs.items()}
         found, last_run = {}, 0
-        for turn in range(max(len(v) for v in waiting.values())):  # the last run first, then earlier ones
+        for turn in range(max((len(v) for v in waiting.values()), default=0)):  # the last run first, then earlier ones
             jobs = {}
             for key, paths in waiting.items():
                 if key not in found and len(paths) > turn:
@@ -763,9 +777,21 @@ def match_mean(frame: pd.DataFrame, column: str) -> dict:
             'mean_absolute': float(size.mean()), 'p95_absolute': float(size.quantile(.95))}
 
 
+def can_take(t: pd.DataFrame) -> pd.Series:
+    """The ladder lines today's lists may take: odds above 1.20 and at most 1.50, no minus quarter or half line."""
+    return (t.price > 1.20) & (t.price <= 1.50) & ~((t.line < 0) & (np.abs(t.line % 1) > 1e-9))
+
+
+def safe_bar(e: pd.DataFrame) -> dict:
+    """How many lines would cross the 0.75 bar on the line's own price. A share point moves no-loss by 1 - refund."""
+    own = e.nl - e.corrected / 100 * (1 - e.refund)
+    return {'lines': int(((e.nl >= .75) != (own >= .75)).sum()), 'of': int(len(e)),
+            'mean_no_loss_shift': 100 * float((own - e.nl).mean())}
+
+
 def part_a1(cap: Mapping) -> dict:
     t = ladder_compare(cap)
-    today = (t.price > 1.20) & (t.price <= 1.50) & ~((t.line < 0) & (np.abs(t.line % 1) > 1e-9))
+    today = can_take(t)
     both = lambda f: {k: match_mean(f, k) for k in ('raw', 'corrected')}
     dom = t.scope.eq('domestic')
     out = {'nominated': both(t.loc[dom & t.nominated]), 'nominated_today_window': both(t.loc[dom & t.nominated & today]),
@@ -786,11 +812,7 @@ def part_a1(cap: Mapping) -> dict:
         out['by_league'][k] = both(g)
     for lo, hi in ((1.2, 1.3), (1.3, 1.4), (1.4, 1.5), (1.5, 1.75), (1.75, 2.1), (2.1, 3.), (3., 6.)):
         out['by_odds'][f'{lo:.2f}-{hi:.2f}'] = both(t.loc[dom & (t.price > lo) & (t.price <= hi)])
-    # Would the rating cross the 0.75 bar if it used the line's own price? A share point moves no-loss by 1 - refund.
-    e = e.assign(own_nl=e.nl - e.corrected / 100 * (1 - e.refund))
-    shift = e.loc[(e.nl >= .75) != (e.own_nl >= .75)]
-    out['crossing_the_safe_bar'] = {'lines': int(len(shift)), 'of': int(len(e)),
-                                    'mean_no_loss_shift': 100 * float((e.own_nl - e.nl).mean())}
+    out['crossing_the_safe_bar'] = safe_bar(e)
     # The same comparison when both sides remove the margin proportionally
     out['margin_removal'] = {k: {'proportional grid, own price proportional': match_mean(f.dropna(subset=['plain']), 'plain'),
                                  'corrected rating, own price proportional': match_mean(f, 'corrected_proportional'),
@@ -2240,6 +2262,8 @@ def main(argv=None) -> int:
     parser.add_argument('--calfix', type=Path)
     parser.add_argument('--cache', type=Path)
     parser.add_argument('--captures', type=Path)
+    parser.add_argument('--championship', action='store_true',
+                        help='captures: Championship matches from 2 Dec 2026 too; the other eight domestic leagues stay closed')
     parser.add_argument('--europe-cache', type=Path, help='folder for the locked European forecast build')
     parser.add_argument('--workers', type=int, default=WORKERS)
     args = parser.parse_args(argv)
@@ -2254,7 +2278,7 @@ def main(argv=None) -> int:
         pickle.dump(tables, open(args.cache, 'wb'), protocol=5)
         return 0
     if args.stage == 'captures':
-        print(json.dumps(captures(args.captures, args.workers), indent=1))
+        print(json.dumps(captures(args.captures, args.workers, args.championship), indent=1))
         return 0
     if args.stage == 'a':
         stage_a(args.cache, args.captures, args.workers)

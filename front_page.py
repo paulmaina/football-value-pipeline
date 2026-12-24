@@ -127,8 +127,9 @@ def treble_note(t: Mapping) -> str:
 
 
 def due_row(row: Mapping) -> tuple:
-    what = 'next check' if row['kind'] == tt.ALARM else 'judged once'
-    return f"about {_day(row['date'])}", f"{row['Trigger']}: {what}", row['counted'] or '—'
+    """A check Paul runs himself shows its command, and the first day it may be run."""
+    what = f"run {row['command']}" if row['command'] else 'next check' if row['kind'] == tt.ALARM else 'judged once'
+    return (f"{'from' if row['command'] else 'about'} {_day(row['date'])}", f"{row['Trigger']}: {what}", row['counted'] or '—')
 
 
 def missing_line(found: Mapping) -> str:
