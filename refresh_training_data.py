@@ -27,7 +27,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import league_registry
@@ -42,6 +42,8 @@ FOTMOB_LISTS = Path('fotmob_collector')/'data'/'checkpoints'
 MISSING_CODES = (300, 404, 410)     # what the site answers for a file it does not have
 FILE_DUE = timedelta(days=3)        # after a league's first kickoff: from then on a missing file is a fault (Paul, 24 Dec 2026)
 A_YEAR = timedelta(days=364)        # the same weekday next year
+STORED_LIST = "FotMob's stored fixture list"            # where first_match() knows a first match from
+LAST_SEASON = "last season's first match, a year on"
 
 
 class NotPublished(RuntimeError):
@@ -268,22 +270,17 @@ def write_batch(repo, changes, entries, clock):
 
 def first_match(repo, league, year):
     """(when the league's first match of the season kicks off, where that is known from), without a request: the FotMob
-    collector's stored fixture list; before it has one, the first match day of last season and a year."""
-    try:
-        fixtures = json.loads((Path(repo)/FOTMOB_LISTS/f'league_{league}_{year}-{year+1}.json').read_text(encoding='utf-8'))
-        kickoffs = [datetime.fromisoformat(f['kickoff_utc'].replace('Z','+00:00')) for f in fixtures['fixture_list']
-                    if not f.get('postponed') and not f.get('cancelled')]
-        return min(kickoffs), "FotMob's stored fixture list"
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        pass
-    try:
-        division = DIVISIONS[league]
-        content = (Path(repo)/CACHE/f'{season_code(year-1)}_{division}.csv').read_bytes()
-        first = min(day for day, _, _ in inspect_csv(content, division, year-1, datetime(year, 7, 1, tzinfo=timezone.utc)))
-        return (datetime.combine(date.fromisoformat(first), datetime.min.time(), timezone.utc)+A_YEAR,
-                'the first match day of last season, a year on')
-    except (OSError, ValueError):
-        return None, 'nothing stored'
+    collector's stored fixture list; before it has one, last season's list and a year. UCL and UEL too (league phase)."""
+    for season, later, source in ((year, timedelta(0), STORED_LIST), (year-1, A_YEAR, LAST_SEASON)):
+        path = Path(repo)/FOTMOB_LISTS/f'league_{league}_{season}-{season+1}.json'
+        try:
+            fixtures = json.loads(path.read_text(encoding='utf-8'))
+            kickoffs = [datetime.fromisoformat(f['kickoff_utc'].replace('Z','+00:00')) for f in fixtures['fixture_list']
+                        if not f.get('postponed') and not f.get('cancelled')]
+            return min(kickoffs)+later, source
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return None, 'nothing stored'
 
 
 def explained(repo, failure, clock):

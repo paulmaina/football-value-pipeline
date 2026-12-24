@@ -152,7 +152,6 @@ class RefitWorkflowTests(unittest.TestCase):
                 shared = getattr(b, 'c6b', b)
                 self.log.unlink(missing_ok=True)
                 with mock.patch.object(shared, 'results_known_through', return_value=domestic), \
-                        mock.patch.object(shared, 'live_seasons', return_value=['2627']), \
                         mock.patch.object(b, 'european_known_through', return_value=european, create=True), \
                         mock.patch.object(b, 'build', side_effect=RuntimeError('build reached')) as build, \
                         self.assertRaisesRegex(*((RuntimeError, 'build reached') if builds else
@@ -170,8 +169,7 @@ class RefitWorkflowTests(unittest.TestCase):
                 mock.patch.object(b, 'results_known_through', return_value=pd.Timestamp('2026-11-16 18:00')), \
                 mock.patch.object(b, 'validate', return_value={'windows': 2, 'latest': data['windows'][-1]}), \
                 mock.patch.object(b, 'publish', return_value=False), \
-                mock.patch.object(b, 'summary_lines', return_value=[]), \
-                mock.patch.object(b, 'live_seasons', return_value=['2627']):
+                mock.patch.object(b, 'summary_lines', return_value=[]):
             self.assertEqual(self.run_main(b, ['--scheduled', '--publish', '--today', '2026-11-16']), 0)
         item, = ma.read(self.log)
         self.assertEqual(item['outcome'], 'SKIPPED: unchanged on main (this window is already published)')
