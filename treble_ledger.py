@@ -7,7 +7,9 @@ It needs only Python's standard library. The saved legs are a copy: nothing late
 that changes or ends never changes a saved bet.
 
 review() settles the saved trebles with the Lucky multibet's rules (lucky_multibet.bets), at leg prices scaled to the odds
-typed. A leg that was postponed is found the way the weekly report finds one (lucky_sets.frozen).
+typed. A leg that was postponed is found the way the weekly report finds one (lucky_sets.frozen). Pinnacle refunds a leg
+whose match starts more than 12 hours late, whatever its result; that rule is used only for a treble placed there (one
+saved before the bookmaker was recorded, 24 Dec 2026, counts as Pinnacle's).
 
 Both files are in the git-ignored .football_bets/ folder. Nothing here is published, logged or read by a pick.
 """
@@ -25,6 +27,7 @@ from uuid import uuid4
 from bet_ledger import DIRECTORY
 import excel_book as xb
 import performance_report_data as data
+from pick_matches import BOOKMAKER
 
 FILE = DIRECTORY / 'placed_trebles.json'
 GRADED = DIRECTORY / 'graded_trebles.json'
@@ -164,7 +167,7 @@ def describe(bet: Mapping, found: Mapping) -> List[str]:
                   f"     Kickoff {xb.eat_text(kickoff(leg, flags))}"]
         if leg['lucky_flag']:
             lines.append(f"     Note: {leg['lucky_flag']}")
-    lines += [f"Stake: {bet['stake']:,.2f} {bet['currency']}",
+    lines += [f"Stake: {bet['stake']:,.2f} {bet['currency']} at {bet['bookmaker']}",
               f"Your odds: {bet['odds']:.2f} (listed: {listed_odds(bet):.2f})"]
     if found.get('status') == 'open':
         lines.append(f"This set can still change until {xb.eat_text(bet['set_locks_utc'])}. Your record won't.")
@@ -186,8 +189,11 @@ def already(bet: Mapping, saved: Sequence[Mapping]) -> List[str]:
 
 def record(root: Path, stake: Any, odds: Any, bet: int = 1, money: str = 'KES',
            ask: Callable[[str], str] = input, show: Callable[[str], None] = print,
-           now: Callable[[], datetime] = lambda: datetime.now(timezone.utc)) -> Path:
+           now: Callable[[], datetime] = lambda: datetime.now(timezone.utc), bookmaker: str = BOOKMAKER) -> Path:
     """Show one treble of the current set and save it when confirmed; Stop says why nothing was saved."""
+    bookmaker = str(bookmaker or '').strip()
+    if not bookmaker:
+        raise Stop('Check what you typed: the bookmaker is empty.')
     try:
         stake, odds, money = amount(stake, 0, 'the stake'), amount(odds, 1, 'the odds'), currency(money)
     except ValueError as exc:
@@ -208,8 +214,8 @@ def record(root: Path, stake: Any, odds: Any, bet: int = 1, money: str = 'KES',
                        f'{xb.eat_text(kickoff(first, flags))}.')
         return at
 
-    new = {'bet': bet, 'stake': stake, 'currency': money, 'odds': odds, 'set_start_utc': found['set']['start_utc'],
-           'set_locks_utc': found['set']['locks_utc'], 'run_generated_utc': found['generated_at_utc'],
+    new = {'bet': bet, 'stake': stake, 'currency': money, 'odds': odds, 'bookmaker': bookmaker,
+           'set_start_utc': found['set']['start_utc'], 'set_locks_utc': found['set']['locks_utc'], 'run_generated_utc': found['generated_at_utc'],
            'main_commit': found['commit'], 'legs': legs}
     try:
         check(new)
@@ -243,9 +249,9 @@ def settle(bet: Mapping, records: List[dict], clock: datetime, void: Sequence[bo
     import lucky_multibet
     from price_edge_tracking import grade
     rows = [{**leg, 'offered_decimal_odds': price, 'lucky_void': gone, 'lucky_set_start_utc': bet['set_start_utc'],
-             'lucky_bet': bet['bet'], 'lucky_bet_legs': len(bet['legs'])}
+             'lucky_bet': bet['bet'], 'lucky_bet_legs': len(bet['legs']), 'bookmaker': bet.get('bookmaker') or BOOKMAKER}
             for leg, price, gone in zip(bet['legs'], scaled_prices(bet), void)]
-    rows = grade(rows, [], records, clock).to_dict('records')
+    rows = grade(rows, [], records, clock, placed=True).to_dict('records')
     entry = lucky_multibet.bets(rows, clock)[0]
     return {'bet_id': bet['bet_id'], 'odds': bet['odds'], 'state': entry['state'], 'return': entry['return'],
             'legs': [lucky_multibet._status(r, clock) for r in rows]}

@@ -1,8 +1,8 @@
 """The faults the season rehearsal found (evaluation/season_rehearsal/report.md), one test each.
 
-Every test says what should happen and fails today, so each is marked as an expected failure. `strict` makes the suite
-fail when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price,
-result and date is invented; nothing reads a real run, a holdout or the network.
+Every test says what should happen. A fault not fixed yet is marked as an expected failure. `strict` makes the suite fail
+when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price, result
+and date is invented; nothing reads a real run, a holdout or the network.
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -42,7 +42,6 @@ def settled(rows, results, clock):
     return graded.loc[graded.unit_profit.notna()]
 
 
-@fault(2, 'a pick made after the real kickoff is graded')
 def test_a_pick_made_after_the_match_started_is_not_graded():
     """Brought forward three hours; the run still listed the old kickoff and priced it after the real one."""
     row = pick('2027-01-16T17:30:00+00:00', '2027-01-16T15:00:00+00:00')
@@ -51,7 +50,6 @@ def test_a_pick_made_after_the_match_started_is_not_graded():
     assert len(settled([row], [played], datetime(2027, 1, 17, tzinfo=UTC))) == 0
 
 
-@fault(1, 'a match moved to the next day is graded twice')
 def test_a_match_moved_to_the_next_day_counts_once():
     """Friday's run listed Saturday; Saturday's run listed Sunday, when it was played."""
     rows = [pick('2027-01-16T15:00:00+00:00', '2027-01-15T06:00:00+00:00'),

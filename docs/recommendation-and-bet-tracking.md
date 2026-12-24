@@ -36,8 +36,8 @@ it does not silently replace latest evaluation with repeated exposure.
 python bet_ledger.py lucky --stake 100 --odds 1.90
 ```
 
-Add `--bet 2` or `--bet 3` for the set's other trebles, and `--currency` for a stake
-that isn't in KES. The command needs Python alone, none of the pipeline's packages.
+Add `--bet 2` or `--bet 3` for the set's other trebles, `--currency` for a stake that
+isn't in KES, and `--bookmaker` for a bet you didn't place at Pinnacle. The command needs Python alone, none of the pipeline's packages.
 
 1. It fetches `main` and reads the newest forecast run's Lucky set from there, never
    from the files on your computer. If `main` can't be reached, it says so and stops.
@@ -53,6 +53,11 @@ counts as 1, and half wins and half losses count in part. The listed prices are 
 so that they multiply to your odds: each is raised to the same power, so a short price
 moves less than a longer one and none falls to 1 or below. A postponed leg without a
 result a day after its kickoff counts as refunded, found as the weekly report finds it.
+
+At Pinnacle a leg is also refunded when its match starts more than 12 hours after the
+listed time, whatever the result: its rule 3. A single bet with `bookmaker` "Pinnacle"
+gets its stake back in the same way. A bet anywhere else is settled on the match when it
+is played.
 
 ### Single bets
 
