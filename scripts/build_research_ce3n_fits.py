@@ -99,7 +99,7 @@ def identities(cache, cfg, teams, include_holdout):
     import european_results as er
     names, frames = {}, {}
     for league in cfg['leagues']:
-        frame = ec.league_frame(cache, league, cfg, include_holdout)
+        frame = ec.league_frame(cache, league, c6b.league_cfg(cfg, league), include_holdout)
         frames[league] = frame
         names[league] = (frame[['Date', 'HomeTeam', 'AwayTeam']], set(frame.HomeTeam) | set(frame.AwayTeam))
     reviewed = eb.load_reviewed_aliases()
@@ -113,7 +113,7 @@ def strengths(cache, cfg, requests, include_holdout, workers=None):
     """{(origin iso, league, team): strength} for `requests` ({league: {origin iso: [teams]}}), one Dixon-Coles fit
     per league and origin (european_candidates.league_strengths)."""
     import european_candidates as ec
-    jobs = [(league, str(cache), cfg, {o: sorted(t) for o, t in req.items()}, include_holdout)
+    jobs = [(league, str(cache), c6b.league_cfg(cfg, league), {o: sorted(t) for o, t in req.items()}, include_holdout)
             for league, req in requests.items() if req]
     found = {}
     with ProcessPoolExecutor(max_workers=workers) as pool:
@@ -242,9 +242,11 @@ def harness_check(cache, cfg, parts, workers=None):
 # Fit file
 # ---------------------------------------------------------------------------
 
-def european_known_through(cache, status_path=None):
+def european_known_through(cache, status_path=None, clock=None):
     """When the UCL and UEL training data were last checked (naive UTC): the UCL refresh status (no overdue
-    unfinished match) and the reconciled Europa snapshot's verification time."""
+    unfinished match) and the reconciled Europa snapshot's verification time. From July until its first match a
+    competition has no result to wait for, so its check doesn't count; with neither started every result is known at
+    `clock` (as c6b.results_known_through)."""
     import europa_training
     import european_results as er
     status = json.loads(Path(status_path or REPO / UCL_STATUS).read_text(encoding='utf-8'))
@@ -255,7 +257,17 @@ def european_known_through(cache, status_path=None):
     uel = pd.Timestamp(snapshot['verified_at_utc']).tz_convert('UTC').tz_localize(None)
     for line in europa_training.left_out(snapshot):  # one unsettled match never stops the refit
         print('Europa match left out of the refit: ' + line)
-    return min(ucl, uel)
+    clock = clock or c6b.run_clock()
+    waiting = european_not_started(cache, clock)
+    return min((stamp for competition, stamp in (('UCL', ucl), ('UEL', uel)) if competition not in waiting),
+               default=c6b.naive(clock))
+
+
+def european_not_started(cache, clock):
+    """{competition: when it starts} for the ones that have not played this season's first match (league phase)."""
+    from refresh_training_data import season_start
+    starts = {c: c6b.not_started(cache, c, season_start(clock), clock) for c in ('UCL', 'UEL')}
+    return {c: words for c, words in starts.items() if words}
 
 
 def build(cache, cfg, basis='live', workers=None, known_through=None, include_holdout=True):
@@ -310,7 +322,8 @@ def build(cache, cfg, basis='live', workers=None, known_through=None, include_ho
             'built_with': {**built, 'include_holdout': bool(include_holdout),
                            'holdout_period_european_results': int(sum(
                                _phase(r, cfg) == 'holdout' for r in parts['rows'])),
-                           'results_known_through_utc': None if known_through is None else known_through.isoformat() + 'Z'},
+                           'results_known_through_utc': None if known_through is None else known_through.isoformat() + 'Z',
+                           **({'leagues_not_started': sorted(cfg['not_started'])} if cfg.get('not_started') else {})},
             'windows': out}
 
 
@@ -491,11 +504,12 @@ def _refresh(args, cfg, origin):
     import research_ce3n as ce3n
     end = args.end or (origin + pd.Timedelta(days=int(cfg['european']['step_days']))).date().isoformat()
     cfg['european']['end_exclusive'] = cfg['end_exclusive'] = end
-    cfg['seasons'] = c6b.live_seasons(args.cache, cfg)
+    clock = c6b.run_clock(args.today)
+    waiting = {**c6b.set_seasons(args.cache, cfg, clock), **european_not_started(args.cache, clock)}
     if args.known_through:
         known = pd.Timestamp(args.known_through).tz_localize(None)
     else:
-        known = min(c6b.results_known_through(cfg), european_known_through(args.cache))
+        known = min(c6b.results_known_through(cfg, clock=clock), european_known_through(args.cache, clock=clock))
     if args.publish:
         c6b.require_settled(origin, known, 'CE3n', 'training data for every league and competition')
     data = build(args.cache, cfg, 'live', args.workers, known)
@@ -522,12 +536,13 @@ def _refresh(args, cfg, origin):
                                                  reason='unchanged on main (this window is already published)',
                                                  previous=data, new=data),
                             f'Log the CE3n refit of the {origin.date()} window (unchanged) [skip ci]')
-        c6b.write_summary(summary_lines(report, data, origin.date()) +
+        c6b.write_summary(summary_lines(report, data, origin.date()) + c6b.waiting_lines(waiting) +
                           [f"- {'Committed to main' if changed else 'Unchanged on main; nothing committed'}"])
     else:
         target = args.output or ce3n.FITS
         target.write_text(json.dumps(data, indent=1) + '\n', encoding='utf-8')
-        c6b.write_summary(summary_lines(report, data, origin.date()) + [f'- Written to {target}'])
+        c6b.write_summary(summary_lines(report, data, origin.date()) + c6b.waiting_lines(waiting)
+                          + [f'- Written to {target}'])
     return 0
 
 

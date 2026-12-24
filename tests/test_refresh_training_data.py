@@ -201,8 +201,8 @@ class SeasonStartTests(OfflineQuotePolicyTestCase):
         for args in (('add','.'),('commit','-m','Invented'),('push','origin','main')):
             subprocess.run(['git','-C',str(self.repo),*args],check=True,capture_output=True)
 
-    def stored(self,league,*kickoffs,**extra):
-        (self.lists/f'league_{league}_2027-2028.json').write_text(json.dumps({'fixture_list':[
+    def stored(self,league,*kickoffs,season='2027-2028',**extra):
+        (self.lists/f'league_{league}_{season}.json').write_text(json.dumps({'fixture_list':[
             {'kickoff_utc':k.strftime('%Y-%m-%dT%H:%M:%SZ'),'postponed':False,'cancelled':False,**extra} for k in kickoffs]}))
 
     def download(self,url):
@@ -297,16 +297,15 @@ class SeasonStartTests(OfflineQuotePolicyTestCase):
         first=lambda: refresh.first_match(self.repo,'EPL',2027)[0]
         self.stored('EPL',AUGUST+timedelta(days=7),AUGUST)
         self.assertEqual(first(),AUGUST)
-        # A postponed opener is not the first match, and without a list last season's first day counts, a year on.
+        # A postponed opener is not the first match, and without a list last season's first match counts, a year on.
         for write in (lambda: self.stored('EPL',AUGUST,postponed=True),lambda: self.stored('EPL'),
                       lambda: (self.lists/'league_EPL_2027-2028.json').write_text('broken'),
                       lambda: (self.lists/'league_EPL_2027-2028.json').unlink()):
             write()
-            (self.repo/refresh.CACHE).mkdir(exist_ok=True)
-            past=self.repo/refresh.CACHE/'2627_E0.csv'
-            past.write_bytes(csv_data('E0,29/08/2026,C,D,1,1\nE0,21/08/2026,A,B,2,1\n'))
-            self.assertEqual(first(),datetime(2027,8,20,tzinfo=timezone.utc))
-            past.unlink()
+            self.stored('EPL',datetime(2026,8,29,14,tzinfo=timezone.utc),datetime(2026,8,21,19,tzinfo=timezone.utc),season='2026-2027')
+            self.assertEqual(refresh.first_match(self.repo,'EPL',2027),
+                             (datetime(2027,8,20,19,tzinfo=timezone.utc),"last season's first match, a year on"))
+            (self.lists/'league_EPL_2026-2027.json').unlink()
             self.assertIsNone(first())
         missing={'league':'EPL','division':'E0','year':2027,'missing':True,'error':'No such file yet'}
         self.assertEqual(refresh.explained(self.repo,missing,AUGUST-timedelta(days=30)),(False,'EPL 2027: No such file yet'))

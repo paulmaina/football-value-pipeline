@@ -430,7 +430,7 @@ class ScheduledRefreshTest(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 fits, out = Path(tmp) / 'fits.json', Path(tmp) / 'out.json'
                 fits.write_text(json.dumps(previous), encoding='utf-8')
-                with patch.object(c6, 'FITS', fits), patch.dict(os.environ, env, clear=True),                         patch.object(self.b, 'build', return_value=data),                         patch.object(self.b, 'live_seasons', return_value=['2627']),                         patch.object(self.b, 'validate', return_value={'windows': 2, 'latest': data['windows'][-1]}),                         patch.object(self.b, 'summary_lines', return_value=[]):
+                with patch.object(c6, 'FITS', fits), patch.dict(os.environ, env, clear=True),                         patch.object(self.b, 'build', return_value=data),                         patch.object(self.b, 'validate', return_value={'windows': 2, 'latest': data['windows'][-1]}),                         patch.object(self.b, 'summary_lines', return_value=[]):
                     self.b.main(['--today', '2026-11-16', '--known-through', '2026-11-16T18:00', '--output', str(out),
                                  *argv])
                 self.assertEqual(json.loads(out.read_text(encoding='utf-8'))['windows'][0]['rho'], expected)

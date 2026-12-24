@@ -190,7 +190,6 @@ def test_the_europa_league_loader_reads_next_season(tmp_path):
     assert any(row['season'] == 2027 for row in payload['matches'])
 
 
-@fault(11, 'the research refit waits for the last league to start')
 def test_the_research_refit_does_not_wait_for_the_last_league(tmp_path):
     """24 August 2027: seven leagues have a new file, Germany starts on 27 August. Every result so far is known."""
     import evaluation_harness as eh
@@ -198,18 +197,24 @@ def test_the_research_refit_does_not_wait_for_the_last_league(tmp_path):
     from scripts import build_research_c6_fits as fits
     config = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
     checked, files = '2027-08-24T04:17:00+00:00', []
+    cache, lists = tmp_path / '.football_cache', tmp_path / 'fotmob_collector' / 'data' / 'checkpoints'
+    cache.mkdir()
+    lists.mkdir(parents=True)
+    (lists / 'league_Bundesliga_2027-2028.json').write_text(json.dumps(
+        {'fixture_list': [{'kickoff_utc': '2027-08-27T18:30:00Z', 'postponed': False, 'cancelled': False}]}))
     for league in config['leagues']:
         season = '2627' if league == 'Bundesliga' else '2728'
         for name in {'2627', season}:
-            (tmp_path / f'{name}_{hb.CODES[league]}.csv').write_text('')
-        old = checked if season == '2627' else '2027-06-30T20:17:00+00:00'
-        files.append({'path': f'.football_cache/2627_{hb.CODES[league]}.csv', 'checked_at_utc': old})
+            (cache / f'{name}_{hb.CODES[league]}.csv').write_text('')
+        files.append({'path': f'.football_cache/2627_{hb.CODES[league]}.csv', 'checked_at_utc': '2027-06-30T20:17:00+00:00'})
         if season != '2627':
             files.append({'path': f'.football_cache/2728_{hb.CODES[league]}.csv', 'checked_at_utc': checked})
     status = tmp_path / 'status.json'
     status.write_text(json.dumps({'files': files}))
-    config['seasons'] = fits.live_seasons(tmp_path, config)
-    known = fits.results_known_through(config, status)
+    clock = datetime(2027, 8, 24, 17, 5, tzinfo=UTC)
+    assert set(fits.set_seasons(cache, config, clock)) == {'Bundesliga'}
+    assert config['seasons'][-1] == '2728'
+    known = fits.results_known_through(config, status, clock)
     fits.require_settled(pd.Timestamp('2027-08-23'), known, 'C6', 'training cache for every league')
 
 
