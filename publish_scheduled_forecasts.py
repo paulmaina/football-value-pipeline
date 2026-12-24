@@ -66,7 +66,8 @@ def usage_record(outcome,attempt,repo=None):
 def report(outcome,record):
     """One readable block in the run summary: the outcome line first, then credits (and providers, switch on)."""
     import odds_provider
-    lines=[str(outcome.get('message') or ''),*[str(n) for n in outcome.get('notes') or []],str(outcome.get('new_club_note') or '')]
+    lines=[str(outcome.get('message') or ''),*[str(n) for n in outcome.get('notes') or []],str(outcome.get('new_club_note') or ''),
+           str(outcome.get('finals_note') or '')]
     if outcome.get('stale_fit_warning'):
         # First in the run summary, and a warning annotation on the run page (no other notification is set up).
         lines.insert(0,f"## \u26a0\ufe0f {outcome['stale_fit_warning']}")  # warning sign; this file stays ASCII
