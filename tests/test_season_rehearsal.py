@@ -362,7 +362,6 @@ def test_the_narrow_margin_report_knows_the_totals_line_fallback(tmp_path):
     assert report.build(tmp_path).status.tolist() == ['USABLE']
 
 
-@fault(17, 'a lost treble with an abandoned match never counts as lost')
 def test_a_treble_with_a_lost_leg_and_an_abandoned_match_is_settled():
     """One leg lost, one was abandoned after its kickoff, so no result ever comes. The treble is lost whatever becomes of
     that match, but it stays "waiting for results" and never counts as lost."""

@@ -7,9 +7,10 @@ It needs only Python's standard library. The saved legs are a copy: nothing late
 that changes or ends never changes a saved bet.
 
 review() settles the saved trebles with the Lucky multibet's rules (lucky_multibet.bets), at leg prices scaled to the odds
-typed. A leg that was postponed is found the way the weekly report finds one (lucky_sets.frozen). Pinnacle refunds a leg
-whose match starts more than 12 hours late, whatever its result; that rule is used only for a treble placed there (one
-saved before the bookmaker was recorded, 24 Dec 2026, counts as Pinnacle's).
+typed: a lost leg loses the treble at once, whatever the others do. A leg that was postponed is found the way the weekly
+report finds one (lucky_sets.frozen). Pinnacle refunds a leg whose match starts more than 12 hours late, whatever its
+result, or was abandoned (pick_matches); those rules are used only for a treble placed there (one saved before the
+bookmaker was recorded, 24 Dec 2026, counts as Pinnacle's).
 
 Both files are in the git-ignored .football_bets/ folder. Nothing here is published, logged or read by a pick.
 """
@@ -244,14 +245,17 @@ def scaled_prices(bet: Mapping) -> List[float]:
     return [leg['offered_decimal_odds'] ** power for leg in bet['legs']]
 
 
-def settle(bet: Mapping, records: List[dict], clock: datetime, void: Sequence[bool]) -> dict:
-    """The bet graded as the weekly report grades a Lucky bet (lucky_multibet.bets), per 1 staked."""
+def settle(bet: Mapping, records: List[dict], clock: datetime, void: Sequence[bool],
+           stopped: Sequence[Mapping] = ()) -> dict:
+    """The bet graded as the weekly report grades a Lucky bet (lucky_multibet.bets), per 1 staked. `stopped`: the abandoned
+    matches (abandoned_matches.load)."""
     import lucky_multibet
+    from pick_matches import PickMatches
     from price_edge_tracking import grade
     rows = [{**leg, 'offered_decimal_odds': price, 'lucky_void': gone, 'lucky_set_start_utc': bet['set_start_utc'],
              'lucky_bet': bet['bet'], 'lucky_bet_legs': len(bet['legs']), 'bookmaker': bet.get('bookmaker') or BOOKMAKER}
             for leg, price, gone in zip(bet['legs'], scaled_prices(bet), void)]
-    rows = grade(rows, [], records, clock, placed=True).to_dict('records')
+    rows = grade(rows, [], records, clock, PickMatches(records, clock, stopped), placed=True).to_dict('records')
     entry = lucky_multibet.bets(rows, clock)[0]
     return {'bet_id': bet['bet_id'], 'odds': bet['odds'], 'state': entry['state'], 'return': entry['return'],
             'legs': [lucky_multibet._status(r, clock) for r in rows]}
@@ -292,6 +296,7 @@ def postponed(bet: Mapping, runs: Sequence[tuple]) -> List[bool]:
 def review(root: Path, records: List[dict], clock: datetime) -> None:
     """Settle the saved trebles into the private folder, for the private workbook. The archived runs are read only when a
     leg still has no result a day after its kickoff."""
+    import abandoned_matches
     import lucky_multibet
     path = Path(root) / GRADED
     try:
@@ -301,13 +306,14 @@ def review(root: Path, records: List[dict], clock: datetime) -> None:
         return
     if not bets:
         return
-    graded = {bet['bet_id']: settle(bet, records, clock, [False] * len(bet['legs'])) for bet in bets}
+    stopped = abandoned_matches.load(root)
+    graded = {bet['bet_id']: settle(bet, records, clock, [False] * len(bet['legs']), stopped) for bet in bets}
     late = [bet for bet in bets if any(status is None and clock >= xb.parse_utc(leg['kickoff_utc'])
                                        + lucky_multibet.VOID_AFTER
                                        for leg, status in zip(bet['legs'], graded[bet['bet_id']]['legs']))]
     if late:
         runs = later_runs(root, min(xb.parse_utc(bet['run_generated_utc']) for bet in late))
-        graded.update({bet['bet_id']: settle(bet, records, clock, postponed(bet, runs)) for bet in late})
+        graded.update({bet['bet_id']: settle(bet, records, clock, postponed(bet, runs), stopped) for bet in late})
     write(path, list(graded.values()))
 
 
