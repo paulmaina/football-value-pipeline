@@ -179,6 +179,32 @@ def line_history_coverage(root, clock):
     return line_history.coverage(folder, line_history.usage_records(folder), clock)
 
 
+# --- the look-back of the emailed warnings ---------------------------------------------------------------------------
+
+EMAILS = Path('performance/health_alert_emails.json')  # written only by a review whose run can email the warnings
+LOOK_BACK_UNKNOWN = timedelta(hours=48)  # no such review recorded yet; the longest gap in December 2026 was 47 hours
+LANDING = timedelta(hours=3)  # a run's record can reach main after the review that should have read it
+
+
+def last_email(root, clock):
+    """(since, told): the warnings about something that happened look back to the last review that could send an email
+    (Paul, 24 Dec 2026), not a fixed number of hours, so nothing falls between two reviews. LANDING goes a little further
+    back, and `told` names what that review already said, so nothing is said twice."""
+    sent = read(root/EMAILS, {}) or {}
+    last = utc(sent.get('reviewed_at_utc'))
+    if last is None or last > clock:
+        return clock - LOOK_BACK_UNKNOWN, set()
+    return last - LANDING, set(sent.get('told') or [])
+
+
+def record_email(root, clock, data):
+    """This review's run can email the warnings (the forward review, --sends-email): the next one looks back to it."""
+    from performance_tracking import write_json
+    told = sorted({event for block in ('odds_backup', 'missed_matches', 'days_without_run')
+                   for event in (data.get(block) or {}).get('events') or []})
+    write_json(root/EMAILS, {'reviewed_at_utc': clock.isoformat(), 'told': told})
+
+
 BACKUP_ALERT_CREDITS = 300  # about one forecast run priced by The Odds API alone (docs/odds-api-credits.md)
 BACKUP_LOW = 'BACKUP ODDS CREDITS LOW'
 BACKUP_USED = 'BACKUP ODDS FEED USED'
@@ -186,60 +212,132 @@ BACKUP_USED = 'BACKUP ODDS FEED USED'
 
 def odds_backup(root, clock):
     """The Odds API, the final fallback behind the two free Pinnacle feeds (odds_provider_config.json; 20 Dec 2026):
-    the latest known credits left on all keys, and the credits it spent in the 24 hours to `clock` (it is called only
-    when both free feeds failed for a request). A plain figure, except under BACKUP_ALERT_CREDITS or when it had to price
-    matches: then a banner, and `alert` (the review run fails after publishing, so GitHub emails it)."""
+    the latest known credits left on all keys, and the credits it spent since the last review that could send an email,
+    at least the last 24 hours (it is called only when both free feeds failed for a request). A plain figure, except under
+    BACKUP_ALERT_CREDITS or when it had to price matches: then a banner, and `alert` (the review run fails after
+    publishing, so GitHub emails it) while credits are low or for a spend no email has told yet."""
     import line_history
     records = line_history.usage_records(root/'line_history')
     known = [r for r in records if isinstance(r.get('remaining_total'), int)]
     remaining = known[-1]['remaining_total'] if known else None
-    spent = sum(int(r.get('credits_spent') or 0) for r in records
-                if (when := utc(r.get('recorded_at_utc'))) is not None and clock - when <= timedelta(hours=24)
-                and when <= clock)
+    since, told = last_email(root, clock)
+    shown = min(since, clock - timedelta(hours=24))
+    used = [(when, f"backup:{r['recorded_at_utc']}", int(r['credits_spent'])) for r in records if r.get('credits_spent')
+            and (when := utc(r.get('recorded_at_utc'))) is not None and shown < when <= clock]
+    spent = sum(credits for _, _, credits in used)
+    events = [event for when, event, _ in used if when > since]
     low = remaining is not None and remaining < BACKUP_ALERT_CREDITS
     status = BACKUP_USED if spent > 0 else BACKUP_LOW if low else 'OK'
     left = 'unknown' if remaining is None else str(remaining)
-    message = (f'{left} Odds API credits left on all keys (warning under {BACKUP_ALERT_CREDITS}); {spent} spent in the last '
-               '24 hours'
+    message = (f'{left} Odds API credits left on all keys (warning under {BACKUP_ALERT_CREDITS}); {spent} spent since '
+               f'{shown:%d %b %H:%M} UTC'
                + (', so both free Pinnacle feeds failed for some requests' if spent else '') + '.')
-    return {'status': status, 'remaining_credits': remaining, 'spent_last_24h': spent, 'low': bool(low),
-            'alert': bool(low or spent > 0), 'message': message}
+    return {'status': status, 'remaining_credits': remaining, 'spent': spent, 'spent_since_utc': shown.isoformat(),
+            'low': bool(low), 'alert': bool(low or set(events) - told), 'events': events, 'message': message}
 
 
-MISSED_DAYS = 7          # listed in the report
-MISSED_ALERT_HOURS = 36  # emailed; longer than the gap between two daily reviews
+MISSED_DAYS = 7  # listed in the report; emailed once (last_email)
 MISSED = 'MATCH WITHOUT A FORECAST'
+
+
+def recorded_board(root, clock):
+    """[(kickoff, row)] of the matches on Pinnacle's board (the line history's, every configured league) that kicked off in
+    the last MISSED_DAYS + 1 days, each as last recorded before its kickoff (a moved match keeps only its new date)."""
+    import line_history
+    since = clock - timedelta(days=MISSED_DAYS + 1)
+    board = {}
+    for row in line_history.history(root/'line_history', since=since - timedelta(days=MISSED_DAYS), until=clock):
+        kick, seen = utc(row.get('kickoff_utc')), utc(row.get('fetched_at_utc'))
+        if kick is not None and seen is not None and seen < kick:
+            board[row.get('provider_event_id') or row['fixture_key']] = (kick, row)
+    return [(kick, row) for kick, row in board.values() if kick > since]
 
 
 def missed_matches(root, clock):
     """MATCH WITHOUT A FORECAST (22 Dec 2026): matches on Pinnacle's board (the line history's recorded board, every
     configured league) that kicked off in the last MISSED_DAYS days with no forecast archived before kickoff
     (performance/prediction_grades.csv, this review's), whatever the cause; `alert` (the review run fails after
-    publishing, so GitHub emails it) when one kicked off in the last MISSED_ALERT_HOURS. The forecast run already fails
-    on a match it drops for an unknown team name, before kickoff; this catches the rest, such as no run in time."""
-    import line_history
+    publishing, so GitHub emails it) for one that kicked off since the last review that could send an email. The forecast
+    run already fails on a match it drops for an unknown team name, before kickoff; this catches the rest, such as no run
+    in time."""
     from performance_tracking import read_csv
-    since = clock - timedelta(days=MISSED_DAYS)
-    board = {}  # each board event as last recorded before its kickoff (a moved match keeps only its new date)
-    for row in line_history.history(root/'line_history', since=since - timedelta(days=MISSED_DAYS), until=clock):
-        kick, seen = utc(row.get('kickoff_utc')), utc(row.get('fetched_at_utc'))
-        if kick is not None and seen is not None and seen < kick:
-            board[row.get('provider_event_id') or row['fixture_key']] = (kick, row)
-    board = {row['fixture_key']: (kick, row) for kick, row in board.values() if since < kick <= clock}
+    first = clock - timedelta(days=MISSED_DAYS)
+    board = {row['fixture_key']: (kick, row) for kick, row in recorded_board(root, clock) if first < kick <= clock}
     grades = root/'performance/prediction_grades.csv'
     forecast = {row.get('fixture_key') for row in read_csv(grades)} if grades.exists() else set()
     if not board or not forecast:
-        return {'status': 'NOT_COMPUTED', 'alert': False, 'board_matches': len(board), 'missed': [],
+        return {'status': 'NOT_COMPUTED', 'alert': False, 'board_matches': len(board), 'missed': [], 'events': [],
                 'message': f'Matches without a forecast: nothing to compare in the last {MISSED_DAYS} days.'}
     missed = [(kick, row) for key, (kick, row) in sorted(board.items(), key=lambda x: (x[1][0], x[0]))
               if key not in forecast]
+    since, told = last_email(root, clock)
+    events = [row['fixture_key'] for kick, row in missed if kick > since]
     listed = '; '.join(f"{row['home_team']} v {row['away_team']} ({row['fixture_key'].split('|')[0]}, "
                        f"{kick:%d %b %H:%M} UTC)" for kick, row in missed)
     return {'status': MISSED if missed else 'OK', 'board_matches': len(board),
-            'alert': any(clock - kick <= timedelta(hours=MISSED_ALERT_HOURS) for kick, _ in missed),
+            'alert': bool(set(events) - told), 'events': events,
             'missed': [{'fixture_key': row['fixture_key'], 'kickoff_utc': kick.isoformat()} for kick, row in missed],
             'message': (f"{len(missed)} of {len(board)} matches on Pinnacle's board that kicked off in the last "
                         f"{MISSED_DAYS} days had no forecast before kickoff" + (f': {listed}' if missed else '') + '.')}
+
+
+NO_RUN = 'DAY WITHOUT A FORECAST RUN'
+DAY_NAMES = 5  # matches named for each day; the rest are counted
+
+
+def forecast_run_times(root):
+    """When each forecast run was made: the archived runs, the latest one, and the runs the usage log knows, which also
+    holds a run that found no match to forecast."""
+    import line_history
+    from odds_api_usage import FORECASTS_PRODUCED, NO_FIXTURES
+    from prediction_runs import resolve_raw
+    found = [(read(path, {}) or {}).get('generated_at_utc') for path in (root/'performance/snapshots').glob('*/metadata.json')]
+    found.append((read(resolve_raw(root/'raw')/'conservative_bet_summary.json', {}) or {}).get('generated_at_utc'))
+    found += [r.get('recorded_at_utc') for r in line_history.usage_records(root/'line_history')
+              if r.get('workflow') == 'scheduled-forecasts' and r.get('outcome') in (FORECASTS_PRODUCED, NO_FIXTURES)]
+    return [when for value in found if (when := utc(value)) is not None]
+
+
+def days_without_run(root, clock):
+    """DAY WITHOUT A FORECAST RUN (Paul, 24 Dec 2026): the finished UTC days of the last MISSED_DAYS without a forecast
+    run, only when matches the lists could have used kicked off that day: a match on Pinnacle's board, or one an earlier run
+    forecast (the board is empty too when all of GitHub's runs fail), in a league the lists take. The lists only take
+    matches within 24 hours of a run, so a forecast made days before does not help them. `alert` (the review run fails
+    after publishing, so GitHub emails it) for a day that ended since the last review that could send an email."""
+    import league_shortlists
+    from performance_tracking import read_csv
+    today = clock.replace(hour=0, minute=0, second=0, microsecond=0)
+    runs = {when.date() for when in forecast_run_times(root) if when <= clock}
+    if not runs:
+        return {'status': 'NOT_COMPUTED', 'alert': False, 'days': [], 'events': [],
+                'message': 'Days without a forecast run: no run recorded.'}
+    kept_out = set(league_shortlists.configured())
+    grades = root/'performance/prediction_grades.csv'
+    forecast = [(kick, row) for row in (read_csv(grades) if grades.exists() else [])
+                if (kick := utc(row.get('kickoff_utc'))) is not None and kick >= today - timedelta(days=MISSED_DAYS)
+                and row.get('status') != 'DUPLICATE_RESULT_IDENTITY']  # the same match under another spelling
+    # One date per pairing: the board knows a moved match's new date, the forecast made before the move does not.
+    matches = {row['fixture_key'].rpartition('|')[0]: (kick, row) for found in (forecast, recorded_board(root, clock))
+               for kick, row in sorted(found, key=lambda item: item[0])}
+    days = []
+    for ago in range(MISSED_DAYS, 0, -1):
+        start = today - timedelta(days=ago)
+        if start.date() in runs or start.date() < min(runs):
+            continue
+        played = sorted((kick, f"{row['home_team']} v {row['away_team']} ({key.split('|')[0]}, {kick:%H:%M} UTC)")
+                        for key, (kick, row) in matches.items()
+                        if start <= kick < start + timedelta(days=1) and key.split('|')[0] not in kept_out)
+        if played:
+            days.append((start, [text for _, text in played]))
+    since, told = last_email(root, clock)
+    events = [f'no-run:{start.date()}' for start, _ in days if start + timedelta(days=1) > since]
+    said = '. '.join(f"No forecast run on {start:%d %b %Y}, when {len(names)} match{'es' if len(names) != 1 else ''} the lists "
+                     f"could have used kicked off: {'; '.join(names[:DAY_NAMES])}"
+                     + (f'; and {len(names) - DAY_NAMES} more' if len(names) > DAY_NAMES else '') for start, names in days)
+    return {'status': NO_RUN if days else 'OK', 'alert': bool(set(events) - told), 'events': events,
+            'days': [{'day': start.date().isoformat(), 'matches': len(names)} for start, names in days],
+            'message': (said or 'Days without a forecast run: none in the last '
+                                f'{MISSED_DAYS} days with matches the lists could have used') + '.'}
 
 
 FILE_LIMIT_BYTES = 100 * 1024 ** 2  # GitHub refuses a push holding a larger file, and the reports go out as one commit
@@ -308,6 +406,9 @@ def alerts(data):
     missed = data.get('missed_matches') or {}
     if missed.get('alert'):
         out.append(f"{missed['status']}: {missed['message']}")
+    days = data.get('days_without_run') or {}
+    if days.get('alert'):
+        out.append(f"{days['status']}: {days['message']}")
     files = data.get('published_files') or {}
     if files.get('alert'):
         out.append(f"{files['status']}: {files['message']}")
@@ -339,8 +440,9 @@ def clv_coverage(root, clock):
     return {'status': 'OK', **block}
 
 
-def write_report(root, metrics, clock):
-    """Keep one reviewed observation per UTC day; never reinterpret old snapshots."""
+def write_report(root, metrics, clock, *, sends_email=False):
+    """Keep one reviewed observation per UTC day; never reinterpret old snapshots. `sends_email`: this review's run
+    emails the warnings (alerts), so the next one looks back to it."""
     from performance_tracking import write_json, snapshots
     output = root/'performance'; data = current_health(root, clock)
     data.update(reviewed_at_utc=clock.isoformat(), selection_policy_groups=metrics.get('groups', {}).get('policy', {}),
@@ -372,6 +474,7 @@ def write_report(root, metrics, clock):
     data['line_history_coverage'] = line_history_coverage(root, clock)
     data['odds_backup'] = odds_backup(root, clock)
     data['missed_matches'] = missed_matches(root, clock)
+    data['days_without_run'] = days_without_run(root, clock)
     data['clv_coverage'] = clv_coverage(root, clock)
     history = read(output/'health_history.json', {'schema_version': 1, 'days': {}})
     data['published_files'] = published_files(root, clock, history)
@@ -381,6 +484,8 @@ def write_report(root, metrics, clock):
     history['days'][clock.date().isoformat()] = observation
     write_json(output/'health_history.json', history)
     write_json(output/'pipeline_health.json', data)
+    if sends_email:
+        record_email(root, clock, data)
     lines = ['## Data, execution and experiment health', '',
              '| League | Model training end | Matches | Days since result | Source check |',
              '|---|---|---:|---:|---|']
@@ -400,6 +505,8 @@ def write_report(root, metrics, clock):
     lines += ['', (f"**{backup['status']}**: " if backup['status'] != 'OK' else 'Backup odds feed: ')+backup['message']]
     missed = data['missed_matches']
     lines += ['', (f"**{missed['status']}**: " if missed['status'] == MISSED else '')+missed['message']]
+    days = data['days_without_run']
+    lines += ['', (f"**{days['status']}**: " if days['status'] == NO_RUN else '')+days['message']]
     lines += ['', 'CLV coverage (real Pinnacle closes): ' + data['clv_coverage']['message']]
     lines += published_files_lines(data['published_files'])
     lines += ['', 'Dependency versions at review: '+json.dumps(data['dependencies'])+'. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.', '',

@@ -20,8 +20,9 @@ from test_performance_tracking import fixture
 
 CLOCK = datetime(2026, 10, 26, 21, tzinfo=timezone.utc)
 KICK = datetime(2026, 10, 24, 17, tzinfo=timezone.utc)
-CSV = b'Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR\nT1,24/10/2026,18:00,Buyuksehyr,Fenerbahce,2,1,H\n'
-EMPTY_CSV = b'Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR\nT1,01/09/2026,18:00,Galatasaray,Konyaspor,1,0,H\n'
+HEADER = b'Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HS,AS\n'
+CSV = HEADER + b'T1,24/10/2026,18:00,Buyuksehyr,Fenerbahce,2,1,H,1,0,H,14,9\n'
+EMPTY_CSV = HEADER + b'T1,01/09/2026,18:00,Galatasaray,Konyaspor,1,0,H,0,0,D,11,6\n'
 
 
 def forecast():
@@ -90,6 +91,14 @@ class FotMobFallbackTests(OfflineQuotePolicyTestCase):
         path.unlink()
         with self.assertRaisesRegex(ValueError, 'Missing'):
             tr.validate_evidence(self.root, record, CLOCK)
+
+    def test_an_awarded_match_is_graded_from_neither_source(self):
+        """The CSV's awarded row is no result (turkey_results.played), and FotMob does not call it full time."""
+        awarded = EMPTY_CSV + b'T1,24/10/2026,18:00,Buyuksehyr,Fenerbahce,0,3,A,,,,,\n'
+        self.store(match(score='0 - 3', status='Awarded win'))
+        records, errors = pt.collect_results([forecast()], root=self.root, token='', clock=CLOCK, session=session(awarded))
+        self.assertEqual(([r['home_team'] for r in records], errors), (['Galatasaray'], {}))
+        self.assertEqual(pt.fixture_match(forecast(), records), (None, 'UNVERIFIED_FIXTURE_OR_RESULT'))
 
     def test_collector_uses_fotmob_until_the_csv_lists_the_match(self):
         self.store(match())

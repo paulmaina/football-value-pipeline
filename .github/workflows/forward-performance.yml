@@ -126,15 +126,18 @@ jobs:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
           # Chosen by hand when Paul clears a lost-pick alarm (lost_pick_alarms.py); a push or the daily run clears none.
           CLEAR_ALARM: ${{ inputs.clear_lost_pick_alarm || 'none' }}
-        run: python publish_performance.py --api-key-source environment --validate-reports --artifact-dir workflow_artifacts --clear-lost-pick-alarm "$CLEAR_ALARM"
+        run: python publish_performance.py --api-key-source environment --validate-reports --artifact-dir workflow_artifacts --clear-lost-pick-alarm "$CLEAR_ALARM" --sends-email
       # After everything is published (Paul, 20 Dec 2026): line-history coverage under 80%, backup odds credits under
-      # one forecast run, the backup feed used in the last 24 hours, or a board match that kicked off in the last 36
-      # hours without a forecast (22 Dec 2026) ends the run red, so GitHub emails it. The review is already on main;
-      # the reports say the same (pipeline_health.alerts).
+      # one forecast run, a published file near the size limit, or, since the last run that could send this email
+      # (24 Dec 2026), the backup feed used, a board match without a forecast or a day without a forecast run ends the
+      # run red, so GitHub emails it. The review is already on main; the reports say the same (pipeline_health.alerts).
+      # It reads this run's own review: a forecast run's review may have replaced it on main, and says nothing twice.
       - name: Fail the run on a pipeline health alert
+        env:
+          REVIEW_COMMIT: ${{ steps.publish.outputs.review_commit }}
         run: |
           git fetch --depth=1 origin main
-          git show FETCH_HEAD:football_output_v2/performance/pipeline_health.json > "$RUNNER_TEMP/pipeline_health.json"
+          git show "${REVIEW_COMMIT:-FETCH_HEAD}:football_output_v2/performance/pipeline_health.json" > "$RUNNER_TEMP/pipeline_health.json"
           python pipeline_health.py alerts --health "$RUNNER_TEMP/pipeline_health.json"
       # A lost-pick alarm nobody has been told about ends the run red too, whichever workflow's review fired it, once for
       # each alarm (lost_pick_email.py; Paul, 22 Dec 2026). The forecast run ends with the same step.
