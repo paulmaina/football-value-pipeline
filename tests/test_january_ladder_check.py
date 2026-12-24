@@ -89,10 +89,11 @@ class TheLock(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'may not read'):
                     jlc.read(jlc.LEAGUES, jlc.START, MIDNIGHT, 1)
 
-    def test_its_code_names_no_result_and_no_record_only_price(self):
+    def test_its_code_names_no_result(self):
+        # That no script names the Segunda and Serie B price folder has its own test over every file (NothingElseKnowsThemTest).
         text = Path(jlc.__file__).read_text(encoding='utf-8')
-        for name in ('prediction_grades', 'fixture_grades', 'verified_results', 'result_sources', 'final_score', 'record_only',
-                     'football_cache', '_picks.csv'):
+        for name in ('prediction_grades', 'fixture_grades', 'verified_results', 'result_sources', 'final_score', 'football_cache',
+                     '_picks.csv'):
             self.assertNotIn(name, text)
 
 
