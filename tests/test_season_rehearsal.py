@@ -1,8 +1,8 @@
 """The faults the season rehearsal found (evaluation/season_rehearsal/report.md), one test each.
 
-Every test says what should happen and fails today, so each is marked as an expected failure. `strict` makes the suite
-fail when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price,
-result and date is invented; nothing reads a real run, a holdout or the network.
+Every test says what should happen. A fault not fixed yet is marked as an expected failure. `strict` makes the suite fail
+when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price, result
+and date is invented; nothing reads a real run, a holdout or the network.
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -61,7 +61,6 @@ def test_a_match_moved_to_the_next_day_counts_once():
     assert len(graded) == 1
 
 
-@fault(3, 'an abandoned Turkish match is graded on its awarded score')
 def test_an_abandoned_turkish_match_is_not_graded_on_its_awarded_score():
     """The Turkish results file lists an abandoned match with its awarded score, as if played: only the half-time score
     and the statistics are blank. Pinnacle gives the stake back."""

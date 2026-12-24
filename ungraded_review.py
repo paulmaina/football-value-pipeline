@@ -12,7 +12,9 @@ Postponed and moved matches (Paul, 20 Dec 2026; docs/plan.md Decisions, "Postpon
 list"): each listed match is looked up in the FotMob collector's league fixture list
 (fotmob_collector/data/checkpoints/league_<key>_<season>.json, the stored list; no request), by its league, season and
 both teams (canonical_team_key equality, or a reviewed name in FOTMOB_NAMES; exactly one fixture, else nothing is
-said). Three cases are named, and only they leave the alert:
+said). Four cases are named, and only they leave the alert:
+- AWARDED: FotMob gives the match an awarded result (abandoned, or never played): no pick is ever graded on one, as
+  Pinnacle refunds the bet (Paul, 24 Dec 2026);
 - POSTPONED: FotMob marks the fixture postponed or cancelled, not finished, at the pick's kickoff (no new date);
 - RESCHEDULED: not finished, now listed more than MOVED_HOURS after the kickoff the pick was priced for, while another
   fixture of its round kicked off within ROUND_DAYS of that kickoff (so it is the same match moved, not the reverse
@@ -42,6 +44,7 @@ MOVED_HOURS = 36  # performance_tracking.MATCH_KICKOFF_TOLERANCE_HOURS: further 
 # Odds-feed names whose canonical_team_key differs from FotMob's fixture-list name, per FotMob league key (reviewed).
 FOTMOB_NAMES = {'PrimeiraLiga': {'CS Maritimo': 'Marítimo'}}
 MISSING, POSTPONED, RESCHEDULED, GRADED_ELSEWHERE = 'missing', 'postponed', 'rescheduled', 'graded_elsewhere'
+AWARDED = 'awarded'
 
 
 def _utc(value) -> Optional[pd.Timestamp]:
@@ -109,6 +112,8 @@ def explain(match: Mapping, schedule: Mapping[tuple, dict], graded: Mapping[str,
     fixture = found[0]
     evidence = {'fotmob_fixture_id': str(fixture.get('fixture_id')), 'fotmob_kickoff_utc': at.isoformat(),
                 'fotmob_list_fetched_at_utc': book.get('list_fetched_at_utc')}
+    if fixture.get('awarded') is True and abs(at - kick) <= timedelta(hours=MOVED_HOURS):
+        return {'reason': AWARDED, **evidence}
     finished = fixture.get('finished') is True
     if not finished and at == kick and (fixture.get('postponed') is True or fixture.get('cancelled') is True):
         return {'reason': POSTPONED, **evidence}
@@ -199,7 +204,7 @@ def lines(summary: Mapping) -> List[str]:
     if not info['count']:
         return out + ['None.', '']
     if any(r.get('reason', MISSING) != MISSING for r in info['matches']):
-        out += ["Postponed and moved matches are named from the FotMob collector's stored fixture list and are not in "
+        out += ["Postponed, moved and awarded matches are named from the FotMob collector's stored fixture list and are not in "
                 'the alert; their picks stay ungraded (a pick is graded only against the match it was priced for).', '']
     out += ['| kickoff (UTC) | league | match | lists | days left in result window | why |',
             '|---|---|---|---|---|---|']
@@ -213,6 +218,8 @@ def lines(summary: Mapping) -> List[str]:
 def _why(r: Mapping) -> str:
     reason = r.get('reason', MISSING)
     at = str(r.get('fotmob_kickoff_utc') or '')[:16].replace('T', ' ')
+    if reason == AWARDED:
+        return 'awarded result (FotMob), not played to the end: never graded, Pinnacle refunds the bet'
     if reason == POSTPONED:
         return 'postponed (FotMob), no new date'
     if reason == RESCHEDULED:

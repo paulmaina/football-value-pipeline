@@ -105,6 +105,17 @@ class UngradedReviewTest(unittest.TestCase):
         self.assertIn('| no result yet |', text)
         json.dumps(info)
 
+    def test_an_awarded_match_is_named_and_leaves_the_alert(self):
+        given = {**fixture('1', 'Home', 'Away', '2026-12-13T16:00:00Z', finished=True), 'status': 'AW', 'awarded': True}
+        lists = {'master': pd.DataFrame([pick('Home', '2026-12-13T16:00:00+00:00')])}
+        schedule = {('SuperLig', 2026): {'fixtures': [given], 'list_fetched_at_utc': None}}
+        info = ur.review(lists, CLOCK, 60, schedule)
+        self.assertEqual((info['count'], info['missing'], info['matches'][0]['reason']), (1, 0, ur.AWARDED))
+        self.assertEqual(ur.alert({ur.KEY: info}), [])
+        self.assertIn('never graded, Pinnacle refunds the bet', '\n'.join(ur.lines({ur.KEY: info})))
+        self.assertEqual(ur.review(lists, CLOCK, 60, {('SuperLig', 2026): {
+            'fixtures': [{**given, 'awarded': False}]}})['missing'], 1)  # finished without a result here: still an alert
+
     def test_a_moved_match_stays_missing_unless_every_list_graded_it(self):
         info = ur.review(postponed_lists(nacional_graded_on_tier=False), CLOCK, 60, SCHEDULE)
         nacional = next(r for r in info['matches'] if r['home_team'] == 'Nacional')

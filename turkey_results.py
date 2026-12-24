@@ -12,6 +12,11 @@ map to pipeline names in fotmob_collector/fotmob_team_aliases.json (no name matc
 are retained as their own evidence bytes (performance/result_sources/T1-fotmob/<season>/<sha256>.json) and replayed
 like the CSV's. The record has the CSV's identity (match_id), so once the CSV lists the match its record replaces
 the FotMob one, and a FotMob record never replaces a CSV one (performance_tracking.collect_results).
+
+Awarded results (Paul, 24 Dec 2026; docs/plan.md Decisions, "Awarded Turkish matches stay ungraded"): the CSV lists a match
+that was abandoned or never played with its awarded score, as if it had finished. Pinnacle refunds such a bet and never uses
+the awarded score, so no pick is graded on it. Only its half-time score and statistics are blank (played). FotMob calls it
+"Awarded win", not "Full-Time", so the fallback refuses it too. Grading only: the training files keep the row.
 """
 from __future__ import annotations
 
@@ -36,6 +41,8 @@ CODE = 'T1'
 FOTMOB_DATA = Path('fotmob_collector')/'data'/'normalized'/'fotmob'/'SuperLig'
 FOTMOB_ALIASES = Path(__file__).with_name('fotmob_collector')/'fotmob_team_aliases.json'
 FOTMOB_URL = 'https://www.fotmob.com/match/{}'
+HALF_TIME = ('HTHG', 'HTAG')
+STATISTICS = ('HS', 'AS', 'HST', 'AST', 'HF', 'AF', 'HC', 'AC', 'HY', 'AY', 'HR', 'AR')
 
 
 @lru_cache(maxsize=1)
@@ -65,20 +72,32 @@ def evidence_path(root, year, digest):
     return Path(root)/'performance'/'result_sources'/'T1'/str(year)/(digest+'.csv')
 
 
+def played(row):
+    """False for an awarded result: a full-time score without a half-time score and without a single statistic. In the
+    six seasons to 2026/27 a row has both or neither, and the 31 with neither are all awarded results."""
+    return any((row.get(column) or '').strip() for column in HALF_TIME + STATISTICS)
+
+
 def parse_results(content, year, clock):
     # Shared training validator rejects partial/invalid scores, wrong divisions,
     # future/wrong-season dates, duplicate fixtures and contradictory FTRs.
-    header = next(csv.reader(io.StringIO(content.decode('utf-8-sig', errors='replace'))), [])
-    if not {'Div', 'FTR'}.issubset(header):
+    reader = csv.DictReader(io.StringIO(content.decode('utf-8-sig', errors='replace')))
+    if not {'Div', 'FTR'}.issubset(reader.fieldnames or []):
         raise ValueError('Missing T1 division/result columns')
+    if not {*HALF_TIME, 'HS', 'AS'}.issubset(reader.fieldnames):
+        raise ValueError('Missing T1 half-time or statistics columns: awarded results cannot be told apart')
     matches = inspect_csv(content, CODE, year, clock)
+    # inspect_csv keeps the scored rows, in the file's order.
+    was_played = [played(row) for row in reader if row['FTHG'] or row['FTAG']]
     digest = hashlib.sha256(content).hexdigest()
     records, identities = [], set()
-    for (day, home, away), (hg, ag) in matches.items():
+    for ((day, home, away), (hg, ag)), counts in zip(matches.items(), was_played, strict=True):
         identity = match_id(day, home, away)
         if identity in identities or not team_key(home) or team_key(home) == team_key(away):
             raise ValueError('Ambiguous canonical T1 team identity')
         identities.add(identity)
+        if not counts:
+            continue
         records.append({'match_id': identity, 'league_code': CODE,
             'match_date': day, 'date_precision': 'UTC_DATE_ONLY',
             'home_team': home, 'away_team': away,
