@@ -1,14 +1,19 @@
 """A forecast run says out loud when no match has a price, when the older research model rated a match and when a key is
 missing (Paul, 24 Dec 2026; docs/plan.md Decisions, "The forecast run warns"): a line at the top of the run summary, and a
-red run after everything is published, so GitHub emails it. Every club, price and key is invented."""
+red run after everything is published, so GitHub emails it. A match the older model rates only because a club is new to its
+league is a line in the summary and no fault (Paul, 24 Dec 2026). Every club, price and key is invented, except where a test
+names an archived run or the stored FotMob figures."""
 from __future__ import annotations
 
 from contextlib import redirect_stdout
+import csv
+from datetime import date, datetime, timedelta, timezone
 import io
 import json
 import os
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest import mock
 
@@ -18,8 +23,10 @@ import yaml
 import football_value_pipeline_v2_standalone as pipeline
 import odds_api_usage
 import odds_provider
+import pinned_runs
 import publish_scheduled_forecasts as publisher
 import research_no_loss_live as live
+from slow import slow
 
 REPO = Path(__file__).resolve().parents[1]
 KIT_KEYS = {'PINNAPI_API_KEY': 'invented', 'PINNODDS_API_KEY': 'invented'}
@@ -82,6 +89,119 @@ class OutcomeTests(unittest.TestCase):
         got = self.faults([row()], keys={**KIT_KEYS, 'PINNODDS_API_KEY': ' '})
         self.assertEqual(list(got), ['missing_key_warning'])
         self.assertIn("KEY MISSING: PINNODDS_API_KEY not set in the repository's Actions secrets", got['missing_key_warning'])
+
+
+def new_club_row(home, clubs, league='Bundesliga', away='Southport', group=live.FALLBACK):
+    """A forecast rated by the older model, whose C6S2 block names `clubs` as new to the league."""
+    inner = {'group': live.FALLBACK, live.VIEW_KEY: live.VIEW_LIVE, 'reason': 'no fresh FotMob features for both teams',
+             **({live.NEW_CLUBS: clubs} if clubs else {})}
+    block = {'version': live.A2_VERSION, live.VIEW_KEY: live.A2, 'group': group, live.C6S2_KEY: inner}
+    return {**row(home, league), 'away_team': away, 'research_model': live.view_model(block),
+            'team_research_json': json.dumps({live.BLOCK: block})}
+
+
+class NewClubTests(unittest.TestCase):
+    """A club new to its league has too few matches with FotMob figures at first: a line, not a red run."""
+
+    SEASON, LAST = date(2026, 8, 15), date(2026, 4, 11)
+
+    def clubs(self, history, stored, home='Newtown', away='Southport', day='2026-09-19'):
+        """Features.new_clubs over (day, home, away) results, of which `stored` have FotMob figures."""
+        import fotmob_features as ff
+        import research_fotmob_v2 as rf
+        matches = [ff.Match(str(n), 'EPL', '2026/2027', datetime(d.year, d.month, d.day, 15, tzinfo=timezone.utc), h, a, h, a, ())
+                   for n, (d, h, a) in enumerate(stored)]
+        rows = [{'Date': d, 'HomeTeam': h, 'AwayTeam': a} for d, h, a in history]
+        base = ff.FotmobFeatures(ff.FotmobStore(matches, {}), {'EPL': rows})
+        return live.Features.new_clubs(SimpleNamespace(v2=SimpleNamespace(base=base), rf=rf), 'EPL', home, away, day)
+
+    def results(self, start, *pairs):
+        return [(start + timedelta(days=7 * n), home, away) for n, (home, away) in enumerate(pairs)]
+
+    def test_only_a_club_that_was_not_in_the_league_last_season_and_only_for_its_older_matches(self):
+        last = self.results(self.LAST, ('Southport', 'Eastham'), ('Eastham', 'Southport'))
+        now = self.results(self.SEASON, ('Newtown', 'Eastham'), ('Southport', 'Newtown'))
+        years_ago = [(date(2023, 5, 13), 'Newtown', 'Eastham')]
+        self.assertEqual(self.clubs(last, last), ['Newtown'])                                  # no match in the league yet
+        self.assertEqual(self.clubs(years_ago + last + now, last + now), ['Newtown'])          # back after three seasons
+        self.assertEqual(self.clubs(years_ago + last + now, last + now, home='Southport', away='Newtown'), ['Newtown'])
+        self.assertEqual(self.clubs(last + now, last + now), [])                               # it has its figures
+        self.assertEqual(self.clubs(years_ago + last + now, last + now[:1]), [])               # this season's match is missing
+        self.assertEqual(self.clubs(years_ago + last + now, now), [])                          # the other club's is missing
+        self.assertEqual(self.clubs(years_ago + now, now), [])                                 # last season is not known
+        self.assertEqual(self.clubs(last, last, away='Othertown'), ['Newtown', 'Othertown'])   # both are new
+
+    def test_the_block_names_them_and_a_failure_names_nobody(self):
+        from test_research_no_loss_live import ROW, FakeFeatures, c6_context
+        features = FakeFeatures(fresh=False)
+        plain = live.block(ROW, c6_context(), features, view=True)  # it cannot say which clubs are new
+        self.assertEqual((plain['group'], live.NEW_CLUBS in plain), (live.FALLBACK, False))
+        features.new_clubs = lambda *args: ['Rayo Vallecano']
+        named = live.block(ROW, c6_context(), features, view=True)
+        self.assertEqual(named, {**plain, live.NEW_CLUBS: ['Rayo Vallecano']})
+        a2 = live.a2_block(named, c6_context(), 'LaLiga')
+        for block in (named, a2):
+            self.assertEqual(live.new_clubs({live.BLOCK: block}), ['Rayo Vallecano'])
+        self.assertEqual({k: v for k, v in a2.items() if k != live.C6S2_KEY},  # the rating is the same
+                         {k: v for k, v in live.a2_block(plain, c6_context(), 'LaLiga').items() if k != live.C6S2_KEY})
+
+    def test_a_line_and_no_fault(self):
+        got = pipeline.run_faults([row(), new_club_row('Newtown', ['Newtown'])], odds_api_usage.FORECASTS_PRODUCED)
+        self.assertEqual(got, {'new_club_note': 'New to its league this season: Newtown (Bundesliga). The older research model '
+                                                'is used until a new club has enough matches in the league; nothing to do. In '
+                                                'this run: Newtown v Southport.'})
+        self.assertFalse(publisher.run_fault_alert(got, Path(tempfile.gettempdir()) / 'unused-output'))
+        written, out = [], io.StringIO()
+        outcome = {'status': odds_api_usage.FORECASTS_PRODUCED, 'message': '2 forecasts produced', **got}
+        with mock.patch.object(odds_api_usage, 'write_step_summary', written.append), redirect_stdout(out):
+            publisher.report(outcome, publisher.usage_record(outcome, 0))
+        self.assertTrue(written[0].startswith('2 forecasts produced\n\nNew to its league this season: Newtown (Bundesliga).'))
+        self.assertNotIn('::warning', out.getvalue())
+
+    def test_any_other_match_still_ends_the_run_red(self):
+        rows = [new_club_row('Newtown', ['Newtown']), new_club_row('Eastham', ['Newtown', 'Eastham'], away='Newtown'),
+                new_club_row('Playa', []), new_club_row('Westbury', ['Westbury'], group=live.UNAVAILABLE)]
+        got = pipeline.run_faults(rows, odds_api_usage.FORECASTS_PRODUCED)
+        self.assertEqual(set(got), {'new_club_note', 'older_model_warning'})
+        self.assertIn('New to their league this season: Newtown (Bundesliga), Eastham (Bundesliga).', got['new_club_note'])
+        self.assertIn('In this run: Newtown v Southport; Eastham v Newtown.', got['new_club_note'])
+        self.assertIn('2 of 4 league matches', got['older_model_warning'])
+        for home in ('Playa', 'Westbury'):  # Westbury: the live model itself could not be used
+            self.assertIn(f'{home} v Southport', got['older_model_warning'])
+
+    def test_the_archived_villarreal_match_still_ends_the_run_red(self):
+        """Villarreal v Rayo Vallecano, 10 to 12 December 2026: a postponed match of Rayo's was missing, and no club was new."""
+        for name in ('0d89880978186fc3', '30f8a06c30d243c3', '3ba1ef271b1a61ae', '6972636724ba768b', '8900eb500c537fd3',
+                     'c16f29e67dfd84c5', 'c3fb2df8fa072ff0', 'd38d91313f6b04d9'):
+            with (pinned_runs.snapshot(name) / 'predictions.csv').open(encoding='utf-8-sig', newline='') as handle:
+                got = pipeline.run_faults(list(csv.DictReader(handle)), odds_api_usage.FORECASTS_PRODUCED)
+            self.assertNotIn('new_club_note', got)
+            self.assertIn('OLDER RESEARCH MODEL: 1 of ', got['older_model_warning'])
+            self.assertIn('Villarreal v Rayo Vallecano', got['older_model_warning'])
+
+    @slow
+    def test_the_stored_matches_of_august_to_october_give_a_line_only(self):
+        """Every league match of August to October 2026 without fresh FotMob figures (54 on 24 Dec 2026), put through the live
+        block and the run's own check. Reads names and dates, never a score. The clock is after Rayo Vallecano v Athletic Club
+        was replayed: before that its first date stood in the results, and six matches of the two clubs rightly ended red."""
+        import league_registry
+        import research_fotmob_v2 as rf
+        from test_research_no_loss_live import c6_context
+        features, rows = live.Features(pd.Timestamp('2026-12-24T08:00Z')), []
+        names = {league.key: league.name for league in league_registry.REGISTRY}
+        for key in rf.LIVE_LEAGUES:
+            features.feature(key, 'Nobody', 'Nobody', '2026-11-01')  # loads the league's results
+            for day, home, away in features.v2.base.history(key):
+                if date(2026, 8, 1) <= day <= date(2026, 10, 31) and features.feature(key, home, away, str(day)) is None:
+                    match = {'league': names[key], 'home_team': home, 'away_team': away, 'kickoff_utc': f'{day}T15:00:00+00:00'}
+                    block = live.a2_block(live.block(match, c6_context(), features, view=True), c6_context(), key)
+                    rows.append({**match, 'odds_source': 'invented', 'research_model': live.view_model(block),
+                                 'team_research_json': json.dumps({live.BLOCK: block})})
+        self.assertGreater(len(rows), 20)
+        self.assertEqual({r['research_model'] for r in rows}, {live.MODEL_A2_FALLBACK})
+        got = pipeline.run_faults(rows, odds_api_usage.FORECASTS_PRODUCED)
+        self.assertEqual(set(got), {'new_club_note'}, got.get('older_model_warning'))
+        self.assertEqual(got['new_club_note'].count(' v '), len(rows))
 
 
 class PublisherTests(unittest.TestCase):

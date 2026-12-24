@@ -4793,9 +4793,10 @@ RUN_AGAIN = 'then start "Scheduled forecast collection" again by hand before kic
 def run_faults(rows: Sequence[Mapping], status: str, router=None) -> Dict[str, str]:
     """What a published run must say out loud (Paul, 24 Dec 2026; the season rehearsal's faults 4, 7 and 8), one line per
     fault: no match has a price, the older research model priced a match, a kit provider's key is missing. Each opens the
-    run summary and ends the run red once everything is published (publish_scheduled_forecasts.py)."""
+    run summary and ends the run red once everything is published (publish_scheduled_forecasts.py). A match the older model
+    rates only because a club is new to its league is not a fault: `new_club_note` is a line in the summary, no more."""
     from odds_api_usage import FORECASTS_PRODUCED
-    from research_no_loss_live import MODEL_A2_FALLBACK, MODEL_FALLBACK, view_block
+    from research_no_loss_live import MODEL_A2_FALLBACK, MODEL_FALLBACK, new_clubs, view_block
     out = {}
     if status == FORECASTS_PRODUCED and not any(row.get('odds_source') for row in rows):
         feeds = (router.summary().get('providers') or {}) if router is not None else {}
@@ -4804,7 +4805,23 @@ def run_faults(rows: Sequence[Mapping], status: str, router=None) -> Dict[str, s
         out['no_price_warning'] = (f'NO PRICES: none of the {len(rows)} forecast matches has a price, so no list can have a '
                                    f'pick.{f" The odds feeds failed ({said})." if said else ""} Wait until the odds feeds '
                                    f'answer, {RUN_AGAIN}.')
-    older = [row for row in rows if row.get('research_model') in (MODEL_FALLBACK, MODEL_A2_FALLBACK)]
+    older, new = [], []
+    for row in rows:
+        if row.get('research_model') in (MODEL_FALLBACK, MODEL_A2_FALLBACK):
+            try:
+                clubs = new_clubs(json.loads(row['team_research_json']))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                clubs = []
+            if clubs:
+                new.append((row, clubs))
+            else:
+                older.append(row)
+    if new:
+        names = list(dict.fromkeys(f"{club} ({row.get('league')})" for row, clubs in new for club in clubs))
+        matches = '; '.join(f"{row.get('home_team')} v {row.get('away_team')}" for row, _ in new)
+        out['new_club_note'] = (f"New to {'its' if len(names) == 1 else 'their'} league this season: {', '.join(names)}. The older "
+                                f'research model is used until a new club has enough matches in the league; nothing to do. '
+                                f'In this run: {matches}.')
     if older:
         def named(row):
             try:
