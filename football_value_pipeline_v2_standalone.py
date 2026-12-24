@@ -4782,7 +4782,65 @@ def run_outcome(staging: Path, lookahead_days: int, client=None) -> Dict[str, ob
     european = failure_warning(recorded)
     if european:  # a UCL or UEL match with a missing team or model: a warning on the run page, never a failed run
         outcome['european_check_warning'] = european
+    outcome.update(run_faults(rows, status, router))
     return outcome
+
+
+OLDER_MODEL_NAMED = 5  # matches named in the warning; the rest are counted
+RUN_AGAIN = 'then start "Scheduled forecast collection" again by hand before kickoff'
+
+
+def run_faults(rows: Sequence[Mapping], status: str, router=None) -> Dict[str, str]:
+    """What a published run must say out loud (Paul, 24 Dec 2026; the season rehearsal's faults 4, 7 and 8), one line per
+    fault: no match has a price, the older research model priced a match, a kit provider's key is missing. Each opens the
+    run summary and ends the run red once everything is published (publish_scheduled_forecasts.py). A match the older model
+    rates only because a club is new to its league is not a fault: `new_club_note` is a line in the summary, no more."""
+    from odds_api_usage import FORECASTS_PRODUCED
+    from research_no_loss_live import MODEL_A2_FALLBACK, MODEL_FALLBACK, new_clubs, view_block
+    out = {}
+    if status == FORECASTS_PRODUCED and not any(row.get('odds_source') for row in rows):
+        feeds = (router.summary().get('providers') or {}) if router is not None else {}
+        said = '; '.join(f"{name}: {', '.join(f'{why} {n}' for why, n in item['failures'].items())}"
+                         for name, item in feeds.items() if item.get('failures'))
+        out['no_price_warning'] = (f'NO PRICES: none of the {len(rows)} forecast matches has a price, so no list can have a '
+                                   f'pick.{f" The odds feeds failed ({said})." if said else ""} Wait until the odds feeds '
+                                   f'answer, {RUN_AGAIN}.')
+    older, new = [], []
+    for row in rows:
+        if row.get('research_model') in (MODEL_FALLBACK, MODEL_A2_FALLBACK):
+            try:
+                clubs = new_clubs(json.loads(row['team_research_json']))
+            except (KeyError, TypeError, ValueError, AttributeError):
+                clubs = []
+            if clubs:
+                new.append((row, clubs))
+            else:
+                older.append(row)
+    if new:
+        names = list(dict.fromkeys(f"{club} ({row.get('league')})" for row, clubs in new for club in clubs))
+        matches = '; '.join(f"{row.get('home_team')} v {row.get('away_team')}" for row, _ in new)
+        out['new_club_note'] = (f"New to {'its' if len(names) == 1 else 'their'} league this season: {', '.join(names)}. The older "
+                                f'research model is used until a new club has enough matches in the league; nothing to do. '
+                                f'In this run: {matches}.')
+    if older:
+        def named(row):
+            try:
+                reason = (view_block(json.loads(row['team_research_json'])) or {}).get('reason')
+            except (KeyError, TypeError, ValueError, AttributeError):
+                reason = None
+            return (f"{row.get('home_team')} v {row.get('away_team')} ({row.get('league')}, kickoff "
+                    f"{row.get('kickoff_utc')}{f'; {reason}' if reason else ''})")
+        of = sum(bool(row.get('research_model')) for row in rows)
+        more = len(older) - OLDER_MODEL_NAMED
+        out['older_model_warning'] = (
+            f"OLDER RESEARCH MODEL: {len(older)} of {of} league matches were rated by the older research model, because the "
+            f"live one could not use FotMob's figures: {'; '.join(map(named, older[:OLDER_MODEL_NAMED]))}"
+            f"{f'; and {more} more' if more > 0 else ''}. The forecasts are published. Check the FotMob refresh, {RUN_AGAIN}.")
+    missing = router.missing_keys() if router is not None else []
+    if missing:
+        out['missing_key_warning'] = (f"KEY MISSING: {' and '.join(missing)} not set in the repository's Actions secrets. The "
+                                      'run went on without that odds feed.')
+    return out
 
 
 def missing_match_warning(dropped: Sequence[Mapping]) -> str:

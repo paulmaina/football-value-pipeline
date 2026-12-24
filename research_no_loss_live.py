@@ -86,6 +86,7 @@ A2_PARAMETERS = ROOT / 'evaluation' / 'research_calibration_fix' / 'frozen_param
 A2_PARAMETERS_SHA256 = 'e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb'
 A2_FAMILIES = ('ah_plus', 'ah_zero_minus')  # the families A2's step was fitted on
 C6S2_KEY = 'c6s2'  # the C6S2 block inside an A2 block
+NEW_CLUBS = 'new_clubs'  # in a fallback block: the clubs new to their league that alone leave the match without features
 MODEL_A2, MODEL_A2_FALLBACK = 'A2', 'A2 fallback'
 # research_model values priced by a calibrated research grid -> (block version, group of its no-loss step).
 PRICED_MODELS = {MODEL_C6S2: (VERSION, BLEND), MODEL_A2: (A2_VERSION, BLEND), MODEL_A2_FALLBACK: (A2_VERSION, FALLBACK)}
@@ -215,6 +216,19 @@ class Features:
         value = self.rf.row_values(self.v2, key, home, away, day, None)
         return self.rf.candidate_features([value], self.spec)[0]
 
+    def new_clubs(self, key: str, home: str, away: str, day: str) -> list:
+        """The clubs new to their league this season, when they are the only reason a match has no fresh features (Paul,
+        24 Dec 2026): every club without them played no match in the league last season, and no match of this season is
+        missing for it. Empty when anything else is wrong too, or when last season is not in the training history."""
+        from research_rest import season_of
+        base, season = self.v2.base, season_of(day)
+        last = {team for when, *teams in base.history(key) or () if season_of(when) == season - 1 for team in teams}
+        checks = {team: base.staleness(team, key, self.rf.rx.cutoff(day)) for team in (home, away)}
+        without = {team: check['missing'] for team, check in checks.items() if check['stale']}
+        ordinary = any(team in last or any(season_of(m['date']) >= season for m in missing)
+                       for team, missing in without.items())
+        return [] if ordinary or not last else list(without)
+
 
 def unavailable(reason: str) -> dict:
     return {'version': VERSION, 'group': UNAVAILABLE, 'reason': reason}
@@ -271,7 +285,12 @@ def _block(row: Mapping, context: Mapping, features: Optional[Features], error: 
     except Exception as exc:  # noqa: BLE001 - this fixture falls back to C6, flagged; the forecast goes on
         return {**out, 'group': FALLBACK, 'reason': f'features failed ({type(exc).__name__}: {exc})'}
     if feature is None:
-        return {**out, 'group': FALLBACK, 'reason': 'no fresh FotMob features for both teams'}
+        out.update(group=FALLBACK, reason='no fresh FotMob features for both teams')
+        try:
+            new = features.new_clubs(key, home, away, out['features_cutoff_day'])
+        except Exception:  # noqa: BLE001 - not known: the run warns as for any other match (run_faults)
+            new = []
+        return {**out, NEW_CLUBS: new} if new else out
     try:
         fit = params['C6F2xg_fit']
         rf = features.rf
@@ -414,6 +433,13 @@ def view_model(found: Optional[Mapping]) -> Optional[str]:
     usable = found.get('group') == BLEND and isinstance(found.get('margin_distribution'), dict) \
         and found.get('p_over_1_5') is not None
     return MODEL_C6S2 if usable else MODEL_FALLBACK
+
+
+def new_clubs(evidence: Mapping) -> list:
+    """The clubs new to their league that are the only reason this forecast is rated by the older model (Features.new_clubs),
+    or an empty list."""
+    found = view_block(evidence) or {}
+    return list((found.get(C6S2_KEY) or found).get(NEW_CLUBS) or []) if found.get('group') == FALLBACK else []
 
 
 def view_context(evidence: Mapping) -> Optional[dict]:
