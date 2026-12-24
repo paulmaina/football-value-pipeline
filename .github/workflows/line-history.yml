@@ -8,6 +8,9 @@ name: Line history
 # board request (pinnapi, then pinnodds; never The Odds API) and one pinnodds /api/drops request, and is skipped before
 # any request when today's projected kit requests would pass the cap (150, shared with the forecast and closing runs
 # through the usage log).
+# Record-only leagues (line_history_config.json record_only: Segunda and Serie B, 23 Dec 2026): recorded from the same
+# board into their own folder. An hour only they need (the plan step's RECORD_ONLY_WINDOW) makes one board request, no
+# drops request, and is skipped first when the day's requests run short.
 on:
   schedule:
     # Backup starts only: GitHub drops most scheduled starts (3 recording runs from 9 to 13 Dec 2026), so a run that
@@ -84,7 +87,8 @@ jobs:
           # An absent secret is an empty key, and that provider is skipped.
           PINNAPI_API_KEY: ${{ secrets.PINNAPI_API_KEY }}
           PINNODDS_API_KEY: ${{ secrets.PINNODDS_API_KEY }}
-        run: python -u line_history.py record --publish
+          SCOPE: ${{ steps.plan.outputs.reason == 'RECORD_ONLY_WINDOW' && 'record-only' || 'all' }}
+        run: python -u line_history.py record --publish --scope "$SCOPE"
       # The relay: every run (schedule, dispatch or relay) that ends with the next hour inside a window, or with the next
       # window opening within 24 hours (a waiting hop of at most 70 minutes), starts the next run, except a failed run
       # that is about to be retried (the retry carries the relay on). A newer pending run replaces an older one in the

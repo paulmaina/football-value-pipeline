@@ -3,6 +3,14 @@
   "enabled": true,
   "note": "Pinnacle price history (line_history.py, .github/workflows/line-history.yml): recording and reporting only: its opening prices give each pick's price move, which is recorded and graded (from 19 to 22 Dec 2026 it was also the input of the price-drift skip, off since: master_shortlist_config.json price_drift, lucky-picks-v13); nothing that decides a forecast, list, rank or grade reads it. One kit board request a run through the odds-provider router (pinnapi, then pinnodds; never The Odds API) and one pinnodds /api/drops request. A run is skipped before any request when today's projected kit requests (every workflow so far today from the shared usage log, this run, and the forecast runs still scheduled today) would pass daily_request_cap. Switching off is setting enabled to false. See docs/odds-providers.md, 'Line history'.",
   "leagues": ["EPL", "LaLiga", "Bundesliga", "SerieA", "Ligue1", "Eredivisie", "PrimeiraLiga", "SuperLig", "Championship", "UCL", "UEL"],
+  "record_only": {
+    "enabled": true,
+    "note": "Prices recorded and nothing else (Paul, 23 Dec 2026; evaluation/segunda_serie_b_prices/rule.md): no forecast, list, pick, rating or grade, and no reader of the line history sees them (their own folder, line_history/record_only). Recorded from the board an hour of today's leagues fetches anyway; an hour only they need makes one board request, and only when daily_request_cap still leaves room for everything today's leagues may ask for that day. pinnacle_league_names match exactly; first_team_league is the league whose clubs' reserve sides play here: a match whose team could be taken for a first team is refused. Never add one of these to leagues above or to the league registry. Switching off is setting enabled to false.",
+    "leagues": {
+      "Segunda": {"name": "Segunda Division", "pinnacle_league_names": ["Spain - Segunda Division"], "first_team_league": "LaLiga"},
+      "SerieB": {"name": "Serie B", "pinnacle_league_names": ["Italy - Serie B"], "first_team_league": "SerieA"}
+    }
+  },
   "lookahead_days": 7,
   "hours_before_first_kickoff": 8,
   "daily_request_cap": 150,
