@@ -32,6 +32,7 @@ NOT_A_TRIGGER = {
     'model_activity.rollback_checks triggered': 'copies the flags of the triggers it logs',
     'model_activity.serving_at_start switch_off': 'says the odds provider switch is off, not that a rule fired',
     'performance_report_data.reviews due': 'shows three of the reviews on the Dashboard',
+    'football_value_pipeline_v2_standalone: KEY MISSING': 'ends the forecast run that says it red; no review reads it',
 }
 
 
