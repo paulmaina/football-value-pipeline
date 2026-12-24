@@ -69,6 +69,33 @@ def monitoring(rows=ROSTER[:2], unusable=ROSTER[2:]):
 
 
 class NarrowMarginReportTests(OfflineQuotePolicyTestCase):
+    def test_a_match_fitted_on_the_main_goals_line_is_shown_with_that_line(self):
+        """No over/under 2.5 price: the run fitted it on Pinnacle's main goals line (the switch is in its summary)."""
+        row = {**forecast('G', 'H', 'Serie A', (1.93, 3.89, 3.88), (None, None), -0.5, (2.04, 1.86)), 'market_source_ou25': None,
+               'price_edge_quotes': json.dumps([{'bookmaker': 'Pinnacle', 'market': 'totals', 'market_key': 'totals',
+                                                 'prices': {'over': 1.95, 'under': 1.97}, 'point': 3.0,
+                                                 'last_update_utc': QUOTED}])}
+        with v27.totals_fallback_scope(True):
+            fallback = monitoring([row], [])
+        pd.DataFrame([*ROSTER[:2], row]).to_csv(self.directory / report.PREDICTIONS, index=False)
+        pd.concat([monitoring(unusable=[]), fallback]).to_csv(self.directory / report.MONITORING, index=False)
+        summary = self.directory / 'conservative_bet_summary.json'
+        summary.write_text(json.dumps({v27.TOTALS_FALLBACK_SETTING: True}), encoding='utf-8')
+        frame = report.build(self.directory).set_index('home_team')
+        self.assertEqual(frame.status.tolist(), ['USABLE'] * 3)
+        self.assertEqual(frame.loc['G', report.MAIN_TOTALS].tolist(), [3.0, 1.95, 1.97])
+        self.assertTrue(frame.loc['G', report.QUOTES[3:5]].isna().all())
+        self.assertAlmostEqual(frame.loc['G', 'p_two_plus'], float(fallback.corrected_p2.iloc[0]), places=12)
+        self.assertTrue(frame.loc[['A', 'C'], report.MAIN_TOTALS].isna().all().all())
+        self.assertIn('| 3 goals: 1.95 / 1.97 |', report.markdown(frame.reset_index()))
+        # The other matches have the same figures as without the switch, which leaves the third without any.
+        summary.write_text('{}', encoding='utf-8')
+        before = report.build(self.directory).set_index('home_team')
+        self.assertEqual(before.loc['G', 'status'], report.MISMATCH)
+        kept = [table.loc[['A', 'C']].dropna(axis=1, how='all') for table in (before, frame)]
+        pd.testing.assert_frame_equal(*kept)
+        self.assertFalse(v27.totals_fallback_enabled())  # the switch never outlives the report
+
     def setUp(self):
         super().setUp()
         self.directory = Path(tempfile.mkdtemp())

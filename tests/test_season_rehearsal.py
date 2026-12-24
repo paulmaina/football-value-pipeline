@@ -219,10 +219,9 @@ def test_the_research_refit_does_not_wait_for_the_last_league(tmp_path):
     fits.require_settled(pd.Timestamp('2027-08-23'), known, 'C6', 'training cache for every league')
 
 
-@fault(16, 'the last-resort fixture list stops the whole run')
 def test_the_last_resort_fixture_list_has_kickoff_times(tmp_path):
-    """With the odds feeds and football-data.org down, fixtures come from football-data.co.uk. Its file has the time (in
-    UK time), but the loader drops it, and one forecast without a kickoff stops the whole run."""
+    """With the odds feeds and football-data.org down, fixtures come from football-data.co.uk, whose file has the time in UK
+    time. One forecast without a kickoff would stop the whole run."""
     import football_value_pipeline_v2_standalone as fv
     source = fv.FootballDataUK(tmp_path)
     source.http.get_bytes = lambda *args, **kwargs: (b'Div,Date,Time,HomeTeam,AwayTeam\n'
@@ -261,14 +260,19 @@ def test_a_run_on_the_older_research_model_warns(tmp_path):
     assert warned(outcome_of(tmp_path, [row, {**row, 'home_team': 'Eastham', 'away_team': 'Westbury'}]))
 
 
-@fault(18, 'a promoted club is reported as a misspelt name')
-def test_promoted_clubs_are_not_reported_as_misspelt():
+def test_promoted_clubs_are_not_reported_as_misspelt(tmp_path):
     """A club with no match yet in the league's files needs its first result, not an entry in the alias file."""
     from football_value_pipeline_v2_standalone import missing_match_warning
-    text = missing_match_warning([{'home_team': 'Stockport County', 'away_team': 'Watford', 'league': 'Championship',
-                                   'kickoff_utc': '2027-08-07T14:00:00+00:00', 'unresolved': ['home'],
-                                   'home_best_score': 45.0, 'away_best_score': 100.0}])
-    assert 'needs a reviewed entry' not in text
+    lists = tmp_path / 'fotmob_collector' / 'data' / 'checkpoints'
+    lists.mkdir(parents=True)
+    for season, kickoff, home in (('2026-2027', '2026-08-15', 'Wrexham'), ('2027-2028', '2027-08-07', 'Stockport County')):
+        (lists / f'league_Championship_{season}.json').write_text(json.dumps({'fixture_list': [
+            {'kickoff_utc': f'{kickoff}T14:00:00Z', 'home_team': home, 'away_team': 'Watford'}]}))
+    said = missing_match_warning(
+        [{'home_team': 'Stockport County', 'away_team': 'Watford', 'league': 'Championship',
+          'kickoff_utc': '2027-08-07T14:00:00+00:00', 'unresolved': ['home'], 'home_best_score': 45.0, 'away_best_score': 100.0}],
+        tmp_path, datetime(2027, 8, 6, 5, 45, tzinfo=UTC))
+    assert 'needs a reviewed entry' not in said and 'Nothing to do' in said
 
 
 def test_a_day_without_a_forecast_run_warns(tmp_path):
@@ -327,9 +331,8 @@ def test_a_missing_key_fails_the_forecast_run():
                for step in steps) or 'exit' in next(s['run'] for s in steps if s.get('id') == 'credentials')
 
 
-@fault(19, 'the narrow-margin report drops matches without a 2.5 goals price')
 def test_the_narrow_margin_report_knows_the_totals_line_fallback(tmp_path):
-    """A match without an over/under 2.5 price is priced from Pinnacle's main goals line; the report drops it."""
+    """A match without an over/under 2.5 price is priced from Pinnacle's main goals line, and the report shows it."""
     import narrow_margin as nm
     import narrow_margin_report as report
     import price_edge_cagey_shortlist as cagey
