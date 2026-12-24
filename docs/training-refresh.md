@@ -9,11 +9,11 @@
 
 Each method publishes its own commit, so a failed Europa reconciliation never blocks domestic data; the job fails visibly afterwards. Each domestic league's file is saved on its own too (24 Dec 2026): the job saves every league it can, then fails for the others.
 
-**The start of a season.** football-data.co.uk has no file for a new season until a league has played. Until a league's first match (from the stored FotMob fixture list, or last season's first match day a year on while there is no list) a missing file is normal: the run page says when the first match is, and the job stays green. From three hours after that kickoff a missing file is reported and the job fails, with the other leagues saved.
+**The start of a season.** football-data.co.uk has no file for a new season until a league has played. Until three days after a league's first kickoff (from the stored FotMob fixture list, or last season's first match day a year on while there is no list) a missing file is normal: the run page says when the first match is, and the job stays green. After that a missing file is reported and the job fails, with the other leagues saved.
 
 Validated CSVs are published to the existing `.football_cache` paths. A machine-readable audit at `docs/training_refresh_status.json` records each source URL, content hash, match count, newest completed result, download time and additions/corrections. The Actions run summary displays those dates. A successful request or recent check time does NOT mean the source has published recent results.
 
-Downloads run in a small bounded pool. Invalid schemas, bad scores/dates, duplicate matches, wrong divisions, empty results and removals of previously recorded completed fixtures reject that league's file; its last saved copy stays. Score corrections to existing fixtures are permitted and counted. A rejected file fails the Actions job, once the other leagues are saved. Publishing rechecks against the latest main branch and retries a concurrent push without force-pushing or merging CSV contents. All refreshed files and the status record publish as a single commit. No model settings, forecasts, archives or result reports are edited.
+Downloads run in a small bounded pool. Invalid schemas, bad scores/dates, duplicate matches, wrong divisions, empty results and removals of previously recorded completed fixtures reject that league's file; its last saved copy stays. Score corrections to existing fixtures are permitted and counted, and so are corrected dates: the same home and away clubs still have one finished match with the same score, on another day. A rejected file fails the Actions job, once the other leagues are saved. Publishing rechecks against the latest main branch and retries a concurrent push without force-pushing or merging CSV contents. All refreshed files and the status record publish as a single commit. No model settings, forecasts, archives or result reports are edited.
 
 ## Local use
 
@@ -33,7 +33,7 @@ py refresh_training_data.py --full-history
 py refresh_training_data.py --method football-data.co.uk --seasons-back 1
 ```
 
-This validates each downloaded file before writing it; publishing the good files in one commit is a Git workflow property, while local replacement is atomic per file. Upstream removals/date or team-name corrections fail closed and require review. The first version deliberately does not merge a second provider, invent missing results, regenerate predictions, or claim completeness from a latest-date check.
+This validates each downloaded file before writing it; publishing the good files in one commit is a Git workflow property, while local replacement is atomic per file. Upstream removals and team-name corrections fail closed and require review: if the site is right, delete that league's file on main and refresh again, as the message says. The first version deliberately does not merge a second provider, invent missing results, regenerate predictions, or claim completeness from a latest-date check.
 
 UCL now has a separate four-hour validated current-season refresh. See [daily evidence](daily-evidence.md) for its schedule/finished-match comparison, cache provenance, model/source freshness distinction and report integration. The scheduled forecast job also commits the training files of every registry league that it refreshed while generating forecasts.
 

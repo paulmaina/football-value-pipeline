@@ -82,28 +82,60 @@ class RefreshTests(OfflineQuotePolicyTestCase):
             self.assertEqual(json.loads((repo/refresh.STATUS).read_text())['files'][0]['latest_completed_date'],'2026-10-12')
             self.assertEqual(refresh.apply_batch(repo,[new],CLOCK)[0]['download_status'],'unchanged')
 
-    def test_a_file_that_drops_or_moves_a_finished_match_stays_out_and_the_others_are_saved(self):
+    def test_a_corrected_date_is_saved_and_counted(self):
+        old=csv_data('E0,10/10/2026,C,D,1,0\nE0,11/10/2026,A,B,2,1\n')
+        with tempfile.TemporaryDirectory() as tmp:
+            repo=Path(tmp)
+            refresh.apply_batch(repo,[item(old)],CLOCK)
+            new=item(csv_data('E0,09/10/2026,C,D,1,0\nE0,11/10/2026,A,B,3,1\nE0,12/10/2026,E,F,0,0\n'))
+            result=refresh.apply_batch(repo,[new],CLOCK)[0]
+            self.assertEqual([result[k] for k in ('completed_matches','corrected_dates','corrected_scores','added_matches')],[3,1,1,1])
+            self.assertEqual((repo/new['path']).read_bytes(),new['content'])
+            again=refresh.apply_batch(repo,[new],CLOCK)[0]
+            self.assertEqual((again['corrected_dates'],again['download_status']),(0,'unchanged'))
+
+    def test_only_the_same_match_counts_as_moved(self):
+        day=lambda d,home='A',away='B': (f'2026-10-{d:02d}',home,away)
+        moved=refresh.moved
+        self.assertEqual(moved({day(1):(1,0)},{day(2):(1,0)}),{day(1):day(2)})
+        for new in ({},{day(2):(2,0)},{day(2,'B','A'):(1,0)},{day(2,'A','C'):(1,0)},      # gone, score, ground, club
+                    {day(2):(1,0),day(3):(1,0)}):                                          # which of the two?
+            self.assertEqual(moved({day(1):(1,0)},new),{},new)
+        # A play-off repeats the pairing: the one that is still there is not the one that is gone.
+        self.assertEqual(moved({day(1):(1,0),day(20):(1,0)},{day(20):(1,0)}),{})
+        self.assertEqual(moved({day(1):(1,0),day(20):(1,0)},{day(2):(1,0),day(20):(1,0)}),{day(1):day(2)})
+        self.assertEqual(moved({day(1):(1,0),day(20):(1,0)},{day(2):(1,0)}),{})
+        # Two of them moved: the score tells them apart, or nothing does.
+        self.assertEqual(moved({day(1):(1,0),day(20):(2,0)},{day(2):(1,0),day(21):(2,0)}),{day(1):day(2),day(20):day(21)})
+        self.assertEqual(moved({day(1):(1,0),day(20):(1,0)},{day(2):(1,0),day(21):(1,0)}),{})
+
+    def test_a_file_that_drops_a_finished_match_stays_out_and_the_others_are_saved(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo=Path(tmp)
             old=item(csv_data('E0,10/10/2026,C,D,1,0\nE0,11/10/2026,A,B,2,1\n'))
             refresh.apply_batch(repo,[old],CLOCK)
             entry=json.loads((repo/refresh.STATUS).read_text())['files'][0]
             valid={**item(csv_data()),'league':'New','path':'.football_cache/new.csv'}
-            for bad in (csv_data(),csv_data('E0,09/10/2026,C,D,1,0\nE0,11/10/2026,A,B,2,1\n')):
+            for bad in (csv_data(),csv_data('E0,10/10/2026,C,X,1,0\nE0,11/10/2026,A,B,2,1\n'),
+                        csv_data('E0,09/10/2026,C,D,1,1\nE0,11/10/2026,A,B,2,1\n')):  # gone, another club, another date and score
                 (repo/valid['path']).unlink(missing_ok=True)
                 refused=[]
                 entries=refresh.apply_batch(repo,[item(bad),valid],CLOCK+timedelta(days=1),refused)
                 self.assertEqual([x['league'] for x in entries],['New'])
                 (failure,)=refused
                 self.assertEqual((failure['league'],failure['missing']),('EPL',False))
-                self.assertIn('Refusing removed completed fixtures in .football_cache/2627_E0.csv: 2026-10-10 C v D',failure['error'])
+                self.assertIn('Finished matches of .football_cache/2627_E0.csv are gone or have other clubs: 2026-10-10 C v D 1-0. '
+                              "This league's file was not saved. If the site is right, delete that file on main and refresh again",
+                              failure['error'].replace('\\','/'))
+                with tempfile.TemporaryDirectory() as after:  # what the message says works
+                    self.assertEqual(refresh.apply_batch(Path(after),[item(bad)],CLOCK)[0]['league'],'EPL')
                 self.assertEqual((repo/old['path']).read_bytes(),old['content'])
                 self.assertEqual((repo/valid['path']).read_bytes(),valid['content'])
                 files=json.loads((repo/refresh.STATUS).read_text())['files']
                 self.assertEqual([x for x in files if x['path']==old['path']],[entry])
             # Without a list for the refusals it says so, once the others are saved.
             (repo/valid['path']).unlink()
-            with self.assertRaisesRegex(ValueError,'Refusing'):
+            with self.assertRaisesRegex(ValueError,'are gone'):
                 refresh.apply_batch(repo,[item(csv_data()),valid],CLOCK)
             self.assertTrue((repo/valid['path']).exists())
             # Nothing good, nothing written.
@@ -201,21 +233,25 @@ class SeasonStartTests(OfflineQuotePolicyTestCase):
             self.answers={'E0':answer}
             red,page,log=self.run_job(AUGUST-timedelta(hours=1))
             self.assertIs(red,False)
-            self.assertIn('- EPL 2027: its first match is on 14 Aug 2027',page)
+            self.assertIn("- EPL 2027: its first match is on 14 Aug 2027 (FotMob's stored fixture list). "
+                          'A file still missing on 17 Aug 2027 at 18:30 UTC is reported',page)
             self.assertNotIn('Not saved',page); self.assertNotIn('::error',log)
             self.assertEqual(self.saved(),everyone-{'E0'})
 
-    def test_after_the_first_match_a_missing_file_is_reported_and_the_others_are_saved(self):
+    def test_three_days_after_the_first_match_a_missing_file_is_reported_and_the_others_are_saved(self):
         self.answers={'E0':refresh.NotPublished('No such file yet (HTTP 404): x')}
-        self.assertIs(self.run_job(AUGUST+timedelta(hours=2))[0],False)     # the match is still being played
-        red,page,log=self.run_job(AUGUST+timedelta(hours=3))
+        for wait in (timedelta(hours=3),timedelta(days=2),timedelta(days=3)-timedelta(minutes=1)):
+            red,page,log=self.run_job(AUGUST+wait)
+            self.assertIs(red,False)
+            self.assertIn('- EPL 2027: its first match was on 14 Aug 2027',page); self.assertNotIn('::error',log)
+        red,page,log=self.run_job(AUGUST+timedelta(days=3))
         self.assertEqual(red,'results file not saved for EPL 2027')
-        self.assertIn('- EPL 2027: No such file yet (HTTP 404): x. Its first match was on 14 Aug 2027',page)
+        self.assertIn('- EPL 2027: No such file yet (HTTP 404): x, and its first match was on 14 Aug 2027',page)
         self.assertIn('::error title=League results file not saved::EPL 2027: No such file yet',log)
         self.assertEqual(self.saved(),set(refresh.DIVISIONS.values())-{'E0'})
         self.assertIn('| LaLiga | 2027 | 1 |',page)
         self.answers={}
-        self.assertIs(self.run_job(AUGUST+timedelta(days=1))[0],False)
+        self.assertIs(self.run_job(AUGUST+timedelta(days=4))[0],False)
         self.assertEqual(self.saved(),set(refresh.DIVISIONS.values()))
 
     def test_before_the_season_every_file_is_missing_and_nothing_is_written(self):
@@ -235,15 +271,18 @@ class SeasonStartTests(OfflineQuotePolicyTestCase):
         self.assertIn('- LaLiga 2027: ValueError: Missing required CSV columns',page)
         self.assertEqual(len(self.saved()),7)
 
-    def test_a_corrected_date_holds_back_its_own_league_only(self):
+    def test_a_match_that_is_gone_holds_back_its_own_league_only(self):
         self.run_job(AUGUST)
-        self.answers={'E0':csv_data('E0,02/08/2027,A,B,1,0\n'),'SP1':csv_data('SP1,01/08/2027,A,B,1,0\nSP1,14/08/2027,C,D,2,2\n')}
-        red,page,_=self.run_job(AUGUST+timedelta(days=1))
+        self.answers={'E0':csv_data('E0,01/08/2027,A,C,1,0\n'),'SP1':csv_data('SP1,01/08/2027,A,B,1,0\nSP1,14/08/2027,C,D,2,2\n'),
+                      'D1':csv_data('D1,02/08/2027,A,B,1,0\n')}
+        red,page,log=self.run_job(AUGUST+timedelta(days=1))
         self.assertEqual(red,'results file not saved for EPL 2027')
-        self.assertIn('Refusing removed completed fixtures in',page)
+        self.assertIn('are gone or have other clubs: 2027-08-01 A v B 1-0',page)
+        self.assertIn('If the site is right, delete that file on main and refresh again',page)
+        self.assertIn('Bundesliga 2027: updated; 1 matches; latest 2027-08-02; added 0; corrected dates 1',log)
         show=lambda d: subprocess.run(['git','-C',str(self.remote),'show',f'main:.football_cache/2728_{d}.csv'],check=True,
                                       capture_output=True).stdout
-        self.assertIn(b'01/08/2027',show('E0')); self.assertIn(b'14/08/2027',show('SP1'))
+        self.assertIn(b'A,B',show('E0')); self.assertIn(b'14/08/2027',show('SP1')); self.assertIn(b'02/08/2027',show('D1'))
 
     def test_a_missing_file_of_a_past_season_is_reported(self):
         self.answers={}

@@ -9,8 +9,9 @@ Each league's file is saved on its own (Paul, 24 Dec 2026; docs/plan.md
 Decisions, "Each league's results file is saved on its own"): a file that is
 missing, malformed or refused keeps its old copy and never holds back the others.
 The run ends red for it after saving them, so GitHub emails it, but for one case:
-a new season's file that is missing before the league's first match (waiting) is
-normal, and only the run page says so.
+until three days after the league's first kickoff a new season's file may be
+missing (the site needs up to two days), and only the run page says so. A finished
+match that comes back with another date is taken and counted (moved).
 """
 from __future__ import annotations
 
@@ -39,7 +40,7 @@ STATUS = Path('docs/training_refresh_status.json')
 URL = 'https://www.football-data.co.uk/mmz4281/{season}/{division}.csv'
 FOTMOB_LISTS = Path('fotmob_collector')/'data'/'checkpoints'
 MISSING_CODES = (300, 404, 410)     # what the site answers for a file it does not have
-MATCH_LENGTH = timedelta(hours=3)   # after its first kickoff a league has a result to publish
+FILE_DUE = timedelta(days=3)        # after a league's first kickoff: from then on a missing file is a fault (Paul, 24 Dec 2026)
 A_YEAR = timedelta(days=364)        # the same weekday next year
 
 
@@ -172,26 +173,42 @@ def fetch_batch(clock, seasons_back=1, downloader=download, *, full_history=Fals
     return batch
 
 
+def moved(old, new):
+    """{the stored match: the same match with its corrected date}. A finished match that is gone counts as moved when the
+    file has exactly one match, not stored yet, of the same home and away clubs with the same score. A match that was
+    stored already is another one (a play-off repeats a pairing), and two that fit leave open which one it is."""
+    def same(match, matches, others):
+        """The matches that are not in `others`, between the same clubs with the same score."""
+        return [m for m, score in matches.items() if m not in others and m[1:] == match[1:] and score == old[match]]
+    found = {match: same(match, new, old) for match in old if match not in new and len(same(match, old, new)) == 1}
+    return {match: now[0] for match, now in found.items() if len(now) == 1}
+
+
 def apply_batch(repo, batch, clock, refused=None):
-    """Validate each file against the current one, then write the good ones and the status. A file that drops a finished
-    match, or gives one another date or club, is refused: the old one stays, and it is added to `refused` (problem()), or
-    raised after the others are written when there is no such list. Returns the entries of the files that were good."""
+    """Validate each file against the current one, then write the good ones and the status. A finished match with a
+    corrected date is taken (moved()). A file that drops one, or gives one another club, is refused: the old one stays, and
+    it is added to `refused` (problem()), or raised after the others are written when there is no such list. Returns the
+    entries of the files that were good."""
     changes, entries, bad = [], [], []
     for item in batch:
         path = repo / item['path']
         previous = path.read_bytes() if path.exists() else None
         new_matches = item['matches']
-        old_matches = {}
+        old_matches, redated = {}, {}
         if previous is not None:
             try:
                 old_matches = inspect_csv(previous, item['division'], item['year'], clock)
-                gone = sorted(set(old_matches)-set(new_matches))
+                redated = moved(old_matches, new_matches)
+                gone = sorted(set(old_matches)-set(new_matches)-set(redated))
                 if gone:
-                    raise ValueError(f"Refusing removed completed fixtures in {item['path']}: "
-                                     + '; '.join(f'{day} {home} v {away}' for day, home, away in gone[:3])
-                                     + (f' and {len(gone)-3} more' if len(gone) > 3 else ''))
+                    raise ValueError(f"Finished matches of {item['path']} are gone or have other clubs: "
+                                     + '; '.join(f'{day} {home} v {away} {old_matches[day, home, away][0]}-'
+                                                 f'{old_matches[day, home, away][1]}' for day, home, away in gone[:3])
+                                     + (f' and {len(gone)-3} more' if len(gone) > 3 else '')
+                                     + ". This league's file was not saved. If the site is right, delete that file on main "
+                                       'and refresh again')
             except ValueError as exc:
-                bad.append({**problem(item['league'], item['division'], item['year'], exc), 'missing': False})
+                bad.append({**problem(item['league'], item['division'], item['year'], exc), 'missing': False, 'error': str(exc)})
                 continue
         latest = max(key[0] for key in new_matches)
         try:
@@ -207,8 +224,9 @@ def apply_batch(repo, batch, clock, refused=None):
             'sha256': hashlib.sha256(item['content']).hexdigest(),
             'completed_matches': len(new_matches), 'latest_completed_date': latest,
             'statistic_nonempty_rows': statistic_coverage,
-            'added_matches': len(set(new_matches)-set(old_matches)),
-            'corrected_scores': sum(new_matches[k] != v for k,v in old_matches.items()),
+            'added_matches': len(set(new_matches)-set(old_matches)-set(redated.values())),
+            'corrected_scores': sum(new_matches[redated.get(k, k)] != v for k,v in old_matches.items()),
+            'corrected_dates': len(redated),
             'download_status': 'unchanged' if previous == item['content'] else 'updated',
             'days_since_latest_match': (clock.date()-datetime.fromisoformat(latest).date()).days,
             'note': 'A successful download does not establish source completeness.'})
@@ -245,7 +263,7 @@ def write_batch(repo, changes, entries, clock):
     for entry in entries:
         print(f"{entry['league']} {entry['year']}: {entry['download_status']}; "
               f"{entry['completed_matches']} matches; latest {entry['latest_completed_date']}; "
-              f"added {entry['added_matches']}")
+              f"added {entry['added_matches']}; corrected dates {entry['corrected_dates']}")
 
 
 def first_match(repo, league, year):
@@ -269,16 +287,17 @@ def first_match(repo, league, year):
 
 
 def explained(repo, failure, clock):
-    """(whether it is normal that the file is missing, the line for it). Normal: the league has not played a match of the
-    new season. Not normal when nothing stored says when the season starts."""
+    """(whether it is normal that the file is missing, the line for it). Normal until three days after the first kickoff of
+    the league's new season. Not normal when nothing stored says when the season starts."""
     name = f"{failure['league']} {failure['year']}"
     start, source = (first_match(repo, failure['league'], failure['year'])
                      if failure['missing'] and failure['year'] == season_start(clock) else (None, None))
     if start is None:
         return False, f"{name}: {failure['error']}"
-    if clock < start+MATCH_LENGTH:
-        return True, f'{name}: its first match is on {start:%d %b %Y} ({source})'
-    return False, f"{name}: {failure['error']}. Its first match was on {start:%d %b %Y} ({source})"
+    first = f"its first match {'is' if clock < start else 'was'} on {start:%d %b %Y} ({source})"
+    if clock < start+FILE_DUE:
+        return True, f'{name}: {first}. A file still missing on {start+FILE_DUE:%d %b %Y at %H:%M} UTC is reported'
+    return False, f"{name}: {failure['error']}, and {first}"
 
 
 def league_report(repo, entries, failed, clock):
@@ -291,7 +310,7 @@ def league_report(repo, entries, failed, clock):
     found = [explained(repo, failure, clock) for failure in failed]
     normal, wrong = ([line for early, line in found if early is which] for which in (True, False))
     if normal:
-        lines += ['No results file yet, which is normal before the first match (nothing to do):','',*(f'- {line}' for line in normal),'']
+        lines += ['No results file yet, which is normal until three days after the first match (nothing to do):','',*(f'- {line}' for line in normal),'']
     if wrong:
         lines += ['**Not saved. The last saved file, if there is one, stays, and the other leagues are saved:**','',
                   *(f'- {line}' for line in wrong),'']
