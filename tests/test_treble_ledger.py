@@ -297,7 +297,8 @@ class SettleTest(TrebleCase):
         from price_edge_tracking import grade
         for goals in (((2, 0), (1, 0), (1, 0)), ((0, 0), (2, 0), (0, 0)), ((2, 0), (1, 1), (0, 0))):
             (self.root / tl.FILE).unlink(missing_ok=True)
-            rows = [{**p, 'lucky_set_start_utc': RUN} for p in FIRST]
+            rows = [{**p, 'lucky_set_start_utc': RUN, 'snapshot_generated_utc': RUN, 'snapshot_captured_utc': RUN}
+                    for p in FIRST]
             published = lm.bets(grade(rows, [], results(*goals), LATER).to_dict('records'), LATER)[0]
             self.assertAlmostEqual(self.graded(*goals, odds=LISTED)['profit'], 100 * published['return'])
 
