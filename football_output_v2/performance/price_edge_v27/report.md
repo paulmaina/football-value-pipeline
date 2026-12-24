@@ -159,7 +159,7 @@ value: 3032 captured recommendations; 3013 graded; 521 distinct fixtures.
 cagey: 2495 captured recommendations; 2477 graded; 481 distinct fixtures.
 Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-24T12:20:13.916442+00:00. Frozen v27 picks: 944.
+Reviewed 2026-12-24T12:50:13.308493+00:00. Frozen v27 picks: 944.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=497). **Flat-stake profit per bet:** -0.69% ± 4.38% (n=941).
 
@@ -558,7 +558,7 @@ Offers the master withdrew because the research view rated the line at least mas
 
 A2 is the live domestic research model; C6S2 is each run rebuilt from its own frozen inputs. Predicted is the list's research no-loss on its own picks; the gap is delivered minus predicted, in points (below zero: overconfident); CLV as in the CLV scoreboard: raw (price against closing price) and margin-free (against the close without its margin, so negative by about the margin when the price has not moved). Intervals are 95%, resampling weeks, from 6 weeks. Nothing switches automatically; rolling back is research_config.json research_model.domestic "C6S2".
 
-Runs: {'runs': 23}.
+Runs: {'runs': 24}.
 
 | research list | graded picks | weeks | predicted no-loss | delivered | gap (points) | raw CLV | margin-free CLV | return per bet |
 |---|---|---|---|---|---|---|---|---|
@@ -927,7 +927,7 @@ Graded picks whose market fit used Pinnacle's main totals line instead of the O/
 
 ## Tagged candidates (narrow-margin hypothesis)
 
-Frozen tagged candidates: 7517 (7517 with an offered price).
+Frozen tagged candidates: 7612 (7612 with an offered price).
 1xBet edge vs fair at capture: -3.80% ± 0.21% (n=529).
 Return at the capture fair price, all tagged lines: +0.21% ± 2.06% (n=6937); plus lines only: +1.49% ± 1.59% (n=4241).
 
@@ -940,12 +940,12 @@ Return at the capture fair price, all tagged lines: +0.21% ± 2.06% (n=6937); pl
 
 Forward monitoring of cagey-correction-monitoring-v1 started 2026-11-03T13:58:25Z (first eligible capture). Earlier forecasts are not backfilled. One record per fixture: its first pre-kickoff capture at least 20 minutes before kickoff. Quintiles use the fixed training-period boundaries stored with the model.
 
-Fixtures: eligible 515, pending 6, graded 509, excluded 88.
+Fixtures: eligible 531, pending 22, graded 509, excluded 89.
 
 | excluded because | fixtures |
 |---|---:|
 | no usable market-implied fit (missing input: over_2_5) | 49 |
-| no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line) | 39 |
+| no usable market-implied fit (missing input: home; missing input: draw; missing input: away; missing input: over_2_5; missing input: ah_main; missing input: ah_line) | 40 |
 
 | quintile | n | 2+ actual | 2+ corrected | 2+ uncorrected | 3+ actual | 3+ corrected | 3+ uncorrected |
 |---|---:|---:|---:|---:|---:|---:|---:|

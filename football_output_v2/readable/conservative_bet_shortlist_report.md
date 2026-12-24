@@ -1,6 +1,6 @@
 # Main shortlist: team research and chance of positive return
 
-Generated (UTC): 2026-12-23T12:43:19.466696+00:00. Picks: 0.
+Generated (UTC): 2026-12-24T12:49:45.122099+00:00. Picks: 0.
 
 One pick per fixture and market group. Highest probability of a positive net return first; expected return then offered odds break ties. Pushes are not wins. No minimum edge or forced quota.
 
@@ -12,11 +12,11 @@ No candidate had a usable offered quote and team goal distribution.
 
 | Reason | Candidates |
 | --- | --- |
-| kickoff outside 20-minute to 24-hour window | 42 |
-| no offered quote at an allowed bookmaker | 30 |
-| offered quote stale or unavailable | 30 |
-| offered odds above 1.50 | 12 |
-| market excluded by shortlist configuration | 9 |
+| kickoff outside 20-minute to 24-hour window | 176 |
+| no offered quote at an allowed bookmaker | 100 |
+| offered quote stale or unavailable | 100 |
+| offered odds above 1.50 | 76 |
+| market excluded by shortlist configuration | 55 |
 
 ## Cagey tier (separate list, never merged with the picks above)
 
