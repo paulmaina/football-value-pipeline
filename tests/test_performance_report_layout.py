@@ -17,13 +17,15 @@ from excel_fixtures import LATER, START, archive_research_run, post_release_root
 import performance_report_data as data
 import performance_report_layout as layout
 import performance_report_technical as technical
+import schedule
 
 try:
     import openpyxl
 except ImportError:  # pragma: no cover - CI installs the dev requirements
     openpyxl = None
 
-SHEETS = ['Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical', 'Guide']
+SHEETS = ['Dashboard', 'Schedule', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical',
+          'Guide']
 PICKS = ['Kickoff (EAT)', 'Match', 'League', 'On list', 'Bet', 'Line group', 'Lucky draw group', 'Master tier', 'Price',
          'Predicted no-loss', 'Score', 'Result', 'Return (units)', 'Raw CLV']
 SLOPES = lambda n, home=None: {'graded_matches': n, 'domestic_used': 0, 'note': 'reported, not a trigger',
@@ -113,6 +115,7 @@ class ReportCase(OfflineQuotePolicyTestCase):
     released = True
     switches = {'master': 'previous', 'domestic': 'v5', 'european': 'v6'}
     few, judge = 30, 150
+    dates = ()  # schedule.json's entries, never the repository's own
 
     def arrange(self):
         """Extra archived runs or files before the workbook is written."""
@@ -129,8 +132,11 @@ class ReportCase(OfflineQuotePolicyTestCase):
             research.write_text(json.dumps({'live': {k: self.switches[k] for k in ('domestic', 'european')}}),
                                 encoding='utf-8')
         config = fx.workbook_config(configs / 'performance_workbook_config.json', judge=self.judge, few=self.few)
-        for name, path in (('MASTER_CONFIG', master), ('RESEARCH_CONFIG', research), ('CONFIG', config)):
-            patcher = mock.patch.object(data, name, path)
+        fixed = configs / 'schedule.json'
+        fixed.write_text(json.dumps({'entries': list(self.dates)}), encoding='utf-8')
+        for module, name, path in ((data, 'MASTER_CONFIG', master), (data, 'RESEARCH_CONFIG', research), (data, 'CONFIG', config),
+                                   (schedule, 'FILE', fixed)):
+            patcher = mock.patch.object(module, name, path)
             patcher.start()
             self.addCleanup(patcher.stop)
         self.arrange()
@@ -157,7 +163,7 @@ class LayoutTests(ReportCase):
         for sheet in SHEETS:
             for gone in ('Old FC', 'Lazio', 'Double Chance', 'X2'):
                 self.assertNotIn(gone, self.text(sheet), sheet)
-        for sheet in SHEETS[1:5]:
+        for sheet in SHEETS[2:6]:
             self.assertIn('Tracking started on Mon 16 Nov 2026', self.book['cells'][sheet]['A2'], sheet)
 
     def test_dashboard_cards_side_by_side(self):

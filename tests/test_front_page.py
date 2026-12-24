@@ -8,10 +8,12 @@ import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest import mock
 
 import front_page as fp
 import lost_pick_alarms as lpa
 import lucky_multibet as lm
+import schedule
 import trigger_table as tt
 
 REPO = Path(__file__).resolve().parents[1]
@@ -56,6 +58,13 @@ class FrontPageCase(unittest.TestCase):
                          'master': alarm('Master', 88, 19, 100), 'lucky': alarm('Lucky_Picks', 41, 6, 50)}},
                      lm.KEY: {'bets': bets(['WON'] * 3, ['WON', 'LOST', 'WON'])}}
         self.health = {'reviewed_at_utc': CLOCK.isoformat()}
+        self.plan([])  # never the repository's own dates: they change with every "mark done"
+        patcher = mock.patch.object(schedule, 'FILE', self.root.parent / 'schedule.json')
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def plan(self, entries: list) -> None:
+        (self.root.parent / 'schedule.json').write_text(json.dumps({'entries': entries}), encoding='utf-8')
 
     def save(self) -> None:
         for path, data in (('price_edge_v27/summary.json', self.edge), ('pipeline_health.json', self.health)):
@@ -116,11 +125,36 @@ class ThePage(FrontPageCase):
                   'next_check': 600, 'last_check': None, 'recent_picks': 200}
             for key, name, n in (('value', 'Value list', 590), ('cagey', 'Cagey list', 300))}}
         block = self.block(fp.DUE)
-        self.assertEqual([line.split(' | ')[1] for line in block[2:]],
+        self.assertEqual([line.split(' | ')[2].split(' (')[0] for line in block[2:]],
                          ['Prices taken, value list: next check', 'Lost picks, master: next check',
                           'Lost picks, Lucky_Picks: next check'])
-        self.assertEqual(block[2], '| about 21 Jan 2027 | Prices taken, value list: next check | 590 of 600 picks with a closing '
-                                   'price |')
+        self.assertEqual(block[:3:2], [
+            '| When (Nairobi time) | Kind | What | What you do | Status |',
+            '| about 21 Jan 2027 | Look out for | Prices taken, value list: next check (590 of 600 picks with a closing price) | '
+            'Nothing: the reports judge it. If it fires: check how old the quotes are and how long before kickoff you bet; '
+            'nothing to switch. | This week |'])
+
+    def test_due_next_is_the_schedules_own_first_rows(self):
+        """Paul, 25 Dec 2026: the same list as the workbook's Schedule tab. A date that has passed with nothing to do is still
+        on the tab for its week, and never "next"."""
+        entry = lambda day, kind, what, **more: {'date': day, 'kind': kind, 'what': what, 'do': 'Read it.', **more}
+        self.plan([entry('2027-01-10', 'Do', 'Late'), entry('2027-01-19', 'Look out for', 'Passed'),
+                   entry('2027-01-20', 'Look out for', 'Now', time='07:00'), entry('2027-01-21', 'Do', 'Finished', done='2027-01-19')])
+        block = self.block(fp.DUE)
+        self.assertEqual(block[2:4], ['| 10 Jan 2027 | Do | Late | Read it. | Overdue |',
+                                      '| 20 Jan 2027, 07:00 | Look out for | Now | Read it. | Today |'])
+        self.assertIn('Lost picks, master: next check', block[4])
+        tab = schedule.figures(self.root)['rows']
+        self.assertEqual([r['What'] for r in tab][:3], ['Late', 'Passed', 'Now'])
+        rows = ['| ' + ' | '.join(r[c] for c in schedule.COLUMNS) + ' |' for r in tab if r['What'] != 'Passed']
+        self.assertEqual(block[2:], rows[:3])
+
+    def test_a_schedule_that_cannot_be_read_is_said_and_the_rest_stays(self):
+        (self.root.parent / 'schedule.json').write_text('{"entries": [{}]}', encoding='utf-8')
+        block = self.block(fp.DUE)
+        self.assertTrue(block[0].startswith("**schedule.json can't be read, so its dates are missing: entry 1: needs"), block[0])
+        self.assertIn('Lost picks, master: next check', '\n'.join(block))
+        self.assertTrue(self.block(fp.LOST)[2].startswith('| Master | 88 |'))
 
 
 class WhatFires(FrontPageCase):
@@ -216,7 +250,9 @@ class TheJanuaryLadderCheck(FrontPageCase):
     def test_due_next_shows_the_day_the_command_and_the_count(self):
         self.edge['january_ladder_check'] = {'matches': 73}
         row = next(line for line in self.block(fp.DUE) if 'ladder' in line)
-        self.assertEqual(row, f'| from 29 Jan 2027 | Handicap ladder, January check: run {self.COMMAND} | 73 of 100 matches |')
+        self.assertTrue(row.startswith(f'| from 29 Jan 2027 | Do | Handicap ladder, January check (73 of 100 matches) | Run {self.COMMAND} '
+                                       'once; whatever it shows, nothing changes.'), row)
+        self.assertTrue(row.endswith('| Coming |'), row)
 
     def test_on_the_day_it_moves_to_the_block_above(self):
         self.edge.update(january_ladder_check={'matches': 131}, reviewed_at_utc='2027-01-29T07:30:00+00:00')
@@ -241,7 +277,7 @@ class NothingPrivateAndTotalsOnly(FrontPageCase):
         self.assertEqual(self.page(), before)
 
     def test_it_never_imports_what_reads_them(self):
-        for name in ('front_page.py', 'trigger_table.py'):
+        for name in ('front_page.py', 'schedule.py', 'trigger_table.py'):
             tree = ast.parse((REPO / name).read_text(encoding='utf-8'))
             names = {a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names} | {
                 n.module for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
@@ -283,6 +319,11 @@ class TheRecount(FrontPageCase):
         self.path.write_text('\n'.join([*self.rows, '2026-12-23T12:00:00+00:00,-1.0']) + '\n', encoding='utf-8')
         with self.assertRaisesRegex(ValueError, 'Master lost picks differ'):
             self.check()
+
+    def test_a_schedule_that_cannot_be_read_is_a_warning(self):
+        (self.root.parent / 'schedule.json').write_text('{', encoding='utf-8')
+        warning, = self.check()
+        self.assertTrue(warning.startswith("schedule.json can't be read"), warning)
 
     def test_a_bet_whose_legs_say_otherwise_is_refused(self):
         self.edge[lm.KEY]['bets'][0]['picks'][0]['result_status'] = 'LOST'

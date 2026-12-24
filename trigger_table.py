@@ -7,7 +7,7 @@ the model activity log) and the thresholds from that module's own constants or c
 
 Shown in the full report (performance/full_report.md) and in the newest weekly file, both before their first section
 (add_to_reports), and on the workbook's Reviews sheet (performance_report_layout.reviews_sheet). The front page
-(front_page.py) takes what is firing and the next three dates from it.
+(front_page.py) takes what is firing from it, and the schedule (schedule.py) its dates.
 
 A new trigger must be registered in TRIGGERS: tests/test_trigger_table.py scans the code for every banner phrase
 (REVIEW, TRIGGERED, RECOMMENDED, WARNING, ... in capitals) and every fired-flag key (triggered, due, switch_back, ...)
@@ -421,11 +421,14 @@ def _status(trigger: Trigger, state: State) -> str:
 
 
 def rows(root: Path) -> List[dict]:
-    """One dict per trigger in TRIGGERS order: COLUMNS, `setting`, `firing`, and for the front page `kind`, `command` (what
-    Paul runs himself), `counted` (the counts alone) and `date` (when it is next checked or judged, None without one). A
-    trigger whose figures are missing keeps its row and says so, so the table is always complete; one with nothing to watch
-    now is left out."""
+    """One dict per trigger in TRIGGERS order: COLUMNS, `setting`, `firing`, and for the front page and the schedule `kind`,
+    `command` (what Paul runs himself), `counted` (the counts alone), `date` (when it is next checked or judged, None without
+    one) and `due_from` (the day a check he runs himself came due, None until then). Expected days are Nairobi's. A trigger
+    whose figures are missing keeps its row and says so, so the table is always complete; one with nothing to watch now is
+    left out."""
+    from excel_book import to_eat
     src = Sources(root)
+    now = to_eat(src.reviewed)  # so the dates counted from it are Nairobi days, the same in every report
     out = []
     for trigger in TRIGGERS:
         state = trigger.read(src)
@@ -435,11 +438,11 @@ def rows(root: Path) -> List[dict]:
         if not state:
             values = (NOT_RECORDED, '—', 'unknown', '—')
         else:
-            finish, when, date = _finish(trigger, state, src.reviewed)
+            finish, when, date = _finish(trigger, state, now)
             values = (_status(trigger, state), _progress(state), finish, when)
         out.append({**dict(zip(COLUMNS, (trigger.name, trigger.watches, *values, trigger.switch))),
                     'setting': trigger.setting, 'firing': bool(state and state.firing), 'kind': trigger.kind,
-                    'command': trigger.command,
+                    'command': trigger.command, 'due_from': state.on if state and state.due and trigger.command else None,
                     'counted': _counted(state) if state else '', 'date': None if state and state.firing else date})
     return out
 

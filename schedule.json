@@ -1,0 +1,83 @@
+{
+  "version": "schedule-v1",
+  "about": "The fixed dates of the performance workbook's Schedule tab (schedule.py; Paul, 25 Dec 2026). Report only: nothing decides by this file. The next checks, the reviews and the January ladder check are not here: they come from trigger_table.py. This file is public: never a bet, stake, balance or score.",
+  "fields": "date: the day in Nairobi (YYYY-MM-DD). time: optional, Nairobi (HH:MM). to: optional, the last day of a period. also: optional, further single days. kind: Do or Look out for. what, do: the text of the two columns. done: the day it was done; the row then leaves the tab.",
+  "entries": [
+    {
+      "date": "2026-12-26",
+      "time": "07:00",
+      "kind": "Look out for",
+      "what": "Segunda and Serie B recording starts",
+      "do": "By 10 January, \"python line_history.py record-only\" should show matches for both."
+    },
+    {
+      "date": "2026-12-26",
+      "to": "2027-01-01",
+      "kind": "Look out for",
+      "what": "Only the Premier League, Championship and Primeira Liga play, so some Lucky sets are short",
+      "do": "Nothing: short sets are normal this week."
+    },
+    {
+      "date": "2027-01-19",
+      "kind": "Look out for",
+      "what": "Champions League and Europa League return",
+      "do": "Check that the first run listing them is green."
+    },
+    {
+      "date": "2027-02-06",
+      "kind": "Do",
+      "what": "Segunda and Serie B price check",
+      "do": "Ask Claude Code for it. It needs six weeks of prices and 50 usable matches; if there are too few, move it a week."
+    },
+    {
+      "date": "2027-02-16",
+      "kind": "Look out for",
+      "what": "Champions League play-offs start, and the Europa League's on 18 February",
+      "do": "Check that the results refreshes stay green."
+    },
+    {
+      "date": "2027-03-21",
+      "to": "2027-04-02",
+      "kind": "Look out for",
+      "what": "International break",
+      "do": "Nothing: no picks is normal."
+    },
+    {
+      "date": "2027-03-28",
+      "kind": "Look out for",
+      "what": "Clocks change in Europe: kickoffs come one hour earlier in Nairobi, except in the Süper Lig",
+      "do": "Start your match-day runs an hour earlier to match."
+    },
+    {
+      "date": "2027-05-26",
+      "also": ["2027-05-29", "2027-06-05"],
+      "kind": "Look out for",
+      "what": "The three finals: Europa League, Championship play-off, Champions League",
+      "do": "Nothing: they are left out of the lists on purpose."
+    },
+    {
+      "date": "2027-05-30",
+      "kind": "Look out for",
+      "what": "Last league matches",
+      "do": "Nothing: no league picks until August."
+    },
+    {
+      "date": "2027-07-01",
+      "kind": "Look out for",
+      "what": "New season files are requested",
+      "do": "Nothing: notes about missing files are normal until three days after a league starts."
+    },
+    {
+      "date": "2027-08-07",
+      "kind": "Look out for",
+      "what": "Leagues start",
+      "do": "Nothing: a new club's first match has no forecast, and that is normal."
+    },
+    {
+      "date": "2027-09-01",
+      "kind": "Do",
+      "what": "Europa League address for 2027/28",
+      "do": "Ask Claude Code to add the 2027/28 Europa League address to FIXTURE_DOWNLOAD in europa_training.py."
+    }
+  ]
+}
