@@ -117,10 +117,12 @@ if __name__ == "__main__":
     parser.add_argument("--artifact-dir", type=Path)
     parser.add_argument("--clear-lost-pick-alarm", choices=CLEAR_CHOICES, default="none",
                         help="clear this lost-pick alarm if it is on (lost_pick_alarms.py)")
+    parser.add_argument("--sends-email", action="store_true",
+                        help="this run emails the health warnings, so the next one looks back to it (pipeline_health.py)")
     args = parser.parse_args()
     publish(Path(__file__).resolve().parent, review_command=[sys.executable,
         "performance_tracking.py", "review", "--api-key-source", args.api_key_source,
-        "--clear-lost-pick-alarm", args.clear_lost_pick_alarm],
+        "--clear-lost-pick-alarm", args.clear_lost_pick_alarm, *(["--sends-email"] if args.sends_email else [])],
         validation_command=([sys.executable, "workflow_checks.py", "reports", "--output",
             "football_output_v2/performance/workflow_health.json", "--github-summary"] if args.validate_reports else None),
         artifact_dir=args.artifact_dir)

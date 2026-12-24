@@ -17,7 +17,8 @@ from test_performance_tracking import fixture, pick, SHA
 
 CLOCK = datetime(2026, 10, 26, 21, tzinfo=timezone.utc)
 KICK = datetime(2026, 10, 24, 17, tzinfo=timezone.utc)
-CSV = b'Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR\nT1,24/10/2026,18:00,Buyuksehyr,Fenerbahce,2,1,H\n'
+CSV = (b'Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,FTR,HTHG,HTAG,HTR,HS,AS\n'
+       b'T1,24/10/2026,18:00,Buyuksehyr,Fenerbahce,2,1,H,1,0,H,14,9\n')
 
 
 def forecast():
@@ -78,8 +79,46 @@ class TurkeyResultsTests(OfflineQuotePolicyTestCase):
             tr.parse_results(CSV.replace(b'FTR', b'Res'), 2026, CLOCK)
 
     def test_unplayed_rows_are_not_results(self):
-        scheduled = b'T1,25/10/2026,18:00,Galatasaray,Besiktas,,,\n'
+        scheduled = b'T1,25/10/2026,18:00,Galatasaray,Besiktas,,,,,,,,\n'
         self.assertEqual(len(tr.parse_results(CSV+scheduled, 2026, CLOCK)), 1)
+
+    def test_awarded_results_are_not_results(self):
+        """The file lists an abandoned match with its awarded score; only the half-time score and statistics are blank."""
+        awarded = b'T1,25/10/2026,18:00,Galatasaray,Besiktas,3,0,H,,,,,\n'
+        self.assertEqual([r['home_team'] for r in tr.parse_results(CSV+awarded, 2026, CLOCK)], ['Buyuksehyr'])
+        header, row = CSV.splitlines()
+        self.assertEqual([r['home_team'] for r in tr.parse_results(b'\n'.join([header, awarded.strip(), row]), 2026, CLOCK)],
+                         ['Buyuksehyr'])  # whatever the order
+        for cells in (b'0,0,D,,', b',,,3,1'):  # either one is a played match
+            self.assertEqual(len(tr.parse_results(CSV+awarded.replace(b',,,,,', b','+cells), 2026, CLOCK)), 2)
+        with self.assertRaisesRegex(ValueError, 'half-time or statistics'):
+            tr.parse_results(CSV.replace(b'HTHG', b'Half'), 2026, CLOCK)
+
+    def test_a_pick_on_an_awarded_match_stays_ungraded(self):
+        awarded = CSV.replace(b'1,0,H,14,9', b',,,,')
+        records, errors = pt.collect_results([forecast()], root=self.root, token='', clock=CLOCK, session=session(awarded))
+        self.assertEqual((records, errors), ([], {}))
+        # A record an earlier review saved from the same bytes no longer binds to them.
+        record = {**tr.parse_results(CSV, 2026, CLOCK)[0], 'source_sha256': hashlib.sha256(awarded).hexdigest()}
+        pt.write_json(self.root/'performance/verified_results.json', {'T1:'+record['match_id']: record})
+        records, errors = pt.collect_results([forecast()], root=self.root, token='', clock=CLOCK, session=session(awarded))
+        self.assertEqual(records, [])
+
+    def test_the_training_files_keep_an_awarded_row(self):
+        """Grading only: what the models train on changes through the release gate alone."""
+        from refresh_training_data import inspect_csv
+        self.assertEqual(len(inspect_csv(CSV.replace(b'1,0,H,14,9', b',,,,'), 'T1', 2026, CLOCK)), 1)
+
+    def test_every_awarded_result_so_far_is_told_apart(self):
+        """Six seasons of the cached file: a match has a half-time score and statistics, or neither (awarded: 2023's two
+        withdrawn clubs, and the matches abandoned on 19 Dec 2023 and 9 Feb 2025)."""
+        from refresh_training_data import inspect_csv
+        cache, awarded = Path(tr.__file__).with_name('.football_cache'), {}
+        for season in ('2122', '2223', '2324', '2425', '2526'):
+            content, year = (cache/f'{season}_T1.csv').read_bytes(), 2000+int(season[:2])
+            records = tr.parse_results(content, year, CLOCK)
+            awarded[season] = len(inspect_csv(content, 'T1', year, CLOCK)) - len(records)
+        self.assertEqual(awarded, {'2122': 0, '2223': 29, '2324': 1, '2425': 1, '2526': 0})
 
     def test_finished_source_contract_rejects_mutations(self):
         record = tr.parse_results(CSV, 2026, CLOCK)[0]
