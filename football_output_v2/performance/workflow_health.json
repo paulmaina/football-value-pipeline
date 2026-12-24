@@ -21,7 +21,7 @@
       "share": 0.9230769230769231,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-24T12:50:13.308493+00:00",
+      "window_end_utc": "2026-12-24T14:25:42.044546+00:00",
       "with_close": 120
     },
     "closing_odds": {
@@ -56,7 +56,7 @@
       "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
       "observations": 866,
       "rejected_files": [],
-      "reviewed_at_utc": "2026-12-24T12:50:13.308493+00:00",
+      "reviewed_at_utc": "2026-12-24T14:25:42.044546+00:00",
       "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
       "version": "local-closing-quotes-v4"
     },
@@ -116,7 +116,7 @@
         "with_close": 222
       },
       "message": "1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-24 have a real Pinnacle close (95%).",
-      "reviewed_at_utc": "2026-12-24T12:50:13.308493+00:00",
+      "reviewed_at_utc": "2026-12-24T14:25:42.044546+00:00",
       "status": "OK",
       "version": "clv-scoreboard-v2",
       "window_days": 7
@@ -158,7 +158,7 @@
     "experiment_capture_counts": {},
     "experimental_reports": {},
     "forecast_freshness": {
-      "age_hours": 0.007829553888888889,
+      "age_hours": 1.5991451241666665,
       "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
       "status": "WITHIN_24_HOURS",
       "upcoming_fixture_count": 20
@@ -172,7 +172,7 @@
       "share": 1.0,
       "status": "OK",
       "window_days": 7,
-      "window_end_utc": "2026-12-24T12:50:13Z",
+      "window_end_utc": "2026-12-24T14:25:42Z",
       "windows": 5,
       "windows_detail": [
         {
@@ -214,64 +214,64 @@
       "alert": false,
       "events": [],
       "low": false,
-      "message": "457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:50 UTC.",
+      "message": "457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 14:25 UTC.",
       "remaining_credits": 457,
       "spent": 0,
-      "spent_since_utc": "2026-12-23T12:50:13.308493+00:00",
+      "spent_since_utc": "2026-12-23T14:25:42.044546+00:00",
       "status": "OK"
     },
     "published_files": {
       "alert": false,
       "fastest_growing": [
         {
-          "bytes": 2451859,
-          "days_to_limit": 3167,
+          "bytes": 2451965,
+          "days_to_limit": 3161,
           "file": "football_output_v2/performance/health_history.json",
-          "grown_bytes": 64679
+          "grown_bytes": 64785
         },
         {
-          "bytes": 4668992,
+          "bytes": 4668993,
           "days_to_limit": 3149,
           "file": "football_output_v2/performance/price_edge_v27/tagged_candidates.csv",
-          "grown_bytes": 63634
+          "grown_bytes": 63635
         },
         {
-          "bytes": 4202383,
-          "days_to_limit": 9576,
+          "bytes": 4222249,
+          "days_to_limit": 4922,
           "file": "football_output_v2/performance/workflow_health.json",
-          "grown_bytes": 21023
+          "grown_bytes": 40889
         },
         {
-          "bytes": 4022251,
-          "days_to_limit": 9969,
+          "bytes": 4041301,
+          "days_to_limit": 5133,
           "file": "football_output_v2/performance/pipeline_health.json",
-          "grown_bytes": 20230
+          "grown_bytes": 39280
         },
         {
-          "bytes": 3769859,
-          "days_to_limit": 12075,
+          "bytes": 3769867,
+          "days_to_limit": 12069,
           "file": "football_output_v2/performance/clv_report/candidates.csv",
-          "grown_bytes": 16744
+          "grown_bytes": 16752
         }
       ],
       "growth_days": 2,
       "large": [],
       "message": "largest published file 16.2 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.",
       "sizes": {
-        ".football_cache/bbs/combined/generations/bbf2848dbbb15290/fixtures.json": 2450270,
+        ".football_cache/bbs/combined/generations/f1a1cd19cc734c65/fixtures.json": 2450270,
         ".football_cache/fotmob/Championship/2023-2024.jsonl": 2747845,
         ".football_cache/fotmob/Championship/2024-2025.jsonl": 2777893,
         ".football_cache/fotmob/Championship/2025-2026.jsonl": 2907052,
         "football_output_v2/performance/closing_odds/first_prediction_selections.json": 15487785,
         "football_output_v2/performance/closing_odds/selections.json": 16216654,
-        "football_output_v2/performance/clv_report/candidates.csv": 3769859,
-        "football_output_v2/performance/health_history.json": 2451859,
-        "football_output_v2/performance/pipeline_health.json": 4022251,
-        "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv": 15292544,
-        "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv": 8959623,
-        "football_output_v2/performance/price_edge_v27/picks.csv": 10537513,
-        "football_output_v2/performance/price_edge_v27/tagged_candidates.csv": 4668992,
-        "football_output_v2/performance/workflow_health.json": 4202383,
+        "football_output_v2/performance/clv_report/candidates.csv": 3769867,
+        "football_output_v2/performance/health_history.json": 2451965,
+        "football_output_v2/performance/pipeline_health.json": 4041301,
+        "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv": 15292519,
+        "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv": 8959614,
+        "football_output_v2/performance/price_edge_v27/picks.csv": 10537507,
+        "football_output_v2/performance/price_edge_v27/tagged_candidates.csv": 4668993,
+        "football_output_v2/performance/workflow_health.json": 4222249,
         "football_output_v2/raw/all_leagues_predictions.csv": 2883893,
         "football_output_v2/raw/conservative_bet_rejections.csv": 2250142,
         "football_output_v2/raw/master_shortlist_audit.csv": 2258129,
@@ -293,7 +293,7 @@
       "unknown_kickoff_count": 0,
       "upcoming_kickoff_count": 0
     },
-    "reviewed_at_utc": "2026-12-24T12:50:13.308493+00:00",
+    "reviewed_at_utc": "2026-12-24T14:25:42.044546+00:00",
     "selection_policy_groups": {
       "48h-ah-price-edge-cagey-v28": {
         "brier": 0.203076,
@@ -87464,7 +87464,7 @@
           "completed_matches": 108,
           "corrected_kickoffs": 0,
           "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
-          "download_age_hours": 0.02142826722222222,
+          "download_age_hours": 1.6127438375,
           "download_status": "VERIFIED_LIVE",
           "fixtures_without_teams": 0,
           "latest_completed_date": "2026-12-09",
@@ -87524,7 +87524,7 @@
             }
           },
           "status": "VERIFIED_WITHIN_24_HOURS",
-          "verified_at_utc": "2026-12-24T12:50:13.308493+00:00"
+          "verified_at_utc": "2026-12-24T14:25:42.044546+00:00"
         },
         "days_since_latest_result": 14,
         "diagnostics_sha256": "7faa37ee76ea05aa5f362e949865f138152d9ca149bfe6c19a1a828a87a8cb7f",
@@ -87719,7 +87719,7 @@
       }
     }
   },
-  "reviewed_at_utc": "2026-12-24T12:50:13Z",
+  "reviewed_at_utc": "2026-12-24T14:25:42Z",
   "snapshots": 171,
   "shortlist": {
     "brier": 0.198828,
