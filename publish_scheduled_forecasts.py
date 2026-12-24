@@ -19,6 +19,10 @@ from publish_performance import git
 BOT=('-c','user.name=github-actions[bot]','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com')
 
 
+# What a published run must say out loud (football_value_pipeline_v2_standalone.run_faults); the last one opens the summary.
+RUN_FAULTS=(('missing_key_warning','Key missing'),('older_model_warning','Older research model'),('no_price_warning','No prices'))
+
+
 class ForecastStopped(RuntimeError):
     """A clear, expected stop (not a code failure): reported as one line, no traceback."""
 
@@ -62,7 +66,7 @@ def usage_record(outcome,attempt,repo=None):
 def report(outcome,record):
     """One readable block in the run summary: the outcome line first, then credits (and providers, switch on)."""
     import odds_provider
-    lines=[str(outcome.get('message') or ''),*[str(n) for n in outcome.get('notes') or []]]
+    lines=[str(outcome.get('message') or ''),*[str(n) for n in outcome.get('notes') or []],str(outcome.get('new_club_note') or '')]
     if outcome.get('stale_fit_warning'):
         # First in the run summary, and a warning annotation on the run page (no other notification is set up).
         lines.insert(0,f"## \u26a0\ufe0f {outcome['stale_fit_warning']}")  # warning sign; this file stays ASCII
@@ -70,6 +74,10 @@ def report(outcome,record):
     if outcome.get('european_check_warning'):  # a warning only: this one never ends the run red
         lines.insert(0,f"## \u26a0\ufe0f {outcome['european_check_warning']}")
         print(f"::warning title=European live check::{outcome['european_check_warning']}",flush=True)
+    for key,title in RUN_FAULTS:
+        if outcome.get(key):
+            lines.insert(0,f"## \u26a0\ufe0f {outcome[key]}")
+            print(f"::warning title={title}::{outcome[key]}",flush=True)
     if outcome.get('missing_match_warning'):
         lines.insert(0,f"## \u26a0\ufe0f {outcome['missing_match_warning']}")
         print(f"::warning title=Match without a forecast::{outcome['missing_match_warning']}",flush=True)
@@ -198,6 +206,13 @@ def missing_match_alert(outcome,output=None):
     return workflow_alert(outcome,'missing_match','missing_match_warning',output)
 
 
+def run_fault_alert(outcome,output=None):
+    """The same for a run without a price, with matches rated by the older research model, or without a feed's key
+    (24 Dec 2026)."""
+    said=[outcome[key] for key,_ in reversed(RUN_FAULTS) if outcome.get(key)] if isinstance(outcome,dict) else []
+    return workflow_alert({'run_fault_warning':' '.join(said)},'run_fault','run_fault_warning',output)
+
+
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--repo',type=Path,default=Path('.'));args=parser.parse_args(argv)
     try:
@@ -205,7 +220,8 @@ def main(argv=None):
     except ForecastStopped as stop:
         print(f'::error::{stop}',flush=True)
         return 1
-    # The forecast is published; the workflow's last steps turn a dropped match or a stale fit into a red job.
+    # The forecast is published; the workflow's last steps turn a fault, a dropped match or a stale fit into a red job.
+    run_fault_alert(outcome)
     missing_match_alert(outcome)
     stale_alert(outcome)
     return 0

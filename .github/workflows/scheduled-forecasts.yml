@@ -99,9 +99,10 @@ jobs:
         run: |
           python - <<'PY'
           import os
-          available=any(os.getenv(k,'').strip() for k in ('THE_ODDS_API_KEY','THE_ODDS_API_KEY_FALLBACK_1','THE_ODDS_API_KEY_FALLBACK_2')) and bool(os.getenv('FOOTBALL_DATA_API_KEY','').strip())
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('ready='+str(available).lower()+'\n')
-          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('Collection credentials ready.\n' if available else 'SETUP REQUIRED: configure at least one THE_ODDS_API_KEY secret and FOOTBALL_DATA_API_KEY. Local .env keys are unavailable to Actions. No forecasts generated.\n')
+          have=lambda *names: any(os.getenv(k,'').strip() for k in names)
+          missing=[names[0] for names in (('THE_ODDS_API_KEY','THE_ODDS_API_KEY_FALLBACK_1','THE_ODDS_API_KEY_FALLBACK_2'),('FOOTBALL_DATA_API_KEY',)) if not have(*names)]
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: f.write('ready='+str(not missing).lower()+'\nmissing='+' and '.join(missing)+'\n')
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f: f.write('SETUP REQUIRED: configure at least one THE_ODDS_API_KEY secret and FOOTBALL_DATA_API_KEY. Local .env keys are unavailable to Actions. No forecasts generated.\n' if missing else 'Collection credentials ready.\n')
           PY
       - uses: actions/setup-python@v7
         if: steps.credentials.outputs.ready == 'true'
@@ -138,6 +139,26 @@ jobs:
           git fetch --depth=1 origin main
           git checkout --force --detach FETCH_HEAD
           python line_history.py start
+      # Without a key there is no forecast at all: the run ends red, so GitHub emails it (Paul, 24 Dec 2026; it ended green).
+      - name: Fail the run when a key is missing
+        if: steps.credentials.outputs.ready != 'true'
+        env:
+          MISSING_KEYS: ${{ steps.credentials.outputs.missing }}
+        run: |
+          echo "::error title=Key missing::NO FORECAST TODAY: $MISSING_KEYS not set in the repository's Actions secrets"
+          echo "### No forecast today: $MISSING_KEYS not set in the repository's Actions secrets" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+      # After everything is published: no match has a price, the older research model rated a match, or an odds feed's key is
+      # missing (run_faults). The run ends red, so GitHub emails it (Paul, 24 Dec 2026).
+      - name: Fail the run when it has no prices, an older research model or a missing key
+        if: steps.publish.outputs.run_fault == 'true'
+        env:
+          RUN_FAULT_WARNING: ${{ steps.publish.outputs.run_fault_warning }}
+        run: |
+          echo "::error title=Forecast run::$RUN_FAULT_WARNING"
+          echo "### Run marked failed (the forecasts were published)" >> "$GITHUB_STEP_SUMMARY"
+          echo "$RUN_FAULT_WARNING" >> "$GITHUB_STEP_SUMMARY"
+          exit 1
       # After everything is published: a listed match dropped for a team name the model does not know ends the run red,
       # so GitHub emails it before kickoff (Paul, 22 Dec 2026). The other forecasts above are already on main.
       - name: Fail the run when a listed match got no forecast

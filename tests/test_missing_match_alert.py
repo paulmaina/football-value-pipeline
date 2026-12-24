@@ -80,8 +80,8 @@ class ForecastRunTests(OfflineQuotePolicyTestCase):
                     with mock.patch.object(publisher, 'publish', return_value=result):
                         self.assertEqual(publisher.main([]), 0)  # the publisher itself still succeeds
             self.assertEqual(output.read_text(encoding='utf-8').splitlines(),
-                             ['missing_match=true', f'missing_match_warning={text}', 'stale_fit=false',
-                              'missing_match=false', 'stale_fit=false'])
+                             ['run_fault=false', 'missing_match=true', f'missing_match_warning={text}', 'stale_fit=false',
+                              'run_fault=false', 'missing_match=false', 'stale_fit=false'])
 
     def test_the_workflow_fails_only_after_publishing_and_starting_the_line_history(self):
         flow = yaml.load((REPO/'.github/workflows/scheduled-forecasts.yml').read_text(encoding='utf-8'),
