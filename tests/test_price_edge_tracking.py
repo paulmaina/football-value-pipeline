@@ -95,7 +95,7 @@ class ClvTests(OfflineQuotePolicyTestCase):
         self.assertIsNone(tracking.ah_line('Over 1.5'))
 
     def test_grade_clv_result_and_splits(self):
-        rows = [{**pick(), 'snapshot_captured_utc': CAPTURED}]
+        rows = [{**pick(), 'snapshot_captured_utc': CAPTURED, 'snapshot_generated_utc': CAPTURED}]
         final = {'home_goals': 1, 'away_goals': 2}
         with patch('performance_tracking.fixture_match', return_value=(final, 'VERIFIED_FINISHED')):
             graded = tracking.grade(rows, [observation()], [], CLOCK)

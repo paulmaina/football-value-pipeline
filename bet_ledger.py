@@ -85,7 +85,8 @@ def review_private(root,observations,records,clock):
         (path.parent/'summary.json').write_text(json.dumps(summary),encoding='utf-8')
         (path.parent/'graded_bets.csv').unlink(missing_ok=True)
         return {'status':'INVALID_PRIVATE_LEDGER','reason':str(exc)}
-    frame=grade(bets,observations,records,clock)
+    # Pinnacle refunds a bet when its match starts more than 12 hours late (pick_matches); other bookmakers as before.
+    frame=grade(bets,observations,records,clock,placed=True)
     by_currency={}
     if len(frame):
         frame['cash_profit']=pd.to_numeric(frame.stake)*pd.to_numeric(frame.unit_profit,errors='coerce')
@@ -107,7 +108,7 @@ def record_treble(args):
     import sys
     import treble_ledger
     if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(errors='replace')  # a team name no console font has
-    try: path=treble_ledger.record(args.root,args.stake,args.odds,args.bet,args.currency)
+    try: path=treble_ledger.record(args.root,args.stake,args.odds,args.bet,args.currency,bookmaker=args.bookmaker)
     except treble_ledger.Stop as exc: raise SystemExit(f'{exc} Nothing was saved.')
     print(f'Saved in {path}. See how it did with: python performance_excel.py --my-bets')
 
@@ -123,6 +124,7 @@ def main(argv=None):
     parser.add_argument('--odds',type=float,help='lucky: the odds you got for the whole treble')
     parser.add_argument('--bet',type=int,default=1,help='lucky: which bet of the set (default 1)')
     parser.add_argument('--currency',default='KES',help='lucky: the currency of the stake (default KES)')
+    parser.add_argument('--bookmaker',default='Pinnacle',help='lucky: where you placed it (default Pinnacle)')
     args=parser.parse_args(argv);path=args.root/INPUT
     if args.action=='lucky':
         if args.stake is None or args.odds is None: parser.error('--stake and --odds are required for lucky')

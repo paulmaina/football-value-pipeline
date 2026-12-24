@@ -912,6 +912,9 @@ PREDICTION_COLUMNS = [
 
 
 def stats(rows: list[dict]) -> dict:
+    """Totals of graded rows; a pick refunded because its match moved (pick_matches) is in none of them."""
+    from pick_matches import MOVED
+    rows = [r for r in rows if r["status"] != MOVED]
     rated = [r for r in rows if r["status"] in SETTLED]
     wins = sum(r["status"] in ("WON", "HALF_WON") for r in rated)
     priced = [r for r in rated if number(r.get("unit_profit")) is not None]
@@ -1052,8 +1055,10 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
                          for week in weeks}
     # First archived selection per unique fixture remains a transparent reference.
     first = {}
+    from pick_matches import MOVED
     for row in selection_history:
-        first.setdefault(row['fixture_key'], row)
+        if row['status'] != MOVED:
+            first.setdefault(row['fixture_key'], row)
     unique_selections = list(first.values())
     run_rows = {}
     for row in selection_history:
@@ -1246,10 +1251,9 @@ def review(*, root: Path = ROOT, token: str = "",
     run emails the health warnings, so the next review looks back to it (pipeline_health.last_email)."""
     clock = clock or now_utc()
     archived = snapshots(root)
-    selections = frozen_rows(archived, "shortlist", latest=True)
     history = frozen_rows(archived, "shortlist", all_runs=True)
     predictions = frozen_rows(archived, "predictions")
-    unique = {r["fixture_key"]: r for r in (selections + predictions)}
+    unique = {r["fixture_key"]: r for r in (history + predictions)}
     records, errors = collect_results(
         list(unique.values()), root=root, token=token,
         clock=clock, session=session
@@ -1266,10 +1270,13 @@ def review(*, root: Path = ROOT, token: str = "",
             return None, 'PENDING_KICKOFF_OR_FINAL_SCORE'
         return lead_checked(row, match, state)
     selections_graded, predictions_graded, history_graded = [], [], []
+    # Picks are bets: Pinnacle's 12-hour rule, no pick made after the real kickoff, and one per match (pick_matches).
+    # Forecasts are not, and keep verified_for's own checks.
+    import pick_matches
+    bets = pick_matches.PickMatches(records, clock)
     for row in history:
-        match, state = verified_for(row)
-        history_graded.append(score_shortlist(row, match, state))
-    latest_keys = {tracking_key(r) for r in selections}
+        history_graded.append(score_shortlist(row, *bets.settle(row)))
+    latest_keys = {tracking_key(r) for r in pick_matches.latest(history, bets, group=pick_matches.market_group)}
     selections_graded = [r for r in history_graded if tracking_key(r) in latest_keys]
     for row in predictions:
         match, state = verified_for(row)

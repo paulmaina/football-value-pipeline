@@ -625,6 +625,7 @@ def archive_check(root):
 
 def expected_stats(rows):
     from asian_handicap import SETTLED
+    rows=[r for r in rows if r['status']!='REFUNDED_MATCH_MOVED']  # refunded: in no total
     rated=[r for r in rows if r['status'] in SETTLED]
     wins=sum(r['status'] in ('WON','HALF_WON') for r in rated)
     profit=[float(r['unit_profit']) for r in rated if r.get('unit_profit') not in ('',None)]
@@ -805,10 +806,22 @@ def report_check(root):
     latest = metrics.get('tracking_basis') == 'LATEST_PREMATCH_PER_FIXTURE'
     history = read_csv(performance/'shortlist_run_history.csv') if latest else []
     history_by_key = {tracking_key(r): r for r in history}
-    frozen={tracking_key(r) if latest else pick_key(r):r for r in frozen_rows(archived,'shortlist',latest=latest)}
-    require(len(selections)==len(frozen), 'Report omitted or added frozen selections')
     cache_path=performance/'verified_results.json'
     records=list(read_json(cache_path).values()) if cache_path.exists() else []
+    def usable_record(record):
+        # The review drops Turkish records whose retained CSV evidence fails.
+        if record.get('league_code')!='T1': return True
+        from turkey_results import validate_evidence
+        try: validate_evidence(root, record, utc(metrics['reviewed_at_utc']), evidence_cache=evidence_cache)
+        except (OSError, ValueError): return False
+        return True
+    replay_records=[r for r in records if usable_record(r)]
+    import pick_matches
+    bets=pick_matches.PickMatches(replay_records,utc(metrics['reviewed_at_utc']))
+    frozen={tracking_key(r):r for r in pick_matches.latest(frozen_rows(archived,'shortlist',all_runs=True),bets,
+                                                           group=pick_matches.market_group)} if latest else {
+        pick_key(r):r for r in frozen_rows(archived,'shortlist')}
+    require(len(selections)==len(frozen), 'Report omitted or added frozen selections')
     seen=set()
     for row in selections:
         key=tracking_key(row) if latest else pick_key(row);require(key not in seen,'Duplicate graded fixture/run');seen.add(key)
@@ -847,6 +860,9 @@ def report_check(root):
         if row['status'] in SETTLED:
             verified,state=graded_match(original,records)
             require(verified is not None and str(verified['match_id'])==row.get('source_match_id'), 'Selection result absent from verified cache')
+            played=utc(verified.get('kickoff_utc'))
+            require(not latest or played is None or played<=utc(original['kickoff_utc'])+timedelta(hours=12),
+                    'A pick is graded on a match that started more than 12 hours late')
             require(result_source_verified(verified),'Selection cache source is not verified finished')
             require(row.get('final_score')==f"{verified['home_goals']}-{verified['away_goals']}", 'Selection score differs from verified cache')
             require(row.get('match_source')==verified['source'] and row.get('source_match_id'), 'Graded result lacks verified source')
@@ -880,6 +896,9 @@ def report_check(root):
         else:
             require(row.get('unit_profit') in ('',None) and row.get('brier') in ('',None),'Pending result included in scored metrics')
     for field,value in expected_stats(selections).items():close(metrics['shortlist'].get(field),value,'Shortlist '+field)
+    if latest:
+        settled=[(r['league'],r['source_match_id'],r.get('value_market_group') or '') for r in selections if r['status'] in SETTLED]
+        require(len(set(settled))==len(settled),'A match is graded twice in the value list')
     headline_check(root, metrics, selections)
     if latest:
         from performance_tracking import score_shortlist
@@ -890,9 +909,7 @@ def report_check(root):
         for row in history:
             original=originals.get(tracking_key(row))
             require(original is not None,'History without frozen prediction')
-            match,state=graded_match(original,records)
-            if utc(original['kickoff_utc']) > utc(metrics['reviewed_at_utc'])-timedelta(hours=2):
-                match,state=None,'PENDING_KICKOFF_OR_FINAL_SCORE'
+            match,state=bets.settle(original)
             if match is not None:
                 require(result_source_verified(match),
                         'History cache source is not verified finished')
@@ -908,7 +925,8 @@ def report_check(root):
         # first-prediction reference counts each fixture once, in archive order.
         first = {}
         for key, original in originals.items():
-            first.setdefault(original['fixture_key'], key)
+            if history_by_key[key]['status']!='REFUNDED_MATCH_MOVED':
+                first.setdefault(original['fixture_key'], key)
         first_rows = [history_by_key[key] for key in first.values()]
         require(metrics.get('unique_shortlisted_fixtures')==len(first), 'Unique fixture count mismatch')
         history_groups=metrics.get('run_history_groups',{})
@@ -942,14 +960,6 @@ def report_check(root):
     from performance_tracking import (PREDICTION_SCORE_FIELDS, mark_duplicate_results,
                                       result_identity, score_prediction)
     reviewed=utc(metrics['reviewed_at_utc'])
-    def usable_record(record):
-        # The review drops Turkish records whose retained CSV evidence fails.
-        if record.get('league_code')!='T1': return True
-        from turkey_results import validate_evidence
-        try: validate_evidence(root, record, reviewed, evidence_cache=evidence_cache)
-        except (OSError, ValueError): return False
-        return True
-    replay_records=[r for r in records if usable_record(r)]
     originals=list(frozen_predictions.values())
     expected=[]
     for original in originals:

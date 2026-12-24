@@ -53,6 +53,7 @@ import ungraded_review
 import lucky_multibet
 import lucky_review
 import one_time_reviews
+import pick_matches
 import price_alarm
 import price_drift_review
 import research_a2_review
@@ -199,20 +200,16 @@ def capture_strong_master_file(raw: Path, generated) -> Optional[Path]:
     return path
 
 
-def latest_per_fixture(rows: List[dict]) -> List[dict]:
-    """The pick of the newest generation per fixture; within one generation the first capture.
+def latest_per_fixture(rows: List[dict], matches: Optional[pick_matches.PickMatches] = None,
+                       name: Optional[str] = None) -> List[dict]:
+    """The pick of the newest generation per fixture; within one generation the first capture (pick_matches.latest).
 
     A late upload of an older forecast never replaces a newer one: generation decides which pick
     counts, capture time (already applied in archived_tier_rows) enforces the pre-kickoff cutoff.
-    `rows` come oldest capture first, so a re-upload of the same generation never moves the pick.
+    `matches`: the review's verified results, so a match counts once however it was listed and a moved or late pick is
+    left out (kept under `name` for the report); without them every listing counts.
     """
-    from performance_tracking import fixture_key, utc
-    frozen = {}
-    for row in rows:
-        key = fixture_key(row)
-        if key not in frozen or utc(row['snapshot_generated_utc']) > utc(frozen[key]['snapshot_generated_utc']):
-            frozen[key] = row
-    return list(frozen.values())
+    return pick_matches.latest(rows, matches, name)
 
 
 def new_master_versions() -> tuple:
@@ -239,37 +236,38 @@ def _new_master_rows(root: Path, archive) -> List[dict]:
     return sorted(rows, key=lambda r: str(r.get('snapshot_captured_utc') or ''))
 
 
-def frozen_old_master_picks(root: Path, archive) -> List[dict]:
+def frozen_old_master_picks(root: Path, archive, matches=None) -> List[dict]:
     """Latest-generation pre-kickoff archived pick per fixture of the old master logic: master_shortlist.csv before
     the release (old-master rows only), master_shortlist_old.csv (its shadow) since."""
     from master_shortlist import FILE as MASTER_FILE, OLD_FILE, is_new_schema
     rows = [r for r in archived_tier_rows(root, archive, MASTER_FILE) if not is_new_schema(r)]
     rows += archived_tier_rows(root, archive, OLD_FILE)
-    return latest_per_fixture(sorted(rows, key=lambda r: str(r.get('snapshot_captured_utc') or '')))
+    return latest_per_fixture(sorted(rows, key=lambda r: str(r.get('snapshot_captured_utc') or '')), matches)
 
 
 frozen_master_picks = frozen_old_master_picks  # the pre-release name (the old master was the live master then)
 
 
-def frozen_new_master_picks(root: Path, archive) -> List[dict]:
+def frozen_new_master_picks(root: Path, archive, matches=None) -> List[dict]:
     """Latest-generation pre-kickoff archived new-master pick per fixture, graded exactly as the old master's: the
     archived file lists every nominated offer, so only its ranked picks (SHORTLISTED) are picks. Only picks made
     under the current rule (shadow or released) count, so a rule change restarts the comparison."""
     return latest_per_fixture([r for r in _new_master_rows(root, archive)
-                               if r.get('new_master_decision') == 'SHORTLISTED'])
+                               if r.get('new_master_decision') == 'SHORTLISTED'], matches, 'master')
 
 
-def frozen_drift_skipped_picks(root: Path, archive) -> List[dict]:
+def frozen_drift_skipped_picks(root: Path, archive, matches=None) -> List[dict]:
     """The offers the master's price-drift skip withdrew (19-22 Dec 2026; report only), one per match and line from
     the newest pre-kickoff run that withdrew it, unless the master picked that bet (price_drift_review.frozen_rows)."""
-    return price_drift_review.frozen_rows(_new_master_rows(root, archive))
+    return price_drift_review.frozen_rows(pick_matches.of_lists(_new_master_rows(root, archive), matches)[0])
 
 
-def frozen_gap_skipped_picks(root: Path, archive) -> List[dict]:
+def frozen_gap_skipped_picks(root: Path, archive, matches=None) -> List[dict]:
     """The offers the master's research-gap skip withdrew (since 20 Dec 2026; report only), one per match and line from
     the newest pre-kickoff run that withdrew it, unless the master picked that bet (price_drift_review.frozen_rows)."""
     import master_reconciliation as mr
-    return price_drift_review.frozen_rows(_new_master_rows(root, archive), mr.RESEARCH_GAP_REASON)
+    rows = pick_matches.of_lists(_new_master_rows(root, archive), matches)[0]
+    return price_drift_review.frozen_rows(rows, mr.RESEARCH_GAP_REASON)
 
 
 def frozen_lucky_picks(root: Path, archive) -> List[dict]:
@@ -282,7 +280,7 @@ def frozen_lucky_sets(root: Path, archive) -> List[dict]:
     return frozen_lucky(root, archive)[1]
 
 
-def frozen_lucky(root: Path, archive) -> Tuple[List[dict], List[dict]]:
+def frozen_lucky(root: Path, archive, matches=None) -> Tuple[List[dict], List[dict]]:
     """(picks, set rows). Lucky_Picks (Paul, 7 Dec 2026; display only) of every archived run since they were released
     (lucky_picks_config.json graded_from_utc): drawn again from the run's archived master_shortlist.csv with the run's
     own seed under the rule its archived summary records (lucky_picks.draw: the same six the run wrote, which the
@@ -295,7 +293,8 @@ def frozen_lucky(root: Path, archive) -> Tuple[List[dict], List[dict]]:
     The set rows are each set's own picks, every set in full, for the Lucky multibet and trebles (lucky_multibet): two
     sets that took the same match (only ever before the 20 Dec 2026 fix, lucky_sets) each keep their leg, where the
     picks keep the newest generation's once (latest_per_fixture), which had left the older set short of a leg so it
-    never settled."""
+    never settled. With `matches` (pick_matches) a moved leg stays in its set, refunded there, and a leg picked after its
+    match had started leaves it, so that bet never settles, as for a pick archived too late."""
     import lucky_picks
     import lucky_sets
     from master_shortlist import FILE as MASTER_FILE
@@ -327,9 +326,11 @@ def frozen_lucky(root: Path, archive) -> Tuple[List[dict], List[dict]]:
         rows += before_kickoff(meta, drawn.astype(object).where(drawn.notna(), None).to_dict('records'))
     listings = [(meta['generated_at_utc'], rows) for meta, rows, _ in archive] if set_runs else []
     set_rows = [r for meta, picks in lucky_sets.frozen(set_runs, listings, config) for r in before_kickoff(meta, picks)]
-    frozen = latest_per_fixture([r for r in set_rows if not r[lucky_sets.REPLACED]])
+    frozen = latest_per_fixture([r for r in set_rows if not r[lucky_sets.REPLACED]], matches, 'Lucky_Picks')
     kept = {fixture_key(r) for r in frozen}
-    return [r for r in latest_per_fixture(rows) if fixture_key(r) not in kept] + frozen, set_rows
+    if matches is not None:
+        set_rows = [r for r in set_rows if matches.problem(r) in (None, pick_matches.MOVED)]
+    return [r for r in latest_per_fixture(rows, matches) if fixture_key(r) not in kept] + frozen, set_rows
 
 
 NO_LOSS_STATUSES, WIN_STATUSES = ('WON', 'HALF_WON', 'REFUNDED'), ('WON', 'HALF_WON')
@@ -381,7 +382,7 @@ def lucky_report(summary: dict) -> List[str]:
     return lines + ['', *lucky_multibet.lines(summary), *lucky_review.lines(summary)]
 
 
-def frozen_strong_master_picks(root: Path, archive) -> List[dict]:
+def frozen_strong_master_picks(root: Path, archive, matches=None) -> List[dict]:
     """Latest-generation pre-kickoff archived strong-master pick per fixture (master_shortlist_strong.csv, shadow),
     graded exactly as the other master lists; only picks made under the current rule count."""
     import master_strong as ms
@@ -389,7 +390,7 @@ def frozen_strong_master_picks(root: Path, archive) -> List[dict]:
     # Its shadow file (live "new"), and master_shortlist.csv itself since the strong release (live "strong").
     rows = archived_tier_rows(root, archive, ms.load_config()['file']) + archived_tier_rows(root, archive, MASTER_FILE)
     rows = [r for r in rows if r.get('strong_master_version') == ms.VERSION and r.get('strong_decision') == 'SHORTLISTED']
-    return latest_per_fixture(sorted(rows, key=lambda r: str(r.get('snapshot_captured_utc') or '')))
+    return latest_per_fixture(sorted(rows, key=lambda r: str(r.get('snapshot_captured_utc') or '')), matches)
 
 
 def frozen_strong_gate_left_out(root: Path, archive) -> List[dict]:
@@ -740,19 +741,19 @@ def archived_tier_rows(root: Path, archive, name: str = TIER_FILE) -> List[dict]
     return rows
 
 
-def frozen_tier_picks(root: Path, archive) -> List[dict]:
-    """Latest-generation pre-kickoff archived cagey-tier pick per fixture."""
-    from performance_tracking import fixture_key, utc
-    rows = archived_tier_rows(root, archive)
+def frozen_tier_picks(root: Path, archive, matches=None) -> List[dict]:
+    """Latest-generation pre-kickoff archived cagey-tier pick per fixture (`matches`: as latest_per_fixture)."""
+    from performance_tracking import utc
+    rows, match = pick_matches.of_lists(archived_tier_rows(root, archive), matches, 'cagey tier')
     newest = {}
     for row in rows:
-        key = fixture_key(row)
+        key = match(row)
         stamp = utc(row['snapshot_generated_utc'])
         newest[key] = max(newest.get(key, stamp), stamp)
     chosen = {}
     from cagey_tier_v3 import EXPANDED_RULES
     for row in rows:
-        fixture = fixture_key(row)
+        fixture = match(row)
         if utc(row['snapshot_generated_utc']) != newest[fixture]:
             continue
         group = row.get('cagey_market_group') or row.get('value_market_group')
@@ -1058,10 +1059,10 @@ def cagey_rule_profit(frame: pd.DataFrame, active_rule: str = TIER_RULE_VALUE) -
     return {'cagey_tier_active_rule': active_rule, 'cagey_tier_roi_by_rule': by_rule}
 
 
-def frozen_candidates(root: Path, archive) -> List[dict]:
-    """Latest pre-kickoff archived entry per fixture, side, line and bookmaker."""
-    from performance_tracking import fixture_key, read_csv, utc
-    frozen = {}
+def frozen_candidates(root: Path, archive, matches=None) -> List[dict]:
+    """Latest pre-kickoff archived entry per fixture, side, line and bookmaker (`matches`: as latest_per_fixture)."""
+    from performance_tracking import read_csv, utc
+    rows = []
     for meta, _, _ in sorted(archive, key=lambda item: item[0]['captured_at_utc']):
         path = Path(root) / 'performance' / 'snapshots' / meta['git_commit_sha'][:16] / FILE
         if FILE not in meta.get('sha256', {}) or not path.exists():
@@ -1071,13 +1072,12 @@ def frozen_candidates(root: Path, archive) -> List[dict]:
             kick = utc(row.get('kickoff_utc'))
             if kick is None or max(captured, generated) > kick - timedelta(minutes=MIN_LEAD_MINUTES):
                 continue
-            key = (fixture_key(row), row.get('handicap_side'), row.get('handicap_line'), row.get('bookmaker') or '',
-                   'DC12' if row.get('market') == 'Double Chance 12' else '')
-            if key not in frozen or generated > utc(frozen[key]['snapshot_generated_utc']):
-                frozen[key] = {**row, 'snapshot_commit': meta['git_commit_sha'],
-                               'snapshot_captured_utc': meta['captured_at_utc'],
-                               'snapshot_generated_utc': meta['generated_at_utc']}
-    return list(frozen.values())
+            rows.append({**row, 'snapshot_commit': meta['git_commit_sha'],
+                         'snapshot_captured_utc': meta['captured_at_utc'],
+                         'snapshot_generated_utc': meta['generated_at_utc']})
+    return pick_matches.latest(rows, matches, group=lambda row: (
+        row.get('handicap_side'), row.get('handicap_line'), row.get('bookmaker') or '',
+        'DC12' if row.get('market') == 'Double Chance 12' else ''))
 
 
 # ---------------------------------------------------------------------------
@@ -1212,6 +1212,8 @@ def settle_dc12(row: dict, final: Optional[dict], price) -> Dict[str, object]:
 
 
 def verified_final(row, records, clock, cache=None):
+    """The verified match a row's teams and kickoff name, without the checks on a pick (pick_matches): the offline studies
+    were graded with it."""
     from performance_tracking import fixture_match, utc
     kick=utc(row.get('kickoff_utc'))
     if kick is None or kick > clock-timedelta(hours=2):
@@ -1226,15 +1228,13 @@ def verified_final(row, records, clock, cache=None):
     return result
 
 
-def grade_over_1_5(row: dict, observations: List[dict], records: List[dict], clock, *, share=None, settlement=None, final_cache=None) -> dict:
+def grade_over_1_5(row: dict, observations: List[dict], final: Optional[dict], *, share=None, settlement=None) -> dict:
     """Binary non-AH pick; defaults to Over 1.5 and accepts DC 12 settlement/close adapters."""
-    from performance_tracking import fixture_match, utc
     price = pd.to_numeric(row.get('offered_decimal_odds'), errors='coerce')
     fair = pd.to_numeric(row.get('fair_odds'), errors='coerce')
     share = share or close_over_share
     settlement = settlement or settle_over_1_5
     close = closing_for(row, observations, None, None, share=share)
-    final = verified_final(row,records,clock,final_cache)
     item = {**row, 'ah_side': None, 'ah_line': None, 'odds_band': odds_band(price),
             'tagged': 'any tag' if any(_flag(row.get(t)) for t in TAGS) else 'no tag',
             **{t: 'yes' if _flag(row.get(t)) else 'no' for t in TAGS},
@@ -1248,32 +1248,44 @@ def grade_over_1_5(row: dict, observations: List[dict], records: List[dict], clo
     return item
 
 
-def grade(rows: List[dict], observations: List[dict], records: List[dict], clock) -> pd.DataFrame:
-    from performance_tracking import fixture_match, utc
-    from performance_tracking import fixture_key
+def refunded(row: dict, matches: pick_matches.PickMatches, placed: bool) -> dict:
+    """What a graded row says when its match moved by more than 12 hours: when it was played, and no result, so the pick
+    is in no count; a bet Paul placed got its stake back."""
+    out = {pick_matches.MOVED_COLUMN: matches.find(row)[2].isoformat()}
+    return {**out, 'result_status': 'REFUNDED', 'unit_profit': 0.0} if placed else out
+
+
+def grade(rows: List[dict], observations: List[dict], records: List[dict], clock,
+          matches: Optional[pick_matches.PickMatches] = None, placed: bool = False) -> pd.DataFrame:
+    """The rows with their closing value and result. `matches`: the review's results, looked up once (pick_matches; else
+    from `records`). A pick whose match moved by more than 12 hours, or made after the real kickoff, has no result here.
+    `placed`: the rows are bets Paul placed."""
+    from performance_tracking import fixture_key, utc
+    matches = matches or pick_matches.PickMatches(records, clock)
     grouped_observations={}
     for obs in observations:
         key=(fixture_key(obs['fixture']),utc(obs['fixture']['kickoff_utc']))
         grouped_observations.setdefault(key,[]).append(obs)
-    final_cache={}
     graded = []
     for row in rows:
         own_observations=grouped_observations.get((fixture_key(row),utc(row.get('kickoff_utc'))),[])
-        if row.get('market') == 'Double Chance 12':
-            graded.append(grade_over_1_5(row, own_observations, records, clock,
-                          share=close_dc12_share, settlement=settle_dc12, final_cache=final_cache))
+        market = row.get('market')
+        target = None if market in ('Double Chance 12', OVER_1_5) else ah_line(market, row.get('handicap_side'),
+                                                                               row.get('handicap_line'))
+        if target is None and market not in ('Double Chance 12', OVER_1_5):
             continue
-        if row.get('market') == OVER_1_5:
-            graded.append(grade_over_1_5(row, own_observations, records, clock, final_cache=final_cache))
-            continue
-        target = ah_line(row.get('market'), row.get('handicap_side'), row.get('handicap_line'))
+        final, state = matches.settle(row, placed)
+        moved = refunded(row, matches, placed) if state == pick_matches.MOVED else {}
+        if moved:
+            own_observations = []
         if target is None:
+            adapters = (dict(share=close_dc12_share, settlement=settle_dc12) if market == 'Double Chance 12' else {})
+            graded.append({**grade_over_1_5(row, own_observations, final, **adapters), **moved})
             continue
         side, line = target
         price = pd.to_numeric(row.get('offered_decimal_odds'), errors='coerce')
         fair = pd.to_numeric(row.get('fair_odds'), errors='coerce')
         close = closing_for(row, own_observations, side, line)
-        final = verified_final(row,records,clock,final_cache)
         item = {**row, 'ah_side': side, 'ah_line': line, 'odds_band': odds_band(price),
                 'tagged': 'any tag' if any(_flag(row.get(t)) for t in TAGS) else 'no tag',
                 **{t: 'yes' if _flag(row.get(t)) else 'no' for t in TAGS},
@@ -1285,7 +1297,7 @@ def grade(rows: List[dict], observations: List[dict], records: List[dict], clock
         fair_result = settle({**row, 'per_stake_cost': 0}, final, side, line,
                              fair if pd.notna(fair) and fair > 1 else None)
         item['return_at_capture_fair'] = fair_result['unit_profit']
-        graded.append(item)
+        graded.append({**item, **moved})
     frame = pd.DataFrame(graded)
     if len(frame):
         frame['cagey_quintile'] = cagey_quintiles(frame.get('cagey_score', pd.Series(index=frame.index, dtype=float)))
@@ -1390,17 +1402,20 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     from closing_odds import load_observations
     root = Path(root)
     observations, rejected = load_observations(root, clock)
-    picks = [r for r in frozen_rows(archive, 'shortlist', latest=True) if r.get('selection_policy_version') in POLICIES]
-    graded = grade(bind_event_ids(picks, archive), observations, records, clock)
-    tagged = grade(bind_event_ids(frozen_candidates(root, archive), archive), observations, records, clock)
-    tier = grade(bind_event_ids(frozen_tier_picks(root, archive), archive), observations, records, clock)
-    new_master = grade(bind_event_ids(frozen_new_master_picks(root, archive), archive), observations, records, clock)
-    lucky_rows, lucky_set_rows = frozen_lucky(root, archive)
-    lucky = grade(bind_event_ids(lucky_rows, archive), observations, records, clock)
-    lucky_sets_graded = grade(bind_event_ids(lucky_set_rows, archive), observations, records, clock)
-    drift_skipped = grade(bind_event_ids(frozen_drift_skipped_picks(root, archive), archive), observations, records,
-                          clock)
-    gap_skipped = grade(bind_event_ids(frozen_gap_skipped_picks(root, archive), archive), observations, records, clock)
+    # The verified results, looked up once per listed match: a match counts once, a pick on a match that moved by more
+    # than 12 hours is refunded and left out, and a pick made after the real kickoff is never graded (pick_matches).
+    matches = pick_matches.PickMatches(records, clock)
+    grading = lambda rows: grade(bind_event_ids(rows, archive), observations, records, clock, matches)
+    value = pick_matches.latest(frozen_rows(archive, 'shortlist', all_runs=True), matches, 'research list',
+                                group=pick_matches.market_group)
+    graded = grading([r for r in value if r.get('selection_policy_version') in POLICIES])
+    tagged = grading(frozen_candidates(root, archive, matches))
+    tier = grading(frozen_tier_picks(root, archive, matches))
+    new_master = grading(frozen_new_master_picks(root, archive, matches))
+    lucky_rows, lucky_set_rows = frozen_lucky(root, archive, matches)
+    lucky, lucky_sets_graded = grading(lucky_rows), grading(lucky_set_rows)
+    drift_skipped = grading(frozen_drift_skipped_picks(root, archive, matches))
+    gap_skipped = grading(frozen_gap_skipped_picks(root, archive, matches))
     import master_heads_up
     if 'heads_up_price_selection_fair' in new_master:  # picks with a heads-up: selection-to-close move (grading only)
         new_master['heads_up_close_move_points'] = master_heads_up.close_movement(new_master)
@@ -1408,13 +1423,11 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     # are no longer graded or compared; their graded files stay as last written.
     alone = _live_list() == 'previous'
     if not alone:
-        master = grade(bind_event_ids(frozen_old_master_picks(root, archive), archive), observations, records, clock)
-        strong = grade(bind_event_ids(frozen_strong_master_picks(root, archive), archive), observations, records,
-                       clock)
-        gate_left_out = grade(bind_event_ids(frozen_strong_gate_left_out(root, archive), archive), observations,
-                              records, clock)
+        master = grading(frozen_old_master_picks(root, archive, matches))
+        strong = grading(frozen_strong_master_picks(root, archive, matches))
+        gate_left_out = grading(frozen_strong_gate_left_out(root, archive))
     from recommendation_history import export, rows as history_rows, summarize as history_summary
-    history = grade(bind_event_ids(history_rows(root,archive),archive),observations,records,clock)
+    history = grading(history_rows(root, archive))
     from bet_ledger import PUBLISHED as PLACED_BETS, review_private
     review_private(root,observations,records,clock)  # into the private folder only: the summary never says what it holds
     monitoring = grade_monitoring(first_monitoring_records(root, archive), records, clock)
@@ -1527,6 +1540,8 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
         # Pinnacle close, CLOSING COVERAGE LOW under 80%.
         'closing_coverage': close_coverage({'master': new_master.to_dict('records') if len(new_master) else [],
                                             'cagey tier': tier.to_dict('records') if len(tier) else []}, clock),
+        # The picks no count holds: refunded because their match moved, or made after it had started (24 Dec 2026).
+        pick_matches.KEY: pick_matches.review(matches),
         'clv_scoreboard': scoreboard,
         'rejected_observation_files': rejected,
         'note': 'CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, '
@@ -1880,7 +1895,7 @@ def report(summary: dict) -> str:
     lines += lucky_report(summary)
     lines += home_away_review.lines(summary)
     lines += calibration_review.lines(summary)
-    lines += ungraded_review.lines(summary)
+    lines += ungraded_review.lines(summary) + pick_matches.lines(summary)
     lines += championship_review.lines(summary)
     lines += research_fill_review.lines(summary)
     lines += price_drift_review.watch_lines(summary)

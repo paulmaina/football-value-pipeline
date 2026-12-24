@@ -155,7 +155,8 @@ class NoDoubleChanceMasterTests(OfflineQuotePolicyTestCase):
         record=dict(league_code='PL',kickoff_utc=r['kickoff_utc'],home_team='Home FC',away_team='Away FC',
                     home_goals=0,away_goals=0,source='football-data.org/v4',source_status='FINISHED',
                     source_duration='REGULAR',match_id=1)
-        grade=tracking.grade(top.to_dict('records'),[],[record],pd.Timestamp(r['kickoff_utc'])+pd.Timedelta(hours=3))
+        rows=[{**x,'snapshot_generated_utc':NOW.isoformat(),'snapshot_captured_utc':NOW.isoformat()} for x in top.to_dict('records')]
+        grade=tracking.grade(rows,[],[record],pd.Timestamp(r['kickoff_utc'])+pd.Timedelta(hours=3))
         self.assertEqual(grade.iloc[0].result_status,'WON')
         self.assertAlmostEqual(grade.iloc[0].unit_profit,.4)
 

@@ -42,7 +42,6 @@ def settled(rows, results, clock):
     return graded.loc[graded.unit_profit.notna()]
 
 
-@fault(2, 'a pick made after the real kickoff is graded')
 def test_a_pick_made_after_the_match_started_is_not_graded():
     """Brought forward three hours; the run still listed the old kickoff and priced it after the real one."""
     row = pick('2027-01-16T17:30:00+00:00', '2027-01-16T15:00:00+00:00')
@@ -51,7 +50,6 @@ def test_a_pick_made_after_the_match_started_is_not_graded():
     assert len(settled([row], [played], datetime(2027, 1, 17, tzinfo=UTC))) == 0
 
 
-@fault(1, 'a match moved to the next day is graded twice')
 def test_a_match_moved_to_the_next_day_counts_once():
     """Friday's run listed Saturday; Saturday's run listed Sunday, when it was played."""
     rows = [pick('2027-01-16T15:00:00+00:00', '2027-01-15T06:00:00+00:00'),
@@ -61,7 +59,6 @@ def test_a_match_moved_to_the_next_day_counts_once():
     assert len(graded) == 1
 
 
-@fault(3, 'an abandoned Turkish match is graded on its awarded score')
 def test_an_abandoned_turkish_match_is_not_graded_on_its_awarded_score():
     """The Turkish results file lists an abandoned match with its awarded score, as if played: only the half-time score
     and the statistics are blank. Pinnacle gives the stake back."""
