@@ -65,7 +65,7 @@ class ForecastRunTests(OfflineQuotePolicyTestCase):
         self.assertIn('Sporting CP v Estoril', got['missing_match_warning'])
 
     def test_the_run_summary_opens_with_it_and_the_workflow_is_told_after_publishing(self):
-        text = pipeline.missing_match_warning([{'league': 'Primeira Liga', **DROPPED}])
+        text = pipeline.missing_matches([{'league': 'Primeira Liga', **DROPPED}])['missing_match_warning']
         outcome = {'status': odds_api_usage.FORECASTS_PRODUCED, 'message': '12 forecasts produced',
                    'missing_match_warning': text}
         written, out = [], io.StringIO()

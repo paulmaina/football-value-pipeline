@@ -57,6 +57,7 @@ def usage_record(outcome,attempt,repo=None):
     if outcome.get('forecast_rows') is not None:record['forecast_rows']=outcome['forecast_rows']
     if outcome.get('odds_provider'):record['odds_provider']=outcome['odds_provider']  # provider switch on only
     if outcome.get('european_alternates_48h'):record['european_alternates_48h']=outcome['european_alternates_48h']
+    if outcome.get('matches_without_forecast'):record['matches_without_forecast']=outcome['matches_without_forecast']  # pipeline_health.missed_matches
     if repo is not None and record.get('odds_provider'):
         import odds_provider  # reporting only: projected kit requests per day against the daily allowance
         record['odds_provider_projection']=odds_provider.projection_for(record,repo)
@@ -66,7 +67,8 @@ def usage_record(outcome,attempt,repo=None):
 def report(outcome,record):
     """One readable block in the run summary: the outcome line first, then credits (and providers, switch on)."""
     import odds_provider
-    lines=[str(outcome.get('message') or ''),*[str(n) for n in outcome.get('notes') or []],str(outcome.get('new_club_note') or '')]
+    lines=[str(outcome.get('message') or ''),*[str(n) for n in outcome.get('notes') or []],
+           *[str(outcome.get(key) or '') for key in ('no_result_note','new_club_note')]]
     if outcome.get('stale_fit_warning'):
         # First in the run summary, and a warning annotation on the run page (no other notification is set up).
         lines.insert(0,f"## \u26a0\ufe0f {outcome['stale_fit_warning']}")  # warning sign; this file stays ASCII
@@ -202,7 +204,8 @@ def stale_alert(outcome,output=None):
 
 
 def missing_match_alert(outcome,output=None):
-    """The same for a listed match the run dropped because it does not know a team name (22 Dec 2026)."""
+    """The same for a listed match the run dropped because it does not know a team name (22 Dec 2026). A match dropped only for
+    a club with no result in its league yet is a line in the summary (no_result_note), never a red run (24 Dec 2026)."""
     return workflow_alert(outcome,'missing_match','missing_match_warning',output)
 
 

@@ -262,17 +262,17 @@ def test_a_run_on_the_older_research_model_warns(tmp_path):
 
 def test_promoted_clubs_are_not_reported_as_misspelt(tmp_path):
     """A club with no match yet in the league's files needs its first result, not an entry in the alias file."""
-    from football_value_pipeline_v2_standalone import missing_match_warning
+    from football_value_pipeline_v2_standalone import missing_matches
     lists = tmp_path / 'fotmob_collector' / 'data' / 'checkpoints'
     lists.mkdir(parents=True)
     for season, kickoff, home in (('2026-2027', '2026-08-15', 'Wrexham'), ('2027-2028', '2027-08-07', 'Stockport County')):
         (lists / f'league_Championship_{season}.json').write_text(json.dumps({'fixture_list': [
             {'kickoff_utc': f'{kickoff}T14:00:00Z', 'home_team': home, 'away_team': 'Watford'}]}))
-    said = missing_match_warning(
+    said = missing_matches(
         [{'home_team': 'Stockport County', 'away_team': 'Watford', 'league': 'Championship',
           'kickoff_utc': '2027-08-07T14:00:00+00:00', 'unresolved': ['home'], 'home_best_score': 45.0, 'away_best_score': 100.0}],
         tmp_path, datetime(2027, 8, 6, 5, 45, tzinfo=UTC))
-    assert 'needs a reviewed entry' not in said and 'Nothing to do' in said
+    assert 'missing_match_warning' not in said and 'nothing to do' in said['no_result_note']
 
 
 def test_a_day_without_a_forecast_run_warns(tmp_path):

@@ -253,13 +253,38 @@ def recorded_board(root, clock):
     return [(kick, row) for kick, row in board.values() if kick > since]
 
 
+def new_clubs_only(row, kick, runs):
+    """The clubs when a match had no forecast only because they were new to their league and had no result there yet at its
+    kickoff, otherwise none (Paul, 24 Dec 2026). Judged by what the runs before that kickoff recorded, never by today's
+    results file, which has the result by now. The last run that listed the match must have dropped it for that alone, and it
+    must still have been so at kickoff: the club's first match there was not over, or that run was the last one before
+    kickoff and less than a day old. Anything else (no such record, a name not recognised, no run in time) is a missed match."""
+    from odds_provider import team_key
+    league, home, away = row['fixture_key'].split('|')[:3]
+    before = sorted(((when, run) for when, run in runs if when < kick), key=lambda x: x[0], reverse=True)
+    for when, run in before:
+        for x in run.get('matches_without_forecast') or []:
+            at = utc(x.get('kickoff_utc'))  # a feed can give another time, and spell one of the two clubs differently
+            if x.get('league') != league or at is None or abs(at - kick) > timedelta(hours=36) or not (
+                    team_key(x.get('home_team') or '') == home or team_key(x.get('away_team') or '') == away):
+                continue
+            clubs = x.get('new_clubs') or {}
+            firsts = [utc(first) for first in clubs.values()]
+            still = all(first is not None and first + timedelta(hours=2) > kick for first in firsts) or (
+                when == before[0][0] and kick - when < timedelta(days=1))
+            return list(clubs) if x.get('only_new_clubs') and still else []
+    return []
+
+
 def missed_matches(root, clock):
     """MATCH WITHOUT A FORECAST (22 Dec 2026): matches on Pinnacle's board (the line history's recorded board, every
     configured league) that kicked off in the last MISSED_DAYS days with no forecast archived before kickoff
     (performance/prediction_grades.csv, this review's), whatever the cause; `alert` (the review run fails after
     publishing, so GitHub emails it) for one that kicked off since the last review that could send an email. The forecast
     run already fails on a match it drops for an unknown team name, before kickoff; this catches the rest, such as no run
-    in time."""
+    in time. A match that only waited for a new club's first result (new_clubs_only) is a line, never an alert."""
+    import line_history
+    from odds_api_usage import FORECASTS_PRODUCED, NO_FIXTURES
     from performance_tracking import read_csv
     first = clock - timedelta(days=MISSED_DAYS)
     board = {row['fixture_key']: (kick, row) for kick, row in recorded_board(root, clock) if first < kick <= clock}
@@ -270,15 +295,25 @@ def missed_matches(root, clock):
                 'message': f'Matches without a forecast: nothing to compare in the last {MISSED_DAYS} days.'}
     missed = [(kick, row) for key, (kick, row) in sorted(board.items(), key=lambda x: (x[1][0], x[0]))
               if key not in forecast]
+    runs = [(when, r) for r in line_history.usage_records(root/'line_history') if r.get('workflow') == 'scheduled-forecasts'
+            and r.get('outcome') in (FORECASTS_PRODUCED, NO_FIXTURES) and (when := utc(r.get('recorded_at_utc'))) is not None]
+    waited = [(kick, row, clubs) for kick, row in missed if (clubs := new_clubs_only(row, kick, runs))]
+    missed = [(kick, row) for kick, row in missed if all(row is not other for _, other, _ in waited)]
     since, told = last_email(root, clock)
     events = [row['fixture_key'] for kick, row in missed if kick > since]
-    listed = '; '.join(f"{row['home_team']} v {row['away_team']} ({row['fixture_key'].split('|')[0]}, "
-                       f"{kick:%d %b %H:%M} UTC)" for kick, row in missed)
+    named = lambda kick, row: (f"{row['home_team']} v {row['away_team']} ({row['fixture_key'].split('|')[0]}, "
+                               f"{kick:%d %b %H:%M} UTC")
+    listed = '; '.join(f'{named(kick, row)})' for kick, row in missed)
+    waiting = '; '.join(f"{named(kick, row)}; new: {' and '.join(clubs)})" for kick, row, clubs in waited)
     return {'status': MISSED if missed else 'OK', 'board_matches': len(board),
             'alert': bool(set(events) - told), 'events': events,
             'missed': [{'fixture_key': row['fixture_key'], 'kickoff_utc': kick.isoformat()} for kick, row in missed],
+            **({'no_result_yet': [{'fixture_key': row['fixture_key'], 'kickoff_utc': kick.isoformat(), 'new_clubs': clubs}
+                                  for kick, row, clubs in waited]} if waited else {}),
             'message': (f"{len(missed)} of {len(board)} matches on Pinnacle's board that kicked off in the last "
-                        f"{MISSED_DAYS} days had no forecast before kickoff" + (f': {listed}' if missed else '') + '.')}
+                        f"{MISSED_DAYS} days had no forecast before kickoff" + (f': {listed}' if missed else '') + '.'
+                        + (f' Not counted, nothing to do: a club was new to its league, with no result there yet at kickoff: '
+                           f'{waiting}.' if waited else ''))}
 
 
 NO_RUN = 'DAY WITHOUT A FORECAST RUN'
