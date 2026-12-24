@@ -4,6 +4,10 @@ The provider lists knockout fixtures before the draw names their teams. Such a m
 (`fixtures_without_teams`) while it is unplayed; a finished match without names still rejects the download. The
 saved file keeps every match as received, so its readers must skip the nameless ones too
 (tests/test_european_knockouts.py runs each of them).
+
+A finished match already stored may come back with a corrected kickoff: it is taken and counted (`corrected_kickoffs`;
+Paul, 24 Dec 2026). Another club, another 90-minute score or a finished match that is gone still rejects the download,
+and the stored file stays.
 """
 from datetime import datetime, timezone
 import hashlib
@@ -16,6 +20,7 @@ from match_scores import regulation_goals
 URL = 'https://api.football-data.org/v4/competitions/CL/matches'
 STATUS = Path('docs/ucl_training_refresh_status.json')
 UNPLAYED = ('SCHEDULED', 'TIMED', 'POSTPONED', 'CANCELLED')
+PLAYING = ('IN_PLAY', 'PAUSED', 'EXTRA_TIME', 'PENALTY_SHOOTOUT')  # the last two: a knockout match past 90 minutes
 
 
 def utc(value):
@@ -57,7 +62,7 @@ def inspect_payload(payload, year, clock):
                 raise ValueError('Future finished match or unavailable regulation score')
             finished[match['id']] = {'kickoff_utc': date.isoformat(), 'goals': list(goals),
                                      'home': home['name'], 'away': away['name']}
-        elif state in ('SCHEDULED', 'TIMED', 'IN_PLAY', 'PAUSED'):
+        elif state in ('SCHEDULED', 'TIMED', *PLAYING):
             if (clock-date).total_seconds() > 6*3600:
                 unresolved.append(match['id'])
             if date > clock:
@@ -93,15 +98,18 @@ def apply_payload(repo, payload, year, clock, cache_dir=None):
     old = inspect_payload(json.loads(path.read_text(encoding='utf-8-sig')), year, clock) if path.exists() else {'matches': {}}
     if not set(old['matches']).issubset(checked['matches']):
         raise ValueError('Refusing UCL refresh that removes completed matches')
-    if any(checked['matches'][k]['home'] != v['home'] or checked['matches'][k]['away'] != v['away']
-           or checked['matches'][k]['kickoff_utc'] != v['kickoff_utc'] for k, v in old['matches'].items()):
-        raise ValueError('Previously finished UCL fixture identity changed')
+    told = [f"{v['home']} v {v['away']} {v['goals'][0]}-{v['goals'][1]}, now {new['home']} v {new['away']} "
+            f"{new['goals'][0]}-{new['goals'][1]}" for k, v in old['matches'].items()
+            if any((new := checked['matches'][k])[field] != v[field] for field in ('home', 'away', 'goals'))]
+    if told:
+        raise ValueError(f"Finished UCL match changed ({'; '.join(told)}). Nothing was saved. If the provider is right, delete "
+                         f'{path.name} and refresh again')
     added = len(set(checked['matches'])-set(old['matches']))
-    corrected = sum(checked['matches'][k]['goals'] != v['goals'] for k,v in old['matches'].items())
+    corrected = sum(checked['matches'][k]['kickoff_utc'] != v['kickoff_utc'] for k,v in old['matches'].items())
     atomic_json(path, payload)
     metadata = {k:v for k,v in checked.items() if k != 'matches'}
     metadata.update(provider='football-data.org', season_start=year, checked_at_utc=clock.isoformat(),
-        download_status='VERIFIED_LIVE', added_matches=added, corrected_scores=corrected,
+        download_status='VERIFIED_LIVE', added_matches=added, corrected_kickoffs=corrected,
         sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
         coverage_status='PROVIDER_OVERDUE_RESULTS' if checked['overdue_unfinished_match_ids'] else 'CURRENT_WITHIN_PROVIDER_SCHEDULE',
         note='Provider schedule comparison is not independent proof of complete coverage.')

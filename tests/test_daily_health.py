@@ -42,7 +42,7 @@ class DailyHealthTests(OfflineQuotePolicyTestCase):
                 result=apply_payload(repo,p,2026,NOW)
                 status=health(repo,'2026-10-08',NOW)
             self.assertEqual(result['added_matches'],0)
-            self.assertEqual(result['corrected_scores'],0)
+            self.assertEqual(result['corrected_kickoffs'],0)
             self.assertTrue(status['cache_hash_verified'])
 
     def test_ucl_fallback_warning_explains_domain_validation_failure(self):
@@ -89,10 +89,24 @@ class DailyHealthTests(OfflineQuotePolicyTestCase):
             self.assertEqual((repo/'.football_cache/fdorg_history_UCL_2026.json').read_bytes(), cached)
             bad = copy.deepcopy(p); bad['matches'] = bad['matches'][1:]; bad['resultSet']['count'] = 1
             with self.assertRaisesRegex(ValueError, 'removes'): apply_payload(repo, bad, 2026, NOW)
+            # A finished match's teams and score never change without a person looking (Paul, 24 Dec 2026).
+            for change in (lambda m: m['score']['fullTime'].update(home=3), lambda m: m['homeTeam'].update(name='Other'),
+                           lambda m: (m['score']['fullTime'].update(home=3), m.update(utcDate=(NOW-timedelta(days=2)).isoformat()))):
+                bad = copy.deepcopy(p); change(bad['matches'][0])
+                with self.assertRaisesRegex(ValueError, r'Finished UCL match changed \(Home v Away 2-1, now (Home|Other) v Away'):
+                    apply_payload(repo, bad, 2026, NOW)
+                self.assertEqual((repo/'.football_cache/fdorg_history_UCL_2026.json').read_bytes(), cached)
+            # Its kickoff may be corrected, to another day too.
+            for n, moved in enumerate((timedelta(minutes=15), timedelta(days=-1)), 1):
+                p['matches'][0]['utcDate'] = (NOW-timedelta(days=1)+moved).isoformat()
+                second = apply_payload(repo, p, 2026, NOW)
+                self.assertEqual((second['corrected_kickoffs'], second['added_matches']), (1, 0))
+                self.assertEqual(json.loads((repo/'.football_cache/fdorg_history_UCL_2026.json').read_text(encoding='utf-8')), p)
+            self.assertEqual(apply_payload(repo, p, 2026, NOW)['corrected_kickoffs'], 0)
+            # Deleting the stored file is how a right correction of the score is let in.
             p['matches'][0]['score']['fullTime']['home'] = 3
-            second = apply_payload(repo, p, 2026, NOW)
-            self.assertEqual(second['corrected_scores'], 1)
-            self.assertEqual(second['added_matches'], 0)
+            (repo/'.football_cache/fdorg_history_UCL_2026.json').unlink()
+            self.assertEqual(apply_payload(repo, p, 2026, NOW)['added_matches'], 1)
             (repo/'.football_cache/fdorg_history_UCL_2026.json').write_text('{}')
             self.assertEqual(health(repo, '2026-10-08', NOW)['status'], 'DOWNLOAD_NOT_VERIFIED')
 
