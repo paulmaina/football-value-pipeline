@@ -235,22 +235,22 @@ class ListsTest(ReviewCase):
 class ForecastReportTest(OfflineQuotePolicyTestCase):
     """performance_tracking.review from the stored fixture list to the grades, and the check that recounts them."""
 
-    def reviewed(self, hand=(), status='Ab'):
+    def reviewed(self, hand=(), status='Ab', league='Premier League', key='EPL'):
         from test_performance_tracking import KICK, T0, final, fixture, pick as value_pick
         from workflow_checks import report_check
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         root, raw = Path(folder.name) / 'football_output_v2', Path(folder.name) / 'football_output_v2/raw'
         raw.mkdir(parents=True)
-        pd.DataFrame([fixture()]).to_csv(raw / 'all_leagues_predictions.csv', index=False)
-        pd.DataFrame([value_pick()]).to_csv(raw / 'conservative_bet_shortlist.csv', index=False)
+        given = {**fixture(), 'league': league}
+        pd.DataFrame([given]).to_csv(raw / 'all_leagues_predictions.csv', index=False)
+        pd.DataFrame([{**value_pick(), 'league': league}]).to_csv(raw / 'conservative_bet_shortlist.csv', index=False)
         pt.write_json(raw / 'conservative_bet_summary.json', {'generated_at_utc': T0.isoformat(), 'n_fixtures': 1,
                       'n_shortlisted': 1, 'n_strict_qualified': 1, 'n_provisional_watchlist': 0})
         pt.capture('a' * 40, root=root, captured_at=T0)
-        given = fixture()
         season = KICK.year if KICK.month >= 7 else KICK.year - 1
-        pt.write_json(Path(folder.name) / f'fotmob_collector/data/checkpoints/league_EPL_{season}-{season + 1}.json', {
-            'league_key': 'EPL', 'season': f'{season}/{season + 1}', 'list_fetched_at_utc': (KICK + timedelta(days=2)).isoformat(),
+        pt.write_json(Path(folder.name) / f'fotmob_collector/data/checkpoints/league_{key}_{season}-{season + 1}.json', {
+            'league_key': key, 'season': f'{season}/{season + 1}', 'list_fetched_at_utc': (KICK + timedelta(days=2)).isoformat(),
             'fixture_list': [listed(status, KICK, given['home_team'], given['away_team'])]})
         record = pt.verified_record('PL', final())
         pt.write_json(root / 'performance/verified_results.json', {'PL:90002': record})
@@ -280,6 +280,10 @@ class ForecastReportTest(OfflineQuotePolicyTestCase):
         (self.root / 'performance/abandoned_matches.json').write_text('[]', encoding='utf-8')
         with self.assertRaises(ValueError):
             report_check(self.root)
+
+    def test_a_turkish_result_stands_without_a_downloaded_file(self):
+        (latest,), history, _ = self.reviewed([{'ended_minute': 88, 'score': '0-4'}], league='Super Lig', key='SuperLig')
+        self.assertEqual((latest[1], history), ('0-4', [latest[0]]))
 
     def test_a_match_that_was_completed_is_graded(self):
         latest, history, _ = self.reviewed(status='FT')

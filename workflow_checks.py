@@ -795,10 +795,12 @@ def report_check(root):
     metrics=read_json(performance/'metrics.json')
     require(utc(metrics.get('reviewed_at_utc')) is not None, 'Missing report review timestamp')
     evidence_cache = {}
+    import abandoned_matches
     def result_source_verified(record):
         if not verified_result_source(record):
             return False
-        if record.get('league_code') == 'T1':
+        # A result that stands is checked against the saved list of abandoned matches, not a downloaded file.
+        if record.get('league_code') == 'T1' and record.get('source') != abandoned_matches.SOURCE:
             from turkey_results import validate_evidence
             validate_evidence(root, record, utc(metrics['reviewed_at_utc']), evidence_cache=evidence_cache)
         return True
@@ -816,7 +818,6 @@ def report_check(root):
         except (OSError, ValueError): return False
         return True
     replay_records=[r for r in records if usable_record(r)]
-    import abandoned_matches
     import pick_matches
     bets=pick_matches.PickMatches(replay_records,utc(metrics['reviewed_at_utc']),abandoned_matches.load(root))
     frozen={tracking_key(r):r for r in pick_matches.latest(frozen_rows(archived,'shortlist',all_runs=True),bets,
