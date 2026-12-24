@@ -56,11 +56,11 @@ def _clean(records):
     return [{k: (None if isinstance(v, float) and math.isnan(v) else v) for k, v in r.items()} for r in records]
 
 
-def _graded(runs, archive, observations, records, clock) -> pd.DataFrame:
+def _graded(runs, archive, observations, records, clock, stopped=()) -> pd.DataFrame:
     import performance_tracking as pt
     import price_edge_tracking as pet
     import pick_matches
-    matches = pick_matches.PickMatches(records, clock)
+    matches = pick_matches.PickMatches(records, clock, stopped)
     rows = pick_matches.latest(pt.frozen_rows(runs, 'shortlist', all_runs=True), matches,
                                group=pick_matches.market_group)
     frame = pet.grade(pet.bind_event_ids(rows, archive), observations, records, clock, matches)
@@ -180,6 +180,7 @@ def compare(a2: pd.DataFrame, c6s2: pd.DataFrame, items: list) -> dict:
 def review(root, archive, observations, records, clock) -> dict:
     """The comparison over every saved run that recorded A2. Never fails the weekly review: an error is reported in the
     section."""
+    import abandoned_matches
     import research_no_loss_live as nll
     root, notes = Path(root), Counter()
     a2_runs, c6s2_runs = [], []
@@ -201,8 +202,9 @@ def review(root, archive, observations, records, clock) -> dict:
             notes['runs'] += 1
             a2_runs.append((meta, [], shortlist))
             c6s2_runs.append((meta, [], _clean(rebuilt.to_dict('records'))))
-        a2 = _graded(a2_runs, archive, observations, records, clock) if a2_runs else pd.DataFrame()
-        c6s2 = _graded(c6s2_runs, archive, observations, records, clock) if c6s2_runs else pd.DataFrame()
+        stopped = abandoned_matches.load(root)
+        a2, c6s2 = (_graded(runs, archive, observations, records, clock, stopped) if runs else pd.DataFrame()
+                    for runs in (a2_runs, c6s2_runs))
         items = clv_items(root, archive, observations, {'A2': a2, 'C6S2': c6s2}, clock) if len(a2) or len(c6s2) else []
         return {'version': VERSION, 'runs': dict(notes), **compare(a2, c6s2, items)}
     except Exception as exc:  # noqa: BLE001 - a report section, never a failed review

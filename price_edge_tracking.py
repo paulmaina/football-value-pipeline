@@ -53,6 +53,7 @@ import ungraded_review
 import lucky_multibet
 import lucky_review
 import one_time_reviews
+import abandoned_matches
 import pick_matches
 import price_alarm
 import price_drift_review
@@ -293,8 +294,8 @@ def frozen_lucky(root: Path, archive, matches=None) -> Tuple[List[dict], List[di
     The set rows are each set's own picks, every set in full, for the Lucky multibet and trebles (lucky_multibet): two
     sets that took the same match (only ever before the 20 Dec 2026 fix, lucky_sets) each keep their leg, where the
     picks keep the newest generation's once (latest_per_fixture), which had left the older set short of a leg so it
-    never settled. With `matches` (pick_matches) a moved leg stays in its set, refunded there, and a leg picked after its
-    match had started leaves it, so that bet never settles, as for a pick archived too late."""
+    never settled. With `matches` (pick_matches) a leg whose match moved or was abandoned stays in its set, refunded there,
+    and a leg picked after its match had started leaves it, so that bet never settles, as for a pick archived too late."""
     import lucky_picks
     import lucky_sets
     from master_shortlist import FILE as MASTER_FILE
@@ -329,7 +330,7 @@ def frozen_lucky(root: Path, archive, matches=None) -> Tuple[List[dict], List[di
     frozen = latest_per_fixture([r for r in set_rows if not r[lucky_sets.REPLACED]], matches, 'Lucky_Picks')
     kept = {fixture_key(r) for r in frozen}
     if matches is not None:
-        set_rows = [r for r in set_rows if matches.problem(r) in (None, pick_matches.MOVED)]
+        set_rows = [r for r in set_rows if matches.problem(r) in (None, *pick_matches.REFUNDS)]
     return [r for r in latest_per_fixture(rows, matches) if fixture_key(r) not in kept] + frozen, set_rows
 
 
@@ -1249,16 +1250,19 @@ def grade_over_1_5(row: dict, observations: List[dict], final: Optional[dict], *
 
 
 def refunded(row: dict, matches: pick_matches.PickMatches, placed: bool) -> dict:
-    """What a graded row says when its match moved by more than 12 hours: when it was played, and no result, so the pick
-    is in no count; a bet Paul placed got its stake back."""
-    out = {pick_matches.MOVED_COLUMN: matches.find(row)[2].isoformat()}
+    """What a graded row says when Pinnacle refunds it (pick_matches): when a moved match was played, or why an abandoned
+    one does not count, and no result, so the pick is in no count; a bet Paul placed got its stake back."""
+    _, state, played = matches.find(row)
+    out = ({pick_matches.MOVED_COLUMN: played.isoformat()} if state == pick_matches.MOVED else
+           {pick_matches.ABANDONED_COLUMN: matches.abandoned(row)['why']})
     return {**out, 'result_status': 'REFUNDED', 'unit_profit': 0.0} if placed else out
 
 
 def grade(rows: List[dict], observations: List[dict], records: List[dict], clock,
           matches: Optional[pick_matches.PickMatches] = None, placed: bool = False) -> pd.DataFrame:
     """The rows with their closing value and result. `matches`: the review's results, looked up once (pick_matches; else
-    from `records`). A pick whose match moved by more than 12 hours, or made after the real kickoff, has no result here.
+    from `records`). A pick on a match that moved by more than 12 hours or was abandoned, or made after the real kickoff,
+    has no result here.
     `placed`: the rows are bets Paul placed."""
     from performance_tracking import fixture_key, utc
     matches = matches or pick_matches.PickMatches(records, clock)
@@ -1275,7 +1279,7 @@ def grade(rows: List[dict], observations: List[dict], records: List[dict], clock
         if target is None and market not in ('Double Chance 12', OVER_1_5):
             continue
         final, state = matches.settle(row, placed)
-        moved = refunded(row, matches, placed) if state == pick_matches.MOVED else {}
+        moved = refunded(row, matches, placed) if state in pick_matches.REFUNDS else {}
         if moved:
             own_observations = []
         if target is None:
@@ -1403,8 +1407,9 @@ def review(root: Path, archive, records: List[dict], clock, active_rule: Optiona
     root = Path(root)
     observations, rejected = load_observations(root, clock)
     # The verified results, looked up once per listed match: a match counts once, a pick on a match that moved by more
-    # than 12 hours is refunded and left out, and a pick made after the real kickoff is never graded (pick_matches).
-    matches = pick_matches.PickMatches(records, clock)
+    # than 12 hours or was abandoned is refunded and left out, and a pick made after the real kickoff is never graded
+    # (pick_matches).
+    matches = pick_matches.PickMatches(records, clock, abandoned_matches.load(root))
     grading = lambda rows: grade(bind_event_ids(rows, archive), observations, records, clock, matches)
     value = pick_matches.latest(frozen_rows(archive, 'shortlist', all_runs=True), matches, 'research list',
                                 group=pick_matches.market_group)
