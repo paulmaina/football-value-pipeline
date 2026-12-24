@@ -193,7 +193,7 @@ def ucl_inventory(cache, now):
 
 def uel_inventory(cache, now):
     """Re-run the reviewed reconciliation on the cached sources and compare it with the snapshot."""
-    from europa_training import FOTMOB_DATA
+    from europa_training import finished_seasons, fotmob_folder
     from scripts.europa_research import audit_cornerflick, identity, reconcile, team_resolver
     sources = Path(cache) / 'europa' / 'sources'
     aliases = json.loads((ROOT / 'docs/audits/europa-team-aliases.json').read_text(encoding='utf-8'))
@@ -201,10 +201,11 @@ def uel_inventory(cache, now):
     facts = json.loads((sources / 'uefa-reviewed-facts.json').read_text(encoding='utf-8'))['seasons']['2025']['matches']
     payload = json.loads(europa_snapshot(cache).read_text(encoding='utf-8'))
     history, evidence = reconcile(sources, aliases, reviews, official_rows=facts)
+    year = payload['current_audit'].get('season', 2026)  # the season the snapshot was made in
     audit, current = audit_cornerflick(sources, team_resolver(aliases), utc(now).to_pydatetime(),
-                                       Path(cache).parent / FOTMOB_DATA)
+                                       Path(cache).parent / fotmob_folder(year), year)
     snapshot = {identity(r): r for r in payload['matches']}
-    rebuilt = {identity(r): r for r in history}
+    rebuilt = {identity(r): r for r in history + finished_seasons(payload, year)}
     rebuilt.update({identity(r): r for r in current})
     differs = sorted(k for k in set(snapshot) | set(rebuilt)
                      if k not in snapshot or k not in rebuilt
@@ -226,7 +227,7 @@ def uel_inventory(cache, now):
             'regulation_corrections': len(evidence['regulation_corrections']),
             'identity_corrections': len(evidence['identity_corrections']),
             'snapshot_vs_rebuilt_from_sources': {'differences': [list(k) for k in differs]},
-            'cornerflick_2026': {k: audit[k] for k in ('total_rows', 'league_phase_rows', 'unclassified_rows_quarantined',
+            f'cornerflick_{year}': {k: audit[k] for k in ('total_rows', 'league_phase_rows', 'unclassified_rows_quarantined',
                                                        'score_conflicts', 'unverified_identities',
                                                        'fixture_download_completed_rows',
                                                        'missing_against_fixture_download', 'latest_result')},
@@ -236,7 +237,7 @@ def uel_inventory(cache, now):
                                    'Download opponent is corrected by a reviewed identity correction.')},
             'top_up': {'added': len([k for k in rebuilt if k not in snapshot]),
                        'reason': ('Every result on which two cached sources agree is already in the snapshot. Cornerflick\'s '
-                                  f"{audit['unclassified_rows_quarantined']} unclassified 2026/27 rows (no round label; "
+                                  f"{audit['unclassified_rows_quarantined']} unclassified {year}/{(year+1) % 100:02d} rows (no round label; "
                                   'qualifying rounds, July-August) have no second cached source, so none is added.')}}
 
 

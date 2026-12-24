@@ -30,7 +30,7 @@ from scripts.europa_research import audit_cornerflick, fotmob_matches, identity,
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / '.football_cache'
-FOTMOB = ROOT / europa.FOTMOB_DATA.parent
+FOTMOB = ROOT / europa.FOTMOB_DATA
 RESOLVE = europa.resolver()
 IDS = {RESOLVE(v['pipeline_name']): k for k, v in json.loads(
     (ROOT / 'fotmob_collector/fotmob_team_aliases.json').read_text(encoding='utf-8'))['leagues']['UEL'].items()}
@@ -105,7 +105,7 @@ class EuropaSeason:
         lines = ['Match Number,Round Number,Date,Location,Home Team,Away Team,Result']
         lines += [f'{i},{r},{d},Ground,{h},{a},{s}' for i, (r, d, h, a, s) in enumerate(self.fixtures, 1)]
         (self.sources / 'fixture-2026.csv').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-        folder = self.root / europa.FOTMOB_DATA
+        folder = self.root / europa.fotmob_folder(2026)
         folder.mkdir(parents=True, exist_ok=True)
         for old in folder.glob('*.json.gz'):
             old.unlink()
@@ -115,7 +115,7 @@ class EuropaSeason:
 
     def audit(self):
         self.write()
-        return audit_cornerflick(self.sources, RESOLVE, self.now, self.root / europa.FOTMOB_DATA)
+        return audit_cornerflick(self.sources, RESOLVE, self.now, self.root / europa.fotmob_folder(2026))
 
     def with_history(self):
         """The completed seasons' files, which the refresh reconciles again on every run."""

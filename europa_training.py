@@ -7,6 +7,11 @@ The season being played holds the league phase and the knockout rounds, always w
 A match whose result or 90-minute score cannot be confirmed is left out on its own and named in the snapshot
 (`current_audit.left_out`), in the refresh job and in every run that trains on it; the other matches still count
 (scripts/europa_research.audit_cornerflick).
+
+The season follows from the date: a new one begins on 1 July (Paul, 24 Dec 2026). Fixture Download has an address for each
+season. A new season's is added to FIXTURE_DOWNLOAD by hand once the site has it, and never guessed. Until then nothing is
+downloaded and the last snapshot stays; the refresh job says so and is red only from three days after the season's first
+match (refresh_training_data.europa_waiting).
 """
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -25,9 +30,49 @@ from scripts.europa_research import (audit_cornerflick, identity, reconcile,
 
 ROOT = Path(__file__).resolve().parent
 MAX_FALLBACK_AGE = timedelta(days=10)
+# Fixture Download's address for each season, by the year it starts. Only addresses seen to work: never guess one.
+FIXTURE_DOWNLOAD = {
+    2022: 'https://fixturedownload.com/download/europa-league-2022-UTC.csv',
+    2023: 'https://fixturedownload.com/download/europa-league-2023-UTC.csv',
+    2024: 'https://fixturedownload.com/download/europa-league-2024-UTC.csv',
+    2025: 'https://fixturedownload.com/download/europa-league-2025-UTC.csv',
+    2026: 'https://fixturedownload.com/download/europa-league-2026-UTC.csv',
+}
+# The last season that scripts/europa_research.reconcile rebuilds from stored files. A finished season after it stays as
+# the last snapshot of that season has it.
+RECONCILED = 2025
 # The collector's stored matches (beside .football_cache), read only to confirm how a knockout match ended. No request
-# is made, and nothing else in them reaches the training rows.
-FOTMOB_DATA = Path('fotmob_collector')/'data'/'normalized'/'fotmob'/'UEL'/'2026-2027'
+# is made, and nothing else in them reaches the training rows. One folder for each season.
+FOTMOB_DATA = Path('fotmob_collector')/'data'/'normalized'/'fotmob'/'UEL'
+
+
+class AddressMissing(ValueError):
+    """Fixture Download's address for this season is not in FIXTURE_DOWNLOAD yet."""
+
+    def __init__(self, year):
+        self.year = year
+        super().__init__(f'Europa League {year}/{(year+1) % 100:02d}: the address of its results at Fixture Download is not set, '
+                         'so no result of the season is read. When the site has the season, add its address to '
+                         'FIXTURE_DOWNLOAD in europa_training.py')
+
+
+def season_of(now):
+    """The year the season of this date starts in."""
+    return now.year if now.month >= 7 else now.year-1
+
+
+def fotmob_folder(year):
+    return FOTMOB_DATA/f'{year}-{year+1}'
+
+
+def finished_seasons(payload, year):
+    """The matches of the seasons after RECONCILED and before `year`, as the last snapshot has them. Their sources moved on
+    with the new season, so a snapshot without one of them can't be replaced."""
+    rows = [r for r in (payload or {}).get('matches', []) if RECONCILED < r['season'] < year]
+    lost = sorted(set(range(RECONCILED+1, year)) - {r['season'] for r in rows})
+    if lost:
+        raise ValueError(f'The last snapshot has no Europa League match of {lost[0]}/{(lost[0]+1) % 100:02d}; prior snapshot retained')
+    return rows
 
 
 def resolver():
@@ -36,11 +81,18 @@ def resolver():
 
 def refresh(cache_dir, now=None, *, download=True, session=None):
     now = now or datetime.now(timezone.utc)
+    year = season_of(now)
+    if year not in FIXTURE_DOWNLOAD:
+        raise AddressMissing(year)
     directory = Path(cache_dir)/'europa'
+    kept = []
+    if year > RECONCILED+1:
+        snapshot = directory/'training.json'
+        last = json.loads(snapshot.read_text(encoding='utf-8')) if snapshot.exists() else None
+        kept = finished_seasons(last, year)
     sources = directory/'sources'
     sources.mkdir(parents=True, exist_ok=True)
-    urls = {f'fixture-{y}.csv': f'https://fixturedownload.com/download/europa-league-{y}-UTC.csv'
-            for y in range(2022, 2027)}
+    urls = {f'fixture-{y}.csv': url for y, url in FIXTURE_DOWNLOAD.items() if y <= year}
     urls.update({f'openfootball-{y}.txt': f'https://raw.githubusercontent.com/openfootball/champions-league/master/{y}-{str(y+1)[-2:]}/el.txt'
                  for y in (2022, 2023, 2024)})
     urls['cornerflick.json'] = 'https://cornerflick.com/football/leagues/europa-league/results/season.json'
@@ -57,7 +109,7 @@ def refresh(cache_dir, now=None, *, download=True, session=None):
         # Completed seasons are immutable inputs; refresh the current season only.
         for name, url in urls.items():
             target = sources/name
-            if target.exists() and name not in ('fixture-2026.csv', 'cornerflick.json'):
+            if target.exists() and name not in (f'fixture-{year}.csv', 'cornerflick.json'):
                 continue
             response = client.get(url, timeout=40)
             response.raise_for_status()
@@ -65,11 +117,13 @@ def refresh(cache_dir, now=None, *, download=True, session=None):
     aliases = json.loads((ROOT/'docs/audits/europa-team-aliases.json').read_text(encoding='utf-8'))
     reviews = json.loads((ROOT/'docs/audits/europa-regulation-reviews.json').read_text(encoding='utf-8'))
     history, evidence = reconcile(sources, aliases, reviews, official_rows=attestation['matches'])
-    audit, current = audit_cornerflick(sources, team_resolver(aliases), now, Path(cache_dir).parent/FOTMOB_DATA)
+    audit, current = audit_cornerflick(sources, team_resolver(aliases), now, Path(cache_dir).parent/fotmob_folder(year), year)
     if not audit['verified_for_research']:
         raise ValueError('Current Europa sources disagree or coverage is incomplete; prior snapshot retained; '+
                          json.dumps(audit, sort_keys=True))
-    history += current
+    if kept:
+        evidence['kept_from_the_last_snapshot'] = {str(y): sum(r['season'] == y for r in kept) for y in range(RECONCILED+1, year)}
+    history += kept + current
     require_unique(history)
     history.sort(key=identity)
     payload = {'schema_version': 1, 'score_basis': 'REGULATION_90_MINUTES',
@@ -122,7 +176,20 @@ def frame(payload, now):
     return pd.DataFrame(result).sort_values('Date').reset_index(drop=True)
 
 
+def complete_until(cache_dir, verified, now):
+    """The new season's first kickoff, while the season's address is missing, for a snapshot verified after the last
+    season's final (June): nothing is played in between, so it is complete until then. Otherwise None."""
+    from refresh_training_data import first_match
+    year = season_of(now)
+    if year in FIXTURE_DOWNLOAD or verified < datetime(year, 6, 1, tzinfo=timezone.utc):
+        return None
+    return first_match(Path(cache_dir).parent, 'UEL', year)[0]
+
+
 def load(cache_dir, now=None, *, refresh_if_stale=True, force_refresh=False):
+    """The verified history. While the new season's address is missing, the snapshot of the finished season is used without
+    a refresh or a warning until the new season's first match (complete_until), and with a warning for MAX_FALLBACK_AGE
+    after it."""
     now = now or datetime.now(timezone.utc)
     path = Path(cache_dir)/'europa/training.json'
     payload = None
@@ -138,7 +205,11 @@ def load(cache_dir, now=None, *, refresh_if_stale=True, force_refresh=False):
             # Invalid cache is never a fallback. A successful refresh may repair it.
             payload = None
     refresh_error = None
-    if force_refresh or (refresh_if_stale and (payload is None or not fresh(payload, now))):
+    start = complete_until(cache_dir, stamp, now) if cached is not None else None
+    if start is not None:
+        stamp = max(stamp, start)
+    complete = start is not None and now < start
+    if not complete and (force_refresh or (refresh_if_stale and (payload is None or not fresh(payload, now)))):
         try:
             payload = refresh(cache_dir, now)
         except (ValueError, OSError, requests.RequestException) as exc:
@@ -197,7 +268,7 @@ def fixtures(cache_dir, now, lookahead_days):
     import csv
     resolve = resolver()
     rows = []
-    path = Path(cache_dir)/'europa/sources/fixture-2026.csv'
+    path = Path(cache_dir)/f'europa/sources/fixture-{season_of(now)}.csv'
     if not path.exists(): return pd.DataFrame()
     for row in csv.DictReader(path.read_text(encoding='utf-8-sig').splitlines()):
         try:
@@ -222,7 +293,7 @@ def results(cache_dir, now):
     """The current season's 90-minute results, league phase and knockout rounds, as the snapshot holds them."""
     payload = refresh(cache_dir, now)
     resolve = resolver()
-    records = {identity(r): r for r in payload['matches'] if r['season'] == 2026}
+    records = {identity(r): r for r in payload['matches'] if r['season'] == season_of(now)}
     source = json.loads((Path(cache_dir)/'europa/sources/cornerflick.json').read_text(encoding='utf-8'))
     out = []
     for match in source['matches']:
