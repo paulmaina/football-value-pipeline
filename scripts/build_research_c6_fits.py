@@ -26,12 +26,16 @@ GitHub started after midnight missed the 16 Nov 2026 window). It publishes only 
 the origin (so the weekend's results are in; since 15 Dec 2026 this is checked before building), the new file
 keeps every earlier window and it holds the window opening today. Any failure leaves the committed fit in place, and live forecasts warn that their fit
 is stale until a refresh succeeds.
+
+At the start of a season a league that has not played its first match has no results file yet. It is fitted on its
+earlier seasons and does not hold the others up. A league that has started and has no file still stops the refit
+(Paul, 24 Dec 2026; new_season).
 """
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import hashlib
 import json
 import math
@@ -51,6 +55,9 @@ STATUS = Path('docs/training_refresh_status.json')
 # A window is published only once every league's current-season results file was checked this long after the
 # window opens (00:00 UTC on the origin), so late Sunday matches have reached football-data.co.uk.
 SETTLE = pd.Timedelta(hours=12)
+# Without a stored fixture list a league's first match is only estimated (last season's, a year on). It then counts as not
+# started until this long before that day; no league began more than 7 days earlier than estimated from 2021 to 2026.
+ESTIMATE_MARGIN = timedelta(days=21)
 STATUSES = {'fitted', 'warm_up'}
 
 
@@ -84,7 +91,7 @@ def league_rows(league, cache, cfg, include_holdout=True):
     import historical_benchmark as hb
     from football_value_pipeline_v2_standalone import DixonColesModel
     profile = cfg['production_v2']
-    data, _, _ = hb.load_history(Path(cache), league, {**cfg, 'test_end_exclusive': cfg['end_exclusive']})
+    data, _, _ = hb.load_history(Path(cache), league, {**league_cfg(cfg, league), 'test_end_exclusive': cfg['end_exclusive']})
     history = eh.training_rows(data, league, cfg, include_holdout)
     rows = []
     for origin, stop in eh.fold_windows(cfg, pd.Timestamp(cfg['end_exclusive'])):
@@ -115,22 +122,70 @@ def live_rows(cache, cfg, workers=None, include_holdout=True):
     return rows
 
 
-def live_seasons(cache, cfg):
-    """The harness seasons plus any later season every league already has a results file for."""
+def run_clock(today=None):
+    """The time a refit is judged at (UTC): now, or the end of the day given with --today."""
+    if today is None:
+        return datetime.now(timezone.utc)
+    return (pd.Timestamp(today).normalize() + pd.Timedelta(days=1, seconds=-1)).tz_localize('UTC').to_pydatetime()
+
+
+def not_started(cache, league, year, clock):
+    """The words for when `league` starts its season `year`, if it has certainly not played its first match by `clock`;
+    otherwise None (it has started, or nothing stored says when it starts)."""
+    import refresh_training_data as refresh
+    start, source = refresh.first_match(Path(cache).parent, league, year)
+    if start is None or clock >= start - (timedelta(0) if source == refresh.STORED_LIST else ESTIMATE_MARGIN):
+        return None
+    return f'first match {start:%d %b %Y} ({source})'
+
+
+def new_season(cache, cfg, clock):
+    """(the seasons to fit on, {league: when it starts} for the leagues that have not started the newest one).
+
+    The harness seasons, and each later season up to the one `clock` is in as soon as one league has a results file for
+    it. A league without a file may be left out of a season only while it has not played its first match (Paul, 24 Dec
+    2026). A league that has started, or may have, and has no file raises, and the committed fit stays."""
+    import refresh_training_data as refresh
     from historical_benchmark import CODES
-    codes = {p.name.split('_')[0] for p in Path(cache).glob('*_*.csv')}
-    later = [s for s in sorted(codes) if s.isdigit() and len(s) == 4 and s > max(cfg['seasons'])
-             and all((Path(cache) / f'{s}_{CODES[league]}.csv').exists() for league in cfg['leagues'])]
-    return list(cfg['seasons']) + later
+    seasons, waiting = list(cfg['seasons']), {}
+    for year in range(2000 + int(max(cfg['seasons'])[:2]) + 1, refresh.season_start(clock) + 1):
+        season = refresh.season_code(year)
+        without = [league for league in cfg['leagues'] if not (Path(cache) / f'{season}_{CODES[league]}.csv').exists()]
+        waiting = {league: not_started(cache, league, year, clock) for league in without}
+        started = [league for league, starts in waiting.items() if starts is None]
+        if started:
+            raise ValueError(f"No {season} results file for {', '.join(started)}, and nothing stored shows that the season "
+                             'has not started there. A refit may leave out only a league that has not played its first match')
+        if len(without) < len(cfg['leagues']):
+            seasons.append(season)
+    return seasons, waiting
+
+
+def league_cfg(cfg, league):
+    """`cfg` for one league: without the newest season while the league has not started it (cfg['not_started'])."""
+    if league not in cfg.get('not_started', {}):
+        return cfg
+    return {**cfg, 'seasons': [s for s in cfg['seasons'] if s != cfg['not_started'][league]]}
+
+
+def set_seasons(cache, cfg, clock):
+    """Put the seasons to fit on into `cfg`, and the leagues that have not started the newest one. Returns those leagues
+    with when they start."""
+    import refresh_training_data as refresh
+    cfg['seasons'], waiting = new_season(cache, cfg, clock)
+    if waiting:
+        cfg['not_started'] = {league: refresh.season_code(refresh.season_start(clock)) for league in sorted(waiting)}
+    return waiting
 
 
 # ---------------------------------------------------------------------------
 # Fit file
 # ---------------------------------------------------------------------------
 
-def results_known_through(cfg, status_path=None):
+def results_known_through(cfg, status_path=None, clock=None):
     """The earliest time any league's latest-season results file was last checked by the training refresh
-    (naive UTC)."""
+    (naive UTC). A league that has not started the season has no result to wait for: it doesn't count, and with no
+    league started every result is known at `clock`."""
     import historical_benchmark as hb
     status = json.loads(Path(status_path or REPO / STATUS).read_text(encoding='utf-8'))
     checked = {}  # latest check per file (the status can hold an old Windows-style entry for the same file)
@@ -138,14 +193,19 @@ def results_known_through(cfg, status_path=None):
         path = f['path'].replace('\\', '/')
         stamp = pd.Timestamp(f['checked_at_utc']).tz_convert('UTC').tz_localize(None)
         checked[path] = max(stamp, checked.get(path, stamp))
-    season = max(cfg['seasons'])
     times = []
     for league in cfg['leagues']:
+        season = max(league_cfg(cfg, league)['seasons'])
         stamp = checked.get(f'.football_cache/{season}_{hb.CODES[league]}.csv')
         if stamp is None:
             raise ValueError(f'No training refresh status for {league} {season}')
-        times.append(stamp)
-    return min(times)
+        if league not in cfg.get('not_started', {}):
+            times.append(stamp)
+    return min(times) if times else naive(clock or run_clock())
+
+
+def naive(clock):
+    return pd.Timestamp(clock).tz_convert('UTC').tz_localize(None)
 
 
 def require_settled(origin, known_through, fit, data):
@@ -221,7 +281,8 @@ def build(cache, cfg, basis='live', workers=None, known_through=None):
                        'holdout_period_rows': int(sum(r['identity']['phase'] == 'holdout' for r in research)),
                        'last_result_date': last.date().isoformat(),
                        'results_known_through_utc': known_through.isoformat() + 'Z',
-                       'leagues': list(cfg['leagues'])},
+                       'leagues': list(cfg['leagues']),
+                       **({'leagues_not_started': sorted(cfg['not_started'])} if cfg.get('not_started') else {})},
         'windows': out}
 
 
@@ -346,6 +407,12 @@ def summary_lines(report, data, origin):
     return lines
 
 
+def waiting_lines(waiting):
+    """The line that names the leagues fitted without the new season."""
+    return ['- Not started yet, so on earlier seasons only: '
+            + '; '.join(f'{league}, {starts}' for league, starts in sorted(waiting.items()))] if waiting else []
+
+
 def write_summary(lines):
     text = '\n'.join(lines) + '\n'
     print(text)
@@ -428,9 +495,10 @@ def _refresh(args, cfg, origin):
     import model_activity as ma
     import research_low_score_sharpen as c6
     cfg['end_exclusive'] = args.end or (origin + pd.Timedelta(days=int(cfg['step_days']))).date().isoformat()
-    cfg['seasons'] = live_seasons(args.cache, cfg)
+    clock = run_clock(args.today)
+    waiting = set_seasons(args.cache, cfg, clock)
     known = (pd.Timestamp(args.known_through).tz_localize(None) if args.known_through
-             else results_known_through(cfg))
+             else results_known_through(cfg, clock=clock))
     if args.publish:
         require_settled(origin, known, 'C6', 'training cache for every league')
     data = build(args.cache, cfg, 'live', args.workers, known)
@@ -457,12 +525,12 @@ def _refresh(args, cfg, origin):
                                                  reason='unchanged on main (this window is already published)',
                                                  previous=data, new=data),
                             f'Log the C6 refit of the {origin.date()} window (unchanged) [skip ci]')
-        write_summary(summary_lines(report, data, origin.date()) +
+        write_summary(summary_lines(report, data, origin.date()) + waiting_lines(waiting) +
                       [f"- {'Committed to main' if changed else 'Unchanged on main; nothing committed'}"])
     else:
         target = args.output or c6.FITS
         target.write_text(json.dumps(data, indent=1) + '\n', encoding='utf-8')
-        write_summary(summary_lines(report, data, origin.date()) + [f'- Written to {target}'])
+        write_summary(summary_lines(report, data, origin.date()) + waiting_lines(waiting) + [f'- Written to {target}'])
     return 0
 
 
