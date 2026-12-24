@@ -123,7 +123,6 @@ def results_csv(division, *rows):
     return ('\n'.join(lines) + '\n').encode()
 
 
-@fault(10, 'one missing season file stops all nine leagues')
 def test_one_league_without_a_results_file_does_not_stop_the_others():
     """From 1 July until the last league has a result (31 August 2027), one 404 stops all nine leagues."""
     from refresh_training_data import fetch_batch
@@ -137,7 +136,6 @@ def test_one_league_without_a_results_file_does_not_stop_the_others():
                                                   'PrimeiraLiga', 'SuperLig'}
 
 
-@fault(14, 'one corrected date stops all nine leagues')
 def test_a_corrected_match_date_does_not_stop_the_other_leagues(tmp_path):
     """One league's file moves a finished match by a day; the other leagues' new results must still land."""
     from refresh_training_data import apply_batch, inspect_csv
