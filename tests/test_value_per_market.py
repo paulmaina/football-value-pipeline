@@ -295,7 +295,8 @@ class TrackingTests(OfflineQuotePolicyTestCase):
         kick = NOW + pd.Timedelta(hours=24)
         pick = {'league': 'Premier League', 'home_team': 'Home FC', 'away_team': 'Away FC',
                 'kickoff_utc': kick.isoformat(), 'market': 'Over 1.5', 'offered_decimal_odds': 1.40,
-                'fair_odds': 1.35, 'snapshot_captured_utc': NOW.isoformat(), 'value_market_group': 'over_1_5'}
+                'fair_odds': 1.35, 'snapshot_captured_utc': NOW.isoformat(),
+                'snapshot_generated_utc': NOW.isoformat(), 'value_market_group': 'over_1_5'}
         close = {'fixture': {**pick}, 'observed_at_utc': (kick - pd.Timedelta(minutes=5)).isoformat(),
                  'quotes': [{'bookmaker': 'pinnacle', 'selection': 'over_1_5', 'decimal_odds': 1.30,
                              'fair_probability': devig([1.30, 3.80], 'power')[0]},

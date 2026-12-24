@@ -55,7 +55,8 @@ class WorkflowChecksTests(OfflineQuotePolicyTestCase):
         from performance_tracking import LATE_FORECAST, read_csv
         grades=self.root/'performance'
         self.assertEqual(read_csv(grades/'prediction_grades.csv')[0]['status'],LATE_FORECAST)
-        self.assertEqual(read_csv(grades/'shortlist_grades.csv')[0]['status'],LATE_FORECAST)
+        self.assertEqual(read_csv(grades/'shortlist_grades.csv'),[])  # a late pick is no pick
+        self.assertEqual(read_csv(grades/'shortlist_run_history.csv')[0]['status'],LATE_FORECAST)
         result=report_check(self.root)
         self.assertEqual((result['status'],result['shortlist']['graded']),('VERIFIED',0))
 
