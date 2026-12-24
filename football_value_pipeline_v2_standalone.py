@@ -4863,9 +4863,10 @@ def run_faults(rows: Sequence[Mapping], status: str, router=None) -> Dict[str, s
 
 def awaits_first_result(match: Mapping, side: str, root: Path, now: datetime) -> Optional[pd.Timestamp]:
     """The kickoff of its first league match when the club on this side is new to its league and has no result there yet, so
-    that no spelling of its name could be known; otherwise None. Only when the stored files show it: FotMob's list of this season has the match (one of its clubs, within
-    36 hours), no list of an earlier season (2023/24 on) has the club, and the league's results file ends before the club's
-    first match. Anything else is an unknown name: a club that comes back has results under its own spelling."""
+    that no spelling of its name could be known; otherwise None. Only when the stored files show it: FotMob's list of this
+    season has the match (one of its clubs, within 36 hours), no list of an earlier season (2023/24 on) has the club, and
+    the league's results file ends before the club's first match. Anything else is an unknown name: a club that comes back
+    has results under its own spelling."""
     from refresh_training_data import CACHE, DIVISIONS, FOTMOB_LISTS, inspect_csv, season_code, season_start
     key = next((k for k, league in LEAGUES.items() if match.get('league') in (k, league.name)), None)
     kickoff = pd.to_datetime(match.get('kickoff_utc'), utc=True, errors='coerce')
