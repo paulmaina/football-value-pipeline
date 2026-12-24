@@ -3,9 +3,9 @@
 UCL current-season training results now refresh independently every four hours.
 The refresh requests the full football-data.org season schedule, compares its
 finished matches with the previous cache, and records the latest completed date,
-new matches, score corrections, next fixture, overdue unfinished matches,
-download timestamp and exact cache hash. Invalid or regressive responses leave
-the previous files intact. Publishing retries against latest main and preserves
+new matches, corrected kickoffs, next fixture, overdue unfinished matches,
+download timestamp and exact cache hash. Invalid or regressive responses, or a
+finished match whose clubs or score changed, leave the previous files intact. Publishing retries against latest main and preserves
 concurrent changes. The existing domestic refresh remains separate.
 
 A training end date several weeks ago does not alone establish stale data.
