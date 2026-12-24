@@ -301,9 +301,10 @@ def forecast_run_times(root):
 def days_without_run(root, clock):
     """DAY WITHOUT A FORECAST RUN (Paul, 24 Dec 2026): the finished UTC days of the last MISSED_DAYS without a forecast
     run, only when matches the lists could have used kicked off that day: a match on Pinnacle's board, or one an earlier run
-    forecast (the board is empty too when all of GitHub's runs fail), in a league the lists take. The lists only take
+    forecast (the board is empty too when all of GitHub's runs fail), in a league the lists take and no final. The lists only take
     matches within 24 hours of a run, so a forecast made days before does not help them. `alert` (the review run fails
     after publishing, so GitHub emails it) for a day that ended since the last review that could send an email."""
+    import finals
     import league_shortlists
     from performance_tracking import read_csv
     today = clock.replace(hour=0, minute=0, second=0, microsecond=0)
@@ -326,7 +327,9 @@ def days_without_run(root, clock):
             continue
         played = sorted((kick, f"{row['home_team']} v {row['away_team']} ({key.split('|')[0]}, {kick:%H:%M} UTC)")
                         for key, (kick, row) in matches.items()
-                        if start <= kick < start + timedelta(days=1) and key.split('|')[0] not in kept_out)
+                        if start <= kick < start + timedelta(days=1) and key.split('|')[0] not in kept_out
+                        and not finals.known_from({**row, 'league': key.split('|')[0], 'kickoff_utc': kick.isoformat()},
+                                                  Path(root).parent))
         if played:
             days.append((start, [text for _, text in played]))
     since, told = last_email(root, clock)
