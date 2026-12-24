@@ -59,7 +59,6 @@ def test_a_match_moved_to_the_next_day_counts_once():
     assert len(graded) == 1
 
 
-@fault(3, 'an abandoned Turkish match is graded on its awarded score')
 def test_an_abandoned_turkish_match_is_not_graded_on_its_awarded_score():
     """The Turkish results file lists an abandoned match with its awarded score, as if played: only the half-time score
     and the statistics are blank. Pinnacle gives the stake back."""
