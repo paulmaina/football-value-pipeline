@@ -1,8 +1,8 @@
 """The faults the season rehearsal found (evaluation/season_rehearsal/report.md), one test each.
 
-Every test says what should happen and fails today, so each is marked as an expected failure. `strict` makes the suite
-fail when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price,
-result and date is invented; nothing reads a real run, a holdout or the network.
+Every test says what should happen. A fault not fixed yet is marked as an expected failure. `strict` makes the suite fail
+when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price, result
+and date is invented; nothing reads a real run, a holdout or the network.
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -254,7 +254,6 @@ def warned(outcome):
         outcome['status'] not in (FORECASTS_PRODUCED, NO_FIXTURES)
 
 
-@fault(7, 'a run without a single price is silent')
 def test_a_run_without_a_single_price_warns(tmp_path):
     """Every odds feed down: forecasts for every match, no price on any, so no pick on any list."""
     row = {'league': 'Premier League', 'home_team': 'Northtown', 'away_team': 'Southport',
@@ -262,7 +261,6 @@ def test_a_run_without_a_single_price_warns(tmp_path):
     assert warned(outcome_of(tmp_path, [row, {**row, 'home_team': 'Eastham', 'away_team': 'Westbury'}]))
 
 
-@fault(4, 'the older research model prices the matches and nobody is told')
 def test_a_run_on_the_older_research_model_warns(tmp_path):
     """FotMob's data unreadable: every match is priced by the older research model, which only a column says."""
     row = {'league': 'Premier League', 'home_team': 'Northtown', 'away_team': 'Southport', 'research_model': 'C6 fallback',
@@ -326,7 +324,6 @@ def test_a_warning_does_not_fall_between_two_reviews(tmp_path):
     assert ph.odds_backup(root, run + timedelta(hours=26))['alert']
 
 
-@fault(8, 'a missing key ends the forecast run green')
 def test_a_missing_key_fails_the_forecast_run():
     """Without a key the forecast workflow writes "SETUP REQUIRED" on its page, makes no forecast and ends green."""
     from pathlib import Path

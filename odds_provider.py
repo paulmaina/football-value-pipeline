@@ -681,6 +681,10 @@ class OddsProviderRouter:
             state.day, state.requests_today = day, 0  # the daily allowance resets at UTC midnight
         return state
 
+    def missing_keys(self) -> List[str]:
+        """The environment names of the kit providers in use whose key is not set."""
+        return [str(provider.spec['key_env']) for provider in self.kit.values() if not provider.key()]
+
     def _available(self, name: str) -> Optional[str]:
         """None when this provider may be asked now, otherwise why not (no request is made)."""
         if name == THE_ODDS_API:
