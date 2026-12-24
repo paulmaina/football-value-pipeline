@@ -314,6 +314,18 @@ def league_report(repo, entries, failed, clock):
     return '\n'.join(lines), wrong
 
 
+def europa_waiting(repo, exc, clock):
+    """(whether it is normal that the new Europa League season is not read yet, the line for it). Normal until three days
+    after its first match (Paul, 24 Dec 2026). Not normal when nothing stored says when that is."""
+    start, source = first_match(repo, 'UEL', exc.year)
+    if start is None:
+        return False, f'{exc}. Nothing stored says when the season starts'
+    line = f"{exc}. Its first match {'is' if clock < start else 'was'} on {start:%d %b %Y} ({source})"
+    if clock < start+FILE_DUE:
+        return True, f'{line}. Until {start+FILE_DUE:%d %b %Y at %H:%M} UTC this is normal; from then on this run is red'
+    return False, line
+
+
 def git(repo, *args, check=True):
     return subprocess.run(['git','-C',str(repo),*args],check=check,text=True,stdin=subprocess.DEVNULL,
                           stdout=subprocess.PIPE,stderr=subprocess.PIPE)
@@ -448,6 +460,7 @@ def main(argv=None):
         except Exception as exc:
             failures.append((FOOTBALL_DATA_UK, exc))
     if EUROPA_RECONCILED in methods:
+        from europa_training import AddressMissing
         try:
             entry = publish_europa(args.repo,clock) if args.publish else apply_europa(args.repo,clock)
             if summary:
@@ -457,6 +470,14 @@ def main(argv=None):
                     if entry['left_out']:
                         handle.write('\nLeft out until both sources and the 90-minute score are confirmed:\n\n'
                                      + ''.join(f'- {line}\n' for line in entry['left_out']))
+        except AddressMissing as exc:
+            usual, line = europa_waiting(args.repo, exc, clock)
+            if summary:
+                with open(summary,'a',encoding='utf-8') as handle:
+                    handle.write(f'\n## Europa training refresh\n\n{line}. The snapshot of the seasons before it stays.\n')
+            print(('' if usual else '::error title=Europa League season not read::' if os.getenv('GITHUB_ACTIONS') else 'Not read: ')+line)
+            if not usual:
+                failures.append((EUROPA_RECONCILED, exc))
         except Exception as exc:
             failures.append((EUROPA_RECONCILED, exc))
     for method, exc in failures:

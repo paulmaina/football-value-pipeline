@@ -1037,7 +1037,8 @@ def report_check(root):
         require('Data health' in technical and 'Last forecast generated' in technical,'Missing data health on the workbook Technical sheet')
     for league, info in health_data.get('training',{}).items():
         state=info.get('current_source_health',{}).get('status')
-        if state and state not in ('CURRENT_WITHIN_PROVIDER_SCHEDULE', 'VERIFIED_WITHIN_24_HOURS'): warnings.append(league+' training/source health: '+state)
+        if state and state not in ('CURRENT_WITHIN_PROVIDER_SCHEDULE', 'VERIFIED_WITHIN_24_HOURS',
+                                   'COMPLETE_UNTIL_THE_NEW_SEASON'): warnings.append(league+' training/source health: '+state)
     for league, info in health_data.get('training', {}).items():
         if info.get('odds_provider_health', {}).get('state') == 'CREDITS_EXHAUSTED':
             warnings.append(league+': all configured Odds API credentials confirmed exhausted during forecast generation')
