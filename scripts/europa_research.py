@@ -5,7 +5,7 @@ cache writes. Source files and row-level outputs stay outside the repository.
 """
 import argparse
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html.parser import HTMLParser
 import hashlib
 import json
@@ -313,8 +313,12 @@ def ninety_minutes(row, matches, first_leg):
     return score, duration
 
 
-def audit_cornerflick(source_dir, resolve, now, fotmob_dir=None):
+def audit_cornerflick(source_dir, resolve, now, fotmob_dir=None, year=None):
     """The season being played: the matches Cornerflick and Fixture Download agree on, with 90-minute scores.
+
+    `year` is the one the season starts in, by default from `now` (a season begins on 1 July). Fixture Download has a file
+    for each season. Cornerflick has one address that moves on to the new season at some point in the summer: its matches
+    before 1 July are the old season's and are passed over.
 
     Both sources must have the match finished with the same final score. That is the 90-minute score in the league
     phase and in first legs, which have no extra time; second legs, the final and any round whose name is not
@@ -322,12 +326,13 @@ def audit_cornerflick(source_dir, resolve, now, fotmob_dir=None):
     the reason (`left_out`); the rest still count. Only a fault of a whole source stops the refresh: the wrong
     competition, a count that does not reconcile, or more disagreements than a few late results explain."""
     source_dir = Path(source_dir)
+    year = year or (now.year if now.month >= 7 else now.year-1)
     payload = json.loads((source_dir/'cornerflick.json').read_text(encoding='utf-8'))
     if payload.get('competition', {}).get('slug') != 'europa-league':
         raise ValueError('Wrong Cornerflick competition')
     if payload.get('meta', {}).get('match_count') != len(payload['matches']):
         raise ValueError('Cornerflick count does not reconcile')
-    first, expected, left_out = current_fixtures(source_dir/'fixture-2026.csv', 2026, resolve)
+    first, expected, left_out = current_fixtures(source_dir/f'fixture-{year}.csv', year, resolve)
 
     def leave_out(row, reason):
         left_out.append({'date': row.get('date'), 'home': row.get('home'), 'away': row.get('away'), 'reason': reason})
@@ -352,6 +357,8 @@ def audit_cornerflick(source_dir, resolve, now, fotmob_dir=None):
             if stamp.tzinfo is None:
                 raise ValueError
             stamp = stamp.astimezone(timezone.utc)
+            if stamp < datetime(year, 7, 1, tzinfo=timezone.utc):
+                continue  # last season's
         except (KeyError, TypeError, ValueError):
             if labelled:
                 leave_out(row, 'Cornerflick has no usable kick-off time')
@@ -410,12 +417,14 @@ def audit_cornerflick(source_dir, resolve, now, fotmob_dir=None):
                 continue
             source += ' + FotMob'
         verified.append({**{k: row[k] for k in ('date', 'home', 'away', 'reported')}, 'regulation': regulation,
-                         'season': 2026, 'duration': duration,
+                         'season': year, 'duration': duration,
                          'stage': 'League phase' if league_phase(stage) else stage, 'source': source})
         if not league_phase(stage):
             knockouts[row['home'], row['away']] = verified[-1]
     phase = sum(row['labelled'] or i in fd and league_phase(fd[i]['stage']) for i, row in listed.items())
-    return {'total_rows': len(payload['matches']), 'declared_rows': payload['meta'].get('match_count'),
+    # Before the first match, and in the first days while the results come in, no match at all is no fault.
+    beginning = first is not None and now.date() < datetime.fromisoformat(first).date() + timedelta(days=3)
+    return {'season': year, 'total_rows': len(payload['matches']), 'declared_rows': payload['meta'].get('match_count'),
             'league_phase_rows': phase, 'knockout_rows': len(listed)-phase,
             'unclassified_rows_quarantined': qualifying,
             'score_conflicts': conflicts, 'unverified_identities': unverified,
@@ -427,7 +436,7 @@ def audit_cornerflick(source_dir, resolve, now, fotmob_dir=None):
             'latest_result': max((x['date'] for x in listed.values()), default=None),
             'last_updated_at': payload['meta'].get('last_updated_at'),
             'upstream': payload['meta'].get('source'),
-            'verified_for_research': bool(verified) and disagreements <= allowed,
+            'verified_for_research': (bool(verified) or beginning) and disagreements <= allowed,
             'production_eligible': False,
             'eligibility': 'BOTH_SOURCES_AGREE; knockout scores are after 90 minutes; refresh SLA unverified'}, verified
 

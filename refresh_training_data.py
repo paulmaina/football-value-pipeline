@@ -27,7 +27,7 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import league_registry
@@ -42,6 +42,8 @@ FOTMOB_LISTS = Path('fotmob_collector')/'data'/'checkpoints'
 MISSING_CODES = (300, 404, 410)     # what the site answers for a file it does not have
 FILE_DUE = timedelta(days=3)        # after a league's first kickoff: from then on a missing file is a fault (Paul, 24 Dec 2026)
 A_YEAR = timedelta(days=364)        # the same weekday next year
+STORED_LIST = "FotMob's stored fixture list"            # where first_match() knows a first match from
+LAST_SEASON = "last season's first match, a year on"
 
 
 class NotPublished(RuntimeError):
@@ -268,22 +270,17 @@ def write_batch(repo, changes, entries, clock):
 
 def first_match(repo, league, year):
     """(when the league's first match of the season kicks off, where that is known from), without a request: the FotMob
-    collector's stored fixture list; before it has one, the first match day of last season and a year."""
-    try:
-        fixtures = json.loads((Path(repo)/FOTMOB_LISTS/f'league_{league}_{year}-{year+1}.json').read_text(encoding='utf-8'))
-        kickoffs = [datetime.fromisoformat(f['kickoff_utc'].replace('Z','+00:00')) for f in fixtures['fixture_list']
-                    if not f.get('postponed') and not f.get('cancelled')]
-        return min(kickoffs), "FotMob's stored fixture list"
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        pass
-    try:
-        division = DIVISIONS[league]
-        content = (Path(repo)/CACHE/f'{season_code(year-1)}_{division}.csv').read_bytes()
-        first = min(day for day, _, _ in inspect_csv(content, division, year-1, datetime(year, 7, 1, tzinfo=timezone.utc)))
-        return (datetime.combine(date.fromisoformat(first), datetime.min.time(), timezone.utc)+A_YEAR,
-                'the first match day of last season, a year on')
-    except (OSError, ValueError):
-        return None, 'nothing stored'
+    collector's stored fixture list; before it has one, last season's list and a year. UCL and UEL too (league phase)."""
+    for season, later, source in ((year, timedelta(0), STORED_LIST), (year-1, A_YEAR, LAST_SEASON)):
+        path = Path(repo)/FOTMOB_LISTS/f'league_{league}_{season}-{season+1}.json'
+        try:
+            fixtures = json.loads(path.read_text(encoding='utf-8'))
+            kickoffs = [datetime.fromisoformat(f['kickoff_utc'].replace('Z','+00:00')) for f in fixtures['fixture_list']
+                        if not f.get('postponed') and not f.get('cancelled')]
+            return min(kickoffs)+later, source
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            continue
+    return None, 'nothing stored'
 
 
 def explained(repo, failure, clock):
@@ -315,6 +312,18 @@ def league_report(repo, entries, failed, clock):
         lines += ['**Not saved. The last saved file, if there is one, stays, and the other leagues are saved:**','',
                   *(f'- {line}' for line in wrong),'']
     return '\n'.join(lines), wrong
+
+
+def europa_waiting(repo, exc, clock):
+    """(whether it is normal that the new Europa League season is not read yet, the line for it). Normal until three days
+    after its first match (Paul, 24 Dec 2026). Not normal when nothing stored says when that is."""
+    start, source = first_match(repo, 'UEL', exc.year)
+    if start is None:
+        return False, f'{exc}. Nothing stored says when the season starts'
+    line = f"{exc}. Its first match {'is' if clock < start else 'was'} on {start:%d %b %Y} ({source})"
+    if clock < start+FILE_DUE:
+        return True, f'{line}. Until {start+FILE_DUE:%d %b %Y at %H:%M} UTC this is normal; from then on this run is red'
+    return False, line
 
 
 def git(repo, *args, check=True):
@@ -451,6 +460,7 @@ def main(argv=None):
         except Exception as exc:
             failures.append((FOOTBALL_DATA_UK, exc))
     if EUROPA_RECONCILED in methods:
+        from europa_training import AddressMissing
         try:
             entry = publish_europa(args.repo,clock) if args.publish else apply_europa(args.repo,clock)
             if summary:
@@ -460,6 +470,14 @@ def main(argv=None):
                     if entry['left_out']:
                         handle.write('\nLeft out until both sources and the 90-minute score are confirmed:\n\n'
                                      + ''.join(f'- {line}\n' for line in entry['left_out']))
+        except AddressMissing as exc:
+            usual, line = europa_waiting(args.repo, exc, clock)
+            if summary:
+                with open(summary,'a',encoding='utf-8') as handle:
+                    handle.write(f'\n## Europa training refresh\n\n{line}. The snapshot of the seasons before it stays.\n')
+            print(('' if usual else '::error title=Europa League season not read::' if os.getenv('GITHUB_ACTIONS') else 'Not read: ')+line)
+            if not usual:
+                failures.append((EUROPA_RECONCILED, exc))
         except Exception as exc:
             failures.append((EUROPA_RECONCILED, exc))
     for method, exc in failures:

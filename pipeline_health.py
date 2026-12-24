@@ -54,10 +54,13 @@ def current_health(root, clock, *, raw_dir=None):
     for key in league_registry.keys(league_registry.EUROPA_RECONCILED):
         if key not in training:
             continue
-        from europa_training import fresh, left_out
+        from europa_training import complete_until, fresh, left_out
         payload = read(root.parent/'.football_cache/europa/training.json', {})
         try:
             state = 'VERIFIED_WITHIN_24_HOURS' if fresh(payload, clock) else 'STALE'
+            start = complete_until(root.parent/'.football_cache', datetime.fromisoformat(payload['verified_at_utc']), clock)
+            if state == 'STALE' and start is not None and clock < start:
+                state = 'COMPLETE_UNTIL_THE_NEW_SEASON'
         except (KeyError, TypeError, ValueError):
             state = 'DOWNLOAD_NOT_VERIFIED'
         training[key]['current_source_health'] = {'status': state, 'verified_at_utc': payload.get('verified_at_utc'),

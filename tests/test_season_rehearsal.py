@@ -163,14 +163,15 @@ def test_a_corrected_match_date_does_not_stop_the_other_leagues(tmp_path):
     assert b'20/01/2027' in (tmp_path / '.football_cache/2627_SP1.csv').read_bytes()
 
 
-@fault(12, 'the Europa League loader only knows 2026/27')
-def test_the_europa_league_loader_reads_next_season(tmp_path):
-    """The loader names 2026/27 in its links, files and season number, so 2027/28 is never read."""
+def test_the_europa_league_loader_reads_next_season(tmp_path, monkeypatch):
+    """Once the season's address at Fixture Download has been added (here an invented one)."""
     import shutil
     import europa_training
     sources = europa_training.ROOT / '.football_cache' / 'europa' / 'sources'
     copy = tmp_path / '.football_cache' / 'europa' / 'sources'
     shutil.copytree(sources, copy)
+    shutil.copyfile(sources.parent / 'training.json', copy.parent / 'training.json')
+    monkeypatch.setitem(europa_training.FIXTURE_DOWNLOAD, 2027, 'https://fixtures.test/europa-2027.csv')
     asked = []
 
     class Session:
@@ -180,7 +181,7 @@ def test_the_europa_league_loader_reads_next_season(tmp_path):
                 match = {'round': 'League Stage - 1', 'kickoff_at': '2027-09-15T19:00:00+00:00', 'status': 'finished',
                          'home_team': 'Leverkusen', 'away_team': 'Celje', 'home_score': 2, 'away_score': 0}
                 body = json.dumps({'competition': {'slug': 'europa-league'}, 'meta': {'match_count': 1}, 'matches': [match]})
-            elif '-2027-' in url:
+            elif url == 'https://fixtures.test/europa-2027.csv':
                 body = ('Match Number,Round Number,Date,Location,Home Team,Away Team,Result\n'
                         '1,1,15/09/2027 19:00,BayArena,Leverkusen,Celje,2 - 0\n')
             else:
@@ -194,6 +195,9 @@ def test_the_europa_league_loader_reads_next_season(tmp_path):
             return Response()
     payload = europa_training.refresh(tmp_path / '.football_cache', datetime(2027, 9, 17, tzinfo=UTC), session=Session())
     assert any(row['season'] == 2027 for row in payload['matches'])
+    earlier = [[r for r in json.loads((folder / 'training.json').read_text(encoding='utf-8'))['matches'] if r['season'] < 2027]
+               for folder in (copy.parent, sources.parent)]
+    assert earlier[0] == earlier[1]  # and nothing before it is lost
 
 
 @fault(11, 'the research refit waits for the last league to start')
