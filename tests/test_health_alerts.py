@@ -1,6 +1,6 @@
 """Health alerts that fail the forward review after it publishes (Paul, 20 Dec 2026; docs/plan.md Decisions, "Health
 alerts by email"): line-history coverage under 80%, and the backup odds feed (The Odds API) under one forecast run of
-credits or used in the last 24 hours. A lost-pick alarm's email has its own step (tests/test_lost_pick_email.py).
+credits or used since the last review that could send an email (tests/test_review_look_back.py). A lost-pick alarm's email has its own step (tests/test_lost_pick_email.py).
 
 Fixtures only: no test reads the latest live run."""
 from __future__ import annotations
@@ -49,10 +49,10 @@ class OddsBackupTest(unittest.TestCase):
                                  (status, left, alert, alert))
                 self.assertIn(f'{left} Odds API credits left', got['message'])
 
-    def test_credits_spent_in_the_last_day_mean_both_free_feeds_failed(self):
-        got = self.backup({'recorded_at_utc': '2026-12-19T10:00:00Z', 'remaining_total': 900, 'credits_spent': 41},
+    def test_credits_spent_mean_both_free_feeds_failed(self):
+        got = self.backup({'recorded_at_utc': '2026-12-18T10:00:00Z', 'remaining_total': 900, 'credits_spent': 41},
                           {'recorded_at_utc': '2026-12-20T12:00:00Z', 'remaining_total': 880, 'credits_spent': 20})
-        self.assertEqual((got['status'], got['spent_last_24h'], got['alert']), (ph.BACKUP_USED, 20, True))
+        self.assertEqual((got['status'], got['spent'], got['alert']), (ph.BACKUP_USED, 20, True))
         self.assertIn('both free Pinnacle feeds failed', got['message'])
 
     def test_no_log(self):

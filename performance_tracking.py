@@ -1252,8 +1252,9 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
 
 def review(*, root: Path = ROOT, token: str = "",
            clock: datetime | None = None,
-           session: requests.Session | None = None, clear_alarm: str | None = None) -> dict:
-    """The whole review. `clear_alarm`: the lost-pick alarm Paul clears with it (lost_pick_alarms.py)."""
+           session: requests.Session | None = None, clear_alarm: str | None = None, sends_email: bool = False) -> dict:
+    """The whole review. `clear_alarm`: the lost-pick alarm Paul clears with it (lost_pick_alarms.py). `sends_email`: this
+    run emails the health warnings, so the next review looks back to it (pipeline_health.last_email)."""
     clock = clock or now_utc()
     archived = snapshots(root)
     history = frozen_rows(archived, "shortlist", all_runs=True)
@@ -1348,7 +1349,7 @@ def review(*, root: Path = ROOT, token: str = "",
     except Exception as exc:
         warnings.warn(f'Candidate CLV report failed ({type(exc).__name__}); production report complete')
     from pipeline_health import write_report
-    write_report(root, result, clock)
+    write_report(root, result, clock, sends_email=sends_email)
     try:  # Every trigger and review (trigger_table.py) in the full report and the newest weekly file, and the front page.
         from trigger_table import add_to_reports
         add_to_reports(root)
@@ -1372,6 +1373,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--api-key-source", choices=("dotenv", "environment"), default="dotenv")
     parser.add_argument("--clear-lost-pick-alarm", choices=CLEAR_CHOICES, default="none",
                         help="review: clear this lost-pick alarm if it is on; only its own count starts again")
+    parser.add_argument("--sends-email", action="store_true",
+                        help="review: the forward workflow, which emails the health warnings (pipeline_health.py)")
     args = parser.parse_args(argv)
     if args.action == "capture":
         from prediction_runs import capture_runs
@@ -1383,7 +1386,8 @@ def main(argv: list[str] | None = None) -> int:
         from api_key_config import load_api_keys
         load_api_keys(args.api_key_source)
         review(root=args.root, token=os.getenv("FOOTBALL_DATA_API_KEY", "").strip(),
-               clear_alarm=None if args.clear_lost_pick_alarm == "none" else args.clear_lost_pick_alarm)
+               clear_alarm=None if args.clear_lost_pick_alarm == "none" else args.clear_lost_pick_alarm,
+               sends_email=args.sends_email)
     return 0
 
 
