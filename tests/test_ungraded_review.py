@@ -163,7 +163,7 @@ class UngradedReviewTest(unittest.TestCase):
                          [node.module] if isinstance(node, ast.ImportFrom) else [])
                 if 'ungraded_review' in names:
                     importers.add(path.name)
-        self.assertEqual(importers, {'price_edge_tracking.py'})
+        self.assertEqual(importers, {'price_edge_tracking.py', 'abandoned_matches.py'})  # grading only, both
 
 
 if __name__ == '__main__':

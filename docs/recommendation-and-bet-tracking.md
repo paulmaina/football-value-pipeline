@@ -51,13 +51,28 @@ at that moment (`treble_ledger.py`). A set that changes later doesn't change you
 It is settled with the Lucky multibet's rules (`lucky_multibet.py`): a refunded leg
 counts as 1, and half wins and half losses count in part. The listed prices are scaled
 so that they multiply to your odds: each is raised to the same power, so a short price
-moves less than a longer one and none falls to 1 or below. A postponed leg without a
-result a day after its kickoff counts as refunded, found as the weekly report finds it.
+moves less than a longer one and none falls to 1 or below. A lost leg loses the treble at
+once, whatever the others do. A postponed leg without a result a day after its kickoff
+counts as refunded, found as the weekly report finds it.
 
 At Pinnacle a leg is also refunded when its match starts more than 12 hours after the
 listed time, whatever the result: its rule 3. A single bet with `bookmaker` "Pinnacle"
 gets its stake back in the same way. A bet anywhere else is settled on the match when it
 is played.
+
+At Pinnacle an abandoned match is refunded too, unless it is completed within 12 hours of
+its kickoff. If the referee ended it after at least 85 minutes, the result stands: its
+soccer rule 2. No source gives the minute, so add such a match to `abandoned_matches.json`
+in the project's main folder, and the next review grades it on that score:
+
+```json
+{"league": "Premier League", "home_team": "Northtown", "away_team": "Southport",
+ "kickoff_utc": "2027-01-16T15:00:00Z", "ended_minute": 88, "score": "2-1",
+ "source": "https://..."}
+```
+
+The entries go between the brackets of `"matches": []`. An `ended_minute` below 85 refunds
+the bet, for an abandoned match no source names.
 
 ### Single bets
 

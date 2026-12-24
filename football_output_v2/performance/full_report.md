@@ -31,12 +31,12 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | Goals line stand-in | whether picks priced without Pinnacle's 2.5 goals line lose more often than predicted | collecting | 27 of 200 graded picks, 3 of 12 weeks; 6 lost, 8.2 predicted | yes | about 30 May 2027 | turn the stand-in off, so matches without a 2.5 line go unpriced | cagey_correction_config.json totals_line_fallback false |
 | Domestic research model | whether the value list loses more picks than today's domestic research model predicts | collecting | 78 of 600 graded value picks, 2 of 12 weeks; 14 lost, 16.8 predicted | yes | about 4 Mar 2027 | go back to the research model before it | research_config.json research_model.domestic "C6S2" |
 | European research model | whether the Champions League and Europa League research model prices Asian handicaps worse than the one before it | collecting | 72 of 189 graded matches; log loss -0.0221 against the older model, where below zero is better | yes | about 8 Jun 2027 | go back to the older European model | research_config.json live.european "v4" |
-| Lucky_Picks plus lines first | whether plus lines really lose less often than other lines, on the master's picks | collecting | 30 of 400 on plus lines, 22 of 400 on other lines; plus lines: 4 lost, 5.8 predicted; other lines: 3 lost, 4.4 predicted | yes | about 18 May 2027 | your choice: nothing says Lucky_Picks should change | lucky_picks_config.json tiers.line_order |
-| Championship | whether the master's Championship picks lose more often than predicted | collecting | 9 of 200 graded master picks, 1 of 12 weeks; 1 lost, 1.5 predicted | yes | about 3 Aug 2027 | take the Championship out of the lists | championship_config.json shortlists "excluded" |
+| Lucky_Picks plus lines first | whether plus lines really lose less often than other lines, on the master's picks | collecting | 30 of 400 on plus lines, 22 of 400 on other lines; plus lines: 4 lost, 5.8 predicted; other lines: 3 lost, 4.4 predicted | yes | about 19 May 2027 | your choice: nothing says Lucky_Picks should change | lucky_picks_config.json tiers.line_order |
+| Championship | whether the master's Championship picks lose more often than predicted | collecting | 9 of 200 graded master picks, 1 of 12 weeks; 1 lost, 1.5 predicted | yes | about 4 Aug 2027 | take the Championship out of the lists | championship_config.json shortlists "excluded" |
 | Heads-up facts | whether a Heads-up warning goes with more losses than the rating predicts | collecting | 177 of 685 graded master picks | yes | about 4 Mar 2027 | nothing yet: a fact that passes may only be proposed as a rule | nothing to switch |
 | Closing prices collected | graded master and cagey picks of the last 7 days that have a Pinnacle closing price | not firing | 120 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-24 have a Pinnacle close (92%; floor 80%). | an alarm: it has no end | — | check the closing-price collector | closing-odds.yml |
 | Line history collected | hourly Pinnacle price snapshots of the last 7 days that were recorded | not firing | 72 of 72 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2026-12-24 were recorded (100%; alarm under 80%). | an alarm: it has no end | — | check the line-history collector | line-history.yml |
-| Backup odds credits | credits left at the backup odds provider, and whether it was needed | not firing | 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 10:44 UTC. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
+| Backup odds credits | credits left at the backup odds provider, and whether it was needed | not firing | 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:05 UTC. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
 | Matches without a forecast | matches on Pinnacle's board that kicked off without a forecast | not firing | 0 of 78 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff. | an alarm: it has no end | — | add the missing team name or check the forecast runs | odds_provider_team_aliases.json |
 | Days without a forecast run | days without a forecast run when matches the lists could have used kicked off | not firing | Days without a forecast run: none in the last 7 days with matches the lists could have used. | an alarm: it has no end | — | check why the scheduled forecast run did not come, and start it by hand | scheduled-forecasts.yml |
 | Picks without a result | listed picks still ungraded 48 hours after kickoff | not firing | 0 match(es) without a result 48 hours after kickoff; 2 more are postponed or moved. | an alarm: it has no end | — | find the result's source | performance/result_sources/ |
@@ -422,7 +422,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | PrimeiraLiga | 2026-12-21 | 1662 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SerieA | 2026-12-20 | 2060 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
 | SuperLig | 2026-12-21 | 1894 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| UCL | 2026-12-09 | 611 | 15 | REFRESH_OVERDUE |
+| UCL | 2026-12-09 | 611 | 15 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 14 | VERIFIED_WITHIN_24_HOURS |
 
 Latest shortlist audit: {"selected_quotes": 0, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 0, "bookmakers": {}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 0, "unknown_kickoff_count": 0}.
@@ -435,7 +435,7 @@ Closing coverage: 120 of 130 graded master and cagey picks kicking off in the 7 
 
 Line-history coverage: 72 of 72 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2026-12-24 were recorded (100%; alarm under 80%).
 
-Backup odds feed: 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 10:44 UTC.
+Backup odds feed: 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:05 UTC.
 
 0 of 78 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.
 

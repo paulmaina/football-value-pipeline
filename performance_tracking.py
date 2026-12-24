@@ -427,6 +427,9 @@ def verified_result_source(record):
     """Recognize the finished-result contract of each competition's collector."""
     if record.get('source_status') != 'FINISHED':
         return False
+    import abandoned_matches
+    if record.get('source') == abandoned_matches.SOURCE:  # ended by the referee late enough for its result to stand
+        return record.get('ended_minute', 0) >= abandoned_matches.STANDS_FROM_MINUTE
     if record.get('league_code') == 'T1':
         from turkey_results import verified
         return verified(record)
@@ -448,6 +451,7 @@ def verified_record(league_code: str, match: dict) -> dict | None:
 
     Never settle European knockout match markets with extra-time or
     penalty-shootout totals, which are not ordinary 90-minute markets.
+    An awarded score has the status AWARDED: it is never a result.
     """
     if match.get("status") != "FINISHED" or not isinstance(match.get("score"), dict):
         return None
@@ -846,8 +850,9 @@ def collect_results(eligible: list[dict], *, root: Path, token: str,
                   max(dates).date() + timedelta(days=3))
         try:
             if league == "UEL":
+                from abandoned_matches import without_awarded
                 from europa_training import results
-                fetched = results(root.parent/".football_cache", clock)
+                fetched = without_awarded(results(root.parent/".football_cache", clock), root, league)
             elif code == 'T1':
                 from turkey_results import fetch_results, fotmob_results
                 try:
@@ -912,9 +917,10 @@ PREDICTION_COLUMNS = [
 
 
 def stats(rows: list[dict]) -> dict:
-    """Totals of graded rows; a pick refunded because its match moved (pick_matches) is in none of them."""
-    from pick_matches import MOVED
-    rows = [r for r in rows if r["status"] != MOVED]
+    """Totals of graded rows; a pick refunded because its match moved or was abandoned (pick_matches) is in none of
+    them."""
+    from pick_matches import REFUNDS
+    rows = [r for r in rows if r["status"] not in REFUNDS]
     rated = [r for r in rows if r["status"] in SETTLED]
     wins = sum(r["status"] in ("WON", "HALF_WON") for r in rated)
     priced = [r for r in rated if number(r.get("unit_profit")) is not None]
@@ -1055,9 +1061,9 @@ def report(root: Path, selections: list[dict], all_predictions: list[dict],
                          for week in weeks}
     # First archived selection per unique fixture remains a transparent reference.
     first = {}
-    from pick_matches import MOVED
+    from pick_matches import REFUNDS
     for row in selection_history:
-        if row['status'] != MOVED:
+        if row['status'] not in REFUNDS:
             first.setdefault(row['fixture_key'], row)
     unique_selections = list(first.values())
     run_rows = {}
@@ -1270,10 +1276,12 @@ def review(*, root: Path = ROOT, token: str = "",
             return None, 'PENDING_KICKOFF_OR_FINAL_SCORE'
         return lead_checked(row, match, state)
     selections_graded, predictions_graded, history_graded = [], [], []
-    # Picks are bets: Pinnacle's 12-hour rule, no pick made after the real kickoff, and one per match (pick_matches).
-    # Forecasts are not, and keep verified_for's own checks.
+    # Picks are bets: Pinnacle's rules for moved and abandoned matches, no pick made after the real kickoff, and one per
+    # match (pick_matches). Forecasts are not, and keep verified_for's own checks.
+    import abandoned_matches
     import pick_matches
-    bets = pick_matches.PickMatches(records, clock)
+    stopped = abandoned_matches.review(root, records, min((utc(r['kickoff_utc']) for r in unique.values()), default=None))
+    bets = pick_matches.PickMatches(records, clock, stopped)
     for row in history:
         history_graded.append(score_shortlist(row, *bets.settle(row)))
     latest_keys = {tracking_key(r) for r in pick_matches.latest(history, bets, group=pick_matches.market_group)}

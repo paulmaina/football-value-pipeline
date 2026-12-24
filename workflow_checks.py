@@ -625,7 +625,7 @@ def archive_check(root):
 
 def expected_stats(rows):
     from asian_handicap import SETTLED
-    rows=[r for r in rows if r['status']!='REFUNDED_MATCH_MOVED']  # refunded: in no total
+    rows=[r for r in rows if r['status'] not in ('REFUNDED_MATCH_MOVED','REFUNDED_MATCH_ABANDONED')]  # refunded: in no total
     rated=[r for r in rows if r['status'] in SETTLED]
     wins=sum(r['status'] in ('WON','HALF_WON') for r in rated)
     profit=[float(r['unit_profit']) for r in rated if r.get('unit_profit') not in ('',None)]
@@ -795,10 +795,12 @@ def report_check(root):
     metrics=read_json(performance/'metrics.json')
     require(utc(metrics.get('reviewed_at_utc')) is not None, 'Missing report review timestamp')
     evidence_cache = {}
+    import abandoned_matches
     def result_source_verified(record):
         if not verified_result_source(record):
             return False
-        if record.get('league_code') == 'T1':
+        # A result that stands is checked against the saved list of abandoned matches, not a downloaded file.
+        if record.get('league_code') == 'T1' and record.get('source') != abandoned_matches.SOURCE:
             from turkey_results import validate_evidence
             validate_evidence(root, record, utc(metrics['reviewed_at_utc']), evidence_cache=evidence_cache)
         return True
@@ -817,7 +819,7 @@ def report_check(root):
         return True
     replay_records=[r for r in records if usable_record(r)]
     import pick_matches
-    bets=pick_matches.PickMatches(replay_records,utc(metrics['reviewed_at_utc']))
+    bets=pick_matches.PickMatches(replay_records,utc(metrics['reviewed_at_utc']),abandoned_matches.load(root))
     frozen={tracking_key(r):r for r in pick_matches.latest(frozen_rows(archived,'shortlist',all_runs=True),bets,
                                                            group=pick_matches.market_group)} if latest else {
         pick_key(r):r for r in frozen_rows(archived,'shortlist')}
@@ -858,7 +860,8 @@ def report_check(root):
         close(row.get('per_stake_cost') or 0,stake_cost(original.get('per_stake_cost') or 0),'Frozen selection cost')
         require(row['selection_tier']==(original.get('selection_tier') or ('STRICT' if original.get('decision')=='SHORTLISTED' else 'PROVISIONAL')), 'Report selection tier changed')
         if row['status'] in SETTLED:
-            verified,state=graded_match(original,records)
+            entry=bets.abandoned(original) if latest else None
+            verified,state=(abandoned_matches.record(entry),'') if entry else graded_match(original,records)
             require(verified is not None and str(verified['match_id'])==row.get('source_match_id'), 'Selection result absent from verified cache')
             played=utc(verified.get('kickoff_utc'))
             require(not latest or played is None or played<=utc(original['kickoff_utc'])+timedelta(hours=12),
@@ -925,7 +928,7 @@ def report_check(root):
         # first-prediction reference counts each fixture once, in archive order.
         first = {}
         for key, original in originals.items():
-            if history_by_key[key]['status']!='REFUNDED_MATCH_MOVED':
+            if history_by_key[key]['status'] not in ('REFUNDED_MATCH_MOVED','REFUNDED_MATCH_ABANDONED'):
                 first.setdefault(original['fixture_key'], key)
         first_rows = [history_by_key[key] for key in first.values()]
         require(metrics.get('unique_shortlisted_fixtures')==len(first), 'Unique fixture count mismatch')

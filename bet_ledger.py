@@ -71,6 +71,8 @@ def recorded(root):
 
 def review_private(root,observations,records,clock):
     import pandas as pd
+    import abandoned_matches
+    from pick_matches import PickMatches
     from price_edge_tracking import grade
     import treble_ledger
     root=Path(root);path=root/INPUT
@@ -85,8 +87,9 @@ def review_private(root,observations,records,clock):
         (path.parent/'summary.json').write_text(json.dumps(summary),encoding='utf-8')
         (path.parent/'graded_bets.csv').unlink(missing_ok=True)
         return {'status':'INVALID_PRIVATE_LEDGER','reason':str(exc)}
-    # Pinnacle refunds a bet when its match starts more than 12 hours late (pick_matches); other bookmakers as before.
-    frame=grade(bets,observations,records,clock,placed=True)
+    # Pinnacle refunds a bet when its match starts more than 12 hours late or is abandoned (pick_matches); other
+    # bookmakers as before.
+    frame=grade(bets,observations,records,clock,PickMatches(records,clock,abandoned_matches.load(root)),placed=True)
     by_currency={}
     if len(frame):
         frame['cash_profit']=pd.to_numeric(frame.stake)*pd.to_numeric(frame.unit_profit,errors='coerce')

@@ -4,8 +4,8 @@ only: each lucky-picks-v7 set's frozen picks taken as one multibet, beside the s
 A leg multiplies the stake as the bookmaker would settle it at the recorded Pinnacle price o: won o, half won
 (1 + o) / 2, refunded 1, half lost 0.5, lost 0. So a lost leg loses the multibet and a half-lost one halves it. A set
 is settled when every leg is graded. A leg whose match kicked off more than 12 hours after its listed time counts as
-refunded whatever the result (Pinnacle's rule: pick_matches), and so does a leg flagged as postponed that still has no
-verified result a day after its kickoff. A set with a pick archived too late to prove it was made before kickoff is
+refunded whatever the result, and so does one whose match was abandoned (Pinnacle's rules: pick_matches), or one flagged as
+postponed that still has no verified result a day after its kickoff. A set with a pick archived too late to prove it was made before kickoff is
 never settled here, and neither is a set another set replaced before its lock (lucky_sets.frozen; only ever the runs
 before the 20 Dec 2026 fix): neither was the set as it stood at its lock. Each set is graded on its own legs, so two sets that
 took the same match each settle it (price_edge_tracking.frozen_lucky). Nothing reads any of it to decide. Standard
@@ -13,7 +13,8 @@ library only.
 
 Lucky trebles (Paul, 19 Dec 2026; docs/plan.md Decisions, "Safety changes"; lucky-picks-v9): Paul bets each set as
 three trebles dealt at random from its picks (lucky_bet), so each bet is settled the same way, one unit each, beside the
-set's multibet above (bets()).
+set's multibet above (bets()). A lost leg loses a treble at once, also while another leg waits (Paul, 24 Dec 2026); a set
+waits for all its legs, as it is compared with the same picks as singles.
 """
 from __future__ import annotations
 
@@ -21,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 import math
 from typing import Any, Dict, List, Mapping, Optional, Sequence
 
-from pick_matches import MOVED_COLUMN
+from pick_matches import REFUND_COLUMNS
 
 KEY = 'lucky_multibet'
 SHARES = {'WON': (0.0, 1.0), 'HALF_WON': (0.5, 0.5), 'REFUNDED': (1.0, 0.0), 'HALF_LOST': (0.5, 0.0),
@@ -68,8 +69,8 @@ def multiplier(status: str, price: float) -> float:
 
 def _status(row: Mapping, clock: datetime) -> Optional[str]:
     """The leg's settled status; None while it is open. A match that kicked off more than 12 hours late is refunded
-    whatever its result (pick_matches), and so is a postponed one without a result."""
-    if isinstance(row.get(MOVED_COLUMN), str):
+    whatever its result, and so are an abandoned one (pick_matches) and a postponed one without a result."""
+    if any(isinstance(row.get(column), str) for column in REFUND_COLUMNS):
         return 'REFUNDED'
     status, kickoff = str(row.get('result_status') or ''), _utc(row.get('kickoff_utc'))
     if status in SHARES and _number(row.get('unit_profit')) is not None:
@@ -79,10 +80,12 @@ def _status(row: Mapping, clock: datetime) -> Optional[str]:
     return None
 
 
-def _state(legs: Sequence[Mapping], wanted: int, prices: Sequence, statuses: Sequence) -> str:
+def _state(legs: Sequence[Mapping], wanted: int, prices: Sequence, statuses: Sequence, lost_at_once: bool = False) -> str:
     if any(str(r.get('lucky_set_replaced')) == 'True' for r in legs):
         return REPLACED
-    return TOO_LATE if len(legs) < wanted or None in prices else WAITING if None in statuses else SETTLED
+    if len(legs) < wanted or None in prices:
+        return TOO_LATE
+    return WAITING if None in statuses and not (lost_at_once and 'LOST' in statuses) else SETTLED
 
 
 def sets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
@@ -143,7 +146,7 @@ def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
     for (start, bet), legs in sorted(grouped.items(), key=lambda item: (_utc(item[0][0]), item[0][1])):
         prices, statuses = [_number(r.get('offered_decimal_odds')) for r in legs], [_status(r, clock) for r in legs]
         wanted = int(_number(legs[0].get('lucky_bet_legs')) or len(legs))
-        state = _state(legs, wanted, prices, statuses)
+        state = _state(legs, wanted, prices, statuses, lost_at_once=True)
         entry = {'set_start_utc': start, 'bet': bet, 'legs': wanted, 'state': state,
                  'run_generated_utc': _plain(legs[0].get('snapshot_generated_utc')),
                  'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs),
@@ -154,7 +157,8 @@ def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
         if state == SETTLED:
             entry.update(no_loss=all(s in NO_LOSS for s in statuses),
                          combined_odds=math.prod(1.0 if s == 'REFUNDED' else p for s, p in zip(statuses, prices)),
-                         **{'return': math.prod(multiplier(s, p) for s, p in zip(statuses, prices)) - 1.0})
+                         **{'return': -1.0 if 'LOST' in statuses else
+                            math.prod(multiplier(s, p) for s, p in zip(statuses, prices)) - 1.0})
         out.append(entry)
     return out
 
