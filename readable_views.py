@@ -492,6 +492,7 @@ def fixture(row: Mapping, run: Run) -> Dict[str, Any]:
         agree = 'yes' if leans[RESEARCH][0] == leans[CAGEY][0] else 'no'
     lines = view_ah_no_loss(row, research, cagey)
     key = fixture_key(row)
+    import finals
     offers_by_fixture = run.offers()
     offers = None if offers_by_fixture is None else offers_by_fixture.get(key, [])
     master = run.master_picks(key)
@@ -514,7 +515,9 @@ def fixture(row: Mapping, run: Run) -> Dict[str, Any]:
             'lines': lines, 'safest': safest_ah(row, lines, cagey), 'offers': offers, 'best': best,
             'best_basis': basis, 'value': run.picks(run.value, key) if run.value is not None else None,
             'cagey_picks': run.picks(run.cagey_list, key) if run.cagey_list is not None else None,
-            'master': master if run.master is not None else None, 'master_new': run.master_new}
+            'master': master if run.master is not None else None, 'master_new': run.master_new,
+            'left_out': next((f'left out of every list: {f["final"]}, on neutral ground' for f in finals.recorded(run.summary)
+                              if fixture_key(f) == key), None)}
 
 
 def list_text(picks: Optional[List[dict]], offers: Optional[List[dict]], with_tier: bool = False) -> str:

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-23T12:40:52Z",
+  "updated_at_utc": "2026-12-24T12:46:56Z",
   "fixtures": {
     "fotmob:5781773": {
       "provider": "fotmob",
@@ -237006,6 +237006,63 @@
       "raw_sha256": "4132aaa7792e03dcc80053080d1621a233e77bbcfd2e9883c9f0426d3066dc20",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2026-2027/5887716.json.gz",
       "missing_count": 0,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5795575": {
+      "provider": "fotmob",
+      "fixture_id": "5795575",
+      "match_name": "Aston Villa-vs-Leeds United_Sat, Dec 26, 2026, 12:30 UTC",
+      "league_id": "47",
+      "league_name": "Premier League",
+      "league_key": "EPL",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5795575",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-24T12:46:50Z",
+      "updated_at_utc": "2026-12-24T12:46:53Z",
+      "raw_path": "data/raw/fotmob/5795575.json",
+      "raw_sha256": "75e9673ea6a3139d714a1022868a271e88eab2e9e8ca69817e437e35f00fcd83",
+      "normalized_path": "data/normalized/fotmob/EPL/2026-2027/5795575.json.gz",
+      "missing_count": 4,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5837019": {
+      "provider": "fotmob",
+      "fixture_id": "5837019",
+      "match_name": "Bolton Wanderers-vs-Burnley_Sat, Dec 26, 2026, 12:30 UTC",
+      "league_id": "48",
+      "league_name": "Championship",
+      "league_key": "Championship",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5837019",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-24T12:46:53Z",
+      "updated_at_utc": "2026-12-24T12:46:55Z",
+      "raw_path": "data/raw/fotmob/5837019.json",
+      "raw_sha256": "1cc99b22f041ca7558e78466bf08092559df2090ecc20f3b02b74d6244df1568",
+      "normalized_path": "data/normalized/fotmob/Championship/2026-2027/5837019.json.gz",
+      "missing_count": 5,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5837026": {
+      "provider": "fotmob",
+      "fixture_id": "5837026",
+      "match_name": "Sheffield United-vs-Middlesbrough_Sat, Dec 26, 2026, 12:30 UTC",
+      "league_id": "48",
+      "league_name": "Championship",
+      "league_key": "Championship",
+      "season": "2026/2027",
+      "kickoff_utc": "2026-12-26T12:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5837026",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-24T12:46:55Z",
+      "updated_at_utc": "2026-12-24T12:46:56Z",
+      "raw_path": "data/raw/fotmob/5837026.json",
+      "raw_sha256": "6feba28b46755402bba35db1974f94a9bbe734383e36299f5f97c3088634095c",
+      "normalized_path": "data/normalized/fotmob/Championship/2026-2027/5837026.json.gz",
+      "missing_count": 5,
       "schema_version": "1.2.0"
     }
   }

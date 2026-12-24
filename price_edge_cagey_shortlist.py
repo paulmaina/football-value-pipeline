@@ -130,7 +130,8 @@ CONFIG = Path(__file__).with_name('cagey_correction_config.json')
 SWITCHES = ('cagey_correction_enabled', 'cagey_tier_enabled')
 # Everything a replay needs from a run's summary to reproduce its selection.
 REPLAY_SETTINGS = (*SWITCHES, 'cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets',
-                   'cagey_correction_live', 'cagey_corrections', v27.TOTALS_FALLBACK_SETTING, 'excluded_leagues')
+                   'cagey_correction_live', 'cagey_corrections', v27.TOTALS_FALLBACK_SETTING, 'excluded_leagues',
+                   'finals_left_out')
 # Rules the live config must state (load_settings). Each has a default for replaying old run summaries, which in
 # the live config would silently bring back an older rule (cagey_correction_live: D everywhere, undoing D_pow2).
 LIVE_REQUIRED = ('cagey_tier_rule', 'value_rule', 'quote_timing_rule', 'excluded_markets', 'cagey_correction_live',
@@ -1142,13 +1143,16 @@ def build_shortlist(predictions: pd.DataFrame, as_of, market_reliability=None, e
     """
     lookahead = (shortlist_window.DEFAULT_HOURS if settings is None
                  else settings.get('shortlist_lookahead_hours', shortlist_window.LEGACY_HOURS))
-    settings = settings if settings is not None else load_settings()
-    import league_shortlists  # an excluded league's forecasts never reach selection (league_shortlists.py)
+    import finals  # nor does a final (finals.py), or an excluded league's forecast (league_shortlists.py), reach selection
+    import league_shortlists
+    if settings is None:  # the live run looks for finals; a replay leaves out the ones the run recorded
+        settings = {**load_settings(), finals.SETTING: finals.found(predictions)}
     every = predictions
-    predictions = league_shortlists.apply(predictions, settings)
+    listed = league_shortlists.apply(predictions, settings)
+    predictions = finals.apply(listed, settings)
     with shortlist_window.scope(lookahead), v27.totals_fallback_scope(v27.recorded_totals_fallback(settings)):
         result = _build_shortlist(predictions, as_of, market_reliability, execution_policy, settings, model, monitor)
-    return league_shortlists.count_fixtures(result, every, predictions)
+    return finals.record(league_shortlists.count_fixtures(result, every, listed), settings, every)
 
 
 def totals_line_counts(decisions: pd.DataFrame) -> Dict[str, int]:

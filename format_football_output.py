@@ -620,7 +620,7 @@ def best_offer_values(info: Mapping[str, Any]) -> Dict[str, str]:
     best = info["best"]
     if best is None:
         if not info["offers"]:
-            out["Best offer note"] = "no Pinnacle offer of this match in the run's decision rows"
+            out["Best offer note"] = info.get("left_out") or "no Pinnacle offer of this match in the run's decision rows"
         else:
             reasons = sorted({rv.master_check(o) for o in info["offers"] if not o.get("new_master_executable")})
             out["Best offer note"] = ("no offer passes the master's execution and timing checks with a market view"
@@ -1024,6 +1024,8 @@ def match_markdown(
         offers = [o for o in offers if mr.asian_handicap(o)]
     if offers is None:
         lines.extend([f"_{rv.MISSING_DECISIONS[0].upper() + rv.MISSING_DECISIONS[1:]}._", ""])
+    elif info.get("left_out"):
+        lines.extend([f"_{info['left_out'][0].upper() + info['left_out'][1:]}._", ""])
     elif not offers:
         lines.extend(["_No Pinnacle " + ("Asian handicap " if ah_only else "")
                       + "offer of this match in the run's decision rows._", ""])

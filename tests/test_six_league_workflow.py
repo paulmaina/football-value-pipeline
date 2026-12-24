@@ -20,6 +20,7 @@ from test_price_edge_shortlist import ah_pair
 from test_graded_candidates import sample_report
 from forecast_fixtures import history,tuning,ToyModel
 from workflow_checks import raw_check,report_check
+import finals
 import league_registry
 import league_shortlists
 
@@ -74,7 +75,17 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 requested_keys = list(keys)
                 if getattr(self, '_uel_unavailable', False):
                     keys.remove('UEL')
-                self.assertEqual(main(['--no-research-free-sources', '--leagues',*requested_keys,'--out-dir',str(raw),'--tune-half-life']),0)
+                finals_now = getattr(self, '_finals', ())
+                for key in finals_now:  # FotMob's stored list calls this match the final (invented)
+                    path = Path(tmp)/'fotmob_collector/data/checkpoints'/f'league_{key}_2026-2027.json'
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    row = frames[key].iloc[0]
+                    path.write_text(json.dumps({'fixture_list': [{'kickoff_utc': row.kickoff_utc, 'round': 'final',
+                        'home_team': row.away_team, 'away_team': row.home_team}]}))
+                outcome_path = Path(tmp)/'outcome.json'
+                with patch('finals.ROOT', Path(tmp)):
+                    self.assertEqual(main(['--no-research-free-sources', '--leagues',*requested_keys,'--out-dir',str(raw),'--tune-half-life',
+                                           '--run-outcome-out',str(outcome_path)]),0)
                 self.assertEqual(raw_check(root)['forecasts'],len(keys))
                 picks = pd.read_csv(raw/'conservative_bet_shortlist.csv')
                 self.assertNotIn('Under 3.5', picks.market.tolist())
@@ -112,7 +123,24 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                                  summary['master_shortlist'])
                 # A negative edge and missing optional research do not block nominations.
                 # Leagues their release gate keeps out of the lists (league_shortlists.py) give no master pick.
-                listed = [k for k in keys if league_registry.get(k).name not in league_shortlists.configured()]
+                listed = [k for k in keys if league_registry.get(k).name not in league_shortlists.configured()
+                          and k not in finals_now]
+                # A final stays out of every list, its forecast does not, and the run page says why (finals.py).
+                names = {league_registry.get(k).name for k in finals_now}
+                self.assertEqual({f['league'] for f in summary.get('finals_left_out') or []}, names)
+                self.assertEqual(summary['n_fixtures'], len(keys))
+                note = json.loads(outcome_path.read_text()).get('finals_note')
+                self.assertEqual(bool(note), bool(names))
+                forecasts = pd.read_csv(raw/'all_leagues_predictions.csv')
+                self.assertTrue(names <= set(forecasts.league))
+                for name in ('conservative_bet_shortlist', 'conservative_bet_rejections', 'cagey_tier_shortlist',
+                             'master_shortlist', 'lucky_picks', 'price_edge_tagged_candidates', 'asian_handicap_best_per_match'):
+                    if (raw/f'{name}.csv').exists():
+                        rows = pd.read_csv(raw/f'{name}.csv')
+                        self.assertFalse(names & set(rows.get('league', [])), name)
+                for key in finals_now:
+                    row = frames[key].iloc[0]
+                    self.assertIn(f'{row.home_team} v {row.away_team} ({finals.FINALS[key]}, kickoff ', note)
                 # Since 15 Dec 2026 research may fill a slot only where the market no-loss on that line is at least
                 # the floor (master_shortlist_config.json research_fill): a match whose research nominations are all
                 # below it gets no pick, so every listed league gives a pick or such an empty slot.
@@ -134,6 +162,10 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
                 self.assertEqual(set(picks.bookmaker),{'Pinnacle'})
                 self.assertIn('Asian Handicap Home +0.00', summary['eligible_markets'])
                 self.assertEqual(format_main(['--root-dir',str(root)]),0)
+                for key in finals_now:
+                    text = (root/f'readable/{key}_report.md').read_text(encoding='utf-8')
+                    self.assertIn('Left out of every list: ', text)
+                    self.assertIn(frames[key].iloc[0].home_team, text)
                 readable = pd.read_csv(root/'readable/conservative_bet_shortlist_readable.csv')
                 self.assertNotIn('Under 3.5', readable.to_string(index=False))
                 self.assertTrue(capture('f'*40,root=root,captured_at=NOW+timedelta(minutes=1)))
@@ -171,6 +203,10 @@ class SixLeagueWorkflowTests(OfflineQuotePolicyTestCase):
 
 
 
+
+    def test_finals_stay_out_of_every_list_and_keep_their_forecasts(self):
+        self._finals = ('UCL', 'UEL', 'Championship')
+        self.test_all_leagues_both_experiments_readable_outputs_and_forward_grading()
 
     def test_unverified_europa_does_not_block_other_leagues_or_experiments(self):
         self._uel_unavailable = True
