@@ -84,7 +84,6 @@ def ucl_payload(*matches):
 FINISHED = {'duration': 'REGULAR', 'fullTime': {'home': 2, 'away': 1}}
 
 
-@fault(15, 'a match in extra time stops the Champions League refresh')
 @pytest.mark.parametrize('status', ['EXTRA_TIME', 'PENALTY_SHOOTOUT'])
 def test_the_ucl_refresh_accepts_a_match_in_extra_time(status):
     """football-data.org's live status while a knockout match is past 90 minutes."""
@@ -94,7 +93,6 @@ def test_the_ucl_refresh_accepts_a_match_in_extra_time(status):
     assert inspect_payload(payload, 2026, datetime(2027, 3, 16, 22, 5, tzinfo=UTC))['completed_matches'] == 1
 
 
-@fault(13, 'one corrected kickoff stops the Champions League results')
 def test_the_ucl_refresh_accepts_a_corrected_kickoff(tmp_path):
     """The provider corrects a finished match's kickoff by a few minutes; the season's later results must still land."""
     from ucl_training import apply_payload
