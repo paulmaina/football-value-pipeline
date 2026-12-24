@@ -45,11 +45,11 @@ The price taken divided by Pinnacle's closing price for the same line, minus 1, 
 
 Raw closing value is the frozen price against Pinnacle's closing price: above zero, the pick beat the close. It leads because it is less noisy than returns and does not wait for results. "After the margin" compares the same prices with the close once Pinnacle's margin is taken out, so it sits about the margin lower: a figure near −2% there is the margin, not a bad price. Returns come last: with few matches they are mostly luck. Intervals resample whole kickoff weeks, and none is shown under 6 weeks. Near-kickoff feed quotes are not verified official closing prices. Both closing figures are clv_report's (the margin removed by the power method). The tables below use this report's own CLV, after the margin and with the same margin removal, priced from the latest near-kickoff observation after each pick was captured, so the two can still differ slightly.
 
-Closing coverage: 120 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-23 have a Pinnacle close (92%; floor 80%). master: 46 of 52. cagey tier: 74 of 78.
+Closing coverage: 120 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-24 have a Pinnacle close (92%; floor 80%). master: 46 of 52. cagey tier: 74 of 78.
 
 ## Closing-line value scoreboard (report only)
 
-Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. Every table shows both bases: raw (price taken against the raw close) and margin-free (price taken against the close with the margin removed), with Pinnacle's mean AH overround at close for the same picks. Raw CLV = price taken / Pinnacle's raw closing price for the same selection - 1: below zero, the price drifted against the pick after its forecast run (the margin is in both prices). Margin-free CLV = price taken x Pinnacle margin-free close probability - 1 (power method): the margin counts against the pick. AH overround = 1/home + 1/away - 1 on the closing AH pair. Lead time = hours from the pick's forecast run to kickoff. Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 6 weeks. 1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-23 have a real Pinnacle close (95%).
+Every graded pick of each list against Pinnacle's close on the same line: the closing collector first, else the line history's last snapshot before kickoff when it is at most 90 minutes before kickoff. A pick without a close says so; none is priced from a model. Every table shows both bases: raw (price taken against the raw close) and margin-free (price taken against the close with the margin removed), with Pinnacle's mean AH overround at close for the same picks. Raw CLV = price taken / Pinnacle's raw closing price for the same selection - 1: below zero, the price drifted against the pick after its forecast run (the margin is in both prices). Margin-free CLV = price taken x Pinnacle margin-free close probability - 1 (power method): the margin counts against the pick. AH overround = 1/home + 1/away - 1 on the closing AH pair. Lead time = hours from the pick's forecast run to kickoff. Probability change = margin-free close probability minus the margin-free probability of the pick's run quote for the same line, in points. Moved against = the line history's last snapshot before kickoff shows a lower margin-free probability than the run quote. Intervals: 95%, whole kickoff weeks resampled; none under 6 weeks. 1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 222 of 233 graded picks kicking off in the 7 days to 2026-12-24 have a real Pinnacle close (95%).
 
 ### Do prices move against the picks after the forecast?
 
@@ -159,7 +159,7 @@ value: 3032 captured recommendations; 3013 graded; 521 distinct fixtures.
 cagey: 2495 captured recommendations; 2477 graded; 481 distinct fixtures.
 Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-23T15:05:24.185615+00:00. Frozen v27 picks: 946.
+Reviewed 2026-12-24T09:53:33.511451+00:00. Frozen v27 picks: 944.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=497). **Flat-stake profit per bet:** -0.69% ± 4.38% (n=941).
 
@@ -237,9 +237,9 @@ Reviewed 2026-12-23T15:05:24.185615+00:00. Frozen v27 picks: 946.
 | group | mean CLV (n) |
 |---|---|
 | Q1 cagiest | -2.04% ± 0.71% (n=90) |
-| Q2 | -1.85% ± 0.62% (n=71) |
-| Q3 | -2.07% ± 0.67% (n=94) |
-| Q4 | -1.42% ± 0.77% (n=90) |
+| Q2 | -1.97% ± 0.65% (n=72) |
+| Q3 | -2.00% ± 0.65% (n=94) |
+| Q4 | -1.40% ± 0.78% (n=89) |
 | Q5 most open | -1.30% ± 0.83% (n=90) |
 | n/a | -2.03% ± 1.13% (n=62) |
 
@@ -486,9 +486,16 @@ Postponed and moved matches are named from the FotMob collector's stored fixture
 
 | kickoff (UTC) | league | match | lists | days left in result window | why |
 |---|---|---|---|---|---|
-| 2026-11-07 15:30 | Primeira Liga | Nacional v Académico de Viseu | cagey tier, research list | 14 | played 2026-11-08 15:30 UTC; the pick under that kickoff is graded |
-| 2026-11-08 15:30 | Primeira Liga | Estoril v CS Maritimo | cagey tier, research list | 15 | postponed, now 2027-01-04 20:15 UTC (FotMob); not played yet |
-| 2026-12-06 15:45 | Eredivisie | ADO Den Haag v Excelsior | master, cagey tier, research list | 43 | postponed (FotMob), no new date |
+| 2026-11-08 15:30 | Primeira Liga | Estoril v CS Maritimo | cagey tier, research list | 14 | postponed, now 2027-01-04 20:15 UTC (FotMob); not played yet |
+| 2026-12-06 15:45 | Eredivisie | ADO Den Haag v Excelsior | master, cagey tier, research list | 42 | postponed (FotMob), no new date |
+
+## Refunded and late picks (not counted)
+
+Pinnacle refunds a bet when its match starts more than 12 hours after the listed time, so these picks are in no count, alarm or review. A pick made after its match had started is never graded.
+
+| listed kickoff (UTC) | played (UTC) | league | match | lists | why |
+|---|---|---|---|---|---|
+| 2026-11-07 15:30 | 2026-11-08 15:30 | Primeira Liga | Nacional v Académico de Viseu | research list, cagey tier | refunded: moved by more than 12 hours |
 
 ## Championship (included since 14 Dec 2026; report only)
 
@@ -802,7 +809,7 @@ Grading fact: selection-to-close movement:
 
 ## Both tiers (value and cagey)
 
-Cagey-tier picks frozen: 776; CLV -1.89% ± 0.34% (n=469); realised profit per bet +0.78% ± 4.31% (n=772).
+Cagey-tier picks frozen: 774; CLV -1.89% ± 0.34% (n=469); realised profit per bet +0.78% ± 4.31% (n=772).
 
 ### Cagey-tier realised profit per bet by rule
 
@@ -846,11 +853,11 @@ Cagey-tier picks frozen: 776; CLV -1.89% ± 0.34% (n=469); realised profit per b
 
 | group | mean CLV (n) | realised profit per bet (n) |
 |---|---|---|
-| Q1 cagiest | -2.21% ± 0.48% (n=175) | +5.24% ± 7.10% (n=311) |
-| Q2 | -1.99% ± 0.44% (n=175) | -0.21% ± 7.28% (n=316) |
-| Q3 | -1.47% ± 0.54% (n=151) | +4.39% ± 7.16% (n=318) |
-| Q4 | -1.51% ± 0.44% (n=214) | -5.14% ± 7.32% (n=318) |
-| Q5 most open | -1.91% ± 0.70% (n=189) | -3.71% ± 6.61% (n=318) |
+| Q1 cagiest | -2.20% ± 0.48% (n=178) | +5.84% ± 7.04% (n=315) |
+| Q2 | -2.03% ± 0.44% (n=175) | -0.56% ± 7.27% (n=315) |
+| Q3 | -1.44% ± 0.54% (n=150) | +3.94% ± 7.21% (n=317) |
+| Q4 | -1.51% ± 0.44% (n=212) | -4.88% ± 7.31% (n=317) |
+| Q5 most open | -1.91% ± 0.70% (n=189) | -3.85% ± 6.62% (n=317) |
 | n/a | -2.03% ± 1.13% (n=62) | -1.43% ± 12.89% (n=132) |
 
 ### By balanced
@@ -920,7 +927,7 @@ Graded picks whose market fit used Pinnacle's main totals line instead of the O/
 
 ## Tagged candidates (narrow-margin hypothesis)
 
-Frozen tagged candidates: 7546 (7546 with an offered price).
+Frozen tagged candidates: 7517 (7517 with an offered price).
 1xBet edge vs fair at capture: -3.80% ± 0.21% (n=529).
 Return at the capture fair price, all tagged lines: +0.21% ± 2.06% (n=6937); plus lines only: +1.49% ± 1.59% (n=4241).
 
