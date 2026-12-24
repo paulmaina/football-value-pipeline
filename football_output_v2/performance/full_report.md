@@ -36,7 +36,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | Heads-up facts | whether a Heads-up warning goes with more losses than the rating predicts | collecting | 177 of 685 graded master picks | yes | about 4 Mar 2027 | nothing yet: a fact that passes may only be proposed as a rule | nothing to switch |
 | Closing prices collected | graded master and cagey picks of the last 7 days that have a Pinnacle closing price | not firing | 120 of 130 graded master and cagey picks kicking off in the 7 days to 2026-12-24 have a Pinnacle close (92%; floor 80%). | an alarm: it has no end | — | check the closing-price collector | closing-odds.yml |
 | Line history collected | hourly Pinnacle price snapshots of the last 7 days that were recorded | not firing | 72 of 72 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2026-12-24 were recorded (100%; alarm under 80%). | an alarm: it has no end | — | check the line-history collector | line-history.yml |
-| Backup odds credits | credits left at the backup odds provider, and whether it was needed | not firing | 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:05 UTC. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
+| Backup odds credits | credits left at the backup odds provider, and whether it was needed | not firing | 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:20 UTC. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
 | Matches without a forecast | matches on Pinnacle's board that kicked off without a forecast | not firing | 0 of 78 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff. | an alarm: it has no end | — | add the missing team name or check the forecast runs | odds_provider_team_aliases.json |
 | Days without a forecast run | days without a forecast run when matches the lists could have used kicked off | not firing | Days without a forecast run: none in the last 7 days with matches the lists could have used. | an alarm: it has no end | — | check why the scheduled forecast run did not come, and start it by hand | scheduled-forecasts.yml |
 | Picks without a result | listed picks still ungraded 48 hours after kickoff | not firing | 0 match(es) without a result 48 hours after kickoff; 2 more are postponed or moved. | an alarm: it has no end | — | find the result's source | performance/result_sources/ |
@@ -435,7 +435,7 @@ Closing coverage: 120 of 130 graded master and cagey picks kicking off in the 7 
 
 Line-history coverage: 72 of 72 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2026-12-24 were recorded (100%; alarm under 80%).
 
-Backup odds feed: 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:05 UTC.
+Backup odds feed: 457 Odds API credits left on all keys (warning under 300); 0 spent since 23 Dec 12:20 UTC.
 
 0 of 78 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.
 
@@ -449,9 +449,9 @@ Fastest-growing files over the last 2 day(s):
 
 | File | Size (MB) | Growth (MB) | Days to the limit at this pace |
 |---|---:|---:|---:|
-| football_output_v2/performance/health_history.json | 2.5 | +0.1 | 3168 |
-| football_output_v2/performance/workflow_health.json | 4.2 | +0.0 | 9556 |
-| football_output_v2/performance/pipeline_health.json | 4.0 | +0.0 | 9981 |
+| football_output_v2/performance/health_history.json | 2.5 | +0.1 | 3166 |
+| football_output_v2/performance/workflow_health.json | 4.2 | +0.0 | 9575 |
+| football_output_v2/performance/pipeline_health.json | 4.0 | +0.0 | 9968 |
 | football_output_v2/performance/clv_report/candidates.csv | 3.8 | +0.0 | 12069 |
 | football_output_v2/performance/price_edge_v27/tagged_candidates.csv | 4.6 | +0.0 | 26004 |
 
