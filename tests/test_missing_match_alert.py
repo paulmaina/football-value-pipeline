@@ -135,8 +135,8 @@ class ReviewTests(unittest.TestCase):
         got = self.missed([porto, gil, later], both)
         self.assertEqual((got['status'], got['alert'], ph.alerts({'missed_matches': got})), ('OK', False, []))
 
-    def test_after_36_hours_it_stays_listed_without_another_email(self):
-        kick = CLOCK - timedelta(hours=37)
+    def test_an_older_one_stays_listed_without_another_email(self):
+        kick = CLOCK - timedelta(hours=49)  # no review that sends email is recorded here (tests/test_review_look_back.py)
         got = self.missed([('Gil Vicente', 'Sporting CP', kick, '2', 2)], ['another match'])
         self.assertEqual((got['status'], got['alert'], len(got['missed'])), (ph.MISSED, False, 1))
         got = self.missed([('Gil Vicente', 'Sporting CP', CLOCK - timedelta(days=8), '2', 2)], ['another match'])

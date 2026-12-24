@@ -1,8 +1,8 @@
 """The faults the season rehearsal found (evaluation/season_rehearsal/report.md), one test each.
 
-Every test says what should happen and fails today, so each is marked as an expected failure. `strict` makes the suite
-fail when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price,
-result and date is invented; nothing reads a real run, a holdout or the network.
+Every test says what should happen. A fault not fixed yet is marked as an expected failure. `strict` makes the suite fail
+when a fix lands and its mark is still here: the fix removes the mark in the same pull request. Every club, price, result
+and date is invented; nothing reads a real run, a holdout or the network.
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -280,7 +280,6 @@ def test_promoted_clubs_are_not_reported_as_misspelt():
     assert 'needs a reviewed entry' not in text
 
 
-@fault(6, 'a day without a forecast run is silent')
 def test_a_day_without_a_forecast_run_warns(tmp_path):
     """The run of 16 January never came. Saturday's matches were forecast on Friday, inside its three-day look-ahead, but
     the lists only take matches within 24 hours of a run, so none of them could be picked."""
@@ -308,10 +307,11 @@ def test_a_day_without_a_forecast_run_warns(tmp_path):
             csv.writer(handle).writerows([header, row])
     data = ph.current_health(root, review, raw_dir=root / 'raw')
     assert data['forecast_freshness']['status'] == 'OLDER_THAN_24_HOURS'  # known, and only in a file
-    assert ph.alerts({**data, 'missed_matches': ph.missed_matches(root, review)})
+    said = ph.alerts({**data, 'missed_matches': ph.missed_matches(root, review),
+                      'days_without_run': ph.days_without_run(root, review)})
+    assert len(said) == 1 and 'No forecast run on 16 Jan 2027' in said[0] and 'Northtown v Southport' in said[0]
 
 
-@fault(9, 'a warning can fall between two reviews')
 def test_a_warning_does_not_fall_between_two_reviews(tmp_path):
     """The backup feed priced a run at 12:40, after that day's review; the next review comes 26 hours later. Its look-back
     is a fixed 24 hours, so no review ever says so (the real reviews were up to 47 hours apart in December 2026)."""
