@@ -135,7 +135,7 @@ class WorkflowTests(unittest.TestCase):
                 blank = {name: '' for name in (*odds_api_usage.SLOTS, 'FOOTBALL_DATA_API_KEY')}
                 with mock.patch.dict(os.environ, {**blank, **keys, 'GITHUB_OUTPUT': str(output),
                                                   'GITHUB_STEP_SUMMARY': str(summary)}):
-                    exec(compile(script, 'credentials', 'exec'), {})
+                    exec(compile(script, '<credentials>', 'exec'), {})
                 self.assertEqual(output.read_text().splitlines(), expected)
                 self.assertEqual('SETUP REQUIRED' in summary.read_text(), expected[0] == 'ready=false')
                 self.assertNotIn('invented', output.read_text() + summary.read_text())
