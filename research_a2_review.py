@@ -59,8 +59,11 @@ def _clean(records):
 def _graded(runs, archive, observations, records, clock) -> pd.DataFrame:
     import performance_tracking as pt
     import price_edge_tracking as pet
-    rows = pt.frozen_rows(runs, 'shortlist', latest=True)
-    frame = pet.grade(pet.bind_event_ids(rows, archive), observations, records, clock)
+    import pick_matches
+    matches = pick_matches.PickMatches(records, clock)
+    rows = pick_matches.latest(pt.frozen_rows(runs, 'shortlist', all_runs=True), matches,
+                               group=pick_matches.market_group)
+    frame = pet.grade(pet.bind_event_ids(rows, archive), observations, records, clock, matches)
     if frame.empty:
         return frame
     frame = frame[pd.to_numeric(frame.unit_profit, errors='coerce').notna()].copy()

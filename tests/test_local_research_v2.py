@@ -93,7 +93,8 @@ class LocalResearchSelectionTests(OfflineQuotePolicyTestCase):
     def test_dc12_is_not_silently_skipped_by_forward_tracking(self):
         import price_edge_tracking as tracking
         from test_price_edge_tracking import pick, observation, KICK, CLOCK, CAPTURED
-        row = pick(market='Double Chance 12', price=1.7, snapshot_captured_utc=CAPTURED, per_stake_cost=.02)
+        row = pick(market='Double Chance 12', price=1.7, snapshot_captured_utc=CAPTURED,
+                   snapshot_generated_utc=CAPTURED, per_stake_cost=.02)
         obs = observation(quotes=[{'bookmaker': 'pinnacle', 'selection': key, 'fair_probability': p}
                                  for key, p in [('home', .4), ('draw', .3), ('away', .3)]])
         final = {'league_code': 'PL', 'kickoff_utc': KICK.isoformat(), 'home_team': row['home_team'],

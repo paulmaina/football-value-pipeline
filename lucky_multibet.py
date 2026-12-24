@@ -3,10 +3,11 @@ only: each lucky-picks-v7 set's frozen picks taken as one multibet, beside the s
 
 A leg multiplies the stake as the bookmaker would settle it at the recorded Pinnacle price o: won o, half won
 (1 + o) / 2, refunded 1, half lost 0.5, lost 0. So a lost leg loses the multibet and a half-lost one halves it. A set
-is settled when every leg is graded. A leg flagged as postponed that still has no verified result a day after its
-kickoff counts as refunded. A set with a pick archived too late to prove it was made before kickoff is never settled
-here, and neither is a set another set replaced before its lock (lucky_sets.frozen; only ever the runs before the
-20 Dec 2026 fix): neither was the set as it stood at its lock. Each set is graded on its own legs, so two sets that
+is settled when every leg is graded. A leg whose match kicked off more than 12 hours after its listed time counts as
+refunded whatever the result (Pinnacle's rule: pick_matches), and so does a leg flagged as postponed that still has no
+verified result a day after its kickoff. A set with a pick archived too late to prove it was made before kickoff is
+never settled here, and neither is a set another set replaced before its lock (lucky_sets.frozen; only ever the runs
+before the 20 Dec 2026 fix): neither was the set as it stood at its lock. Each set is graded on its own legs, so two sets that
 took the same match each settle it (price_edge_tracking.frozen_lucky). Nothing reads any of it to decide. Standard
 library only.
 
@@ -19,6 +20,8 @@ from __future__ import annotations
 from datetime import datetime, timedelta, timezone
 import math
 from typing import Any, Dict, List, Mapping, Optional, Sequence
+
+from pick_matches import MOVED_COLUMN
 
 KEY = 'lucky_multibet'
 SHARES = {'WON': (0.0, 1.0), 'HALF_WON': (0.5, 0.5), 'REFUNDED': (1.0, 0.0), 'HALF_LOST': (0.5, 0.0),
@@ -64,7 +67,10 @@ def multiplier(status: str, price: float) -> float:
 
 
 def _status(row: Mapping, clock: datetime) -> Optional[str]:
-    """The leg's settled status, a postponed match without a result counted as refunded; None while it is open."""
+    """The leg's settled status; None while it is open. A match that kicked off more than 12 hours late is refunded
+    whatever its result (pick_matches), and so is a postponed one without a result."""
+    if isinstance(row.get(MOVED_COLUMN), str):
+        return 'REFUNDED'
     status, kickoff = str(row.get('result_status') or ''), _utc(row.get('kickoff_utc'))
     if status in SHARES and _number(row.get('unit_profit')) is not None:
         return status
@@ -142,7 +148,9 @@ def bets(rows: Sequence[Mapping], clock: datetime) -> List[dict]:
                  'run_generated_utc': _plain(legs[0].get('snapshot_generated_utc')),
                  'first_kickoff_utc': min(str(r.get('kickoff_utc')) for r in legs),
                  'graded_legs': sum(s is not None for s in statuses), 'no_loss': None, 'combined_odds': None,
-                 'return': None, 'picks': [{k: _plain(r.get(k)) for k in BET_PICK_FIELDS} for r in legs]}
+                 'return': None, 'picks': [{**{k: _plain(r.get(k)) for k in BET_PICK_FIELDS},
+                                            **({'result_status': s} if s == 'REFUNDED' else {})}
+                                           for r, s in zip(legs, statuses)]}
         if state == SETTLED:
             entry.update(no_loss=all(s in NO_LOSS for s in statuses),
                          combined_odds=math.prod(1.0 if s == 'REFUNDED' else p for s, p in zip(statuses, prices)),
