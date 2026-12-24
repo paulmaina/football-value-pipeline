@@ -1,9 +1,13 @@
 from offline_test_case import OfflineQuotePolicyTestCase
+import contextlib
+import io
 import json
+import os
 import subprocess
 import tempfile
 import unittest
-from datetime import datetime, timezone
+import urllib.error
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -78,17 +82,34 @@ class RefreshTests(OfflineQuotePolicyTestCase):
             self.assertEqual(json.loads((repo/refresh.STATUS).read_text())['files'][0]['latest_completed_date'],'2026-10-12')
             self.assertEqual(refresh.apply_batch(repo,[new],CLOCK)[0]['download_status'],'unchanged')
 
-    def test_batch_regression_leaves_every_file_untouched(self):
+    def test_a_file_that_drops_or_moves_a_finished_match_stays_out_and_the_others_are_saved(self):
         with tempfile.TemporaryDirectory() as tmp:
             repo=Path(tmp)
             old=item(csv_data('E0,10/10/2026,C,D,1,0\nE0,11/10/2026,A,B,2,1\n'))
             refresh.apply_batch(repo,[old],CLOCK)
-            before={str(p.relative_to(repo)):p.read_bytes() for p in repo.rglob('*') if p.is_file()}
-            valid=item(csv_data()); valid['path']='.football_cache/new.csv'
-            with self.assertRaises(ValueError):
-                refresh.apply_batch(repo,[valid,item(csv_data())],CLOCK)
-            after={str(p.relative_to(repo)):p.read_bytes() for p in repo.rglob('*') if p.is_file()}
-            self.assertEqual(before,after)
+            entry=json.loads((repo/refresh.STATUS).read_text())['files'][0]
+            valid={**item(csv_data()),'league':'New','path':'.football_cache/new.csv'}
+            for bad in (csv_data(),csv_data('E0,09/10/2026,C,D,1,0\nE0,11/10/2026,A,B,2,1\n')):
+                (repo/valid['path']).unlink(missing_ok=True)
+                refused=[]
+                entries=refresh.apply_batch(repo,[item(bad),valid],CLOCK+timedelta(days=1),refused)
+                self.assertEqual([x['league'] for x in entries],['New'])
+                (failure,)=refused
+                self.assertEqual((failure['league'],failure['missing']),('EPL',False))
+                self.assertIn('Refusing removed completed fixtures in .football_cache/2627_E0.csv: 2026-10-10 C v D',failure['error'])
+                self.assertEqual((repo/old['path']).read_bytes(),old['content'])
+                self.assertEqual((repo/valid['path']).read_bytes(),valid['content'])
+                files=json.loads((repo/refresh.STATUS).read_text())['files']
+                self.assertEqual([x for x in files if x['path']==old['path']],[entry])
+            # Without a list for the refusals it says so, once the others are saved.
+            (repo/valid['path']).unlink()
+            with self.assertRaisesRegex(ValueError,'Refusing'):
+                refresh.apply_batch(repo,[item(csv_data()),valid],CLOCK)
+            self.assertTrue((repo/valid['path']).exists())
+            # Nothing good, nothing written.
+            before=(repo/refresh.STATUS).read_bytes()
+            self.assertEqual(refresh.apply_batch(repo,[item(csv_data())],CLOCK+timedelta(days=2),[]),[])
+            self.assertEqual((repo/refresh.STATUS).read_bytes(),before)
 
     def test_publish_retries_concurrent_commit_and_preserves_remote_files(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,6 +142,153 @@ class RefreshTests(OfflineQuotePolicyTestCase):
             # Assert preserved data independently of that representation.
             self.assertEqual((other/'.football_cache/2627_E0.csv').read_bytes().replace(b'\r\n',b'\n'),csv_data())
             self.assertTrue(raced)
+
+
+AUGUST = datetime(2027,8,14,18,30,tzinfo=timezone.utc)   # England's first match of 2027/28, invented
+
+
+class SeasonStartTests(OfflineQuotePolicyTestCase):
+    """A new season's file is missing at the site until the league has played (Paul, 24 Dec 2026). The nine leagues' files,
+    the fixture lists and the git remote are invented."""
+
+    def setUp(self):
+        folder=tempfile.TemporaryDirectory(); self.addCleanup(folder.cleanup)
+        self.root=Path(folder.name); self.repo=self.root/'repo'; self.remote=self.root/'remote.git'
+        run=lambda *a: subprocess.run(['git',*map(str,a)],check=True,capture_output=True)
+        run('init','--bare','-b','main',self.remote); run('clone',self.remote,self.repo)
+        for k,v in (('user.name','Test'),('user.email','test@example.test'),('core.autocrlf','false')):
+            run('-C',self.repo,'config',k,v)
+        run('-C',self.repo,'checkout','-B','main')
+        (self.repo/'README.md').write_text('invented')
+        self.lists=self.repo/refresh.FOTMOB_LISTS; self.lists.mkdir(parents=True)
+        self.stored('EPL',AUGUST)
+        self.commit()
+        self.answers={}     # division -> an exception or a file's bytes, instead of a good file
+
+    def commit(self):
+        for args in (('add','.'),('commit','-m','Invented'),('push','origin','main')):
+            subprocess.run(['git','-C',str(self.repo),*args],check=True,capture_output=True)
+
+    def stored(self,league,*kickoffs,**extra):
+        (self.lists/f'league_{league}_2027-2028.json').write_text(json.dumps({'fixture_list':[
+            {'kickoff_utc':k.strftime('%Y-%m-%dT%H:%M:%SZ'),'postponed':False,'cancelled':False,**extra} for k in kickoffs]}))
+
+    def download(self,url):
+        division=url.split('/')[-1][:-4]
+        answer=self.answers.get(division,csv_data(f'{division},01/08/2027,A,B,1,0\n'))
+        if isinstance(answer,Exception): raise answer
+        return answer
+
+    def run_job(self,clock,*args):
+        """(whether the run is red, the run page, the log)."""
+        page,log=self.root/'page.md',io.StringIO(); page.unlink(missing_ok=True)
+        environment={'GITHUB_STEP_SUMMARY':str(page),'GITHUB_ACTIONS':'true'}
+        def fetch(*a,**k): return self.fetch(*a,**{**k,'downloader':self.download})
+        self.fetch=refresh.fetch_batch
+        with patch.object(refresh,'datetime',type('Clock',(datetime,),{'now':classmethod(lambda cls,tz=None:clock)})), \
+                patch.object(refresh,'fetch_batch',fetch), patch.dict(os.environ,environment), contextlib.redirect_stdout(log):
+            try: refresh.main(['--repo',str(self.repo),'--method','football-data.co.uk','--publish',*args]); red=False
+            except RuntimeError as exc: red=str(exc)
+        return red,page.read_text(encoding='utf-8'),log.getvalue()
+
+    def saved(self):
+        out=subprocess.run(['git','-C',str(self.remote),'ls-tree','-r','--name-only','main'],check=True,capture_output=True,text=True)
+        return {line.split('_')[-1][:-4] for line in out.stdout.split() if '/2728_' in line}
+
+    def test_before_the_first_match_the_file_may_be_missing_and_the_run_stays_green(self):
+        everyone=set(refresh.DIVISIONS.values())
+        for answer in (refresh.NotPublished('No such file yet (HTTP 404): x'),csv_data(''),csv_data('E0,14/08/2027,A,B,,\n')):
+            self.answers={'E0':answer}
+            red,page,log=self.run_job(AUGUST-timedelta(hours=1))
+            self.assertIs(red,False)
+            self.assertIn('- EPL 2027: its first match is on 14 Aug 2027',page)
+            self.assertNotIn('Not saved',page); self.assertNotIn('::error',log)
+            self.assertEqual(self.saved(),everyone-{'E0'})
+
+    def test_after_the_first_match_a_missing_file_is_reported_and_the_others_are_saved(self):
+        self.answers={'E0':refresh.NotPublished('No such file yet (HTTP 404): x')}
+        self.assertIs(self.run_job(AUGUST+timedelta(hours=2))[0],False)     # the match is still being played
+        red,page,log=self.run_job(AUGUST+timedelta(hours=3))
+        self.assertEqual(red,'results file not saved for EPL 2027')
+        self.assertIn('- EPL 2027: No such file yet (HTTP 404): x. Its first match was on 14 Aug 2027',page)
+        self.assertIn('::error title=League results file not saved::EPL 2027: No such file yet',log)
+        self.assertEqual(self.saved(),set(refresh.DIVISIONS.values())-{'E0'})
+        self.assertIn('| LaLiga | 2027 | 1 |',page)
+        self.answers={}
+        self.assertIs(self.run_job(AUGUST+timedelta(days=1))[0],False)
+        self.assertEqual(self.saved(),set(refresh.DIVISIONS.values()))
+
+    def test_before_the_season_every_file_is_missing_and_nothing_is_written(self):
+        for league in refresh.DIVISIONS: self.stored(league,AUGUST)
+        self.answers={d:refresh.NotPublished('No such file yet (HTTP 404): x') for d in refresh.DIVISIONS.values()}
+        head=refresh.git(self.repo,'rev-parse','origin/main').stdout
+        red,page,_=self.run_job(datetime(2027,7,2,tzinfo=timezone.utc))
+        self.assertEqual((red,page.count('its first match is on')),(False,9))
+        refresh.git(self.repo,'fetch','origin','main')
+        self.assertEqual(refresh.git(self.repo,'rev-parse','origin/main').stdout,head)
+
+    def test_any_other_fault_is_reported_before_the_first_match_too(self):
+        self.answers={'E0':RuntimeError('Download failed: timed out'),'SP1':b'<html>failure</html>'}
+        red,page,_=self.run_job(AUGUST-timedelta(days=3))
+        self.assertEqual(red,'results file not saved for EPL 2027, LaLiga 2027')
+        self.assertIn('- EPL 2027: RuntimeError: Download failed: timed out',page)
+        self.assertIn('- LaLiga 2027: ValueError: Missing required CSV columns',page)
+        self.assertEqual(len(self.saved()),7)
+
+    def test_a_corrected_date_holds_back_its_own_league_only(self):
+        self.run_job(AUGUST)
+        self.answers={'E0':csv_data('E0,02/08/2027,A,B,1,0\n'),'SP1':csv_data('SP1,01/08/2027,A,B,1,0\nSP1,14/08/2027,C,D,2,2\n')}
+        red,page,_=self.run_job(AUGUST+timedelta(days=1))
+        self.assertEqual(red,'results file not saved for EPL 2027')
+        self.assertIn('Refusing removed completed fixtures in',page)
+        show=lambda d: subprocess.run(['git','-C',str(self.remote),'show',f'main:.football_cache/2728_{d}.csv'],check=True,
+                                      capture_output=True).stdout
+        self.assertIn(b'01/08/2027',show('E0')); self.assertIn(b'14/08/2027',show('SP1'))
+
+    def test_a_missing_file_of_a_past_season_is_reported(self):
+        self.answers={}
+        good=self.download
+        self.download=lambda url: (_ for _ in ()).throw(refresh.NotPublished('gone')) if '/2627/E0' in url else (
+            good(url) if '/2728/' in url else good(url).replace(b'2027',b'2026'))
+        red,page,_=self.run_job(AUGUST-timedelta(days=1),'--seasons-back','2')
+        self.assertEqual(red,'results file not saved for EPL 2026')
+        self.assertIn('- EPL 2026: gone',page)
+
+    def test_when_the_first_match_is(self):
+        first=lambda: refresh.first_match(self.repo,'EPL',2027)[0]
+        self.stored('EPL',AUGUST+timedelta(days=7),AUGUST)
+        self.assertEqual(first(),AUGUST)
+        # A postponed opener is not the first match, and without a list last season's first day counts, a year on.
+        for write in (lambda: self.stored('EPL',AUGUST,postponed=True),lambda: self.stored('EPL'),
+                      lambda: (self.lists/'league_EPL_2027-2028.json').write_text('broken'),
+                      lambda: (self.lists/'league_EPL_2027-2028.json').unlink()):
+            write()
+            (self.repo/refresh.CACHE).mkdir(exist_ok=True)
+            past=self.repo/refresh.CACHE/'2627_E0.csv'
+            past.write_bytes(csv_data('E0,29/08/2026,C,D,1,1\nE0,21/08/2026,A,B,2,1\n'))
+            self.assertEqual(first(),datetime(2027,8,20,tzinfo=timezone.utc))
+            past.unlink()
+            self.assertIsNone(first())
+        missing={'league':'EPL','division':'E0','year':2027,'missing':True,'error':'No such file yet'}
+        self.assertEqual(refresh.explained(self.repo,missing,AUGUST-timedelta(days=30)),(False,'EPL 2027: No such file yet'))
+
+    def test_the_stored_lists_give_this_season_s_first_match_days(self):
+        """For all nine leagues FotMob's list and football-data.co.uk's file agree on it, to the day."""
+        root=Path(refresh.__file__).parent
+        for league,division in refresh.DIVISIONS.items():
+            start,source=refresh.first_match(root,league,2026)
+            content=(root/refresh.CACHE/f'2627_{division}.csv').read_bytes()
+            days=[day for day,_,_ in refresh.inspect_csv(content,division,2026,datetime.now(timezone.utc))]
+            self.assertEqual((start.date().isoformat(),source),(min(days),"FotMob's stored fixture list"),league)
+
+    def test_only_a_missing_file_counts_as_missing(self):
+        answer=lambda code: patch('urllib.request.urlopen',side_effect=urllib.error.HTTPError('u',code,'x',None,None))
+        with patch('time.sleep') as slept:
+            for code in (404,300,410):
+                with answer(code) as asked,self.assertRaises(refresh.NotPublished): refresh.download('http://invented.test')
+                self.assertEqual(asked.call_count,1)
+            with answer(503) as asked,self.assertRaisesRegex(RuntimeError,'Download failed'): refresh.download('http://invented.test')
+            self.assertEqual((asked.call_count,slept.call_count),(3,2))
 
 
 if __name__=='__main__':

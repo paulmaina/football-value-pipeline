@@ -2,8 +2,15 @@
 
 Covers every registry league refreshed from football-data.co.uk CSVs or the
 reconciled Europa snapshot. No API keys, odds calls, model fitting, or forecast
-edits. Validate the complete batch before replacing any file. Publishing
-retries from latest main, never rebases generated data or force-pushes.
+edits. Publishing retries from latest main, never rebases generated data or
+force-pushes.
+
+Each league's file is saved on its own (Paul, 24 Dec 2026; docs/plan.md
+Decisions, "Each league's results file is saved on its own"): a file that is
+missing, malformed or refused keeps its old copy and never holds back the others.
+The run ends red for it after saving them, so GitHub emails it, but for one case:
+a new season's file that is missing before the league's first match (waiting) is
+normal, and only the run page says so.
 """
 from __future__ import annotations
 
@@ -16,9 +23,10 @@ import os
 import subprocess
 import tempfile
 import time
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import league_registry
@@ -29,6 +37,18 @@ METHODS = (FOOTBALL_DATA_UK, EUROPA_RECONCILED)
 CACHE = Path('.football_cache')
 STATUS = Path('docs/training_refresh_status.json')
 URL = 'https://www.football-data.co.uk/mmz4281/{season}/{division}.csv'
+FOTMOB_LISTS = Path('fotmob_collector')/'data'/'checkpoints'
+MISSING_CODES = (300, 404, 410)     # what the site answers for a file it does not have
+MATCH_LENGTH = timedelta(hours=3)   # after its first kickoff a league has a result to publish
+A_YEAR = timedelta(days=364)        # the same weekday next year
+
+
+class NotPublished(RuntimeError):
+    """The site has no such file yet."""
+
+
+class NoResults(ValueError):
+    """The file has no finished match yet."""
 
 
 def season_start(clock):
@@ -84,7 +104,7 @@ def inspect_csv(content, division, year, clock):
             raise ValueError('Duplicate completed fixture')
         matches[key] = (int(hg), int(ag))
     if not matches:
-        raise ValueError('No completed matches in source')
+        raise NoResults('No completed matches in source')
     return matches
 
 
@@ -101,14 +121,24 @@ def download(url):
                 raise ValueError('Source response exceeds size limit')
             return data
         except Exception as exc:
+            if isinstance(exc, urllib.error.HTTPError) and exc.code in MISSING_CODES:
+                raise NotPublished(f'No such file yet (HTTP {exc.code}): {url}') from exc
             last = exc
             if attempt < 2:
                 time.sleep(1 + attempt)
     raise RuntimeError(f'Download failed for {url}: {last}')
 
 
-def fetch_batch(clock, seasons_back=1, downloader=download, *, full_history=False):
-    """Current seasons, or each league's registry history window when full_history."""
+def problem(league, division, year, exc):
+    """One file that was not saved, and why. `missing`: there is no such file, or no result in it."""
+    missing = isinstance(exc, (NotPublished, NoResults))
+    return {'league': league, 'division': division, 'year': year, 'missing': missing,
+            'error': str(exc) if missing else f'{type(exc).__name__}: {exc}'}
+
+
+def fetch_batch(clock, seasons_back=1, downloader=download, *, full_history=False, failures=None):
+    """Current seasons, or each league's registry history window when full_history. A file that can't be used is left out
+    and added to `failures` (problem()). Without that list, only a batch with no file at all raises."""
     if not 1 <= seasons_back <= 10:
         raise ValueError('seasons_back must be between 1 and 10')
     tasks = [(league, div, year) for league, div in DIVISIONS.items()
@@ -125,23 +155,44 @@ def fetch_batch(clock, seasons_back=1, downloader=download, *, full_history=Fals
                 'path': str(CACHE / f'{season}_{division}.csv'), 'source_url': url,
                 'content': data, 'matches': matches}
 
+    def attempt(task):
+        try:
+            return fetch(task), None
+        except Exception as exc:
+            return None, problem(*task, exc)
+
     # Small bounded pool; independent public CSVs only, no paid API requests.
     with ThreadPoolExecutor(max_workers=3) as pool:
-        return list(pool.map(fetch, tasks))
+        found = list(pool.map(attempt, tasks))
+    batch, failed = [item for item, _ in found if item], [why for _, why in found if why]
+    if failures is not None:
+        failures += failed
+    elif not batch:
+        raise RuntimeError('No file could be downloaded: '+failed[0]['error'])
+    return batch
 
 
-def apply_batch(repo, batch, clock):
-    """Validate against current files before writing any cache file or status."""
-    changes, entries = [], []
+def apply_batch(repo, batch, clock, refused=None):
+    """Validate each file against the current one, then write the good ones and the status. A file that drops a finished
+    match, or gives one another date or club, is refused: the old one stays, and it is added to `refused` (problem()), or
+    raised after the others are written when there is no such list. Returns the entries of the files that were good."""
+    changes, entries, bad = [], [], []
     for item in batch:
         path = repo / item['path']
         previous = path.read_bytes() if path.exists() else None
         new_matches = item['matches']
         old_matches = {}
         if previous is not None:
-            old_matches = inspect_csv(previous, item['division'], item['year'], clock)
-            if not set(old_matches).issubset(new_matches):
-                raise ValueError(f"Refusing removed completed fixtures in {item['path']}")
+            try:
+                old_matches = inspect_csv(previous, item['division'], item['year'], clock)
+                gone = sorted(set(old_matches)-set(new_matches))
+                if gone:
+                    raise ValueError(f"Refusing removed completed fixtures in {item['path']}: "
+                                     + '; '.join(f'{day} {home} v {away}' for day, home, away in gone[:3])
+                                     + (f' and {len(gone)-3} more' if len(gone) > 3 else ''))
+            except ValueError as exc:
+                bad.append({**problem(item['league'], item['division'], item['year'], exc), 'missing': False})
+                continue
         latest = max(key[0] for key in new_matches)
         try:
             source_text = item['content'].decode('utf-8-sig')
@@ -163,6 +214,16 @@ def apply_batch(repo, batch, clock):
             'note': 'A successful download does not establish source completeness.'})
         if previous != item['content']:
             changes.append((path,item['content']))
+    if refused is not None:
+        refused += bad
+    if entries:
+        write_batch(repo, changes, entries, clock)
+    if bad and refused is None:
+        raise ValueError('; '.join(x['error'] for x in bad))
+    return entries
+
+
+def write_batch(repo, changes, entries, clock):
     status_path = repo / STATUS
     previous_status = json.loads(status_path.read_text()) if status_path.exists() else {}
     indexed = {x['path']:x for x in previous_status.get('files',[])}
@@ -185,7 +246,56 @@ def apply_batch(repo, batch, clock):
         print(f"{entry['league']} {entry['year']}: {entry['download_status']}; "
               f"{entry['completed_matches']} matches; latest {entry['latest_completed_date']}; "
               f"added {entry['added_matches']}")
-    return entries
+
+
+def first_match(repo, league, year):
+    """(when the league's first match of the season kicks off, where that is known from), without a request: the FotMob
+    collector's stored fixture list; before it has one, the first match day of last season and a year."""
+    try:
+        fixtures = json.loads((Path(repo)/FOTMOB_LISTS/f'league_{league}_{year}-{year+1}.json').read_text(encoding='utf-8'))
+        kickoffs = [datetime.fromisoformat(f['kickoff_utc'].replace('Z','+00:00')) for f in fixtures['fixture_list']
+                    if not f.get('postponed') and not f.get('cancelled')]
+        return min(kickoffs), "FotMob's stored fixture list"
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    try:
+        division = DIVISIONS[league]
+        content = (Path(repo)/CACHE/f'{season_code(year-1)}_{division}.csv').read_bytes()
+        first = min(day for day, _, _ in inspect_csv(content, division, year-1, datetime(year, 7, 1, tzinfo=timezone.utc)))
+        return (datetime.combine(date.fromisoformat(first), datetime.min.time(), timezone.utc)+A_YEAR,
+                'the first match day of last season, a year on')
+    except (OSError, ValueError):
+        return None, 'nothing stored'
+
+
+def explained(repo, failure, clock):
+    """(whether it is normal that the file is missing, the line for it). Normal: the league has not played a match of the
+    new season. Not normal when nothing stored says when the season starts."""
+    name = f"{failure['league']} {failure['year']}"
+    start, source = (first_match(repo, failure['league'], failure['year'])
+                     if failure['missing'] and failure['year'] == season_start(clock) else (None, None))
+    if start is None:
+        return False, f"{name}: {failure['error']}"
+    if clock < start+MATCH_LENGTH:
+        return True, f'{name}: its first match is on {start:%d %b %Y} ({source})'
+    return False, f"{name}: {failure['error']}. Its first match was on {start:%d %b %Y} ({source})"
+
+
+def league_report(repo, entries, failed, clock):
+    """(the run page's text, a line for each file to report)."""
+    lines = ['## Domestic training refresh','','Successful download is not proof of current results.','']
+    if entries:
+        lines += ['| League | Season start | Matches | Latest result | Download |','|---|---:|---:|---|---|']
+        lines += [f"| {x['league']} | {x['year']} | {x['completed_matches']} | {x['latest_completed_date']} | {x['download_status']} |"
+                  for x in entries]+['']
+    found = [explained(repo, failure, clock) for failure in failed]
+    normal, wrong = ([line for early, line in found if early is which] for which in (True, False))
+    if normal:
+        lines += ['No results file yet, which is normal before the first match (nothing to do):','',*(f'- {line}' for line in normal),'']
+    if wrong:
+        lines += ['**Not saved. The last saved file, if there is one, stays, and the other leagues are saved:**','',
+                  *(f'- {line}' for line in wrong),'']
+    return '\n'.join(lines), wrong
 
 
 def git(repo, *args, check=True):
@@ -193,9 +303,16 @@ def git(repo, *args, check=True):
                           stdout=subprocess.PIPE,stderr=subprocess.PIPE)
 
 
-def publish(repo, batch, clock, attempts=3):
-    """Reapply validated downloads on latest main; no force-push or rebase."""
+def publish(repo, batch, clock, attempts=3, refused=None):
+    """Reapply validated downloads on latest main; no force-push or rebase. Files refused there (apply_batch) are added to
+    `refused`, or raised once the others are on main when there is no such list."""
     repo = repo.resolve()
+    def done(entries, bad):
+        if refused is not None:
+            refused.extend(bad)
+        elif bad:
+            raise ValueError('; '.join(x['error'] for x in bad))
+        return entries
     with tempfile.TemporaryDirectory(prefix='training-publish-') as temporary:
         for attempt in range(attempts):
             git(repo,'fetch','origin','main')
@@ -203,17 +320,20 @@ def publish(repo, batch, clock, attempts=3):
             work = Path(temporary)/f'work-{attempt}'
             git(repo,'worktree','add','--detach',str(work),base)
             try:
-                entries = apply_batch(work,batch,clock)
-                git(work,'add','--',str(STATUS),*[x['path'] for x in batch])
+                bad = []
+                entries = apply_batch(work,batch,clock,bad)
+                if not entries:
+                    return done(entries,bad)
+                git(work,'add','--',str(STATUS),*[x['path'] for x in entries])
                 if git(work,'diff','--cached','--quiet',check=False).returncode == 0:
-                    return entries
+                    return done(entries,bad)
                 git(work,'-c','user.name=github-actions[bot]','-c',
                     'user.email=41898282+github-actions[bot]@users.noreply.github.com',
                     'commit','-m','Refresh validated domestic training data [skip ci]')
                 result = git(work,'push','origin','HEAD:refs/heads/main',check=False)
                 if result.returncode == 0:
                     print('Published training refresh to main.')
-                    return entries
+                    return done(entries,bad)
                 git(repo,'fetch','origin','main')
                 if git(repo,'rev-parse','FETCH_HEAD').stdout.strip() == base:
                     raise RuntimeError('Training refresh push failed: '+result.stderr)
@@ -290,18 +410,25 @@ def main(argv=None):
     methods = [m for m in METHODS if m in (args.method or METHODS) and league_registry.keys(m)]
     summary = os.getenv('GITHUB_STEP_SUMMARY')
     failures = []
-    # Methods publish independently: a failed Europa reconciliation never blocks
-    # domestic data, and the job still fails visibly afterwards.
+    # Methods publish independently, and so does each league's file: a failure never
+    # blocks the rest, and the job still fails visibly afterwards.
     if FOOTBALL_DATA_UK in methods:
         try:
-            batch = fetch_batch(clock,args.seasons_back,full_history=args.full_history)
-            entries = publish(args.repo,batch,clock) if args.publish else apply_batch(args.repo,batch,clock)
+            failed = []
+            batch = fetch_batch(clock,args.seasons_back,full_history=args.full_history,failures=failed)
+            entries = (publish(args.repo,batch,clock,refused=failed) if args.publish else
+                       apply_batch(args.repo,batch,clock,failed))
+            text, wrong = league_report(args.repo,entries,failed,clock)
             if summary:
                 with open(summary,'a',encoding='utf-8') as handle:
-                    handle.write('## Domestic training refresh\n\nSuccessful download is not proof of current results.\n\n')
-                    handle.write('| League | Season start | Matches | Latest result | Download |\n|---|---:|---:|---|---|\n')
-                    for x in entries:
-                        handle.write(f"| {x['league']} | {x['year']} | {x['completed_matches']} | {x['latest_completed_date']} | {x['download_status']} |\n")
+                    handle.write(text+'\n')
+            else:
+                print(text)
+            for line in wrong:
+                print(('::error title=League results file not saved::' if os.getenv('GITHUB_ACTIONS') else 'Not saved: ')+line)
+            if wrong:
+                failures.append((FOOTBALL_DATA_UK, RuntimeError('results file not saved for '+', '.join(
+                    line.split(':')[0] for line in wrong))))
         except Exception as exc:
             failures.append((FOOTBALL_DATA_UK, exc))
     if EUROPA_RECONCILED in methods:
