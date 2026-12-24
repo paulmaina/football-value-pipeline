@@ -18,7 +18,9 @@ For scored fixtures the report reruns the run's own code path on the same row
 (price_edge_shortlist.pinnacle_quotes -> market_fit -> corrected_context, at the
 run's evaluation time, with the run's model version), so:
   * P(draw) and P(one-goal win) are read from the corrected scoreline matrix;
-  * the Pinnacle quotes shown are exactly the ones that fed the fit;
+  * the Pinnacle quotes shown are exactly the ones that fed the fit: a match without a usable over/under 2.5 price is
+    fitted on Pinnacle's main goals line when the run had that fallback on (price_edge_shortlist.fallback_totals, since
+    30 Nov 2026), and that line is shown instead;
   * the recomputed corrected P(2+) must equal the monitoring record's value,
     otherwise the fixture is marked MISMATCH and no figures are shown.
 
@@ -49,8 +51,10 @@ KEYS = ['league', 'home_team', 'away_team']
 MATCH_TOLERANCE = 1e-9
 QUOTES = ['pinnacle_home_odds', 'pinnacle_draw_odds', 'pinnacle_away_odds', 'pinnacle_over_2_5_odds',
           'pinnacle_under_2_5_odds', 'pinnacle_ah_main_line', 'pinnacle_ah_home_odds', 'pinnacle_ah_away_odds']
+# Pinnacle's main goals line, only when it fed the fit in place of over/under 2.5.
+MAIN_TOTALS = ['pinnacle_main_totals_line', 'pinnacle_main_over_odds', 'pinnacle_main_under_odds']
 COLUMNS = ['kickoff_utc', 'fixture_id', 'league', 'home_team', 'away_team', 'status', 'exclusion_reason', 'fit',
-           *QUOTES,
+           *QUOTES, *MAIN_TOTALS,
            'p_narrow', 'p_draw', 'p_one_goal', 'p_two_plus', 'p_three_plus', 'p_narrow_uncorrected',
            'corrected_cagey_quintile', 'latest_input_quote_utc', 'quote_age_at_run_min',
            'quote_age_at_kickoff_min', 'out_of_domain', 'generated_at_utc', 'model_version', 'run_directory']
@@ -80,14 +84,14 @@ def _run_generated_at(run: Path, monitoring: Optional[pd.DataFrame]) -> Optional
     return None
 
 
-def _timing_rule(run: Path) -> Optional[str]:
-    """The run's recorded quote timing rule (None for runs that record none: skew-5min-v1)."""
-    import json
+def _summary(run: Path) -> Dict[str, object]:
+    """The run's recorded settings: its quote timing rule (none recorded: skew-5min-v1) and its totals-line fallback."""
     path = run / 'conservative_bet_summary.json'
     try:
-        return json.loads(path.read_text(encoding='utf-8')).get('quote_timing_rule') if path.exists() else None
+        found = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     except (OSError, ValueError):
-        return None
+        return {}
+    return found if isinstance(found, dict) else {}
 
 
 def _clean(value):
@@ -175,7 +179,8 @@ def recompute(row: Mapping, evaluated_at: str, model_version: str, cutoff: bool 
 
     `cutoff`: the run used observed-by-cutoff-v2, which excludes fits with inputs stamped after it. The fit uses
     the margin-removal method the model was fitted on (proportional for D; power for D_pow2, which prices domestic
-    fixtures since 17 Nov 2026 and is named in their monitoring rows). D_pow2 is rebuilt on its power fit B only,
+    fixtures since 17 Nov 2026 and is named in their monitoring rows). The run's totals-line fallback is the caller's scope
+    (build). D_pow2 is rebuilt on its power fit B only,
     as live priced it (price_edge_cagey_shortlist.cagey_basis): a fixture whose power grid fails its fit check was
     priced by D and its monitoring row names D's model."""
     import narrow_margin as nm
@@ -193,7 +198,8 @@ def recompute(row: Mapping, evaluated_at: str, model_version: str, cutoff: bool 
         return None
     margins, corrected, raw = context['margins'], context['probs'], context['uncorrected_probs']
     line = pin['main_line']
-    h2h, ou = pin['h2h'], pin['ou25']
+    main = v27.fallback_totals(pin, pd.Timestamp(evaluated_at), cutoff)  # the goals line that fed the fit, if not 2.5
+    h2h, ou = pin['h2h'], pin['ou25'] if main is None else (None, None)
     ah = pin['ah'].get(line) if line is not None else None
     return {'p_two_plus': float(context['score']),
             'p_three_plus': nm.margin_tail(margins, corrected, 3),
@@ -203,16 +209,23 @@ def recompute(row: Mapping, evaluated_at: str, model_version: str, cutoff: bool 
             'pinnacle_over_2_5_odds': ou[0], 'pinnacle_under_2_5_odds': ou[1],
             # The main AH line feeds fit B only; under fit A it is shown but not used.
             'pinnacle_ah_main_line': line, 'pinnacle_ah_home_odds': ah[0] if ah else None,
-            'pinnacle_ah_away_odds': ah[1] if ah else None}
+            'pinnacle_ah_away_odds': ah[1] if ah else None,
+            **dict(zip(MAIN_TOTALS, main[:3] if main else (None,) * 3))}
 
 
 def build(raw: Path) -> pd.DataFrame:
+    import price_edge_shortlist as v27
     from prediction_runs import resolve_raw
-    run = resolve_raw(Path(raw))  # once; both inputs come from this directory
+    run = resolve_raw(Path(raw))  # once; every input comes from this directory
+    summary = _summary(run)
+    with v27.totals_fallback_scope(v27.recorded_totals_fallback(summary)):  # the run's switch, for every fit rebuilt here
+        return _build(run, summary.get('quote_timing_rule') == 'observed-by-cutoff-v2')
+
+
+def _build(run: Path, cutoff: bool) -> pd.DataFrame:
     roster = _read_csv(run / PREDICTIONS)
     monitoring = _read_csv(run / MONITORING)
     generated = _run_generated_at(run, monitoring)
-    cutoff = _timing_rule(run) == 'observed-by-cutoff-v2'
     if roster is None or roster.empty or not set(KEYS) <= set(roster.columns):
         return pd.DataFrame(columns=COLUMNS)
     # Every forecast row is kept (no de-duplication by team pairing: the same pairing can recur on another date).
@@ -307,6 +320,12 @@ def _ah(row) -> str:
     return f"{float(row['pinnacle_ah_main_line']):+.2f} @ {_odds(row, QUOTES[6:])}{used}"
 
 
+def _totals(row) -> str:
+    if pd.isna(row['pinnacle_main_totals_line']):
+        return _odds(row, QUOTES[3:5])
+    return f"{float(row['pinnacle_main_totals_line']):g} goals: {_odds(row, MAIN_TOTALS[1:])}"
+
+
 def markdown(frame: pd.DataFrame) -> str:
     scored = frame[frame['p_narrow'].notna()]
     other = frame[frame['p_narrow'].isna()]
@@ -314,7 +333,8 @@ def markdown(frame: pd.DataFrame) -> str:
     lines = ['# Narrow-margin report', '',
              f"Run {generated.iloc[0] if len(generated) else 'unknown'}. Narrow = draw or one-goal win. "
              'P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. '
-             'Quotes are the Pinnacle prices that fed the fit. Uncertain probabilities, not predictions or '
+             'Quotes are the Pinnacle prices that fed the fit. A match without an over/under 2.5 price shows '
+             "Pinnacle's main goals line instead. Uncertain probabilities, not predictions or "
              'betting advice.', '',
              'Out of domain = competition not in the training data (eight domestic leagues); '
              'treat those figures as less certain.', '',
@@ -324,7 +344,7 @@ def markdown(frame: pd.DataFrame) -> str:
     for _, r in scored.iterrows():
         age = '' if pd.isna(r['quote_age_at_kickoff_min']) else f"{r['quote_age_at_kickoff_min'] / 60:.1f}"
         lines.append(f"| {r['kickoff_utc']} | {r['league']} | {r['home_team']} v {r['away_team']} "
-                     f"| {_odds(r, QUOTES[:3])} | {_odds(r, QUOTES[3:5])} | {_ah(r)} | {_pct(r['p_narrow'])} "
+                     f"| {_odds(r, QUOTES[:3])} | {_totals(r)} | {_ah(r)} | {_pct(r['p_narrow'])} "
                      f"| {_pct(r['p_draw'])} | {_pct(r['p_three_plus'])} | {r['corrected_cagey_quintile']} | {age} "
                      f"| {'yes' if r['out_of_domain'] else 'no'} |")
     if scored.empty:

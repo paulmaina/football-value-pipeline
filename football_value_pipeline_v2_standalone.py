@@ -602,6 +602,11 @@ class FootballDataUK:
         This is a last-resort current source. Unlike older versions, this method
         deliberately does NOT fall back to FixtureDownload because a stale or
         incorrect schedule is worse than returning no fixtures.
+
+        The file gives kickoffs in UK time for every league (24 Dec 2026: read
+        so, 1,432 of this season's 1,437 results have a FotMob kickoff at that
+        minute). A match without a time is left out: a forecast without a
+        kickoff would stop the run for every league.
         """
         now = now or datetime.now(timezone.utc)
 
@@ -641,12 +646,25 @@ class FootballDataUK:
             if df.empty:
                 return pd.DataFrame()
 
+            clock = df["Time"].astype(str).str.strip() if "Time" in df else pd.Series("", index=df.index)
+            local = pd.to_datetime(df["Date"].dt.strftime("%Y-%m-%d") + " " + clock, format="%Y-%m-%d %H:%M", errors="coerce")
+            kickoff = local.dt.tz_localize("Europe/London", ambiguous="NaT", nonexistent="NaT").dt.tz_convert("UTC")
+            if kickoff.isna().any():
+                left_out = df.loc[kickoff.isna()]
+                warnings.warn(
+                    f"[{league.key}] Football-Data.co.uk gives no kickoff time for "
+                    + "; ".join(f"{h} v {a}" for h, a in zip(left_out["HomeTeam"], left_out["AwayTeam"]))
+                    + ": left out", RuntimeWarning)
+                df, kickoff = df.loc[kickoff.notna()].copy(), kickoff.dropna()
+                if df.empty:
+                    return pd.DataFrame()
+
             df["fixture_source"] = "Football-Data.co.uk"
             df["fixture_id"] = [
                 f"fdco:{league.key}:{d.date()}:{canonical_team_key(h)}:{canonical_team_key(a)}"
                 for d, h, a in zip(df["Date"], df["HomeTeam"], df["AwayTeam"])
             ]
-            df["kickoff_utc"] = None
+            df["kickoff_utc"] = [when.isoformat() for when in kickoff]
             return df.sort_values(["Date", "HomeTeam"]).reset_index(drop=True)
 
         except Exception as exc:
@@ -4777,7 +4795,7 @@ def run_outcome(staging: Path, lookahead_days: int, client=None) -> Dict[str, ob
     except (OSError, ValueError):
         recorded = {}
     if recorded.get('matches_without_forecast'):
-        outcome['missing_match_warning'] = missing_match_warning(recorded['matches_without_forecast'])
+        outcome.update(missing_matches(recorded['matches_without_forecast']))
     import finals
     left_out = finals.note(recorded)
     if left_out:  # the finals no list takes: a line on the run page, no more
@@ -4847,15 +4865,98 @@ def run_faults(rows: Sequence[Mapping], status: str, router=None) -> Dict[str, s
     return out
 
 
-def missing_match_warning(dropped: Sequence[Mapping]) -> str:
-    """One line for the listed matches a run dropped because a team name has no training match (22 Dec 2026: every
-    Sporting league match had been dropped since 23 Nov, seen only in the league's diagnostics file)."""
-    matches = '; '.join(
-        f"{x.get('home_team')} v {x.get('away_team')} ({x.get('league')}, kickoff {x.get('kickoff_utc')}; name not "
-        f"recognised: {' and '.join(str(x.get(side + '_team')) for side in x.get('unresolved') or [])})"
-        for x in dropped)
-    return (f"MATCH WITHOUT A FORECAST: {matches}. The other forecasts are published. The name needs a reviewed entry "
-            "under its league in odds_provider_team_aliases.json, then a new forecast run before kickoff.")
+def awaits_first_result(match: Mapping, side: str, root: Path, now: datetime) -> Optional[pd.Timestamp]:
+    """The kickoff of its first league match when the club on this side is new to its league and has no result there yet, so
+    that no spelling of its name could be known; otherwise None. Only when the stored files show it: FotMob's list of this
+    season has the match (one of its clubs, within 36 hours), no list of an earlier season (2023/24 on) has the club, and
+    the league's results file ends before the club's first match. Anything else is an unknown name: a club that comes back
+    has results under its own spelling."""
+    from refresh_training_data import CACHE, DIVISIONS, FOTMOB_LISTS, inspect_csv, season_code, season_start
+    key = next((k for k, league in LEAGUES.items() if match.get('league') in (k, league.name)), None)
+    kickoff = pd.to_datetime(match.get('kickoff_utc'), utc=True, errors='coerce')
+    if key not in DIVISIONS or pd.isna(kickoff):
+        return None
+    year = season_start(kickoff)
+
+    def listed(season):
+        path = Path(root) / FOTMOB_LISTS / f'league_{key}_{season}-{season + 1}.json'
+        return [m for m in json.loads(path.read_text(encoding='utf-8'))['fixture_list']
+                if not m.get('postponed') and not m.get('cancelled')]
+
+    def same(one, other):
+        a, b = (set(canonical_team_key(str(name or '')).split()) for name in (one, other))
+        return bool(a and b) and (a <= b or b <= a)
+    try:
+        season, before = listed(year), listed(year - 1)
+        for path in (Path(root) / FOTMOB_LISTS).glob(f'league_{key}_*.json'):
+            earlier = int(path.stem.rsplit('_', 1)[1][:4])
+            before += listed(earlier) if earlier < year - 1 else []
+        found = [m for m in season if abs(pd.Timestamp(m['kickoff_utc']) - kickoff) <= timedelta(hours=36)
+                 and any(same(m[f'{s}_team'], match.get(f'{s}_team')) for s in ('home', 'away'))]
+        if len(found) != 1 or not before:
+            return None
+        club = found[0][f'{side}_team']
+        if any(club in (m['home_team'], m['away_team']) for m in before):
+            return None
+        first = min(pd.Timestamp(m['kickoff_utc']) for m in season if club in (m['home_team'], m['away_team']))
+        if first > now:
+            return first
+        results = Path(root) / CACHE / f'{season_code(year)}_{DIVISIONS[key]}.csv'
+        return first if not results.exists() or first.date().isoformat() > max(
+            day for day, _, _ in inspect_csv(results.read_bytes(), DIVISIONS[key], year, now)) else None
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def missing_matches(dropped: Sequence[Mapping], root: Optional[Path] = None, now: Optional[datetime] = None) -> Dict[str, object]:
+    """What a run says about the listed matches it dropped because a club has no training match (22 Dec 2026: every Sporting
+    league match had been dropped since 23 Nov, seen only in the league's diagnostics file).
+
+    `missing_match_warning` ends the run red and is emailed: a name that is not recognised, or a first result that is overdue
+    (three days after the club's first match, the allowance a new season's file has).
+    `no_result_note` is a line on the run page, no more (Paul, 24 Dec 2026): the only reason is a club new to its league with
+    no result there yet, so there is nothing to do.
+    `matches_without_forecast` goes into the usage log: the daily review judges by it (pipeline_health.missed_matches)."""
+    from refresh_training_data import FILE_DUE
+    root, now = root or Path(__file__).resolve().parent, now or datetime.now(timezone.utc)
+    record, red, line, unknown, clubs = [], [], [], False, {"waiting": [], "overdue": []}
+    for x in dropped:
+        waiting, overdue, names = {}, [], []
+        for side in x.get('unresolved') or []:
+            club, first = str(x.get(f'{side}_team')), awaits_first_result(x, side, root, now)
+            if first is None:
+                names.append(club)
+            elif now >= first + FILE_DUE:
+                overdue.append(club)
+            else:
+                waiting[club] = first.isoformat()
+        only_new = bool(waiting) and not names and not overdue
+        unknown |= bool(names) or not (waiting or overdue)
+        match = f"{x.get('home_team')} v {x.get('away_team')} ({x.get('league')}, kickoff {x.get('kickoff_utc')}"
+        reasons = [f"{words}: {' and '.join(found)}" for words, found in (
+            ('name not recognised', names), ('first result in the league overdue', overdue),
+            ('no result in the league yet', list(waiting))) if found]
+        (line if only_new else red).append(f"{match})" if only_new else f"{'; '.join([match, *reasons])})")
+        clubs['overdue'] += [f"{club} ({x.get('league')})" for club in overdue]
+        clubs['waiting'] += [f"{club} ({x.get('league')})" for club in waiting] if only_new else []
+        record.append({**{k: x.get(k) for k in ('league', 'home_team', 'away_team', 'kickoff_utc')},
+                       'new_clubs': waiting, 'only_new_clubs': only_new})
+    out: Dict[str, object] = {'matches_without_forecast': record}
+    if red:
+        text = f"MATCH WITHOUT A FORECAST: {'; '.join(red)}. The other forecasts are published."
+        if unknown:
+            text += (' The name needs a reviewed entry under its league in odds_provider_team_aliases.json, then a new forecast '
+                     'run before kickoff.')
+        if clubs['overdue']:
+            text += (f" The results file should have the first result of {', '.join(dict.fromkeys(clubs['overdue']))} by now: "
+                     'check "Refresh league training data", then start a new forecast run before kickoff.')
+        out['missing_match_warning'] = text
+    if line:
+        names = list(dict.fromkeys(clubs['waiting']))
+        out['no_result_note'] = (f"No forecast yet: {'; '.join(line)}. New to {'its' if len(names) == 1 else 'their'} league, with "
+                                 f"no result there yet: {', '.join(names)}. Forecast once the first result there is in; nothing "
+                                 'to do.')
+    return out
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

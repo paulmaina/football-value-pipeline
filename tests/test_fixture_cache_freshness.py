@@ -93,13 +93,13 @@ class FootballDataUKFixtureSnapshotTests(OfflineQuotePolicyTestCase):
         self.addCleanup(self.tmp.cleanup)
         self.cache = Path(self.tmp.name)
         self.source = FootballDataUK(cache_dir=self.cache)
-        live = 'Div,Date,HomeTeam,AwayTeam\nE0,28/11/2026,Arsenal,Chelsea\nSP1,28/11/2026,Getafe,Celta\n'
+        live = 'Div,Date,Time,HomeTeam,AwayTeam\nE0,28/11/2026,15:00,Arsenal,Chelsea\nSP1,28/11/2026,17:30,Getafe,Celta\n'
         self.get = Mock(return_value=response(live.encode('utf-8')))
         self.source.http.session.get = self.get
 
     def test_checked_out_snapshot_is_downloaded_once_per_process(self):
         stale = self.cache / 'fixtures.csv'
-        stale.write_text('Div,Date,HomeTeam,AwayTeam\nE0,06/11/2026,Everton,Coventry\n', encoding='utf-8')
+        stale.write_text('Div,Date,Time,HomeTeam,AwayTeam\nE0,06/11/2026,15:00,Everton,Coventry\n', encoding='utf-8')
         os.utime(stale, None)
         epl = self.source.fixtures(LEAGUES['EPL'], 5, NOW)
         laliga = self.source.fixtures(LEAGUES['LaLiga'], 5, NOW)
