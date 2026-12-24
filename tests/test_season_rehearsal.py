@@ -103,23 +103,17 @@ def test_the_ucl_refresh_accepts_a_corrected_kickoff(tmp_path):
     assert status['completed_matches'] == 2
 
 
-@fault(5, 'the club listed first in a final gets a home advantage')
-def test_a_final_has_no_home_team():
-    """A final is played on a neutral ground: which club is listed first must not change either club's chances."""
-    import team_research as tr
-    from test_research_v6_ce3n import clubs, european_row
-    kickoff, cutoff = '2027-06-05T16:00:00+00:00', pd.Timestamp('2027-06-05T05:45:00Z')
-
-    def chances(home, away):
-        """(listed first wins, listed second wins) from equal goal rates, so only the listing differs."""
-        row, _ = european_row(home, away)
-        row.update(kickoff_utc=kickoff, stage='FINAL', lambda_home=1.35, lambda_away=1.35, research_history_json=json.dumps(
-            {'home': [], 'away': [], 'h2h': [], 'teams': {'home': home, 'away': away}}))
-        margin = tr.prepare(row, cutoff, {})['margin_distribution']
-        chance = [(float(m), float(p)) for m, p in (margin.items() if isinstance(margin, dict) else margin)]
-        return sum(p for m, p in chance if m > 0), sum(p for m, p in chance if m < 0)
-    one, two = clubs()
-    assert chances(one, two)[0] == pytest.approx(chances(two, one)[1], abs=0.01)
+def test_a_final_is_on_no_list():
+    """A final is played on a neutral ground, but the club listed first gets a home advantage. Paul (24 Dec 2026): leave the
+    three finals out of every list (finals.py)."""
+    import finals
+    rows = pd.DataFrame([{'league': league, 'home_team': home, 'away_team': 'Southport', 'kickoff_utc': kickoff}
+                         for league, home, kickoff in (('UEFA Champions League', 'Northtown', '2027-06-05T16:00:00+00:00'),
+                                                       ('UEFA Europa League', 'Eastham', '2027-05-26T19:00:00+00:00'),
+                                                       ('Championship', 'Westbury', '2027-05-29T14:00:00+00:00'),
+                                                       ('Premier League', 'Playa', '2027-05-23T15:00:00+00:00'))])
+    kept = finals.apply(rows, {finals.SETTING: finals.found(rows, root=finals.ROOT / 'tests')})  # no stored list there
+    assert kept.league.tolist() == ['Premier League']
 
 
 def results_csv(division, *rows):
@@ -200,7 +194,6 @@ def test_the_europa_league_loader_reads_next_season(tmp_path, monkeypatch):
     assert earlier[0] == earlier[1]  # and nothing before it is lost
 
 
-@fault(11, 'the research refit waits for the last league to start')
 def test_the_research_refit_does_not_wait_for_the_last_league(tmp_path):
     """24 August 2027: seven leagues have a new file, Germany starts on 27 August. Every result so far is known."""
     import evaluation_harness as eh
@@ -208,18 +201,24 @@ def test_the_research_refit_does_not_wait_for_the_last_league(tmp_path):
     from scripts import build_research_c6_fits as fits
     config = json.loads(eh.CONFIG.read_text(encoding='utf-8'))
     checked, files = '2027-08-24T04:17:00+00:00', []
+    cache, lists = tmp_path / '.football_cache', tmp_path / 'fotmob_collector' / 'data' / 'checkpoints'
+    cache.mkdir()
+    lists.mkdir(parents=True)
+    (lists / 'league_Bundesliga_2027-2028.json').write_text(json.dumps(
+        {'fixture_list': [{'kickoff_utc': '2027-08-27T18:30:00Z', 'postponed': False, 'cancelled': False}]}))
     for league in config['leagues']:
         season = '2627' if league == 'Bundesliga' else '2728'
         for name in {'2627', season}:
-            (tmp_path / f'{name}_{hb.CODES[league]}.csv').write_text('')
-        old = checked if season == '2627' else '2027-06-30T20:17:00+00:00'
-        files.append({'path': f'.football_cache/2627_{hb.CODES[league]}.csv', 'checked_at_utc': old})
+            (cache / f'{name}_{hb.CODES[league]}.csv').write_text('')
+        files.append({'path': f'.football_cache/2627_{hb.CODES[league]}.csv', 'checked_at_utc': '2027-06-30T20:17:00+00:00'})
         if season != '2627':
             files.append({'path': f'.football_cache/2728_{hb.CODES[league]}.csv', 'checked_at_utc': checked})
     status = tmp_path / 'status.json'
     status.write_text(json.dumps({'files': files}))
-    config['seasons'] = fits.live_seasons(tmp_path, config)
-    known = fits.results_known_through(config, status)
+    clock = datetime(2027, 8, 24, 17, 5, tzinfo=UTC)
+    assert set(fits.set_seasons(cache, config, clock)) == {'Bundesliga'}
+    assert config['seasons'][-1] == '2728'
+    known = fits.results_known_through(config, status, clock)
     fits.require_settled(pd.Timestamp('2027-08-23'), known, 'C6', 'training cache for every league')
 
 

@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
+  "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28",
   "selection_objective": "TEAM_RESEARCH_NO_LOSS_PROBABILITY",
   "status": "NO BET",
-  "n_fixtures": 3,
-  "n_markets_evaluated": 42,
+  "n_fixtures": 20,
+  "n_markets_evaluated": 176,
   "n_shortlisted": 0,
   "n_strict_qualified": 0,
   "n_provisional_watchlist": 0,
   "n_total_candidates": 0,
   "target_distinct_matches": null,
   "shortfall": null,
-  "usable_distinct_fixtures": 3,
+  "usable_distinct_fixtures": 20,
   "shortlist_lookahead_hours": 24,
   "selected_matches_within_48_hours": false,
-  "shortlist_window_start_utc": "2026-12-23T12:43:19.466696+00:00",
-  "shortlist_window_end_utc": "2026-12-24T12:43:19.466696+00:00",
+  "shortlist_window_start_utc": "2026-12-24T12:49:45.122099+00:00",
+  "shortlist_window_end_utc": "2026-12-25T12:49:45.122099+00:00",
   "eligible_markets": [
     "Asian Handicap Home -3.00",
     "Asian Handicap Home -2.00",
@@ -86,18 +86,18 @@
     "use": "tracking only; never changes a decision"
   },
   "tagged_candidates": {
-    "balanced": 42,
+    "balanced": 98,
     "low_total": 0,
-    "high_draw": 14,
+    "high_draw": 84,
     "even_odds": 0
   },
-  "tagged_fixtures": 3,
+  "tagged_fixtures": 10,
   "rejection_counts": {
-    "kickoff outside 20-minute to 24-hour window": 42,
-    "no offered quote at an allowed bookmaker": 30,
-    "offered quote stale or unavailable": 30,
-    "offered odds above 1.50": 12,
-    "market excluded by shortlist configuration": 9
+    "kickoff outside 20-minute to 24-hour window": 176,
+    "no offered quote at an allowed bookmaker": 100,
+    "offered quote stale or unavailable": 100,
+    "offered odds above 1.50": 76,
+    "market excluded by shortlist configuration": 55
   },
   "reference_type_counts": {},
   "selection_method": "Highest research no-loss probability per fixture and market group; expected return, positive-return probability, higher odds and earlier kickoff break ties; no cap, no minimum no-loss chance, no expected-value gate, no filling; configured excluded markets are rejected before selection",
@@ -127,17 +127,17 @@
     "calibration_version": "a2-ah-no-loss-step-v1",
     "parameters_sha256": "e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb",
     "fixtures_by_group": {
-      "blend": 3
+      "blend": 19
     },
-    "offers_priced_by_a2": 12
+    "offers_priced_by_a2": 76
   },
   "research_view": {
     "view": "A2",
     "fixtures_by_model": {
-      "A2": 3
+      "A2": 19
     },
     "offers_by_model": {
-      "A2": 42
+      "A2": 176
     }
   },
   "cagey_tier_rule": "no-loss-market-reference-120-150-v7",
@@ -204,8 +204,8 @@
   "cagey_tier_labels_version": "cagey-own-probabilities-v1",
   "totals_line_fallback": true,
   "totals_line_fallback_fixtures": {
-    "fitted_on_2_5": 2,
-    "fitted_on_main_line": 1,
+    "fitted_on_2_5": 4,
+    "fitted_on_main_line": 15,
     "no_totals_line": 0
   },
   "price_edge_execution_version": 2,
@@ -432,7 +432,7 @@
       }
     },
     "config_sha256": "5885e51843554a86f83388f1955b36fbc72210ab5fef2765a9436d092c07dbe7",
-    "clock": "2026-12-23T12:43:19.466696+00:00",
+    "clock": "2026-12-24T12:49:45.122099+00:00",
     "sources": {
       "rest_and_congestion": "research evidence (ESPN results with competition) and ESPN fixture lists",
       "table": "the run's training history (combined_training_history, BBS fresh results included)",
@@ -456,8 +456,8 @@
       "prematch_files": [
         "2026-12.jsonl"
       ],
-      "captures_on_disk": 612,
-      "captures_before_clock": 612
+      "captures_on_disk": 615,
+      "captures_before_clock": 615
     },
     "fixtures": {},
     "offers": {},
@@ -474,14 +474,14 @@
         "dominance",
         "context"
       ],
-      "cutoff_utc": "2026-12-23T12:43:19.466696+00:00",
+      "cutoff_utc": "2026-12-24T12:49:45.122099+00:00",
       "history_failures": {}
     }
   },
   "master_shortlist": {
     "version": "master-asian-handicap-only-v1-live-v20",
     "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
-    "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
+    "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
     "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
     "target_fixtures": 15,
     "ranked_fixtures": 0,
@@ -679,17 +679,9 @@
   },
   "lucky_picks": {
     "version": "lucky-picks-v13",
-    "generated_at_utc": "2026-12-23T12:43:19.466696+00:00",
-    "previous": {
-      "generated_at_utc": "2026-12-22T13:00:45.551327+00:00",
-      "status": "open",
-      "start_utc": "2026-12-22T11:37:25.398926+00:00",
-      "locks_utc": "2026-12-22T18:25:00+00:00",
-      "finished_utc": "2026-12-22T23:00:00+00:00",
-      "flags": {}
-    },
+    "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
     "status": "empty",
-    "drawn_utc": "2026-12-23T12:43:19.466696+00:00",
+    "drawn_utc": "2026-12-24T12:49:45.122099+00:00",
     "flags": {},
     "changed_since_utc": null,
     "changes": [],
@@ -745,14 +737,14 @@
       "pinnapi": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-12-23": 1
+          "2026-12-24": 1
         },
         "served": {
           "events": 2,
           "odds": 2
         },
         "failures": {
-          "empty": 9
+          "empty": 10
         },
         "daily_allowance": 100,
         "requests_today": 1,
@@ -761,30 +753,31 @@
       "pinnodds": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-12-23": 1
+          "2026-12-24": 1
         },
         "served": {},
         "failures": {
-          "empty": 9
+          "empty": 10
         },
         "daily_allowance": 100,
         "requests_today": 1,
         "blocked_until_utc": null
       },
       "the-odds-api": {
-        "requests": 9,
+        "requests": 10,
         "requests_by_utc_day": {
-          "2026-12-23": 9
+          "2026-12-24": 10
         },
         "served": {
-          "events": 9
+          "events": 9,
+          "odds": 1
         },
         "failures": {}
       }
     },
     "switches": [
       {
-        "at_utc": "2026-12-23T12:42:35Z",
+        "at_utc": "2026-12-24T12:48:42Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -795,7 +788,7 @@
         "league": "LaLiga"
       },
       {
-        "at_utc": "2026-12-23T12:43:05Z",
+        "at_utc": "2026-12-24T12:49:13Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -804,7 +797,7 @@
       }
     ],
     "first_served": {
-      "at_utc": "2026-12-23T12:42:29Z",
+      "at_utc": "2026-12-24T12:48:34Z",
       "provider": "pinnapi",
       "reasons": {},
       "request": "events",
