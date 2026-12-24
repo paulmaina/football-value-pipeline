@@ -4796,6 +4796,10 @@ def run_outcome(staging: Path, lookahead_days: int, client=None) -> Dict[str, ob
         recorded = {}
     if recorded.get('matches_without_forecast'):
         outcome.update(missing_matches(recorded['matches_without_forecast']))
+    import finals
+    left_out = finals.note(recorded)
+    if left_out:  # the finals no list takes: a line on the run page, no more
+        outcome['finals_note'] = left_out
     from research_live_check import failure_warning
     european = failure_warning(recorded)
     if european:  # a UCL or UEL match with a missing team or model: a warning on the run page, never a failed run
