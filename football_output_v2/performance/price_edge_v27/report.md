@@ -159,7 +159,7 @@ value: 3032 captured recommendations; 3013 graded; 521 distinct fixtures.
 cagey: 2495 captured recommendations; 2477 graded; 481 distinct fixtures.
 Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-24T09:53:33.511451+00:00. Frozen v27 picks: 944.
+Reviewed 2026-12-24T10:25:39.012401+00:00. Frozen v27 picks: 944.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=497). **Flat-stake profit per bet:** -0.69% ± 4.38% (n=941).
 
@@ -482,7 +482,7 @@ How well the no-loss ratings match the results on graded Asian handicap picks. "
 
 Matches with a pick on any list that kicked off more than 48 hours ago and have no verified result: postponed or moved matches, a late results source, or a team name no source matched. They are left out of every graded figure until a result arrives; after 60 days they are never graded.
 
-Postponed and moved matches are named from the FotMob collector's stored fixture list and are not in the alert; their picks stay ungraded (a pick is graded only against the match it was priced for).
+Postponed, moved and awarded matches are named from the FotMob collector's stored fixture list and are not in the alert; their picks stay ungraded (a pick is graded only against the match it was priced for).
 
 | kickoff (UTC) | league | match | lists | days left in result window | why |
 |---|---|---|---|---|---|
