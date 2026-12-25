@@ -1,14 +1,14 @@
 {
   "version": "master-asian-handicap-only-v1-live-v20",
   "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
-  "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
+  "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
   "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
   "target_fixtures": 15,
-  "ranked_fixtures": 0,
-  "shortfall": 15,
-  "nominated_fixtures": 0,
-  "nominated_executable_fixtures": 0,
-  "fixtures_with_market_view": 0,
+  "ranked_fixtures": 3,
+  "shortfall": 12,
+  "nominated_fixtures": 3,
+  "nominated_executable_fixtures": 3,
+  "fixtures_with_market_view": 3,
   "fixtures_without_market_view": 0,
   "short_reason": "nominations cover fewer than 15 matches",
   "timing_check": {
@@ -24,29 +24,29 @@
     "fixtures_losing_every_eligible_offer": 0
   },
   "picks_by_tier": {
-    "safe": 0,
+    "safe": 3,
     "fill": 0,
     "risky fill": 0
   },
   "fill_candidates": {
-    "step_1": 0,
+    "step_1": 3,
     "step_2": 0,
     "step_3": 0
   },
   "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
-  "nominated_offers": 0,
+  "nominated_offers": 4,
   "not_executable_offers": 0,
-  "offers": 0,
-  "matches_with_a_pick_or_candidate": 0,
-  "matches": 0,
+  "offers": 4,
+  "matches_with_a_pick_or_candidate": 3,
+  "matches": 3,
   "offers_by_group": {
-    "included": 0,
+    "included": 4,
     "left_out": 0
   },
   "gap_checks": {
-    "agree": 0,
+    "agree": 2,
     "research_too_optimistic": 0,
-    "research_more_pessimistic": 0,
+    "research_more_pessimistic": 2,
     "no_research_check": 0,
     "one_view_missing": 0,
     "no_view": 0
@@ -58,7 +58,7 @@
     "no view": 0
   },
   "labels_offers": {
-    "both agree": 0,
+    "both agree": 1,
     "research too optimistic": 0,
     "research strongly disagrees": 0,
     "one view missing": 0,
@@ -67,7 +67,7 @@
     "risky fill": 0
   },
   "labels_ranked": {
-    "both agree": 0,
+    "both agree": 1,
     "research too optimistic": 0,
     "research strongly disagrees": 0,
     "one view missing": 0,
@@ -76,9 +76,9 @@
     "risky fill": 0
   },
   "decisions": {
-    "SHORTLISTED": 0,
+    "SHORTLISTED": 3,
     "BEYOND_TARGET": 0,
-    "NOT_SELECTED": 0,
+    "NOT_SELECTED": 1,
     "LEFT_OUT": 0,
     "NOT_EXECUTABLE": 0
   },
@@ -89,7 +89,65 @@
     "flagged_offers": 0,
     "picks": []
   },
-  "top_picks": [],
+  "top_picks": [
+    {
+      "new_master_rank": 1.0,
+      "new_master_tier": "safe",
+      "kickoff_utc": "2026-12-26T12:30:00+00:00",
+      "league": "Championship",
+      "home_team": "Sheffield United",
+      "away_team": "Middlesbrough",
+      "market_to_bet": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.3534,
+      "cagey_no_loss_probability": 0.7891780552679711,
+      "ranking_no_loss_probability": 0.7891780552679711,
+      "ranking_profit_probability": 0.5592854558339272,
+      "probability_source": "cagey",
+      "research_no_loss_probability": 0.7977688076944379,
+      "gap_points": 0.8590752426466786,
+      "research_expected_return": 0.051964913104001975,
+      "market_price": "fair",
+      "new_master_labels": "both agree"
+    },
+    {
+      "new_master_rank": 2.0,
+      "new_master_tier": "safe",
+      "kickoff_utc": "2026-12-26T12:30:00+00:00",
+      "league": "Championship",
+      "home_team": "Bolton Wanderers",
+      "away_team": "Burnley",
+      "market_to_bet": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.3257,
+      "cagey_no_loss_probability": 0.7842182668848922,
+      "ranking_no_loss_probability": 0.7842182668848922,
+      "ranking_profit_probability": 0.5829141183371626,
+      "probability_source": "cagey",
+      "research_no_loss_probability": 0.7366123791137519,
+      "gap_points": -4.760588777114028,
+      "research_expected_return": -0.07070301430299922,
+      "market_price": "below fair",
+      "new_master_labels": null
+    },
+    {
+      "new_master_rank": 3.0,
+      "new_master_tier": "safe",
+      "kickoff_utc": "2026-12-26T12:30:00+00:00",
+      "league": "Premier League",
+      "home_team": "Aston Villa",
+      "away_team": "Leeds United",
+      "market_to_bet": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.3571,
+      "cagey_no_loss_probability": 0.7835621741446125,
+      "ranking_no_loss_probability": 0.7835621741446125,
+      "ranking_profit_probability": 0.5579225049895045,
+      "probability_source": "cagey",
+      "research_no_loss_probability": 0.7638378635891381,
+      "gap_points": -1.9724310555474411,
+      "research_expected_return": -0.008620697286929269,
+      "market_price": "fair",
+      "new_master_labels": null
+    }
+  ],
   "note": "Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and old_master_same_offer are always empty.",
   "asian_handicap_only": {
     "version": "master-asian-handicap-only-v1",
@@ -107,8 +165,8 @@
     "version": "master-home-preference-v1",
     "max_no_loss_behind": 0.02,
     "rule": "A home-side Asian handicap pick (any line, plus or minus) goes ahead of an away-side pick when it passes every existing check and its market no-loss (the figure the master ranks by) is at most 2 points below the away pick's, both for each match's choice of offer and for the ranking of the matches; otherwise the safer pick keeps its place, and away picks fill every place home picks do not take. Fill steps 2 and 3 are unchanged.",
-    "home_picks": 0,
-    "away_picks": 0,
+    "home_picks": 1,
+    "away_picks": 2,
     "picks_by_preference": 0
   },
   "research_gap": {
@@ -131,20 +189,20 @@
   },
   "heads_up": {
     "version": "master-heads-up-v1",
-    "picks": 0,
+    "picks": 3,
     "by_verdict": {
       "RED FLAG": 0,
-      "GREEN": 0,
-      "MIXED": 0,
+      "GREEN": 1,
+      "MIXED": 2,
       "No flags": 0
     },
     "against": {
       "congestion": 0,
       "rest": 0,
-      "price": 0,
+      "price": 1,
       "stakes": 0,
       "research": 0,
-      "absences": 0
+      "absences": 1
     },
     "for": {
       "congestion": 0,
@@ -152,15 +210,15 @@
       "price": 0,
       "stakes": 0,
       "research": 0,
-      "absences": 0
+      "absences": 1
     },
     "note": "An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.",
     "absences": {
       "version": "master-heads-up-absences-v1",
       "by_direction": {
-        "against": 0,
-        "for": 0,
-        "none": 0,
+        "against": 1,
+        "for": 1,
+        "none": 1,
         "not captured": 0,
         "not mapped": 0,
         "unavailable": 0,
@@ -183,12 +241,12 @@
         "squad_gap": 0,
         "travel": 0,
         "xg_form": 0,
-        "second_half": 0,
-        "referee": 0,
+        "second_half": 1,
+        "referee": 1,
         "dominance": 0
       },
       "by_status": {
-        "computed": 0,
+        "computed": 3,
         "stale": 0,
         "not mapped": 0,
         "unavailable": 0,

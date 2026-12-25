@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
+  "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28",
   "selection_objective": "TEAM_RESEARCH_NO_LOSS_PROBABILITY",
-  "status": "NO BET",
-  "n_fixtures": 20,
-  "n_markets_evaluated": 176,
-  "n_shortlisted": 0,
-  "n_strict_qualified": 0,
+  "status": "QUALIFIED",
+  "n_fixtures": 23,
+  "n_markets_evaluated": 240,
+  "n_shortlisted": 3,
+  "n_strict_qualified": 3,
   "n_provisional_watchlist": 0,
-  "n_total_candidates": 0,
+  "n_total_candidates": 3,
   "target_distinct_matches": null,
   "shortfall": null,
-  "usable_distinct_fixtures": 20,
+  "usable_distinct_fixtures": 23,
   "shortlist_lookahead_hours": 24,
   "selected_matches_within_48_hours": false,
-  "shortlist_window_start_utc": "2026-12-24T12:49:45.122099+00:00",
-  "shortlist_window_end_utc": "2026-12-25T12:49:45.122099+00:00",
+  "shortlist_window_start_utc": "2026-12-25T12:39:54.944686+00:00",
+  "shortlist_window_end_utc": "2026-12-26T12:39:54.944686+00:00",
   "eligible_markets": [
     "Asian Handicap Home -3.00",
     "Asian Handicap Home -2.00",
@@ -86,20 +86,24 @@
     "use": "tracking only; never changes a decision"
   },
   "tagged_candidates": {
-    "balanced": 98,
+    "balanced": 146,
     "low_total": 0,
-    "high_draw": 84,
+    "high_draw": 100,
     "even_odds": 0
   },
   "tagged_fixtures": 10,
   "rejection_counts": {
-    "kickoff outside 20-minute to 24-hour window": 176,
-    "no offered quote at an allowed bookmaker": 100,
-    "offered quote stale or unavailable": 100,
-    "offered odds above 1.50": 76,
-    "market excluded by shortlist configuration": 55
+    "kickoff outside 20-minute to 24-hour window": 150,
+    "offered odds above 1.50": 123,
+    "no offered quote at an allowed bookmaker": 97,
+    "offered quote stale or unavailable": 97,
+    "market excluded by shortlist configuration": 88,
+    "market not eligible under the no-loss research rule": 3,
+    "offered odds must be greater than 1.20": 1
   },
-  "reference_type_counts": {},
+  "reference_type_counts": {
+    "a": 3
+  },
   "selection_method": "Highest research no-loss probability per fixture and market group; expected return, positive-return probability, higher odds and earlier kickoff break ties; no cap, no minimum no-loss chance, no expected-value gate, no filling; configured excluded markets are rejected before selection",
   "ranking_metric": "research no-loss probability (P(net return >= 0); a push counts) descending",
   "ev_required_for_selection": false,
@@ -127,17 +131,17 @@
     "calibration_version": "a2-ah-no-loss-step-v1",
     "parameters_sha256": "e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb",
     "fixtures_by_group": {
-      "blend": 19
+      "blend": 23
     },
-    "offers_priced_by_a2": 76
+    "offers_priced_by_a2": 140
   },
   "research_view": {
     "view": "A2",
     "fixtures_by_model": {
-      "A2": 19
+      "A2": 23
     },
     "offers_by_model": {
-      "A2": 176
+      "A2": 240
     }
   },
   "cagey_tier_rule": "no-loss-market-reference-120-150-v7",
@@ -147,7 +151,7 @@
   ],
   "min_edge_by_market_group": {},
   "value_market_group_counts": {
-    "asian_handicap": 0
+    "asian_handicap": 3
   },
   "cagey_correction_enabled": true,
   "cagey_tier_enabled": true,
@@ -157,9 +161,9 @@
     "enabled": true,
     "rule_version": "no-loss-market-reference-120-150-v7",
     "min_p_narrow": null,
-    "n_shortlisted": 0,
+    "n_shortlisted": 3,
     "value_picks": 0,
-    "below_fair_picks": 0,
+    "below_fair_picks": 3,
     "probability_basis": "market_specific_pinnacle_v1",
     "selection_objective": "NO_LOSS_PROBABILITY",
     "rule": "No narrow gate; per-market-source no-loss then expected return then odds; Over 1.5 uses uncorrected Pinnacle grid; binary price guard uses independent Pinnacle prices; narrow support is informational; odds (1.20, 1.50]; configured excluded markets are rejected before selection",
@@ -204,8 +208,8 @@
   "cagey_tier_labels_version": "cagey-own-probabilities-v1",
   "totals_line_fallback": true,
   "totals_line_fallback_fixtures": {
-    "fitted_on_2_5": 4,
-    "fitted_on_main_line": 15,
+    "fitted_on_2_5": 6,
+    "fitted_on_main_line": 17,
     "no_totals_line": 0
   },
   "price_edge_execution_version": 2,
@@ -432,17 +436,17 @@
       }
     },
     "config_sha256": "5885e51843554a86f83388f1955b36fbc72210ab5fef2765a9436d092c07dbe7",
-    "clock": "2026-12-24T12:49:45.122099+00:00",
+    "clock": "2026-12-25T12:39:54.944686+00:00",
     "sources": {
       "rest_and_congestion": "research evidence (ESPN results with competition) and ESPN fixture lists",
       "table": "the run's training history (combined_training_history, BBS fresh results included)",
-      "price_movement": "archived forecast snapshots generated and captured before the run (Pinnacle)",
+      "price_movement": "the line history's opening price recorded before the run, else archived forecast snapshots generated and captured before the run (Pinnacle)",
       "absences": "FotMob pre-kickoff captures (.football_cache/fotmob/prematch/<yyyy-mm>.jsonl, fotmob-prematch-2) on disk at record time and taken before the run's clock, team names through fotmob_collector/fotmob_team_aliases.json only (fotmob_features.FotmobFeatures.absences)",
       "fotmob_facts": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock"
     },
     "fixture_fetch": {
-      "requests": 0,
-      "fetched": 0,
+      "requests": 6,
+      "fetched": 6,
       "failed": 0,
       "skipped": 0,
       "not_fetched": 0,
@@ -456,11 +460,692 @@
       "prematch_files": [
         "2026-12.jsonl"
       ],
-      "captures_on_disk": 615,
-      "captures_before_clock": 615
+      "captures_on_disk": 634,
+      "captures_before_clock": 634
     },
-    "fixtures": {},
-    "offers": {},
+    "fixtures": {
+      "Premier League|aston villa|leeds|2026-12-26": {
+        "league": "Premier League",
+        "home_team": "Aston Villa",
+        "away_team": "Leeds United",
+        "kickoff_utc": "2026-12-26T12:30Z",
+        "home": {
+          "rest_days": 4,
+          "last_match_utc": "2026-12-21T20:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/362/schedule?fixture=true",
+            "observed_at_utc": "2026-12-25T12:39:59.552515+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 25,
+          "table": {
+            "position": 7,
+            "points": 25,
+            "played": 16,
+            "teams": 20,
+            "remaining": 22,
+            "points_from_title": 12,
+            "points_from_europe": 0,
+            "points_above_drop": 13,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 6,
+          "last_match_utc": "2026-12-19T15:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule?fixture=true",
+            "observed_at_utc": "2026-12-25T12:39:59.616620+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 18,
+          "table": {
+            "position": 5,
+            "points": 27,
+            "played": 16,
+            "teams": 20,
+            "remaining": 22,
+            "points_from_title": 10,
+            "points_from_europe": -2,
+            "points_above_drop": 15,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "absences": {
+          "league_key": "EPL",
+          "home": {
+            "team": "Aston Villa",
+            "fotmob_team_ids": [
+              "10252"
+            ],
+            "status": "captured",
+            "match_id": "5795575",
+            "captured_at_utc": "2026-12-25T12:36:18Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "258269",
+                "name": "Victor Nilsson Lindel\u00f6f",
+                "reason": "injury",
+                "expected_return": "Late December 2026"
+              },
+              {
+                "player_id": "1185748",
+                "name": "Amadou Onana",
+                "reason": "injury",
+                "expected_return": "Mid April 2027"
+              },
+              {
+                "player_id": "343748",
+                "name": "Leon Goretzka",
+                "reason": "injury",
+                "expected_return": "Mid January 2027"
+              }
+            ],
+            "suspended": [
+              {
+                "player_id": "1174672",
+                "name": "Jo\u00e3o Gomes",
+                "reason": "suspension",
+                "expected_return": "Late December 2026"
+              }
+            ],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 2
+          },
+          "away": {
+            "team": "Leeds",
+            "fotmob_team_ids": [
+              "8463"
+            ],
+            "status": "captured",
+            "match_id": "5795575",
+            "captured_at_utc": "2026-12-25T12:36:18Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "881735",
+                "name": "Anton Stach",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "952322",
+                "name": "Brenden Aaronson",
+                "reason": "injury",
+                "expected_return": "Early March 2027"
+              },
+              {
+                "player_id": "744494",
+                "name": "Gabriel Gudmundsson",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1344677",
+                "name": "Mateo Joseph",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [
+              {
+                "player_id": "780432",
+                "name": "Ethan Ampadu",
+                "reason": "suspension",
+                "expected_return": "Late December 2026"
+              }
+            ],
+            "doubtful": [
+              {
+                "player_id": "1393672",
+                "name": "Jean-Matt\u00e9o Bahoya",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              }
+            ],
+            "lineup": "predicted",
+            "captures_before_cutoff": 2
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "EPL",
+          "home": {
+            "team": "Aston Villa",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 394609643.0,
+            "xi_value_vs_usual": 1.028085,
+            "travel_km": 162.8,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.000358,
+            "late_swing": 0.625,
+            "dominance": -0.061524
+          },
+          "away": {
+            "team": "Leeds",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 312859217.0,
+            "xi_value_vs_usual": 1.024345,
+            "travel_km": 142.6,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.101908,
+            "late_swing": 0.875,
+            "dominance": -0.089634
+          },
+          "match": {
+            "squad_log_value_ratio": 0.232144,
+            "match_id": "5795575",
+            "referee": "Robert Jones",
+            "referee_reason": null,
+            "referee_home_win_share": 0.450164,
+            "referee_competition_rate": 0.431538,
+            "referee_matches": 84,
+            "weather": {
+              "temperature": 11.0,
+              "precipitation": 0.0,
+              "snow": 0.0,
+              "wind_speed": 7.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2026-12-25T07:00:00Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "Championship|bolton wanderers|burnley|2026-12-26": {
+        "league": "Championship",
+        "home_team": "Bolton Wanderers",
+        "away_team": "Burnley",
+        "kickoff_utc": "2026-12-26T12:30Z",
+        "home": {
+          "rest_days": 7,
+          "last_match_utc": "2026-12-19T12:30Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/358/schedule?fixture=true",
+            "observed_at_utc": "2026-12-25T12:40:00.194415+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 23,
+          "table": {
+            "position": 13,
+            "points": 30,
+            "played": 22,
+            "teams": 24,
+            "remaining": 24,
+            "points_from_title": 15,
+            "points_from_europe": 6,
+            "points_above_drop": 11,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false,
+            "upper_label": "play-offs"
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 6,
+          "last_match_utc": "2026-12-19T15:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/379/schedule?fixture=true",
+            "observed_at_utc": "2026-12-25T12:40:00.277461+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 22,
+          "table": {
+            "position": 23,
+            "points": 17,
+            "played": 22,
+            "teams": 24,
+            "remaining": 24,
+            "points_from_title": 28,
+            "points_from_europe": 19,
+            "points_above_drop": -2,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": true,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false,
+            "upper_label": "play-offs"
+          },
+          "table_reason": null
+        },
+        "absences": {
+          "league_key": "Championship",
+          "home": {
+            "team": "Bolton",
+            "fotmob_team_ids": [
+              "8559"
+            ],
+            "status": "captured",
+            "match_id": "5837019",
+            "captured_at_utc": "2026-12-25T12:36:21Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "843101",
+                "name": "John McAtee",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "789566",
+                "name": "Sam Dalby",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [
+              {
+                "player_id": "802329",
+                "name": "Gaizka Larrazabal",
+                "reason": "suspension",
+                "expected_return": "Late December 2026"
+              }
+            ],
+            "doubtful": [],
+            "lineup": "confirmed",
+            "captures_before_cutoff": 2
+          },
+          "away": {
+            "team": "Burnley",
+            "fotmob_team_ids": [
+              "8191"
+            ],
+            "status": "captured",
+            "match_id": "5837019",
+            "captured_at_utc": "2026-12-25T12:36:21Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "980792",
+                "name": "Reo Hatate",
+                "reason": "injury",
+                "expected_return": "Mid January 2027"
+              },
+              {
+                "player_id": "963983",
+                "name": "Mike Tr\u00e9sor",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "655575",
+                "name": "Jacob Bruun Larsen",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "159833",
+                "name": "Kyle Walker",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1113785",
+                "name": "Hannibal Mejbri",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "107280",
+                "name": "Ashley Barnes",
+                "reason": "injury",
+                "expected_return": "Unknown"
+              },
+              {
+                "player_id": "861447",
+                "name": "Jordan Beyer",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [
+              {
+                "player_id": "1067168",
+                "name": "Zeki Amdouni",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "831044",
+                "name": "Hjalmar Ekdal",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              }
+            ],
+            "lineup": "confirmed",
+            "captures_before_cutoff": 2
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "Championship",
+          "home": {
+            "team": "Bolton",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 23468732.0,
+            "xi_value_vs_usual": 1.134373,
+            "travel_km": 258.5,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.1469,
+            "late_swing": -0.625,
+            "dominance": -0.016102
+          },
+          "away": {
+            "team": "Burnley",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 52590441.0,
+            "xi_value_vs_usual": 1.124707,
+            "travel_km": 30.7,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.169767,
+            "late_swing": 0.375,
+            "dominance": 0.044134
+          },
+          "match": {
+            "squad_log_value_ratio": -0.806865,
+            "match_id": "5837019",
+            "referee": "Oliver Langford",
+            "referee_reason": null,
+            "referee_home_win_share": 0.350887,
+            "referee_competition_rate": 0.438696,
+            "referee_matches": 88,
+            "weather": {
+              "temperature": 10.0,
+              "precipitation": 1.66,
+              "snow": 0.0,
+              "wind_speed": 6.0,
+              "description": "Rain",
+              "last_updated_utc": "2026-12-25T01:00:01Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "Championship|sheffield united|middlesbrough|2026-12-26": {
+        "league": "Championship",
+        "home_team": "Sheffield United",
+        "away_team": "Middlesbrough",
+        "kickoff_utc": "2026-12-26T12:30Z",
+        "home": {
+          "rest_days": 7,
+          "last_match_utc": "2026-12-18T20:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/398/schedule?fixture=true",
+            "observed_at_utc": "2026-12-25T12:40:00.351317+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 25,
+          "table": {
+            "position": 10,
+            "points": 32,
+            "played": 22,
+            "teams": 24,
+            "remaining": 24,
+            "points_from_title": 13,
+            "points_from_europe": 4,
+            "points_above_drop": 13,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false,
+            "upper_label": "play-offs"
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 6,
+          "last_match_utc": "2026-12-19T15:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/369/schedule?fixture=true",
+            "observed_at_utc": "2026-12-25T12:40:00.405035+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 25,
+          "table": {
+            "position": 1,
+            "points": 45,
+            "played": 22,
+            "teams": 24,
+            "remaining": 24,
+            "points_from_title": 0,
+            "points_from_europe": -9,
+            "points_above_drop": 26,
+            "lead": 3,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false,
+            "upper_label": "play-offs"
+          },
+          "table_reason": null
+        },
+        "absences": {
+          "league_key": "Championship",
+          "home": {
+            "team": "Sheffield United",
+            "fotmob_team_ids": [
+              "8657"
+            ],
+            "status": "captured",
+            "match_id": "5837026",
+            "captured_at_utc": "2026-12-25T12:36:23Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "751066",
+                "name": "Tahith Chong",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "239920",
+                "name": "Matt Doherty",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "997560",
+                "name": "Femi Seriki",
+                "reason": "injury",
+                "expected_return": "Out for season"
+              },
+              {
+                "player_id": "1390003",
+                "name": "Ryan On\u00e9",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "confirmed",
+            "captures_before_cutoff": 2
+          },
+          "away": {
+            "team": "Middlesbrough",
+            "fotmob_team_ids": [
+              "8549"
+            ],
+            "status": "captured",
+            "match_id": "5837026",
+            "captured_at_utc": "2026-12-25T12:36:23Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "733486",
+                "name": "Riley McGree",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1068643",
+                "name": "Connor Barron",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1417094",
+                "name": "Will Lankshear",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1113813",
+                "name": "Myles Peart-Harris",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1377897",
+                "name": "Rokas Puk\u0161tas",
+                "reason": "injury",
+                "expected_return": "Unknown"
+              },
+              {
+                "player_id": "789598",
+                "name": "Alfie Jones",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "confirmed",
+            "captures_before_cutoff": 2
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "Championship",
+          "home": {
+            "team": "Sheffield United",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 60910942.0,
+            "xi_value_vs_usual": 0.92951,
+            "travel_km": 101.3,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.238483,
+            "late_swing": -0.5,
+            "dominance": 0.026634
+          },
+          "away": {
+            "team": "Middlesbrough",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 88453812.0,
+            "xi_value_vs_usual": 0.935383,
+            "travel_km": 135.3,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.018525,
+            "late_swing": 0.25,
+            "dominance": -0.060952
+          },
+          "match": {
+            "squad_log_value_ratio": -0.373068,
+            "match_id": "5837026",
+            "referee": "Josh Smith",
+            "referee_reason": null,
+            "referee_home_win_share": 0.446998,
+            "referee_competition_rate": 0.438696,
+            "referee_matches": 11,
+            "weather": {
+              "temperature": 12.0,
+              "precipitation": 0.14,
+              "snow": 0.0,
+              "wind_speed": 9.0,
+              "description": "Light Rain",
+              "last_updated_utc": "2026-12-25T01:00:01Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      }
+    },
+    "offers": {
+      "Premier League|aston villa|leeds|2026-12-26|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.7226976492397726,
+        "earliest_fair": 0.7543289563679344,
+        "earliest_generated_utc": "2026-12-19T13:00Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "Championship|bolton wanderers|burnley|2026-12-26|Asian Handicap Away +1.25|away|1.2500": {
+        "selection_fair": 0.7698847507714307,
+        "earliest_fair": 0.7839802461692665,
+        "earliest_generated_utc": "2026-12-19T16:00Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "Championship|bolton wanderers|burnley|2026-12-26|Asian Handicap Away +1.00|away|1.0000": {
+        "selection_fair": 0.73875806093331,
+        "earliest_fair": 0.753680924635819,
+        "earliest_generated_utc": "2026-12-19T16:00Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "Championship|sheffield united|middlesbrough|2026-12-26|Asian Handicap Home +1.00|home|1.0000": {
+        "selection_fair": 0.7232612953757978,
+        "earliest_fair": 0.7398145762146332,
+        "earliest_generated_utc": "2026-12-19T16:00Z",
+        "reason": null,
+        "earliest_source": "line history"
+      }
+    },
     "fotmob": {
       "version": "master-heads-up-fotmob-v1",
       "source": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock",
@@ -474,21 +1159,21 @@
         "dominance",
         "context"
       ],
-      "cutoff_utc": "2026-12-24T12:49:45.122099+00:00",
+      "cutoff_utc": "2026-12-25T12:39:54.944686+00:00",
       "history_failures": {}
     }
   },
   "master_shortlist": {
     "version": "master-asian-handicap-only-v1-live-v20",
     "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
-    "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
+    "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
     "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
     "target_fixtures": 15,
-    "ranked_fixtures": 0,
-    "shortfall": 15,
-    "nominated_fixtures": 0,
-    "nominated_executable_fixtures": 0,
-    "fixtures_with_market_view": 0,
+    "ranked_fixtures": 3,
+    "shortfall": 12,
+    "nominated_fixtures": 3,
+    "nominated_executable_fixtures": 3,
+    "fixtures_with_market_view": 3,
     "fixtures_without_market_view": 0,
     "short_reason": "nominations cover fewer than 15 matches",
     "timing_check": {
@@ -504,29 +1189,29 @@
       "fixtures_losing_every_eligible_offer": 0
     },
     "picks_by_tier": {
-      "safe": 0,
+      "safe": 3,
       "fill": 0,
       "risky fill": 0
     },
     "fill_candidates": {
-      "step_1": 0,
+      "step_1": 3,
       "step_2": 0,
       "step_3": 0
     },
     "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
-    "nominated_offers": 0,
+    "nominated_offers": 4,
     "not_executable_offers": 0,
-    "offers": 0,
-    "matches_with_a_pick_or_candidate": 0,
-    "matches": 0,
+    "offers": 4,
+    "matches_with_a_pick_or_candidate": 3,
+    "matches": 3,
     "offers_by_group": {
-      "included": 0,
+      "included": 4,
       "left_out": 0
     },
     "gap_checks": {
-      "agree": 0,
+      "agree": 2,
       "research_too_optimistic": 0,
-      "research_more_pessimistic": 0,
+      "research_more_pessimistic": 2,
       "no_research_check": 0,
       "one_view_missing": 0,
       "no_view": 0
@@ -538,7 +1223,7 @@
       "no view": 0
     },
     "labels_offers": {
-      "both agree": 0,
+      "both agree": 1,
       "research too optimistic": 0,
       "research strongly disagrees": 0,
       "one view missing": 0,
@@ -547,7 +1232,7 @@
       "risky fill": 0
     },
     "labels_ranked": {
-      "both agree": 0,
+      "both agree": 1,
       "research too optimistic": 0,
       "research strongly disagrees": 0,
       "one view missing": 0,
@@ -556,9 +1241,9 @@
       "risky fill": 0
     },
     "decisions": {
-      "SHORTLISTED": 0,
+      "SHORTLISTED": 3,
       "BEYOND_TARGET": 0,
-      "NOT_SELECTED": 0,
+      "NOT_SELECTED": 1,
       "LEFT_OUT": 0,
       "NOT_EXECUTABLE": 0
     },
@@ -569,7 +1254,65 @@
       "flagged_offers": 0,
       "picks": []
     },
-    "top_picks": [],
+    "top_picks": [
+      {
+        "new_master_rank": 1.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Championship",
+        "home_team": "Sheffield United",
+        "away_team": "Middlesbrough",
+        "market_to_bet": "Asian Handicap Home +1.00",
+        "offered_decimal_odds": 1.3534,
+        "cagey_no_loss_probability": 0.7891780552679711,
+        "ranking_no_loss_probability": 0.7891780552679711,
+        "ranking_profit_probability": 0.5592854558339272,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.7977688076944379,
+        "gap_points": 0.8590752426466786,
+        "research_expected_return": 0.051964913104001975,
+        "market_price": "fair",
+        "new_master_labels": "both agree"
+      },
+      {
+        "new_master_rank": 2.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Championship",
+        "home_team": "Bolton Wanderers",
+        "away_team": "Burnley",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3257,
+        "cagey_no_loss_probability": 0.7842182668848922,
+        "ranking_no_loss_probability": 0.7842182668848922,
+        "ranking_profit_probability": 0.5829141183371626,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.7366123791137519,
+        "gap_points": -4.760588777114028,
+        "research_expected_return": -0.07070301430299922,
+        "market_price": "below fair",
+        "new_master_labels": null
+      },
+      {
+        "new_master_rank": 3.0,
+        "new_master_tier": "safe",
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Aston Villa",
+        "away_team": "Leeds United",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3571,
+        "cagey_no_loss_probability": 0.7835621741446125,
+        "ranking_no_loss_probability": 0.7835621741446125,
+        "ranking_profit_probability": 0.5579225049895045,
+        "probability_source": "cagey",
+        "research_no_loss_probability": 0.7638378635891381,
+        "gap_points": -1.9724310555474411,
+        "research_expected_return": -0.008620697286929269,
+        "market_price": "fair",
+        "new_master_labels": null
+      }
+    ],
     "note": "Live: master_shortlist.csv is the previous master (master-new-fill-rule-v4), the only master list. No shadow list runs, so nothing is compared with it; in_old_master, old_master_rank and old_master_same_offer are always empty.",
     "asian_handicap_only": {
       "version": "master-asian-handicap-only-v1",
@@ -587,8 +1330,8 @@
       "version": "master-home-preference-v1",
       "max_no_loss_behind": 0.02,
       "rule": "A home-side Asian handicap pick (any line, plus or minus) goes ahead of an away-side pick when it passes every existing check and its market no-loss (the figure the master ranks by) is at most 2 points below the away pick's, both for each match's choice of offer and for the ranking of the matches; otherwise the safer pick keeps its place, and away picks fill every place home picks do not take. Fill steps 2 and 3 are unchanged.",
-      "home_picks": 0,
-      "away_picks": 0,
+      "home_picks": 1,
+      "away_picks": 2,
       "picks_by_preference": 0
     },
     "research_gap": {
@@ -611,20 +1354,20 @@
     },
     "heads_up": {
       "version": "master-heads-up-v1",
-      "picks": 0,
+      "picks": 3,
       "by_verdict": {
         "RED FLAG": 0,
-        "GREEN": 0,
-        "MIXED": 0,
+        "GREEN": 1,
+        "MIXED": 2,
         "No flags": 0
       },
       "against": {
         "congestion": 0,
         "rest": 0,
-        "price": 0,
+        "price": 1,
         "stakes": 0,
         "research": 0,
-        "absences": 0
+        "absences": 1
       },
       "for": {
         "congestion": 0,
@@ -632,15 +1375,15 @@
         "price": 0,
         "stakes": 0,
         "research": 0,
-        "absences": 0
+        "absences": 1
       },
       "note": "An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.",
       "absences": {
         "version": "master-heads-up-absences-v1",
         "by_direction": {
-          "against": 0,
-          "for": 0,
-          "none": 0,
+          "against": 1,
+          "for": 1,
+          "none": 1,
           "not captured": 0,
           "not mapped": 0,
           "unavailable": 0,
@@ -663,12 +1406,12 @@
           "squad_gap": 0,
           "travel": 0,
           "xg_form": 0,
-          "second_half": 0,
-          "referee": 0,
+          "second_half": 1,
+          "referee": 1,
           "dominance": 0
         },
         "by_status": {
-          "computed": 0,
+          "computed": 3,
           "stale": 0,
           "not mapped": 0,
           "unavailable": 0,
@@ -679,16 +1422,594 @@
   },
   "lucky_picks": {
     "version": "lucky-picks-v13",
-    "generated_at_utc": "2026-12-24T12:49:45.122099+00:00",
-    "status": "empty",
-    "drawn_utc": "2026-12-24T12:49:45.122099+00:00",
+    "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+    "status": "open",
+    "drawn_utc": "2026-12-25T12:39:54.944686+00:00",
     "flags": {},
     "changed_since_utc": null,
     "changes": [],
-    "candidates": [],
-    "matches": [],
-    "set": null,
-    "picks": []
+    "candidates": [
+      {
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Championship",
+        "home_team": "Sheffield United",
+        "away_team": "Middlesbrough",
+        "market": "Asian Handicap Home +1.00",
+        "offered_decimal_odds": 1.3534,
+        "lucky_score": 0.789178055,
+        "lucky_draw_group": "Research-backed",
+        "heads_up_weight": 1.0,
+        "from": "master"
+      },
+      {
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Championship",
+        "home_team": "Bolton Wanderers",
+        "away_team": "Burnley",
+        "market": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3257,
+        "lucky_score": 0.784218267,
+        "lucky_draw_group": "Tier 1 plus",
+        "heads_up_weight": 2.0,
+        "from": "master"
+      },
+      {
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Aston Villa",
+        "away_team": "Leeds United",
+        "market": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3571,
+        "lucky_score": 0.783562174,
+        "lucky_draw_group": "Tier 1 plus",
+        "heads_up_weight": 1.0,
+        "from": "master"
+      }
+    ],
+    "matches": [
+      {
+        "league": "Championship",
+        "kickoff_utc": "2026-12-26T12:30:00.000000Z",
+        "home_team": "Sheffield United",
+        "away_team": "Middlesbrough"
+      },
+      {
+        "league": "Championship",
+        "kickoff_utc": "2026-12-26T12:30:00.000000Z",
+        "home_team": "Bolton Wanderers",
+        "away_team": "Burnley"
+      },
+      {
+        "league": "Premier League",
+        "kickoff_utc": "2026-12-26T12:30:00.000000Z",
+        "home_team": "Aston Villa",
+        "away_team": "Leeds United"
+      }
+    ],
+    "set": {
+      "start_utc": "2026-12-25T12:39:54.944686+00:00",
+      "seed_date_eat": "2026-12-25",
+      "master_version": "master-asian-handicap-only-v1-live-v20",
+      "seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
+      "first_kickoff_utc": "2026-12-26T12:30:00+00:00",
+      "locks_utc": "2026-12-26T12:10:00+00:00",
+      "ends_utc": "2026-12-26T14:45:00+00:00"
+    },
+    "picks": [
+      {
+        "new_master_rank": 1.0,
+        "new_master_tier": "safe",
+        "new_master_step": 1.0,
+        "new_master_group": "included",
+        "new_master_decision": "SHORTLISTED",
+        "new_master_reason": "",
+        "timing_check": "ok",
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Championship",
+        "home_team": "Sheffield United",
+        "away_team": "Middlesbrough",
+        "fixture_id": "1642429281",
+        "market": "Asian Handicap Home +1.00",
+        "market_to_bet": "Asian Handicap Home +1.00",
+        "handicap_side": "home",
+        "handicap_line": 1.0,
+        "bookmaker": "Pinnacle",
+        "offered_decimal_odds": 1.3534,
+        "offered_last_update_utc": "2026-12-25T12:38:57Z",
+        "source_market": "alternate_spreads",
+        "per_stake_cost": 0.0,
+        "fair_odds": 1.4076506024096385,
+        "reference_type": "a",
+        "evaluated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+        "selection_policy_version": "48h-ah-price-edge-cagey-v28",
+        "in_value_shortlist": true,
+        "in_cagey_tier": true,
+        "fit_totals_line": 2.5,
+        "research_no_loss_probability": 0.7977688076944379,
+        "cagey_no_loss_probability": 0.7891780552679711,
+        "gap_points": 0.8590752426466786,
+        "gap_check": "agree",
+        "pinnacle_no_loss_probability": 0.7771727148522628,
+        "pinnacle_fair_odds": 1.4076506024096385,
+        "research_expected_return": 0.051964913104001975,
+        "research_edge": true,
+        "cagey_expected_return": -0.013170464640318957,
+        "cagey_fair_odds": 1.37694873437694,
+        "line_type": "whole",
+        "cagey_profit_probability": 0.5592854558339272,
+        "cagey_sharpened_no_loss_probability": null,
+        "cagey_sharpened_profit_probability": null,
+        "pinnacle_profit_probability": 0.5589348666479774,
+        "probability_source": "cagey",
+        "market_basis": "cagey",
+        "market_safety": "safe",
+        "market_price": "fair",
+        "ranking_no_loss_probability": 0.7891780552679711,
+        "ranking_profit_probability": 0.5592854558339272,
+        "new_master_labels": "both agree",
+        "both_agree": true,
+        "research_too_optimistic": false,
+        "inspection_flag": false,
+        "one_view_missing": false,
+        "no_research_check": false,
+        "unvalidated_view": false,
+        "risky_fill": false,
+        "missing_view": null,
+        "missing_evidence_reason": null,
+        "left_out_reason": null,
+        "in_old_master": false,
+        "old_master_rank": null,
+        "old_master_same_offer": false,
+        "new_master_version": "master-asian-handicap-only-v1-live-v20",
+        "research_model": "A2",
+        "c6_research_no_loss_probability": 0.862621138722099,
+        "c6_gap_points": 7.344308345412786,
+        "c6_gap_check": "research_too_optimistic",
+        "c6_both_agree": false,
+        "c6_inspection_flag": false,
+        "inspection_summary": null,
+        "inspection_expected_goals": null,
+        "inspection_home_draw_away": null,
+        "inspection_likely_scores": null,
+        "inspection_no_loss": null,
+        "inspection_driver": null,
+        "inspection_warnings": null,
+        "inspection_history": null,
+        "heads_up": "GREEN \u00b7 + absences: home 4 out incl. Tahith Chong, Matt Doherty; away 6 out incl. Riley McGree, Connor Barron (FotMob 12:36, confirmed lineup) \u00b7 rest 7d vs 6d \u00b7 table 10th (4 pts off play-offs) vs 1st (3 pts clear) \u00b7 weather: wind 9",
+        "heads_up_direction": "for",
+        "heads_up_version": "master-heads-up-v1",
+        "heads_up_backed_side": "home",
+        "heads_up_against": null,
+        "heads_up_for": "absences",
+        "heads_up_unavailable": null,
+        "heads_up_price_selection_fair": 0.7232612953757978,
+        "heads_up_price_earliest_fair": 0.7398145762146332,
+        "heads_up_price_earliest_utc": "2026-12-19T16:00Z",
+        "heads_up_price_move_points": -1.655328083883545,
+        "heads_up_home_rest_days": 7,
+        "heads_up_home_last_match_utc": "2026-12-18T20:00Z",
+        "heads_up_home_nearby": null,
+        "heads_up_home_position": 10,
+        "heads_up_home_points": 32,
+        "heads_up_home_played": 22,
+        "heads_up_home_points_from_title": 13,
+        "heads_up_home_points_from_europe": 4,
+        "heads_up_home_points_above_drop": 13,
+        "heads_up_home_nothing_to_play_for": "no",
+        "heads_up_home_fighting": "first half",
+        "heads_up_away_rest_days": 6,
+        "heads_up_away_last_match_utc": "2026-12-19T15:00Z",
+        "heads_up_away_nearby": null,
+        "heads_up_away_position": 1,
+        "heads_up_away_points": 45,
+        "heads_up_away_played": 22,
+        "heads_up_away_points_from_title": 0,
+        "heads_up_away_points_from_europe": -9,
+        "heads_up_away_points_above_drop": 26,
+        "heads_up_away_nothing_to_play_for": "no",
+        "heads_up_away_fighting": "first half",
+        "heads_up_absences": "home 4 out incl. Tahith Chong, Matt Doherty; away 6 out incl. Riley McGree, Connor Barron (FotMob 12:36, confirmed lineup)",
+        "heads_up_absences_version": "master-heads-up-absences-v1",
+        "heads_up_absences_direction": "for",
+        "heads_up_absences_captured_utc": "2026-12-25T12:36Z",
+        "heads_up_absences_lineup": "confirmed",
+        "heads_up_absences_match_id": "5837026",
+        "heads_up_home_out": 4,
+        "heads_up_home_out_players": "Tahith Chong (injury, return: Early January 2027); Matt Doherty (injury, return: Early January 2027); Femi Seriki (injury, return: Out for season); Ryan On\u00e9 (injury, return: Early January 2027)",
+        "heads_up_home_doubtful": null,
+        "heads_up_away_out": 6,
+        "heads_up_away_out_players": "Riley McGree (injury, return: Early January 2027); Connor Barron (injury, return: Early January 2027); Will Lankshear (injury, return: Early January 2027); Myles Peart-Harris (injury, return: Early January 2027); Rokas Puk\u0161tas (injury); Alfie Jones (injury, return: Early January 2027)",
+        "heads_up_away_doubtful": null,
+        "heads_up_fotmob_version": "master-heads-up-fotmob-v1",
+        "heads_up_fotmob_status": "computed",
+        "heads_up_home_xi_value_vs_usual": 0.92951,
+        "heads_up_home_travel_km": 101.3,
+        "heads_up_home_european_away": false,
+        "heads_up_home_xpts_minus_points": 0.238483,
+        "heads_up_home_late_swing": -0.5,
+        "heads_up_home_dominance": 0.026634,
+        "heads_up_away_xi_value_vs_usual": 0.935383,
+        "heads_up_away_travel_km": 135.3,
+        "heads_up_away_european_away": false,
+        "heads_up_away_xpts_minus_points": -0.018525,
+        "heads_up_away_late_swing": 0.25,
+        "heads_up_away_dominance": -0.060952,
+        "heads_up_squad_log_value_ratio": -0.373068,
+        "heads_up_referee": "Josh Smith",
+        "heads_up_referee_home_win_lean": 0.008302000000000032,
+        "heads_up_weather": "temperature 12.0; precipitation 0.14; snow 0.0; wind_speed 9.0; description Light Rain; last_updated_utc 2026-12-25T01:00:01Z; api_used forecast",
+        "new_master_research_fill_floor": 0.75,
+        "new_master_home_preference": 0.02,
+        "new_master_home_preferred": false,
+        "new_master_research_gap_limit": 4.0,
+        "new_master_fill_floor": 0.75,
+        "lucky_draw_order": 1,
+        "lucky_group": "asian_handicap",
+        "lucky_place": "asian_handicap",
+        "lucky_filled_from_other_group": false,
+        "lucky_draw_key": 0.12541864436268596,
+        "lucky_seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
+        "lucky_version": "lucky-picks-v13",
+        "lucky_tier": "both agree",
+        "lucky_score": 0.789178055,
+        "lucky_weight": 0.789178055,
+        "lucky_from": "master",
+        "lucky_line_group": "plus",
+        "lucky_draw_group": "Research-backed",
+        "lucky_price_move_points": -1.655328083883545,
+        "lucky_bet": 1,
+        "lucky_bet_legs": 3,
+        "lucky_set_start_utc": "2026-12-25T12:39:54.944686+00:00",
+        "lucky_set_status": "open",
+        "lucky_set_locks_utc": "2026-12-26T12:10:00+00:00",
+        "lucky_set_ends_utc": "2026-12-26T14:45:00+00:00",
+        "lucky_changed_since_utc": null,
+        "lucky_change": "In since the set's first draw (25 Dec 12:39 UTC)",
+        "lucky_flag": null
+      },
+      {
+        "new_master_rank": 2.0,
+        "new_master_tier": "safe",
+        "new_master_step": 1.0,
+        "new_master_group": "included",
+        "new_master_decision": "SHORTLISTED",
+        "new_master_reason": "",
+        "timing_check": "ok",
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Championship",
+        "home_team": "Bolton Wanderers",
+        "away_team": "Burnley",
+        "fixture_id": "1642435081",
+        "market": "Asian Handicap Away +1.00",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "handicap_side": "away",
+        "handicap_line": 1.0,
+        "bookmaker": "Pinnacle",
+        "offered_decimal_odds": 1.3257,
+        "offered_last_update_utc": "2026-12-25T12:38:57Z",
+        "source_market": "alternate_spreads",
+        "per_stake_cost": 0.0,
+        "fair_odds": 1.3798567335243554,
+        "reference_type": "a",
+        "evaluated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+        "selection_policy_version": "48h-ah-price-edge-cagey-v28",
+        "in_value_shortlist": false,
+        "in_cagey_tier": true,
+        "fit_totals_line": 2.5,
+        "research_no_loss_probability": 0.7366123791137519,
+        "cagey_no_loss_probability": 0.7842182668848922,
+        "gap_points": -4.760588777114028,
+        "gap_check": "research_more_pessimistic",
+        "pinnacle_no_loss_probability": 0.7823576789956767,
+        "pinnacle_fair_odds": 1.3798567335243554,
+        "research_expected_return": -0.07070301430299922,
+        "research_edge": false,
+        "cagey_expected_return": -0.025926604772693984,
+        "cagey_fair_odds": 1.3701775721793341,
+        "line_type": "whole",
+        "cagey_profit_probability": 0.5829141183371626,
+        "cagey_sharpened_no_loss_probability": null,
+        "cagey_sharpened_profit_probability": null,
+        "pinnacle_profit_probability": 0.581873091463756,
+        "probability_source": "cagey",
+        "market_basis": "cagey",
+        "market_safety": "safe",
+        "market_price": "below fair",
+        "ranking_no_loss_probability": 0.7842182668848922,
+        "ranking_profit_probability": 0.5829141183371626,
+        "new_master_labels": null,
+        "both_agree": false,
+        "research_too_optimistic": false,
+        "inspection_flag": false,
+        "one_view_missing": false,
+        "no_research_check": false,
+        "unvalidated_view": false,
+        "risky_fill": false,
+        "missing_view": null,
+        "missing_evidence_reason": null,
+        "left_out_reason": null,
+        "in_old_master": false,
+        "old_master_rank": null,
+        "old_master_same_offer": false,
+        "new_master_version": "master-asian-handicap-only-v1-live-v20",
+        "research_model": "A2",
+        "c6_research_no_loss_probability": 0.7799670758842332,
+        "c6_gap_points": -0.42511910006589604,
+        "c6_gap_check": "agree",
+        "c6_both_agree": false,
+        "c6_inspection_flag": false,
+        "inspection_summary": null,
+        "inspection_expected_goals": null,
+        "inspection_home_draw_away": null,
+        "inspection_likely_scores": null,
+        "inspection_no_loss": null,
+        "inspection_driver": null,
+        "inspection_warnings": null,
+        "inspection_history": null,
+        "heads_up": "MIXED \u00b7 \u2212 absences: home 3 out incl. John McAtee, Sam Dalby; away 7 out incl. Reo Hatate, Mike Tr\u00e9sor, 2 doubtful (FotMob 12:36, confirmed lineup) \u00b7 + referee Oliver Langford home wins \u22129 pts vs league \u00b7 rest 6d vs 7d \u00b7 table 23rd (in the drop zone, 2 pts from safety) vs 13th (6 pts off play-offs) \u00b7 weather: rain 1.7 mm",
+        "heads_up_direction": "mixed",
+        "heads_up_version": "master-heads-up-v1",
+        "heads_up_backed_side": "away",
+        "heads_up_against": "absences",
+        "heads_up_for": "referee",
+        "heads_up_unavailable": null,
+        "heads_up_price_selection_fair": 0.73875806093331,
+        "heads_up_price_earliest_fair": 0.753680924635819,
+        "heads_up_price_earliest_utc": "2026-12-19T16:00Z",
+        "heads_up_price_move_points": -1.492286370250906,
+        "heads_up_home_rest_days": 7,
+        "heads_up_home_last_match_utc": "2026-12-19T12:30Z",
+        "heads_up_home_nearby": null,
+        "heads_up_home_position": 13,
+        "heads_up_home_points": 30,
+        "heads_up_home_played": 22,
+        "heads_up_home_points_from_title": 15,
+        "heads_up_home_points_from_europe": 6,
+        "heads_up_home_points_above_drop": 11,
+        "heads_up_home_nothing_to_play_for": "no",
+        "heads_up_home_fighting": "first half",
+        "heads_up_away_rest_days": 6,
+        "heads_up_away_last_match_utc": "2026-12-19T15:00Z",
+        "heads_up_away_nearby": null,
+        "heads_up_away_position": 23,
+        "heads_up_away_points": 17,
+        "heads_up_away_played": 22,
+        "heads_up_away_points_from_title": 28,
+        "heads_up_away_points_from_europe": 19,
+        "heads_up_away_points_above_drop": -2,
+        "heads_up_away_nothing_to_play_for": "no",
+        "heads_up_away_fighting": "first half",
+        "heads_up_absences": "home 3 out incl. John McAtee, Sam Dalby; away 7 out incl. Reo Hatate, Mike Tr\u00e9sor, 2 doubtful (FotMob 12:36, confirmed lineup)",
+        "heads_up_absences_version": "master-heads-up-absences-v1",
+        "heads_up_absences_direction": "against",
+        "heads_up_absences_captured_utc": "2026-12-25T12:36Z",
+        "heads_up_absences_lineup": "confirmed",
+        "heads_up_absences_match_id": "5837019",
+        "heads_up_home_out": 3,
+        "heads_up_home_out_players": "John McAtee (injury, return: Early January 2027); Sam Dalby (injury, return: Early January 2027); Gaizka Larrazabal (suspension, return: Late December 2026)",
+        "heads_up_home_doubtful": null,
+        "heads_up_away_out": 7,
+        "heads_up_away_out_players": "Reo Hatate (injury, return: Mid January 2027); Mike Tr\u00e9sor (injury, return: Early January 2027); Jacob Bruun Larsen (injury, return: Early January 2027); Kyle Walker (injury, return: Early January 2027); Hannibal Mejbri (injury, return: Early January 2027); Ashley Barnes (injury); Jordan Beyer (injury, return: Early January 2027)",
+        "heads_up_away_doubtful": "Zeki Amdouni (injury, return: Doubtful); Hjalmar Ekdal (injury, return: Doubtful)",
+        "heads_up_fotmob_version": "master-heads-up-fotmob-v1",
+        "heads_up_fotmob_status": "computed",
+        "heads_up_home_xi_value_vs_usual": 1.134373,
+        "heads_up_home_travel_km": 258.5,
+        "heads_up_home_european_away": false,
+        "heads_up_home_xpts_minus_points": -0.1469,
+        "heads_up_home_late_swing": -0.625,
+        "heads_up_home_dominance": -0.016102,
+        "heads_up_away_xi_value_vs_usual": 1.124707,
+        "heads_up_away_travel_km": 30.7,
+        "heads_up_away_european_away": false,
+        "heads_up_away_xpts_minus_points": -0.169767,
+        "heads_up_away_late_swing": 0.375,
+        "heads_up_away_dominance": 0.044134,
+        "heads_up_squad_log_value_ratio": -0.806865,
+        "heads_up_referee": "Oliver Langford",
+        "heads_up_referee_home_win_lean": -0.08780899999999997,
+        "heads_up_weather": "temperature 10.0; precipitation 1.66; snow 0.0; wind_speed 6.0; description Rain; last_updated_utc 2026-12-25T01:00:01Z; api_used forecast",
+        "new_master_research_fill_floor": 0.75,
+        "new_master_home_preference": 0.02,
+        "new_master_home_preferred": false,
+        "new_master_research_gap_limit": 4.0,
+        "new_master_fill_floor": 0.75,
+        "lucky_draw_order": 2,
+        "lucky_group": "asian_handicap",
+        "lucky_place": "asian_handicap",
+        "lucky_filled_from_other_group": false,
+        "lucky_draw_key": 0.9464607668477303,
+        "lucky_seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
+        "lucky_version": "lucky-picks-v13",
+        "lucky_tier": "both agree",
+        "lucky_score": 0.784218267,
+        "lucky_weight": 1.568436534,
+        "lucky_from": "master",
+        "lucky_line_group": "plus",
+        "lucky_draw_group": "Tier 1 plus",
+        "lucky_price_move_points": -1.492286370250906,
+        "lucky_bet": 1,
+        "lucky_bet_legs": 3,
+        "lucky_set_start_utc": "2026-12-25T12:39:54.944686+00:00",
+        "lucky_set_status": "open",
+        "lucky_set_locks_utc": "2026-12-26T12:10:00+00:00",
+        "lucky_set_ends_utc": "2026-12-26T14:45:00+00:00",
+        "lucky_changed_since_utc": null,
+        "lucky_change": "In since the set's first draw (25 Dec 12:39 UTC)",
+        "lucky_flag": null
+      },
+      {
+        "new_master_rank": 3.0,
+        "new_master_tier": "safe",
+        "new_master_step": 1.0,
+        "new_master_group": "included",
+        "new_master_decision": "SHORTLISTED",
+        "new_master_reason": "",
+        "timing_check": "ok",
+        "kickoff_utc": "2026-12-26T12:30:00+00:00",
+        "league": "Premier League",
+        "home_team": "Aston Villa",
+        "away_team": "Leeds United",
+        "fixture_id": "1642161569",
+        "market": "Asian Handicap Away +1.00",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "handicap_side": "away",
+        "handicap_line": 1.0,
+        "bookmaker": "Pinnacle",
+        "offered_decimal_odds": 1.3571,
+        "offered_last_update_utc": "2026-12-25T12:38:57Z",
+        "source_market": "alternate_spreads",
+        "per_stake_cost": 0.0,
+        "fair_odds": 1.4063173652694612,
+        "reference_type": "a",
+        "evaluated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+        "selection_policy_version": "48h-ah-price-edge-cagey-v28",
+        "in_value_shortlist": true,
+        "in_cagey_tier": true,
+        "fit_totals_line": 2.5,
+        "research_no_loss_probability": 0.7638378635891381,
+        "cagey_no_loss_probability": 0.7835621741446125,
+        "gap_points": -1.9724310555474411,
+        "gap_check": "agree",
+        "pinnacle_no_loss_probability": 0.7719206097732139,
+        "pinnacle_fair_odds": 1.4063173652694612,
+        "research_expected_return": -0.008620697286929269,
+        "research_edge": false,
+        "cagey_expected_return": -0.017203699323635552,
+        "cagey_fair_odds": 1.3879352847748259,
+        "line_type": "whole",
+        "cagey_profit_probability": 0.5579225049895045,
+        "cagey_sharpened_no_loss_probability": null,
+        "cagey_sharpened_profit_probability": null,
+        "pinnacle_profit_probability": 0.5566957459753974,
+        "probability_source": "cagey",
+        "market_basis": "cagey",
+        "market_safety": "safe",
+        "market_price": "fair",
+        "ranking_no_loss_probability": 0.7835621741446125,
+        "ranking_profit_probability": 0.5579225049895045,
+        "new_master_labels": null,
+        "both_agree": false,
+        "research_too_optimistic": false,
+        "inspection_flag": false,
+        "one_view_missing": false,
+        "no_research_check": false,
+        "unvalidated_view": false,
+        "risky_fill": false,
+        "missing_view": null,
+        "missing_evidence_reason": null,
+        "left_out_reason": null,
+        "in_old_master": false,
+        "old_master_rank": null,
+        "old_master_same_offer": false,
+        "new_master_version": "master-asian-handicap-only-v1-live-v20",
+        "research_model": "A2",
+        "c6_research_no_loss_probability": 0.7663409879567251,
+        "c6_gap_points": -1.7221186187887372,
+        "c6_gap_check": "agree",
+        "c6_both_agree": false,
+        "c6_inspection_flag": false,
+        "inspection_summary": null,
+        "inspection_expected_goals": null,
+        "inspection_home_draw_away": null,
+        "inspection_likely_scores": null,
+        "inspection_no_loss": null,
+        "inspection_driver": null,
+        "inspection_warnings": null,
+        "inspection_history": null,
+        "heads_up": "MIXED \u00b7 \u2212 price moved against since open (\u22123.2 pts) \u00b7 + Leeds United strong after the break (+0.88) \u00b7 rest 6d vs 4d \u00b7 table 5th (10 pts off top) vs 7th (level with Europe) \u00b7 absences: home 4 out incl. Victor Nilsson Lindel\u00f6f, Amadou Onana; away 5 out incl. Anton Stach, Brenden Aaronson, 1 doubtful (FotMob 12:36, predicted lineup)",
+        "heads_up_direction": "mixed",
+        "heads_up_version": "master-heads-up-v1",
+        "heads_up_backed_side": "away",
+        "heads_up_against": "price",
+        "heads_up_for": "second_half",
+        "heads_up_unavailable": null,
+        "heads_up_price_selection_fair": 0.7226976492397726,
+        "heads_up_price_earliest_fair": 0.7543289563679344,
+        "heads_up_price_earliest_utc": "2026-12-19T13:00Z",
+        "heads_up_price_move_points": -3.1631307128161756,
+        "heads_up_home_rest_days": 4,
+        "heads_up_home_last_match_utc": "2026-12-21T20:00Z",
+        "heads_up_home_nearby": null,
+        "heads_up_home_position": 7,
+        "heads_up_home_points": 25,
+        "heads_up_home_played": 16,
+        "heads_up_home_points_from_title": 12,
+        "heads_up_home_points_from_europe": 0,
+        "heads_up_home_points_above_drop": 13,
+        "heads_up_home_nothing_to_play_for": "no",
+        "heads_up_home_fighting": "first half",
+        "heads_up_away_rest_days": 6,
+        "heads_up_away_last_match_utc": "2026-12-19T15:00Z",
+        "heads_up_away_nearby": null,
+        "heads_up_away_position": 5,
+        "heads_up_away_points": 27,
+        "heads_up_away_played": 16,
+        "heads_up_away_points_from_title": 10,
+        "heads_up_away_points_from_europe": -2,
+        "heads_up_away_points_above_drop": 15,
+        "heads_up_away_nothing_to_play_for": "no",
+        "heads_up_away_fighting": "first half",
+        "heads_up_absences": "home 4 out incl. Victor Nilsson Lindel\u00f6f, Amadou Onana; away 5 out incl. Anton Stach, Brenden Aaronson, 1 doubtful (FotMob 12:36, predicted lineup)",
+        "heads_up_absences_version": "master-heads-up-absences-v1",
+        "heads_up_absences_direction": "none",
+        "heads_up_absences_captured_utc": "2026-12-25T12:36Z",
+        "heads_up_absences_lineup": "predicted",
+        "heads_up_absences_match_id": "5795575",
+        "heads_up_home_out": 4,
+        "heads_up_home_out_players": "Victor Nilsson Lindel\u00f6f (injury, return: Late December 2026); Amadou Onana (injury, return: Mid April 2027); Leon Goretzka (injury, return: Mid January 2027); Jo\u00e3o Gomes (suspension, return: Late December 2026)",
+        "heads_up_home_doubtful": null,
+        "heads_up_away_out": 5,
+        "heads_up_away_out_players": "Anton Stach (injury, return: Early January 2027); Brenden Aaronson (injury, return: Early March 2027); Gabriel Gudmundsson (injury, return: Early January 2027); Mateo Joseph (injury, return: Early January 2027); Ethan Ampadu (suspension, return: Late December 2026)",
+        "heads_up_away_doubtful": "Jean-Matt\u00e9o Bahoya (injury, return: Doubtful)",
+        "heads_up_fotmob_version": "master-heads-up-fotmob-v1",
+        "heads_up_fotmob_status": "computed",
+        "heads_up_home_xi_value_vs_usual": 1.028085,
+        "heads_up_home_travel_km": 162.8,
+        "heads_up_home_european_away": false,
+        "heads_up_home_xpts_minus_points": -0.000358,
+        "heads_up_home_late_swing": 0.625,
+        "heads_up_home_dominance": -0.061524,
+        "heads_up_away_xi_value_vs_usual": 1.024345,
+        "heads_up_away_travel_km": 142.6,
+        "heads_up_away_european_away": false,
+        "heads_up_away_xpts_minus_points": -0.101908,
+        "heads_up_away_late_swing": 0.875,
+        "heads_up_away_dominance": -0.089634,
+        "heads_up_squad_log_value_ratio": 0.232144,
+        "heads_up_referee": "Robert Jones",
+        "heads_up_referee_home_win_lean": 0.01862600000000003,
+        "heads_up_weather": "temperature 11.0; precipitation 0.0; snow 0.0; wind_speed 7.0; description Cloudy; last_updated_utc 2026-12-25T07:00:00Z; api_used forecast",
+        "new_master_research_fill_floor": 0.75,
+        "new_master_home_preference": 0.02,
+        "new_master_home_preferred": false,
+        "new_master_research_gap_limit": 4.0,
+        "new_master_fill_floor": 0.75,
+        "lucky_draw_order": 3,
+        "lucky_group": "asian_handicap",
+        "lucky_place": "asian_handicap",
+        "lucky_filled_from_other_group": false,
+        "lucky_draw_key": 0.1085306758947244,
+        "lucky_seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
+        "lucky_version": "lucky-picks-v13",
+        "lucky_tier": "both agree",
+        "lucky_score": 0.783562174,
+        "lucky_weight": 0.783562174,
+        "lucky_from": "master",
+        "lucky_line_group": "plus",
+        "lucky_draw_group": "Tier 1 plus",
+        "lucky_price_move_points": -3.1631307128161756,
+        "lucky_bet": 1,
+        "lucky_bet_legs": 3,
+        "lucky_set_start_utc": "2026-12-25T12:39:54.944686+00:00",
+        "lucky_set_status": "open",
+        "lucky_set_locks_utc": "2026-12-26T12:10:00+00:00",
+        "lucky_set_ends_utc": "2026-12-26T14:45:00+00:00",
+        "lucky_changed_since_utc": null,
+        "lucky_change": "In since the set's first draw (25 Dec 12:39 UTC)",
+        "lucky_flag": null
+      }
+    ]
   },
   "correction_monitoring_version": "cagey-correction-monitoring-v1",
   "staking_settings": {
@@ -737,14 +2058,15 @@
       "pinnapi": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-12-24": 1
+          "2026-12-25": 1
         },
         "served": {
-          "events": 2,
-          "odds": 2
+          "event_odds": 3,
+          "events": 3,
+          "odds": 3
         },
         "failures": {
-          "empty": 10
+          "empty": 8
         },
         "daily_allowance": 100,
         "requests_today": 1,
@@ -753,31 +2075,30 @@
       "pinnodds": {
         "requests": 1,
         "requests_by_utc_day": {
-          "2026-12-24": 1
+          "2026-12-25": 1
         },
         "served": {},
         "failures": {
-          "empty": 10
+          "empty": 8
         },
         "daily_allowance": 100,
         "requests_today": 1,
         "blocked_until_utc": null
       },
       "the-odds-api": {
-        "requests": 10,
+        "requests": 8,
         "requests_by_utc_day": {
-          "2026-12-24": 10
+          "2026-12-25": 8
         },
         "served": {
-          "events": 9,
-          "odds": 1
+          "events": 8
         },
         "failures": {}
       }
     },
     "switches": [
       {
-        "at_utc": "2026-12-24T12:48:42Z",
+        "at_utc": "2026-12-25T12:39:04Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -788,7 +2109,26 @@
         "league": "LaLiga"
       },
       {
-        "at_utc": "2026-12-24T12:49:13Z",
+        "at_utc": "2026-12-25T12:39:21Z",
+        "from": "the-odds-api",
+        "to": "pinnapi",
+        "reasons": {},
+        "request": "events",
+        "league": "PrimeiraLiga"
+      },
+      {
+        "at_utc": "2026-12-25T12:39:24Z",
+        "from": "pinnapi",
+        "to": "the-odds-api",
+        "reasons": {
+          "pinnapi": "empty",
+          "pinnodds": "empty"
+        },
+        "request": "events",
+        "league": "SuperLig"
+      },
+      {
+        "at_utc": "2026-12-25T12:39:27Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -797,7 +2137,7 @@
       }
     ],
     "first_served": {
-      "at_utc": "2026-12-24T12:48:34Z",
+      "at_utc": "2026-12-25T12:38:57Z",
       "provider": "pinnapi",
       "reasons": {},
       "request": "events",
