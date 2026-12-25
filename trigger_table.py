@@ -447,6 +447,13 @@ def rows(root: Path) -> List[dict]:
     return out
 
 
+def what_to_do(row: Mapping) -> str:
+    """What Paul does about a row that is firing, the same on the front page and on the schedule: the plain step with the exact
+    setting, which a lost-pick alarm leaves to its own steps in the weekly file."""
+    exact = row['setting'] not in (NOTHING, LOST[1])
+    return row['If it fires, you would'] + (f" ({row['setting']})" if exact else '')
+
+
 def summary_line(table: Sequence[Mapping]) -> str:
     firing = [r['Trigger'] for r in table if r['firing']]
     return ('Firing or due now: ' + ', '.join(firing) if firing else 'Nothing is firing or due now') + '.'

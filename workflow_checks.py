@@ -659,8 +659,10 @@ def report_tracking_start(root):
 
 
 def schedule_check(root, book):
-    """The Schedule tab: the rows of schedule.json and the trigger table as of the review, every fixed thing to do still on
-    it, the line above it counted again from its own rows, and nothing in it but those texts (it is published)."""
+    """The Schedule tab: what is firing on the front page at its top, the rows of schedule.json and the trigger table as of the
+    review, every fixed thing to do still on it, the line above it counted again from its own rows, and nothing in it but
+    those texts (it is published)."""
+    import front_page
     import schedule
     from excel_book import address, named_value
     from performance_report_layout import SCHEDULE_TOP
@@ -672,9 +674,15 @@ def schedule_check(root, book):
     require(rows == want, 'Workbook schedule differs from schedule.json and the trigger table')
     at = {name: i for i, name in enumerate(schedule.COLUMNS)}
     todo = [r[at[schedule.STATUS]] for r in rows if r[at[schedule.KIND]] == schedule.DO]
+    firing = front_page.figures(root)['firing']
+    now = [r['Trigger'] for r in firing if not r['command']]
+    require([r[at[schedule.WHAT]] for r in rows if r[at[schedule.STATUS]] == schedule.NOW] == now ==
+            [r[at[schedule.WHAT]] for r in rows[:len(now)]], 'Workbook schedule: what is firing is not at its top')
+    require(all(sum(r[at[schedule.WHAT]].startswith(f['Trigger']) for r in rows) == 1 for f in firing if f['command']),
+            'Workbook schedule: a check to run by hand must have one row')
     due, late = sum(s != schedule.COMING for s in todo), todo.count(schedule.OVERDUE)
     line = str(named_value(book, 'schedule_to_do') or '')
-    require([int(n) for n in re.findall(r'\d+', line)] == [n for n in (due, late) if n], 'Workbook schedule: things to do differ')
+    require([int(n) for n in re.findall(r'\d+', line)] == [n for n in (due, len(now), late) if n], 'Workbook schedule: things to do differ')
     require(bool(due) or line == schedule.NOTHING, 'Workbook schedule: nothing to do is not said')
     if not found['problem']:
         require({e['what'] for e in schedule.load() if e['kind'] == schedule.DO and not e['done']} <=

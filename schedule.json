@@ -8,7 +8,7 @@
       "time": "07:00",
       "kind": "Look out for",
       "what": "Segunda and Serie B recording starts",
-      "do": "By 10 January, \"python line_history.py record-only\" should show matches for both."
+      "do": "Nothing: the check is on 28 December."
     },
     {
       "date": "2026-12-26",
@@ -16,6 +16,12 @@
       "kind": "Look out for",
       "what": "Only the Premier League, Championship and Primeira Liga play, so some Lucky sets are short",
       "do": "Nothing: short sets are normal this week."
+    },
+    {
+      "date": "2026-12-28",
+      "kind": "Do",
+      "what": "Check that Segunda and Serie B are being recorded",
+      "do": "Ask Claude Code to run python line_history.py record-only on the newest main. Serie B must show matches that have kicked off. Segunda should show matches seen; if it shows none yet, look again on 4 January."
     },
     {
       "date": "2027-01-19",
@@ -36,7 +42,7 @@
       "do": "Check that the results refreshes stay green."
     },
     {
-      "date": "2027-03-21",
+      "date": "2027-03-22",
       "to": "2027-04-02",
       "kind": "Look out for",
       "what": "International break",

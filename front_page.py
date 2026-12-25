@@ -154,10 +154,9 @@ def firing_lines(found: Mapping, steps_in: Optional[str]) -> List[str]:
     steps in full; None for that file itself, which shows them here."""
     out = []
     for r in found['firing']:
-        where = '' if r['setting'] == tt.NOTHING or r['Trigger'] in ALARM_ROWS else f" ({r['setting']})"
         steps = f' The steps: [this week]({steps_in}).' if steps_in and r['Trigger'] in ALARM_ROWS else ''
         out.append(f"- **{_clean(r['Trigger'])}: {r['Status']}.** {_clean(r['Progress']).rstrip('.')}. "
-                   f"**What to do:** {_clean(r['If it fires, you would'])}{where}.{steps}")
+                   f"**What to do:** {_clean(tt.what_to_do(r))}.{steps}")
     out = out or ['Nothing.']
     if found['missing']:
         out += ['', f'**{missing_line(found)}**']

@@ -6,8 +6,10 @@ One list, shown on the workbook's Schedule tab (performance_report_layout.schedu
   schedule.json        the fixed dates. "Add to my schedule" and "mark done" are edits to it.
   trigger_table.rows   the next checks, the reviews and the January ladder check, worked out again at each review.
 
-A "Do" row stays until schedule.json has its `done` day; the ladder check's, until its results are committed. A "Look out
-for" row leaves a week after its (last) date. Every day and time is Nairobi's, and a row's status is as of the review.
+What "Anything firing" shows on the front page is at the top, as a "Do" row for now, with the same step, until it stops. The
+ladder check keeps its one row, dated, on its day too. A "Do" row stays until schedule.json has its `done` day; the ladder
+check's, until its results are committed. A "Look out for" row leaves a week after its (last) date. Every day and time is
+Nairobi's, and a row's status is as of the review.
 
 The workbook is public and most matches are in locked test periods: a trigger's row holds its counts only, `load` refuses a
 fixed date that names a stake, a balance or a score, and nothing here reads a placed bet. Nothing decides anything.
@@ -25,10 +27,11 @@ from excel_book import EAT, to_eat
 
 FILE = Path(__file__).resolve().with_name('schedule.json')
 KINDS = DO, LOOK = 'Do', 'Look out for'
-STATUSES = OVERDUE, TODAY, THIS_WEEK, COMING = 'Overdue', 'Today', 'This week', 'Coming'
+STATUSES = NOW, OVERDUE, TODAY, THIS_WEEK, COMING = 'Now', 'Overdue', 'Today', 'This week', 'Coming'
 COLUMNS = WHEN, KIND, WHAT, STEP, STATUS = 'When (Nairobi time)', 'Kind', 'What', 'What you do', 'Status'
 WEEK = 7  # days: "This week" is the next seven, and a "Look out for" row leaves this long after its date
 NOTHING = 'Nothing to do this week'
+FIRST = datetime(1, 1, 2, tzinfo=EAT)  # what is firing comes before every date
 ROUTINE = (
     ('Match day', 'Start a forecast run shortly before the first kickoff and check it is green. Record each bet before its '
                   'first kickoff (steps on My Bets).'),
@@ -117,10 +120,10 @@ def status(kind: str, days: Sequence[date], period: bool, today: Optional[date])
 
 
 def headline(rows: Sequence[Mapping]) -> str:
-    """The line above the table: how many things to do this week, the overdue ones among them."""
+    """The line above the table: how many things to do this week, those for now and the overdue ones among them."""
     due = [r[STATUS] for r in rows if r[KIND] == DO and r[STATUS] != COMING]
-    late = due.count(OVERDUE)
-    return (f"{len(due)} thing{'' if len(due) == 1 else 's'} to do this week" + (f' ({late} overdue)' if late else '')
+    urgent = ', '.join(f'{due.count(s)} {s.lower()}' for s in (NOW, OVERDUE) if s in due)
+    return (f"{len(due)} thing{'' if len(due) == 1 else 's'} to do this week" + (f' ({urgent})' if urgent else '')
             if due else NOTHING)
 
 
@@ -138,15 +141,22 @@ def _fixed(found: Mapping, today: Optional[date]) -> dict:
                 found['days'], found['period'], today)
 
 
+def _capital(text: str) -> str:
+    return text[0].upper() + text[1:]
+
+
 def _from_trigger(row: Mapping, today: Optional[date]) -> Optional[dict]:
-    """The row of a trigger with a date. One with a command is Paul's to run, from its day until its results are committed;
-    the reports judge the others by themselves."""
+    """The row of a trigger that is firing or has a date. One with a command is Paul's to run, from its day until its results
+    are committed, always in its one dated row; the reports judge the others by themselves."""
+    own, switch = bool(row['command']), row['If it fires, you would']
+    if row['firing'] and not own:  # its name alone: the figures are on the front page
+        return {WHEN: NOW, KIND: DO, WHAT: row['Trigger'], STEP: f'{_capital(tt.what_to_do(row))}.', STATUS: NOW,
+                'start': FIRST, 'last': None, 'next': False}
     when = to_eat(row['due_from'] or row['date'])
     if when is None:
         return None
-    own, switch = bool(row['command']), row['If it fires, you would']
     what = row['Trigger'] + ('' if own else ': next check' if row['kind'] == tt.ALARM else ': judged once')
-    step = (f'{switch[0].upper()}{switch[1:]}. Then ask Claude Code to commit the results: this row stays until they are.'
+    step = (f'{_capital(switch)}. Then ask Claude Code to commit the results: this row stays until they are.'
             if own else f"Nothing: the reports judge it. If it fires: {switch.replace(': ', ', ')}.")
     return _row(f"{'from' if own else 'about'} {day_text(when)}", DO if own else LOOK,
                 what + (f" ({row['counted']})" if row['counted'] else ''), step, when, [when.date()], False, today,
@@ -154,7 +164,7 @@ def _from_trigger(row: Mapping, today: Optional[date]) -> Optional[dict]:
 
 
 def figures(root: Path, table: Optional[Sequence[Mapping]] = None) -> dict:
-    """{'rows', 'problem'}: COLUMNS for each open row, soonest first, with `next`: whether "Due next" may show it (not a date
+    """{'rows', 'problem'}: COLUMNS for each open row, what is firing and then soonest first, with `next`: whether "Due next" may show it (not a date
     that has passed with nothing to do, nor what "Anything firing" already shows). `table`: trigger_table.rows, when already
     read. A schedule.json that can't be read is `problem`, and the dates of the trigger table are still shown."""
     src = tt.Sources(root)

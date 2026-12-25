@@ -68,7 +68,7 @@ handicap picks only:
 | Sheet | What it shows |
 | --- | --- |
 | Dashboard | Per list: a one-line verdict ("Too early to judge (34 graded; needs about 150)"), graded picks, won / refunded / lost, no-loss rate against predicted, units and return per bet (1-unit stakes at the Pinnacle price), raw CLV and the current run of wins or losses, since tracking started and for the last 7 days; each Lucky set as one multibet beside the same picks as singles; then how close each review (LUCKY PLUS-LINE, HEADS-UP, CHAMPIONSHIP) is to being due |
-| Schedule | What you have to do and what to look out for, soonest first (`schedule.py`): the fixed dates of `schedule.json` and the next checks and reviews of the trigger table, with a status (Overdue, Today, This week, Coming) as of the review; how many things to do this week above it, the routine below it |
+| Schedule | What you have to do and what to look out for (`schedule.py`): what is firing now, then, soonest first, the fixed dates of `schedule.json` and the next checks and reviews of the trigger table, with a status (Now, Overdue, Today, This week, Coming) as of the review; how many things to do this week above it, the routine below it |
 | Picks & Results | Every pick, newest kickoff first; the same bet at the same price on both lists is one row |
 | Losses | Every lost and half-lost pick with its goal margin and a plain reason, and the losses by reason and line group |
 | Weekly | Per week and list: graded, won / refunded / lost, units, return per bet, and a running-total chart; then each Lucky set as one multibet beside its picks as singles |

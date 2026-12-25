@@ -305,25 +305,28 @@ CENTRED = (plan.WHEN, plan.STATUS)
 
 
 def colour_status(sheet: xb.Sheet, ref: str) -> None:
-    sheet.highlight(ref, 'bad', 'equals', plan.OVERDUE)
-    for text in (plan.TODAY, plan.THIS_WEEK):
-        sheet.highlight(ref, 'warn', 'equals', text)
+    for look, texts in (('bad', (plan.NOW, plan.OVERDUE)), ('warn', (plan.TODAY, plan.THIS_WEEK))):
+        for text in texts:
+            sheet.highlight(ref, look, 'equals', text)
 
 
 def schedule_sheet(book: xb.Book, ctx: Context) -> None:
     """What to do and what to look out for, in date order, and the routine under it (schedule.py)."""
     s, span = book.sheet('Schedule', xb.NAVY), len(plan.COLUMNS)
-    s.title('What to do and what to look out for', f'As of {ctx.updated}. Soonest first. "About" is an estimate, worked out '
+    s.title('What to do and what to look out for', f'As of {ctx.updated}. What is firing first, then soonest first. "About" is an estimate, worked out '
                                                    'again at each review. To add a date or mark one done, tell Claude Code.',
             span=span)
     found = plan.figures(ctx.root)
     line = plan.headline(found['rows'])
-    s.note(3, line, span, 'good' if line == plan.NOTHING else 'bad' if 'overdue' in line else 'warn')
+    s.note(3, line, span, 'good' if line == plan.NOTHING else 'bad' if '(' in line else 'warn')  # some for now, or overdue
     book.define('schedule_to_do', s, 3, 1)
     table = s.table(SCHEDULE_TOP, list(plan.COLUMNS), [[r[c] for c in plan.COLUMNS] for r in found['rows']],
                     ['wrap_center' if c in CENTRED else 'wrap' for c in plan.COLUMNS], bold_first=True, freeze_columns=1,
                     filters=False, empty='No date yet', widths=dict(zip(plan.COLUMNS, (32, 14, 56, 72, 13))))
     colour_status(s, table.column_range(plan.STATUS))
+    for i, r in enumerate(found['rows'], start=1):
+        if r[plan.KIND] == plan.DO:  # bold, in the table's own bands: the few things to do stand out
+            s.put(table.top + i, table.columns[plan.KIND], plan.DO, book.styles.cell('wrap', (i + 1) % 2, True))
     row = table.bottom + 2
     if found['problem']:
         s.note(row, found['problem'], span, 'bad')
@@ -829,12 +832,13 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
         ('Too few to judge', f'A group with under {few} graded picks. Its figures are grey: do not act on them.'),
         ('Range (95%)', 'Where the true figure probably lies, given the number of picks. A return range that includes 0% '
                         'means no proven profit or loss.'),
-        ('Schedule', 'Everything with a date, soonest first: the dates you fixed, and the next checks and reviews of the '
-                     'reports. The front page and the Dashboard show its next three rows under "Due next".'),
-        (' / '.join(plan.KINDS), f'{plan.DO}: yours to do. It stays until you have it marked done; the January ladder check, '
-                                 f'until its results are saved. {plan.LOOK}: something that happens by itself. It leaves a '
+        ('Schedule', 'What is firing now, then everything with a date, soonest first: the dates you fixed, and the next '
+                     'checks and reviews of the reports. The front page and the Dashboard show its next three rows under "Due next".'),
+        (' / '.join(plan.KINDS), f'{plan.DO}: yours to do. An alarm stays until it stops firing; a date, until you have it '
+                                 'marked done; the January ladder check, until its results are saved. '
+                                 f'{plan.LOOK}: something that happens by itself. It leaves a '
                                  'week after its date.'),
-        ('Schedule status', 'As of the last review. Overdue: a thing to do whose day has passed. Today: its day, or a period '
+        ('Schedule status', 'As of the last review. Now: it is under "Anything firing" on the front page. Overdue: a thing to do whose day has passed. Today: its day, or a period '
                             'that is running. This week: within the next seven days, or passed less than a week ago. '
                             'Coming: later.'),
         ('Reviews', 'Questions with an agreed number of picks to wait for. DUE means it is time to look; nothing changes '

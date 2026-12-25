@@ -11,6 +11,7 @@ import unittest
 from unittest import mock
 
 import excel_book as xb
+import front_page as fp
 import performance_report_layout as layout
 import schedule
 import trigger_table as tt
@@ -19,8 +20,13 @@ from test_performance_report_layout import ReportCase, openpyxl, row_of, sheet_x
 
 REPO = Path(__file__).resolve().parents[1]
 DO, LOOK = schedule.KINDS
-OVERDUE, TODAY, WEEK, COMING = schedule.STATUSES
+NOW, OVERDUE, TODAY, WEEK, COMING = schedule.STATUSES
 LADDER = 'Handicap ladder, January check'
+FIRED = {'at': 100, 'picks': 100, 'lost': 33, 'predicted_lost': 18.2, 'fires_at': 29, 'value': 3.61, 'line': 2.4,
+         'judged_at_utc': '2026-11-26T07:30:00+00:00', 'count_from_utc': '2026-11-01T00:00:00+00:00', 'step_two': {}}
+MISSED = {'missed_matches': {'missed': [{}], 'message': '1 of 9 matches had no forecast.'}}
+STOP = 'Stop betting or halve your stakes, then follow the steps at the top of the weekly report.'
+ALIASES = 'Add the missing team name or check the forecast runs (odds_provider_team_aliases.json).'
 
 
 def entry(day: str, kind: str = LOOK, what: str = 'Something', do: str = 'Read it.', **more) -> dict:
@@ -28,8 +34,10 @@ def entry(day: str, kind: str = LOOK, what: str = 'Something', do: str = 'Read i
 
 
 def alarm(counted: int, need: int, recent: int = 140) -> dict:
-    return {'on': None, 'graded_picks': counted, 'next_check': need, 'lost': 7, 'predicted_lost': 6.5, 'fires_at': 29,
-            'count_from_utc': '2026-12-22T00:00:00+00:00', 'recent_picks': recent}
+    return {'name': 'Master', 'on': None, 'graded_picks': counted, 'counted': counted, 'next_check': need,
+            'next_check_picks': need, 'lost': 7, 'predicted_lost': 6.5, 'fires_at': 29, 'value': .2, 'line': 2.4,
+            'last_check': None, 'count_from_utc': '2026-12-22T00:00:00+00:00', 'recent_picks': recent, 'why': 'the alarms began',
+            'without_a_rating': 0, 'nothing_to_clear': False}
 
 
 class ScheduleCase(unittest.TestCase):
@@ -44,8 +52,10 @@ class ScheduleCase(unittest.TestCase):
         self.addCleanup(patcher.stop)
         self.results = Path(folder.name) / jlc.FOLDER / 'results.json'
 
-    def rows(self, now: str, *entries: dict, ladder: bool = False, **edge) -> list:
+    def rows(self, now: str, *entries: dict, ladder: bool = False, health: dict = {}, **edge) -> list:
         """The list as of a review at `now` (UTC); the ladder check's row only with `ladder`, as it is always dated."""
+        (self.root / 'performance' / 'pipeline_health.json').write_text(json.dumps({'reviewed_at_utc': now, **health}),
+                                                                        encoding='utf-8')
         self.file.write_text(json.dumps({'entries': entries}), encoding='utf-8')
         (self.root / 'performance' / 'price_edge_v27' / 'summary.json').write_text(json.dumps(
             {'reviewed_at_utc': now, 'live_master_list': 'previous', **edge}), encoding='utf-8')
@@ -132,9 +142,43 @@ class TriggerDates(ScheduleCase):
         row, = self.rows(self.NOW, lost_pick_alarms={'alarms': {'master': alarm(80, 100)}})
         self.assertEqual((row['When (Nairobi time)'], row['Status']), ('about 29 Dec 2026', WEEK))
 
-    def test_one_that_fires_leaves_for_anything_firing(self):
-        fired = {'at': 100, 'picks': 100, 'lost': 33, 'predicted_lost': 18.2, 'fires_at': 29}
-        self.assertEqual(self.rows(self.NOW, lost_pick_alarms={'alarms': {'master': {**alarm(4, 200), 'on': fired}}}), [])
+    def on_the_front_page(self) -> dict:
+        """{name: what to do} of the front page's "Anything firing", from the page's own text."""
+        block = '\n'.join(fp.lines(self.root)).split(f'## {fp.FIRING}\n', 1)[1].split('\n## ', 1)[0]
+        return {line[4:].split(': ')[0]: line.split('**What to do:** ')[1] for line in block.split('\n') if line.startswith('- **')}
+
+    def test_a_lost_pick_alarm_that_fires_is_the_first_thing_to_do_until_it_stops(self):
+        """Paul, 25 Dec 2026: its dated row left when it fired, and the line still said "Nothing to do this week"."""
+        alarms = lambda on: {'lost_pick_alarms': {'alarms': {'master': {**alarm(30, 200), 'on': on}}}}
+        late = entry('2026-12-20', DO, 'Late')
+        rows = self.rows(self.NOW, late, **alarms(FIRED))
+        self.assertEqual([[r[c] for c in schedule.COLUMNS] for r in rows], [
+            [NOW, DO, 'Lost picks, master', STOP, NOW], ['20 Dec 2026', DO, 'Late', 'Read it.', OVERDUE]])
+        self.assertEqual(schedule.headline(rows), '2 things to do this week (1 now, 1 overdue)')
+        self.assertEqual(schedule.headline(rows[:1]), '1 thing to do this week (1 now)')
+        self.assertIn(STOP[1:], self.on_the_front_page()['Lost picks, master'])
+        self.assertEqual([r['next'] for r in rows], [False, True])  # "Due next" leaves out what "Anything firing" shows
+        due = '\n'.join(fp.lines(self.root)).split(f'## {fp.DUE}\n', 1)[1]
+        self.assertNotIn('Lost picks, master', due)
+        self.assertIn('| Late |', due)
+        cleared = self.rows(self.NOW, **alarms(None))
+        self.assertEqual([(r['Kind'], r['Status']) for r in cleared], [(LOOK, COMING)])
+        self.assertEqual(schedule.headline(cleared), 'Nothing to do this week')
+
+    def test_a_health_alarm_that_fires_is_there_too_without_ever_having_a_date(self):
+        row, = self.rows(self.NOW, health=MISSED)
+        self.assertEqual([row[c] for c in schedule.COLUMNS], [NOW, DO, 'Matches without a forecast', ALIASES, NOW])
+        self.assertEqual(self.on_the_front_page(), {'Matches without a forecast': ALIASES[0].lower() + ALIASES[1:]})
+        self.assertEqual(self.rows(self.NOW, health={'missed_matches': {'missed': [], 'message': 'none'}}), [])
+
+    def test_everything_under_anything_firing_in_its_order(self):
+        heads_up = {'graded_ah_picks': 700, 'bar': {'review_graded_ah_picks': 685}, 'review_due': True}  # due, not an alarm
+        rows = self.rows(self.NOW, entry('2026-12-01', DO, 'Late'), health=MISSED, master_heads_up_review=heads_up,
+                         lost_pick_alarms={'alarms': {'master': {**alarm(4, 200), 'on': FIRED}, 'lucky': {**alarm(4, 100), 'on': FIRED}}})
+        firing = list(self.on_the_front_page())
+        self.assertEqual(firing, ['Lost picks, master', 'Lost picks, Lucky_Picks', 'Heads-up facts', 'Matches without a forecast'])
+        self.assertEqual([r['What'] for r in rows], [*firing, 'Late'])
+        self.assertEqual({r['Status'] for r in rows[:4]}, {NOW})
 
     def test_an_estimate_is_the_same_nairobi_day_in_every_report(self):
         """70 picks at 5 a day from 21:30 UTC: 00:30 the next day in Nairobi."""
@@ -162,6 +206,12 @@ class TriggerDates(ScheduleCase):
             self.assertEqual((found['When (Nairobi time)'], found['Status']), ('from 29 Jan 2027', status))
         found = row('2027-01-29T07:30:00+00:00', 84)  # too few matches yet: the day they are expected
         self.assertEqual((found['When (Nairobi time)'], found['Status']), ('from 6 Feb 2027', COMING))
+        # On its day it is under "Anything firing" as well: still this one row, with an alarm above it.
+        rows = self.rows('2027-01-29T07:30:00+00:00', ladder=True, health=MISSED, **{jlc.KEY: {'matches': 130}})
+        self.assertEqual([(r['What'].split(' (')[0], r['When (Nairobi time)'], r['Status'], r['next']) for r in rows],
+                         [('Matches without a forecast', NOW, NOW, False), (LADDER, 'from 29 Jan 2027', TODAY, False)])
+        self.assertEqual(list(self.on_the_front_page()), [LADDER, 'Matches without a forecast'])
+        self.assertEqual(schedule.headline(rows), '2 things to do this week (1 now)')
         self.results.parent.mkdir(parents=True)
         self.results.write_text(json.dumps({'run_at_utc': '2027-01-29T09:30:00+00:00'}), encoding='utf-8')
         self.assertIsNone(row('2027-01-30T07:30:00+00:00'))
@@ -179,6 +229,7 @@ class TheLineAboveTheTable(unittest.TestCase):
         row = lambda kind, status: {'Kind': kind, 'Status': status}
         for rows, line in (([], 'Nothing to do this week'), ([row(DO, COMING), row(LOOK, TODAY)], 'Nothing to do this week'),
                            ([row(DO, WEEK)], '1 thing to do this week'), ([row(DO, TODAY), row(DO, WEEK)], '2 things to do this week'),
+                           ([row(DO, NOW), row(DO, NOW), row(DO, TODAY)], '3 things to do this week (2 now)'),
                            ([row(DO, OVERDUE), row(DO, WEEK), row(DO, COMING)], '2 things to do this week (1 overdue)')):
             self.assertEqual(schedule.headline(rows), line)
 
@@ -224,10 +275,10 @@ class TheTab(ReportCase):
         cells = self.book['cells']['Schedule']
         self.assertEqual([(cells[f'A{at + i}'], cells[f'B{at + i}']) for i in (1, 2, 3)], list(schedule.ROUTINE))
 
-    def test_overdue_is_red_and_today_and_this_week_are_amber(self):
+    def test_now_and_overdue_are_red_and_today_and_this_week_are_amber(self):
         for sheet in ('Schedule', 'Dashboard'):
             xml, styles = sheet_xml(self.path, self.book, sheet), self.styles()
-            for status, colour in ((OVERDUE, xb.BAD_FILL), (TODAY, xb.WARN_FILL), (WEEK, xb.WARN_FILL)):
+            for status, colour in ((NOW, xb.BAD_FILL), (OVERDUE, xb.BAD_FILL), (TODAY, xb.WARN_FILL), (WEEK, xb.WARN_FILL)):
                 rule = xml.split(f'=&quot;{status}&quot;')[0].rsplit('dxfId="', 1)[1]
                 self.assertIn(colour, styles[int(rule.split('"')[0])], (sheet, status))
 
@@ -243,6 +294,15 @@ class TheTab(ReportCase):
             for col, side in enumerate(('center', 'left', 'left', 'left', 'center'), start=1):
                 self.assertEqual((sheet.cell(row, col).alignment.horizontal, sheet.cell(row, col).alignment.wrap_text), (side, True))
 
+    @unittest.skipIf(openpyxl is None, 'openpyxl is not installed')
+    def test_do_is_bold_and_look_out_for_is_not(self):
+        sheet = openpyxl.load_workbook(self.path)['Schedule']
+        column = schedule.COLUMNS.index('Kind') + 1
+        cells = [sheet.cell(layout.SCHEDULE_TOP + i, column) for i in range(1, 1 + len(self.sheet()))]
+        self.assertEqual({(c.value, bool(c.font.bold)) for c in cells}, {(DO, True), (LOOK, False)})
+        for cell in cells:  # and keeps its row's band
+            self.assertEqual(cell.fill.fgColor.rgb, sheet.cell(cell.row, column + 1).fill.fgColor.rgb)
+
     def test_the_dashboard_shows_the_same_first_rows(self):
         cells = self.book['cells']['Dashboard']
         top = row_of(self.book, 'Dashboard', 'Due next') + 1
@@ -251,7 +311,7 @@ class TheTab(ReportCase):
 
     def test_the_guide_explains_it(self):
         words = {r['Word']: r['What it means'] for r in table(self.book, 'Guide')[1]}
-        self.assertIn('until you have it marked done', words[f'{DO} / {LOOK}'])
+        self.assertIn('An alarm stays until it stops firing; a date, until you have it marked done', words[f'{DO} / {LOOK}'])
         for status in schedule.STATUSES:
             self.assertIn(f'{status}: ', words['Schedule status'])
         self.assertIn('Due next', words['Schedule'])
@@ -282,6 +342,36 @@ class TheTab(ReportCase):
         (folder / 'placed_trebles.json').write_text('[{"stake": 987654, "odds": 1.9}]', encoding='utf-8')
         path = layout.build(self.root, self.metrics).save(self.path)
         self.assertEqual(xb.read_workbook(path)['cells']['Schedule'], before)
+
+
+class AnAlarmOnTheTab(ReportCase):
+    """An invented lost-pick alarm and an invented health alarm, both firing."""
+    dates = (entry('2026-11-20', DO, 'Late'),)
+
+    def arrange(self):
+        performance = self.root / 'performance'
+        for path, change in ((performance / 'price_edge_v27' / 'summary.json',
+                              {'lost_pick_alarms': {'alarms': {'master': {**alarm(4, 200), 'on': FIRED}}}}),
+                             (performance / 'pipeline_health.json', MISSED)):
+            path.write_text(json.dumps({**json.loads(path.read_text(encoding='utf-8')), **change}), encoding='utf-8')
+
+    def test_both_lead_the_tab_and_are_counted(self):
+        rows = table(self.book, 'Schedule', layout.SCHEDULE_TOP)[1]
+        self.assertEqual([[r[c] for c in schedule.COLUMNS] for r in rows[:3]], [
+            [NOW, DO, 'Lost picks, master', STOP, NOW], [NOW, DO, 'Matches without a forecast', ALIASES, NOW],
+            ['20 Nov 2026', DO, 'Late', 'Read it.', OVERDUE]])
+        self.assertEqual(self.named('schedule_to_do'), '3 things to do this week (2 now, 1 overdue)')
+        shown = self.text('Schedule')
+        self.assertNotIn('33', shown)  # an alarm's figures stay on the front page
+
+    def test_the_check_accepts_it_and_refuses_a_tab_without_them(self):
+        from workflow_checks import report_workbook_check
+        report_workbook_check(self.root, self.path)
+        dated = schedule._from_trigger
+        with mock.patch.object(schedule, '_from_trigger', lambda row, today: None if row['firing'] else dated(row, today)):
+            path = layout.build(self.root, self.metrics).save(self.path)  # as it was before 25 Dec 2026
+            with self.assertRaisesRegex(ValueError, 'what is firing is not at its top'):
+                report_workbook_check(self.root, path)
 
 
 class NothingToDo(ReportCase):
