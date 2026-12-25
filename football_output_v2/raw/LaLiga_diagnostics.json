@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "fbdbdd192b0788eb9f18588d71d8f41e34d49f64d29643811f3d3ee5064f414c",
-  "training_as_of_utc": "2026-12-25T12:39:00.929396+00:00",
+  "training_as_of_utc": "2026-12-25T18:33:57.404236+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 171,
     "bbs_added_results": 0,
@@ -95,10 +95,10 @@
   },
   "training_end": "2026-12-21",
   "fit_success": true,
-  "objective": 1902.538500339408,
-  "base": 0.11932798704730913,
-  "home_adv": 0.25051330601741234,
-  "rho": -0.04032993947849231,
+  "objective": 1901.861544752661,
+  "base": 0.11934165474059569,
+  "home_adv": 0.25052082818012267,
+  "rho": -0.04033322902341144,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -127,7 +127,7 @@
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 1,
+  "additional_event_odds_calls_used_before_this_league": 6,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"

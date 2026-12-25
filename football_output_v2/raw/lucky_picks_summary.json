@@ -1,19 +1,19 @@
 {
   "version": "lucky-picks-v13",
   "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
-  "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+  "generated_at_utc": "2026-12-25T18:34:41.982243+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
   "picks_wanted": {
     "asian_handicap": 9
   },
-  "master_picks": 3,
+  "master_picks": 15,
   "master_picks_by_group": {
-    "asian_handicap": 3,
+    "asian_handicap": 15,
     "other": 0
   },
-  "drawn": 3,
+  "drawn": 9,
   "filled_from_other_group": 0,
   "weights": {
     "facts_for": [
@@ -28,24 +28,24 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 1.0,
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "league": "Championship",
-      "home_team": "Sheffield United",
-      "away_team": "Middlesbrough",
-      "market": "Asian Handicap Home +1.00",
-      "offered_decimal_odds": 1.3534,
-      "weight": 0.789178055,
+      "master_rank": 6.0,
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "league": "Premier League",
+      "home_team": "Ipswich Town",
+      "away_team": "Brentford",
+      "market": "Asian Handicap Away +0.00",
+      "offered_decimal_odds": 1.2967,
+      "weight": 0.80660105,
       "facts_for": [],
       "tier": "both agree",
-      "score": 0.789178055,
+      "score": 0.80660105,
       "taken_from": "master",
-      "cagey_no_loss": 0.7891780552679711,
-      "research_no_loss": 0.7977688076944379,
-      "line_group": "plus",
+      "cagey_no_loss": 0.8066010497220422,
+      "research_no_loss": 0.8232615589468416,
+      "line_group": "other",
       "draw_group": "Research-backed",
-      "price_move_points": -1.655328083883545,
-      "bet": 1,
+      "price_move_points": 5.816022838685964,
+      "bet": 2,
       "bet_legs": 3
     },
     {
@@ -53,7 +53,84 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 2.0,
+      "master_rank": 1.0,
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "league": "Championship",
+      "home_team": "Preston North End",
+      "away_team": "Derby County",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.2016,
+      "weight": 1.703058132,
+      "facts_for": [
+        "xi_value"
+      ],
+      "tier": "both agree",
+      "score": 0.851529066,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8515290655801381,
+      "research_no_loss": 0.8349022758795228,
+      "line_group": "plus",
+      "draw_group": "Research-backed",
+      "price_move_points": 1.9206863649902983,
+      "bet": 3,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 3,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 4.0,
+      "kickoff_utc": "2026-12-26T12:30:00+00:00",
+      "league": "Championship",
+      "home_team": "Sheffield United",
+      "away_team": "Middlesbrough",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.3509,
+      "weight": 0.7906387,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.7906387,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7906387002632123,
+      "research_no_loss": 0.7977604466565758,
+      "line_group": "plus",
+      "draw_group": "Research-backed",
+      "price_move_points": -1.5335714602446426,
+      "bet": 1,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 4,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 9.0,
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "league": "Championship",
+      "home_team": "Wolverhampton Wanderers",
+      "away_team": "Swansea City",
+      "market": "Asian Handicap Away +2.00",
+      "offered_decimal_odds": 1.2899,
+      "weight": 0.800377969,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.800377969,
+      "taken_from": "master",
+      "cagey_no_loss": 0.8003779694796956,
+      "research_no_loss": 0.7524149962408797,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus",
+      "price_move_points": -1.0436208488298848,
+      "bet": 3,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 5,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 12.0,
       "kickoff_utc": "2026-12-26T12:30:00+00:00",
       "league": "Championship",
       "home_team": "Bolton Wanderers",
@@ -68,35 +145,112 @@
       "score": 0.784218267,
       "taken_from": "master",
       "cagey_no_loss": 0.7842182668848922,
-      "research_no_loss": 0.7366123791137519,
+      "research_no_loss": 0.7366137838925013,
       "line_group": "plus",
       "draw_group": "Tier 1 plus",
       "price_move_points": -1.492286370250906,
+      "bet": 2,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 6,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 11.0,
+      "kickoff_utc": "2026-12-26T17:30:00+00:00",
+      "league": "Premier League",
+      "home_team": "Hull City",
+      "away_team": "Liverpool",
+      "market": "Asian Handicap Home +2.00",
+      "offered_decimal_odds": 1.3333,
+      "weight": 0.769424069,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.769424069,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7694240686168198,
+      "research_no_loss": 0.8969944792594906,
+      "line_group": "plus",
+      "draw_group": "Tier 1 plus",
+      "price_move_points": -6.120083171165436,
       "bet": 1,
       "bet_legs": 3
     },
     {
-      "draw_order": 3,
+      "draw_order": 7,
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 3.0,
+      "master_rank": 15.0,
       "kickoff_utc": "2026-12-26T12:30:00+00:00",
       "league": "Premier League",
       "home_team": "Aston Villa",
       "away_team": "Leeds United",
       "market": "Asian Handicap Away +1.00",
-      "offered_decimal_odds": 1.3571,
-      "weight": 0.783562174,
+      "offered_decimal_odds": 1.3636,
+      "weight": 0.779865767,
       "facts_for": [],
       "tier": "both agree",
-      "score": 0.783562174,
+      "score": 0.779865767,
       "taken_from": "master",
-      "cagey_no_loss": 0.7835621741446125,
-      "research_no_loss": 0.7638378635891381,
+      "cagey_no_loss": 0.7798657671561253,
+      "research_no_loss": 0.7638513155484655,
       "line_group": "plus",
       "draw_group": "Tier 1 plus",
-      "price_move_points": -3.1631307128161756,
+      "price_move_points": -3.525994630506768,
+      "bet": 2,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 8,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 13.0,
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "league": "Premier League",
+      "home_team": "Tottenham Hotspur",
+      "away_team": "Bournemouth",
+      "market": "Asian Handicap Away +1.00",
+      "offered_decimal_odds": 1.346,
+      "weight": 0.781151673,
+      "facts_for": [],
+      "tier": "cagey-backed",
+      "score": 0.781151673,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7811516725875098,
+      "research_no_loss": 0.7145359933356578,
+      "line_group": "plus",
+      "draw_group": "Tier 2 plus",
+      "price_move_points": 0.5243311844203125,
+      "bet": 3,
+      "bet_legs": 3
+    },
+    {
+      "draw_order": 9,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 7.0,
+      "kickoff_utc": "2026-12-26T15:00:00+00:00",
+      "league": "Premier League",
+      "home_team": "Everton",
+      "away_team": "Sunderland",
+      "market": "Asian Handicap Home +0.50",
+      "offered_decimal_odds": 1.2427,
+      "weight": 1.571061806,
+      "facts_for": [
+        "xi_value"
+      ],
+      "tier": "cagey-backed",
+      "score": 0.785530903,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7855309034799159,
+      "research_no_loss": 0.7432551121698386,
+      "line_group": "plus",
+      "draw_group": "Tier 2 plus",
+      "price_move_points": -0.7718054580450939,
       "bet": 1,
       "bet_legs": 3
     }
@@ -107,9 +261,9 @@
     "max_weight_ratio": 3,
     "min_outside_market_no_loss": 0.75,
     "master": {
-      "both agree": 3,
-      "cagey-backed": 0,
-      "research fill": 0
+      "both agree": 8,
+      "cagey-backed": 6,
+      "research fill": 1
     },
     "outside_the_master": {
       "both agree": 0,
@@ -117,19 +271,19 @@
       "research fill": 0
     },
     "drawn": {
-      "both agree": 3,
-      "cagey-backed": 0,
+      "both agree": 7,
+      "cagey-backed": 2,
       "research fill": 0
     },
     "drawn_outside_the_master": 0,
     "draw_groups": {
       "master": {
-        "Research-backed": 1,
-        "Tier 1 plus": 2,
-        "Tier 2 plus": 0,
-        "Tier 1 other": 0,
-        "Tier 2 other": 0,
-        "Tier 3 plus": 0,
+        "Research-backed": 3,
+        "Tier 1 plus": 4,
+        "Tier 2 plus": 3,
+        "Tier 1 other": 1,
+        "Tier 2 other": 3,
+        "Tier 3 plus": 1,
         "Tier 3 other": 0,
         "Fill": 0
       },
@@ -144,9 +298,9 @@
         "Fill": 0
       },
       "drawn": {
-        "Research-backed": 1,
-        "Tier 1 plus": 2,
-        "Tier 2 plus": 0,
+        "Research-backed": 3,
+        "Tier 1 plus": 4,
+        "Tier 2 plus": 2,
         "Tier 1 other": 0,
         "Tier 2 other": 0,
         "Tier 3 plus": 0,
@@ -156,34 +310,49 @@
     },
     "line_groups": {
       "master": {
-        "plus": 3,
-        "other": 0
+        "plus": 10,
+        "other": 5
       },
       "outside_the_master": {
         "plus": 0,
         "other": 0
       },
       "drawn": {
-        "plus": 3,
-        "other": 0
+        "plus": 8,
+        "other": 1
       }
     },
     "bets": [
       {
         "bet": 1,
         "legs": 3
+      },
+      {
+        "bet": 2,
+        "legs": 3
+      },
+      {
+        "bet": 3,
+        "legs": 3
       }
     ],
-    "qualifying_picks": 3,
-    "short": true,
-    "short_reason": "only 3 qualifying picks across all lists in this run"
+    "qualifying_picks": 15,
+    "short": false,
+    "short_reason": null
   },
   "lucky_set": {
-    "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+    "generated_at_utc": "2026-12-25T18:34:41.982243+00:00",
+    "previous": {
+      "generated_at_utc": "2026-12-25T12:39:54.944686+00:00",
+      "status": "open",
+      "start_utc": "2026-12-25T12:39:54.944686+00:00",
+      "locks_utc": "2026-12-26T12:10:00+00:00",
+      "finished_utc": null
+    },
     "status": "open",
-    "drawn_utc": "2026-12-25T12:39:54.944686+00:00",
+    "drawn_utc": "2026-12-25T18:34:41.982243+00:00",
     "flags": {},
-    "changed_since_utc": null,
+    "changed_since_utc": "2026-12-25T12:39:54.944686+00:00",
     "set": {
       "start_utc": "2026-12-25T12:39:54.944686+00:00",
       "seed_date_eat": "2026-12-25",
@@ -191,8 +360,45 @@
       "seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
       "first_kickoff_utc": "2026-12-26T12:30:00+00:00",
       "locks_utc": "2026-12-26T12:10:00+00:00",
-      "ends_utc": "2026-12-26T14:45:00+00:00"
+      "ends_utc": "2026-12-26T19:45:00+00:00"
     },
-    "changes": []
+    "changes": [
+      {
+        "out": null,
+        "in": "Ipswich Town v Brentford, Away +0.00",
+        "reason": "new match in the window",
+        "text": "Fills an empty place: a new match entered the window"
+      },
+      {
+        "out": null,
+        "in": "Preston North End v Derby County, Home +1.00",
+        "reason": "new match in the window",
+        "text": "Fills an empty place: a new match entered the window"
+      },
+      {
+        "out": null,
+        "in": "Wolverhampton Wanderers v Swansea City, Away +2.00",
+        "reason": "new match in the window",
+        "text": "Fills an empty place: a new match entered the window"
+      },
+      {
+        "out": null,
+        "in": "Hull City v Liverpool, Home +2.00",
+        "reason": "new match in the window",
+        "text": "Fills an empty place: a new match entered the window"
+      },
+      {
+        "out": null,
+        "in": "Tottenham Hotspur v Bournemouth, Away +1.00",
+        "reason": "new match in the window",
+        "text": "Fills an empty place: a new match entered the window"
+      },
+      {
+        "out": null,
+        "in": "Everton v Sunderland, Home +0.50",
+        "reason": "new match in the window",
+        "text": "Fills an empty place: a new match entered the window"
+      }
+    ]
   }
 }

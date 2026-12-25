@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "4ff4a1f7f730aca0fea046238a0affb84bd39ccc0ef18facf670a20f7da0e49a",
-  "training_as_of_utc": "2026-12-25T12:39:19.838576+00:00",
+  "training_as_of_utc": "2026-12-25T18:34:11.111325+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -83,10 +83,10 @@
   },
   "training_end": "2026-12-22",
   "fit_success": true,
-  "objective": 1491.064348006783,
-  "base": 0.1043148448849351,
-  "home_adv": 0.1651323600941418,
-  "rho": 0.03806328578322764,
+  "objective": 1490.5339518372953,
+  "base": 0.10431245811481013,
+  "home_adv": 0.16509224060206906,
+  "rho": 0.03809338755696077,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,10 +114,10 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 1,
+  "live_odds_matched": 2,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 1,
+  "additional_event_odds_calls_used_before_this_league": 6,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -135,6 +135,19 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642480878",
+      "event_id": "1642480878",
+      "home_team": "CS Maritimo",
+      "away_team": "Braga",
+      "kickoff_utc": "2026-12-28T18:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -142,14 +155,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 1
+    "ANCHORED_MAIN": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 1
+    "none": 2
   },
   "legacy_comparison_status": {
-    "None": 1
+    "None": 2
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
