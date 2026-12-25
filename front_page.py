@@ -5,7 +5,7 @@ evaluation/trigger_review/report.md, section C5. Four blocks, in this order:
   1. Lost against predicted   one row each for the master and Lucky_Picks (lost_pick_alarms.py)
   2. Lucky trebles            settled, won, lost, units, and lost per 100 beside past seasons (lucky_multibet.py)
   3. Anything firing          what is firing or due, with what to do (trigger_table.py)
-  4. Due next                 the next three dates of the trigger table
+  4. Due next                 the next three rows of the schedule (schedule.py), as on the workbook's Schedule tab
 
 `figures` reads what the review has already saved, once, for all three places that show the blocks:
 
@@ -25,6 +25,7 @@ from typing import Any, List, Mapping, Optional, Sequence
 
 import lost_pick_alarms as alarms
 import lucky_multibet
+import schedule
 import trigger_table as tt
 from excel_book import eat_text
 
@@ -40,8 +41,8 @@ PAST_LOST = (40, 41)
 PAST_KEY = ('after_part_d', 'master neither, no drift check')
 LOST_COLUMNS = ('List', 'Graded picks', 'Lost', 'Predicted lost', 'Alarm value', 'Fires above', 'Next check')
 TREBLE_COLUMNS = ('Settled', 'Won', 'Lost', 'Units', 'Lost per 100', 'Past seasons, lost per 100')
-DUE_COLUMNS = ('When', 'What', 'So far')
 SHOWN_DATES = 3
+NO_DATE = 'No date yet: too early to say.'
 UNAVAILABLE = '**The front page could not be made in this review**'
 EVEN = 1e-6  # a bet back at its stake within rounding is neither won nor lost, as in the study behind PAST_LOST
 
@@ -85,10 +86,11 @@ def figures(root: Path) -> dict:
     table = tt.rows(root)
     info = src.edge.get(alarms.KEY) or {}
     trebles = treble_totals((src.edge.get(lucky_multibet.KEY) or {}).get('bets') or [])
-    dated = sorted((r for r in table if r['date']), key=lambda r: r['date'])  # equal dates keep the table's order
+    planned = schedule.figures(root, table)
     edge, health = (tt._utc(found.get('reviewed_at_utc')) for found in (src.edge, src.health))
     return {'updated': health or edge, 'info': info, 'lost': lost_rows(info, {r['Trigger']: r for r in table}),
-            'trebles': trebles, 'firing': [r for r in table if r['firing']], 'dates': dated[:SHOWN_DATES],
+            'trebles': trebles, 'firing': [r for r in table if r['firing']], 'dates': [r for r in planned['rows'] if r['next']][:SHOWN_DATES],
+            'problem': planned['problem'],
             'missing': [r['Trigger'] for r in table if r['Status'] == tt.NOT_RECORDED],
             'older': edge if edge and health and edge < health else None}  # the lists' review failed: its last figures
 
@@ -126,12 +128,6 @@ def treble_note(t: Mapping) -> str:
     return text + (f" {t['waiting']} waiting for results." if t['waiting'] else '')
 
 
-def due_row(row: Mapping) -> tuple:
-    """A check Paul runs himself shows its command, and the first day it may be run."""
-    what = f"run {row['command']}" if row['command'] else 'next check' if row['kind'] == tt.ALARM else 'judged once'
-    return (f"{'from' if row['command'] else 'about'} {_day(row['date'])}", f"{row['Trigger']}: {what}", row['counted'] or '—')
-
-
 def missing_line(found: Mapping) -> str:
     return ('Not worked out in this review, so nothing is watching: ' + ', '.join(found['missing']) + '.'
             if found['missing'] else '')
@@ -158,10 +154,9 @@ def firing_lines(found: Mapping, steps_in: Optional[str]) -> List[str]:
     steps in full; None for that file itself, which shows them here."""
     out = []
     for r in found['firing']:
-        where = '' if r['setting'] == tt.NOTHING or r['Trigger'] in ALARM_ROWS else f" ({r['setting']})"
         steps = f' The steps: [this week]({steps_in}).' if steps_in and r['Trigger'] in ALARM_ROWS else ''
         out.append(f"- **{_clean(r['Trigger'])}: {r['Status']}.** {_clean(r['Progress']).rstrip('.')}. "
-                   f"**What to do:** {_clean(r['If it fires, you would'])}{where}.{steps}")
+                   f"**What to do:** {_clean(tt.what_to_do(r))}.{steps}")
     out = out or ['Nothing.']
     if found['missing']:
         out += ['', f'**{missing_line(found)}**']
@@ -175,8 +170,9 @@ def blocks(found: Mapping, level: str, steps_in: Optional[str]) -> List[str]:
     lost = _table(LOST_COLUMNS, [[f'**{r[c]}**' if r['on'] and c == 'Alarm value' else r[c] for c in LOST_COLUMNS]
                                  for r in found['lost']], ('List', 'Next check'))
     notes = alarms.notes(found['info'], tuple(LISTS)) if found['lost'] else []
-    due = (_table(DUE_COLUMNS, [due_row(r) for r in found['dates']], DUE_COLUMNS) if found['dates'] else
-           ['No date yet: too early to say.'])
+    due = [f"**{_clean(found['problem'])}**", ''] if found['problem'] else []
+    due += (_table(schedule.COLUMNS, [[r[c] for c in schedule.COLUMNS] for r in found['dates']], schedule.COLUMNS)
+            if found['dates'] else [NO_DATE])
     return [*([f'**{older_line(found)}**', ''] if found['older'] else []),
             *heading(LOST), *([*lost, ''] if found['lost'] else []), lost_note(found), '', *(f'- {n}' for n in notes),
             *([''] if notes else []),

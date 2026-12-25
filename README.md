@@ -275,7 +275,7 @@ fresh `main`:
 4. **Review**: `performance_tracking.py review` grades results and refreshes:
    - the front page (`performance/README.md`): lost against predicted for the
      master and Lucky_Picks, the Lucky trebles, anything firing and what is due
-     next, on one screen (`front_page.py`);
+     next (`schedule.py`), on one screen (`front_page.py`);
    - performance tracking. The full report
      (`performance/full_report.md`), the weekly files and the price-edge report
      lead with closing-line value (`clv_report.py`) and give returns second,

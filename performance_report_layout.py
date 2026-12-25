@@ -1,7 +1,7 @@
 """The sheets of football_performance_report.xlsx, for the reader first (display only; standard library).
 
-Dashboard, Picks & Results, Losses, Weekly, Breakdowns, My Bets, Reviews (every trigger, trigger_table.py), then
-Technical (performance_report_technical.py) and Guide. The master and Lucky_Picks side by side, Asian handicap picks only, from the tracking start on; what is read and
+Dashboard, Schedule (schedule.py), Picks & Results, Losses, Weekly, Breakdowns, My Bets, Reviews (every trigger,
+trigger_table.py), then Technical (performance_report_technical.py) and Guide. The master and Lucky_Picks side by side, Asian handicap picks only, from the tracking start on; what is read and
 from where is in performance_report_data.py. Nothing is graded, recomputed for a decision or changed, and the sheets
 apart from Technical carry no internal version names (docs/plan.md, Decisions, "Performance workbook: fresh start and
 redesign").
@@ -22,9 +22,11 @@ import excel_book as xb
 import lost_pick_alarms as alarms
 import performance_report_data as data
 from performance_report_data import LISTS, NAMES, OTHER, PLUS, TRACKING
+import schedule as plan
 
 REPORT_NAME = 'football_performance_report.xlsx'
-SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical', 'Guide')
+SHEETS = ('Dashboard', 'Schedule', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical',
+          'Guide')
 TOO_FEW = 'too few to judge'
 REASONS = 'right_text'  # a reason standing in a number column lines up with the numbers
 ODDS_BANDS = ((1.20, 1.35), (1.35, 1.50), (1.50, 1.75), (1.75, 2.00))
@@ -32,6 +34,7 @@ TIERS = ('safe', 'fill', 'risky fill')
 HEADS_UP = {'for': 'in favour', 'against': 'against', 'mixed': 'mixed', 'none': 'nothing either way'}
 DRAW_GROUPS = ('Tier 1 plus', 'Tier 2 plus', 'Tier 1 other', 'Tier 2 other', 'Tier 3 plus', 'Tier 3 other')
 PICKS_TOP = 4  # the Picks & Results header row
+SCHEDULE_TOP = 4  # the Schedule header row
 PANELS = {'master': 1, 'lucky': 6}  # each list's first Dashboard column; a panel is four cards wide
 SPAN = 9
 
@@ -245,11 +248,19 @@ def front_blocks(book: xb.Book, s: xb.Sheet, ctx: Context, row: int) -> int:
         row += 1
     row += 1
     s.section(row, fp.DUE, SPAN)
+    if found['problem']:
+        row += 1
+        s.note(row, found['problem'], SPAN, 'bad')
     if found['dates']:
-        row = block_table(s, row + 1, tuple(zip(fp.DUE_COLUMNS, (1, 2, 6), (1, 5, 9))), [fp.due_row(r) for r in found['dates']])
+        places = tuple(zip(plan.COLUMNS, (1, 2, 3, 6, 9), (1, 2, 5, 8, 9)))
+        last = block_table(s, row + 1, places, [[r[c] for c in plan.COLUMNS] for r in found['dates']], CENTRED)
+        for i, r in enumerate(found['dates'], start=row + 2):  # What is 45 characters wide, What you do 63
+            s.heights[i] = 14 * max(math.ceil(len(r[plan.WHAT]) / 42), math.ceil(len(r[plan.STEP]) / 58)) + 8
+        colour_status(s, f'{xb.address(row + 2, 9)}:{xb.address(last, 9)}')
+        row = last
     else:
         row += 1
-        s.note(row, 'No date yet: too early to say.', SPAN)
+        s.note(row, fp.NO_DATE, SPAN)
     return row + 2
 
 
@@ -286,6 +297,46 @@ def dashboard(book: xb.Book, ctx: Context) -> None:
     for i, name in enumerate(SHEETS[1:]):
         s.link(row + 3 + i // 4, 1 + i % 4, name, name)
     s.freeze = (2, 0)
+
+
+# --- Schedule ----------------------------------------------------------------------------------------------------
+
+CENTRED = (plan.WHEN, plan.STATUS)
+
+
+def colour_status(sheet: xb.Sheet, ref: str) -> None:
+    for look, texts in (('bad', (plan.NOW, plan.OVERDUE)), ('warn', (plan.TODAY, plan.THIS_WEEK))):
+        for text in texts:
+            sheet.highlight(ref, look, 'equals', text)
+
+
+def schedule_sheet(book: xb.Book, ctx: Context) -> None:
+    """What to do and what to look out for, in date order, and the routine under it (schedule.py)."""
+    s, span = book.sheet('Schedule', xb.NAVY), len(plan.COLUMNS)
+    s.title('What to do and what to look out for', f'As of {ctx.updated}. What is firing first, then soonest first. "About" is an estimate, worked out '
+                                                   'again at each review. To add a date or mark one done, tell Claude Code.',
+            span=span)
+    found = plan.figures(ctx.root)
+    line = plan.headline(found['rows'])
+    s.note(3, line, span, 'good' if line == plan.NOTHING else 'bad' if '(' in line else 'warn')  # some for now, or overdue
+    book.define('schedule_to_do', s, 3, 1)
+    table = s.table(SCHEDULE_TOP, list(plan.COLUMNS), [[r[c] for c in plan.COLUMNS] for r in found['rows']],
+                    ['wrap_center' if c in CENTRED else 'wrap' for c in plan.COLUMNS], bold_first=True, freeze_columns=1,
+                    filters=False, empty='No date yet', widths=dict(zip(plan.COLUMNS, (32, 14, 56, 72, 13))))
+    colour_status(s, table.column_range(plan.STATUS))
+    for i, r in enumerate(found['rows'], start=1):
+        if r[plan.KIND] == plan.DO:  # bold, in the table's own bands: the few things to do stand out
+            s.put(table.top + i, table.columns[plan.KIND], plan.DO, book.styles.cell('wrap', (i + 1) % 2, True))
+    row = table.bottom + 2
+    if found['problem']:
+        s.note(row, found['problem'], span, 'bad')
+        row += 2
+    s.section(row, 'Routine', span)
+    for when, step in plan.ROUTINE:
+        row += 1
+        plain(s, row, 1, when, bold=True, height=18, kind='wrap_center')
+        plain(s, row, 2, step, span)
+    nav(s, row + 2)
 
 
 # --- Picks & Results ---------------------------------------------------------------------------------------------
@@ -781,6 +832,15 @@ def guide_rows(ctx: Context) -> List[Tuple[str, str]]:
         ('Too few to judge', f'A group with under {few} graded picks. Its figures are grey: do not act on them.'),
         ('Range (95%)', 'Where the true figure probably lies, given the number of picks. A return range that includes 0% '
                         'means no proven profit or loss.'),
+        ('Schedule', 'What is firing now, then everything with a date, soonest first: the dates you fixed, and the next '
+                     'checks and reviews of the reports. The front page and the Dashboard show its next three rows under "Due next".'),
+        (' / '.join(plan.KINDS), f'{plan.DO}: yours to do. An alarm stays until it stops firing; a date, until you have it '
+                                 'marked done; the January ladder check, until its results are saved. '
+                                 f'{plan.LOOK}: something that happens by itself. It leaves a '
+                                 'week after its date.'),
+        ('Schedule status', 'As of the last review. Now: it is under "Anything firing" on the front page. Overdue: a thing to do whose day has passed. Today: its day, or a period '
+                            'that is running. This week: within the next seven days, or passed less than a week ago. '
+                            'Coming: later.'),
         ('Reviews', 'Questions with an agreed number of picks to wait for. DUE means it is time to look; nothing changes '
                     'by itself.'),
         (IN_A_ROW, 'The latest wins or losses in a row. Refunds are passed over.'),
@@ -823,6 +883,7 @@ def build(root: Path, metrics: Optional[dict] = None, health: Optional[dict] = N
     from performance_report_technical import technical_sheet
     ctx, book = Context(root, metrics, health), xb.Book()
     dashboard(book, ctx)
+    schedule_sheet(book, ctx)
     picks_sheet(book, ctx)
     losses_sheet(book, ctx)
     weekly_sheet(book, ctx)

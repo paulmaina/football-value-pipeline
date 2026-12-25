@@ -641,8 +641,8 @@ def expected_stats(rows):
         flat_stake_roi=sum(profit)/len(profit) if profit else None)
 
 
-REPORT_SHEETS = ('Dashboard', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews', 'Technical',
-                 'Guide')
+REPORT_SHEETS = ('Dashboard', 'Schedule', 'Picks & Results', 'Losses', 'Weekly', 'Breakdowns', 'My Bets', 'Reviews',
+                 'Technical', 'Guide')
 REPORT_LISTS = (('master', 'Master'), ('lucky', 'Lucky_Picks'))
 
 
@@ -656,6 +656,40 @@ def report_tracking_start(root):
               for path in (root/'performance'/'snapshots').glob('*/selection_summary.json')
               if not path.parent.name.startswith('.capture-')]
     return min([s for s in starts if s is not None and since is not None and s >= since], default=None)
+
+
+def schedule_check(root, book):
+    """The Schedule tab: what is firing on the front page at its top, the rows of schedule.json and the trigger table as of the
+    review, every fixed thing to do still on it, the line above it counted again from its own rows, and nothing in it but
+    those texts (it is published)."""
+    import front_page
+    import schedule
+    from excel_book import address, named_value
+    from performance_report_layout import SCHEDULE_TOP
+    cells, found = book['cells']['Schedule'], schedule.figures(root)
+    shown = lambda row: tuple(cells.get(address(row, col)) for col in range(1, len(schedule.COLUMNS)+1))
+    require(shown(SCHEDULE_TOP) == schedule.COLUMNS, 'Workbook schedule columns differ')
+    want = [tuple(r[c] for c in schedule.COLUMNS) for r in found['rows']]
+    rows = [shown(SCHEDULE_TOP+i) for i in range(1, len(want)+1)]
+    require(rows == want, 'Workbook schedule differs from schedule.json and the trigger table')
+    at = {name: i for i, name in enumerate(schedule.COLUMNS)}
+    todo = [r[at[schedule.STATUS]] for r in rows if r[at[schedule.KIND]] == schedule.DO]
+    firing = front_page.figures(root)['firing']
+    now = [r['Trigger'] for r in firing if not r['command']]
+    require([r[at[schedule.WHAT]] for r in rows if r[at[schedule.STATUS]] == schedule.NOW] == now ==
+            [r[at[schedule.WHAT]] for r in rows[:len(now)]], 'Workbook schedule: what is firing is not at its top')
+    require(all(sum(r[at[schedule.WHAT]].startswith(f['Trigger']) for r in rows) == 1 for f in firing if f['command']),
+            'Workbook schedule: a check to run by hand must have one row')
+    due, late = sum(s != schedule.COMING for s in todo), todo.count(schedule.OVERDUE)
+    line = str(named_value(book, 'schedule_to_do') or '')
+    require([int(n) for n in re.findall(r'\d+', line)] == [n for n in (due, len(now), late) if n], 'Workbook schedule: things to do differ')
+    require(bool(due) or line == schedule.NOTHING, 'Workbook schedule: nothing to do is not said')
+    if not found['problem']:
+        require({e['what'] for e in schedule.load() if e['kind'] == schedule.DO and not e['done']} <=
+                {r[at[schedule.WHAT]] for r in rows}, 'Workbook schedule: a thing to do is missing')
+    under = {v for a, v in cells.items() if int(re.sub(r'\D', '', a)) > SCHEDULE_TOP+max(len(want), 1) and v is not None}
+    require(under <= {'Routine', '← Dashboard', found['problem'], *(text for row in schedule.ROUTINE for text in row)},
+            'The published schedule holds text that is not its own')
 
 
 def report_workbook_check(root, workbook):
@@ -695,6 +729,7 @@ def report_workbook_check(root, workbook):
             close(units, sum(number(r['unit_profit']) for r in graded), f'Workbook {name} units')
         else:
             require(isinstance(units, str), f'Workbook {name} units must be unavailable')
+    schedule_check(root, book)
     bets = book['cells']['My Bets']
     require({v for a, v in bets.items() if a.startswith('B')} <= {text for _, text in HOW_TO},
             'The published workbook must not hold placed bets')
@@ -734,7 +769,8 @@ def front_page_check(root):
     require((totals['settled'], totals['won'], totals['lost']) ==
             (len(bets), sum(b > 1+1e-6 for b in backs), sum(b < 1-1e-6 for b in backs)), 'Front page: Lucky bets differ from their legs')
     close(totals['units'], sum(backs)-len(backs), 'Front page: Lucky units')
-    return []
+    problem = front_page.figures(root)['problem']
+    return [problem] if problem else []
 
 
 def headline_check(root, metrics, selections):
