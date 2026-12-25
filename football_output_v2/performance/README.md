@@ -1,6 +1,6 @@
 # Master and Lucky_Picks
 
-Updated Fri 25 Dec 2026 09:34 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W52.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
+Updated Fri 25 Dec 2026 15:40 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W52.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
 
 ## Lost against predicted
 
@@ -17,7 +17,7 @@ Counting since 22 Dec 2026. A lost pick ended below zero; a refund is not a loss
 |---:|---:|---:|---:|---:|---:|
 | 5 | 5 | 0 | +4.65 | 0 | 40 to 41 |
 
-Since 20 Dec 2026, 1 unit per bet at the listed prices; a short set's last bet is a double or a single.
+Since 20 Dec 2026, 1 unit per bet at the listed prices; a short set's last bet is a double or a single. 1 waiting for results.
 
 ## Anything firing
 
