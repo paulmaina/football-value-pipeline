@@ -155,11 +155,11 @@ Locked holdouts: master: cagey refit forward holdout 89, forward holdout 108, fo
 Every captured generation is graded at its own offered odds; re-uploads deduplicate. Repeated fixtures and overlapping lists are correlated recommendations, not independent bets. Unit returns are hypothetical, not actual betting ROI. Latest-view reports remain separate.
 
 Latest-view tables below are simulated recommendations, not executed-bet ROI.
-value: 3072 captured recommendations; 3013 graded; 540 distinct fixtures.
-cagey: 2535 captured recommendations; 2477 graded; 500 distinct fixtures.
+value: 3091 captured recommendations; 3013 graded; 540 distinct fixtures.
+cagey: 2554 captured recommendations; 2477 graded; 500 distinct fixtures.
 Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-26T11:46:30.963583+00:00. Frozen v27 picks: 963.
+Reviewed 2026-12-26T11:58:36.038390+00:00. Frozen v27 picks: 963.
 
 **Mean CLV vs Pinnacle close:** -1.77% ± 0.32% (n=497). **Flat-stake profit per bet:** -0.69% ± 4.38% (n=941).
 
@@ -344,8 +344,8 @@ The Lucky tables hold picks drawn in this order only (one set per betting round 
 
 | Lucky line group | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
-| plus | 28 | 21 | 95.2% | 81.6% (+13.7) | +14.2% | -0.1%, n=19 | -1.6%, n=19 |
-| other | 6 | 4 | 100.0% | 77.9% (+22.1) | +37.1% | +1.0%, n=4 | -1.1%, n=4 |
+| plus | 27 | 21 | 95.2% | 81.6% (+13.7) | +14.2% | -0.1%, n=19 | -1.6%, n=19 |
+| other | 7 | 4 | 100.0% | 77.9% (+22.1) | +37.1% | +1.0%, n=4 | -1.1%, n=4 |
 
 | master's picks since 2026-12-16 | drawn | graded | no-loss hit rate (95% interval) | predicted no-loss (gap, points) | return per bet (95% interval) | raw CLV (95% interval) |
 |---|---|---|---|---|---|---|
@@ -359,10 +359,10 @@ The Lucky tables hold picks drawn in this order only (one set per betting round 
 
 | Lucky draw group | drawn | graded | no-loss hit rate | predicted no-loss (gap, points) | return per bet | raw CLV | margin-free CLV |
 |---|---|---|---|---|---|---|---|
-| Research-backed | 7 | 2 | 100.0% | 78.3% (+21.7) | +16.6% | +0.0%, n=2 | -1.7%, n=2 |
+| Research-backed | 6 | 2 | 100.0% | 78.3% (+21.7) | +16.6% | +0.0%, n=2 | -1.7%, n=2 |
 | Tier 1 plus | 16 | 14 | 100.0% | 82.2% (+17.8) | +19.9% | +0.1%, n=13 | -1.4%, n=13 |
 | Tier 2 plus | 6 | 4 | 75.0% | 82.8% (-7.8) | -14.2% | -0.9%, n=3 | -2.6%, n=3 |
-| Tier 1 other | 1 | 1 | 100.0% | 83.0% (+17.0) | +24.6% | -0.0%, n=1 | -1.9%, n=1 |
+| Tier 1 other | 2 | 1 | 100.0% | 83.0% (+17.0) | +24.6% | -0.0%, n=1 | -1.9%, n=1 |
 | Tier 2 other | 2 | 2 | 100.0% | 75.9% (+24.1) | +41.8% | -1.0%, n=2 | -3.3%, n=2 |
 | Tier 3 plus | 0 | 0 | — | — | — | — | — |
 | Tier 3 other | 0 | 0 | — | — | — | — | — |
@@ -413,7 +413,7 @@ Home minus away: no-loss rate -8.0 points (95% interval -15.5 to +0.2), return p
 |---|---|---|---|---|---|
 | home | 38 | 33 | 84.8% | 81.2% (+3.7) | +6.9% |
 | away | 42 | 38 | 92.1% | 80.6% (+11.5) | +12.0% |
-| home plus lines | 24 | 20 | 85.0% | 81.4% (+3.6) | +4.3% |
+| home plus lines | 23 | 20 | 85.0% | 81.4% (+3.6) | +4.3% |
 | away plus lines | 32 | 29 | 96.6% | 81.1% (+15.5) | +18.2% |
 
 Home minus away: no-loss rate -7.3 points (no interval under 6 kickoff weeks), return per bet -5.1% of stake (no interval under 6 kickoff weeks).
@@ -562,7 +562,7 @@ Offers the master withdrew because the research view rated the line at least mas
 
 A2 is the live domestic research model; C6S2 is each run rebuilt from its own frozen inputs. Predicted is the list's research no-loss on its own picks; the gap is delivered minus predicted, in points (below zero: overconfident); CLV as in the CLV scoreboard: raw (price against closing price) and margin-free (against the close without its margin, so negative by about the margin when the price has not moved). Intervals are 95%, resampling weeks, from 6 weeks. Nothing switches automatically; rolling back is research_config.json research_model.domestic "C6S2".
 
-Runs: {'runs': 27}.
+Runs: {'runs': 28}.
 
 | research list | graded picks | weeks | predicted no-loss | delivered | gap (points) | raw CLV | margin-free CLV | return per bet |
 |---|---|---|---|---|---|---|---|---|
