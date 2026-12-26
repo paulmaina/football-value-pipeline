@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "e338b7660b9fc434819a7912eff0ef21ec91a426da639e1de5a52bbf067c3e28",
-  "training_as_of_utc": "2026-12-26T11:56:56.825521+00:00",
+  "training_as_of_utc": "2026-12-26T14:23:01.445763+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-19",
   "fit_success": true,
-  "objective": 2774.704740886837,
-  "base": 0.12280408598107527,
-  "home_adv": 0.22787782173975535,
-  "rho": -0.020426202544830657,
+  "objective": 2774.2983430406775,
+  "base": 0.12282507058345564,
+  "home_adv": 0.22788236463753603,
+  "rho": -0.02044599019277108,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -110,53 +110,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 12,
+  "live_odds_matched": 10,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 7,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 12,
+  "over_1_5_in_window_quote_fixtures": 10,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1642435081",
-      "event_id": "1642435081",
-      "home_team": "Bolton Wanderers",
-      "away_team": "Burnley",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
-    {
-      "fixture_id": "1642429281",
-      "event_id": "1642429281",
-      "home_team": "Sheffield United",
-      "away_team": "Middlesbrough",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1642449817",
       "event_id": "1642449817",
@@ -348,20 +310,20 @@
       "over_1_5_bookmakers": 1
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 12,
+  "additional_odds_in_window_linked_fixtures": 10,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 12,
+  "additional_event_odds_calls_this_league": 10,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 11,
-    "ANCHORED_MAIN": 1
+    "ANCHORED_MAIN": 1,
+    "ANCHORED_ALTERNATE": 9
   },
-  "shot_features_applied_fixtures": 12,
+  "shot_features_applied_fixtures": 10,
   "goal_rate_features_used": {
-    "shot_features": 12
+    "shot_features": 10
   },
   "legacy_comparison_status": {
-    "None": 12
+    "None": 10
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

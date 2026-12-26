@@ -1,16 +1,16 @@
 {
   "version": "lucky-picks-v13",
   "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
-  "generated_at_utc": "2026-12-26T11:57:42.809503+00:00",
+  "generated_at_utc": "2026-12-26T14:23:40.854897+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "4b26bff418099977ffd81f1f4c48af075895767852c717cdeed2c6aa355340e6",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
   "picks_wanted": {
     "asian_handicap": 9
   },
-  "master_picks": 14,
+  "master_picks": 13,
   "master_picks_by_group": {
-    "asian_handicap": 14,
+    "asian_handicap": 13,
     "other": 0
   },
   "drawn": 9,
@@ -253,104 +253,16 @@
       "bet_legs": 3
     }
   ],
-  "tiers": {
-    "min_research_no_loss": 0.7,
-    "max_points_below_cagey": 8,
-    "max_weight_ratio": 3,
-    "min_outside_market_no_loss": 0.75,
-    "master": {
-      "both agree": 6,
-      "cagey-backed": 6,
-      "research fill": 2
-    },
-    "outside_the_master": {
-      "both agree": 0,
-      "cagey-backed": 0,
-      "research fill": 0
-    },
-    "drawn": {
-      "both agree": 6,
-      "cagey-backed": 2,
-      "research fill": 1
-    },
-    "drawn_outside_the_master": 0,
-    "draw_groups": {
-      "master": {
-        "Research-backed": 4,
-        "Tier 1 plus": 2,
-        "Tier 2 plus": 2,
-        "Tier 1 other": 1,
-        "Tier 2 other": 4,
-        "Tier 3 plus": 1,
-        "Tier 3 other": 0,
-        "Fill": 0
-      },
-      "outside_the_master": {
-        "Research-backed": 0,
-        "Tier 1 plus": 0,
-        "Tier 2 plus": 0,
-        "Tier 1 other": 0,
-        "Tier 2 other": 0,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0,
-        "Fill": 0
-      },
-      "drawn": {
-        "Research-backed": 4,
-        "Tier 1 plus": 2,
-        "Tier 2 plus": 2,
-        "Tier 1 other": 1,
-        "Tier 2 other": 0,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0,
-        "Fill": 0
-      }
-    },
-    "line_groups": {
-      "master": {
-        "plus": 7,
-        "other": 7
-      },
-      "outside_the_master": {
-        "plus": 0,
-        "other": 0
-      },
-      "drawn": {
-        "plus": 6,
-        "other": 3
-      }
-    },
-    "bets": [
-      {
-        "bet": 1,
-        "legs": 3
-      },
-      {
-        "bet": 2,
-        "legs": 3
-      },
-      {
-        "bet": 3,
-        "legs": 3
-      }
-    ],
-    "qualifying_picks": 14,
-    "short": false,
-    "short_reason": null
-  },
   "lucky_set": {
-    "generated_at_utc": "2026-12-26T11:57:42.809503+00:00",
+    "generated_at_utc": "2026-12-26T14:23:40.854897+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-26T11:45:51.420175+00:00",
+      "generated_at_utc": "2026-12-26T11:57:42.809503+00:00",
       "status": "open",
       "start_utc": "2026-12-25T12:39:54.944686+00:00",
       "locks_utc": "2026-12-26T12:10:00+00:00",
       "finished_utc": null
     },
-    "status": "open",
-    "drawn_utc": "2026-12-26T11:57:42.809503+00:00",
-    "flags": {},
-    "changed_since_utc": "2026-12-26T11:45:51.420175+00:00",
+    "status": "locked",
     "set": {
       "start_utc": "2026-12-25T12:39:54.944686+00:00",
       "seed_date_eat": "2026-12-25",
@@ -360,13 +272,9 @@
       "locks_utc": "2026-12-26T12:10:00+00:00",
       "ends_utc": "2026-12-26T17:15:00+00:00"
     },
-    "changes": [
-      {
-        "out": "Blackburn Rovers v Birmingham City, Home +1.00",
-        "in": "West Ham United v Norwich City, Home +0.00",
-        "reason": "price move",
-        "text": "Replaces Blackburn Rovers v Birmingham City, Home +1.00: prices moved: no list takes the bet any more"
-      }
-    ]
+    "drawn_utc": "2026-12-26T11:57:42.809503+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "changes": []
   }
 }

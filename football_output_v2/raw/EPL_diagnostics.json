@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "c2bcd1195f135956234b8acca5a1a1442afd4f727f4b8bc9e14cfa0d7787558a",
-  "training_as_of_utc": "2026-12-26T11:56:15.770732+00:00",
+  "training_as_of_utc": "2026-12-26T14:22:33.009242+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 160,
     "bbs_added_results": 0,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-21",
   "fit_success": true,
-  "objective": 1943.3822307674554,
-  "base": 0.21790486150262572,
-  "home_adv": 0.1800311998379282,
-  "rho": -0.07885983695473472,
+  "objective": 1943.0972063991178,
+  "base": 0.21781561774586325,
+  "home_adv": 0.1799856650403259,
+  "rho": -0.07888753122676197,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -125,7 +125,7 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 10,
+  "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 0,
@@ -134,25 +134,6 @@
   "over_1_5_in_window_quote_fixtures": 2,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1642161569",
-      "event_id": "1642161569",
-      "home_team": "Aston Villa",
-      "away_team": "Leeds United",
-      "kickoff_utc": "2026-12-26T12:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1642162170",
       "event_id": "1642162170",
@@ -188,8 +169,8 @@
       ],
       "asian_handicap_status": "QUOTES_AVAILABLE",
       "dc_bookmakers": 0,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
+      "over_1_5_quote": true,
+      "over_1_5_bookmakers": 1
     },
     {
       "fixture_id": "1642162172",
@@ -273,10 +254,16 @@
       "home_team": "Coventry City",
       "away_team": "Chelsea",
       "kickoff_utc": "2026-12-27T14:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -312,16 +299,16 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 7,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 6,
     "ANCHORED_MAIN": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 3
+    "ANCHORED_ALTERNATE": 6,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 10
+    "none": 9
   },
   "legacy_comparison_status": {
-    "None": 10
+    "None": 9
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
