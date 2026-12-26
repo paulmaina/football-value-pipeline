@@ -41,7 +41,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | Matches without a forecast | matches on Pinnacle's board that kicked off without a forecast | not firing | 0 of 64 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff. | an alarm: it has no end | — | add the missing team name or check the forecast runs | odds_provider_team_aliases.json |
 | Days without a forecast run | days without a forecast run when matches the lists could have used kicked off | not firing | Days without a forecast run: none in the last 7 days with matches the lists could have used. | an alarm: it has no end | — | check why the scheduled forecast run did not come, and start it by hand | scheduled-forecasts.yml |
 | Picks without a result | listed picks still ungraded 48 hours after kickoff | not firing | 0 match(es) without a result 48 hours after kickoff; 2 more are postponed or moved. | an alarm: it has no end | — | find the result's source | performance/result_sources/ |
-| Published file sizes | published files close to GitHub's size limit | not firing | largest published file 16.7 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB. | an alarm: it has no end | — | make the file smaller | performance/pipeline_health.json published_files |
+| Published file sizes | published files close to GitHub's size limit | not firing | largest published file 16.6 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB. | an alarm: it has no end | — | make the file smaller | performance/pipeline_health.json published_files |
 | Old model fits | forecasts made with a research fit that should have been refreshed | not firing | Every research model runs on its current fit. | an alarm: it has no end | — | run the refit again | research-c6-fits.yml |
 | European matches checked | Champions League and Europa League forecasts with a missing team or model | not firing | No coming match of the newest Champions League and Europa League runs lacks a team or a model. | an alarm: it has no end | — | add the missing team name, or run the refit again, before betting those matches | odds_provider_team_aliases.json, research-c6-fits.yml |
 
@@ -52,7 +52,7 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 | per pick | 551 | +0.1% | -0.2% to +0.4% | 49% | -1.7% (558) | -2.1% to -1.4% | 1024 | -0.4% | -4.1% to +3.0% |
 | per fixture (a match's picks averaged) | 386 | +0.2% | -0.2% to +0.6% | 52% | -1.7% (386) | -2.2% to -1.3% | 601 | +0.5% | -2.5% to +4.2% |
 
-1047 picks on 623 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Raw closing value is the frozen price against Pinnacle's closing price: above zero, the pick beat the close. It leads because it is less noisy than returns and does not wait for results. "After the margin" compares the same prices with the close once Pinnacle's margin is taken out, so it sits about the margin lower: a figure near −2% there is the margin, not a bad price. Returns come last: with few matches they are mostly luck. Intervals resample whole kickoff weeks, and none is shown under 6 weeks. Near-kickoff feed quotes are not verified official closing prices.
+1046 picks on 622 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Raw closing value is the frozen price against Pinnacle's closing price: above zero, the pick beat the close. It leads because it is less noisy than returns and does not wait for results. "After the margin" compares the same prices with the close once Pinnacle's margin is taken out, so it sits about the margin lower: a figure near −2% there is the margin, not a bad price. Returns come last: with few matches they are mostly luck. Intervals resample whole kickoff weeks, and none is shown under 6 weeks. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2)
 
@@ -105,7 +105,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 94 | 3446 | 0 | 414 | 0 | 0 |
+| 93 | 3423 | 0 | 414 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
@@ -113,7 +113,7 @@ Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced t
 |---|---:|---:|---:|---:|---:|---:|
 | All selections | 70.6% | 690 | 33 | 301 | 1024 | -0.4% |
 
-Unsettled / unverified entries: **23**.
+Unsettled / unverified entries: **22**.
 Whole-fixture 1X2 multiclass Brier (n=826): 0.5696
 
 ## First-prediction reference — historical comparison
@@ -219,7 +219,6 @@ Whole-fixture 1X2 multiclass Brier (n=826): 0.5696
 | 2026-12-21T17:42:44.455175+00:00 | 100.0% | 4 | 0 | 0 | 4 | +39.0% |
 | 2026-12-22T13:00:45.551327+00:00 | 100.0% | 2 | 0 | 0 | 2 | +28.9% |
 | 2026-12-26T11:57:42.809503+00:00 | — | 0 | 0 | 0 | 0 | — |
-| 2026-12-26T14:23:40.854897+00:00 | — | 0 | 0 | 0 | 0 | — |
 
 ## STRICT versus PROVISIONAL
 
@@ -402,7 +401,13 @@ recorded reliability-adjusted chance; small buckets are unstable.
 
 ## Result-source problems
 
-No provider errors detected.
+- EPL: football-data.org rate limited results requests (HTTP 429)
+- Eredivisie: football-data.org rate limited results requests (HTTP 429)
+- LaLiga: football-data.org rate limited results requests (HTTP 429)
+- Ligue1: football-data.org rate limited results requests (HTTP 429)
+- PrimeiraLiga: football-data.org rate limited results requests (HTTP 429)
+- SerieA: football-data.org rate limited results requests (HTTP 429)
+- UCL: football-data.org rate limited results requests (HTTP 429)
 
 Accuracy is not calibration or profit. Simulated ROI assumes
 one unit staked separately on each settled selection with recorded
@@ -428,7 +433,7 @@ A missing, ambiguous or unverified result is **never called a win**.
 | UCL | 2026-12-09 | 611 | 17 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
 | UEL | 2026-12-10 | 768 | 16 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 17, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 17, "bookmakers": {"Pinnacle": 17}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 17, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 19, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 19, "bookmakers": {"Pinnacle": 19}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 3, "upcoming_kickoff_count": 16, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
@@ -446,17 +451,17 @@ Days without a forecast run: none in the last 7 days with matches the lists coul
 
 CLV coverage (real Pinnacle closes): 1296 of 2129 graded picks on the four lists have a real Pinnacle close (61%). 173 of 181 graded picks kicking off in the 7 days to 2026-12-26 have a real Pinnacle close (96%).
 
-Published file sizes: largest published file 16.7 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.
+Published file sizes: largest published file 16.6 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.
 
 Fastest-growing files over the last 4 day(s):
 
 | File | Size (MB) | Growth (MB) | Days to the limit at this pace |
 |---|---:|---:|---:|
-| football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv | 15.8 | +0.5 | 737 |
-| football_output_v2/performance/closing_odds/selections.json | 16.7 | +0.5 | 761 |
-| football_output_v2/performance/closing_odds/first_prediction_selections.json | 15.9 | +0.4 | 903 |
-| football_output_v2/performance/price_edge_v27/picks.csv | 10.9 | +0.3 | 1189 |
-| football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv | 9.3 | +0.3 | 1236 |
+| football_output_v2/performance/closing_odds/selections.json | 16.6 | +0.4 | 909 |
+| football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv | 15.7 | +0.4 | 944 |
+| football_output_v2/performance/closing_odds/first_prediction_selections.json | 15.9 | +0.4 | 951 |
+| football_output_v2/performance/price_edge_v27/picks.csv | 10.8 | +0.2 | 1519 |
+| football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv | 9.2 | +0.2 | 1584 |
 
 Dependency versions at review: {"python": "3.14.11", "numpy": "2.5.5", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "4.0.1", "python-dotenv": "1.2.5", "coverage": "7.18.0", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 
