@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Derby County",
+    "home_team": "Preston North End",
+    "kickoff_utc": "2026-12-26T15:00:00+00:00",
+    "league": "Championship",
+    "odds_event_id": "1642455917"
+  },
+  "observed_at_utc": "2026-12-26T14:54:14.390894+00:00",
+  "payload": {
+    "away_team": "Derby County",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-26T14:54:14Z",
+            "outcomes": [
+              {
+                "name": "Preston North End",
+                "price": 2.43
+              },
+              {
+                "name": "Derby County",
+                "price": 3.18
+              },
+              {
+                "name": "Draw",
+                "price": 3.3
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-26T14:54:14Z",
+            "outcomes": [
+              {
+                "name": "Preston North End",
+                "point": -0.25,
+                "price": 2.08
+              },
+              {
+                "name": "Derby County",
+                "point": 0.25,
+                "price": 1.8403
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-26T14:54:14Z",
+            "outcomes": [
+              {
+                "name": "Preston North End",
+                "point": -1.25,
+                "price": 4.53
+              },
+              {
+                "name": "Preston North End",
+                "point": -1.0,
+                "price": 4.01
+              },
+              {
+                "name": "Preston North End",
+                "point": -0.75,
+                "price": 2.94
+              },
+              {
+                "name": "Preston North End",
+                "point": -0.5,
+                "price": 2.42
+              },
+              {
+                "name": "Preston North End",
+                "point": 0.0,
+                "price": 1.7092
+              },
+              {
+                "name": "Preston North End",
+                "point": 0.25,
+                "price": 1.5102
+              },
+              {
+                "name": "Preston North End",
+                "point": 0.5,
+                "price": 1.3922
+              },
+              {
+                "name": "Preston North End",
+                "point": 0.75,
+                "price": 1.2717
+              },
+              {
+                "name": "Derby County",
+                "point": 1.25,
+                "price": 1.2283
+              },
+              {
+                "name": "Derby County",
+                "point": 1.0,
+                "price": 1.2717
+              },
+              {
+                "name": "Derby County",
+                "point": 0.75,
+                "price": 1.4464
+              },
+              {
+                "name": "Derby County",
+                "point": 0.5,
+                "price": 1.625
+              },
+              {
+                "name": "Derby County",
+                "point": 0.0,
+                "price": 2.25
+              },
+              {
+                "name": "Derby County",
+                "point": -0.25,
+                "price": 2.7
+              },
+              {
+                "name": "Derby County",
+                "point": -0.5,
+                "price": 3.14
+              },
+              {
+                "name": "Derby County",
+                "point": -0.75,
+                "price": 4.01
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-26T14:54:14Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 1.8403
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 2.06
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-26T15:00:00Z",
+    "home_team": "Preston North End",
+    "id": "1642455917",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_efl_champ"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.43,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.40177894582241647,
+      "selection": "home",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.3,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2934219927720394,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.18,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3047990614055441,
+      "selection": "away",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8403,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.08,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.7,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.25,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.625,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4464,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2717,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2283,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.53,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.01,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.94,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.42,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7092,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5102,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3922,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2717,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-26T14:54:14+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
