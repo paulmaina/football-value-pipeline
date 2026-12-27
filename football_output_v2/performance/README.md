@@ -1,12 +1,12 @@
 # Master and Lucky_Picks
 
-Updated Sun 27 Dec 2026 15:08 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W52.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
+Updated Sun 27 Dec 2026 17:45 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W52.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
 
 ## Lost against predicted
 
 | List | Graded picks | Lost | Predicted lost | Alarm value | Fires above | Next check |
 |---|---:|---:|---:|---:|---:|---|
-| Master | 19 | 4 | 3.9 | +0.05 | 2.40 | at 100 picks, about 6 Jan 2027 |
+| Master | 19 | 4 | 3.9 | +0.05 | 2.40 | at 100 picks, about 7 Jan 2027 |
 | Lucky_Picks | 11 | 1 | 2.2 | -0.89 | 2.50 | at 50 picks, about 8 Jan 2027 |
 
 Counting since 22 Dec 2026. A lost pick ended below zero; a refund is not a loss. The alarm is judged only at its checks: in between, its value just shows where the count stands.

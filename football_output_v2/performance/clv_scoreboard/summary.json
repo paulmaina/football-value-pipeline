@@ -41,34 +41,34 @@
       "with_close": 1359
     },
     "last_days": {
-      "graded": 167,
+      "graded": 135,
       "lists": {
         "Lucky_Picks": {
-          "graded": 23,
-          "share": 0.9565217391304348,
-          "with_close": 22
+          "graded": 19,
+          "share": 0.9473684210526315,
+          "with_close": 18
         },
         "cagey tier": {
-          "graded": 51,
+          "graded": 41,
           "share": 1.0,
-          "with_close": 51
+          "with_close": 41
         },
         "master": {
-          "graded": 42,
+          "graded": 34,
           "share": 1.0,
-          "with_close": 42
+          "with_close": 34
         },
         "research list": {
-          "graded": 51,
+          "graded": 41,
           "share": 1.0,
-          "with_close": 51
+          "with_close": 41
         }
       },
-      "share": 0.9940119760479041,
-      "with_close": 166
+      "share": 0.9925925925925926,
+      "with_close": 134
     },
-    "message": "1359 of 2193 graded picks on the four lists have a real Pinnacle close (62%). 166 of 167 graded picks kicking off in the 7 days to 2026-12-27 have a real Pinnacle close (99%).",
-    "reviewed_at_utc": "2026-12-27T12:08:23.718240+00:00",
+    "message": "1359 of 2193 graded picks on the four lists have a real Pinnacle close (62%). 134 of 135 graded picks kicking off in the 7 days to 2026-12-27 have a real Pinnacle close (99%).",
+    "reviewed_at_utc": "2026-12-27T14:45:13.927124+00:00",
     "version": "clv-scoreboard-v2",
     "window_days": 7
   },
@@ -1101,49 +1101,49 @@
       "ah_overround": {
         "high": null,
         "low": null,
-        "mean": 0.03354061906743228,
-        "n": 22,
+        "mean": 0.034039099630350705,
+        "n": 18,
         "weeks": 2
       },
-      "close_share": 0.9565217391304348,
+      "close_share": 0.9473684210526315,
       "close_sources": {
-        "closing collector": 22
+        "closing collector": 18
       },
       "clv": {
         "high": null,
         "low": null,
-        "mean": -0.020321889366135423,
-        "n": 22,
+        "mean": -0.02268582744967812,
+        "n": 18,
         "weeks": 2
       },
-      "fixtures": 23,
-      "graded_picks": 23,
-      "in_locked_holdout": 17,
-      "line_history_measurable": 22,
-      "moved_against": 10,
+      "fixtures": 19,
+      "graded_picks": 19,
+      "in_locked_holdout": 13,
+      "line_history_measurable": 18,
+      "moved_against": 8,
       "moved_against_share": {
         "high": null,
         "low": null,
-        "mean": 0.45454545454545453,
-        "n": 22,
+        "mean": 0.4444444444444444,
+        "n": 18,
         "weeks": 2
       },
       "probability_change_points": {
         "high": null,
         "low": null,
-        "mean": -0.27439166084903566,
-        "n": 22,
+        "mean": -0.42219138664172245,
+        "n": 18,
         "weeks": 2
       },
       "raw_clv": {
         "high": null,
         "low": null,
-        "mean": -0.003305373679304093,
-        "n": 22,
+        "mean": -0.005141491891618148,
+        "n": 18,
         "weeks": 2
       },
       "weeks": 2,
-      "with_close": 22
+      "with_close": 18
     },
     "workbook lucky: since start": {
       "ah_overround": {
@@ -1197,49 +1197,49 @@
       "ah_overround": {
         "high": null,
         "low": null,
-        "mean": 0.033510745049233535,
-        "n": 42,
+        "mean": 0.034176740457436725,
+        "n": 34,
         "weeks": 2
       },
       "close_share": 1.0,
       "close_sources": {
-        "closing collector": 42
+        "closing collector": 34
       },
       "clv": {
         "high": null,
         "low": null,
-        "mean": -0.01783488642885677,
-        "n": 42,
+        "mean": -0.018820385621139378,
+        "n": 34,
         "weeks": 2
       },
-      "fixtures": 42,
-      "graded_picks": 42,
-      "in_locked_holdout": 31,
-      "line_history_measurable": 30,
-      "moved_against": 14,
+      "fixtures": 34,
+      "graded_picks": 34,
+      "in_locked_holdout": 23,
+      "line_history_measurable": 22,
+      "moved_against": 10,
       "moved_against_share": {
         "high": null,
         "low": null,
-        "mean": 0.4666666666666667,
-        "n": 30,
+        "mean": 0.45454545454545453,
+        "n": 22,
         "weeks": 2
       },
       "probability_change_points": {
         "high": null,
         "low": null,
-        "mean": -0.08733897120014994,
-        "n": 42,
+        "mean": -0.1305413334603724,
+        "n": 34,
         "weeks": 2
       },
       "raw_clv": {
         "high": null,
         "low": null,
-        "mean": -0.000802609551929369,
-        "n": 42,
+        "mean": -0.001264579096038962,
+        "n": 34,
         "weeks": 2
       },
       "weeks": 2,
-      "with_close": 42
+      "with_close": 34
     },
     "workbook master: since start": {
       "ah_overround": {
@@ -5303,6 +5303,6 @@
       "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
     }
   },
-  "reviewed_at_utc": "2026-12-27T12:08:23.718240+00:00",
+  "reviewed_at_utc": "2026-12-27T14:45:13.927124+00:00",
   "version": "clv-scoreboard-v2"
 }
