@@ -1,34 +1,35 @@
 # Narrow-margin report
 
-Run 2026-12-26T14:23:40.854897+00:00. Narrow = draw or one-goal win. P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. Quotes are the Pinnacle prices that fed the fit. A match without an over/under 2.5 price shows Pinnacle's main goals line instead. Uncertain probabilities, not predictions or betting advice.
+Run 2026-12-27T12:07:57.651762+00:00. Narrow = draw or one-goal win. P(narrow) = 1 - corrected P(margin 2+); draw and one-goal split from the corrected scoreline matrix. Quotes are the Pinnacle prices that fed the fit. A match without an over/under 2.5 price shows Pinnacle's main goals line instead. Uncertain probabilities, not predictions or betting advice.
 
 Out of domain = competition not in the training data (eight domestic leagues); treat those figures as less certain.
 
 | Kick-off (UTC) | League | Match | Pinnacle 1X2 | O/U 2.5 | Main AH (home) | P(narrow) | P(draw) | P(margin 3+) | Quintile | Quote age at kick-off (h) | Out of domain |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2026-12-26T15:00:00+00:00 | Championship | Stoke City v Wrexham | 2.33 / 3.01 / 3.71 | 2.58 / 1.54 | -0.25 @ 1.96 / 1.94 | 75% | 33% | 8% | Q1 cagiest | 0.6 | yes |
-| 2026-12-26T15:00:00+00:00 | Championship | Lincoln City v West Bromwich Albion | 4.03 / 3.39 / 2.05 | 2.23 / 1.71 | +0.50 @ 1.86 / 2.06 | 71% | 29% | 10% | Q1 cagiest | 0.6 | yes |
-| 2026-12-26T15:00:00+00:00 | Championship | Portsmouth v Watford | 2.07 / 3.41 / 3.92 | 2.19 / 1.74 | -0.50 @ 2.07 / 1.84 | 70% | 29% | 10% | Q2 | 0.6 | yes |
-| 2026-12-26T15:00:00+00:00 | Championship | Preston North End v Derby County | 2.42 / 3.34 / 3.14 | 2.09 / 1.81 | -0.25 @ 2.08 / 1.84 | 70% | 30% | 10% | Q2 | 0.6 | yes |
-| 2026-12-28T18:45:00+00:00 | Primeira Liga | Gil Vicente v Arouca | 2.06 / 3.32 / 3.82 | 2.25 goals: 1.85 / 1.99 | -0.50 @ 2.06 / 1.81 | 70% | 29% | 11% | Q2 | 52.4 | no |
-| 2026-12-27T15:30:00+00:00 | Primeira Liga | Santa Clara v CF Estrela | 1.95 / 3.55 / 3.91 | 2.05 / 1.82 | -0.50 @ 1.97 / 1.90 | 69% | 27% | 12% | Q2 | 25.1 | no |
-| 2026-12-26T15:00:00+00:00 | Championship | Blackburn Rovers v Birmingham City | 3.55 / 3.60 / 2.12 | 1.90 / 1.98 | +0.25 @ 2.08 / 1.84 | 67% | 27% | 12% | Q2 | 0.6 | yes |
-| 2026-12-26T15:00:00+00:00 | Premier League | Everton v Sunderland | 1.81 / 3.63 / 4.99 | 2.08 / 1.83 | -0.75 @ 2.06 / 1.85 | 67% | 27% | 13% | Q2 | 0.6 | no |
-| 2026-12-26T15:00:00+00:00 | Premier League | Tottenham Hotspur v Bournemouth | 2.24 / 3.55 / 3.36 | 1.74 / 2.20 | -0.25 @ 1.94 / 1.98 | 65% | 28% | 14% | Q3 | 0.6 | no |
-| 2026-12-28T18:00:00+00:00 | Primeira Liga | CS Maritimo v Braga | 5.22 / 3.88 / 1.66 | 1.96 / 1.88 | +0.75 @ 1.99 / 1.86 | 64% | 24% | 15% | Q3 | 51.6 | no |
-| 2026-12-27T16:30:00+00:00 | Premier League | Manchester United v Nottingham Forest | 2.13 / 3.73 / 3.42 | 3 goals: 2.07 / 1.83 | -0.25 @ 1.85 / 2.05 | 63% | 26% | 15% | Q3 | 26.1 | no |
-| 2026-12-26T15:00:00+00:00 | Premier League | Fulham v Brighton | 4.99 / 3.95 / 1.74 | 1.83 / 2.10 | +0.75 @ 1.97 / 1.95 | 63% | 25% | 16% | Q4 | 0.6 | no |
-| 2026-12-26T15:00:00+00:00 | Championship | West Ham United v Norwich City | 1.80 / 3.99 / 4.43 | 1.69 / 2.26 | -0.75 @ 2.03 / 1.88 | 62% | 24% | 17% | Q4 | 0.6 | yes |
-| 2026-12-26T20:00:00+00:00 | Premier League | Newcastle United v Manchester City | 3.57 / 3.90 / 2.04 | 1.55 / 2.57 | +0.50 @ 1.89 / 2.05 | 61% | 25% | 17% | Q4 | 5.6 | no |
-| 2026-12-26T15:00:00+00:00 | Championship | Queens Park Rangers v Bristol City | 1.62 / 4.18 / 5.56 | 1.78 / 2.13 | -1.00 @ 2.08 / 1.84 | 61% | 23% | 18% | Q4 | 0.6 | yes |
-| 2026-12-26T15:00:00+00:00 | Championship | Charlton Athletic v Southampton | 3.90 / 3.97 / 1.91 | 1.58 / 2.48 | +0.50 @ 1.99 / 1.91 | 61% | 25% | 18% | Q4 | 0.6 | yes |
-| 2026-12-27T14:00:00+00:00 | Premier League | Coventry City v Chelsea | 4.72 / 4.39 / 1.68 | 1.59 / 2.46 | +0.75 @ 2.04 / 1.87 | 59% | 22% | 20% | Q4 | 23.6 | no |
-| 2026-12-26T15:00:00+00:00 | Premier League | Ipswich Town v Brentford | 4.75 / 4.25 / 1.71 | 1.57 / 2.53 | +0.75 @ 2.04 / 1.89 | 58% | 23% | 20% | Q4 | 0.6 | no |
-| 2026-12-26T15:00:00+00:00 | Championship | Wolverhampton Wanderers v Swansea City | 1.64 / 4.35 / 5.11 | 1.60 / 2.45 | -1.00 @ 2.10 / 1.83 | 58% | 22% | 21% | Q4 | 0.6 | yes |
-| 2026-12-26T15:00:00+00:00 | Championship | Cardiff City v Millwall | 1.93 / 4.15 / 3.68 | 1.39 / 3.09 | -0.50 @ 1.93 / 1.98 | 56% | 24% | 22% | Q4 | 0.6 | yes |
-| 2026-12-27T19:00:00+00:00 | Premier League | Crystal Palace v Arsenal | 7.94 / 5.13 / 1.40 | 3 goals: 1.97 / 1.92 | +1.25 @ 2.04 / 1.88 | 52% | 18% | 25% | Q5 most open | 28.6 | no |
-| 2026-12-26T17:30:00+00:00 | Premier League | Hull City v Liverpool | 6.37 / 4.96 / 1.49 | 1.42 / 2.94 | +1.25 @ 1.88 / 2.05 | 51% | 19% | 27% | Q5 most open | 3.1 | no |
-| 2026-12-28T20:45:00+00:00 | Primeira Liga | Porto v Nacional | 1.10 / 10.83 / 21.87 | 3.5 goals: 1.90 / 1.92 | -2.50 @ 1.89 / 1.95 | 28% | 7% | 45% | Q5 most open | 54.4 | no |
+| 2026-12-29T19:45:00+00:00 | Championship | Bristol City v Stoke City | 3.17 / 3.40 / 2.28 | 2.25 goals: 1.85 / 1.99 | +0.25 @ 1.89 / 1.97 | 71% | 29% | 10% | Q1 cagiest | 55.6 | yes |
+| 2026-12-29T18:45:00+00:00 | Primeira Liga | Casa Pia v Famalicao | 3.02 / 3.30 / 2.42 | 2.25 goals: 1.82 / 2.02 | +0.25 @ 1.79 / 2.08 | 71% | 29% | 10% | Q2 | 54.6 | no |
+| 2026-12-28T18:45:00+00:00 | Primeira Liga | Gil Vicente v Arouca | 2.09 / 3.31 / 3.73 | 2.25 goals: 1.87 / 1.98 | -0.25 @ 1.80 / 2.09 | 70% | 29% | 10% | Q2 | 30.6 | no |
+| 2026-12-27T15:30:00+00:00 | Primeira Liga | Santa Clara v CF Estrela | 1.98 / 3.50 / 4.15 | 2.15 / 1.76 | -0.50 @ 1.99 / 1.92 | 69% | 28% | 11% | Q2 | 3.4 | no |
+| 2026-12-29T19:45:00+00:00 | Championship | Millwall v Portsmouth | 2.07 / 3.40 / 3.69 | 2.25 goals: 1.81 / 2.04 | -0.50 @ 2.07 / 1.80 | 69% | 28% | 11% | Q2 | 55.6 | yes |
+| 2026-12-29T19:45:00+00:00 | Championship | Derby County v Sheffield United | 3.31 / 3.36 / 2.24 | 2.01 / 1.83 | +0.25 @ 1.93 / 1.93 | 69% | 29% | 11% | Q2 | 55.6 | yes |
+| 2026-12-29T19:45:00+00:00 | Championship | Burnley v Lincoln City | 2.28 / 3.42 / 3.15 | 1.91 / 1.93 | -0.25 @ 1.97 / 1.88 | 68% | 28% | 11% | Q2 | 55.6 | yes |
+| 2026-12-29T19:30:00+00:00 | Premier League | Hull City v Leeds United | 4.78 / 3.62 / 1.77 | 2.25 goals: 1.83 / 2.02 | +0.75 @ 1.84 / 2.02 | 67% | 26% | 13% | Q2 | 55.4 | no |
+| 2026-12-29T18:00:00+00:00 | Championship | Wrexham v Blackburn Rovers | 1.78 / 3.66 / 4.65 | 2.03 / 1.81 | -0.75 @ 2.03 / 1.83 | 67% | 26% | 13% | Q2 | 53.9 | yes |
+| 2026-12-29T19:30:00+00:00 | Premier League | Tottenham Hotspur v Brighton | 2.76 / 3.33 / 2.61 | 2.75 goals: 1.98 / 1.85 | +0.00 @ 1.98 / 1.88 | 66% | 29% | 12% | Q3 | 55.4 | no |
+| 2026-12-29T19:45:00+00:00 | Championship | Swansea City v Queens Park Rangers | 2.26 / 3.59 / 3.07 | 2.75 goals: 1.90 / 1.93 | -0.25 @ 1.96 / 1.89 | 65% | 27% | 13% | Q3 | 55.6 | yes |
+| 2026-12-27T16:30:00+00:00 | Premier League | Manchester United v Nottingham Forest | 2.13 / 3.70 / 3.51 | 1.67 / 2.31 | -0.25 @ 1.84 / 2.07 | 63% | 27% | 15% | Q3 | 4.4 | no |
+| 2026-12-28T18:00:00+00:00 | Primeira Liga | CS Maritimo v Braga | 5.21 / 3.94 / 1.65 | 1.89 / 1.96 | +0.75 @ 2.03 / 1.85 | 63% | 24% | 16% | Q3 | 29.9 | no |
+| 2026-12-29T20:15:00+00:00 | Championship | Southampton v West Ham United | 2.61 / 3.86 / 2.47 | 3 goals: 1.87 / 1.96 | +0.00 @ 1.98 / 1.88 | 62% | 25% | 15% | Q4 | 56.1 | yes |
+| 2026-12-29T20:15:00+00:00 | Premier League | Everton v Manchester City | 4.80 / 4.18 / 1.65 | 3 goals: 2.02 / 1.83 | +0.75 @ 2.03 / 1.83 | 59% | 23% | 19% | Q4 | 56.1 | no |
+| 2026-12-27T14:00:00+00:00 | Premier League | Coventry City v Chelsea | 5.24 / 4.23 / 1.66 | 1.63 / 2.38 | +0.75 @ 2.10 / 1.83 | 59% | 23% | 20% | Q4 | 1.9 | no |
+| 2026-12-29T20:00:00+00:00 | Championship | Birmingham City v Cardiff City | 1.86 / 4.11 / 3.71 | 3.25 goals: 1.93 / 1.91 | -0.50 @ 1.87 / 1.99 | 58% | 23% | 20% | Q4 | 55.9 | yes |
+| 2026-12-29T20:45:00+00:00 | Primeira Liga | Benfica v Sporting Lisbon | 1.68 / 4.25 / 4.48 | 3 goals: 1.84 / 2.00 | -0.75 @ 1.87 / 1.98 | 58% | 22% | 20% | Q4 | 56.6 | no |
+| 2026-12-29T19:45:00+00:00 | Championship | Watford v Wolverhampton Wanderers | 6.37 / 4.59 / 1.47 | 2.75 goals: 1.85 / 1.99 | +1.25 @ 1.81 / 2.06 | 56% | 20% | 21% | Q4 | 55.6 | yes |
+| 2026-12-29T19:45:00+00:00 | Championship | Norwich City v Charlton Athletic | 1.49 / 4.68 / 5.88 | 3 goals: 1.90 / 1.93 | -1.00 @ 1.80 / 2.07 | 55% | 20% | 23% | Q5 most open | 55.6 | yes |
+| 2026-12-29T19:45:00+00:00 | Championship | West Bromwich Albion v Preston North End | 1.35 / 5.06 / 8.64 | 2.75 goals: 1.93 / 1.90 | -1.50 @ 2.04 / 1.82 | 53% | 18% | 23% | Q5 most open | 55.6 | yes |
+| 2026-12-27T19:00:00+00:00 | Premier League | Crystal Palace v Arsenal | 8.61 / 4.99 / 1.40 | 1.63 / 2.39 | +1.25 @ 2.04 / 1.89 | 52% | 19% | 25% | Q5 most open | 6.9 | no |
+| 2026-12-29T19:45:00+00:00 | Championship | Middlesbrough v Bolton Wanderers | 1.37 / 5.61 / 6.89 | 3.25 goals: 1.84 / 2.00 | -1.50 @ 2.00 / 1.86 | 48% | 16% | 29% | Q5 most open | 55.6 | yes |
+| 2026-12-28T20:45:00+00:00 | Primeira Liga | Porto v Nacional | 1.11 / 9.90 / 18.70 | 3.5 goals: 1.93 / 1.90 | -2.50 @ 1.99 / 1.86 | 30% | 8% | 43% | Q5 most open | 32.6 | no |
 
 ## Not scored (0)
 
