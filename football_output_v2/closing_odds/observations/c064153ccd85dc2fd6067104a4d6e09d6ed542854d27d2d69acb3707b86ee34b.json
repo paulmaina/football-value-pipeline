@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "CF Estrela",
+    "home_team": "Santa Clara",
+    "kickoff_utc": "2026-12-27T15:30:00+00:00",
+    "league": "Primeira Liga",
+    "odds_event_id": "1642480815"
+  },
+  "observed_at_utc": "2026-12-27T15:24:35.981321+00:00",
+  "payload": {
+    "away_team": "CF Estrela",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-27T15:24:35Z",
+            "outcomes": [
+              {
+                "name": "Santa Clara",
+                "price": 1.9615
+              },
+              {
+                "name": "CF Estrela",
+                "price": 4.26
+              },
+              {
+                "name": "Draw",
+                "price": 3.49
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-27T15:24:35Z",
+            "outcomes": [
+              {
+                "name": "Santa Clara",
+                "point": -0.5,
+                "price": 1.9615
+              },
+              {
+                "name": "CF Estrela",
+                "point": 0.5,
+                "price": 1.9434
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-27T15:24:35Z",
+            "outcomes": [
+              {
+                "name": "Santa Clara",
+                "point": -1.5,
+                "price": 3.88
+              },
+              {
+                "name": "Santa Clara",
+                "point": -1.25,
+                "price": 3.41
+              },
+              {
+                "name": "Santa Clara",
+                "point": -1.0,
+                "price": 2.94
+              },
+              {
+                "name": "Santa Clara",
+                "point": -0.75,
+                "price": 2.29
+              },
+              {
+                "name": "Santa Clara",
+                "point": -0.25,
+                "price": 1.6849
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.0,
+                "price": 1.4132
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.25,
+                "price": 1.3135
+              },
+              {
+                "name": "Santa Clara",
+                "point": 0.5,
+                "price": 1.2545
+              },
+              {
+                "name": "CF Estrela",
+                "point": 1.5,
+                "price": 1.2857
+              },
+              {
+                "name": "CF Estrela",
+                "point": 1.25,
+                "price": 1.3472
+              },
+              {
+                "name": "CF Estrela",
+                "point": 1.0,
+                "price": 1.4444
+              },
+              {
+                "name": "CF Estrela",
+                "point": 0.75,
+                "price": 1.6897
+              },
+              {
+                "name": "CF Estrela",
+                "point": 0.25,
+                "price": 2.3
+              },
+              {
+                "name": "CF Estrela",
+                "point": 0.0,
+                "price": 3.09
+              },
+              {
+                "name": "CF Estrela",
+                "point": -0.25,
+                "price": 3.64
+              },
+              {
+                "name": "CF Estrela",
+                "point": -0.5,
+                "price": 4.2
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-27T15:24:35Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 1.8929
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 2.0
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-27T15:30:00Z",
+    "home_team": "Santa Clara",
+    "id": "1642480815",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_portugal_primeira_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.49949456373533174,
+      "selection": "home",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.49,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.27586602308499186,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.26,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.22463941317967634,
+      "selection": "away",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9434,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9615,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.2,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.64,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.09,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6897,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4444,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3472,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2857,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.88,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.41,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.94,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.29,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4132,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3135,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2545,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-27T15:24:35+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
