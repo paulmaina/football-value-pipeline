@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Arsenal",
+    "home_team": "Crystal Palace",
+    "kickoff_utc": "2026-12-27T19:00:00+00:00",
+    "league": "Premier League",
+    "odds_event_id": "1642161571"
+  },
+  "observed_at_utc": "2026-12-27T18:54:19.943894+00:00",
+  "payload": {
+    "away_team": "Arsenal",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-27T18:54:19Z",
+            "outcomes": [
+              {
+                "name": "Crystal Palace",
+                "price": 7.9
+              },
+              {
+                "name": "Arsenal",
+                "price": 1.4405
+              },
+              {
+                "name": "Draw",
+                "price": 4.85
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-27T18:54:19Z",
+            "outcomes": [
+              {
+                "name": "Crystal Palace",
+                "point": 1.25,
+                "price": 1.8621
+              },
+              {
+                "name": "Arsenal",
+                "point": -1.25,
+                "price": 2.07
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-27T18:54:19Z",
+            "outcomes": [
+              {
+                "name": "Crystal Palace",
+                "point": 0.25,
+                "price": 3.68
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 0.5,
+                "price": 2.92
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 0.75,
+                "price": 2.56
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 1.0,
+                "price": 2.21
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 1.5,
+                "price": 1.6667
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 1.75,
+                "price": 1.4878
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 2.0,
+                "price": 1.3257
+              },
+              {
+                "name": "Crystal Palace",
+                "point": 2.25,
+                "price": 1.2747
+              },
+              {
+                "name": "Arsenal",
+                "point": -0.25,
+                "price": 1.3049
+              },
+              {
+                "name": "Arsenal",
+                "point": -0.5,
+                "price": 1.4348
+              },
+              {
+                "name": "Arsenal",
+                "point": -0.75,
+                "price": 1.5435
+              },
+              {
+                "name": "Arsenal",
+                "point": -1.0,
+                "price": 1.7353
+              },
+              {
+                "name": "Arsenal",
+                "point": -1.5,
+                "price": 2.33
+              },
+              {
+                "name": "Arsenal",
+                "point": -1.75,
+                "price": 2.72
+              },
+              {
+                "name": "Arsenal",
+                "point": -2.0,
+                "price": 3.52
+              },
+              {
+                "name": "Arsenal",
+                "point": -2.25,
+                "price": 3.94
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-27T18:54:19Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.75,
+                "price": 1.8403
+              },
+              {
+                "name": "Under",
+                "point": 2.75,
+                "price": 2.08
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-27T19:00:00Z",
+    "home_team": "Crystal Palace",
+    "id": "1642161571",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_epl"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 7.9,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.11828334989945433,
+      "selection": "home",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.85,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.19577646823120623,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4405,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.6859401818693396,
+      "selection": "away",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.07,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8621,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.94,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.25",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.52,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -2.00",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.72,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.33,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7353,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5435,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4348,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3049,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.68,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.56,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6667,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4878,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3257,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.00",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2747,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +2.25",
+      "updated_at_utc": "2026-12-27T18:54:19+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
