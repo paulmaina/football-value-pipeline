@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Braga",
+    "home_team": "CS Maritimo",
+    "kickoff_utc": "2026-12-28T18:00:00+00:00",
+    "league": "Primeira Liga",
+    "odds_event_id": "1642480878"
+  },
+  "observed_at_utc": "2026-12-28T17:54:38.155277+00:00",
+  "payload": {
+    "away_team": "Braga",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-28T17:54:38Z",
+            "outcomes": [
+              {
+                "name": "CS Maritimo",
+                "price": 5.54
+              },
+              {
+                "name": "Braga",
+                "price": 1.6579
+              },
+              {
+                "name": "Draw",
+                "price": 4.0
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-28T17:54:38Z",
+            "outcomes": [
+              {
+                "name": "CS Maritimo",
+                "point": 0.75,
+                "price": 2.06
+              },
+              {
+                "name": "Braga",
+                "point": -0.75,
+                "price": 1.8547
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-28T17:54:38Z",
+            "outcomes": [
+              {
+                "name": "CS Maritimo",
+                "point": -0.25,
+                "price": 4.82
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 0.0,
+                "price": 4.19
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 0.25,
+                "price": 2.91
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 0.5,
+                "price": 2.35
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 1.0,
+                "price": 1.7407
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 1.25,
+                "price": 1.5525
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 1.5,
+                "price": 1.4348
+              },
+              {
+                "name": "CS Maritimo",
+                "point": 1.75,
+                "price": 1.3077
+              },
+              {
+                "name": "Braga",
+                "point": 0.25,
+                "price": 1.2096
+              },
+              {
+                "name": "Braga",
+                "point": 0.0,
+                "price": 1.2558
+              },
+              {
+                "name": "Braga",
+                "point": -0.25,
+                "price": 1.4545
+              },
+              {
+                "name": "Braga",
+                "point": -0.5,
+                "price": 1.6536
+              },
+              {
+                "name": "Braga",
+                "point": -1.0,
+                "price": 2.2
+              },
+              {
+                "name": "Braga",
+                "point": -1.25,
+                "price": 2.58
+              },
+              {
+                "name": "Braga",
+                "point": -1.5,
+                "price": 2.95
+              },
+              {
+                "name": "Braga",
+                "point": -1.75,
+                "price": 3.69
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-28T17:54:38Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.8621
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 2.03
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-28T18:00:00Z",
+    "home_team": "CS Maritimo",
+    "id": "1642480878",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_portugal_primeira_liga"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.54,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.1697668781096585,
+      "selection": "home",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.0,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.23788681456564875,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6579,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5923463073246928,
+      "selection": "away",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8547,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.06,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.69,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.95,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.2,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6536,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4545,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2558,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2096,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.82,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.19,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.91,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.35,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7407,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5525,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4348,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3077,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8621,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5225183490155267,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.03,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.47748165098447337,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-28T17:54:38+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
