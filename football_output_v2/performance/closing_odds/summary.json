@@ -5,24 +5,24 @@
       "covered_selections": 37,
       "mean_fair_close_ev": -0.019197941154740654,
       "mean_same_book_offered_price_clv": 0.019371207678824987,
-      "missing_selections": 1015,
-      "pending_selections": 3,
+      "missing_selections": 1016,
+      "pending_selections": 2,
       "positive_fair_close_ev": 11
     },
     "bet365": {
       "covered_selections": 0,
       "mean_fair_close_ev": null,
       "mean_same_book_offered_price_clv": null,
-      "missing_selections": 1052,
-      "pending_selections": 3,
+      "missing_selections": 1053,
+      "pending_selections": 2,
       "positive_fair_close_ev": 0
     },
     "pinnacle": {
-      "covered_selections": 578,
+      "covered_selections": 579,
       "mean_fair_close_ev": -0.017951304427226297,
-      "mean_same_book_offered_price_clv": 0.0016292238852409666,
+      "mean_same_book_offered_price_clv": 0.0016035419781055263,
       "missing_selections": 474,
-      "pending_selections": 3,
+      "pending_selections": 2,
       "positive_fair_close_ev": 62
     }
   },
@@ -30,7 +30,7 @@
   "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
   "observations": 891,
   "rejected_files": [],
-  "reviewed_at_utc": "2026-12-28T17:54:57.988874+00:00",
+  "reviewed_at_utc": "2026-12-28T18:03:30.758578+00:00",
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "version": "local-closing-quotes-v4"
 }

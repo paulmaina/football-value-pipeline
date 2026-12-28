@@ -1,6 +1,6 @@
 # Master and Lucky_Picks
 
-Updated Mon 28 Dec 2026 17:55 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W53.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
+Updated Mon 28 Dec 2026 21:03 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W53.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
 
 ## Lost against predicted
 
@@ -29,4 +29,4 @@ Since 20 Dec 2026, 1 unit per bet at the listed prices; a short set's last bet i
 |---|---|---|---|---|
 | 26 Dec 2026 to 1 Jan 2027 | Look out for | Only the Premier League, Championship and Primeira Liga play, so some Lucky sets are short | Nothing: short sets are normal this week. | Today |
 | 28 Dec 2026 | Do | Check that Segunda and Serie B are being recorded | Ask Claude Code to run python line_history.py record-only on the newest main. Serie B must show matches that have kicked off. Segunda should show matches seen; if it shows none yet, look again on 4 January. | Today |
-| about 6 Jan 2027 | Look out for | Prices taken, value list: next check (515 of 600 picks with a closing price) | Nothing: the reports judge it. If it fires: check how old the quotes are and how long before kickoff you bet; nothing to switch. | Coming |
+| about 7 Jan 2027 | Look out for | Prices taken, value list: next check (515 of 600 picks with a closing price) | Nothing: the reports judge it. If it fires: check how old the quotes are and how long before kickoff you bet; nothing to switch. | Coming |
