@@ -1,19 +1,19 @@
 {
   "version": "lucky-picks-v13",
   "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
-  "generated_at_utc": "2026-12-27T12:07:57.651762+00:00",
+  "generated_at_utc": "2026-12-28T14:54:56.667430+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
-  "seed": "99b38a0f1e97392e9b82dd2800b9d07a5e29f6912c9e14a7440e5f2b6361c224",
+  "seed": "8cd470a9e76ce06d83fe2f3588c37c1ace33bc1ad3030980166904062a7786b6",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
   "picks_wanted": {
     "asian_handicap": 9
   },
-  "master_picks": 3,
+  "master_picks": 2,
   "master_picks_by_group": {
-    "asian_handicap": 3,
+    "asian_handicap": 2,
     "other": 0
   },
-  "drawn": 3,
+  "drawn": 2,
   "filled_from_other_group": 0,
   "weights": {
     "facts_for": [
@@ -28,25 +28,25 @@
       "group": "asian_handicap",
       "place": "asian_handicap",
       "filled_from_other_group": false,
-      "master_rank": 3.0,
-      "kickoff_utc": "2026-12-27T16:30:00+00:00",
-      "league": "Premier League",
-      "home_team": "Manchester United",
-      "away_team": "Nottingham Forest",
+      "master_rank": 2.0,
+      "kickoff_utc": "2026-12-28T18:45:00+00:00",
+      "league": "Primeira Liga",
+      "home_team": "Gil Vicente",
+      "away_team": "Arouca",
       "market": "Asian Handicap Away +1.00",
-      "offered_decimal_odds": 1.4184,
-      "weight": 0.752739829,
+      "offered_decimal_odds": 1.365,
+      "weight": 0.787027284,
       "facts_for": [],
       "tier": "both agree",
-      "score": 0.752739829,
+      "score": 0.787027284,
       "taken_from": "master",
-      "cagey_no_loss": 0.7527398292737372,
-      "research_no_loss": 0.7369895872378807,
+      "cagey_no_loss": 0.7870272844927422,
+      "research_no_loss": 0.7753197770132895,
       "line_group": "plus",
-      "draw_group": "Tier 1 plus",
-      "price_move_points": -2.582497998111133,
+      "draw_group": "Research-backed",
+      "price_move_points": -0.02073520428962361,
       "bet": 1,
-      "bet_legs": 3
+      "bet_legs": 2
     },
     {
       "draw_order": 2,
@@ -54,51 +54,26 @@
       "place": "asian_handicap",
       "filled_from_other_group": false,
       "master_rank": 1.0,
-      "kickoff_utc": "2026-12-27T14:00:00+00:00",
-      "league": "Premier League",
-      "home_team": "Coventry City",
-      "away_team": "Chelsea",
+      "kickoff_utc": "2026-12-28T18:00:00+00:00",
+      "league": "Primeira Liga",
+      "home_team": "CS Maritimo",
+      "away_team": "Braga",
       "market": "Asian Handicap Away +0.00",
-      "offered_decimal_odds": 1.2778,
-      "weight": 0.820048379,
-      "facts_for": [],
+      "offered_decimal_odds": 1.2463,
+      "weight": 1.667452194,
+      "facts_for": [
+        "referee"
+      ],
       "tier": "both agree",
-      "score": 0.820048379,
+      "score": 0.833726097,
       "taken_from": "master",
-      "cagey_no_loss": 0.8200483794599205,
-      "research_no_loss": 0.7805682906303639,
+      "cagey_no_loss": 0.833726096756711,
+      "research_no_loss": 0.7936835452455046,
       "line_group": "other",
       "draw_group": "Tier 1 other",
-      "price_move_points": 3.6416230774557357,
+      "price_move_points": 1.6811408781455484,
       "bet": 1,
-      "bet_legs": 3
-    },
-    {
-      "draw_order": 3,
-      "group": "asian_handicap",
-      "place": "asian_handicap",
-      "filled_from_other_group": false,
-      "master_rank": 2.0,
-      "kickoff_utc": "2026-12-27T15:30:00+00:00",
-      "league": "Primeira Liga",
-      "home_team": "Santa Clara",
-      "away_team": "CF Estrela",
-      "market": "Asian Handicap Home +0.00",
-      "offered_decimal_odds": 1.4292,
-      "weight": 1.542478516,
-      "facts_for": [
-        "xi_value"
-      ],
-      "tier": "cagey-backed",
-      "score": 0.771239258,
-      "taken_from": "master",
-      "cagey_no_loss": 0.7712392580658436,
-      "research_no_loss": 0.7236723892085903,
-      "line_group": "other",
-      "draw_group": "Tier 2 other",
-      "price_move_points": 2.407834203924686,
-      "bet": 1,
-      "bet_legs": 3
+      "bet_legs": 2
     }
   ],
   "tiers": {
@@ -108,7 +83,7 @@
     "min_outside_market_no_loss": 0.75,
     "master": {
       "both agree": 2,
-      "cagey-backed": 1,
+      "cagey-backed": 0,
       "research fill": 0
     },
     "outside_the_master": {
@@ -118,17 +93,17 @@
     },
     "drawn": {
       "both agree": 2,
-      "cagey-backed": 1,
+      "cagey-backed": 0,
       "research fill": 0
     },
     "drawn_outside_the_master": 0,
     "draw_groups": {
       "master": {
-        "Research-backed": 0,
-        "Tier 1 plus": 1,
+        "Research-backed": 1,
+        "Tier 1 plus": 0,
         "Tier 2 plus": 0,
         "Tier 1 other": 1,
-        "Tier 2 other": 1,
+        "Tier 2 other": 0,
         "Tier 3 plus": 0,
         "Tier 3 other": 0,
         "Fill": 0
@@ -144,11 +119,11 @@
         "Fill": 0
       },
       "drawn": {
-        "Research-backed": 0,
-        "Tier 1 plus": 1,
+        "Research-backed": 1,
+        "Tier 1 plus": 0,
         "Tier 2 plus": 0,
         "Tier 1 other": 1,
-        "Tier 2 other": 1,
+        "Tier 2 other": 0,
         "Tier 3 plus": 0,
         "Tier 3 other": 0,
         "Fill": 0
@@ -157,7 +132,7 @@
     "line_groups": {
       "master": {
         "plus": 1,
-        "other": 2
+        "other": 1
       },
       "outside_the_master": {
         "plus": 0,
@@ -165,41 +140,41 @@
       },
       "drawn": {
         "plus": 1,
-        "other": 2
+        "other": 1
       }
     },
     "bets": [
       {
         "bet": 1,
-        "legs": 3
+        "legs": 2
       }
     ],
-    "qualifying_picks": 3,
+    "qualifying_picks": 2,
     "short": true,
-    "short_reason": "only 3 qualifying picks across all lists in this run"
+    "short_reason": "only 2 qualifying picks across all lists in this run"
   },
   "lucky_set": {
-    "generated_at_utc": "2026-12-27T12:07:57.651762+00:00",
+    "generated_at_utc": "2026-12-28T14:54:56.667430+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-26T14:23:40.854897+00:00",
-      "status": "locked",
-      "start_utc": "2026-12-25T12:39:54.944686+00:00",
-      "locks_utc": "2026-12-26T12:10:00+00:00",
-      "finished_utc": "2026-12-26T17:15:00+00:00",
+      "generated_at_utc": "2026-12-27T12:07:57.651762+00:00",
+      "status": "open",
+      "start_utc": "2026-12-27T12:07:57.651762+00:00",
+      "locks_utc": "2026-12-27T13:40:00+00:00",
+      "finished_utc": "2026-12-27T18:45:00+00:00",
       "flags": {}
     },
     "status": "open",
-    "drawn_utc": "2026-12-27T12:07:57.651762+00:00",
+    "drawn_utc": "2026-12-28T14:54:56.667430+00:00",
     "flags": {},
     "changed_since_utc": null,
     "set": {
-      "start_utc": "2026-12-27T12:07:57.651762+00:00",
-      "seed_date_eat": "2026-12-27",
+      "start_utc": "2026-12-28T14:54:56.667430+00:00",
+      "seed_date_eat": "2026-12-28",
       "master_version": "master-asian-handicap-only-v1-live-v20",
-      "seed": "99b38a0f1e97392e9b82dd2800b9d07a5e29f6912c9e14a7440e5f2b6361c224",
-      "first_kickoff_utc": "2026-12-27T14:00:00+00:00",
-      "locks_utc": "2026-12-27T13:40:00+00:00",
-      "ends_utc": "2026-12-27T18:45:00+00:00"
+      "seed": "8cd470a9e76ce06d83fe2f3588c37c1ace33bc1ad3030980166904062a7786b6",
+      "first_kickoff_utc": "2026-12-28T18:00:00+00:00",
+      "locks_utc": "2026-12-28T17:40:00+00:00",
+      "ends_utc": "2026-12-28T21:00:00+00:00"
     },
     "changes": []
   }
