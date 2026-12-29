@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Blackburn Rovers",
+    "home_team": "Wrexham",
+    "kickoff_utc": "2026-12-29T18:00:00+00:00",
+    "league": "Championship",
+    "odds_event_id": "1642528311"
+  },
+  "observed_at_utc": "2026-12-29T17:54:18.151496+00:00",
+  "payload": {
+    "away_team": "Blackburn Rovers",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-29T17:54:18Z",
+            "outcomes": [
+              {
+                "name": "Wrexham",
+                "price": 1.7813
+              },
+              {
+                "name": "Blackburn Rovers",
+                "price": 5.06
+              },
+              {
+                "name": "Draw",
+                "price": 3.64
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-29T17:54:18Z",
+            "outcomes": [
+              {
+                "name": "Wrexham",
+                "point": -0.75,
+                "price": 2.04
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.75,
+                "price": 1.8772
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-29T17:54:18Z",
+            "outcomes": [
+              {
+                "name": "Wrexham",
+                "point": -1.75,
+                "price": 4.27
+              },
+              {
+                "name": "Wrexham",
+                "point": -1.5,
+                "price": 3.32
+              },
+              {
+                "name": "Wrexham",
+                "point": -1.25,
+                "price": 2.92
+              },
+              {
+                "name": "Wrexham",
+                "point": -1.0,
+                "price": 2.5
+              },
+              {
+                "name": "Wrexham",
+                "point": -0.5,
+                "price": 1.7813
+              },
+              {
+                "name": "Wrexham",
+                "point": -0.25,
+                "price": 1.5405
+              },
+              {
+                "name": "Wrexham",
+                "point": 0.0,
+                "price": 1.3049
+              },
+              {
+                "name": "Wrexham",
+                "point": 0.25,
+                "price": 1.2427
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 1.75,
+                "price": 1.2488
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 1.5,
+                "price": 1.3597
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 1.25,
+                "price": 1.4505
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 1.0,
+                "price": 1.5882
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.5,
+                "price": 2.14
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.25,
+                "price": 2.61
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.0,
+                "price": 3.71
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": -0.25,
+                "price": 4.35
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-29T17:54:18Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.25,
+                "price": 1.9009
+              },
+              {
+                "name": "Under",
+                "point": 2.25,
+                "price": 1.9804
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-29T18:00:00Z",
+    "home_team": "Wrexham",
+    "id": "1642528311",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_efl_champ"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7813,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5503355283809855,
+      "selection": "home",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.64,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2627690990666631,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.06,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.1868953725523515,
+      "selection": "away",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8772,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.04,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.35,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.71,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.61,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.14,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5882,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4505,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3597,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2488,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7813,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5405,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3049,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2427,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-29T17:54:18+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
