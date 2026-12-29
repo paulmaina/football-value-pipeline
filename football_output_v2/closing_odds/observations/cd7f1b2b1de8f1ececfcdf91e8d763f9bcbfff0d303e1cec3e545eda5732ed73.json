@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Leeds United",
+    "home_team": "Hull City",
+    "kickoff_utc": "2026-12-29T19:30:00+00:00",
+    "league": "Premier League",
+    "odds_event_id": "1642362328"
+  },
+  "observed_at_utc": "2026-12-29T19:24:14.945327+00:00",
+  "payload": {
+    "away_team": "Leeds United",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-29T19:24:14Z",
+            "outcomes": [
+              {
+                "name": "Hull City",
+                "price": 5.19
+              },
+              {
+                "name": "Leeds United",
+                "price": 1.7813
+              },
+              {
+                "name": "Draw",
+                "price": 3.62
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-29T19:24:14Z",
+            "outcomes": [
+              {
+                "name": "Hull City",
+                "point": 0.75,
+                "price": 1.9009
+              },
+              {
+                "name": "Leeds United",
+                "point": -0.75,
+                "price": 2.03
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-29T19:24:14Z",
+            "outcomes": [
+              {
+                "name": "Hull City",
+                "point": -0.25,
+                "price": 4.47
+              },
+              {
+                "name": "Hull City",
+                "point": 0.0,
+                "price": 3.8
+              },
+              {
+                "name": "Hull City",
+                "point": 0.25,
+                "price": 2.64
+              },
+              {
+                "name": "Hull City",
+                "point": 0.5,
+                "price": 2.16
+              },
+              {
+                "name": "Hull City",
+                "point": 1.0,
+                "price": 1.6289
+              },
+              {
+                "name": "Hull City",
+                "point": 1.25,
+                "price": 1.4854
+              },
+              {
+                "name": "Hull City",
+                "point": 1.5,
+                "price": 1.3922
+              },
+              {
+                "name": "Hull City",
+                "point": 1.75,
+                "price": 1.2778
+              },
+              {
+                "name": "Leeds United",
+                "point": 0.25,
+                "price": 1.2392
+              },
+              {
+                "name": "Leeds United",
+                "point": 0.0,
+                "price": 1.3021
+              },
+              {
+                "name": "Leeds United",
+                "point": -0.25,
+                "price": 1.5405
+              },
+              {
+                "name": "Leeds United",
+                "point": -0.5,
+                "price": 1.7813
+              },
+              {
+                "name": "Leeds United",
+                "point": -1.0,
+                "price": 2.44
+              },
+              {
+                "name": "Leeds United",
+                "point": -1.25,
+                "price": 2.83
+              },
+              {
+                "name": "Leeds United",
+                "point": -1.5,
+                "price": 3.2
+              },
+              {
+                "name": "Leeds United",
+                "point": -1.75,
+                "price": 4.04
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-29T19:24:14Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 2.04
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.8772
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-29T19:30:00Z",
+    "home_team": "Hull City",
+    "id": "1642362328",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_epl"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.19,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.18310106235308293,
+      "selection": "home",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.62,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.26545668000186334,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7813,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5514422576450538,
+      "selection": "away",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.03,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9009,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.04,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.2,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.83,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.44,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7813,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5405,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3021,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2392,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.47,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.8,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.64,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.16,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4854,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3922,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2778,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.04,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.4785179218370019,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8772,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5214820781629981,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-29T19:24:14+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
