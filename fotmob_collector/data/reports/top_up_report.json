@@ -5,12 +5,12 @@
     "default_budget": 300,
     "hard_cap": 600,
     "margin": 10,
-    "needed": 17,
-    "note": "budget 300 (default): 17 requests needed, 27 with the margin",
+    "needed": 15,
+    "note": "budget 300 (default): 15 requests needed, 25 with the margin",
     "override": false
   },
   "budget_reached": false,
-  "generated_at_utc": "2026-12-22T08:50:42Z",
+  "generated_at_utc": "2026-12-29T09:27:20Z",
   "leagues": {
     "Bundesliga": {
       "current_season": "2026/2027",
@@ -29,8 +29,8 @@
       "current_season": "2026/2027",
       "seasons": {
         "2026/2027": {
-          "already_stored": 264,
-          "finished": 264,
+          "already_stored": 276,
+          "finished": 276,
           "listed": 552,
           "remaining": 0,
           "stored_now": 0,
@@ -42,12 +42,12 @@
       "current_season": "2026/2027",
       "seasons": {
         "2026/2027": {
-          "already_stored": 159,
-          "finished": 160,
+          "already_stored": 170,
+          "finished": 170,
           "listed": 380,
           "remaining": 0,
-          "stored_now": 1,
-          "this_run": 1
+          "stored_now": 0,
+          "this_run": 0
         }
       }
     },
@@ -68,12 +68,12 @@
       "current_season": "2026/2027",
       "seasons": {
         "2026/2027": {
-          "already_stored": 171,
+          "already_stored": 172,
           "finished": 172,
           "listed": 380,
           "remaining": 0,
-          "stored_now": 1,
-          "this_run": 1
+          "stored_now": 0,
+          "this_run": 0
         }
       }
     },
@@ -94,12 +94,12 @@
       "current_season": "2026/2027",
       "seasons": {
         "2026/2027": {
-          "already_stored": 130,
-          "finished": 132,
+          "already_stored": 135,
+          "finished": 138,
           "listed": 306,
           "remaining": 0,
-          "stored_now": 2,
-          "this_run": 2
+          "stored_now": 3,
+          "this_run": 3
         }
       }
     },
@@ -120,12 +120,12 @@
       "current_season": "2026/2027",
       "seasons": {
         "2026/2027": {
-          "already_stored": 143,
+          "already_stored": 144,
           "finished": 144,
           "listed": 306,
           "remaining": 0,
-          "stored_now": 1,
-          "this_run": 1
+          "stored_now": 0,
+          "this_run": 0
         }
       }
     },
@@ -158,83 +158,15 @@
   },
   "left_for_next_run": 0,
   "outdated_records": {
-    "fetched": [
-      "4622031",
-      "4621640",
-      "4534573",
-      "4535288",
-      "4506301",
-      "4513892",
-      "4549693",
-      "4506783",
-      "4508834",
-      "4539225",
-      "4205691",
-      "4230874",
-      "4257438",
-      "4216641",
-      "4233519",
-      "4219519",
-      "4193872",
-      "4222356",
-      "4446279",
-      "4219433",
-      "4430809",
-      "4216590",
-      "4233489",
-      "4205608",
-      "4219246",
-      "4193796",
-      "4222124",
-      "4230799",
-      "4257330",
-      "4384264",
-      "4384263",
-      "4230763",
-      "4205562",
-      "4216529",
-      "4221898",
-      "4233403",
-      "4230726",
-      "4257246",
-      "4219192",
-      "4205542",
-      "4193722",
-      "4315140",
-      "4315067",
-      "4315089",
-      "4230647",
-      "4193570",
-      "4233371",
-      "4221950",
-      "4257229",
-      "4315099",
-      "4315027",
-      "4315026",
-      "4205455",
-      "4219352",
-      "4216464",
-      "4315098",
-      "4315024",
-      "4315129",
-      "4315020",
-      "4230566",
-      "4257112",
-      "4221751",
-      "4205380",
-      "4193490",
-      "4216402",
-      "4219283",
-      "4233268"
-    ],
-    "found": 67,
+    "fetched": [],
+    "found": 0,
     "left": 0,
     "limit": 100,
     "record_schema": "1.2.0",
-    "refreshed": 67
+    "refreshed": 0
   },
-  "requests_made": 84,
-  "started_at_utc": "2026-12-22T08:47:08Z",
+  "requests_made": 15,
+  "started_at_utc": "2026-12-29T09:26:46Z",
   "stopped": null,
-  "stored_now": 72
+  "stored_now": 3
 }

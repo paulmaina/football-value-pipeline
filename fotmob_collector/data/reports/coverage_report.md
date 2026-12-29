@@ -1,14 +1,14 @@
 # Football Research Data Coverage Report
 
-- Generated at (UTC): `2026-12-22T08:52:13Z`
+- Generated at (UTC): `2026-12-29T09:28:58Z`
 
 ## Collection Summary
 
 | Metric | Count |
 |---|---:|
-| Fixtures attempted | 12474 |
-| Fixtures stored | 12474 |
-| Successfully collected (complete) | 12474 |
+| Fixtures attempted | 12517 |
+| Fixtures stored | 12517 |
+| Successfully collected (complete) | 12517 |
 | Partially collected | 0 |
 | Collection failures | 0 |
 
@@ -16,11 +16,28 @@
 
 - Verdict: **MET** (the `backfill` profile's scope decides this run; every required field at 100.0% of the fixtures in its phase)
 - Coverage profile: `backfill`
-- current (upcoming and recent): MET, 78 matches
-- backfill (history): MET, 12396 matches
+- current (upcoming and recent): NOT MET, 45 matches
+- backfill (history): MET, 12472 matches
 - Upcoming and recent: kickoff within the next 48 hours or within the last 7 days (both edges inside), judged by `current`: before kickoff xG, team and player statistics do not apply (n/a); lineups are reported, not required, until the match is played.
 - History: every other stored match, judged by `backfill`: finished matches need identity, status, goals, xG, xGA and team statistics; everything else is reported, not required. A match not yet played needs only identity and status.
-- Fixtures by phase: pre-match `3`, post-match `12471`
+- Fixtures by phase: pre-match `18`, post-match `12499`
+
+### current (upcoming and recent): fixtures missing required fields (12; does not fail this run)
+
+| Fixture ID | Match | Phase | Kickoff (UTC) | Missing required fields |
+|---|---|---|---|---|
+| `5837030` | Birmingham City-vs-Cardiff City_Tue, Dec 29, 2026, 20:00 UTC | pre_match | 2026-12-29T20:00:00.000Z | team_news |
+| `5837031` | Bristol City-vs-Stoke City_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837032` | Burnley-vs-Lincoln City_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837033` | Derby County-vs-Sheffield United_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837034` | Middlesbrough-vs-Bolton Wanderers_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837035` | Millwall-vs-Portsmouth_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837036` | Norwich City-vs-Charlton Athletic_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837037` | Southampton-vs-West Ham United_Tue, Dec 29, 2026, 20:15 UTC | pre_match | 2026-12-29T20:15:00.000Z | team_news |
+| `5837038` | Swansea City-vs-Queens Park Rangers_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837039` | Watford-vs-Wolverhampton Wanderers_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837040` | West Bromwich Albion-vs-Preston North End_Tue, Dec 29, 2026, 19:45 UTC | pre_match | 2026-12-29T19:45:00.000Z | team_news |
+| `5837041` | Wrexham-vs-Blackburn Rovers_Tue, Dec 29, 2026, 18:00 UTC | pre_match | 2026-12-29T18:00:00.000Z | team_news |
 
 ### Information: history missing current-only fields (711 matches; never a failure)
 
@@ -58,61 +75,85 @@
 ## Competitions
 
 - Mapped by FotMob number (parentLeagueId, else leagueId) to a league_registry key, never by name.
-- Stored records by league: Bundesliga `1044`, Championship `1933`, EPL `1300`, Eredivisie `1079`, LaLiga `1312`, Ligue1 `1044`, PrimeiraLiga `1052`, SerieA `1300`, SuperLig `1172`, UCL `611`, UEL `627`
+- Stored records by league: Bundesliga `1044`, Championship `1957`, EPL `1313`, Eredivisie `1079`, LaLiga `1312`, Ligue1 `1044`, PrimeiraLiga `1058`, SerieA `1300`, SuperLig `1172`, UCL `611`, UEL `627`
 - Unmapped records: `0`
 
 ## Look-ahead Readiness (next 48 hours)
 
-- Forecast fixtures: `1`; ready `1`, missing fields `0`, not collected `0`
+- Forecast fixtures: `25`; ready `4`, missing fields `12`, not collected `9`
 
 | Kickoff (UTC) | League | Match | FotMob ID | State | Missing required fields |
 |---|---|---|---|---|---|
-| 2026-12-22T18:45:00Z | Primeira Liga | Braga vs Academico de Viseu | `5887711` | ready |  |
+| 2026-12-29T18:00:00Z | Championship | Wrexham vs Blackburn Rovers | `5837041` | missing fields | team_news |
+| 2026-12-29T18:45:00Z | Primeira Liga | Casa Pia vs Famalicao | `5887717` | ready |  |
+| 2026-12-29T19:30:00Z | Premier League | Hull City vs Leeds United | `5795590` | ready |  |
+| 2026-12-29T19:30:00Z | Premier League | Tottenham Hotspur vs Brighton | `5795594` | ready |  |
+| 2026-12-29T19:45:00Z | Championship | Bristol City vs Stoke City | `5837031` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Burnley vs Lincoln City | `5837032` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Derby County vs Sheffield United | `5837033` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Middlesbrough vs Bolton Wanderers | `5837034` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Millwall vs Portsmouth | `5837035` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Norwich City vs Charlton Athletic | `5837036` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Swansea City vs Queens Park Rangers | `5837038` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | Watford vs Wolverhampton Wanderers | `5837039` | missing fields | team_news |
+| 2026-12-29T19:45:00Z | Championship | West Bromwich Albion vs Preston North End | `5837040` | missing fields | team_news |
+| 2026-12-29T20:00:00Z | Championship | Birmingham City vs Cardiff City | `5837030` | missing fields | team_news |
+| 2026-12-29T20:15:00Z | Premier League | Everton vs Manchester City | `5795588` | ready |  |
+| 2026-12-29T20:15:00Z | Championship | Southampton vs West Ham United | `5837037` | missing fields | team_news |
+| 2026-12-29T20:45:00Z | Primeira Liga | Benfica vs Sporting Lisbon |  | not collected |  |
+| 2026-12-30T19:30:00Z | Premier League | Coventry City vs Brentford |  | not collected |  |
+| 2026-12-30T19:30:00Z | Premier League | Crystal Palace vs Bournemouth |  | not collected |  |
+| 2026-12-30T19:30:00Z | Premier League | Fulham vs Arsenal |  | not collected |  |
+| 2026-12-30T19:30:00Z | Premier League | Manchester United vs Sunderland |  | not collected |  |
+| 2026-12-30T19:30:00Z | Premier League | Newcastle United vs Nottingham Forest |  | not collected |  |
+| 2026-12-30T20:15:00Z | Premier League | Aston Villa vs Liverpool |  | not collected |  |
+| 2026-12-30T20:15:00Z | Premier League | Ipswich Town vs Chelsea |  | not collected |  |
+| 2026-12-30T20:15:00Z | Primeira Liga | Estoril vs Alverca |  | not collected |  |
 
 ## Key Feature Availability
 
 | Feature | Available | Applicable | Coverage | Requirement |
 |---|---:|---:|---:|---|
-| xG availability | 12471 | 12471 | 100.0% | met |
-| Injury availability | 12474 | 12474 | 100.0% | met |
-| Suspension availability | 12474 | 12474 | 100.0% | met |
-| Team news availability | 12474 | 12474 | 100.0% | met |
-| Form availability | 12474 | 12474 | 100.0% | met |
-| Team statistics availability | 12471 | 12471 | 100.0% | met |
-| Player statistics availability | 12470 | 12471 | 99.99% | met |
+| xG availability | 12499 | 12499 | 100.0% | met |
+| Injury availability | 12517 | 12517 | 100.0% | met |
+| Suspension availability | 12517 | 12517 | 100.0% | met |
+| Team news availability | 12505 | 12517 | 99.9% | NOT MET |
+| Form availability | 12517 | 12517 | 100.0% | met |
+| Team statistics availability | 12499 | 12499 | 100.0% | met |
+| Player statistics availability | 12498 | 12499 | 99.99% | met |
 
 ## Per-Field Coverage
 
 | Field | Present | Applicable | Coverage | Requirement |
 |---|---:|---:|---:|---|
-| `match_id` | 12474 | 12474 | 100.0% | met |
-| `league_name` | 12474 | 12474 | 100.0% | met |
-| `season` | 12474 | 12474 | 100.0% | met |
-| `kickoff_utc` | 12474 | 12474 | 100.0% | met |
-| `home_team` | 12474 | 12474 | 100.0% | met |
-| `away_team` | 12474 | 12474 | 100.0% | met |
-| `match_status` | 12474 | 12474 | 100.0% | met |
-| `team_form` | 12474 | 12474 | 100.0% | met |
-| `recent_results` | 12474 | 12474 | 100.0% | met |
-| `goals_scored_conceded` | 12474 | 12474 | 100.0% | met |
-| `xg_match` | 12471 | 12471 | 100.0% | met |
-| `xga_match` | 12471 | 12471 | 100.0% | met |
-| `team_statistics` | 12471 | 12471 | 100.0% | met |
-| `injuries_availability` | 12474 | 12474 | 100.0% | met |
-| `suspensions` | 12474 | 12474 | 100.0% | met |
-| `team_news` | 12474 | 12474 | 100.0% | met |
-| `lineups_formations` | 12474 | 12474 | 100.0% | met |
-| `player_statistics` | 12470 | 12471 | 99.99% | met |
-| `head_to_head` | 11764 | 12474 | 94.31% | met |
-| `weather_or_venue` | 12474 | 12474 | 100.0% | met |
+| `match_id` | 12517 | 12517 | 100.0% | met |
+| `league_name` | 12517 | 12517 | 100.0% | met |
+| `season` | 12517 | 12517 | 100.0% | met |
+| `kickoff_utc` | 12517 | 12517 | 100.0% | met |
+| `home_team` | 12517 | 12517 | 100.0% | met |
+| `away_team` | 12517 | 12517 | 100.0% | met |
+| `match_status` | 12517 | 12517 | 100.0% | met |
+| `team_form` | 12517 | 12517 | 100.0% | met |
+| `recent_results` | 12517 | 12517 | 100.0% | met |
+| `goals_scored_conceded` | 12517 | 12517 | 100.0% | met |
+| `xg_match` | 12499 | 12499 | 100.0% | met |
+| `xga_match` | 12499 | 12499 | 100.0% | met |
+| `team_statistics` | 12499 | 12499 | 100.0% | met |
+| `injuries_availability` | 12517 | 12517 | 100.0% | met |
+| `suspensions` | 12517 | 12517 | 100.0% | met |
+| `team_news` | 12505 | 12517 | 99.9% | NOT MET |
+| `lineups_formations` | 12517 | 12517 | 100.0% | met |
+| `player_statistics` | 12498 | 12499 | 99.99% | met |
+| `head_to_head` | 11807 | 12517 | 94.33% | met |
+| `weather_or_venue` | 12517 | 12517 | 100.0% | met |
 
 ## Data Freshness
 
 - Stale threshold: `12.0 hours`
-- Fresh records: `72`
-- Stale records: `12402`
+- Fresh records: `3`
+- Stale records: `12514`
 - Oldest fetched timestamp: `2026-12-01T16:51:12Z`
-- Newest fetched timestamp: `2026-12-22T08:50:39Z`
+- Newest fetched timestamp: `2026-12-29T09:27:13Z`
 
 ## Collection Limitations
 
@@ -11417,6 +11458,19 @@
 | `5795572` | Manchester City-vs-Hull City_Sat, Dec 19, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795573` | Nottingham Forest-vs-Everton_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5795574` | Sunderland-vs-Crystal Palace_Sun, Dec 20, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795575` | Aston Villa-vs-Leeds United_Sat, Dec 26, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795576` | Coventry City-vs-Chelsea_Sun, Dec 27, 2026, 14:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795577` | Crystal Palace-vs-Arsenal_Sun, Dec 27, 2026, 19:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795578` | Everton-vs-Sunderland_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795579` | Fulham-vs-Brighton & Hove Albion_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795580` | Hull City-vs-Liverpool_Sat, Dec 26, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795581` | Ipswich Town-vs-Brentford_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795582` | Manchester United-vs-Nottingham Forest_Sun, Dec 27, 2026, 16:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795583` | Newcastle United-vs-Manchester City_Sat, Dec 26, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795584` | Tottenham Hotspur-vs-AFC Bournemouth_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5795588` | Everton-vs-Manchester City_Tue, Dec 29, 2026, 20:15 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795590` | Hull City-vs-Leeds United_Tue, Dec 29, 2026, 19:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5795594` | Tottenham Hotspur-vs-Brighton & Hove Albion_Tue, Dec 29, 2026, 19:30 UTC | complete | No | Yes | Yes | Yes | No | 4 |
 | `5802901` | Angers-vs-Lille_Sun, Aug 23, 2026, 13:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802902` | Le Havre-vs-Monaco_Sun, Aug 23, 2026, 15:15 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5802903` | Le Mans-vs-Brest_Sat, Aug 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -11807,6 +11861,30 @@
 | `5837015` | Watford-vs-Bolton Wanderers_Sat, Dec 19, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5837016` | West Bromwich Albion-vs-Sheffield United_Fri, Dec 18, 2026, 20:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5837017` | Wrexham-vs-Queens Park Rangers_Sat, Dec 19, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837018` | Blackburn Rovers-vs-Birmingham City_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837019` | Bolton Wanderers-vs-Burnley_Sat, Dec 26, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837020` | Cardiff City-vs-Millwall_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837021` | Charlton Athletic-vs-Southampton_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837022` | Lincoln City-vs-West Bromwich Albion_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837023` | Portsmouth-vs-Watford_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837024` | Preston North End-vs-Derby County_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837025` | Queens Park Rangers-vs-Bristol City_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837026` | Sheffield United-vs-Middlesbrough_Sat, Dec 26, 2026, 12:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837027` | Stoke City-vs-Wrexham_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837028` | West Ham United-vs-Norwich City_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837029` | Wolverhampton Wanderers-vs-Swansea City_Sat, Dec 26, 2026, 15:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5837030` | Birmingham City-vs-Cardiff City_Tue, Dec 29, 2026, 20:00 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837031` | Bristol City-vs-Stoke City_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837032` | Burnley-vs-Lincoln City_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837033` | Derby County-vs-Sheffield United_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837034` | Middlesbrough-vs-Bolton Wanderers_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837035` | Millwall-vs-Portsmouth_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837036` | Norwich City-vs-Charlton Athletic_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837037` | Southampton-vs-West Ham United_Tue, Dec 29, 2026, 20:15 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837038` | Swansea City-vs-Queens Park Rangers_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837039` | Watford-vs-Wolverhampton Wanderers_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837040` | West Bromwich Albion-vs-Preston North End_Tue, Dec 29, 2026, 19:45 UTC | complete | No | Yes | No | Yes | No | 5 |
+| `5837041` | Wrexham-vs-Blackburn Rovers_Tue, Dec 29, 2026, 18:00 UTC | complete | No | Yes | No | Yes | No | 5 |
 | `5868011` | Deportivo Alavés-vs-Getafe_Sat, Aug 15, 2026, 17:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868012` | Atlético Madrid-vs-Málaga_Wed, Aug 19, 2026, 19:05 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5868013` | Celta Vigo-vs-Osasuna_Thu, Aug 27, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
@@ -12233,12 +12311,18 @@
 | `5887708` | Alverca-vs-Gil Vicente_Sat, Dec 19, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887709` | Estrela da Amadora-vs-Marítimo_Sun, Dec 20, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887710` | Arouca-vs-Casa Pia AC_Sat, Dec 19, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5887711` | Braga-vs-Académico Viseu_Tue, Dec 22, 2026, 18:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887711` | Braga-vs-Académico Viseu_Tue, Dec 22, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887712` | Famalicão-vs-FC Porto_Mon, Dec 21, 2026, 20:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887713` | Nacional-vs-Moreirense_Sun, Dec 20, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887714` | Rio Ave-vs-Benfica_Mon, Dec 21, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5887715` | Santa Clara-vs-Vitória de Guimarães_Sun, Dec 20, 2026, 20:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
-| `5887716` | Sporting CP-vs-Estoril_Tue, Dec 22, 2026, 20:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887716` | Sporting CP-vs-Estoril_Tue, Dec 22, 2026, 20:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887717` | Casa Pia AC-vs-Famalicão_Tue, Dec 29, 2026, 18:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
+| `5887719` | Gil Vicente-vs-Arouca_Mon, Dec 28, 2026, 18:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887720` | Marítimo-vs-Braga_Mon, Dec 28, 2026, 18:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887722` | FC Porto-vs-Nacional_Mon, Dec 28, 2026, 20:45 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887723` | Santa Clara-vs-Estrela da Amadora_Sun, Dec 27, 2026, 15:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
+| `5887724` | Benfica-vs-Sporting CP_Tue, Dec 29, 2026, 20:45 UTC | complete | No | Yes | Yes | Yes | No | 4 |
 | `5904704` | Gaziantep FK-vs-Alanyaspor_Sat, Aug 15, 2026, 18:30 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904705` | Kasımpaşa-vs-Trabzonspor_Sat, Aug 15, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
 | `5904706` | Başakşehir-vs-Kocaelispor_Sun, Aug 16, 2026, 16:00 UTC | complete | Yes | Yes | Yes | Yes | Yes | 0 |
