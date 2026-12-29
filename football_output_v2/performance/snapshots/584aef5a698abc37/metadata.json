@@ -1,0 +1,24 @@
+{
+  "archive_id": "584aef5a698abc37a26317ab0cbc46c49c066b37",
+  "captured_at_utc": "2026-12-29T14:02:05Z",
+  "data_origin": "immutable prediction generation received at actual capture time",
+  "generated_at_utc": "2026-12-29T14:01:31.945506Z",
+  "git_commit_sha": "e5f0bf40eb908ed2d092166caa2c8aba7812e2fd",
+  "n_all_forecasts": 25,
+  "n_pre_kickoff_forecasts": 25,
+  "n_shortlist": 17,
+  "prediction_run_id": "6f9437db7ed6ca8bb45c39f93a216e64251ae3779109e00e59510eacc06dc64d",
+  "schema_version": 1,
+  "selection_policy_version": "48h-ah-price-edge-cagey-v28",
+  "sha256": {
+    "cagey_correction_monitoring.csv": "5a700c67a386ac83ec2f8ac92c2eb717de1a583e37d70e23c34eda714ef9f0e4",
+    "cagey_tier_shortlist.csv": "471044e6a4e414c060c9ec8eb2b15f65006ae866769c1cc889288c1e4f54185d",
+    "master_shortlist.csv": "48a6db9ff61d319aa1774ba970a3780bcb69d4de22e03c3b82a727c42fa61a8f",
+    "pipeline_health.json": "366904d5ab13e0c9bc67f5fa2c1da1a13710829f47e7be43ef0fd18dd59ee75b",
+    "predictions.csv": "88089c64d169be061c747d810c6cdbf21acfba46d56233a5d7a2ca4b73ed4ae8",
+    "price_edge_tagged_candidates.csv": "0e67875b64a279629e150baf9e126cdfcca69b8ea7fcb2f2d6baac113ba2b51d",
+    "run_manifest.json": "d5ad0556e21bdb77daf9a4ec197db4b7eca701e15597be891ce7b4f8991a5fd6",
+    "selection_summary.json": "2176c442960e76770da42d577ecce6c9792b462bf5e4cf0e3cc373157d266087",
+    "shortlist.csv": "0005fea02e898fc0dbba086a79cb0bde58db5916badee114ce146690f86e0995"
+  }
+}

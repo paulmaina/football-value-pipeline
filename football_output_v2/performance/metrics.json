@@ -247,11 +247,11 @@
         "half_wins": 0,
         "losses": 5,
         "no_loss_rate": 0.722222,
-        "pending": 0,
+        "pending": 1,
         "profit_per_unit_staked": 0.5067,
         "refunds": 3,
         "settled_with_odds": 18,
-        "total": 18,
+        "total": 19,
         "win_rate": 0.555556,
         "wins": 10
       },
@@ -375,11 +375,11 @@
         "half_wins": 0,
         "losses": 6,
         "no_loss_rate": 0.8125,
-        "pending": 4,
+        "pending": 3,
         "profit_per_unit_staked": 1.6019,
         "refunds": 5,
         "settled_with_odds": 32,
-        "total": 36,
+        "total": 35,
         "win_rate": 0.65625,
         "wins": 21
       },
@@ -647,11 +647,11 @@
         "half_wins": 0,
         "losses": 9,
         "no_loss_rate": 0.75,
-        "pending": 1,
+        "pending": 2,
         "profit_per_unit_staked": 0.0508,
         "refunds": 9,
         "settled_with_odds": 36,
-        "total": 37,
+        "total": 38,
         "win_rate": 0.5,
         "wins": 18
       },
@@ -771,11 +771,11 @@
         "half_wins": 0,
         "losses": 2,
         "no_loss_rate": 0.833333,
-        "pending": 2,
+        "pending": 1,
         "profit_per_unit_staked": 0.832,
         "refunds": 2,
         "settled_with_odds": 12,
-        "total": 14,
+        "total": 13,
         "win_rate": 0.666667,
         "wins": 8
       },
@@ -2907,7 +2907,7 @@
         "win_rate": 1.0,
         "wins": 3
       },
-      "2026-12-29T05:32:37.692745+00:00": {
+      "2026-12-29T14:01:31.945506+00:00": {
         "brier": null,
         "flat_stake_roi": null,
         "graded": 0,
@@ -4215,10 +4215,8 @@
   },
   "prediction_1x2_multiclass_brier": 0.572381,
   "prediction_fixtures_graded": 852,
-  "provider_errors": {
-    "EPL": "500 Server Error:  for url: https://api.football-data.org/v4/competitions/PL/matches"
-  },
-  "reviewed_at_utc": "2026-12-29T07:51:07Z",
+  "provider_errors": {},
+  "reviewed_at_utc": "2026-12-29T14:02:11Z",
   "run_history_groups": {
     "2026-10-11T06:32:27.587243+00:00": {
       "brier": 0.232708,
@@ -6519,6 +6517,22 @@
       "total": 17,
       "win_rate": null,
       "wins": 0
+    },
+    "2026-12-29T14:01:31.945506+00:00": {
+      "brier": null,
+      "flat_stake_roi": null,
+      "graded": 0,
+      "half_losses": 0,
+      "half_wins": 0,
+      "losses": 0,
+      "no_loss_rate": null,
+      "pending": 17,
+      "profit_per_unit_staked": null,
+      "refunds": 0,
+      "settled_with_odds": 0,
+      "total": 17,
+      "win_rate": null,
+      "wins": 0
     }
   },
   "run_provenance": {
@@ -7133,6 +7147,10 @@
     "2026-12-29T05:32:37.692745+00:00": {
       "first_snapshot_commit": "4dcd326e27d6a5f5accc285ecc340e2893fc6723",
       "generated_at_utc": "2026-12-29T05:32:37.692745+00:00"
+    },
+    "2026-12-29T14:01:31.945506+00:00": {
+      "first_snapshot_commit": "584aef5a698abc37a26317ab0cbc46c49c066b37",
+      "generated_at_utc": "2026-12-29T14:01:31.945506+00:00"
     }
   },
   "shortlist": {
@@ -7159,17 +7177,17 @@
     "half_wins": 167,
     "losses": 919,
     "no_loss_rate": 0.726732,
-    "pending": 24,
+    "pending": 41,
     "profit_per_unit_staked": 49.49495,
     "refunds": 143,
     "settled_with_odds": 3363,
-    "total": 3387,
+    "total": 3404,
     "win_rate": 0.684211,
     "wins": 2301
   },
   "source": "football-data.org v4 FINISHED regulation-time scorelines; Europa: corroborated Cornerflick / Fixture Download league-phase scores",
   "status": "PARTIALLY_GRADED",
-  "tracked_prediction_runs": 153,
+  "tracked_prediction_runs": 154,
   "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
   "unique_shortlisted_fixtures": 646
 }

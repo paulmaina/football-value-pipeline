@@ -12,10 +12,10 @@
     "eligible": false,
     "fallbacks": {
       "domestic_fixtures": 439,
-      "domestic_records": 3523,
+      "domestic_records": 3548,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 97
+      "runs": 98
     },
     "graded_fallbacks": 0,
     "interval_95": [
@@ -119,9 +119,9 @@
   "home_favourites": {
     "all": {
       "actual_home_win": 0.5882352941176471,
-      "fixtures": 52,
+      "fixtures": 53,
       "graded": 51,
-      "picks": 69,
+      "picks": 70,
       "v4_predicted_home_win": 0.5628634894778923,
       "v5_predicted_home_win": 0.5657644062520131
     },
@@ -136,9 +136,9 @@
       },
       "Primeira Liga": {
         "actual_home_win": 0.5,
-        "fixtures": 12,
+        "fixtures": 13,
         "graded": 12,
-        "picks": 16,
+        "picks": 17,
         "v4_predicted_home_win": 0.5293347778577308,
         "v5_predicted_home_win": 0.5286573386621836
       },
@@ -442,6 +442,19 @@
         "picks": 1,
         "v4_p_home": 0.6660694794905766,
         "v5_p_home": 0.6377242661592147
+      },
+      {
+        "fixture": "Benfica v Sporting Lisbon",
+        "graded": false,
+        "home_won": null,
+        "kickoff_utc": "2026-12-29T20:45:00+00:00",
+        "league": "Primeira Liga",
+        "markets": [
+          "Asian Handicap Home +0.00"
+        ],
+        "picks": 1,
+        "v4_p_home": 0.48859420156653194,
+        "v5_p_home": 0.5132978063461369
       },
       {
         "fixture": "Braga v Arouca",
