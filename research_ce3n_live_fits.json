@@ -748,10 +748,10 @@
  "basis": "live",
  "description": "Live CE3n fits for research v6 (UCL/UEL): factors and domestic strengths from every result known before each origin, including the European holdout period (UCL 21 Jan 2025 - 12 Oct 2026) and the domestic holdout period (Paul, 14 Nov 2026). Differs from the tested fit (research_ce3n_fits.json) by design.",
  "built_with": {
-  "commit": "a25a949257415a99717fdcefbf8ac25a23ba93bb",
-  "config_sha256": "e3b1fa5a9c2098b192b9a0b2e945a2f00adcf194b0bf90f2c4a1c6419fa59849",
-  "european_end_exclusive": "2026-12-28",
-  "domestic_end_exclusive": "2026-12-28",
+  "commit": "6fdfd2f9633475813b7bbae45379cb3a7a10fdc8",
+  "config_sha256": "697268a312fd37aec6318c9bef9fcd0d8fae39b3badfbacc0a4ef5ac72fb4394",
+  "european_end_exclusive": "2027-01-11",
+  "domestic_end_exclusive": "2027-01-11",
   "seasons": [
    "2122",
    "2223",
@@ -776,7 +776,7 @@
   "ambiguous_identities": [],
   "include_holdout": true,
   "holdout_period_european_results": 288,
-  "results_known_through_utc": "2026-12-14T20:57:46.430134Z"
+  "results_known_through_utc": "2026-12-28T19:06:00.266596Z"
  },
  "windows": [
   {
@@ -15713,6 +15713,1426 @@
       "goals": [
        0.22378831851560976,
        -0.3697464307760748
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     }
+    }
+   }
+  },
+  {
+   "origin": "2026-12-28",
+   "end_exclusive": "2027-01-11",
+   "factors": {
+    "status": "fitted",
+    "matches": 1140,
+    "s": {
+     "EPL": 0.25562347787545553,
+     "LaLiga": 0.07602734084386413,
+     "Bundesliga": 0.08961135381308524,
+     "SerieA": 0.07785624319810161,
+     "Ligue1": 0.03656123688597439,
+     "Eredivisie": -0.2472724866622911,
+     "PrimeiraLiga": -0.09520922480611645,
+     "SuperLig": -0.19319794114807365
+    },
+    "c": {
+     "UCL": 0.24809868025156992,
+     "UEL": 0.060169061534203275
+    },
+    "h": {
+     "UCL": 0.27475075263012944,
+     "UEL": 0.44359072151009216
+    }
+   },
+   "strengths": {
+    "Bundesliga": {
+     "Augsburg": {
+      "goals": [
+       0.09198393108088246,
+       0.09442489898074291
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Bayern Munich": {
+      "goals": [
+       0.36837070000656225,
+       -0.30167414169435164
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Dortmund": {
+      "goals": [
+       0.10652656817606777,
+       -0.230826243256174
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Ein Frankfurt": {
+      "goals": [
+       0.03081133786962348,
+       0.07906146396910925
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Elversberg": {
+      "goals": [
+       0.17231163181811696,
+       0.15778931133996893
+      ],
+      "domestic_matches": 14,
+      "matches_in_form": 10
+     },
+     "FC Koln": {
+      "goals": [
+       -0.024360341336678887,
+       -0.043918757753968585
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Freiburg": {
+      "goals": [
+       0.055335067234269814,
+       -0.1265014040979341
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Hamburg": {
+      "goals": [
+       -0.24040147651871185,
+       0.04019061116811072
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Heidenheim": {
+      "goals": [
+       -0.07203659836321895,
+       0.11519880899602761
+      ],
+      "domestic_matches": 19,
+      "matches_in_form": 10
+     },
+     "Hoffenheim": {
+      "goals": [
+       0.1047067219972873,
+       0.01626551922948801
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Leverkusen": {
+      "goals": [
+       0.3150192065153259,
+       -0.18199233663030706
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "M'gladbach": {
+      "goals": [
+       -0.08608794343689319,
+       0.13132929205362848
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Mainz": {
+      "goals": [
+       -0.01150441288836434,
+       0.11165816206176013
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Paderborn": {
+      "goals": [
+       -0.04375087830800965,
+       0.10040606471525523
+      ],
+      "domestic_matches": 14,
+      "matches_in_form": 10
+     },
+     "RB Leipzig": {
+      "goals": [
+       0.2608677118784632,
+       -0.03578487838196202
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Schalke 04": {
+      "goals": [
+       -0.3539613302588062,
+       0.08453319495011545
+      ],
+      "domestic_matches": 14,
+      "matches_in_form": 10
+     },
+     "St Pauli": {
+      "goals": [
+       -0.4734425895478636,
+       0.06529413491284608
+      ],
+      "domestic_matches": 19,
+      "matches_in_form": 10
+     },
+     "Stuttgart": {
+      "goals": [
+       0.07941350089558816,
+       -0.003474346895434973
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Union Berlin": {
+      "goals": [
+       -0.29445565474567764,
+       0.16659655361449235
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Werder Bremen": {
+      "goals": [
+       -0.08798391496082422,
+       0.054161304600855754
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Wolfsburg": {
+      "goals": [
+       -0.11506109234187245,
+       0.003891286700756625
+      ],
+      "domestic_matches": 19,
+      "matches_in_form": 10
+     }
+    },
+    "EPL": {
+     "Arsenal": {
+      "goals": [
+       0.24997004956340027,
+       -0.2975936874504392
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Aston Villa": {
+      "goals": [
+       0.24483645672967091,
+       -0.07833926910341352
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Bournemouth": {
+      "goals": [
+       -0.02262980762210775,
+       -0.04075670771930572
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Brentford": {
+      "goals": [
+       0.11516074428179866,
+       -0.06690479331723263
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Brighton": {
+      "goals": [
+       0.06148896750952658,
+       -0.25928780786902433
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Burnley": {
+      "goals": [
+       -0.31592355633319663,
+       0.20450189759919912
+      ],
+      "domestic_matches": 20,
+      "matches_in_form": 10
+     },
+     "Chelsea": {
+      "goals": [
+       0.1148026105871499,
+       0.045164777552571804
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Coventry": {
+      "goals": [
+       -0.18726579948827216,
+       0.3544163633654732
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Crystal Palace": {
+      "goals": [
+       -0.018573047386767717,
+       0.20362870719398027
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Everton": {
+      "goals": [
+       -0.16557219955672772,
+       0.042613703457629354
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Fulham": {
+      "goals": [
+       -0.1913156576874025,
+       0.023811324526437163
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Hull": {
+      "goals": [
+       0.006125083658021314,
+       -0.26458535114889814
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Ipswich": {
+      "goals": [
+       -0.30934149675831407,
+       0.3712494133974164
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Leeds": {
+      "goals": [
+       -0.004292842741360782,
+       -0.20187833947861492
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Liverpool": {
+      "goals": [
+       0.15663169085221124,
+       -0.1912208200668937
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Man City": {
+      "goals": [
+       0.26205540412128564,
+       -0.1331643800826662
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Man United": {
+      "goals": [
+       0.025393001626591617,
+       0.20316386263055802
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Newcastle": {
+      "goals": [
+       0.13335139261436235,
+       -0.14308216565602508
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Nott'm Forest": {
+      "goals": [
+       -0.05806598226322997,
+       -0.049156936761375204
+      ],
+      "domestic_matches": 36,
+      "matches_in_form": 10
+     },
+     "Sunderland": {
+      "goals": [
+       -0.21721987036819454,
+       -0.03648219486478096
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Tottenham": {
+      "goals": [
+       -0.03227043071651564,
+       -0.06734619257366369
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "West Ham": {
+      "goals": [
+       -0.07221614589559286,
+       0.0362076352178928
+      ],
+      "domestic_matches": 20,
+      "matches_in_form": 10
+     },
+     "Wolves": {
+      "goals": [
+       -0.29340485248642484,
+       0.11967681557043276
+      ],
+      "domestic_matches": 20,
+      "matches_in_form": 10
+     }
+    },
+    "Eredivisie": {
+     "AZ Alkmaar": {
+      "goals": [
+       0.0976241858145619,
+       -0.14823620408902902
+      ],
+      "domestic_matches": 35,
+      "matches_in_form": 10
+     },
+     "Ajax": {
+      "goals": [
+       0.21472302432678653,
+       -0.37037944751417695
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Cambuur": {
+      "goals": [
+       0.09040525597337162,
+       0.16461742237575755
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Den Haag": {
+      "goals": [
+       -0.22259614885740386,
+       0.17362189542220877
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Excelsior": {
+      "goals": [
+       -0.16647234662721067,
+       0.16439507804887077
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Feyenoord": {
+      "goals": [
+       0.25364198753489436,
+       0.0831113422932312
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "For Sittard": {
+      "goals": [
+       -0.24246327282139324,
+       -0.07146563774944183
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Go Ahead Eagles": {
+      "goals": [
+       -0.1328657691970666,
+       0.07447101049142635
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Groningen": {
+      "goals": [
+       0.12706004268901333,
+       0.1391376678730614
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Heerenveen": {
+      "goals": [
+       0.09290313958979922,
+       -0.1793676184875868
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Heracles": {
+      "goals": [
+       -0.4044299681750979,
+       0.2262669455956502
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "NAC Breda": {
+      "goals": [
+       -0.2821351323894186,
+       0.07082280238488062
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Nijmegen": {
+      "goals": [
+       0.08296496429152116,
+       -0.15744319502897694
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "PSV Eindhoven": {
+      "goals": [
+       0.5147816230922572,
+       -0.3535875563402264
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Sparta Rotterdam": {
+      "goals": [
+       -0.08708979008468669,
+       0.15929407578566662
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Telstar": {
+      "goals": [
+       -0.05083517774447772,
+       0.0810519619379435
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Twente": {
+      "goals": [
+       0.2595326150589375,
+       -0.23293157783036325
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Utrecht": {
+      "goals": [
+       -0.002104150533043727,
+       0.022070003402667043
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Volendam": {
+      "goals": [
+       -0.33170661918668465,
+       0.04862790952312121
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Willem II": {
+      "goals": [
+       -0.43555993864034004,
+       0.1721039530366115
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Zwolle": {
+      "goals": [
+       -0.2660746145023587,
+       -0.06343502046418142
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     }
+    },
+    "LaLiga": {
+     "Alaves": {
+      "goals": [
+       0.017020989292870388,
+       0.029842081076440628
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Ath Bilbao": {
+      "goals": [
+       0.13479957905429055,
+       -0.1584305259505597
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Ath Madrid": {
+      "goals": [
+       0.2966253472627672,
+       -0.0892118210199399
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Barcelona": {
+      "goals": [
+       0.6601034739279729,
+       -0.29761005449971994
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Betis": {
+      "goals": [
+       0.14408361808170927,
+       0.02767199419944079
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Celta": {
+      "goals": [
+       -0.1860219981225482,
+       0.024601736034246712
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Elche": {
+      "goals": [
+       -0.26531378804007877,
+       0.018595118874681134
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Espanol": {
+      "goals": [
+       -0.1571512406888435,
+       -0.1783242542224691
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Getafe": {
+      "goals": [
+       -0.45347671393423106,
+       -0.03378268841623462
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Girona": {
+      "goals": [
+       -0.124763529852149,
+       -0.04183698261463122
+      ],
+      "domestic_matches": 21,
+      "matches_in_form": 10
+     },
+     "La Coruna": {
+      "goals": [
+       -0.18826720687277565,
+       0.14997196944794847
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Levante": {
+      "goals": [
+       -0.08781283226767014,
+       0.14098765233017949
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     },
+     "Malaga": {
+      "goals": [
+       -0.2353478003930614,
+       0.5436311350327618
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Mallorca": {
+      "goals": [
+       -0.10439560758717284,
+       -0.06825772740148368
+      ],
+      "domestic_matches": 21,
+      "matches_in_form": 10
+     },
+     "Osasuna": {
+      "goals": [
+       -0.16016927783409352,
+       0.11440236350210806
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Oviedo": {
+      "goals": [
+       -0.49230696060566653,
+       0.09109034628858925
+      ],
+      "domestic_matches": 21,
+      "matches_in_form": 10
+     },
+     "Real Madrid": {
+      "goals": [
+       0.4537408474711231,
+       -0.43896741364489444
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Santander": {
+      "goals": [
+       0.000685115692421765,
+       0.3509126687924307
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Sevilla": {
+      "goals": [
+       0.17466634327284872,
+       -0.0702443465870713
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Sociedad": {
+      "goals": [
+       0.0012060648791369177,
+       0.16023900472606695
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     },
+     "Valencia": {
+      "goals": [
+       -0.1269019641982644,
+       -0.04987240418947532
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Vallecano": {
+      "goals": [
+       -0.1679189875960839,
+       0.04558841689754197
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Villarreal": {
+      "goals": [
+       0.23510569352158037,
+       -0.15638830318230254
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     }
+    },
+    "Ligue1": {
+     "Angers": {
+      "goals": [
+       -0.3222316128283194,
+       0.2325156424748403
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Auxerre": {
+      "goals": [
+       -0.19220718808491039,
+       0.07514791058465384
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Brest": {
+      "goals": [
+       0.022270389467847103,
+       -0.03188155935226977
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Le Havre": {
+      "goals": [
+       -0.18318558810569202,
+       0.1738992926315878
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Le Mans": {
+      "goals": [
+       -0.14660860173252865,
+       0.06949889782604399
+      ],
+      "domestic_matches": 14,
+      "matches_in_form": 10
+     },
+     "Lens": {
+      "goals": [
+       0.13436732324385817,
+       -0.1234579198816868
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Lille": {
+      "goals": [
+       -0.10718102914991248,
+       -0.19144763544386106
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Lorient": {
+      "goals": [
+       -0.11056008031500986,
+       -0.16970898042360263
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Lyon": {
+      "goals": [
+       0.057309172973603405,
+       -0.06174363862874768
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Marseille": {
+      "goals": [
+       0.2529527777466328,
+       -0.11778201274270285
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Metz": {
+      "goals": [
+       -0.2734799802386474,
+       0.30190016570965883
+      ],
+      "domestic_matches": 18,
+      "matches_in_form": 10
+     },
+     "Monaco": {
+      "goals": [
+       0.1528241499522747,
+       0.03512715530646387
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Nantes": {
+      "goals": [
+       -0.32690422975064415,
+       -0.05250351391769604
+      ],
+      "domestic_matches": 18,
+      "matches_in_form": 10
+     },
+     "Nice": {
+      "goals": [
+       0.08875545360041165,
+       -0.01993936956718427
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Paris FC": {
+      "goals": [
+       -0.015331263266178643,
+       -0.16257649337667648
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Paris SG": {
+      "goals": [
+       0.4062197608638041,
+       -0.4196470986108939
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Rennes": {
+      "goals": [
+       0.29685031188382116,
+       0.19491352992490374
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Strasbourg": {
+      "goals": [
+       -0.01356895419948282,
+       0.0737562850346419
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Toulouse": {
+      "goals": [
+       -0.020630865256928643,
+       -0.039890464585380356
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Troyes": {
+      "goals": [
+       -0.24155117108007082,
+       0.11762250141059988
+      ],
+      "domestic_matches": 14,
+      "matches_in_form": 10
+     }
+    },
+    "PrimeiraLiga": {
+     "AVS": {
+      "goals": [
+       -0.28501792009217614,
+       0.10590681041427731
+      ],
+      "domestic_matches": 19,
+      "matches_in_form": 10
+     },
+     "Academico Viseu": {
+      "goals": [
+       0.032768957959752106,
+       0.06463121171440883
+      ],
+      "domestic_matches": 15,
+      "matches_in_form": 10
+     },
+     "Alverca": {
+      "goals": [
+       -0.023432088227670272,
+       0.002531209475019467
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Arouca": {
+      "goals": [
+       -0.10715458510844113,
+       -0.037335119391971476
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Benfica": {
+      "goals": [
+       0.566572752832298,
+       -0.267931709348538
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Casa Pia": {
+      "goals": [
+       -0.24607617865398917,
+       0.044005147720437024
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Estoril": {
+      "goals": [
+       -0.12409699993169097,
+       0.19242099447581715
+      ],
+      "domestic_matches": 32,
+      "matches_in_form": 10
+     },
+     "Estrela": {
+      "goals": [
+       -0.13484396181382807,
+       0.14620714446667224
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Famalicao": {
+      "goals": [
+       0.10226935079444373,
+       0.08939028760238184
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Gil Vicente": {
+      "goals": [
+       -0.1235094237869701,
+       -0.10397031176590106
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Guimaraes": {
+      "goals": [
+       -0.07713436851913875,
+       -0.1405042892885922
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Maritimo": {
+      "goals": [
+       -0.23050519432955302,
+       0.2928530810949953
+      ],
+      "domestic_matches": 14,
+      "matches_in_form": 10
+     },
+     "Moreirense": {
+      "goals": [
+       -0.07917552439978813,
+       0.09251385988438762
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Nacional": {
+      "goals": [
+       -0.22129986598417395,
+       0.06420344163290137
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Porto": {
+      "goals": [
+       0.4345736747777419,
+       -0.2576528970457178
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Rio Ave": {
+      "goals": [
+       -0.10474630058276095,
+       0.23301601827865623
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Santa Clara": {
+      "goals": [
+       -0.12519170985722441,
+       -0.1311596800462346
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Sp Braga": {
+      "goals": [
+       0.22168526209551978,
+       -0.05625184351632524
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Sp Lisbon": {
+      "goals": [
+       0.45530273680382954,
+       -0.2785995458730791
+      ],
+      "domestic_matches": 34,
+      "matches_in_form": 10
+     },
+     "Tondela": {
+      "goals": [
+       -0.2671476510735731,
+       0.14887548998748332
+      ],
+      "domestic_matches": 19,
+      "matches_in_form": 10
+     }
+    },
+    "SerieA": {
+     "Atalanta": {
+      "goals": [
+       0.28139694436382806,
+       0.028567122859519227
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Bologna": {
+      "goals": [
+       0.07593858250016755,
+       -0.13478833024074685
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     },
+     "Cagliari": {
+      "goals": [
+       -0.35030994316414193,
+       0.07734608597197512
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Como": {
+      "goals": [
+       0.1392163478309757,
+       -0.2811378155156579
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Cremonese": {
+      "goals": [
+       -0.25623342318153886,
+       0.14167256742444487
+      ],
+      "domestic_matches": 22,
+      "matches_in_form": 10
+     },
+     "Fiorentina": {
+      "goals": [
+       -0.003856575947647313,
+       0.11205333886880191
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Frosinone": {
+      "goals": [
+       0.37081142409191004,
+       0.38718002796098294
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Genoa": {
+      "goals": [
+       -0.20991307496343203,
+       0.09505131644597059
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Inter": {
+      "goals": [
+       0.5692309045949192,
+       -0.026484813604706014
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     },
+     "Juventus": {
+      "goals": [
+       0.20636165339501264,
+       -0.22568402530239087
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Lazio": {
+      "goals": [
+       0.34837682152790383,
+       -0.1294429515894433
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Lecce": {
+      "goals": [
+       -0.34590488305442,
+       0.19534772789280905
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Milan": {
+      "goals": [
+       0.20838725379160342,
+       -0.21347106243553357
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     },
+     "Monza": {
+      "goals": [
+       0.009063457500223264,
+       0.13066089532790606
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Napoli": {
+      "goals": [
+       0.04970899883072412,
+       -0.20940526249173436
+      ],
+      "domestic_matches": 39,
+      "matches_in_form": 10
+     },
+     "Parma": {
+      "goals": [
+       -0.30867983622984846,
+       0.15976356383347146
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Pisa": {
+      "goals": [
+       -0.4946465576381076,
+       0.32567963925106874
+      ],
+      "domestic_matches": 21,
+      "matches_in_form": 10
+     },
+     "Roma": {
+      "goals": [
+       0.30054243228300187,
+       -0.11756829272730035
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Sassuolo": {
+      "goals": [
+       -0.009500117347285454,
+       0.19277963518968436
+      ],
+      "domestic_matches": 38,
+      "matches_in_form": 10
+     },
+     "Torino": {
+      "goals": [
+       -0.033769154282189254,
+       0.05050396802462073
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Udinese": {
+      "goals": [
+       -0.11884731670869168,
+       0.13444383264436338
+      ],
+      "domestic_matches": 37,
+      "matches_in_form": 10
+     },
+     "Venezia": {
+      "goals": [
+       -0.40023924289449,
+       0.05320428928185706
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Verona": {
+      "goals": [
+       -0.45095600061330693,
+       0.04279151665070425
+      ],
+      "domestic_matches": 23,
+      "matches_in_form": 10
+     }
+    },
+    "SuperLig": {
+     "Alanyaspor": {
+      "goals": [
+       -0.21317204003453583,
+       0.07982069738349792
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Amedspor": {
+      "goals": [
+       0.4028956075095181,
+       -0.16137551229308345
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Antalyaspor": {
+      "goals": [
+       -0.24350094655772542,
+       0.09477899447410632
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Besiktas": {
+      "goals": [
+       0.34288206821675654,
+       -0.18454669165090018
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Buyuksehyr": {
+      "goals": [
+       0.18375931460182013,
+       -0.04209000286200907
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Corum": {
+      "goals": [
+       -0.07322751886237437,
+       0.3523893850027016
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Erzurumspor": {
+      "goals": [
+       -0.3595838887675764,
+       0.03293769162598725
+      ],
+      "domestic_matches": 16,
+      "matches_in_form": 10
+     },
+     "Eyupspor": {
+      "goals": [
+       -0.5135340491377376,
+       0.24223953105534166
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Fenerbahce": {
+      "goals": [
+       0.36945339853328085,
+       -0.24518295901842518
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Galatasaray": {
+      "goals": [
+       0.3922829173377414,
+       -0.26021729393548887
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Gaziantep": {
+      "goals": [
+       -0.3059636464135439,
+       0.17002418678480824
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Genclerbirligi": {
+      "goals": [
+       -0.18056090423330656,
+       0.021822926301182557
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Goztep": {
+      "goals": [
+       -0.005788168971430997,
+       -0.06896205975573037
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Karagumruk": {
+      "goals": [
+       -0.16696161853643662,
+       -0.06307949324680862
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Kasimpasa": {
+      "goals": [
+       -0.026507514838908244,
+       -0.07071810109881073
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Kayserispor": {
+      "goals": [
+       -0.21863597785694855,
+       0.15543258854802366
+      ],
+      "domestic_matches": 17,
+      "matches_in_form": 10
+     },
+     "Kocaelispor": {
+      "goals": [
+       -0.15137759085326413,
+       -0.2788766027632537
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Konyaspor": {
+      "goals": [
+       -0.1500752763379925,
+       -0.01393436165248652
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Rizespor": {
+      "goals": [
+       0.0010285112245164002,
+       0.10288741593459691
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Samsunspor": {
+      "goals": [
+       -0.009885696708303946,
+       0.18355714309428386
+      ],
+      "domestic_matches": 33,
+      "matches_in_form": 10
+     },
+     "Trabzonspor": {
+      "goals": [
+       0.14178066570465403,
+       -0.234703720611663
       ],
       "domestic_matches": 33,
       "matches_in_form": 10
