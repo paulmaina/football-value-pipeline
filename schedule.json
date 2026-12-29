@@ -21,7 +21,8 @@
       "date": "2026-12-28",
       "kind": "Do",
       "what": "Check that Segunda and Serie B are being recorded",
-      "do": "Ask Claude Code to run python line_history.py record-only on the newest main. Serie B must show matches that have kicked off. Segunda should show matches seen; if it shows none yet, look again on 4 January."
+      "do": "Ask Claude Code to run python line_history.py record-only on the newest main. Serie B must show matches that have kicked off. Segunda should show matches seen; if it shows none yet, look again on 4 January.",
+      "done": "2026-12-29"
     },
     {
       "date": "2027-01-19",
