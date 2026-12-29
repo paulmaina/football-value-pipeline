@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Bolton Wanderers",
+    "home_team": "Middlesbrough",
+    "kickoff_utc": "2026-12-29T19:45:00+00:00",
+    "league": "Championship",
+    "odds_event_id": "1642528329"
+  },
+  "observed_at_utc": "2026-12-29T19:39:26.371859+00:00",
+  "payload": {
+    "away_team": "Bolton Wanderers",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-29T19:39:26Z",
+            "outcomes": [
+              {
+                "name": "Middlesbrough",
+                "price": 1.3484
+              },
+              {
+                "name": "Bolton Wanderers",
+                "price": 8.53
+              },
+              {
+                "name": "Draw",
+                "price": 5.68
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-29T19:39:26Z",
+            "outcomes": [
+              {
+                "name": "Middlesbrough",
+                "point": -1.5,
+                "price": 1.9524
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 1.5,
+                "price": 1.9524
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-29T19:39:26Z",
+            "outcomes": [
+              {
+                "name": "Middlesbrough",
+                "point": -2.5,
+                "price": 3.32
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -2.25,
+                "price": 2.98
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -2.0,
+                "price": 2.65
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -1.75,
+                "price": 2.2
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -1.25,
+                "price": 1.7246
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -1.0,
+                "price": 1.5051
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -0.75,
+                "price": 1.4032
+              },
+              {
+                "name": "Middlesbrough",
+                "point": -0.5,
+                "price": 1.3378
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 2.5,
+                "price": 1.361
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 2.25,
+                "price": 1.4274
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 2.0,
+                "price": 1.5291
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 1.75,
+                "price": 1.7353
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 1.25,
+                "price": 2.22
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 1.0,
+                "price": 2.72
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 0.75,
+                "price": 3.09
+              },
+              {
+                "name": "Bolton Wanderers",
+                "point": 0.5,
+                "price": 3.47
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-29T19:39:26Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 3.25,
+                "price": 1.9901
+              },
+              {
+                "name": "Under",
+                "point": 3.25,
+                "price": 1.9009
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-29T19:45:00Z",
+    "home_team": "Middlesbrough",
+    "id": "1642528329",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_efl_champ"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3484,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.7314158070198947,
+      "selection": "home",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.68,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.16243839548818262,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 8.53,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.1061457974919226,
+      "selection": "away",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.50",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.50",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.47,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.09,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.72,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.22,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7353,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.75",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5291,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.00",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4274,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.25",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.361,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +2.50",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.32,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.50",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.98,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.25",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.65,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -2.00",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.2,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.75",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7246,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5051,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4032,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3378,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2026-12-29T19:39:26+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
