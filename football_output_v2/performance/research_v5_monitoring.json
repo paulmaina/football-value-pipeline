@@ -1,32 +1,32 @@
 {
   "cagey": {
     "coverage": {
-      "matches_scored": 345,
+      "matches_scored": 362,
       "no_in_scope_ah_offer": 3,
       "not_replayed:no corrected D distribution": 55,
       "not_verified_no_frozen_cagey_score": 3,
       "offer_excluded:older than 24h before kickoff": 12,
       "offer_out_of_scope:pinnacle draw_no_bet": 2
     },
-    "d_pow2_minus_d_log_loss": 0.002657753738933332,
+    "d_pow2_minus_d_log_loss": 0.0027238310810535054,
     "eligible": false,
     "fallbacks": {
-      "domestic_fixtures": 439,
-      "domestic_records": 3573,
+      "domestic_fixtures": 466,
+      "domestic_records": 3608,
       "fallback_fixtures": 0,
       "fallback_records": 0,
-      "runs": 99
+      "runs": 100
     },
     "graded_fallbacks": 0,
     "interval_95": [
-      0.00021474977552213962,
-      0.005617649045804035
+      0.00048337447185044046,
+      0.005542139352124015
     ],
     "log_loss": {
-      "D": 0.9046753821072775,
-      "D_pow2": 0.9073331358462108
+      "D": 0.9035821213975606,
+      "D_pow2": 0.9063059524786141
     },
-    "matches": 345,
+    "matches": 362,
     "review": null,
     "rule": "Judged once, at the first weekly report with at least 600 graded domestic matches and 12 weeks: roll back to D if D_pow2's log loss on AH all lines minus D's, on the same frozen Pinnacle quotes, matches and offers, has a week-resampled 95% interval entirely above zero. Rolling back is setting cagey_correction_config.json cagey_correction_live.domestic to \"D\". Earlier reports only show the figures.",
     "triggered": false,
@@ -118,12 +118,12 @@
   },
   "home_favourites": {
     "all": {
-      "actual_home_win": 0.5882352941176471,
+      "actual_home_win": 0.5961538461538461,
       "fixtures": 53,
-      "graded": 51,
+      "graded": 52,
       "picks": 70,
-      "v4_predicted_home_win": 0.5628634894778923,
-      "v5_predicted_home_win": 0.5657644062520131
+      "v4_predicted_home_win": 0.5614353500419277,
+      "v5_predicted_home_win": 0.5647555430076926
     },
     "by_league": {
       "Eredivisie": {
@@ -135,12 +135,12 @@
         "v5_predicted_home_win": 0.5792355720769721
       },
       "Primeira Liga": {
-        "actual_home_win": 0.5,
+        "actual_home_win": 0.5384615384615384,
         "fixtures": 13,
-        "graded": 12,
+        "graded": 13,
         "picks": 17,
-        "v4_predicted_home_win": 0.5293347778577308,
-        "v5_predicted_home_win": 0.5286573386621836
+        "v4_predicted_home_win": 0.5262013517769613,
+        "v5_predicted_home_win": 0.5274762754995036
       },
       "Super Lig": {
         "actual_home_win": 0.6666666666666666,
@@ -445,8 +445,8 @@
       },
       {
         "fixture": "Benfica v Sporting Lisbon",
-        "graded": false,
-        "home_won": null,
+        "graded": true,
+        "home_won": true,
         "kickoff_utc": "2026-12-29T20:45:00+00:00",
         "league": "Primeira Liga",
         "markets": [

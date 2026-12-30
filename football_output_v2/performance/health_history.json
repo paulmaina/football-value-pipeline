@@ -71022,6 +71022,982 @@
           "wins": 3
         }
       }
+    },
+    "2026-12-30": {
+      "closing_coverage": {
+        "floor": 0.8,
+        "graded": 80,
+        "lists": {
+          "cagey tier": {
+            "graded": 43,
+            "share": 1.0,
+            "with_close": 43
+          },
+          "master": {
+            "graded": 37,
+            "share": 1.0,
+            "with_close": 37
+          }
+        },
+        "low": false,
+        "message": "80 of 80 graded master and cagey picks kicking off in the 7 days to 2026-12-30 have a Pinnacle close (100%; floor 80%).",
+        "share": 1.0,
+        "status": "OK",
+        "window_days": 7,
+        "window_end_utc": "2026-12-30T10:05:31.411156+00:00",
+        "with_close": 80
+      },
+      "closing_odds": {
+        "automatic_production_change": false,
+        "by_bookmaker": {
+          "1xbet": {
+            "covered_selections": 37,
+            "mean_fair_close_ev": -0.019197941154740654,
+            "mean_same_book_offered_price_clv": 0.019371207678824987,
+            "missing_selections": 1035,
+            "pending_selections": 8,
+            "positive_fair_close_ev": 11
+          },
+          "bet365": {
+            "covered_selections": 0,
+            "mean_fair_close_ev": null,
+            "mean_same_book_offered_price_clv": null,
+            "missing_selections": 1072,
+            "pending_selections": 8,
+            "positive_fair_close_ev": 0
+          },
+          "pinnacle": {
+            "covered_selections": 598,
+            "mean_fair_close_ev": -0.017951304427226297,
+            "mean_same_book_offered_price_clv": 0.0016456093143015966,
+            "missing_selections": 474,
+            "pending_selections": 8,
+            "positive_fair_close_ev": 62
+          }
+        },
+        "frozen_selections": 1080,
+        "note": "Last observed live quote within 6 minutes of scheduled kickoff, market age <=120 seconds. Local timestamps are not independently attested and actual kickoff delays are unknown. Offered quote CLV is not realized execution CLV or guaranteed official closing odds. Missing quotes stay missing.",
+        "observations": 911,
+        "rejected_files": [],
+        "reviewed_at_utc": "2026-12-30T10:05:31.411156+00:00",
+        "tracking_basis": "LATEST_PREMATCH_PER_FIXTURE",
+        "version": "local-closing-quotes-v4"
+      },
+      "clv_coverage": {
+        "all": {
+          "graded": 2275,
+          "lists": {
+            "Lucky_Picks": {
+              "graded": 107,
+              "share": 0.9532710280373832,
+              "with_close": 102
+            },
+            "cagey tier": {
+              "graded": 815,
+              "share": 0.6294478527607362,
+              "with_close": 513
+            },
+            "master": {
+              "graded": 369,
+              "share": 0.7669376693766937,
+              "with_close": 283
+            },
+            "research list": {
+              "graded": 984,
+              "share": 0.551829268292683,
+              "with_close": 543
+            }
+          },
+          "share": 0.6334065934065934,
+          "with_close": 1441
+        },
+        "last_days": {
+          "graded": 146,
+          "lists": {
+            "Lucky_Picks": {
+              "graded": 23,
+              "share": 0.9565217391304348,
+              "with_close": 22
+            },
+            "cagey tier": {
+              "graded": 43,
+              "share": 1.0,
+              "with_close": 43
+            },
+            "master": {
+              "graded": 37,
+              "share": 1.0,
+              "with_close": 37
+            },
+            "research list": {
+              "graded": 43,
+              "share": 1.0,
+              "with_close": 43
+            }
+          },
+          "share": 0.9931506849315068,
+          "with_close": 145
+        },
+        "message": "1441 of 2275 graded picks on the four lists have a real Pinnacle close (63%). 145 of 146 graded picks kicking off in the 7 days to 2026-12-30 have a real Pinnacle close (99%).",
+        "reviewed_at_utc": "2026-12-30T10:05:31.411156+00:00",
+        "status": "OK",
+        "version": "clv-scoreboard-v2",
+        "window_days": 7
+      },
+      "days_without_run": {
+        "alert": false,
+        "days": [],
+        "events": [],
+        "message": "Days without a forecast run: none in the last 7 days with matches the lists could have used.",
+        "status": "OK"
+      },
+      "dependencies": {
+        "PyYAML": "6.0.5",
+        "coverage": "7.18.1",
+        "numpy": "2.6.0",
+        "pandas": "3.1.2",
+        "python": "3.14.11",
+        "python-dotenv": "1.2.5",
+        "rapidfuzz": "4.0.1",
+        "requests": "2.34.2",
+        "scipy": "1.18.1"
+      },
+      "evidence": {
+        "assessment": "Forward evidence collection; improvements are not assumed from software or data changes.",
+        "graded_selections": 1067,
+        "model_improvement_established": false,
+        "prediction_fixtures_graded": 869
+      },
+      "execution_policy": {
+        "account_availability": "USER_ALLOWLIST",
+        "allowed_bookmakers": [
+          "Pinnacle"
+        ],
+        "asian_handicap_risk_tolerance": 0,
+        "exchange_policy": "EXCLUDED_UNTIL_COMMISSION_AND_LIQUIDITY_ADAPTER",
+        "min_adjusted_no_loss_probability": 0.75,
+        "per_stake_cost_bps": 0
+      },
+      "experiment_capture_counts": {},
+      "forecast_freshness": {
+        "age_hours": 0.007769230277777778,
+        "generated_at_utc": "2026-12-30T10:05:03.441927+00:00",
+        "status": "WITHIN_24_HOURS",
+        "upcoming_fixture_count": 35
+      },
+      "line_history_coverage": {
+        "expected": 51,
+        "floor": 0.8,
+        "low": false,
+        "message": "51 of 51 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-30 were recorded (100%; alarm under 80%).",
+        "recorded": 51,
+        "share": 1.0,
+        "status": "OK",
+        "window_days": 7,
+        "window_end_utc": "2026-12-30T10:05:31Z",
+        "windows": 4,
+        "windows_detail": [
+          {
+            "day": "2026-12-26",
+            "expected": 16,
+            "recorded": 16
+          },
+          {
+            "day": "2026-12-27",
+            "expected": 13,
+            "recorded": 13
+          },
+          {
+            "day": "2026-12-28",
+            "expected": 11,
+            "recorded": 11
+          },
+          {
+            "day": "2026-12-29",
+            "expected": 11,
+            "recorded": 11
+          }
+        ]
+      },
+      "missed_matches": {
+        "alert": false,
+        "board_matches": 43,
+        "events": [],
+        "message": "0 of 43 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.",
+        "missed": [],
+        "status": "OK"
+      },
+      "odds_backup": {
+        "alert": false,
+        "events": [],
+        "low": false,
+        "message": "457 Odds API credits left on all keys (warning under 300); 0 spent since 29 Dec 10:05 UTC.",
+        "remaining_credits": 457,
+        "spent": 0,
+        "spent_since_utc": "2026-12-29T10:05:31.411156+00:00",
+        "status": "OK"
+      },
+      "published_files": {
+        "alert": false,
+        "fastest_growing": [
+          {
+            "bytes": 17321873,
+            "days_to_limit": 554,
+            "file": "football_output_v2/performance/closing_odds/selections.json",
+            "grown_bytes": 1105219
+          },
+          {
+            "bytes": 16518498,
+            "days_to_limit": 600,
+            "file": "football_output_v2/performance/closing_odds/first_prediction_selections.json",
+            "grown_bytes": 1030713
+          },
+          {
+            "bytes": 16207235,
+            "days_to_limit": 674,
+            "file": "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv",
+            "grown_bytes": 920844
+          },
+          {
+            "bytes": 11301089,
+            "days_to_limit": 880,
+            "file": "football_output_v2/performance/price_edge_v27/picks.csv",
+            "grown_bytes": 744181
+          },
+          {
+            "bytes": 9705368,
+            "days_to_limit": 917,
+            "file": "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv",
+            "grown_bytes": 726331
+          }
+        ],
+        "growth_days": 7,
+        "large": [],
+        "message": "largest published file 17.3 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.",
+        "sizes": {
+          ".football_cache/bbs/combined/generations/ee81fcabaf981a59/fixtures.json": 2452603,
+          ".football_cache/fotmob/Championship/2023-2024.jsonl": 2747845,
+          ".football_cache/fotmob/Championship/2024-2025.jsonl": 2777893,
+          ".football_cache/fotmob/Championship/2025-2026.jsonl": 2907052,
+          "football_output_v2/performance/closing_odds/first_prediction_selections.json": 16518498,
+          "football_output_v2/performance/closing_odds/selections.json": 17321873,
+          "football_output_v2/performance/clv_report/candidates.csv": 4126465,
+          "football_output_v2/performance/health_history.json": 2616098,
+          "football_output_v2/performance/pipeline_health.json": 4231493,
+          "football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv": 16207235,
+          "football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv": 9705368,
+          "football_output_v2/performance/price_edge_v27/picks.csv": 11301089,
+          "football_output_v2/performance/price_edge_v27/tagged_candidates.csv": 5115777,
+          "football_output_v2/performance/workflow_health.json": 4420667,
+          "football_output_v2/raw/all_leagues_predictions.csv": 4003865,
+          "football_output_v2/raw/conservative_bet_rejections.csv": 3680269,
+          "football_output_v2/raw/prediction_runs/695ea1108ad90ee2f24da88446df942e614d743abaf75c7f29566da646a93852/all_leagues_predictions.csv": 4003865,
+          "football_output_v2/raw/prediction_runs/695ea1108ad90ee2f24da88446df942e614d743abaf75c7f29566da646a93852/conservative_bet_rejections.csv": 3680269,
+          "fotmob_collector/data/index.json": 10278894,
+          "fotmob_collector/data/reports/coverage_report.json": 8664502
+        },
+        "status": "OK"
+      },
+      "quote_audit": {
+        "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS",
+        "bookmakers": {
+          "Pinnacle": 8
+        },
+        "costs_recorded": 8,
+        "exchange_quotes": 0,
+        "missing_quote_age": 0,
+        "past_kickoff_count": 0,
+        "quote_age_over_24h": 0,
+        "selected_quotes": 8,
+        "unknown_kickoff_count": 0,
+        "upcoming_kickoff_count": 8
+      },
+      "reviewed_at_utc": "2026-12-30T10:05:31.411156+00:00",
+      "selection_policy_groups": {
+        "48h-ah-price-edge-cagey-v28": {
+          "brier": 0.201883,
+          "flat_stake_roi": -0.006826,
+          "graded": 984,
+          "half_losses": 2,
+          "half_wins": 51,
+          "losses": 292,
+          "no_loss_rate": 0.703252,
+          "pending": 11,
+          "profit_per_unit_staked": -6.7168,
+          "refunds": 35,
+          "settled_with_odds": 984,
+          "total": 995,
+          "win_rate": 0.667683,
+          "wins": 657
+        },
+        "48h-top-ten-probability-ev-no-under35-v14": {
+          "brier": 0.164736,
+          "flat_stake_roi": 0.035556,
+          "graded": 9,
+          "losses": 2,
+          "pending": 0,
+          "profit_per_unit_staked": 0.32,
+          "settled_with_odds": 9,
+          "total": 9,
+          "win_rate": 0.777778,
+          "wins": 7
+        },
+        "48h-top-twelve-probability-ev-no-under35-v15": {
+          "brier": 0.178699,
+          "flat_stake_roi": -0.114167,
+          "graded": 12,
+          "losses": 4,
+          "pending": 0,
+          "profit_per_unit_staked": -1.37,
+          "settled_with_odds": 12,
+          "total": 12,
+          "win_rate": 0.666667,
+          "wins": 8
+        },
+        "48h-top-twelve-profitable-win-probability-v23": {
+          "brier": 0.036291,
+          "flat_stake_roi": 0.15,
+          "graded": 1,
+          "losses": 0,
+          "pending": 0,
+          "profit_per_unit_staked": 0.15,
+          "settled_with_odds": 1,
+          "total": 1,
+          "win_rate": 1.0,
+          "wins": 1
+        },
+        "48h-two-per-market-group-probability-ev-corners-cards-v25": {
+          "brier": 0.144883,
+          "flat_stake_roi": 0.02625,
+          "graded": 16,
+          "half_losses": 0,
+          "half_wins": 0,
+          "losses": 4,
+          "no_loss_rate": 0.75,
+          "pending": 0,
+          "profit_per_unit_staked": 0.42,
+          "refunds": 0,
+          "settled_with_odds": 16,
+          "total": 16,
+          "win_rate": 0.75,
+          "wins": 12
+        },
+        "48h-two-per-market-group-probability-ev-v24": {
+          "brier": 0.22596,
+          "flat_stake_roi": -0.095,
+          "graded": 4,
+          "losses": 2,
+          "pending": 0,
+          "profit_per_unit_staked": -0.38,
+          "settled_with_odds": 4,
+          "total": 4,
+          "win_rate": 0.5,
+          "wins": 2
+        },
+        "48h-zero-tolerance-ev05-no-loss75-corners-v26": {
+          "brier": 0.130579,
+          "flat_stake_roi": 0.014167,
+          "graded": 12,
+          "half_losses": 0,
+          "half_wins": 0,
+          "losses": 2,
+          "no_loss_rate": 0.833333,
+          "pending": 0,
+          "profit_per_unit_staked": 0.17,
+          "refunds": 3,
+          "settled_with_odds": 12,
+          "total": 12,
+          "win_rate": 0.583333,
+          "wins": 7
+        },
+        "48h-zero-tolerance-ev1-common-no-loss75-v22": {
+          "brier": 0.031233,
+          "flat_stake_roi": 0.316875,
+          "graded": 8,
+          "half_losses": 0,
+          "half_wins": 2,
+          "losses": 0,
+          "no_loss_rate": 1.0,
+          "pending": 0,
+          "profit_per_unit_staked": 2.535,
+          "refunds": 0,
+          "settled_with_odds": 8,
+          "total": 8,
+          "win_rate": 1.0,
+          "wins": 8
+        },
+        "72h-all-markets-ev15-one-book-v6": {
+          "brier": 0.086104,
+          "flat_stake_roi": 0.45,
+          "graded": 1,
+          "losses": 0,
+          "pending": 0,
+          "profit_per_unit_staked": 0.45,
+          "settled_with_odds": 1,
+          "total": 1,
+          "win_rate": 1.0,
+          "wins": 1
+        },
+        "72h-all-markets-net-ev15-execution-v7": {
+          "brier": 0.044032,
+          "flat_stake_roi": 0.37,
+          "graded": 5,
+          "losses": 0,
+          "pending": 0,
+          "profit_per_unit_staked": 1.85,
+          "settled_with_odds": 5,
+          "total": 5,
+          "win_rate": 1.0,
+          "wins": 5
+        },
+        "72h-seven-markets-fresh-references-net-ev15-v11": {
+          "brier": 0.129009,
+          "flat_stake_roi": 0.072,
+          "graded": 5,
+          "losses": 1,
+          "pending": 0,
+          "profit_per_unit_staked": 0.36,
+          "settled_with_odds": 5,
+          "total": 5,
+          "win_rate": 0.8,
+          "wins": 4
+        },
+        "72h-ucl-v2": {
+          "brier": 0.041443,
+          "flat_stake_roi": 0.28,
+          "graded": 1,
+          "losses": 0,
+          "pending": 0,
+          "profit_per_unit_staked": 0.28,
+          "settled_with_odds": 1,
+          "total": 1,
+          "win_rate": 1.0,
+          "wins": 1
+        },
+        "72h-ucl-v3": {
+          "brier": 0.395022,
+          "flat_stake_roi": -0.387143,
+          "graded": 7,
+          "losses": 4,
+          "pending": 0,
+          "profit_per_unit_staked": -2.71,
+          "settled_with_odds": 7,
+          "total": 7,
+          "win_rate": 0.428571,
+          "wins": 3
+        },
+        "legacy/unspecified": {
+          "brier": 0.022742,
+          "flat_stake_roi": 0.32,
+          "graded": 2,
+          "losses": 0,
+          "pending": 0,
+          "profit_per_unit_staked": 0.64,
+          "settled_with_odds": 2,
+          "total": 2,
+          "win_rate": 1.0,
+          "wins": 2
+        }
+      },
+      "shortlist_performance": {
+        "brier": 0.197899,
+        "flat_stake_roi": -0.003751,
+        "graded": 1067,
+        "half_losses": 2,
+        "half_wins": 53,
+        "losses": 311,
+        "no_loss_rate": 0.708529,
+        "pending": 11,
+        "profit_per_unit_staked": -4.0018,
+        "refunds": 38,
+        "settled_with_odds": 1067,
+        "total": 1078,
+        "win_rate": 0.672915,
+        "wins": 718
+      },
+      "training": {
+        "Bundesliga": {
+          "api_football": {
+            "added_results": 2,
+            "ambiguous": 0,
+            "conflicts": 0,
+            "excluded_phase": 0,
+            "matched_results": 254,
+            "source": "api-football",
+            "status": "AVAILABLE",
+            "unmapped": 668,
+            "usage": "supplementary_cached_observations"
+          },
+          "days_since_latest_result": 10,
+          "diagnostics_sha256": "aad49458138682f75b1ff73a9ec521551efb99cfb1e707f53437043a9b841eff",
+          "forecast_training_health": {
+            "days_since_latest_result": 10,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-20"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-20",
+          "training_matches": 1658
+        },
+        "Championship": {
+          "api_football": {
+            "status": "NOT_COLLECTED"
+          },
+          "days_since_latest_result": 4,
+          "diagnostics_sha256": "74cb9b143d81d864dfde38065e97a4c05a4381ede974cc1ecb9a0b56cd695394",
+          "forecast_training_health": {
+            "days_since_latest_result": 4,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-26"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-26",
+          "training_matches": 3036
+        },
+        "EPL": {
+          "api_football": {
+            "added_results": 0,
+            "ambiguous": 0,
+            "conflicts": 0,
+            "excluded_phase": 0,
+            "matched_results": 1102,
+            "source": "api-football",
+            "status": "AVAILABLE",
+            "unmapped": 38,
+            "usage": "supplementary_cached_observations"
+          },
+          "days_since_latest_result": 1,
+          "diagnostics_sha256": "08162e9e4bdc728d6db3aa57f6478f699ee55c60c5bd1cbcb62af5c5ca6dba3e",
+          "forecast_training_health": {
+            "days_since_latest_result": 1,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-29"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-29",
+          "training_matches": 2073
+        },
+        "Eredivisie": {
+          "api_football": {
+            "status": "NOT_COLLECTED"
+          },
+          "days_since_latest_result": 10,
+          "diagnostics_sha256": "e9ed383bd1dc73926c8af7eda43503b0add73c59ba27148b5c1bcf6363cc9553",
+          "forecast_training_health": {
+            "days_since_latest_result": 10,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-20"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-20",
+          "training_matches": 1681
+        },
+        "LaLiga": {
+          "api_football": {
+            "added_results": 0,
+            "ambiguous": 0,
+            "conflicts": 0,
+            "excluded_phase": 0,
+            "matched_results": 574,
+            "source": "api-football",
+            "status": "AVAILABLE",
+            "unmapped": 566,
+            "usage": "supplementary_cached_observations"
+          },
+          "days_since_latest_result": 9,
+          "diagnostics_sha256": "14cd4238a46c6b666df9b24390d5cdbad18355e2f8033ec1f4ee4386a8d8630c",
+          "forecast_training_health": {
+            "days_since_latest_result": 9,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-21"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-21",
+          "training_matches": 2072
+        },
+        "Ligue1": {
+          "api_football": {
+            "added_results": 2,
+            "ambiguous": 0,
+            "conflicts": 0,
+            "excluded_phase": 0,
+            "matched_results": 752,
+            "source": "api-football",
+            "status": "AVAILABLE",
+            "unmapped": 242,
+            "usage": "supplementary_cached_observations"
+          },
+          "days_since_latest_result": 17,
+          "diagnostics_sha256": "c21e064388e10724c3a51606080b65b7f06101a2d2abf77c146980ee51799e9e",
+          "forecast_training_health": {
+            "days_since_latest_result": 17,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-13"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-13",
+          "training_matches": 1806
+        },
+        "PrimeiraLiga": {
+          "api_football": {
+            "status": "NOT_COLLECTED"
+          },
+          "days_since_latest_result": 2,
+          "diagnostics_sha256": "dd7f3fc776455154825b5d949b3cd880f2eb71eaf987f7010ad05d765ce7261e",
+          "forecast_training_health": {
+            "days_since_latest_result": 2,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-28"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-28",
+          "training_matches": 1668
+        },
+        "SerieA": {
+          "api_football": {
+            "added_results": 0,
+            "ambiguous": 0,
+            "conflicts": 0,
+            "excluded_phase": 0,
+            "matched_results": 918,
+            "source": "api-football",
+            "status": "AVAILABLE",
+            "unmapped": 223,
+            "usage": "supplementary_cached_observations"
+          },
+          "days_since_latest_result": 10,
+          "diagnostics_sha256": "3ad5558f5eaf2ccdd1250abe4d74b28f0b86d6102d8bb98ef92087d7889df718",
+          "forecast_training_health": {
+            "days_since_latest_result": 10,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-20"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-20",
+          "training_matches": 2060
+        },
+        "SuperLig": {
+          "api_football": {
+            "status": "NOT_COLLECTED"
+          },
+          "days_since_latest_result": 9,
+          "diagnostics_sha256": "ecab8c912f60146d131ee92df821de635b4f0f0950986d4622d4c1fa6f3c2b78",
+          "forecast_training_health": {
+            "days_since_latest_result": 9,
+            "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED",
+            "training_end": "2026-12-21"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-21",
+          "training_matches": 1894
+        },
+        "UCL": {
+          "api_football": {
+            "added_results": 0,
+            "ambiguous": 0,
+            "conflicts": 1,
+            "excluded_phase": 460,
+            "matched_results": 139,
+            "source": "api-football",
+            "status": "AVAILABLE",
+            "unmapped": 78,
+            "usage": "supplementary_cached_observations"
+          },
+          "current_source_health": {
+            "added_matches": 0,
+            "cache_hash_verified": true,
+            "checked_at_utc": "2026-12-30T10:04:07.505658+00:00",
+            "completed_matches": 108,
+            "corrected_kickoffs": 0,
+            "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+            "download_age_hours": 0.023307082777777776,
+            "download_status": "VERIFIED_LIVE",
+            "fixtures_without_teams": 0,
+            "latest_completed_date": "2026-12-09",
+            "latest_completed_utc": "2026-12-09T20:00:00+00:00",
+            "next_fixture_utc": "2027-01-19T17:45:00+00:00",
+            "note": "Provider schedule comparison is not independent proof of complete coverage.",
+            "overdue_unfinished_match_ids": [],
+            "provider": "football-data.org",
+            "season_start": 2026,
+            "sha256": "38fe468cb19a06914efeacc793b80beea3bab37a8a07501555428de567d74c1c",
+            "source_schedule_matches": 144,
+            "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+            "training_end": "2026-12-09"
+          },
+          "days_since_latest_result": 21,
+          "diagnostics_sha256": "54267d230c06aa6b306766a7fb8067676d4631935d03a6ad02545139506f875c",
+          "forecast_training_health": {
+            "added_matches": 0,
+            "cache_hash_verified": true,
+            "checked_at_utc": "2026-12-30T10:04:07.505658+00:00",
+            "completed_matches": 108,
+            "corrected_kickoffs": 0,
+            "coverage_status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+            "download_age_hours": 0.0,
+            "download_status": "VERIFIED_LIVE",
+            "fixtures_without_teams": 0,
+            "last_refresh_error": null,
+            "last_refresh_error_reason": null,
+            "latest_completed_date": "2026-12-09",
+            "latest_completed_utc": "2026-12-09T20:00:00+00:00",
+            "next_fixture_utc": "2027-01-19T17:45:00+00:00",
+            "note": "Provider schedule comparison is not independent proof of complete coverage.",
+            "overdue_unfinished_match_ids": [],
+            "provider": "football-data.org",
+            "season_start": 2026,
+            "sha256": "38fe468cb19a06914efeacc793b80beea3bab37a8a07501555428de567d74c1c",
+            "source_schedule_matches": 144,
+            "status": "CURRENT_WITHIN_PROVIDER_SCHEDULE",
+            "training_end": "2026-12-09"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-09",
+          "training_matches": 611
+        },
+        "UEL": {
+          "api_football": {
+            "status": "NOT_COLLECTED"
+          },
+          "current_source_health": {
+            "official_source_health": {
+              "2025": {
+                "original_source_sha256": "d6f3819c7189cf41ed644ab2c1aa144448031564a9334a678413508ec72c083b",
+                "recorded_at_utc": "2026-10-22T08:05:26.556956+00:00",
+                "status": "REVIEWED_HISTORICAL_FACTS"
+              }
+            },
+            "status": "VERIFIED_WITHIN_24_HOURS",
+            "verified_at_utc": "2026-12-30T10:05:31.411156+00:00"
+          },
+          "days_since_latest_result": 20,
+          "diagnostics_sha256": "a736e72f47d29c66990097c5407ab8b5eb85676933f0089dbf8efa0baf28387a",
+          "forecast_training_health": {
+            "official_source_health": {
+              "2025": {
+                "original_source_sha256": "d6f3819c7189cf41ed644ab2c1aa144448031564a9334a678413508ec72c083b",
+                "recorded_at_utc": "2026-10-22T08:05:26.556956+00:00",
+                "status": "REVIEWED_HISTORICAL_FACTS"
+              }
+            },
+            "refresh_warning": null,
+            "status": "VERIFIED_WITHIN_24_HOURS",
+            "training_end": "2026-12-10",
+            "verified_at_utc": "2026-12-30T06:35:13.876631+00:00"
+          },
+          "odds_provider_health": {
+            "state": "NOT_RECORDED"
+          },
+          "training_end": "2026-12-10",
+          "training_matches": 768
+        }
+      },
+      "weekly_performance": {
+        "2026-W41": {
+          "brier": 0.391789,
+          "flat_stake_roi": -0.496,
+          "graded": 5,
+          "losses": 3,
+          "pending": 0,
+          "profit_per_unit_staked": -2.48,
+          "settled_with_odds": 5,
+          "total": 5,
+          "win_rate": 0.4,
+          "wins": 2
+        },
+        "2026-W42": {
+          "brier": 0.121932,
+          "flat_stake_roi": 0.194583,
+          "graded": 24,
+          "losses": 3,
+          "pending": 0,
+          "profit_per_unit_staked": 4.67,
+          "settled_with_odds": 24,
+          "total": 24,
+          "win_rate": 0.875,
+          "wins": 21
+        },
+        "2026-W43": {
+          "brier": 0.146779,
+          "flat_stake_roi": 0.004512,
+          "graded": 41,
+          "half_losses": 0,
+          "half_wins": 2,
+          "losses": 11,
+          "no_loss_rate": 0.731707,
+          "pending": 0,
+          "profit_per_unit_staked": 0.185,
+          "refunds": 0,
+          "settled_with_odds": 41,
+          "total": 41,
+          "win_rate": 0.731707,
+          "wins": 30
+        },
+        "2026-W44": {
+          "brier": 0.123246,
+          "flat_stake_roi": 0.026154,
+          "graded": 13,
+          "half_losses": 0,
+          "half_wins": 0,
+          "losses": 2,
+          "no_loss_rate": 0.846154,
+          "pending": 0,
+          "profit_per_unit_staked": 0.34,
+          "refunds": 3,
+          "settled_with_odds": 13,
+          "total": 13,
+          "win_rate": 0.615385,
+          "wins": 8
+        },
+        "2026-W45": {
+          "brier": 0.197092,
+          "flat_stake_roi": 0.036694,
+          "graded": 307,
+          "half_losses": 0,
+          "half_wins": 11,
+          "losses": 80,
+          "no_loss_rate": 0.739414,
+          "pending": 2,
+          "profit_per_unit_staked": 11.265,
+          "refunds": 0,
+          "settled_with_odds": 307,
+          "total": 309,
+          "win_rate": 0.739414,
+          "wins": 227
+        },
+        "2026-W47": {
+          "brier": 0.239061,
+          "flat_stake_roi": 0.005708,
+          "graded": 113,
+          "half_losses": 1,
+          "half_wins": 3,
+          "losses": 44,
+          "no_loss_rate": 0.610619,
+          "pending": 0,
+          "profit_per_unit_staked": 0.645,
+          "refunds": 2,
+          "settled_with_odds": 113,
+          "total": 113,
+          "win_rate": 0.59292,
+          "wins": 67
+        },
+        "2026-W48": {
+          "brier": 0.2104,
+          "flat_stake_roi": -0.060397,
+          "graded": 149,
+          "half_losses": 0,
+          "half_wins": 24,
+          "losses": 49,
+          "no_loss_rate": 0.671141,
+          "pending": 0,
+          "profit_per_unit_staked": -8.9991,
+          "refunds": 0,
+          "settled_with_odds": 149,
+          "total": 149,
+          "win_rate": 0.671141,
+          "wins": 100
+        },
+        "2026-W49": {
+          "brier": 0.193636,
+          "flat_stake_roi": -0.041578,
+          "graded": 139,
+          "half_losses": 1,
+          "half_wins": 10,
+          "losses": 46,
+          "no_loss_rate": 0.669065,
+          "pending": 1,
+          "profit_per_unit_staked": -5.7793,
+          "refunds": 0,
+          "settled_with_odds": 139,
+          "total": 140,
+          "win_rate": 0.669065,
+          "wins": 93
+        },
+        "2026-W50": {
+          "brier": 0.224982,
+          "flat_stake_roi": -0.055232,
+          "graded": 144,
+          "half_losses": 0,
+          "half_wins": 0,
+          "losses": 46,
+          "no_loss_rate": 0.680556,
+          "pending": 0,
+          "profit_per_unit_staked": -7.9534,
+          "refunds": 15,
+          "settled_with_odds": 144,
+          "total": 144,
+          "win_rate": 0.576389,
+          "wins": 83
+        },
+        "2026-W51": {
+          "brier": 0.146765,
+          "flat_stake_roi": 0.039191,
+          "graded": 82,
+          "half_losses": 0,
+          "half_wins": 1,
+          "losses": 16,
+          "no_loss_rate": 0.804878,
+          "pending": 0,
+          "profit_per_unit_staked": 3.2137,
+          "refunds": 13,
+          "settled_with_odds": 82,
+          "total": 82,
+          "win_rate": 0.646341,
+          "wins": 53
+        },
+        "2026-W52": {
+          "brier": 0.156095,
+          "flat_stake_roi": 0.035633,
+          "graded": 30,
+          "half_losses": 0,
+          "half_wins": 2,
+          "losses": 6,
+          "no_loss_rate": 0.8,
+          "pending": 0,
+          "profit_per_unit_staked": 1.069,
+          "refunds": 4,
+          "settled_with_odds": 30,
+          "total": 30,
+          "win_rate": 0.666667,
+          "wins": 20
+        },
+        "2026-W53": {
+          "brier": 0.187595,
+          "flat_stake_roi": -0.008885,
+          "graded": 20,
+          "half_losses": 0,
+          "half_wins": 0,
+          "losses": 5,
+          "no_loss_rate": 0.75,
+          "pending": 8,
+          "profit_per_unit_staked": -0.1777,
+          "refunds": 1,
+          "settled_with_odds": 20,
+          "total": 28,
+          "win_rate": 0.7,
+          "wins": 14
+        }
+      }
     }
   },
   "schema_version": 1
