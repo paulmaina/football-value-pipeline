@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2026-12-30T10:02:05Z",
+  "updated_at_utc": "2026-12-30T13:09:15Z",
   "fixtures": {
     "fotmob:5781773": {
       "provider": "fotmob",
@@ -237975,6 +237975,25 @@
       "raw_sha256": "c3fb9fff5649f7f526f1e7f1b3a8f49647dcdb99f1e3d9de850d84dc41d1f2fd",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2026-2027/5887718.json.gz",
       "missing_count": 4,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5837047": {
+      "provider": "fotmob",
+      "fixture_id": "5837047",
+      "match_name": "Millwall-vs-Wolverhampton Wanderers_Fri, Jan 1, 2027, 12:30 UTC",
+      "league_id": "48",
+      "league_name": "Championship",
+      "league_key": "Championship",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-01T12:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5837047",
+      "collection_status": "complete",
+      "collected_at_utc": "2026-12-30T13:09:12Z",
+      "updated_at_utc": "2026-12-30T13:09:15Z",
+      "raw_path": "data/raw/fotmob/5837047.json",
+      "raw_sha256": "d7b4b279572bed7fa87a70b7ca861c6915cb71c72378b9178228d4b6071a5fad",
+      "normalized_path": "data/normalized/fotmob/Championship/2026-2027/5837047.json.gz",
+      "missing_count": 5,
       "schema_version": "1.2.0"
     }
   }
