@@ -159,7 +159,7 @@ value: 3174 captured recommendations; 3147 graded; 572 distinct fixtures.
 cagey: 2637 captured recommendations; 2611 graded; 532 distinct fixtures.
 Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-30T10:05:31.411156+00:00. Frozen v27 picks: 995.
+Reviewed 2026-12-30T10:35:08.215238+00:00. Frozen v27 picks: 995.
 
 **Mean CLV vs Pinnacle close:** -1.74% ± 0.30% (n=540). **Flat-stake profit per bet:** -0.68% ± 4.26% (n=984).
 
