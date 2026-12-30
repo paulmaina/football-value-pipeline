@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2e63a2fc7e42a786cc27105c73babfcb34fa43fed50abd83ded0a847a5f2c57f",
-  "training_as_of_utc": "2026-12-29T17:28:29.068714+00:00",
+  "training_as_of_utc": "2026-12-30T10:04:03.880188+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 126,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-29",
+    "cutoff_date": "2026-12-30",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1804,
-    "tune_start_date": "2025-12-30",
-    "audit_start_date": "2026-06-30",
+    "tune_start_date": "2025-12-31",
+    "audit_start_date": "2026-07-01",
     "training_shot_matches": 1516,
     "tuning_matches": 162,
     "audit_matches": 121,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8617798206605164,
-    "audit_candidate_poisson_score": 0.8563284823609877,
-    "audit_gain": 0.005451338299528707,
-    "audit_gain_lower95": -0.0006322589455702968,
+    "audit_baseline_poisson_score": 0.8617776231667773,
+    "audit_candidate_poisson_score": 0.8563278207385544,
+    "audit_gain": 0.005449802428222905,
+    "audit_gain_lower95": -0.0006327774308677317,
     "audit_baseline_briers": [
-      0.5869691172359397,
-      0.16829454522482,
-      0.2173479383738503,
-      0.24406593887863676
+      0.586966129083446,
+      0.1682964299671475,
+      0.2173442356815644,
+      0.2440682729854759
     ],
     "audit_candidate_briers": [
-      0.5844955890853825,
-      0.16695905436152506,
-      0.21510900207010758,
-      0.2424979235614332
+      0.5844939275054851,
+      0.1669605767689509,
+      0.21510633260307047,
+      0.24249978956854903
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1599.6968155073678,
-  "base": 0.19723055973701523,
-  "home_adv": 0.1898034587785889,
-  "rho": -0.029188713456315754,
+  "objective": 1598.10075959778,
+  "base": 0.19716903424971433,
+  "home_adv": 0.1898147906502309,
+  "rho": -0.02919622153216536,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,19 +114,104 @@
   },
   "training_data_health": {
     "training_end": "2026-12-13",
-    "days_since_latest_result": 16,
+    "days_since_latest_result": 17,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
-  "fixture_sources": [],
+  "fixture_sources": [
+    "football-data.org"
+  ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
   "live_odds_matched": 0,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 3,
+  "additional_event_odds_calls_used_before_this_league": 7,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
+  "over_1_5_in_window_quote_fixtures": 0,
+  "additional_odds_coverage_mode": "all",
+  "additional_odds_coverage": [
+    {
+      "fixture_id": "fdorg:559587",
+      "event_id": null,
+      "home_team": "Stade Brestois 29",
+      "away_team": "Olympique de Marseille",
+      "kickoff_utc": "2027-01-02T16:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:559590",
+      "event_id": null,
+      "home_team": "AS Monaco FC",
+      "away_team": "OGC Nice",
+      "kickoff_utc": "2027-01-02T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:559588",
+      "event_id": null,
+      "home_team": "ES Troyes AC",
+      "away_team": "Stade Rennais FC 1901",
+      "kickoff_utc": "2027-01-02T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:559592",
+      "event_id": null,
+      "home_team": "FC Lorient",
+      "away_team": "AJ Auxerre",
+      "kickoff_utc": "2027-01-02T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "fdorg:559589",
+      "event_id": null,
+      "home_team": "Toulouse FC",
+      "away_team": "Angers SCO",
+      "kickoff_utc": "2027-01-02T20:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    }
+  ],
+  "additional_odds_in_window_linked_fixtures": 0,
+  "additional_odds_unrequested_linked_fixtures": 0,
+  "additional_event_odds_hard_cap_applies": false,
+  "additional_event_odds_calls_this_league": 0,
+  "totals_anchor_fixtures": {
+    "NOT_ANCHORED_NO_PINNACLE": 5
+  },
+  "shot_features_applied_fixtures": 0,
+  "goal_rate_features_used": {
+    "none": 5
+  },
+  "legacy_comparison_status": {
+    "None": 5
+  },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
