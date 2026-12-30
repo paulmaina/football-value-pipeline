@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "fbdbdd192b0788eb9f18588d71d8f41e34d49f64d29643811f3d3ee5064f414c",
-  "training_as_of_utc": "2026-12-30T10:03:51.230181+00:00",
+  "training_as_of_utc": "2026-12-30T13:10:52.433757+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 171,
     "bbs_added_results": 0,
@@ -95,10 +95,10 @@
   },
   "training_end": "2026-12-21",
   "fit_success": true,
-  "objective": 1889.147276492236,
-  "base": 0.11931559246286305,
-  "home_adv": 0.25051980203767055,
-  "rho": -0.04034386951309978,
+  "objective": 1888.7930657197903,
+  "base": 0.1193115014851053,
+  "home_adv": 0.2505250859749874,
+  "rho": -0.040347469949816146,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -122,11 +122,11 @@
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
   "fixture_sources": [
-    "football-data.org"
+    "The Odds API"
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 0,
+  "live_odds_matched": 1,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
   "additional_event_odds_calls_used_before_this_league": 7,
@@ -136,50 +136,11 @@
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "fdorg:564807",
-      "event_id": null,
-      "home_team": "Rayo Vallecano de Madrid",
-      "away_team": "Club Atl\u00e9tico de Madrid",
+      "fixture_id": "1642180867",
+      "event_id": "1642180867",
+      "home_team": "Rayo Vallecano",
+      "away_team": "Atletico Madrid",
       "kickoff_utc": "2027-01-02T13:00:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "fdorg:564800",
-      "event_id": null,
-      "home_team": "Levante UD",
-      "away_team": "Valencia CF",
-      "kickoff_utc": "2027-01-02T15:15:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "fdorg:564799",
-      "event_id": null,
-      "home_team": "Real Sociedad de F\u00fatbol",
-      "away_team": "CA Osasuna",
-      "kickoff_utc": "2027-01-02T17:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "over_1_5_quote": false,
-      "over_1_5_bookmakers": 0
-    },
-    {
-      "fixture_id": "fdorg:564805",
-      "event_id": null,
-      "home_team": "RCD Espanyol de Barcelona",
-      "away_team": "FC Barcelona",
-      "kickoff_utc": "2027-01-02T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
       "draw_away_quote": false,
@@ -193,14 +154,14 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_NO_PINNACLE": 4
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 4
+    "none": 1
   },
   "legacy_comparison_status": {
-    "None": 4
+    "None": 1
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
