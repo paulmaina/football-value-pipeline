@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Chelsea",
+    "home_team": "Ipswich Town",
+    "kickoff_utc": "2026-12-30T20:15:00+00:00",
+    "league": "Premier League",
+    "odds_event_id": "1642271845"
+  },
+  "observed_at_utc": "2026-12-30T20:09:37.834063+00:00",
+  "payload": {
+    "away_team": "Chelsea",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2026-12-30T20:09:37Z",
+            "outcomes": [
+              {
+                "name": "Ipswich Town",
+                "price": 5.4
+              },
+              {
+                "name": "Chelsea",
+                "price": 1.7092
+              },
+              {
+                "name": "Draw",
+                "price": 3.9
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2026-12-30T20:09:37Z",
+            "outcomes": [
+              {
+                "name": "Ipswich Town",
+                "point": 0.75,
+                "price": 2.0
+              },
+              {
+                "name": "Chelsea",
+                "point": -0.75,
+                "price": 1.9259
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2026-12-30T20:09:37Z",
+            "outcomes": [
+              {
+                "name": "Ipswich Town",
+                "point": -0.25,
+                "price": 4.58
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 0.0,
+                "price": 3.96
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 0.25,
+                "price": 2.78
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 0.5,
+                "price": 2.27
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 1.0,
+                "price": 1.6944
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 1.25,
+                "price": 1.5376
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 1.5,
+                "price": 1.4348
+              },
+              {
+                "name": "Ipswich Town",
+                "point": 1.75,
+                "price": 1.3106
+              },
+              {
+                "name": "Chelsea",
+                "point": 0.25,
+                "price": 1.2315
+              },
+              {
+                "name": "Chelsea",
+                "point": 0.0,
+                "price": 1.2849
+              },
+              {
+                "name": "Chelsea",
+                "point": -0.25,
+                "price": 1.5
+              },
+              {
+                "name": "Chelsea",
+                "point": -0.5,
+                "price": 1.7042
+              },
+              {
+                "name": "Chelsea",
+                "point": -1.0,
+                "price": 2.29
+              },
+              {
+                "name": "Chelsea",
+                "point": -1.25,
+                "price": 2.66
+              },
+              {
+                "name": "Chelsea",
+                "point": -1.5,
+                "price": 2.99
+              },
+              {
+                "name": "Chelsea",
+                "point": -1.75,
+                "price": 3.73
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2026-12-30T20:09:37Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 1.8696
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 2.04
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2026-12-30T20:15:00Z",
+    "home_team": "Ipswich Town",
+    "id": "1642271845",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_epl"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.4,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.17670082752466293,
+      "selection": "home",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.9,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.24688690690143592,
+      "selection": "draw",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7092,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.5764122655739012,
+      "selection": "away",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9259,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.0,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.73,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.75",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.99,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.50",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.66,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.25",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.29,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.7042,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2315,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.58,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.96,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.78,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.27,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6944,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5376,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.25",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4348,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.50",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3106,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.75",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8696,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5225999366367919,
+      "selection": "over_2_5",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.04,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.4774000633632081,
+      "selection": "under_2_5",
+      "updated_at_utc": "2026-12-30T20:09:37+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
