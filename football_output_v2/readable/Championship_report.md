@@ -149,8 +149,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Derby County -0.25 | 2.00 | 46.4% | 41.7% |
-| Blackburn Rovers +0.25 | 1.85 | 64.3% | 58.3% |
+| Derby County -0.25 | 2.01 | 46.4% | 41.1% |
+| Blackburn Rovers +0.25 | 1.85 | 64.3% | 58.9% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -164,8 +164,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **best** Asian Handicap Away +0.25 | 1.85 | 64.3% | 58.3% | +6.0 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Home -0.25 | 2.00 | 46.4% | 41.7% | +4.7 | research too optimistic | risky, below fair price | research too optimistic | eligible |
+| **best** Asian Handicap Away +0.25 | 1.85 | 64.3% | 58.9% | +5.5 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Home -0.25 | 2.01 | 46.4% | 41.1% | +5.3 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 
 _Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -229,8 +229,8 @@ Preston North End +1.75 at 1.86 (Pinnacle): cagey no-loss **48.2%**, research no
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Millwall +0.50 | 1.86 | 62.6% | 51.7% |
-| Wolverhampton Wanderers -0.50 | 2.00 | 48.4% | 48.3% |
+| Millwall +0.50 | 1.83 | 62.6% | 52.5% |
+| Wolverhampton Wanderers -0.50 | 2.03 | 48.4% | 47.5% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -244,8 +244,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **best** Asian Handicap Home +0.50 | 1.86 | 62.6% | 51.7% | +10.8 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Away -0.50 | 2.00 | 48.4% | 48.3% | +0.1 | both agree (gap within ±4 points) | risky, below fair price | none | eligible |
+| **best** Asian Handicap Home +0.50 | 1.83 | 62.6% | 52.5% | +10.1 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Away -0.50 | 2.03 | 48.4% | 47.5% | +0.9 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
 
 _Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -309,8 +309,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Southampton -0.50 | 1.98 | 59.1% | 48.8% |
-| Cardiff City +0.50 | 1.88 | 52.5% | 51.2% |
+| Southampton -0.50 | 2.01 | 59.1% | 48.0% |
+| Cardiff City +0.50 | 1.85 | 52.5% | 52.0% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -324,8 +324,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Away +0.50 | 1.88 | 52.5% | 51.2% | +1.3 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Home -0.50 | 1.98 | 59.1% | 48.8% | +10.3 | research too optimistic | risky, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +0.50 | 1.85 | 52.5% | 52.0% | +0.5 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -0.50 | 2.01 | 59.1% | 48.0% | +11.1 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -389,8 +389,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Watford +0.25 | 1.79 | 68.2% | 60.1% |
-| Queens Park Rangers -0.25 | 2.08 | 42.0% | 39.9% |
+| Watford +0.25 | 1.80 | 68.2% | 59.8% |
+| Queens Park Rangers -0.25 | 2.07 | 42.0% | 40.2% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -404,10 +404,10 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **best** Asian Handicap Home +0.25 | 1.79 | 68.2% | 60.1% | +8.1 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Away -0.25 | 2.08 | 42.0% | 39.9% | +2.1 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
+| Asian Handicap Home +0.25 | 1.80 | 68.2% | 59.8% | +8.5 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away -0.25 | 2.07 | 42.0% | 40.2% | +1.7 | both agree (gap within ±4 points) | risky, below fair price | none | offered odds outside (1.15, 2.00] |
 
-_Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
@@ -429,8 +429,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| West Bromwich Albion -0.50 | 2.03 | 53.6% | 47.3% |
-| Stoke City +0.50 | 1.83 | 57.8% | 52.7% |
+| West Bromwich Albion -0.25 | 1.94 | 53.6% | 42.5% |
+| Stoke City +0.25 | 1.91 | 57.8% | 57.5% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -444,8 +444,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Asian Handicap Away +0.50 | 1.83 | 57.8% | 52.7% | +5.1 | research too optimistic | in between, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
-| Asian Handicap Home -0.50 | 2.03 | 53.6% | 47.3% | +6.4 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+| Asian Handicap Away +0.25 | 1.91 | 57.8% | 57.5% | +0.2 | both agree (gap within ±4 points) | in between, below fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -0.25 | 1.94 | 53.6% | 42.5% | +11.2 | research too optimistic | risky, below fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
 
 _Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
@@ -469,8 +469,8 @@ _No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 | Line | Pinnacle odds | Research no-loss | Cagey no-loss |
 | --- | --- | --- | --- |
-| Wrexham -0.50 | 1.93 | 54.2% | 49.9% |
-| Bolton Wanderers +0.50 | 1.93 | 57.3% | 50.1% |
+| Wrexham -0.50 | 1.94 | 54.2% | 49.7% |
+| Bolton Wanderers +0.50 | 1.91 | 57.3% | 50.3% |
 
 _No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
@@ -484,8 +484,8 @@ _No-loss: win, half win or refund, from each view's own goal-margin distribution
 
 | Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| **best** Asian Handicap Away +0.50 | 1.93 | 57.3% | 50.1% | +7.2 | research too optimistic | in between, below fair price | research too optimistic | eligible |
-| Asian Handicap Home -0.50 | 1.93 | 54.2% | 49.9% | +4.2 | research too optimistic | risky, below fair price | research too optimistic | eligible |
+| **best** Asian Handicap Away +0.50 | 1.91 | 57.3% | 50.3% | +6.9 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Home -0.50 | 1.94 | 54.2% | 49.7% | +4.5 | research too optimistic | risky, below fair price | research too optimistic | eligible |
 
 _Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 

@@ -1,6 +1,6 @@
 # Serie A — football model report
 
-Fixtures in this report: **5**.
+Fixtures in this report: **1**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -16,18 +16,23 @@ Fixtures in this report: **5**.
 
 ---
 
-## 2027-01-02 — AC Monza vs AC Milan
+## 2027-01-02 — Cagliari vs Genoa
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Cagliari +0.00 | 1.89 | 70.9% | 67.6% |
+| Genoa +0.00 | 2.02 | 65.2% | 65.2% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -37,131 +42,16 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home +0.00 | 1.89 | 70.9% | 67.6% | +3.3 | both agree (gap within ±4 points) | in between, fair price | both agree | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away +0.00 | 2.02 | 65.2% | 65.2% | -0.0 | both agree (gap within ±4 points) | in between, below fair price | none | offered odds outside (1.15, 2.00] |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — ACF Fiorentina vs SS Lazio
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — AS Roma vs Frosinone Calcio
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — Cagliari Calcio vs Genoa CFC
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — Torino FC vs Venezia FC
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---

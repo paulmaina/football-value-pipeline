@@ -1,6 +1,6 @@
 # La Liga — football model report
 
-Fixtures in this report: **4**.
+Fixtures in this report: **1**.
 
 > Asian handicap lines only, as the lists and the master take them. Each match shows the two models the shortlists use, side by side, on Pinnacle's quoted Asian handicap lines, and the master's verdict: **Research** (the value shortlist's model, independent of bookmaker odds) and **Cagey** (the cagey tier's market view, built from Pinnacle's prices). Probabilities are model estimates, not guarantees. No probability here is blended or averaged.
 
@@ -16,18 +16,23 @@ Fixtures in this report: **4**.
 
 ---
 
-## 2027-01-02 — Levante UD vs Valencia CF
+## 2027-01-02 — Rayo Vallecano vs Atletico Madrid
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Rayo Vallecano +0.75 | 2.01 | 50.4% | 42.6% |
+| Atletico Madrid -0.75 | 1.90 | 61.2% | 57.4% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -37,101 +42,16 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away -0.75 | 1.90 | 61.2% | 57.4% | +3.8 | both agree (gap within ±4 points) | in between, fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home +0.75 | 2.01 | 50.4% | 42.6% | +7.9 | research too optimistic | risky, fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — RCD Espanyol de Barcelona vs FC Barcelona
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — Rayo Vallecano de Madrid vs Club Atlético de Madrid
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
-
-
----
-
-## 2027-01-02 — Real Sociedad de Fútbol vs CA Osasuna
-
-**Fixture source:** football-data.org
-
-### The two views
-
-- **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
-
-### No-loss on the quoted Pinnacle Asian handicap lines
-
-_No Pinnacle Asian handicap quotes in this forecast._
-
-### On the lists
-
-- **Value shortlist:** no
-- **Cagey tier:** no
-- **Master shortlist:** no
-
-### The master's verdict on every Pinnacle Asian handicap offer
-
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
-
-### Safest Asian handicap (cagey tier)
-
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
