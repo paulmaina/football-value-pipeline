@@ -159,7 +159,7 @@ value: 3183 captured recommendations; 3163 graded; 573 distinct fixtures.
 cagey: 2646 captured recommendations; 2627 graded; 533 distinct fixtures.
 Placed bets are private: see your own copy of the workbook
 
-Reviewed 2026-12-31T13:33:23.925763+00:00. Frozen v27 picks: 996.
+Reviewed 2026-12-31T15:38:07.639431+00:00. Frozen v27 picks: 996.
 
 **Mean CLV vs Pinnacle close:** -1.75% ± 0.30% (n=548). **Flat-stake profit per bet:** -0.59% ± 4.23% (n=992).
 
@@ -504,7 +504,7 @@ Postponed, moved and awarded matches are named from the FotMob collector's store
 
 | kickoff (UTC) | league | match | lists | days left in result window | why |
 |---|---|---|---|---|---|
-| 2026-11-08 15:30 | Primeira Liga | Estoril v CS Maritimo | cagey tier, research list | 7 | postponed, now 2027-01-04 20:15 UTC (FotMob); not played yet |
+| 2026-11-08 15:30 | Primeira Liga | Estoril v CS Maritimo | cagey tier, research list | 7 (leaving soon) | postponed, now 2027-01-04 20:15 UTC (FotMob); not played yet |
 | 2026-12-06 15:45 | Eredivisie | ADO Den Haag v Excelsior | master, cagey tier, research list | 35 | postponed, now 2027-02-05 20:00 UTC (FotMob); not played yet |
 
 ## Refunded and late picks (not counted)

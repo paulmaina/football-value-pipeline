@@ -1154,7 +1154,7 @@
     "share": 1.0,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2026-12-31T13:33:23.925763+00:00",
+    "window_end_utc": "2026-12-31T15:38:07.639431+00:00",
     "with_close": 96
   },
   "clv": {
@@ -1467,7 +1467,7 @@
         "with_close": 177
       },
       "message": "1473 of 2307 graded picks on the four lists have a real Pinnacle close (64%). 177 of 178 graded picks kicking off in the 7 days to 2026-12-31 have a real Pinnacle close (99%).",
-      "reviewed_at_utc": "2026-12-31T13:33:23.925763+00:00",
+      "reviewed_at_utc": "2026-12-31T15:38:07.639431+00:00",
       "version": "clv-scoreboard-v2",
       "window_days": 7
     },
@@ -6702,7 +6702,7 @@
         "no Pinnacle close for the line (closing collector: none; line history: no snapshot after the pick)": 440
       }
     },
-    "reviewed_at_utc": "2026-12-31T13:33:23.925763+00:00",
+    "reviewed_at_utc": "2026-12-31T15:38:07.639431+00:00",
     "version": "clv-scoreboard-v2"
   },
   "correction_monitoring": {
@@ -7517,7 +7517,7 @@
         "without_a_rating": 0
       }
     },
-    "reviewed_at_utc": "2026-12-31T13:33:23.925763+00:00"
+    "reviewed_at_utc": "2026-12-31T15:38:07.639431+00:00"
   },
   "lucky_multibet": {
     "automatic_production_change": false,
@@ -11222,7 +11222,7 @@
   "new_master_picks": 379,
   "note": "CLV = entry odds x Pinnacle near-kickoff fair win-share on the same AH line - 1 (power method, as clv_report). Near-kickoff feed quotes, not verified official closes or executed bets. Tagged candidates are tracked for the narrow-margin hypothesis only; they never change a decision.",
   "one_time_reviews": {
-    "reviewed_at_utc": "2026-12-31T13:33:23.925763+00:00",
+    "reviewed_at_utc": "2026-12-31T15:38:07.639431+00:00",
     "reviews": {
       "championship": {
         "counted": 30,
@@ -11330,7 +11330,7 @@
         "weeks": 8
       }
     },
-    "reviewed_at_utc": "2026-12-31T13:33:23.925763+00:00"
+    "reviewed_at_utc": "2026-12-31T15:38:07.639431+00:00"
   },
   "price_drift_review": {
     "automatic_production_change": false,
@@ -11679,7 +11679,7 @@
       "waiting": 0
     }
   },
-  "reviewed_at_utc": "2026-12-31T13:33:23.925763+00:00",
+  "reviewed_at_utc": "2026-12-31T15:38:07.639431+00:00",
   "tagged_candidates": {
     "by_tag": {
       "balanced": {
@@ -11896,14 +11896,14 @@
     "matches": [
       {
         "away_team": "CS Maritimo",
-        "days_left_in_window": 7.1,
+        "days_left_in_window": 7.0,
         "fotmob_fixture_id": "5887674",
         "fotmob_kickoff_utc": "2027-01-04T20:15:00+00:00",
         "fotmob_list_fetched_at_utc": "2026-12-30T10:01:03Z",
         "home_team": "Estoril",
         "kickoff_utc": "2026-11-08T15:30:00+00:00",
         "league": "Primeira Liga",
-        "leaving_window": false,
+        "leaving_window": true,
         "lists": [
           "cagey tier",
           "research list"
@@ -11913,7 +11913,7 @@
       },
       {
         "away_team": "Excelsior",
-        "days_left_in_window": 35.1,
+        "days_left_in_window": 35.0,
         "fotmob_fixture_id": "5781825",
         "fotmob_kickoff_utc": "2027-02-05T20:00:00+00:00",
         "fotmob_list_fetched_at_utc": "2026-12-29T17:26:04Z",
