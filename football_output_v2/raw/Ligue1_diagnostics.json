@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2e63a2fc7e42a786cc27105c73babfcb34fa43fed50abd83ded0a847a5f2c57f",
-  "training_as_of_utc": "2026-12-30T13:11:02.801793+00:00",
+  "training_as_of_utc": "2026-12-31T13:31:51.779900+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 126,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-30",
+    "cutoff_date": "2026-12-31",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1804,
-    "tune_start_date": "2025-12-31",
-    "audit_start_date": "2026-07-01",
+    "tune_start_date": "2026-01-01",
+    "audit_start_date": "2026-07-02",
     "training_shot_matches": 1516,
     "tuning_matches": 162,
     "audit_matches": 121,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8617776231667773,
-    "audit_candidate_poisson_score": 0.8563278207385544,
-    "audit_gain": 0.005449802428222905,
-    "audit_gain_lower95": -0.0006327774308677317,
+    "audit_baseline_poisson_score": 0.8617783946669236,
+    "audit_candidate_poisson_score": 0.8563292185384885,
+    "audit_gain": 0.005449176128435096,
+    "audit_gain_lower95": -0.0006324701296052216,
     "audit_baseline_briers": [
-      0.586966129083446,
-      0.1682964299671475,
-      0.2173442356815644,
-      0.2440682729854759
+      0.5869686024119295,
+      0.16829541959835378,
+      0.21734419315866563,
+      0.24406804988472813
     ],
     "audit_candidate_briers": [
-      0.5844939275054851,
-      0.1669605767689509,
-      0.21510633260307047,
-      0.24249978956854903
+      0.5844960877329886,
+      0.16696001257770277,
+      0.21510647351253948,
+      0.24249998266225464
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1597.8011748081344,
-  "base": 0.19725414370793157,
-  "home_adv": 0.189811824934416,
-  "rho": -0.02919622964243289,
+  "objective": 1595.4626141721053,
+  "base": 0.19721195227220295,
+  "home_adv": 0.1898306600885207,
+  "rho": -0.029194126291350916,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,30 +114,30 @@
   },
   "training_data_health": {
     "training_end": "2026-12-13",
-    "days_since_latest_result": 17,
+    "days_since_latest_result": 18,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
   "fixture_provider_mode": "auto",
   "fixture_sources": [
-    "football-data.org"
+    "The Odds API"
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 0,
+  "live_odds_matched": 5,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 7,
+  "additional_event_odds_calls_used_before_this_league": 0,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
     {
-      "fixture_id": "fdorg:559587",
-      "event_id": null,
-      "home_team": "Stade Brestois 29",
-      "away_team": "Olympique de Marseille",
+      "fixture_id": "1641842882",
+      "event_id": "1641842882",
+      "home_team": "Brest",
+      "away_team": "Marseille",
       "kickoff_utc": "2027-01-02T16:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -147,10 +147,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:559590",
-      "event_id": null,
-      "home_team": "AS Monaco FC",
-      "away_team": "OGC Nice",
+      "fixture_id": "1641849760",
+      "event_id": "1641849760",
+      "home_team": "AS Monaco",
+      "away_team": "Nice",
       "kickoff_utc": "2027-01-02T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -160,10 +160,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:559588",
-      "event_id": null,
-      "home_team": "ES Troyes AC",
-      "away_team": "Stade Rennais FC 1901",
+      "fixture_id": "1641842883",
+      "event_id": "1641842883",
+      "home_team": "Lorient",
+      "away_team": "Auxerre",
       "kickoff_utc": "2027-01-02T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -173,10 +173,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:559592",
-      "event_id": null,
-      "home_team": "FC Lorient",
-      "away_team": "AJ Auxerre",
+      "fixture_id": "1641846080",
+      "event_id": "1641846080",
+      "home_team": "Toulouse",
+      "away_team": "Angers",
       "kickoff_utc": "2027-01-02T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -186,10 +186,10 @@
       "over_1_5_bookmakers": 0
     },
     {
-      "fixture_id": "fdorg:559589",
-      "event_id": null,
-      "home_team": "Toulouse FC",
-      "away_team": "Angers SCO",
+      "fixture_id": "1641849761",
+      "event_id": "1641849761",
+      "home_team": "Troyes",
+      "away_team": "Rennes",
       "kickoff_utc": "2027-01-02T20:00:00+00:00",
       "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
       "home_draw_quote": false,
@@ -204,7 +204,8 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_NO_PINNACLE": 5
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
+    "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {

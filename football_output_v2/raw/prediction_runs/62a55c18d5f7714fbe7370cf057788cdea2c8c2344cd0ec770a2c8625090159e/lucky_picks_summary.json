@@ -1,0 +1,154 @@
+{
+  "version": "lucky-picks-v13",
+  "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
+  "generated_at_utc": "2026-12-31T13:32:47.202744+00:00",
+  "master_version": "master-asian-handicap-only-v1-live-v20",
+  "seed": "190aabbfb57a37eb16d0ee5704c9377e3f6cf13462827c8273dfff6b629dd5dc",
+  "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
+  "picks_wanted": {
+    "asian_handicap": 9
+  },
+  "master_picks": 1,
+  "master_picks_by_group": {
+    "asian_handicap": 1,
+    "other": 0
+  },
+  "drawn": 1,
+  "filled_from_other_group": 0,
+  "weights": {
+    "facts_for": [
+      "xi_value",
+      "referee"
+    ],
+    "per_fact": 1
+  },
+  "picks": [
+    {
+      "draw_order": 1,
+      "group": "asian_handicap",
+      "place": "asian_handicap",
+      "filled_from_other_group": false,
+      "master_rank": 1,
+      "kickoff_utc": "2027-01-01T12:30:00+00:00",
+      "league": "Championship",
+      "home_team": "Millwall",
+      "away_team": "Wolverhampton Wanderers",
+      "market": "Asian Handicap Home +1.00",
+      "offered_decimal_odds": 1.4016,
+      "weight": 0.77020271,
+      "facts_for": [],
+      "tier": "both agree",
+      "score": 0.77020271,
+      "taken_from": "master",
+      "cagey_no_loss": 0.7702027098768689,
+      "research_no_loss": 0.7876932982403368,
+      "line_group": "plus",
+      "draw_group": "Research-backed",
+      "price_move_points": 1.0124135902222275,
+      "bet": 1,
+      "bet_legs": 1
+    }
+  ],
+  "tiers": {
+    "min_research_no_loss": 0.7,
+    "max_points_below_cagey": 8,
+    "max_weight_ratio": 3,
+    "min_outside_market_no_loss": 0.75,
+    "master": {
+      "both agree": 1,
+      "cagey-backed": 0,
+      "research fill": 0
+    },
+    "outside_the_master": {
+      "both agree": 0,
+      "cagey-backed": 0,
+      "research fill": 0
+    },
+    "drawn": {
+      "both agree": 1,
+      "cagey-backed": 0,
+      "research fill": 0
+    },
+    "drawn_outside_the_master": 0,
+    "draw_groups": {
+      "master": {
+        "Research-backed": 1,
+        "Tier 1 plus": 0,
+        "Tier 2 plus": 0,
+        "Tier 1 other": 0,
+        "Tier 2 other": 0,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0,
+        "Fill": 0
+      },
+      "outside_the_master": {
+        "Research-backed": 0,
+        "Tier 1 plus": 0,
+        "Tier 2 plus": 0,
+        "Tier 1 other": 0,
+        "Tier 2 other": 0,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0,
+        "Fill": 0
+      },
+      "drawn": {
+        "Research-backed": 1,
+        "Tier 1 plus": 0,
+        "Tier 2 plus": 0,
+        "Tier 1 other": 0,
+        "Tier 2 other": 0,
+        "Tier 3 plus": 0,
+        "Tier 3 other": 0,
+        "Fill": 0
+      }
+    },
+    "line_groups": {
+      "master": {
+        "plus": 1,
+        "other": 0
+      },
+      "outside_the_master": {
+        "plus": 0,
+        "other": 0
+      },
+      "drawn": {
+        "plus": 1,
+        "other": 0
+      }
+    },
+    "bets": [
+      {
+        "bet": 1,
+        "legs": 1
+      }
+    ],
+    "qualifying_picks": 1,
+    "short": true,
+    "short_reason": "only 1 qualifying picks across all lists in this run"
+  },
+  "lucky_set": {
+    "generated_at_utc": "2026-12-31T13:32:47.202744+00:00",
+    "previous": {
+      "generated_at_utc": "2026-12-30T13:11:52.624884+00:00",
+      "status": "open",
+      "start_utc": "2026-12-30T10:05:03.441927+00:00",
+      "locks_utc": "2026-12-30T19:10:00+00:00",
+      "finished_utc": "2026-12-30T22:30:00+00:00",
+      "flags": {}
+    },
+    "status": "open",
+    "drawn_utc": "2026-12-31T13:32:47.202744+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "set": {
+      "start_utc": "2026-12-31T13:32:47.202744+00:00",
+      "seed_date_eat": "2026-12-31",
+      "master_version": "master-asian-handicap-only-v1-live-v20",
+      "seed": "190aabbfb57a37eb16d0ee5704c9377e3f6cf13462827c8273dfff6b629dd5dc",
+      "first_kickoff_utc": "2027-01-01T12:30:00+00:00",
+      "locks_utc": "2027-01-01T12:10:00+00:00",
+      "ends_utc": "2027-01-01T14:45:00+00:00"
+    },
+    "changes": []
+  }
+}
