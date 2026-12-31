@@ -21,24 +21,24 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | Trigger | What it watches | Status | Progress | Can it still finish? | Expected | If it fires, you would | Setting |
 |---|---|---|---|---|---|---|---|
-| Lost picks, master | whether the master loses more picks than its ratings predict, at every 100 graded picks | not firing | 39 of 100 graded picks; 8 lost and 7.8 predicted; fires at about 29 | an alarm: it has no end | next check about 7 Jan 2027 | stop betting or halve your stakes, then follow the steps at the top of the weekly report | cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml |
-| Lost picks, Lucky_Picks | whether Lucky_Picks loses more picks than its ratings predict, at every 50 graded picks | not firing | 25 of 50 graded picks; 4 lost and 4.9 predicted; fires at about 17 | an alarm: it has no end | next check about 6 Jan 2027 | stop betting or halve your stakes, then follow the steps at the top of the weekly report | cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml |
-| Lost picks, cagey list | whether the cagey list loses more picks than its ratings predict: its last 500, at every 250 graded picks | not firing | 45 of 500 graded picks; 10 lost and 9.4 predicted; fires at about 145 | an alarm: it has no end | next check about 1 Feb 2027 | stop betting or halve your stakes, then follow the steps at the top of the weekly report | cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml |
-| Prices taken, value list | whether the value list's prices end up below Pinnacle's closing prices, at 300, 600 and 1,200 graded picks | not firing | 535 of 600 picks with a closing price; quiet at 300: +0.03% over 300 picks and 5 weeks, +0.13 standard errors from zero | an alarm: it has no end | next check about 6 Jan 2027 | check how old the quotes are and how long before kickoff you bet; nothing to switch | nothing to switch |
-| Prices taken, cagey list | whether the cagey list's prices end up below Pinnacle's closing prices, at 300, 600 and 1,200 graded picks | not firing | 503 of 600 picks with a closing price; quiet at 300: -0.24% over 300 picks and 5 weeks, -0.68 standard errors from zero | an alarm: it has no end | next check about 10 Jan 2027 | check how old the quotes are and how long before kickoff you bet; nothing to switch | nothing to switch |
-| Goal-margin correction, one review | whether the live goal-margin correction (domestic leagues) prices Asian handicaps worse than the one before it | collecting | 362 of 600 domestic matches, 7 of 12 weeks | yes | about 3 Feb 2027 | go back to the correction before it | cagey_correction_config.json cagey_correction_live.domestic "D" |
-| Goal-margin correction, against none | whether the correction predicts wins by two or more goals worse than no correction | collecting | 552 of 600 graded matches, 8 of 12 weeks; log loss -0.0028 against no correction, where below zero is better | yes | with the live correction's own review | turn the correction off | cagey_correction_config.json cagey_correction_enabled false |
-| Goals line stand-in | whether picks priced without Pinnacle's 2.5 goals line lose more often than predicted | collecting | 27 of 200 graded picks, 3 of 12 weeks; 6 lost, 8.2 predicted | yes | about 15 Jul 2027 | turn the stand-in off, so matches without a 2.5 line go unpriced | cagey_correction_config.json totals_line_fallback false |
-| Domestic research model | whether the value list loses more picks than today's domestic research model predicts | collecting | 121 of 600 graded value picks, 3 of 12 weeks; 24 lost, 26.1 predicted | yes | about 3 Mar 2027 | go back to the research model before it | research_config.json research_model.domestic "C6S2" |
+| Lost picks, master | whether the master loses more picks than its ratings predict, at every 100 graded picks | not firing | 47 of 100 graded picks; 10 lost and 9.3 predicted; fires at about 29 | an alarm: it has no end | next check about 7 Jan 2027 | stop betting or halve your stakes, then follow the steps at the top of the weekly report | cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml |
+| Lost picks, Lucky_Picks | whether Lucky_Picks loses more picks than its ratings predict, at every 50 graded picks | not firing | 33 of 50 graded picks; 6 lost and 6.5 predicted; fires at about 17 | an alarm: it has no end | next check about 4 Jan 2027 | stop betting or halve your stakes, then follow the steps at the top of the weekly report | cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml |
+| Lost picks, cagey list | whether the cagey list loses more picks than its ratings predict: its last 500, at every 250 graded picks | not firing | 53 of 500 graded picks; 12 lost and 11.0 predicted; fires at about 145 | an alarm: it has no end | next check about 1 Feb 2027 | stop betting or halve your stakes, then follow the steps at the top of the weekly report | cagey_correction_config.json, only if the steps say so; clear it in forward-performance.yml |
+| Prices taken, value list | whether the value list's prices end up below Pinnacle's closing prices, at 300, 600 and 1,200 graded picks | not firing | 543 of 600 picks with a closing price; quiet at 300: +0.03% over 300 picks and 5 weeks, +0.13 standard errors from zero | an alarm: it has no end | next check about 6 Jan 2027 | check how old the quotes are and how long before kickoff you bet; nothing to switch | nothing to switch |
+| Prices taken, cagey list | whether the cagey list's prices end up below Pinnacle's closing prices, at 300, 600 and 1,200 graded picks | not firing | 511 of 600 picks with a closing price; quiet at 300: -0.24% over 300 picks and 5 weeks, -0.68 standard errors from zero | an alarm: it has no end | next check about 10 Jan 2027 | check how old the quotes are and how long before kickoff you bet; nothing to switch | nothing to switch |
+| Goal-margin correction, one review | whether the live goal-margin correction (domestic leagues) prices Asian handicaps worse than the one before it | collecting | 370 of 600 domestic matches, 7 of 12 weeks | yes | about 4 Feb 2027 | go back to the correction before it | cagey_correction_config.json cagey_correction_live.domestic "D" |
+| Goal-margin correction, against none | whether the correction predicts wins by two or more goals worse than no correction | collecting | 560 of 600 graded matches, 8 of 12 weeks; log loss -0.0027 against no correction, where below zero is better | yes | with the live correction's own review | turn the correction off | cagey_correction_config.json cagey_correction_enabled false |
+| Goals line stand-in | whether picks priced without Pinnacle's 2.5 goals line lose more often than predicted | collecting | 27 of 200 graded picks, 3 of 12 weeks; 6 lost, 8.2 predicted | yes | about 21 Jul 2027 | turn the stand-in off, so matches without a 2.5 line go unpriced | cagey_correction_config.json totals_line_fallback false |
+| Domestic research model | whether the value list loses more picks than today's domestic research model predicts | collecting | 129 of 600 graded value picks, 3 of 12 weeks; 25 lost, 27.7 predicted | yes | about 4 Mar 2027 | go back to the research model before it | research_config.json research_model.domestic "C6S2" |
 | European research model | whether the Champions League and Europa League research model prices Asian handicaps worse than the one before it | collecting | 72 of 189 graded matches; log loss -0.0221 against the older model, where below zero is better | yes | about 8 Jun 2027 | go back to the older European model | research_config.json live.european "v4" |
-| Lucky_Picks plus lines first | whether plus lines really lose less often than other lines, on the master's picks | collecting | 51 of 400 on plus lines, 38 of 400 on other lines; plus lines: 9 lost, 10.1 predicted; other lines: 6 lost, 7.5 predicted | yes | about 19 May 2027 | your choice: nothing says Lucky_Picks should change | lucky_picks_config.json tiers.line_order |
-| Championship | whether the master's Championship picks lose more often than predicted | collecting | 30 of 200 graded master picks, 3 of 12 weeks; 6 lost, 5.7 predicted | yes | about 4 Apr 2027 | take the Championship out of the lists | championship_config.json shortlists "excluded" |
-| Heads-up facts | whether a Heads-up warning goes with more losses than the rating predicts | collecting | 214 of 685 graded master picks | yes | about 8 Mar 2027 | nothing yet: a fact that passes may only be proposed as a rule | nothing to switch |
+| Lucky_Picks plus lines first | whether plus lines really lose less often than other lines, on the master's picks | collecting | 56 of 400 on plus lines, 41 of 400 on other lines; plus lines: 11 lost, 11.1 predicted; other lines: 6 lost, 8.1 predicted | yes | about 16 May 2027 | your choice: nothing says Lucky_Picks should change | lucky_picks_config.json tiers.line_order |
+| Championship | whether the master's Championship picks lose more often than predicted | collecting | 30 of 200 graded master picks, 3 of 12 weeks; 6 lost, 5.7 predicted | yes | about 10 Apr 2027 | take the Championship out of the lists | championship_config.json shortlists "excluded" |
+| Heads-up facts | whether a Heads-up warning goes with more losses than the rating predicts | collecting | 222 of 685 graded master picks | yes | about 7 Mar 2027 | nothing yet: a fact that passes may only be proposed as a rule | nothing to switch |
 | Handicap ladder, January check | whether our rating still agrees with Pinnacle's own handicap prices: Championship, Champions League and Europa League matches from 18 December, prices only | collecting | 36 of 100 matches | yes | about 29 Jan 2027 | run python scripts/january_ladder_check.py once; whatever it shows, nothing changes | nothing to switch |
-| Closing prices collected | graded master and cagey picks of the last 7 days that have a Pinnacle closing price | not firing | 80 of 80 graded master and cagey picks kicking off in the 7 days to 2026-12-30 have a Pinnacle close (100%; floor 80%). | an alarm: it has no end | — | check the closing-price collector | closing-odds.yml |
-| Line history collected | hourly Pinnacle price snapshots of the last 7 days that were recorded | not firing | 51 of 51 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-30 were recorded (100%; alarm under 80%). | an alarm: it has no end | — | check the line-history collector | line-history.yml |
-| Backup odds credits | credits left at the backup odds provider, and whether it was needed | not firing | 457 Odds API credits left on all keys (warning under 300); 0 spent since 29 Dec 15:27 UTC. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
-| Matches without a forecast | matches on Pinnacle's board that kicked off without a forecast | not firing | 0 of 43 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff. | an alarm: it has no end | — | add the missing team name or check the forecast runs | odds_provider_team_aliases.json |
+| Closing prices collected | graded master and cagey picks of the last 7 days that have a Pinnacle closing price | not firing | 96 of 96 graded master and cagey picks kicking off in the 7 days to 2026-12-31 have a Pinnacle close (100%; floor 80%). | an alarm: it has no end | — | check the closing-price collector | closing-odds.yml |
+| Line history collected | hourly Pinnacle price snapshots of the last 7 days that were recorded | not firing | 61 of 61 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2026-12-31 were recorded (100%; alarm under 80%). | an alarm: it has no end | — | check the line-history collector | line-history.yml |
+| Backup odds credits | credits left at the backup odds provider, and whether it was needed | not firing | 457 Odds API credits left on all keys (warning under 300); 0 spent since 30 Dec 12:27 UTC. | an alarm: it has no end | — | check the two free price feeds, then the credits | odds_provider_config.json |
+| Matches without a forecast | matches on Pinnacle's board that kicked off without a forecast | not firing | 0 of 51 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff. | an alarm: it has no end | — | add the missing team name or check the forecast runs | odds_provider_team_aliases.json |
 | Days without a forecast run | days without a forecast run when matches the lists could have used kicked off | not firing | Days without a forecast run: none in the last 7 days with matches the lists could have used. | an alarm: it has no end | — | check why the scheduled forecast run did not come, and start it by hand | scheduled-forecasts.yml |
 | Picks without a result | listed picks still ungraded 48 hours after kickoff | not firing | 0 match(es) without a result 48 hours after kickoff; 2 more are postponed or moved. | an alarm: it has no end | — | find the result's source | performance/result_sources/ |
 | Published file sizes | published files close to GitHub's size limit | not firing | largest published file 17.3 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB. | an alarm: it has no end | — | make the file smaller | performance/pipeline_health.json published_files |
@@ -49,10 +49,10 @@ Whole-fixture model metrics and research experiments retain their unique-fixture
 
 | View | With a close | Raw closing value | 95% interval | Beat the close | After the margin (n) | 95% interval | Settled | Return per unit | 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| per pick | 591 | +0.1% | -0.2% to +0.4% | 49% | -1.7% (598) | -2.0% to -1.4% | 1067 | -0.4% | -3.9% to +2.9% |
-| per fixture (a match's picks averaged) | 426 | +0.2% | -0.2% to +0.6% | 52% | -1.7% (426) | -2.1% to -1.3% | 644 | +0.5% | -2.4% to +3.9% |
+| per pick | 599 | +0.1% | -0.2% to +0.4% | 49% | -1.7% (606) | -2.0% to -1.4% | 1075 | -0.3% | -3.8% to +3.0% |
+| per fixture (a match's picks averaged) | 434 | +0.2% | -0.2% to +0.6% | 52% | -1.7% (434) | -2.1% to -1.3% | 652 | +0.6% | -2.2% to +4.0% |
 
-1078 picks on 654 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Raw closing value is the frozen price against Pinnacle's closing price: above zero, the pick beat the close. It leads because it is less noisy than returns and does not wait for results. "After the margin" compares the same prices with the close once Pinnacle's margin is taken out, so it sits about the margin lower: a figure near −2% there is the margin, not a bad price. Returns come last: with few matches they are mostly luck. Intervals resample whole kickoff weeks, and none is shown under 6 weeks. Near-kickoff feed quotes are not verified official closing prices.
+1079 picks on 655 matches. A match can hold several picks (one per market group); the per-fixture row averages them, so each match counts once. Raw closing value is the frozen price against Pinnacle's closing price: above zero, the pick beat the close. It leads because it is less noisy than returns and does not wait for results. "After the margin" compares the same prices with the close once Pinnacle's margin is taken out, so it sits about the margin lower: a figure near −2% there is the margin, not a bad price. Returns come last: with few matches they are mostly luck. Intervals resample whole kickoff weeks, and none is shown under 6 weeks. Near-kickoff feed quotes are not verified official closing prices.
 
 ## Home favourites in Eredivisie, Primeira Liga and Süper Lig (value picks under C6, C6S2 or A2)
 
@@ -99,28 +99,28 @@ Released for domestic leagues on 17 Nov 2026 after passing its declared holdout 
 
 | Graded domestic matches | Weeks | D_pow2 − D log loss (AH all) | 95% interval | Status |
 |---|---|---|---|---|
-| 362 | 7 | +0.00272 | +0.00048 to +0.00554 | under review (362 of 600 matches, 7 of 12 weeks) |
+| 370 | 7 | +0.00240 | +0.00003 to +0.00512 | under review (370 of 600 matches, 7 of 12 weeks) |
 
 Fallbacks to D: where D_pow2's power grid failed its fit check, the run priced the fixture with D (flagged in cagey_correction_fallback) and the match is left out of the comparison above.
 
 | D_pow2 runs | Domestic fixture forecasts | Priced by D (fallback) | Domestic fixtures | Fixtures with a fallback | Graded matches left out |
 |---|---|---|---|---|---|
-| 101 | 3637 | 0 | 469 | 0 | 0 |
+| 102 | 3674 | 0 | 487 | 0 | 0 |
 
 ## Cumulative shortlist — latest prediction per match
 
 | Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |
 |---|---:|---:|---:|---:|---:|---:|
-| All selections | 70.9% | 718 | 38 | 311 | 1067 | -0.4% |
+| All selections | 71.0% | 724 | 39 | 312 | 1075 | -0.3% |
 
-Unsettled / unverified entries: **11**.
-Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
+Unsettled / unverified entries: **4**.
+Whole-fixture 1X2 multiclass Brier (n=877): 0.5732
 
 ## First-prediction reference — historical comparison
 
 | Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |
 |---|---:|---:|---:|---:|---:|---:|
-| Unique fixtures | 77.8% | 467 | 34 | 143 | 644 | +3.5% |
+| Unique fixtures | 77.9% | 473 | 35 | 144 | 652 | +3.6% |
 
 ## Latest selections by prediction run (generation UTC)
 
@@ -223,20 +223,21 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 | 2026-12-27T12:07:57.651762+00:00 | 50.0% | 2 | 0 | 2 | 4 | -32.9% |
 | 2026-12-28T14:54:56.667430+00:00 | 100.0% | 3 | 0 | 0 | 3 | +34.2% |
 | 2026-12-29T17:29:23.917996+00:00 | 70.6% | 11 | 1 | 5 | 17 | -7.1% |
-| 2026-12-30T13:11:52.624884+00:00 | — | 0 | 0 | 0 | 0 | — |
+| 2026-12-30T13:11:52.624884+00:00 | 87.5% | 6 | 1 | 1 | 8 | +10.7% |
+| 2026-12-31T13:32:47.202744+00:00 | — | 0 | 0 | 0 | 0 | — |
 
 ## STRICT versus PROVISIONAL
 
 | Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |
 |---|---:|---:|---:|---:|---:|---:|
 | PROVISIONAL | 69.0% | 20 | 0 | 9 | 29 | -9.0% |
-| STRICT | 70.9% | 698 | 38 | 302 | 1038 | -0.1% |
+| STRICT | 71.0% | 704 | 39 | 303 | 1046 | -0.1% |
 
 ## By policy
 
 | Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |
 |---|---:|---:|---:|---:|---:|---:|
-| 48h-ah-price-edge-cagey-v28 | 70.3% | 657 | 35 | 292 | 984 | -0.7% |
+| 48h-ah-price-edge-cagey-v28 | 70.5% | 663 | 36 | 293 | 992 | -0.6% |
 | 48h-top-ten-probability-ev-no-under35-v14 | 77.8% | 7 | 0 | 2 | 9 | +3.6% |
 | 48h-top-twelve-probability-ev-no-under35-v15 | 66.7% | 8 | 0 | 4 | 12 | -11.4% |
 | 48h-top-twelve-profitable-win-probability-v23 | 100.0% | 1 | 0 | 0 | 1 | +15.0% |
@@ -255,15 +256,15 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 
 | Group | Didn't lose | Won | Refunded | Lost | Graded | Simulated ROI |
 |---|---:|---:|---:|---:|---:|---:|
-| Asian Handicap Away +0.00 | 73.7% | 10 | 4 | 5 | 19 | +2.7% |
+| Asian Handicap Away +0.00 | 76.2% | 12 | 4 | 5 | 21 | +5.4% |
 | Asian Handicap Away +0.25 | 82.9% | 34 | 0 | 7 | 41 | +19.2% |
 | Asian Handicap Away +0.50 | 75.0% | 3 | 0 | 1 | 4 | +44.5% |
 | Asian Handicap Away +0.75 | 50.0% | 1 | 0 | 1 | 2 | -8.0% |
-| Asian Handicap Away +1.00 | 76.3% | 36 | 9 | 14 | 59 | -3.7% |
+| Asian Handicap Away +1.00 | 77.4% | 39 | 9 | 14 | 62 | -2.0% |
 | Asian Handicap Away +1.25 | 76.4% | 55 | 0 | 17 | 72 | +2.1% |
 | Asian Handicap Away +1.50 | 71.4% | 5 | 0 | 2 | 7 | +1.0% |
 | Asian Handicap Away +1.75 | 0.0% | 0 | 0 | 1 | 1 | -100.0% |
-| Asian Handicap Away +2.00 | 82.9% | 24 | 5 | 6 | 35 | +7.6% |
+| Asian Handicap Away +2.00 | 83.3% | 24 | 6 | 6 | 36 | +7.4% |
 | Asian Handicap Away +2.25 | 69.4% | 34 | 0 | 15 | 49 | -2.1% |
 | Asian Handicap Away +2.50 | 66.7% | 2 | 0 | 1 | 3 | +2.7% |
 | Asian Handicap Away +2.75 | 100.0% | 1 | 0 | 0 | 1 | +97.0% |
@@ -286,11 +287,11 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 | Asian Handicap Home +0.25 | 82.6% | 38 | 0 | 8 | 46 | +9.8% |
 | Asian Handicap Home +0.50 | 72.7% | 8 | 0 | 3 | 11 | +2.2% |
 | Asian Handicap Home +0.75 | 66.7% | 2 | 0 | 1 | 3 | +20.0% |
-| Asian Handicap Home +1.00 | 75.0% | 29 | 4 | 11 | 44 | -1.1% |
+| Asian Handicap Home +1.00 | 73.3% | 29 | 4 | 12 | 45 | -3.3% |
 | Asian Handicap Home +1.25 | 80.4% | 37 | 0 | 9 | 46 | +10.1% |
 | Asian Handicap Home +1.50 | 58.3% | 7 | 0 | 5 | 12 | -20.9% |
 | Asian Handicap Home +1.75 | — | 0 | 0 | 0 | 0 | — |
-| Asian Handicap Home +2.00 | 84.6% | 9 | 2 | 2 | 13 | +8.3% |
+| Asian Handicap Home +2.00 | 85.7% | 10 | 2 | 2 | 14 | +9.4% |
 | Asian Handicap Home +2.25 | 69.2% | 9 | 0 | 4 | 13 | -1.6% |
 | Asian Handicap Home +2.50 | 60.0% | 3 | 0 | 2 | 5 | -25.7% |
 | Asian Handicap Home +2.75 | — | 0 | 0 | 0 | 0 | — |
@@ -340,8 +341,8 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 | Eredivisie | 66.0% | 60 | 2 | 32 | 94 | -6.4% |
 | La Liga | 69.5% | 83 | 6 | 39 | 128 | -3.2% |
 | Ligue 1 | 70.5% | 61 | 1 | 26 | 88 | -0.3% |
-| Premier League | 69.7% | 104 | 4 | 47 | 155 | +0.3% |
-| Primeira Liga | 79.5% | 56 | 2 | 15 | 73 | +11.2% |
+| Premier League | 70.4% | 109 | 5 | 48 | 162 | +0.6% |
+| Primeira Liga | 79.7% | 57 | 2 | 15 | 74 | +11.4% |
 | Serie A | 67.5% | 80 | 5 | 41 | 126 | -6.1% |
 | Super Lig | 74.7% | 72 | 2 | 25 | 99 | +10.8% |
 | UEFA Champions League | 70.5% | 54 | 1 | 23 | 78 | -0.9% |
@@ -362,7 +363,7 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 | 2026-W50 | 68.1% | 83 | 15 | 46 | 144 | -5.5% |
 | 2026-W51 | 80.5% | 53 | 13 | 16 | 82 | +3.9% |
 | 2026-W52 | 80.0% | 20 | 4 | 6 | 30 | +3.6% |
-| 2026-W53 | 75.0% | 14 | 1 | 5 | 20 | -0.9% |
+| 2026-W53 | 78.6% | 20 | 2 | 6 | 28 | +2.4% |
 
 ## Gameweeks: closing-line value first, per pick and per fixture
 
@@ -390,8 +391,8 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 | 2026-W51 | per fixture (a match's picks averaged) | 72 | +0.5% | — | 58% | -1.3% (72) | — | 77 | +4.2% | — |
 | 2026-W52 | per pick | 30 | +0.5% | — | 50% | -1.3% (30) | — | 30 | +3.6% | — |
 | 2026-W52 | per fixture (a match's picks averaged) | 30 | +0.5% | — | 50% | -1.3% (30) | — | 30 | +3.6% | — |
-| 2026-W53 | per pick | 20 | +0.2% | — | 45% | -1.6% (20) | — | 20 | -0.9% | — |
-| 2026-W53 | per fixture (a match's picks averaged) | 20 | +0.2% | — | 45% | -1.6% (20) | — | 20 | -0.9% | — |
+| 2026-W53 | per pick | 28 | +0.1% | — | 50% | -1.7% (28) | — | 28 | +2.4% | — |
+| 2026-W53 | per fixture (a match's picks averaged) | 28 | +0.1% | — | 50% | -1.7% (28) | — | 28 | +2.4% | — |
 
 ## Confidence calibration of shortlisted markets
 
@@ -400,8 +401,8 @@ Whole-fixture 1X2 multiclass Brier (n=869): 0.5742
 | 0%–50% | 113 | 42.3% | 48.7% | 0.2526 |
 | 50%–60% | 119 | 55.1% | 62.2% | 0.2399 |
 | 60%–70% | 140 | 65.1% | 67.9% | 0.2184 |
-| 70%–80% | 416 | 76.0% | 72.1% | 0.2007 |
-| 80%–90% | 246 | 83.5% | 80.9% | 0.1553 |
+| 70%–80% | 420 | 76.0% | 72.1% | 0.2005 |
+| 80%–90% | 250 | 83.5% | 81.2% | 0.1533 |
 | 90%–100% | 33 | 93.2% | 93.9% | 0.0552 |
 
 Calibration bins report observed outcomes against the originally
@@ -423,35 +424,35 @@ A missing, ambiguous or unverified result is **never called a win**.
 
 | League | Model training end | Matches | Days since result | Source check |
 |---|---|---:|---:|---|
-| Bundesliga | 2026-12-20 | 1658 | 10 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Championship | 2026-12-26 | 3036 | 4 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| EPL | 2026-12-29 | 2073 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Eredivisie | 2026-12-20 | 1681 | 10 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| LaLiga | 2026-12-21 | 2072 | 9 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| Ligue1 | 2026-12-13 | 1806 | 17 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| PrimeiraLiga | 2026-12-28 | 1668 | 2 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SerieA | 2026-12-20 | 2060 | 10 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| SuperLig | 2026-12-21 | 1894 | 9 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
-| UCL | 2026-12-09 | 611 | 21 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
-| UEL | 2026-12-10 | 768 | 20 | VERIFIED_WITHIN_24_HOURS |
+| Bundesliga | 2026-12-20 | 1658 | 11 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Championship | 2026-12-26 | 3036 | 5 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| EPL | 2026-12-30 | 2080 | 1 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Eredivisie | 2026-12-20 | 1681 | 11 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| LaLiga | 2026-12-21 | 2072 | 10 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| Ligue1 | 2026-12-13 | 1806 | 18 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| PrimeiraLiga | 2026-12-28 | 1668 | 3 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SerieA | 2026-12-20 | 2060 | 11 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| SuperLig | 2026-12-21 | 1894 | 10 | RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED |
+| UCL | 2026-12-09 | 611 | 22 | CURRENT_WITHIN_PROVIDER_SCHEDULE |
+| UEL | 2026-12-10 | 768 | 21 | VERIFIED_WITHIN_24_HOURS |
 
-Latest shortlist audit: {"selected_quotes": 8, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 8, "bookmakers": {"Pinnacle": 8}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 8, "unknown_kickoff_count": 0}.
+Latest shortlist audit: {"selected_quotes": 1, "exchange_quotes": 0, "missing_quote_age": 0, "quote_age_over_24h": 0, "costs_recorded": 1, "bookmakers": {"Pinnacle": 1}, "account_availability": "NOT_VERIFIED_WITH_BOOKMAKER_ACCOUNTS", "past_kickoff_count": 0, "upcoming_kickoff_count": 1, "unknown_kickoff_count": 0}.
 
 Source refresh does not retrain stored forecasts. Days since the last match do not by themselves establish missing data.
 
 No forward model trials are generated or captured. The retired trials, their code and their reports were removed on 25 Nov 2026; they are in git history.
 
-Closing coverage: 80 of 80 graded master and cagey picks kicking off in the 7 days to 2026-12-30 have a Pinnacle close (100%; floor 80%).
+Closing coverage: 96 of 96 graded master and cagey picks kicking off in the 7 days to 2026-12-31 have a Pinnacle close (100%; floor 80%).
 
-Line-history coverage: 51 of 51 hourly line-history snapshots expected in the 4 window(s) closed in the 7 days to 2026-12-30 were recorded (100%; alarm under 80%).
+Line-history coverage: 61 of 61 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2026-12-31 were recorded (100%; alarm under 80%).
 
-Backup odds feed: 457 Odds API credits left on all keys (warning under 300); 0 spent since 29 Dec 15:27 UTC.
+Backup odds feed: 457 Odds API credits left on all keys (warning under 300); 0 spent since 30 Dec 12:27 UTC.
 
-0 of 43 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.
+0 of 51 matches on Pinnacle's board that kicked off in the last 7 days had no forecast before kickoff.
 
 Days without a forecast run: none in the last 7 days with matches the lists could have used.
 
-CLV coverage (real Pinnacle closes): 1441 of 2275 graded picks on the four lists have a real Pinnacle close (63%). 145 of 146 graded picks kicking off in the 7 days to 2026-12-30 have a real Pinnacle close (99%).
+CLV coverage (real Pinnacle closes): 1473 of 2307 graded picks on the four lists have a real Pinnacle close (64%). 177 of 178 graded picks kicking off in the 7 days to 2026-12-31 have a real Pinnacle close (99%).
 
 Published file sizes: largest published file 17.3 MB (football_output_v2/performance/closing_odds/selections.json); GitHub refuses files over 100 MiB.
 
@@ -459,11 +460,11 @@ Fastest-growing files over the last 7 day(s):
 
 | File | Size (MB) | Growth (MB) | Days to the limit at this pace |
 |---|---:|---:|---:|
-| football_output_v2/performance/closing_odds/selections.json | 17.3 | +1.1 | 554 |
-| football_output_v2/performance/closing_odds/first_prediction_selections.json | 16.5 | +1.0 | 600 |
-| football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv | 16.3 | +1.0 | 639 |
-| football_output_v2/performance/price_edge_v27/picks.csv | 11.3 | +0.7 | 879 |
-| football_output_v2/performance/price_edge_v27/cagey_tier_picks.csv | 9.7 | +0.7 | 917 |
+| football_output_v2/raw/all_leagues_predictions.csv | 5.2 | +2.3 | 303 |
+| football_output_v2/raw/conservative_bet_rejections.csv | 3.7 | +1.4 | 491 |
+| football_output_v2/performance/closing_odds/selections.json | 17.3 | +1.1 | 541 |
+| football_output_v2/performance/closing_odds/first_prediction_selections.json | 16.5 | +1.1 | 585 |
+| football_output_v2/performance/price_edge_v27/all_recommendation_generations.csv | 16.3 | +1.0 | 637 |
 
 Dependency versions at review: {"python": "3.14.11", "numpy": "2.6.0", "pandas": "3.1.2", "scipy": "1.18.1", "requests": "2.34.2", "rapidfuzz": "4.0.1", "python-dotenv": "1.2.5", "coverage": "7.18.1", "PyYAML": "6.0.5"}. Forecast-generation versions are recorded in new frozen snapshot health; legacy generation environments are unknown.
 

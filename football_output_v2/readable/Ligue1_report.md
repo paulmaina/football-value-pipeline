@@ -16,18 +16,23 @@ Fixtures in this report: **5**.
 
 ---
 
-## 2027-01-02 — AS Monaco FC vs OGC Nice
+## 2027-01-02 — AS Monaco vs Nice
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| AS Monaco -0.50 | 1.98 | 61.7% | 49.3% |
+| Nice +0.50 | 1.93 | 50.0% | 50.7% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -37,27 +42,37 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +0.50 | 1.93 | 50.0% | 50.7% | -0.8 | both agree (gap within ±4 points) | in between, fair price | none | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -0.50 | 1.98 | 61.7% | 49.3% | +12.4 | research too optimistic | risky, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
 
-## 2027-01-02 — ES Troyes AC vs Stade Rennais FC 1901
+## 2027-01-02 — Brest vs Marseille
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Brest +0.00 | 2.03 | 63.0% | 62.1% |
+| Marseille +0.00 | 1.88 | 68.4% | 64.9% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -67,27 +82,37 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +0.00 | 1.88 | 68.4% | 64.9% | +3.5 | both agree (gap within ±4 points) | in between, fair price | both agree | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home +0.00 | 2.03 | 63.0% | 62.1% | +0.9 | both agree (gap within ±4 points) | in between, fair price | none | offered odds outside (1.15, 2.00] |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
 
-## 2027-01-02 — FC Lorient vs AJ Auxerre
+## 2027-01-02 — Lorient vs Auxerre
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Lorient -0.75 | 1.93 | 62.3% | 57.1% |
+| Auxerre +0.75 | 1.98 | 49.3% | 42.9% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -97,27 +122,37 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **best** Asian Handicap Home -0.75 | 1.93 | 62.3% | 57.1% | +5.2 | research too optimistic | in between, below fair price | research too optimistic | eligible |
+| Asian Handicap Away +0.75 | 1.98 | 49.3% | 42.9% | +6.4 | research too optimistic | risky, fair price | research too optimistic | eligible |
+
+_Best offer: the master's rule over every Pinnacle offer of this match, nominated or not (fill step); not on the master. Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
 
-## 2027-01-02 — Stade Brestois 29 vs Olympique de Marseille
+## 2027-01-02 — Toulouse vs Angers
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Toulouse -1.25 | 2.05 | 48.2% | 40.0% |
+| Angers +1.25 | 1.84 | 62.7% | 60.0% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -127,27 +162,37 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Away +1.25 | 1.84 | 62.7% | 60.0% | +2.8 | both agree (gap within ±4 points) | in between, fair price | both agree | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Home -1.25 | 2.05 | 48.2% | 40.0% | +8.2 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
 
-## 2027-01-02 — Toulouse FC vs Angers SCO
+## 2027-01-02 — Troyes vs Rennes
 
-**Fixture source:** football-data.org
+**Fixture source:** The Odds API
 
 ### The two views
 
 - **Research:** research v5, A2
-- **Cagey:** unavailable: no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)
+- **Cagey:** cagey D_pow2 (fit B)
 
 ### No-loss on the quoted Pinnacle Asian handicap lines
 
-_No Pinnacle Asian handicap quotes in this forecast._
+| Line | Pinnacle odds | Research no-loss | Cagey no-loss |
+| --- | --- | --- | --- |
+| Troyes +0.50 | 1.89 | 57.0% | 51.6% |
+| Rennes -0.50 | 2.01 | 54.4% | 48.4% |
+
+_No-loss: win, half win or refund, from each view's own goal-margin distribution._
 
 ### On the lists
 
@@ -157,11 +202,16 @@ _No Pinnacle Asian handicap quotes in this forecast._
 
 ### The master's verdict on every Pinnacle Asian handicap offer
 
-_No Pinnacle Asian handicap offer of this match in the run's decision rows._
+| Offer | Pinnacle odds | Research no-loss | Cagey no-loss | Gap (points) | Gap label | Cagey tier | Master labels | Master check |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Asian Handicap Home +0.50 | 1.89 | 57.0% | 51.6% | +5.4 | research too optimistic | in between, fair price | research too optimistic | timing: reference inputs missing, future or older than fifteen minutes |
+| Asian Handicap Away -0.50 | 2.01 | 54.4% | 48.4% | +6.0 | research too optimistic | risky, below fair price | research too optimistic | offered odds outside (1.15, 2.00] |
+
+_Best offer: none (no offer passes the master checks with a market view). Gap = research minus cagey no-loss, in points; the cagey tier decides safety (safe at 75% or more, risky below 50%) and fair price; the research view only labels. No probability is blended._
 
 ### Safest Asian handicap (cagey tier)
 
-_no cagey grid: needs Pinnacle 1X2 and O/U 2.5 (no Pinnacle 1X2 or O/U 2.5 quote)._
+_No quoted Pinnacle line has cagey EV >= 0 at odds >= 1.20 (2 lines checked)._
 
 
 ---
