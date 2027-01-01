@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
+  "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
   "selection_policy_version": "48h-ah-price-edge-cagey-v28",
   "selection_objective": "TEAM_RESEARCH_NO_LOSS_PROBABILITY",
   "status": "QUALIFIED",
-  "n_fixtures": 53,
-  "n_markets_evaluated": 603,
-  "n_shortlisted": 13,
-  "n_strict_qualified": 13,
+  "n_fixtures": 52,
+  "n_markets_evaluated": 621,
+  "n_shortlisted": 15,
+  "n_strict_qualified": 15,
   "n_provisional_watchlist": 0,
-  "n_total_candidates": 13,
+  "n_total_candidates": 15,
   "target_distinct_matches": null,
   "shortfall": null,
-  "usable_distinct_fixtures": 53,
+  "usable_distinct_fixtures": 52,
   "shortlist_lookahead_hours": 24,
   "selected_matches_within_48_hours": false,
-  "shortlist_window_start_utc": "2027-01-01T10:50:48.521380+00:00",
-  "shortlist_window_end_utc": "2027-01-02T10:50:48.521380+00:00",
+  "shortlist_window_start_utc": "2027-01-01T14:01:09.848779+00:00",
+  "shortlist_window_end_utc": "2027-01-02T14:01:09.848779+00:00",
   "eligible_markets": [
     "Asian Handicap Home -3.00",
     "Asian Handicap Home -2.00",
@@ -86,23 +86,23 @@
     "use": "tracking only; never changes a decision"
   },
   "tagged_candidates": {
-    "balanced": 218,
-    "low_total": 59,
-    "high_draw": 290,
-    "even_odds": 70
+    "balanced": 247,
+    "low_total": 118,
+    "high_draw": 292,
+    "even_odds": 85
   },
-  "tagged_fixtures": 18,
+  "tagged_fixtures": 17,
   "rejection_counts": {
-    "offered odds above 1.50": 345,
-    "kickoff outside 20-minute to 24-hour window": 270,
-    "market excluded by shortlist configuration": 238,
-    "no offered quote at an allowed bookmaker": 171,
-    "offered quote stale or unavailable": 171,
+    "offered odds above 1.50": 363,
+    "market excluded by shortlist configuration": 248,
+    "kickoff outside 20-minute to 24-hour window": 220,
+    "no offered quote at an allowed bookmaker": 161,
+    "offered quote stale or unavailable": 161,
     "market not eligible under the no-loss research rule": 12,
-    "offered odds must be greater than 1.20": 4
+    "offered odds must be greater than 1.20": 6
   },
   "reference_type_counts": {
-    "a": 13
+    "a": 15
   },
   "selection_method": "Highest research no-loss probability per fixture and market group; expected return, positive-return probability, higher odds and earlier kickoff break ties; no cap, no minimum no-loss chance, no expected-value gate, no filling; configured excluded markets are rejected before selection",
   "ranking_metric": "research no-loss probability (P(net return >= 0); a push counts) descending",
@@ -131,17 +131,17 @@
     "calibration_version": "a2-ah-no-loss-step-v1",
     "parameters_sha256": "e892db9b8a9d15bab487f25f8c3e86db7be9fa3a55cde144dadf98fc75c538bb",
     "fixtures_by_group": {
-      "blend": 53
+      "blend": 52
     },
-    "offers_priced_by_a2": 420
+    "offers_priced_by_a2": 448
   },
   "research_view": {
     "view": "A2",
     "fixtures_by_model": {
-      "A2": 53
+      "A2": 52
     },
     "offers_by_model": {
-      "A2": 603
+      "A2": 621
     }
   },
   "cagey_tier_rule": "no-loss-market-reference-120-150-v7",
@@ -151,7 +151,7 @@
   ],
   "min_edge_by_market_group": {},
   "value_market_group_counts": {
-    "asian_handicap": 13
+    "asian_handicap": 15
   },
   "cagey_correction_enabled": true,
   "cagey_tier_enabled": true,
@@ -161,9 +161,9 @@
     "enabled": true,
     "rule_version": "no-loss-market-reference-120-150-v7",
     "min_p_narrow": null,
-    "n_shortlisted": 13,
+    "n_shortlisted": 15,
     "value_picks": 1,
-    "below_fair_picks": 12,
+    "below_fair_picks": 14,
     "probability_basis": "market_specific_pinnacle_v1",
     "selection_objective": "NO_LOSS_PROBABILITY",
     "rule": "No narrow gate; per-market-source no-loss then expected return then odds; Over 1.5 uses uncorrected Pinnacle grid; binary price guard uses independent Pinnacle prices; narrow support is informational; odds (1.20, 1.50]; configured excluded markets are rejected before selection",
@@ -208,8 +208,8 @@
   "cagey_tier_labels_version": "cagey-own-probabilities-v1",
   "totals_line_fallback": true,
   "totals_line_fallback_fixtures": {
-    "fitted_on_2_5": 17,
-    "fitted_on_main_line": 36,
+    "fitted_on_2_5": 19,
+    "fitted_on_main_line": 33,
     "no_totals_line": 0
   },
   "price_edge_execution_version": 2,
@@ -436,7 +436,7 @@
       }
     },
     "config_sha256": "5885e51843554a86f83388f1955b36fbc72210ab5fef2765a9436d092c07dbe7",
-    "clock": "2027-01-01T10:50:48.521380+00:00",
+    "clock": "2027-01-01T14:01:09.848779+00:00",
     "sources": {
       "rest_and_congestion": "research evidence (ESPN results with competition) and ESPN fixture lists",
       "table": "the run's training history (combined_training_history, BBS fresh results included)",
@@ -445,8 +445,8 @@
       "fotmob_facts": "FotmobFeaturesV2 (fotmob_features.py, families squad, rest, team, dominance and context) over the FotMob compact export on disk at record time, cutoff the run's clock (matches finished before it only), v1's staleness rule against the run's training histories, team names through fotmob_collector/fotmob_team_aliases.json only; referee and weather only from the fixture's stored record captured before kickoff and before the clock"
     },
     "fixture_fetch": {
-      "requests": 26,
-      "fetched": 26,
+      "requests": 30,
+      "fetched": 30,
       "failed": 0,
       "skipped": 0,
       "not_fetched": 0,
@@ -461,8 +461,8 @@
         "2026-12.jsonl",
         "2027-01.jsonl"
       ],
-      "captures_on_disk": 777,
-      "captures_before_clock": 777
+      "captures_on_disk": 779,
+      "captures_before_clock": 779
     },
     "fixtures": {
       "Premier League|leeds|everton|2027-01-01": {
@@ -477,7 +477,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/357/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:50:59.204851+00:00",
+            "observed_at_utc": "2027-01-01T14:01:20.777090+00:00",
             "status": "available"
           },
           "past_matches_known": 20,
@@ -506,7 +506,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/368/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:50:59.427026+00:00",
+            "observed_at_utc": "2027-01-01T14:01:20.850319+00:00",
             "status": "available"
           },
           "past_matches_known": 22,
@@ -633,214 +633,630 @@
           "status": "computed"
         }
       },
-      "Championship|millwall|wolves|2027-01-01": {
-        "league": "Championship",
-        "home_team": "Millwall",
-        "away_team": "Wolverhampton Wanderers",
-        "kickoff_utc": "2027-01-01T12:30Z",
+      "Premier League|brighton|man united|2027-01-02": {
+        "league": "Premier League",
+        "home_team": "Brighton",
+        "away_team": "Manchester United",
+        "kickoff_utc": "2027-01-02T12:30Z",
         "home": {
-          "rest_days": 2,
-          "last_match_utc": "2026-12-29T19:45Z",
+          "rest_days": 3,
+          "last_match_utc": "2026-12-29T19:30Z",
           "nearby": [],
           "rest_reason": null,
           "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/391/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:50:59.607872+00:00",
-            "status": "available"
-          },
-          "past_matches_known": 26,
-          "table": {
-            "position": 16,
-            "points": 30,
-            "played": 24,
-            "teams": 24,
-            "remaining": 22,
-            "points_from_title": 18,
-            "points_from_europe": 9,
-            "points_above_drop": 10,
-            "lead": null,
-            "in_europe": false,
-            "in_drop_zone": false,
-            "fighting": [],
-            "fighting_applies": true,
-            "nothing_to_play_for": false,
-            "upper_label": "play-offs"
-          },
-          "table_reason": null
-        },
-        "away": {
-          "rest_days": 2,
-          "last_match_utc": "2026-12-29T19:45Z",
-          "nearby": [],
-          "rest_reason": null,
-          "upcoming_source": {
-            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/380/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:50:59.692580+00:00",
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/331/schedule?fixture=true",
+            "observed_at_utc": "2027-01-01T14:01:20.891407+00:00",
             "status": "available"
           },
           "past_matches_known": 27,
           "table": {
             "position": 3,
-            "points": 44,
-            "played": 24,
-            "teams": 24,
-            "remaining": 22,
-            "points_from_title": 4,
+            "points": 34,
+            "played": 18,
+            "teams": 20,
+            "remaining": 20,
+            "points_from_title": 7,
             "points_from_europe": -5,
-            "points_above_drop": 24,
+            "points_above_drop": 21,
             "lead": null,
             "in_europe": true,
             "in_drop_zone": false,
             "fighting": [],
-            "fighting_applies": true,
-            "nothing_to_play_for": false,
-            "upper_label": "play-offs"
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 2,
+          "last_match_utc": "2026-12-30T19:30Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/360/schedule?fixture=true",
+            "observed_at_utc": "2027-01-01T14:01:20.951972+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 25,
+          "table": {
+            "position": 15,
+            "points": 17,
+            "played": 18,
+            "teams": 20,
+            "remaining": 20,
+            "points_from_title": 24,
+            "points_from_europe": 12,
+            "points_above_drop": 4,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
           },
           "table_reason": null
         },
         "absences": {
-          "league_key": "Championship",
+          "league_key": "EPL",
           "home": {
-            "team": "Millwall",
+            "team": "Brighton",
             "fotmob_team_ids": [
-              "10004"
+              "10204"
             ],
             "status": "captured",
-            "match_id": "5837047",
-            "captured_at_utc": "2026-12-31T13:28:55Z",
+            "match_id": "5795598",
+            "captured_at_utc": "2027-01-01T10:46:17Z",
             "side": "home",
             "injured": [
               {
-                "player_id": "1421813",
-                "name": "Zak Sturge",
+                "player_id": "1423616",
+                "name": "Stefanos Tzimas",
                 "reason": "injury",
-                "expected_return": "Mid January 2027"
+                "expected_return": "Early January 2027"
               },
               {
-                "player_id": "1194286",
-                "name": "Caleb Taylor",
+                "player_id": "201690",
+                "name": "Lewis Dunk",
                 "reason": "injury",
-                "expected_return": "Mid January 2027"
+                "expected_return": "Late December 2026"
               },
               {
-                "player_id": "1113907",
-                "name": "Josh Coburn",
+                "player_id": "1602352",
+                "name": "Malick Junior Yalcouy\u00e9",
                 "reason": "injury",
-                "expected_return": "Mid January 2027"
+                "expected_return": "Early January 2027"
               },
               {
-                "player_id": "1586395",
-                "name": "Daniel Kelly",
+                "player_id": "1068482",
+                "name": "Evan Ferguson",
                 "reason": "injury",
-                "expected_return": "Mid January 2027"
+                "expected_return": "Unknown"
+              },
+              {
+                "player_id": "862608",
+                "name": "Kaoru Mitoma",
+                "reason": "injury",
+                "expected_return": "Back in training"
+              },
+              {
+                "player_id": "1782648",
+                "name": "Zadok Yohanna",
+                "reason": "injury",
+                "expected_return": "Unknown"
               }
             ],
             "suspended": [],
-            "doubtful": [
-              {
-                "player_id": "759589",
-                "name": "Jordi Osei-Tutu",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              },
-              {
-                "player_id": "956169",
-                "name": "Alfie Doughty",
-                "reason": "injury",
-                "expected_return": "Doubtful"
-              }
-            ],
-            "lineup": "confirmed",
+            "doubtful": [],
+            "lineup": "predicted",
             "captures_before_cutoff": 2
           },
           "away": {
-            "team": "Wolves",
+            "team": "Man United",
             "fotmob_team_ids": [
-              "8602"
+              "10260"
             ],
             "status": "captured",
-            "match_id": "5837047",
-            "captured_at_utc": "2026-12-31T13:28:55Z",
+            "match_id": "5795598",
+            "captured_at_utc": "2027-01-01T10:46:17Z",
             "side": "away",
             "injured": [
               {
-                "player_id": "798029",
-                "name": "Ladislav Krejc\u00ed",
+                "player_id": "863098",
+                "name": "Matheus Cunha",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1358581",
+                "name": "Leny Yoro",
+                "reason": "injury",
+                "expected_return": "Late December 2026"
+              },
+              {
+                "player_id": "769895",
+                "name": "Matthijs de Ligt",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
+              },
+              {
+                "player_id": "1352713",
+                "name": "Carlos Baleba",
                 "reason": "injury",
                 "expected_return": "Mid January 2027"
               },
               {
-                "player_id": "1273707",
-                "name": "Nasser Djiga",
+                "player_id": "1035614",
+                "name": "Manuel Ugarte",
                 "reason": "injury",
-                "expected_return": "Mid January 2027"
+                "expected_return": "Early April 2027"
               },
               {
-                "player_id": "292313",
-                "name": "Ra\u00fal Jim\u00e9nez",
+                "player_id": "750032",
+                "name": "Mason Mount",
                 "reason": "injury",
-                "expected_return": "Mid January 2027"
+                "expected_return": "Late January 2027"
+              },
+              {
+                "player_id": "1073977",
+                "name": "Benjamin \u0160e\u0161ko",
+                "reason": "injury",
+                "expected_return": "Early January 2027"
               }
             ],
             "suspended": [
               {
-                "player_id": "519835",
-                "name": "Adam Armstrong",
+                "player_id": "1372921",
+                "name": "Andrey Santos",
                 "reason": "suspension",
                 "expected_return": "Early January 2027"
               }
             ],
             "doubtful": [],
-            "lineup": "confirmed",
+            "lineup": "predicted",
             "captures_before_cutoff": 2
           },
           "status": "captured"
         },
         "fotmob": {
-          "league_key": "Championship",
+          "league_key": "EPL",
           "home": {
-            "team": "Millwall",
+            "team": "Brighton",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 30062566.0,
-            "xi_value_vs_usual": 1.062693,
+            "xi_value": 431630350.0,
+            "xi_value_vs_usual": 1.085652,
+            "travel_km": 82.6,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.190425,
+            "late_swing": 0.25,
+            "dominance": 0.033949
+          },
+          "away": {
+            "team": "Man United",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 421735725.0,
+            "xi_value_vs_usual": 0.956473,
+            "travel_km": 326.1,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.275517,
+            "late_swing": 0.125,
+            "dominance": 0.111454
+          },
+          "match": {
+            "squad_log_value_ratio": 0.023191,
+            "match_id": "5795598",
+            "referee": "Paul Tierney",
+            "referee_reason": null,
+            "referee_home_win_share": 0.404312,
+            "referee_competition_rate": 0.42803,
+            "referee_matches": 55,
+            "weather": {
+              "temperature": 4.0,
+              "precipitation": 0.0,
+              "snow": 0.0,
+              "wind_speed": 4.0,
+              "description": "Partly Cloudy",
+              "last_updated_utc": "2027-01-01T07:00:00Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "La Liga|rayo vallecano|ath madrid|2027-01-02": {
+        "league": "La Liga",
+        "home_team": "Rayo Vallecano",
+        "away_team": "Atletico Madrid",
+        "kickoff_utc": "2027-01-02T13:00Z",
+        "home": {
+          "rest_days": 13,
+          "last_match_utc": "2026-12-20T13:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/101/schedule?fixture=true",
+            "observed_at_utc": "2027-01-01T14:01:21.035919+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 17,
+          "table": {
+            "position": 11,
+            "points": 21,
+            "played": 17,
+            "teams": 20,
+            "remaining": 21,
+            "points_from_title": 30,
+            "points_from_europe": 6,
+            "points_above_drop": 8,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 12,
+          "last_match_utc": "2026-12-20T15:15Z",
+          "nearby": [
+            {
+              "kind": "cup",
+              "competition": "Copa del Rey",
+              "slug": "esp.copa_del_rey",
+              "kickoff_utc": "2027-01-05T20:00Z",
+              "days": 3,
+              "when": "after"
+            }
+          ],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/1068/schedule?fixture=true",
+            "observed_at_utc": "2027-01-01T14:01:21.069519+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 25,
+          "table": {
+            "position": 3,
+            "points": 38,
+            "played": 18,
+            "teams": 20,
+            "remaining": 20,
+            "points_from_title": 13,
+            "points_from_europe": -11,
+            "points_above_drop": 25,
+            "lead": null,
+            "in_europe": true,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "absences": {
+          "league_key": "LaLiga",
+          "home": {
+            "team": "Vallecano",
+            "fotmob_team_ids": [
+              "8370"
+            ],
+            "status": "captured",
+            "match_id": "5868187",
+            "captured_at_utc": "2027-01-01T10:46:19Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "672840",
+                "name": "Luiz Felipe",
+                "reason": "injury",
+                "expected_return": "Out for season"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [
+              {
+                "player_id": "1284430",
+                "name": "Fran P\u00e9rez",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "184521",
+                "name": "Florian Lejeune",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              }
+            ],
+            "lineup": "predicted",
+            "captures_before_cutoff": 2
+          },
+          "away": {
+            "team": "Ath Madrid",
+            "fotmob_team_ids": [
+              "9906"
+            ],
+            "status": "captured",
+            "match_id": "5868187",
+            "captured_at_utc": "2027-01-01T10:46:19Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "440330",
+                "name": "Alexander S\u00f8rloth",
+                "reason": "injury",
+                "expected_return": "Back in training"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [
+              {
+                "player_id": "727897",
+                "name": "D\u00e1vid Hancko",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "942372",
+                "name": "\u00c1lex Baena",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              },
+              {
+                "player_id": "950199",
+                "name": "Morten Hjulmand",
+                "reason": "injury",
+                "expected_return": "Doubtful"
+              }
+            ],
+            "lineup": "predicted",
+            "captures_before_cutoff": 2
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "LaLiga",
+          "home": {
+            "team": "Vallecano",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 55229310.0,
+            "xi_value_vs_usual": 1.133604,
             "travel_km": 0.0,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.066708,
-            "late_swing": 0.5,
-            "dominance": 0.001592
+            "xpts_minus_points": -0.143883,
+            "late_swing": 0.125,
+            "dominance": 0.045084
           },
           "away": {
-            "team": "Wolves",
+            "team": "Ath Madrid",
             "stale": false,
             "stale_reason": null,
             "missing_matches": 0,
-            "xi_value": 159866818.0,
-            "xi_value_vs_usual": 1.030727,
-            "travel_km": 30.3,
+            "xi_value": 342905918.0,
+            "xi_value_vs_usual": 0.871552,
+            "travel_km": 470.1,
             "european_away": false,
             "european_trip_days": 4,
-            "xpts_minus_points": 0.129342,
-            "late_swing": -0.375,
-            "dominance": 0.034994
+            "xpts_minus_points": -0.007533,
+            "late_swing": -0.875,
+            "dominance": -0.004119
           },
           "match": {
-            "squad_log_value_ratio": -1.67106,
-            "match_id": "5837047",
+            "squad_log_value_ratio": -1.825962,
+            "match_id": "5868187",
             "referee": null,
             "referee_reason": "no referee on the pre-kickoff record",
             "referee_home_win_share": null,
-            "referee_competition_rate": 0.436893,
+            "referee_competition_rate": 0.452744,
             "referee_matches": 0,
             "weather": {
-              "temperature": 4.0,
-              "precipitation": 0.97,
+              "temperature": 12.0,
+              "precipitation": 0.0,
               "snow": 0.0,
-              "wind_speed": 5.0,
-              "description": "Rain",
-              "last_updated_utc": "2026-12-31T07:00:00Z",
+              "wind_speed": 9.0,
+              "description": "Cloudy/Wind",
+              "last_updated_utc": "2027-01-01T07:00:18Z",
+              "api_used": "forecast"
+            }
+          },
+          "status": "computed"
+        }
+      },
+      "Serie A|cagliari|genoa|2027-01-02": {
+        "league": "Serie A",
+        "home_team": "Cagliari",
+        "away_team": "Genoa",
+        "kickoff_utc": "2027-01-02T11:30Z",
+        "home": {
+          "rest_days": 12,
+          "last_match_utc": "2026-12-20T14:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/2925/schedule?fixture=true",
+            "observed_at_utc": "2027-01-01T14:01:21.116765+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 18,
+          "table": {
+            "position": 13,
+            "points": 17,
+            "played": 16,
+            "teams": 20,
+            "remaining": 22,
+            "points_from_title": 25,
+            "points_from_europe": 10,
+            "points_above_drop": 5,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "away": {
+          "rest_days": 12,
+          "last_match_utc": "2026-12-20T17:00Z",
+          "nearby": [],
+          "rest_reason": null,
+          "upcoming_source": {
+            "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/3263/schedule?fixture=true",
+            "observed_at_utc": "2027-01-01T14:01:21.153963+00:00",
+            "status": "available"
+          },
+          "past_matches_known": 19,
+          "table": {
+            "position": 14,
+            "points": 17,
+            "played": 16,
+            "teams": 20,
+            "remaining": 22,
+            "points_from_title": 25,
+            "points_from_europe": 10,
+            "points_above_drop": 5,
+            "lead": null,
+            "in_europe": false,
+            "in_drop_zone": false,
+            "fighting": [],
+            "fighting_applies": false,
+            "nothing_to_play_for": false
+          },
+          "table_reason": null
+        },
+        "absences": {
+          "league_key": "SerieA",
+          "home": {
+            "team": "Cagliari",
+            "fotmob_team_ids": [
+              "8529"
+            ],
+            "status": "captured",
+            "match_id": "5749802",
+            "captured_at_utc": "2027-01-01T10:46:15Z",
+            "side": "home",
+            "injured": [
+              {
+                "player_id": "1396084",
+                "name": "Raphael Kofler",
+                "reason": "injury",
+                "expected_return": "Early March 2027"
+              },
+              {
+                "player_id": "496042",
+                "name": "Yerry Mina",
+                "reason": "injury",
+                "expected_return": "Mid January 2027"
+              },
+              {
+                "player_id": "1807301",
+                "name": "Joseph Liteta",
+                "reason": "injury",
+                "expected_return": "Unknown"
+              },
+              {
+                "player_id": "1021302",
+                "name": "Mattia Felici",
+                "reason": "injury",
+                "expected_return": "Out for season"
+              },
+              {
+                "player_id": "1166344",
+                "name": "Kevin Carlos",
+                "reason": "injury",
+                "expected_return": "Mid January 2027"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 2
+          },
+          "away": {
+            "team": "Genoa",
+            "fotmob_team_ids": [
+              "10233"
+            ],
+            "status": "captured",
+            "match_id": "5749802",
+            "captured_at_utc": "2027-01-01T10:46:15Z",
+            "side": "away",
+            "injured": [
+              {
+                "player_id": "1003368",
+                "name": "Junior Messias",
+                "reason": "injury",
+                "expected_return": "Mid January 2027"
+              },
+              {
+                "player_id": "1050163",
+                "name": "Lorenzo Colombo",
+                "reason": "injury",
+                "expected_return": "Out for season"
+              }
+            ],
+            "suspended": [],
+            "doubtful": [],
+            "lineup": "predicted",
+            "captures_before_cutoff": 2
+          },
+          "status": "captured"
+        },
+        "fotmob": {
+          "league_key": "SerieA",
+          "home": {
+            "team": "Cagliari",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 103312492.0,
+            "xi_value_vs_usual": 1.035596,
+            "travel_km": 661.0,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": 0.362417,
+            "late_swing": 0.0,
+            "dominance": 0.149211
+          },
+          "away": {
+            "team": "Genoa",
+            "stale": false,
+            "stale_reason": null,
+            "missing_matches": 0,
+            "xi_value": 80365492.0,
+            "xi_value_vs_usual": 0.980592,
+            "travel_km": 580.3,
+            "european_away": false,
+            "european_trip_days": 4,
+            "xpts_minus_points": -0.164333,
+            "late_swing": -0.375,
+            "dominance": 0.01189
+          },
+          "match": {
+            "squad_log_value_ratio": 0.251173,
+            "match_id": "5749802",
+            "referee": "Valerio Crezzini",
+            "referee_reason": null,
+            "referee_home_win_share": 0.462179,
+            "referee_competition_rate": 0.409231,
+            "referee_matches": 14,
+            "weather": {
+              "temperature": 16.0,
+              "precipitation": 0.0,
+              "snow": 0.0,
+              "wind_speed": 6.0,
+              "description": "Cloudy",
+              "last_updated_utc": "2027-01-01T06:00:14Z",
               "api_used": "forecast"
             }
           },
@@ -859,7 +1275,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/392/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:50:59.773922+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.224841+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -891,7 +1307,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/385/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:50:59.916640+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.317763+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -1098,7 +1514,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/333/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.022751+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.410212+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -1130,7 +1546,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/371/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.113395+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.520615+00:00",
             "status": "available"
           },
           "past_matches_known": 27,
@@ -1321,7 +1737,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/374/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.197446+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.597354+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -1353,7 +1769,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/365/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.289745+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.629483+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -1555,7 +1971,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/369/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.373616+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.681020+00:00",
             "status": "available"
           },
           "past_matches_known": 27,
@@ -1587,7 +2003,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/394/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.451320+00:00",
+            "observed_at_utc": "2027-01-01T14:01:21.724222+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -1772,7 +2188,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/381/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.545601+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.216068+00:00",
             "status": "available"
           },
           "past_matches_known": 27,
@@ -1804,7 +2220,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/314/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.630193+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.250788+00:00",
             "status": "available"
           },
           "past_matches_known": 27,
@@ -1990,7 +2406,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/376/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.716000+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.299585+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -2022,7 +2438,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/347/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.801677+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.332686+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -2200,7 +2616,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/318/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:00.998381+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.371318+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -2232,7 +2648,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/372/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.093441+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.406668+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -2432,7 +2848,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/395/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.271623+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.442621+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -2464,7 +2880,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/334/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.359599+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.482466+00:00",
             "status": "available"
           },
           "past_matches_known": 24,
@@ -2665,7 +3081,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/383/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.443700+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.713977+00:00",
             "status": "available"
           },
           "past_matches_known": 26,
@@ -2695,7 +3111,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/336/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.518838+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.779638+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -2911,7 +3327,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/352/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.605047+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.821000+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -2941,7 +3357,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/358/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.698561+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.852375+00:00",
             "status": "available"
           },
           "past_matches_known": 25,
@@ -3125,7 +3541,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/379/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.876020+00:00",
+            "observed_at_utc": "2027-01-01T14:01:22.929253+00:00",
             "status": "available"
           },
           "past_matches_known": 24,
@@ -3157,7 +3573,7 @@
           "rest_reason": null,
           "upcoming_source": {
             "url": "https://site.api.espn.com/apis/site/v2/sports/soccer/all/teams/398/schedule?fixture=true",
-            "observed_at_utc": "2027-01-01T10:51:01.985948+00:00",
+            "observed_at_utc": "2027-01-01T14:01:23.000667+00:00",
             "status": "available"
           },
           "past_matches_known": 27,
@@ -3369,126 +3785,140 @@
     },
     "offers": {
       "Premier League|leeds|everton|2027-01-01|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.7192848519132856,
+        "selection_fair": 0.7264323464871154,
         "earliest_fair": 0.7104291289817234,
         "earliest_generated_utc": "2026-12-27T08:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
-      "Championship|millwall|wolves|2027-01-01|Asian Handicap Home +1.00|home|1.0000": {
-        "selection_fair": 0.711045118457061,
-        "earliest_fair": 0.6870946409188073,
-        "earliest_generated_utc": "2026-12-30T11:01Z",
+      "Premier League|brighton|man united|2027-01-02|Asian Handicap Home +0.00|home|0.0000": {
+        "selection_fair": 0.6989288858449968,
+        "earliest_fair": 0.7754185034976822,
+        "earliest_generated_utc": "2026-12-27T08:01Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "La Liga|rayo vallecano|ath madrid|2027-01-02|Asian Handicap Away +0.00|away|0.0000": {
+        "selection_fair": 0.7594490895760846,
+        "earliest_fair": 0.7425765146372958,
+        "earliest_generated_utc": "2026-12-26T13:00Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "Serie A|cagliari|genoa|2027-01-02|Asian Handicap Home +0.75|home|0.7500": {
+        "selection_fair": 0.7545303588894003,
+        "earliest_fair": 0.754139687873767,
+        "earliest_generated_utc": "2026-12-26T12:00Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "Serie A|cagliari|genoa|2027-01-02|Asian Handicap Home +0.50|home|0.5000": {
+        "selection_fair": 0.6788804769662684,
+        "earliest_fair": 0.6774186962535939,
+        "earliest_generated_utc": "2026-12-26T12:00Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|birmingham city|portsmouth|2027-01-01|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.7621013690637033,
+        "selection_fair": 0.7793894107417453,
         "earliest_fair": 0.7391396151434778,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
-      "Championship|birmingham city|portsmouth|2027-01-01|Asian Handicap Away +1.25|away|1.2500": {
-        "selection_fair": 0.6531522798053924,
-        "earliest_fair": 0.6755298859804642,
+      "Championship|birmingham city|portsmouth|2027-01-01|Asian Handicap Away +1.50|away|1.5000": {
+        "selection_fair": 0.6821492759116247,
+        "earliest_fair": 0.7200536941842564,
+        "earliest_generated_utc": "2026-12-30T11:01Z",
+        "reason": null,
+        "earliest_source": "line history"
+      },
+      "Championship|bristol city|west ham|2027-01-01|Asian Handicap Home +2.00|home|2.0000": {
+        "selection_fair": 0.8208311740050644,
+        "earliest_fair": 0.8149239306584899,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|bristol city|west ham|2027-01-01|Asian Handicap Away +0.00|away|0.0000": {
-        "selection_fair": 0.760015735923569,
+        "selection_fair": 0.7917503170961883,
         "earliest_fair": 0.7825276233643851,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|derby county|blackburn rovers|2027-01-01|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.7709588687889648,
+        "selection_fair": 0.7762844105416677,
         "earliest_fair": 0.7562000020589398,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|middlesbrough|preston north end|2027-01-01|Asian Handicap Away +2.25|away|2.2500": {
-        "selection_fair": 0.6883149752202921,
+        "selection_fair": 0.6821492759116247,
         "earliest_fair": 0.6459022332520039,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|norwich city|lincoln city|2027-01-01|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.7477391774560969,
+        "selection_fair": 0.7647432635212746,
         "earliest_fair": 0.7504567932975625,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
-      "Championship|southampton|cardiff city|2027-01-01|Asian Handicap Home +0.50|home|0.5000": {
-        "selection_fair": 0.7262103684135114,
-        "earliest_fair": 0.731064256039074,
-        "earliest_generated_utc": "2026-12-30T11:01Z",
-        "reason": null,
-        "earliest_source": "line history"
-      },
-      "Championship|southampton|cardiff city|2027-01-01|Asian Handicap Home +0.25|home|0.2500": {
-        "selection_fair": 0.6892821631293077,
-        "earliest_fair": 0.6951211432673211,
+      "Championship|southampton|cardiff city|2027-01-01|Asian Handicap Home +0.00|home|0.0000": {
+        "selection_fair": 0.665062355373124,
+        "earliest_fair": 0.6471812761850577,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|swansea city|charlton athletic|2027-01-01|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.7964227918240506,
+        "selection_fair": 0.7545303588894003,
         "earliest_fair": 0.8055249908361434,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
-      "Championship|swansea city|charlton athletic|2027-01-01|Asian Handicap Away +2.00|away|2.0000": {
-        "selection_fair": 0.7754894302660592,
-        "earliest_fair": 0.7667019387760404,
-        "earliest_generated_utc": "2026-12-30T11:01Z",
-        "reason": null,
-        "earliest_source": "line history"
-      },
       "Championship|watford|queens park rangers|2027-01-01|Asian Handicap Home +1.00|home|1.0000": {
-        "selection_fair": 0.7453905642471549,
+        "selection_fair": 0.7198676631862674,
         "earliest_fair": 0.7590192577934101,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|west bromwich albion|stoke city|2027-01-01|Asian Handicap Away +1.25|away|1.2500": {
-        "selection_fair": 0.7717404665676644,
+        "selection_fair": 0.7573171651113871,
         "earliest_fair": 0.7776831783247591,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|west bromwich albion|stoke city|2027-01-01|Asian Handicap Home +0.50|home|0.5000": {
-        "selection_fair": 0.7289236866783746,
+        "selection_fair": 0.7464216711174879,
         "earliest_fair": 0.717973407304724,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|wrexham|bolton wanderers|2027-01-01|Asian Handicap Away +1.00|away|1.0000": {
-        "selection_fair": 0.6772500486527009,
+        "selection_fair": 0.7423362031098855,
         "earliest_fair": 0.668324198807969,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
-      "Championship|wrexham|bolton wanderers|2027-01-01|Asian Handicap Home +0.00|home|0.0000": {
-        "selection_fair": 0.6772500486527009,
-        "earliest_fair": 0.6835232240995465,
+      "Championship|wrexham|bolton wanderers|2027-01-01|Asian Handicap Home +0.25|home|0.2500": {
+        "selection_fair": 0.6793606597618376,
+        "earliest_fair": 0.7359008024544539,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
         "earliest_source": "line history"
       },
       "Championship|burnley|sheffield united|2027-01-01|Asian Handicap Home +1.00|home|1.0000": {
-        "selection_fair": 0.747080988138713,
+        "selection_fair": 0.7661800989886354,
         "earliest_fair": 0.7461058981960959,
         "earliest_generated_utc": "2026-12-30T11:01Z",
         "reason": null,
@@ -3508,23 +3938,23 @@
         "dominance",
         "context"
       ],
-      "cutoff_utc": "2027-01-01T10:50:48.521380+00:00",
+      "cutoff_utc": "2027-01-01T14:01:09.848779+00:00",
       "history_failures": {}
     }
   },
   "master_shortlist": {
     "version": "master-asian-handicap-only-v1-live-v20",
     "status": "live master: the previous master (master-new-fill-rule-v4) on Asian handicap lines only (master-asian-handicap-only-v1: every pick an Asian handicap line on Pinnacle's ladder, one per match)",
-    "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
+    "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
     "config_sha256": "848f9b6d0c32c98bae9037d52f7f0412da38d70aa50a69b93a57e4262885e300",
     "target_fixtures": 15,
-    "ranked_fixtures": 11,
-    "shortfall": 4,
-    "nominated_fixtures": 13,
-    "nominated_executable_fixtures": 13,
-    "fixtures_with_market_view": 13,
+    "ranked_fixtures": 10,
+    "shortfall": 5,
+    "nominated_fixtures": 15,
+    "nominated_executable_fixtures": 15,
+    "fixtures_with_market_view": 15,
     "fixtures_without_market_view": 0,
-    "short_reason": "nominations cover fewer than 15 matches; 1 match had no offer at 75% market no-loss or above, and the list is not filled below that",
+    "short_reason": "2 matches had no offer at 75% market no-loss or above, and the list is not filled below that",
     "timing_check": {
       "rule": "the live master's: one generation clock; offer and ranking reference quoted 0-15 minutes before evaluation (none after it); reference inputs and offer at most 10 minutes apart",
       "ineligible_offers": 0,
@@ -3538,28 +3968,28 @@
       "fixtures_losing_every_eligible_offer": 0
     },
     "picks_by_tier": {
-      "safe": 11,
+      "safe": 10,
       "fill": 0,
       "risky fill": 0
     },
     "fill_candidates": {
-      "step_1": 11,
+      "step_1": 10,
       "step_2": 0,
       "step_3": 0
     },
     "probabilities": "current cagey probabilities (cagey-sharpen-walk-forward-v1: failed: pass rule computed once, 14 Nov 2026, locked backtest at 76a155f (evaluation/master_new_fill/results.json). Development: the sharpened slopes are further from 1.0 than the current ones (no-loss 1.125 vs 1.075; profit 1.128 vs 1.069), log loss not worse (no-loss -0.00005, -0.00059 to +0.00049). Validation: slopes not closer (no-loss 0.995 vs 0.996; profit 1.009 vs 1.001) and no-loss log loss worse (-0.00007, -0.00016 to -0.0000002, entirely below zero). The new master keeps the current cagey probabilities.)",
-    "nominated_offers": 18,
+    "nominated_offers": 20,
     "not_executable_offers": 0,
-    "offers": 18,
-    "matches_with_a_pick_or_candidate": 11,
-    "matches": 13,
+    "offers": 20,
+    "matches_with_a_pick_or_candidate": 10,
+    "matches": 15,
     "offers_by_group": {
       "included": 13,
-      "left_out": 5
+      "left_out": 7
     },
     "gap_checks": {
-      "agree": 12,
-      "research_too_optimistic": 1,
+      "agree": 11,
+      "research_too_optimistic": 4,
       "research_more_pessimistic": 5,
       "no_research_check": 0,
       "one_view_missing": 0,
@@ -3567,13 +3997,13 @@
     },
     "left_out_by_reason": {
       "risky": 0,
-      "in between (not safe)": 5,
+      "in between (not safe)": 7,
       "one view missing: no Pinnacle reference": 0,
       "no view": 0
     },
     "labels_offers": {
-      "both agree": 7,
-      "research too optimistic": 1,
+      "both agree": 6,
+      "research too optimistic": 4,
       "research strongly disagrees": 0,
       "one view missing": 0,
       "no research check": 0,
@@ -3581,7 +4011,7 @@
       "risky fill": 0
     },
     "labels_ranked": {
-      "both agree": 5,
+      "both agree": 1,
       "research too optimistic": 0,
       "research strongly disagrees": 0,
       "one view missing": 0,
@@ -3590,10 +4020,10 @@
       "risky fill": 0
     },
     "decisions": {
-      "SHORTLISTED": 11,
+      "SHORTLISTED": 10,
       "BEYOND_TARGET": 0,
-      "NOT_SELECTED": 6,
-      "LEFT_OUT": 1,
+      "NOT_SELECTED": 8,
+      "LEFT_OUT": 2,
       "NOT_EXECUTABLE": 0
     },
     "european_offers": 0,
@@ -3609,17 +4039,17 @@
         "new_master_tier": "safe",
         "kickoff_utc": "2027-01-01T15:00:00+00:00",
         "league": "Championship",
-        "home_team": "Swansea City",
-        "away_team": "Charlton Athletic",
-        "market_to_bet": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.2364,
-        "cagey_no_loss_probability": 0.8368822752543777,
-        "ranking_no_loss_probability": 0.8368822752543777,
-        "ranking_profit_probability": 0.6113933307673619,
+        "home_team": "Bristol City",
+        "away_team": "West Ham United",
+        "market_to_bet": "Asian Handicap Home +2.00",
+        "offered_decimal_odds": 1.2016,
+        "cagey_no_loss_probability": 0.8479227776037731,
+        "ranking_no_loss_probability": 0.8479227776037731,
+        "ranking_profit_probability": 0.6735387532884762,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7789495680062577,
-        "gap_points": -5.793270724812006,
-        "research_expected_return": -0.08452634126620745,
+        "research_no_loss_probability": 0.783045141692513,
+        "gap_points": -6.487763591126006,
+        "research_expected_return": -0.06189750731715696,
         "market_price": "fair",
         "new_master_labels": null
       },
@@ -3631,52 +4061,52 @@
         "home_team": "Birmingham City",
         "away_team": "Portsmouth",
         "market_to_bet": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.2899,
-        "cagey_no_loss_probability": 0.8177708628904754,
-        "ranking_no_loss_probability": 0.8177708628904754,
-        "ranking_profit_probability": 0.5620950533596147,
+        "offered_decimal_odds": 1.2625,
+        "cagey_no_loss_probability": 0.8284947519578352,
+        "ranking_no_loss_probability": 0.8284947519578352,
+        "ranking_profit_probability": 0.5839408953860535,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7292095460099511,
-        "gap_points": -8.856131688052427,
-        "research_expected_return": -0.1429977296667668,
+        "research_no_loss_probability": 0.7292084437215596,
+        "gap_points": -9.92863082362756,
+        "research_expected_return": -0.15553200005154846,
         "market_price": "fair",
         "new_master_labels": null
       },
       {
         "new_master_rank": 3.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2027-01-01T17:30:00+00:00",
+        "kickoff_utc": "2027-01-01T15:00:00+00:00",
         "league": "Championship",
-        "home_team": "Burnley",
-        "away_team": "Sheffield United",
-        "market_to_bet": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.3145,
-        "cagey_no_loss_probability": 0.8035279243725919,
-        "ranking_no_loss_probability": 0.8035279243725919,
-        "ranking_profit_probability": 0.5815732463401524,
+        "home_team": "Norwich City",
+        "away_team": "Lincoln City",
+        "market_to_bet": "Asian Handicap Home +0.00",
+        "offered_decimal_odds": 1.2857,
+        "cagey_no_loss_probability": 0.8132617646820725,
+        "ranking_no_loss_probability": 0.8132617646820725,
+        "ranking_profit_probability": 0.5844583332220217,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.809768176247544,
-        "gap_points": 0.6240251874952141,
-        "research_expected_return": 0.049351133755927395,
+        "research_no_loss_probability": 0.7956289362807166,
+        "gap_points": -1.7632828401355827,
+        "research_expected_return": -0.028124399507680725,
         "market_price": "fair",
-        "new_master_labels": "both agree"
+        "new_master_labels": null
       },
       {
         "new_master_rank": 4.0,
         "new_master_tier": "safe",
         "kickoff_utc": "2027-01-01T15:00:00+00:00",
         "league": "Championship",
-        "home_team": "Derby County",
-        "away_team": "Blackburn Rovers",
-        "market_to_bet": "Asian Handicap Away +1.00",
-        "offered_decimal_odds": 1.2755,
-        "cagey_no_loss_probability": 0.8229907195243051,
-        "ranking_no_loss_probability": 0.8229907195243051,
-        "ranking_profit_probability": 0.604423293932149,
+        "home_team": "Swansea City",
+        "away_team": "Charlton Athletic",
+        "market_to_bet": "Asian Handicap Home +0.00",
+        "offered_decimal_odds": 1.3021,
+        "cagey_no_loss_probability": 0.8099442418474355,
+        "ranking_no_loss_probability": 0.8099442418474355,
+        "ranking_profit_probability": 0.5638333742320941,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7710521178458413,
-        "gap_points": -5.1938601678463865,
-        "research_expected_return": -0.04172192882244047,
+        "research_no_loss_probability": 0.7789428657405125,
+        "gap_points": -3.1001376106922995,
+        "research_expected_return": -0.0493751840394501,
         "market_price": "fair",
         "new_master_labels": null
       },
@@ -3685,37 +4115,37 @@
         "new_master_tier": "safe",
         "kickoff_utc": "2027-01-01T15:00:00+00:00",
         "league": "Championship",
-        "home_team": "Norwich City",
-        "away_team": "Lincoln City",
-        "market_to_bet": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.3135,
-        "cagey_no_loss_probability": 0.8006250633171484,
-        "ranking_no_loss_probability": 0.8006250633171484,
-        "ranking_profit_probability": 0.5712571212596586,
+        "home_team": "Derby County",
+        "away_team": "Blackburn Rovers",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.2674,
+        "cagey_no_loss_probability": 0.8294318243316781,
+        "ranking_no_loss_probability": 0.8294318243316781,
+        "ranking_profit_probability": 0.608050480521046,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7956404793607975,
-        "gap_points": -0.498458395635093,
-        "research_expected_return": -0.012339182511400898,
-        "market_price": "below fair",
+        "research_no_loss_probability": 0.7710483671305055,
+        "gap_points": -5.838345720117255,
+        "research_expected_return": -0.046454198442397454,
+        "market_price": "fair",
         "new_master_labels": null
       },
       {
         "new_master_rank": 6.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
+        "kickoff_utc": "2027-01-01T17:30:00+00:00",
         "league": "Championship",
-        "home_team": "Watford",
-        "away_team": "Queens Park Rangers",
+        "home_team": "Burnley",
+        "away_team": "Sheffield United",
         "market_to_bet": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.3175,
-        "cagey_no_loss_probability": 0.797707969336001,
-        "ranking_no_loss_probability": 0.797707969336001,
-        "ranking_profit_probability": 0.590131926095023,
+        "offered_decimal_odds": 1.2833,
+        "cagey_no_loss_probability": 0.8074106409684478,
+        "ranking_no_loss_probability": 0.8074106409684478,
+        "ranking_profit_probability": 0.6045238151874917,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8293183523764878,
-        "gap_points": 3.16103830404868,
-        "research_expected_return": 0.085678909658441,
-        "market_price": "fair",
+        "research_no_loss_probability": 0.8097720068633179,
+        "gap_points": 0.23613658948700156,
+        "research_expected_return": 0.029022951715726025,
+        "market_price": "below fair",
         "new_master_labels": "both agree"
       },
       {
@@ -3726,90 +4156,71 @@
         "home_team": "Leeds United",
         "away_team": "Everton",
         "market_to_bet": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.3704,
-        "cagey_no_loss_probability": 0.793022579570997,
-        "ranking_no_loss_probability": 0.793022579570997,
-        "ranking_profit_probability": 0.5179791972596801,
+        "offered_decimal_odds": 1.3571,
+        "cagey_no_loss_probability": 0.7988667599764975,
+        "ranking_no_loss_probability": 0.7988667599764975,
+        "ranking_profit_probability": 0.5223413886588754,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7907993328082623,
-        "gap_points": -0.22232467627346653,
-        "research_expected_return": 0.0022003342260261682,
+        "research_no_loss_probability": 0.790800671589918,
+        "gap_points": -0.8066088386579517,
+        "research_expected_return": -0.004919959951172642,
         "market_price": "fair",
-        "new_master_labels": "both agree"
+        "new_master_labels": null
       },
       {
         "new_master_rank": 8.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Bristol City",
-        "away_team": "West Ham United",
+        "kickoff_utc": "2027-01-02T13:00:00+00:00",
+        "league": "La Liga",
+        "home_team": "Rayo Vallecano",
+        "away_team": "Atletico Madrid",
         "market_to_bet": "Asian Handicap Away +0.00",
-        "offered_decimal_odds": 1.2933,
-        "cagey_no_loss_probability": 0.8126085879105416,
-        "ranking_no_loss_probability": 0.8126085879105416,
-        "ranking_profit_probability": 0.5728166486145767,
+        "offered_decimal_odds": 1.2941,
+        "cagey_no_loss_probability": 0.8113998529262905,
+        "ranking_no_loss_probability": 0.8113998529262905,
+        "ranking_profit_probability": 0.5746063162005512,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.8215275113356952,
-        "gap_points": 0.8918923425153658,
-        "research_expected_return": 0.02239345997992312,
+        "research_no_loss_probability": 0.7973031871703603,
+        "gap_points": -1.409666575593016,
+        "research_expected_return": -0.021552373386114182,
         "market_price": "fair",
-        "new_master_labels": "both agree"
+        "new_master_labels": null
       },
       {
         "new_master_rank": 9.0,
         "new_master_tier": "safe",
         "kickoff_utc": "2027-01-01T15:00:00+00:00",
         "league": "Championship",
-        "home_team": "West Bromwich Albion",
-        "away_team": "Stoke City",
-        "market_to_bet": "Asian Handicap Away +1.25",
-        "offered_decimal_odds": 1.2747,
-        "cagey_no_loss_probability": 0.8123570794378218,
-        "ranking_no_loss_probability": 0.8123570794378218,
-        "ranking_profit_probability": 0.8123570794378218,
+        "home_team": "Wrexham",
+        "away_team": "Bolton Wanderers",
+        "market_to_bet": "Asian Handicap Away +1.00",
+        "offered_decimal_odds": 1.3226,
+        "cagey_no_loss_probability": 0.8044071909016135,
+        "ranking_no_loss_probability": 0.8044071909016135,
+        "ranking_profit_probability": 0.5755964835116794,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.739454766156653,
-        "gap_points": -7.290231328116881,
-        "research_expected_return": -0.06823638965777756,
+        "research_no_loss_probability": 0.7100382983517716,
+        "gap_points": -9.436889254984193,
+        "research_expected_return": -0.12256703569018063,
         "market_price": "fair",
         "new_master_labels": null
       },
       {
         "new_master_rank": 10.0,
         "new_master_tier": "safe",
-        "kickoff_utc": "2027-01-01T12:30:00+00:00",
-        "league": "Championship",
-        "home_team": "Millwall",
-        "away_team": "Wolverhampton Wanderers",
-        "market_to_bet": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.3788,
-        "cagey_no_loss_probability": 0.7775207740285249,
-        "ranking_no_loss_probability": 0.7775207740285249,
-        "ranking_profit_probability": 0.5491757973066407,
-        "probability_source": "cagey",
-        "research_no_loss_probability": 0.78375746908745,
-        "gap_points": 0.6236695058925101,
-        "research_expected_return": 0.0411471412678287,
-        "market_price": "fair",
-        "new_master_labels": "both agree"
-      },
-      {
-        "new_master_rank": 11.0,
-        "new_master_tier": "safe",
         "kickoff_utc": "2027-01-01T15:00:00+00:00",
         "league": "Championship",
-        "home_team": "Wrexham",
-        "away_team": "Bolton Wanderers",
-        "market_to_bet": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.4484,
-        "cagey_no_loss_probability": 0.7643780234990649,
-        "ranking_no_loss_probability": 0.7643780234990649,
-        "ranking_profit_probability": 0.48528269873019947,
+        "home_team": "West Bromwich Albion",
+        "away_team": "Stoke City",
+        "market_to_bet": "Asian Handicap Away +1.25",
+        "offered_decimal_odds": 1.2976,
+        "cagey_no_loss_probability": 0.8007715834486694,
+        "ranking_no_loss_probability": 0.8007715834486694,
+        "ranking_profit_probability": 0.8007715834486694,
         "probability_source": "cagey",
-        "research_no_loss_probability": 0.7490413885926721,
-        "gap_points": -1.533663490639281,
-        "research_expected_return": -0.022513975745715842,
+        "research_no_loss_probability": 0.7394602512434806,
+        "gap_points": -6.131133220518881,
+        "research_expected_return": -0.0536691034376815,
         "market_price": "fair",
         "new_master_labels": null
       }
@@ -3824,28 +4235,28 @@
       "version": "master-research-fill-market-no-loss-v1",
       "min_market_no_loss": 0.75,
       "rule": "The research list may fill a master slot only when the market no-loss on that same line (the cagey tier's where it has a view, otherwise Pinnacle's margin-free: the figure the master ranks by) is at least the floor; otherwise the slot stays empty. Cagey-tier picks are unchanged.",
-      "refused_offers": 3,
-      "research_fills": 1
+      "refused_offers": 4,
+      "research_fills": 0
     },
     "home_preference": {
       "version": "master-home-preference-v1",
       "max_no_loss_behind": 0.02,
       "rule": "A home-side Asian handicap pick (any line, plus or minus) goes ahead of an away-side pick when it passes every existing check and its market no-loss (the figure the master ranks by) is at most 2 points below the away pick's, both for each match's choice of offer and for the ranking of the matches; otherwise the safer pick keeps its place, and away picks fill every place home picks do not take. Fill steps 2 and 3 are unchanged.",
-      "home_picks": 8,
-      "away_picks": 3,
-      "picks_by_preference": 1
+      "home_picks": 6,
+      "away_picks": 4,
+      "picks_by_preference": 0
     },
     "research_gap": {
       "version": "master-research-gap-skip-v1",
       "min_points_above_cagey": 4.0,
       "rule": "A nomination from either list is withdrawn before the master is chosen when the research view rates its line at least 4 points safer than the cagey tier while the cagey tier rates it safer than Pinnacle's margin-free price; an offer without all three figures is kept.",
-      "refused_offers": 1
+      "refused_offers": 3
     },
     "fill_floor": {
       "version": "master-fill-floor-v1",
       "min_market_no_loss": 0.75,
       "rule": "No place is filled with a pick whose market no-loss (the figure the master ranks by) is below 0.75: a list short of safe picks stays short.",
-      "matches_below_the_floor": 1
+      "matches_below_the_floor": 2
     },
     "rule": "master-new-fill-rule-v4",
     "odds_window": {
@@ -3855,36 +4266,36 @@
     },
     "heads_up": {
       "version": "master-heads-up-v1",
-      "picks": 11,
+      "picks": 10,
       "by_verdict": {
-        "RED FLAG": 0,
-        "GREEN": 4,
-        "MIXED": 7,
+        "RED FLAG": 1,
+        "GREEN": 1,
+        "MIXED": 8,
         "No flags": 0
       },
       "against": {
-        "congestion": 0,
+        "congestion": 1,
         "rest": 0,
-        "price": 1,
+        "price": 2,
         "stakes": 1,
-        "research": 1,
-        "absences": 3
+        "research": 2,
+        "absences": 2
       },
       "for": {
         "congestion": 0,
         "rest": 0,
-        "price": 2,
+        "price": 4,
         "stakes": 0,
         "research": 0,
-        "absences": 2
+        "absences": 3
       },
       "note": "An alert to check a pick, not a verdict: no pick, rank, tier or label depends on it.",
       "absences": {
         "version": "master-heads-up-absences-v1",
         "by_direction": {
-          "against": 3,
-          "for": 2,
-          "none": 6,
+          "against": 2,
+          "for": 3,
+          "none": 5,
           "not captured": 0,
           "not mapped": 0,
           "unavailable": 0,
@@ -3894,25 +4305,25 @@
       "fotmob": {
         "version": "master-heads-up-fotmob-v1",
         "against": {
-          "xi_value": 0,
+          "xi_value": 1,
           "squad_gap": 0,
           "travel": 0,
-          "xg_form": 1,
-          "second_half": 0,
+          "xg_form": 2,
+          "second_half": 2,
           "referee": 0,
-          "dominance": 2
+          "dominance": 1
         },
         "for": {
           "xi_value": 3,
           "squad_gap": 0,
           "travel": 0,
-          "xg_form": 2,
-          "second_half": 5,
+          "xg_form": 0,
+          "second_half": 4,
           "referee": 0,
-          "dominance": 0
+          "dominance": 1
         },
         "by_status": {
-          "computed": 11,
+          "computed": 10,
           "stale": 0,
           "not mapped": 0,
           "unavailable": 0,
@@ -3923,210 +4334,29 @@
   },
   "lucky_picks": {
     "version": "lucky-picks-v13",
-    "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
+    "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-31T13:32:47.202744+00:00",
+      "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
       "status": "open",
       "start_utc": "2026-12-31T13:32:47.202744+00:00",
       "locks_utc": "2027-01-01T12:10:00+00:00",
       "finished_utc": null
     },
-    "status": "open",
+    "status": "locked",
+    "set": {
+      "start_utc": "2026-12-31T13:32:47.202744+00:00",
+      "seed_date_eat": "2026-12-31",
+      "master_version": "master-asian-handicap-only-v1-live-v20",
+      "seed": "190aabbfb57a37eb16d0ee5704c9377e3f6cf13462827c8273dfff6b629dd5dc",
+      "first_kickoff_utc": "2027-01-01T12:30:00+00:00",
+      "locks_utc": "2027-01-01T12:10:00+00:00",
+      "ends_utc": "2027-01-01T22:15:00+00:00"
+    },
     "drawn_utc": "2027-01-01T10:50:48.521380+00:00",
     "flags": {},
-    "changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
-    "changes": [
-      {
-        "out": null,
-        "in": "Bristol City v West Ham United, Away +0.00",
-        "in_key": "2027-01-01T15:00:00.000000Z|Championship|Bristol City|West Ham United|Asian Handicap Away +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Leeds United v Everton, Home +0.00",
-        "in_key": "2027-01-01T20:00:00.000000Z|Premier League|Leeds United|Everton|Asian Handicap Home +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Watford v Queens Park Rangers, Home +1.00",
-        "in_key": "2027-01-01T15:00:00.000000Z|Championship|Watford|Queens Park Rangers|Asian Handicap Home +1.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Burnley v Sheffield United, Home +1.00",
-        "in_key": "2027-01-01T17:30:00.000000Z|Championship|Burnley|Sheffield United|Asian Handicap Home +1.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Derby County v Blackburn Rovers, Away +1.00",
-        "in_key": "2027-01-01T15:00:00.000000Z|Championship|Derby County|Blackburn Rovers|Asian Handicap Away +1.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "West Bromwich Albion v Stoke City, Away +1.25",
-        "in_key": "2027-01-01T15:00:00.000000Z|Championship|West Bromwich Albion|Stoke City|Asian Handicap Away +1.25",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Norwich City v Lincoln City, Home +0.00",
-        "in_key": "2027-01-01T15:00:00.000000Z|Championship|Norwich City|Lincoln City|Asian Handicap Home +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Swansea City v Charlton Athletic, Home +0.00",
-        "in_key": "2027-01-01T15:00:00.000000Z|Championship|Swansea City|Charlton Athletic|Asian Handicap Home +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      }
-    ],
-    "candidates": [
-      {
-        "kickoff_utc": "2027-01-01T17:30:00+00:00",
-        "league": "Championship",
-        "home_team": "Burnley",
-        "away_team": "Sheffield United",
-        "market": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.3145,
-        "lucky_score": 0.803527924,
-        "lucky_draw_group": "Research-backed",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Watford",
-        "away_team": "Queens Park Rangers",
-        "market": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.3175,
-        "lucky_score": 0.797707969,
-        "lucky_draw_group": "Research-backed",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T20:00:00+00:00",
-        "league": "Premier League",
-        "home_team": "Leeds United",
-        "away_team": "Everton",
-        "market": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.3704,
-        "lucky_score": 0.79302258,
-        "lucky_draw_group": "Research-backed",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Bristol City",
-        "away_team": "West Ham United",
-        "market": "Asian Handicap Away +0.00",
-        "offered_decimal_odds": 1.2933,
-        "lucky_score": 0.812608588,
-        "lucky_draw_group": "Research-backed",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T12:30:00+00:00",
-        "league": "Championship",
-        "home_team": "Millwall",
-        "away_team": "Wolverhampton Wanderers",
-        "market": "Asian Handicap Home +1.00",
-        "offered_decimal_odds": 1.3788,
-        "lucky_score": 0.777520774,
-        "lucky_draw_group": "Research-backed",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Derby County",
-        "away_team": "Blackburn Rovers",
-        "market": "Asian Handicap Away +1.00",
-        "offered_decimal_odds": 1.2755,
-        "lucky_score": 0.82299072,
-        "lucky_draw_group": "Tier 1 plus",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "West Bromwich Albion",
-        "away_team": "Stoke City",
-        "market": "Asian Handicap Away +1.25",
-        "offered_decimal_odds": 1.2747,
-        "lucky_score": 0.812357079,
-        "lucky_draw_group": "Tier 2 plus",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Norwich City",
-        "away_team": "Lincoln City",
-        "market": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.3135,
-        "lucky_score": 0.800625063,
-        "lucky_draw_group": "Tier 1 other",
-        "heads_up_weight": 2.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Swansea City",
-        "away_team": "Charlton Athletic",
-        "market": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.2364,
-        "lucky_score": 0.836882275,
-        "lucky_draw_group": "Tier 2 other",
-        "heads_up_weight": 2.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Birmingham City",
-        "away_team": "Portsmouth",
-        "market": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.2899,
-        "lucky_score": 0.817770863,
-        "lucky_draw_group": "Tier 2 other",
-        "heads_up_weight": 2.0,
-        "from": "master"
-      },
-      {
-        "kickoff_utc": "2027-01-01T15:00:00+00:00",
-        "league": "Championship",
-        "home_team": "Wrexham",
-        "away_team": "Bolton Wanderers",
-        "market": "Asian Handicap Home +0.00",
-        "offered_decimal_odds": 1.4484,
-        "lucky_score": 0.764378023,
-        "lucky_draw_group": "Tier 3 other",
-        "heads_up_weight": 1.0,
-        "from": "master"
-      }
-    ],
+    "changed_since_utc": null,
+    "changes": [],
+    "candidates": [],
     "matches": [
       {
         "league": "Championship",
@@ -4195,15 +4425,6 @@
         "away_team": "Bolton Wanderers"
       }
     ],
-    "set": {
-      "start_utc": "2026-12-31T13:32:47.202744+00:00",
-      "seed_date_eat": "2026-12-31",
-      "master_version": "master-asian-handicap-only-v1-live-v20",
-      "seed": "190aabbfb57a37eb16d0ee5704c9377e3f6cf13462827c8273dfff6b629dd5dc",
-      "first_kickoff_utc": "2027-01-01T12:30:00+00:00",
-      "locks_utc": "2027-01-01T12:10:00+00:00",
-      "ends_utc": "2027-01-01T22:15:00+00:00"
-    },
     "picks": [
       {
         "new_master_rank": 8.0,
@@ -4369,10 +4590,10 @@
         "lucky_bet": 2,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -4540,10 +4761,10 @@
         "lucky_bet": 3,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -4711,10 +4932,10 @@
         "lucky_bet": 3,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -4882,10 +5103,10 @@
         "lucky_bet": 2,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -5053,10 +5274,10 @@
         "lucky_bet": 1,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "In since the set's first draw (31 Dec 13:32 UTC)",
         "lucky_flag": null
       },
@@ -5224,10 +5445,10 @@
         "lucky_bet": 1,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -5395,10 +5616,10 @@
         "lucky_bet": 3,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -5566,10 +5787,10 @@
         "lucky_bet": 1,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       },
@@ -5737,10 +5958,10 @@
         "lucky_bet": 2,
         "lucky_bet_legs": 3,
         "lucky_set_start_utc": "2026-12-31T13:32:47.202744+00:00",
-        "lucky_set_status": "open",
+        "lucky_set_status": "locked",
         "lucky_set_locks_utc": "2027-01-01T12:10:00+00:00",
         "lucky_set_ends_utc": "2027-01-01T22:15:00+00:00",
-        "lucky_changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+        "lucky_changed_since_utc": null,
         "lucky_change": "Fills an empty place: a new match entered the window (01 Jan 10:50 UTC)",
         "lucky_flag": null
       }
@@ -5796,7 +6017,7 @@
           "2027-01-01": 1
         },
         "served": {
-          "event_odds": 13,
+          "event_odds": 15,
           "events": 6,
           "odds": 6
         },
@@ -5804,7 +6025,7 @@
           "empty": 5
         },
         "daily_allowance": 100,
-        "requests_today": 8,
+        "requests_today": 13,
         "blocked_until_utc": null
       },
       "pinnodds": {
@@ -5817,7 +6038,7 @@
           "empty": 5
         },
         "daily_allowance": 100,
-        "requests_today": 8,
+        "requests_today": 12,
         "blocked_until_utc": null
       },
       "the-odds-api": {
@@ -5833,7 +6054,7 @@
     },
     "switches": [
       {
-        "at_utc": "2027-01-01T10:49:02Z",
+        "at_utc": "2027-01-01T13:59:35Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -5844,7 +6065,7 @@
         "league": "Bundesliga"
       },
       {
-        "at_utc": "2027-01-01T10:49:08Z",
+        "at_utc": "2027-01-01T13:59:40Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -5852,7 +6073,7 @@
         "league": "SerieA"
       },
       {
-        "at_utc": "2027-01-01T10:49:19Z",
+        "at_utc": "2027-01-01T13:59:52Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -5863,7 +6084,7 @@
         "league": "UCL"
       },
       {
-        "at_utc": "2027-01-01T10:49:26Z",
+        "at_utc": "2027-01-01T13:59:59Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -5871,7 +6092,7 @@
         "league": "PrimeiraLiga"
       },
       {
-        "at_utc": "2027-01-01T10:49:29Z",
+        "at_utc": "2027-01-01T14:00:03Z",
         "from": "pinnapi",
         "to": "the-odds-api",
         "reasons": {
@@ -5882,7 +6103,7 @@
         "league": "SuperLig"
       },
       {
-        "at_utc": "2027-01-01T10:49:33Z",
+        "at_utc": "2027-01-01T14:00:07Z",
         "from": "the-odds-api",
         "to": "pinnapi",
         "reasons": {},
@@ -5891,7 +6112,7 @@
       }
     ],
     "first_served": {
-      "at_utc": "2027-01-01T10:48:47Z",
+      "at_utc": "2027-01-01T13:59:19Z",
       "provider": "pinnapi",
       "reasons": {},
       "request": "events",
