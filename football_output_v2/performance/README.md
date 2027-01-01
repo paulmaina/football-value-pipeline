@@ -1,6 +1,6 @@
 # Master and Lucky_Picks
 
-Updated Fri 01 Jan 2027 17:38 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W53.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
+Updated Fri 01 Jan 2027 18:59 EAT. Nothing switches by itself: you decide. More: [this week](weekly/2026-W53.md) · [full report](full_report.md) · [every trigger](full_report.md#every-trigger-and-review) · [workbook](../readable/football_performance_report.xlsx)
 
 ## Lost against predicted
 
@@ -29,4 +29,4 @@ Nothing.
 |---|---|---|---|---|
 | 26 Dec 2026 to 1 Jan 2027 | Look out for | Only the Premier League, Championship and Primeira Liga play, so some Lucky sets are short | Nothing: short sets are normal this week. | Today |
 | about 5 Jan 2027 | Look out for | Lost picks, Lucky_Picks: next check (33 of 50 graded picks) | Nothing: the reports judge it. If it fires: stop betting or halve your stakes, then follow the steps at the top of the weekly report. | This week |
-| about 7 Jan 2027 | Look out for | Prices taken, value list: next check (543 of 600 picks with a closing price) | Nothing: the reports judge it. If it fires: check how old the quotes are and how long before kickoff you bet; nothing to switch. | This week |
+| about 8 Jan 2027 | Look out for | Prices taken, value list: next check (543 of 600 picks with a closing price) | Nothing: the reports judge it. If it fires: check how old the quotes are and how long before kickoff you bet; nothing to switch. | This week |
