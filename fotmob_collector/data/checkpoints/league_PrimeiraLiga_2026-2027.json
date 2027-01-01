@@ -1,7 +1,7 @@
 {
   "run_id": "league_PrimeiraLiga_2026-2027",
   "created_at_utc": "2026-12-01T10:45:23Z",
-  "updated_at_utc": "2026-12-30T10:01:03Z",
+  "updated_at_utc": "2027-01-01T10:45:36Z",
   "completed_ids": [
     "5887639",
     "5887654",
@@ -115,7 +115,7 @@
   "fotmob_league_id": 61,
   "league_name": "Liga Portugal",
   "season": "2026/2027",
-  "list_fetched_at_utc": "2026-12-30T10:01:03Z",
+  "list_fetched_at_utc": "2027-01-01T10:45:36Z",
   "list_source_url": "https://www.fotmob.com/leagues/61/fixtures/liga-portugal",
   "season_param": null,
   "fixture_list": [
@@ -1943,8 +1943,8 @@
       "fixture_id": "5887718",
       "url": "https://www.fotmob.com/match/5887718",
       "kickoff_utc": "2026-12-30T20:15:00Z",
-      "status": null,
-      "finished": false,
+      "status": "FT",
+      "finished": true,
       "cancelled": false,
       "postponed": false,
       "awarded": false,
@@ -2228,7 +2228,7 @@
     {
       "fixture_id": "5887744",
       "url": "https://www.fotmob.com/match/5887744",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
+      "kickoff_utc": "2027-01-23T15:30:00Z",
       "status": null,
       "finished": false,
       "cancelled": false,
@@ -2239,35 +2239,9 @@
       "round": "19"
     },
     {
-      "fixture_id": "5887745",
-      "url": "https://www.fotmob.com/match/5887745",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
-      "status": null,
-      "finished": false,
-      "cancelled": false,
-      "postponed": false,
-      "awarded": false,
-      "home_team": "Estrela da Amadora",
-      "away_team": "Alverca",
-      "round": "19"
-    },
-    {
-      "fixture_id": "5887746",
-      "url": "https://www.fotmob.com/match/5887746",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
-      "status": null,
-      "finished": false,
-      "cancelled": false,
-      "postponed": false,
-      "awarded": false,
-      "home_team": "Moreirense",
-      "away_team": "Arouca",
-      "round": "19"
-    },
-    {
       "fixture_id": "5887747",
       "url": "https://www.fotmob.com/match/5887747",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
+      "kickoff_utc": "2027-01-23T18:00:00Z",
       "status": null,
       "finished": false,
       "cancelled": false,
@@ -2278,22 +2252,35 @@
       "round": "19"
     },
     {
-      "fixture_id": "5887748",
-      "url": "https://www.fotmob.com/match/5887748",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
+      "fixture_id": "5887751",
+      "url": "https://www.fotmob.com/match/5887751",
+      "kickoff_utc": "2027-01-23T20:30:00Z",
       "status": null,
       "finished": false,
       "cancelled": false,
       "postponed": false,
       "awarded": false,
-      "home_team": "Benfica",
-      "away_team": "Casa Pia AC",
+      "home_team": "FC Porto",
+      "away_team": "Rio Ave",
+      "round": "19"
+    },
+    {
+      "fixture_id": "5887746",
+      "url": "https://www.fotmob.com/match/5887746",
+      "kickoff_utc": "2027-01-24T15:30:00Z",
+      "status": null,
+      "finished": false,
+      "cancelled": false,
+      "postponed": false,
+      "awarded": false,
+      "home_team": "Moreirense",
+      "away_team": "Arouca",
       "round": "19"
     },
     {
       "fixture_id": "5887749",
       "url": "https://www.fotmob.com/match/5887749",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
+      "kickoff_utc": "2027-01-24T15:30:00Z",
       "status": null,
       "finished": false,
       "cancelled": false,
@@ -2306,7 +2293,7 @@
     {
       "fixture_id": "5887750",
       "url": "https://www.fotmob.com/match/5887750",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
+      "kickoff_utc": "2027-01-24T15:30:00Z",
       "status": null,
       "finished": false,
       "cancelled": false,
@@ -2317,22 +2304,9 @@
       "round": "19"
     },
     {
-      "fixture_id": "5887751",
-      "url": "https://www.fotmob.com/match/5887751",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
-      "status": null,
-      "finished": false,
-      "cancelled": false,
-      "postponed": false,
-      "awarded": false,
-      "home_team": "FC Porto",
-      "away_team": "Rio Ave",
-      "round": "19"
-    },
-    {
       "fixture_id": "5887752",
       "url": "https://www.fotmob.com/match/5887752",
-      "kickoff_utc": "2027-01-24T17:00:00Z",
+      "kickoff_utc": "2027-01-24T18:00:00Z",
       "status": null,
       "finished": false,
       "cancelled": false,
@@ -2340,6 +2314,32 @@
       "awarded": false,
       "home_team": "Vitória de Guimarães",
       "away_team": "Sporting CP",
+      "round": "19"
+    },
+    {
+      "fixture_id": "5887745",
+      "url": "https://www.fotmob.com/match/5887745",
+      "kickoff_utc": "2027-01-24T20:30:00Z",
+      "status": null,
+      "finished": false,
+      "cancelled": false,
+      "postponed": false,
+      "awarded": false,
+      "home_team": "Estrela da Amadora",
+      "away_team": "Alverca",
+      "round": "19"
+    },
+    {
+      "fixture_id": "5887748",
+      "url": "https://www.fotmob.com/match/5887748",
+      "kickoff_utc": "2027-01-25T20:15:00Z",
+      "status": null,
+      "finished": false,
+      "cancelled": false,
+      "postponed": false,
+      "awarded": false,
+      "home_team": "Benfica",
+      "away_team": "Casa Pia AC",
       "round": "19"
     },
     {
