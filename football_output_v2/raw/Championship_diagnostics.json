@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "f7a2a60d3070d2c0179fd69d4fbff56e6a0d7a432e6e51e37df090f148fef60e",
-  "training_as_of_utc": "2027-01-01T10:49:30.491577+00:00",
+  "training_as_of_utc": "2027-01-01T14:00:04.267415+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 0,
     "bbs_added_results": 0,
@@ -79,10 +79,10 @@
   },
   "training_end": "2026-12-29",
   "fit_success": true,
-  "objective": 2831.252613638174,
-  "base": 0.12766537610173515,
-  "home_adv": 0.2135985511481989,
-  "rho": -0.019200311528697795,
+  "objective": 2830.7116706902857,
+  "base": 0.12773066647250356,
+  "home_adv": 0.213616229672862,
+  "rho": -0.01921196942217001,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -110,34 +110,15 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 12,
+  "live_odds_matched": 11,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 1,
+  "additional_event_odds_calls_used_before_this_league": 4,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
-  "over_1_5_in_window_quote_fixtures": 11,
+  "over_1_5_in_window_quote_fixtures": 10,
   "additional_odds_coverage_mode": "all",
   "additional_odds_coverage": [
-    {
-      "fixture_id": "1642564824",
-      "event_id": "1642564824",
-      "home_team": "Millwall",
-      "away_team": "Wolverhampton Wanderers",
-      "kickoff_utc": "2027-01-01T12:30:00+00:00",
-      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
-      "home_draw_quote": false,
-      "draw_away_quote": false,
-      "home_away_quote": false,
-      "asian_handicap_quotes": 18,
-      "asian_handicap_bookmakers": [
-        "Pinnacle"
-      ],
-      "asian_handicap_status": "QUOTES_AVAILABLE",
-      "dc_bookmakers": 0,
-      "over_1_5_quote": true,
-      "over_1_5_bookmakers": 1
-    },
     {
       "fixture_id": "1642564732",
       "event_id": "1642564732",
@@ -348,20 +329,20 @@
       "over_1_5_bookmakers": 1
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 12,
+  "additional_odds_in_window_linked_fixtures": 11,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 12,
+  "additional_event_odds_calls_this_league": 11,
   "totals_anchor_fixtures": {
-    "ANCHORED_MAIN": 6,
-    "ANCHORED_ALTERNATE": 6
+    "ANCHORED_MAIN": 4,
+    "ANCHORED_ALTERNATE": 7
   },
-  "shot_features_applied_fixtures": 12,
+  "shot_features_applied_fixtures": 11,
   "goal_rate_features_used": {
-    "shot_features": 12
+    "shot_features": 11
   },
   "legacy_comparison_status": {
-    "None": 12
+    "None": 11
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

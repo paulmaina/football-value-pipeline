@@ -1,16 +1,16 @@
 {
   "version": "lucky-picks-v13",
   "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
-  "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
+  "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "190aabbfb57a37eb16d0ee5704c9377e3f6cf13462827c8273dfff6b629dd5dc",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
   "picks_wanted": {
     "asian_handicap": 9
   },
-  "master_picks": 11,
+  "master_picks": 10,
   "master_picks_by_group": {
-    "asian_handicap": 11,
+    "asian_handicap": 10,
     "other": 0
   },
   "drawn": 9,
@@ -253,104 +253,16 @@
       "bet_legs": 3
     }
   ],
-  "tiers": {
-    "min_research_no_loss": 0.7,
-    "max_points_below_cagey": 8,
-    "max_weight_ratio": 3,
-    "min_outside_market_no_loss": 0.75,
-    "master": {
-      "both agree": 7,
-      "cagey-backed": 3,
-      "research fill": 1
-    },
-    "outside_the_master": {
-      "both agree": 0,
-      "cagey-backed": 0,
-      "research fill": 0
-    },
-    "drawn": {
-      "both agree": 7,
-      "cagey-backed": 2,
-      "research fill": 0
-    },
-    "drawn_outside_the_master": 0,
-    "draw_groups": {
-      "master": {
-        "Research-backed": 5,
-        "Tier 1 plus": 1,
-        "Tier 2 plus": 1,
-        "Tier 1 other": 1,
-        "Tier 2 other": 2,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 1,
-        "Fill": 0
-      },
-      "outside_the_master": {
-        "Research-backed": 0,
-        "Tier 1 plus": 0,
-        "Tier 2 plus": 0,
-        "Tier 1 other": 0,
-        "Tier 2 other": 0,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0,
-        "Fill": 0
-      },
-      "drawn": {
-        "Research-backed": 5,
-        "Tier 1 plus": 1,
-        "Tier 2 plus": 1,
-        "Tier 1 other": 1,
-        "Tier 2 other": 1,
-        "Tier 3 plus": 0,
-        "Tier 3 other": 0,
-        "Fill": 0
-      }
-    },
-    "line_groups": {
-      "master": {
-        "plus": 5,
-        "other": 6
-      },
-      "outside_the_master": {
-        "plus": 0,
-        "other": 0
-      },
-      "drawn": {
-        "plus": 5,
-        "other": 4
-      }
-    },
-    "bets": [
-      {
-        "bet": 1,
-        "legs": 3
-      },
-      {
-        "bet": 2,
-        "legs": 3
-      },
-      {
-        "bet": 3,
-        "legs": 3
-      }
-    ],
-    "qualifying_picks": 11,
-    "short": false,
-    "short_reason": null
-  },
   "lucky_set": {
-    "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
+    "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
     "previous": {
-      "generated_at_utc": "2026-12-31T13:32:47.202744+00:00",
+      "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
       "status": "open",
       "start_utc": "2026-12-31T13:32:47.202744+00:00",
       "locks_utc": "2027-01-01T12:10:00+00:00",
       "finished_utc": null
     },
-    "status": "open",
-    "drawn_utc": "2027-01-01T10:50:48.521380+00:00",
-    "flags": {},
-    "changed_since_utc": "2026-12-31T13:32:47.202744+00:00",
+    "status": "locked",
     "set": {
       "start_utc": "2026-12-31T13:32:47.202744+00:00",
       "seed_date_eat": "2026-12-31",
@@ -360,55 +272,9 @@
       "locks_utc": "2027-01-01T12:10:00+00:00",
       "ends_utc": "2027-01-01T22:15:00+00:00"
     },
-    "changes": [
-      {
-        "out": null,
-        "in": "Bristol City v West Ham United, Away +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Leeds United v Everton, Home +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Watford v Queens Park Rangers, Home +1.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Burnley v Sheffield United, Home +1.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Derby County v Blackburn Rovers, Away +1.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "West Bromwich Albion v Stoke City, Away +1.25",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Norwich City v Lincoln City, Home +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      },
-      {
-        "out": null,
-        "in": "Swansea City v Charlton Athletic, Home +0.00",
-        "reason": "new match in the window",
-        "text": "Fills an empty place: a new match entered the window"
-      }
-    ]
+    "drawn_utc": "2027-01-01T10:50:48.521380+00:00",
+    "flags": {},
+    "changed_since_utc": null,
+    "changes": []
   }
 }

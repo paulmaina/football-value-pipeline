@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "b4d6a990ab99110ddc74556cb1bda5d2de48f34e75e2c720168e411aac73ba24",
-  "training_as_of_utc": "2027-01-01T10:48:42.874330+00:00",
+  "training_as_of_utc": "2027-01-01T13:59:14.902111+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 180,
     "bbs_added_results": 0,
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-30",
   "fit_success": true,
-  "objective": 1986.8748691829753,
-  "base": 0.22677536475565496,
-  "home_adv": 0.16710451587460529,
-  "rho": -0.0917295046047568,
+  "objective": 1986.4953273344015,
+  "base": 0.22676625501569334,
+  "home_adv": 0.16712487814670798,
+  "rho": -0.09171182470186001,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -159,10 +159,16 @@
       "home_team": "Brighton",
       "away_team": "Manchester United",
       "kickoff_utc": "2027-01-02T12:30:00+00:00",
-      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "status": "RESPONSE_WITHOUT_VALID_DC_QUOTES",
       "home_draw_quote": false,
       "draw_away_quote": false,
       "home_away_quote": false,
+      "asian_handicap_quotes": 18,
+      "asian_handicap_bookmakers": [
+        "Pinnacle"
+      ],
+      "asian_handicap_status": "QUOTES_AVAILABLE",
+      "dc_bookmakers": 0,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
     },
@@ -271,13 +277,13 @@
       "over_1_5_bookmakers": 0
     }
   ],
-  "additional_odds_in_window_linked_fixtures": 1,
+  "additional_odds_in_window_linked_fixtures": 2,
   "additional_odds_unrequested_linked_fixtures": 0,
   "additional_event_odds_hard_cap_applies": false,
-  "additional_event_odds_calls_this_league": 1,
+  "additional_event_odds_calls_this_league": 2,
   "totals_anchor_fixtures": {
-    "ANCHORED_ALTERNATE": 1,
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 8,
+    "ANCHORED_ALTERNATE": 2,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 7,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
