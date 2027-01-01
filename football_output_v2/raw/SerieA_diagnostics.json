@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "8d573f70d28efa76337540e1c1ed4907552e882fc7bacfc0efca4283df4189b0",
-  "training_as_of_utc": "2026-12-31T13:31:47.340251+00:00",
+  "training_as_of_utc": "2027-01-01T10:49:05.519413+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 160,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-31",
+    "cutoff_date": "2027-01-01",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 2059,
-    "tune_start_date": "2026-01-01",
-    "audit_start_date": "2026-07-02",
+    "tune_start_date": "2026-01-02",
+    "audit_start_date": "2026-07-03",
     "training_shot_matches": 1686,
     "tuning_matches": 214,
     "audit_matches": 159,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.2,
-    "audit_baseline_poisson_score": 0.7851667942431675,
-    "audit_candidate_poisson_score": 0.7868447823459555,
-    "audit_gain": -0.001677988102787964,
-    "audit_gain_lower95": -0.005862656389495971,
+    "audit_baseline_poisson_score": 0.7851581201067086,
+    "audit_candidate_poisson_score": 0.7868388532952774,
+    "audit_gain": -0.0016807331885687615,
+    "audit_gain_lower95": -0.0058667263847903385,
     "audit_baseline_briers": [
-      0.5491507440101542,
-      0.1544499988297712,
-      0.20678533831020723,
-      0.23909347882716173
+      0.5491457143187154,
+      0.1544491825945044,
+      0.20678297126636416,
+      0.23909219160030895
     ],
     "audit_candidate_briers": [
-      0.5524969052951496,
-      0.15336001223379375,
-      0.20776061848564484,
-      0.23996201531859707
+      0.5524935067391797,
+      0.15335932112241543,
+      0.20775892929510223,
+      0.23996096633057803
     ],
     "audit_brier_order": [
       "1x2",
@@ -94,10 +94,10 @@
   },
   "training_end": "2026-12-20",
   "fit_success": true,
-  "objective": 1853.0653508272585,
-  "base": 0.14913371642717868,
-  "home_adv": 0.12675985613841764,
-  "rho": -0.007009933826581828,
+  "objective": 1850.693709423972,
+  "base": 0.14915219827744355,
+  "home_adv": 0.12669264551863277,
+  "rho": -0.006995227447966532,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -115,7 +115,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-20",
-    "days_since_latest_result": 11,
+    "days_since_latest_result": 12,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -125,10 +125,10 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 6,
+  "live_odds_matched": 10,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 0,
+  "additional_event_odds_calls_used_before_this_league": 1,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -211,6 +211,58 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642177806",
+      "event_id": "1642177806",
+      "home_team": "Como",
+      "away_team": "Lecce",
+      "kickoff_utc": "2027-01-03T14:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642177808",
+      "event_id": "1642177808",
+      "home_team": "Udinese",
+      "away_team": "Atalanta BC",
+      "kickoff_utc": "2027-01-03T14:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642180851",
+      "event_id": "1642180851",
+      "home_team": "Parma",
+      "away_team": "Napoli",
+      "kickoff_utc": "2027-01-03T17:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1642180849",
+      "event_id": "1642180849",
+      "home_team": "Bologna",
+      "away_team": "Juventus",
+      "kickoff_utc": "2027-01-03T19:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -218,15 +270,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 5,
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 9,
     "ANCHORED_MAIN": 1
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 6
+    "none": 10
   },
   "legacy_comparison_status": {
-    "None": 6
+    "None": 10
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }

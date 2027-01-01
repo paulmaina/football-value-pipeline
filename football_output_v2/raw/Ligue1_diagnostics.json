@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2e63a2fc7e42a786cc27105c73babfcb34fa43fed50abd83ded0a847a5f2c57f",
-  "training_as_of_utc": "2026-12-31T13:31:51.779900+00:00",
+  "training_as_of_utc": "2027-01-01T10:49:12.436314+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 126,
     "bbs_added_results": 0,
@@ -34,7 +34,7 @@
   "shot_features_model": {
     "version": "football-data-lagged-shot-strength-v1",
     "status": "BASELINE_RETAINED_AUDIT_NOT_IMPROVED",
-    "cutoff_date": "2026-12-31",
+    "cutoff_date": "2027-01-01",
     "selected_weight": 0.0,
     "feature_source": "football-data.co.uk HST/AST (+HS/AS candidate)",
     "lag_rule": "matches dated strictly before the origin date",
@@ -55,8 +55,8 @@
       "max_goal_rate_ratio": 1.25
     },
     "shot_matches": 1804,
-    "tune_start_date": "2026-01-01",
-    "audit_start_date": "2026-07-02",
+    "tune_start_date": "2026-01-02",
+    "audit_start_date": "2026-07-03",
     "training_shot_matches": 1516,
     "tuning_matches": 162,
     "audit_matches": 121,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8617783946669236,
-    "audit_candidate_poisson_score": 0.8563292185384885,
-    "audit_gain": 0.005449176128435096,
-    "audit_gain_lower95": -0.0006324701296052216,
+    "audit_baseline_poisson_score": 0.8617792105886363,
+    "audit_candidate_poisson_score": 0.8563309812349126,
+    "audit_gain": 0.005448229353723688,
+    "audit_gain_lower95": -0.0006312598311941892,
     "audit_baseline_briers": [
-      0.5869686024119295,
-      0.16829541959835378,
-      0.21734419315866563,
-      0.24406804988472813
+      0.586965311914701,
+      0.16829941767068543,
+      0.21734123996122937,
+      0.24406552825008343
     ],
     "audit_candidate_briers": [
-      0.5844960877329886,
-      0.16696001257770277,
-      0.21510647351253948,
-      0.24249998266225464
+      0.584495004582478,
+      0.16696283049869434,
+      0.2151043866695518,
+      0.24249836153097895
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1595.4626141721053,
-  "base": 0.19721195227220295,
-  "home_adv": 0.1898306600885207,
-  "rho": -0.029194126291350916,
+  "objective": 1593.420555123594,
+  "base": 0.19722007440441514,
+  "home_adv": 0.18979881486497893,
+  "rho": -0.02920666988638944,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -114,7 +114,7 @@
   },
   "training_data_health": {
     "training_end": "2026-12-13",
-    "days_since_latest_result": 18,
+    "days_since_latest_result": 19,
     "status": "RESULT_DATE_ONLY_NOT_COMPLETENESS_VERIFIED"
   },
   "training_source": "Football-Data.co.uk",
@@ -124,10 +124,10 @@
   ],
   "the_odds_api_enabled": true,
   "odds_regions": "eu",
-  "live_odds_matched": 5,
+  "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 0,
+  "additional_event_odds_calls_used_before_this_league": 1,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
@@ -197,6 +197,58 @@
       "home_away_quote": false,
       "over_1_5_quote": false,
       "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641849762",
+      "event_id": "1641849762",
+      "home_team": "Le Mans",
+      "away_team": "Lyon",
+      "kickoff_utc": "2027-01-03T14:00:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641849765",
+      "event_id": "1641849765",
+      "home_team": "Lille",
+      "away_team": "Strasbourg",
+      "kickoff_utc": "2027-01-03T16:15:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641846084",
+      "event_id": "1641846084",
+      "home_team": "Paris FC",
+      "away_team": "Le Havre",
+      "kickoff_utc": "2027-01-03T16:15:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
+    },
+    {
+      "fixture_id": "1641842884",
+      "event_id": "1641842884",
+      "home_team": "RC Lens",
+      "away_team": "Paris Saint-Germain",
+      "kickoff_utc": "2027-01-03T19:45:00+00:00",
+      "status": "NOT_REQUESTED_OUTSIDE_WINDOW_OR_UNLINKED",
+      "home_draw_quote": false,
+      "draw_away_quote": false,
+      "home_away_quote": false,
+      "over_1_5_quote": false,
+      "over_1_5_bookmakers": 0
     }
   ],
   "additional_odds_in_window_linked_fixtures": 0,
@@ -204,15 +256,15 @@
   "additional_event_odds_hard_cap_applies": false,
   "additional_event_odds_calls_this_league": 0,
   "totals_anchor_fixtures": {
-    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 4,
-    "ANCHORED_MAIN": 1
+    "NOT_ANCHORED_PINNACLE_NO_2_5_LINE": 7,
+    "ANCHORED_MAIN": 2
   },
   "shot_features_applied_fixtures": 0,
   "goal_rate_features_used": {
-    "none": 5
+    "none": 9
   },
   "legacy_comparison_status": {
-    "None": 5
+    "None": 9
   },
   "goal_market_validation": "SKIPPED: not required by 48h-ah-price-edge-cagey-v28"
 }
