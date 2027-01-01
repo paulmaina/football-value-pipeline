@@ -1,0 +1,350 @@
+{
+  "fixture": {
+    "away_team": "Blackburn Rovers",
+    "home_team": "Derby County",
+    "kickoff_utc": "2027-01-01T15:00:00+00:00",
+    "league": "Championship",
+    "odds_event_id": "1642564731"
+  },
+  "observed_at_utc": "2027-01-01T14:54:39.282074+00:00",
+  "payload": {
+    "away_team": "Blackburn Rovers",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2027-01-01T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Derby County",
+                "price": 2.35
+              },
+              {
+                "name": "Blackburn Rovers",
+                "price": 3.19
+              },
+              {
+                "name": "Draw",
+                "price": 3.43
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2027-01-01T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Derby County",
+                "point": -0.25,
+                "price": 2.02
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.25,
+                "price": 1.885
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2027-01-01T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Derby County",
+                "point": -1.25,
+                "price": 4.21
+              },
+              {
+                "name": "Derby County",
+                "point": -1.0,
+                "price": 3.72
+              },
+              {
+                "name": "Derby County",
+                "point": -0.75,
+                "price": 2.81
+              },
+              {
+                "name": "Derby County",
+                "point": -0.5,
+                "price": 2.34
+              },
+              {
+                "name": "Derby County",
+                "point": 0.0,
+                "price": 1.6849
+              },
+              {
+                "name": "Derby County",
+                "point": 0.25,
+                "price": 1.5
+              },
+              {
+                "name": "Derby County",
+                "point": 0.5,
+                "price": 1.3891
+              },
+              {
+                "name": "Derby County",
+                "point": 0.75,
+                "price": 1.2703
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 1.25,
+                "price": 1.2538
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 1.0,
+                "price": 1.304
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.75,
+                "price": 1.4808
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.5,
+                "price": 1.6579
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": 0.0,
+                "price": 2.3
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": -0.25,
+                "price": 2.74
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": -0.5,
+                "price": 3.16
+              },
+              {
+                "name": "Blackburn Rovers",
+                "point": -0.75,
+                "price": 4.03
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2027-01-01T14:54:39Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.5,
+                "price": 2.03
+              },
+              {
+                "name": "Under",
+                "point": 2.5,
+                "price": 1.8621
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2027-01-01T15:00:00Z",
+    "home_team": "Derby County",
+    "id": "1642564731",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_efl_champ"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.35,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.4152741750776331,
+      "selection": "home",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.43,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.2814612285501257,
+      "selection": "draw",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.19,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3032645963722413,
+      "selection": "away",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.885,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.02,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.03,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.16,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.74,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.3,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6579,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4808,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.304,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2538,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.25",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 4.21,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.25",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.72,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.81,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.34,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6849,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.5,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3891,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.2703,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.03,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.47748165098447337,
+      "selection": "over_2_5",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.8621,
+      "devig_method": "power_complete_binary",
+      "fair_probability": 0.5225183490155267,
+      "selection": "under_2_5",
+      "updated_at_utc": "2027-01-01T14:54:39+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
