@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at_utc": "2027-01-01T10:47:04Z",
+  "updated_at_utc": "2027-01-01T13:57:26Z",
   "fixtures": {
     "fotmob:5781773": {
       "provider": "fotmob",
@@ -238639,6 +238639,44 @@
       "raw_path": "data/raw/fotmob/5887734.json",
       "raw_sha256": "911c99866b98a3e03d6f7a33899766bd140b33a6354dc48b54fdc42549237bda",
       "normalized_path": "data/normalized/fotmob/PrimeiraLiga/2026-2027/5887734.json.gz",
+      "missing_count": 4,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5749805": {
+      "provider": "fotmob",
+      "fixture_id": "5749805",
+      "match_name": "Inter-vs-Sassuolo_Sun, Jan 3, 2027, 11:30 UTC",
+      "league_id": "55",
+      "league_name": "Serie A",
+      "league_key": "SerieA",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-03T11:30:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5749805",
+      "collection_status": "complete",
+      "collected_at_utc": "2027-01-01T13:57:22Z",
+      "updated_at_utc": "2027-01-01T13:57:24Z",
+      "raw_path": "data/raw/fotmob/5749805.json",
+      "raw_sha256": "600b5444c7586be93dd48b8bc812becfa91dec9f334b6e09381e0a5e4f9e679a",
+      "normalized_path": "data/normalized/fotmob/SerieA/2026-2027/5749805.json.gz",
+      "missing_count": 4,
+      "schema_version": "1.2.0"
+    },
+    "fotmob:5868190": {
+      "provider": "fotmob",
+      "fixture_id": "5868190",
+      "match_name": "Villarreal-vs-Sevilla_Sun, Jan 3, 2027, 13:00 UTC",
+      "league_id": "87",
+      "league_name": "LaLiga",
+      "league_key": "LaLiga",
+      "season": "2026/2027",
+      "kickoff_utc": "2027-01-03T13:00:00.000Z",
+      "source_url": "https://www.fotmob.com/match/5868190",
+      "collection_status": "complete",
+      "collected_at_utc": "2027-01-01T13:57:24Z",
+      "updated_at_utc": "2027-01-01T13:57:26Z",
+      "raw_path": "data/raw/fotmob/5868190.json",
+      "raw_sha256": "bbe1720f3c764c3beb5ba5a4cfb04fbc03b6607cc3cc8a955e456b3c9854df33",
+      "normalized_path": "data/normalized/fotmob/LaLiga/2026-2027/5868190.json.gz",
       "missing_count": 4,
       "schema_version": "1.2.0"
     }
