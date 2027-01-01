@@ -1,16 +1,16 @@
 {
   "version": "lucky-picks-v13",
   "status": "display only: one set of up to nine of the master's picks per betting round at odds above 1.20 and at most 1.50, dealt at random into three trebles; research-backed picks are drawn first and picks below the safe score last; drawn as lucky-picks-v8 inside each group; the master is unchanged by Lucky_Picks",
-  "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
+  "generated_at_utc": "2027-01-01T14:37:37.013332+00:00",
   "master_version": "master-asian-handicap-only-v1-live-v20",
   "seed": "190aabbfb57a37eb16d0ee5704c9377e3f6cf13462827c8273dfff6b629dd5dc",
   "seed_source": "sha256 of \"lucky-picks-v1|<the set's first run's EAT date>|<its generation clock, canonical UTC>|<its master version>\"",
   "picks_wanted": {
     "asian_handicap": 9
   },
-  "master_picks": 10,
+  "master_picks": 13,
   "master_picks_by_group": {
-    "asian_handicap": 10,
+    "asian_handicap": 13,
     "other": 0
   },
   "drawn": 9,
@@ -254,10 +254,10 @@
     }
   ],
   "lucky_set": {
-    "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
+    "generated_at_utc": "2027-01-01T14:37:37.013332+00:00",
     "previous": {
-      "generated_at_utc": "2027-01-01T10:50:48.521380+00:00",
-      "status": "open",
+      "generated_at_utc": "2027-01-01T14:01:09.848779+00:00",
+      "status": "locked",
       "start_utc": "2026-12-31T13:32:47.202744+00:00",
       "locks_utc": "2027-01-01T12:10:00+00:00",
       "finished_utc": null

@@ -11,7 +11,7 @@
     "2627"
   ],
   "training_sha256": "2e63a2fc7e42a786cc27105c73babfcb34fa43fed50abd83ded0a847a5f2c57f",
-  "training_as_of_utc": "2027-01-01T13:59:45.385916+00:00",
+  "training_as_of_utc": "2027-01-01T14:36:14.102443+00:00",
   "training_data_provenance": {
     "bbs_confirmed_rows": 126,
     "bbs_added_results": 0,
@@ -64,21 +64,21 @@
     "selected_shrinkage": 5.0,
     "selected_component": "shots_on_target_and_total_shots",
     "proposed_weight": 0.3,
-    "audit_baseline_poisson_score": 0.8617792105886363,
-    "audit_candidate_poisson_score": 0.8563309812349126,
-    "audit_gain": 0.005448229353723688,
-    "audit_gain_lower95": -0.0006312598311941892,
+    "audit_baseline_poisson_score": 0.8617792106018796,
+    "audit_candidate_poisson_score": 0.8563309812445393,
+    "audit_gain": 0.00544822935734024,
+    "audit_gain_lower95": -0.0006312598230545165,
     "audit_baseline_briers": [
-      0.586965311914701,
-      0.16829941767068543,
-      0.21734123996122937,
-      0.24406552825008343
+      0.586965311915067,
+      0.1682994176774428,
+      0.2173412399635617,
+      0.24406552825066438
     ],
     "audit_candidate_briers": [
-      0.584495004582478,
-      0.16696283049869434,
-      0.2151043866695518,
-      0.24249836153097895
+      0.5844950045830215,
+      0.16696283050312222,
+      0.2151043866709384,
+      0.2424983615313105
     ],
     "audit_brier_order": [
       "1x2",
@@ -93,10 +93,10 @@
   },
   "training_end": "2026-12-13",
   "fit_success": true,
-  "objective": 1593.1161483905498,
-  "base": 0.1972559444399213,
-  "home_adv": 0.18980593035558224,
-  "rho": -0.029170095817267264,
+  "objective": 1593.0578825758769,
+  "base": 0.19725748711540808,
+  "home_adv": 0.1898231322845419,
+  "rho": -0.02919468207086582,
   "half_life_days": 480.0,
   "xi_per_day": 0.0014440566261665526,
   "max_goals": 10,
@@ -127,7 +127,7 @@
   "live_odds_matched": 9,
   "excluded_started_fixtures": [],
   "excluded_unresolved_team_fixtures": [],
-  "additional_event_odds_calls_used_before_this_league": 4,
+  "additional_event_odds_calls_used_before_this_league": 6,
   "additional_event_odds_calls_budget": null,
   "additional_event_odds_league_quota": null,
   "over_1_5_in_window_quote_fixtures": 0,
