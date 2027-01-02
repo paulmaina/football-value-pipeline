@@ -1,5 +1,5 @@
 {
-  "ah_main_line_shifts": 93,
+  "ah_main_line_shifts": 101,
   "biggest_moves": [
     {
       "away_team": "Brighton",
@@ -123,16 +123,16 @@
     }
   ],
   "coverage": {
-    "expected": 61,
+    "expected": 77,
     "floor": 0.8,
     "low": false,
-    "message": "61 of 61 hourly line-history snapshots expected in the 5 window(s) closed in the 7 days to 2027-01-01 were recorded (100%; alarm under 80%).",
-    "recorded": 61,
+    "message": "77 of 77 hourly line-history snapshots expected in the 6 window(s) closed in the 7 days to 2027-01-02 were recorded (100%; alarm under 80%).",
+    "recorded": 77,
     "share": 1.0,
     "status": "OK",
     "window_days": 7,
-    "window_end_utc": "2027-01-01T15:59:19Z",
-    "windows": 5,
+    "window_end_utc": "2027-01-02T07:01:48Z",
+    "windows": 6,
     "windows_detail": [
       {
         "day": "2026-12-26",
@@ -158,12 +158,17 @@
         "day": "2026-12-30",
         "expected": 10,
         "recorded": 10
+      },
+      {
+        "day": "2027-01-01",
+        "expected": 16,
+        "recorded": 16
       }
     ]
   },
   "drops": 0,
   "fixtures": 81,
-  "ou_main_line_shifts": 91,
-  "snapshots": 96,
+  "ou_main_line_shifts": 106,
+  "snapshots": 104,
   "with_freeze_price": 81
 }
