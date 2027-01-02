@@ -1,0 +1,334 @@
+{
+  "fixture": {
+    "away_team": "Genoa",
+    "home_team": "Cagliari",
+    "kickoff_utc": "2027-01-02T11:30:00+00:00",
+    "league": "Serie A",
+    "odds_event_id": "1642180850"
+  },
+  "observed_at_utc": "2027-01-02T11:24:41.045518+00:00",
+  "payload": {
+    "away_team": "Genoa",
+    "bookmakers": [
+      {
+        "key": "pinnacle",
+        "markets": [
+          {
+            "key": "h2h",
+            "last_update": "2027-01-02T11:24:41Z",
+            "outcomes": [
+              {
+                "name": "Cagliari",
+                "price": 2.92
+              },
+              {
+                "name": "Genoa",
+                "price": 2.9
+              },
+              {
+                "name": "Draw",
+                "price": 2.97
+              }
+            ]
+          },
+          {
+            "key": "spreads",
+            "last_update": "2027-01-02T11:24:41Z",
+            "outcomes": [
+              {
+                "name": "Cagliari",
+                "point": 0.0,
+                "price": 1.9709
+              },
+              {
+                "name": "Genoa",
+                "point": 0.0,
+                "price": 1.9524
+              }
+            ]
+          },
+          {
+            "key": "alternate_spreads",
+            "last_update": "2027-01-02T11:24:41Z",
+            "outcomes": [
+              {
+                "name": "Cagliari",
+                "point": -1.0,
+                "price": 5.6
+              },
+              {
+                "name": "Cagliari",
+                "point": -0.75,
+                "price": 3.68
+              },
+              {
+                "name": "Cagliari",
+                "point": -0.5,
+                "price": 2.9
+              },
+              {
+                "name": "Cagliari",
+                "point": -0.25,
+                "price": 2.43
+              },
+              {
+                "name": "Cagliari",
+                "point": 0.25,
+                "price": 1.6289
+              },
+              {
+                "name": "Cagliari",
+                "point": 0.5,
+                "price": 1.4695
+              },
+              {
+                "name": "Cagliari",
+                "point": 0.75,
+                "price": 1.3185
+              },
+              {
+                "name": "Cagliari",
+                "point": 1.0,
+                "price": 1.1764
+              },
+              {
+                "name": "Genoa",
+                "point": 1.0,
+                "price": 1.1754
+              },
+              {
+                "name": "Genoa",
+                "point": 0.75,
+                "price": 1.3165
+              },
+              {
+                "name": "Genoa",
+                "point": 0.5,
+                "price": 1.4651
+              },
+              {
+                "name": "Genoa",
+                "point": 0.25,
+                "price": 1.625
+              },
+              {
+                "name": "Genoa",
+                "point": -0.25,
+                "price": 2.42
+              },
+              {
+                "name": "Genoa",
+                "point": -0.5,
+                "price": 2.89
+              },
+              {
+                "name": "Genoa",
+                "point": -0.75,
+                "price": 3.66
+              },
+              {
+                "name": "Genoa",
+                "point": -1.0,
+                "price": 5.57
+              }
+            ]
+          },
+          {
+            "key": "totals",
+            "last_update": "2027-01-02T11:24:41Z",
+            "outcomes": [
+              {
+                "name": "Over",
+                "point": 2.0,
+                "price": 1.8929
+              },
+              {
+                "name": "Under",
+                "point": 2.0,
+                "price": 2.02
+              }
+            ]
+          }
+        ],
+        "title": "Pinnacle"
+      }
+    ],
+    "commence_time": "2027-01-02T11:30:00Z",
+    "home_team": "Cagliari",
+    "id": "1642180850",
+    "odds_provider": "pinnapi",
+    "sport_key": "soccer_italy_serie_a"
+  },
+  "provenance": "local_clock_live_feed; content hash is not independent proof of capture time; last observed near kickoff, not guaranteed official closing price",
+  "quotes": [
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.92,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.33446538182699287,
+      "selection": "home",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.97,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.32871151657953096,
+      "selection": "draw",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.9,
+      "devig_method": "power_complete_1x2",
+      "fair_probability": 0.3368231015934763,
+      "selection": "away",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9524,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.00",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.9709,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.00",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.57,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -1.00",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.66,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.75",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.89,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.50",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.42,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away -0.25",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.625,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.25",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4651,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.50",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3165,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +0.75",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.1754,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Away +1.00",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 5.6,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -1.00",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 3.68,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.75",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.9,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.50",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 2.43,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home -0.25",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.6289,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.25",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.4695,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.50",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.3185,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +0.75",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    },
+    {
+      "bookmaker": "pinnacle",
+      "decimal_odds": 1.1764,
+      "devig_method": "split_settlement_fair_probability_unavailable",
+      "fair_probability": null,
+      "selection": "Asian Handicap Home +1.00",
+      "updated_at_utc": "2027-01-02T11:24:41+00:00"
+    }
+  ],
+  "version": "local-closing-quotes-v4"
+}
