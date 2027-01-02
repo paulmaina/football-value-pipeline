@@ -1,31 +1,13 @@
 {
   "daily_request_cap": 100,
-  "date": "2027-01-01",
-  "requests": 15,
+  "date": "2027-01-02",
+  "requests": 10,
   "reservations": {
-    "actions-53120255344-1-1": {
+    "actions-53286351851-1-1": {
       "allowance": 10,
-      "reserved_at_utc": "2027-01-01T12:12:44.652452+00:00",
-      "status": "complete",
-      "used": 1
-    },
-    "actions-53153039177-1-1": {
-      "allowance": 30,
-      "reserved_at_utc": "2027-01-01T14:42:30.332547+00:00",
-      "status": "complete",
-      "used": 12
-    },
-    "actions-53153039177-1-2": {
-      "allowance": 10,
-      "reserved_at_utc": "2027-01-01T17:12:22.551703+00:00",
-      "status": "complete",
-      "used": 1
-    },
-    "actions-53189321183-1-1": {
-      "allowance": 10,
-      "reserved_at_utc": "2027-01-01T19:42:40.602835+00:00",
-      "status": "complete",
-      "used": 1
+      "reserved_at_utc": "2027-01-02T11:12:37.380509+00:00",
+      "status": "reserved",
+      "used": 0
     }
   }
 }
